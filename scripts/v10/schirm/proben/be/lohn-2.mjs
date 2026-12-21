@@ -2624,7 +2624,7 @@ export const GESTE = {
   //
   //  FICHE : section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS) ».
   //  NZ, SZ et FZ ecrivent DIRECTEMENT la regle de Zuschlag correspondante
-  //  (une seule source, decision Wilfrid du 07.08) ; ÜZ vit a part, dans
+  //  (une seule source, decision Proprietaire du 07.08) ; ÜZ vit a part, dans
   //  sd.nachweisSaetze.uez. Champ vide = standard de la maison.
   //
   //  LA LECTURE EST LE VERDICT, et elle porte sa preuve : les trois taux

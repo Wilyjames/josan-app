@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UN MONTANT NE SE COMPARE JAMAIS PAR `includes`.
 //
-//  12.09.2026, ordre de Wilfrid : « corrige tout les erreus au fur et a mesure ».
+//  12.09.2026, ordre de Proprietaire : « corrige tout les erreus au fur et a mesure ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu du 29.09, l'Anfrage nr 22 de M07 rendait
 //  BLOCKED « l'Anfrage n'a pas été déposée ». Sa carte, relue à l'écran, disait :
@@ -26,7 +26,7 @@
 //  ne compare un montant à `eur(...)` par `includes`.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import { eur, hatBetrag } from "../../scripts/v10/schirm/proben/_vt2609-gemeinsam.mjs";
 

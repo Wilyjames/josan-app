@@ -101,7 +101,8 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "wocheAblage.ablegen → plan_woche_schreiben", bedingung: "read_from=tables" }],
           kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT],
           gewinntBeiAbweichung: "tabellen", abgleich: "tabellenAbgleichen" },   // R3.4 : la lecture rend les tables, n écrit rien
-        code: [{ datei: "src/data/repositories/planung.js", muster: "const \\[w, ausKv\\] = await Promise.all\\(\\[tabellenLesen\\(tag\\)" },
+        code: [{ datei: "src/data/repositories/planung.js", muster: "\\[w, ausKv\\] = await Promise\\.all\\(\\[tabellenLesen\\(tag\\), kv\\.readWeek\\(tag\\)\\]\\)" },   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : P122 a83664a2a4 a ôté le « const » (affectation dans un else) ; la citation garde la paire ENTIÈRE (tables + copie KV en parallèle), plus stricte qu'avant
+          { datei: "src/data/repositories/planung.js", muster: "if \\(kvProbieren\\) \\{ const \\[tw, kvKopf\\] = await Promise\\.all\\(\\[tabellenLesen\\(tag\\), _elKopf\\(tag\\)\\]\\); w = tw; if \\(w && _elRapprochiert\\(tag, kvKopf\\)\\) \\{ ausKv = null; kvUebergehen = true; \\} else \\{ ausKv = await kv\\.readWeek\\(tag\\); \\} \\}" },   // P122 (plan:schreiben_eine_lesung, AUS) : la copie KV n'est sautée que si les tables ont rendu la semaine — citée aussi · P122 v2 (19.11, M6.perf) : ET si la tête de la copie (sKopf) porte la version déjà rapprochée
           { datei: "src/data/repositories/planung.js", muster: "abgleichBeimLesen\\(\"planung\"\\)" }],
       },
       wocheSchreiben: {
@@ -358,7 +359,7 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "logEreignisKv", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
         tables: { autoritativ: "rpc:verlauf_seite ∪ kv (ancien format, lu encore)", version: "keine (append-only)",
           schreiber: [{ wer: "logEreignis → tabelleAnhaengen", bedingung: "read_from=tables" }], kopie: null, topic: [KV_RT] },
-        code: [{ datei: "src/lib/verlaufTabelle.js", muster: "supabase\\.rpc\\(\"verlauf_seite\"" }],
+        code: [{ datei: "src/lib/verlaufTabelle.js", muster: "porte = \"verlauf_seite\"[\\s\\S]*supabase\\.rpc\\(porte," }],   // 15.11.2026 · VERLAUF (M6 2j4i) — 1 pour 1, même opération, même fichier : H1/W1 (@ae6df3e1dc) a donné une PORTE à cette lecture (`tabelleLesenRoh(..., porte = "verlauf_seite")`, verlaufTabelle.js:171-178), pour que la lecture LARGE passe par verlauf_seite_brut sous EIN. Le motif suit : la porte par DÉFAUT reste verlauf_seite, ET c est elle qui part à l rpc. Plus fort que l ancien motif, qui ne voyait qu un littéral.
       },
     },
     abgleichBeimLesen: null,

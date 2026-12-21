@@ -29,7 +29,7 @@
     "bis": "18:00",
     "funktion": "100 SI",
     "baustelleName": "VT2609-B05 Darmstadt",
-    "maName": "Jonas Weber"
+    "maName": "Mitarbeiter 1"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -106,7 +106,7 @@
     "bis": "18:00",
     "funktion": "225 ARB W",
     "baustelleName": "VT2609-B07 Kaiserslautern",
-    "maName": "Oliver Grant"
+    "maName": "Mitarbeiter 4"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -183,7 +183,7 @@
     "bis": "18:00",
     "funktion": "375 HIB",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Andrei Popescu"
+    "maName": "Mitarbeiter 6"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -260,7 +260,7 @@
     "bis": "18:00",
     "funktion": "150 SA",
     "baustelleName": "VT2609-B03 Karlsruhe",
-    "maName": "Léa Martin"
+    "maName": "Mitarbeiter 8"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -337,7 +337,7 @@
     "bis": "06:00",
     "funktion": "175 SA W",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Mehmet Yıldız"
+    "maName": "Mitarbeiter 9"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -414,7 +414,7 @@
     "bis": "12:00",
     "funktion": "300 SAS",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Tobias Reim"
+    "maName": "Mitarbeiter 10"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -491,7 +491,7 @@
     "bis": "19:00",
     "funktion": "325 BÜP",
     "baustelleName": "VT2609-B03 Karlsruhe",
-    "maName": "Tobias Reim"
+    "maName": "Mitarbeiter 10"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -568,7 +568,7 @@
     "bis": "18:00",
     "funktion": "150 SA",
     "baustelleName": "VT2609-B04 Saarbrücken",
-    "maName": "Piotr Zieliński"
+    "maName": "Mitarbeiter 13"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2790,7 +2790,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B07 Kaiserslautern",
     "menge": 2,
-    "empfaenger": "Oliver Grant",
+    "empfaenger": "Mitarbeiter 4",
     "empfaengerId": "m04",
     "uebergabeArt": "qr",
     "zustand": "einsatzbereit",

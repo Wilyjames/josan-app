@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Q5 — LE FIL ATTACHÉ AU FAIT DÉLÉGUÉ.
 //
-//  ORDRE DE WILFRID, ses mots : « quand il delegue une tache par rapport a
+//  ORDRE DE PROPRIETAIRE, ses mots : « quand il delegue une tache par rapport a
 //  ce quil voit au niveau de entscheidungen il doit pouvoir avoir un chat
 //  avec le gerant du profil concerné ».
 //

@@ -2,7 +2,7 @@
  "nr": "K012",
  "lot": "K001-K016 (territoire phase1-3 · vert)",
  "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
- "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K012 (S59, decision de Wilfrid du 05.09)",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K012 (S59, decision de Proprietaire du 05.09)",
  "verdikt": "VERT",
  "motif": "La ligne promet que la Defizit-Analyse decompose ses postes sous les noms du cahier (Lohn/Unterkunft/Kraftstoff/Material/Kfz, plus Sonstige pour le residu genuinement non categorise) et que le total des postes retombe exactement sur le Kosten de la ligne — plus aucun poste-mot « Sonstige » qui avale tout par defaut. Lu reellement a l'ecran, STATISTIK > Rentabilität je Baustelle, sur la premiere Baustelle a montant reel ouverte (P-R01-AUSFALLTEST, Kosten -7721,34 €, UNVOLLSTÄNDIG · VORLÄUFIG) : la structure (§N) affiche exactement DEUX postes non nuls — « Kfz 7211,34 € » et « Lohn · vorläufig 510,00 € » — dont la somme (7211,34+510,00=7721,34 €) EGALE au centime le Kosten total de la ligne. Les deux noms appartiennent au vocabulaire du cahier (aucun « Sonstige » ni mot etranger), et rien n'a fusionne les deux dans un panier commun. Nuance honnete : ce temoin ne porte AUCUN cout Kraftstoff, donc la seconde moitie de la promesse (« l'euro du carburant n'est dans AUCUN autre [poste] ») n'a pas pu etre exercee specifiquement faute d'un temoin a cout mixte disponible dans le budget de ce lot — elle n'est ni confirmee ni contredite, seulement non testee ; ce qui EST lu (la structure a noms corrects, somme exacte, aucun panier « Sonstige » errone) est vrai.",
  "akte": [

@@ -138,16 +138,16 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
-  // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : la ligne entière seulement avec dokumente.medizinisch.select ;
+  // DROITS-FUITES B2 (06.11.2026, décision de Proprietaire) : la ligne entière seulement avec dokumente.medizinisch.select ;
   // teamleiter, einsatzleiter, lohn et qm lisent la part « dispo » (tout sauf le médical) et écrivent par elle.
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM eS– eS– e–– e–– e–– e–– e–– LSM eSM e–– e–– e–– e–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
-  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– ––– ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",   // G40 (Wilfrid 09.11, 20261109110000) : einsatzleiter L–M → ––– — l EL ne voit en aucun cas les salaires (remplace Q23)
+  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– ––– ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",   // G40 (Proprietaire 09.11, 20261109110000) : einsatzleiter L–M → ––– — l EL ne voit en aucun cas les salaires (remplace Q23)
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   // 27.10.2026 A12 (coordination) : qm lit l'agrégat state:lohnkosten (personalkosten.select rendu).
-  "Lohnkosten (aggregiert)": "LSM LSM ––– ––– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",   // G40 (Wilfrid 09.11) : einsatzleiter L–– → ––– — des euros de salaire, même agrégés
-  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",   // G40 (Wilfrid 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
+  "Lohnkosten (aggregiert)": "LSM LSM ––– ––– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — des euros de salaire, même agrégés
+  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–·",   // 19.11.2026 (T45.3 P60 b, 20261119100100) : le Mitarbeiter lit SA part (ses jours confirmés, date seulement)   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
@@ -163,7 +163,7 @@ const ERWARTET = {
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M ––·",
   // r35 Nachzug (20261029180700) : le Mitarbeiter ne lit plus les propositions (part vide).
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M e–·",
-  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
+  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–M LSM L–M ––·",   // 04.12.2026 · lnb L–– → L–M : le LN-Management VOIT Projekte (PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; migration 20261204400000) — lecture et menu, jamais l écriture
   // S1 (03.11.2026, 20261103180290 EIN) : le MA ne lit plus statistik (lesematrix S1, hors liste blanche).
   "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM ––·",
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
@@ -235,7 +235,7 @@ async function schreibtZeile(d, key) {
   } catch { return false; }
 }
 
-const M = { lesbar: {}, schreibbar: {}, eigenTeil: {}, rollen: {}, rechte: {}, eigen: new Set(), teil: new Set(), maRegel: [] };
+const M = { lesbar: {}, schreibbar: {}, eigenTeil: {}, rollen: {}, rechte: {}, eigen: new Set(), nurMa: new Set(), teil: new Set(), maRegel: [] };
 const hat = (d, recht) => (M.rechte[srv(d)] || new Set()).has(recht);
 const maRegel = (k) => M.maRegel.some((p) => p === k || (p.endsWith("*") && k.startsWith(p.slice(0, -1))));
 // 27.10.2026 (R3.2) : le menu suit `ansicht.<vue>` de role_permissions (roles.js#ansichtenVon), table posée en beforeAll.
@@ -285,6 +285,9 @@ beforeAll(async () => {
   for (const r of rp) (M.rechte[r.rolle] ??= new Set()).add(r.permission);
   setRechteZeilen(rp);
   for (const r of await q("select grundschluessel g from public.app_state_eigen_spec")) M.eigen.add(r.g);
+  // 19.11.2026 (A.mig, T45.3 / 20261119100100) : une spec qui ne porte QUE la part « ma » ne donne rien à une session Dispo
+  // (app_state_eigen_spec_fuer : spec - dispo - ma - ma_schalter = {} → null) ; pour un profil Dispo, ce n'est pas une part.
+  for (const r of await q("select grundschluessel g from public.app_state_eigen_spec where spec ? 'ma' and not (spec ? 'dispo') and (spec - 'ma' - 'ma_schalter') = '{}'::jsonb")) M.nurMa.add(r.g);
   // 27.10.2026 (R3.2) — une clé projetée sans ligne rend null à tous : on pose une ligne vide pour mesurer la part.
   for (const k of M.eigen) await q("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", [k]);
   for (const r of await q("select grundschluessel g from public.app_state_teilrecht where scharf")) M.teil.add(r.g);
@@ -318,8 +321,8 @@ const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
   // 27.10.2026 A12 (coordination) : « state:lohnkosten (Aggregat) für qm lesbar » — personalkosten.select rendu.
-  "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
-  "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+  "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",   // 13.11.2026 L-D7 v2 : state:lohnfreigabe est projetée (20261113433000) — lue « en part », plus un refus
+  "qm:lohnmonat state:nachweis"];
 const A12_AGGREGAT = ["qm:statkosten state:lohnkosten"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
@@ -366,7 +369,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
       const a = ANSICHT_DATEN[v];
       if (!a) { fehlt.push(`${d}:${v} ohne Abbildung`); continue; }
       // 27.10.2026 — une clé à projection serveur se lit « en part » par tout compte (kvEigen.js, supabase.js) : pas un refus.
-      for (const k of a.kv) if (!M.lesbar[d][k] && !M.eigen.has(k)) fehlt.push(`${d}:${v} ${k}`);
+      for (const k of a.kv) if (!M.lesbar[d][k] && !(M.eigen.has(k) && !M.nurMa.has(k))) fehlt.push(`${d}:${v} ${k}`);   // 19.11.2026 (T45.3) : une part « ma » seule n'est pas une part Dispo
     }
     return fehlt;
   };

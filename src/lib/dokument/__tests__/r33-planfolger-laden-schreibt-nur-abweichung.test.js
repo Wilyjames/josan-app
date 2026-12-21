@@ -27,6 +27,7 @@ const { dokumentAblage, DOKUMENTE_KEY } = await import("../ablage.js");
 const { planFolgen } = await import("../planFolger.js");
 const { emptyBlock } = await import("../../woche.js");
 const { demoData } = await import("../../demoData.js");
+const { today0, weekTagFor } = await import("../../dates.js");
 const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
 
 const data = demoData();
@@ -50,7 +51,8 @@ describe("R3.3 P2 · planFolger au chargement : seul un écart réel s'écrit", 
   });
 
   it("② changer de semaine (fenêtre hydratée, autre ordre) : 0 écriture", async () => {
-    const leer = { tag: "07.12-13.12.26", monday: new Date(2026, 11, 7).toISOString(), blocks: [emptyBlock()] };   // hors du plan de démo (qui porte déjà le 02.11)
+    const fern = today0(); fern.setDate(fern.getDate() - ((fern.getDay() + 6) % 7) + 28);   // M8 nuit 1121 : quatre semaines après le lundi courant — toujours hors du plan de démo (semaine passée, courante, suivante) ; « 07.12 » en dur y entrait du 30.11 au 20.12
+    const leer = { tag: weekTagFor(fern), monday: fern.toISOString(), blocks: [emptyBlock()] };
     expect(data.weeks.some((w) => w.tag === leer.tag)).toBe(false);
     const a = await laden({ ...data, weeks: [...data.weeks, leer] }); expect(a.n, "hydratée " + JSON.stringify({ ln: a.b.ln.neue_version, ck: a.b.checkliste.neue_version, la: a.b.ln.angelegt, ca: a.b.checkliste.angelegt })).toBe(0);
     const r = await laden({ ...data, weeks: [...data.weeks].reverse() }); expect(r.n, "ordre " + JSON.stringify({ ln: r.b.ln.neue_version, ck: r.b.checkliste.neue_version, la: r.b.ln.angelegt, ca: r.b.checkliste.angelegt })).toBe(0);

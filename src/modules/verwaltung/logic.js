@@ -9,19 +9,19 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { datumFehlt, SCHULUNG_DATUM_TEXT } from "./schulungDatumPflicht.js";   /* T44 VW-06 : la date exigee des qu un champ autre que « paye » change, sous cle AUS. Pose DANS la ligne, pas a sa fin : elle se termine par un // qui avalerait l import en silence. Ce fichier est cite par numero de ligne (1473) */ import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { urlaubFeiertagFesteTage, ohneMonatZuFest } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
-import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js"; import { urlaubstageListeVon } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : les jours de travail de la personne, derrière lohn:urlaub_regel + lohn:urlaub_regel_tage (AUS). Les corps vivent dans arbeitstage.js — ce fichier est cité PAR NUMÉRO DE LIGNE (bancs SIM5 « le 1:1 »), il ne gagne pas une ligne : import posé sur une ligne EXISTANTE, et pas derrière un // qui l aurait avalé */
 // S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
 // pur (aucun magasin, aucun réseau).
-import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
+import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js"; import { verwaltungLesefehlerVerdeckt, maPlanbarBeiLesefehler } from "./leseFehlerUrteil.js";   // VW-17   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
-import { einTagEineKategorie, arbeitsTageVon } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
+import { einTagEineKategorie, arbeitsTageVon, istLeserFuer } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
@@ -157,7 +157,7 @@ export const PRUEF_STATUS = ["geprueft", "unklar", "ungueltig"];
 export const PRUEF_LABEL = { geprueft: "geprüft", unklar: "unklar", ungueltig: "ungültig",
   ungeprueft: "noch nicht kontrolliert" };
 export function dokumentPruefung(d) {
-  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;
+  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;   if (d && d.pruefungOffenSeit && pruefungNachAenderungAn()) return "ungeprueft";   // p046 ① (12.11.2026, AUS) : la pièce changée a perdu son Bestandsschutz
   if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG && bestandsschutzBleibt(d)) return "geprueft"; // Bestand · AV-02 (interrupteur verwaltung:av02_bestandsschutz_erneuerung, AUS = comme avant) : EIN, une pièce renouvelée sans contrôle ou un createdAt vide n'est plus du Bestand
   return "ungeprueft";
 }
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+function maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (verwaltungLesefehlerVerdeckt() && !(opt && opt.lokal)) return maPlanbarBeiLesefehler();   /* VW-17 (TRAIN-42 l.112) : la lecture de state:verwaltung est TOMBÉE — le dossier est « Prüfung nicht möglich », pas vide (leseFehlerUrteil.js, interrupteur AUS) ; SUR CETTE LIGNE : le fichier est cité par numéro de ligne */ if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar: maPlanbarRoh, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -350,7 +350,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  Schein de fonction. LOT I (11.11.2026) : Bahnarzt et Psycho ne ferment pas
 //  cette paie (exemption lue Helfer) ; tout autre Pflicht la ferme.
 // ============================================================
-export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
+function maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze,
   einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
   // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
   // même jour posent la même question vingt fois.
@@ -693,7 +693,7 @@ export function dokumentTypFehler(t, vorhandene = []) {
 // ============================================================
 export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l'enregistrement DEJA en magasin, ou null pour du neuf. Second argument OPTIONNEL : l'unique appelant reel est repository.js:1765, et `schulungFehler(x)` garde exactement le sens d'avant pour qui ne le passe pas (du neuf).
   const x = s || {};
-  if (!clean(x.thema)) return "Thema ist Pflicht"; const datumGleich = (k) => clean(x[k]) === clean((alt || {})[k]); if (!clean(x.von) && !clean(x.datum) && (!alt || !(datumGleich("von") && datumGleich("bis") && datumGleich("datum")))) return "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt"; // 23.10, trou ⑤ de ma mesure : SEUL `thema` etait exige. ET MA GARDE ETAIT TROP STRICTE (relecture lot C) : elle refusait « Als bezahlt markieren » sur un enregistrement ANCIEN sans date, qui renvoie `{ ...s }` a la porte. La date n'est donc exigee que du NEUF (`!alt`) ou quand von/bis/datum CHANGENT — effacer une date EST un changement, et reste refuse.
+  if (!clean(x.thema)) return "Thema ist Pflicht"; if (datumFehlt(x, alt)) return SCHULUNG_DATUM_TEXT;   /* T44 VW-06 : la regle vit dans schulungDatumPflicht.js — ETEINTE, elle rend exactement ce que rendait cette ligne ; ALLUMEE, elle exige la date des qu un champ autre que « paye » change. */ // 23.10, trou ⑤ de ma mesure : SEUL `thema` etait exige. ET MA GARDE ETAIT TROP STRICTE (relecture lot C) : elle refusait « Als bezahlt markieren » sur un enregistrement ANCIEN sans date, qui renvoie `{ ...s }` a la porte. La date n'est donc exigee que du NEUF (`!alt`) ou quand von/bis/datum CHANGENT — effacer une date EST un changement, et reste refuse.
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   // n°469 : une journée de formation dure entre rien et vingt-quatre heures.
   // Vide reste permis : c'est « la journée du contrat ».
@@ -734,7 +734,7 @@ export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l
 // n°425 (K-0263/K-0265, mesuré en production le 29.08) : le formulaire offre
 // « Mitarbeiter (leer = alle) / Gruppenschulung » et promet « während der
 // Schulung ist der Mitarbeiter NICHT planbar » — mais une Schulung sans
-// Mitarbeiter nommé ne verrouillait PERSONNE. Décision de Wilfrid (02.09) :
+// Mitarbeiter nommé ne verrouillait PERSONNE. Décision de Proprietaire (02.09) :
 // « alle » veut dire tout le monde. La clef `*|<jour>` porte la Gruppenschulung,
 // et `inSchulung` la lit après la clef nominative.
 export const ALLE = "*";
@@ -803,7 +803,7 @@ export function inSchulung(sperren, maId, datum) {
 
 /** Les formations à venir d'un Mitarbeiter — pour son écran et celui de la
  *  Verwaltung. Triées, la plus proche d'abord. */
-//  05.09.2026 · DÉCISION 19 DE WILFRID (ENTSCHEIDUNGEN-26, B/19) —
+//  05.09.2026 · DÉCISION 19 DE PROPRIETAIRE (ENTSCHEIDUNGEN-26, B/19) —
 //  « Gruppenschulung à venir : ELLE COMPTE POUR TOUTE L'ÉQUIPE NOMMÉE ».
 //
 //  CE QUI ÉTAIT MESURÉ (23.fix.json, `offen` ①) : le filtre `s.mitarbeiterId
@@ -885,7 +885,7 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
 //  3) Urlaub-Verwaltung (§2.5) — cahier 25.07 : « Les jours de congé
 //  restants de l'année précédente doivent être automatiquement remis à
 //  zéro le 30 MARS de l'année suivante. »
-//  CORRECTION 04.08 : le code disait 31.03 — le Wortlaut fait foi (30.03),
+//  CORRECTION 04.08 (30.03), PUIS 27.10 (F3, Inhaber) : valable jusqu'au 31.03 inclus, zéro le 01.04 —
 //  et la remise à zéro est AUTOMATIQUE : le solde l'applique lui-même,
 //  personne n'a besoin d'aller corriger un compteur à la main.
 // ============================================================
@@ -941,7 +941,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
   const k = konto || {};
   const roh = k.anspruch;
   const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
-  const anz = urlaubKontoAnzeige(k, now).konto;
+  const anz = urlaubKontoAnzeige(k, now, luAn(LU_SCHALTER.JAHRESWECHSEL) ? { standard, belegtDurch } : undefined).konto;   // P1 P37 (AN) · 18-H1 : le report de l'an passé se calcule avec le MÊME droit et les MÊMES faits que l'écriture
   return { wert: urlaubRest(anz, now, standard, belegtDurch), unbekannt };
 }
 
@@ -965,7 +965,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *  ANTÉRIEURE à celle qu'on affiche), et on n'en garde que `genommen`. Le
  *  reste — `jahr`, `uebertrag`, `genommenJahre`, `gebuchteAntraege` — vient du
  *  magasin, inchangé : un écran ne décide pas d'un passage d'année, il le
- *  montre. La mort du report au 30.03 continue donc de se juger sur l'année
+ *  montre. La mort du report (le 01.04) continue donc de se juger sur l'année
  *  ÉCRITE (`uebertragGueltig`), au plus prudent.
  *
  *  Idempotente par construction : une fois la reprise ÉCRITE, la poche de
@@ -974,14 +974,14 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *
  *  Rend { konto, uebernommen, vonJahr } — `uebernommen === 0` signifie
  *  « rien à replier », et `konto` est alors l'objet reçu, inchangé. */
-export function urlaubKontoAnzeige(konto, now = new Date()) {
+export function urlaubKontoAnzeige(konto, now = new Date(), opts = undefined) {   // P1 P37 : `opts` = { standard, belegtDurch }, lus clé AN seulement
   const k = konto || {};
   const d = now instanceof Date ? now : new Date(now);
   const jahr = isNaN(d) ? new Date().getFullYear() : d.getFullYear();
   const von = +k.jahr || 0;
   // Pas d'année écrite, ou fiche déjà à jour (voire en avance sur l'écran) :
   // rien à replier. On ne ramène JAMAIS un compte en arrière pour l'afficher.
-  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null };
+  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null }; if (opts && luAn(LU_SCHALTER.JAHRESWECHSEL)) { const u = jahresUebergang(k, jahr, opts); return { konto: u.konto, uebernommen: u.uebernommen, vonJahr: u.vonJahr, gewechselt: !!u.gewechselt }; }   // P1 P37 (AN) · 18-H1/H4 : le compte ENTIER tel que le passage l'écrira (année, genommen, report du reste de l'an passé) — lecture pure, rien n'est écrit. Sans `opts` (écrans MA qui ne passent pas le droit du contrat) : la lecture d'aujourd'hui
   const ueb = jahresUebergang(k, jahr);
   if (!ueb.uebernommen) return { konto: k, uebernommen: 0, vonJahr: ueb.vonJahr };
   return { konto: { ...k, genommen: ueb.konto.genommen },
@@ -1055,18 +1055,18 @@ export function istUrlaubAnrechenbar(art) {
  *  CORRECTION 25.07 : personne ne décomptait quoi que ce soit. Un congé
  *  approuvé laissait `genommen` intact, donc le solde affiché restait faux
  *  jusqu'à ce qu'un humain le corrige — ce que personne ne faisait. */
-export function urlaubstage(vonIso, bisIso) {
-  const von = String(vonIso || "").slice(0, 10);
-  const bis = String(bisIso || vonIso || "").slice(0, 10);
-  if (!von) return 0;
-  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
-  if (isNaN(a) || isNaN(b) || b < a) return 0;
-  let n = 0;
-  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
-    const wd = d.getDay();
-    if (wd !== 0 && wd !== 6) n++;   // 0 = dimanche, 6 = samedi
-  }
-  return n;
+export function urlaubstage(vonIso, bisIso, ma = null) {
+  //  T44 · P1 P54 (d2) — `ma` est FACULTATIF, et il le reste : sans lui, lundi
+  //  à vendredi, exactement comme hier (0 = dimanche, 6 = samedi).
+  //  `urlaubstage` et `urlaubstageListe` suivent la personne ENSEMBLE, sous la
+  //  même clé, parce que celle-ci garde la PORTE D'ENTRÉE de la réservation
+  //  (`verwaltung/repository.js` : `if (!(urlaubstage(…) > 0)) return…`). Si
+  //  seule la Liste suivait, le samedi d'une personne qui travaille le samedi
+  //  serait refusé À LA PORTE, avant même d'atteindre la liste — et le défaut
+  //  ne se verrait nulle part.
+  //  Le corps vit dans `lib/arbeitstage.js` : ce fichier est cité par numéro
+  //  de ligne (bancs SIM5 « le 1:1 »), il ne gagne pas une ligne.
+  return urlaubstageListe(vonIso, bisIso, ma).length;
 }
 // ============================================================
 //  n°217 — UN JOUR NE COMPTE JAMAIS DEUX FOIS.
@@ -1089,26 +1089,26 @@ export function urlaubstage(vonIso, bisIso) {
 //  Une entrée d'avant ce correctif n'a pas de `tageListe` : sa période
 //  entière fait foi (elle a compté tous ses jours ouvrés).
 // ============================================================
-/** Les jours OUVRÉS d'une période, en ISO — même règle que `urlaubstage`. */
-export function urlaubstageListe(vonIso, bisIso) {
-  const von = String(vonIso || "").slice(0, 10);
-  const bis = String(bisIso || vonIso || "").slice(0, 10);
-  if (!von) return [];
-  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
-  if (isNaN(a) || isNaN(b) || b < a) return [];
-  const out = [];
-  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
-    const wd = d.getDay();
-    if (wd !== 0 && wd !== 6) out.push(d.toISOString().slice(0, 10));
-  }
-  return out;
+/** Les jours OUVRÉS d'une période, en ISO — même règle que `urlaubstage`.
+ *  T44 · P1 P54 (d2) : avec `ma` et les DEUX clés allumées, ce sont les jours
+ *  de travail de CETTE personne, lus à LEUR date (`arbeitstageVerlauf`) — donc
+ *  passer quelqu'un à 3 j/sem en novembre ne recompte pas son congé de janvier.
+ *  Sans `ma`, clé éteinte, ou fiche sans cases : lun–ven, à l'octet.
+ *  Le corps vit dans `lib/arbeitstage.js` (ce fichier ne gagne pas une ligne). */
+export function urlaubstageListe(vonIso, bisIso, ma = null) {
+  return urlaubstageListeVon(vonIso, bisIso, ma);
 }
 
+//  LA LISTE QUI NE SUIT JAMAIS PERSONNE vit, elle aussi, dans
+//  `lib/arbeitstage.js` : `urlaubstageListeLunVen`. C est celle que la paie
+//  garde (`lohn/stundenkontoGutschrift.js`, dont le credit divise par 5 EN
+//  DUR) ; le pourquoi y est ecrit en entier.
+
 /** Les jours qu'une entrée du registre compte RÉELLEMENT. */
-export function wirksameUrlaubstage(eintrag) {
+export function wirksameUrlaubstage(eintrag, ma = null) {
   if (!eintrag) return [];
   if (Array.isArray(eintrag.tageListe)) return eintrag.tageListe;
-  return urlaubstageListe(eintrag.von, eintrag.bis);
+  return urlaubstageListe(eintrag.von, eintrag.bis, ma);   /* T44 · P1 P54 (d2) : le repli des entrées d'AVANT `tageListe` suit la personne ; une demande déjà posée, elle, garde sa liste gelée (ci-dessus) — le passé ne bouge pas */
 }
 
 // ============================================================
@@ -1146,7 +1146,7 @@ export function wirksameUrlaubstage(eintrag) {
  *  question finiraient par diverger — c'est le piège du SINGLE_SOURCE.
  *  Sources = celles que le Nachweis lit : Krank/Urlaub approuvés, Büro
  *  VALIDÉ, Schulungen (UP), Feiertage. */
-export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [], einsaetze = null, heute = undefined }) {   // audit 10.11.2026 · Urlaub B1 (décision A) : `einsaetze` (le plan, optionnel) — un jour avec une Schicht PAYÉE (`arbeitsTageVon`, la question de la paie) n'est pas un jour de congé pris : il revient au compte, nommé « Arbeit »
+export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [], einsaetze = null, heute = undefined, ist = null, befund = null }) {   // audit 10.11.2026 · Urlaub B1 (décision A) : `einsaetze` (le plan, optionnel) — un jour avec une Schicht PAYÉE (`arbeitsTageVon`, la question de la paie) n'est pas un jour de congé pris : il revient au compte, nommé « Arbeit »
   if (!ma) return {};
   const liste = [];
   for (const b of buero) {
@@ -1163,11 +1163,11 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!a || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;   // r33 (V3) : l identifiant d abord, le nom en repli
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
-    for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
+    for (const t of urlaubstageListe(a.von, a.bis, ma)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
     // 05.09.2026 · S23 — LE TROISIÈME LECTEUR QUE LE n°425 AVAIT MANQUÉ.
-    // Décision de Wilfrid (02.09) : une Schulung sans Mitarbeiter nommé
+    // Décision de Proprietaire (02.09) : une Schulung sans Mitarbeiter nommé
     // (« Mitarbeiter (leer = alle) » au formulaire) vaut pour TOUT LE MONDE.
     // `schulungsSperren` l'applique depuis le 02.09 (clef `*|<jour>`),
     // `schulungAm` depuis le 03.09 — ICI la comparaison stricte
@@ -1180,16 +1180,16 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!s || !s.von) continue;
     const wer = clean(s.mitarbeiterId);
     if (wer && wer !== ma.id) continue;
-    for (const t of urlaubstageListe(s.von, s.bis)) liste.push({ datum: t, kuerzel: "UP" });
+    for (const t of urlaubstageListe(s.von, s.bis, ma)) liste.push({ datum: t, kuerzel: "UP" });
   }
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
     if (!iso) continue;
-    for (const t of urlaubstageListe(iso, iso)) liste.push({ datum: t, kuerzel: "Feiertag" });
+    for (const t of urlaubstageListe(iso, iso, ma)) liste.push({ datum: t, kuerzel: "Feiertag" });   /* T44 · P1 P54 (d2), tranché par M3 (9xv6) : un férié qui tombe un jour NON travaillé n'est pas un jour de la personne */
   }
   const out = {};
   for (const e of einTagEineKategorie(liste)) out[e.datum] = e.kuerzel;
-  if (Array.isArray(einsaetze) && Object.values(out).includes("Urlaub")) for (const t of arbeitsTageVon(einsaetze, ma.name, null, heute === undefined ? berlinTag(new Date()) : heute)) if (out[t] === "Urlaub") out[t] = "Arbeit"; return out;
+  if (Array.isArray(einsaetze) && Object.values(out).includes("Urlaub")) for (const t of arbeitsTageVon(einsaetze, ma.name, null, heute === undefined ? berlinTag(new Date()) : heute, istLeserFuer(ist, befund))) if (out[t] === "Urlaub") out[t] = "Arbeit"; return out;
 }
 
 /** Les jours BOOKÉS d'un compte d'Urlaub — tous Anträge confondus, dédoublonnés. */
@@ -1206,11 +1206,11 @@ export function gebuchteUrlaubstage(konto) {
  *  Feiertag), pour qu'il n'y ait qu'UNE autorité sur « qu'est devenu ce jour ».
  *  Rend [{ tag, statt }] trié — vide quand rien n'a cédé. */
 export function verdraengteUrlaubstage(konto, belegtDurch) {
-  const b = belegtDurch || {};
-  const out = [];
+  const b = belegtDurch || {}; const halbe = halbeUrlaubstage(konto, wirksameUrlaubstage);   // fix congés ② : vide sans entrée « halb » (la prod n'en porte aucune)
+  const out = []; const fest = urlaubFeiertagFesteTage(konto, wirksameUrlaubstage);   /* 28.11 (lohn:urlaub_mois_clos_fige_1128, AUS = null) : mois CLOS — un férié ajouté après coup ne reprend plus un jour réservé (urlaubMonatZu.js) */
   for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
-    if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
+    if (kat && kat !== "Urlaub" && !(halbe.has(tag) && kat === "Büro") && !(fest && kat === "Feiertag" && fest.has(tag))) out.push(halbe.has(tag) ? { tag, statt: kat, anteil: 0.5 } : { tag, statt: kat });   // fix congés ② : la moitié travaillée au bureau EST l'autre moitié du jour ; un fait plus fort ne rend que 0,5
   }
   return out;
 }
@@ -1223,17 +1223,17 @@ export function urlaubGenommenEffektiv(konto, belegtDurch) {
   const tage = verdraengteUrlaubstage(konto, belegtDurch);
   // Un compte repris à la main peut être plus bas que le registre : on ne rend
   // jamais plus de jours qu'il n'en reste de comptés.
-  const verdraengt = Math.min(gebucht, tage.length);
+  const verdraengt = Math.min(gebucht, tage.reduce((s, t) => s + (t.anteil == null ? 1 : t.anteil), 0));   // fix congés ② : = tage.length sans demi-journée
   return { gebucht, verdraengt, effektiv: gebucht - verdraengt, tage };
 }
 
 /** À la réservation : les jours de [von,bis] qu'AUCUNE entrée existante ne
  *  compte déjà. C'est eux, et eux seuls, qui s'ajoutent à `genommen`. */
-export function neueUrlaubstage(gebucht, vonIso, bisIso) {
+export function neueUrlaubstage(gebucht, vonIso, bisIso, ma = null) {
   const belegt = new Set();
   for (const e of Object.values(gebucht || {}))
     for (const t of wirksameUrlaubstage(e)) belegt.add(t);
-  return urlaubstageListe(vonIso, bisIso).filter((t) => !belegt.has(t));
+  return urlaubstageListe(vonIso, bisIso, ma).filter((t) => !belegt.has(t));
 }
 
 /** Au storno : ce que l'entrée annulée avait AJOUTÉ au compte (`tage`) se
@@ -1244,7 +1244,7 @@ export function neueUrlaubstage(gebucht, vonIso, bisIso) {
  *  transférer.
  *  Retourne { zurueck, umbuchung: {antragId → [jours]} } — `zurueck` est le
  *  nombre de jours effectivement rendus au solde. */
-export function urlaubStornoPlan(gebucht, antragId) {
+export function urlaubStornoPlan(gebucht, antragId, ma = null) {
   const alle = { ...(gebucht || {}) };
   const eintrag = alle[antragId];
   const meine = wirksameUrlaubstage(eintrag);
@@ -1254,7 +1254,7 @@ export function urlaubStornoPlan(gebucht, antragId) {
   let transferiert = 0;
   for (const tag of meine) {
     if (rest.some(([, e]) => wirksameUrlaubstage(e).includes(tag))) continue;
-    const erbe = rest.find(([, e]) => urlaubstageListe(e.von, e.bis).includes(tag));
+    const erbe = rest.find(([, e]) => urlaubstageListe(e.von, e.bis, ma).includes(tag));
     if (erbe) { (umbuchung[erbe[0]] = umbuchung[erbe[0]] || []).push(tag); transferiert++; }
   }
   const beitrag = eintrag ? (+eintrag.tage || 0) : 0;
@@ -1262,7 +1262,7 @@ export function urlaubStornoPlan(gebucht, antragId) {
 }
 
 /** Q13 (02.09.2026, agents) — les jours d'une liste comptés PAR ANNÉE civile.
- *  Règle tranchée par Wilfrid : un congé à cheval sur le 31.12 se COUPE — les
+ *  Règle tranchée par Proprietaire : un congé à cheval sur le 31.12 se COUPE — les
  *  jours de janvier appartiennent au droit de l'année suivante. */
 export function jahreVonTagen(tage) {
   const out = {};
@@ -1274,7 +1274,7 @@ export function jahreVonTagen(tage) {
   return out;
 }
 
-/** Q22 — 03.09.2026, WILFRID TRANCHE : LE PASSAGE D'ANNÉE OUVRE LA POCHE.
+/** Q22 — 03.09.2026, PROPRIETAIRE TRANCHE : LE PASSAGE D'ANNÉE OUVRE LA POCHE.
  *
  *  CE QUE LA COUPE AU 31.12 AVAIT LAISSÉ OUVERT. `jahreVonTagen` ci-dessus
  *  coupe un congé à cheval sur le Nouvel An ; les jours de l'autre année
@@ -1304,9 +1304,9 @@ export function jahreVonTagen(tage) {
  *
  *  Fonction PURE — rend `{ konto, uebernommen, vonJahr }` ; `uebernommen === 0`
  *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
- *  L'`uebertrag` n'est pas touché ici : sa mort au 30.03 est une autre règle
+ *  L'`uebertrag` n'est pas touché ici : sa mort au 01.04 est une autre règle
  *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
-export function jahresUebergang(konto, jahr) {
+export function jahresUebergang(konto, jahr, opts = {}) { if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return ohneMonatZuFest(() => jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest));   /* 28.11 : le report ÉCRIT ignore lohn:urlaub_mois_clos_fige_1128 (affichage seul) */   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
   const k = konto || {};
   const ziel = +jahr || +k.jahr || new Date().getFullYear();
   const vonJahr = +k.jahr || null;
@@ -1326,15 +1326,15 @@ export function jahresUebergang(konto, jahr) {
   return { konto: { ...k, jahr: ziel, genommen, genommenJahre: poche, ...uebertragNachBascule(k, ziel) }, uebernommen, vonJahr };   // AD-2 (décision du propriétaire 11.11) : le report de l'année quittée garde SON année (uebertragJahr) — échu le 01.04, il reste PERDU, il ne renaît pas jusqu'au 31.03 suivant
 }
 
-/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
- *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
- *  prend jusqu'au 29 inclus. */
+/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 01.04.
+ *  Le report se prend jusqu'au 31.03 inclus (« gilt bis 31.03. ») ; le 01.04,
+ *  c'est zéro. (Audit 18-K5 : texte aligné sur la règle du 27.10, F3.) */
 export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
 /** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
-  const jahr = uebertragJahrVon(k) || now.getFullYear();   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte
+  const jahr = uebertragJahrVon(k) || now.getFullYear(); if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return !uebertragVerfallWirkt(k, now, jahr, uebertragVerfaelltAm);   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte // P1 P37 (AN) · QCM U2 : à partir du report 2027, la déchéance ne joue qu'après l'avertissement inscrit au compte
   return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 } /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = konto || {}; const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = uebertragJahrVon(k) || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)).length; const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
 export function urlaubFehler(k) {
@@ -1469,4 +1469,4 @@ export function psaUnterMindest(psaArtikel) {
 /** Somme des montants de Bestellungen (optionnellement d'un seul statut). */
 export function psaBestellungenSumme(bestellungen, { nur } = {}) {
   return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
-}
+}   /* HOTFIX Sipo⇒425 (12.11.2026, ordre du propriétaire) — sur CETTE ligne : le fichier est cité par numéro de ligne. Règle et texte : sipo425.js. `maPlanbar` passe par la règle (Sipo couvert ⇒ 425 couvert) sauf porte de la paie (opt.lohn) et AUS ; un mois travaillé = la paie (lohn) ; `funktionenWirksam` = la liste AFFICHÉE, `funktionenVon` = la liste BRUTE. */ import { sipoPlanbarBauen } from "./sipo425.js"; let SIPO_PLANBAR = null; const sipoPlanbar = () => SIPO_PLANBAR || (SIPO_PLANBAR = sipoPlanbarBauen({ maPlanbarRoh, maPlanbarFuerEinsaetzeRoh, voraussetzungsFunktionen, tageBis, dokumentPruefung, funktionsLabel, funktionenVon })); export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { return sipoPlanbar().maPlanbar(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt); } export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) { return sipoPlanbar().maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, opt); } export function funktionenWirksam(ma, maFunktionen) { return sipoPlanbar().funktionenWirksam(ma, maFunktionen); }

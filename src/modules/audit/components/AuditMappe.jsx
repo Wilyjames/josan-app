@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE PROPRIETAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Clause 396 : les lots Q5, Q6 et Q7
 //  entrent ensemble ; restaient « l'écran de l'Audit-Mappe et son magasin, et
@@ -24,14 +24,14 @@
 //  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
-import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { MappeUrsachePanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { isoDay, berlinZeit } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { MAPPE_PDF_SCHALTER, mappePdfHerunterladen } from "../mappePdf.js";   // T35 : la Mappe en PDF, AUS par défaut
 import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
 import {
@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
+import { mappePaketHerunterladen } from "../mappePaket.js";   /* P80/G21 : le paquet AUS der Mappe */ import AuditParcours from "./AuditParcours.jsx"; import { auditParcoursAn } from "../parcours.js";   /* P82 : le parcours guide, sous audit:parcours_gefuehrt */ import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -230,11 +230,11 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   );
 }
 
-export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
+function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null, anfangsId = "" }) {   // P82 (M2) : l'ecran d'hier ; la porte `AuditMappe` est en fin de fichier
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
-  const [gewaehlt, setGewaehlt] = useState("");
+  const [gewaehlt, setGewaehlt] = useState(anfangsId);
   const [titel, setTitel] = useState("");
   const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });
   // `null` : rien n'a encore été choisi, et le premier chantier s'ouvre ;
@@ -242,7 +242,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   const [offen, setOffen] = useState(null);
   const [busy, setBusy] = useState(false);
   const [meldung, setMeldung] = useState("");
-  const [rueckzugGrund, setRueckzugGrund] = useState("");
+  const [rueckzugGrund, setRueckzugGrund] = useState(""); const [paketLauf, setPaketLauf] = useState(false); const [paketStand, setPaketStand] = useState(null);   // P80/G21
 
   const darf = darfSchreiben(AUDIT_MAPPE_BEREICH, drole, schreibRechte);
   const grund = darf ? "" : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(SCHREIB_BEREICHE[AUDIT_MAPPE_BEREICH].label)}`;
@@ -276,7 +276,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     });
   }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
-  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
+  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]); const paketAusMappe = async () => { if (paketLauf || !mappe) return; setPaketLauf(true); setPaketStand(null); try { setPaketStand(await mappePaketHerunterladen({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen), weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null })); } finally { setPaketLauf(false); } };   // P80/G21 (Audit 24 #2) : la Mappe remet Umfang et Lücken a la MEME porte que le Datencenter et l'Akte (mappePaket.js) ; lecture et telechargement seuls
 
   const tun = async (fn) => {
     setBusy(true);
@@ -287,7 +287,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
       qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] }).catch(() => {}); await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });   // R3.4 Q3 : les maillons relus — REV-AUDIT 3 (11.11.2026) : sans les ATTENDRE (tout le plan + six magasins, des secondes de `busy` pour un geste qui n'en change aucun)
       return r;
     } catch (e) {
-      setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
+      setMeldung(klartextBreit(tt("Nicht gespeichert") + ": " + String((e && e.message) || e)));
       return null;
     } finally { setBusy(false); }
   };
@@ -436,7 +436,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           </section>
 
           <section className="amp-teil" data-anker="auditmappe.kette">
-            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4>
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4><MappeUrsachePanel ketten={ketten} nks={quellen ? quellen.nks : null} />{/* Z1 F5b (13.12) : Abweichung mit ihrer Ursache in der Kette (AUS : rien) */}
             {!ketten.length ? <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p> : null}
             {/* R3.3 : la liste porte la MAPPE comme clef. Sans elle, changer
                 de mappe gardait le formulaire Gleissicherung d une A-Nummer
@@ -517,7 +517,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p><button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten" onClick={paketAusMappe} disabled={paketLauf || !ketten.length} title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>{paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>{paketStand ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">{paketStand.kaesten != null ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}` : null}{paketStand.fehler ? <span className="amp-warn"> {tt(paketStand.fehler)}</span> : null}</p> : null}{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(klartextBreit(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e))))}> {tt("Als PDF")}</button> : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
@@ -545,4 +545,18 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         </>}
     </div>
   );
+}
+
+// ------------------------------------------------------------
+//  14.11.2026 · P82 (M2) — LA PORTE DU PARCOURS GUIDE, en fin de fichier : les
+//  lignes au-dessus sont citees par numero, aucune ne bouge. Interrupteur
+//  `audit:parcours_gefuehrt` (carte `read_from`, valeur "ein") : EIN, l'ecran
+//  s'ouvre sur l'assistant en six pas (AuditParcours.jsx), qui garde l'ecran
+//  d'hier sous « Ausfuehrliche Ansicht ». AUS (par defaut) : l'ecran d'hier,
+//  avec les memes proprietes. `parcours` ne sert qu'aux bancs et a la scene
+//  locale, qui n'ont pas de carte.
+// ------------------------------------------------------------
+export default function AuditMappe({ parcours = null, ...props }) {
+  const an = parcours === null ? auditParcoursAn() : !!parcours;
+  return an ? <AuditParcours {...props} Klassisch={AuditMappeKlassisch} /> : <AuditMappeKlassisch {...props} />;
 }

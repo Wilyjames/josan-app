@@ -224,7 +224,7 @@ describe("U3 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
 // ------------------------------------------------------------
 describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait pas", () => {
   //  RÉÉCRIT LE 22.10.2026 — Wortlaut note 29, amendée sur la parole de
-  //  Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même dans
+  //  Proprietaire : « oui, la personne qui a contrôlé peut cocher elle-même dans
   //  l'app avec son nom et l'heure ».
   //
   //  CE QUI A CHANGÉ : la case n'est plus une image inerte, elle est le

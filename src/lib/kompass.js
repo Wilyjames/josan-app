@@ -184,7 +184,7 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   //  Schicht a venir (2). Ce n est pas une seconde file : c est ce qui monte
   //  en tete de LA file, pour ce profil, comme pour les quatre autres lignes
   //  du §9.
-  qm: ["nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
+  qm: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
     "nachweis_laeuft_ab", "einweisung_fehlt"],
 });
 
@@ -202,7 +202,7 @@ export const KOMPASS_HEIMAT = Object.freeze({
   // 02.10.2026 · SMART v1 §5 : la paie calculée, l écran par lequel le Lohn ENTRE.
   lohn: "lohnauto",
   // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
-  //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
+  //  Mesuré le jour où Proprietaire a demandé si tout avait été appliqué : la file
   //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul
   //  profil chargé de faits que cette table ne nommait pas.
   //  SA VUE EST CELLE DE LA CLAUSE 287, ET PAS CELLE QUE J'AVAIS CHOISIE. Le
@@ -326,7 +326,7 @@ export function aufschubFuer(e, aufschuebe, jetzt) {
 function aufgabeVon(e, profil, aufschub) {
   const regel = text(e.regel);
   const ziel = zielMitAnker(e, profil);
-  const bedingung = ABSCHLUSS_BEDINGUNG[regel] || null;
+  const bedingung = abschlussVon(regel);   // SMART CH7
   const verantwortlich = text(e.besitzer) || null;
   const frist = text(e.frist) || null;
   return {
@@ -540,7 +540,7 @@ function kopfPunkt(e) {
     text: e.text, ursache: e.ursache,
     baustelle: e.baustelle, tag: e.tag, person: e.person,
     objekte: e.objekte, anzahl: e.anzahl,
-    abschluss: ABSCHLUSS_BEDINGUNG[text(e.regel)] || null,
+    abschluss: abschlussVon(text(e.regel)),   // SMART CH7
     nichtGemessen: e.nichtGemessen === true,
   };
 }
@@ -575,4 +575,14 @@ export const ALLE_REGEL_CODES = Object.freeze(ENTSCHEIDUNG_REGELN.map((r) => r.r
 /** La condition de clôture d'une règle, ou `null`. Un code inconnu rend
  *  `null` : il ne reçoit pas une phrase inventée. */
 export const abschlussBedingung = (regel) =>
-  (regelVon(regel) ? (ABSCHLUSS_BEDINGUNG[text(regel)] || null) : null);
+  (regelVon(regel) ? abschlussVon(text(regel)) : null);   // SMART CH7
+
+// SMART CH7 · 12.11.2026 — une règle portée par un interrupteur
+// (`SCHALTER_REGELN`, entscheidungen.js) déclare sa condition de clôture sur
+// elle-même (`abschluss`) : la table fermée ABSCHLUSS_BEDINGUNG reste celle
+// des règles de la maison, au bit près.
+function abschlussVon(regel) {
+  if (ABSCHLUSS_BEDINGUNG[regel]) return ABSCHLUSS_BEDINGUNG[regel];
+  const r = regelVon(regel);
+  return (r && r.schalter && r.abschluss) || null;
+}

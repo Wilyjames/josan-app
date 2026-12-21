@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 527 : UNE SEULE SEMAINE REMPLACÉE PAR LE CLASSEUR DE LA DISPO.
 //
-//  L'ORDRE, MOT POUR MOT. Wilfrid, CEO, 09.10.2026 vers 13 h 20, avec le
+//  L'ORDRE, MOT POUR MOT. Proprietaire, CEO, 09.10.2026 vers 13 h 20, avec le
 //  classeur « Einsatzplanung Dispo 2026 (7).xlsx » : « dsponieren ce plan dans
 //  le KW 42. adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen
 //  ce plan », puis « corrige ».
@@ -11,11 +11,11 @@
 //
 //  CE QUE « ADAPTER » VEUT DIRE ICI, ET RIEN DE PLUS. Le contenu de la semaine
 //  est celui du classeur, case pour case. Deux gestes seulement s'ajoutent, et
-//  tous deux sont déjà des décisions de Wilfrid ou des liens que l'écran garde :
+//  tous deux sont déjà des décisions de Proprietaire ou des liens que l'écran garde :
 //    ① LES NOMS DÉJÀ TRANCHÉS (`NAMEN_ENTSCHIEDEN`). La clause 432 a décidé
 //       que « Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », le nom de sa
 //       fiche (0pufre4). Le classeur écrit encore l'ancien : sans ce geste, le
-//       remplacement défairait une décision de Wilfrid.
+//       remplacement défairait une décision de Proprietaire.
 //    ② L'IDENTIFIANT DE LA SCHICHT (`sid`) GARDÉ quand la même Schicht existe
 //       déjà dans la base : même jour, même Baustelle, même A-Nummer, même
 //       heure. Les Leistungsnachweise et Checklisten dérivés (clause 516) se
@@ -29,15 +29,15 @@ import { unpackWeek } from "../woche.js"; import { standardFunktion } from "../f
 const t = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
 
-/** Les noms que Wilfrid a déjà tranchés. `von` est l'écriture du classeur. */
+/** Les noms que Proprietaire a déjà tranchés. `von` est l'écriture du classeur. */
 //  09.10.2026 · clause 528 : à la question « Six noms du classeur sont
 //  incomplets, et chacun a une seule fiche proche. Je les relie à cette
-//  fiche ? », Wilfrid répond « Oui, les six ». Les identifiants sont ceux que
+//  fiche ? », Proprietaire répond « Oui, les six ». Les identifiants sont ceux que
 //  le plan joué sur la production a imprimés (sauvegarde 11-49-37).
 export const NAMEN_ENTSCHIEDEN = Object.freeze([
   //  Clause 432 (09.10.2026) : « Demeuni Prado Dimitri » → « Dimitri Deumeni »
-  //  (fiche 0pufre4). 06.11.2026, décision du coordinateur (Wilfrid absent,
-  //  « gère tout seul »), sur l'essai à blanc d'octobre : Wilfrid a dit le
+  //  (fiche 0pufre4). 06.11.2026, décision du coordinateur (Proprietaire absent,
+  //  « gère tout seul »), sur l'essai à blanc d'octobre : Proprietaire a dit le
   //  06.11 « demeuni c'est kounge », et la fiche 0pufre4 n'existe plus en
   //  production. L'entrée vise désormais « Prado Koungoue » (uv0sq6l).
   Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Prado Koungoue", maId: "uv0sq6l", klausel: 432, am: "2026-11-06" }),
@@ -49,18 +49,18 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
   Object.freeze({ von: "Tchouami Brice", nach: "Brice Tchouami Yaho", maId: "eci14so", klausel: 528 }),
   Object.freeze({ von: "Mbatchou Boris", nach: "Boris Kevin Mbatchou Tchenko", maId: "e1ht2ha", klausel: 528 }),
   Object.freeze({ von: "Keitchoum Lutrin", nach: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", klausel: 528 }),
-  //  06.11.2026 · OKT-ENTSCHEIDUNGEN — décisions du coordinateur (Wilfrid
+  //  06.11.2026 · OKT-ENTSCHEIDUNGEN — décisions du coordinateur (Proprietaire
   //  absent : « gère tout seul »), prises sur l'essai à blanc d'octobre.
   Object.freeze({ von: "Dimitri Deumeni", nach: "Prado Koungoue", maId: "uv0sq6l", am: "2026-11-06" }),
   Object.freeze({ von: "Arten Zuntin", nach: "Artem Zuentin", maId: "artem-zuentin", am: "2026-11-06" }),
-  Object.freeze({ von: "Franck Manga Ndi", nach: "Franck Manga", maId: "v7entnk", am: "2026-11-06" }),
+  Object.freeze({ von: "Fabian Manga Ndi", nach: "Fabian Manga", maId: "v7entnk", am: "2026-11-06" }),
   Object.freeze({ von: "Medard Keitchoum", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
   Object.freeze({ von: "Medard Keitchoum Nyanda", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
   Object.freeze({ von: "Josan und Bezad", nach: "Behzad Khairi", maId: "80ziq1g", am: "2026-11-06" }),
 ]);
 
 //  09.10.2026 · clause 528 : « Frau von Juri » (Abgerechnet als, Pforzheim,
-//  jeudi) ne désigne aucune fiche. Wilfrid : « anlegen un compte au nom de
+//  jeudi) ne désigne aucune fiche. Proprietaire : « anlegen un compte au nom de
 //  Frau von Juri ». La fiche naît comme l'écran la fait naître
 //  (`neuerMitarbeiterMitSpur`, App.jsx) : un identifiant, le nom, start, tel
 //  et email vides. Aucun accès de connexion n'est créé ici : un compte de
@@ -72,7 +72,7 @@ export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Jur
 
 // ------------------------------------------------------------
 //  06.11.2026 · OKT-ENTSCHEIDUNGEN — LES NOMS QUI RESTENT SANS FICHE.
-//  Décision du coordinateur (Wilfrid absent : « gère tout seul ») sur l'essai
+//  Décision du coordinateur (Proprietaire absent : « gère tout seul ») sur l'essai
 //  à blanc d'octobre. Pour ces textes, AUCUNE fiche n'est créée ni reliée,
 //  même égale ou proche : la case reste telle que le classeur l'écrit, et
 //  l'outil la liste. Liste littérale et gelée, comme KEINE_NAMEN.
@@ -142,7 +142,7 @@ export function materialAnwenden(week, liste = MATERIAL_ENTSCHIEDEN) {
 //  disait justement qu'il n'y a pas de commande.
 //
 //  LA LISTE EST LITTÉRALE ET GELÉE : on ne devine pas une famille (« Kein… »
-//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand Wilfrid le
+//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand Proprietaire le
 //  nomme, comme pour `NAMEN_ENTSCHIEDEN`.
 //
 //  CE QUE FAIT LA GARDE, et pas plus : aucune fiche n'est créée pour ces
@@ -238,7 +238,7 @@ export function schichtenVergleich(alt, neu) {
 // ============================================================
 //  ③ LES NOMS RATTACHÉS À LEUR FICHE, SELON LA RÈGLE DE L'APPLICATION.
 //
-//  Wilfrid, 09.10.2026 : « u dois le faire selon les aufforderung de l app ».
+//  Proprietaire, 09.10.2026 : « u dois le faire selon les aufforderung de l app ».
 //  La règle de la maison : un nom du plan désigne une fiche s'il lui est
 //  ÉGAL, casse mise à part (`namensSchluessel`, n°321 et n°345) ; sinon la
 //  porte du planning le refuse (n°343, « Kein Mitarbeiter mit diesem Namen »)
@@ -251,13 +251,13 @@ export function schichtenVergleich(alt, neu) {
 //      même geste, et la ligne est imprimée comme « réordonné » ;
 //    · sinon RIEN n'est inventé : le nom reste tel que le classeur l'écrit,
 //      sans identifiant, et l'outil le liste avec les fiches qui partagent un
-//      mot avec lui, pour que Wilfrid tranche. Deviner une faute de frappe
+//      mot avec lui, pour que Proprietaire tranche. Deviner une faute de frappe
 //      serait poser un homme sur la Schicht d'un autre.
 // ============================================================
 const woerter = (v) => t(v).toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
 const wortSchluessel = (v) => woerter(v).sort().join(" ");
 
-export function namenZuordnen(week, mitarbeiter) {
+export function namenZuordnen(week, mitarbeiter, tabellen = null) {   // NOMS-A : `tabellen` = namenTabellen(…) ; null = les constantes (repli)
   const fiches = (mitarbeiter || []).filter((m) => m && t(m.name) && t(m.id));
   const exakt = new Map(), umgestellt = new Map();
   for (const m of fiches) {
@@ -297,8 +297,8 @@ export function namenZuordnen(week, mitarbeiter) {
       if (!roh) continue;
       if (t(x[idFeld])) { melden(roh, "schon-entschieden", { name: roh, id: x[idFeld] }); continue; }
       //  06.11.2026 : décidé sans fiche, ou laissé ouvert — rien n'est relié.
-      if (istOhneFiche(roh)) { melden(roh, "ohne-fiche", null); continue; }
-      if (istOffenBleiben(roh)) { melden(roh, "mehrdeutig", null); continue; }
+      if (tabellen ? literalIn(tabellen.ohneFiche, roh) : istOhneFiche(roh)) { melden(roh, "ohne-fiche", null); continue; }
+      if (tabellen ? literalIn(tabellen.offenBleiben, roh) : istOffenBleiben(roh)) { melden(roh, "mehrdeutig", null); continue; }
       const e = exakt.get(norm(roh)) || [];
       if (e.length === 1) { x[feld] = t(e[0].name); x[idFeld] = e[0].id; melden(roh, "gleich", e[0]); continue; }
       const u = umgestellt.get(wortSchluessel(roh)) || [];
@@ -313,13 +313,13 @@ export function namenZuordnen(week, mitarbeiter) {
 }
 
 // ============================================================
-//  09.10.2026 · KW 42 depuis le classeur (8). Wilfrid : « tu dois prendre
+//  09.10.2026 · KW 42 depuis le classeur (8). Proprietaire : « tu dois prendre
 //  tous les noms... tu dois écrire les noms avant de mettre la fonction pour
 //  que ça ne bloque pas... rassure-toi que tu as tout mis ».
 //
 //  Après le rattachement par la règle (égal, réordonné), il restait des noms
 //  « unbekannt » écrits SANS fiche : la porte du planning et la paie ne les
-//  retrouvent pas. Cette passe les résout TOUS, dans l'ordre que Wilfrid a
+//  retrouvent pas. Cette passe les résout TOUS, dans l'ordre que Proprietaire a
 //  déjà tranché le 09.10 pour six noms (clause 528, « Oui, les six ») :
 //    · UNE seule fiche proche (un nom incomplet) → reliée à cette fiche ;
 //    · AUCUNE fiche proche → une fiche est créée, comme l'écran la crée,
@@ -327,16 +327,26 @@ export function namenZuordnen(week, mitarbeiter) {
 //    · PLUSIEURS fiches proches → rien n'est deviné : le nom reste écrit tel
 //      quel et la liste le nomme (`offen`).
 //  `week` est DÉPLIÉE et modifiée. Rend { neueFiches, verknuepft, offen }.
+//
+//  24.10.2026 · KW 44, ordre du propriétaire : « N'ajoute pas de nouveaux
+//  mitarbeiter dans la liste... ça doit rester à 86... la liste des
+//  mitarbeiter c'est manuellement qu'on ajoute... si les infos manquent tu
+//  laisses mais n'invente rien. » `anlegen: false` coupe donc la SEULE
+//  branche qui crée : un nom sans aucune fiche proche reste écrit tel que le
+//  classeur le porte et part en `offen`, à trancher par un humain. Le
+//  rattachement à une fiche EXISTANTE (nom incomplet, une seule fiche
+//  proche) ne change pas : c'est le « tu zuordnen au nom à quoi ça fait
+//  allusion dans l'app » du même ordre.
 // ============================================================
-export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
+export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true, tabellen = null } = {}) {
   const probe = JSON.parse(JSON.stringify(week));
-  const bericht = namenZuordnen(probe, mitarbeiter);
+  const bericht = namenZuordnen(probe, mitarbeiter, tabellen);
   const neueFiches = [], verknuepft = [], offen = [], keineNamen = [], ohneFiche = [];
   const ziel = new Map(); // nom brut normalisé → fiche
   const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
   //  Plusieurs fiches proches, mais UNE SEULE porte tous les mots du classeur
   //  (« Ngassom Yves Fabrice » → « Yves Fabrice Ngassom Tchoukouassi », pas
-  //  « Yves Mendoza ») : c'est le nom incomplet de la clause 528, pas un choix.
+  //  « Mitarbeiter 10 ») : c'est le nom incomplet de la clause 528, pas un choix.
   const alleWoerter = (roh, kand) => {
     const m = fichesNachText.get(kand); if (!m) return false;
     const w = new Set(woerter(m.name)); return woerter(roh).every((x) => w.has(x));
@@ -356,7 +366,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
     if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0]) && alleWoerter(n.roh, n.kandidaten[0])) {   // D-2 (11.11.2026, décision A.chef-lib, clause 528) : un candidat unique porte TOUS les mots du classeur, sinon le nom reste `offen` (« Thomas Becker » ≠ « Thomas Schmidt »)
       const m = fichesNachText.get(n.kandidaten[0]);
       ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
-    } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {
+    } else if (n.art === "unbekannt" && n.kandidaten.length === 0 && anlegen) {
       const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "", funktionen: [standardFunktion()] };   // Meldung 10
       ziel.set(norm(n.roh), f); neueFiches.push(f);
     } else if (n.art === "unbekannt" || n.art === "mehrdeutig") offen.push(n);
@@ -370,3 +380,60 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
   })));
   return { neueFiches, verknuepft, offen, keineNamen, ohneFiche };
 }
+
+// ============================================================
+//  NOMS-A (train 44, décisions M4 cgu2 + anl2, 15.11.2026) — LES 4 TABLES DE
+//  NOMS DE L'IMPORT SORTENT DU CODE, DERRIÈRE UN INTERRUPTEUR QUI VIT DANS LA
+//  DONNÉE ELLE-MÊME (pas dans read_from). Une seule lecture, une seule clé :
+//  la ligne app_config « dispo:import_namen » = {"version":1,"an":true,…}.
+//  Pas de ligne, ou « an » absent / différent de true : AUS = les constantes
+//  ci-dessus, mot pour mot (repli). an:true avec une donnée mal formée :
+//  erreur claire, l'import s'arrête — jamais de retour silencieux au repli.
+//  Les constantes restent dans le code jusqu'à l'allumage. Allumer = écrire la
+//  ligne en prod, ce qui demande la phrase du propriétaire.
+//  Fiche : docs/schalter/dispo-import-alias-aus-daten.md
+// ============================================================
+export const IMPORT_NAMEN_KEY = "dispo:import_namen";
+// 11.12.2026 · dispo:g_projektnr_1211 (AUS) — l'outil woche-ersetzen-tabellen
+// lit l'interrupteur dans `app_config.read_from` du MONDE VISÉ (lecture seule),
+// puis le passe à `dispoLesen(wb, { …, gProjektnr })`. Pas de ligne, valeur
+// illisible ou ≠ « an » : AUS (le défaut de toute la carte).
+export const READ_FROM_SQL = "select value from public.app_config where key = 'read_from'";
+export const DISPO_G_PROJEKTNR_KEY = "dispo:g_projektnr_1211";
+export function gProjektnrAusReadFrom(zeilen) {
+  const z = Array.isArray(zeilen) ? zeilen[0] : null;
+  let karte = z ? z.value : null;
+  if (typeof karte === "string") { try { karte = JSON.parse(karte); } catch { karte = null; } }
+  return !!(karte && typeof karte === "object" && !Array.isArray(karte) && karte[DISPO_G_PROJEKTNR_KEY] === "an");
+}
+
+export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen'";
+
+/** Les 4 tables : sous AUS les constantes (repli), sous EIN la donnée validée. */
+export function namenTabellen(daten, an) {
+  if (!an) return { namenEntschieden: NAMEN_ENTSCHIEDEN, fichesAnlegen: FICHES_ANLEGEN, ohneFiche: OHNE_FICHE, offenBleiben: OFFEN_BLEIBEN };
+  const fehler = (w) => { throw new Error(`${IMPORT_NAMEN_KEY} : ${w} — Import gestoppt (an: true).`); };
+  if (!daten || typeof daten !== "object" || Array.isArray(daten)) fehler("Daten fehlen");
+  if (daten.version !== 1) fehler(`Version ${daten.version} unbekannt`);
+  const liste = (k) => (Array.isArray(daten[k]) ? daten[k] : fehler(`Feld ${k} fehlt`));
+  const ne = liste("namenEntschieden"), fa = liste("fichesAnlegen"), of = liste("ohneFiche"), ob = liste("offenBleiben");
+  if (!ne.every((n) => n && typeof n === "object" && t(n.von) && t(n.nach))) fehler("namenEntschieden : von/nach fehlt");
+  if (!fa.every((f) => f && typeof f === "object" && t(f.name))) fehler("fichesAnlegen : name fehlt");
+  if (![...of, ...ob].every((s) => typeof s === "string" && t(s))) fehler("ohneFiche/offenBleiben : Text erwartet");
+  const fr = (a) => Object.freeze(a.map((x) => (x && typeof x === "object" ? Object.freeze({ ...x }) : x)));
+  return Object.freeze({ namenEntschieden: fr(ne), fichesAnlegen: fr(fa), ohneFiche: fr(of), offenBleiben: fr(ob) });
+}
+
+/** Les lignes de IMPORT_KONFIG_SQL ([{ key, value }]) → les 4 tables. Pas de ligne, ou an ≠ true = AUS.
+ *  Une valeur illisible (texte qui n'est pas du JSON) ne dit pas son « an » : erreur, jamais AUS par défaut. */
+export function namenTabellenAusZeilen(zeilen) {
+  const z = (zeilen || []).find((r) => r && r.key === IMPORT_NAMEN_KEY);
+  if (!z || z.value == null) return namenTabellen(null, false);
+  let wert = z.value;
+  if (typeof wert === "string") { try { wert = JSON.parse(wert); } catch { throw new Error(`${IMPORT_NAMEN_KEY} : Wert unlesbar (kein JSON) — Import gestoppt.`); } }
+  const an = !!(wert && typeof wert === "object" && !Array.isArray(wert) && wert.an === true);
+  return namenTabellen(an ? wert : null, an);
+}
+
+/** Le même test que `istOhneFiche`/`istOffenBleiben`, sur une liste donnée. */
+export const inNamenListe = (liste, roh) => literalIn(liste || [], roh);

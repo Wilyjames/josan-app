@@ -4,7 +4,7 @@
 //  `lnDossierRepository.phaseZuruecknehmen` laisse, quand la pose de phase
 //  avait fait naître l'enregistrement, un `{}` sous sa clé dans `state:ln`.
 //  DÉCISION du coordinateur : on GARDE la coquille, aucun retrait de clé
-//  (règle de Wilfrid : aucune suppression de données sans décision). Ce sont
+//  (règle de Proprietaire : aucune suppression de données sans décision). Ce sont
 //  les LECTEURS qui l'ignorent : un rec sans aucun champ se lit comme
 //  l'absence de rec. Un rec qui porte un champ quelconque reste lu.
 //

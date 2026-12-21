@@ -23,7 +23,7 @@ const APP = readFileSync("src/legacy/App.jsx", "utf8");
 describe("R3.5 · Geburtstagsgruß: kein Relesen-Schreiben-Kreis nach 403", () => {
   it("① der Gruß entsteht nur in setMsgsSicht", () => {
     const i = APP.indexOf("const bdNeu=");
-    const block = APP.slice(i, APP.indexOf("return(<div className=\"maapp\">", i));
+    const block = APP.slice(i, APP.indexOf("return(<div className=\"maapp\"", i));
     expect(block).toMatch(/const setMsgsSicht=\(v\)=>setMsgs\(p=>\{const a=p\|\|\[\];const b=\(!bdMsg\|\|a\.some\(m=>m\.id===idb\)\)\?a:\[\.\.\.a,bdMsg\]/);
     expect(block).not.toMatch(/useEffect/);
     expect(block.replace(/const setMsgsSicht=.*\n/, "")).not.toMatch(/setMsgs\(/);

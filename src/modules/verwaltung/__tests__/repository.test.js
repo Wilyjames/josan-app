@@ -3,6 +3,11 @@
 // blocage planbar via la logic, ouverture médicale LOGGÉE (DSGVO), et le seed
 // démo (Bertil non planbar par BÜP expiré, Dorian SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY,
   pruefungsscheinName, pruefungsscheinNameVon, PRUEFUNGSSCHEIN_TYPEN_STANDARD,
@@ -206,11 +211,11 @@ describe("PSA & Kleidung — stock EPI + Bestellungen → kosten psa_kleidung", 
 
 describe("seed démo — le banc de recette", () => {
   const MA = [
-    { id: "dorian-hellmann", name: "Dorian Hellmann" },
-    { id: "timon-neuber", name: "Timon Neuber" },
-    { id: "fabian-nack", name: "Fabian Nack" },
-    { id: "milan-alder", name: "Milan Alder" },
-    { id: "bertil-bornemann", name: "Bertil Bornemann" },
+    { id: "enno-sandmark", name: "Enno Sandmark" },
+    { id: "linus-tannreich", name: "Linus Tannreich" },
+    { id: "arvid-brachfeld", name: "Arvid Brachfeld" },
+    { id: "sverre-morgental", name: "Sverre Morgental" },
+    { id: "joris-fernbach", name: "Joris Fernbach" },
   ];
   it("seed les 5 collections + funktionen par MA", async () => {
     seedeDemoVerwaltung();
@@ -220,20 +225,20 @@ describe("seed démo — le banc de recette", () => {
     expect(u.schulungen.length).toBeGreaterThanOrEqual(3);
     expect(u.kostenPositionen.length).toBeGreaterThanOrEqual(6);
     expect(Object.keys(u.urlaubKonto)).toHaveLength(5);
-    expect(u.maFunktionen["bertil-bornemann"]).toEqual(["325 BÜP"]);
+    expect(u.maFunktionen["joris-fernbach"]).toEqual(["325 BÜP"]);
   });
   it("Bertil NON planbar (BÜP-Schein expiré = Voraussetzung {325 BÜP})", async () => {
     seedeDemoVerwaltung();
     const u = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar(MA, u.maDokumente, u.dokumentTypen, u.maFunktionen);
-    expect(g.map((x) => x.name)).toContain("Bertil Bornemann");
-    expect(g.find((x) => x.id === "bertil-bornemann").gruende[0].typName).toMatch(/BÜP/);
+    expect(g.map((x) => x.name)).toContain("Joris Fernbach");
+    expect(g.find((x) => x.id === "joris-fernbach").gruende[0].typName).toMatch(/BÜP/);
   });
   it("Dorian PLANBAR mais son SiPO-Schein läuft ab (fenêtre J-30/J-7)", async () => {
     seedeDemoVerwaltung();
     const u = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar(MA, u.maDokumente, u.dokumentTypen, u.maFunktionen);
-    expect(g.map((x) => x.id)).not.toContain("dorian-hellmann");
+    expect(g.map((x) => x.id)).not.toContain("enno-sandmark");
     const sipo = u.maDokumente.find((d) => d.id === "md-d-sipo");
     const typ = u.dokumentTypen.find((t) => t.id === sipo.typId);
     expect(dokumentStatus(sipo.ablaufAm, typ.warnungTage)).toBe("laeuft_ab");

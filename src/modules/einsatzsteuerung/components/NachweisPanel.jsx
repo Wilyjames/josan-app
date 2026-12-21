@@ -38,8 +38,8 @@
 //  pour que la recette du registre des 191 pages (F7) vise une feuille et
 //  non une position. Elles sont listees dans le rapport de la mission.
 // ============================================================
-import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
+import { tt } from "../../../i18n.js"; import LeerZustand from "../../gemeinsam/LeerZustand.jsx";   // T32 : l'état vide commun
 // Wortlaut 257 : la regle du gabarit vit dans `lib/kunden.js` et LnwVorbereitung
 // la cite deja. Ce panneau la CITE lui aussi, il ne la recopie pas.
 import { rollenCodeFuer } from "../../../lib/kunden.js";
@@ -138,7 +138,7 @@ export default function NachweisPanel({
   // lettre reste ouverte et son motif est nomme.
   kunde = null,
   nurLesen = false,
-  // 01.10.2026 · Wilfrid : « Nummer der auftragsgeber , materiel der baustelle
+  // 01.10.2026 · Proprietaire : « Nummer der auftragsgeber , materiel der baustelle
   // , teamdes tages doivent etre prise dan le baustellekaste ( la ou on
   // einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail) ».
   // Ce que le Kasten porte déjà arrive ici pour être LU : le matériel planifié
@@ -165,7 +165,7 @@ export default function NachweisPanel({
   // plan, l'indice de stockage pour une ligne saisie ici), et tout changement
   // de la liste referme le sélecteur au lieu de le déplacer.
   const [statusOffen, setStatusOffen] = useState("");
-  // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+  // 01.10.2026, Proprietaire : « dans le schicht detail nous devons pouvoir ajouter
   // nous meme les statuts que nous voulons..pas seulement choisir parmis une
   // liste predefinie ». Le mot en train d etre ecrit, avant d etre pose.
   const [eigenerStatus, setEigenerStatus] = useState("");
@@ -227,7 +227,7 @@ export default function NachweisPanel({
   // ------------------------------------------------------------
   //  Wortlaut 257 (30.09.2026) — LE NOM DU KUNDE NOMME SON GABARIT.
   //
-  //  Wilfrid : « quand c est infrago c est infrago leistungsnachweis , quand
+  //  Proprietaire : « quand c est infrago c est infrago leistungsnachweis , quand
   //  c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg
   //  leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour
   //  l instant ». La regle est `lnwTypFuerKunde` (lib/kunden.js), et
@@ -255,7 +255,7 @@ export default function NachweisPanel({
   const vorlage = vk.vorlage;
   const spalten = spaltenVorlage(vorlage);
   const hatPnr = vorlageHatPersonalnummer(vorlage);
-  // 01.10.2026 · Wilfrid : « le buchstabe doit etre pris de comment on remplit
+  // 01.10.2026 · Proprietaire : « le buchstabe doit etre pris de comment on remplit
   // les LN il ya tout ca en fonction des templates ». LA LETTRE SE LIT DANS LA
   // LÉGENDE DU GABARIT (`ROLLEN_MAPPING`, lib/kunden.js), par la fonction de la
   // personne. Le panneau passait la fiche des Kunden-Stammdaten, souvent
@@ -269,12 +269,12 @@ export default function NachweisPanel({
   const nwAendern = (fn) => {
     if (lesen || typeof onNachweisAendern !== "function") return;
     setFehler("");
-    try { onNachweisAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onNachweisAendern(fn()); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
   const lnwAendern = (fn) => {
     if (lesen || typeof onLnwAendern !== "function") return;
     setFehler("");
-    try { onLnwAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onLnwAendern(fn()); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   // La Sakra POSEE, sinon celle qu'on PROPOSE — et les deux ne se confondent
@@ -305,7 +305,7 @@ export default function NachweisPanel({
       {fehler && <div className="field-fehler nw-fehler" role="alert" data-anker="nw-fehler">{fehler}</div>}
 
       {/* ---------------- AUFTRAG UND NACHWEIS ----------------
-          01.10.2026 · Wortlaut 293 — Wilfrid : « c est la bas que tu devais
+          01.10.2026 · Wortlaut 293 — Proprietaire : « c est la bas que tu devais
           mettre les infos complementaires..la tu as surcharge l entete ». La
           Vorlage et les numéros du donneur d'ordre sont des informations
           COMPLÉMENTAIRES : elles se saisissent ICI, au Schicht-Detail, et
@@ -332,12 +332,8 @@ export default function NachweisPanel({
           statut (Wortlaut 262), parce qu'il ne se déduit pas toujours. */}
       <Sektion anker="nw-material" titel="Material der Baustelle" zahl={String(material.length)}>
         {material.length === 0 && (
-          <div className="empty" data-anker="nw-material-leer">
-            {tt("Im Baustellenkasten ist für diese Baustelle kein Material geplant.")}
-            <span className="empty-grund">
-              {tt("Ohne geplantes Material bleiben die Materialspalten des Nachweises leer — sie werden nie geraten.")}
-            </span>
-          </div>
+          <LeerZustand anker="nw-material-leer" text="Im Baustellenkasten ist für diese Baustelle kein Material geplant."
+            grund="Ohne geplantes Material bleiben die Materialspalten des Nachweises leer — sie werden nie geraten." />
         )}
         {material.length > 0 && (
           <div className="tbl-wrap nw-mat-wrap nw-karten">
@@ -431,7 +427,7 @@ export default function NachweisPanel({
                                 title={tt("Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status")}
                                 onClick={() => statusSetzen(statusUmschalten(gesetzt, x))}>{x}</button>
                             ))}
-                            {/* 01.10.2026, Wilfrid : « la ou on ne souhaiterais pas mettre
+                            {/* 01.10.2026, Proprietaire : « la ou on ne souhaiterais pas mettre
                                 le statut on laissera vide ». Ce choix-ci n'est PAS le retrait
                                 du statut : retirer rend la main à la déduction des manuels,
                                 et le statut revient. Celui-ci dit que le matériel est là,
@@ -492,10 +488,7 @@ export default function NachweisPanel({
           {tt("Das Team kommt aus dem Baustellenkasten. Hier werden nur die Sakra des Tages und der Buchstabe für den Nachweis festgelegt.")}
         </p>
         {personen.length === 0 && (
-          <div className="empty" data-anker="nw-team-leer">
-            {tt("Im Baustellenkasten ist für diesen Tag niemand eingeteilt.")}
-            <span className="empty-grund">{tt("Ohne Team hat der Nachweis dieses Tages keine Zeile.")}</span>
-          </div>
+          <LeerZustand anker="nw-team-leer" text="Im Baustellenkasten ist für diesen Tag niemand eingeteilt." grund="Ohne Team hat der Nachweis dieses Tages keine Zeile." />
         )}
         {personen.length > 0 && (
           <div className="tbl-wrap nw-karten">
@@ -589,7 +582,7 @@ export default function NachweisPanel({
                               try {
                                 onPersonAendern(schreibPlatz, { lnwBuchstabe: lnwBuchstabeSetzen(p, e.target.value).lnwBuchstabe || "" });
                               } catch (err) {
-                                setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler"));
+                                setFehler(klartextBreit(tt(err && err.message ? err.message : "Unbekannter Fehler")));
                               }
                             }} />}
                         <span className="nw-mini">
@@ -618,10 +611,7 @@ export default function NachweisPanel({
         zahl={String((l.gemeldet || []).length)}>
         {material.length === 0
           ? (
-            <div className="empty" data-anker="nw-meldung-leer">
-              {tt("Ohne geplantes Material gibt es nichts zu melden.")}
-              <span className="empty-grund">{tt("Erst das Material im Baustellenkasten planen, dann die Meldung des Tages.")}</span>
-            </div>
+            <LeerZustand anker="nw-meldung-leer" text="Ohne geplantes Material gibt es nichts zu melden." grund="Erst das Material im Baustellenkasten planen, dann die Meldung des Tages." />
           )
           : meldungZeilen.map((m, i) => {
             const art = artikelVon(m.artikel);

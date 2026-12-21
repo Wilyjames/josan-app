@@ -15,7 +15,7 @@
 //  Bureau ≥ 1024 px : deux colonnes .mx-col dans .mx-page ; téléphone : une seule colonne,
 //  dans l'ordre de la maquette.
 // ============================================================
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { sheetOeffnen } from "./sheetFokus.js";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { sheetOeffnen } from "./sheetFokus.js"; import { useRueckTaste } from "../maB3/rueckTaste.js";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
@@ -25,10 +25,10 @@ import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
 import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
-  aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
+  aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay } from "../../lib/dates.js";
-import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js";
+import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js";   // A2-ma-15
+import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
@@ -40,7 +40,7 @@ import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";   // MA-13 (a) : le MÊME rendu que dans les fils de Team
-import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js";
+import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js"; import { LeerOderFehlerSchalter } from "../gemeinsam/FehlerZustand.jsx"; const HEUTE_QUELLEN = ["state:ln", "state:fahrgemeinschaften", "state:fuelreq", "state:anschlaege", "state:anschlag_lesungen"];   // T28 (12.11) : les clés de « Für dich » (LN_KEY, FAHRGN_KEY, FUELREQ_KEY, ANSCHLAEGE_KEY, LESUNGEN_KEY, en toutes lettres : les bancs bouchonnent ces modules) — tombées, pas de « Nichts offen »
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -57,9 +57,9 @@ const COL = {
 const SANFT = new Set(["diese Woche", "ab heute", "geplant", "offen"]);   // « ab heute » (P001-6) : même ton doux que « diese Woche »
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
-const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
+const uhr = (iso) => { if (zeitBerlinMaAn()) return uhrBerlin(iso); const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
 const berlinDatum = (iso) => { const d = iso ? new Date(`${String(iso).slice(0, 10)}T12:00:00`) : null; return d && !isNaN(d) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : ""; };
-const kurzTag = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+const kurzTag = (d) => zeitBerlinMaAn() ? kurzTagBerlin(d) : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
 const dauer = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} ${tt("Std.")} ${m} ${tt("Min.")}` : `${m} ${tt("Min.")}`; };
 
 // Deux colonnes dès 1200 px : entre 1024 et 1199, à côté du menu de gauche, la colonne de droite (~270 px) cassait
@@ -103,7 +103,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "" }) {
+export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "" }) {
   const ph = schichtPhase(schicht, jetzt);
   const kick = ph.phase === "vor" ? (ph.minuten != null && ph.minuten <= 180 ? `${tt("Beginn in")} ${dauer(ph.minuten)}` : tt("Heute im Einsatz"))
     : ph.phase === "laeuft" ? `${tt("Läuft")} · ${tt("noch")} ${dauer(ph.minuten || 0)}` : tt("Schicht beendet");
@@ -126,7 +126,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       <div className="mx-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
-          : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
+: zuWartet > 0 ? null   /* AUDIT2-1113 A2-ma-18 : sa signature reste due (zone « wartet ») — pas de coche verte */           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
@@ -189,7 +189,7 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true }) {
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null }) {   // T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
   // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
   if (!bereit) return (
     <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
@@ -215,7 +215,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
               ? <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} onClick={z.tuer}>{inhalt}</button>
               : <div key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id}>{inhalt}</div>;
           })}
-        </div>)) : <p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p>}
+        </div>)) : <LeerOderFehlerSchalter quelle={quelle} className="mx-lead"><p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p></LeerOderFehlerSchalter>}
       {erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
     </section>);
 }
@@ -316,9 +316,9 @@ function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "", nur
 /** Le sheet de la palette (.mx-scrim + .mx-sheet.on) : monté seulement ouvert (fermé, un élément fixe
  *  par l'appelant ; fermé, un élément fixe traînerait sous l'écran), « on » posé à l'image suivante pour garder l'entrée animée ; Échap et le fond ferment. */
 export function Sheet({ titel, unter = "", onZu, children }) {
-  const [an, setAn] = useState(false); const zuRef = useRef(onZu); const xRef = useRef(null);
+  const [an, setAn] = useState(false); const zuRef = useRef(onZu); const xRef = useRef(null); const zu = useRueckTaste(true, onZu);   // PR-ma-f-03 : le Retour ferme la feuille (une entrée d'historique, consommée par ✕ / fond / Échap)
   // revue 11.11 : Échap appelle le onZu du moment (zuRef), sans se réabonner à chaque rendu.
-  useLayoutEffect(() => { zuRef.current = onZu; }, [onZu]);
+  useLayoutEffect(() => { zuRef.current = zu; }, [zu]);
   useEffect(() => {
     const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (f) => setTimeout(f, 0);
     raf(() => setAn(true));
@@ -326,10 +326,10 @@ export function Sheet({ titel, unter = "", onZu, children }) {
     return sheetOeffnen({ doc: typeof document === "undefined" ? null : document, zuRef, knopf: xRef.current });
   }, []);
   return (<>
-    <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={onZu} />
+    <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={zu} />
     <div className={"mx-sheet" + (an ? " on" : "")} role="dialog" aria-modal="true" aria-label={titel} data-anker="heute.panel">
       <div className="mx-sh-h"><h3>{titel}</h3>{unter ? <small>{unter}</small> : null}
-        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" ref={xRef} aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
+        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" ref={xRef} aria-label={tt("Schließen")} onClick={zu}><Ic n="x" /></button></div>
       <div className="mx-sh-b">{children}</div>
     </div></>);
 }
@@ -379,19 +379,19 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
 }
 
 export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onPlan = null }) {
-  const n = tage.reduce((s, t) => s + t.schichten.length, 0);
+  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable
   // « BS-014 · Nordring · Gleis 3 » → « 014 » : le code vit dans le premier segment (palette : 014 / 021 / 040).
   const kurz = (b) => { const kopf = String(b || "").split(" · ")[0]; const m = /(\d{3})\D*$/.exec(kopf); return m ? m[1] : (kopf || "—"); };
   return (
     <section className="mx-card" data-anker="start.ma.woche">
       <div className="mx-sec-h"><h3>{tt(frei ? "Ab morgen" : "Diese Woche")}</h3>
-        <small data-anker="start.ma.woche.zahl">{kw ? `${kw} · ` : ""}{n} {tt(n === 1 ? "Schicht" : "Schichten")}</small>
+        <small data-anker="start.ma.woche.zahl">{kw ? `${kw} · ` : ""}{ohneId ? tt("nicht gelesen") : <>{n} {tt(n === 1 ? "Schicht" : "Schichten")}</>}</small>
         {onPlan ? <button type="button" className="mx-r" onClick={onPlan}>{tt("Zum Plan")}</button> : null}</div>
       <div className="mx-week">
         {tage.map((t) => { const s = t.schichten[0] || null; return (
           <button type="button" key={t.tag} className={"mx-day" + (t.heute ? " today" : "") + (s ? "" : " off")} data-anker="start.ma.tag" data-tag={t.tag} title={s && s.baustelle ? String(s.baustelle) : undefined}
             aria-current={t.heute ? "date" : undefined} onClick={() => (s ? onTag && onTag(t, s) : onPlan && onPlan())}>
-            {tt(t.kurz)}<b>{String(t.nr).padStart(2, "0")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? "+" : "") : tt("frei")}</i>
+            {tt(t.kurz)}<b>{String(t.nr).padStart(2, "0")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? "+" : "") : ohneId ? "–" : tt("frei")}</i>
           </button>); })}
       </div>
     </section>);
@@ -400,7 +400,7 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
 // en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
-export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, onFaden = null, jetzt = null }) {
+export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, onFaden = null, jetzt = null, nichtGelesen = false }) {   // nichtGelesen : fix:dossier_audit_1219 (vient de neuInTeamDaten.js, jamais posé sous AUS)
   const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   // MA-13, tâche (a) de A : plusieurs messages du même expéditeur font UNE ligne, et le texte est lu
   // comme dans un fil de Team (gras, italique, liens courts) au lieu d'arriver en pavé brut.
@@ -408,7 +408,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
   const lesen = onFaden || onTeam;
   return (
     <section className="mx-card" data-anker="heute.neu-in-team">
-      <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : tt("alles gelesen")}</small>
+      <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : nichtGelesen ? tt("nicht gelesen") : tt("alles gelesen")}</small>
         {onTeam ? <button type="button" className="mx-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button> : null}</div>
       {gruppen.length ? <div className="mx-msgs">{gruppen.map((g) => {
         const v = vorschau(g.text);
@@ -424,7 +424,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
             {lesen ? <button type="button" className="mx-neu-lesen" data-anker="heute.neu-in-team.lesen"
               onClick={() => lesen(g.eintraege[0])}>{tt("Im Team lesen")}{" \u203a"}</button> : null}
           </span>
-        </div>); })}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
+        </div>); })}</div> : nichtGelesen ? <p className="mx-lead" data-anker="heute.neu-in-team.nicht-gelesen">{tt("Nachrichten nicht gelesen.")}</p> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>);
 }
 
@@ -432,7 +432,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
 /** `q` : les mêmes sources que LageMitarbeiter (heuteQuellen, App.jsx) ; `basis` : les lignes déjà lues
  *  (Schicht bestätigen, unterschreiben, LN, Kompass, Nachweise), calculées par l'hôte. */
 export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisGelesen = false, naechste = null, zurUnterschrift = null,
-  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null }) {
+  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = "", vorgabe = null, unterwegs = null, lageKarte = null, lage = null }) {
   // `vorgabe` : réservé au seed de DEV (vorschau/heuteSeed.js, jamais en prod) — Schicht du jour, semaine,
   // liste et Aushänge déjà faits, pour mesurer l'écart contre les images sans réseau ni base.
   const V = vorgabe || {};
@@ -444,14 +444,14 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null;
   const minute = Math.floor(zeit.getTime() / 60000);
-  const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)) : []), [daten, name, meId, minute]);
+  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten]); const absH = useMemo(() => (antraegeH ? buildAbsences(antraegeH) : null), [antraegeH]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
   // Le Zusatz brut d'un Einsatz (Einweisung : art, zeit, ort, akteur) et les stammdaten (PSA par fonction).
   const zusatzFuer = useCallback((e) => (daten ? zusatzDerSchicht(daten, e) : null), [daten]);
   const quellen = { basis, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
-    jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, basisGelesen, nurLesen: !!(q && q.nurLesen) };
+    jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, onTeamGruppe: (q && q.onTeamGruppe) || null, basisGelesen, nurLesen: !!(q && q.nurLesen) };
   const A = useHeuteAufgaben(quellen);
   const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
   // Jour libre (heute-frei.png, « Für dich » : 3 lignes) : ce qui a déjà SA carte sur l'écran n'est pas répété dans la
@@ -466,9 +466,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
-  const fgText = V.fgText || (fgS ? (fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
+  const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt("Fahrgemeinschaft")}: ${tt("abgesagt")}` : fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN) : [];
-  // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
+const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.WARTET).length : 0;   /* A2-ma-18 */   // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
   const ms = mappeSchichtVon(q && q.mappe, s0);
   // Schicht-Chat (heute-*.png « 3 ») : les non-lus du fil de CETTE Schicht, comme la pastille Team les compte
   // (useMaBaustellen + useSchichtUnread) ; en vue empruntée (nurLesen), rien n'est lu.
@@ -480,27 +480,38 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
   const nurLesen = !!(q && q.nurLesen);
 
-  const held = s0
-    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null}
+  // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » collé sous l'en-tête — la seule chose à faire maintenant
+  // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
+  // offen » : ni l'une ni l'autre n'est répétée. AUS : null, l'emplacement et l'ordre de Heute ne changent pas.
+  // Arbitrage Z1 (13.12, revue d'intégration) : cette ligne est AUSSI dans « Für dich » juste dessous — doublon. On garde la
+  // plus complète, la ligne de la liste (son bouton, sa Frist, ses compteurs) : « Als Nächstes » ne montre plus que le maillon de SA chaîne.
+  const jetztZeile = null;
+  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action
+  const heldKern = s0
+    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
+  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
   const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
-    leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
-  const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
+  const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
+    leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." /><GespraechTerminHeuteKarte nurLesen={nurLesen} jetzt={zeit} /></>;
+  const zu = <><ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} /><MeinZwillingPlatz nurLesen={nurLesen} /></>;   // K2 05.12 : Mein digitaler Zwilling (clé zwilling:mein_zwilling_ma_1205) après « Zur Unterschrift », aux deux mises en page (AUS : null, rendu inchangé)
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
   // FIX-TEAM 09.11 (parité Heute a) : les autres Schichten de la Mappe Sakra, repliables (ancien SakraMappe l.251-275),
   // dans la case `weitere` après « Alles zur Schicht ». DÉCISION A 02:00Z (doublon avec 2c) : cette carte-ci, seule.
-  const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;
+  const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(q && q.mappe, ms), q && q.data, name, meId)} />;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
-  const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
-  const naechsteWoche = !s0 && zeit.getDay() === 0;
-  const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
-    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
+  const morgen = (zeitBerlinMaAn() && morgenBerlin(zeit)) || (() => { const m = new Date(zeit); m.setDate(m.getDate() + 1); return m; })();   // clé AN : demain à Berlin
+  const naechsteWoche = !s0 && (zeitBerlinMaAn() ? sonntagBerlin(zeit) : zeit.getDay() === 0);   // clé AN : dimanche à Berlin
+  const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}
+    // ba-01 (11.11, parcours local 390 px, un mercredi libre) : « Ab morgen · KW 46 · 2 Schichten » avec lundi et mardi PASSÉS
+    // (« vorbei » au Plan) — le titre mentait. « Ab morgen » n'est vrai que lorsque la carte montre la semaine qui commence
+    // demain (dimanche libre) ; sinon elle montre la semaine en cours, passé compris : « Diese Woche ».
+    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={naechsteWoche} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const woche = wocheKarte;
   const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
@@ -523,3 +534,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
       {abwBlatt}
     </div>);
 }
+// M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
+import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
+// HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.
+import { DeinStandKette, maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { v2TerrainHeld } from "../v2/ansicht/terrain/V2TerrainMa.jsx"; import { useBestaetigung as useBestaetigungA59 } from "../bestaetigung/hooks.js"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from "../bestaetigung/logic.js"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu
+// K2 (05.12.2026) : Mein digitaler Zwilling app MA (zwilling:mein_zwilling_ma_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
+import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";

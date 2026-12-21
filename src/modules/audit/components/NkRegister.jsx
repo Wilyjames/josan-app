@@ -31,10 +31,10 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
-import { tt } from "../../../i18n.js";
+import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
+import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
@@ -43,6 +43,8 @@ import {
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
+import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
+import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
@@ -134,6 +136,7 @@ export default function NkRegister({
   drole = "", person = null, schreibRechte = null,
   baustellen = [], mitarbeiter = [], toast = null,
 }) {
+  useInsertionEffect(() => { nkInfoZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const [filter, setFilter] = useState("offen");
@@ -169,7 +172,7 @@ export default function NkRegister({
   /** Le chemin UNIQUE vers une porte. Un seul endroit qui appelle, un seul
    *  qui lit le refus : c'est ce qui permet que tous les refus se ressemblent
    *  et qu'aucun ne se perde. */
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI, UNE PAR GESTE OUVERT. Deux portes de ce registre EMPILAIENT sur
   // un second depart du meme clic : `massnahmeHinzufuegen` posait `-M01` ET
   // `-M02` pour une decision (donc deux echeances a tenir pour une promise),
@@ -204,7 +207,7 @@ export default function NkRegister({
     } catch (e) {
       // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
       // montre au lieu de blanchir la page.
-      setRefus({ code: "ausnahme", text: String((e && e.message) || e), geste: nom });
+      console.warn("[nk] " + nom, e); setRefus({ ...nkSchreibFehler(e), geste: nom });   // G20 (24 #7) : un refus du serveur en mots allemands, jamais le texte brut (cles, bereiche, teilnamen) ; le brut reste a la console
       return null;
     } finally {
       setBusy(false);
@@ -251,7 +254,7 @@ export default function NkRegister({
             onClick={() => { setRefus(null); setPanel({ geste: "erfassen" }); }}
           />
         </div>
-      </header>
+      </header><NkWirksamkeitPanel nks={gelesen ? alle : null} />{/* Z1 F5b (13.12) : Wirksamkeit gemessen — ist die Abweichung wiedergekommen? (AUS : rien) */}
 
       {/* LE REFUS, AVEC SON MOTIF. Il vit en tête, sous les filtres, parce
           qu'un refus qu'il faut chercher est un refus qu'on ne lit pas. */}
@@ -333,7 +336,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
-      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null}
+      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null} {n.herkunft && n.herkunft.art === "meldung" ? <NkFoto1214 fileId={n.herkunft.ref} /> : null}{/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 : AUS, rien */}
 
       {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
           dossier — qui, quand, quoi. */}
@@ -342,7 +345,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           {n.ergaenzungen.map((e, i) => (
             <li key={i} className="nk-m" data-anker="nk.ergaenzung">
               <span><b>{wer(e.von, e.rolle)}</b>{" · "}{tag(e.am)}</span>
-              <span className="nk-m-t">{e.beschreibung ? isoTageLesbar(e.beschreibung) : tt("zu ergänzen")}</span>
+              <span className="nk-m-t">{e.beschreibung ? isoTageLesbar(e.beschreibung) : tt("zu ergänzen")}</span> {e.ref ? <NkFoto1214 fileId={e.ref} /> : null}
             </li>
           ))}
         </ul>
@@ -378,7 +381,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
         </div>
-      </dl>
+      </dl>{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
 
       {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
           liste : un dossier à moitié rempli ne se lit pas comme un dossier
@@ -511,7 +514,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           : null}
         {!geschlossen
           ? <Geste anker="nk.geste.schliessen" wort="Dossier schließen"
-            titel={tt("Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
+            titel={tt(fixGros3An() ? "Schließen — mit bestätigter Wirksamkeit; fehlt ein Schritt, nur mit begründeter Ausnahme. Eine gemeldete Korrektur reicht nicht." : "Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
             bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("schliessen")} />
           : <Geste anker="nk.geste.wiedereroeffnen" wort="Wieder öffnen"
@@ -580,8 +583,8 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   const [wesentlich, setWesentlich] = useState("");
   const [begruendung, setBegruendung] = useState("");
   const [eins, setEins] = useState("");
-  const [warum, setWarum] = useState(["", "", "", "", ""]);
-  const [ergebnis, setErgebnis] = useState("");
+  const [warum, setWarum] = useState(() => warumVorher(n));   // AUDIT2-1113 A2-outils-02 : le panneau repart des « Warum » déjà écrits (voir la fin du fichier)
+  const [ergebnis, setErgebnis] = useState(() => String((n && n.ursache && n.ursache.ergebnis) || ""));
   const [art, setArt] = useState("korrektur");
   const [verantwortlich, setVerantwortlich] = useState("");
   const [frist, setFrist] = useState("");
@@ -654,14 +657,14 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     );
   }
 
-  if (geste === "massnahme") {
+  if (geste === "massnahme") { const perId = fixGros3An() && (mitarbeiter || []).length > 0, vId = perId ? verantwortlichNachId(mitarbeiter, verantwortlich) : null;   // gros-3 n°6 : sous la clé, l'option porte l'ID (deux homonymes restent deux personnes)
     return (
       <PanelRahmen anker="nk.panel.massnahme" titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
-        kannSenden={!!eins.trim() && !!verantwortlich.trim() && !!frist}
+        kannSenden={!!eins.trim() && (perId ? !!vId : !!verantwortlich.trim()) && !!frist}
         grund="Maßnahme, Verantwortlicher oder Frist fehlt."
-        onSenden={() => onPorte("massnahmeHinzufuegen", {
-          id, art, text: eins, verantwortlich, frist,
+        onSenden={() => onPorte("massnahmeHinzufuegen", perId ? { id, art, text: eins, verantwortlich: vId ? vId.name : "", frist, ...(vId ? { verantwortlichId: vId.verantwortlichId } : {}) } : {
+          id, art, text: eins, verantwortlich, frist, ...nkVerantwortlichArg(mitarbeiter, verantwortlich),   // L7 v2 (C38) : AUS = {}
         })}>
         <Feld label="Art" anker="nk.panel.art">
           <JosanWahl className="nk-inp" value={art} onChange={(e) => setArt(e.target.value)}>
@@ -674,7 +677,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         <Feld label="Verantwortlich" anker="nk.panel.verantwortlich">
           {(mitarbeiter || []).length ? <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>   {/* 04.11.2026 · AUD-D15-007 : une PERSONNE de l'annuaire, plus un texte libre */}
             <option value="">{tt("— Person wählen —")}</option>
-            {(mitarbeiter || []).filter((m) => m && m.name).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
+            {(mitarbeiter || []).filter((m) => m && m.name && (!perId || m.id)).map((m) => <option key={m.id || m.name} value={perId ? m.id : m.name}>{m.name}</option>)}
           </JosanWahl> : <input className="nk-inp" type="text" value={verantwortlich}
             onChange={(e) => setVerantwortlich(e.target.value)} />}   {/* annuaire non lu : la saisie reste possible */}
         </Feld>
@@ -800,7 +803,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         grund="Begründung der Ausnahme fehlt."
         onSenden={() => onPorte("schliessen", { id, text: eins, ausnahme: offen.length ? begruendung : "" })}>
         <p className="nk-panel-hinweis">
-          {tt("Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
+          {tt(fixGros3An() ? "Geschlossen wird mit bestätigter Wirksamkeit. Fehlt ein Schritt, schließt nur eine begründete Ausnahme." : "Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
         </p>
         {offen.length
           ? <p className="nk-panel-hinweis" data-anker="nk.panel.schliessen-offen">
@@ -906,5 +909,33 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
           onChange={(e) => setBeschreibung(e.target.value)} />
       </Feld>
     </PanelRahmen>
+  );
+}
+
+// AUDIT2-1113 A2-outils-02 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// Les « Warum » déjà écrits : le panneau en repart, et le dossier les montre. La porte
+// `ursacheFesthalten` REMPLACE l'analyse : un panneau vide les effaçait sans le dire.
+function warumVorher(n) {
+  const alt = (n && n.ursache && Array.isArray(n.ursache.warum) ? n.ursache.warum : []).map((w) => String(w || ""));
+  return alt.length >= 5 ? alt : [...alt, ...Array(5 - alt.length).fill("")];
+}
+function NkUrsache({ n }) {
+  const w = n && n.ursache && Array.isArray(n.ursache.warum) ? n.ursache.warum : [];
+  if (!w.length) return null;
+  return (
+    <ol className="nk-m-liste" data-anker="nk.ursache">
+      {w.map((x, i) => (
+        <li key={i} className="nk-m" data-anker="nk.ursache.warum">
+          <span className="nk-m-art">{tt("Warum?")}</span>
+          <span className="nk-m-t">{x}</span>
+        </li>
+      ))}
+      {n.ursache.ergebnis
+        ? <li className="nk-m" data-anker="nk.ursache.ergebnis">
+          <span className="nk-m-art">{tt("Ergebnis")}</span>
+          <span className="nk-m-t">{n.ursache.ergebnis}</span>
+        </li>
+        : null}
+    </ol>
   );
 }

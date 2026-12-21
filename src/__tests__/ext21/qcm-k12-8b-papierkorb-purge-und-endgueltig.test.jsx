@@ -216,7 +216,7 @@ describe("④ Der ausdrückliche Griff bleibt beim Administrator (Server)", () =
     }
   });
 
-  // REVUE papierkorb 11.11.2026 — décision n° 23 (ordre de Wilfrid, « on archive, jamais de DELETE ») :
+  // REVUE papierkorb 11.11.2026 — décision n° 23 (ordre de Proprietaire, « on archive, jamais de DELETE ») :
   // le Entscheid K12.8b « ce geste n'écrit pas de sauvegarde » est remplacé (migration 20261111302000).
   // Réécrit AUSSI strict : la ligne quitte le Papierkorb ET se trouve, entière, dans la sauvegarde.
   it("dieser Griff sichert JETZT auch (Entscheid n° 23) — art 'endgueltig', die ganze Zeile", async () => {
@@ -311,7 +311,9 @@ describe("⑥ Vor der Tat steht das getippte Wort", () => {
     const block = QUELLE.slice(QUELLE.indexOf("async function endgueltigLoeschen"));
     expect(block).toContain('wort: "LÖSCHEN"');
     expect(block).toContain("gefahr: true");
-    expect(block).toMatch(/kein(en)? Weg zurück/);
+    // AUDIT-FIX modB 08.12 (B01) : la phrase vit dans logic.js (PAPIERKORB_ENDGUELTIG_DETAILS) — la porte archive désormais
+    expect(block).toContain("PAPIERKORB_ENDGUELTIG_DETAILS");
+    expect(readFileSync("src/modules/papierkorb/logic.js", "utf8")).toMatch(/PAPIERKORB_ENDGUELTIG_DETAILS = "[^"]*kein(en)? Weg zurück/);
     // Nichts wird ohne das Ja getan.
     expect(block).toMatch(/if \(!ja\) return;/);
   });

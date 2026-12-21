@@ -57,8 +57,9 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { austrittSchichten } from "../modules/einsatzsteuerung/logic.js";
 import { ersterGesperrterMonat } from "../lib/bugs947/monatsgarde.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const SRC = quelle();
 
 const ohneKommentar = (s) =>
   s.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");

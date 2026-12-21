@@ -272,7 +272,7 @@ export const probe = {
     // Cellules non jouees ce passage, nommees plutot qu'evacuees :
     bilan.actes.push({ acte: "Lohn-Monat Ali 148,50 € / Ionut 0,00 €", verdikt: "NON JOUE — tenu par banc (agenten-szenario-s17…, cas 1-4), non rejoue a l'ecran par manque de temps dans ce passage" });
     bilan.actes.push({ acte: "Material / Unterkunft / Fahrgemeinschaft (cascade)", verdikt: "NON JOUE — meme raison, deja NON LUE au lauf precedent, S17.fix.json rapporte les portes VERIFIEES DANS LE CODE (faux_rouges), jamais rejouees a l'ecran" });
-    bilan.actes.push({ acte: "Defizit-Analyse 166,50 € / Verursacher KD-NORD", verdikt: "NON JOUE — doctrine ecrite (statistik/logic.js l.964) dit qu'une journee a recette nulle est « erloesFehlt », jamais « defizit » : question ouverte pour Wilfrid (S17.fix.json, offen), non re-jouee ici" });
+    bilan.actes.push({ acte: "Defizit-Analyse 166,50 € / Verursacher KD-NORD", verdikt: "NON JOUE — doctrine ecrite (statistik/logic.js l.964) dit qu'une journee a recette nulle est « erloesFehlt », jamais « defizit » : question ouverte pour Proprietaire (S17.fix.json, offen), non re-jouee ici" });
     bilan.actes.push({ acte: "Deux statuts sur DEUX PERSONNES du MEME jour", verdikt: "STRUCTURELLEMENT IMPOSSIBLE (ouvert) — status vit sur week.blocks[bi].days[d].status, pas sur la personne (S17.fix.json, offen) ; cette sonde bascule donc LE MEME jour successivement, pour lire les deux titres" });
 
     o.mesure("s17_bilan", bilan);

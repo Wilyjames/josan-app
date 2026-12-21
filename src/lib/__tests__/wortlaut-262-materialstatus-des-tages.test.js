@@ -2,7 +2,7 @@
 //  Wortlaut 262 (30.09.2026) — LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU
 //  DE PLANIFICATION ET RESSORT DANS LE LEISTUNGSNACHWEIS.
 //
-//  Wilfrid : « le statut des materiel est ce dans le schicht detail? ( abbau ,
+//  Proprietaire : « le statut des materiel est ce dans le schicht detail? ( abbau ,
 //  aufbau ,vorhalten) usw... la precision du statut c est pour les FA( Feste
 //  absperrung) , ATWS, sh2 Scheiben , Lf signae , EL6 , TD( Technische
 //  Detektion) ..du coup dans le pannel du wochen plannung lorsqu on programme
@@ -25,7 +25,7 @@ import { packWeek, unpackWeek } from "../woche.js";
 const bestellung = () => ({ artikel: "sh2", menge: 2, von: "2026-10-05", bis: "2026-10-07", modus: "aufenthalt" });
 
 describe("Wortlaut 262 · UNIT — un statut posé, ou rien", () => {
-  // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+  // 01.10.2026, Proprietaire : « dans le schicht detail nous devons pouvoir ajouter
   // nous meme les statuts que nous voulons..pas seulement choisir parmis une
   // liste predefinie ». Cette lecture disait l'inverse, et elle avait raison
   // jusqu'a cette phrase : elle est reecrite, pas supprimee.

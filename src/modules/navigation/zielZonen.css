@@ -1,0 +1,37 @@
+/* M3.css-cibles (12.11.2026, wagon W5-cibles) — cibles tactiles ≥ 44 px (WCAG 2.5.8, ordre du propriétaire)
+   sur la coquille : menu latéral (entrées simples et groupées), son pied, la
+   tête (outils .mbt, cloche, tutorial) et la navigation de semaine (‹ KW ›).
+   Au téléphone la maison les met déjà à 44 px. Au bureau et sur tablette
+   (≥ 768 / ≥ 1180) elles faisaient 32 à 40 px.
+   MÉTHODE : la taille VISIBLE ne bouge pas. Un ::after transparent étend la
+   zone de touche à --tap (même geste que team-b1 / ma-app), posé par inset :
+   min(0, (100 % − 44 px) / 2) de chaque côté. Il ne grandit QUE si la cible
+   fait moins de 44 px : une cible déjà à 44 px, collée à sa voisine (menu une
+   fois le lot :has de M3 fondu, 0 px d'écart), n'empiète pas d'un pixel.
+   Sur les côtés, 1 px de plus couvre la bordure (100 % d'un ::after est la
+   boîte sans bordure).
+   Choix : sur toutes les largeurs, sans borne (pointer:coarse). Un iPad de
+   1180 ou 1366 px est tactile, la zone est invisible, et une souris qui clique
+   2 px à côté du bord ne déclenche rien d'autre. Les entrées de menu ont
+   2 px d'écart : chaque zone ne déborde que dans cet écart, jamais sur
+   l'entrée voisine visible (prouvé par elementFromPoint dans le banc). */
+.side .side-suche,.side-foot .ui-tgl .ui-ic,.side-foot .fs-grp .fs-btn,.side-foot .side-out,
+.mainbar-tools>.mbt,.side .side-grp-items>button,.wp>button,.wp>.jw>.jw-knopf{position:relative}
+.side [data-anker^="menue-eintrag-"]::after,.side .side-suche::after,.side .tut-tor::after,.side .side-ordnung-b::after,
+.side-foot .ui-tgl .ui-ic::after,.side-foot .fs-grp .fs-btn::after,.side-foot .side-out::after,.side-foot .jw .jw-knopf::after,
+.mbt[data-anker="dispoteam.kopf"]::after,.mainbar-tools>.mbt::after,.side .side-grp-items>button::after,
+.wp>button::after,.wp>.jw>.jw-knopf::after,
+.nbell[data-anker="schale-glocke-knopf"]::after,.tut-anstoss[data-anker="tutorial.anstoss"]::after{
+  content:"";position:absolute;
+  left:min(-1px,calc((100% - var(--tap,44px)) / 2));right:min(-1px,calc((100% - var(--tap,44px)) / 2));
+  top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+/* le sélecteur de police du pied (.jw) rognait sa zone (menueZentralen.js:32,
+   overflow:hidden pour arrondir le bouton) : le bouton prend lui-même l'arrondi,
+   la boîte ne rogne plus. */
+.side .side-foot .jw.lang-sel.lang-sel{overflow:visible}
+.side .side-foot .jw.lang-sel>.jw-knopf{border-radius:inherit}
+.side-foot .jw .jw-knopf{position:relative}
+/* la liste du menu défile (overflow:auto) et rognait les 2 px du haut de la
+   zone de la première entrée : 2 px de marge intérieure, rendus par une marge
+   négative, rien ne bouge à l'œil (l'écart au-dessus de la liste fait 18 px). */
+.side .side-nav.side-nav.side-nav{padding-top:2px;margin-top:-2px}

@@ -37,7 +37,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 24 | Module Unterkunft | TERMINÉ | voir journal | | | | | | 04.08.2026 | + n°77 (bug) |
 | 25 | Fahrgemeinschaft et Fuhrpark | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
 | 26 | Aufgabenverwaltung | TERMINÉ | commentaires (nachrichten), pièces jointes (dateien/file:), organisation, calendrier | 7 statuts + historique + geprüft ; responsable (personne) ; collaborateurs ; sous-tâches ; 6 filtres ; UI commentaires/anhang côté Teamleiter | koordination/logic.js, repository.js, TeamleiterBereich.jsx + 2 fichiers de test | aucune | `npm test` | 1865/1865 ✓ (+14) | 05.08.2026 | rien retiré des menus (n°60) ; verworfen conservé (historique) |
-| 27 | Optimisation des menus | SAUTÉ | | | | | | | 05.08.2026 | sauté sur ordre de Wilfrid (« non saute le block 27 », 05.08.2026) — ne PAS y revenir sans son signal |
+| 27 | Optimisation des menus | SAUTÉ | | | | | | | 05.08.2026 | sauté sur ordre de Proprietaire (« non saute le block 27 », 05.08.2026) — ne PAS y revenir sans son signal |
 | 27b | Optimisation de chaque module (front+back) = AUDIT GLOBAL (n°79-91) | TERMINÉ | code-split livré 05.08 : chunk principal 4 084→1 984 kB (gzip 1 300→560), 24 écrans lazy, xlsx à la demande | campagne 50 scénarios/module : 01 koordination TERMINÉ (50/50) ; suite = docs/BLOC27B-AUDIT.md | App.jsx, lib/excel.js, szenario.27b-01 + docs | aucune | `npm test` | 1915/1915 ✓ | | méthode et tableau : docs/BLOC27B-AUDIT.md ; n°82 : toute erreur vue est corrigée avant de continuer |
 | 27c | Globale Demo : le site entier, sans trace | TERMINÉ | préfixe demo: + drapeau temps réel | 2 TROUS COMBLÉS : `foto:` non isolé (photo de profil de test écrasait la vraie) ; chats/fichiers/avatars non copiés (démo amputée) | lib/storage.js, modules/demo/global.js, szenario.27c-globale-demo | aucune | `npm test` | 22/22 ✓ | 06.08.2026 | multi-utilisateurs en ligne : espace demo: partagé, bascule temps réel |
 | 28 | Tests globaux et recette finale | TERMINÉ | recette mécanique sur les vrais fichiers | szenario.28-rezeptur : blocs tous clos, permissions (socle/cloisons/master), 39 migrations horodatées+RLS, rétrocompat (LN v1, statut hérité, NaN), bornes perf (Verlauf/Notif/Plan/broadcast/code-split), sécurité (0 secret client, log médical, isolation démo), Lohn (brut≥0, sommes closes, AZK, n°55/64) | szenario.28-rezeptur.test.js | aucune | `npm test` | 32/32 ✓ | 06.08.2026 | suite complète 2792 tests | | | | | | | | |
@@ -117,7 +117,7 @@ storno ; et n°55 : `lnRelevant` dans ln/logic.js — les listes LN du Sakra/MA
 gardent les Ausfallschichten (bezahlt ET unbezahlt), seul Storniert sort
 (management.js le faisait déjà). Preuves : 1755/1755 tests (+4), build, deploy.
 
-### COMPLÉMENT BLOC 3 · 04.08.2026 — question de Wilfrid : « SI ON LOSCHEN
+### COMPLÉMENT BLOC 3 · 04.08.2026 — question de Proprietaire : « SI ON LOSCHEN
 MANUELLEMENT UN BAUSTELLE QUES CE QUI SE PASSE? tout doit etre exclu... »
 
 Réponse vérifiée dans le code : la cascade (lib/baustelleCascade.js) retire le
@@ -609,7 +609,7 @@ OCR tesseract lazy du montant (somme multi-tickets), beleg.dateien
    téléchargement) ; le Leitstand montre TOUTES les dateien (plus
    seulement la première) + les tickets lus avec incertitudes.
 Pendant ce bloc : reproche Mitarbeiterverlauf-PDF puis RÉTRACTATION de
-Wilfrid (« tt etait bon ne change plus rien ») — AUCUN changement aux
+Proprietaire (« tt etait bon ne change plus rien ») — AUCUN changement aux
 boutons PDF Verlauf/Lohn-Monat (n°69) ; question Einstellungen répondue ;
 ordre n°70 (Dokumenttypen Register je Funktion à optimiser) enregistré,
 traité juste après ce bloc.

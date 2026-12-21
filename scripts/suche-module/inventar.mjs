@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport:{width:1440,height:900} });
 await ctx.route(u => !/^https?:\/\/127\.0\.0\.1/.test(u.toString()) && !/^(data|blob):/.test(u.toString()), r => r.abort());
 const p = await ctx.newPage();

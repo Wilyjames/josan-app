@@ -1,7 +1,7 @@
 // ============================================================
 //  VT2609 · RECETTE — LES DEUX REGISTRES DU CAHIER SE LISENT À L'ÉCRAN.
 //
-//  POURQUOI CETTE RECETTE EXISTE (ordre de Wilfrid, 11.09.2026). Le cahier
+//  POURQUOI CETTE RECETTE EXISTE (ordre de Proprietaire, 11.09.2026). Le cahier
 //  V10 nomme deux registres au §16 : le Gate Sweep des portes de repository
 //  et leurs onze contrôles (bloc BF), et la couverture des 191 pages du PDF
 //  d'Abbildung (bloc BE). Le 07.10, la sonde des gestes libres du master

@@ -11,7 +11,7 @@ import { bilanzFuer, DANACH } from "../../../lib/smart/bilanz.js";
 const FAKT = { id: "ln_fehlt:3", regel: "ln_fehlt", text: "Ein Nachweis fehlt", schwere: "warn", anzahl: 1 };
 const REPORT = {
   id: "ln_fehlt:3", art: "vertagt", grund: "Spaeter", bis: "2026-10-17T04:00:00.000Z",
-  wer: "Wilfrid", zeit: "2026-10-16T08:00:00.000Z",
+  wer: "Proprietaire", zeit: "2026-10-16T08:00:00.000Z",
 };
 
 const bilanz = () => bilanzFuer({

@@ -58,7 +58,7 @@
 //     section n'est remplie, et la liste « à compléter » dit où trancher —
 //     jamais « Josan » par déduction (`eigentumWert` retombe sur `unbekannt`,
 //     jamais sur `josan`). La règle d'avant rangeait ligne par ligne (article
-//     du catalogue en A, jour « fremd » en B) : Wilfrid l'a remplacée.
+//     du catalogue en A, jour « fremd » en B) : Proprietaire l'a remplacée.
 //     Wortlaut 254 : « le eigentum du maßnahme se lit egalement dans le panel
 //     du baustelle (wochenplannung) … tu prend tout ces infos la bas ». Le
 //     Baustellenkasten porte donc sa marque (`block.eigentum`), et chaque jour
@@ -100,7 +100,7 @@
 // ============================================================
 import { clean } from "./format.js";
 import { dayDate } from "./dates.js";
-import { weekEinsaetze, zusatzNormalisieren } from "./woche.js";
+import { zusatzNormalisieren } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 // La marque du Baustellenkasten (Wortlaut 254) : sa règle vit avec celle du
 // jour, dans le contrat du Zusatz — une seule définition de « inconnu ».
 import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
@@ -153,7 +153,7 @@ export const CHECKLISTE_VERSIONSKONFLIKT =
  *  lignes de A.4 et les huit de B.4 (FA, LA, PSA, deux « Weiteres Material » ;
  *  FA, LA, ATWS, TD, Sh 2, El 6, Erdungsgarnitur, PSA) imprimaient des cases
  *  pour du matériel que le chantier n'avait pas, et n'avaient pas de place
- *  pour celui qu'il avait. Wilfrid : « la liste du materiel varie..elle n est
+ *  pour celui qu'il avait. Proprietaire : « la liste du materiel varie..elle n est
  *  pas fixe ». A.4 et B.4 portent maintenant une ligne par article planifié,
  *  numérotée à la suite (`materialZeilen`). */
 export const SEKTION_A = Object.freeze({
@@ -559,7 +559,7 @@ function istSchichtTag(b, d) {
 /**
  *  LA PROPRIÉTÉ D'UN JOUR.
  *
- *  01.10.2026 · Wortlaut 293 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+ *  01.10.2026 · Wortlaut 293 · Proprietaire : « si le eigentum der maßnahme est josan...tout doit
  *  aller chez josan ( personal , material , leistung usw..) si c est une
  *  fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
  *
@@ -1047,7 +1047,11 @@ const personalAngabe = (fnMax) =>
 /** L'état du LN sur les jours de la Checkliste — un ÉTAT, pas un numéro. */
 function lnStand(ln) {
   if (!ln || !ln.tage.length) return null;
-  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)` : "vollständig";
+  // F-PLAN-05 · seuls les jours NON stornierts portent un LN. Tous stornierts,
+  // il n'y a aucun LN à attendre : l'état n'est pas « vollständig », il n'est pas.
+  const zuLiefern = ln.tage.filter((t) => !t.storniert).length;
+  if (!zuLiefern) return null;
+  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${zuLiefern} Tagen)` : "vollständig";
 }
 
 /** Section A. Ses huit lignes de contrôle existent TOUJOURS, son matériel est
@@ -1164,7 +1168,7 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku, verbrauchIndex = nu
  *
  *  Rien n'est écrit ici : la porte (`dokumentAblage`) en fait un document.
  */
-export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } = {}) {
+export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null, sammelAnr = false } = {}) { // HOTFIX LN-ZEITRAUM 11.11 : `sammelAnr` = la Checkliste d'une PÉRIODE réglée sur la Baustelle (lnZeitraum.js) couvre toutes ses A-Nummern
   const offen = [];
   const fnMax = funktionAnzahlMax(bund);
   const { felder, offen: kopfOffen } = kopfFelder(bund, akte, fnMax);
@@ -1175,6 +1179,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   if (!anrs.length) {
     offen.push(manko("anr", "A-Nummer", true,
       "Diese Baustelle trägt keine A-Nummer. Eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer — sie wird im Wochenplan am Tag der Schicht eingetragen."));
+  } else if (anrs.length > 1 && sammelAnr) {
+    offen.push(manko("anr", `A-Nummern im Zeitraum: ${anrs.join(", ")}`, false,
+      "Für diese Baustelle ist ein LN-Zeitraum eingestellt: eine Checkliste umfasst alle A-Nummern des Zeitraums."));
   } else if (anrs.length > 1) {
     offen.push(manko("anr", `A-Nummer (${anrs.join(", ")})`, true,
       "Diese Auswahl umfasst mehrere A-Nummern. Je A-Nummer entsteht eine eigene Checkliste — die A-Nummer ist zu wählen."));
@@ -1264,7 +1271,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
   }
 
-  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((x) => x.von.getFullYear()));
+  // F-PLAN-04 · une Spanne peut franchir le Nouvel An (30.12. → 02.01.) :
+  // l'année de l'annexe lit SES DEUX BORNES, sinon le 02.01.2027 se lit 2026.
+  const jahre = new Set((personal.flatMap((p) => p.spannen)).flatMap((x) => [x.von.getFullYear(), x.bis.getFullYear()]));
   return {
     vorlage: CHECKLISTE_VORLAGE,
     vorlageVersion: CHECKLISTE_VORLAGE_VERSION,

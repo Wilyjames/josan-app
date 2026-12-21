@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « corrige tout le module Statistik …
 //  surtout si tous les Kosten remontent ».
 //
 //  LE FAIT MESURÉ (démo, inventaire du jour) : quatre sommes que la maison
@@ -23,13 +23,15 @@
 //  ses heures sont l'affaire de `bueroLohnMonat`, et les passer deux fois
 //  paierait deux fois le même jour.
 // ============================================================
+import { firmenFichenGleichName, firmenQuellenDerFiche } from "./firmenkostenGruppe.js";   // lohn:gruppe_maid_1122 (M3.w12)
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
-import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
+import { fixAbMonat } from "./fixAbMonat.js";
+import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
-import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
+import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell, lohnUnbekanntExportAn } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
-import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
+import { buildGeld, margeRechnungAnwenden } from "../../lib/geld.js"; import { margeRechnungAn } from "../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet } from "./logic.js"; import { mitLohnkosten, lohnkostenFehlenAusSumme } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
 // 31.10.2026 · B-13 Folge (r363.6) : das AZK-Geld (Abbau bezahlt, Lohnart 1007) — ein Lohn-Seau ohne
@@ -80,10 +82,15 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   for (const name of namen) {
     const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
+    const fichen = firmenFichenGleichName(sd, st);   // lohn:gruppe_maid_1122 (M3.w12) : AUS / nom non partagé → null, le chemin d'aujourd'hui
+    if (fichen) { for (const f of fichen) { if (gesehen.has(f.ma.id) || istBuero(f.ma)) continue; gesehen.add(f.ma.id);
+      const q = firmenQuellenDerFiche({ ma: f.ma, antraege: antraegeJe.get(namensSchluessel(f.ma.name)) || [], einsaetze: einsaetzeJe.get(namensSchluessel(f.ma.name)) || [], sdVoll: sd || {} });
+      for (const monat of monate) { const kats = kategorienAusDaten({ monat, ma: f.ma, antraege: q.antraege, schulungen, feiertage, einsaetze: q.einsaetze, sd: f.sd, ist, befund }).filter((k) => drin(k.datum)); if (kats.length) kategorien += geldLinie(kategorienLohn(f.sd, f.ma, kats).betrag); } }
+      continue; }
     if (istBuero(st.ma)) continue;   // L-M13..15 (LAUF 4) : le Büro-Personal est payé par la paie Büro (Soll/Tag, Krank, fixe) — son absence se lit plus bas, au seau « buero », jamais deux fois
     gesehen.add(st.ma.id || st.ma.name); const eig = einsaetzeJe.get(namensSchluessel(st.ma.name)) || [], ant = antraegeJe.get(namensSchluessel(st.ma.name)) || [];   // R3.4 perf : la part de CET homme, triée une fois — pas à chacun de ses mois (kategorienAusDaten ne lit que ses lignes à lui)
     for (const monat of monate) {
-      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd }).filter((k) => drin(k.datum));
+      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd, ist, befund }).filter((k) => drin(k.datum));
       if (!kats.length) continue;
       kategorien += geldLinie(kategorienLohn(st.sd || sd, st.ma, kats).betrag);
     }
@@ -109,10 +116,15 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   for (const ma of ((sd && sd.mitarbeiter) || [])) {
     if (ma && ma.id && /^\d{4}-\d{2}-\d{2}$/.test(String(ma.eintritt || ""))) eintrittMonat[ma.id] = String(ma.eintritt).slice(0, 7);
   }
+  // 42 ST-16 (T44) : l'entree n'est pas une date d'effet non plus. Sous la cle
+  // `statistik:fix_nur_bezahlte_monate` (ETEINTE, donc rien ne bouge), le fixe
+  // commence au PLUS TARD de l'entree et de la prise d'effet de la condition :
+  // les mois d'avant, payes A L'HEURE, n'ajoutent plus un fixe jamais verse.
+  // AUS : la regle ST-05 ci-dessus, a la ligne pres. Calcul de COUTS seulement
+  // — la paie (BueroTab) appelle `bueroLohnMonat` avec sa propre configuration.
   for (const [maId, k] of Object.entries(bueroKonfig || {})) {
-    if (eintrittMonat[maId]) { abMonat[maId] = eintrittMonat[maId]; continue; }
-    const m = String((k && k.ts) || "").slice(0, 7);
-    if (m && (!abMonat[maId] || m < abMonat[maId])) abMonat[maId] = m;
+    const borne = fixAbMonat(k, eintrittMonat[maId], abMonat[maId]);
+    if (borne) abMonat[maId] = borne; else delete abMonat[maId];
   }
   for (const monat of monate) {
     const fixe = {};
@@ -123,7 +135,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     // (BueroTab : bueroAbwesenheitDazu(bueroLohnMonat, bueroKategorienJeMa)) — Urlaub au
     // Soll/Tag, Krank payé (R355 Nachtrag), rien en plus du Fixgehalt. Les absences
     // gardent le filtre de la période (une semaine ne porte que ses jours).
-    const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {} });
+    const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {}, einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund });
     const kats = new Map(); for (const [maId, liste] of katsRoh) { const l = (liste || []).filter((k) => k && drin(k.datum)); if (l.length) kats.set(maId, l); }
     const je = bueroAbwesenheitDazu(bueroLohnMonat(imTag, sd, monat, fixe), sd, monat, kats);
     for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
@@ -158,7 +170,7 @@ export function mitFirmenKosten(res, seaue = {}) {
 }
 
 // ============================================================
-//  26.10.2026 · DÉCISION DE WILFRID — « le GF-Cockpit lit l'année en cours,
+//  26.10.2026 · DÉCISION DE PROPRIETAIRE — « le GF-Cockpit lit l'année en cours,
 //  par la même fonction que la Statistik "Jahr" ». Avant : le Cockpit
 //  additionnait SES propres sources, sans période (`lohnBy + fuelBy + Kfz +
 //  Verwaltung`, depuis toujours) — ni Unterkunft, ni Material, ni carburant
@@ -214,7 +226,7 @@ export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, an
 export function lohnDatenFehlenIn(geld, res) {
   const lohnWerte = Object.values(geld && geld.lohnBy ? geld.lohnBy : {});
   return lohnWerte.length > 0 && lohnWerte.every((v) => !(+v > 0)) && (res && res.zeilen ? res.zeilen.length : 0) > 0;
-}
+} export function lohnOhneSatz(geld, { periode = "jahr", anker = new Date() } = {}) { const net = (geld && geld.netBy) || {}, rate = (geld && geld.rateBy) || {}; const personen = new Set(); for (const e of (geld && geld.all) || []) { if (!e || !(+net[e.id] > 0) || +rate[e.id] > 0) continue; if (!inPeriode(e.date || e.datum, periode, anker)) continue; personen.add(namensSchluessel(e.name)); } return personen.size; }   /* GF-10 (G15, source d59681812b) : lohnDatenFehlenIn ne voit que le cas où TOUS les taux manquent ; ici on compte les PERSONNES (jamais leurs noms à l'écran) qui ont des heures payées dans la période et aucun taux ce jour-là. */
 
 /** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
  *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
@@ -277,7 +289,7 @@ export function mitLohnAgregat(roh, agregate) {
 }
 
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6 : « la rentabilité vit
+//  27.10.2026 — LISTE DES MODULES DE PROPRIETAIRE, n°6 : « la rentabilité vit
 //  seulement dans la Statistik ». Kosten & Erlöse (Finanzen) et le Cockpit
 //  calculaient chacun LEUR Gewinn (Einnahmen − Lohn − Kraftstoff [− Ausgaben]),
 //  sans Material, Unterkunft, Kfz, Pauschal-Umlage ni seaux « ohne Baustelle »
@@ -290,7 +302,7 @@ export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, 
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
   const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
-  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
+  return { geld, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(res, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => sortiereRentabilitaet(z, sortBy) })), lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat, ...(lohnUnbekanntExportAn() ? { ohneSatz: lohnDatenFehlen ? 0 : lohnOhneSatz(geld, { periode, anker }) } : {}) };   // M2 hotfix marge : interrupteur `wirtschaft:marge_rechnung` (AUS : le même `res`)
 }
 
 /** R3.3 — POUR LES ÉCRANS QUI N'AFFICHENT QUE LE GEWINN (Cockpit « Gewinn /
@@ -303,8 +315,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES)
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null, geld: geldVorab = null }) {
+  const geld = geldVorab || buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES) · c-stat 01 (11.11.2026) : `geld` déjà construit par l'appelant (useFirmenErgebnisse le garde d'un rendu au suivant) → pas de second buildGeld
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 

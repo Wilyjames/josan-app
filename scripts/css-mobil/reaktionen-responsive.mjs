@@ -7,8 +7,9 @@
 //  rmqa : sous une modale (.modal-bg posée par la sonde), au-dessus du FAB Team (.chat-fab).
 //  Usage : node scripts/css-mobil/reaktionen-responsive.mjs [url] [sortie.json] [images]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, mkdirSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5200", AUS = process.argv[3] || "rk-responsive.json", BILDER = process.argv[4] || null;
 const GROESSEN = [[320, 640], [375, 812], [414, 896], [768, 1024], [1024, 768], [1440, 900], [568, 320], [844, 390]];
 if (BILDER) mkdirSync(BILDER, { recursive: true });
@@ -44,9 +45,9 @@ function messen() {
 const b = await chromium.launch(); const erg = []; let rot = 0;
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 }); const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   if (!(await p.locator(".bub").count())) {
     const ta = p.locator("textarea.chat-ta").first();
     await ta.fill("Frage zum Urlaubsantrag — bitte kurz zurückrufen, danke."); await ta.press("Enter"); await p.waitForTimeout(1500);

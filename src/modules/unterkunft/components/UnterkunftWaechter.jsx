@@ -1,7 +1,7 @@
 // ============================================================
 //  LE VEILLEUR DE L'UNTERKUNFT — Wortlaut 322, troisième temps.
 //
-//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  PROPRIETAIRE : « le prüfung se fait automatiquement et selectionne les
 //  canditats.. ensuite un examen se fait humainement..en hintergrund ».
 //
 //  C'est ce composant qui fait tourner la Prüfung sans que personne ouvre un
@@ -45,8 +45,9 @@ import {
   unterkunftVertragRepository, unterkunftRegelnRepository,
   UNTERKUNFT_QK,
 } from "../repository.js";
+import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js";   // UK-08
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
-import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, fgVorschlagRepository, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY } from "../../fahrgemeinschaft/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";   // N4 (13.12) : sGet ne jette pas — une lecture tombée se lit au Lesefehler-Stand
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
@@ -54,16 +55,16 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 //  genau die, die der Befund 08-B2/B9 beim Namen nennt. Geht eine Familie
 //  an den Server, schweigt sie hier — eine Familie hat einen Besitzer.
 import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
-import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
+import { pruefungLauf, fgGelesen, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
-import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
+import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import { torWache } from "../../../lib/torwache.js";
+import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate, leerstandKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
@@ -83,8 +84,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
     queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
-  const qK = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
-    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe(), enabled: !!aktiv });
+  const qK = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus, enabled: !!aktiv,   // UK-08 : la même lecture que l'écran
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
   const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
@@ -130,8 +131,10 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const lauf = pruefungLauf({
       weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen,
       kandidaten: kandidatenAlle || [], tankAnfragen, distanzMatrix, regeln,
-      fahrgemeinschaften: (qFg.isSuccess && qFg.data) || [],
-      fgVorschlaege: (qFgV.isSuccess && qFgV.data) || [],
+      // N4 (13.12, app-B MOYEN) : `null` tant que la lecture n'a pas réussi — avant, `[]` faisait calculer
+      // « pas de covoiturage » (fgRolle), puis le tour inscrivait/retirait des candidats et des cloches.
+      fahrgemeinschaften: qFg.isSuccess && Array.isArray(qFg.data) && !leseFehlerFuer(FAHRGN_KEY) ? qFg.data : null,
+      fgVorschlaege: qFgV.isSuccess && Array.isArray(qFgV.data) && !leseFehlerFuer(FAHRG_VORSCHLAG_KEY) ? qFgV.data : null,
     });
 
     // LE TOUR SE DIT, MEME QUAND IL NE FAIT RIEN — et surtout quand il ne
@@ -147,6 +150,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     qc.setQueryData(UNTERKUNFT_LAUF_QK, laufFassen(lauf));
     // UN TOUR QUI N A RIEN LU NE FAIT RIEN, et c est la couche pure qui le dit.
     if (!lauf.praemissen.tragfaehig || kandidatenAlle === null) return;
+    // N4 (13.12) : Fahrgemeinschaften ou Vorschläge non lus → RIEN : ni inscription, ni retrait, ni cloche, ni balayage.
+    if (!fgGelesen(lauf.praemissen)) return;
 
     // LA SIGNATURE DU MONDE : sans elle, chaque écriture relance l'effet, qui
     // réécrit, qui relance. Elle porte ce que le tour a DÉCIDÉ, pas l'heure —
@@ -236,7 +241,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       if (regeln && unterkuenfte && zuordnungen && vertraege
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_LEERSTAND)) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
-          warnAuslastung: regeln.warnAuslastung, tt });
+          warnAuslastung: regeln.warnAuslastung, tt }); sinnAbgleichen("unterkunft_leerstand", (f) => leerstandKonstate(f, heute), l.funde);   // Z1-HF4 l. 189 (zwilling:objekt_unterkunft_1213, AUS : rien ne part)
         await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
           if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
           await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
@@ -245,9 +250,10 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       }
       if (regeln && unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
-        const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
+        const b = planKreisAn() ? bedarfGlockenKreis({ weeks, mitarbeiter, buch: baustellenAdr || {}, zuordnungen, unterkuenfte, regeln, heute, tt })   // 08.12 · D2 + D3 sous la clé (planKreis.js)
+          : bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
-          regeln, heute, tt });
+          regeln, heute, tt }); sinnAbgleichen("unterkunft_bedarf", unterkunftKonstate, b.befunde);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
         await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
           if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
           await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
@@ -261,7 +267,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   // ============================================================
   //  23.10.2026 · TRAIN 5 · A15 ② — « UNTERKUNFT FREIGEGEBEN » CHEZ LE MA.
   //
-  //  Wilfrid, 22.10 a 21 h 00 : « la personne concerner voit sur ces info q
+  //  Proprietaire, 22.10 a 21 h 00 : « la personne concerner voit sur ces info q
   //  un unterkunft a ete freigegeben ». L'avis etait calcule puis jete
   //  (relecture lot B, 9566e33a9 : 0 veilleur l'emettait). Il part d'ici, au
   //  SEUL salarie concerne (`ma:<id>`), et s'en va quand la decision est
@@ -271,8 +277,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
-  const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste(), enabled: !!aktiv });
+  const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, enabled: !!aktiv,   // UK-08 : même clé, même lecture
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   useEffect(() => {
     if (!aktiv) return;
     if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;
@@ -289,6 +295,36 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       });
     })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
   }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
+
+  // ============================================================
+  //  08.12.2026 · M3 · D1 — LES SÉJOURS PLANIFIÉS APRÈS LA CASE COCHÉE.
+  //  Clé `unterkunft:plan_kreis_1208` (AUS : la lecture n'est pas même
+  //  lancée, rien ne part). La case de l'Einsatzleiter vaut pour le couple
+  //  (personne, chantier) ; le dossier, lui, ne couvrait que la semaine du
+  //  clic. Les jours planifiés qu'aucune décision — reprises comprises — ne
+  //  couvre partent au manager par la porte existante (`bedarfMelden`), un
+  //  par un ; un refus (droit, mois clos, doublon) est dit en console et le
+  //  même dossier n'est pas retenté dans cette session.
+  // ============================================================
+  const kreis = planKreisAn();
+  const qEm = useQuery({ queryKey: UK_EL_MARKE_QK, enabled: !!aktiv && kreis,
+    queryFn: () => unterkunftElMarkeRepository.liste() });
+  const folgeVersucht = useRef(new Set());
+  useEffect(() => {
+    if (!aktiv || !kreis) return;
+    if (!qEnt.isSuccess || !qEm.isSuccess || !qU.isSuccess || !Array.isArray(weeks)) return;
+    const neu = bedarfFolgeDossiers({ weeks, marken: qEm.data, dossiers: qEnt.data,
+      unterkuenfte: Array.isArray(qU.data) ? qU.data : [], heute: heuteIso() })
+      .filter((d) => !folgeVersucht.current.has(`${d.mitarbeiterId || d.mitarbeiterName}@${d.baustelle}@${d.von}`));
+    if (!neu.length) return;
+    (async () => {
+      for (const d of neu) {
+        folgeVersucht.current.add(`${d.mitarbeiterId || d.mitarbeiterName}@${d.baustelle}@${d.von}`);
+        try { await bedarfMelden({ repo: unterkunftEntscheidungRepository, dossier: d, kreis: true }); }
+        catch (e) { console.warn("[unterkunft] Folge-Dossier", e); }
+      }
+    })();
+  }, [aktiv, kreis, weeks, qEnt.isSuccess, qEnt.data, qEm.isSuccess, qEm.data, qU.isSuccess, qU.data]);
 
   return null;
 }

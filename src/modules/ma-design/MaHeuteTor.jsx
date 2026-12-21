@@ -9,7 +9,7 @@
 // ============================================================
 import { josanFeldOeffnen } from "./josanOeffnen.js";
 import { palettePastille } from "./paletteKopf.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { lesbarAn, maLageGelesen } from "../../lib/lesbarErledigt1215.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
 import DeineLageKarte from "./DeineLage.jsx";
@@ -52,7 +52,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const n = lage ? startNaechste(lage, jetzt) : null;
   const roh = lage && lage.naechste ? lage.naechste : null;
   const zu = L.zurUnterschrift || (S.mappe && S.mappe.zurUnterschrift) || null;
-  const basisRoh = heuteBasis({ lage, n, zurUnterschrift: zu, lnFehlt: L.lnFehlt, onPlan: L.onPlan, onDimension: L.onDimension, zeige });
+  const basisRoh = heuteBasis({ lage, n, zurUnterschrift: zu, lnFehlt: L.lnFehlt, onPlan: L.onPlan, onSchicht: q && q.onSchicht, onDimension: L.onDimension, zeige });
   // Forme courte de la palette : « Mo., 07:00 · BS-014 » (jour court, Baustelle jusqu'au premier « · »).
   const startTag = roh && roh.start ? new Date(roh.start) : null;
   const naechste = n && !n.heute ? { wochentag: startTag && !isNaN(startTag) ? startTag.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".") : n.wochentag,
@@ -74,10 +74,11 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const basis = josanHinweis && hMonat.nachweise.liste.length === 1 ? basisRoh.filter((z) => z.id !== "nachweise") : basisRoh;
   // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
   return (<div data-anker="lage-ma.tor">
-    <MaHeuteMitTeam q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis}
-      basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
+    <MaHeuteMitTeam q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis} lage={lage}
+      basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt)) && (!lesbarAn() || maLageGelesen(lage))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
-      onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
+      // V-18 (ba-01) : « Lesen » ouvre le Schwarzes Brett dans Team (q.onBrett, App.jsx — RENDU FAUTE à A) ; sans lui, Team comme avant.
+      onAushaenge={q && q.onBrett ? () => q.onBrett() : S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
       josanHinweis={josanHinweis}
       // Audit de parité (A 09.11 00:35Z) : la bande Unterwegs est la SEULE à lancer la file hors ligne (montage, `online`,

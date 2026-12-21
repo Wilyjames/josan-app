@@ -11,8 +11,8 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
-import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE, rechteLesungFehlt } from "./rechteSpeicher.js";   // A2-droits-04 : rechteLesungFehlt (ligne remplacée en place)
+import { standardRollen, rechteKatalog } from "./rechteKatalog.js"; import { kontoProfile, istLohnRecht } from "./lohnKontoProfile.js";   // HOTFIX 24.11 : droits de paie = tous les profils du compte
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
 import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
 
@@ -26,10 +26,10 @@ export function setRechteProfil(drole) { AKTUELL = drole == null ? null : String
  *  ensuite, `fallback` (liste) pour un droit serveur que le code ne connaît pas.
  *  `drole` peut être une LISTE (union, comme le serveur). */
 export function hatRecht(name, drole = AKTUELL, fallback = null) {
-  const rollen = Array.isArray(drole) ? drole.map(String) : [String(drole == null ? "" : drole)];
+  const rollen = Array.isArray(drole) ? drole.map(String) : (istLohnRecht(name) && drole != null && String(drole) !== "" ? kontoProfile(drole) : [String(drole == null ? "" : drole)]);   // HOTFIX 24.11 (lohnKontoProfile.js) : un droit lohn.* du profil actif compte les autres profils du compte, comme le serveur
   const liste = liveRollen(name) || standardRollen(name) || fallback || [];
-  return rollen.some((r) => liste.includes(r));
-}
+  return rollen.some((r) => liste.includes(r)) || jeKontoGilt(name, rollen);   // Q6 (20261113432720) : + la ligne du compte connecté, sous read_from["rechte.je_konto"] = "ein" seulement (en bas)
+} import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ hatRecht });   // A61 (QUELLEN) : le droit déposé pour la V2 (kern/appTor.js), qui n'importe plus ce fichier
 
 /** Les profils qui portent ce droit (table, sinon standard). */
 export const rollenMitRecht = (name) => liveRollen(name) || standardRollen(name) || [];
@@ -120,7 +120,7 @@ let KANAL = null;
  *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
  *  `entprellen` après le premier (Audit 20-M7). */
 export function starteRechte(supabase, { entprellen = 2000 } = {}) {
-  if (!supabase || KANAL) return;
+  if (!supabase || KANAL || RT_GESTARTET) return; const nurMitSitzung = RT_SITZUNG; if (nurMitSitzung) RT_GESTARTET = true; jeKontoStarten(supabase);   // 12.11.2026 · M2 : interrupteur rechte_rt_sitzung (fin de fichier) ; AUS : comme avant ; Q6 : les droits du compte (en bas ; rien ne se lit sous AUS)
   // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
   // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
   // l'événement de session initial ET `getSession` plus bas. Une lecture en
@@ -136,7 +136,7 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     const rollen = nurRollen;
     const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase, undefined, { rollen })
       .then((ok) => { gelesenFuer = konto; gelesenMit = rollen; if (ok) rechteStandMerken(konto, rollen); else rechteStandNehmen(konto, rollen); },
-        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); })))   // 20-K4 : hors ligne, la table lue en dernier
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); rechteLesungFehlt(); })))   // 20-K4 : hors ligne, la table lue en dernier ; A2-droits-04 : sans table gardée, le standard reprend
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
@@ -162,12 +162,12 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
   };
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) sitzung(s); else { gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
-    KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) { if (nurMitSitzung) rtKanalAuf(supabase, geaendert); sitzung(s); } else { if (nurMitSitzung) rtKanalZu(supabase); gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
+    if (!nurMitSitzung) rtKanalAuf(supabase, geaendert);   // AUS : le canal « rechte_rt » s'ouvre au chargement, comme avant ; AN : à la connexion (rtKanalAuf / rtKanalZu, fin de fichier)
+    // (le canal lui-même : rtKanalAuf, en fin de fichier — même canal, même filtre role_permissions, même rappel)
+    // 12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) : AN, une page sans session ne garde plus de websocket.
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) { if (nurMitSitzung) rtKanalAuf(supabase, geaendert); sitzung(r.data.session); } }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
@@ -200,3 +200,151 @@ export function schreibListeSetzen(supabase, bereich, alt, neu) {
   ];
   return aenderungen.length ? rechteSetzen(supabase, aenderungen) : Promise.resolve(false);
 }
+
+// ============================================================
+//  12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) — LE CANAL « rechte_rt »
+//  SEULEMENT AVEC UNE SESSION. Interrupteur `rechte_rt_sitzung`
+//  (VITE_RECHTE_RT_SITZUNG=an, AUS par défaut ; banc : rechteRtSitzungSetzen).
+//  AUS : « rechte_rt » s'ouvre au chargement, sans session (aujourd'hui : chaque
+//  page anonyme garde un websocket). AN : le canal s'ouvre à la connexion et se
+//  retire à la déconnexion ; connecté, c'est le même canal qu'avant.
+//  Fiche : docs/schalter/rechte-rt-sitzung.md. Mise en forme A.chef-lib : lignes
+//  de starteRechte changées sur place, le code neuf ici (src/lib, LIENS ⑦).
+// ============================================================
+let RT_SITZUNG = String(import.meta.env?.VITE_RECHTE_RT_SITZUNG || "").toLowerCase() === "an";
+export const rechteRtSitzungSetzen = (an) => { RT_SITZUNG = !!an; };
+let RT_GESTARTET = false;
+function rtKanalAuf(supabase, geaendert) {
+  if (KANAL) return;
+  try {
+    KANAL = supabase.channel("rechte_rt")
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
+      .subscribe(rtStatus(geaendert));   // M10-B4 (04.12) : le refus du canal se dit (n°342) — fin de fichier
+  } catch (e) { console.warn("[rechte] temps réel", e); }
+}
+function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
+  const k = KANAL; if (!k) return; KANAL = null; kanalAbsichtlichSchliessen("rechte_rt");   // M10-B4 (04.12) : fermeture voulue, le CLOSED qui suit ne dit rien
+  try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
+}
+
+// ============================================================
+//  Q6 · M2 12.11.2026 — UN DROIT POUR UN COMPTE (migration 20261113432720).
+//  Interrupteur read_from["rechte.je_konto"] : seule la valeur « ein » allume.
+//  AUS (absent, autre valeur, carte illisible) : hatRecht rend mot pour mot ce
+//  qu'il rendait — le complément répond non sans rien lire, et aucune lecture
+//  de `rechte_je_konto` ne part.
+//  EIN : les lignes ACTIVES du compte connecté (bis vide ou futur) valent pour
+//  SES profils seulement (profiles.drole/droles du compte) : jamais pour un
+//  autre compte, ni pour la question « was sieht Rolle X ? » d'un autre profil.
+//  Liste FERMÉE, comme le serveur (rechte_je_konto_gebbar) : pour tout autre
+//  droit, le complément s'arrête au premier test, sans lire l'interrupteur.
+//  Lu à la première question sous EIN, relu à chaque événement de session et
+//  après chaque geste de la direction (jeKontoGeben / jeKontoBeenden).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export const JE_KONTO_SCHALTER = "rechte.je_konto";
+export const JE_KONTO_GEBBAR = Object.freeze(["baustellen.adresse_bearbeiten"]);
+const JE_KONTO_LEER = Object.freeze({ konto: null, drolen: [], zeilen: [] });
+let JE_KONTO = JE_KONTO_LEER, JE_KONTO_LESER = null, JE_KONTO_SB = null, JE_KONTO_STAND = "offen", JE_KONTO_NR = 0;
+
+/** Le lecteur de la carte read_from (posé par modules/stammdaten/baustellenAdressen.js : readFromKarte ; un banc pose le sien).
+ *  Sans lecteur : AUS. Pas d'import de backendFlag ici (cycle de modules, et rechte.js reste sans effet de bord). */
+export function setJeKontoSchalterLeser(fn) { JE_KONTO_LESER = typeof fn === "function" ? fn : null; }
+export function jeKontoAn() {
+  try { return !!JE_KONTO_LESER && (JE_KONTO_LESER() || {})[JE_KONTO_SCHALTER] === "ein"; } catch { return false; }
+}
+const jeKontoAktiv = (z) => !!z && (z.bis == null || z.bis === "" || Date.parse(z.bis) > Date.now());
+
+/** Pose les lignes du compte connecté (konto, [{ recht, bis }], ses profils). Prévient les écrans. */
+export function setJeKontoZeilen(konto, zeilen = [], drolen = []) {
+  JE_KONTO = konto ? { konto: String(konto), drolen: (drolen || []).filter(Boolean).map(String),
+    zeilen: (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && JE_KONTO_GEBBAR.includes(z.recht)).map((z) => ({ recht: z.recht, bis: z.bis || null })) } : JE_KONTO_LEER;
+  JE_KONTO_STAND = konto ? "fertig" : "offen";
+  setRechteKatalog(rechteRoh().katalog);   // même catalogue : seulement « melden » (les écrans relisent hatRecht)
+}
+export const jeKontoZeilen = () => JE_KONTO;
+
+function jeKontoGilt(name, rollen) {
+  if (!JE_KONTO_GEBBAR.includes(name) || !jeKontoAn()) return false;
+  if (JE_KONTO_STAND === "offen") jeKontoNachladen();
+  return rollen.some((r) => JE_KONTO.drolen.includes(r)) && JE_KONTO.zeilen.some((z) => z.recht === name && jeKontoAktiv(z));
+}
+
+/** Le droit vient-il SEULEMENT de la ligne du compte (« Freigegeben für dich ») ? */
+export function jeKontoFreigabe(name, drole = AKTUELL) {
+  const rollen = Array.isArray(drole) ? drole.map(String) : [String(drole == null ? "" : drole)];
+  const liste = liveRollen(name) || standardRollen(name) || [];
+  return !rollen.some((r) => liste.includes(r)) && jeKontoGilt(name, rollen);
+}
+
+/** Lit les lignes du compte connecté (RLS : le compte ne voit que les siennes). Sous AUS : rien. */
+export async function jeKontoLesen(supabase = JE_KONTO_SB) {
+  if (!supabase || typeof supabase.from !== "function" || !jeKontoAn()) return false;
+  if (!(await sitzungDa(supabase.auth))) return false;
+  const nr = ++JE_KONTO_NR;
+  const r = await supabase.auth.getSession();
+  const konto = r && r.data && r.data.session && r.data.session.user && r.data.session.user.id;
+  if (!konto) return false;
+  const profil = async () => {
+    let p = await supabase.from("profiles").select("drole, droles").eq("id", konto).maybeSingle();
+    if (p && p.error) p = await supabase.from("profiles").select("drole").eq("id", konto).maybeSingle();   // base sans `droles` (comme AuthGate)
+    const d = (p && p.data) || {};
+    return [d.drole, ...(Array.isArray(d.droles) ? d.droles : [])];
+  };
+  const [z, drolen] = await Promise.all([supabase.from("rechte_je_konto").select("recht, bis").eq("konto", konto), profil()]);
+  if (z && z.error) throw z.error;
+  if (nr !== JE_KONTO_NR) return false;   // une lecture plus récente est partie
+  setJeKontoZeilen(konto, (z && z.data) || [], drolen);
+  return true;
+}
+function jeKontoNachladen() {
+  if (!JE_KONTO_SB || JE_KONTO_STAND !== "offen") return;
+  JE_KONTO_STAND = "laeuft";
+  jeKontoLesen(JE_KONTO_SB).then((ok) => { if (!ok && JE_KONTO_STAND === "laeuft") JE_KONTO_STAND = "offen"; },
+    (e) => { console.warn("[rechte] je Konto", e); JE_KONTO_STAND = "fertig"; });   // refus (table absente…) : pas de relecture en boucle, la session suivante relit
+}
+function jeKontoStarten(supabase) {
+  JE_KONTO_SB = supabase;
+  try { supabase.auth.onAuthStateChange(() => { JE_KONTO = JE_KONTO_LEER; JE_KONTO_STAND = "offen"; JE_KONTO_NR++; }); } catch { /* sans auth : rien */ }
+}
+
+/** La direction (rechte.write) donne / finit un droit de la liste pour UN compte. Le serveur juge (42501, 22023, 55000). */
+export async function jeKontoGeben(supabase, { konto, recht, bis = null, grund = null }) {
+  const { data, error } = await supabase.rpc("rechte_je_konto_geben", { p_konto: konto, p_recht: recht, p_bis: bis || null, p_grund: grund || null });
+  if (error) throw Object.assign(new Error(error.message || "Recht nicht gespeichert"), { code: error.code });
+  return data;
+}
+export async function jeKontoBeenden(supabase, { konto, recht }) {
+  const { data, error } = await supabase.rpc("rechte_je_konto_beenden", { p_konto: konto, p_recht: recht });
+  if (error) throw Object.assign(new Error(error.message || "Recht nicht beendet"), { code: error.code });
+  return data;
+}
+
+// ============================================================
+//  M10-B4 · 04.12.2026 — LE CANAL « rechte_rt » DIT SON REFUS (transmis par B5,
+//  B/echtzeit-nav.md ligne 3 ; décision de la propriétaire relayée par M10).
+//  `.subscribe()` était appelé NU : un refus (CHANNEL_ERROR / TIMED_OUT) ne
+//  s'inscrivait ni au registre `kanalZustand` ni à la console — famille n°342,
+//  que les trois autres chemins temps réel lisent déjà. Le statut passe ici par
+//  `kanalStatusLeser("rechte_rt")` (lib/kanalstatus.js, sans import, sans effet
+//  hors registre et console). Aucun droit, aucune lecture ne change.
+//  Banc : src/lib/__tests__/b4-rechte-rt-kanalstatus.test.js.
+// ============================================================
+// Clé `rechte:rt_wieder_lesen_1204` (AUS, lib/rechteRtWiederLesen.js) : sous « an », le RETOUR du canal après un
+// trou (CHANNEL_ERROR / TIMED_OUT / CLOSED) relit la table par le chemin de l'événement temps réel (`geaendert` :
+// débounce puis lecture) — un droit changé pendant le trou arrive sans rechargement. Le premier abonnement n'est pas
+// un retour. Chaque canal garde son propre trou. AUS : le lecteur seul, aucune lecture de plus.
+// Banc : src/lib/__tests__/b4-rechte-rt-wieder-lesen.test.js ; fiche docs/schalter/rechte-rt-wieder-lesen-1204.md.
+function rtStatus(geaendert) {
+  const lesen = kanalStatusLeser("rechte_rt");
+  let loch = false;
+  return function rechteRtStatus(status, fehler) {
+    const z = lesen(status, fehler);
+    const st = String(status || "");
+    if (st === "SUBSCRIBED") { const zurueck = loch; loch = false; if (zurueck && rechteRtWiederLesenAn() && typeof geaendert === "function") geaendert(); }
+    else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") loch = true;
+    return z;
+  };
+}
+import { rechteRtWiederLesenAn } from "./rechteRtWiederLesen.js";   // M10-B4 : clé (b), AUS
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro

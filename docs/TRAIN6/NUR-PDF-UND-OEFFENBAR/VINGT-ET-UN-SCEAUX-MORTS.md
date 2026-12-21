@@ -125,7 +125,7 @@ Trois dispositions sont possibles, et **aucune n'est un détail technique** :
    Je la nomme pour qu'elle ne soit pas prise par défaut.
 3. Le correctif **bloque la pose** tant que les vingt-et-un ne sont pas traités.
    Décider entre « poser avec une dette nommée » et « rejouer d'abord »
-   appartient à Wilfrid et à la session de pose.
+   appartient à Proprietaire et à la session de pose.
 
 ## 5. État laissé
 

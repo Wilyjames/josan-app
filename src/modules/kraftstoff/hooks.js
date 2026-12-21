@@ -5,20 +5,21 @@
 //    useMeineSchichten(name)  : Schichten du MA via le repository
 //                               planung (étape ① du Stepper).
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { planungRepository } from "../../data/repositories/planung.js";
+import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
-import { wochenStatus } from "../bestaetigung/logic.js";
+import { fremderEinsatz } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
 // distances, le lit du soir et le seuil ; chacun par la porte de son module.
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
@@ -27,6 +28,8 @@ import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
 // Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
 // règle lue (verbrauchRegeln), jamais un second chiffre.
 import { wegToleranzWert } from "./wegToleranz.js";
+import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
+import { istOffline } from "./freigabeQuittung.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -39,13 +42,14 @@ export function useKraftstoff(me) {
     enabled: !!maId,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
+  const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
 
   return useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading,
-      anfragen: daten.anfragen,
+      anfragen: mitWartenden(maId, daten.anfragen),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
@@ -59,10 +63,12 @@ export function useKraftstoff(me) {
         return r;
       },
       einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const offline = istOffline();
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
+        if (offline) wartendMerken(maId, anfrage);
         refresh();
         return r;
-      },
+      }, korrigieren: async ({ anfrageId, eingabe, akteur }) => { const r = await kraftstoffKorrektur.anfrageKorrigieren({ anfrageId, maId, eingabe, akteur }); refresh(); return r; },   // HOTFIX TANK (C) 13.11 : sa demande offen, sous kraftstoff:anfrage_korrektur
       belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
         const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
         refresh(); void tankbelegAnforderungSchliessen({ ergebnis: r, transaktionId: args && args.transaktionId });   // décision n° 15 : interrupteur AUS par défaut, best-effort, jamais attendu
@@ -93,10 +99,10 @@ export function useKraftstoff(me) {
         // La piece nouvelle change la file du gestionnaire et sa cloche.
         queryClient.invalidateQueries({ queryKey: ["notifications"] });
         return r;
-      },
+      }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading]);
+  }, [maId, maName, q.data, q.isLoading, wartendN]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
@@ -165,7 +171,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     enabled: !!enabled,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] };
+    lohnabzuege: [], belegverluste: [] }; const lf = leseFehlerFuer(FUELREQ_KEY);   // Z1 audit-fix 13.12 : `sGet` ne jette pas — lecture tombée sans anfragen = pas « 0 offen »
 
   return useMemo(() => {
     const refresh = () => {
@@ -197,8 +203,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       refresh();
       return r;
     };
-    return {
-      laedt: q.isLoading,
+    const fehler = (!!q.isError && q.data === undefined) || (!!lf && !(daten.anfragen || []).length); return {
+      laedt: q.isLoading, fehler, gelesen: !!q.isSuccess && !fehler, erneut: () => q.refetch().then(() => {}, () => {}),   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer »
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       konten: daten.konten,
@@ -207,7 +213,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
       ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
-      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
+      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Proprietaire,
       // 04.09) — la porte de retour que le module n'avait pas.
       rolle,
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
@@ -229,6 +235,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       //  · rueckzahlungErledigen en donne quittance.
       // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
       belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
+      belegAblehnen: entscheidung((a) => kraftstoffRepository.belegAblehnen(a)), belegTeilAnnehmen: entscheidung((a) => kraftstoffRepository.belegTeilAnnehmen(a)), belegTeilPruefen: entscheidung((a) => kraftstoffRepository.belegTeilPruefen(a)), belegTeilAblehnen: entscheidung((a) => kraftstoffRepository.belegTeilAblehnen(a)), belegAbschliessen: entscheidung((a) => kraftstoffRepository.belegAbschliessen(a)),   /* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung/Ablehnung je Teilbeleg, « Beleg abschließen », AUS) */   // M3 28.11 : Teilannahme (clé kraftstoff:beleg_teilannahme_1128, AUS)   // M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — le droit de la Prüfung voyage jusqu'à la porte
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
@@ -250,9 +257,9 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       // Recht gelockert — nur das bestehende kommt jetzt immer an.
       aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
-      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)), chatZuruecknehmen: aktion((a) => kraftstoffRepository.chatZuruecknehmen(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)), rueckzahlungAusnahmeZuruecknehmen: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen(a)),   /* M9 02.12 : le retour de l'exception */   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
@@ -267,7 +274,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       belegverlustErfassen: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.belegverlustErfassen(a, akteur, rolle)),
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
-      lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
+      lohnabzugVorschlagen: entscheidung((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),   // BA-05 · AB-60 : la porte demande le droit, le relais le porte
       // 04.09.2026 — LA CORBEILLE DU TANKBELEG. Une pièce comptable retirée
       // depuis le Baustellen-Postfach n'est plus détruite : elle attend ici, et
       // elle revient avec un motif. La liste voyage dans le modèle de lecture
@@ -277,7 +284,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch, lf, bearbeiter, rolle, schreibRechte]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
@@ -303,7 +310,7 @@ export function zielAdresseVon(week, e, sd) {
 /** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
  *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
 // ============================================================
-//  n°345 (Wortlaut 169, décision de Wilfrid du 26.08) — LE GEL Q15 EST
+//  n°345 (Wortlaut 169, décision de Proprietaire du 26.08) — LE GEL Q15 EST
 //  LEVÉ : « Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT.
 //  La définition locale qui anticipait la bonne réponse disparaît ; ce
 //  module lit l'autorité unique `lib/format.js#gleicherName`, désormais
@@ -311,10 +318,12 @@ export function zielAdresseVon(week, e, sd) {
 //  qui perdrait ses Schichten au Stepper) est devenu la loi commune.
 // ============================================================
 
-export function useMeineSchichten(name, sd) {
+export function useMeineSchichten(name, sd, meId = null) {   // I156 : `meId` (ma:sicht_nur_ich_1219) — AUS : ignoré
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
+    // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
+    refetchOnMount: "always",
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
       // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement
@@ -337,8 +346,8 @@ export function useMeineSchichten(name, sd) {
       // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
       // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
       // ignorée sans emporter les autres.
-      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
-        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      const wochen = await wochenLesen(schichtWochenImFenster(tags, ab), { basis: false }).catch(() => Promise.all(schichtWochenImFenster(tags, ab)   // HOTFIX 15.11 wochenplan-schnell ③ : les semaines de la fenêtre en UN plan_wochen_lesen (+ KV groupé) au lieu d'un plan_woche_lesen par semaine (prod 07:06:05Z : 6 dans la même ms)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null))));   // repli : la lecture groupée a rejeté → semaine par semaine, comme avant ; même contrat (ordre des tags, null pour une semaine illisible) — lignes égales, le fichier est cité par numéro
       for (const week of wochen) {
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
@@ -347,8 +356,8 @@ export function useMeineSchichten(name, sd) {
           // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
-          // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
-          // et « fabian  nami » sont la même personne. Une différence de frappe
+          // Comparaison INSENSIBLE à la casse et aux espaces : « Mitarbeiter 114 »
+          // et « arvid  brachfeld » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
           //
           // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17
@@ -365,6 +374,7 @@ export function useMeineSchichten(name, sd) {
           // La règle vit désormais sous un nom, dans `logic.js` — un seul point
           // de passage, lisible par un banc sans monter React.
           if (!gleicherName(e.name, name) || !schichtWaehlbar(e)) continue;
+          if (fremderEinsatz(e, meId)) continue;   // I156 : AN, la Schicht d'un homonyme (même nom, autre fiche) n'est pas proposée
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           const bst = (bstMap.get(e.id) || { st: "offen" }).st;
@@ -375,12 +385,14 @@ export function useMeineSchichten(name, sd) {
             // l'étape — la semaine et le bloc du plan, pas seulement un id.
             weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
-            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // Ordre de Proprietaire, 23.10 (A3) : le Treffpunkt de la cellule de
             // plan, lu ici (deja porte par weekEinsaetze), pour que
             // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
             tp: e.tp || "",
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
+            // HOTFIX 07.12 : passée, une Schicht ne se confirme plus que par l'Einsatzleitung — l'écran le dit.
+            selbstBestaetigbar: selbstAntwortErlaubt(e, week.monday),
           });
         }
       }
@@ -407,7 +419,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
     };
     const liste = q.data || [];
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: q.isError ? (q.error || new Error("Lesefehler")) : null,   // M3 08.12 (audit Lohn n°13) : une lecture tombée n'est pas « aucune retenue »
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
@@ -429,7 +441,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       },
       refresh,
     };
-  }, [q.data, q.isLoading, bearbeiter, rolle]);
+  }, [q.data, q.isLoading, q.isError, q.error, bearbeiter, rolle]);
 }
 
 // ============================================================
@@ -469,7 +481,7 @@ async function orteAufloesen(ziele) {
 async function distanzenErgaenzen(paare) {
   const out = {};
   if (DEMO || !paare.length) return out;
-  const geo = await import("../../lib/geo.js");
+  const geo = await import("../../lib/geo.js"); try { await geo.distanzenVorladen(paare); } catch { /* le chemin d'avant */ }   // 15.11 lenteur : adresses et routes connues lues en deux lectures groupées, plus 3 par trajet à la file
   for (const [von, nach] of paare) {
     try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
   }
@@ -526,4 +538,17 @@ export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = n
   const r = useWochenPrognosen({ weeks, mitarbeiter, preisEurL, enabled });
   return { prognose: week && r.prognosen ? r.prognosen[week.tag] || null : null, laedt: r.laedt,
     regeln: r.regeln, fehler: r.fehler };
+}
+
+const aufrechnungAus = (d) => !!(d && d.aufrechnungFreigeschaltet);
+/** KS-08 · K3-FIX-WAECHTER-SERVER (Audit 10-K3) : l'Aufrechnung du MA est-elle ouverte ?
+ *  La MÊME requête que `useKraftstoff` (même clé, même porte) : aucune lecture de plus. */
+export function useAufrechnungFreigeschaltet(me) {
+  const maId = (me && me.id) || null;
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId, select: aufrechnungAus,
+  });
+  return !!q.data;
 }

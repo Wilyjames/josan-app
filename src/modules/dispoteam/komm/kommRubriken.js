@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · KOMM-DESIGN-3 — les RUBRIQUES de Team (palette de Wilfrid :
+//  08.11.2026 · KOMM-DESIGN-3 — les RUBRIQUES de Team (palette de Proprietaire :
 //  « Chats, Mitteilungen, Postfach, Aufgaben, Anträge et Anforderungen sont des
 //  rubriques de Team »). Ici, la lecture seule : les données réelles de l'app →
 //  les lignes des panneaux bellPanel / postPanel / antrPanel de la maquette.
@@ -10,10 +10,11 @@
 //  Aucune donnée inventée : un champ absent laisse sa case vide.
 // ============================================================
 import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.js";
-import { ALLE_PROFILE } from "../../../lib/roles.js";
+import { ALLE_PROFILE } from "../../../lib/roles.js"; import { namensSchluessel } from "../../../lib/format.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
-import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
+import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";
+import { schalterAn } from "../../../data/backendFlag.js";   // B17 : l'interrupteur komm:abwesenheit_maske   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
 /** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
 export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
@@ -30,7 +31,9 @@ export function mitteilungZeile(n, jetzt = Date.now()) {
   const roh = String(n.text || ""), kopf = /^(🎤|📊)\uFE0F?\s*/u.exec(roh);
   const pvIc = kopf ? (kopf[1] === "🎤" ? "mic" : "poll") : d.art === "audio" ? "mic" : d.art === "umfrage" ? "poll" : null;
   return { id: n.id, wer, ini: initialen(wer), titel: String(n.titel || wer), tm: zeileZeit(n.created_at, jetzt), tags, pv: kopf ? roh.slice(kopf[0].length) : roh, pvIc,
-    ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null };
+    ungelesen: !n.gelesen_am, erwaehnt: !!d.erwaehnt, aufgabe: ["task", "q", "rem"].includes(ty) || pvIc === "poll", ziel: n.ziel || null, chat: d.chat || null,
+    // couture jeton R2 (k97p) : le type d'une cloche du Tagesbericht, pour le filtre « Aufgaben » (B4-2) ; toute autre ligne : l'objet d'hier
+    ...(/^tagesbericht_/.test(String((n && n.typ) || "")) ? { typ: n.typ } : {}) };
 }
 /** Les Mitteilungen non lues d'un fil (`daten.chat`) : ouvrir le fil les lit (palette : la cloche 10 → 9 en ouvrant « Alle »). */
 export function mitteilungenDesFadens(liste, chat) {
@@ -39,7 +42,7 @@ export function mitteilungenDesFadens(liste, chat) {
 }
 export const MITTEILUNG_FILTER = Object.freeze([["alle", "Alle"], ["ungelesen", "Ungelesen"], ["erwaehnt", "Erwähnungen"], ["aufgaben", "Aufgaben"]]);
 export function mitteilungenFiltern(zeilen, f) {
-  return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && z.aufgabe));
+  return zeilen.filter((z) => f === "alle" || (f === "ungelesen" && z.ungelesen) || (f === "erwaehnt" && z.erwaehnt) || (f === "aufgaben" && (z.aufgabe || /^tagesbericht_(braucht_gf|weitergabe)$/.test(String(z.typ || "")))));
 }
 
 /** Les deux lettres d'une Abteilung (« LN », « KR »). */
@@ -86,9 +89,41 @@ export function antragPasst(a, f) {
 }
 const datumKurz = (iso) => { const d = new Date(String(iso || "") + (String(iso || "").length === 10 ? "T12:00" : "")); if (Number.isNaN(d.getTime())) return "";
   return ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(); };
-/** Un Antrag → une ligne de antrPanel. */
-export function antragZeile(a, jetzt = Date.now()) {
-  const T = ANTRAG_TYP[a.typ] || (a.typ === "abwesend" ? { l: "Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" } : ANTRAG_TYP.sonst);   // rev P085-5 : eine vom Server verdeckte Krankmeldung (typ « abwesend ») ist eine Abwesenheit, kein « Sonstiger Antrag »
+// ============================================================
+//  P2 B17, 14.11.2026 — « abwesend » MONTRÉ AUSSI POUR LES CONGÉS, POUR QU'ON
+//  NE DEVINE PLUS LA MALADIE. Décision du propriétaire (D-3, 06:59Z) ; forme
+//  tranchée par M4 (12:13Z, cas (a)).
+//
+//  LA FUITE. Le serveur masque déjà une Krankmeldung pour un lecteur sans
+//  droit santé : il rend `typ: "abwesend"`, et l'écran écrit « Abwesenheit ».
+//  Mais un congé s'écrit « Urlaub / Abwesenheit » : les deux mots diffèrent,
+//  donc « Abwesenheit » tout court ne peut vouloir dire qu'une maladie. Le
+//  masque du serveur ne masquait rien.
+//
+//  LA RÈGLE. Sous EIN, `urlaub` se dit « Abwesenheit » pour un lecteur qui ne
+//  DÉCIDE pas les congés — la même porte que l'écran Anträge et que
+//  `antragFuerMich` (les droits injectés, sinon antragEntscheidetWirklich).
+//  Le Teamleiter qui décide les congés garde « Urlaub / Abwesenheit ».
+//  `krank` est INCHANGÉ : un lecteur à qui le serveur rend `typ: "krank"` a le
+//  droit santé, sinon il aurait reçu `abwesend` ; masquer son seul libellé
+//  serait du théâtre. Les types qui ne sont pas des absences ne bougent pas.
+//  Ni `pv`, ni `status`, ni les dates ne changent : une période ne dit pas
+//  pourquoi.
+//  SOUS AUS, et sans lecteur passé, l'écran d'aujourd'hui mot pour mot.
+//  Banc : src/__tests__/rappels-1114/b17-abwesenheit-maske.test.js.
+//  Fiche : docs/schalter/komm-abwesenheit-maske.md.
+// ============================================================
+export const ABWESENHEIT_MASKE_SCHALTER = "komm:abwesenheit_maske";
+const ABWESENHEIT_WORT = Object.freeze({ l: "Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" });
+function abwesenheitMaskeAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(ABWESENHEIT_MASKE_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Un Antrag → une ligne de antrPanel. `leser` = { drole, rechte, an } (B17). */
+export function antragZeile(a, jetzt = Date.now(), leser = null) {
+  let T = ANTRAG_TYP[a.typ] || (a.typ === "abwesend" ? { ...ABWESENHEIT_WORT } : ANTRAG_TYP.sonst);   // rev P085-5 : eine vom Server verdeckte Krankmeldung (typ « abwesend ») ist eine Abwesenheit, kein « Sonstiger Antrag »
+  if (a.typ === "urlaub" && leser && leser.drole && abwesenheitMaskeAn(leser)
+      && !antragFuerMich(a, leser.drole, leser.rechte || null)) T = { ...ABWESENHEIT_WORT };
   // KOMM-DESIGN-4 : la palette donne le jour ET l'heure (« Heute 06:58 », « Gestern 18:40 », « Di. 17:20 ») ; au-delà d'une semaine, la date.
   const tag = tagWort(a.erstellt, jetzt);
   const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
@@ -223,4 +258,4 @@ export function antragFokus(id, versuche = 40) {
   if (!e) { if (versuche > 0) setTimeout(() => antragFokus(id, versuche - 1), 100); return; }
   for (const x of document.querySelectorAll(".antrag-row[data-fokus]")) x.removeAttribute("data-fokus");
   e.setAttribute("data-fokus", "1"); e.setAttribute("tabindex", "-1"); e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true });
-} /** 11.11 (audit D9) : le Mitarbeiter d'un fil — l'id d'abord, le nom seulement à défaut (deux hommes du même nom). */ export const maFuer = (mitarbeiter, g) => { const L = Array.isArray(mitarbeiter) ? mitarbeiter : []; return L.find((x) => x && x.id && g && x.id === g.id) || L.find((x) => x && x.name && g && x.name === g.wer) || null; }; /** 11.11 (audit D10) : le texte « Info » saisi n'est vidé qu'APRÈS un enregistrement réussi. */ export async function eigenAbsenden(eigen, setzen, leeren) { const t = String(eigen || "").trim(); if (t && await setzen(t)) leeren(""); } /** rev P085-1 / P087-F1 : Team › Anträge nur mit der Ansicht « antr » — hinter dem Schalter read_from["komm:antraege_ansicht"] = "an" (Standard AUS : wie heute, jeder sieht die Rubrik ; docs/schalter/komm-antraege-ansicht.md). Ohne Liste der Ansichten (älterer Aufruf) : wie heute. */ export const ANTR_SCHALTER = "komm:antraege_ansicht"; export const antraegeSichtbar = (ansichten, schalterEin) => !schalterEin || !Array.isArray(ansichten) || ansichten.includes("antr");
+} /** 11.11 (audit D9) : le Mitarbeiter d'un fil — l'id d'abord, le nom seulement à défaut (deux hommes du même nom). */ export const maFuer = (mitarbeiter, g) => { const L = Array.isArray(mitarbeiter) ? mitarbeiter : []; return L.find((x) => x && x.id && g && x.id === g.id) || L.find((x) => x && x.name && g && x.name === g.wer) || null; }; /** 11.11 (audit D10) : le texte « Info » saisi n'est vidé qu'APRÈS un enregistrement réussi. */ export async function eigenAbsenden(eigen, setzen, leeren) { const t = String(eigen || "").trim(); if (t && await setzen(t)) leeren(""); } /** rev P085-1 / P087-F1 : Team › Anträge nur mit der Ansicht « antr » — hinter dem Schalter read_from["komm:antraege_ansicht"] = "an" (Standard AUS : wie heute, jeder sieht die Rubrik ; docs/schalter/komm-antraege-ansicht.md). Ohne Liste der Ansichten (älterer Aufruf) : wie heute. */ export const ANTR_SCHALTER = "komm:antraege_ansicht"; export const antraegeSichtbar = (ansichten, schalterEin) => !schalterEin || !Array.isArray(ansichten) || ansichten.includes("antr"); /** 12.11.2026 (décision du propriétaire, A …bo4s) : sous read_from["komm:antraege_ansicht"] = "eigene", un profil SANS la vue « antr » GARDE la rubrique, avec SES demandes seulement — la règle « la mienne » du serveur (spec state:antraege) : maId égal à ma fiche, sinon (maId vide) le même nom. Valeur absente : aujourd'hui ; « an » : la règle du 11.11 (rubrique cachée), inchangée. */ export const ANTR_EIGENE = "eigene"; export const antraegeNurEigene = (ansichten, wert) => wert === ANTR_EIGENE && Array.isArray(ansichten) && !ansichten.includes("antr"); export function antraegeEigene(antraege, { maId = "", name = "" } = {}) { if (!Array.isArray(antraege)) return antraege; const id = String(maId == null ? "" : maId).trim(); const schl = name ? namensSchluessel(name) : ""; return antraege.filter((a) => { if (!a || typeof a !== "object") return false; const aId = String(a.maId == null ? "" : a.maId).trim(); return aId ? (!!id && aId === id) : (!!schl && namensSchluessel(a.name) === schl); }); }

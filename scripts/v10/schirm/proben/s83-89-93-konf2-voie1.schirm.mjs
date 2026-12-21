@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 — voie1, PASSAGE DE CONFIRMATION KONF2, lot S83/S89/S93.
-//  ORDRE DE WILFRID (19h50, confirme 05h50) : « je ne veux absolument pas que
+//  ORDRE DE PROPRIETAIRE (19h50, confirme 05h50) : « je ne veux absolument pas que
 //  tu rejoues les tests — je veux JUSTE que tu confirmes les corrections a
 //  l'ecran ». SEULES les lignes repariert[] des fix.json comptent, jamais le
 //  scenario entier ni son tableau d'impact.
@@ -78,7 +78,7 @@ const verlaufLignesLire = (page, n = 80) => page.evaluate((max) => [...document.
 export const probe = {
   nom: "s83-89-93-konf2-voie1",
   braucht: "sitzung",
-  origine: "PASSAGE DE CONFIRMATION KONF2 (voie1, 06.09) — repariert[] de 83.fix.json / S89.fix.json / 93.fix.json uniquement, ordre de Wilfrid 19h50 (ne pas rejouer les scenarios).",
+  origine: "PASSAGE DE CONFIRMATION KONF2 (voie1, 06.09) — repariert[] de 83.fix.json / S89.fix.json / 93.fix.json uniquement, ordre de Proprietaire 19h50 (ne pas rejouer les scenarios).",
   joue: async (page, o) => {
     // ============================================================
     //  NETTOYAGE SEUL (JOSAN_V10_NETTOYAGE_SEUL=1) — suite au lauf precedent
@@ -353,7 +353,7 @@ export const probe = {
           //  (pendant la reprise de la sonde S93, qui relit le Verlauf
           //  pour un autre motif) avait quand meme capture la ligne
           //  exacte, texte brut : "… Nachsenden der Warteschlange
-          //  abgebrochen 👤 wilfried_r@yahoo.fr · Administrator
+          //  abgebrochen 👤 ma-4@example.invalid · Administrator
           //  nachsenden → abgebrochen 💬 netz". Corroboration ROBUSTE,
           //  ajoutee ici : le champ `.vlf-such` filtre "A LA SOURCE"
           //  (VerlaufView.jsx l.501, commentaire l.299) sur Aktion/Grund/

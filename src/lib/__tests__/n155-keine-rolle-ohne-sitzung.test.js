@@ -15,7 +15,7 @@
 //  `import.meta.env.DEV` existait, gardait `?dev=` — et n'était pas lu pour
 //  `?demo=`, son jumeau, deux lignes plus bas.
 //
-//  DEUX ÉTAGES, TOUJOURS (exigence de Wilfrid, 15.08) :
+//  DEUX ÉTAGES, TOUJOURS (exigence de Proprietaire, 15.08) :
 //    UNIT   la règle du module, seule, par sa surface exportée ;
 //    KETTE  l'interaction RÉELLE avec les voisins — qui l'appelle, qui lit
 //           sa sortie, où la valeur atterrit. Les trois familles de défauts
@@ -43,7 +43,7 @@ const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8
 describe("n°155 · UNIT — le module refuse seul", () => {
   it("① en production, AUCUN paramètre d'URL n'ouvre de compte", () => {
     const portes = [
-      "?demo=dispo", "?demo=ma", "?demo=ma&mid=milan-alder",
+      "?demo=dispo", "?demo=ma", "?demo=ma&mid=sverre-morgental",
       "?dev=dispo", "?dev=ma",
       "?demo=dispo&saat=1",          // le semis se garde sur le rôle `master`
       "?x=1&demo=dispo", "?DEMO=dispo", "",
@@ -55,8 +55,8 @@ describe("n°155 · UNIT — le module refuse seul", () => {
   it("② en développement le harnais existe encore — sinon ① serait tenu par un refus aveugle", () => {
     expect(harnischKonto("?demo=dispo", true)).toMatchObject({ role: "disposition", drole: "master" });
     expect(harnischKonto("?dev=dispo", true)).toMatchObject({ drole: "master" });
-    expect(harnischKonto("?dev=ma&mid=milan-alder", true)).toMatchObject({
-      role: "mitarbeiter", mitarbeiter_id: "milan-alder",
+    expect(harnischKonto("?dev=ma&mid=sverre-morgental", true)).toMatchObject({
+      role: "mitarbeiter", mitarbeiter_id: "sverre-morgental",
     });
     expect(harnischKonto("?demo=unbekannt", true)).toBeNull();
   });

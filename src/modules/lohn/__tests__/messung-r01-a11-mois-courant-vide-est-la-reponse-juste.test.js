@@ -13,7 +13,7 @@
 //  diesem Monat." »
 //
 //  CE QUE CE BANC MONTRE, MOT POUR MOT CONTRE LA RÈGLE ÉCRITE DANS LE CODE
-//  (LohnBereich.jsx, commentaire K-1417, décision de Wilfrid le 02.09) :
+//  (LohnBereich.jsx, commentaire K-1417, décision de Proprietaire le 02.09) :
 //    « LE MOIS OÙ L'ON VIT S'OUVRE TOUJOURS, MÊME VIDE : on doit pouvoir y
 //      lire le ZÉRO, QUI EST LA RÉPONSE JUSTE. »
 //

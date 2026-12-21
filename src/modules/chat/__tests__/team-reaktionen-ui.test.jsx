@@ -82,8 +82,8 @@ describe("réactions · écran", () => {
 
   it("⑥ les deux fils montent la réaction, verrouillée comme l'écriture", () => {
     const ma = lies("../components/MaChatSchichten.jsx");
-    expect(ma).toContain("{...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}");
-    expect(ma).toContain("<ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />");
+    expect(ma).toContain("{...rkFest.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}");
+    expect(ma).toContain("<ReaktionenUnter rk={rkFest} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />");
     const dispo = lies("../components/DispoChatFaeden.jsx");
     expect(dispo).toContain("{...rk.gesten(m.id, !darf || !!m.zurueckgezogen)}");
     expect(dispo).toContain("<ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={!darf || !!m.zurueckgezogen} />");

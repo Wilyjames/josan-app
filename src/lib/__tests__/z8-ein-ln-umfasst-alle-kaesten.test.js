@@ -2,8 +2,8 @@
 //  Z8 · 06.10.2026 — UN LN COUVRE TOUS LES KÄSTEN DE SA BAUSTELLE.
 //
 //  LE FAIT, mesuré au navigateur sur le monde de la démo. Un LN InfraGO de
-//  Karlsruhe Gbf, libéré, apparaissait chez Dorian Hellmann (équipe d'une
-//  Schicht sans Sakra) et PAS chez Bertil Bornemann, la Sakra (325 BÜP) qui
+//  Karlsruhe Gbf, libéré, apparaissait chez Enno Sandmark (équipe d'une
+//  Schicht sans Sakra) et PAS chez Joris Fernbach, la Sakra (325 BÜP) qui
 //  doit tenir l'appareil du Bauüberwacher.
 //
 //  LA CAUSE, lue dans la source. Un LN est « ein Nachweis je Baustelle, für
@@ -41,15 +41,15 @@ describe("Z8 · mesure — la grappe de Karlsruhe Gbf", () => {
     expect(kaesten.length, "un seul Kasten : ce banc ne mesurerait rien").toBeGreaterThan(1);
   });
 
-  it("toute la grappe compte Bertil Bornemann, la Sakra", () => {
-    expect(namen(bund && bund.einsaetze)).toContain("Bertil Bornemann");
+  it("toute la grappe compte Joris Fernbach, la Sakra", () => {
+    expect(namen(bund && bund.einsaetze)).toContain("Joris Fernbach");
   });
 
   it("un LN rattaché au PREMIER Kasten voit toute la grappe, Bertil compris", () => {
     const dok = { id: "ln-k", vorlage: LNW_VORLAGE_ID("infrago"), version: 1,
       baustelle: kaesten[0].kasten.key, zeitraum: null, anr: "" };
     const e = einsaetzeDesDokuments(D, dok);
-    expect(namen(e), "la Sakra d'un autre Kasten de la grappe manque").toContain("Bertil Bornemann");
+    expect(namen(e), "la Sakra d'un autre Kasten de la grappe manque").toContain("Joris Fernbach");
   });
 
   it("TÉMOIN — une sélection de JOURS reste dans son Kasten : Bertil n'y est pas", () => {
@@ -60,14 +60,14 @@ describe("Z8 · mesure — la grappe de Karlsruhe Gbf", () => {
     const dok = { id: "ln-j", vorlage: LNW_VORLAGE_ID("infrago"), version: 1,
       baustelle: kaesten[0].kasten.key, zeitraum: { tage: [0, 1, 2, 3, 4, 5, 6] }, anr: "" };
     const e = einsaetzeDesDokuments(D, dok);
-    expect(namen(e)).toContain("Fabian Nack");
-    expect(namen(e), "une sélection de jours a débordé sur l'autre semaine").not.toContain("Bertil Bornemann");
+    expect(namen(e)).toContain("Arvid Brachfeld");
+    expect(namen(e), "une sélection de jours a débordé sur l'autre semaine").not.toContain("Joris Fernbach");
   });
 
   it("une plage de dates qui s'arrête avant la seconde semaine n'y entre pas", () => {
     const dok = { id: "ln-p", vorlage: LNW_VORLAGE_ID("infrago"), version: 1,
       baustelle: kaesten[0].kasten.key, zeitraum: { von: "2026-09-28", bis: "2026-10-04" }, anr: "" };
     expect(namen(einsaetzeDesDokuments(D, dok)), "la plage n'est pas respectée")
-      .not.toContain("Bertil Bornemann");
+      .not.toContain("Joris Fernbach");
   });
 });

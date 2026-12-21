@@ -1,6 +1,6 @@
 # Logo au trait et page d'accueil — maquettes (06.11.2026)
 
-Demande de Wilfrid : les traits du dessin du logo seulement, en blanc pour la
+Demande de Proprietaire : les traits du dessin du logo seulement, en blanc pour la
 barre de navigation verticale et en or pour l'écran de chargement. Plus une
 page d'accueil plus premium qui garde la vidéo du train.
 

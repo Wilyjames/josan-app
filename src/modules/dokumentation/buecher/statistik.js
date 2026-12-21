@@ -19,7 +19,7 @@ import {
 
 export const ST_DOMAENEN = ["statistik"];
 const katWort = (k) => (k && k.kategorie === "frei" && clean(k.kategorieFrei)) || KAT_LABEL[k && k.kategorie] || (k && k.kategorie) || "";   const HEBEL_WORT = { erloes_fehlt: "Erlös fehlt", pauschal_hoch: "Pauschal-Umlage", marge_niedrig: "Marge niedrig" }, hebelWort = (h) => HEBEL_WORT[h] || ((POSTEN.find((p) => "posten_" + p.key === h) || {}).label) || String(h || "");   /* statistik W8 : « Lohn », plus « posten_lohn » */   const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
-const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")} %`);   // statistik W1 (10.11.2026) : reçoit des POUR CENT — le moteur rend `marge: 40` pour 40 %, les règles `margeGruen: 12` pour 12 % ; il multipliait encore par 100 (« Marge 4000 % »)
+const LK_FEHLT = "— Lohnkosten fehlen";   /* le mot de l'écran : "— " + LOHNKOSTEN_FEHLEN_WORT (statistik/lohnkosten.js) */   const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")} %`);   // statistik W1 (10.11.2026) : reçoit des POUR CENT — le moteur rend `marge: 40` pour 40 %, les règles `margeGruen: 12` pour 12 % ; il multipliait encore par 100 (« Marge 4000 % »)
 
 /**
  *  @param welt  { rent: { zeilen, summe, pauschal }, kostenListe: [], eigeneKosten: [], entscheidungen: [], regeln: {}, rechnungen: [], verlauf }
@@ -45,20 +45,20 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   const objekte = [];
   const auff = [];
   const offen = [];
-  const potenzial = (e) => rund2((Number(e.potenzialKosten) || 0) + (Number(e.potenzialErloes) || 0));   const imMinus = (z) => (typeof z.defizit === "boolean" ? z.defizit : (Number(z.gewinn) || 0) < 0);   /* statistik W4 : le verdict du moteur (S-116 : sans AUCUN Erlös, un chantier est incomplet, pas déficitaire) */   const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
+  const potenzial = (e) => rund2((Number(e.potenzialKosten) || 0) + (Number(e.potenzialErloes) || 0));   const imMinus = (z) => (typeof z.defizit === "boolean" ? z.defizit : (Number(z.gewinn) || 0) < 0);   /* statistik W4 : le verdict du moteur (S-116 : sans AUCUN Erlös, un chantier est incomplet, pas déficitaire) */   const lkFehlt = (z) => z.lohnkostenFehlen === true, gewinnWort = (z) => (lkFehlt(z) ? LK_FEHLT : euro(z.gewinn || 0));   /* G15 Teil-Ablage (statistik:teil_ablage_ehrlich_1122) : la marque n'existe que sous AN (statistik/lohnkosten.js#mitLohnkosten) — AUS, rien ne change */   const margeVon = (z) => (lkFehlt(z) ? null : z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
 
   for (const z of zeilen.slice().sort((a, b) => (Number(b.gewinn) || 0) - (Number(a.gewinn) || 0))) {
     const marge = margeVon(z);
     const bloecke = [];
     const posten = [["Kunde", z.kunde || "—"], ["Einsätze", z.anzahl != null ? z.anzahl : "—"], ["Einsatztage", z.tage != null ? z.tage : "—"], ["Erlös", euro(z.erloes || 0)]];
     for (const p of POSTEN) { const w = Number(z[p.feld || p.key]); if (Number.isFinite(w) && w !== 0) posten.push([`Kosten ${p.label}`, euro(w)]); }
-    posten.push(["Kosten gesamt", euro(z.kosten || 0)], ["Gewinn", euro(z.gewinn || 0)], ["Marge", prozent(marge)]);
+    posten.push(["Kosten gesamt", euro(z.kosten || 0)], ["Gewinn", gewinnWort(z)], ["Marge", prozent(marge)]);
     if (zielMarge != null) posten.push(["Zielmarge", prozent(zielMarge)]);
     bloecke.push(postenTabelle(`Ergebnis ${z.baustelle}`, posten));
     const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)));
     if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Verantwortlich", "_von"]],
       objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : potenzial(e) > 0 ? euro(potenzial(e)) : clean(e.zielText), _von: e.verantwortlich || e.akteur || e.von || "" })) }));   // statistik W3 (10.11.2026) : le magasin écrit `potenzialKosten`/`potenzialErloes` et `verantwortlich` (statistik/entscheidungen.js#vorschlagen)
-    if (z.erloesFehlt === true) auff.push(auffaelligkeit({ regel: "Erlös fehlt", objekt: z.baustelle, tag: spanne.von, seit: spanne.von, text: `Kosten ${euro(z.kosten || 0)}, noch keine Rechnung zugeordnet — unvollständig, kein Defizit.` }));   if (imMinus(z) || (zielMarge != null && marge != null && marge < zielMarge)) {
+    if (z.erloesFehlt === true) auff.push(auffaelligkeit({ regel: "Erlös fehlt", objekt: z.baustelle, tag: spanne.von, seit: spanne.von, text: `Kosten ${euro(z.kosten || 0)}, noch keine Rechnung zugeordnet — unvollständig, kein Defizit.` }));   if (lkFehlt(z)) auff.push(auffaelligkeit({ regel: "Lohnkosten fehlen", objekt: z.baustelle, tag: spanne.von, seit: spanne.von, text: `Erlös ${euro(z.erloes || 0)}, Kosten ohne Lohn ${euro(z.kosten || 0)} — kein Lohn hinterlegt, nicht in Gewinn und Marge der Summe.` }));   if (imMinus(z) || (zielMarge != null && marge != null && marge < zielMarge)) {
       let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
       if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
@@ -66,7 +66,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
       auff.push(auffaelligkeit({ regel: imMinus(z) ? "Baustelle im Minus" : "Marge unter Ziel", objekt: z.baustelle, tag: spanne.von, seit: spanne.von,
         text: `Erlös ${euro(z.erloes || 0)}, Kosten ${euro(z.kosten || 0)}, Gewinn ${euro(z.gewinn || 0)} (${prozent(marge)}).` }));
     }
-    objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${euro(z.gewinn || 0)} · Marge ${prozent(marge)}`, bloecke }));
+    objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${gewinnWort(z)} · Marge ${prozent(marge)}`, bloecke }));
   }
   const seaue = fokus ? [] : seauExportZeilen(rent).filter((x) => Number(x.kosten));   // statistik W7 : ce que la Summe porte SANS chantier se lit ici, sous son nom — sinon « Kosten » du livre ne se refait pas sur ses lignes
   if (seaue.length) objekte.push(objekt({ art: "ohne-baustelle", id: "ohne-baustelle", titel: "Kosten ohne Baustelle", untertitel: "in der Summe enthalten, keiner Baustelle zugerechnet", bloecke: [tabelle(buch, { titel: "", spalten: [["Posten", "baustelle"], ["Betrag", "kosten", "euro"]], objekte: seaue, summe: ["Summe", euro(summe(seaue, (x) => x.kosten))] })] }));
@@ -94,15 +94,15 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   const S = fokus ? {} : (rent.summe || {});
   const erloes = Number(S.erloes) || summe(zeilen, (z) => z.erloes);
   const kosten = Number(S.kosten) || summe(zeilen, (z) => z.kosten);
-  const gewinn = S.gewinn != null ? Number(S.gewinn) : rund2(erloes - kosten);
+  const lkZ = zeilen.filter(lkFehlt), nurLk = fokus && lkZ.length && lkZ.length === zeilen.length; const gewinn = S.gewinn != null ? Number(S.gewinn) : lkZ.length ? summe(zeilen.filter((z) => !lkFehlt(z)), (z) => z.gewinn) : rund2(erloes - kosten), margeBasis = lkZ.length ? rund2(erloes - summe(lkZ, (z) => z.erloes)) : erloes;   // G15 Teil-Ablage : sous Fokus, la ligne sans Lohn sort aussi des totaux refaits (Gewinn sur les autres lignes, Marge sur leur Erlös — la règle de lohnkostenFehlenAusSumme) ; sans Fokus, S est déjà la Summe de la passe finale
   buch.objekte = objekte;
   buch.leer = !objekte.length;
   buch.kennzahlen = [
     { label: "Baustellen", wert: zeilen.length },
     { label: "Erlös", wert: euro(erloes) },
     { label: "Kosten", wert: euro(kosten) },
-    { label: "Gewinn", wert: euro(gewinn) },
-    { label: "Marge", wert: erloes ? prozent(gewinn / erloes * 100) : "—" },
+    { label: "Gewinn", wert: nurLk ? LK_FEHLT : euro(gewinn) },
+    { label: "Marge", wert: S.lohnkostenFehlen ? prozent(S.marge) : nurLk || !margeBasis ? "—" : prozent(gewinn / margeBasis * 100) },
     { label: "Baustellen im Minus", wert: zeilen.filter(imMinus).length },
     { label: "Zuordnungen vorgeschlagen", wert: kostenListe.filter((k) => /vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))).length },
     { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)).length },

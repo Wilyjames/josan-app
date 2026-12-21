@@ -42,7 +42,7 @@
 //
 //  ============================================================
 //  22.10.2026 · LA CASE OK SE COCHE — PAR UNE PERSONNE. Note 29 du Wortlaut,
-//  amendée sur la parole de Wilfrid, donnée directement : « oui, la personne
+//  amendée sur la parole de Proprietaire, donnée directement : « oui, la personne
 //  qui a contrôlé peut cocher elle-même dans l'app avec son nom et l'heure ».
 //
 //  CE QUI CHANGE : la colonne OK n'est plus une image inerte. Qui détient le
@@ -65,7 +65,7 @@
 //  de 44 px, mode sombre complet, chaque statut dans sa pastille. Chaque texte
 //  passe par `tt()` (cinq langues).
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 // L'heure d'un contrôle se LIT avec le lecteur de la maison — `tsLabel` :
@@ -223,7 +223,7 @@ function Wert({ v, fett = false }) {
 }
 
 /** LA CASE OK D'UNE LIGNE. Note 29 du Wortlaut, amendée le 22.10.2026 sur la
- *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même
+ *  parole de Proprietaire : « oui, la personne qui a contrôlé peut cocher elle-même
  *  dans l'app avec son nom et l'heure ».
  *
  *  L'ÉTAT NE VIENT QUE DES CONTRÔLES POSÉS (`pruefungen`), jamais d'un défaut :
@@ -352,10 +352,10 @@ export default function Checkliste({
   weeks = [], gruppe = null, aktenRegister = null, projekte = null,
   quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null, material = null,
   ketten = null, darfZeitraum = false, onZeitraum,
-  onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
+  onAkteAnlegen, onAkteWaehlen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [waehlen, setWaehlen] = useState("");   // A3-lib-08 : le dossier armé par un premier clic — hook REMONTÉ ici (il était après le retour anticipé `if (!gruppe || !entwurf)` : React refuse un hook conditionnel)
 
   const abgleich = useMemo(
     () => (gruppe ? checklisteAbgleich(aktenRegister, gruppe, projekte) : null),
@@ -391,7 +391,7 @@ export default function Checkliste({
 
   const geste = (fn) => {
     setFehler("");
-    try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { fn(); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   // LA COLONNE OK, D'UN SEUL TENANT. Les huit tables la reçoivent identique :
@@ -450,6 +450,12 @@ export default function Checkliste({
 
         {abgleich.stand === ABGLEICH.MEHRDEUTIG && (
           <div className="ckl-hinweis ckl-warn" role="alert">
+            {/* A3-lib-08 (13.11) : le geste qui tranche — un bouton par dossier, confirmé par un second clic (aucune fenêtre système). */}
+            {darfSchreiben && onAkteWaehlen && abgleich.nummern.map((nr) => (
+              <button key={nr} className="ckl-akt-btn" type="button"
+                onClick={() => (waehlen === nr ? geste(() => { setWaehlen(""); onAkteWaehlen(gruppe, nr); }) : setWaehlen(nr))}>
+                {waehlen === nr ? `${tt("Wirklich diese Akte nehmen?")} ${nr}` : `${tt("Diese Akte nehmen")}: ${nr}`}
+              </button>))}
             {tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")}
             <div className="ckl-nummern">{abgleich.nummern.join(" · ")}</div>
           </div>
@@ -478,7 +484,7 @@ export default function Checkliste({
             n'est plus suivi. La version suivie reste dite en tête. */}
       </div>
 
-      <ZeitraumWahl key={zeitraumKennung(gruppe.zeitraum) || "standard"} bund={bund} zeitraum={gruppe.zeitraum || null}
+      <ZeitraumWahl key={(gruppe.nurAnr || "") + "|" + (zeitraumKennung(gruppe.zeitraum) || "standard")} /* M10-B3 : par A-Nummer — sinon B gardait les dates de A */ bund={bund} zeitraum={gruppe.zeitraum || null}
         ketten={ketten} darf={darfZeitraum} onZeitraum={onZeitraum} />
 
       {/* ---------------- QUELLE SECTION S'APPLIQUE (Wortlaut 246) ----------------

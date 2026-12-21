@@ -32,9 +32,10 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { DISPO_ALLOW } from "../lib/roles.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 /** Le texte sans ses commentaires : un banc qui casse quand on documente
  *  apprend à ne plus documenter. */
@@ -190,7 +191,7 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces cinq profils et
     // de personne d'autre. Si la liste ouvrait un droit, ce compte changerait.
     const avecStamm = Object.keys(DISPO_ALLOW).filter((r) => DISPO_ALLOW[r].includes("stamm"));
-    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "qm", "teamleiter", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 ; // einsatzleiter : droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten », roles.js e225035cc), pas ouvert par la liste
+    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "qm", "teamleiter", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 ; // einsatzleiter : droit DONNÉ par Proprietaire (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten », roles.js e225035cc), pas ouvert par la liste
   });
 
   it("le droit d'ÉCRITURE est celui du domaine `verwaltung`, le même que la porte", () => {

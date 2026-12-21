@@ -2,7 +2,7 @@
 //  SIM5 — TRAIN 5 · A15, VOLET ② : « FREIGEGEBEN » SONNE CHEZ LE MA, ET
 //  C'EST UN VEILLEUR QUI LE POSE.
 //
-//  ORDRE DE WILFRID (22.10, 21 h 00) : « et la personne concerner voit sur
+//  ORDRE DE PROPRIETAIRE (22.10, 21 h 00) : « et la personne concerner voit sur
 //  ces info q un unterkunft a ete freigegeben ».
 //
 //  CE QUE LA RELECTURE DU LOT B A MESURE (9566e33a9, trouvaille 2, fichier
@@ -31,11 +31,12 @@
 //  de le poster dans le vide.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import * as PF from "../planFreigabe.js";
+import { UK_ENTSCHEIDUNG_ROH_QK } from "../entscheidungRoh.js";   // UK-08
 import { UNTERKUNFT_SCHRITTE } from "../entscheidung.js";
 
 beforeEach(() => {
@@ -48,7 +49,7 @@ const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const WAECHTER = join(RACINE, "src", "modules", "unterkunft", "components", "UnterkunftWaechter.jsx");
 
 const vomPlan = (p = {}) => ({
-  id: "e-a15-1", baustelle: "Speyer Bf", mitarbeiterId: "milan-alder", mitarbeiterName: "Milan Alder",
+  id: "e-a15-1", baustelle: "Speyer Bf", mitarbeiterId: "sverre-morgental", mitarbeiterName: "Sverre Morgental",
   wahl: "unterkunft", von: "2026-11-02", bis: "2026-11-06",
   schritt: UNTERKUNFT_SCHRITTE[0], entschiedenVon: "Einsatzplanung", ...p,
 });
@@ -88,7 +89,7 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
     expect(r.lot).toHaveLength(1);
     const n = r.lot[0];
     expect(n.typ).toBe(PF.UK_FREIGABE_TYP);
-    expect(n.an, "l'avis va a LA personne concernee, jamais a un service").toBe("ma:milan-alder");
+    expect(n.an, "l'avis va a LA personne concernee, jamais a un service").toBe("ma:sverre-morgental");
     expect(n.id.startsWith(PF.UK_FREIGABE_PRAEFIX)).toBe(true);
     expect(n.id).toBe(PF.ukFreigabeId("e-a15-1"));
     expect(r.sollIds, "l'emetteur et le retrait composent le MEME id").toEqual(r.lot.map((x) => x.id));
@@ -119,11 +120,11 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
   it("④ un dossier SANS identifiant : le nom se resout par la liste des salaries, sinon rien n'est poste dans le vide", () => {
     const sansId = vomPlan({ mitarbeiterId: null });
     // LA FORME FAUTIVE, mesuree : `freigabeHinweis` adresse au nom.
-    expect(PF.freigabeHinweis(sansId).an).toBe("ma:Milan Alder");
+    expect(PF.freigabeHinweis(sansId).an).toBe("ma:Sverre Morgental");
     // Resolu par l'unique homonyme de la liste.
     const r = glocken({ entscheidungen: [sansId],
-      mitarbeiter: [{ id: "milan-alder", name: "Milan Alder" }, { id: "lea-horn", name: "Lea Horn" }] });
-    expect(r.lot.map((n) => n.an)).toEqual(["ma:milan-alder"]);
+      mitarbeiter: [{ id: "sverre-morgental", name: "Sverre Morgental" }, { id: "lea-horn", name: "Lea Horn" }] });
+    expect(r.lot.map((n) => n.an)).toEqual(["ma:sverre-morgental"]);
     expect(r.ohneKonto).toEqual([]);
     // Introuvable : pas d'avis, et la chose est DITE.
     const r2 = glocken({ entscheidungen: [sansId], mitarbeiter: [{ id: "lea-horn", name: "Lea Horn" }] });
@@ -132,7 +133,7 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
     expect(r2.ohneKonto).toEqual(["e-a15-1"]);
     // Deux homonymes : on ne devine pas.
     const r3 = glocken({ entscheidungen: [sansId], mitarbeiter: [
-      { id: "m1", name: "Milan Alder" }, { id: "m2", name: "Milan Alder" }] });
+      { id: "m1", name: "Sverre Morgental" }, { id: "m2", name: "Sverre Morgental" }] });
     expect(r3.lot).toEqual([]);
     expect(r3.ohneKonto).toEqual(["e-a15-1"]);
   });
@@ -149,7 +150,7 @@ describe("A15 ② — le jeu reel : la cloche arrive chez le MA, et s'en va", ()
 
   it("⑤ le MA concerne la voit — et lui seul : ni un collegue, ni le Unterkunft-Manager", async () => {
     await tour([vomPlan()]);
-    const chezLui = await fuerMa("milan-alder");
+    const chezLui = await fuerMa("sverre-morgental");
     expect(chezLui).toHaveLength(1);
     expect(chezLui[0].titel).toBe("Unterkunft freigegeben");
     expect(await fuerMa("lea-horn")).toEqual([]);
@@ -158,12 +159,12 @@ describe("A15 ② — le jeu reel : la cloche arrive chez le MA, et s'en va", ()
 
   it("⑥ rejouer ne reecrit rien ; reprendre la decision retire l'avis dans le meme tour", async () => {
     await tour([vomPlan()]);
-    const [avant] = await fuerMa("milan-alder");
+    const [avant] = await fuerMa("sverre-morgental");
     await tour([vomPlan()]);
-    const [apres] = await fuerMa("milan-alder");
+    const [apres] = await fuerMa("sverre-morgental");
     expect(apres.created_at, "une reemission a l'identique garde sa date de naissance").toBe(avant.created_at);
     await tour([vomPlan({ zurueckgenommen: true })]);
-    expect(await fuerMa("milan-alder"), "la decision reprise emporte sa cloche (§11.1)").toEqual([]);
+    expect(await fuerMa("sverre-morgental"), "la decision reprise emporte sa cloche (§11.1)").toEqual([]);
   });
 });
 
@@ -172,8 +173,13 @@ describe("A15 ② — le veilleur pose l'avis (motif de la maison)", () => {
   const CODE = sansCommentaires(SRC);
 
   it("⑦ UnterkunftWaechter lit les dossiers sous la cle du MODULE", () => {
-    expect(CODE).toMatch(/queryKey:\s*\["unterkunft",\s*"entscheidungen"\]/);
-    expect(CODE).toMatch(/unterkunftEntscheidungRepository\.liste\(\)/);
+    // 14.11.2026 (UK-08, audit 08-B4) : la clé des décisions se lit UNE fois. Le veilleur
+    // garde la clé du MODULE — UK_ENTSCHEIDUNG_ROH_QK vaut ["unterkunft", "entscheidung-roh"],
+    // donc le même préfixe et la même invalidation — et tire sa liste par `select`.
+    expect(CODE).toMatch(/queryKey:\s*UK_ENTSCHEIDUNG_ROH_QK/);
+    expect(CODE).toMatch(/ukEntscheidungenAus/);
+    expect(CODE).toMatch(/unterkunftEntscheidungRepository\.beides\(\)/);
+    expect(UK_ENTSCHEIDUNG_ROH_QK[0], "la cle garde le prefixe du module").toBe("unterkunft");
   });
 
   it("⑧ il emet par `freigabeGlocken` et balaie sous SON prefixe, avec la liste de survie", () => {

@@ -2,15 +2,19 @@
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
-import { gleicherName } from "../../lib/format.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
+import { gleicherName, clean } from "../../lib/format.js";
+import { maeClientAn } from "../bestaetigung/maeClient.js";
+import { heuteHomonymAn } from "./homonymSchalter.js";
+import { nurIchAn, meineId } from "./nurIch1219.js";   // I157c (19.12) : ma:sicht_nur_ich_1219, AUS = rien
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
-
+import { sakraBinIch } from "../../lib/sakraMaId.js";   // n°457 (clé ma:sakra_maid_1121, AUS) : « du bist Sakra » au maId, le juge du Plan
+ export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
-export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
+export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [], rest = 0 } = {}) {
   const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
   const ab = (abteilungen || []).reduce((a, f) => a + (Number(f && f.ungelesen) || 0), 0);
-  return (Number(dispo) || 0) + s + ab;
+  return (Number(dispo) || 0) + s + ab + Math.max(0, Number(rest) || 0);   // nuit 1121 : rest = Alle Mitarbeiter, Gruppen, Sakra-Kanal, Brett (teamRest.js ; 0 sous AUS)
 }
 
 
@@ -41,6 +45,34 @@ function schichtEndeMin(s) {
   return ende <= v ? ende + 24 * 60 : ende;
 }
 
+/** 21.11.2026 (M8, homonymes) : « ma » Schicht — la règle du Plan (einsatzsteuerung/meineSchicht.js `istMeineSchicht`,
+ *  ma/MaPlan.jsx:206). Sous maheute:homonym_maid_1121 (AUS par défaut, verdict M6) ET mae:client, quand la case ET la
+ *  session portent un maId, lui seul décide ; sinon le nom. AUS : le nom seul, comme avant. */
+function meineSchicht(e, name, maId) {
+  if (nurIchAn()) return gleicherName(e && e.name, name) && meineId(e && e.maId, maId);   // I157c : AN, une case sans maId (ou sans fiche) n'est jamais « ma » Schicht
+  if (!heuteHomonymAn()) return gleicherName(e && e.name, name);
+  const zelle = clean((e && e.maId) || ""), fiche = clean(maId || "");
+  if (maeClientAn() && zelle && fiche) return zelle === fiche;
+  return gleicherName(e && e.name, name);
+}
+
+/** 21.11.2026 (M8, R9 local) : la Mappe (lib/sakra-mappe.js) lit ses Schichten par le NOM. Pour « Heute », la liste sans
+ *  celles de l'autre fiche du même nom (même règle que `meineSchicht`). Clé AUS, mae:client AUS, session sans fiche,
+ *  liste vide : la liste telle quelle, même référence. Pur. */
+export function ohneHomonymSchichten(liste, data, name, maId) {
+  const fiche = clean(maId || "");
+  const nurId = nurIchAn();   // I157c (ma:sicht_nur_ich_1219) : AN, la règle de `meineSchicht` sans les deux clés d'avant ; sans fiche, rien n'est à moi
+  if (nurId && Array.isArray(liste) && liste.length && !fiche) return [];
+  if (!Array.isArray(liste) || !liste.length || !fiche || (!nurId && (!heuteHomonymAn() || !maeClientAn())) || !data || !Array.isArray(data.weeks)) return liste;
+  const tags = new Set(liste.map((s) => s && s.einsatz && s.einsatz.weekTag).filter(Boolean));
+  const fremd = new Set();
+  for (const w of data.weeks) {
+    if (!w || !tags.has(w.tag)) continue;
+    for (const e of weekEinsaetze(w)) if (gleicherName(e.name, name) && !meineSchicht(e, name, maId)) fremd.add(w.tag + "|" + e.id);
+  }
+  return fremd.size ? liste.filter((s) => !(s && s.einsatz && fremd.has(s.einsatz.weekTag + "|" + s.einsatz.id))) : liste;
+}
+
 /** Ses Schichten du jour de `jetzt` (celles qui y COMMENCENT). */
 function tagesSchichten(data, name, maId, jetzt) {
   const week = aktuelleWoche(data, jetzt);
@@ -48,17 +80,17 @@ function tagesSchichten(data, name, maId, jetzt) {
   const heute = isoDay(jetzt);
   const alle = weekEinsaetze(week);
   return alle
-    .filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e))
+    .filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e))
     .filter((e) => { const d = dayDate(week.monday, e.tag); return d && isoDay(d) === heute; })
     .map((e) => {
       const dd = dayDate(week.monday, e.tag);
-      const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !gleicherName(x.name, name) && schichtFindetStatt(x))
+      const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !meineSchicht(x, name, maId) && schichtFindetStatt(x))
         .map((x) => ({ id: x.id, name: x.name, funktion: x.funktion || "" }));
       let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
-      return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "",
+      const von = e.von || abZeit(e.uhrzeit);   /* AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit) */ return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
         uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
-        sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
-        ref: checkinRef(week, e, maId), dd, startIso: schichtStartIso(dd, e.von) };
+        sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && sakraBinIch(sak, { eins: alle, block: e.block, tag: e.tag }, name, maId)),   /* n°457 : AUS ou sans maId = gleicherName(sak.name, name), comme avant */
+        ref: checkinRef(week, e, maId), dd, startIso: von ? schichtStartIso(dd, von) : null };   // A2-ma-04 : sans heure, rien n'est mesuré (H1) — jamais 07:00 inventé
     })
     .sort((a, b) => String(a.von).localeCompare(String(b.von)));
 }
@@ -69,26 +101,29 @@ export function schichtPhase(s, jetzt = new Date()) {
   const hm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
   const v = hm(s.von), b = hm(s.bis);
   if (v == null) return { phase: "vor", prozent: 0 };
-  const jetztMin = jetzt.getHours() * 60 + jetzt.getMinutes() + (s.vortag ? 24 * 60 : 0);   // H1 : commencée hier
+
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
-  if (jetztMin < v) return { phase: "vor", prozent: 0, minuten: v - jetztMin };
-  if (jetztMin >= ende) return { phase: "nach", prozent: 100 };
-  return { phase: "laeuft", prozent: Math.round(((jetztMin - v) / (ende - v)) * 100), minuten: ende - jetztMin };
+  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return d.getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  if (t >= t1) return { phase: "nach", prozent: 100 };
+  return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
 }
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
-export function wocheMoSo(data, name, jetzt = new Date()) {
-  const week = aktuelleWoche(data, jetzt);
+export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
+  const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
-  const eins = week && name ? weekEinsaetze(week).filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e)) : [];
+  const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
+  // R-MA1 (19.12, clé ma:sicht_nur_ich_1219, AUS = rien) : une case à SON nom sans maId (ou un compte sans maId) n'est pas attribuable —
+  // la semaine n'est pas lue : chaque jour le porte (`ohneId`), WocheKarte dit « nicht gelesen », jamais « 0 Schichten / frei ».
+  const ohneId = nurIchAn() && week && name ? weekEinsaetze(week).some((e) => e && gleicherName(e.name, name) && schichtFindetStatt(e) && (!clean(e.maId || "") || !clean(maId || ""))) : false;
   return WT.map((kurz, i) => {
     const d = new Date(montag); d.setDate(montag.getDate() + i);
     const iso = isoDay(d);
-    const drin = week ? eins.filter((e) => { const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
+    const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 
@@ -182,13 +217,14 @@ export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
 /** La Fahrgemeinschaft de CETTE Schicht (même jour, même Baustelle si elle est dite), et sa réponse. */
 export function fgDerSchicht(fgListe, { maId = "", name = "", datum = "", baustelle = "" } = {}) {
   const clean = (s) => String(s || "").trim().toLowerCase();
-  const ich = (x) => x && ((maId && x.maId === maId) || (name && clean(x.name) === clean(name)));
-  const key = maId || clean(name);
+  const nurId = nurIchAn();   // I157c (retour I156) : AN, la Fahrgemeinschaft est à moi par mon maId seul (jamais par le nom de l'homonyme)
+  const ich = (x) => x && (nurId ? meineId(x.maId, maId) : ((maId && x.maId === maId) || (name && clean(x.name) === clean(name))));
+  const key = nurId ? String(maId || "").trim() : maId || clean(name);
   const L = (fgListe || []).filter((f) => f && String(f.datum || "") === datum && (f.status === "Bestätigt" || f.status === "Problem")
     && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)));
   const fg = L.find((f) => !baustelle || !f.baustelle || clean(f.baustelle) === clean(baustelle)) || L[0] || null;
   if (!fg) return null;
-  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || k === clean(name));
+  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || (!nurId && k === clean(name)));
   return { fg, binFahrer: !!ich(fg.fahrer), zugesagt: !!(fg.empfangen || {})[key], abgesagt: eigen(fg.absagen) };
 }
 

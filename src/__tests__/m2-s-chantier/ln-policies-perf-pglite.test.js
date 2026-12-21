@@ -31,8 +31,9 @@ const NEU = (t) => `
                 where l.id = ${t}.ln_id
                   and l.sakra_mitarbeiter_id = (select public.eigene_mitarbeiter_id())));`;
 
+const MIG = "20261112418570_itfails_c2_ln_policies_vorab.sql";   // ln-13 (M1.ba-04) : ce banc garde le monde d'AVANT, le vert d'après est au bloc ln-13
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: [MIG] });
   const B1 = await w("insert into public.baustellen (name) values ('BS A') returning id");
   await db.exec("set session_replication_role = replica");   // semis en masse : sans déclencheurs
   await q("insert into public.mitarbeiter (source_key, name) select 'm'||g, 'M '||g from generate_series(1,300) g");
@@ -59,10 +60,28 @@ describe("ln-13 · ln_schichten_select / ln_baustellen_select : le porteur de ln
     expect(quals.find((r) => r.tablename === "ln_schichten").qual).toMatch(/^\(EXISTS/);
     expect(quals.find((r) => r.tablename === "ln_baustellen").qual).toMatch(/^\(EXISTS/);
   });
-  it.fails("S-CHANTIER ln-13 : ln_schichten_select et ln_baustellen_select sortent par authorize('ln.select') AVANT la sous-requête, comme ln_dateien_select", async () => {
-    const quals = await q("select qual from pg_policies where schemaname = 'public' and policyname in ('ln_schichten_select','ln_baustellen_select')");
-    for (const r of quals) expect(r.qual).toMatch(/^\(\( SELECT authorize\('ln\.select'/);
-  });
+  it("S-CHANTIER ln-13 (corrigé : 20261112418570) : ln_schichten_select et ln_baustellen_select sortent par authorize('ln.select') AVANT la sous-requête, comme ln_dateien_select — monde complet, mêmes lignes vues", async () => {
+    const avec = await basisAufbauen();   // toutes les migrations ; ce fichier garde sinon le monde SANS 418570 (constat, preuve)
+    try {
+      const qa = async (s2, p) => (await avec.query(s2, p)).rows;
+      const quals = await qa("select tablename, qual from pg_policies where schemaname = 'public' and policyname in ('ln_schichten_select','ln_baustellen_select') order by 1");
+      expect(quals.length).toBe(2);
+      for (const r of quals) expect(r.qual, r.tablename).toMatch(/^\(\( SELECT authorize\('ln\.select'/);
+      const B = (await qa("insert into public.baustellen (name) values ('BS V') returning id"))[0].id;
+      await qa("insert into public.mitarbeiter (source_key, name) values ('v1', 'V 1'), ('v2', 'V 2')");
+      await qa("update public.profiles set mitarbeiter_uuid = (select id from public.mitarbeiter where source_key = 'v1') where id = $1", [KONTEN.ma.sub]);
+      await qa(`insert into public.schichten (baustelle_id, datum, source_key) select $1, date '2026-01-01' + g, 'plan:V:'||g from generate_series(1,4) g`, [B]);
+      await qa(`insert into public.leistungsnachweise (schicht_id, baustelle_id, sakra_mitarbeiter_id, status, source_key)
+                select s.id, s.baustelle_id, m.id, 'eingereicht', 'kv:'||s.source_key from public.schichten s
+                  join public.mitarbeiter m on m.source_key = case when s.source_key like '%:1' then 'v1' else 'v2' end where s.source_key like 'plan:V:%'`);
+      await qa("insert into public.ln_schichten (ln_id, schicht_id) select id, schicht_id from public.leistungsnachweise");
+      await qa("insert into public.ln_baustellen (ln_id, baustelle_id, typ) select id, baustelle_id, 'manuell' from public.leistungsnachweise");
+      for (const t of ["ln_schichten", "ln_baustellen"]) {
+        expect(await als(avec, "lnb", async () => (await qa(`select count(*)::int c from public.${t}`))[0].c), t + " lnb").toBe(4);
+        expect(await als(avec, "ma", async () => (await qa(`select count(*)::int c from public.${t}`))[0].c), t + " ma").toBe(1);
+      }
+    } finally { await avec.close(); }
+  }, 180000);
   it("PREUVE DU CORRECTIF (transaction annulée) : mêmes lignes vues (lnb 20 000, ma les siennes), le plan du porteur de ln.select ne relit plus leistungsnachweise en entier", async () => {
     const sql = (t) => `select count(*)::int c from public.${t}`;
     const vor = {}, nach = {};

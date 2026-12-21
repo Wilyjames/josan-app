@@ -31,8 +31,10 @@ export const KAPITEL_CHEFIN = Object.freeze([
         satz: "Die Dashboards je Abteilung zeigen, was jede Abteilung offen hat." },
       { id: "dashboard", anker: "gf.ma-dashboard", geste: "lesen",
         satz: "Das Mitarbeiter-Dashboard zeigt jede Person mit ihren Stunden, Abwesenheiten und Hinweisen." },
-      { id: "berichte", anker: "gf.berichte", geste: "lesen",
-        satz: "Die Berichte der Abteilungen kommen hier an. Ein kritischer Bericht steht oben." },
+      // 11.11.2026 (audit, mesuré à l'écran) : les Berichte ne sont plus dans le Zahlen-Cockpit, ils ont
+      // leur propre écran (« Berichte » im Menü) : l'étape le DIT.
+      { id: "berichte", anker: null, geste: "lesen",
+        satz: "Die Berichte der Abteilungen haben ihren eigenen Schirm: „Berichte“ im Menü. Ein kritischer Bericht steht dort oben." },
     ],
     merke: [
       "Das Cockpit rechnet nicht selbst. Es liest dieselbe Warteschlange wie jeder andere Bildschirm.",
@@ -44,7 +46,7 @@ export const KAPITEL_CHEFIN = Object.freeze([
   {
     id: "gf-entscheiden", profil: P, modul: "Kompass", ic: "⚖", sicht: "gfcockpit", minuten: 3,
     titel: "Entscheiden, was bei dir liegt",
-    wozu: "Manche Entscheidungen kann nur die Geschäftsführung treffen: eine Ausnahme, ein Nachtrag, eine Freigabe. Du entscheidest, verschiebst mit Datum oder lehnst mit Grund ab.",
+    wozu: "Manche Entscheidungen kann nur die Geschäftsführung treffen: eine Ausnahme, ein Nachtrag, eine Freigabe. Du entscheidest, vertagst oder gibst die Aufgabe weiter.",
     schritte: [
       { id: "kompass", anker: "kompass-gfcockpit", geste: "lesen",
         satz: "Oben stehen die Fälle, die eine Entscheidung von dir brauchen." },
@@ -52,10 +54,12 @@ export const KAPITEL_CHEFIN = Object.freeze([
         satz: "Eine Aufgabe nennt den Fall, wer ihn trägt und bis wann." },
       { id: "oeffnen", anker: "kompass-aufgabe-oeffnen", geste: "lesen",
         satz: "„Öffnen“ bringt dich an die Stelle, an der du entscheidest." },
-      { id: "vertagen", anker: "kompass-aufgabe-vertagen", geste: "lesen",
-        satz: "„Verschieben“ trägt ein Datum. An diesem Tag kommt die Aufgabe zurück." },
-      { id: "ablehnen", anker: "kompass-aufgabe-ablehnen", geste: "lesen",
-        satz: "„Ablehnen“ verlangt einen Grund. Eine Pflicht bleibt trotzdem bestehen." },
+      // 11.11.2026 (audit, mesuré à l'écran) : le Kompass du cockpit n'a que « Öffnen » ; « Vertagen »
+      // vit dans la Lage (« Assistenz »), sous « Alle Aufgaben ». Ces deux étapes se DISENT.
+      { id: "vertagen", anker: null, geste: "lesen",
+        satz: "Was heute nicht dran ist, vertagst du in der Lage („Assistenz“), unter „Alle Aufgaben“. Die Aufgabe kommt zurück." },
+      { id: "ablehnen", anker: null, geste: "lesen",
+        satz: "Ein Nein löscht keine Pflicht: Solange der Fakt besteht, bleibt die Aufgabe in deinem Kompass." },
       { id: "zuweisen", anker: "gf.aufgabe-neu", geste: "tippen",
         satz: "Was eine andere Abteilung lösen soll, weist du ihr als Aufgabe zu, mit Frist.",
         beweis: { art: "anker_da", anker: "gf.aufgabe-zuweisen" } },
@@ -71,7 +75,8 @@ export const KAPITEL_CHEFIN = Object.freeze([
     ],
   },
   {
-    id: "gf-bericht-lesen", profil: P, modul: "Berichte", ic: "📣", sicht: "gfcockpit", minuten: 2,
+    // 11.11.2026 (audit) : l'écran des Berichte est la vue « berichte » ; le chapitre s'y ouvre.
+    id: "gf-bericht-lesen", profil: P, modul: "Berichte", ic: "📣", sicht: "berichte", minuten: 2,
     titel: "Einen Bericht lesen und beantworten",
     wozu: "Ein Bericht aus einer Abteilung braucht eine Antwort: gelesen, eine Aufgabe daraus, oder beides.",
     schritte: [
@@ -89,7 +94,7 @@ export const KAPITEL_CHEFIN = Object.freeze([
       { id: "gelesen", anker: "bericht-leser-gelesen", geste: "lesen",
         satz: "„Gelesen“ hält fest, dass du ihn gelesen hast. Der Absender sieht es." },
       { id: "schliessen", anker: "bericht-leser-schliessen", geste: "lesen",
-        satz: "Schließen führt zurück ins Cockpit." },
+        satz: "Schließen führt zurück zu den Berichten." },
     ],
     merke: [
       "Ein gelesener Bericht ist noch nicht beantwortet. Die Antwort ist eine Aufgabe oder eine Entscheidung.",

@@ -43,7 +43,7 @@
 //  CE QUE LE TICK D'ADAPTATION DU 03.09.2026 A CORRIGÉ DANS L'INSTRUMENT.
 //  Aucune ligne de l'application n'a bougé : la sonde seule était fausse.
 //  (Cadre de la nuit : 32 mesureurs, 245 défauts dont 73 graves confirmés,
-//  registre K-1452..K-1524 ; dossier de règles K-1525..K-1542 clos, Wilfrid
+//  registre K-1452..K-1524 ; dossier de règles K-1525..K-1542 clos, Proprietaire
 //  a retenu toutes les recommandations ; 45 réparateurs ont refermé la
 //  quasi-totalité — docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md. Les
 //  tests des agents vivent sous src/**/__tests__/agenten-<territoire>-*.test.js

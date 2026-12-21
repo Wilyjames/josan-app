@@ -107,7 +107,7 @@ CELLULE DU WOCHENPLAN, MATERIAL, KOMBINATIONEN : recettes ecrites mais NON jouab
 
 6 · COORDINATION AVEC S1. Le CONTENU du Schicht-Detail est la mission S1 (clause 231 : le Schicht-Detail est la source de tous les documents). Je n ai touche que son rendu, ses ancres et les trois motifs de refus de ses portes de saisie. S1 doit GARDER les 45 ancres en place quand il changera le contenu, et en ajouter pour ses zones neuves dans la meme grammaire (schicht-detail.<zone>[.<geste>]) : une recette du registre qui perd son ancre redevient un rapprochement de mots.
 
-7 · RIEN N A ETE VU A L OEIL. Aucun navigateur n a ete ouvert, conformement a ma consigne. Ce qui ne se mesure ni dans la feuille ni dans la structure rendue — l equilibre reel d un ecran, une densite trop serree, un alignement qui saute — reste pour la mission P4 et pour le regard de Wilfrid.
+7 · RIEN N A ETE VU A L OEIL. Aucun navigateur n a ete ouvert, conformement a ma consigne. Ce qui ne se mesure ni dans la feuille ni dans la structure rendue — l equilibre reel d un ecran, une densite trop serree, un alignement qui saute — reste pour la mission P4 et pour le regard de Proprietaire.
 
 8 · UN CHOIX A TRANCHER, POUR MEMOIRE. audit-knopf-ohne-grund dispense NOMMEMENT de motif un bouton desactive parce qu un champ de saisie est encore vide. J ai quand meme pose les trois motifs manquants du Schicht-Detail, parce que la clause 228 demande l etat « desactive avec title » sans exception. Si la maison prefere la dispense, ces trois title sont a retirer et les trois clefs a effacer des cinq langues ; je ne l ai pas suppose.
 

@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — RÉPONDRE À UN MESSAGE PRÉCIS dans le fil Mitarbeiter ↔ Disposition (Wilfrid : « dans Team, pour les
+//  09.11.2026 · KOMM-12 — RÉPONDRE À UN MESSAGE PRÉCIS dans le fil Mitarbeiter ↔ Disposition (Proprietaire : « dans Team, pour les
 //  Mitarbeiter et pour la Dispo, on doit pouvoir répondre à un message en particulier »).
 //  Le fil vit dans `msgs` de l'app (state:msgs → chat_kv_nachrichten, une ligne JSON par message) : la citation est un champ
 //  de plus du message, `zitat: { id, name, text }` — même forme que la citation des fils Dispo (modern.js zitatBauen).

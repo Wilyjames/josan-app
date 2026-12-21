@@ -2,7 +2,7 @@
 //  SIM5 · A16 — LE STAND DE TOUTE LA SEMAINE, ET CELUI QUI A FINI EN FAIT
 //  PARTIE.
 //
-//  L'ORDRE. Wilfrid, 23.10.2026 à 04 h 43 (CONSIGNES-SIM5 §0 bis, 38267cb2f,
+//  L'ORDRE. Proprietaire, 23.10.2026 à 04 h 43 (CONSIGNES-SIM5 §0 bis, 38267cb2f,
 //  point (2)) : « panel des Mitarbeiter : Schichten bestätigt / pas encore ».
 //
 //  CE QUI EXISTAIT DÉJÀ, ET QUI NE SE REFAIT PAS. Le compte a UN SEUL JUGE

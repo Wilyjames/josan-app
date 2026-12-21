@@ -23,7 +23,7 @@ describe("① la table des Zuordnungen écrit ses dates TT.MM.JJJJ", () => {
   });
 });
 
-describe("② « ⏰ Noch aktuell » reste peint pour tout profil qui voit l'Übersicht (le masquer est une décision POUR WILFRID)", () => {
+describe("② « ⏰ Noch aktuell » reste peint pour tout profil qui voit l'Übersicht (le masquer est une décision POUR PROPRIETAIRE)", () => {
   it("le geste est là pour unterkunft comme pour teamleiter — la porte, elle, refuse toujours qui n'écrit pas", () => {
     for (const drole of ["unterkunft", "teamleiter"])
       expect(renderToStaticMarkup(createElement(UnterkunftUebersicht, { unterkuenfte: [HAUS], zuordnungen: [], vertraege: [], zahlungen: [],

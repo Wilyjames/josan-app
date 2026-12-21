@@ -9,7 +9,7 @@ import { tankUebersicht, mahnStufeZu } from "../../kraftstoff/tankHeld.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
-const MA = { maId: "m1", maName: "Dorian Hellmann", name: "Dorian Hellmann" };
+const MA = { maId: "m1", maName: "Enno Sandmark", name: "Enno Sandmark" };
 const demande = (extra = {}) => ({ ...MA, besonderheit: true, besonderheitGrund: "Werkstatt", ...extra });
 const leit = async (id) => (await kraftstoffRepository.leitstand()).anfragen.find((a) => a.id === id);
 const mien = async (id) => (await kraftstoffRepository.uebersicht("m1")).anfragen.find((a) => a.id === id);
@@ -81,7 +81,7 @@ describe("TK-05 / TK-03 · Beleg einreichen puis nachreichen : fuel voit deux pi
     const nach1 = await mien(id);
     expect(belegFehlt(nach1)).toBe(false);
     expect(nach1.beleg.dateien).toEqual(["d1"]);
-    await kraftstoffRepository.belegErgaenzen({ transaktionId: tx.id, dateiId: "d2" }, "Dorian Hellmann");
+    await kraftstoffRepository.belegErgaenzen({ transaktionId: tx.id, dateiId: "d2" }, "Enno Sandmark");
     expect((await mien(id)).beleg.dateien).toEqual(["d1", "d2"]);
     expect((await leit(id)).beleg.dateien).toEqual(["d1", "d2"]);
   });
@@ -104,7 +104,7 @@ describe("TK-07 · message sur une KA : le MA écrit dans le fil de la transacti
     const id = await einreichen();
     await freigeben(id);
     const tx = (await mien(id)).transaktion;
-    await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "ma", name: "Dorian Hellmann", text: "Beleg kommt heute Abend" });
+    await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "ma", name: "Enno Sandmark", text: "Beleg kommt heute Abend" });
     const u = await kraftstoffRepository.uebersicht("m1");
     expect(u.chats.map((c) => c.text)).toContain("Beleg kommt heute Abend");
     const l = await kraftstoffRepository.leitstand();

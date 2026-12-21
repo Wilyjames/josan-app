@@ -4,7 +4,7 @@
 //  Wortlaut (grand scénario n°8) : « Fahrgemeinschaft → dissoute / invalide ».
 //
 //  Mesuré avant correction, FINALTEST-BAU-009 du 10.08 passée en Storniert,
-//  FG confirmée (Dorian Hellmann conducteur, Milan Alder passager) :
+//  FG confirmée (Enno Sandmark conducteur, Sverre Morgental passager) :
 //
 //                              avant storno    après storno
 //    maFgStatusAm(Dorian)        fahrer          fahrer      ← inchangé
@@ -27,29 +27,29 @@ const DATUM = "2026-08-10";
 const mkFg = (over = {}) => ({
   id: "FG1", status: "Bestätigt", datum: DATUM, baustelle: "FINALTEST-BAU-009",
   fahrzeugId: "privat", plaetze: 3,
-  fahrer: { maId: "ma-1", name: "Dorian Hellmann" },
-  mitfahrer: [{ maId: "ma-2", name: "Milan Alder" }],
+  fahrer: { maId: "ma-1", name: "Enno Sandmark" },
+  mitfahrer: [{ maId: "ma-2", name: "Sverre Morgental" }],
   ...over,
 });
 
 const eintrag = (name, status = "", baustelle = "FINALTEST-BAU-009") => ({ name, baustelle, status });
-const ALLE_DA = [eintrag("Dorian Hellmann"), eintrag("Milan Alder")];
-const ALLE_WEG = [eintrag("Dorian Hellmann", "Storniert"), eintrag("Milan Alder", "Storniert")];
-const HALB = [eintrag("Dorian Hellmann", "Storniert"), eintrag("Milan Alder")];
+const ALLE_DA = [eintrag("Enno Sandmark"), eintrag("Sverre Morgental")];
+const ALLE_WEG = [eintrag("Enno Sandmark", "Storniert"), eintrag("Sverre Morgental", "Storniert")];
+const HALB = [eintrag("Enno Sandmark", "Storniert"), eintrag("Sverre Morgental")];
 
 describe("S-077 · l'effet d'une annulation sur un covoiturage", () => {
   it("① plus personne sur le chantier ce jour-là → la FG est DISSOUTE", () => {
     const w = fgStornoWirkung(mkFg(), { eintraege: ALLE_WEG });
     expect(w.wirkung).toBe("aufloesen");
-    expect(w.weg.map((p) => p.name)).toEqual(["Dorian Hellmann", "Milan Alder"]);
+    expect(w.weg.map((p) => p.name)).toEqual(["Enno Sandmark", "Sverre Morgental"]);
     expect(w.bleiben).toHaveLength(0);
   });
 
   it("② il en reste un → « Problem » : quelqu'un doit réorganiser", () => {
     const w = fgStornoWirkung(mkFg(), { eintraege: HALB });
     expect(w.wirkung).toBe("pruefen");
-    expect(w.weg.map((p) => p.name)).toEqual(["Dorian Hellmann"]);
-    expect(w.bleiben.map((p) => p.name)).toEqual(["Milan Alder"]);
+    expect(w.weg.map((p) => p.name)).toEqual(["Enno Sandmark"]);
+    expect(w.bleiben.map((p) => p.name)).toEqual(["Sverre Morgental"]);
   });
 
   it("③ tout le monde encore planifié → on ne touche à RIEN", () => {
@@ -67,7 +67,7 @@ describe("S-077 · l'effet d'une annulation sur un covoiturage", () => {
   it("⑤ la lecture du plan est CELLE de fgAktualitaet — jamais une deuxième", () => {
     const fg = mkFg();
     const namen = nochGeplantNamen(fg, HALB);
-    expect([...namen]).toEqual(["milan alder"]);
+    expect([...namen]).toEqual(["sverre morgental"]);
     // et le constat classique dit la même chose des mêmes gens
     const p = fgAktualitaet(fg, { eintraege: HALB, fahrzeuge: [] });
     expect(p.some((x) => x.typ === "fahrer_ausgefallen")).toBe(true);
@@ -75,7 +75,7 @@ describe("S-077 · l'effet d'une annulation sur un covoiturage", () => {
   });
 
   it("⑥ déplacé sur un AUTRE chantier vaut retiré — il ne conduit pas ici", () => {
-    const ailleurs = [eintrag("Dorian Hellmann", "", "FINALTEST-BAU-010"), eintrag("Milan Alder", "Storniert")];
+    const ailleurs = [eintrag("Enno Sandmark", "", "FINALTEST-BAU-010"), eintrag("Sverre Morgental", "Storniert")];
     expect(fgStornoWirkung(mkFg(), { eintraege: ailleurs }).wirkung).toBe("aufloesen");
   });
 });
@@ -123,14 +123,14 @@ describe("S-077 · le ciblage : annuler le lundi ne dissout pas le mardi", () =>
 //  cascade tenait l'entité à statut, et laissait intacte la Fahrt que
 //  l'Einsatzplanung crée à la main — celle que le Fuhrpark lit. Sur la
 //  Schicht annulée à 01:29, la carte affichait encore, sans un mot :
-//  « 🚗 FINALTEST-BAU-007 · 05:30 · Fahrer Dorian Hellmann · DA-AB 1070 ·
+//  « 🚗 FINALTEST-BAU-007 · 05:30 · Fahrer Enno Sandmark · DA-AB 1070 ·
 //  FINALTEST-MA-04 ». Deux hommes et une voiture de société pointés sur
 //  un chantier qui n'existe plus.
 // ============================================================
 const mkFahrt = (over = {}) => ({
   id: "F1", datum: DATUM, baustelle: "FINALTEST-BAU-007",
   abfahrtZeit: "05:30", fahrzeugId: "imp-da-ab-1070", plaetze: 3,
-  fahrerId: "dorian-hellmann", fahrerName: "Dorian Hellmann",
+  fahrerId: "enno-sandmark", fahrerName: "Enno Sandmark",
   mitfahrer: [{ maId: "fx12lpp", name: "FINALTEST-MA-04" }],
   ...over,
 });
@@ -139,28 +139,28 @@ const eintragBau7 = (name, status = "") => eintrag(name, status, "FINALTEST-BAU-
 describe("S-077 · la Fahrt manuelle suit la même règle", () => {
   it("⑫ la Schicht annulée → la Fahrt est signalée (elle n'a pas de statut à basculer)", () => {
     const w = fahrtStornoWirkung(mkFahrt(), { eintraege: [
-      eintragBau7("Dorian Hellmann", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert")] });
+      eintragBau7("Enno Sandmark", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert")] });
     expect(w.wirkung).toBe("aufloesen");
-    expect(w.weg.map((p) => p.name)).toEqual(["Dorian Hellmann", "FINALTEST-MA-04"]);
+    expect(w.weg.map((p) => p.name)).toEqual(["Enno Sandmark", "FINALTEST-MA-04"]);
   });
 
   it("⑬ le conducteur d'une Fahrt s'appelle `fahrerName` — il compte comme les autres", () => {
     const w = fahrtStornoWirkung(mkFahrt(), { eintraege: [
-      eintragBau7("Dorian Hellmann", "Storniert"), eintragBau7("FINALTEST-MA-04")] });
+      eintragBau7("Enno Sandmark", "Storniert"), eintragBau7("FINALTEST-MA-04")] });
     expect(w.wirkung).toBe("pruefen");
-    expect(w.weg.map((p) => p.name)).toEqual(["Dorian Hellmann"]);
+    expect(w.weg.map((p) => p.name)).toEqual(["Enno Sandmark"]);
     expect(w.bleiben.map((p) => p.name)).toEqual(["FINALTEST-MA-04"]);
   });
 
   it("⑭ la Schicht a lieu → aucun signalement", () => {
     expect(fahrtStornoWirkung(mkFahrt(), { eintraege: [
-      eintragBau7("Dorian Hellmann"), eintragBau7("FINALTEST-MA-04")] }).wirkung).toBe("unberuehrt");
+      eintragBau7("Enno Sandmark"), eintragBau7("FINALTEST-MA-04")] }).wirkung).toBe("unberuehrt");
   });
 
   it("⑮ l'index de l'écran ne retient que les Fahrten touchées", () => {
     const m = fahrtenOhneSchicht({ fahrten: [mkFahrt(), mkFahrt({ id: "F2", baustelle: "FINALTEST-BAU-010" })],
-      eintraege: [eintragBau7("Dorian Hellmann", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert"),
-        eintrag("Dorian Hellmann", "", "FINALTEST-BAU-010"), eintrag("FINALTEST-MA-04", "", "FINALTEST-BAU-010")] });
+      eintraege: [eintragBau7("Enno Sandmark", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert"),
+        eintrag("Enno Sandmark", "", "FINALTEST-BAU-010"), eintrag("FINALTEST-MA-04", "", "FINALTEST-BAU-010")] });
     expect([...m.keys()]).toEqual(["F1"]);
     expect(m.get("F1").wirkung).toBe("aufloesen");
   });

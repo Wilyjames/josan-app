@@ -119,7 +119,7 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
     // `sendAntrag` n'appelle que `notificationsRepository.sende` avec
     // `typ:"antrag_neu"` — le chat reste à 0 nouveau message (cellule
     // « Chat/Anschläge » du scénario).
-    const bloc = APP.match(/for\(const\[i,an\]of\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);
+    const bloc = APP.match(/for\(const an of new Set\(\[\.\.\.antragGlockenEmpfaenger\(typ\)\.map\(d=>"dispo:"\+d\),\.\.\.\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);   // 11.11.2026 (lot C, P005-02) : la boucle suit la règle de la maison, sans retirer un destinataire d avant
     expect(bloc, "la boucle des cloches").toBeTruthy();
     expect(bloc[0]).toMatch(/typ:"antrag_neu"/);
     expect(bloc[0], "aucun message de chat au dépôt").not.toMatch(/setMsgs/);
@@ -127,7 +127,9 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
 
   it("⑩ l'Einsatzleiter ne voit toujours que Urlaub et Krank — le « sonstige » est au Teamleiter", () => {
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
-    expect(APP).toContain("return siehtAltAntrag(drole,a.typ);");
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) fait passer Nachmeldung et Reklamation par
+    // darfZeitMeldungEntscheiden ; pour les autres types, dont « sonstige », c est toujours siehtAltAntrag.
+    expect(APP).toContain("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);");
     expect(siehtAltAntrag("einsatzleiter", "sonstige")).toBe(false);
     expect(siehtAltAntrag("einsatzleiter", "urlaub")).toBe(true);
     expect(siehtAltAntrag("einsatzleiter", "krank")).toBe(true);
@@ -146,7 +148,7 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     expect(APP, "le dépôt le REPREND au lieu d'en forger un neuf").toMatch(
       /const antragId=payload\.entwurfId\|\|\("a"\+Date\.now\(\)\);/);
     expect(APP, "et un id déjà déposé n'écrit pas de seconde ligne").toMatch(
-      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return;\}/);
+      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);   // ma-audit-fix-1208 (B1/G1) : la porte rend un verdict ; le rejeu reste un succès sans seconde ligne
   });
 
   it("⑫ l'heure est celle du GESTE, pas celle de l'écriture", () => {
@@ -165,7 +167,7 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     // Ce que ⑫ mesure — `erstellt` vient du GESTE, et `...payload` ne le
     // réécrit pas avec un `undefined` — est inchangé. La borne suit le code ;
     // elle ne se desserre pas d'un cran, et elle nomme sa nouvelle sortie.
-    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\};/);
+    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\}(?:,me\))?;/);   // 23.11 : HF 22.11 (d9e14eee70) emballe l'objet dans antragMitMaId(…,me)
     expect(APP, "et c'est CET objet-là qui part à la porte")
       .toMatch(/const tor=await abwesenheitTor\.erfassen\(\{neu,schreibe:setAntraege\}\);/);
   });

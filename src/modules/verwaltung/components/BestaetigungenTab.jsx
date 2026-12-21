@@ -35,7 +35,7 @@ import { CONF2_KEY, RUECK_KEY } from "../../bestaetigung/repository.js";
 // maison le peint ROUGE. Les mots et les couleurs viennent desormais de
 // logic.js, avec les cinq etats — trois vocabulaires pour un fait, c est le
 // n°97, et le jour ou un etat s ajoute cet ecran le saura. P041-V5 : idem pour les cinq canaux (BESTAETIGUNG_QUELLEN) — `kanalWort`.
-import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js";
+import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 // La lecture est PURE et vit à part (un fichier de composant n'exporte que
 // des composants) : elle se joue au banc sans monter l'écran.
 import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js"; const kanalWort = (q) => q === "whatsapp" ? tt("💬 WhatsApp") : q === "telefon" ? "☎ " + tt("Telefon") : q === "manuell" ? "✍ " + tt("Manuell erfasst") : q === "tausch" ? "⇄ " + tt("Schichttausch") : tt("📱 App");   // P041-V5
@@ -85,7 +85,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
     setConf2(c && typeof c === "object" ? c : {}); setRueck(Array.isArray(r) ? r : []);
   };
   const ma = (mitarbeiter || []).find((m) => m.id === maId) || null;
-  const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks }) : [];
+  const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks, maId: ma.id || null }) : [];   // HF 19.11 : la clé A22 par maId
   const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
   const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name) : [];
   const vertreten = zeilen.filter((z) => z.stellvertretend && z.rohStand === "bestaetigt");   // P042-3 : un refus saisi par procuration n'est pas une confirmation
@@ -170,7 +170,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
               {rueckZeilen.map((r) => (
                 <div key={r.id || (r.tag + "/" + (r.schichtKey || ""))} className="kf-item">
                   <div className="kf-item-h">
-                    <b className="kf-item-t">{r.tag} · {tt(STAND_WORT[r.antwort] || r.antwort || "—")}</b>
+                    <b className="kf-item-t">{anzeigeTag(r.tag)} · {tt(STAND_WORT[r.antwort] || r.antwort || "—")}</b>
                     <span className="kf-chip grau">{r.quelle === "telefon" ? "☎ " + tt("Telefon") : r.quelle && r.quelle !== "whatsapp" ? r.quelle : tt("💬 WhatsApp")}</span>
                     <span className="grow" />
                     <span>🖊 {r.erfasst_von || "—"}</span>

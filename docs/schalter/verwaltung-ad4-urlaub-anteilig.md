@@ -11,9 +11,13 @@ Eintrittsdatum ausdrücklich « Urlaub au prorata », gerechnet hat es niemand.
 - Client : `src/modules/verwaltung/urlaubAnteilig.js` (`AD4_SCHALTER`, `ad4UrlaubAnteiligAn`, `volleMonate`,
   `anteilRunden`, `anspruchAnteilig`, `urlaubsAnspruchStandardAnteilig`), gelesen mit `readFromKarte()`
   (`src/data/backendFlag.js`). Unter AUS gibt `urlaubsAnspruchStandardAnteilig(ma)` genau `urlaubsAnspruchStandard(ma)`.
-  Aufrufe (je eine Zeile, Zeilennummern unverändert) : `VerwaltungBereich.jsx` (Mitarbeiter-Akte « Urlaub » und
-  Tabelle « Urlaubskonten »), `maDesign2/stunden/Stunden.jsx` (Sicht des Mitarbeiters), `abwesenheit/useUrlaubVorschau.js`
-  (Vorschau « Rest vorher / nachher » auf der Antragskarte).
+  Aufruf (21.12, Prod 46d67593ac) : EIN Punkt, `urlaubAnspruchStandardFest` (`verwaltung/urlaubSaisieFest.js`) legt
+  `ad4Anteil` auf den Wert, den die Prod schon rechnet (Jahr des KONTOS). So gehen alle Bildschirme hindurch, die ihn
+  lesen : `VerwaltungBereich.jsx` (Mitarbeiter-Akte « Urlaub », Formular, Tabelle « Urlaubskonten »),
+  `maDesign2/stunden/Stunden.jsx` (Sicht des Mitarbeiters), `abwesenheit/useUrlaubVorschau.js` (Vorschau « Rest
+  vorher / nachher »), `verwaltung/urlaubAnspruch.js`, `lohn/components/AbwesenheitHinweise.jsx`, `BueroPersonal.jsx`.
+  Nicht hindurch (Prod ruft dort `urlaubsAnspruchStandard` direkt, wenn `verwaltung:urlaub_saisie_fest` AUS ist) :
+  `legacy/App.jsx` (eingefroren) und `abwesenheit/resturlaub.js`.
 
 ## Was EIN ändert
 - 1/12 des Jahresanspruchs je VOLLEM Vertragsmonat im angezeigten Jahr (Jahr von « jetzt ») :

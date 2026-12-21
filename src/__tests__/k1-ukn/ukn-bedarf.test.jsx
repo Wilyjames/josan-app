@@ -140,7 +140,7 @@ describe("K1-UNTERKUNFT-NAVI · Schirm « Bedarf »", () => {
     // Das Atterrissage bleibt bei « Entscheidung » (Décision 51) : nichts verschoben.
     expect(src).toMatch(/useState\("entscheidung"\)/);
     const css = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "utf8");
-    expect(css.split("\n").length - (css.endsWith("\n") ? 1 : 0)).toBe(21440);
+    expect(css.split("\n").length - (css.endsWith("\n") ? 1 : 0)).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(css).toMatch(/\$\{UK_BEDARF_CSS\}/);
   });
 });

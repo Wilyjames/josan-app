@@ -22,6 +22,7 @@
 //   ④ l'ordre des déclencheurs : trg_16 AVANT, trg_95 et le stand APRÈS.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { setzen, U } from "../w4/_ma-schreiben.js";
@@ -466,8 +467,8 @@ describe("⑤ rejouable", () => {
     await setzen(db, KEY, katalog(40));
     await q("update public.dokumente_kopf_stand set n = 4242 where key = $1", [KEY]);   // stand faux : la reprise le refait
     for (const f of ["20261030240000_ext17_dokumente_ein_parse.sql", "20261030240100_ext17_dokumente_kopf_stand.sql", "20261030240200_ext17_kopf_stand_ma_geste.sql"]) {
-      await db.exec(readFileSync(MIG + f, "utf8"));
-      await db.exec(readFileSync(MIG + f, "utf8"));
+      await db.exec(__anwenden(() => readFileSync(MIG + f, "utf8")));
+      await db.exec(__anwenden(() => readFileSync(MIG + f, "utf8")));
     }
     expect(await standAktuell()).toBe(true);
     expect((await q("select n from public.dokumente_kopf_stand where key = $1", [KEY]))[0].n).not.toBe(4242);

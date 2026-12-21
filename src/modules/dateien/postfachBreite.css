@@ -1,0 +1,22 @@
+/* ============================================================
+   HOTFIX 17.11.2026 (DIAG, ordre du propriétaire, « l'écran est devenu grossier ») —
+   Disposition › Baustellen-Postfach, au bureau. RETOUR AU STYLE PRÉVU, deux causes de la
+   feuille de base (src/styles.js, non touché : des bancs le citent par ligne) :
+   ① ≥ 900 px, `.lnp` se pose en grille à deux colonnes (aperçu à côté) avec
+     `align-items:start` (styles.js « L APERCU A COTE »). Sans aperçu, la règle du 02.10
+     (« la colonne de l'aperçu se réservait même sans aperçu : le Postfach s'arrêtait aux
+     deux tiers ») repasse `.lnp` en flex — mais `align-items:start` reste : chaque bloc
+     prend la largeur de son contenu, la rangée de filtres tombe à 4 colonnes sur 3 lignes,
+     un grand vide à droite. Ici : toute la largeur, comme voulu le 02.10.
+   ② La règle commune des « longues listes » (EXT-22, `.sec-b:has(>.drow)`, 560 px et
+     défilement interne) prend aussi la section « Leistungsnachweise & Rechnung », parce
+     qu'elle finit par la ligne du Rechnungs-Beleg (`.drow`) : tableau, LN-Postfach et cartes
+     tenaient dans une boîte de 560 px. Ce n'est pas une liste : la section reprend sa hauteur.
+   Spécificité (0,4,0)+ : gagne quel que soit l'ordre des feuilles (dev : <style> ; build : <link>).
+   ============================================================ */
+@media (min-width: 900px) {
+  .ln-mgmt.rf-dispo-postfach .lnp:not(:has(> .lnp-vorschau)) { align-items: stretch; }
+  /* la barre d'onglets garde sa taille d'avant (le contenu), comme les boutons */
+  .ln-mgmt.rf-dispo-postfach .lnp:not(:has(> .lnp-vorschau)) > .lnp-sichten { align-self: flex-start; }
+}
+.ln-mgmt.rf-dispo-postfach .sec-b:has(> .lnp) { max-height: none; overflow-y: visible; }

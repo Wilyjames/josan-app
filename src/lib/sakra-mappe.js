@@ -70,7 +70,7 @@ import { istLnwVorlage } from "./lnwVordruck.js";
 // reçoit `istSakra(data, name)`) : les avis réservés aux Sakra se lisent sous
 // les mêmes jetons dans la Mappe et dans le Schwarzes Brett.
 import { istSakra as istSakraVon } from "../modules/ln/logic.js";
-import { lnRecMitInhalt } from "../modules/ln/logic.js";
+import { lnRecMitInhalt } from "../modules/ln/logic.js"; import { naechsteSchichtenVon, istSakraPerson } from "./homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé AUS)
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
@@ -110,7 +110,7 @@ const tagVon = (d) => isoDay(d instanceof Date ? d : new Date(d));
  * nuit). La Mappe les rend TOUTES, dans l'ordre de départ : n'en montrer
  * qu'une serait décider à la place de l'homme laquelle compte.
  */
-export function schichtenHeute(data, name, jetzt = new Date()) {
+export function schichtenHeute(data, name, jetzt = new Date(), maId = "") {   // n°139 : maId (sous la clé ma:homonym_rest_maid_1121)
   if (!data || !Array.isArray(data.weeks)) return nichtGemessen();
   const n = txt(name);
   if (!n) return nichtGemessen();
@@ -127,7 +127,7 @@ export function schichtenHeute(data, name, jetzt = new Date()) {
   const gesternBeginn = new Date(tagBeginn); gesternBeginn.setDate(gesternBeginn.getDate() - 1);
   const gestern = tagVon(gesternBeginn);
   const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(clean(hm)); return m ? (+m[1]) * 60 + (+m[2]) : null; };
-  const liste = nextShifts(data, n, new Date(gesternBeginn.getTime() + 6 * 36e5))
+  const liste = naechsteSchichtenVon(data, n, maId, new Date(gesternBeginn.getTime() + 6 * 36e5))
     .filter((e) => {
       const t = tagVon(dayDate(e.monday, e.tag));
       if (t === heute) return true;
@@ -187,7 +187,7 @@ export function kontakteDerSchicht(e, zusatz) {
     if (!k) continue;
     const art = txt(k.art);
     aus.push({ name: txt(k.name), art, label: KONTAKT_LABEL[art] || art,
-      telefon: txt(k.telefon), quelle: "zusatz" });
+      telefon: txt(k.tel || k.telefon), quelle: "zusatz" });   // 13.11 · A3-lib-12 : le Zusatz range le numéro sous `tel` (zusatz.js:297)
   }
   if (!zusatz && !ap) return nichtGemessen();
   return { gemessen: true, liste: aus };
@@ -263,7 +263,7 @@ export function checklisteDerBaustelle(quelle) {
 /**
  *  07.10.2026 — LA CHECKLISTE DE LA SCHICHT, LUE DANS SON DOCUMENT.
  *
- *  LE FAIT, signalé par Wilfrid (« même checkliste n'existe pas chez
+ *  LE FAIT, signalé par Proprietaire (« même checkliste n'existe pas chez
  *  franknami ») et mesuré : la section lisait `quellen.checkliste`, et AUCUN
  *  appelant ne la donne. Elle disait donc « nicht gemessen » à tout le monde,
  *  toujours — une clé lue que personne n'écrit. Or la Checkliste existe :
@@ -381,7 +381,7 @@ export function einsaetzeDesDokuments(data, dok) {
   //
   //  Mesuré sur la démo : le LN de Karlsruhe Gbf porte `baustelle` =
   //  « 28.09-04.10.26|0 », mais sa grappe a DEUX Kästen, sur deux semaines.
-  //  Cette fonction ne lisait que le premier : Bertil Bornemann, Sakra (325
+  //  Cette fonction ne lisait que le premier : Mitarbeiter 71, Sakra (325
   //  BÜP) de la seconde semaine, n'était ni destinataire ni compétent pour sa
   //  zone, et le Bauüberwacher ne pouvait pas signer sur son appareil. La
   //  porte `nachfuehren` reçoit pourtant tous les Kästen, mais ne s'en sert que
@@ -549,7 +549,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 // ============================================================
 //  02.10.2026 — LES DOCUMENTS À SIGNER, TOUTES DATES CONFONDUES.
 //
-//  ÉLARGI AU-DELÀ DU LN sur le second constat de Wilfrid : « même checkliste
+//  ÉLARGI AU-DELÀ DU LN sur le second constat de Proprietaire : « même checkliste
 //  n existe pas chez franknami ». La cause est la même pour les trois : la
 //  Mappe « Heute » ne montre ses documents QUE pour la Schicht du jour. Une
 //  personne sans Schicht aujourd'hui (« Für heute steht keine Schicht in
@@ -557,7 +557,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 //  Kontrolle. Cette liste prend les trois modèles que la maison sait nommer
 //  (`wortDerVorlage`) ; un modèle inconnu n'y entre pas.
 //
-//  LE FAIT, signalé par Wilfrid : « celui qui reçoit le Leistungsnachweis
+//  LE FAIT, signalé par Proprietaire : « celui qui reçoit le Leistungsnachweis
 //  a-t-il un écran pour gérer et pour signer ? » Non. Mesuré dans la source :
 //   · l'écran « Leistungsnachweise » de la Sakra (SakraLnBereich) est le
 //     circuit d'AOÛT. Son hook lit `["ln","state"]`, les DÉPÔTS photo ou
@@ -756,8 +756,8 @@ export function sakraMappe(data, name, quellen = {}) {
   // Schicht aujourd'hui doit voir ce qu'elle a encore à signer, c'est même
   // exactement le cas qui la laissait sans rien.
   const zurUnterschrift = dokumenteZurUnterschrift(data, q.dokumente, q.person);
-  const sch = schichtenHeute(data, name, jetzt);
-  const istSakra = istSakraVon(data, name);
+  const sch = schichtenHeute(data, name, jetzt, q.person && q.person.maId);   // n°139 : AUS = par le nom, tel quel
+  const istSakra = istSakraPerson(data, name, q.person && q.person.maId);
   if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null, zurUnterschrift, istSakra };
   const schichten = sch.liste.map((e) => {
     const z = zusatzDerSchicht(data, e);

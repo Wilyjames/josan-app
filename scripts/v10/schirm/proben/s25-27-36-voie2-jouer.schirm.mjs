@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 — voie2 · S25/S27/S36 JOUES REELLEMENT (pas une reconnaissance).
 //  Seme la troupe manquante (Ionuț Barbu P-A2-MA3, Yusuf Demir P-A2-MA5 —
-//  Adem Kılıç/Grzegorz Wójcik/Daniel Frei sont deja semes par une voie
+//  Adem Kılıç/Grzegorz Wójcik/Dorian Frei sont deja semes par une voie
 //  voisine, jamais retouches ici), puis joue les actes reels a l'ecran :
 //  Stundenlöhne (Vertrag/StKl/Std), Urlaub-Verwaltung (Konto), Anträge
 //  (saisie bureau + decision), Verlauf. Chaque valeur lue est celle de

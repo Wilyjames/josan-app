@@ -32,7 +32,7 @@
 //  CE QUI RESTE, ET QUI N'EST PAS DE CE CORRECTIF. Côté base, `state:antraege`
 //  (qui porte les Krankmeldungen) reste lisible par tout compte connecté : une
 //  requête REST faite à la main passe outre l'écran. C'est une migration, donc
-//  la main de Wilfrid ; le constat est au compte rendu K8, section 6, ligne
+//  la main de Proprietaire ; le constat est au compte rendu K8, section 6, ligne
 //  « SZ:D5 partiel ».
 // ============================================================
 import { describe, it, expect } from "vitest";

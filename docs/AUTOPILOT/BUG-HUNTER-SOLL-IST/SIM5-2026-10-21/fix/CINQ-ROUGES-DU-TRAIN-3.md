@@ -53,7 +53,7 @@ module adressées au salarié (`repository.js:399`, `:699`, `:746`, toutes
 
 ## ③ `lauf500.familie17.test.js` — la prémisse des domaines
 
-Mon domaine `nachfassen` existe par l'ordre de Wilfrid (§0 bis, 22.10 à 21 h 05 :
+Mon domaine `nachfassen` existe par l'ordre de Proprietaire (§0 bis, 22.10 à 21 h 05 :
 « le qm doit pouvoir nachfassen »), mais la prémisse du banc ne le nommait pas. Je
 l'ai inscrit **à la place que lui donne `roles.js`** — après `qm_freigabe`, mesurée
 et non choisie — avec son motif daté à la forme de ses voisins : la relance n'est
@@ -155,7 +155,7 @@ protège un lecteur réel — là où le numéro de ligne d'un fichier **génér
 
 ### 2. « Fusion propre » : j'avais mesuré autre chose que ce que je prétendais
 
-J'ai écrit, à Wilfrid et dans un commit, que la fusion à blanc était **propre**.
+J'ai écrit, à Proprietaire et dans un commit, que la fusion à blanc était **propre**.
 Pour le vérifier, j'avais lancé `git merge-tree --write-tree` et constaté que
 l'objet rendu **était un arbre**. **Cela ne teste rien** : `merge-tree` écrit un
 arbre **même en conflit**, avec les marqueurs dedans, et signale le conflit par son

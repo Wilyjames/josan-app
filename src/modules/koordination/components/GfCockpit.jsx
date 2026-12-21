@@ -10,8 +10,8 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
@@ -19,7 +19,7 @@ import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCoc
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { archivAbrufen } from "../../../lib/archivAbruf.js"; import { periodeLabel, periodenKey, periodenTitel } from "../../statistik/logic.js"; import { periodeSchritt, gfCockpitPeriodeAn, GF_COCKPIT_PERIODEN } from "../gfPeriode.js";   // GF-06 (gf:cockpit_periode) : Monat / Quartal / Jahr au Zahlen-Cockpit
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -28,16 +28,16 @@ import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenP
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
-import { useKoordination } from "../hooks.js";
+import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
-import Kompass from "../../../components/Kompass.jsx";
+import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
-import Entscheidungsfeld from "./Entscheidungsfeld.jsx";
+import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -68,12 +68,12 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   darfAufgabeZuweisen,   // GF-03 (07.11.2026)
   KOORD_ROLLEN, TODO_PRIO,
-  gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
+  gfKennzahlen, abteilungsKacheln as abteilungsKachelnAlle, mitarbeiterDashboard,
   letzteBerichte, prioInfo,
   // 29.09.2026 · D4 — la Frist OPPOSABLE (décision 22) et le retard qu'elle
   // définit : la file, le calendrier et le radar ne portent qu'une date.
   istUeberfaellig, massgeblicheFrist,
-  // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid). 05.09 : la liste
+  // 04.09.2026 (14 h 32) — l'archive des rapports (Proprietaire). 05.09 : la liste
   // courante ET l'archive passent toutes deux par `berichteEingang` (elle
   // porte le drapeau `archiv`), donc `berichteVon` / `archivierteBerichte`
   // ne sont plus appelées ICI — elles restent la source de `letzteBerichte`.
@@ -83,7 +83,7 @@ import {
   // le 29.09 (D3) l'en-tête de lecture vit dans `BerichtLeser`, qui appelle
   // `berichtPeriode` lui-même : cet écran n'en a plus besoin, et `BerichtChips`
   // porte toujours la paire période / temps couvert sur chaque ligne.
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // 05.09.2026 (09 h 05), ordre de Proprietaire — LA BOÎTE DES BERICHTE REÇUS :
   // elle se classe, se trie, se filtre et se cherche. Le tri et le filtre
   // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
   // les choix — sinon la GF et le Teamleiter trieraient chacun à sa façon.
@@ -91,7 +91,7 @@ import {
   // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
   // logique, pas en double dans les deux ecrans qui montrent les MEMES
   // Kennzahlen des MEMES Berichte.
-  kennzahlWert, berichtText,
+  kennzahlWert, berichtText, NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_DOMAENEN,   // GF-07 K23.16
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -99,10 +99,10 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 // 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE. La boîte de
 // confirmation qui servait de lecteur depuis le 04.09 tombe ici et dans
 // `TeamleiterBereich` le même jour : un seul composant, deux écrans.
-import BerichtLeser from "./BerichtLeser.jsx";
+import BerichtLeser from "./BerichtLeser.jsx"; import { tagesberichtAn, TEAM_ANSICHT } from "../../tagesbericht/schalter.js"; import { ressortZwillingAn } from "../../tagesbericht/schalter.js";   // Tagesbericht A-ersatz (fiche TB.2 FICHE 1) : le renvoi vers « Tagesberichte Team »
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
-import { useLnMenueQuellen } from "../../ln/postfachLage.js";
+import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -172,13 +172,13 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null, periode = "jahr", anker = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen });   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen }); const gfGefallen = useQuelleGefallen(GF_GELD_QUELLEN);   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »   // T28 (13.11) : gfGefallen, AUS → false
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -204,7 +204,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE PROPRIETAIRE : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
         erloese = +S.erloes || 0;
         lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
         kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
@@ -230,7 +230,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
 
     const kfz = jahr ? +jahr.res.summe.kfz || 0 : kfzKostenSumme(fp.kfzKosten);   // 26.10.2026 : le poste Kfz de l'année (LNS-007), sinon le parc seul
     const verwaltungKosten = jahr ? (Math.round((+jahr.res.summe.kosten || 0) * 100) - Math.round(lohn * 100) - Math.round(kraftstoff * 100) - Math.round(kfz * 100)) / 100 : kostenSumme(vw.kostenPositionen);   // tout le reste de l'année : Material, Unterkunft, Verwaltung, Gemeinkosten
-    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe); if (jahr && jahr.lohnFehlt && !kennzahlen.posten.some((p) => p.key === "lohn")) kennzahlen.posten.unshift({ key: "lohn", label: "Lohn", betrag: 0 });   // 27.10.2026 · Smoke R3 : sans taux ni agrégat, le Lohn n'est pas mesuré   // chaque poste sous son nom, Σ = Kosten de l'année
+    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr && jahr.res && jahr.res.summe) kennzahlen.zuKassieren = jahr.res.summe.zuKassieren;   /* M2 hotfix marge : reste à encaisser, posé par firmenErgebnis (interrupteur wirtschaft:marge_rechnung) */ if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe); if (jahr && jahr.res.summe.lohnkostenFehlen) { const S = jahr.res.summe; kennzahlen.gewinn = S.gewinn; kennzahlen.marge = S.marge; kennzahlen.lohnkostenFehlen = S.lohnkostenFehlen; }   /* G15 Teil-Ablage (statistik:teil_ablage_ehrlich_1122 AN seulement) : Gewinn/Marge sans les chantiers dont le Lohn manque — Erlös et Kosten de l'année inchangés */ if (jahr && jahr.lohnFehlt && !kennzahlen.posten.some((p) => p.key === "lohn")) kennzahlen.posten.unshift({ key: "lohn", label: "Lohn", betrag: 0 });   // 27.10.2026 · Smoke R3 : sans taux ni agrégat, le Lohn n'est pas mesuré   // chaque poste sous son nom, Σ = Kosten de l'année
 
     // Statistiker : chantiers dans le plus / dans le moins.
     //
@@ -290,9 +290,9 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     const matUeberfaellig = offeneRueckgaben(mat.inventar, mat.bewegungen, (data && data.weeks) || [], new Date(), mat.rueckgaben)
       .filter((o) => o.ueberfaellig).length;
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
-
+    let kachelDaten = null; const abteilungsKacheln = (d) => abteilungsKachelnAlle((kachelDaten = d));   // gf38 L2 (13.11) : les mêmes données, retenues pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
     const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
-      einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
+      einsatz: kachelNichtGemessenAn() ? { schichten: week ? einsatzKachelSchichten(week) : undefined, unbestaetigt: (week && !ub.laedt) ? (ub.badge || 0) : undefined } : { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 }, ...(kachelNichtGemessenAn() ? { nichtGemessen: true } : {}),   // GF-07 K23.16 / GF-08 K23.17 : sous « an », les Schichten prévues, et non mesuré reste undefined (comme bestaetigungOffen) ; AUS = la ligne d'avant
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
@@ -348,7 +348,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
+      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler: geldFehler || gfGefallen, lohnFehlt: !!(jahr && jahr.lohnFehlt),
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -358,9 +358,9 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-      qualis]);
+      qualis, gfGefallen]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
@@ -375,7 +375,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async () => {
     try {
-      await ko.todoSpeichern({
+      const r = await ko.todoSpeichern({
         clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
         beschreibung: berichtText(f.beschreibung),
@@ -383,7 +383,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen")); setF(null);
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt); setF(null);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
@@ -435,7 +435,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // MANQUER : un banc qui rend ce cockpit pour mesurer autre chose n'a pas à
   // fabriquer un monde. Absent, la file n'est pas « vide », elle est NON LUE,
   // et le digest l'écrit au lieu d'annoncer le calme plat.
-  welt = null, istErreichbar = () => true }) {
+  welt = null, istErreichbar = () => true, periode = null, onPeriode = null }) {   // GF-06 : la période choisie (`{ periode, anker }`) et son setter ; absents = l'année en cours, comme avant
   const k = zahlen.kennzahlen;
   // ------------------------------------------------------------
   //  BUGS-947 S140-6 (suite) — ET L'ECRAN LE DIT. Le drapeau
@@ -500,12 +500,12 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  (`ko.entscheidungAufschuebe`), et `null` tant qu'elle n'a pas eu lieu :
   //  l'écran le dit plutôt que de montrer une liste qui paraît à jour.
   // ============================================================
-  const kompass = kompassFuerProfil(akteur, welt,
-    { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
+  const effektPlan = useEffektPlan(); const kompass = kompassNachEffekt(kompassFuerProfil(akteur, welt,
+    { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null }), effektPlan);
 
   return (
-    <div className="kf-lt ko-schirm ko-gfcockpit">
-      <section className="sec" data-anker="kompass-gfcockpit">
+    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verw_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
+      <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><RessourcenKarte /><section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
             onGehZu={(view, a, anker) => oeffne(view, a, anker)} />
@@ -515,14 +515,14 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       <section className="sec" data-anker="gf.gesamtlage">
         <div className="sec-h"><span className="sec-n">{secIkone("💼")}</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
-          <span className="grow" />
+          <span className="grow" />{onPeriode && periode && (() => { const p = periode.periode; const titel = (a) => periodenTitel(periodenKey(a, p), p); const zurueck = periodeSchritt(periode.anker, p, -1), vor = periodeSchritt(periode.anker, p, 1); return (<span className="seg gf-periode" data-anker="koordination.gf.periode">{GF_COCKPIT_PERIODEN.map((x) => <button key={x} type="button" className={p === x ? "on" : ""} aria-pressed={p === x} onClick={() => onPeriode({ periode: x, anker: periode.anker })}>{tt(periodeLabel(x))}</button>)}<button type="button" title={titel(zurueck)} aria-label={titel(zurueck)} onClick={() => onPeriode({ periode: p, anker: zurueck })}>‹</button><b className="tnum">{titel(periode.anker)}</b><button type="button" title={titel(vor)} aria-label={titel(vor)} onClick={() => onPeriode({ periode: p, anker: vor })}>›</button></span>); })()}
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}
           {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Geld: laufendes Jahr, dieselbe Rechnung wie die Statistik (Jahr) — Gewinn = Erlöse − alle Kosten.")}</div>
+          <div className="hint">{periode && !(periode.periode === "jahr" && periodenKey(periode.anker, "jahr") === periodenKey(new Date(), "jahr")) ? `${tt("Alle Abteilungen auf einen Blick.")} ${tt("Geld")}: ${periodenTitel(periodenKey(periode.anker, periode.periode), periode.periode)} — ${tt("dieselbe Rechnung wie die Statistik")} (${tt(periodeLabel(periode.periode))}). ${tt("Gewinn = Erlöse − alle Kosten.")}` : tt("Alle Abteilungen auf einen Blick. Geld: laufendes Jahr, dieselbe Rechnung wie die Statistik (Jahr) — Gewinn = Erlöse − alle Kosten.")}</div>
           {/* 05.09.2026 — LES MONTANTS S'ALIGNENT (tabular-nums, langue de
               design §5.3) : deux euros l'un sous l'autre se comparent à l'œil.
               `var(--gruen,#2F6B33)` / `var(--rot,#b3261e)` : deux variables
@@ -636,7 +636,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="sec-t" data-anker="gf.abteilungen">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
-            {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-14). `cursor:"default"`
+            {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE (audit C-14). `cursor:"default"`
                 était écrit À LA MAIN sur ces cartes : la souris annonçait qu'il
                 n'y avait rien à ouvrir, alors que le MORGEN-DIGEST juste
                 au-dessus offre un « Öffnen » pour des faits équivalents. Une
@@ -650,7 +650,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 <div className="kf-item-h">
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
-                <div className="gf-kachel-haupt">{c.haupt}</div>
+                <div className="gf-kachel-haupt">{(kachelNichtGemessenAn() && kachelLuecke(c, geldStumm)) || <>{c.haupt}</>}</div>
                 {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
                     classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
                     existé comme jeton, le repli sortait un rouge étranger. */}
@@ -677,7 +677,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
                         data-regel={regel || undefined}
                         data-entscheidung={ids || undefined}>
-                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : m.wert}</b></span>
                     );
                   })}
                 </div>
@@ -709,17 +709,17 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               <table className="tbl tbl-karten">
                 <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktion")}</th><th className="r">{tt("Netto-Stunden")}</th><th className="r">{tt("Note")}</th></tr></thead>
                 <tbody>
-                  {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-17 : « ligne
+                  {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE (audit C-17 : « ligne
                       par Mitarbeiter : nom, fonction, heures nettes, note →
                       le profil complet du Mitarbeiter · Aucun clic »). La
                       ligne entière ouvre les Stammdaten, au clic et au clavier.
-                      RESTE OUVERT, ET DIT ICI : l'écran hôte n'accepte qu'un
-                      nom de vue (`go(v)`, legacy/App.jsx:2061) — le second
-                      argument est jeté. La ligne ouvre donc les Stammdaten,
-                      elle ne les positionne pas encore sur CETTE personne. */}
+                      VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne envoie SA
+                      personne (`stammZielFuer`, ../stammZiel.js) ; l'hôte la
+                      pose dans la recherche des Stammdaten (FAUTE A.u-app1).
+                      Un hôte qui jette le 2e argument ouvre la vue comme avant. */}
                   {dash.map((m) => (
                     <tr key={m.id} className="klickbar" title={tt("Öffnen")}
-                      {...klickbar(() => oeffne("stamm"))}>
+                      {...klickbar(() => oeffne(...stammZielFuer(m)))}>
                       <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
                       <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
                       <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
@@ -753,10 +753,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // Sans `person`, « gelesen von … » nommait « Geschäftsführung » et non un
 // homme (n°159) — le repli reste le profil, parce que taire le lecteur serait
 // pire que le nommer par son rôle.
-export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "" }) {
+export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "", onTagesberichteTeam = null }) {   // A-ersatz : `onTagesberichteTeam` = la porte vers « Tagesberichte Team », posée par le cockpit seulement sous tagesbericht:modul et si la vue est au menu ; absente = l écran d hier
   const wer = person || akteur;
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « la boîte des Berichte reçus
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « la boîte des Berichte reçus
   //  se classe : tri, filtre, recherche ».
   //
   //  L'écran ne portait qu'UN filtre (l'Abteilung) et aucun tri : onze
@@ -826,7 +826,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   };
 
   // ------------------------------------------------------------
-  //  04.09.2026 (13 h 30) · RÈGLE DE WILFRID — « avant d'effacer quelque
+  //  04.09.2026 (13 h 30) · RÈGLE DE PROPRIETAIRE — « avant d'effacer quelque
   //  chose on doit pouvoir lui demander s'il est sûr, et dire que c'est
   //  irréversible ». Le 🗑 de cette liste appelait `berichtLoeschen` au
   //  PREMIER clic : le rapport d'une Abteilung disparaissait sans un mot,
@@ -862,7 +862,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   };
 
   // ------------------------------------------------------------
-  //  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi être
+  //  04.09.2026 (14 h 32) · PROPRIETAIRE — « le Bericht doit aussi être
   //  ARCHIVABLE ». Ranger n'est PAS effacer : aucune question de danger, aucun
   //  mot d'irréversible — le rapport garde tout et revient d'un geste. La
   //  RESTAURATION, elle, demande un motif : c'est une décision qu'on défait,
@@ -924,14 +924,14 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt ko-schirm ko-berichte">
+    <div className="kf-lt ko-schirm ko-berichte"><BerichteZwillingPanel berichte={ko.berichte} todos={ko.todos} oeffnen={lesen} />{/* Z1 F5b (13.12) : kritische Berichte mit Ursachenkette, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
         <div className="sec-b">
-          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
+          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{ressortZwillingAn() ? tt("Zu „Digitaler Zwilling“") : tt("Zu „Tagesberichte Team“")}</button></div> : null}
           <div className="gf-kacheln koo-liste-w">
-            {/* 04.09.2026 (14 h 30) — Wilfrid : « le Bericht doit être ouvrable
+            {/* 04.09.2026 (14 h 30) — Proprietaire : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
                 clavier, `klickbar`), le bouton reste pour dire où cliquer. */}
             {[...letzte.entries()].map(([rolle, b]) => (
@@ -965,10 +965,10 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium, §7) :
               bord tireté, icône estompée, texte centré. Le mot ne bouge pas. */}
           {!liste.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📥</span>
               {tt("Keine Berichte.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {liste.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-id={b.id}>
@@ -1000,7 +1000,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
                   <button data-anker="chefin-bericht-archivieren" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
-                  <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
+                  <button className="linkbtn" aria-label={tt("Löschen")} data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
             ))}
@@ -1021,10 +1021,10 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         </div>
         {archivOffen && <div className="sec-b">
           {!archiv.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">🗂</span>
               {tt("Kein archivierter Bericht.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {archiv.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
@@ -1074,7 +1074,7 @@ function CockpitSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
+export default function GfCockpit(p) { return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }   /* GF-04 gf38 L6 (décision M4 14.11) : sous gf:profil_v2 "an", le cockpit de la chefin porte 4 onglets ; AUS : le cockpit d'aujourd'hui */ function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159).
   // `akteur` porte le PROFIL depuis toujours, et quinze endroits de ce fichier
   // le lisent ainsi (`useKoordination({drole:akteur})`, `digestSicht(akteur,…)`,
@@ -1132,7 +1132,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
-  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund });
+  const [gfPeriode, setGfPeriode] = useState(() => ({ periode: "jahr", anker: new Date() })); const periodeAn = gfCockpitPeriodeAn(); useEffect(() => { if (periodeAn) archivAbrufen(); }, [periodeAn]); const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund, periode: periodeAn ? gfPeriode.periode : "jahr", anker: periodeAn ? gfPeriode.anker : null });   // GF-06 : AUS = l'année en cours, sans lecture d'archive
   // ============================================================
   //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
   //
@@ -1206,12 +1206,12 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     // vingt lignes plus haut.
     lohnAbrechnungUngesehen,
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
   }), [zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {
-    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} person={person} />;
+    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} person={person} onTagesberichteTeam={tagesberichtAn() && istErreichbar(TEAM_ANSICHT) === true ? () => goto(TEAM_ANSICHT) : null} />;
     // ============================================================
     //  30.09.2026 · D5 (clause 219) — LA FILE UNIQUE, SOUS SON PROPRE NOM.
     //
@@ -1240,7 +1240,50 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
       onAufgabe={ko.todoSpeichern} onEntscheidungSchliessen={ko.entscheidungSchliessen}
       onFadenEroeffnen={ko.fadenEroeffnen} onDossier={onDossier}
       toast={toast} />;
+    // gf38 L3-L4 (13.11.2026, jeton M1 …e98w) — Aufgabenblick et Kontrolle je Abteilung.
+    // AUS (défaut) : la garde tombe dans `default`, l'écran d'aujourd'hui, au bit près.
+    case "gfaufgaben": if (gfProfilV2An()) return <GfAufgabenblick ko={ko} akteur={akteur}
+      file={entscheidungenFuer(akteur, welt)} oeffne={goto} />;
+    // falls through
+    case "gfsteuerung": case "gfkontrolle": if ((view === "gfkontrolle" || view === "gfsteuerung") && gfProfilV2An()) return <GfKontrolle zahlen={zahlen} nurSteuerung={view === "gfsteuerung"}
+      file={entscheidungenFuer(akteur, welt)} oeffne={goto} istErreichbar={istErreichbar}
+      zusatz={{
+        qm: nkOffen ? { wirksamkeitOffen: nkOffen.wirksamkeitOffen.length, massnahmenUeberfaellig: nkOffen.fristUeberschritten.length } : undefined,
+        koordination: ko.gelesen ? { aufgabenUeberfaellig: (ko.todos || []).filter((t) => istUeberfaellig(t)).length,
+          aufgabenBlockiert: (ko.todos || []).filter((t) => t && t.status === "blockiert").length } : undefined,
+      }} />;
+    // falls through
     case "gfcockpit":
-    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
+    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} periode={periodeAn ? gfPeriode : null} onPeriode={periodeAn ? setGfPeriode : null} />;
   }
+}
+
+// ============================================================
+//  GF-07 · COCKPIT-TEST K23.16 (train 41, C1a ; source fix/cockpit-k23-kachel-luecke @2892a16e9c,
+//  réécrit sur la tête du jour) — LES KACHELN DISENT LEURS LACUNES. En fin de fichier : les lignes
+//  de ce fichier sont citées par les registres. Derrière read_from["gf:kachel_nicht_gemessen"] = "an"
+//  (AUS par défaut : rien ne change à l'écran). Sous « an », quand l'argent n'a pas été mesuré
+//  (`geldFehler`), les Kacheln en euro disent « nicht gemessen » au lieu de « 0,00 € », comme la
+//  Gesamtlage ; le compteur « nicht bestätigt » d'une semaine pas encore lue aussi.
+// ============================================================
+export function kachelNichtGemessenAn() { try { return schalterAn(KACHEL_NICHT_GEMESSEN_SCHALTER); } catch { return false; } }
+
+// Rend le mot de la lacune, traduit, ou `null` : le chiffre principal mesuré reste rendu tel quel,
+// hors traduction (constat n°336 ⑧, inchangé). Exporté pour le banc.
+export function kachelLuecke(c, geldStumm) {
+  if (!c) return null;
+  if (geldStumm && KACHEL_GELD_DOMAENEN.includes(c.rolle)) return tt(NICHT_GEMESSEN_KACHEL);
+  return c.haupt === NICHT_GEMESSEN_KACHEL ? tt(c.haupt) : null;
+}
+
+// ============================================================
+//  GF-08 · COCKPIT-TEST K23.17 (train 41, C1a ; même source @2892a16e9c). Mesuré à l'écran
+//  (Staging, chefin, 390 et 1280) : « Einsatzleitung · 0 Schichten · ⚠ nicht bestätigt: 36 ». La
+//  Kachel comptait `computeWeek(week)` — la base « was zählt », où une Schicht non confirmée pèse
+//  zéro — et la métrique d'à côté comptait le plan. Même famille que n°190 (lib/woche.js, base
+//  « geplant ») : la Kachel répond à « qu'est-ce qui est prévu ? », comme le Wochenbericht. Sous
+//  gf:kachel_nicht_gemessen seulement (AUS = comme avant). L'argent ne lit pas cette fonction.
+// ============================================================
+export function einsatzKachelSchichten(week) {
+  return computeWeek(week, (e) => e.ab || e.gm, { basis: "geplant" }).schichten;
 }

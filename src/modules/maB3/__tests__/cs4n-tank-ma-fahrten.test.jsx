@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — « le MA voit ce qui est accordé et pour
+// cs4n (09.11.2026, Proprietaire) — « le MA voit ce qui est accordé et pour
 // quels jours ». Une Anfrage ancienne (1 jour, 1 trajet) s'affiche comme avant.
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";

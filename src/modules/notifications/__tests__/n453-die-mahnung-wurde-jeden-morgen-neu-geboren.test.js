@@ -179,7 +179,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);                   // le chemin KV, celui de la production
   _resetDemo && _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setzeSchreibBeobachter(null); setVerlaufAkteur(null); vi.useRealTimers(); });
 // 04.11.2026 · AUD-D19-G1-004 — la Sentinelle ne réécrit plus un constat de
@@ -320,7 +320,7 @@ describe("n°453 · un message ne porte que ce que son identifiant porte", () =>
     expect(await geburt("uk-vertrag:verwaltung:ablauf:v-1"),
       "la cloche vieillit enfin").toBe(ne);
 
-    // CE QUI RESTE, ET QUI EST UNE DÉCISION DE WILFRID : l'identifiant de
+    // CE QUI RESTE, ET QUI EST UNE DÉCISION DE PROPRIETAIRE : l'identifiant de
     // cette famille ne porte AUCUN palier (ses trois sœurs en ont un). La
     // priorité bascule donc UNE fois, au 14ᵉ jour, et réécrit la cloche ce
     // jour-là. Une fois, pas soixante — mais on le mesure plutôt que de le

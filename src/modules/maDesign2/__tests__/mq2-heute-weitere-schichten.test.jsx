@@ -18,7 +18,7 @@ const json = (f) => JSON.parse(readFileSync(new URL(`../../../../scripts/css-mob
 // DÉCISION A 09.11 02:00Z (doublon de FIX-TEAM) : la case `{weitere}` de 2c porte la carte de FIX-TEAM (WeitereSchichten.jsx).
 // Son branchement remplace BED/FILTER : weitereSchichten(mappe, ms) retire la principale et ne rend rien à une seule Schicht
 // (banc ma-design/heute-weitere-schichten ①). MaWeitereSchichten reste dans le dépôt (rendu ①), non montée.
-const BRANCHE = "const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;";
+const BRANCHE = "const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(q && q.mappe, ms), q && q.data, name, meId)} />;";
 const IMPORT = 'import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";';
 const S2 = { einsatz: { id: "e2", baustelle: "BS-040 · BÜ Lindenweg", uhrzeit: "22:00 – 06:10", treffpunkt: "Bahnhof Süd", funktion: "Sakra", zweitfunktion: "", kunde: "", anr: "A-77" },
   kopf: { gelesen: true, punkte: [{ id: "k1", regel: "r1", text: "Einweisung fehlt", schwere: "rot", objekte: ["Gleis 3"] }], stumm: [{ id: "s1", regel: "r2", text: "PSA" }] } };

@@ -2,7 +2,7 @@
 //  LE WORTLAUT DES TROIS IMPRIMÉS, REPRODUIT.
 //
 //  UPDATE 5 · 28.09.2026, puis REPRIS LE 29.09.2026 (mission L1) SUR LES
-//  MANUELS COCKPIT CORRIGÉS PAR WILFRID — clauses 233, 237, 238, 239 et 240 du
+//  MANUELS COCKPIT CORRIGÉS PAR PROPRIETAIRE — clauses 233, 237, 238, 239 et 240 du
 //  Wortlaut, documents régénérés au commit 3fd8085b :
 //  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
 //  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`. Une version antérieure de
@@ -76,6 +76,7 @@
 // ============================================================
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon, refusKunde } from "./kunden.js";
 import { AUFTRAGNEHMER, ZEILEN_PRO_BLATT } from "./lnwMaterial.js";
+import { schalterAn as schalterKarteAn } from "./schalterKarte.js";   // 12.12 · projekte:ln_stand_massgeblich_1211 (lettre K, légende)
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -220,7 +221,7 @@ export const INFRAGO_KOPFFELDER = [
  *  30.09.2026 · Wortlaut 263 ④ — LE N° 12, ET D'OÙ IL VIENT.
  *
  *  « le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de
- *  LN infrago , FWD ou Fsg) » (Wilfrid). Ce numéro n'est PAS imprimé sur les
+ *  LN infrago , FWD ou Fsg) » (Proprietaire). Ce numéro n'est PAS imprimé sur les
  *  formulaires : ce sont les manuels Cockpit qui numérotent les repères posés
  *  sur l'image du vordruck (`scripts/handbuch/leistungsnachweis.mjs`, appels
  *  `K(n)`), et c'est de ces manuels — corrigés par la clause 240, où le
@@ -289,7 +290,7 @@ export const FWD_UNTERSCHRIFTEN = [
  *  sur l'appareil de la Sakra (repère 12 du manuel, Wortlaut 263 ④).
  *
  *  30.09.2026 · Wortlaut 263 ⑤ — LA CASE « Firma und Name des SAKRA in
- *  Blockschrift », telle que la capture de Wilfrid la montre
+ *  Blockschrift », telle que la capture de Proprietaire la montre
  *  (`docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png` : « Sachlich
  *  richtig durch SAKRA : / Datum, Unterschrift : / Josan GmbH / Firma und Name
  *  des SAKRA in Blockschrift : »). Elle ne se SIGNE pas — elle porte le nom en
@@ -373,6 +374,22 @@ export const LNW_ZEILEN_PRO_BLATT = {
 export const LNW_LEGENDE = {
   [LNW_FWD]: FWD_LEGENDE, [LNW_FSG]: FWD_LEGENDE, [LNW_INFRAGO]: INFRAGO_LEGENDE,
 };
+/** 12.12.2026 · réponse de la propriétaire : sur le LN InfraGO, K = « BüP (Bahnübergangsposten) », pas Bauüberwacher. Sous la clé
+ *  `projekte:ln_stand_massgeblich_1211` seulement ; AUS : la légende d'hier, à l'octet. L suit (« HIBüP (Bahnübergangshilfsposten) »). */
+export const INFRAGO_K_ALT = "K : BüP (Bauüberwacher)";
+export const INFRAGO_K_BUEP = "K : BüP (Bahnübergangsposten)";
+/** 12.12 (même clé) : L = « HIBüP (Bahnübergangshilfsposten) », terme DB ; la table reste 01.02. */
+export const INFRAGO_L_ALT = "L : HIBüP (Hilfsbauüberwacher)";
+export const INFRAGO_L_BUEP = "L : HIBüP (Bahnübergangshilfsposten)";
+/** Les libellés corrigés sous la clé : ancien → nouveau. */
+export const INFRAGO_LEGENDE_KORREKTUR = Object.freeze({ [INFRAGO_K_ALT]: INFRAGO_K_BUEP, [INFRAGO_L_ALT]: INFRAGO_L_BUEP });
+export const K_BUEP_SCHALTER = "projekte:ln_stand_massgeblich_1211";
+export const kBuepAn = () => { try { return schalterKarteAn(K_BUEP_SCHALTER) === true; } catch { return false; } };
+/** La légende d'un modèle telle qu'elle s'imprime (gabarit de la maison). */
+export function lnwLegende(t) {
+  const l = LNW_LEGENDE[t] || [];
+  return t === LNW_INFRAGO && kBuepAn() ? l.map((x) => INFRAGO_LEGENDE_KORREKTUR[x] || x) : l;
+}
 /** 30.09.2026 · L3 (Wortlaut 266, §4) — LES ZONES DE SIGNATURE PAR MODÈLE, au
  *  même rang que les colonnes, les champs de tête et la légende. Le
  *  Leistungsnachweis-Postfach juge la complétude « selon le contrat InfraGO /
@@ -516,7 +533,7 @@ export function lnwGabarit(typ, { blaetter = [], vorlageVersion = null, material
   if (!istFwd) abschnitte.push({ art: "hinweis", text: INFRAGO_BUERO_HINWEIS });
   abschnitte.push({ art: "hinweis", text: MATERIAL_HINWEIS });
   abschnitte.push({ art: "hinweis", text: TAGE_HINWEIS });
-  abschnitte.push({ art: "hinweis", text: (LNW_LEGENDE[t] || []).join(" · ") });
+  abschnitte.push({ art: "hinweis", text: lnwLegende(t).join(" · ") });   // 12.12 : K sous ln_stand_massgeblich_1211 (AUS : LNW_LEGENDE[t], hier)
   if (ueberlauf.length) abschnitte.push({ art: "hinweis", text: UEBERLAUF_HINWEIS(ueberlauf.map(datum)) });
   if (material != null) {
     abschnitte.push({

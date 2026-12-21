@@ -28,8 +28,9 @@ import { readFileSync } from "node:fs";
 import {
   mitarbeiterEntfernen, verwaisteLohnsaetze, austritte, austrittsDatum,
 } from "../stammdaten.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const LOHN = readFileSync(
   new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
 
@@ -158,7 +159,7 @@ describe("S34 ④ — les deux écrans du Lohn-Monat portent le marqueur", () =>
   });
 
   it("Lohn (automatisch) le porte aussi — deux écrans, un seul fait", () => {
-    expect(LOHN).toMatch(/austritt=\{austrittsDatum\(sd, A\.name\)\}/);
+    expect(LOHN).toMatch(/austritt=\{lohnZeileAustritt\(sd, A\)\}/);   // M3.w11 : la ligne A (AUS = austrittsDatum(sd, A.name), lohnGruppeZeile.js)
     expect(LOHN).toMatch(/tt\("ausgeschieden"\)\} \{berlinDatum\(austritt\)\}/);
   });
 

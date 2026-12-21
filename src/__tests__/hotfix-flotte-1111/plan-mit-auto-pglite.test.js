@@ -47,10 +47,16 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); setRechteZeilen([]); });
 
 describe("HOTFIX-FLOTTE · plan_mit_auto — preuve PGlite", () => {
-  // Les droits de PRODUCTION (03.11, éditeur des droits) portent déjà plan_mit_auto pour administrator, geschaeftsfuehrung,
+  // Les droits de PRODUCTION (03.11, éditeur des droits ; au 22.11 400500 est posée, voir AVANT) portent déjà plan_mit_auto pour administrator, geschaeftsfuehrung,
   // kraftstoff et teamleiter : il ne manque que l'Einsatzleitung — le planificateur. 400500 n'ajoute qu'elle en prod.
   const VORHER = ["administrator", "geschaeftsfuehrung", "kraftstoff", "teamleiter"];
   it("AVANT 400500 : la case est cachée à l'Einsatzleitung (table de prod lue) ; le serveur accepte déjà la colonne", async () => {
+    // n°1001 (22.11) : la baseline est l'export prod du 22.11 (+71/−4 vs 03.11) — 400500 y est déjà posée, la ligne
+    // [einsatzleiter, sonder.plan_mit_auto] fait partie des +71. L'état d'AVANT 400500 = cette baseline moins cette seule ligne.
+    expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [R])).map((x) => x.r)).toEqual([...VORHER, "einsatzleiter"].sort());
+    await db.exec("set session_replication_role = replica");
+    await q("delete from public.role_permissions where rolle = 'einsatzleiter' and permission = $1", [R]);
+    await db.exec("set session_replication_role = origin");
     expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [R])).map((x) => x.r)).toEqual(VORHER);
     await tabelleLesen();
     expect(sieht("einsatzleiter")).toBe(false);

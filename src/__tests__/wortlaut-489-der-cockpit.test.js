@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 489 · LE COCKPIT, FIGÉ.
-//  08.10.2026. Wilfrid, devant le volet : « super genau muss es sein et ca
+//  08.10.2026. Proprietaire, devant le volet : « super genau muss es sein et ca
 //  ne doit plus changer ». Ce banc tient ce mot : les valeurs rendues par le
 //  bloc 489 de src/styles.js sont relues ici une à une. Celui qui en bouge
 //  une voit rouge, et sait pourquoi.
@@ -9,7 +9,7 @@
 //  fixe et muette, son rang sous les tiroirs, les paliers 1021 / 1900 / 2400,
 //  et qu'aucun des trois plafonds de la charte n'est touché par ce bloc
 //  (couleur en dur, dégradé, !important). Ce qu'il NE prouve pas : le pixel.
-//  La preuve d'écran est celle que Wilfrid a donnée au volet, à 1 600 px.
+//  La preuve d'écran est celle que Proprietaire a donnée au volet, à 1 600 px.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { css } from "../styles.js";

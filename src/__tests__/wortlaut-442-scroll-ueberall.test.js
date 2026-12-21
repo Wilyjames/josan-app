@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 442 et 443 (07.10.2026, Wilfrid) : « meme a josan denkt
+//  WORTLAUT 442 et 443 (07.10.2026, Proprietaire) : « meme a josan denkt
 //  mit...il doit avoir partout un system pour scroller...de tell en sorte
 //  que tout aie une taille standart et ne devient pas indefiniment long... »
 //  et « mais tout doit etre premium ultra beau et raffiné ».

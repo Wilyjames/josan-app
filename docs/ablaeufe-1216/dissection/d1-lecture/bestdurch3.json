@@ -1,0 +1,76 @@
+{
+ "lot": "bestdurch3",
+ "fichiers": {
+  "src/modules/durchfuehrung/repository.js": {
+   "lignes": 666,
+   "tranches": [
+    [1, 170, "En-tête doctrinal (magasin KV state:durchfuehrung, jumeau de state:conf2) et imports (storage sGet/sSet/seriellesRepository, torWache, notifications, notation, abschluss, fahrgemeinschaft fahrerAusgefallen/fahrerZurueck, verlauf logEreignis, planTor, schalterAn). Définit melde() (cloche notificationsRepository.sende en file de fond, l.53), ziehGlockeZurueck/ziehOkGlockeZurueck (retrait des cloches durchfuehrung:/durchfuehrung-ok:, l.65/73), la file imHintergrund avec DF_GLOCKE_FRIST_MS=4000 et _dfGlockenRuhe (l.75), fahrerAusfall/fahrerWiederDa qui ÉCRIVENT la Fahrgemeinschaft (fahrerAusgefallen l.102, fahrerZurueck l.108, hintergrund:true) et ouvrent un dialogue fgKaskadeRefusMelden en cas de refus, nimmNoteZurueck (notationRepository.bewertungZuruecknehmen l.118), tagIso, anwenden (setDurchfuehrung en mémoire pour woche.js), invalidate (query keys DURCH_QK + notation) et le début de korrekturKontext (§5.2 : istGeschlossen, mois illisible traité comme clos). Interrupteur notation:abzug_nach_grund (l.44)."],
+    [171, 330, "Fin de korrekturKontext (borne de fin de mois, korrekturPruefen avec betrifftGeld:true). Objet _durchfuehrungRepositoryRoh : list() (sGet state:durchfuehrung) ; sakraMeldung (pointage Sakra depuis l'app MA, n'écrit que le Verlauf logEreignis praesenz_sakra_gemeldet l.218, no-op si praesenzAktion faux) ; début de setzen : validations (Schicht unvollständig, statut connu, ausfallGrundFehler), durchPlanTor (clé du moment, l.256), relecture du magasin, contrôle concurrent `gesehen` (l.268, erreur « Inzwischen festgestellt … »), korrekturKontext + monatZuVorab (refus mois clos l.290), détection du no-op `unveraendert` puis cadenas Kontrolle abgeschlossen (l.296), construction de l'entrée (st, ts, akteur, grundId, notiz, maId, herkunftFelder) et ÉCRITURE sSet(state:durchfuehrung) l.315 + anwenden. Profil : domaine durchfuehrung (roles.js:1106 master/chefin/einsatzleiter/teamleiter/lohn) via torWache l.629."],
+    [331, 500, "Suite de setzen : Verlauf toujours écrit (logEreignis durchfuehrung_<status> ou korrektur_<art>, l.339). Ligne 352 monstre : retour à « offen » d'un « nicht durchgeführt — krank » → import dynamique krankAusDurchfuehrungZuruecknehmen (sous abwesenheit:krank_df_zuruecknehmen) et, en cas d'échec, cloche dispo:verwaltung typ krank_aus_durchfuehrung ; puis krankZurueckMelden (cloche krank_aus_durchfuehrung_zurueck) ; puis, si nicht_durchgefuehrt+krank, krankAusDurchfuehrung (Krankmeldung « zu klären »). Constat négatif : cloche kritisch ma:<maId> schicht_nicht_durchgefuehrt id durchfuehrung:<tag>:<schichtKey> avec textTeile i18n (l.384), note de fiabilité bewertungEinmalig −5 ou delta par motif (l.428) ou retrait, cascade fahrerAusfall (l.438). Constat positif : cloche info schicht_erfasst (l.466) seulement si glockeFuerMaGesendet (lit state:wa). Retraits : cloche ok (l.484), note (l.495), cloche négative (l.497), conducteur rendu (l.499)."],
+    [501, 666, "Fin de setzen (invalidate, rend l'entrée avec unveraendert/krankmeldung/krankZurueck). alleDurchgefuehrt (bouton de masse) : écarte les Schichten de mois clos/illisibles et les lignes indatables si une clôture existe (uebersprungen), durchPlanTorMasse, saute les déjà « durchgeführt », sous durchfuehrung.masse_gesehen laisse les lignes changées ailleurs (geaendert), ÉCRIT sSet state:durchfuehrung l.587, un logEreignis par Schicht (sammelbestaetigung, l.599), puis pour les négatifs démentis : retrait note, retrait cloche, fahrerWiederDa (l.612-617) ; aucune cloche positive. Export durchfuehrungRepository = seriellesRepository(DURCH_KEY, …, nurLesen:[list], wache torWache('durchfuehrung')) l.627. Fin de fichier : cadenas KONTROLLE_CADENAS_SCHALTER (lit state:elkontrolle clé tag|bi|d, statut abgeschlossen, CADENAS_FEHLER) et MASSE_GESEHEN_SCHALTER."]
+   ]
+  },
+  "src/modules/durchfuehrung/sucheQuellen.js": {
+   "lignes": 31,
+   "tranches": [
+    [1, 31, "Source de recherche de la Durchführung pour <ModulSuche> : helpers s() et liste(), dfSchluessel (clé df:<name>|<schichtKey>), durchfuehrungSuchQuellen qui expose une source « Schichten der Woche » (lesen/felder/zeile/schluessel/oeffnen) sur la liste déjà affichée. Aucune écriture, aucun signal, aucune garde de droit (lecture pure). Petit défaut : un `label` passé avec status:undefined écraserait le défaut et ferait planter L.status."]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/modules/durchfuehrung/repository.js:102",
+   "ecrit": "repository:fahrgemeinschaftRepository.fahrerAusgefallen (state:fahrgemeinschaft, fahrerId→null, fahrerAusgefallenId, cloche profil fahrgemeinschaft) — cible nommée dans D1 sans aucune ligne citée",
+   "ecran": "DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438)",
+   "bouton": "✓ Speichern & Mitarbeiter informieren",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; fahrgemeinschaft/repository.js:454 (écrivain de fond hintergrund:true)",
+   "proposition": { "id": "durchfuehrung.fahrerAusfallKaskade", "titre_de": "Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)", "declencheur": "geste:durchfuehrung.nichtDurchgefuehrtFesthalten", "technique": true }
+  },
+  {
+   "ort": "src/modules/durchfuehrung/repository.js:108",
+   "ecrit": "repository:fahrgemeinschaftRepository.fahrerZurueck (state:fahrgemeinschaft, conducteur rendu) — appelé de setzen l.499 et alleDurchgefuehrt l.617",
+   "ecran": "DurchfuehrungBoard « Beendete Schichten »",
+   "bouton": "↩ Feststellung zurücknehmen",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; fahrgemeinschaft/repository.js:485",
+   "proposition": { "id": "durchfuehrung.fahrerZurueckKaskade", "titre_de": "Fahrer der Fahrgemeinschaft zurückgeben (Befund zurückgenommen)", "declencheur": "geste:durchfuehrung.feststellungZuruecknehmen", "technique": true }
+  },
+  {
+   "ort": "src/modules/durchfuehrung/repository.js:352",
+   "ecrit": "repository:abwesenheit krankAusDurchfuehrungZuruecknehmen (Krankmeldung krank-df storniert) + notification dispo:verwaltung typ krank_aus_durchfuehrung id krank-df-zurueck:<name>:<datum> si refus",
+   "ecran": "DurchfuehrungBoard (retour à offen d'un « Krank gemeldet »)",
+   "bouton": "↩ Feststellung zurücknehmen",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; interrupteur abwesenheit:krank_df_zuruecknehmen",
+   "proposition": { "id": "durchfuehrung.krankmeldungZuruecknehmen", "titre_de": "Krankmeldung aus Durchführung stornieren (Befund „Krank gemeldet“ zurückgenommen)", "declencheur": "geste:durchfuehrung.feststellungZuruecknehmen", "technique": true }
+  },
+  {
+   "ort": "src/modules/durchfuehrung/repository.js:352",
+   "ecrit": "rpc/notification:krankZurueckMelden → notificationsRepository.sende dispo:verwaltung typ krank_aus_durchfuehrung_zurueck (krankZurueck.js:32, interrupteur durchfuehrung:krank_zurueck_melden)",
+   "ecran": "DurchfuehrungBoard",
+   "bouton": "↩ Feststellung zurücknehmen",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung)",
+   "proposition": { "id": "durchfuehrung.krankZurueckVerwaltungMelden", "titre_de": "Verwaltung informieren: Krank-Befund zurückgenommen", "declencheur": "geste:durchfuehrung.feststellungZuruecknehmen", "technique": true }
+  },
+  {
+   "ort": "src/modules/durchfuehrung/repository.js:352",
+   "ecrit": "repository:abwesenheit krankAusDurchfuehrung (Krankmeldung « zu klären » créée) — cible nommée dans D1 sans ligne citée",
+   "ecran": "DurchfuehrungBoard, formulaire Ausfall (Grund = krank)",
+   "bouton": "✓ Speichern & Mitarbeiter informieren",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung)",
+   "proposition": { "id": "durchfuehrung.krankmeldungAusBefundAnlegen", "titre_de": "Krankmeldung aus Befund „Krank gemeldet“ anlegen", "declencheur": "geste:durchfuehrung.nichtDurchgefuehrtFesthalten", "technique": true }
+  }
+ ],
+ "bugs": [
+  "src/modules/durchfuehrung/repository.js:352 — schichtDatum est passé BRUT (non tagIso) à krankAusDurchfuehrung/krankAusDurchfuehrungZuruecknehmen et dans l'id/texte de la cloche Verwaltung ; si l'appelant passe un objet Date (cas que tagIso l.129 existe pour couvrir), l'id devient « Mon Aug 03 2026 … » et la Krankmeldung est cherchée sur un jour illisible. Même défaut, moindre, dans le ref du Verlauf l.344.",
+  "src/modules/durchfuehrung/repository.js:575 — le geste de masse alleDurchgefuehrt dément un « nicht durchgeführt — krank » sans retirer sa Krankmeldung krank-df ni prévenir la Verwaltung (logique l.352 absente) : la règle n'existe que dans setzen, contraire à la doctrine S-072 du fichier.",
+  "src/modules/durchfuehrung/repository.js:587 — alleDurchgefuehrt ne teste pas le cadenas « Kontrolle abgeschlossen » (cadenasZu, l.646) : il réécrit ✗→✓ (paie) sous une Kontrolle close ; dette avouée l.641.",
+  "src/modules/durchfuehrung/repository.js:384 — les cloches, la note (l.426) et la cascade conducteur (l.438) utilisent `maId` du paramètre, alors que les retraits (l.495/499) utilisent maIdEintrag : un appel sans maId mais avec maId déjà rangé écrit le constat négatif sans prévenir le MA ni le noter.",
+  "src/modules/durchfuehrung/repository.js:352 — deux cloches Verwaltung possibles pour le même retour à offen (krank_aus_durchfuehrung si storno refusé ET krank_aus_durchfuehrung_zurueck via krankZurueckMelden) quand les deux interrupteurs sont EIN.",
+  "src/modules/durchfuehrung/repository.js:103 — les profils teamleiter et lohn écrivent la Durchführung (roles.js:1106) mais pas la Fahrgemeinschaft : la cascade fahrerAusgefallen est refusée pour eux (kaskadeRefus.js:25 le reconnaît) — le transport reste faux.",
+  "src/modules/durchfuehrung/sucheQuellen.js:22 — `{...label}` avec status:undefined écrase la fonction par défaut et L.status(…) plante."
+ ]
+}

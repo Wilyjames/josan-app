@@ -1,6 +1,6 @@
 // ============================================================
 //  24.09.2026 (bloc BE) — LE TEAMLEITER RECLAME UN LEISTUNGSNACHWEIS, ET
-//  RIEN D AUTRE DU LN. Decision de Wilfrid : « droit etroit ».
+//  RIEN D AUTRE DU LN. Decision de Proprietaire : « droit etroit ».
 //
 //  Mesure a l ecran (ancre teamleiter-ln-anfordern, BEWEIS-BE-teamleiter,
 //  tours du 23.09 au 24.09) : « 📨 LN anfordern » clique sur une
@@ -22,7 +22,7 @@
 //   KETTE — l ecran → le hook → la porte, lus a la source.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative, sep } from "node:path";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -34,6 +34,7 @@ import {
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { lnAnfrageRepository } from "../anfrageRepository.js";
 import { lnManagementRepository } from "../managementRepository.js";
+import { lmvQuelle } from "./_ln-struktur-a.js"; import { lmvVorC, boxVorC } from "./_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = join(HIER, "..", "..", "..");
@@ -90,7 +91,7 @@ describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre",
   });
 
   it("③ reglable comme les autres ; `unentziehbar` protege master + chefin (Q9 resserree), comme `entscheidung_vorschlag`", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
     expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master"]);
     expect(darfSchreiben("ln_anforderung", "teamleiter"), "il reclame toujours").toBe(true);
     // L ecran ACCEPTE desormais d enregistrer une liste sans le Teamleiter…
@@ -273,7 +274,7 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
 //  KETTE — ecran → hook → porte (source)
 // ------------------------------------------------------------
 describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
-  const VIEW = lies("modules", "ln", "components", "LnManagementView.jsx");
+  const VIEW = boxVorC(lmvVorC(lmvQuelle()));   // M9 (03.12) LN-STRUKTUR C-2 : le source d'avant C (paires exactes) ; l'encart « kompakt » de Fehlend (clé ln:struktur_1203) porte le MÊME geste, vérifié à part (⑭ bis)
   const HOOKS = lies("modules", "ln", "hooks.js");
   const ANF = lies("modules", "ln", "anfrageRepository.js");
   const APP = lies("legacy", "App.jsx");
@@ -282,6 +283,13 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
     expect(VIEW.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(2);
     expect(VIEW.match(/offeneAnfrage\(box\) \? tt\("Erneut erinnern"\) : tt\("LN anfordern"\)/g) || []).toHaveLength(2);
     expect(VIEW, "aucun appel direct du repository").not.toMatch(/lnAnfrageRepository/);
+  });
+  it("⑭ bis LN-STRUKTUR C-2 : l'encart rangé de « Fehlend » (kompakt) appelle le MÊME geste, une fois — et rien d'autre", () => {
+    const jetzt = lmvQuelle();
+    expect(jetzt.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(3);
+    const k = jetzt.slice(jetzt.indexOf("{box.needsLn && boxHatUpload(box) && kompakt &&"), jetzt.indexOf("{box.needsLn && boxHatUpload(box) && !kompakt &&"));
+    expect(k.match(/onClick=\{\(\) => mgmt\.lnAnfordern\(box\)\}/g) || []).toHaveLength(1);
+    expect(jetzt, "aucun appel direct du repository").not.toMatch(/lnAnfrageRepository/);
   });
 
   it("⑮ le hook `lnAnfordern` appelle `lnAnfrageRepository.anfordern` et rien d autre du LN", () => {
@@ -304,7 +312,8 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
       }
     };
     lauf(SRC_DIR);
-    expect(rufer.sort()).toEqual(["modules/ln/hooks.js"]);
+    // 17.12 · V6.reprise ln (58db2633ad8, clé vernetzung:wirkung_ln_1217, AUS) : la porte de l'Zwilling (lnReprise.js) est le 2e appelant, hors écran.
+    expect(rufer.sort()).toEqual(["lib/vernetzung/wirkung/lnReprise.js", "modules/ln/hooks.js"]);
     expect(APP).toMatch(/view==="ln"&&<LnManagementView /);
   });
 

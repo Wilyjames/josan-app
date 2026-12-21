@@ -73,7 +73,7 @@ describe("clés & fingerprint (version KV)", () => {
     const neu = fingerprintVon(eVon(w, "Anna", 0), w.monday);
     expect(gleicherFingerprint(neu.split("|").slice(0, 4).join("|"), neu)).toBe(true);
   });
-  it("vergleicheSchnappschuss liste ce qui a changé (l'Uhrzeit n'y est plus : ordre de Wilfrid du 22.10, 15 h 12)", () => {
+  it("vergleicheSchnappschuss liste ce qui a changé (l'Uhrzeit n'y est plus : ordre de Proprietaire du 22.10, 15 h 12)", () => {
     const alt = { d: "2026-07-13", u: "06:00-14:00", b: "KL Hbf", t: "" };
     const neu = { d: "2026-07-14", u: "07:00-19:00", b: "KL Hbf", t: "" };
     // L'Uhrzeit a bougé mais ne figure plus dans les motifs de re-confirmation
@@ -140,7 +140,7 @@ describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fai
   // Schicht de 20:00 à 22:00 et tout le monde restait vert.
   it("un marquage v1 plus récent ne DÉSARME pas la version : la Schicht déplacée repasse orange", () => {
     const eintrag = eintragBest();                       // empreinte de KL Hbf
-    // 22.10, ordre de Wilfrid : l'Uhrzeit ne périme plus — la Schicht se
+    // 22.10, ordre de Proprietaire : l'Uhrzeit ne périme plus — la Schicht se
     // déplace donc ici par sa Baustelle, et la règle verte garde son sens.
     const deplace = { ...e, baustelle: "Worms Hbf" };    // l'Einsatzleitung déplace
     // le v1 arrive une demi-seconde après la décision qu'il projette
@@ -161,12 +161,12 @@ describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fai
 });
 
 describe("détection de changement de version (règle verte)", () => {
-  it("Uhrzeit modifiée après confirmation → reste bestätigt (ordre de Wilfrid du 22.10, 15 h 12) ; la Baustelle, elle, fait geaendert", () => {
+  it("Uhrzeit modifiée après confirmation → reste bestätigt (ordre de Proprietaire du 22.10, 15 h 12) ; la Baustelle, elle, fait geaendert", () => {
     const w = mkWeek();
     const e = eVon(w, "Anna", 0);
     const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
       v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
-    // Avant le 22.10 une heure déplacée repassait orange. L'ordre de Wilfrid
+    // Avant le 22.10 une heure déplacée repassait orange. L'ordre de Proprietaire
     // (famille clause 553) : rien à re-signer, le Mitarbeiter voit le nouvel
     // horaire sur son plan.
     w.blocks[0].days[0].uhrzeit = "22:00-06:00";
@@ -187,12 +187,12 @@ describe("détection de changement de version (règle verte)", () => {
       { st: "bestaetigt", ts: "2026-07-16T12:00:00Z", v: 2, aktuelleVersion: 3 });
     expect(st.st).toBe("geaendert");
   });
-  it("couleurs : vert seulement bestätigt@courant ; pendeln/geaendert orange ; abgelehnt/offen rouge", () => {
+  it("couleurs : vert seulement bestätigt@courant ; pendeln/geaendert/offen orange ; abgelehnt rouge (QCM K07.12)", () => {
     expect(farbeFuer("bestaetigt")).toBe("gruen");
     expect(farbeFuer("pendeln")).toBe("orange");
     expect(farbeFuer("geaendert")).toBe("orange");
     expect(farbeFuer("abgelehnt")).toBe("rot");
-    expect(farbeFuer("offen")).toBe("rot");
+    expect(farbeFuer("offen")).toBe("orange");   // QCM K07.12 : « orange, comme la description »
   });
 });
 

@@ -24,7 +24,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { MATERIAL_KEY, materialRepository } from "./repository.js";
-import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT, BS_QR_SCHALTER, BS_QR_AUS, bsQrErgaenzenZeilen } from "./baustellenQrLogik.js"; import { DEMO, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // K1-MATERIAL-FIX-2 : derrière un Schalter, Standard AUS
+import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT, BS_QR_SCHALTER, BS_QR_AUS, bsQrErgaenzenZeilen } from "./baustellenQrLogik.js"; import { DEMO, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn, readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // K1-MATERIAL-FIX-2 : derrière un Schalter, Standard AUS
 import { tt } from "../../i18n.js";
 
 export const BS_QR_OHNE_RECHT = "Nur die Materialverwaltung darf einen Baustellen-QR-Code erzeugen.";
@@ -92,7 +92,7 @@ export async function baustellenAusgabeBuchen({ buchen = (a) => materialReposito
   zeilen: eingabe = [], baustelle, wer, empfaenger, empfaengerId = null, gueltigeBaustellen, zustand, notiz, ruf = null } = {}) {   // M1C-01 : `ruf` = la clef de CET envoi ; la porte rend la sortie déjà posée (clientRequestId, K12)
   const { zeilen, fehler } = bsAusgabeZeilen(eingabe, inventar);
   if (fehler) throw new Error(fehler);
-  const gebucht = [];
+  const gebucht = []; if (!ruf) ruf = ausgabeLotRuf(inventar);   // PR-verw-c-02 (12.11) : sans clef de l'appelant, celle de la feuille ouverte (fin du fichier)
   for (const z of zeilen) {
     try {
       gebucht.push(await buchen({ artikelId: z.artikelId, typ: "ausgabe", baustelle, menge: z.menge, wer, empfaenger,
@@ -205,3 +205,29 @@ export function useBaustellenQrDeep({ openIdRoh, laedt = false, nurLesen = false
 /** K1-MATERIAL-FIX-2 : le Ausgabe-QR je Baustelle n'est visible que si le Schalter
  *  read_from["material:baustellen_qr"] vaut « an » (Standard AUS, rien n'est effacé). */
 export function baustellenQrAn() { try { return schalterAn(BS_QR_SCHALTER); } catch { return false; } }
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-02 (M2.smart-f1, ordre M2) — UN LOT RENVOYÉ NE
+//  RESSORT PAS SES LIGNES DÉJÀ ÉCRITES. L'écran porte sa clef d'envoi (`ruf`,
+//  M1C-01) ; un appelant qui n'en donne pas renvoyait le lot entier : la
+//  ligne 1 déjà sortie ressortait (Leitkegel 2 mouvements, 4 dehors pour 2).
+//  LA RÈGLE : la feuille ouverte, c'est son compteur local (`inventar`, lu à
+//  l'ouverture). Une clef de lot naît avec lui et le suit tant qu'il vit ;
+//  chaque ligne part avec `<clef>:<article>`, et la porte d'Ausgabe rend le
+//  mouvement DÉJÀ posé au serveur (clientRequestId, K12) au lieu d'en écrire
+//  un second : ce qui reste à sortir se lit sur l'état du serveur, pas sur
+//  le compteur de la feuille.
+//  INTERRUPTEUR `read_from["material.ausgabe_lot"] = "ein"` ; absent ou toute
+//  autre valeur : AUS, comme hier (aucune clef ajoutée).
+//  Fiche : docs/schalter/material-ausgabe-lot.md.
+// ============================================================
+const AUSGABE_LOT = "material.ausgabe_lot";
+const lotJeFeuille = new WeakMap();
+function ausgabeLotRuf(inventar) {
+  let an;
+  try { const k = verwCKarte(); an = !!k && k[AUSGABE_LOT] === "ein"; } catch { an = false; }
+  if (!an || !inventar || typeof inventar !== "object") return null;
+  let ruf = lotJeFeuille.get(inventar);
+  if (!ruf) { ruf = `bslot-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; lotJeFeuille.set(inventar, ruf); }
+  return ruf;
+}

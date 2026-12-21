@@ -1,0 +1,44 @@
+From 542ca121e061bdcced3c1a52b1f149c34cc026d2 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 09:16:53 +0100
+Subject: [PATCH] =?UTF-8?q?I166c=20PROPOSITION=20=C2=A713.4=20(suite)=20:?=
+ =?UTF-8?q?=20banc=20pglite=20sans=20lecture=20de=20paie=20=E2=80=94=20als?=
+ =?UTF-8?q?Profil=20(=5Frechte.js=20=E2=86=92=20roles.js=20=E2=86=92=20loh?=
+ =?UTF-8?q?nKontoProfile.js)=20retir=C3=A9=20;=20lecteur=20lu=20dans=20ans?=
+ =?UTF-8?q?icht/prognose134=20(I161g)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../prognose-ist-felder-pglite.test.js                     | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js b/src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
+index c0b081c84a..0c56eac2c9 100644
+--- a/src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
++++ b/src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
+@@ -16,8 +16,9 @@ import path from "node:path";
+ import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+ import { basisAufbauen, KONTEN } from "../droits-fuites/_basis.js";
+ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+-import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
+-import { prognoseEchtLesen, V2_PROGNOSE_ECHT } from "../../modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js";
++// alsProfil (_rechte.js) n'est pas importé : son graphe atteint la paie (rechteKatalog → roles.js → lohnKontoProfile.js) ;
++// inutile ici, fix:rollen_recht_1219 est AUS et la porte du lecteur juge sur sa liste PROFILE.
++import { prognoseEchtLesen, V2_PROGNOSE_ECHT } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";
+ 
+ const MIG = path.join(process.cwd(), "supabase/migrations/20261219506321_n3_prognose_ist_ist_felder.sql");
+ const INVERSE = path.join(process.cwd(), "supabase/rollback/20261219506321_n3_prognose_ist_ist_felder_inverse.sql");
+@@ -57,7 +58,7 @@ function pgClient(wer) {
+   } }) }) }) }) };
+ }
+ async function lesenAls(wer, profil) {
+-  alsProfil(profil); schalterLeserSetzen(() => ({ [V2_PROGNOSE_ECHT]: "an", "concept:v2_echte_daten_1217": "an" }));
++  schalterLeserSetzen(() => ({ [V2_PROGNOSE_ECHT]: "an", "concept:v2_echte_daten_1217": "an" }));
+   return prognoseEchtLesen(pgClient(wer), { profil, jetzt: JETZT });
+ }
+ const textVon = (r) => [r.text, ...(r.horizonte || []), ...(r.zeilen || []).map((z) => z.text), ...Object.entries(r.quellen || {}).map(([k, v]) => `${k}: ${v}`)].join(" | ");
+-- 
+2.43.0
+

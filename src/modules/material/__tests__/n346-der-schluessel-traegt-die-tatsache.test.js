@@ -1,7 +1,7 @@
 // ============================================================
 //  DÉFAUT n°346 — LA CLÉ DU VORSCHLAG PORTE LE FAIT, PAS LA PAIRE À VIE.
 //
-//  Wortlaut 166 (décision de Wilfrid, 26.08, verbatim « Q11) b ») : « la
+//  Wortlaut 166 (décision de Proprietaire, 26.08, verbatim « Q11) b ») : « la
 //  clé d'un Vorschlag rueckgabe_faellig porte le FAIT […] une NOUVELLE
 //  sortie du même article sur le même chantier reproduit un NOUVEAU
 //  Vorschlag. Un REFUS continue de faire taire le cas courant. »

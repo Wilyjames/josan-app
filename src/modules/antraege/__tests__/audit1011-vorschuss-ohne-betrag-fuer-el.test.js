@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT 10.11.2026 · ÉCRANS M2 — G40 (Wilfrid 09.11) : « l'Einsatzleitung ne
+//  AUDIT 10.11.2026 · ÉCRANS M2 — G40 (Proprietaire 09.11) : « l'Einsatzleitung ne
 //  voit EN AUCUN CAS les salaires ». Mesuré : Anträge › VORSCHÜSSE, profil
 //  Einsatzleitung → « 💶 Vorschuss — [MA] · 300,00 € ». Elle voit qu'un
 //  Vorschuss existe (n°96), jamais son montant. ROUGE sur b3166c1009.

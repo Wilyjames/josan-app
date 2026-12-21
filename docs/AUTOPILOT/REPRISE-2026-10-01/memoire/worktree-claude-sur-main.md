@@ -30,5 +30,5 @@ repère on croit tester ce qui n'existe pas sur la branche.
 
 **How to apply:** avant de « rejouer la suite » dans un worktree, compter les tests suivis
 (`git ls-files | grep -c '\.test\.'`) ; si 0, l'écrire plutôt que « tests verts ». Ne jamais
-toucher au checkout principal, cf. [[arbre-partage-avec-wilfrid]]. Signaler à Wilfrid que le
+toucher au checkout principal, cf. [[arbre-partage-avec-proprietaire]]. Signaler à Proprietaire que le
 correctif reste à porter sur v2-socle.

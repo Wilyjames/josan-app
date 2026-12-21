@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod : « c'est trop moche, c'est ça la nouvelle app quand il n'y a pas
+//  09.11.2026 · MA-DESIGN-2c (Proprietaire en prod : « c'est trop moche, c'est ça la nouvelle app quand il n'y a pas
 //  d'Einsatz ? ») — la semaine SANS Einsatz reste une semaine : résumé court (« KW 46 · keine Einsätze », « Meine
 //  Verfügbarkeit »), puis les 7 jours Mo–So au dessin des jours libres du Plan, aujourd'hui marqué ; plus de grand vide.
 //  MA-2 du monde palette (fiche, aucun Einsatz), lun. 09.11 07:30 ; 360 et 390 clair/sombre, 1285 clair.
@@ -7,8 +7,9 @@
 //  Usage : node scripts/css-mobil/ma-plan-leerwoche.mjs [url] [sortie.json] [--mutant]
 //   --mutant : les 7 jours retirés (retour à la carte seule) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-plan-leerwoche.json";
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;

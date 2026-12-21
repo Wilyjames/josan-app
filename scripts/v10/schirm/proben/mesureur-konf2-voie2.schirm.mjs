@@ -1,7 +1,7 @@
 // ============================================================
 //  MESUREUR KONF2 · VOIE 2 — CONFIRMATION A L'ECRAN DE S04 / S05 / S06.
 //
-//  Ordre de Wilfrid (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
+//  Ordre de Proprietaire (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
 //  confirmer a l'ecran les lignes repariert[] des .fix.json. Cette sonde
 //  construit la situation MINIMALE qui declenche chaque ligne, lit la
 //  surface, et consigne la valeur REELLEMENT LUE dans o.mesure(). Le
@@ -55,7 +55,7 @@ export const probe = {
     // P-KETTE-* sont refuses a la planification — « Bahnarzt-Untersuchung
     // (fehlt), ... » x6 — par construction (decision 13 : seuls les 66
     // reels recoivent leurs documents). Les 9 TEMOINS DE MESURE cites par
-    // l'ordre de Wilfrid (T14-MA-B/C, T4-MA-STORNO, P-R01-*) sont, eux,
+    // l'ordre de Proprietaire (T14-MA-B/C, T4-MA-STORNO, P-R01-*) sont, eux,
     // dotes de dossiers documentaires reels (vu a l'ecran, Verwaltung >
     // Dokumente, exemple Bahnarzt-Untersuchung de T14-MA-B) : ce sont EUX
     // qui sont batis pour franchir cette porte. Reutilise, jamais cree.

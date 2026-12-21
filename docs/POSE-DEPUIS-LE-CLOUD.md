@@ -1,10 +1,10 @@
 # Poser depuis une session cloud
 
-26.10.2026 · demande de Wilfrid : « régler tout de telle sorte qu'il soit possible de
+26.10.2026 · demande de Proprietaire : « régler tout de telle sorte qu'il soit possible de
 déployer depuis une session cloud ».
 
 Ce fichier dit ce qui empêchait la pose depuis un conteneur, ce qui a été posé pour la
-rendre possible, et les deux choses que Wilfrid seul peut faire. Tout ce qui est affirmé
+rendre possible, et les deux choses que Proprietaire seul peut faire. Tout ce qui est affirmé
 ici a été mesuré sur l'arbre du 26.10, sauf ce qui est explicitement nommé comme non
 mesuré.
 
@@ -23,12 +23,12 @@ compile un paquet sans adresse ni clef, et le garde-fou le refuse avant wrangler
 « Le build ne porte pas les DEUX mondes », puis « AUCUNE CLEF ».
 
 **② `wrangler` n'est nulle part dans le dépôt.** Ni dans `package.json`, ni dans
-`package-lock.json`. Sur le poste de Wilfrid il vit dans le cache npx
+`package-lock.json`. Sur le poste de Proprietaire il vit dans le cache npx
 (versions 4.129.0 et 4.152.0), ce qui ne voyage pas davantage. Et `npx wrangler` sans
 `--yes` s'arrête sur sa question d'installation dans un conteneur sans terminal.
 
 **③ L'accès à Cloudflare.** `npx wrangler login` passe par un navigateur, donc par
-Wilfrid. Le dépôt porte déjà la mesure du refus en non interactif : n°235, « wrangler
+Proprietaire. Le dépôt porte déjà la mesure du refus en non interactif : n°235, « wrangler
 refuse en environnement non interactif faute de `CLOUDFLARE_API_TOKEN` »
 (`docs/TEST-ULTIME/RETEST-QUEUE.md:41`), puis `EXIT=0` le jour où le jeton fut
 disponible.
@@ -39,7 +39,7 @@ environnements cloud le 26.10 : au niveau **Trusted**, qui est le défaut,
 compiler et ne joindre personne. Le remède est au §3c.
 
 **④ Et la porte qui n'est pas technique.** La production ne part que sur l'ordre de
-Wilfrid donné DANS la fenêtre qui exécute. Une session cloud ne se joint pas depuis une
+Proprietaire donné DANS la fenêtre qui exécute. Une session cloud ne se joint pas depuis une
 autre session : le canal enfant vers parent est refusé, et la veille sur sa branche est
 son seul retour. Un ordre relayé par un document ou par une autre session n'est pas une
 approbation. Ce mur ne se démonte pas avec un jeton : il se franchit en ouvrant la
@@ -109,7 +109,7 @@ scripts/pose/pose-cloud.sh produktion
 Joue le garde-fou de production (qui compare les deux mondes par le témoin) et publie
 `josan-app`. C'est une **invocation séparée**, et ce n'est pas une commodité : on ne
 passe pas une autorisation en argument. Le script dit lui-même qu'il ne vérifie pas
-l'ordre de Wilfrid, parce qu'il ne peut pas, et il ne fait pas semblant.
+l'ordre de Proprietaire, parce qu'il ne peut pas, et il ne fait pas semblant.
 
 ### `src/__tests__/pose-depuis-le-cloud.test.js`
 
@@ -132,7 +132,7 @@ la variable d'environnement). `TZ=Europe/Berlin` est posé, le conteneur tournan
 
 ---
 
-## 3. Les trois choses que Wilfrid seul peut faire
+## 3. Les trois choses que Proprietaire seul peut faire
 
 ### a. Coller six valeurs dans l'environnement cloud
 
@@ -224,8 +224,8 @@ est revenue vide (« No labels found ») : la portée de zone a donc été posé
 **All zones from an account**, limitée au seul compte, ce qui inclut `josan-cockpit.de`.
 
 **L'écran de résumé, juste avant de créer le jeton, reste la seule autorité.** Celui du
-26.10 disait : *Entire Wilfried_r@yahoo.fr's Account* → Workers Scripts Edit, Account
-Settings Read ; *User* → User Details Read ; *All zones in Wilfried_r@yahoo.fr's Account*
+26.10 disait : *Entire ma-4@example.invalid's Account* → Workers Scripts Edit, Account
+Settings Read ; *User* → User Details Read ; *All zones in ma-4@example.invalid's Account*
 → Workers Routes Edit. Expiration : **No expiration**, le défaut du formulaire, et c'est
 un choix à assumer : un jeton sans terme ne s'oublie pas tout seul, un jeton à terme
 casse une pose dans un an avec un message que personne ne reliera à sa date.
@@ -300,7 +300,7 @@ la liste.
 - **Rien n'a été pré-autorisé.** Je n'ai ajouté aucune règle de permission pour ces
   commandes : une session cloud demandera, comme ici, et une permission accordée d'avance
   à un script qui publie la production serait exactement le genre de droit qui s'oublie.
-- **La production reste une fenêtre où Wilfrid parle.** Avec les six secrets posés, une
+- **La production reste une fenêtre où Proprietaire parle.** Avec les six secrets posés, une
   session cloud peut poser le staging de bout en bout, seule. Pour la production, il faut
   ouvrir cette session et lui donner l'ordre dedans.
 
@@ -344,7 +344,7 @@ corrigés, et le pourquoi est écrit dans les deux fichiers.
 - **`wrangler whoami` et toute publication.** Il n'y a pas de jeton Cloudflare dans cette
   fenêtre, et je n'ai pas cherché à en lire un.
 - **la chaîne dans un vrai conteneur cloud.** Impossible avant que les six secrets soient
-  posés, et ils n'appartiennent qu'à Wilfrid.
+  posés, et ils n'appartiennent qu'à Proprietaire.
 
 Le premier `pose-cloud.sh pruefen` joué dans un conteneur est donc la vraie mesure. Tant
 qu'il n'a pas été joué, ce fichier décrit une chaîne éprouvée par morceaux, pas une pose

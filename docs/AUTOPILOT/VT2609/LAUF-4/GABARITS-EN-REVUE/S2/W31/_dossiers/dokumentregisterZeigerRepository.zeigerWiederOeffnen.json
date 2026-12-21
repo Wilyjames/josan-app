@@ -27,7 +27,7 @@
   },
   "eingabe": {
    "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-   "von": "Wilfrid Nya",
+   "von": "Proprietaire",
    "jetzt": "2026-12-04T09:30:00.000Z",
    "grund": "LAUF 4, essai : clôture par erreur",
    "basis": {
@@ -52,7 +52,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste"
+  "text": "Proprietaire : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste"
  },
  "varianten": [
   {

@@ -12,6 +12,27 @@ Trois policies restrictives par table (insert, update, delete) refusent l'écrit
 ## Avant de basculer
 Rien à compter : l'app n'emprunte pas ce chemin. Contrôle en staging : Verfügbarkeit d'un MA, une pièce de Personalakte, une Präsenz-Kontrolle. L'écran se met à jour et la table miroir aussi.
 
+## Preuve EIN (T17, M2.t-serveur, 12.11.2026)
+Banc `src/__tests__/m2-t17/t17-preuve-ein-profils-pglite.test.js` (monde de la matrice RLS, droits de PRODUCTION, 19 comptes). Il recalcule cette liste à chaque passage et échoue si elle diverge de la fiche. Ce sont les comptes dont l'écriture REST directe (insert, update ou delete) sur une table miroir se ferme à EIN :
+- `chefin` : `bestaetigung_erinnerungen`, `einsatz_kontrollen`, `ma_verfuegbarkeit`, `medizinisch_zugriffe`, `psa_quittungen`, `wochenplan_versand`
+- `einsatzleiter` : `bestaetigung_erinnerungen`, `einsatz_kontrollen`, `psa_quittungen`, `wochenplan_versand`
+- `fuhrpark` : `bestaetigung_erinnerungen`
+- `kraftstoff` : `bestaetigung_erinnerungen`
+- `lnb` : `bestaetigung_erinnerungen`
+- `master` : `bestaetigung_erinnerungen`, `dokument_typen`, `einsatz_kontrollen`, `ma_dokumente`, `ma_verfuegbarkeit`, `medizinisch_zugriffe`, `psa_quittungen`, `urlaub_konto`, `wochenplan_versand`
+- `material` : `bestaetigung_erinnerungen`
+- `teamleiter` : `bestaetigung_erinnerungen`, `einsatz_kontrollen`, `ma_verfuegbarkeit`, `psa_quittungen`, `wochenplan_versand`
+- `verwaltung` : `dokument_typen`, `ma_dokumente`, `ma_verfuegbarkeit`, `medizinisch_zugriffe`, `psa_quittungen`, `urlaub_konto`
+
+Rien d'autre ne change : la lecture reste identique pour les 19 comptes, et anon ainsi que les comptes sans droit n'écrivaient déjà pas. Côté client : le banc ne trouve aucun `from("<miroir>").insert/update/upsert/delete` dans `src/` (hors bancs). L'app n'emprunte donc aucun de ces chemins.
+
+## Contrôle en lecture seule pour A (staging, puis prod)
+Avant EIN, puis 24 h après : les miroirs suivent leur blob. La porte n'ouvre aucune perte, elle ferme seulement les écritures hors déclencheur.
+```sql
+select tuer, scharf from public.app_state_c15_schalter where tuer = 'e42_42';
+select count(*) as fehler_24h from public.kv_spiegel_fehler where am > now() - interval '24 hours';
+```
+
 ## Basculer / retour
 ```sql
 update public.app_state_c15_schalter set scharf = true  where tuer = 'e42_42';   -- EIN

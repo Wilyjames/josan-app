@@ -21,7 +21,7 @@
 //      tranché en silence », avec l'exception nommée de la
 //      Sammerechnung assumée qui « a le droit de couvrir plusieurs
 //      chantiers ». Ce banc NE TRANCHE PAS ce désaccord : il le garde en
-//      l'état et le laisse partir à Wilfrid. Ce qu'il interdit, c'est
+//      l'état et le laisse partir à Proprietaire. Ce qu'il interdit, c'est
 //      qu'un passage futur transforme la puce en refus sans décision.
 //
 //  (b) LE VRAI DÉFAUT, ET IL EST À NOUS. `doppelteZuordnung` nomme le cas
@@ -136,7 +136,7 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
 
   it("⑤ on NOMME, on ne refuse pas : la saisie reste libre (règle d'argent intacte)", () => {
     // Aucune décision, aucun refus, aucun toast d'erreur greffé sur le
-    // champ : la puce est un mot, pas une porte. Le jour où Wilfrid
+    // champ : la puce est un mot, pas une porte. Le jour où Proprietaire
     // tranchera pour le refus, ce banc devra être RÉÉCRIT — c'est
     // exactement son métier.
     expect(bandeQuelle, "pas de frage() sur la saisie du numéro").not.toContain("frage(");
@@ -153,7 +153,7 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
     //      jour planifie du Kasten tombe dans un mois CLOS, et il le refuse EN
     //      DISANT POURQUOI (`monatUrteil`). C'est la porte du mois clos, pas une
     //      porte sur le NUMERO. Elle appartient a BUGS-947 L01 et elle est
-    //      declaree dans RAPPORT-L01.md : si Wilfrid la refuse, c'est une ligne
+    //      declaree dans RAPPORT-L01.md : si Proprietaire la refuse, c'est une ligne
     //      ici et une ligne dans App.jsx.
     //
     // CE QUE LA NOUVELLE FORME GARDE, et c'est pourquoi ce cas vit encore :
@@ -169,8 +169,17 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
     expect(bandeQuelle, "le seul refus est celui du mois clos, et il dit pourquoi")
       .toContain("monatUrteil(dd0)");
     // La seule porte qui refuse un numéro reste celle du storno.
-    const setKasten = APP.slice(APP.indexOf("const setKasten=(r,nr)=>{"));
-    expect(setKasten.slice(0, 400), "seul le storno refuse une Rechnungs-Nr.")
+    // 12.08 (app:fix_tranche4_1208 n°3) : un verrou FIX4 « Woche abgerechnet »
+    // s'est glissé en tête de setKasten. Il ne juge pas le NUMÉRO mais la
+    // SEMAINE (même verrou que reSync/propagateNr) — on borne donc la fenêtre au
+    // corps de setKasten et on vérifie que ses refus sont exactement ces deux-là.
+    const setKasten0 = APP.slice(APP.indexOf("const setKasten=(r,nr)=>{"));
+    const setKasten = setKasten0.slice(0, setKasten0.indexOf("return true;};"));
+    expect(setKasten, "seul le storno refuse une Rechnungs-Nr.")
       .toContain("ist storniert — kann nicht zugeordnet werden");
+    const refus = setKasten.match(/toast\([^;]*?,"err"\);return false;/g) || [];
+    expect(refus.length, "deux refus : le storno (numéro) et la semaine abgerechnet (verrou FIX4)").toBe(2);
+    expect(refus.filter((t) => !/ist storniert/.test(t)).join(""), "l'autre refus porte sur la SEMAINE, pas sur le numéro")
+      .toContain("Woche abgerechnet");
   });
 });

@@ -38,6 +38,7 @@
 import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, normFunktion, funktionsKuerzel } from "./funktionen.js";
 import { dayDate } from "./dates.js";
+import { istStorniert } from "./istStorniert.js";
 import { isSakraFn, maByName } from "./lohn.js";
 import { darfEingeplantWerden } from "../modules/einsatzsteuerung/logic.js";
 import { stilFuer, SCHWELLE_ANTEIL } from "./planungsstil.js";
@@ -153,7 +154,23 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     .filter((x) => x.b && tagBesetzt(x.b, d))
     .filter((x) => ctx.nurBlock == null || x.bi === ctx.nurBlock);
 
+  // FAUTE-A2-plan-11 : qui est déjà planifié CE JOUR sur un AUTRE Kasten
+  // (jour non annulé) n'est pas proposé ici — comme l'assistant (tuerLage).
+  const tagNamen = (week.blocks || []).map((b) => {
+    const s = new Set();
+    const D = (b && b.days && b.days[d]) || {};
+    if (!b || !tagBesetzt(b, d) || istStorniert(D.status)) return s;
+    for (const p of (b.pers || [])) {
+      const pd = (p && p.perDay && p.perDay[d]) || null;
+      const nm = pd ? zeilenName(pd) : "";
+      if (nm) s.add(norm(nm));
+    }
+    return s;
+  });
+
   for (const { b, bi } of bloecke) {
+    const anderswo = new Set();
+    tagNamen.forEach((s, i) => { if (i !== bi) for (const n of s) anderswo.add(n); });
     const titel = clean((b.titles && (b.titles[d] || b.titles.find(Boolean))) || "");
     const kunde = clean(((b.days && b.days[d]) || {}).kunde);
     // Le style du CHANTIER d'abord, celui du KUNDE en repli — et l'ecran le
@@ -258,7 +275,7 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     const vorgeschlagen = new Set();
 
     const anbieten = ({ art, name, funktion, person, titelSchluessel, erklaerungSchluessel, extraDaten }) => {
-      if (!name || belegt.has(norm(name)) || vorgeschlagen.has(norm(name))) return null;
+      if (!name || belegt.has(norm(name)) || anderswo.has(norm(name)) || vorgeschlagen.has(norm(name))) return null;
       const platz = platzFuer(funktion, benutzt);
       // S078-3 : la porte se demande avec la fonction de la LIGNE visee.
       const tuer = tuerFragen(ctx, name, datum, clean(platz.funktion) || funktion);
@@ -293,7 +310,7 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
       const code = funktionsCode(z.funktion);
       const kandidaten = (code && quelle.jeFunktion && quelle.jeFunktion[code]) || [];
       const ueblich = kandidaten.find((p) => p.anteil != null && p.anteil >= SCHWELLE_ANTEIL
-        && !belegt.has(norm(p.name)) && !vorgeschlagen.has(norm(p.name)));
+        && !belegt.has(norm(p.name)) && !anderswo.has(norm(p.name)) && !vorgeschlagen.has(norm(p.name)));
       if (!ueblich) {
         out.push(bauen({
           art: VORSCHLAG_ART.WARNUNG, weekTag, bi, d,
@@ -318,13 +335,13 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     // ------------------------------------------------------------
     if (!hatSakra && quelle.sakra && quelle.sakra.anteil != null && quelle.sakra.anteil >= SCHWELLE_ANTEIL) {
       const s = quelle.sakra;
-      if (!belegt.has(norm(s.name)) && !vorgeschlagen.has(norm(s.name))) {
+      if (!belegt.has(norm(s.name)) && !anderswo.has(norm(s.name)) && !vorgeschlagen.has(norm(s.name))) {
         anbieten({
           art: VORSCHLAG_ART.SAKRA, name: s.name, funktion: "150 SA", person: s,
           titelSchluessel: "Sakra wie sonst",
           erklaerungSchluessel: "Dem Team fehlt ein Sakra — diese Person stellt ihn hier meistens.",
         });
-      } else if (belegt.has(norm(s.name))) {
+      } else if (belegt.has(norm(s.name)) || anderswo.has(norm(s.name))) {
         // DEFAUT S078-4 — LE SAKRA MANQUANT NE SE DISAIT PLUS DU TOUT.
         // Quand la Sakra habituelle est connue (`anteil >= seuil`) mais DEJA
         // OCCUPEE sur ce Kasten ce jour-la — posee sur une autre fonction —,
@@ -376,7 +393,7 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     // Les deux listes ne sont donc pas la meme : le GESTE GROUPE couvre tout
     // ce qui manque au plan ; les CARTES INDIVIDUELLES ne doublent jamais une
     // personne deja proposee ailleurs (elle a deja sa carte, avec son motif).
-    const fehlend = kern.filter((p) => !belegt.has(norm(p.name)));
+    const fehlend = kern.filter((p) => !belegt.has(norm(p.name)) && !anderswo.has(norm(p.name)));
 
     // …ET L'EQUIPE D'UN SEUL GESTE, quand il en manque au moins deux. A un
     // seul absent, la proposition groupee serait le doublon exact de la

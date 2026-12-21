@@ -1,5 +1,5 @@
 // ============================================================
-//  KRAFTSTOFF, 4e REGLE DE WILFRID — RECONNAITRE UN DOPPELBELEG.
+//  KRAFTSTOFF, 4e REGLE DE PROPRIETAIRE — RECONNAITRE UN DOPPELBELEG.
 //
 //  « l application doit avoir un systeme pour reconnaitre les doppelbeleg..
 //  si un tankbeleg est doppel ca doit signaler » (22.10, 23 h 50).
@@ -23,7 +23,7 @@
 //    ③ `einkauf`  meme datum + station + betrag + MENGE
 //    ④ `aehnlich` meme maId + datum + betrag — « A VERIFIER », jamais certain
 //
-//  POURQUOI `menge` AU RANG ③. Wilfrid propose « meme Mitarbeiter + meme
+//  POURQUOI `menge` AU RANG ③. Proprietaire propose « meme Mitarbeiter + meme
 //  vehicule + meme date + meme montant ». Deux pleins du meme montant le meme
 //  jour ARRIVENT (un aller, un retour, deux vehicules). Les memes LITRES a la
 //  meme station le meme jour, non : le prix au litre ferait diverger l'un des
@@ -54,6 +54,7 @@
 //  alerte, donc le constat remonte AVEC le Beleg.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+import { berlinTag } from "../../lib/dates.js";   // BA-05 / K-05
 
 export const DOPPEL_RANG = Object.freeze(["datei", "ticket", "einkauf", "aehnlich"]);
 export const DOPPEL_SICHER = Object.freeze(["datei", "ticket", "einkauf"]);
@@ -127,15 +128,15 @@ export function doppelBefund(a, b) {
     return { rang: best.rang, sicher: true, felder: best.felder,
       grund: DOPPEL_GRUND[best.rang], andere: b, ticket: best.y };
 
-  // ④ LA RESSEMBLANCE — LE CAS QUE WILFRID A NOMME, et il ne doit jamais se
+  // ④ LA RESSEMBLANCE — LE CAS QUE PROPRIETAIRE A NOMME, et il ne doit jamais se
   //    taire : « meme Mitarbeiter + meme vehicule + meme date + meme montant ».
   //
   //    QUI identifie le plein : le SALARIE quand l'appelant le joint, ou LE
   //    VEHICULE quand le ticket le porte. `maId` n'est pas ecrit sur un Beleg
-  //    (repository.js:713-755) : s'en tenir a lui rendrait le cas de Wilfrid
+  //    (repository.js:713-755) : s'en tenir a lui rendrait le cas de Proprietaire
   //    MUET des qu'un appelant ne le joint pas — un banc l'a montre en
   //    rougissant. Le vehicule, lui, EST sur le ticket (KENNZEICHEN_RE), et
-  //    Wilfrid le nomme.
+  //    Proprietaire le nomme.
   //
   //    IL N'EN DEVIENT PAS UNE CERTITUDE POUR AUTANT : une plaque lue sur un
   //    justificatif de carte carburant n'est pas celle du vehicule conduit.
@@ -176,7 +177,7 @@ const tagDesTickets = (befund) => {
   if (t && gelesen(t, "datum")) return clean(t.datum).slice(0, 10);
   const o = (befund && befund.andere) || {};
   for (const x of tickets(o)) if (gelesen(x, "datum")) return clean(x.datum).slice(0, 10);
-  return clean(o.createdAt).slice(0, 10);
+  { const s = clean(o.createdAt); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s) ? (berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z") || "") : s.slice(0, 10); }   // M3 c3ox (29.11) : le JOUR DE BERLIN du dépôt (sans fuseau : UTC), comme datumDe l.304 (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — « Doppel: 28.11 » pour un dépôt du 29.11 à 00:30)
 };
 
 const tagKurz = (iso) => {
@@ -298,7 +299,9 @@ export function einreichDoppel(kandidat, andere = [], { toleranz = DOPPEL_TOLERA
 export const DOPPEL_SPERR_RANG = Object.freeze(["datei", "ticket", "einkauf", "kmstand"]);
 
 const datumDe = (iso) => {
-  const s = clean(iso).slice(0, 10);
+  // BA-05 / K-05 (M2.audit-flotte) : un instant se dit au jour de Berlin, jamais coupé en UTC.
+  const roh = clean(iso);
+  const s = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(roh) ? (berlinTag(roh) || roh.slice(0, 10)) : roh.slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : "";
 };
 

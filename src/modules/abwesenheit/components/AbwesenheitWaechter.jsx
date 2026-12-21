@@ -36,6 +36,7 @@ import { auMahnungen } from "../logic.js";
 import MaAntragZurueckziehen from "./MaAntragZurueckziehen.jsx";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+import FolgeWaechter from "../../zeitMeldung/components/FolgeWaechter.jsx";   // M3 L2 vague 2 (C09) : la suite d'une Nachmeldung/Reklamation accordée, sous zeit:meldung_folge_1130 (AUS : rien)
 
 export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], aktiv = true }) {
   const gesendet = useRef(new Set());
@@ -75,7 +76,7 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
     }).catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
   }, [aktiv, antraege, mitarbeiter, tor]);   // rev 1111 : `tor` vient d'un useState sans setter — stable, la dépendance ne relance rien
 
-  return null;
+  return <FolgeWaechter antraege={antraege} aktiv={aktiv} />;   // rend null, comme ce composant ; C09 : `aktiv` faux, la suite ne lit rien non plus
 }
 
 // 06.11.2026 · K3/fn-retours — le bouton « Antrag zurückziehen » du Mitarbeiter

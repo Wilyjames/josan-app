@@ -1,7 +1,7 @@
 // ============================================================
 //  Test final 11.08 · DÉFAUT n°54 — LA LECTURE ÉTAIT ENREGISTRÉE PAR RÔLE.
 //
-//  Observation de Wilfrid : « un avis marqué GELESEN ✓ sans que personne ait
+//  Observation de Proprietaire : « un avis marqué GELESEN ✓ sans que personne ait
 //  cliqué », et « la Lesebestätigung est obsolète ».
 //
 //  Les deux venaient de la même cause. Côté Disposition, l'identifiant du

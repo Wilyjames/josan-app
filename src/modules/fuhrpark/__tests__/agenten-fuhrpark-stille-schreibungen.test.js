@@ -32,7 +32,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 
 // Un permis largement valable : sans lui, la moitie des portes du module
-// refuse avant meme d'ecrire (decision Wilfrid 07.08, JOSAN-P1-033).
+// refuse avant meme d'ecrire (decision Proprietaire 07.08, JOSAN-P1-033).
 const SCHEIN = { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2030-12-31" };
 
 const ETAT = () => ({
@@ -56,7 +56,7 @@ const ETAT = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, ETAT());
 });
 
@@ -105,21 +105,21 @@ describe("SPUR · fuhrpark — la fiche du vehicule et ses reglages", () => {
 
   it("③ fuehrerscheinSetzen : le verrou du module se trace, avec la date d'avant et celle d'apres", async () => {
     await fuhrparkRepository.fuehrerscheinSetzen("M1",
-      { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2032-05-05", geprueftVon: "Wilfrid" });
+      { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2032-05-05", geprueftVon: "Proprietaire" });
     const e = await spur("fuehrerschein_gesetzt");
     form(e, "fuehrerschein_gesetzt", "M1");
     // Repousser `gueltigBis` rouvre TROIS portes (Zuordnung immediate,
     // Zuordnung par periode, remise des cles) : c'est une decision.
     expect(e.vorher, "la validite d'avant manque").toBe("2030-12-31");
     expect(e.nachher).toBe("2032-05-05");
-    expect(e.details.geprueftVon, "qui a controle le papier").toBe("Wilfrid");
+    expect(e.details.geprueftVon, "qui a controle le papier").toBe("Proprietaire");
   });
 });
 
 describe("SPUR · fuhrpark — qui roule, du quand au quand (§126)", () => {
   it("④ zuordnungPeriodeSpeichern : la periode ecrit son conducteur, ses bornes et son motif", async () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M1",
-      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null, akteur: "Wilfrid" });
+      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null, akteur: "Proprietaire" });
     const e = await spur("zuordnung_periode_gespeichert");
     form(e, "zuordnung_periode_gespeichert", "F1");
     expect(e.nachher, "le nouveau conducteur manque").toBe("M1");
@@ -200,7 +200,7 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
 describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes", () => {
   it("⑨ fahrzeugDokumentAnlegen : le DEPOT d'une piece se lit, avec l'id du fichier", async () => {
     const d = await fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: "F1", art: "tuev",
-      titel: "P-Bank-TUEV-Bericht", dateiId: "f-77", dateiName: "tuev.pdf", wer: "Wilfrid" });
+      titel: "P-Bank-TUEV-Bericht", dateiId: "f-77", dateiName: "tuev.pdf", wer: "Proprietaire" });
     const e = await spur("fahrzeug_dokument_angelegt");
     form(e, "fahrzeug_dokument_angelegt", d.id);
     expect(e.nachher).toBe("P-Bank-TUEV-Bericht");

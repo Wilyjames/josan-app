@@ -18,7 +18,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
-import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository, fgVorschlagRepository }
+import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository, fgVorschlagRepository, _fgGlockenRuhe }
   from "../repository.js";
 import { fgAnalyse, fgFehler, ersparnisRechnen, fgStatistik } from "../logic.js";
 
@@ -82,7 +82,7 @@ describe("R14 · A3 — propose → accepte → vecu → change → dissous", ()
     const e = ersparnisRechnen({ kmReferenz: 201, kmFahrgemeinschaft: 100 });
     const fg = await fahrgemeinschaftenRepository.bestaetigen({ ...EQUIPAGE(), ...e }, "EL");
     await fahrgemeinschaftenRepository.aendern(fg.id,
-      { fahrer: { maId: "ma-dirk", name: "Dirk" }, treffpunkt: "Lager Groß-Gerau" }, "EL");
+      { fahrer: { maId: "ma-dirk", name: "Dirk" }, treffpunkt: "Lager Groß-Gerau" }, "EL"); await _fgGlockenRuhe();
     // Les PASSAGERS apprennent le changement — nommement (§21/§22). On lit le
     // sidecar par le TYPE : c'est la seule lecture qui ne depend pas du backend
     // choisi par le mode (demo/kv), et elle rend l'adresse de chaque cloche.

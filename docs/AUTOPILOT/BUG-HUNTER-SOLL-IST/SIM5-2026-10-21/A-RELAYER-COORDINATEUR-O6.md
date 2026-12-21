@@ -8,7 +8,7 @@
 > signale, il ne se contourne pas. Le rapport est donc déposé ici, dans le
 > dossier de campagne, là où la coordination lit déjà.
 
-## LES TROIS DROITS DE WILFRID — LIVRÉS · **TRAIN 2**
+## LES TROIS DROITS DE PROPRIETAIRE — LIVRÉS · **TRAIN 2**
 
 **sha `09f59bc96`** sur `sim5/korrektur-o6` (`903776dbc..09f59bc96`), plus le
 commit de suite portant le cas témoin demandé.
@@ -26,7 +26,7 @@ contraire**, et elle l'écrit dans le fichier de la garde — `src/lib/torwache.
 (`DISPO_ALLOW`), pas dans la matrice d'écriture, et un refus posé ici viderait
 des écrans entiers ». Pour un droit de lecture, **l'immobilité des portes est
 précisément ce qui tient l'écriture fermée** ; y toucher aurait donné
-l'écriture, que Wilfrid n'a pas donnée.
+l'écriture, que Proprietaire n'a pas donnée.
 
 **② Deux des quatre droits existaient déjà** : le QM avait `fuel`, l'Einsatzleiter
 avait `unterkunft`. Les écarts réels étaient **deux**, pas quatre.
@@ -64,9 +64,9 @@ se règle *dans* l'écran Stammdaten — donner cet écran pouvait ouvrir le ré
 des droits de toute la maison. **Mesuré : non.** Seul le volet « écran » tombe ;
 le volet **réseau** reste vert (`darfDokumentRegel("einsatzleiter")` → `false` ;
 `dokumentRegelSetzen` rejette `/Keine Berechtigung/` sans rien écrire au Verlauf).
-C'est la **prémisse** du banc que Wilfrid a changée, pas la règle.
+C'est la **prémisse** du banc que Proprietaire a changée, pas la règle.
 
-## DEUX QUESTIONS POUR WILFRID — non tranchées, c'est sa réserve
+## DEUX QUESTIONS POUR PROPRIETAIRE — non tranchées, c'est sa réserve
 
 1. **L'écriture pour le QM.** `ANFORDERUNGEN-WORTLAUT.md` ne nomme **aucun** geste
    d'écriture QM sur les deux files. Lecture seule posée. **« lire » et « décider »
@@ -106,7 +106,7 @@ reçue : **ne pas commencer avant la preuve à l'écran de la ligne Kraftstoff (
 et le **critère du DOPPELBELEG à écrire dans le concept du fix AVANT de coder**.
 **Non commencé.**
 
-Fix complet : `fix/TROIS-DROITS-WILFRID.md`
+Fix complet : `fix/TROIS-DROITS-PROPRIETAIRE.md`
 
 
 ---
@@ -157,7 +157,7 @@ n'a aucune liste de rôles en dur : les décideurs sont les porteurs du domaine
 d'écriture `kraftstoff` = `[master, chefin, kraftstoff]`.
 
 **Le Nachfassen existe déjà dans la maison** — et il porte déjà la doctrine de
-Wilfrid : `src/modules/unterkunft/logic.js:300-345`, « on alerte, on ne décide
+Proprietaire : `src/modules/unterkunft/logic.js:300-345`, « on alerte, on ne décide
 pas ; c'est une question ». Je le **réemploie** au lieu d'en poser un second
 (doctrine n°326). Trois leçons que j'en tire et que je porterai :
 un **seuil nommé unique** ; l'échéance comptée **depuis le dernier regard**
@@ -165,12 +165,12 @@ un **seuil nommé unique** ; l'échéance comptée **depuis le dernier regard**
 Nachfassen du QM doit **réarmer** l'horloge) ; et le calcul **en jours, jamais en
 millisecondes** (au changement d'heure une semaine dure 169 h).
 
-**Une question à trancher avant de coder, et je ne la tranche pas seul.** Wilfrid
+**Une question à trancher avant de coder, et je ne la tranche pas seul.** Proprietaire
 a dit « ce qui n'a pas été vite **répondu** ». Dans `antraege`, `rueckfrage` et
 `kollege` attendent **le Mitarbeiter ou un collègue**, pas la maison : une demande
 en Rückfrage *a reçu* une réponse. Les marquer reprocherait à la maison le retard
 d'un autre. Je propose de **ne marquer que `beantragt` et `pruefung`**, et de
-l'écrire dans le concept. Dis-moi si Wilfrid veut l'inverse.
+l'écrire dans le concept. Dis-moi si Proprietaire veut l'inverse.
 
 **Train pressenti pour (a)+(b)** : la logique (âge, seuil, porte Nachfassen,
 torWache, Verlauf) en module/lib → **train 2** ; l'affichage du marquage sur la
@@ -185,7 +185,7 @@ donc **train 3 / O1** pour ce volet. À confirmer avant de coder.
 non rejouable). Quatrième tentative, même refus.*
 
 **Vérifié avant d'agir** — je ne prends pas un relais pour une source :
-- la règle est **le commit de Wilfrid lui-même** (`9015f749d`, son adresse,
+- la règle est **le commit de Proprietaire lui-même** (`9015f749d`, son adresse,
   22.10 à 22 h 33) : « aucune suite sans serrure, cloud compris » ;
 - la serrure `cebd49571` n'a pas *supposé* le danger, elle l'a **mesuré** :
   74 sorties réelles depuis 7 fichiers, dont vers l'hôte de **production** ;
@@ -210,7 +210,7 @@ réseau.
 lignes**, dont des migrations SQL et `src/supabase.js` : le travail d'autres
 lignes dont je ne peux pas répondre et qui me serait attribué s'il rougissait.
 Ce n'est pas « la serrure », c'est une intégration. Le **but** de la règle de
-Wilfrid est que la serrure soit active : elle l'est. Ma branche porte donc le
+Proprietaire est que la serrure soit active : elle l'est. Ma branche porte donc le
 **contenu** de la serrure, pas le sha `c018d8e19` — lequel n'est que le
 procès-verbal de la mesure et touche `LOT-A.json` et le `ROUTAGE` d'une **autre
 ligne**, que je n'ai pas à réécrire. Si la campagne exige ce sha pour sa
@@ -230,7 +230,7 @@ exige ». Mais **les miens venaient d'une suite interrompue et sans serrure** :
 je ne peux pas en répondre, et un artefact dont on ne peut pas répondre ne vaut
 pas mieux qu'un artefact absent. Les cinq sont remis à la base (`bd63fa375`) ;
 leur régénération revient à leurs générateurs, serrure posée. `gate-sweep.json`
-surtout « se réécrit **par l'outil seul** » (Wilfrid, 23.10 00 h 05) : le
+surtout « se réécrit **par l'outil seul** » (Proprietaire, 23.10 00 h 05) : le
 laisser passer dans un commit de correction était exactement ce que cette règle
 interdit.
 
@@ -240,7 +240,7 @@ répertoires que mes passages ciblés n'avaient jamais couverts
 et de méta-mesure) et je soupçonne qu'ils sont **antérieurs** — mais c'est une
 hypothèse, pas une mesure, et je ne la présente pas autrement. Le worktree
 détaché à `bd63fa375` reste prêt. **Je ne relancerai pas une suite large sans
-un mot de Wilfrid sur le périmètre** : la leçon du jour est précisément qu'une
+un mot de Proprietaire sur le périmètre** : la leçon du jour est précisément qu'une
 suite large n'est pas un geste anodin dans un conteneur cloud.
 
 **Deux choses non fermées, côté O1 :** le droit Tank du QM reste une ligne
@@ -300,7 +300,7 @@ plus — voici pourquoi.** Elle lit le **plan** et rend un **compte par chantier
 quelles nuits, quel chantier*. Ce sont **deux faits différents de deux sources
 différentes** : le besoin constaté au plan, et la décision prise. Les fondre
 mettrait deux faits sur une cloche (n°326) et la tâche du manager disparaîtrait
-dès qu'une place est *prévue*, alors que Wilfrid dit « ne disparaît que quand le
+dès qu'une place est *prévue*, alors que Proprietaire dit « ne disparaît que quand le
 logement est **réservé** ». Si tu veux quand même un seul objet, dis-le et je le
 construirai — mais je voulais que le choix soit explicite plutôt que subi.
 
@@ -311,7 +311,7 @@ Auto » de `verbrauchSchaetzung.js`, noté.
 
 ## Règle ③ TREFFPUNKT livrée — et les quatre règles sont toutes traitées
 
-**Deux construites, deux routées avec leur motif. Le lot Kraftstoff de Wilfrid
+**Deux construites, deux routées avec leur motif. Le lot Kraftstoff de Proprietaire
 (§0 bis) est clos de ma part.**
 
 - **④ Doppelbeleg** — livrée (`e21d04bb2`, `782cc8cd1`, `5de8960a8`).
@@ -322,7 +322,7 @@ Auto » de `verbrauchSchaetzung.js`, noté.
   Kraftstoff / O1.** Ma part, si on la veut : des clauses prouvant qu'aucun
   résumé de module ne perd un Beleg.
 - **② FREIGABE** — **aucun défaut de code.** Je l'ai annoncé à tort et je l'ai
-  corrigé au concept et deux fois à Wilfrid : pour une demande `eingereicht` le
+  corrigé au concept et deux fois à Proprietaire : pour une demande `eingereicht` le
   geste est `annehmen`, qui fixe le montant **et** accepte en un appel ; l'écran
   le fait déjà ; `freigabeKorrigieren` est câblé ; et `annehmen` exige déjà une
   notiz — ma seconde réserve était fausse aussi. **Question d'écran, routée.**
@@ -508,7 +508,7 @@ Voisinage sous la serrure, **tous** les bancs de `tagSetzen` compris : **353
 fichiers / 5191 clauses / 0 rouge** — un verrou trop zélé aurait allumé les
 scénarios. Gate Sweep 677 portes / 0 rot.
 
-**Deux choses routées, et la première est une question pour Wilfrid, pas un
+**Deux choses routées, et la première est une question pour Proprietaire, pas un
 défaut.** `MONATSSPERRE-BORNES-OU-ETENDUES-01` : un séjour 25.09 → 10.12
 raccourci au 27.09 fait aussi changer **octobre et novembre**, que la convention
 des bornes ne regarde pas. C'est vrai de `belegungPatchen` depuis le train 4.
@@ -520,7 +520,7 @@ avant** le clic plutôt qu'à rendre une erreur après — le dépôt le refuse
 désormais, donc l'argent est gardé, mais `App.jsx` m'est interdit.
 
 **O6 : file vide.** Plus aucun point ouvert ne m'appartient. Ce qui reste est chez
-d'autres, ou attend un mot de Wilfrid.
+d'autres, ou attend un mot de Proprietaire.
 
 ---
 
@@ -622,10 +622,10 @@ seuls `kontrollen.mjs` et `ANKER-LECTEUR-KONTROLLE.json`.
 
 ---
 
-## 23.10.2026, 04 h 05 — LE MOT DE WILFRID, ET LA PREUVE QU'IL DEMANDE N'EST PAS JOUABLE
+## 23.10.2026, 04 h 05 — LE MOT DE PROPRIETAIRE, ET LA PREUVE QU'IL DEMANDE N'EST PAS JOUABLE
 
 **Authentifié à la source primaire, et c'est bien lui.** `origin/sim5/kampagne`,
-`CONSIGNES-SIM5.md`, commit **`7e3542f45` signé Wilfrid** (23.10, 03 h 58) — ses
+`CONSIGNES-SIM5.md`, commit **`7e3542f45` signé Proprietaire** (23.10, 03 h 58) — ses
 mots, pas une délégation du coordinateur, et je l'ai vérifié avant de l'inscrire :
 
 > « Oui, le QM peut écrire un Nachfassen pour pointer une demande qui traîne :
@@ -652,7 +652,7 @@ avec motif ».
 L'écran du QM n'a donc **ni la file, ni l'âge, ni le bouton, ni l'ancre**.
 
 **Ce n'est pas une raison de retenir la migration**, et je ne le demande pas : le
-droit de profil est tranché par Wilfrid, et la migration ne propose aucun droit
+droit de profil est tranché par Proprietaire, et la migration ne propose aucun droit
 que `roles.js:1608` ne tienne déjà (`master`, `chefin`, `qm` — recopiés mot pour
 mot). Ce qui manque est le **rendu**, pas le droit. Je le dis pour qu'on ne
 croie pas la preuve faite.
@@ -683,13 +683,13 @@ fermée au QM, et la lui ouvrir pour un seul champ lui donnerait la file entièr
 **Je ne me l'attribue pas sans qu'on me le dise, et je ne le refuse pas.**
 `src/modules/audit/` n'est dans aucun de mes cinq modules ; le *repository* m'a
 été confié, l'**écran** ne m'a jamais été assigné. Qu'on me le donne et je le
-construis — rouge d'abord, avec la preuve d'écran que Wilfrid nomme.
+construis — rouge d'abord, avec la preuve d'écran que Proprietaire nomme.
 
 ---
 
 ## 23.10.2026, 05 h 20 — A15 ②, LA TÂCHE DU MANAGER EST À L'ÉCRAN
 
-**Ordre servi** : Wilfrid, 23.10 à 04 h 43 (`38267cb2f`, **ses mots** — le texte
+**Ordre servi** : Proprietaire, 23.10 à 04 h 43 (`38267cb2f`, **ses mots** — le texte
 le dit de lui-même), point **(1)**.
 
 **Ce que la mesure a trouvé avant toute écriture.** `planFreigabe.js` portait

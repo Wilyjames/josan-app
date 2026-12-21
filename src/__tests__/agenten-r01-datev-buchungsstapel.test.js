@@ -20,7 +20,7 @@
 //     au grand livre est de 1 000,00 EUR sur une seule ligne, et aucun
 //     message ne le dit.
 //     REGLE DE FOND : que doit devenir un montant negatif — « H » avec le
-//     montant absolu, ou une ligne refusee ? Wilfrid tranche ; ici on
+//     montant absolu, ou une ligne refusee ? Proprietaire tranche ; ici on
 //     mesure seulement que le fichier ment sur le sens.
 //
 //  ② LE BELEGDATUM ECRIT A L'ALLEMANDE. `datevDatum` (datev.js:20-24)
@@ -59,7 +59,7 @@ describe("R01 · DATEV Buchungsstapel — le signe", () => {
       { nr: "26099", brutto: -500, datum: "2026-08-10", kunde: "InfraGo" },
     ]));
     const zeile = csv.split("\r\n")[2];
-    // REGLE RETENUE (Wilfrid, Q50) : un montant negatif sort au DATEV en « H »
+    // REGLE RETENUE (Proprietaire, Q50) : un montant negatif sort au DATEV en « H »
     // avec sa valeur absolue. Ce n'est donc plus un debit.
     expect(zeile.startsWith("500,00;\"S\"")).toBe(false);
     expect(zeile.startsWith("500,00;\"H\"") || zeile.startsWith("-500,00;")).toBe(true);
@@ -67,7 +67,7 @@ describe("R01 · DATEV Buchungsstapel — le signe", () => {
 
   it("① bis · datevBetrag garde le signe, c'est la porte qui l'efface", () => {
     expect(datevBetrag(-500)).toBe("-500,00"); // la fonction basse est juste
-    // REGLE RETENUE (Wilfrid, Q50) : la ligne porte la valeur absolue, et le
+    // REGLE RETENUE (Proprietaire, Q50) : la ligne porte la valeur absolue, et le
     // sens passe en « H » — c'est le Soll/Haben-Kennzeichen qui porte le signe.
     const csv = datevBuchungenCsv([{ betrag: -500, sollHaben: "S", datum: "2026-08-10" }]);
     expect(csv.split("\r\n")[2].split(";")[0]).toBe("500,00");

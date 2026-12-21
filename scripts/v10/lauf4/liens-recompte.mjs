@@ -4,7 +4,7 @@
 //
 //  POURQUOI CE FICHIER EXISTE. La sentinelle de `liens.mjs` attendait 502
 //  portes d'écriture et le code en avait 513 (rouge « instrument » du §2 du
-//  mandat LAUF 4, propriétaire K1). La règle de Wilfrid interdit de remonter
+//  mandat LAUF 4, propriétaire K1). La règle de Proprietaire interdit de remonter
 //  un chiffre : il faut la CAUSE. Or `liens.mjs` et le Gate Sweep comptent
 //  par le MÊME chemin — `balayen()` de `scripts/v10/gardes/gate-sweep.mjs`,
 //  qui lit le code LIGNE À LIGNE, au motif textuel, et compte les accolades.
@@ -655,7 +655,7 @@ export function depecheAlsText(premier, second, portes, tronq = []) {
   L.push("§11 du compte rendu plutôt qu'effacé.");
   L.push("");
   L.push("**La seule chose que K1 demande** : que la classe et le propriétaire soient écrits, pour que");
-  L.push("ces " + (seulPremier.length + seulSecond.length) + " lignes ne restent pas « connues » au delà du train suivant (règle de Wilfrid, §2).");
+  L.push("ces " + (seulPremier.length + seulSecond.length) + " lignes ne restent pas « connues » au delà du train suivant (règle de Proprietaire, §2).");
   L.push("");
   return L.join("\n");
 }

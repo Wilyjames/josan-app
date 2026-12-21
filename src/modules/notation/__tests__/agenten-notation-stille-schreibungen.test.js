@@ -22,7 +22,7 @@
 //     suppression (`stellungnahmeLoeschen`) étaient tracées — l'ouverture,
 //     celle qu'on relit en premier six mois plus tard, ne l'était pas.
 //
-//  03.09.2026 — WILFRID TRANCHE : « corrige tout ».
+//  03.09.2026 — PROPRIETAIRE TRANCHE : « corrige tout ».
 //
 //  Ce banc ne lit PAS le texte des sources : il joue le repository sur le
 //  backend kv en mémoire, puis relit par `verlaufListe`, le lecteur RÉEL de
@@ -36,7 +36,7 @@ import { notationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const eintraege = async (aktion) =>
@@ -83,7 +83,7 @@ describe("NOTATION · bewertungHinzufuegen — un point posé se dit", () => {
     // `puenktlichkeitBuchen` (antraege, au check-in) et `bewertungEinmalig`
     // (durchfuehrung) passent tous deux par bewertungHinzufuegen : la trace
     // vaut donc pour eux, sans la réécrire trois fois.
-    // 05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation : « la
+    // 05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ recommandation : « la
     // ponctualité devient une PROPOSITION ». Le check-in ne pose donc plus le
     // point lui-même. La clause de ce banc — AUCUNE écriture muette — ne se
     // desserre pas d'un cran : le constat a sa trace (`notenvorschlag_erstellt`),
@@ -103,7 +103,7 @@ describe("NOTATION · bewertungHinzufuegen — un point posé se dit", () => {
       .toEqual(["dokument_spaet"]);
 
     await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
-      begruendung: "40 Min. ohne Meldung", wer: "Wilfrid" });
+      begruendung: "40 Min. ohne Meldung", wer: "Proprietaire" });
     const entschieden = await eintraege("notenvorschlag_entschieden");
     expect(entschieden).toHaveLength(1);
     expect(entschieden[0]).toMatchObject({ vorher: "vorgeschlagen", nachher: "angenommen" });
@@ -155,7 +155,7 @@ describe("NOTATION · stellungnahmeSpeichern — nommer des hommes se dit", () =
     const s = await notationRepository.stellungnahmeSpeichern({
       baustelle: "B", betreff: "X", verursacher: ["m1", "m2"] });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m2",
-      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "Wilfrid" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "Proprietaire" });
     // m2 sort (son malus tombe avec lui), m3 entre.
     await notationRepository.stellungnahmeSpeichern({ id: s.id, baustelle: "B", betreff: "X",
       verursacher: ["m1", "m3"] });
@@ -176,7 +176,7 @@ describe("NOTATION · stellungnahmeSpeichern — nommer des hommes se dit", () =
     const s = await notationRepository.stellungnahmeSpeichern({
       baustelle: "B", betreff: "X", verursacher: ["m1"] });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "Wilfrid" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "Proprietaire" });
     await notationRepository.stellungnahmeSpeichern({ id: s.id, baustelle: "B", betreff: "X",
       verursacher: [] });
 

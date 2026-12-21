@@ -1,9 +1,9 @@
 # Tutorial phase 2 : les quatre questions du concept §9, tranchées
 
-Le 12.10.2026, Wilfrid a délégué les quatre réponses à la coordination, au mot :
+Le 12.10.2026, Proprietaire a délégué les quatre réponses à la coordination, au mot :
 « Les 4 question tutoriel tranche toi mm ». Tranché selon la recommandation de
 la coordination, en cohérence avec le concept K16V (tutoriel ANIMÉ sans vidéo,
-ordre de Wilfrid du 12.10 : « il doit etre animé..mais pas de video »).
+ordre de Proprietaire du 12.10 : « il doit etre animé..mais pas de video »).
 
 ## ① Le calendrier de la phase 2 : APRÈS le test, pas pendant
 

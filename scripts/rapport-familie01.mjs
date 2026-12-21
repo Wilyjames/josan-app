@@ -3,10 +3,10 @@ import fs from "node:fs";
 import { rapport, alsMarkdown, alsKonsole, bauWoche, MONTAG } from "./rapport-sollist.mjs";
 
 const eq = (n) => Array.from({ length: n }, (_, i) =>
-  ({ funktion: "150 SA", gemeldet: ["Anna", "Bertan", "Carlos"][i] }));
+  ({ funktion: "150 SA", gemeldet: ["Anna", "Bertil", "Carlos"][i] }));
 
 const blocB = ({ titel = "Homburg (Saar)", anr = "A-4712", uhrzeit = "07:00-16:00",
-  gemeldet = "Bertan", funktion = "150 SA" } = {}) => ({
+  gemeldet = "Bertil", funktion = "150 SA" } = {}) => ({
   addr: "", rechnr: "", titles: [titel, "", "", "", "", "", ""],
   days: [{ uhrzeit, kunde: "DB Netz", anr, pnr: "", ln: "", lo: "", re: "",
     status: "", kritisch: "", tp: "", ap: "" }, {}, {}, {}, {}, {}, {}],
@@ -24,7 +24,7 @@ export const SZENARIEN = [
     akt: "L'EL crée la Baustelle et la Schicht du lundi avec 3 Mitarbeiter. Personne n'a encore confirmé.",
     week: bauWoche({ leute: eq(3) }), ctx: { torAn: true },
     soll: {
-      einsatzplanung: { anzahl: 3, namen: ["Anna", "Bertan", "Carlos"],
+      einsatzplanung: { anzahl: 3, namen: ["Anna", "Bertil", "Carlos"],
         baustellen: ["Kaiserslautern Hbf"], unbestaetigt: 3 },
       lohn: { schichten: 0, brutto: 0, mitarbeiter: 0 },
       bestaetigung: { status: ["offen", "offen", "offen"], bestaetigbar: 1 },
@@ -33,7 +33,7 @@ export const SZENARIEN = [
       rechnung: { baustellen: 1 },
       projekte: { schichten: 3, ausfaelle: 0 },
       abschluss: { imMonat: 3, bereit: false },
-      chat: { team: ["Anna", "Bertan", "Carlos"] },
+      chat: { team: ["Anna", "Bertil", "Carlos"] },
       sync: { anzahl: 3, gleich: true },
     },
   },
@@ -41,7 +41,7 @@ export const SZENARIEN = [
     id: "S001b", titel: "…la même, une fois CONFIRMÉE par les trois",
     akt: "Les 3 Mitarbeiter confirment. Rien d'autre ne change.",
     week: bauWoche({ leute: eq(3) }),
-    ctx: { torAn: true, conf2: Object.fromEntries(["Anna", "Bertan", "Carlos"]
+    ctx: { torAn: true, conf2: Object.fromEntries(["Anna", "Bertil", "Carlos"]
       .map((n, i) => [`KW33_${n}`, { schichten: { [`b0:t0:p${i}`]:
         { st: "bestaetigt", ts: "2026-08-09T10:00:00Z", v: null, snap: null } } }])) },
     soll: {
@@ -93,7 +93,7 @@ export const SZENARIEN = [
     week: bauWoche(), ctx: { torAn: false, dokumente: dok("2026-08-01"),
       dokumentTypen: [TYP] },
     soll: {
-      verwaltung: { planbar: { Anna: false, Bertan: true, Carlos: true }, gesperrt: 1 },
+      verwaltung: { planbar: { Anna: false, Bertil: true, Carlos: true }, gesperrt: 1 },
       einsatzplanung: { anzahl: 1 },
       lohn: { schichten: 1 },
       durchfuehrung: { faellig: 1 },
@@ -105,7 +105,7 @@ export const SZENARIEN = [
     week: bauWoche(), ctx: { torAn: false, dokumente: dok("2027-06-30"),
       dokumentTypen: [TYP] },
     soll: {
-      verwaltung: { planbar: { Anna: true, Bertan: true, Carlos: true }, gesperrt: 0 },
+      verwaltung: { planbar: { Anna: true, Bertil: true, Carlos: true }, gesperrt: 0 },
       einsatzplanung: { anzahl: 1 },
     },
   },
@@ -198,11 +198,11 @@ export const SZENARIEN = [
   },
   {
     id: "S025", titel: "Mitarbeiter NON PLANBAR selon la Verwaltung",
-    akt: "Anna est bloquée par un document ; Bertan et Carlos ne le sont pas.",
+    akt: "Anna est bloquée par un document ; Bertil et Carlos ne le sont pas.",
     week: bauWoche({ leute: eq(3) }), ctx: { torAn: false,
       dokumente: dok("2026-08-01"), dokumentTypen: [TYP] },
     soll: {
-      verwaltung: { planbar: { Anna: false, Bertan: true, Carlos: true }, gesperrt: 1 },
+      verwaltung: { planbar: { Anna: false, Bertil: true, Carlos: true }, gesperrt: 1 },
       einsatzplanung: { anzahl: 3 },
       durchfuehrung: { faellig: 3 },
     },

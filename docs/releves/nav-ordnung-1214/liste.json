@@ -1,0 +1,4914 @@
+[
+ {
+  "an": false,
+  "p": "verwaltung",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "aus-verwaltung-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "verwaltung",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "aus-verwaltung-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "verwaltung",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "aus-verwaltung-390-hell.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "verwaltung",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "aus-verwaltung-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "chefin",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "aus-chefin-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "chefin",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "aus-chefin-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "chefin",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "aus-chefin-390-hell.png",
+  "zeilen": [
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "chefin",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "aus-chefin-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "master",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "aus-master-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "master",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "aus-master-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "master",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "aus-master-390-hell.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "master",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "aus-master-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Regler",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "teamleiter",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "aus-teamleiter-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "teamleiter",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "aus-teamleiter-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "teamleiter",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "aus-teamleiter-390-hell.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": false,
+  "p": "teamleiter",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "aus-teamleiter-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lage",
+    "text": "Assistenz",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "verwaltung",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "an-verwaltung-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "verwaltung",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "an-verwaltung-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "verwaltung",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "an-verwaltung-390-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "verwaltung",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "an-verwaltung-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "2",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "monat",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzversicherung",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "chefin",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "an-chefin-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "chefin",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "an-chefin-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "chefin",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "an-chefin-390-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "chefin",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "an-chefin-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "master",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "an-master-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "master",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "an-master-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "master",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "an-master-390-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "master",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "an-master-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesberichte_team",
+    "text": "Digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "zwilling_regler",
+    "text": "Zwilling-Steuerung",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "8",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "lohnauto",
+    "text": "Lohn & Gehalt",
+    "badge": "1",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "qmcockpit",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumente",
+    "text": "Personal",
+    "badge": "21",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fzliste",
+    "text": "Fuhrpark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Arvid Brachfeld",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Enno Sandmark",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Joris Fernbach",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Linus Tannreich",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "text": "Sverre Morgental",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "teamleiter",
+  "breite": 1440,
+  "thema": "hell",
+  "datei": "an-teamleiter-1440-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "teamleiter",
+  "breite": 1440,
+  "thema": "dunkel",
+  "datei": "an-teamleiter-1440-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "teamleiter",
+  "breite": 390,
+  "thema": "hell",
+  "datei": "an-teamleiter-390-hell.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ },
+ {
+  "an": true,
+  "p": "teamleiter",
+  "breite": 390,
+  "thema": "dunkel",
+  "datei": "an-teamleiter-390-dunkel.png",
+  "zeilen": [
+   {
+    "view": "lage",
+    "text": "Cockpit",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "koord",
+    "text": "Koordination",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "mein_zwilling",
+    "text": "Mein digitaler Zwilling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "tagesbericht",
+    "text": "Mein Tagesbericht",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "plan",
+    "text": "Disposition",
+    "badge": "25",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fuel",
+    "text": "Kraftstoff",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "showroom",
+    "text": "Kommunikation",
+    "badge": "7",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "projekte",
+    "text": "Projekte",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "ln",
+    "text": "Leistungsnachweise",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "rentab",
+    "text": "Controlling",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "abweichungen",
+    "text": "Qualitätsmanagement",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "material",
+    "text": "Material",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "unterkunft",
+    "text": "Unterkunft",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "text": "Fahrgemeinschaften",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "dokumentation",
+    "text": "Protokoll & Archiv",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "stamm",
+    "text": "Verwaltung & System",
+    "badge": "4",
+    "abgeschnitten": false,
+    "aussen": false
+   },
+   {
+    "view": "konto",
+    "text": "Mein Konto",
+    "badge": "",
+    "abgeschnitten": false,
+    "aussen": false
+   }
+  ]
+ }
+]

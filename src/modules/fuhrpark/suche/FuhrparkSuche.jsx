@@ -7,6 +7,7 @@
 import { useEffect, useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import ModulSuche from "../../gemeinsam/ModulSuche.jsx";
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx";
 import { fuhrparkSuchQuellen } from "./quellen.js";
 import { zuSchirm, zielNehmen, zielAnwenden, ZIEL_EREIGNIS } from "./ziel.js";
 
@@ -39,10 +40,11 @@ export default function FuhrparkSuche({ fp, mitarbeiter, view, dokArtLabel }) {
     return () => { window.removeEventListener(ZIEL_EREIGNIS, anwenden); if (uhr) clearTimeout(uhr); };
   }, [view]);
 
-  return (
+  return (<>
+    <ZentraleKopf anker="fuhrpark-zentrale" titel="Fuhrpark" />{/* T32 : sous ui:zentrale_kopf (AUS : null) — ici, et non dans FuhrparkBereich, dont la ligne du kopf est épinglée (lauf4-fuhrpark-suche ⑤) */}
     <ModulSuche modulId="fuhrpark" quellen={quellen}
       label={tt("Fuhrpark durchsuchen")}
       platzhalter={tt("Kennzeichen, Modell, Mitarbeiter, Nummer oder Stichwort suchen")}
       kurz={tt("Fuhrpark durchsuchen")} />
-  );
+  </>);
 }

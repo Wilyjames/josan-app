@@ -10,10 +10,10 @@
 //     applicatif (components/MonatsAbschluss.jsx l.74-77) passe TOUJOURS
 //     `schnappschuss({...})`.
 //   · R06, 6e assertion ⑥ — « la garde du depot n'est pas facultative » :
-//     ecartee « hors consigne / regle metier reservee a Wilfrid », au motif
+//     ecartee « hors consigne / regle metier reservee a Proprietaire », au motif
 //     que `rolle = null` etait une porte laissee ouverte volontairement.
 //
-//  Wilfrid, le 03.09 : « tout ce qui a ete mis en faux positif doit etre
+//  Proprietaire, le 03.09 : « tout ce qui a ete mis en faux positif doit etre
 //  REJOUE et RE-EVALUE ». Un verdict rendu a la lecture n'est pas un verdict.
 //  Ce banc ne lit AUCUN fichier source : il ouvre les portes reelles du
 //  module (`abschlussRepository.schliessen` / `.oeffnen`) sur le magasin en
@@ -25,6 +25,7 @@
 //  porte ; les tests restent comme garde-fous, et ils disent quelles portes
 //  ont ete essayees.
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../repository.js";
@@ -125,7 +126,7 @@ describe("NACHSPIEL R05 — le verrou sans photo : rejoue par les portes reelles
 //  de retirer.
 //
 //  VERDICT : SAIN, mesure — l'etat n'est plus produit par aucune de ces
-//  portes (Q29, tranchee par Wilfrid le 03.09 : la garde est devenue
+//  portes (Q29, tranchee par Proprietaire le 03.09 : la garde est devenue
 //  obligatoire dans `rolleFehler`). Ce banc mesure le COMPORTEMENT, la ou
 //  R06 ⑥ mesurait le texte du depot : si quelqu'un rendait le parametre
 //  facultatif a nouveau, ces quatre-la rougiraient.

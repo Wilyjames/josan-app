@@ -1,6 +1,6 @@
 // ============================================================
 //  S5 · 01.10.2026 — LES TROIS DERNIÈRES SOURCES DE L'AUDIT-PROBE.
-//  (Ordre de Wilfrid : « branche les trois dernières sources ».)
+//  (Ordre de Proprietaire : « branche les trois dernières sources ».)
 //
 //  CE QUI MANQUAIT. L'examen rendait trois de ses six lignes « non évaluées »
 //  parce que l'écran ne lisait ni les constats du Zeitbefund, ni les

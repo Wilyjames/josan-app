@@ -1,5 +1,5 @@
 // OKT-ENTSCHEIDUNGEN (06.11.2026) — les décisions d'octobre du coordinateur
-// (Wilfrid absent : « gère tout seul »), prises sur l'essai à blanc. Les
+// (Proprietaire absent : « gère tout seul »), prises sur l'essai à blanc. Les
 // listes sont littérales et gelées ; le banc lit chaque décision par son
 // identifiant de fiche ou d'article, et le MÉCANISME sur des données
 // inventées.
@@ -17,7 +17,7 @@ const ziel = (von) => NAMEN_ENTSCHIEDEN.filter((n) => n.von === von);
 
 describe("① NAMEN_ENTSCHIEDEN : les décisions du 06.11", () => {
   it("chaque écriture du classeur vise la fiche décidée, une seule fois", () => {
-    const attendu = { "Demeuni Prado Dimitri": "uv0sq6l", "Dimitri Deumeni": "uv0sq6l", "Arten Zuntin": "artem-zuentin", "Franck Manga Ndi": "v7entnk",
+    const attendu = { "Demeuni Prado Dimitri": "uv0sq6l", "Dimitri Deumeni": "uv0sq6l", "Arten Zuntin": "artem-zuentin", "Fabian Manga Ndi": "v7entnk",
       "Medard Keitchoum": "ioucze1", "Medard Keitchoum Nyanda": "ioucze1", "Josan und Bezad": "80ziq1g" };
     for (const [von, id] of Object.entries(attendu)) {
       expect(ziel(von)).toHaveLength(1);

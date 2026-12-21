@@ -1,7 +1,7 @@
 // ============================================================
 //  Z7 · 02.10.2026 — SIGNER SUR LE TEMPLATE, ET UNE VERSION LIBÉRÉE SE SIGNE.
 //
-//  Deux décisions de Wilfrid, dans la même journée :
+//  Deux décisions de Proprietaire, dans la même journée :
 //   · « le Bauüberwacher signe à l'endroit indiqué… sur le template », avec
 //     le pad du Übergabeprotokoll ;
 //   · « tout ne doit pas être complet pour aller faire signer… dès que le
@@ -150,7 +150,7 @@ describe("Z7 · la case sur la feuille", () => {
       expect(i, t).toBeGreaterThan(-1);
       expect(src.slice(src.lastIndexOf("await frage({", i), i), t).toMatch(/gefahr: false/);
     }
-    const arch = src.indexOf('titel: tt("Leistungsnachweis archivieren?")');
+    const arch = src.indexOf('titel: istLnw ? tt("Leistungsnachweis archivieren?")');   // P80/G18 (21-F12) : le mot suit la Vorlage — le REPERE suit, l'exigence (gefahr: true) ne change pas
     expect(src.slice(src.lastIndexOf("await frage({", arch), arch), "l'archivage garde l'alerte").toMatch(/gefahr: true/);
     // Et le nombre décide du mot : « 1 Person », pas « 1 Personen ».
     expect(src).toMatch(/anzahl === 1 \? "Person" : "Personen"/);
@@ -183,7 +183,7 @@ const DOK = {
   zuErgaenzen: [{ feld: "sakra_30_09", label: "Sakra — 30.09.2026", pflicht: true, grund: "keine Sakra benannt" }],
 };
 const ZONE = { id: "sakra", label: "Sachlich richtig durch SAKRA", recht: { art: "funktion", codes: ["150"] } };
-const PERSON = { name: "Fabian Nack", maId: "" };
+const PERSON = { name: "Arvid Brachfeld", maId: "" };
 const frei = (d, art = D_FREIGABE) => ({ ...d, entscheidungen: [...d.entscheidungen,
   { art, am: JETZT, von: "LN-Manager", version: d.version, grund: "geprueft" }] });
 

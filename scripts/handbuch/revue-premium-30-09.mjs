@@ -1,6 +1,6 @@
 // ============================================================
 //  REVUE PREMIUM DU 30.09.2026 — les écrans nés depuis le 28.09, pour
-//  la revue de Wilfrid (clause 228 : « mobile responsive, raffiné, premium,
+//  la revue de Proprietaire (clause 228 : « mobile responsive, raffiné, premium,
 //  téléphone ET ordinateur »).
 //
 //    node scripts/handbuch/revue-premium-30-09.mjs [dossier] [écran,écran,…]
@@ -32,6 +32,7 @@ import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { maskieren, MASK_CSS, VERBOTEN } from "./maskieren.mjs";
 import { readFileSync as lireMasque } from "node:fs";
+import { privatLesen } from "../privat/namen.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const CHROMES = [
@@ -83,13 +84,13 @@ export const BEFUNDE = {
     "Voulu : à 375 px, le tableau du matériel défile latéralement dans son cadre ; la page ne déborde pas.",
   ],
   "lnw-vorbereitung": [
-    "À décider par Wilfrid : à 375 px, les onglets des Leistungsnachweise prennent cinq lignes avant le contenu.",
+    "À décider par Proprietaire : à 375 px, les onglets des Leistungsnachweise prennent cinq lignes avant le contenu.",
   ],
   "bericht-leser": [
-    "À décider par Wilfrid : le champ de fichier est celui du navigateur, sans l'habillage de la maison.",
+    "À décider par Proprietaire : le champ de fichier est celui du navigateur, sans l'habillage de la maison.",
   ],
   "mobbar": [
-    "À décider par Wilfrid : les libellés se coupent (« Entscheid… », « Zahlen-C… »).",
+    "À décider par Proprietaire : les libellés se coupent (« Entscheid… », « Zahlen-C… »).",
     "Démo seulement : les pastilles « — » disent « nicht gemessen ».",
   ],
 };
@@ -128,7 +129,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  *  Il vit a cote (`maskieren-im-fenster.js`) pour que les fenetres qui
  *  mesurent a la main puissent le coller tel quel dans leur console : une
  *  regle recopiee a deux endroits finit toujours par diverger. */
-const NAMEN_MASKE = lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
+//  16.11.2026 · NOMS-3f : la liste vit hors dépôt (privat/noms/maske-namen.json) ;
+//  elle est lue au lancement et passée au masque. Absente : arrêt clair.
+const NAMEN_MASKE = `window.__MASKE_NAMEN = ${JSON.stringify(privatLesen("maske-namen"))};\n`
+  + lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
   + "; window.__maskieren();";
 
 // Ce qui est vrai dans l'instant et faux dans une revue : la barre de démo,
@@ -383,12 +387,12 @@ export const SCHIRME = [
   // démo l'app ne relit pas le réglage de l'appareil au chargement (le
   // chargement DEMO rend la main avant `applyUi`). Le thème se pose donc sur
   // la racine, comme `applyUi` le fait (`data-theme`), et la planche le dit.
-  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=franck-nami",
+  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=arvid-brachfeld",
     themaDirekt: true,
     notiz: "Thème posé sur la racine (data-theme), comme applyUi : la vue Mitarbeiter de la démo n'a pas de bouton « Hell / Dunkel ».",
     oeffnen: async (p) => {
       // Au premier lancement, l'accueil « Bienvenue » recouvre la Mappe : il
-      // se ferme par son « plus tard » (Franck lit l'app en français).
+      // se ferme par son « plus tard » (Fabian lit l'app en français).
       if (!(await klick(p, { text: "plus tard" }))) await klick(p, { text: "später" });
       await sleep(900);
       await klick(p, { text: "Heute" });

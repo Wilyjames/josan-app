@@ -32,6 +32,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { dubletten, qualitaet, vollstaendigkeit, DUBLETTE_WAHRSCHEINLICH } from "../qualitaet.js";
 
+// A12 juge le jour de BERLIN tel que l'appareil le lit (isoDay, lib/dates.js n°252 : le jour LOCAL, jamais UTC) ; l'appareil
+// réel est à Berlin. Le fuseau est épinglé au chargement, comme les autres bancs datés (M13, 03.12 : rouge en UTC).
+process.env.TZ = "Europe/Berlin";
+
 const QUAL_SRC = readFileSync(new URL("../qualitaet.js", import.meta.url), "utf8");
 const DATES_SRC = readFileSync(new URL("../../../lib/dates.js", import.meta.url), "utf8");
 
@@ -107,7 +111,7 @@ describe("R21 · A11 · les doublons de justificatifs", () => {
   });
 
   // ------------------------------------------------------------
-  //  02.09.2026 — decision de Wilfrid, les 245 : ICI LA REFUTATION EST
+  //  02.09.2026 — decision de Proprietaire, les 245 : ICI LA REFUTATION EST
   //  RETENUE. LE CODE N'EST PAS TOUCHE, LA MESURE DEVIENT UN BANC SAIN.
   //
   //  Le fait mesure etait exact — la chaine `if / else if` de `dubletten`
@@ -133,7 +137,7 @@ describe("R21 · A11 · les doublons de justificatifs", () => {
   //  aucune donnee de production ne porte les entrees.
   // ------------------------------------------------------------
 
-  // 03.09.2026 — REJEU DES REFUTES (R21, ordre de Wilfrid : « tout ce qui a ete
+  // 03.09.2026 — REJEU DES REFUTES (R21, ordre de Proprietaire : « tout ce qui a ete
   // mis en faux positif doit etre REJOUE et RE-EVALUE »). Cette mesure fixait
   // `toEqual([])` — deux empreintes differentes = deux fichiers, point final.
   // Rejouee par le producteur reel (banc agenten-nachspiel-dublette-zweimal-

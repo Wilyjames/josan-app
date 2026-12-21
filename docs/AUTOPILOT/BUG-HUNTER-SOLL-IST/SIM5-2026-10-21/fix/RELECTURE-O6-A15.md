@@ -62,7 +62,7 @@ L'unique lecteur de production, `UnterkunftBereich.jsx:327`, prend
   émission**, n'est lu par personne.
 
 **La règle est écrite, benchée, et n'atteint aucun écran.** La seconde
-moitié de l'ordre de Wilfrid n'est pas rendue — ni panneau, ni cloche.
+moitié de l'ordre de Proprietaire n'est pas rendue — ni panneau, ni cloche.
 
 ## Trouvaille 3 — le panneau ignore le lecteur que le module déclare
 

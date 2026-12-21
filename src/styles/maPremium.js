@@ -4,7 +4,7 @@
 //  Inhaber (französisch) : « que l application soit addictive, très belle,
 //  agréable, qu on ait envie d y rester … au niveau des collaborateurs qui
 //  vont au chantier ». Gemessen : Fotos 390×844 und 430×932, hell und dunkel,
-//  jeder Reiter des Mitarbeiters (`?dev=ma&mid=fabian-nack`).
+//  jeder Reiter des Mitarbeiters (`?dev=ma&mid=arvid-brachfeld`).
 //
 //  ABGRENZUNG (Koordination 03.11.) : die Startseite « Heute », der Plan
 //  « Deine Woche », die Erinnerungen und die Schichtkarten gehören einem
@@ -79,6 +79,16 @@ ${D} .antr-btns button{background:var(--akzent-weich);border-color:color-mix(in 
 ${D} .antr-btns button span{color:var(--tinte)}
 ${D} .antr-list{background:var(--flaeche);border-color:var(--linie)}
 ${D} .antr-item{border-bottom-color:var(--linie)}
+/* Q10 (13.12) · MONITEUR DU BUREAU (2560 x 1080, Wortlaut 489) : « Anträge » etait une colonne de 1180 px
+   centree, deux grands vides de part et d autre. Des 1800 px : toute la largeur, les neuf tuiles en 3 x 3 a
+   gauche, la liste des demandes a droite. Sous 1800 px : rien ne change. */
+@media (min-width:1800px){
+.maapp .macontent:has(>[data-anker="ma-antr"]){max-width:none}
+${S} [data-anker="ma-antr"]:has(>.antr-list){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--sp-6);align-items:start}
+${S} [data-anker="ma-antr"]>.antr-btns.four{grid-template-columns:repeat(3,minmax(0,1fr))}
+${S} [data-anker="ma-antr"]>.antr-btns.four button:last-child:nth-child(odd){grid-column:auto;min-height:104px}
+${S} [data-anker="ma-antr"]>.antr-list{margin-top:0}
+}
 
 /* ⑥ CHAT — Abteilungen als klare Zeilen mit Symbolfeld und Pfeil,
    Baustellen-Chats als Karten, Blasen weicher, Eingabe groß. */
@@ -123,7 +133,7 @@ ${S} .cak-ic.ton-disposition{background:color-mix(in srgb,var(--st-info) 16%,tra
 ${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,transparent)}
 ${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparent)}
 ${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
-${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
+${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-gefahr) 14%,transparent)}
 ${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .maapp .modal .lbl{display:block;margin-top:10px;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
 .maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}

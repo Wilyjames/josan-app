@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-10 — le masquage du bloc du haut (demande de Wilfrid) : somme des compteurs cachés, mémoire par appareil.
+// 08.11.2026 · KOMM-DESIGN-10 — le masquage du bloc du haut (demande de Proprietaire) : somme des compteurs cachés, mémoire par appareil.
 import { describe, it, expect } from "vitest";
 const { kopfZahlen, kopfZuLesen, kopfZuSchreiben, KOPF_KEY, QUICK } = await import("../komm/kommAnsicht.js");
 
@@ -72,7 +72,7 @@ describe("E13 / E14 · aperçu des Eingänge, texte riche de la palette", () => 
   it("ohneZeichen : l'aperçu sans les marques (plain de la palette)", () => {
     expect(ohneZeichen("auf *14 Uhr*.")).toBe("auf 14 Uhr.");
   });
-  // HOTFIX 09.11 (décision de Wilfrid, via A : « les messages automatiques du système ne doivent pas apparaître ») :
+  // HOTFIX 09.11 (décision de Proprietaire, via A : « les messages automatiques du système ne doivent pas apparaître ») :
   //  les Eingänge sont un flux d'avis automatiques — plus de ligne dans Chats, ni aperçu, ni compteur (ils vivent dans Anfragen).
   it("Eingänge : plus de ligne dans la liste des chats (avis automatiques)", () => {
     const e = [{ id: "e1", art: "urlaub", abteilung: "verwaltung", ts: "2026-11-12T05:58:00Z", wer: "MA-17" }];
@@ -131,7 +131,7 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     vi.doUnmock("../../../supabase.js");
     const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
     const senden = d.slice(d.indexOf("const senden = async"), d.indexOf("return (", d.indexOf("const senden = async")));
-    expect(senden).toMatch(/catch \(e\) \{ setFehler\(\[\(e && e\.message\) \|\| "Nicht gespeichert"\]\); \}/);
+    expect(senden).toMatch(/catch \(e\) \{ setFehler\(\[klartextBreit\(\(e && e\.message\) \|\| "Nicht gespeichert"\)\]\); \}/);   // T44-I1 : via klartextBreit (AUS = identité)
     expect(senden.indexOf("onFertig()")).toBeLessThan(senden.indexOf("catch (e)"));
     expect(d).toMatch(/fehler\.length > 0 && <p className="dt-anf-fehler" role="alert"/);
   });

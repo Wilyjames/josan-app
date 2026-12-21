@@ -1,7 +1,7 @@
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — le matériel LOUÉ, sa Buchhaltung et son retour.
 //
-//  Wilfrid (mot pour mot) : « Le matériel qu'on prend parfois ne nous
+//  Proprietaire (mot pour mot) : « Le matériel qu'on prend parfois ne nous
 //  appartient pas. […] un matériel qu'on a loué, on doit s'assurer qu'à la fin
 //  du chantier ou à la fin de l'utilisation […] ce matériel-là doit être remis
 //  là où on a loué. […] on doit mettre le prix, on doit même suivre aussi même
@@ -55,6 +55,9 @@ export const MIETE_ARCHIV_WORT = Object.freeze({ storniert: "Storniert", archivi
 // la porte les jette tels quels.
 export const MIETE_FEHLER = Object.freeze({
   recht: "Nur die Materialverwaltung darf Mietmaterial erfassen oder ändern",
+  // MT-05 · P064-02 : deux onglets ouverts sur la même location — le second brouillon
+  // écrasait en silence ce que le premier venait d'enregistrer.
+  veraltet: "Der Mietvorgang wurde inzwischen geändert — bitte neu öffnen",
   bezeichnung: "Die Bezeichnung des Mietmaterials fehlt",
   vermieter: "Der Vermieter fehlt",
   baustelle: "Die Baustelle fehlt",

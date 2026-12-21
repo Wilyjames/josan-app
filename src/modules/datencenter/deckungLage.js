@@ -44,7 +44,7 @@ import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { deckungAusLesung, DECKUNG, DECKUNG_SATZ } from "../../lib/dokument/deckung.js";
 import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
 import { pflichtId } from "../../lib/pflichten/registre.js";
-import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
+import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
@@ -130,7 +130,7 @@ function personVon(e, mitarbeiter) {
 //
 //  Mesuré sur le monde VT2609 (banc `ext10b-eine-aussage-ueberall`) : la
 //  porte du plan (`darfEingeplantWerden`) juge la PAIRE de fonctions d'une
-//  cellule (décision de Wilfrid du 17.09 : qui travaille aussi comme Bahnerder
+//  cellule (décision de Proprietaire du 17.09 : qui travaille aussi comme Bahnerder
 //  a besoin des pièces du Bahnerder) et, pour une cellule SANS fonction, les
 //  fonctions INSCRITES de la personne. Ce fichier ne passait que `funktion`,
 //  ou rien : le plan refusait « SIM5 … (fehlt) » pendant que le cockpit

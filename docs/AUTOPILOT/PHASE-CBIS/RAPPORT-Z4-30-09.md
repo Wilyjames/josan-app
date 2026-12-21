@@ -96,7 +96,7 @@ DEUX ROUGES RESTENT, AUCUN DE MON FAIT, TOUS DEUX MESURES :
 1. `src/__tests__/v10.loi.test.js ③` — il exige moins de 10 regles du Wortlaut sans preuve au code ; il en compte 20.
    PRE-EXISTANT, ET PROUVE : sur `origin/v2-socle` il en comptait 22. Les clauses 226 et 227 n'y sont portees que par `src/modules/zeitbefund/leser.js`, `src/modules/lohn/bueroKalender.js` et `src/modules/lohn/components/BueroKalender.jsx` — trois fichiers ABSENTS de cette tete (verifie par `git ls-tree 6cffd04c`) et apportes par mes fusions de Z3 et Z5. Ma fusion fait donc DESCENDRE la dette de 22 a 20.
    Les vingt qui restent : 199, 218, 220, 221, 222, 225, 228, 230, 231, 232, 233 a 242. Elles appellent du code des phases P, S et W. Je n'ai pas touche `docs/ANFORDERUNGEN-WORTLAUT.md`.
-   POUR WILFRID : c'est une dette de coordination entre phases, pas un defaut. Le seuil de 10 ne redeviendra tenable que quand P, S et W auront livre le code qui cite leurs clauses.
+   POUR PROPRIETAIRE : c'est une dette de coordination entre phases, pas un defaut. Le seuil de 10 ne redeviendra tenable que quand P, S et W auront livre le code qui cite leurs clauses.
 
 2. `src/__tests__/v10.greffier.test.js ⑨` — « Test timed out in 20000ms », JAMAIS une assertion fausse.
    LE FAIT QU'IL AFFIRME EST VRAI, mesure directement trois fois hors vitest : `propageEntscheidung(170)` rend son resultat en 1,0 a 2,7 s, `fahrgemeinschaft` est bien trouve et la clause porte bien « (170) ». Sous vitest le meme balayage prend 37 s.

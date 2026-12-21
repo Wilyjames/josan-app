@@ -19,7 +19,7 @@
 //  Logique pure (aucun React, aucune écriture).
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate } from "../../lib/dates.js"; import { zeitBerlinMaAn, istFaelligBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { statusWirkung } from "../../lib/lohn.js";
 
 export const DURCH_KEY = "state:durchfuehrung";
@@ -136,7 +136,7 @@ export function praesenzWortlaut(status, grund) {
 // ============================================================
 //  06.09.2026 · DÉCISION 38 (S05) — LA MELDUNG DU SAKRA LAISSE SA LIGNE.
 //
-//  Wilfrid, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
+//  Proprietaire, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
 //  depuis le téléphone : TRACE OUI (n°158), MOTIF FACULTATIF — chaque Meldung
 //  laisse une ligne de Verlauf (qui, quand, qui est absent) ; le motif reste à
 //  l'Einsatzleitung. »
@@ -198,7 +198,7 @@ export function statusVon(state, tag, name, schichtKey) {
 
 /** Un constat n'a de sens qu'une fois la Schicht TERMINÉE : avant, on ne peut
  *  pas savoir. Sans heure de fin exploitable, on se rabat sur la fin du jour. */
-export function istFaellig(einsatz, monday, jetzt = new Date()) {
+export function istFaellig(einsatz, monday, jetzt = new Date()) { if (zeitBerlinMaAn()) return istFaelligBerlin(einsatz, monday, jetzt);   // clé AN : la fin murale de Berlin, pas l'heure du poste
   const d = dayDate(monday, einsatz.tag);
   if (!d) return false;
   const ende = new Date(d);
@@ -409,7 +409,7 @@ export function normierteIstZeit(x) {
 //
 //  Les textes et le seuil sont ceux de `zeitbefund/logic.js` sur la branche
 //  rev-zeitbefund (IST_DAUER_NULL, IST_UNPLAUSIBEL_LANG,
-//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Wilfrid). Ils sont
+//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Proprietaire). Ils sont
 //  recopiés ICI parce que la base de cette branche ne les porte pas encore :
 //  une importation casserait la base. Quand les deux revues sont fondues,
 //  ces trois lignes doivent s'importer de là — une seule autorité.
@@ -433,3 +433,43 @@ export function istDauerPruefung(von, bis) {
   if (a === b) return { fehler: IST_DAUER_NULL_DF, rueckfrage: "" };
   return { fehler: "", rueckfrage: dauer > IST_PLAUSIBEL_MAX_MINUTEN_DF ? IST_UNPLAUSIBEL_LANG_DF : "" };
 }
+
+// P85 (T41) : posé EN FIN de fichier (les lignes au-dessus sont citées par numéro) ; la porte ne s'en sert que sous le Schalter notation:abzug_nach_grund EIN.
+// ============================================================
+//  30.10.2026 · QCM K27.4b — ENTSCHEID DES INHABERS :
+//  « Non pour la maladie et l'annulation par l'entreprise ;
+//    remplacement à décider »
+//
+//  GEMESSEN (Cockpit-Test K4, Kapitel 27, F2) : jeder Status
+//  « nicht durchgeführt » buchte über `bewertungEinmalig` pauschal −5 auf die
+//  Zuverlässigkeitsnote — GLEICH WELCHER GRUND dabeistand. „Krank gemeldet"
+//  und „Einsatz kurzfristig storniert" kosteten also genauso viel wie
+//  „Nicht erschienen (ohne Abmeldung)".
+//
+//  DAS IST DER FEHLER, DEN DER ENTSCHEID BENENNT. Eine Krankheit ist kein
+//  Verhalten, das man jemandem vorrechnet, und eine Stornierung ist eine
+//  Entscheidung DES HAUSES — dem Mann die Note dafür zu senken, heißt ihm die
+//  eigene Disposition in Rechnung stellen. Beide Gründe kosten ab hier NICHTS.
+//
+//  „Durch andere Person ersetzt" BLEIBT bei −5, und das ist kein Versehen :
+//  der Inhaber hat „remplacement à décider" angekreuzt. Solange nicht
+//  entschieden ist, wird nichts erfunden — eine ausgedachte Regel wäre
+//  schlimmer als eine offen gelassene Frage. Der Tag der Entscheidung ändert
+//  genau EINEN Eintrag in `AUSFALL_OHNE_NOTE`.
+//
+//  DIE REGEL WOHNT HIER, in reiner Logik, weil der Speicher nicht der einzige
+//  Weg ist (Doktrin S-072) : eine Regel, die nur im Depot stünde, liefe durch
+//  jeden anderen Aufrufer aus, und der Schirm soll denselben Satz lesen
+//  können wie das Tor.
+// ============================================================
+/** Die Ausfall-Gründe, die die Note NICHT senken (QCM K27.4b). */
+export const AUSFALL_OHNE_NOTE = Object.freeze(["krank", "storniert"]);
+
+/** Was ein Ausfall mit diesem Grund die Zuverlässigkeitsnote kostet. 0 heißt
+ *  « nichts zu buchen » — und nicht « eine Null buchen » : ein Punkt mit Delta
+ *  0 stünde in der Übersicht als Vorwurf ohne Gewicht. */
+export const AUSFALL_DELTA = -5;
+export function ausfallNoteDelta(grund) {
+  return AUSFALL_OHNE_NOTE.includes(clean(grund)) ? 0 : AUSFALL_DELTA;
+}
+

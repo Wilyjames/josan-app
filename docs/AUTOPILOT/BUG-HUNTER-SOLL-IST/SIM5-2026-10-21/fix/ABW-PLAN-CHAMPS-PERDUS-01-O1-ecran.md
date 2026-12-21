@@ -5,7 +5,7 @@ Branche `sim5/korrektur-o1`. Routé par O3 (ROUTAGE.jsonl, L46).
 
 ## 1. Ce qui a été vu
 
-Wilfrid : une semaine « **confirmée sans erreur** », **vide après
+Proprietaire : une semaine « **confirmée sans erreur** », **vide après
 rechargement**. Pas une erreur, pas un conflit — un **silence**. Le relevé
 réseau de `evidence/S027-six-fix-final` compte sept cycles et **un seul**
 `plan_woche_schreiben` : le seul cycle qui a persisté.

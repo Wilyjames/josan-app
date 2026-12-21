@@ -133,7 +133,7 @@ porte un remplissage, **ne ferme pas** : il écrit son motif dans
 refus de `speichern` — et **« Abbrechen » et « × » restent les sorties
 nommées**, inchangées.
 
-**Rien n'attend un OK** (règle de Wilfrid, dite trois fois) : aucune
+**Rien n'attend un OK** (règle de Proprietaire, dite trois fois) : aucune
 confirmation n'est posée, aucun bouton ne demande la permission de partir. Le
 volet dit pourquoi il reste, et la sortie est à sa place habituelle.
 

@@ -41,9 +41,10 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
@@ -60,6 +61,10 @@ import {
 
 // R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
 import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js";
+// M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ » du titre, posée
+// dans <head> (aucun fichier de plus dans dist/assets). Ligne posée EN FIN de bloc, loin
+// de la ligne de M3.css-divers (entscheidungsfeldLesbar) : les deux branches ne se croisent pas.
+import { stilEinsetzen as entscheidungsfeldZielStil } from "./entscheidungsfeldZielStil.js";
 
 /** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. */
@@ -253,7 +258,7 @@ function Zeile({
           pastille, et les noms se lisent tels quels — un chantier ne se
           traduit pas. */}
       <div className="ef-e-kopf">
-        <span className="ef-ic" aria-hidden="true">{e.ic}</span>
+        <span className="ef-ic" aria-hidden="true">{({ blitz: "⚡", kette: "⛓", info: "ℹ" })[e.ic] || e.ic}</span>{/* Z1 N3 (13.12) : un fait du serveur porte le NOM de son pictogramme (zwillingZustand/zustand.js#faktAlsEintrag) — jamais « blitz » en clair */}
         <b className="ef-e-t">{tt(e.text)}</b>
         {e.anzahl > 1
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
@@ -319,7 +324,7 @@ function Zeile({
         <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
         <Paar dt="Verantwortlich">
           <span className="ef-w">
-            {`${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim()}
+            {e.besitzer ? `${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim() : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
           </span>
         </Paar>
         <Paar dt="Nachweis">
@@ -406,7 +411,7 @@ function Zeile({
             l'endroit où les faits se lisent un par un, n'y donnait pas accès.
 
             RIEN D'INVENTÉ ICI, ET C'EST VOULU : la clause 444 interdit de
-            poser un texte visible neuf sans le mot de Wilfrid sur sa forme.
+            poser un texte visible neuf sans le mot de Proprietaire sur sa forme.
             Le libellé, la clé de traduction et le geste sont ceux que
             `JosanBand` emploie déjà — on déplace une porte existante, on n'en
             dessine pas une nouvelle.
@@ -484,7 +489,7 @@ export default function Entscheidungsfeld({
   onGoto = () => {},
   onAufgabe = null,
   onEntscheidungSchliessen = null,
-  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Wilfrid : « quand il delegue
+  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Proprietaire : « quand il delegue
   // une tache par rapport a ce quil voit au niveau de entscheidungen il doit
   // pouvoir avoir un chat avec le gerant du profil concerné ». Comme les
   // trois autres, elle vit chez l intégrateur : cet écran ne connaît aucun
@@ -504,6 +509,7 @@ export default function Entscheidungsfeld({
   // ignorée : on n'ouvre pas sur un filtre qui n'existe pas.
   startFilter = "alle",
 }) {
+  useInsertionEffect(() => { entscheidungsfeldZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const [filter, setFilter] = useState(
     () => (FILTER.some((f) => f.code === startFilter) ? startFilter : "alle"));
   const [offenBox, setOffenBox] = useState("");
@@ -711,7 +717,7 @@ export default function Entscheidungsfeld({
       {unvollstaendig.length
         ? (
           <div className="ef-hinweis ef-warn">
-            {`${tt("Unvollständig gezählt — mindestens eine Quelle schweigt:")} ${unvollstaendig.join(", ")}`}
+            {(() => { try { return schalterAn(QUELLE_LABEL_SCHALTER); } catch { return false; } })() ? quellenSchweigenText(unvollstaendig) : quellenRohText(unvollstaendig)}{/* BA07-F6 : la source par le libellé de son menu, plus la clé brute — P24 : seulement sous Schalter EIN ; AUS (Standard) = texte d'hier */}
           </div>
         )
         : null}

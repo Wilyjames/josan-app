@@ -10,8 +10,9 @@
 //   unter-tabbar     même page défilée au maximum, le 🎤 reste sous la barre d'onglets fixe (inatteignable)
 //  Usage : node scripts/css-mobil/ma-chat-plus-tap.mjs [url] [sortie.json]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5201"; const AUS = process.argv[3] || "ma-chat-plus-tap.json";
 const G = [[320,568],[568,320],[360,640],[375,667],[667,375],[390,844],[844,390],[414,896],[896,414],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const b = await chromium.launch(); const out = []; let rot = 0;
@@ -19,10 +20,10 @@ for (const thema of ["hell", "dunkel"]) for (const [w, h] of G) {
   const mobil = w < 900;
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil, colorScheme: thema === "dunkel" ? "dark" : "light" });
   const p = await ctx.newPage(); const R = [];
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   await p.evaluate(() => { for (const x of document.querySelectorAll(".nbell-ruf")) x.remove(); });
   const mik = p.locator('[data-anker="ma-chat.sprache"]').first();
   if (!(await mik.count())) { out.push({ thema, w, h, R: [{ art: "kein-mikro" }] }); rot++; await ctx.close(); continue; }

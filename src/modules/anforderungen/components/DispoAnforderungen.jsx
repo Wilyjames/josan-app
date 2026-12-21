@@ -9,20 +9,20 @@
 //  échoue et le panneau le DIT — rien n'est inventé. Aucun droit ajouté :
 //  team_dispo_konto décide au serveur.
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
+import AutopilotTerrainKarte from "../../maHeute/components/AutopilotTerrainKarte.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
-import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
-import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit } from "../dispoAnsicht.js";
+import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
+import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit, fristBeiDatumWechsel, AUSTRITT_FILTER_SCHALTER } from "../dispoAnsicht.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { heuteIso } from "../../../lib/dates.js";   // FAUTE-A2-partiels-30
 
 const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
 
-function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
+function Zeile({ z, vor = null, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
   return (
-    <li className={"dt-anf" + (z.status === "ueberfaellig" ? " u" : "")} data-anker={"team.anforderung." + z.id}>
+    <li className={"dt-anf" + (z.status === "ueberfaellig" || (vor && vor.some((x) => x.rot)) ? " u" : "")} data-anker={"team.anforderung." + z.id}>
       <button type="button" className="dt-anf-kopf" aria-expanded={offen} onClick={onAuf} data-anker={"team.anforderung.auf." + z.id}>
         <span className="dt-anf-text"><b>{tt(z.titel)}</b>
           <small>{z.stand}{z.erinnert ? " · " + tt("erinnert") + " " + z.erinnert + "×" : ""}{z.vonName ? " · " + tt("von") + " " + (z.meine ? tt("dir") : z.vonName) : ""}</small>
-          {z.quelle && <small data-anker={"team.anforderung.quelle." + z.id}>{tt("aus")} {z.quelle}</small>}</span>
+          {z.quelle && <small data-anker={"team.anforderung.quelle." + z.id}>{tt("aus")} {z.quelle}</small>}{checklisteVorSchichtText(vor) && <small data-anker={"team.anforderung.vor-schicht." + z.id} data-ton={vor.some((x) => x.rot) ? "rot" : "orange"}>{checklisteVorSchichtText(vor)}</small>}</span>
         <span className={"dt-anf-frist" + (z.status === "ueberfaellig" ? " u" : "")}>{tt(z.etikett)}</span>
       </button>
       {offen && <div className="dt-anf-detail">
@@ -38,8 +38,8 @@ function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
 }
 
 function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
-  const [typ, setTyp] = useState(ANFORDERUNG_TYPEN[0].typ);
-  const [frist, setFrist] = useState("");
+  const [typ, setTyp] = useState(() => (bezug && ANFORDERUNG_TYPEN.some((t) => t.typ === bezug.typ) ? bezug.typ : ANFORDERUNG_TYPEN[0].typ));   // F3 C48 (30.11) : posée depuis un Aushang, le type « Aushang mit Lesebestätigung » est déjà choisi
+  const [frist, setFristRoh] = useState(""); const setFrist = (v) => setFristRoh((alt) => { const neu = typeof v === "function" ? v(alt) : v; if (typeof neu !== "string" || neu.length < 16 || neu.slice(0, 10) === String(alt || "").slice(0, 10)) return neu; return neu.slice(0, 10) + "T" + fristBeiDatumWechsel(neu.slice(0, 10), neu.slice(11, 16)); });   // FAUTE-A2-partiels-29 (13.11) : la DATE change → l'heure gardée seulement si elle est encore à venir (sinon la prochaine heure de la liste)
   const [suche, setSuche] = useState("");
   const [wahl, setWahl] = useState([]);
   const [text, setText] = useState("");
@@ -47,7 +47,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
   const [fehler, setFehler] = useState([]);
   const [laeuft, setLaeuft] = useState(false);
   const [id] = useState(() => neueAnforderungId()); const unterwegs = useRef(false);   // idempotence : un double clic = la même Anforderung ; et un seul envoi à la fois (Entrée + clic dans le même instant)
-  const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche), [mitarbeiter, suche]);
+  const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche, { austrittPruefen: (() => { try { return schalterAn(AUSTRITT_FILTER_SCHALTER); } catch { return false; } })(), heute: heuteIso() }), [mitarbeiter, suche]);   // FAUTE-A2-partiels-30 : sous EIN, les sortis ne sont plus proposés
   const umschalten = (mid) => setWahl((w) => (w.includes(mid) ? w.filter((x) => x !== mid) : [...w, mid]));
   const senden = async () => {
     const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte, bezug }, id);
@@ -59,7 +59,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
       const ohne = (r && Array.isArray(r.ohne_konto)) ? r.ohne_konto.length : 0;
       if (toast) toast(tt("Anforderung gesendet") + (r && r.empfaenger ? " · " + r.empfaenger : "") + (ohne ? " · " + ohne + " " + tt("ohne Konto") : ""));
       onFertig();
-    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { unterwegs.current = false; setLaeuft(false); }
+    } catch (e) { setFehler([klartextBreit((e && e.message) || "Nicht gespeichert")]); } finally { unterwegs.current = false; setLaeuft(false); }
   };
   return (
     <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
@@ -88,27 +88,28 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
     </form>);
 }
 
-export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
-  const [lesung, setLesung] = useState(null);
-  const [fehler, setFehler] = useState("");
+export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false, data = null }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
+  const [lesungS, setLesung] = useState(null);   // Lot 1061-b : `lesung` / `fehler` se lisent plus bas (AUS : ces deux états, comme hier)
+  const [fehlerS, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
   const [auf, setAuf] = useState(null);
   const [neu, setNeu] = useState(!!startNeu && !nurLesen);
   const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // synchron : der zweite Tipp im selben Augenblick sendet nichts
-  const [nachlauf, setNachlauf] = useState(0);
+  const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn); const fq = useFrischeLesung({ an: frisch, schluessel: ["anforderungen", "dispo"], lesen: () => repo.lesen(), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
 
   useEffect(() => {
-    let tot = false;
+    if (frisch) return undefined; let tot = false;
     repo.lesen().then((d) => { if (!tot) { setLesung(d || { anforderungen: [] }); setFehler(""); } })
       .catch((e) => { if (!tot) setFehler(fehlerKlartext(e) || "Nicht geladen"); });
     return () => { tot = true; };
-  }, [repo, nachlauf]);
+  }, [repo, nachlauf, frisch]); const lesung = frisch ? (fq.data !== undefined ? (fq.data || { anforderungen: [] }) : null) : lesungS; const fehler = frisch ? (fq.data === undefined && fq.error ? (fehlerKlartext(fq.error) || "Nicht geladen") : "") : fehlerS;
 
   const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
+  const vorSchicht = useMemo(() => (modulVerhaltenAn() && data ? Object.fromEntries(((lesung && lesung.anforderungen) || []).map((a) => [a && a.id, checklisteVorSchicht(a, data)])) : {}), [lesung, data]);   // J2 13.12 (tableau C l. 104) : la Checkliste ouverte avant la Schicht — zwilling:modul_verhalten_1213 (AUS : {})
   const tun = useCallback(async (fn, ok) => {
     if (sperre.current) return; sperre.current = true; setLaeuft(true);
     try { const r = await fn(); if (toast) toast(ok(r)); setNachlauf((n) => n + 1); }
-    catch (e) { if (toast) toast(fehlerKlartext(e) || tt("Nicht gespeichert")); } finally { sperre.current = false; setLaeuft(false); }
+    catch (e) { if (toast) toast(tt(fehlerKlartext(e) || "Nicht gespeichert"), "err"); } finally { sperre.current = false; setLaeuft(false); }   // audit modA 08.12 : un refus (Erinnern, Zurückziehen) s'affichait comme un succès (toast sans « err »)
   }, [toast]);
   const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => (n === 0 ? tt("Keine neue Erinnerung – vor weniger als 10 Minuten schon erinnert oder ohne Konto") : tt("Erinnerung gesendet") + (Number(n) ? " · " + n : "")));
   const zurueck = async (id) => { if (!await frage({ titel: tt("Anforderung zurückziehen?"), text: tt("Die Empfänger sehen sie danach nicht mehr als offen."), okLabel: tt("Zurückziehen"), gefahr: true })) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
@@ -119,7 +120,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         <h2>{tt("Anforderungen")}</h2>
         {!nurLesen && !neu && <button type="button" className="btn sm pri" onClick={() => setNeu(true)} data-anker="team.anforderung.neu.auf">{tt("Neue Anforderung")}</button>}
       </div>
-      {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
+      <AutopilotTerrainKarte toast={toast} />{neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
       {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)} <button type="button" className="btn sm" onClick={() => setNachlauf((n) => n + 1)} data-anker="team.anforderungen.nochmal">{tt("Erneut versuchen")}</button></p>}
       {!fehler && lesung === null && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
       {!fehler && lesung !== null && <>
@@ -130,7 +131,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         {!nurLesen && ansicht.ueberfaelligIds.length > 0 && <button type="button" className="btn sm" disabled={laeuft} onClick={() => erinnern(ansicht.ueberfaelligIds)} data-anker="team.anforderungen.alle-erinnern">
           {tt("Alle Überfälligen erinnern")} · {ansicht.ueberfaelligIds.length}</button>}
         {!ansicht.offen.length && !ansicht.erledigt.length && <p className="dt-keine" data-anker="team.anforderungen.leer">{tt("Keine offene Anforderung.")}</p>}
-        <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
+        <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} vor={vorSchicht[z.id]} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
           onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul>
         {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt"><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
           <ul className="dt-anf-liste">{ansicht.erledigt.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
@@ -138,3 +139,4 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
       </>}
     </section>);
 }
+import { checklisteVorSchicht, checklisteVorSchichtText } from "../checklisteVorSchicht.js"; import { modulVerhaltenAn } from "../../zwillingRegler/verhalten/schalter.js";   // J2 13.12 (tableau C l. 104)

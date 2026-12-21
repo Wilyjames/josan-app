@@ -40,7 +40,7 @@ import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                       // KV en mémoire — I/O seulement
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** La forme canonique exigée par le cahier §1. */
@@ -49,7 +49,7 @@ function formGeprueft(e, { domaene, aktion }) {
   expect(e.domaene).toBe(domaene);
   expect(e.aktion).toBe(aktion);
   expect(e.ts, "sans horodatage").toMatch(/^\d{4}-\d{2}-\d{2}T/);
-  expect(e.akteur, "sans auteur").toBe("Wilfrid");
+  expect(e.akteur, "sans auteur").toBe("Proprietaire");
   expect(e.rolle, "sans rôle — le cahier exige utilisateur ET rôle").toBe("Administrator");
   expect(e.ref, "sans référence d'objet").toBeTruthy();
 }
@@ -122,7 +122,7 @@ function schreibtOhneSpur(src) {
 }
 
 // ------------------------------------------------------------
-//  02.09.2026 — décision de Wilfrid, les 245 : la garde ⑦ balaie DÉSORMAIS
+//  02.09.2026 — décision de Proprietaire, les 245 : la garde ⑦ balaie DÉSORMAIS
 //  les VINGT-TROIS repositories de src/modules.
 //
 //  Elle remplace la règle posée le 15.08, qui ne nommait la dette que pour
@@ -159,7 +159,7 @@ function balayeAlleRepositories() {
 //    koordination, décisions de kraftstoff, cascades de fuhrpark…
 // Les agents de chaque module vident leur ligne ; la garde, elle, interdit
 // d'en AJOUTER une nouvelle sans la déclarer ici.
-// 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+// 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 // SIX noms SORTENT de la dette connue, parce qu'ils ne sont plus muets —
 // material.vorschlagEntscheiden / qrEinzelKategorieSetzen /
 // rueckgabeEntscheiden, koordination.todoStatus / zielStatus,
@@ -190,7 +190,7 @@ function balayeAlleRepositories() {
 //
 // La clause ⑩ (plus bas) empêche désormais cette liste de re-vieillir : elle
 // rougit sur toute entrée BEKANNT dont la méthode trace de nouveau.
-// 11.09.2026 · ORDRE DE WILFRID (« l'app doit être programmée de telle sorte
+// 11.09.2026 · ORDRE DE PROPRIETAIRE (« l'app doit être programmée de telle sorte
 // que TOUT soit documentable ») — DEUX NOMS SORTENT, et ce sont les deux
 // écritures les plus fréquentes de la maison : `bewegungBuchen` (la sortie et
 // le retour de matériel) et `rueckgabeEinreichen` (le dépôt d'une Rückgabe).
@@ -246,6 +246,7 @@ const BEKANNT = {
   verwaltung: BEKANNT_VERWALTUNG,
   // 03.11.2026 · dispoteam : le pouls de présence (schlagen/verlassen) n'existe plus — la présence vit dans le canal Realtime, elle n'écrit rien (coordination).
   abschluss: [],
+  abwesenheit: ["ausDurchfuehrungErledigen"],   // 13.11.2026 · DETTE DÉCLARÉE (verdict M1 …6iby) : la porte ba04-8 écrit par zeilenSchreiber ; sa trace « antrag_zurueckgezogen » est posée par son SEUL appelant ausDurchfuehrung.js#krankAusDurchfuehrungZuruecknehmen (902e1ed477), pour que la porte garde ses deux traces (lauf4/gs0-abwesenheit-erfassen ⑦). Ticket au train 38 : déplacer la trace dans la porte.
   anschlaege: ["alsGelesen"],
   // 03.09 (14 h) : tauschUmsetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
   // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
@@ -393,7 +394,11 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
   it("⑩ aucune dette PÉRIMÉE — un nom déclaré qui trace de nouveau sort de la liste", () => {
     const { stumm } = balayeAlleRepositories();
     const perimee = [];
-    for (const [mod, fns] of Object.entries(BEKANNT))
+    // R1a 20.12 (ordre n°66) : le module de paie n'est JAMAIS balayé (exclu par le NOM, /lohn/i) ; sa dispense figée ne peut donc pas être
+    // revue ici. Elle est COMPTÉE (exactement 1 module) et non jugée : paie exclue par le nom, 1 module. Tout autre module garde sa précision.
+    const paieModule = Object.keys(BEKANNT).filter((m) => /lohn/i.test(m));
+    expect(paieModule, "paie exclue par le nom : la liste figée en porte exactement 1").toHaveLength(1);
+    for (const [mod, fns] of Object.entries(BEKANNT).filter(([m]) => !paieModule.includes(m)))
       for (const f of fns) if (!(stumm[mod] || []).includes(f)) perimee.push(`${mod}.${f}`);
     expect(perimee, `dispense inutile — ces méthodes tracent, leur nom doit sortir de BEKANNT : ${perimee.join(", ")}`).toEqual([]);
   });

@@ -32,7 +32,7 @@
 //      forme exacte du défaut que le correcteur de S30 a trouvé le même soir
 //      sur `abzugStornieren`.
 //
-//    ⑭ L'ÉCRAN DISAIT ENCORE L'ANCIENNE PHRASE. La décision de Wilfrid n°26c
+//    ⑭ L'ÉCRAN DISAIT ENCORE L'ANCIENNE PHRASE. La décision de Proprietaire n°26c
 //      fixe la valeur attendue de S45 : « Führerschein abgelaufen SEIT
 //      30.06.2026 ». Le dépôt l'a reçue le 05.09 au matin
 //      (`fuehrerscheinSperrText`). `FuhrparkBereich#fsMelden` recomposait la
@@ -67,9 +67,10 @@ import {
   fuehrerscheinSperre, fuehrerscheinStatus, fuehrerscheinSperrText,
   fuehrerscheinSperrTeile, fuehrerscheinSperrGrund, FS_SEIT_WORT,
 } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const BEREICH = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Le sol du scénario, préfixé P-KETTE : personne de réel n'est acteur ici, et
 // rien de tout cela ne quitte la mémoire du test.
@@ -110,7 +111,7 @@ async function periodeOffen() {
 }
 
 // Le rôle à qui la maison a retiré le domaine : la surcharge du tableau
-// SCHREIBRECHTE des Stammdaten, exactement celle que Wilfrid pose à l'écran.
+// SCHREIBRECHTE des Stammdaten, exactement celle que Proprietaire pose à l'écran.
 const OHNE_FUHRPARK = { fuhrpark: ["master", "chefin"] };
 const REFUS = /Kein Schreibrecht|Fuhrpark/;
 
@@ -190,7 +191,7 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
   });
 });
 
-describe("S45 · ⑭ LA PHRASE QUE L'HOMME LIT — décision de Wilfrid n°26c", () => {
+describe("S45 · ⑭ LA PHRASE QUE L'HOMME LIT — décision de Proprietaire n°26c", () => {
   it("⑰ l'écran ne recompose plus sa date entre parenthèses : le mot et la date viennent de la source unique", () => {
     const bloc = BEREICH.slice(BEREICH.indexOf("const fsMelden ="), BEREICH.indexOf("const fsRefus ="));
     expect(bloc, "la source unique du dépôt").toContain("fuehrerscheinSperrTeile(sp, akte)");
@@ -278,7 +279,7 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
     // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
     // JOUE la fabrique au lieu de croire un commentaire.
-    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "l'écran Stammdaten importe la fabrique (RÉÉCRIT ET DÉCLARÉ : import mort d'App.jsx retiré après T36)").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
       .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     const borne = [];

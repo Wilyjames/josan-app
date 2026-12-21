@@ -4,9 +4,9 @@
 // l'en-tête de page s'effacent, que la liste et le fil prennent toute la fenêtre, que « Anträge & Belege »
 // et la sortie restent visibles — puis qu'Échap sort, et que la coque revient telle quelle.
 // Et au téléphone (412) : aucun bouton, aucun attribut, la coque intacte.
-// Usage : node vollbild-team.cjs [port=5291] [mid=dorian-hellmann]
+// Usage : node vollbild-team.cjs [port=5291] [mid=enno-sandmark]
 const { chromium } = require("playwright");
-const [, , port = "5291", mid = "dorian-hellmann"] = process.argv;
+const [, , port = "5291", mid = "enno-sandmark"] = process.argv;
 const fehler = [];
 const pruefe = (satz, wahr) => { console.log((wahr ? "ok   " : "ROUGE") + " · " + satz); if (!wahr) fehler.push(satz); };
 const sicht = (p, s) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) return "fehlt"; const c = getComputedStyle(e); return c.display === "none" || c.visibility === "hidden" ? "weg" : "da"; }, s);

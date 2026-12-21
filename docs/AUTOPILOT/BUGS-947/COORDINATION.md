@@ -2,11 +2,11 @@
 
 Ce que la coordination a tranche, route et mesure pendant la campagne. Les
 rapports de lot disent ce que chaque lot a fait ; ce fichier dit ce qui a ete
-decide ENTRE eux, et ce qui attend Wilfrid.
+decide ENTRE eux, et ce qui attend Proprietaire.
 
 ---
 
-## 1. Ce qui attend une decision de Wilfrid
+## 1. Ce qui attend une decision de Proprietaire
 
 Aucune n'est prise. Chacune sort du mandat d'un lot.
 

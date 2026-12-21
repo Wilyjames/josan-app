@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UN RAPPORT D'HIER N'EST PAS LE RAPPORT DE CE TOUR.
 //
-//  12.09.2026, ordre de Wilfrid : « corrige tout les erreus au fur et a mesure ».
+//  12.09.2026, ordre de Proprietaire : « corrige tout les erreus au fur et a mesure ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Le 01.10, l'Anfrage nr 29 de M13 est sortie OHNE :
 //  « la recette n'a pas rendu de verdict pour ce geste ». Le coureur n'avait en

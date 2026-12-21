@@ -164,7 +164,7 @@ describe("D9 · ② das Konto hängt danach an der neuen Akte — sonst ändert 
     expect(updates).toHaveLength(1);
     expect(JSON.parse(updates[0][2])).toEqual({ mitarbeiter_id: "n01" });
     // kein Rechte-Schreiben : nur Lesefragen an hat_recht_fuer
-    expect(w.log.filter((l) => l[0] === "rpc").map((l) => l[2]).every((n) => ["hat_recht_fuer", "ma_von_source", "verlauf_anhaengen"].includes(n))).toBe(true);
+    expect(w.log.filter((l) => l[0] === "rpc").map((l) => l[2]).every((n) => ["hat_recht_fuer", "ma_von_source", "verlauf_anhaengen", "edge_drossel_zaehlen"].includes(n))).toBe(true);   // T23 12.11 : admin-accounts compte ses appels (aucune écriture de droit)
   });
   it("Akte noch nicht in der Datenbank : umgehängt, verknuepft=false (der Auslöser holt es nach)", async () => {
     const w = neueWelt();

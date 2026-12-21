@@ -11,8 +11,8 @@
 //       1 · T12-A  · T4-MA-STORNO     · ZUGEWIESEN
 //       1 · T8-BAU-KASKADE            · UNTERWEGS   ← fantôme
 //       1 · T6-BAU-AUSFALL            · UNTERWEGS   ← fantôme
-//       3 · T12-C  · Alex Nguefack    · ZUGEWIESEN
-//       2 · T12-B  · Alex Nguefack    · UNTERWEGS   ← fantôme
+//       3 · T12-C  · Pezun Kufof    · ZUGEWIESEN
+//       2 · T12-B  · Pezun Kufof    · UNTERWEGS   ← fantôme
 //     soit **14 pièces affichées pour un article qui en compte 10** ;
 //   · `🕓 Journal` — les trois retours sont écrits noir sur blanc :
 //       T6-BAU-AUSFALL → Lager · 1 · 05:15   (sortie 05:11)
@@ -101,14 +101,14 @@ const B = {
     ts: "2026-08-21T05:19:00.000Z" },
   // ② la remise déposée à Alex sur T12-B puis reprise le même jour.
   t12b_aus: { id: "b-t12b-aus", artikelId: ART.id, typ: "ausgabe", menge: 2,
-    baustelle: "T12-B", empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+    baustelle: "T12-B", empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
     uebergabeArt: "depot", wer: "dispo@josan", ts: "2026-08-20T12:26:00.000Z" },
   t12b_ret: { id: "b-t12b-ret", artikelId: ART.id, typ: "rueckgabe", menge: 2,
     baustelle: "T12-B", wer: "dispo@josan", zustand: "einsatzbereit",
     ts: "2026-08-20T12:44:00.000Z" },
   // ③ CONFIRMÉE et toujours dehors — le registre a répondu.
   t12c_aus: { id: "b-t12c-aus", artikelId: ART.id, typ: "ausgabe", menge: 3,
-    baustelle: "T12-C", empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+    baustelle: "T12-C", empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
     uebergabeArt: "depot", empfangBestaetigt: true, annahme: "voll",
     wer: "dispo@josan", ts: "2026-08-20T08:40:00.000Z" },
   // ④ sortie DIRECTE, jamais une remise à confirmer.
@@ -117,7 +117,7 @@ const B = {
     wer: "dispo@josan", ts: "2026-08-21T05:23:00.000Z" },
   // ⑤ LE CONTRE-TÉMOIN : sans réponse ET réellement dehors.
   t5_aus: { id: "b-t5-aus", artikelId: ART.id, typ: "ausgabe", menge: 2,
-    baustelle: "T5-BAU-OFFEN", empfaenger: "Chris Tekoh", empfaengerId: "ma-chris",
+    baustelle: "T5-BAU-OFFEN", empfaenger: "Fafones Sukava", empfaengerId: "ma-chris",
     uebergabeArt: "depot", wer: "dispo@josan", ts: "2026-08-20T09:00:00.000Z" },
 };
 const ALLE = Object.values(B);
@@ -232,11 +232,11 @@ describe("n°311 · KETTE — les vrais modules voisins, dans les deux sens", ()
     expect(st.draussen).toBe(6);
     expect(rows.find((r) => r.status === "im Lager").menge).toBe(4);
     expect(zeilen(rows, "T12-C", "zugewiesen").map((r) => [r.empfaenger, r.menge]))
-      .toEqual([["Alex Nguefack", 3]]);
+      .toEqual([["Pezun Kufof", 3]]);
     expect(zeilen(rows, "T12-A", "zugewiesen").map((r) => [r.empfaenger, r.menge]))
       .toEqual([["T4-MA-STORNO", 1]]);
     expect(zeilen(rows, "T5-BAU-OFFEN", "unterwegs").map((r) => [r.empfaenger, r.menge]))
-      .toEqual([["Chris Tekoh", 2]]);
+      .toEqual([["Fafones Sukava", 2]]);
   });
 
   it("⑧ AVAL la VEILLE AUTOMATIQUE ne rembourse plus que ce qui est dehors", () => {
@@ -272,7 +272,7 @@ describe("n°311 · KETTE — les vrais modules voisins, dans les deux sens", ()
     // et ressort sur la cible, en laissant la remise d'origine sans réponse.
     await materialRepository.transferBuchen({ artikelId: ART.id, vonBaustelle: "T5-BAU-OFFEN",
       nachBaustelle: "T9-BAU-NEU", menge: 2, wer: "dispo@josan", grund: "n311 Umbuchung",
-      empfaenger: "Chris Tekoh", empfaengerId: "ma-chris", uebergabeArt: "depot" });
+      empfaenger: "Fafones Sukava", empfaengerId: "ma-chris", uebergabeArt: "depot" });
     const bew = MEM[MATERIAL_KEY].bewegungen;
     // La remise d'origine sur T5 n'a toujours reçu AUCUNE réponse …
     expect(uebergabeUnbeantwortet(bew.find((b) => b.id === "b-t5-aus"))).toBe(true);
@@ -296,7 +296,7 @@ describe("n°311 · KETTE — les vrais modules voisins, dans les deux sens", ()
     // avec la quantité réellement dehors et le nom de son destinataire.
     const t5 = materialPlanStatus({ artikelId: ART.id, name: ART.name }, "T5-BAU-OFFEN", [ART], ALLE, []);
     expect(t5.status).toBe("Ausgabe in Prüfung");
-    expect(t5.standort).toBe("Chris Tekoh");
+    expect(t5.standort).toBe("Fafones Sukava");
     expect(t5.mengeDraussen).toBe(2);
   });
 });

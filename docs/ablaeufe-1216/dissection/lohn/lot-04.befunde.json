@@ -1,0 +1,1096 @@
+{
+ "lot": 4,
+ "ablaeufe": [
+  {
+   "id": "DL.lohn.klaerungFall",
+   "titel_de": "Lohn-Klärungsfall: Kandidat erkennen, Fall anlegen, Einsatzleitung fragen, entscheiden, für Lohn freigeben",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager öffnet die Klärung; Kandidaten entstehen rein rechnerisch aus Einsätzen mit offenem Ausfall-Entscheid, unbestätigten Schichten oder unlesbarem Datum.",
+    "beleg": "src/modules/lohn/klaerung.js:295"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/klaerung.js:295 klaerungsKandidaten (rein, nur beim Rendern von src/modules/lohn/components/KlaerungTab.jsx:170)",
+    "fehlt_de": "Ein Fakt je neuem Kandidaten (z. B. beim Speichern der Woche oder der Bestätigung) als Signal; heute entsteht kein Ereignis, solange niemand das Register öffnet."
+   },
+   "signal": {
+    "name": "keines (nur Glocken lohn_klaerung zwischen Menschen)",
+    "beleg": "src/modules/lohn/klaerung.js:553"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.klaerungAnlegen",
+     "titel_de": "Klärungsfall anlegen (Status 'Klärung erforderlich', Nummer K-JJJJ-MM-NNN, optionale Frist)",
+     "beleg": "src/modules/lohn/klaerung.js:478",
+     "schreibt": "KV state:lohnklaerung (sSet src/modules/lohn/klaerung.js:510) + Verlauf lohnklaerung_angelegt + RPC lohn_klaerung_nummer_vergeben (src/modules/lohn/klaerungNummer.js:49)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:177",
+     "stufen": {
+      "1": "Kandidatenliste wird angezeigt (heute: Schirm KlaerungTab, nur wenn geöffnet).",
+      "2": "Kandidat mit Knopf 'Fall anlegen' ist der Vorschlag (heute vom Schirm, nicht vom Zwilling).",
+      "3": "Regler ohne Wirkung: kein Zwilling-Code legt einen Fall nach Ja an; heute nur Handklick des Lohnmanagers.",
+      "4": "Regler ohne Wirkung: kein Code legt selbst an; Anschluss wäre klaerungsKandidaten → anlegen mit Dublettenschutz src/modules/lohn/klaerung.js:493.",
+      "5": "Regler ohne Wirkung: nicht vorhanden."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/KlaerungTab.jsx:170",
+      "2": "src/modules/lohn/components/KlaerungTab.jsx:170",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.klaerungFragen",
+     "titel_de": "Frage an die Einsatzleitung senden (Status 'Frage gesendet', Glocke an dispo:einsatzleiter)",
+     "beleg": "src/modules/lohn/klaerung.js:520",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_gefragt + Glocke lohn_klaerung",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:428",
+     "stufen": {
+      "1": "Postfach-Eintrag des offenen Falls (Schalter postfach:lohn) informiert.",
+      "2": "Regler ohne Wirkung: kein Vorschlagstext wird erzeugt.",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/lohnPostfach.js:43",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.klaerungAntworten",
+     "titel_de": "Einsatzleitung antwortet (Status 'Antwort erhalten', Glocke an dispo:lohn, Frage-Glocke zurückgezogen)",
+     "beleg": "src/modules/lohn/klaerung.js:574",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_beantwortet + Glocke",
+     "profil": "einsatzleiter",
+     "auch": [
+      "teamleiter",
+      "lohn",
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1106",
+     "schirm": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:462",
+     "stufen": {
+      "1": "Glocke 'Lohn-Klärung' bei der Einsatzleitung (heute vom Fall selbst, nicht vom Zwilling).",
+      "2": "Regler ohne Wirkung: kein Antwortvorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/klaerung.js:553",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 4,
+     "geste": "lohn.klaerungGeklaert",
+     "titel_de": "Lohnmanager entscheidet (Status 'geklärt', Entscheidung Pflicht)",
+     "beleg": "src/modules/lohn/klaerung.js:595",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_geklaert",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:459",
+     "stufen": {
+      "1": "Glocke 'Antwort der Einsatzleitung' an dispo:lohn.",
+      "2": "Regler ohne Wirkung: kein Entscheidungsvorschlag (Paie: Mensch entscheidet).",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/klaerung.js:585",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 5,
+     "geste": "lohn.klaerungFreigeben",
+     "titel_de": "Für Lohn freigeben (letzter Status); letzter offener Fall des Monats meldet 'Alle Lohn-Klärungen erledigt'",
+     "beleg": "src/modules/lohn/klaerung.js:625",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_freigegeben + Verlauf abschluss_klaerungen_erledigt + Glocke (dispo:lohn oder dispo:chefin)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:491",
+     "stufen": {
+      "1": "Glocke 'Alle Lohn-Klärungen erledigt — <Monat>' (src/modules/lohn/klaerung.js:406).",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
+      "4": "Regler ohne Wirkung: Paie bleibt Hand: Deckel 1.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/klaerung.js:406",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    }
+   ],
+   "endSignal": {
+    "name": "lohnklaerung-monat-frei:<monat> (Glocke) + Verlauf abschluss_klaerungen_erledigt",
+    "beleg": "src/modules/lohn/klaerung.js:410"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "abschluss.monatSchliessen (Monatsabschluss, Punkt 'Lohn-Klärungen erledigt')",
+     "anschluss_de": "Das Endsignal lohnklaerung-monat-frei als Fakt an den Monatsabschluss-Ablauf geben; heute zählt abschluss/logic.js nur beim Öffnen des Schirms nach."
+    },
+    {
+     "nach": "DL.lohn.lohnmonatAbrechnen",
+     "anschluss_de": "Freigabe des letzten Falls entsperrt die Lohn-Freigabe (lohn/repository.js liest offeneFaelleLesen) — als Folgeschritt melden statt nur zu entsperren."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.klaerungRueckweg",
+   "titel_de": "Klärungsfall verwerfen, Verwerfen zurücknehmen, Freigabe zurücknehmen (Recht des Monatsabschlusses, Grund Pflicht)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnmanager oder Geschäftsführung korrigiert eine Fehlentscheidung im Klärungsregister.",
+    "beleg": "src/modules/lohn/klaerung.js:704"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Keine Erkennung nötig (reine Korrektur durch Menschen); ein Zwilling dürfte hier nur informieren."
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.klaerungVerwerfen",
+     "titel_de": "Fall verwerfen (Flag verworfen, Grund Pflicht, Monatsriegel, Glocke an Einsatzleitung, ggf. Monat frei)",
+     "beleg": "src/modules/lohn/klaerung.js:704",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_verworfen + Glocke",
+     "profil": "lohn",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1142",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:517",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Hinweis auf verwerfbare Fälle.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine (Recht abschluss, src/modules/lohn/klaerung.js:445).",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_abschluss_recht"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.klaerungVerwerfenZuruecknehmen",
+     "titel_de": "Verwerfen zurücknehmen (Fall hält den Monat wieder, Grund Pflicht)",
+     "beleg": "src/modules/lohn/klaerung.js:744",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_verwerfen_zurueckgenommen",
+     "profil": "lohn",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1142",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:553",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Information.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_abschluss_recht"
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.klaerungFreigabeZuruecknehmen",
+     "titel_de": "Freigabe eines Falls zurücknehmen (zurück auf 'geklärt', Glocke an dispo:lohn)",
+     "beleg": "src/modules/lohn/klaerung.js:646",
+     "schreibt": "KV state:lohnklaerung + Verlauf lohnklaerung_freigabe_zurueckgenommen + Glocke",
+     "profil": "lohn",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1142",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:583",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Information.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_abschluss_recht"
+    }
+   ],
+   "endSignal": {
+    "name": "Verlauf-Zeile mit Grund (kein Signal)",
+    "beleg": "src/modules/lohn/klaerung.js:720"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.klaerungFall",
+     "anschluss_de": "Ein wieder geöffneter Fall sollte den Klärungsablauf ab Schritt 'fragen' neu anstoßen (heute nur Statuswechsel)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.klaerungUeberfaellig",
+   "titel_de": "Klärungsfall überfällig (Frist überschritten)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Die optionale Frist eines offenen Falls ist abgelaufen.",
+    "beleg": "src/modules/lohn/klaerung.js:229"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/klaerung.js:229 istUeberfaellig (reine Lesung, nur beim Rendern, src/modules/lohn/components/KlaerungTab.jsx:343)",
+    "fehlt_de": "Ein täglicher Lauf (Cron/Edge) über state:lohnklaerung, der überfällige Fälle als Fakt meldet; heute ausdrücklich keine Uhr, keine Erinnerung (src/modules/lohn/klaerung.js:210-216)."
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.klaerungUeberfaelligZeigen",
+     "titel_de": "Rotes Etikett 'überfällig' am Fall",
+     "beleg": "src/modules/lohn/klaerung.js:237",
+     "schreibt": "nichts (Anzeige)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:343",
+     "stufen": {
+      "1": "Etikett 'überfällig' im Register (nur bei geöffnetem Schirm).",
+      "2": "Regler ohne Wirkung: keine Erinnerungs-Vorlage an die Einsatzleitung.",
+      "3": "Regler ohne Wirkung: keine Erinnerung nach Ja.",
+      "4": "Regler ohne Wirkung: keine selbständige Erinnerung; Anschluss: Glocke lohn-klaerung-frage erneut senden (src/modules/lohn/klaerung.js:553).",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/KlaerungTab.jsx:343",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.klaerungFall",
+     "anschluss_de": "Überfälligkeit als Erinnerung an die Einsatzleitung (Schritt 2) zurückführen, Stufe ≤ 1 wegen Paie."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.lohnmonatAbrechnen",
+   "titel_de": "Lohnmonat rechnen, Abzüge anwenden, nach Freigabe exportieren (CSV/DATEV, Sammel-Nachweise)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Monatsende: ein vergangener Monat ist noch nicht abgeschlossen; heute nur als Postfach-Eintrag der drei Vormonate erkannt.",
+    "beleg": "src/modules/lohn/lohnPostfach.js:64"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/lohnPostfach.js:64 monateQuelle (nur Anzeige, Schalter postfach:lohn src/modules/lohn/lohnPostfach.js:23)",
+    "fehlt_de": "Kalender-Fakt 'monatlich' (Draht S47, src/lib/zwilling/drahtVorschlaege.js:71) mit diesem Rechenweg verbinden; lohnMonatRechner (src/modules/lohn/lohnMonatRezept.js:43) rechnet ohne Schirm und wäre die Server-/Zwilling-Brücke."
+   },
+   "signal": {
+    "name": "keines (S47 kalender:monatlich nur im Katalog)",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:71"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.lohnmonatBerechnen",
+     "titel_de": "Lohn-Monat je Mitarbeiter rechnen (Einsätze, Kategorien, AZK, Ausgleich, 8-h-Boden, VMA)",
+     "beleg": "src/modules/lohn/logic.js:289",
+     "schreibt": "nichts (reiner Rückgabewert)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:185",
+     "stufen": {
+      "1": "Prüfzähler (konstatOffenImMonat src/modules/lohn/logic.js:1953) und Postfach-Eintrag zeigen den offenen Monat.",
+      "2": "Regler ohne Wirkung: kein Vorschlag eines Abrechnungslaufs.",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
+      "4": "Regler ohne Wirkung: Paie-Deckel 1 (src/lib/zwilling/katalog.js:153).",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/lohnPostfach.js:64",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.abzuegeAnwenden",
+     "titel_de": "Vorschuss-, Kraftstoff- und Fuhrpark-Kürzungen des Monats in die Zeile (Auszahlung, auch negativ)",
+     "beleg": "src/modules/lohn/logic.js:902",
+     "schreibt": "nichts (Rückgabewert; Kürzung selbst schreibt antraege/kraftstoff)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:185",
+     "stufen": {
+      "1": "Negative Auszahlung wird nur rot angezeigt (src/modules/lohn/logic.js:1068).",
+      "2": "Regler ohne Wirkung: kein Vorschlag bei Überzug.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/logic.js:1068",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.freigabeRueckfrage",
+     "titel_de": "Zweite Rückfrage vor der Freigabe, wenn Schichten auf ihr Konstat warten",
+     "beleg": "src/modules/lohn/monatsende.js:21",
+     "schreibt": "nichts (Dialogtext); die Freigabe schreibt lohn/repository.js",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": null,
+     "stufen": {
+      "1": "Zähler '⏳ n Schichten warten auf Konstat' (src/modules/lohn/monatsende.js:33).",
+      "2": "Die Rückfrage selbst ist der Vorschlag 'Ohne diese Schichten freigeben'.",
+      "3": "Regler ohne Wirkung: keine Ausführung durch den Zwilling; Mensch bestätigt.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/monatsende.js:33",
+      "2": "src/modules/lohn/monatsende.js:21",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 4,
+     "geste": "lohn.datevExport",
+     "titel_de": "DATEV-/CSV-Datei nur mit freigegebenen Zeilen und Vermerk 'teilweise — n von m'",
+     "beleg": "src/modules/lohn/logic.js:1627",
+     "schreibt": "Datei (Browser-Download), keine DB",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Hinweis 'Export fällig'.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 5,
+     "geste": "lohn.sammelNachweisPdf",
+     "titel_de": "Sammel-PDF der Stundenzettel aller freigegebenen Mitarbeiter",
+     "beleg": "src/modules/lohn/nachweisSammelPdf.js:11",
+     "schreibt": "Datei (Browser-Download)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Hinweis.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    }
+   ],
+   "endSignal": {
+    "name": "keines (Datei-Download)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "abschluss.monatSchliessen",
+     "anschluss_de": "Nach vollständiger Freigabe und Export den Monatsabschluss als nächsten Schritt melden (Stufe 1)."
+    },
+    {
+     "nach": "ust_bwa (Draht F19)",
+     "anschluss_de": "Folgeablauf Buchhaltung erst nach Monatsabschluss; Schutz paie bleibt."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.ausgleichFolgemonat",
+   "titel_de": "Wieder geöffneter (oder alt ausgezahlter) Monat: Ausgleich im Folgemonat (Lohnarten 1012/1013)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'.",
+    "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
+    "fehlt_de": "Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird."
+   },
+   "signal": {
+    "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:207"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.ausgleichRechnen",
+     "titel_de": "Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt",
+     "beleg": "src/modules/lohn/lohnAusgleich.js:116",
+     "schreibt": "nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:461)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": null,
+     "stufen": {
+      "1": "Spalte 'AusgleichVormonat' im Lohn-Monat/CSV zeigt den Betrag.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/logic.js:1231",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.lohnmonatAbrechnen",
+     "anschluss_de": "Ausgleich als Prüfpunkt des Folgemonats melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.mindestGrundPflicht",
+   "titel_de": "Lohnmanager-Abrechnung unter dem 8-h-Minimum nur mit Grund",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach.",
+    "beleg": "src/modules/zeitbefund/repository.js:840"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/mindestGrund.js:37 mindestGrundPflicht",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keines (Refus als Fehler)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.mindestGrundPruefen",
+     "titel_de": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
+     "beleg": "src/modules/lohn/mindestGrund.js:55",
+     "schreibt": "nichts (Wächter vor zeitbefund-Schreibung)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1137",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
+     "stufen": {
+      "1": "Hinweistext MINDEST_GRUND_HINWEIS am Schirm.",
+      "2": "Regler ohne Wirkung: kein Grundvorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: nie ohne menschlichen Grund (Schutz).",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/mindestGrund.js:30",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_mindest_grund"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.konditionDatiertWirken",
+   "titel_de": "Datierte Kondition / Lohnkonfig geändert: Lohnmotor nachziehen, geschlossene Monate schützen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
+    "beleg": "src/modules/lohn/konditionen.js:647"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/konditionen.js:647 lohnMotorNachziehen (Realtime-Refresh)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "Rückgabe true (Schirm rechnet neu), kein Fakt",
+    "beleg": "src/modules/lohn/konditionen.js:658"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.konditionenAnwenden",
+     "titel_de": "Lebende Versionen über setLohnSdAm in den Lohnmotor setzen",
+     "beleg": "src/modules/lohn/konditionen.js:484",
+     "schreibt": "Modulzustand (setLohnSdAm), keine DB",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Kein Hinweis; die Neuberechnung ist still.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: kein Ja vorgesehen, der Nachzug ist technisch.",
+      "4": "Heute schon ohne Mensch: Motor wird automatisch nachgezogen (technisch, kein Geldentscheid).",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/lohn/konditionen.js:656",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_konditionen_monat_zu"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.abzuegeImLohnmonat",
+   "titel_de": "Vorschuss- und Kraftstoff-/Fuhrpark-Kürzung erscheint in der Paie (Abzüge, Lohnart 2000)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Vorschuss-Antrag erhält eine Kürzung (abzuege[] oder Status abgezogen) bzw. eine Kraftstoff-/Fuhrpark-Kürzung wird bestätigt.",
+    "beleg": "src/modules/lohn/logic.js:826"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/logic.js:746 abzuegeJeMitarbeiter (beim Rechnen gelesen)",
+    "fehlt_de": "Ein Fakt bei negativer Auszahlung oder bei Kürzung ohne Lohnzeile (src/modules/lohn/lohnGruppeAbzuege.js:30) — heute nur Anzeige."
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.abzuegeLesen",
+     "titel_de": "Kürzungen des Monats je Mitarbeiter mit Motiv sammeln",
+     "beleg": "src/modules/lohn/logic.js:746",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": null,
+     "stufen": {
+      "1": "Spalte Abzüge mit Positionen im Lohn-Monat.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/logic.js:1016",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.abzuegeDatev",
+     "titel_de": "Lohnart 2000 'Abzuege (Vorschuss/Kraftstoff)' negativ im DATEV",
+     "beleg": "src/modules/lohn/logic.js:1607",
+     "schreibt": "Datei",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:354",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Hinweis.",
+      "2": "Regler ohne Wirkung: kein Vorschlag.",
+      "3": "Regler ohne Wirkung: keine.",
+      "4": "Regler ohne Wirkung: keine.",
+      "5": "Regler ohne Wirkung: keine."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/register.js:144"
+     },
+     "schutz": "lohn_paie_deckel_1"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.antraege (Vorschuss-Antrag)",
+     "anschluss_de": "Die Kürzung (antraege/repository vorschussAbziehen) sollte den Lohnmonat als betroffen melden; Negativ-Auszahlung als Fakt zurück an den Vorschuss-Ablauf."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "vorschuss"
+   ]
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "RW.lohn.schirmeNurBand",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Verhalten-Register der Schirme lohn/lohnauto/lohnmonat/loehne",
+   "beleg": "src/modules/zwillingRegler/verhalten/register.js:144",
+   "anschluss_de": "Für die Lohn-Schirme ist nur das Verhalten 'band' erlaubt; jede höhere Einstellung bleibt wirkungslos. Für Stufe 1 (Informieren) ausreichend; für Klärung (Schritt 'fragen') wäre ein eigener Regler je Schritt mit Deckel 1 nötig."
+  },
+  {
+   "id": "RW.lohn.katalogNiveauMonatsabschluss",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "katalog niveau für monatsabschluss_lohn / personal_lohn",
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "anschluss_de": "Jeder Niveau-Regler über 1 wird durch SCHUTZ_ABLAUF/SCHUTZ_FUNKTION auf 'vorbereiten' gekappt (src/lib/zwilling/katalog.js:232); im Lohn-Code dieses Loses liest ohnehin keine Funktion eine Stufe."
+  },
+  {
+   "id": "RW.lohn.klaerungKeinRegler",
+   "art": "nie_gelesen",
+   "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen",
+   "beleg": "src/modules/lohn/klaerung.js:765",
+   "anschluss_de": "lohnKlaerungRepository liest keinen Regler; ein Anschluss wäre ein Leser vor anlegen/fragen, der nur Stufe 1–2 zulässt."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "lohn_paie_deckel_1",
+   "art": "lohn_0",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn=['paie'] und SCHUTZ_FUNKTION personal_lohn=['paie'] (src/lib/zwilling/katalog.js:154) setzen über NIVEAU_SCHUTZ_MAX=1 (src/lib/zwilling/katalog.js:75) jede Lohn-Stufe auf 'vorbereiten'.",
+   "als_regler_de": "Regler 'Paie-Deckel' je Ablauf mit Standard 1; Stufe 2 (Vorschlag) könnte für Klärung/Monatsende freigegeben werden, Stufe 3+ nur nach ausdrücklichem Inhaber-Entscheid."
+  },
+  {
+   "id": "lohn_nie_verknuepft",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q5t7/gesteObjekt.js:23",
+   "text_de": "NIE_VERKNUEPFT enthält lohn und lohnklaerung: Lohn-Gesten werden nie mit Objekten verknüpft (Datenschutz).",
+   "als_regler_de": "Kein Regler — Datenschutz; nur Zählwerte ohne Person dürften fließen."
+  },
+  {
+   "id": "lohn_klaerung_glocke_geschuetzt",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/anker.js:309",
+   "text_de": "GLOCKE_GESCHUETZT enthält lohn_klaerung: Klärungsglocken bleiben auf dem festen Weg (dispo:einsatzleiter / dispo:lohn).",
+   "als_regler_de": "Empfänger-Regler mit Standard 'Weg von heute'; Umleitung nur informierend."
+  },
+  {
+   "id": "lohn_abschluss_recht",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/lohn/klaerung.js:445",
+   "text_de": "Verwerfen und Rücknahmen verlangen das Recht des Monatsabschlusses (darfSchreiben('abschluss')) und einen Grund; Refus wird als zugriff_verweigert protokolliert.",
+   "als_regler_de": "Kein Autonomieregler: Korrekturen bleiben Hand (Stufe 1 = Hinweis)."
+  },
+  {
+   "id": "lohn_monat_zu",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/klaerung.js:455",
+   "text_de": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:481), Verwerfen und Rücknahmen in geschlossenem Monat.",
+   "als_regler_de": "Fester Riegel, kein Regler."
+  },
+  {
+   "id": "lohn_mindest_grund",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/mindestGrund.js:21",
+   "text_de": "MINDEST_GRUND_PFLICHT=true: ein Decompte unter 8 h ab 09.11.2026 gilt nur mit Grund (Refus in mindestGrundPruefen).",
+   "als_regler_de": "Stichtag schon über sd.mindestGrundAb einstellbar (src/modules/lohn/mindestGrund.js:24); kein Autonomieregler, ein Zwilling darf hier nie den Grund liefern."
+  },
+  {
+   "id": "lohn_konditionen_monat_zu",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/konditionen.js:532",
+   "text_de": "konditionGeschlossenerMonat: eine datierte Version oder ihre Rücknahme, die einen geschlossenen Monat ändern würde, wird gemeldet/abgelehnt.",
+   "als_regler_de": "Fester Riegel; ein Zwilling dürfte nur informieren."
+  }
+ ],
+ "einstiege": [
+  {
+   "quelle": "D4",
+   "eintrag": "notifications.erledigteAufraeumen: aufraeumen.js:357 liest lohn/klaerung.js (Frage/Antwort-Glocken)",
+   "ablauf": "DL.lohn.klaerungFall",
+   "beleg": "src/modules/lohn/klaerung.js:468"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "zeitbefund.abrechnungSetzen: mindestGrundPruefen (lohn/mindestGrund.js) nicht gelesen",
+   "ablauf": "DL.lohn.mindestGrundPflicht",
+   "beleg": "src/modules/lohn/mindestGrund.js:55"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207)",
+   "ablauf": "DL.lohn.ausgleichFolgemonat",
+   "beleg": "src/modules/lohn/lohnAusgleich.js:116"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatOeffnen: Verlauf lohn/lohn_monat_wieder_geoeffnet (abschluss/repository.js:364)",
+   "ablauf": "DL.lohn.ausgleichFolgemonat",
+   "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatSchliessen: Verlauf lohn/lohn_monat_geschlossen (abschluss/repository.js:246)",
+   "ablauf": "DL.lohn.lohnmonatAbrechnen",
+   "beleg": "src/modules/lohn/lohnPostfach.js:64"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben",
+   "ablauf": "DL.lohn.konditionDatiertWirken",
+   "beleg": "src/modules/lohn/konditionen.js:647"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "ersetzt",
+   "durch": null,
+   "beleg": "src/modules/lohn/logic.js:289",
+   "hinweis_de": "Die Lohnschritte 4/5 (personal_lohn) des Modells trägt der Code als DL.lohn.lohnmonatAbrechnen (berechneLohnMonat, Freigabe-Filter src/modules/lohn/logic.js:1491, DATEV src/modules/lohn/logic.js:1627) und DL.lohn.klaerungFall; Schritte 1–3/6–7 liegen außerhalb dieses Loses. Die Fristen frist_werktage des Modells hat kein Code."
+  },
+  {
+   "id": "vorschuss",
+   "urteil": "ersetzt",
+   "durch": "D5.antraege.tauschPruefen",
+   "beleg": "src/modules/lohn/logic.js:826",
+   "hinweis_de": "Schritt 3 (Abzug im Lohn) trägt DL.lohn.abzuegeImLohnmonat (abzuegeJeMitarbeiter liest abzuege[] und Status abgezogen); Antrag und Auszahlung (Schritte 1–2) liegen im Antragsmodul. Bestätigt D5-Urteil 'veraltet' als Modell; Code ersetzt es."
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "lohn.klaerungAnlegen",
+   "beleg": "src/modules/lohn/klaerung.js:478",
+   "schreibt": "KV state:lohnklaerung, Verlauf lohnklaerung_angelegt, RPC lohn_klaerung_nummer_vergeben",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "lohn.klaerungFragen",
+   "beleg": "src/modules/lohn/klaerung.js:520",
+   "schreibt": "KV state:lohnklaerung, Verlauf, Glocke an dispo:einsatzleiter",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "lohn.klaerungAntworten",
+   "beleg": "src/modules/lohn/klaerung.js:574",
+   "schreibt": "KV state:lohnklaerung, Verlauf, Glocke an dispo:lohn",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1106"
+  },
+  {
+   "id": "lohn.klaerungGeklaert",
+   "beleg": "src/modules/lohn/klaerung.js:595",
+   "schreibt": "KV state:lohnklaerung, Verlauf",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "lohn.klaerungFreigeben",
+   "beleg": "src/modules/lohn/klaerung.js:625",
+   "schreibt": "KV state:lohnklaerung, Verlauf (2 Zeilen), Glocke Monat frei",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "lohn.klaerungFreigabeZuruecknehmen",
+   "beleg": "src/modules/lohn/klaerung.js:646",
+   "schreibt": "KV state:lohnklaerung, Verlauf, Glocke",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1142"
+  },
+  {
+   "id": "lohn.klaerungVerwerfen",
+   "beleg": "src/modules/lohn/klaerung.js:704",
+   "schreibt": "KV state:lohnklaerung, Verlauf, Glocke an Einsatzleitung",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1142"
+  },
+  {
+   "id": "lohn.klaerungVerwerfenZuruecknehmen",
+   "beleg": "src/modules/lohn/klaerung.js:744",
+   "schreibt": "KV state:lohnklaerung, Verlauf",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1142"
+  },
+  {
+   "id": "lohn.segmentMerken",
+   "beleg": "src/modules/lohn/lohnSegmentMerken.js:33",
+   "schreibt": "localStorage v2:lohn_seg (nur Gerät)",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:354"
+  }
+ ],
+ "zweifel": [
+  "offeneFaelleLesen gibt bei unlesbarem Speicher [] zurück (src/modules/lohn/klaerung.js:186): die Lohn-Freigabe (lohn/repository.js:556) wird dann nicht durch offene Klärungen blockiert — bewusst fail-open, für einen autonomen Zwilling aber ein Risiko.",
+  "Die Glocke 'Alle Lohn-Klärungen erledigt' geht unter Schalter lohn:glocken_nur_lohn an dispo:lohn, sonst an dispo:chefin (src/modules/lohn/klaerung.js:406) — der Empfänger hängt am Schalter, nicht an einem Regler.",
+  "antworten läuft über torWache mit Bereich durchfuehrung (src/modules/lohn/klaerung.js:769): Profil laut roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn); 'einsatzleiter' ist der fachliche Profilname.",
+  "monatsabschluss_lohn: durch=null, weil die ersetzenden Abläufe DL.* (dieses Los) und abschluss.* (anderes Los) sind; Zusammenführung durch die Hauptsitzung.",
+  "Einstieg Pausenregel → DL.lohn.konditionDatiertWirken ist indirekt: konditionen.js setzt nur Konditionen/Ausfall-Konfig in den Motor; die Pausenregel selbst setzt normSd (lib/lohn.js, anderes Los).",
+  "Alle übrigen Dateien des Loses (nachweis*, logic.js-Exporte, lohnGruppe*, Spalten-/Leisten-Schalter) sind reine Rechen- oder Darstellungsfunktionen ohne Ereignis; sie wurden nicht als eigene Abläufe gezählt."
+ ]
+}

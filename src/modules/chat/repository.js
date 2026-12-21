@@ -13,10 +13,10 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
-import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sSeriell, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
+import { torWache } from "../../lib/torwache.js";   // hotfix 15.11 : imFlugLesen retiré (plan:index / plan:week passent par la passe de lecture)
 import { queryClient } from "../../data/queryClient.js";
-import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
+import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
@@ -29,15 +29,15 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
   baustelleFragmentIds , abteilungChatRolleFehler, vonNameAnzeige } from "./logic.js";
-import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
+import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js"; import { chatAbteilungenLesen } from "./abteilungLesen.js";   import { abteilungGesteVerboten } from "./abteilungGesten.js";   /* 17.11 komm:alle_sehen (AUS) ; e19b 17.11 (AUS) */
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
 // 24.10.2026 · LOT T10 — « qui est en face » sur un fil privé. Lecture PURE
 // (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
 // porte l'appelle, elle ne la recopie pas (doctrine S-072).
-import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
-// 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
+import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js"; import { raeumeNachrichtGlocken, ruecknahmeGlockeAn } from "./ruecknahmeGlocken.js"; import { laeuteBearbeitung, bearbeitungGlockeAn } from "./bearbeitungGlocke.js";   // n°146 : ✎ corrige ses cloches (clé AUS)
+// 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
 // module n'en construit plus aucun lui-même (deux fabriques sur le même fait
@@ -49,7 +49,7 @@ import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
 import { logEreignis } from "../../lib/verlauf.js";
-import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // V-03 (rev-chat) : import DYNAMIQUE sous DEV, comme gruppen.js   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -76,7 +76,7 @@ function invalidate(konvId) {
 }
 
 // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
-// 02.09.2026, agents — Wilfrid a tranché : bug franc) : le message DÉJÀ posé
+// 02.09.2026, agents — Proprietaire a tranché : bug franc) : le message DÉJÀ posé
 // sous CETTE clé d'envoi, s'il existe. C'est la mémoire du rejeu, côté client :
 // même clé = même message, jamais un second.
 function schonGesendet(store, schluessel) {
@@ -198,6 +198,17 @@ export function istRejeuKollision(error) {
     && /duplicate|unique|bereits/i.test(t);
 }
 
+// V-03 (rev-chat, 11.11) : dans le monde palette (DEV, ?dev=ma&welt=palette), les fils annoncés par le seed Team
+// (SEED_MA_TEAM_B1.faeden[konvId]) montrent leurs messages, en plus de ceux qu'on y envoie. Rien n'est écrit au magasin.
+// paletteLaden est un import DYNAMIQUE sous DEV : en production il rend null, et le seed n'entre pas au bundle.
+async function mitPaletteFaden(konvId, liste) {
+  let faden;
+  try { const pm = await paletteLaden(); const pal = pm && pm.paletteTeam(); faden = pal && pal.faeden && pal.faeden[konvId]; } catch { faden = null; }
+  if (!Array.isArray(faden) || !faden.length) return liste;
+  const seed = faden.map((m, i) => ({ ...baueChatNachricht({ id: `pal-${slug(konvId)}-${i}`, text: m.text, vonName: m.von, vonId: m.von, ts: m.ts }), demo: true }));
+  return sortNachrichten({ messages: [...seed, ...liste.filter((m) => !String(m.id || "").startsWith("pal-"))] });
+}
+
 // ============================================================
 //  Backend KV (sert aussi la démo, en mémoire) — RÉTROCOMPAT : n'écrit jamais
 //  state:msgs / chat:{tag} (clés v1 intactes) ; namespace neuf `chat:konv:*`.
@@ -286,7 +297,7 @@ async function fragmenteVon(konvId) {
   if (!m) return [];
   try {
     const { slug } = await import("../../lib/format.js");
-    const idx = (await imFlugLesen("plan:index", () => sGet("plan:index", []))) || []; // W2 P11 (26.10.2026) : les badges de N fils du chantier partagent CETTE lecture en vol
+    const idx = (await planIndexDerPasse()) || []; // W2 P11 (26.10.2026) + hotfix 15.11 : les badges de N fils partagent CETTE lecture, en vol ET pendant la passe
     const tag = idx.find((t) => slug(t) === m[1]);
     if (!tag) return [];
     // 04.11.2026 · AUD-D20-G5-002 — la semaine que l'écran du plan a DÉJÀ lue au serveur (planBasis : la base de fusion,
@@ -294,7 +305,7 @@ async function fragmenteVon(konvId) {
     // deux fois (le plan, puis ce fil). Base inconnue (écran du plan jamais monté, démo) : la lecture d'avant.
     let basis = null;
     try { basis = (await import("../../data/repositories/planung.js")).planBasis(tag); } catch { basis = null; }
-    const roh = basis ? null : await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
+    const roh = basis ? null : await wocheDerPasse(tag, idx); // … et celle de la semaine (un blob par badge, avant ; hotfix 15.11 : groupée, une fois par passe)
     if (!basis && !roh) return [];
     const { unpackWeek } = await import("../../lib/woche.js");
     const w = { ...(basis || unpackWeek(roh)), tag };
@@ -318,6 +329,12 @@ async function fragmenteVon(konvId) {
 async function fadenIds(konvId) {
   return [konvId, ...(await fragmenteVon(konvId))];
 }
+/** HOTFIX 14-15.11.2026 (lecture en série au clic Wochenplan) : les fragments d'UNE conversation en un sGetViele (versions, miroir, file de sGet) ; plan:index et plan:week des fils lus UNE fois par PASSE (PASSE_MS, vidée à toute écriture locale), les semaines demandées ensemble partent groupées. Repli : sGet. LECTURE seule. */
+async function fadenLesen(ids) { const einzeln = () => Promise.all(ids.map(async (id) => ({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) }))); let werte; if (ids.length < 2) return einzeln(); try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
+  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } })); } async function fadenVorab(konvId) { const ids = await fadenIds(konvId); return ids.length < 2 ? ids.map((id) => ({ id, store: null })) : fadenLesen(ids); }   // hotfix 15.11 A1 : la vue d’avance des portes qui écrivent (un seul fil : rien d’avance, la relecture d’avant)
+const PASSE_MS = 3000, PASSE_VORAUS = 12; let passe = null, passeHorcht = false; function passeJetzt() { if (!passeHorcht) { try { aufSchreiben(() => { passe = null; }); passeHorcht = true; } catch { /* banc sans bus : la passe vit PASSE_MS au plus */ } } if (!passe || Date.now() - passe.ab > PASSE_MS) passe = { ab: Date.now(), index: null, wochen: new Map(), warte: null, fehl: 0 }; return passe; }
+function planIndexDerPasse() { const p = passeJetzt(); if (!p.index) p.index = sGetViele(["plan:index"], []).then((r) => (r && r["plan:index"]) || []).catch(() => sGet("plan:index", [])); return p.index; }
+function wocheDerPasse(tag, idx) { const p = passeJetzt(), wochen = p.wochen; if (wochen.has(tag)) return wochen.get(tag); if (!p.warte) { const set = new Set(); p.fehl += 1; if (p.fehl > 1) { const i0 = idx.indexOf(tag); idx.map((t, i) => [t, Math.abs(i - i0)]).filter(([t]) => !wochen.has(t)).sort((x, y) => x[1] - y[1]).slice(0, PASSE_VORAUS).forEach(([t]) => set.add(t)); } p.warte = { set, los: new Promise((ok) => setTimeout(ok, 0)).then(() => { if (p.warte && p.warte.set === set) p.warte = null; const tags = [...set], los = sGetViele(tags.map((t) => "plan:week:" + t), null).catch(() => null); for (const t of tags) wochen.set(t, los.then((r) => (r ? (r["plan:week:" + t] ?? null) : sGet("plan:week:" + t, null)))); }) }; } const w = p.warte; w.set.add(tag); return w.los.then(() => wochen.get(tag)); }
 
 /** Les messages de plusieurs magasins de fil, dédoublonnés par id. */
 function zusammenLegen(speicher) {
@@ -382,12 +399,9 @@ const kv = {
   async nachrichten(konvId) {
     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
     const schonGelesen = vorrat ? await vorrat : null;
-    if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
-    return sortNachrichten(zusammenLegen(speicher));
+    if (schonGelesen) return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(schonGelesen)));
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
+    return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(speicher)));
   },
   async senden(konvId, msg) {
     // A5 — la règle du vide est PURE depuis le 02.09.2026 (les deux backends
@@ -433,7 +447,7 @@ const kv = {
     invalidate(konvId);
     return { msg: neu };
   },
-  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // 03.09.2026 — Q8, tranchée par Proprietaire : une LECTURE ne va pas au journal
   // universel. La quittance vit déjà dans le message (`gelesenVon`), côté
   // tables dans `konversation_teilnehmer.letzte_lesung_am` ; la tracer ici
   // écrirait une entrée par message lu par chacun — un journal noyé n'est
@@ -444,7 +458,7 @@ const kv = {
   async alsGelesen(konvId, michId) {
     if (!michId) return;
     let irgendwas = false;
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.vonId !== michId && !(m.gelesenVon || []).includes(michId))) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       let geaendert = false;
       const messages = ((store && store.messages) || []).map((m) => {
@@ -464,7 +478,7 @@ const kv = {
   //  04.09.2026 — R6 · LA PROMESSE DES 30 MINUTES, TENUE.
   //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.262 « IRRÉVERSIBLE » ; l.439 :
   //  « soit tenir la promesse des 30 minutes sur le fil de chantier ».
-  //  Wilfrid a tranché : on la TIENT, on ne retire pas la phrase.)
+  //  Proprietaire a tranché : on la TIENT, on ne retire pas la phrase.)
   //
   //  LE TEXTE NE VA PAS AU JOURNAL — même règle que `senden` plus haut : le
   //  Verlauf est lisible par la Disposition entière, un message privé entre
@@ -478,7 +492,7 @@ const kv = {
     // messages de ses fragments ; les chercher dans le seul magasin du fil
     // demandé ferait refuser une correction sur une bulle visible à l'écran.
     let wo = konvId, store = { messages: [] };
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.id === nachrichtId)) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
     }
@@ -517,7 +531,7 @@ const kv = {
     // n°485 : même raison qu'à la correction — on retire la bulle là où elle
     // est écrite, pas là où on l'a ouverte.
     let wo = konvId, store = { messages: [] };
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.id === nachrichtId)) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
     }
@@ -563,7 +577,7 @@ const kv = {
     if (!michId) return { entfernt: 0 };
     let entfernt = 0;
     const schreiben = [];
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => ((m && m.gelesenVon) || []).includes(michId))) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       let hier = 0;
       const messages = ((store && store.messages) || []).map((m) => {
@@ -587,10 +601,7 @@ const kv = {
 
   // n°485 : le badge compte la conversation entière, celle que le fil montre.
   async bilanz(konvId, michId) {
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
     return chatBilanz(zusammenLegen(speicher), michId);
   },
   /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
@@ -877,7 +888,7 @@ const tables = {
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
-      .eq("konversation_id", kid).neq("autor_id", uid);
+      .eq("konversation_id", kid).or(`autor_id.is.null,autor_id.neq.${uid}`);   // S-KOMM-22 (rev-chat) : neq écartait autor_id NULL (compte supprimé) — ces messages n'étaient jamais non lus
     if (seit) q = q.gt("created_at", seit);
     // 02.09.2026 (agents) : un `count` undefined (requête refusée) devenait
     // « zéro non-lu ». Un refus n'est pas un zéro — on le dit.
@@ -908,7 +919,7 @@ const tables = {
 const backends = { kv, tables };
 
 /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
- *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+ *  l'écran », 02.09.2026, agents — Proprietaire a tranché : bug franc). La garde
  *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
  *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
  *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
@@ -918,7 +929,7 @@ const backends = { kv, tables };
  *  sérialisées, qui l'attendrait lui-même. */
 async function fassadeSenden(konvId, msg, optionen) {
   const verdikt = darfSenden(
-    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true },
+    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true && !nachAbschlussOffen(konvId) },   // T11 (12.11) : EIN, le fil terminé s'écrit encore N jours ; AUS : nachAbschlussOffen est faux, mot pour mot comme avant
     { nurLesen: !!(optionen && optionen.nurLesen) });
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);
@@ -963,14 +974,53 @@ function nachrichtSchluessel(ergebnis, msg) {
   return clean(gesetzt) || clean(msg && msg.sendeSchluessel) || null;
 }
 
-/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi. */
+/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — ET LA PROMESSE COUVRE AUSSI LA
+ *  FABRIQUE DU LOT, PAS SEULEMENT SON ENVOI.
+ *
+ *  Le `try` ne tenait que l'ÉMISSION. Mais le lot se bâtit DANS l'appel
+ *  (`laeuteAlle(chatNachrichtNotifs({ … }))`) : une donnée de cloche
+ *  inattendue levait donc AVANT d'entrer ici, et l'exception remontait de
+ *  `dispoSenden` — c'est-à-dire APRÈS `fassadeSenden`, sur un message DÉJÀ
+ *  ÉCRIT, que l'écran annonçait ensuite perdu (« Die Nachricht konnte nicht
+ *  gesendet werden. ») en ne prévenant personne. La garde existait et elle
+ *  était juste ; elle était d'un cran TROP TARD.
+ *
+ *  Mesure qui l'a nommé : `BEWEIS-BANC-2026-12-13.jsonl`, geste
+ *  `2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3` —
+ *  « (empfaenger || []).map is not a function ».
+ *
+ *  On accepte donc aussi une FONCTION qui bâtit le lot, et on la joue à
+ *  l'abri : aucune donnée de cloche, quelle qu'elle soit, ne peut plus
+ *  dé-écrire un message écrit. La forme liste reste acceptée telle quelle.
+ */
 async function laeuteAlle(notifs) {
-  if (!Array.isArray(notifs) || !notifs.length) return;
   try {
+    const lot = typeof notifs === "function" ? notifs() : notifs;
+    if (!Array.isArray(lot) || !lot.length) return;
     const { notificationsRepository } = await import("../notifications/repository.js");
-    await notificationsRepository.sendeAlle(notifs);
+    await notificationsRepository.sendeAlle(lot);
   } catch (e) { console.warn("[chat] Benachrichtigung", e); }
 }
+
+/** Les hommes à prévenir, quelle que soit la forme que l'appelant a donnée.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — « RIEN » N'EST PAS « PAS UNE
+ *  LISTE », et la porte lisait l'un pour l'autre.
+ *
+ *  `(empfaenger || []).map(…)` se gardait de l'ABSENCE et pas de la FORME.
+ *  L'écran passe une LISTE de personnes, trous compris — `partnerAus` rend
+ *  null sur un nom qu'il ne reconnaît pas (`DispoChatFaeden.jsx:220`) — et un
+ *  appelant qui ne prévient QU'UN homme écrit naturellement son id. Les deux
+ *  intentions sont claires, aucune ne mérite une TypeError : on accepte une
+ *  liste ou un seul, une personne ou un id, et on écarte les trous comme
+ *  avant. Ce qui n'est pas accepté ne l'est toujours pas : rien ne sonne.
+ */
+const empfaengerMaIdsVon = (e) => (Array.isArray(e) ? e : e == null ? [] : [e])
+  .map((pp) => (typeof pp === "string" ? pp : pp && pp.id))
+  .map((x) => clean(x))
+  .filter(Boolean);
 
 /** §11.1 — ouvrir un fil SOLDE ce qu'il restait à y lire pour CE lecteur.
  *  L'émetteur retire avec la marque qu'il a écrite (`chat:<konv>:…:<kanal>`) :
@@ -988,13 +1038,13 @@ async function raeumeFadenGlocken(konvId, kanal) {
 const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
   /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
-   *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+   *  l'écran », 02.09.2026, agents — Proprietaire a tranché : bug franc). La garde
    *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
    *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
    *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
    *  refuse que ce qu'on SAIT fermé. */
   /** 04.09.2026 (20 h 05) — LE CHANTIER ÉCRIT, LE BUREAU L'APPREND.
-   *  C'est le tort exact que Wilfrid a nommé : ce chemin-ci ne prévenait
+   *  C'est le tort exact que Proprietaire a nommé : ce chemin-ci ne prévenait
    *  PERSONNE. Les destinataires sont les profils qui ont le droit d'écrire
    *  sur ce fil (matrice) plus la Teamleitung — moins l'émetteur. */
   async senden(konvId, msg, optionen) {
@@ -1112,7 +1162,7 @@ const _chatRepositoryRoh = {
   // ------------------------------------------------------------
   async dispoSenden(konvId, msg, { drole, schreibRechte, nurLesen, empfaenger } = {}) {
     // ------------------------------------------------------------
-    //  12.09.2026 — LE BUREAU RÉPOND À UN HOMME (ordre de Wilfrid, « et vice
+    //  12.09.2026 — LE BUREAU RÉPOND À UN HOMME (ordre de Proprietaire, « et vice
     //  versa »). Le droit ne se lit pas dans la matrice du plan : c'est le
     //  LIEN DIRECT avec les hommes qui tranche. Un profil Lohn n'a aucun droit
     //  sur le plan et doit pourtant pouvoir répondre à une question de paie.
@@ -1139,7 +1189,7 @@ const _chatRepositoryRoh = {
       const t = faktFadenRollen(konvId);
       const andere = (t ? t.rollen : []).filter((x) => x !== clean(drole));
       const m0 = msg || {};
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: clean(m0.fakt && m0.fakt.id) || "",
         vonRolle: drole || null,
@@ -1173,7 +1223,7 @@ const _chatRepositoryRoh = {
       try {
         await _chatRepositoryRoh.reaktivieren(konvId, { akteur: m0.vonName || null, automatisch: true });
       } catch (e) { console.warn("[chat] reaktivieren", e); }
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: t.abteilung.label,
         vonRolle: drole || null,
@@ -1184,7 +1234,7 @@ const _chatRepositoryRoh = {
         msgId: nachrichtSchluessel(r0, m0),
         ts: (r0 && r0.msg && r0.msg.ts) || new Date().toISOString(),
         empfaengerRollen: [],
-        empfaengerMaIds: (empfaenger || []).map((pp) => pp && pp.id).filter(Boolean),
+        empfaengerMaIds: empfaengerMaIdsVon(empfaenger),
       }));
       return r0;
     }
@@ -1203,7 +1253,7 @@ const _chatRepositoryRoh = {
     // sont deux faits, et écraser le premier effacerait une consigne que
     // personne n'a lue.
     const m = msg || {};
-    await laeuteAlle(chatNachrichtNotifs({
+    await laeuteAlle(() => chatNachrichtNotifs({
       konvId,
       baustelle: m.baustelle || "",
       vonRolle: drole || null,
@@ -1244,12 +1294,12 @@ const _chatRepositoryRoh = {
    *  « nichtGefunden ». Le backend `tables` a désormais son équivalent, et le
    *  miroir KV y est écrit en second. */
   async nachrichtBearbeiten(konvId, nachrichtId, opt) {
-    return backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
+    const r = await backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); if (bearbeitungGlockeAn()) void laeuteBearbeitung(konvId, r, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // n°146 : en tâche de fond ; AUS = la prod
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
-    return backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
+    const r = await backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); if (ruecknahmeGlockeAn()) void raeumeNachrichtGlocken(konvId, r && r.msg, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // nuit 21.11 : la bulle retirée retire ses cloches (ruecknahmeGlocken.js) — en tâche de fond : le retrait n'attend pas la porte des cloches (hors ligne, réseau mort)
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
@@ -1258,7 +1308,7 @@ const _chatRepositoryRoh = {
   //  12.09.2026 — L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION.
   //
   //  « Il doit avoir un écran de réception au niveau de la Disposition »
-  //  (Wilfrid). Un profil y voit les fils que les hommes ont adressés à SON
+  //  (Proprietaire). Un profil y voit les fils que les hommes ont adressés à SON
   //  Abteilung : qui a écrit, quand, le dernier mot, combien de non lus.
   //
   //  D'OÙ VIENNENT LES FILS : `state:chatindex`, l'index que `senden` tient
@@ -1266,7 +1316,7 @@ const _chatRepositoryRoh = {
   //  seconde vérité à faire diverger de la première.
   // ------------------------------------------------------------
   // ------------------------------------------------------------
-  //  12.09.2026 — L'ARCHIVAGE DES ANCIENNES CONVERSATIONS (ordre de Wilfrid :
+  //  12.09.2026 — L'ARCHIVAGE DES ANCIENNES CONVERSATIONS (ordre de Proprietaire :
   //  « un système d'archivage d'ancienne conversation doit également être mis
   //  sur pied »).
   //
@@ -1278,7 +1328,7 @@ const _chatRepositoryRoh = {
   // ------------------------------------------------------------
   /** @rueckweg reaktivieren — un fil archivé se rouvre. */
   async archivieren(konvId, { akteur = null, drole = null, grund = "" } = {}) {
-    if (!konvId) return { fehler: "keinFaden" };
+    if (!konvId) return { fehler: "keinFaden" }; if (abteilungGesteVerboten(drole, konvId)) return { nurAnsicht: true };   // e19b (chat:abteilung_gesten_eigene) : rien n'est écrit
     const store = (await sGet(CHAT_KONV_KEY(konvId), null)) || { messages: [] };
     if (store.archiviertAm) return { schon: true, archiviertAm: store.archiviertAm };
     const am = new Date().toISOString();
@@ -1292,7 +1342,7 @@ const _chatRepositoryRoh = {
 
   /** Rouvrir : le bureau y revient, ou un homme réécrit (voir `senden`). */
   async reaktivieren(konvId, { akteur = null, drole = null, automatisch = false } = {}) {
-    if (!konvId) return { fehler: "keinFaden" };
+    if (!konvId) return { fehler: "keinFaden" }; if (!automatisch && abteilungGesteVerboten(drole, konvId)) return { nurAnsicht: true };   // e19b : à la main seulement (un message reçu rouvre toujours)
     const store = await sGet(CHAT_KONV_KEY(konvId), null);
     if (!store || !store.archiviertAm) return { schon: true };
     const rest = { ...store };
@@ -1309,7 +1359,7 @@ const _chatRepositoryRoh = {
     { const kw = kommWelt(); if (kw) return kw.postfach; }
     const erlaubt = abteilungIds
       ? CHAT_ABTEILUNGEN.filter((a) => abteilungIds.includes(a.id))
-      : chatAbteilungenFuer(drole);
+      : chatAbteilungenLesen(drole);   // 17.11 komm:alle_sehen : AUS = chatAbteilungenFuer ; EIN = + POST_OFFEN, en lecture (chat/abteilungLesen.js)
     if (!erlaubt.length) return [];
     const ids = new Set(erlaubt.map((a) => a.id));
     // n°442 — LES CANDIDATS SE CALCULENT AVANT DE SE LIRE. L'index reste une
@@ -1319,13 +1369,12 @@ const _chatRepositoryRoh = {
     // l'index avait manqué se retrouve donc ici, et se répare plus bas.
     // Le coût est borné : mes Abteilungen (une seule pour un profil de métier,
     // dix pour la direction) fois les hommes au registre.
-    let index = [];
-    try { const i = await sGet("state:chatindex", []); if (Array.isArray(i)) index = i; } catch { index = []; }
-    let mitarbeiter;
-    try {
-      const sd = await sGet(STAMMDATEN_KEY, null);
-      mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
-    } catch { mitarbeiter = []; }
+    // 11.11 · M3.perf-team : l'index et le registre partent ENSEMBLE (ils ne dépendent pas l'un de l'autre) — un aller-retour
+    // de moins à l'ouverture de Team ; mêmes lectures, mêmes replis.
+    const [index, mitarbeiter] = await Promise.all([
+      Promise.resolve().then(() => sGet("state:chatindex", [])).then((i) => (Array.isArray(i) ? i : []), () => []),
+      Promise.resolve().then(() => sGet(STAMMDATEN_KEY, null)).then((sd) => ((sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : []), () => []),
+    ]);
     // BUGS-947 S099-5 — LA COLLISION DE NOMS, DITE AU LIEU D'ETRE SUBIE. Deux
     // entrees du registre dont le nom rend le meme slug partagent une boite ;
     // le dedoublonnage `gesehen` ci-dessous faisait simplement DISPARAITRE le
@@ -1363,7 +1412,7 @@ const _chatRepositoryRoh = {
       // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
       // — c'est le second dommage que l'entrée manquante causait, et le plus
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
-      // TRAIN 2 (17.10.2026, Wilfrid) — LA RÉPARATION EST UNE ÉCRITURE, ET
+      // TRAIN 2 (17.10.2026, Proprietaire) — LA RÉPARATION EST UNE ÉCRITURE, ET
       // UNE PORTE QUI ÉCRIT DEMANDE UN DROIT. Le droit est celui du fil même
       // (« vice versa », 12.09) : qui reçoit le courrier de cette Abteilung
       // peut écrire son index — personne d'autre. Un appel par `abteilungIds`
@@ -1371,19 +1420,42 @@ const _chatRepositoryRoh = {
       // attend un ayant droit, et le courrier se lit quand même.
       if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
         imIndex.add(konvId);
-        const repariert = await chatIndexEintragen(konvId);
-        // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
-        // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
-        // et c'est exactement la ligne qu'on cherchera le jour où un backup
-        // aura oublié une conversation (n°442). Seule une VRAIE réparation
-        // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
-        if (repariert && repariert.neu) {
-          try {
-            await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
-              vorher: "fehlt", nachher: "im Index",
-              details: { konvId, abteilung: t.abteilung || null } });
-          } catch (e) { console.warn("[chat] Verlauf", e); }
-        }
+        // 15.10.2026 (LAUF 4 · K1, défaut mesuré) — LA RÉPARATION RENTRE DANS
+        // LA FILE, ET LA LECTURE NE L'ATTEND PAS. Les deux contraintes sont
+        // vraies en même temps, et le code ne tenait que la seconde :
+        //  · `abteilungPosteingang` est déclarée `nurLesen` (`:1141`), donc
+        //    HORS de la file `chat:schreiben` — décision du 23.09, juste : une
+        //    lecture très fréquente ne doit pas attendre derrière `alsGelesen`
+        //    et les cloches (banc `be-2309-die-lesungen-stehen-nicht-in-der-schlange`) ;
+        //  · mais `chatIndexEintragen` (`:123-137`) fait `sGet` puis `sSet` sur
+        //    `state:chatindex` SANS sérialisation propre, et son autre appelant
+        //    `senden` (`:235`) est DANS la file. Deux chemins, une seule clef,
+        //    lecture-modification-écriture entrelaçable : une entrée d'index
+        //    pouvait se PERDRE — exactement le dommage que le n°442 nomme, « l'index
+        //    est le seul chemin du backup vers les blobs ».
+        // La réparation passe donc PAR LA FILE, et on l'attend : le banc du
+        // n°442 exige qu'elle soit faite au retour de la lecture (« le bureau
+        // répare l'index AU PASSAGE »), et la différer rendrait ce banc faux.
+        // Le coût est borné et il ne touche pas la décision du 23.09 : seule la
+        // branche de RÉPARATION entre dans la file — une fois par fil manqué —
+        // et le chemin ordinaire reste hors file, mesuré par le banc be-2309.
+        // `nurLesen` est une décision de FILE pour l'appelante, pas une
+        // promesse que rien ne s'écrit.
+        await sSeriell("chat:schreiben", async () => {
+          const repariert = await chatIndexEintragen(konvId);
+          // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
+          // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
+          // et c'est exactement la ligne qu'on cherchera le jour où un backup
+          // aura oublié une conversation (n°442). Seule une VRAIE réparation
+          // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
+          if (repariert && repariert.neu) {
+            try {
+              await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
+                vorher: "fehlt", nachher: "im Index",
+                details: { konvId, abteilung: t.abteilung || null } });
+            } catch (e) { console.warn("[chat] Verlauf", e); }
+          }
+        }).catch((e) => console.warn("[chat] index non réparé pour " + konvId + " :", e && e.message));
       }
       const letzte = messages[messages.length - 1];
       const bilanz = chatBilanz({ messages }, michId);
@@ -1539,11 +1611,11 @@ export const chatRepository = seriellesRepository("chat:schreiben", _chatReposit
 });
 
 // ============================================================
-//  Seed DÉMO — Dorian Hellmann, 2 Schichten AVEC équipe → 2 chats de groupe
+//  Seed DÉMO — Mitarbeiter 115, 2 Schichten AVEC équipe → 2 chats de groupe
 //  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
 //  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
 // ============================================================
-export async function seedeDemoChat(data, michName = "Dorian Hellmann") {
+export async function seedeDemoChat(data, michName = "Enno Sandmark") {
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   // Un fil par Baustelle (Wortlaut 19.07) — le seed suit la même unité de chat.
   const schichten = maBaustellen(data, michName, heute);
@@ -1552,7 +1624,7 @@ export async function seedeDemoChat(data, michName = "Dorian Hellmann") {
   const ziele = mitTeam.slice(0, 2); // 2 chats de groupe seedés
   const mk = (o) => ({ ...baueChatNachricht(o), demo: true });
   const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const michId = (maByNameSafe(data, michName) || {}).id || "dorian-hellmann";
+  const michId = (maByNameSafe(data, michName) || {}).id || "enno-sandmark";
 
   for (const [idx, s] of ziele.entries()) {
     const key = CHAT_KONV_KEY(s.id);

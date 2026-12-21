@@ -1,9 +1,9 @@
-SIM5 · O4 · ORDRE PAIE n°3 DE WILFRID — LE ROUGE
+SIM5 · O4 · ORDRE PAIE n°3 DE PROPRIETAIRE — LE ROUGE
 ====================================================================
 La loi (`prozentSatz`, src/lib/lohn.js:142) est posee AVANT le rouge, pour
 qu il parle des LECTEURS et non d un module absent.
 
-  ① ② ③ ④ PASSENT — la loi est juste sur les quatre chiffres de Wilfrid,
+  ① ② ③ ④ PASSENT — la loi est juste sur les quatre chiffres de Proprietaire,
         sur un negatif, sur le piege binaire et sur les entrees illisibles.
   ⑤ ⑥ ⑦ ⑧ TOMBENT — aucun lecteur ne la consulte.
 
@@ -18,7 +18,7 @@ C EST UNE REGLE D ARGENT, PAS D AFFICHAGE.
  ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js (8 tests | 4 failed) 72ms
      × ⑤ le calcul des Zuschlaege (lib/lohn.js:669) tronque le taux 24ms
      × ⑥ et il tronque le taux AVANT de faire l euro 4ms
-     × ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Wilfrid doit voir 3ms
+     × ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Proprietaire doit voir 3ms
      × ⑧ les quatre taux du gabarit LNW/PDF (nachweis.js:91) sont tronques 2ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
@@ -54,7 +54,7 @@ AssertionError: 6,59 et 6,5 doivent faire le MEME euro: expected 6.672375 to be 
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
 
- FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Wilfrid doit voir
+ FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Proprietaire doit voir
 AssertionError: expected 6.672375 to be less than 6.672375
  ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js:114:19
     112|     const avant = ligne(6.59).h * SATZ * 6.59 / 100;   // l ancien cal…

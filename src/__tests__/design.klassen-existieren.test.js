@@ -11,19 +11,19 @@
 //  qu'elles existent dans la feuille de style. Les classes construites
 //  (`"tl-" + zustand`) ne sont pas jugées : leur préfixe seul ne dit rien.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
+import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; import { SUIVI_STIL } from "../modules/ln/sakraLnSuivi.js"; import { LN_DREH_STIL } from "../modules/ln/lnDrehenStil.js"; /* HF21 (17.11.2026) : la feuille propre au suivi LN du Mitarbeiter, posée en <style> par SakraLnSuivi.jsx */ // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
 
 const SRC = path.resolve(process.cwd(), "src");
 // Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
 // donc absentes de `css` — comme PW_STIL. Seules ces deux-là (et la feuille KOMM ci-dessous) ; une classe sans aucun style reste rouge.
-import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
+import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; import { PROJEKT_DETAIL_CSS } from "../modules/projekte/projektDetailStil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx) ; PROJEKT_DETAIL_CSS (M12 04.12) : posée en <style> par le détail du projet (ProjekteBereich)
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
 // B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
-const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
+const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css", "src/modules/kraftstoff/components/geld-lexoffice-vorschau-1214.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
 import { MODUL_SUCHE_CSS } from "../modules/gemeinsam/modulSucheStil.js"; // 09.11 FUHRPARK-SUCHE : la feuille de <ModulSuche>/<ListenFilter>, posée en <style> par stilEinsetzen
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
 // KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
@@ -40,7 +40,27 @@ const GEB_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/chat/co
 // comme ma-b3.css et les feuilles Team — Vite la pose au chargement du module, donc absente de `css`. Lue ici, pas d'assertion
 // assouplie. Témoin plus bas : sans elle, .kme-ordnung est signalée.
 const KME_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/ma-eingang.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// H-CSS-POSTFACH (12.11) : la densité téléphone du Baustellen-Postfach, posée en <style> par
+// stilEinsetzen() (modules/dateien/postfachTelefon.js ; BaustellenPostfach.jsx l'appelle au montage).
+import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js"; import { ZVH_CSS } from "../modules/zwillingRegler/verhalten/stil.js"; /* Z1 fix 5 (13.12) : la feuille des panneaux du Zwilling dans les modules, posée en <style> par chaque panneau (clé zwilling:modul_verhalten_1213) */
+// HF-FUHRPARK-ÜBERGABE (18.11, M6.FUHRPARK) : deux feuilles posées en <style> à l'exécution, donc absentes de `css` —
+// FAHRZEUG_AKTE_CSS par fahrzeugAkteStil() (FahrzeugAkte.jsx, protokollAnsicht.jsx), JOSAN_CSS par josanStil() (josanSheet.jsx).
+import { FAHRZEUG_AKTE_CSS } from "../modules/fuhrpark/components/fahrzeugAkteStil.js";
+import { JOSAN_CSS } from "../modules/fuhrpark/josanStil.js";
+// HF9 (17.11, M6.DIAG) : la feuille de l'écran LN-Zentrale premium, importée par son composant (LnZentrale.jsx:28 `import "../lnZentralePremium.css"`,
+// LnZentrale importé en statique par LnManagementView.jsx:82, qui rend LnSec) — Vite la pose au chargement du module, donc absente
+// de `css`. Lue ici comme les feuilles Team. Elle définit .lnp-mehr (le « Mehr » de LnSec.jsx:18), sous [data-lnp] seulement.
+const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
+// 17.11 (M6.DIAG, ui:kaskade_leiste_kompakt) : la feuille du repli de la bannière Kaskade, importée par son composant (KaskadeListe.jsx `import "./kaskadeListe.css"`) comme les feuilles Team — absente de `css`, lue ici. Elle définit .off-kaskaden et .off-kaskaden-liste ; une classe qu'elle ne définit pas reste rouge.
+const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/kaskadeListe.css"), "utf8");
+// Décision 118 de M10 (05.12, D45 ; suite de B1 e10ca498d1) : la feuille du board « Unbestätigt », posée en <style> par
+// boardStilEinsetzen() au premier montage de UnbestaetigtBoard.jsx — absente de `css`, lue ici comme PW_STIL. Elle définit .ub-ic et .ub-nw.
+import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
+// 10.12 (M3 HOTFIX 08.12 projekte:premium_1208) : la feuille `pjp-*` des cartes Projekte, posée en <style> par ProjekteBereich.jsx
+// (`{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}`, racine `.pjp`) — absente de `css`, lue ici comme BOARD_CSS. Une classe qu'elle ne définit pas reste rouge.
+import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js"; import { KONTEN_PRUEFUNG_CSS } from "../modules/stammdaten/kontenPruefungStil.js";   // Z1 HOTFIX 5 (13.12) : la feuille `khf-*` de <KontenPruefung>, posée en <style> par le composant (clé verwaltung:konten_hotfix_1213)
+import { istPaieName } from "./_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
+const STYLE = KONTEN_PRUEFUNG_CSS + ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
@@ -49,12 +69,42 @@ const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.e
 // Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
 const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css")
   // KOMM-12 (09.11) : la feuille premium Team MA (src/lib/komm12-ma-premium.css), posée en <style> par komm12MaPremium.js (main.jsx:59) — absente de `css`
-  + lesen("src/lib/komm12-ma-premium.css");
+  + lesen("src/lib/komm12-ma-premium.css") + lesen("src/modules/kraftstoff/components/belegDatei.css")
+  // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
+  // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
+  + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css")
+  // DOK (14.12, projekte:dokumentation_1214) : la feuille de l'onglet « Dokumentation », importée par ProjektDokumentation.jsx (`import "./projektDoku.css"`) — absente de `css`.
+  + lesen("src/modules/projekte/components/projektDoku.css")   // Tank MA (14.12, hotfix:tank_ma_premium_1214) : tank-premium-1214.css, importée par tankPremium1214.jsx (`import "./tank-premium-1214.css"`) — absente de `css`
+  + lesen("src/modules/maB3/tank-premium-1214.css")
+  + lesen("src/modules/projektierung/projektierung.css") + lesen("src/modules/material/components/verlustHint.css")   // M9 (29.11) : verlustHint.css, importée par VerlustMelden (complément du libellé Baustelle)
+  // HF 20.11 (planung:vertrag_kontingent_durchgehend_1120) : la feuille de l'écran « Planung nach Vertrag » et du panneau de la pastille,
+  // posée en <style> par stilEinsetzen() (modules/stammdaten/planungNachVertragStil.js, appelée par PlanungNachVertrag.jsx) — absente de `css`.
+  + lesen("src/modules/stammdaten/planungNachVertragStil.js") + lesen("src/modules/kraftstoff/components/belegWahl.css") + lesen("src/modules/kraftstoff/components/belegKommentar.css") + lesen("src/modules/erfahrung/components/erfahrungWahl.css")
+  // Z1 (13.12) : trois feuilles posées à l'exécution, donc absentes de `css` — kf-lexoffice-1212.css (import de LeitstandLexoffice.jsx:21 et
+  // LexofficeVerweis.jsx:9), lnPostfachDesign1212.css (import de LnEingangTafel.jsx:45, racine `ln-p1212`), et la feuille `zrg-*` du Regler
+  // (const CSS de ReglerSeite.jsx, posée en <style> ; KettenZiele.jsx n'est rendu que dans ReglerSeite.jsx:212). Une classe qu'elles ne définissent pas reste rouge.
+  + lesen("src/modules/kraftstoff/kf-lexoffice-1212.css") + lesen("src/modules/ln/lnPostfachDesign1212.css") + lesen("src/modules/zwillingRegler/etape7/ReglerSeite.jsx")
+  // AUTO-GELD (14.12) : geld-autopilot-1214.css, importée par GeldAutopilotKarte.jsx (racine `geld-auto`, bornée sous [data-geld-auto="1214"]).
+  + lesen("src/modules/kraftstoff/geld-autopilot-1214.css")
+  // HF design (13.12) : la feuille `z36-*` des raccordements 3 et 6 (Z36_CSS de zwillingRegler/r36/stil.js), posée en <style> par
+  // chacun de ses cinq écrans (BilanzStunden, LehrenNebenan, RadarKurzKarte, VorschlagWirkung, WirkungsRang : `<style>{Z36_CSS}</style>`)
+  // — absente de `css`, lue ici comme ReglerSeite.jsx. Une classe qu'elle ne définit pas reste rouge.
+  // HOTFIX 3 (13.12) : les feuilles premium `zpl-*` / `zr-*` du Regler, posées en <style> par PremiumStil et ReglerHuelle.
+  // Z1 D1 (13.12) : premium/stil.js (ZP_CSS, posée dans <head> par <ZpStil/>) — absente de `css`. Une classe qu'elle ne définit pas reste rouge.
+  + lesen("src/modules/zwillingRegler/r36/stil.js") + lesen("src/modules/zwillingRegler/premium/leitstandStil.js") + lesen("src/modules/zwillingRegler/reglerPremium/stil.js") + lesen("src/modules/zwillingRegler/reglerPremium/farbeStil.js") /* Z1 FARBE-R (13.12) : posée en <style> par ReglerHuelle, clé zwilling:farbe_premium_1213 */ + lesen("src/modules/zwillingRegler/premium/stil.js") + lesen("src/modules/zwillingRegler/leitstandPremium/stil.js") + lesen("src/modules/zwillingRegler/q6/stil.js")
+  + lesen("src/modules/zwillingRegler/conceptReste/reglerResteStil.js")   // Z1 fusion (13.12) : HF4 a sorti la feuille `zrr-*` de ReglerReste.jsx (ZRR_CSS, posée en <style> par ReglerReste / StoerungMelden / TitulareZiele) — lue ici
+  + lesen("src/modules/zwillingRegler/leitstand/Leitstand.jsx") + lesen("src/modules/notifications/components/glockeBuendel1213.css") + lesen("src/modules/zwillingRegler/raccord7/MaZwilling.jsx") + lesen("src/modules/v2/ansicht/stil.js") + lesen("src/modules/v2/ansicht/zwilling/stil.js") + lesen("src/modules/v2/ansicht/terrain/stil.js") + lesen("src/modules/v2/ansicht/lage/stil.js") + lesen("src/modules/v2/ansicht/krise/stil.js") + lesen("src/modules/v2/ansicht/ergebnis/stil.js") + lesen("src/modules/v2/ansicht/tafel/stil.js") + lesen("src/modules/v2/ansicht/karte/stil.js") /* C2-LISTE-KARTE (19.12) : V2K_CSS, posée en <style> par OrtKarte (karte/ListeKarte.jsx) */ /* C2-ZUGANG (19.12) : V2T_CSS, posée en <style> par V2Tafel.jsx:48 (branche c2-maquette fusionnée) */ + lesen("src/modules/planspiel1215/host/pupitre/Pupitre.jsx") + lesen("src/modules/planspiel1215/host/pupitre/PultRegler.jsx")
+  // PLANSPIEL-2 (18.12, pose m) : les intérieurs du Planspiel (lesen/innen/ansicht) posent leurs feuilles en <style> à l'exécution —
+  // innenCss() de stil.js (jetons .pi-*, InnenAnsicht / QuartiereAnsicht / ZentraleAnsicht) et _spezial.js de PLANSPIEL-3 (.p3a-*,
+  // vues spéciales Baustelle / Mitarbeiter / Wochenplan / Profil) — absentes de `css`, lues ici. Une classe qu'elles ne définissent pas reste rouge.
+  + lesen("src/modules/planspiel1215/lesen/innen/ansicht/stil.js") + lesen("src/modules/planspiel1215/lesen/innen/ansicht/_spezial.js") + lesen("src/modules/planspiel1215/liste/stil.js") /* P · H6 (18.12) : LISTE_CSS (ps-liste-*, pl-*), posée en <style> par stilSetzen() de la vue Liste */
+  + lesen("src/modules/v2/ansicht/dossierwarum/stil.js") /* K-DOSSIER-WARUM (19.12, b841ab01ee5) : DOSSIER_WARUM_CSS (v2dw-*), posée en <style> par DossierWarum.jsx et useDossierWarum.jsx — absente de `css`. Une classe qu'elle ne définit pas reste rouge. */;   /* V2 écrans (plan 1217) : V2E_CSS, posée en <style> par <V2Stil/> ; V2-TERRAIN (18.12) : V2T_CSS, posée en <style> par ses cartes ; R9.3 (18.12) : ERGEBNIS_CSS (v2e-eg-*), posée en <style> par V2Ergebniskontrolle.jsx */   // Z1 N3 (13.12) : glockeBuendel1213.css, importée par son composant (glockeBuendel1213.jsx `import "./glockeBuendel1213.css"`) — absente de `css`, lue ici comme les feuilles Team ; une classe `nc-bd-*` qu'elle ne définit pas reste rouge   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx · C23 (17.12, accord de la coordination) : MaZwilling.jsx, sa feuille `mzw-*` (const CSS posée en <style>) sert aussi MaJumeauTeil.jsx, rendu dans ce tiroir   /* PUPITRE 1217 (fenêtre P) : PULT_CSS (Pupitre.jsx) et REGELN_CSS (PultRegler.jsx), posées dans <head> par leur stilSetzen() — les feuilles des classes pp-* de MotorPult / StoppLeiste */   // Z1 N3 (13.12) : glockeBuendel1213.css, importée par son composant (glockeBuendel1213.jsx `import "./glockeBuendel1213.css"`) — absente de `css`, lue ici comme les feuilles Team ; une classe `nc-bd-*` qu'elle ne définit pas reste rouge   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx · C23 (17.12, accord de la coordination) : MaZwilling.jsx, sa feuille `mzw-*` (const CSS posée en <style>) sert aussi MaJumeauTeil.jsx, rendu dans ce tiroir
 
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
+    if (istPaieName(path.relative(process.cwd(), f))) return [];   // C3 K-BANCS-ATTRAPE 19.12 : paie (« lohn » n’importe où, casse ignorée) écartée par le NOM, ni parcourue ni lue
     if (e.isDirectory()) return e.name === "__tests__" ? [] : jsx(f);
     return e.name.endsWith(".jsx") ? [f] : [];
   });
@@ -102,6 +152,22 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
       .toEqual([]);
   });
 
+  it("TÉMOIN · le banc lit zwillingRegler/r36/stil.js : sans cette feuille, .z36-kopf est signalée ; retirer sa règle la fait rougir", () => {
+    const Z36 = lesen("src/modules/zwillingRegler/r36/stil.js");
+    const re = /\.z36-kopf(?![a-z0-9-])/;
+    expect(re.test(STYLE_MA), "la règle .z36-kopf est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE + STYLE_MA.replace(Z36, "")), "sans r36/stil.js, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE_MA.replace(/\.z36-kopf/g, ".z36-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  it("TÉMOIN · le banc lit innen/ansicht/stil.js : sans cette feuille, .pi-krumel est signalée ; retirer sa règle la fait rougir", () => {
+    const PI = lesen("src/modules/planspiel1215/lesen/innen/ansicht/stil.js");
+    const re = /\.pi-krumel(?![a-z0-9-])/;
+    expect(re.test(STYLE_MA), "la règle .pi-krumel est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE + STYLE_MA.replace(PI, "")), "sans stil.js, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE_MA.replace(/\.pi-krumel/g, ".pi-xxx")), "règle retirée → rouge").toBe(false);
+  }); it("TÉMOIN · le banc lit liste/stil.js (P · H6) : sans cette feuille, .ps-liste-wahl est signalée ; retirer sa règle la fait rougir", () => { const LI = lesen("src/modules/planspiel1215/liste/stil.js"), re = /\.ps-liste-wahl(?![a-z0-9-])/; expect(re.test(STYLE_MA), "la règle .ps-liste-wahl est dans la feuille lue").toBe(true); expect(re.test(STYLE + STYLE_MA.replace(LI, "")), "sans liste/stil.js, la classe est introuvable (banc rouge)").toBe(false); expect(re.test(STYLE_MA.replace(/\.ps-liste-wahl/g, ".ps-liste-xxx")), "règle retirée → rouge").toBe(false); });
+
   it("TÉMOIN · le banc lit ma-b3.css : sans cette feuille, .mxb3-datei est signalée ; retirer sa règle la fait rougir", () => {
     const re = /\.mxb3-datei(?![a-z0-9-])/;
     expect(re.test(STYLE), "la règle .mxb3-datei est dans la feuille lue").toBe(true);
@@ -109,11 +175,26 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect(re.test(STYLE.replace(/\.mxb3-datei/g, ".mxb3-xxx")), "règle retirée → rouge").toBe(false);
   });
 
+  it("TÉMOIN · le banc lit lnZentralePremium.css : sans cette feuille, .lnp-mehr est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.lnp-mehr(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .lnp-mehr est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(LNP_CSS, "")), "sans lnZentralePremium.css, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.lnp-mehr/g, ".lnp-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
   it("TÉMOIN · le banc lit ma-eingang.css : sans cette feuille, .kme-ordnung est signalée ; retirer sa règle la fait rougir", () => {
     const re = /\.kme-ordnung(?![a-z0-9-])/;
     expect(re.test(STYLE), "la règle .kme-ordnung est dans la feuille lue").toBe(true);
     expect(re.test(STYLE.replace(KME_CSS, "")), "sans ma-eingang.css, la classe est introuvable (banc rouge)").toBe(false);
     expect(re.test(STYLE.replace(/\.kme-ordnung/g, ".kme-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  it("TÉMOIN · le banc lit les feuilles Fuhrpark injectées : sans elles, .fz-akte-formular et .jf-kopf sont signalées", () => {
+    for (const [k, feuille] of [["fz-akte-formular", FAHRZEUG_AKTE_CSS], ["jf-kopf", JOSAN_CSS]]) {
+      const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
+      expect(re.test(STYLE), `la règle .${k} est dans la feuille lue`).toBe(true);
+      expect(re.test(STYLE.replace(feuille, "")), `sans sa feuille, .${k} est introuvable (banc rouge)`).toBe(false);
+    }
   });
 
   // MA-13 : le témoin porte sur .mx-team-huelle et non plus sur .mx-team-fab. La raison n'est pas un

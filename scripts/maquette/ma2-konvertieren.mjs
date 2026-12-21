@@ -20,6 +20,7 @@
 //  Die Ausgabe wird so committet (« conversion brute ») ; erst danach werden
 //  von Hand Daten und Knöpfe angeschlossen.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,7 +29,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 const postcss = require("postcss");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");

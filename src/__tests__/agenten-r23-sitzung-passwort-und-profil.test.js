@@ -85,7 +85,7 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
   it("le drapeau EST bien armé avant l'appel réseau — c'est la mesure, pas la supposition", () => {
     const bloc = GATE.slice(GATE.indexOf("const signOut = async"), GATE.indexOf("const forgot ="));
     expect(bloc).toMatch(/abmeldungGewollt\.current\s*=\s*true/);
-    // 24.09.2026 — le bouton porte sa portée : l'appareil courant (décision de Wilfrid).
+    // 24.09.2026 — le bouton porte sa portée : l'appareil courant (décision de Proprietaire).
     expect(bloc).toMatch(/await supabase\.auth\.signOut\(\{ scope: "local" \}\)/);
     expect(bloc.indexOf("abmeldungGewollt.current = true"),
       "l'armement précède l'await : un échec le laisse derrière lui")
@@ -207,8 +207,10 @@ describe("R23 · A7 — la panne accuse la personne", () => {
     // dans `src/lib/sessionMeldungen.js` (voir l en-tete). L ecran, lui, doit
     // toujours l APPELER — les deux moities sont epinglees ensemble.
     expect(REGEL).toMatch(/return tt\("E-Mail oder Passwort falsch\."\);/);
+    // M1.ba-08 11.11 : cette attente trouvait la ligne de « Passwort vergessen? » (qui ne doit PAS accuser un
+    // mot de passe) ; elle épingle désormais la branche d'échec de la CONNEXION elle-même, son vrai sujet.
     expect(GATE, "l ecran appelle bien la regle sur la branche d echec")
-      .toMatch(/if \(error\) setErr\(anmeldeFehlerText\(/);
+      .toMatch(/if \(anmeldeFehler\) setErr\(anmeldeFehlerText\(\{ status: anmeldeFehler\.status/);
   });
 
   it("② DÉFAUT — la connexion ne regarde jamais POURQUOI elle a échoué", () => {
@@ -273,7 +275,7 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
 // ------------------------------------------------------------
 //  ④ UN PROFIL QUE PERSONNE NE RECONNAÎT ENTRE COMME MASTER.
 //
-//  RÈGLE MÉTIER — Wilfrid tranche. Ce test décrit, il n'impose pas.
+//  RÈGLE MÉTIER — Proprietaire tranche. Ce test décrit, il n'impose pas.
 //
 //  `src/lib/roles.js` l.455-462, `droleListe(account)` : elle filtre les
 //  `droles` du compte contre `DISPO_ALLOW`, puis
@@ -300,10 +302,10 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
 //  session est vraie ; c'est le DROIT qui est fabriqué par un repli.
 //  `src/lib/__tests__/roles.test.js` l.32-34 ÉPINGLE ce repli comme
 //  voulu — ce test-ci ne le contredit pas en silence, il le pose
-//  devant Wilfrid avec sa conséquence chiffrée.
+//  devant Proprietaire avec sa conséquence chiffrée.
 // ------------------------------------------------------------
 describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () => {
-  // 02.09.2026 — décision de Wilfrid, les 245 : le repli existe toujours,
+  // 02.09.2026 — décision de Proprietaire, les 245 : le repli existe toujours,
   // mais il ne vaut PLUS master. Remplace la mesure « il vaut bien master ».
   it("le repli existe, et il ne vaut PLUS master (02.09, les 245)", () => {
     expect(droleListe({ role: "disposition", drole: null })).toEqual([KEIN_PROFIL]);
@@ -319,7 +321,7 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
   });
 
   it("le routage d'entrée consomme bien ce repli — la chaîne est réelle", () => {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
     // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
     // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
     // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La

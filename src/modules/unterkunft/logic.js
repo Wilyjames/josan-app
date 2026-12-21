@@ -20,7 +20,8 @@ import { tt } from "../../i18n.js";
 // 24.09.2026 · n°453 — `berlinDatum` : le titre d'une cloche dit la DATE,
 // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
 import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
-import { naehe } from "../../lib/geo.js";
+import { naehe } from "../../lib/geoNaehe.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // UK-05 : unterkunft:miete_anteilig (AUS)   // 15.11.2026 · VERLAUF n°4 (t40-regel-graph-rein) : le drapeau se lit par le LECTEUR PUR de src/lib/schalterKarte.js, posé par backendFlag.js (readFromKarte) — mêmes valeurs, même contrat (carte[clé] === "an"), plus aucun chemin statique vers le magasin depuis le graphe de la règle. Comme P76. Ligne REMPLACÉE : le compte de lignes ne bouge pas.
 
 /* ------------------------------------------------------------
  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
@@ -50,7 +51,7 @@ export function belegungAm(u, datum) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID : LES LITS SE NOMMENT,
+//  04.09.2026, ronde ABC — DÉCISION C1 DE PROPRIETAIRE : LES LITS SE NOMMENT,
 //  ET L'OCCUPATION SE COMPTE PAR LIT ET PAR NUIT — MAIS ELLE N'INTERDIT
 //  JAMAIS RIEN.
 //
@@ -61,7 +62,7 @@ export function belegungAm(u, datum) {
 //  « Zimmer 2 links » ou « Container A ») — et une Belegung peut dire sur
 //  lequel elle dort.
 //
-//  LA RÈGLE 15 TIENT (« alerte, jamais blocage »), et Wilfrid l'a
+//  LA RÈGLE 15 TIENT (« alerte, jamais blocage »), et Proprietaire l'a
 //  confirmée : un lit déjà pris n'est PAS un refus. Le chantier tourne la
 //  nuit, un homme arrive à 23 h, et une porte qui dit « non » à 23 h
 //  n'aide personne — elle fait saisir le séjour ailleurs, ou pas du tout.
@@ -165,7 +166,7 @@ export function bettKonflikte(u, kandidat, { ausser = null } = {}) {
 //  jour-par-jour de l'Einsatztabelle déménage ; le formulaire
 //  « einquartieren » de la carte, lui, empilait en silence.
 //
-//  RÈGLE 15 TENUE (Wilfrid, 04.09) : ALERTE, JAMAIS BLOCAGE. On n'invente
+//  RÈGLE 15 TENUE (Proprietaire, 04.09) : ALERTE, JAMAIS BLOCAGE. On n'invente
 //  pas un refus — l'homme dort quelque part ce soir, et une porte qui dit
 //  non à 23 h fait saisir le séjour nulle part. On écrit le séjour, et on
 //  DIT le fait, exactement comme `bettKonflikte` le fait pour un lit.
@@ -224,13 +225,43 @@ export function hausKonfliktSatz(konflikte = []) {
   const k = (konflikte || []).filter(Boolean);
   if (!k.length) return "";
   return "⚠ " + tt("schläft dieselben Nächte auch hier") + " · "
-    + k.map((x) => `${x.haus} · ${x.von || "?"}–${x.bis || tt("offen")}`).join(" · ")
+    + k.map((x) => `${x.haus} · ${datumDe(x.von) || "?"}–${datumDe(x.bis) || tt("offen")}`).join(" · ")
     + " — " + tt("zweimal Miete für denselben Kopf");
 }
 
 /** La phrase de l'avertissement, une seule fois écrite : « B3 belegt
  *  2026-09-14–2026-09-18 · Max Mustermann ». Elle NOMME le lit, les nuits et
  *  la personne déjà là — un avertissement qui ne nomme rien ne sert à rien. */
+// ============================================================
+//  PR-dispo-c-09 (r28, 11.11.2026) — LA MAISON PLEINE SE DIT AU GESTE.
+//  `belegen` ne pesait que le lit NOMMÉ et les AUTRES maisons : trois
+//  séjours sur une maison d'une place passaient « Belegt ✓ ». Règle 15 :
+//  ALERTE, JAMAIS BLOCAGE — le séjour s'écrit, la phrase part avec lui.
+//  `platzBelegung` : le plus grand nombre de séjours DÉJÀ là une même nuit
+//  de la période du candidat (sans `bis` : 62 nuits, horizon de la phrase).
+// ============================================================
+export function platzBelegung(u, kandidat, { ausser = null } = {}) {
+  const von = tag(kandidat && kandidat.von);
+  if (!u || !von) return 0;
+  const bis = tag(kandidat.bis) || null;
+  const andere = ((u && u.belegungen) || []).filter((b) => b && b.id !== ausser && b.id !== (kandidat && kandidat.id)
+    && zeitraumUeberlappt(b.von, b.bis, von, bis || ""));
+  let max = 0;
+  const d = new Date(von + "T12:00:00Z");
+  for (let i = 0; i < 400; i++) {
+    const t = d.toISOString().slice(0, 10);
+    if (bis ? t > bis : i >= 62) break;
+    const n = andere.filter((b) => deckt(b, t)).length;
+    if (n > max) max = n;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return max;
+}
+export function platzWarnungText(u, schonDa = 0) {
+  const p = +(u && u.plaetze) || 0;
+  return p > 0 && schonDa >= p ? `Haus voll: ${schonDa + 1}/${p} Plätze in diesem Zeitraum` : "";
+}
+
 export function bettWarnungText(bett, konflikte = []) {
   if (!konflikte.length) return "";
   return konflikte
@@ -281,7 +312,7 @@ export function bettKonfliktSatz(bett, konflikte = []) {
   const k = (konflikte || []).filter(Boolean);
   if (!k.length) return "";
   return "⚠ " + tt("Bett") + " " + (clean(bett) || "—") + " ×" + (k.length + 1) + " · "
-    + k.map((x) => `${x.von || "?"}–${x.bis || "…"} · ${x.wer || "—"}`).join(" · ");
+    + k.map((x) => `${datumDe(x.von) || "?"}–${datumDe(x.bis) || "…"} · ${x.wer || "—"}`).join(" · ");
 }
 
 // ============================================================
@@ -591,9 +622,102 @@ export function vertragsHinweis(u, vertraege = null, datum = new Date(),
   return { ende, quelle, art: tage <= fenster ? "endet_bald" : null, tage };
 }
 
+// ============================================================
+//  UK-05 · QCM A6 + K17.8 (30.10.2026, Inhaber) — LE LOYER AU JOUR PRÈS,
+//  SELON LE CYCLE.
+//
+//  A6 a) « Au jour près (prorata), même règle partout ». K17.8 a)
+//  « convertir en coût mensuel selon le cycle ». Le champ `zyklus` est
+//  saisi à l'écran depuis toujours (VERTRAG_ZYKLEN, l.1136) et la fiche
+//  l'affiche — mais AUCUN calcul d'argent ne le lisait : un bail à la
+//  semaine ou à la nuit était compté comme un loyer mensuel entier, et un
+//  mois entamé le 20 coûtait un mois plein.
+//
+//  UNE SEULE RÈGLE, lue par le Soll du mois (`sollKostenMonat` : paiements,
+//  Statistik, Aufteilung, Dokumentation) et par le plan de paiement
+//  (`repository.planErzeugen`).
+//
+//  DEUX VERROUS, parce que c'est de l'argent déjà compté.
+//   ① L'INTERRUPTEUR `unterkunft:miete_anteilig`, AUS : éteint, chaque
+//      porte rend EXACTEMENT ce qu'elle rend aujourd'hui, au centime.
+//   ② LA DATE DE DÉPART `MIETE_ANTEILIG_AB` (ordre du 14.11 : 01.12.2026) :
+//      même allumée, la règle ne touche aucun mois d'avant — « le Soll d'un
+//      mois clos ne bouge pas en silence » (monatsTore.js).
+//
+//  `pauschal` et `pro_person` restent le montant ENTIER du mois couvert :
+//  le QCM ne les tranche pas, et un forfait ne se découpe pas en jours.
+// ============================================================
+export const MIETE_ANTEILIG_SCHALTER = "unterkunft:miete_anteilig";
+export const MIETE_ANTEILIG_AB = "2026-12";
+const TAGE_JE_MONAT = 365 / 12;
+const ZYKLUS_GANZ = new Set(["pauschal", "pro_person"]);
+const zyklusVon = (v) => clean(v && v.zyklus) || "monatlich";
+const tageDesMonats = (monat) => new Date(+String(monat).slice(0, 4), +String(monat).slice(5, 7), 0).getDate();
+
+/** La règle vaut-elle pour ce mois (ou cette date) ? Interrupteur ET date de départ. */
+export function mieteAnteiligAn(monatOderDatum) {
+  const m = (monatOderDatum instanceof Date ? isoDay(monatOderDatum) : String(monatOderDatum || "")).slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m) || m < MIETE_ANTEILIG_AB) return false;
+  try { return schalterAn(MIETE_ANTEILIG_SCHALTER); } catch { return false; }
+}
+
+/** K17.8 — le coût MENSUEL d'un contrat selon son cycle
+ *  (à la semaine × 365/12/7, à la nuit × 365/12 ; les Nebenkosten sont mensuelles). */
+export function vertragMonatsBetrag(v) {
+  if (!v) return 0;
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return R2(b * TAGE_JE_MONAT / 7 + nk);
+  if (z === "pro_nacht") return R2(b * TAGE_JE_MONAT + nk);
+  return R2(b + nk);
+}
+
+/** A6 — le coût d'UN jour, dans un mois de `tage` jours. */
+function tagesKosten(v, tage) {
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return b / 7 + nk / tage;
+  if (z === "pro_nacht") return b + nk / tage;
+  return (b + nk) / tage;
+}
+
+/** A6 — le coût d'UN contrat dans le mois « AAAA-MM », jour par jour (bornes incluses). */
+export function vertragKostenImMonat(v, monat) {
+  if (!v || !monat) return 0;
+  const tage = naechteImMonat(v.von, v.bis, String(monat).slice(0, 7));
+  if (!tage) return 0;
+  if (ZYKLUS_GANZ.has(zyklusVon(v))) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  return R2(tagesKosten(v, tageDesMonats(String(monat).slice(0, 7))) * tage);
+}
+
+/** A6 + K17.8 — l'échéance d'un contrat pour le plan de paiement : la MÊME règle
+ *  que le Soll. Éteinte, ou avant MIETE_ANTEILIG_AB : le montant entier, comme avant. */
+export const planSollImMonat = (v, monat) => (mieteAnteiligAn(monat)
+  ? vertragKostenImMonat(v, monat)
+  : R2((+(v && v.betrag) || 0) + (+(v && v.nebenkosten) || 0)));
+
+/** A6 — le Soll d'un mois d'UNE maison, jour par jour : chaque jour paie le contrat
+ *  ACTIF ce jour-là (`vertragAktivAm`, la même porte qu'avant). `tage` = jours couverts.
+ *  Un forfait (`pauschal`, `pro_person`) compte UNE fois, même s'il couvre dix jours. */
+export function anteiligeMonatsKosten(u, vertraege = [], monat) {
+  const m = String(monat || "").slice(0, 7);
+  const n = tageDesMonats(m);
+  let summe = 0, tage = 0;
+  const ganz = new Set();
+  for (let d = 1; d <= n; d++) {
+    const v = vertragAktivAm(vertraege || [], u && u.id, `${m}-${String(d).padStart(2, "0")}`);
+    if (!v) continue;
+    tage += 1;
+    if (ZYKLUS_GANZ.has(zyklusVon(v))) {
+      const k = v.id || v;
+      if (!ganz.has(k)) { ganz.add(k); summe += (+v.betrag || 0) + (+v.nebenkosten || 0); }
+    } else summe += tagesKosten(v, n);
+  }
+  return { betrag: R2(summe), tage };
+}
+
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
-  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  // UK-05 · K17.8 : le cycle fait le coût mensuel — éteint ou avant MIETE_ANTEILIG_AB : comme avant
+  if (v) return mieteAnteiligAn(datum) ? vertragMonatsBetrag(v) : R2((+v.betrag || 0) + (+v.nebenkosten || 0));
   // n°150 : le repli legacy ne lisait AUCUNE date. Mesuré au TEST 51 — une
   // Unterkunft dont le contrat court du 2027-02-01 au 2027-03-31 était comptée
   // 900,00 €/Monat le 14.08.2026, cinq mois et demi AVANT son début, et
@@ -605,6 +729,19 @@ export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   // et c'est bien 0 qu'il faut dire, pas un montant qui déclenche une alerte
   // « ça coûte pour rien » sur un engagement qui n'a pas commencé.
   const mois = tag(datum).slice(0, 7);
+  // AUDIT 1111 · aup-uk-01 (M1.ba-06) — UN BAIL CLOS NE REND PAS LA MAIN À LA FICHE.
+  // Quand TOUS les baux de la maison sont clos (Storniert, ou Beendet avec un terme
+  // passé), aucun n'est actif : le repli lisait `u.kostenMonat` (fiche U4, sans terme)
+  // et le loyer courait sans fin — fausses dettes, faux Leerstand, Statistik gonflée.
+  // Les contrats font foi ; seul un « Beendet » SANS terme (ancien stock) garde le repli.
+  {
+    const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id));
+    const zu = (v) => vertragStorniert(v) || clean(v.status) === "Beendet";
+    if (eigene.length && eigene.every(zu) && !eigene.some((v) => !vertragStorniert(v) && !tag(v.bis))) {
+      const enden = eigene.filter((v) => !vertragStorniert(v)).map((v) => tag(v.bis));
+      if (!enden.length || enden.every((e) => e < tag(datum))) return 0;
+    }
+  }
   const ab = aktivAb(u);
   if (ab && mois < ab) return 0;
   // n°253 : le TERME vient de la même autorité que le montant.
@@ -1466,6 +1603,20 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   // ============================================================
   if (!monat) return monatsKostenAm(u, vertraege, new Date());
   // ============================================================
+  //  UK-05 · QCM A6 — AU JOUR PRÈS, ET CETTE PORTE D'ABORD.
+  //  Allumée, la règle du jour remplace la somme de Q2 ci-dessous : deux
+  //  contrats qui se partagent le mois sont comptés POUR LEURS JOURS, pas
+  //  deux fois en entier. Les deux décisions se touchent ici — Q2 (04.11)
+  //  « compter ce qui est versé », A6 (30.10) « au jour près, même règle
+  //  partout » — et c'est pourquoi la porte reste ÉTEINTE au départ :
+  //  allumée, c'est A6 qui parle, et le propriétaire seul l'allume.
+  //  Aucun jour couvert : le repli d'en dessous, inchangé.
+  // ============================================================
+  if (mieteAnteiligAn(monat)) {
+    const a = anteiligeMonatsKosten(u, vertraege, String(monat).slice(0, 7));
+    if (a.tage) return a.betrag;
+  }
+  // ============================================================
   //  04.11.2026 · AUD-D12-001 / Q2 — DÉCISION DU PROPRIÉTAIRE (04.11, ~06:10) :
   //  « compter ce qui est versé (196 € pour deux contrats sur le mois) ».
   //  Deux contrats (non stornés) de la même maison qui touchent le même mois
@@ -1531,6 +1682,37 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
   return out;
 }
 
+// ============================================================
+//  ST-14 · 14.11.2026 (proposition g4a) — UNE SEULE RÈGLE POUR LA MAISON VIDE.
+//
+//  Aujourd'hui elles sont DEUX, et l'écran ne fait que le DIRE : sans
+//  Zuordnung ni Belegung, l'Übersicht chiffre la maison 100 % Leerstand
+//  (`aufteilungJeBaustelle`, `leerstand.anteil = 1`), tandis que la
+//  Statistik pose le loyer ENTIER sur le chantier de rattachement
+//  (Wortlaut 45), ou en pauschal sur tous. `leerstandStatistikAbweichung`
+//  nomme chaque maison où les deux lectures divergent — un pansement, pas
+//  une règle.
+//
+//  LA RÈGLE UNIQUE : ce que personne n'occupe est du Leerstand, classé
+//  Gemeinkosten, jamais réparti (simulation s.164/177, Konzept Statistik
+//  §B.4). Elle vit DANS LA STATISTIK (`sammler.kostenAusUnterkunft`,
+//  couloir C2a) : ce n'est pas ma moitié, et je n'y touche pas.
+//
+//  CE QUE FAIT CETTE MOITIÉ-CI : quand la Statistik suit la même règle, il
+//  n'y a plus d'écart à nommer, et l'alerte s'en va. Les deux moitiés
+//  DOIVENT porter le MÊME interrupteur `leerstand:eine_regel` — allumer
+//  celui-ci sans l'autre ferait taire un écart qui existe encore. L'ordre
+//  d'allumage : la Statistik d'abord, l'écran ensuite ; ils ne se lisent
+//  pas l'un l'autre, c'est la fiche docs/schalter qui le tient.
+//
+//  AUS (départ) : l'alerte reste, au mot près. Rien d'autre ne change —
+//  aucun montant, ni ici ni ailleurs.
+// ============================================================
+export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel";
+export const leerstandEineRegelAn = () => {
+  try { return schalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; }
+};
+
 /** 04.11.2026 · AUD-D17-009 — DEUX LECTURES DE LA MÊME MAISON VIDE, DITES.
  *  Sans Zuordnung ni Belegung dans le mois, l'Übersicht compte le loyer 100 %
  *  Leerstand ; la Statistik (Wortlaut 45, « regard historique ») le pose sur le
@@ -1539,6 +1721,7 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
  *  fait. La règle unique est une proposition à part (vorschlag-g4a-leerstand). */
 export function leerstandStatistikAbweichung(unterkuenfte = [], zuordnungen = [], vertraege = [], monat) {
   const out = [];
+  if (leerstandEineRegelAn()) return out;   // ST-14 : la Statistik suit la même règle, il n'y a plus d'écart à nommer
   if (!monat) return out;
   for (const u of unterkuenfte || []) {
     if (!u || !u.id) continue;
@@ -1703,7 +1886,7 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   //  ne les avait mis, et les 500,00 € non imputés ne se lisaient nulle part.
   //  Un pourcentage qu'on renormalise n'est plus un pourcentage.
   //
-  //  WILFRID A TRANCHÉ (Q24) : `anteilProzent` est un POURCENTAGE ABSOLU du
+  //  PROPRIETAIRE A TRANCHÉ (Q24) : `anteilProzent` est un POURCENTAGE ABSOLU du
   //  loyer — personne ne l'étire — et une répartition manuelle dont la somme
   //  des parts ne fait pas 100 est REFUSÉE À L'ÉCRITURE (`anteilSummeFehler`,
   //  appelée par le repository). Ce qui resterait non imputé sur des données
@@ -1838,7 +2021,7 @@ export function kuendigungsDeadline(v) {
 //  `ks-beleg-mahnung:…:<stufe>`). Conséquence, vérifiée : `prioritaet` bascule
 //  UNE fois d'« info » à « wichtig » au 14ᵉ jour, ce qui réécrit la cloche ce
 //  jour-là — une fois, pas soixante. Le nombre de marches est une règle de
-//  métier, pas une décision de code : la question est posée à Wilfrid, elle
+//  métier, pas une décision de code : la question est posée à Proprietaire, elle
 //  n'est pas tranchée ici.
 // ------------------------------------------------------------
 export function vertragGlockeTitel(a) {
@@ -1910,7 +2093,7 @@ export function zuordnungFehler(z) {
   return null;
 }
 
-/** 02.09.2026, agents · Q24 — LA RÈGLE DE WILFRID SUR LA RÉPARTITION
+/** 02.09.2026, agents · Q24 — LA RÈGLE DE PROPRIETAIRE SUR LA RÉPARTITION
  *  « MANUELL » : les parts saisies sont des POURCENTAGES ABSOLUS du loyer, et
  *  une maison dont les parts manuelles ne font pas 100 % ne s'enregistre pas.
  *  Le calcul ne les étire plus (`aufteilungJeBaustelle`) ; c'est donc ICI, à

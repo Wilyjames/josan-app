@@ -1294,7 +1294,7 @@
     "S063-M04": {
      "status": "SOLL_TO_DECIDE",
      "src": "sim5-remesure-s1c@7b2319393 (25.10)",
-     "note": "écriture réelle « Problem melden » réussie sans logement assigné, 2 lectures possibles (écart ou choix assumé) — tranchage demandé à d2/Wilfrid, pas encore rendu"
+     "note": "écriture réelle « Problem melden » réussie sans logement assigné, 2 lectures possibles (écart ou choix assumé) — tranchage demandé à d2/Proprietaire, pas encore rendu"
     },
     "S063-M05": {
      "status": "NOT_RUN",
@@ -2736,7 +2736,7 @@
     "X12-PERSIST": {
      "status": "PASS",
      "src": "sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10)",
-     "note": "460 lignes stables avant/après rechargement (artefact de chargement écarté, pas un défaut) ; favoris/Regeln confirmés persistants. Note : le sous-cas « langue au device, pas au compte » reste une décision déjà tranchée SOLL_TO_DECIDE par Wilfrid (fix/ABW-X12-PERSIST-01.md), non remise en cause ici."
+     "note": "460 lignes stables avant/après rechargement (artefact de chargement écarté, pas un défaut) ; favoris/Regeln confirmés persistants. Note : le sous-cas « langue au device, pas au compte » reste une décision déjà tranchée SOLL_TO_DECIDE par Proprietaire (fix/ABW-X12-PERSIST-01.md), non remise en cause ici."
     },
     "X13-OFFLINE": {
      "status": "NOT_RUN",
@@ -3102,7 +3102,7 @@
   {
    "id": "S063-M04-SOLL_TO_DECIDE",
    "source": "sim5-remesure-s1c@7b2319393",
-   "etat": "SOLL_TO_DECIDE, tranchage demande a d2/Wilfrid"
+   "etat": "SOLL_TO_DECIDE, tranchage demande a d2/Proprietaire"
   },
   {
    "id": "ABW-CANDIDAT-ASSISTENT-URLAUB-STORNIERT-01",
@@ -3168,6 +3168,6 @@
   "source": "sim5-korrektur-lohn@7771d0a42 (25.10, build index-BmqQyz9R.js)",
   "constat": "0 des 8 lignes du scenario n'a d'instance jouable",
   "cause": "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01 : S028 (affectation du personnel) non posee, aucune Schicht KW43/44/45 pour M01-M05 ; meme chaine S028 qui bloque deja 14 etapes + 5 oracles ailleurs dans ce document",
-  "blanc_decision_annexe": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 : ligne 3 du scenario sans regle de calcul dans statusWirkung, decision Wilfrid attendue avant toute instance"
+  "blanc_decision_annexe": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 : ligne 3 du scenario sans regle de calcul dans statusWirkung, decision Proprietaire attendue avant toute instance"
  }
 }

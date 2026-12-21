@@ -11,8 +11,8 @@
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { useDatencenter } from "../hooks.js";
-import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js";
+import { useDatencenter } from "../hooks.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { REGISTER_KEY } from "../registerRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -65,11 +65,11 @@ export default function DokumentWaehler({
 
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onSchliessen && onSchliessen(); }}>
-      <div className="modal mittel">
+      <div className="modal mittel" {...dialogA11y(titel || tt("Aus dem Datencenter wählen"))}>
         <div className="modal-h">
           <span className="antrag-ic blau">🗄</span>
           <b>{titel || tt("Aus dem Datencenter wählen")}</b>
-          <button className="m-x" onClick={() => onSchliessen && onSchliessen()}>{tt("×")}</button>
+          <button className="m-x" aria-label={tt("Schließen")} onClick={() => onSchliessen && onSchliessen()}>{tt("×")}</button>
         </div>
         <div style={{ padding: "12px 18px 18px" }}>
           <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
@@ -100,8 +100,8 @@ export default function DokumentWaehler({
               </div>
             </div>}
           {!dz.laedt && !liste.length &&
-            <div className="empty vw-leer"><span className="empty-ic">🗄</span>
-              {tt("Kein passendes Dokument im Datencenter.")}</div>}
+            <LeerOderFehlerSchalter quelle={REGISTER_KEY}><div className="empty vw-leer"><span className="empty-ic">🗄</span>
+              {tt("Kein passendes Dokument im Datencenter.")}</div></LeerOderFehlerSchalter>}
 
           {!!liste.length &&
             <div className="table-scroll tbl-karten" style={{ marginTop: 10, maxHeight: "50vh" }}>

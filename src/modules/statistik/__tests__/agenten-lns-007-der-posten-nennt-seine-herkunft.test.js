@@ -15,7 +15,7 @@
 //  transposé au poste : ce qui manquait, c'est le CHEMIN DE RETOUR du poste
 //  vers la position qui le remplit.
 //
-//  DÉCISION DE WILFRID (05.09, 22 h) : « les Eigene Kosten gardent leur
+//  DÉCISION DE PROPRIETAIRE (05.09, 22 h) : « les Eigene Kosten gardent leur
 //  catégorie (fremdleistung, verwaltung, ausbildung…) dans l'analyse — cinq
 //  postes du cahier S59 + Sonstige nommés par catégorie, jamais fondus dans
 //  Kfz. » Les cinq postes de S59 ne perdent rien : « Kfz » se resserre sur le

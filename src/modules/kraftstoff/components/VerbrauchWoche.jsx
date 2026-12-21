@@ -3,7 +3,7 @@
 //
 //  « le repere general c est l estimation de la consommation pour le woche
 //  qui s update en temps reels..et chaque montant envoyé se defalque sur
-//  l estimation du woche pour avoir un suivie reel » (Wilfrid, CEO).
+//  l estimation du woche pour avoir un suivie reel » (Proprietaire, CEO).
 //
 //  Trois pieces, une seule lecture (`useVerbrauchsWochen`) :
 //   . `VerbrauchWoche`       : le volet du Leitstand, une table par semaine,
@@ -14,7 +14,7 @@
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { restAn, abweichungRahmen, abweichungGrund, alarmKw, NICHT_GEMESSEN } from "../../../lib/hotfixRest1215.js";   /* REPRISE 15.12 hotfix:rest_1215 : l'Abweichung dit sa base, sa KW et son unité ; sans Schätzung complète « nicht gemessen » (AUS : hier) */
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
@@ -23,12 +23,15 @@ import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 // (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+import { schalterAn } from "../../../data/backendFlag.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
   verbrauchAlarme, verbrauchAlarmGlocken, VERBRAUCH_PRUEF_TYP,
 } from "../verbrauchSchaetzung.js";
 
+/** r7xm : l'interrupteur T40 sous lequel le serveur pose la cloche de dépassement. */
+export const KS_ALARM_SERVER_SCHALTER = "kraftstoff:alarm_server";
 const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
 const wocheVon = (w) => {
   const t = wochenTage(w);
@@ -59,7 +62,7 @@ export function Schaetzung({ s }) {
     <span className="kfv-schaetz">
       <b className="tnum">{euro(s.eur)}</b>
       <span className="kfv-klein tnum">{`${zahl(s.km)} km · ${zahl(s.liter)} l`}</span>
-      {!s.vollstaendig && <span className="kfv-offen">{`${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span>}
+      {!s.vollstaendig && <span className="kfv-offen">{`${lesbarAn() ? `${tt("teilweise erfasst")} · ` : ""}${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span>}
     </span>
   );
 }
@@ -67,7 +70,7 @@ export function Schaetzung({ s }) {
 // La defalque 416 ③ / 419 ④ (Schaetzung - Ausgezahlt), sous son propre libelle
 // (verdict C.rel-cet 20261107T122132Z-C_rel-cet-B_krest-8qwd). Le negatif se voit.
 export function RestSchaetzung({ z }) {
-  if (z.restSchaetzung == null) return <span className="kfv-leer">—</span>;
+  if (z.restSchaetzung == null) return <span className="kfv-leer">{restAn() ? <>{tt(NICHT_GEMESSEN)}<span className="kfv-quelle">{tt(abweichungGrund(z))}</span></> : "—"}</span>;   // hotfix:rest_1215 : pas de Schätzung complète → « nicht gemessen » et pourquoi (AUS : « — »)
   return <b className={"tnum" + (z.restSchaetzung < 0 ? " kfv-neg" : "")}>{euro(z.restSchaetzung)}</b>;
 }
 
@@ -81,7 +84,7 @@ export function Rest({ z }) {
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
- *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen
+ *  ORDRE DE PROPRIETAIRE 23.10, §0 bis -- « un endroit ou on met einstellen
  *  la tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
  *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
  *  ecriture sur la meme valeur.
@@ -198,7 +201,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                     <td><RestSchaetzung z={z} /></td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
-                      {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
+                      {z.abweichungPz == null ? (restAn() ? <span className="kfv-leer">{tt(NICHT_GEMESSEN)}<span className="kfv-quelle">{tt(abweichungGrund(z))}</span></span> : "—") : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}{z.abweichungPz != null && restAn() && abweichungRahmen(z, w.tage[0]) ? <span className="kfv-quelle tnum" data-rest="abweichung-basis">{abweichungRahmen(z, w.tage[0])}</span> : null}
                       {z.ueberSchwelle && <span className="kfv-warn" data-anker="kraftstoff.verbrauch-ueber">⚠ {tt("über der Schwelle")}</span>}
                     </td>
                     {FAHRT_MOTIVE.map((m) => <td key={m.id} className="kfv-aus tnum">{z.ausserhalb[m.id] ? euro(z.ausserhalb[m.id]) : ""}</td>)}
@@ -242,6 +245,11 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   const [tor] = useState(() => waechterTor());
   useEffect(() => {
     if (!wochen) return;
+    // r7xm (12.11.2026, M2) : quand le SERVEUR mène cette famille (T40, 20261112402140,
+    // read_from["kraftstoff:alarm_server"] = "an", la même valeur que lit la RPC), le navigateur
+    // se tait : sinon chaque montant changé renvoyait la cloche (glocke_senden réécrit un texte
+    // changé) et deux porteurs balayaient le même préfixe. Absent ou autre valeur : comme avant.
+    if (schalterAn(KS_ALARM_SERVER_SCHALTER)) return;
     const g = verbrauchAlarmGlocken(wochen, { tt });
     tor.lauf(sollSignatur(g.lot, g.jeWoche), async () => {
       if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);
@@ -254,7 +262,7 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   return (
     <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">
       ⚠ {alarme.length} {tt("Mitarbeiter über der Wochenschätzung:")}{" "}
-      {alarme.slice(0, 4).map((a) => `${a.name} (+${zahl(a.abweichungPz)} %)`).join(", ")}
+      {alarme.slice(0, 4).map((a) => `${a.name} (+${zahl(a.abweichungPz)} %${restAn() && alarmKw(sortiert, a.weekTag, wochenTage) ? ` · ${alarmKw(sortiert, a.weekTag, wochenTage)}` : ""})`).join(", ")}
       {alarme.length > 4 ? " …" : ""}
       {onOeffnen && <button type="button" className="linkbtn" onClick={onOeffnen}>→ {tt("Verbrauch")}</button>}
     </div>

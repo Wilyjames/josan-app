@@ -23,7 +23,7 @@
 //  passage hors ligne puis en ligne d'un vrai téléphone, le cache du Service
 //  Worker) se prouve par une recette sur staging, pas par le banc de rendu.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { useCallback, useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js"; import { anrufHref } from "../lib/kontakt.js";
 import { kontoAktuell, gelesenVersion } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 : lecture KV OU portes serveur
 import {
@@ -150,7 +150,7 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
       }
       return r;
     } catch (e) {
-      if (lebt.current) setFehler(String((e && e.message) || e));
+      if (lebt.current) setFehler(klartextBreit(String((e && e.message) || e)));
       return null;
     } finally { if (lebt.current) { setLaeuft(false); neuLesen(); } }
   }, [sync, neuLesen]);
@@ -201,7 +201,7 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
       if (r?.refus) { setFehler(r.refus.text); return; }
       setVerwerfen(null); setFehler(""); neuLesen();
     } catch (e) {
-      if (lebt.current) setFehler(String((e && e.message) || e));
+      if (lebt.current) setFehler(klartextBreit(String((e && e.message) || e)));
     }
   };
   const wiederherstellen = async (id) => {
@@ -212,7 +212,7 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
       if (r?.refus) { setFehler(r.refus.text); return; }
       setFehler(""); neuLesen();
     } catch (e) {
-      if (lebt.current) setFehler(String((e && e.message) || e));
+      if (lebt.current) setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { holt.current = false; }
   };
 

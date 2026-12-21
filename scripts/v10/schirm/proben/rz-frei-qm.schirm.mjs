@@ -5,7 +5,7 @@
 //  Drehbuch v3 (la chaine T7 entiere, dix maillons, plus la QM-Ubersicht et
 //  l'Audit-Mappe) sortaient « frei » sans aucun pas.
 //
-//  CE QUI RESTE A LA MAIN DE WILFRID, ET QUE CETTE RECETTE NE CONTOURNE PAS :
+//  CE QUI RESTE A LA MAIN DE PROPRIETAIRE, ET QUE CETTE RECETTE NE CONTOURNE PAS :
 //  le compte de test `p-rolle-qm` et son profil Chrome n'existent pas encore
 //  (concept §11). Sans eux, la session ne s'ouvre pas et chaque geste sort
 //  BLOCKED en NOMMANT la session absente — jamais FAIL, parce que ce n'est pas

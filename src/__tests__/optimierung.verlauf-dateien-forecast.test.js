@@ -196,7 +196,7 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     expect(f.kostenGesamtCt).toBe(6000000);
     expect(f.margeSicherCt).toBe(1000000);
     expect(f.margeMoeglichCt).toBe(2500000);
-    expect(f.text).toContain("10.000,00 € Marge gesichert");
+    expect(f.text).toContain("10.000,00 € Restbudget");   // PN-09 : vorher « Marge gesichert »
     expect(f.text).toContain("bis 25.000,00 €");
   });
   it("UN NACHTRAG NON ACCORDÉ N'EST PAS DE LA RECETTE", () => {

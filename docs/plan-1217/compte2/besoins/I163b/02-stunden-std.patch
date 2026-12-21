@@ -1,0 +1,204 @@
+From 6857f50662629078e856e518839e8066d7f03e85 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 07:08:44 +0100
+Subject: [PATCH] =?UTF-8?q?I163b=20(2)=20:=20fix:ma=5Fplan=5Fstd=5F1219=20?=
+ =?UTF-8?q?=C3=A9tendue=20aux=20Stunden=20du=20MA=20=E2=80=94=20=C2=AB=20d?=
+ =?UTF-8?q?avon=208-h-Minimum=20+4:20=20Std.=20=C2=BB,=20jamais=20=C2=AB?=
+ =?UTF-8?q?=20h=20=C2=BB=20(maDesign2/stunden/Stunden.jsx=20l.=20289)=20;?=
+ =?UTF-8?q?=20AUS=20=3D=20page=20identique=20=C3=A0=20l'octet=20au=20code?=
+ =?UTF-8?q?=20d'avant=20(Chromium,=20sha=2000051290c9eae38d=20en=20UTC)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Ligne d'origine : Stunden.jsx l. 289 (Claude, ba-01 express2, 12.11). S'applique APRÈS besoins/I150e/02-maplan-std.patch (la clé et sa fiche).
+Paie : Stunden.jsx importe ../../../lib/woche.js, ../../../lib/lohn.js, ../../zeitbefund/maLohnSicht.js, ../../lohn/vertragsWochen.js,
+../../lohn/stundenkontoGutschrift.js — cités, non ouverts ; aucune de ces lignes touchée, aucun montant.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
+---
+ docs/schalter/fix-ma-plan-std-1219.md         |  18 +--
+ .../stunden-std.chromium.test.mjs             | 108 ++++++++++++++++++
+ src/modules/maDesign2/stunden/Stunden.jsx     |   4 +-
+ 3 files changed, 121 insertions(+), 9 deletions(-)
+ create mode 100644 scripts/c2-stunden-std/stunden-std.chromium.test.mjs
+
+diff --git a/docs/schalter/fix-ma-plan-std-1219.md b/docs/schalter/fix-ma-plan-std-1219.md
+index d88b2e651c..5e1dddc580 100644
+--- a/docs/schalter/fix-ma-plan-std-1219.md
++++ b/docs/schalter/fix-ma-plan-std-1219.md
+@@ -1,23 +1,27 @@
+-# `fix:ma_plan_std_1219` — le Plan du Mitarbeiter dit « Std. », jamais « h », dans l'en-tête de semaine
++# `fix:ma_plan_std_1219` — le Plan et les Stunden du Mitarbeiter disent « Std. », jamais « h » (en-tête de semaine, 8-h-Minimum)
+ 
+ **Clé** : `read_from["fix:ma_plan_std_1219"] = "an"` — AUS par défaut (absente), client seulement. Lue par
+ `src/modules/maDesign2/plan/Plan.jsx` (l'en-tête de semaine `.mx-wk-c small`, monté par `src/modules/ma/MaPlan.jsx` car `MQ2.plan` = true).
++I163b : lue aussi par `src/modules/maDesign2/stunden/Stunden.jsx` (l. 289, « davon 8-h-Minimum +4:20 h », `[data-testid="ma-stunden-boden"]`).
+ 
+-**Profil** : nur das Mitarbeiter-Konto (Reiter „Plan“) und wer die Ansicht eines Mitarbeiters öffnet (Büro, nur lesend); die Zahl bleibt gleich, nur die Einheit heißt „Std.“.
++**Profil** : nur das Mitarbeiter-Konto (Reiter „Plan“ und „Stunden“) und wer die Ansicht eines Mitarbeiters öffnet (Büro, nur lesend); die Zahl bleibt gleich, nur die Einheit heißt „Std.“.
+ 
+ **Empfehlung: an** — règle d'écran (« Std. » jamais « h »). Le banc `scripts/c2-maplan-std/maplan-std.chromium.test.mjs` montre,
+-clé AUS, « 14. – 20. Dez. 2026 · 3 Einsätze · 22:30 h » et, clé AN, « … · 22:30 Std. ».
++clé AUS, « 14. – 20. Dez. 2026 · 3 Einsätze · 22:30 h » et, clé AN, « … · 22:30 Std. ». Le banc `scripts/c2-stunden-std/stunden-std.chromium.test.mjs`
++montre, clé AUS, « davon 8-h-Minimum +4:20 h » et, clé AN, « davon 8-h-Minimum +4:20 Std. ».
+ 
+-**Rückweg** : clé absente ou ≠ "an" (y compris "aus", "AUS", "", false) → App identique : la page du Plan est identique à l'octet
++**Rückweg** : clé absente ou ≠ "an" (y compris "aus", "AUS", "", false) → App identique : la page du Plan et la page Stunden sont identiques à l'octet
+ (même sha dans le banc Chromium, et même sha que le code d'avant le correctif). Rien n'est écrit, aucune migration : rien ne reste en base.
+ 
+-**Ce que fait la clé AN** : seule l'unité de la somme d'heures de l'en-tête change (« h » → « Std. ») ; le nombre d'Einsätze, la somme
++**Ce que fait la clé AN** : seule l'unité de la somme d'heures de l'en-tête du Plan et celle du « 8-h-Minimum » des Stunden changent (« h » → « Std. ») ; le nombre d'Einsätze, la somme
+ (`fmtH`, `src/lib/format.js`) et tout le reste de la page sont inchangés (le banc compare la page AN à la page AUS, unité exceptée).
+ 
+ **Valeurs par défaut** : aucune valeur à poser — interrupteur (`schalterAn("fix:ma_plan_std_1219") === true`, source
+ `src/modules/maDesign2/plan/Plan.jsx`) ; les deux libellés sont écrits dans ce fichier.
+ 
+-**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La somme est une somme d'heures planifiées, pas un montant ; aucune paie n'est lue
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Les deux sommes sont des heures (planifiées ; minimum de 8 h), pas des montants ; aucune paie n'est lue
+ ni affichée par la clé.
+ 
+-**Banc** : `scripts/c2-maplan-std/maplan-std.chromium.test.mjs` (UTC et Europe/Berlin).
++**Banc** : `scripts/c2-maplan-std/maplan-std.chromium.test.mjs` et `scripts/c2-stunden-std/stunden-std.chromium.test.mjs` (UTC et Europe/Berlin).
++
++Relevé, hors de la clé : Stunden.jsx l. 288 (`<small>h</small>` sous « Netto-Arbeitsstunden ») et l. 289 (« zählt erst nach Prüfung … h ») gardent « h ».
+diff --git a/scripts/c2-stunden-std/stunden-std.chromium.test.mjs b/scripts/c2-stunden-std/stunden-std.chromium.test.mjs
+new file mode 100644
+index 0000000000..3a02d46723
+--- /dev/null
++++ b/scripts/c2-stunden-std/stunden-std.chromium.test.mjs
+@@ -0,0 +1,108 @@
++// ============================================================
++//  I163b · C2-STUNDEN-STD (compte 2, 19.12.2026) — clé fix:ma_plan_std_1219 (créée par I150e pour Plan.jsx), étendue à l'écran
++//  Stunden du Mitarbeiter (maDesign2/stunden/Stunden.jsx l. 289, `[data-testid="ma-stunden-boden"]`) : « davon 8-h-Minimum
++//  +4:00 Std. », jamais « h ». Preuve dans un VRAI Chromium, monde palette (seedPalette.stunden.js) décalé au 14.12.2026 :
++//   • AUS (absente, "aus", "AUS", "", false) : la page entière identique à l'octet (même sha) ;
++//   • AN ("an") : la page = la page AUS où SEULE l'unité de « 8-h-Minimum » passe de « h » à « Std. » ;
++//   • écran monté et non vide ; porte A61 remplie (faul est une fonction) ; 0 requête, 0 erreur de page.
++//  Paie : ce banc n'ouvre aucun fichier de paie ; Stunden.jsx importe ../../../lib/woche.js, ../../../lib/lohn.js,
++//  ../../zeitbefund/maLohnSicht.js et ../../lohn/* — l'assembleur les embarque, ce banc ne les lit ni ne les cite. Aucun montant.
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import crypto from "node:crypto";
++import process from "node:process";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
++import { chromiumOeffnen, einSkript } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const UHR = "2026-12-16T08:00:00Z";
++const SCHALTER = "fix:ma_plan_std_1219";
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
++import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
++appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });
++window.__porte = typeof __faul;
++import { Stunden } from "src/modules/maDesign2/stunden/Stunden.jsx";
++import { stundenPalette, PALETTE_MA_ID } from "src/modules/maDesign2/seedPalette.stunden.js";
++import { PALETTE_ICH } from "src/modules/maDesign2/seedPalette.plan.js";
++import { befundKarte } from "src/modules/zeitbefund/leser.js";
++// le monde palette décalé : sa KW 46 = 14.12.2026 ; la KW 49 (30.11.–04.12.) porte le mercredi 02.12. de 4 h (« h4 ») → 8-h-Minimum +4:00
++const W = stundenPalette(new Date("2026-12-14T00:00:00"));
++const DATEN = { weeks: W.weeks, stammdaten: { mitarbeiter: [W.mitarbeiter], vertragsWochenstunden: W.vertragsWochenstunden } };
++const BEFUND = befundKarte({ ist: W.ist, zeitbefunde: W.zeitbefunde });
++const ruhe = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => setTimeout(r, 40)), 40));
++window.__zeigen = async (karte) => {
++  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole: "mitarbeiter", maId: PALETTE_MA_ID }));
++  if (window.__root) window.__root.unmount();
++  const w = document.getElementById("wurzel"); w.innerHTML = "";
++  window.__root = createRoot(w);
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
++  window.__root.render(h(QueryClientProvider, { client: qc }, h(Stunden, { data: DATEN, name: PALETTE_ICH, befund: BEFUND, nurLesen: true })));
++  await ruhe(); await ruhe();
++  const s = w.querySelector('[data-testid="ma-stunden-boden"]');
++  return { html: w.innerHTML, text: w.innerText, boden: s ? s.textContent : null, porte: window.__porte };
++};
++`;
++// L'assemblage de _chromium.js#zusammensetzen à l'identique, plus import.meta.env FACTICE (src/supabase.js le lit au chargement).
++const ENV_FACTICE = JSON.stringify({ DEV: false, PROD: true, MODE: "production", VITE_SUPABASE_URL: "https://factice.invalid", VITE_SUPABASE_KEY: "factice",
++  VITE_SUPABASE_URL_PRODUKTION: "https://factice.invalid", VITE_SUPABASE_KEY_PRODUKTION: "factice", VITE_SUPABASE_URL_STAGING: "", VITE_SUPABASE_KEY_STAGING: "" });
++async function buendeln(quelle) {
++  const { rolldown } = await import("rolldown");
++  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".stunden-std-"));
++  const eingang = path.join(dir, "eingang.jsx");
++  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
++  try {
++    return await einSkript((zusatz) => rolldown({ input: eingang,
++      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
++      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
++        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" }));
++  } catch (e) { const g = String((e && e.message) || e).split("\n")[0]; return `window.__buendelFehler = ${JSON.stringify(g)}; throw new Error(${JSON.stringify(g)});`; }
++  finally { fs.rmSync(dir, { recursive: true, force: true }); }
++}
++const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
++const R = { absente: {}, aus: { [SCHALTER]: "aus" }, AUS: { [SCHALTER]: "AUS" }, vide: { [SCHALTER]: "" }, false: { [SCHALTER]: false }, an: { [SCHALTER]: "an" } };
++let b, ERG = { anfragen: 0, fehler: [], r: {} };
++beforeAll(async () => {
++  const c = await chromiumOeffnen();
++  b = c.browser ? { browser: c.browser, skript: await buendeln(BUEHNE) } : { grund: c.grund };
++  if (!b.browser) return;
++  const page = await seite(b, { breite: 390, dunkel: false });
++  await page.clock.setFixedTime(new Date(UHR));
++  ERG.lade = page.fehler.slice();
++  // les écrans `faul()` (lazy) se chargent au premier rendu : on rend jusqu'à ce que la page ne change plus (comme t36/e2)
++  let vorher = "";
++  for (let runde = 0; runde < 30; runde++) { const r = await page.evaluate((x) => window.__zeigen(x), {}); if (r.html === vorher) break; vorher = r.html; }
++  for (const [n, k] of Object.entries(R)) ERG.r[n] = await page.evaluate((x) => window.__zeigen(x), k);
++  if (process.env.STUNDEN_STD_AUS) fs.writeFileSync(process.env.STUNDEN_STD_AUS, JSON.stringify(Object.fromEntries(Object.entries(ERG.r).map(([n, r]) => [n, { boden: r.boden, sha: sha(r.html), text: r.text.slice(0, 400) }])), null, 1));
++  ERG.anfragen = page.anfragen.length; ERG.fehler = page.fehler.slice();
++  await page.context().close();
++}, 600000);
++afterAll(async () => { if (b && b.browser) await b.browser.close(); });
++
++describe("I163b · fix:ma_plan_std_1219 — Stunden : « davon 8-h-Minimum … Std. » (Chromium)", () => {
++  it("la scène s'assemble ; porte A61 : faul est une fonction ; 0 requête, 0 erreur de page", () => {
++    expect(b.browser, b.grund).toBeTruthy();
++    expect(b.skript).not.toMatch(/__buendelFehler/);
++    expect(ERG.r.absente.porte).toBe("function");
++    expect(ERG.anfragen).toBe(0);
++    expect(ERG.fehler).toEqual([]);
++  });
++  it("écran monté et non vide : les heures du mois, le minimum de 8 h", () => {
++    for (const r of Object.values(ERG.r)) { expect(r.text.length).toBeGreaterThan(200); expect(r.text).toMatch(/Netto-Arbeitsstunden/); expect(r.boden).toBeTruthy(); }
++  });
++  it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet, « h » comme avant", () => {
++    for (const n of ["aus", "AUS", "vide", "false"]) expect(sha(ERG.r[n].html), n).toBe(sha(ERG.r.absente.html));
++    expect(ERG.r.absente.boden).toMatch(/^davon 8-h-Minimum \+\d+:\d{2} h$/);
++  });
++  it("AN : « Std. », jamais « h » — et rien d'autre ne change dans la page", () => {
++    expect(ERG.r.an.boden).toMatch(/^davon 8-h-Minimum \+\d+:\d{2} Std\.$/);
++    const aus = ERG.r.absente;
++    expect(ERG.r.an.html).toBe(aus.html.replace(aus.boden, aus.boden.replace(/ h$/, " Std.")));
++  });
++});
+diff --git a/src/modules/maDesign2/stunden/Stunden.jsx b/src/modules/maDesign2/stunden/Stunden.jsx
+index 0f64896a7f..4884342f91 100644
+--- a/src/modules/maDesign2/stunden/Stunden.jsx
++++ b/src/modules/maDesign2/stunden/Stunden.jsx
+@@ -23,7 +23,7 @@ import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../..
+ import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit } from "./gemeldet.js";
+ import { sGet, sGetStand } from "../../../lib/storage.js";   // Z1 audit-fix 13.12 : sGetStand dit si la lecture est tombée (« Nicht gelesen » au lieu d'une fausse valeur)
+ import { PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";   // n°38 : maByName passe par stundenFiche (aide locale du composant)
+-import { funktionKurz } from "../../../lib/funktionen.js";
++import { funktionKurz } from "../../../lib/funktionen.js"; import { schalterAn as stundenStdAn } from "../../../lib/schalterKarte.js";   /* I163b : fix:ma_plan_std_1219 (AUS : « h » comme avant) */
+ import { urlaubAnspruchStandardFest, urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11, verwaltung:urlaub_saisie_fest) : AUS = urlaubsAnspruchStandard (prod)
+ import { spiegelFuer } from "../../zeitbefund/spiegel.js";
+ import { istGeprueft } from "../../zeitbefund/maRecht.js"; import { geprueftNichtFrei, maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
+@@ -286,7 +286,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
+           </div>
+           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
+           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
+-          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
++          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} {stundenStdAn("fix:ma_plan_std_1219") === true ? "Std." : "h"}</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
+         </section>
+   );
+   const kpis = (
+-- 
+2.43.0
+

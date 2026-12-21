@@ -48,7 +48,7 @@ import {
 
 const ADMIN = { art: "dispo", drole: "master" };
 const LOHN = { art: "dispo", drole: "lohn" };
-const MA = { art: "ma", id: "dorian-hellmann" };
+const MA = { art: "ma", id: "enno-sandmark" };
 
 const PF_SRC = readFileSync(new URL("../modules/notifications/postfach.js", import.meta.url), "utf8");
 const GLOCKE_SRC = readFileSync(
@@ -65,7 +65,7 @@ const POST = [
     titel: "Tankbeleg fehlt", created_at: "2026-10-21T09:00:00.000Z" },
   { id: "p-alle-ma", an: "ma:*", typ: "anschlag", prioritaet: "info",
     titel: "Anschlag", created_at: "2026-10-22T08:00:00.000Z" },
-  { id: "p-dorian", an: "ma:dorian-hellmann", typ: "schicht_zuweisung", prioritaet: "kritisch",
+  { id: "p-dorian", an: "ma:enno-sandmark", typ: "schicht_zuweisung", prioritaet: "kritisch",
     titel: "Schicht zugewiesen", created_at: "2026-10-22T09:00:00.000Z" },
   { id: "p-samir", an: "ma:samir-khaled", typ: "schicht_aenderung", prioritaet: "kritisch",
     titel: "Schicht geändert", created_at: "2026-10-22T10:00:00.000Z" },
@@ -75,7 +75,7 @@ const POST = [
 
 /** L'état lu de CHACUN, rangé sous son propre carnet (n°54 : la lecture est
  *  personnelle). Dorian a lu sa Schicht ; personne d'autre n'a rien lu. */
-const STATUS = { "ma:dorian-hellmann": { "p-dorian": { g: "2026-10-22T11:00:00.000Z" } } };
+const STATUS = { "ma:enno-sandmark": { "p-dorian": { g: "2026-10-22T11:00:00.000Z" } } };
 
 async function postKleben() {
   await sSet(KV_NOTIF_V2_KEY, POST);
@@ -85,7 +85,7 @@ async function postKleben() {
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); // le chemin KV : celui qui tourne en production
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   _resetDemo && _resetDemo();
   await postKleben();
 });
@@ -104,7 +104,7 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
       .toBe("dispo:master");
     for (const drole of Object.keys(DISPO_ALLOW))
       expect(ids, `la boîte du profil ${drole} manque`).toContain("dispo:" + drole);
-    expect(ids, "« même les Mitarbeiter doivent avoir leur Postfach »").toContain("ma:dorian-hellmann");
+    expect(ids, "« même les Mitarbeiter doivent avoir leur Postfach »").toContain("ma:enno-sandmark");
     expect(ids, "le Mitarbeiter d'à côté aussi").toContain("ma:samir-khaled");
     expect(ids, "la cinquième forme d'adresse a sa boîte").toContain("konto:k-7731");
     expect(new Set(ids).size, "aucune boîte en double").toBe(ids.length);
@@ -118,7 +118,7 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
 
   it("il SAIT tout : l'état lu qu'il consulte est celui du PROPRIÉTAIRE, pas le sien", async () => {
     const union = await postfachUnion();
-    const dorian = postfachFilter(union, "ma:dorian-hellmann").find((n) => n.id === "p-dorian");
+    const dorian = postfachFilter(union, "ma:enno-sandmark").find((n) => n.id === "p-dorian");
     expect(dorian.gelesen_am, "Dorian a lu sa Schicht : l'Administrator doit le voir")
       .toBe("2026-10-22T11:00:00.000Z");
     const samir = postfachFilter(union, "ma:samir-khaled").find((n) => n.id === "p-samir");
@@ -133,15 +133,15 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
 describe("SIM5 · Postfach — un Mitarbeiter ne voit que le sien", () => {
   it("une seule boîte, la sienne — ni le général, ni celle du voisin", () => {
     const boxen = postfaecherFuer(MA, { adressen: POST.map((n) => n.an) });
-    expect(boxen.map((b) => b.id)).toEqual(["ma:dorian-hellmann"]);
+    expect(boxen.map((b) => b.id)).toEqual(["ma:enno-sandmark"]);
     expect(boxen[0].eigen, "sa boîte est la SIENNE : tous les gestes y restent armés").toBe(true);
-    expect(postfachId(MA)).toBe("ma:dorian-hellmann");
+    expect(postfachId(MA)).toBe("ma:enno-sandmark");
     expect(istAllesSeher(MA)).toBe(false);
   });
 
   it("sa boîte porte ce qui lui est adressé ET la diffusion `ma:*` — rien du voisin", async () => {
     const union = await postfachUnion();
-    expect(postfachFilter(union, "ma:dorian-hellmann").map((n) => n.id).sort())
+    expect(postfachFilter(union, "ma:enno-sandmark").map((n) => n.id).sort())
       .toEqual(["p-alle-ma", "p-dorian"]);
     expect(postfachFilter(union, "ma:samir-khaled").map((n) => n.id).sort())
       .toEqual(["p-alle-ma", "p-samir"]);
@@ -163,7 +163,7 @@ describe("SIM5 · Postfach — un profil ne voit que sa boîte", () => {
     expect(ids).toEqual(["dispo:lohn"]);
     expect(ids, "le Postfach général est la vue de l'Administrator SEUL").not.toContain(ALLGEMEIN);
     expect(ids).not.toContain("dispo:kraftstoff");
-    expect(ids).not.toContain("ma:dorian-hellmann");
+    expect(ids).not.toContain("ma:enno-sandmark");
   });
 
   it("sa boîte = son domaine + le tronc commun, et rien d'autre", async () => {
@@ -191,7 +191,7 @@ describe("SIM5 · Postfach — un profil ne voit que sa boîte", () => {
 
   it("chaque boîte porte son nom d'écran, jamais un identifiant nu", () => {
     expect(postfachLabel({ id: "dispo:lohn", art: "dispo" })).toContain(DROLE_LABEL.lohn);
-    expect(postfachLabel({ id: "ma:dorian-hellmann", art: "ma" })).toContain("dorian-hellmann");
+    expect(postfachLabel({ id: "ma:enno-sandmark", art: "ma" })).toContain("enno-sandmark");
     expect(postfachLabel({ id: ALLGEMEIN, art: "allgemein" })).toBe("Allgemeines Postfach");
   });
 });
@@ -210,7 +210,7 @@ describe("SIM5 · Postfach — consulter la boîte d'un autre n'écrit RIEN", ()
     // la lecture complète du Postfach général, puis trois boîtes étrangères
     const union = await postfachUnion();
     postfachFilter(union, ALLGEMEIN);
-    postfachFilter(union, "ma:dorian-hellmann");
+    postfachFilter(union, "ma:enno-sandmark");
     postfachFilter(union, "ma:samir-khaled");
     postfachFilter(union, "dispo:lohn");
     postfachFilter(union, "konto:k-7731");
@@ -239,9 +239,9 @@ describe("SIM5 · Postfach — consulter la boîte d'un autre n'écrit RIEN", ()
       "sa propre boîte n'est pas étrangère : l'écran d'hier garde tous ses gestes").toBe(false);
     expect(istFremdesPostfach(ADMIN, ALLGEMEIN),
       "le général porte le courrier des autres : consultation pure").toBe(true);
-    expect(istFremdesPostfach(ADMIN, "ma:dorian-hellmann")).toBe(true);
+    expect(istFremdesPostfach(ADMIN, "ma:enno-sandmark")).toBe(true);
     expect(istFremdesPostfach(ADMIN, "dispo:lohn")).toBe(true);
-    expect(istFremdesPostfach(MA, "ma:dorian-hellmann")).toBe(false);
+    expect(istFremdesPostfach(MA, "ma:enno-sandmark")).toBe(false);
   });
 });
 
@@ -320,7 +320,8 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
 //  Verlauf `notification_erinnerung` qui NOMME le lecteur — l'inverse exact
 //  de « toutes les traces de l'admin sont invisibles ».
 // ============================================================
-import { aktionenFuer } from "../modules/notifications/logic.js";
+import { aktionenFuer, POSTFACH_OHNE_ZIEL_SCHALTER } from "../modules/notifications/logic.js";
+import { _readFromFuerBank } from "../data/backendFlag.js";
 import { _kvBackend } from "../modules/notifications/repository.js";
 
 const KRITISCH = { id: "p-samir", an: "ma:samir-khaled", typ: "schicht_aenderung",
@@ -336,42 +337,106 @@ describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", 
     const k = arten(aktionenFuer(KRITISCH));
     expect(k, "un kritisch sans accusé reçoit « Zur Kenntnis genommen »").toContain("bestaetigen");
     expect(k).toContain("snooze");
-    const zuweisung = arten(aktionenFuer({ id: "z1", an: "ma:samir-khaled",
-      typ: "schicht_zuweisung", prioritaet: "wichtig", titel: "Schicht",
-      deadline: "2099-01-01T00:00:00.000Z" }));
-    expect(zuweisung, "une Zuweisung à venir offre les trois").toContain("bestaetigen");
+    //  RÉÉCRITURE DÉCLARÉE — 14.11.2026, couloir RAPPELS. Ce cas portait sur une
+    //  `schicht_zuweisung` SANS `ziel` et affirmait qu'elle « offre les trois ».
+    //  Le code ne l'a jamais fait depuis l'exception du 14.11 (logic.js,
+    //  SCHICHT_OHNE_ZIEL) : sans cible de Schicht, ni Bestätigen ni Ablehnen,
+    //  seulement le repli « Im Plan öffnen ». Mon décor était faux, pas le code.
+    //  Le contrôle négatif n'est pas perdu, il est DOUBLÉ : la Zuweisung qui
+    //  porte sa cible offre bien les trois (c'est le Wortlaut du 18.07, registre
+    //  logic.test.js l.282), et celle qui n'en a pas est mesurée telle qu'elle est.
+    const mitZiel = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung",
+      prioritaet: "wichtig", titel: "Schicht", ziel: { tab: "plan" },
+      deadline: "2099-01-01T00:00:00.000Z" };
+    const zuweisung = arten(aktionenFuer(mitZiel));
+    expect(zuweisung, "une Zuweisung à venir QUI PORTE SA CIBLE offre les trois").toContain("bestaetigen");
     expect(zuweisung).toContain("ablehnen");
     expect(zuweisung).toContain("snooze");
+    const { ziel, ...ohneZiel } = mitZiel;
+    const sansCible = arten(aktionenFuer(ohneZiel));
+    expect(sansCible, "sans cible, on n'offre pas ce qu'on ne sait pas tenir").not.toContain("bestaetigen");
+    expect(sansCible).not.toContain("ablehnen");
+    expect(sansCible, "mais le repli « Im Plan öffnen » EST peint, et un snooze avec").toEqual(["nav", "snooze"]);
   });
 
   it("estampillé `nurAnsicht`, plus AUCUN geste d'écriture — et l'ouverture reste", () => {
-    for (const n of [{ ...POST[0], gelesen_am: null }, KRITISCH,
+    //  14.11.2026 : les deux décors de Schicht portent désormais leur `ziel`.
+    //  Sans cela, le retrait du repli (décision M4) les rendrait VIDES et le
+    //  `every` ci-dessous serait vrai faute de contenu — un garde qui devient
+    //  vert par accident ne garde rien. Le cas sans cible est mesuré, lui, par
+    //  le cas suivant. La dernière ligne de la boucle l'exige explicitement.
+    for (const n of [{ ...POST[0], gelesen_am: null }, { ...KRITISCH, ziel: { tab: "schichten" } },
       { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
-        titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" }]) {
+        titel: "Schicht", ziel: { tab: "plan" }, deadline: "2099-01-01T00:00:00.000Z" }]) {
       const a = arten(aktionenFuer({ ...n, nurAnsicht: true }));
       expect(a, `bestaetigen encore offert sur ${n.id}`).not.toContain("bestaetigen");
       expect(a, `ablehnen encore offert sur ${n.id}`).not.toContain("ablehnen");
       expect(a, `snooze encore offert sur ${n.id}`).not.toContain("snooze");
       expect(a, `antworten encore offert sur ${n.id}`).not.toContain("antworten");
       expect(a.every((k) => k === "nav"), "seule l'ouverture survit").toBe(true);
+      if (n.ziel) expect(a, `l'ouverture a disparu sur ${n.id}`).toEqual(["nav"]);
     }
   });
 
-  it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen »", () => {
+  it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen » — DANS LES DEUX ÉTATS", () => {
+    //  Un avis qui porte SA cible n'est pas concerné par l'interrupteur : son
+    //  ouverture survit sous AUS comme sous AN.
     const mitZiel = { ...KRITISCH, ziel: { tab: "schichten" } };
-    expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }))).toEqual(["nav"]);
-    expect(aktionenFuer({ ...mitZiel, nurAnsicht: true })[0].ziel).toEqual({ tab: "schichten" });
-    // sans cible, rien à ouvrir — donc rien, et surtout pas un geste d'écriture
-    expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true })).toEqual([]);
+    for (const an of [false, true]) {
+      expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }, { an })), `état an=${an}`).toEqual(["nav"]);
+      expect(aktionenFuer({ ...mitZiel, nurAnsicht: true }, { an })[0].ziel).toEqual({ tab: "schichten" });
+    }
+  });
+
+  //  ------------------------------------------------------------
+  //  L'INTERRUPTEUR `notifications:postfach_ohne_ziel_kein_plan` (14.11, 18:07Z).
+  //  J'avais soutenu qu'aucune clé n'était nécessaire « parce que rien ne monte
+  //  cet écran ». FAUX, mesuré par DIAG : App.jsx monte <NotificationBell>
+  //  (l.5580, l.19833) → NotificationBell.jsx l.14/60 appelle usePostfach, qui
+  //  vit DANS postfach.js (l.300) — le fichier que mon grep avait exclu, d'où mon
+  //  erreur → postfach.js:120 estampille nurAnsicht → NotificationCenter.jsx:231
+  //  appelle aktionenFuer. C'est donc un comportement d'écran neuf : clé AUS.
+  //  AUS = l'écran d'aujourd'hui, octet pour octet. AN = la décision de M4.
+  //  ------------------------------------------------------------
+  it("AUS (le Standard) : l'écran d'aujourd'hui — le repli « Im Plan öffnen » SURVIT", () => {
+    const a = aktionenFuer({ ...KRITISCH, nurAnsicht: true }, { an: false });
+    expect(arten(a), "sous AUS, l'ouverture de repli reste").toEqual(["nav"]);
+    expect(a[0].key).toBe("plan");
+    expect(a[0].ziel).toEqual({ tab: "plan" });
+    const z = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" };
+    expect(arten(aktionenFuer({ ...z, nurAnsicht: true }, { an: false }))).toEqual(["nav"]);
+  });
+
+  it("AN : la décision de M4 — sans cible, plus rien, et surtout pas un geste d'écriture", () => {
+    expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true }, { an: true })).toEqual([]);
+    const z = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" };
+    expect(arten(aktionenFuer(z)), "dans SA boîte le repli reste, dans les deux états").toContain("nav");
+    expect(aktionenFuer({ ...z, nurAnsicht: true }, { an: true }), "dans celle d'un autre, plus rien").toEqual([]);
+  });
+
+  it("la VRAIE porte est bien la clé : sans surcharge, c'est `read_from` qui décide", () => {
+    //  Pas seulement la surcharge d'essai : on passe par le même chemin que l'app
+    //  (schalterAn → read_from), pour qu'un banc vert ne prouve pas qu'une option.
+    try {
+      _readFromFuerBank(null);
+      expect(arten(aktionenFuer({ ...KRITISCH, nurAnsicht: true })), "read_from absent = AUS").toEqual(["nav"]);
+      _readFromFuerBank({ [POSTFACH_OHNE_ZIEL_SCHALTER]: "aus" });
+      expect(arten(aktionenFuer({ ...KRITISCH, nurAnsicht: true })), "toute autre valeur = AUS").toEqual(["nav"]);
+      _readFromFuerBank({ [POSTFACH_OHNE_ZIEL_SCHALTER]: "an" });
+      expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true }), "la valeur EIN est « an »").toEqual([]);
+    } finally { _readFromFuerBank(null); }
+    expect(POSTFACH_OHNE_ZIEL_SCHALTER, "le nom de la clé est déclaré, pas deviné").toBe("notifications:postfach_ohne_ziel_kein_plan");
   });
 
   it("l'estampille vit sur la COPIE de lecture, jamais dans le magasin", async () => {
     const vorher = JSON.stringify(MEM["state:notifv2"]);
     const union = await postfachUnion();
-    const fremd = postfachFilter(union, "ma:dorian-hellmann", { fremd: true });
+    const fremd = postfachFilter(union, "ma:enno-sandmark", { fremd: true });
     expect(fremd.length).toBeGreaterThan(0);
     expect(fremd.every((n) => n.nurAnsicht === true), "chaque avis d'une boîte étrangère").toBe(true);
-    expect(postfachFilter(union, "ma:dorian-hellmann").some((n) => n.nurAnsicht),
+    expect(postfachFilter(union, "ma:enno-sandmark").some((n) => n.nurAnsicht),
       "la boîte PROPRE n'est pas estampillée — tous ses gestes restent armés").toBe(false);
     expect(JSON.stringify(MEM["state:notifv2"]), "l'estampille a fui dans le magasin").toBe(vorher);
     expect((await sGetTest(KV_NOTIF_V2_KEY)).some((n) => n.nurAnsicht)).toBe(false);
@@ -393,7 +458,7 @@ describe("SIM5 · Postfach ⑥ — pourquoi la barrière est le seul rempart", (
   it("`erinnern` appelé pour l'avis d'un AUTRE écrit : par id seul, sans destinataire", async () => {
     // semé par la VRAIE porte d'émission, comme le banc SPUR de la maison
     const frist = new Date(Date.now() + 3600000).toISOString();
-    await _kvBackend.sende({ id: "ctrl-dorian", an: "ma:dorian-hellmann", typ: "schicht_kritisch",
+    await _kvBackend.sende({ id: "ctrl-dorian", an: "ma:enno-sandmark", typ: "schicht_kritisch",
       prioritaet: "kritisch", titel: "Kritische Schicht", deadline: frist });
     const vorher = JSON.stringify(MEM["state:notifv2"]);
     await _kvBackend.erinnern(ADMIN, "ctrl-dorian", 3); // l'avis de Dorian, par l'Administrator
@@ -437,9 +502,9 @@ describe("SIM5 · Postfach ⑥ — la barrière d'écriture du panneau", () => {
     vi.doMock("../modules/notifications/hooks.js", () => ({ useNotifications: () => gesten }));
     vi.doMock("../modules/notifications/postfach.js", async (orig) => ({
       ...(await orig()),
-      usePostfach: () => ({ box: fremd ? "ma:dorian-hellmann" : "dispo:master", setBox: () => {},
+      usePostfach: () => ({ box: fremd ? "ma:enno-sandmark" : "dispo:master", setBox: () => {},
         boxen: [{ id: "dispo:master", art: "dispo", eigen: true },
-          { id: "ma:dorian-hellmann", art: "ma", eigen: false }],
+          { id: "ma:enno-sandmark", art: "ma", eigen: false }],
         eigen: "dispo:master", fremd, liste: fremd ? [] : null, laedt: false }),
     }));
     const panel = vi.fn(() => null);
@@ -472,7 +537,7 @@ describe("SIM5 · Postfach ⑥ — la barrière d'écriture du panneau", () => {
   it("dans une boîte étrangère, `onAktion` refuse bestaetigen, ablehnen et snooze", async () => {
     const { props, gesten } = await panelProps({ fremd: true });
     expect(typeof props.onAktion, "le panneau doit garder un handler : `nav` reste").toBe("function");
-    const n = { id: "p-dorian", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
+    const n = { id: "p-dorian", an: "ma:enno-sandmark", typ: "schicht_zuweisung",
       prioritaet: "kritisch", titel: "Schicht zugewiesen" };
     await props.onAktion(n, { kind: "bestaetigen" });
     await props.onAktion(n, { kind: "ablehnen" }, { grund: "nein" });

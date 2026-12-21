@@ -4,6 +4,7 @@
 // cohérent avec les Anfragen Kraftstoff, et intégration : le Stepper ④ /
 // Leitstand lisent la MÊME liste via kraftstoffRepository.fahrzeuge().
 import { describe, it, expect, beforeEach } from "vitest";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";   // BA-05 / FZ-04 : la fenêtre de minuit
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -35,7 +36,7 @@ describe("speichern — ajout & édition", () => {
     await expect(fuhrparkRepository.speichern({ kennzeichen: "gg-js  42", typ: "bus" }))
       .rejects.toThrow(/bereits vergeben/);
     // édition de soi-même : ok, et la Zuordnung existante est conservée
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
@@ -110,7 +111,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: new Date().toISOString().slice(0, 10), bis: null });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: berlinTag(new Date()), bis: null });  // jour de Berlin, comme `zuordnen` (bancs datés, A.q-waechter)
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(1);
@@ -142,7 +143,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     // Le bis se CALCULE : ecrit en dur ("2026-09-01"), il est passe DERRIERE le von
     // (= aujourd hui) le 2 septembre, et la regle « Bis muss nach Von liegen » a
     // refuse a juste titre. Le test etait faux, pas la regle.
-    const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    const morgen = berlinTagPlus(berlinTag(new Date()), 1);
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: morgen });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.find((z) => z.id === offen.id).bis).toBeTruthy();
@@ -214,7 +215,7 @@ describe("seed démo — le banc de recette", () => {
     const u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(3);
     const alt = u.zuordnungen.find((z) => z.bis);
-    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "milan-alder" });
+    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "sverre-morgental" });
   });
 
   it("le Crafter (Bus SANS Verbrauch propre) lit l'Einstellung 12,5 l/100 km", async () => {
@@ -232,7 +233,7 @@ describe("seed démo — le banc de recette", () => {
     for (const id of ["fz-caddy", "fz-corsa", "fz-crafter"])
       expect(l.some((f) => f.id === id)).toBe(true);
     // le véhicule zugeordnet du MA démo est proposé d'office au Stepper
-    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("dorian-hellmann");
+    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("enno-sandmark");
     // la liste est identique à celle du repository fuhrpark
     expect(l).toEqual(await fuhrparkRepository.liste());
   });

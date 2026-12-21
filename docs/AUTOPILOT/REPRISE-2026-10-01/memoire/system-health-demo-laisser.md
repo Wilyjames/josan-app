@@ -1,6 +1,6 @@
 ---
 name: system-health-demo-laisser
-description: "30.09 : sur le banc ?dev=dispo, System-Health montre deux Fehler INVENTÉS (seedeDemoDiagnose) et deux Achtung de démo ; Wilfrid : « si c est juste en demo il faut laisser »"
+description: "30.09 : sur le banc ?dev=dispo, System-Health montre deux Fehler INVENTÉS (seedeDemoDiagnose) et deux Achtung de démo ; Proprietaire : « si c est juste en demo il faut laisser »"
 metadata:
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-30T09:58:47.228Z
 ---
 
-Le 30.09 au matin, Wilfrid a lu System-Health dans le volet navigateur ouvert sur le banc (`localhost:5173/?dev=dispo`). Il a demandé de corriger les « Fehler & Bugs », l'« Achtung » de Synchronisation / Echtzeit et celui de Supabase-Speicher. Les trois naissent du mode démo.
+Le 30.09 au matin, Proprietaire a lu System-Health dans le volet navigateur ouvert sur le banc (`localhost:5173/?dev=dispo`). Il a demandé de corriger les « Fehler & Bugs », l'« Achtung » de Synchronisation / Echtzeit et celui de Supabase-Speicher. Les trois naissent du mode démo.
 
 **Fehler & Bugs.** `seedeDemoDiagnose()` (src/modules/diagnose/errorLog.js) sème à chaque démo un faux avertissement mémoire et deux faux Fehler : un TypeError dans `Cockpit.jsx:1042`, fichier qui n'existe pas, et un délai dépassé de l'import Excel. Ces entrées n'atteignent jamais le vrai journal de l'appareil, pour trois raisons :
 - en démo, `persist()` n'écrit rien ;
@@ -23,13 +23,13 @@ Les autres signaux orange de cet écran viennent aussi de la démo :
 - les 67 constats de la Sentinelle sont les semis écrits avant le premier geste ;
 - les deux Befunde sont calculés sur les données de démo.
 
-Réponse de Wilfrid : « si c est juste en demo il faut laisser ». Rien n'a été modifié.
+Réponse de Proprietaire : « si c est juste en demo il faut laisser ». Rien n'a été modifié.
 
 **Why:** un signal qui n'existe qu'en démo ne gêne pas l'exploitation. Le changer toucherait des bancs qui épinglent ce comportement (logic.test, errorLog.test, vt10f-diagnose-admin). Le volet navigateur est partagé : un écran du banc peut passer pour la production.
 
 **How to apply:**
 - Devant une erreur de System-Health, chercher d'abord si elle naît de la démo (`seedeDemo*`, `DEMO`, `?dev=`).
 - Si oui, dire d'où elle vient et ne rien corriger sans nouvel ordre.
-- Pour la production, demander le texte exact affiché sur l'appareil de Wilfrid : le journal vit dans le localStorage de chaque appareil.
+- Pour la production, demander le texte exact affiché sur l'appareil de Proprietaire : le journal vit dans le localStorage de chaque appareil.
 
 Voir [[verifier-un-ecran-en-local-dev-dispo]], [[un-verdict-ne-parle-pas-au-nom-de-l-app]].

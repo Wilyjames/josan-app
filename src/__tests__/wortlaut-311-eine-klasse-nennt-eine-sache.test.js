@@ -19,7 +19,7 @@
 //  `padding-right:0` là où leur propre règle écrit `9px 13px`, tous en
 //  `flex-direction:column`, tous bornés à `max-width:666,2px`. Deux d'entre
 //  eux tombaient exactement sur le plancher de 44 px du pouce, c'est-à-dire
-//  que leur libellé touchait les deux bords. C'est ce que Wilfrid a
+//  que leur libellé touchait les deux bords. C'est ce que Proprietaire a
 //  photographié et appelé une honte.
 //
 //  POURQUOI AUCUNE SURCHARGE. On pouvait rendre son rembourrage au bouton

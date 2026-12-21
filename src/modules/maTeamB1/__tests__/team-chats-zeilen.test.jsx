@@ -24,7 +24,7 @@ const EIN = {
 
 describe("Team MA · Chats branché", () => {
   const z = chatsZeilen(EIN);
-  // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:12Z), remplace l ordre de la maquette : d abord les fils Baustelle (plus recent en tete),
+  // FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:12Z), remplace l ordre de la maquette : d abord les fils Baustelle (plus recent en tete),
   // puis toutes les autres conversations par dernier message (sans message en dernier) ; l annuaire Abteilungen est a part.
   it("d'abord le chantier (Baustellen, plus récent en tête), puis les autres conversations par dernier message", () => {
     expect(z.map((x) => x.titel)).toEqual(["BS-014 Nordring", "BS-021 Hafenblock", "BS-009 Alt", "Disposition", "Alle Mitarbeiter", "LN-Management", "Unterweisung Gleisbereich", "Einsatzleitung"]);
@@ -34,7 +34,7 @@ describe("Team MA · Chats branché", () => {
     expect(by["bau:k-bs014"]).toMatchObject({ vorschau: "MA-17: Signalhorn für Posten 2 fehlt noch.", zeit: "06:58", ungelesen: 1 });
     expect(by.alle).toMatchObject({ ungelesen: 1, dringend: true, zeit: "06:24" });
     expect(by["gruppe:g1"]).toMatchObject({ art: "unterweisung", ungelesen: 2, zeit: "Gestern" });   // G7 : les confirmations dues
-    // FIX-TEAM 09.11 (ordre de Wilfrid) : la couleur et le pictogramme de LA table partagee, plus la teinte pale des initiales
+    // FIX-TEAM 09.11 (ordre de Proprietaire) : la couleur et le pictogramme de LA table partagee, plus la teinte pale des initiales
     expect(by["abt:ln"]).toMatchObject({ vorschau: "Leistungsnachweis abgelehnt", farbe: ABTEILUNG_IKONEN.ln.farbe, ikone: ABTEILUNG_IKONEN.ln.pfad, motiv: "Dokument" });
     expect(by.dispo).toMatchObject({ ungelesen: 1, vorschau: "Verfügbarkeit für KW 47 melden" });   // msgs d'un autre MA : ignoré
     expect(chatsZahlen(z)).toEqual({ chats: 5, archiviert: 1 });
@@ -52,10 +52,10 @@ describe("Team MA · Chats branché", () => {
   it("la vue convertie rend les lignes, le héros et les compteurs ; rien de la démo", () => {
     const held = { konvId: "k-bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false };
     const h = renderToStaticMarkup(<TeamChats zeilen={z} zahlen={{ ...chatsZahlen(z), fuerDich: 14, mitteilungen: 20 }} held={held} />);
-    // FIX-TEAM 09.11 (décision A/Wilfrid : « ne montrer que les fils qui ont des messages ») : Einsatzleitung, sans message ni non-lu, n'est plus une ligne
+    // FIX-TEAM 09.11 (décision A/Proprietaire : « ne montrer que les fils qui ont des messages ») : Einsatzleitung, sans message ni non-lu, n'est plus une ligne
     expect((h.match(/class="mx-trow( mx-team-unread)?"/g) || []).length).toBe(6);   // l'archivée n'est pas dans la liste
     expect(h).not.toMatch(/class="mx-trow[^"]*" data-a="w-open" data-v="abt:einsatzleitung"/);   // pas une ligne de conversation…
-    expect(h).toMatch(/data-v="abt:einsatzleitung" data-verz="1"/);   // …mais dans l annuaire « Abteilungen » (ordre de Wilfrid)
+    expect(h).toMatch(/data-v="abt:einsatzleitung" data-verz="1"/);   // …mais dans l annuaire « Abteilungen » (ordre de Proprietaire)
     expect(h).toContain("Heute · 07:00–16:00");
     expect(h).toContain("4 überfällig");
     expect(h).toMatch(/Chats<i>5<\/i>/);

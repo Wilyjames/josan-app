@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (02 h 50) · WILFRID — « à Material › Verlauf il faut arranger
+//  06.09.2026 (02 h 50) · PROPRIETAIRE — « à Material › Verlauf il faut arranger
 //  les écritures, et storniert ne se voit pas bien ».
 //
 //  CE QUE L'ÉCRAN FAISAIT : le journal des mouvements empilait dans UNE cellule

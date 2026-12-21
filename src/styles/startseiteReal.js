@@ -92,6 +92,7 @@ button.sx-zeile{cursor:pointer;transition:background-color var(--tr)}
 button.sx-zeile:hover{background:color-mix(in srgb,var(--akzent-weich) 60%,transparent)}
 .sx-zeit{grid-area:zeit;font-size:var(--sx-t-md);font-weight:var(--fw-stark);font-variant-numeric:tabular-nums;color:var(--tinte);white-space:nowrap}
 .sx-zeit-bis{font-weight:var(--fw-text);color:var(--tx-muted)}
+.sx-ohne-uhrzeit{font-weight:var(--fw-text);color:var(--tx-muted);font-style:italic}
 .sx-ort{grid-area:ort;display:flex;flex-direction:column;min-width:0}
 .sx-ort b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--sx-t-md);color:var(--tinte)}
 .sx-ort-k{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--sx-t-sm);color:var(--tx-muted)}

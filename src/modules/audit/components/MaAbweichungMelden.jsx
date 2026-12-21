@@ -32,8 +32,13 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
-import { isoDay } from "../../../lib/dates.js";
+import { schalterAn } from "../../../data/backendFlag.js";
+
+/** P104 (ORDRES-LOT-16 l.241-242) : en Nur-Ansicht, la porte d'écriture disparaît au lieu d'être grisée.
+ *  read_from["ma:nur_ansicht_ohne_tuer"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS = l'écran d'aujourd'hui. */
+export const NUR_ANSICHT_OHNE_TUER = "ma:nur_ansicht_ohne_tuer";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { uploadsVerbundenAn, abweichungFotoAblegen } from "../../zwillingZustand/uploadsVerbunden1214.js";   // ULTRA 14.12
+import { isoDay, berlinTag } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, nkStatus, nkSichtbarFuer,
@@ -62,7 +67,8 @@ export default function MaAbweichungMelden({
 }) {
   const qc = useQueryClient();
   const name = txt(me && me.name);
-  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
+  const maId = txt(me && me.id);   // AUDIT-FIX modB 08.12 (B11) : l'id avant le nom
+  const heute = berlinTag(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()) || isoDay(new Date());   // AUDIT-FIX modB 08.12 (B12) : le jour de Berlin, pas celui de l'appareil
 
   const [offen, setOffen] = useState(!!palette);
   const [titel, setTitel] = useState("");
@@ -72,7 +78,7 @@ export default function MaAbweichungMelden({
   const [ort, setOrt] = useState(null);
   const [wann, setWann] = useState(heute);
   const [beschreibung, setBeschreibung] = useState("");
-  const [foto, setFoto] = useState(null);
+  const [foto, setFoto] = useState(null); const fotoAblage = typeof onFoto === "function" ? onFoto : (uploadsVerbundenAn() ? abweichungFotoAblegen : null);   // ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : null, comme hier)
   const [busy, setBusy] = useState(false);
 
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
@@ -92,7 +98,7 @@ export default function MaAbweichungMelden({
     [gelesen, frage.data, name],
   );
 
-  const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
+  const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute, maId), [weeks, name, heute, maId]);
   const orte = useMemo(() => baustellenListe(weeks), [weeks]);
   const ortWert = ort === null ? vorschlag : ort;
   const kannSenden = !!txt(titel) && !!txt(ortWert) && !!txt(wann) && !nurLesen;
@@ -114,8 +120,8 @@ export default function MaAbweichungMelden({
       // ne peut pas la ranger, l'écart se signale quand même et le texte le
       // dit : un écart perdu est pire qu'une photo perdue.
       let ref = null;
-      if (foto && typeof onFoto === "function") {
-        try { ref = txt(await onFoto(foto)) || null; }
+      if (foto && typeof fotoAblage === "function") {
+        try { ref = txt(await fotoAblage(foto)) || null; }
         catch { if (toast) toast(tt("Das Foto konnte nicht abgelegt werden; die Meldung geht trotzdem."), "warn"); }
       }
       const r = await REGISTER.erfassen({
@@ -153,23 +159,27 @@ export default function MaAbweichungMelden({
       console.warn("[ma.abweichung] erfassen", e);
       if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
     } finally { setBusy(false); }
-  }, [kannSenden, busy, foto, onFoto, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
+  }, [kannSenden, busy, foto, fotoAblage, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
 
   return (
     <div className="mam" data-anker="ma.abweichung">
       <div className="mam-kopf">
         <b className="mam-t">{palette ? tt("Gemeldet") : tt("Abweichung melden")}</b>
-        <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
+        <span className="mam-z" data-anker="ma.abweichung.zahl">{gelesen ? meine.length : "–"}</span>{/* AUDIT2-1113 A2-outils-10 : pas lu = pas de zéro inventé */}
       </div>
       <p className="mam-s">
         {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}
       </p>
 
+      {/* P104 : sous AN, une action impossible est ABSENTE (règle déjà en prod pour les boutons de Heute) ;
+          sous AUS, l'écran d'aujourd'hui, bouton grisé avec son motif. La liste des signalements déjà
+          faits se lit dans les deux cas : seul le geste d'écriture disparaît. */}
       {!offen
-        ? <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
-          onClick={() => setOffen(true)} disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
-          {tt("Abweichung melden")}</button>
+        ? (nurLesen && schalterAn(NUR_ANSICHT_OHNE_TUER) ? null
+          : <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
+            onClick={() => setOffen(true)} disabled={nurLesen}
+            title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
+            {tt("Abweichung melden")}</button>)
         : (
           <div className="mam-panel" data-anker="ma.abweichung.panel">
             <label className="mam-feld" data-anker="ma.abweichung.was">
@@ -205,7 +215,7 @@ export default function MaAbweichungMelden({
                 onChange={(e) => setBeschreibung(e.target.value)} />
             </label>
 
-            {typeof onFoto === "function"
+            {typeof fotoAblage === "function"
               ? (
                 <label className="mam-feld" data-anker="ma.abweichung.foto">
                   <span className="mam-feld-l">{tt("Foto (freiwillig)")}</span>

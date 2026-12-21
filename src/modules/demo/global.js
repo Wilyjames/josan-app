@@ -98,7 +98,7 @@ export async function globalDemoAktivieren(akteur, rolle) {   // QCM F9 / FEHLER
   //  réelle pendant que le drapeau SERVEUR dit « démo » (c'est le défaut A7,
   //  refermé plus bas dans `globalDemoDeaktivieren`).
   // ============================================================
-  // 03.09.2026 — WILFRID TRANCHE (Q2). Le second clic NE REFAIT RIEN tant que
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q2). Le second clic NE REFAIT RIEN tant que
   // le drapeau DURABLE dit deja « aktiv » : la demo en cours continue, ce qui a
   // ete saisi dedans survit, et une seule trace part au journal reel. Le
   // drapeau lu est celui du SERVEUR, pas le local : c est lui qui dit ce que
@@ -191,7 +191,7 @@ async function demoWeltFotografieren(akteur) {
   for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     const v = await sGet("file:" + fileId, null);
     if (v != null) { await sSet("demo:file:" + fileId, tief(v)); kopierteDateien++; }
-  }
+  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { const v = await sGet("projektierung:dossier:" + id, null); if (v != null) { await sSet("demo:projektierung:dossier:" + id, tief(v)); kopierteDateien++; } }   // 16.11.2026 · Projektierung : la troisième famille portée par un index (un dossier par clé) est photographiée comme les deux autres — sans elle, l'index copié par BACKUP_KEYS nommerait des dossiers que la démo n'a pas
   for (const m of ((sd && sd.mitarbeiter) || [])) {
     const v = await sGet("foto:" + m.id, null);
     if (v != null) { await sSet("demo:foto:" + m.id, tief(v)); kopierteDateien++; }
@@ -274,7 +274,7 @@ export async function globalDemoDeaktivieren(akteur, rolle) {
   nurMaster(rolle);
   // ============================================================
   //  R25 A6/A13 (03.09.2026, batterie) — ÉTEINDRE DEUX FOIS ÉCRIVAIT DEUX
-  //  FOIS DANS LE VERLAUF RÉEL. L'allumage est idempotent depuis Q2 (Wilfrid,
+  //  FOIS DANS LE VERLAUF RÉEL. L'allumage est idempotent depuis Q2 (Proprietaire,
   //  03.09) ; l'extinction ne l'était pas. Deux masters qui éteignent en même
   //  temps, ou un seul qui reclique sur un écran lent, posaient DEUX lignes
   //  `demo_global_aus` pour une seule extinction, et le `von`/`ts` du drapeau
@@ -462,10 +462,27 @@ export const KOMPLETT_LEEREN = [
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
-  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE
+  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE · 22.11.2026 : sa sœur `state:unterkunft_probleme` part sous l'interrupteur `demo:werksreset_uk_probleme_1122` (voir `komplettLeerenListe`, juste sous cette liste)
   "state:statistik_entscheidungen",              // `statistik_wirtschaftregeln` RESTE
-  "state:fileindex",                             // les blobs file: partent avec (§2bis)
+  "state:projektierung_index", "state:fileindex",                             // les blobs file: partent avec (§2bis) ; 16.11.2026 · Projektierung : l'index des dossiers part, et chaque blob projektierung:dossier:* avec lui (§2bis aussi) — ce sont des SAISIES. Les réglages de la maison (state:projektierung_regelwerk) se PARAMÈTRENT : ils RESTENT, comme unterkunft_regeln et fahrgemeinschaft_regeln juste au-dessus. Nommée par la migration 20261116100000 (garde des deux étages ④)
 ];
+
+// 22.11.2026 · M8 — `state:unterkunft_probleme` (les cas signalés d'un logement, T03) est de la
+//  SAISIE, comme sa sœur `state:fahrgemeinschaft_probleme` : une maison neuve n'a reçu aucun
+//  signalement. La clé était entrée ici le 12.11 (r7xm), puis le revert du train 37 (7d49d3b0ba)
+//  l'a retirée sans que personne ne la remette : la sortie d'usine laissait les cas d'avant.
+//  La remise à zéro est un geste fort, elle revient donc sous un interrupteur AUS :
+//  read_from["demo:werksreset_uk_probleme_1122"] = "an" la vide à l'étape 2 (même geste, même
+//  forme vide `{}` que les autres) ; absente ou autre valeur = la liste d'hier, octet pour octet.
+//  La photo d'avant le ménage la porte déjà (backup.js, ZUSATZ_BACKUP_KEYS) : l'acte reste
+//  réversible. `KOMPLETT_LEEREN` reste la liste d'hier ; l'étape 2 et le compte du journal lisent
+//  `komplettLeerenListe()`. Fiche docs/schalter/demo-werksreset-uk-probleme-1122.md.
+export const WERKSRESET_UK_PROBLEME_SCHALTER = "demo:werksreset_uk_probleme_1122";
+export const UK_PROBLEME_KEY_WERKSRESET = "state:unterkunft_probleme";
+export function komplettLeerenListe() {
+  let an = false; try { an = readFromKarte()[WERKSRESET_UK_PROBLEME_SCHALTER] === "an"; } catch { an = false; }
+  return an && !KOMPLETT_LEEREN.includes(UK_PROBLEME_KEY_WERKSRESET) ? [...KOMPLETT_LEEREN, UK_PROBLEME_KEY_WERKSRESET] : KOMPLETT_LEEREN;
+}
 
 // Les magasins qui sont des TABLEAUX. Rendre `{}` à un lecteur qui fait
 // `.filter` ne donne pas « aucune donnée » mais un écran blanc : la forme
@@ -477,7 +494,7 @@ const LEER_LISTE = new Set([
   "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
   "state:lnklaerung", "state:baustelle_delete_audit",
   "state:projekte", "state:nachtraege", "state:lohnklaerung",
-  "state:lnanfragen", "state:fileindex",
+  "state:lnanfragen", "state:fileindex", "state:projektierung_index",   // 16.11.2026 · Projektierung : l'index des dossiers est une LISTE (repository.js `indexAus`)
 ]);
 // Et ceux dont la forme vide n'est ni `[]` ni `{}`.
 const LEER_FORM = {
@@ -557,7 +574,7 @@ export async function demoRaumLeeren() {
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
-  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId);   // 11.11.2026 : idem, lignes anciennes { id, name }
+  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId); for (const id of fileindexIds(await beideIndizes("state:projektierung_index"))) await leer("projektierung:dossier:" + id);   // 11.11.2026 : idem, lignes anciennes { id, name } · 16.11.2026 · Projektierung : les dossiers de l'espace démo partent par le même chemin (l'index des DEUX mondes)
   const sdDemo = await sGet("demo:app:stammdaten", null);
   const sdEcht = await sGet("app:stammdaten", null);
   for (const m of [...((sdEcht && sdEcht.mitarbeiter) || []),
@@ -678,7 +695,7 @@ export async function werksReset(akteur, rolle, grund) {
       + "Ein nur teilweise geleerter Verlauf bliebe in einem Betrieb stehen, der sich neu nennt.");
   }
 
-  // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
+  // 1bis) Q44 (Proprietaire, 02.09) : « tout ce que j'ai mis fictivement pour tester
   //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
   //  R25 A10 (03.09.2026, batterie) — CE MÉNAGE ÉTAIT LE DERNIER, IL DOIT ÊTRE
   //  LE PREMIER. `demoRaumLeeren` atteint les blobs `demo:file:*`,
@@ -714,10 +731,10 @@ export async function werksReset(akteur, rolle, grund) {
   for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     if ((await sGet("file:" + fileId, null)) == null) continue;
     await sSet("file:" + fileId, null); geloeschteBlobs++;
-  }
+  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { if ((await sGet("projektierung:dossier:" + id, null)) == null) continue; await sSet("projektierung:dossier:" + id, null); geloeschteBlobs++; }   // 16.11.2026 · Projektierung : même loi que les deux boucles au-dessus — l'index est le chemin que la SAUVEGARDE a suivi (backup.js `mitnehmen`), donc tout dossier effacé ici est dans la photo ; l'index lui-même se vide à l'étape 2 (KOMPLETT_LEEREN). On ne compte que ce qui existait
 
   // 2) Les magasins d'exploitation : vidés.
-  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); for (const k of KOMPLETT_LEEREN) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
+  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); const kLeeren = komplettLeerenListe(); for (const k of kLeeren) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
 
   // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive
@@ -777,7 +794,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  12.09.2026 — LE CARNET À SOUCHES DES DOCUMENTATIONS : SES LIGNES PARTENT,
   //  SON COMPTEUR RESTE (Wortlaut n°217 ②).
   //
-  //  LA DÉCISION DE WILFRID, et sa raison : « un compteur remis à zéro
+  //  LA DÉCISION DE PROPRIETAIRE, et sa raison : « un compteur remis à zéro
   //  redistribue un numéro déjà parti sur du papier, et une documentation
   //  remise à un client, à un assureur ou à une administration se retrouve
   //  avec un second exemplaire portant le même numéro. Cela ne se rattrape pas
@@ -806,7 +823,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  (KOMPLETT_LEEREN). Un numéro d'AKTE sort de la maison sur une Checkliste,
   //  une Kontrolle ou un LNW ; un compteur remis à zéro en redistribuerait un
   //  déjà parti.
-  // 12.09.2026 — DECISION DE WILFRID : « les forfaits de couts restent, les
+  // 12.09.2026 — DECISION DE PROPRIETAIRE : « les forfaits de couts restent, les
   //  factures et les depenses partent ». Le tiroir des finances etait jusqu'ici
   //  vide EN ENTIER, et la grille des forfaits partait avec le reste — non
   //  parce qu'on l'avait juge, mais parce qu'elle partageait un tiroir avec des
@@ -927,7 +944,7 @@ export async function werksReset(akteur, rolle, grund) {
       //  unterkunft, koordination) et l etape 4 le PLAN : dix zones en plus de
       //  KOMPLETT_LEEREN. Un journal qui minore ce qu il a fait vaut un journal
       //  qui le majore : on ne le croit plus le jour ou il faut le croire.
-      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
+      bereiche: kLeeren.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
       blobs: geloeschteBlobs, demo: demoGeleert } });
   // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
   //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
@@ -962,7 +979,7 @@ export async function werksReset(akteur, rolle, grund) {
 //  `logEreignis`-Türen). Die Reihenfolge ist gewollt:
 //    1. nur der Master (`nurMaster`);
 //    2. eine LAUFENDE Demo bleibt unberührt — wer zweimal klickt, zerstört
-//       nichts (Q2, Wilfrid 03.09.2026);
+//       nichts (Q2, Proprietaire 03.09.2026);
 //    3. erst DANN diese Sperre, also vor jeder Fotografie.
 //  Eine schon laufende Demo wird damit nie durch eine Umstellung des
 //  Lesewegs abgewürgt; sie wird nur nicht NEU eingeschaltet.
@@ -1006,7 +1023,7 @@ export async function demoNeuerSpeicherPruefen({ karte = leseReadFrom, geladen =
     quelle = "geladen";
     try { readFrom = geladen(); } catch { readFrom = null; }
   }
-  const leser = neueSpeicherLeser(readFrom);
+  const leser = neueSpeicherLeser(g13PlanungKarte(readFrom));   // G13 (M2 12.11 14:30Z, sans AUS) : le plan d'équipe lit les tables PAR DÉFAUT (planung.js TEAM_STANDARD) ; la garde le compte (fin de fichier)
   if (leser.length) throw new Error(neueSpeicherSatz(leser));
   return { leser: [], quelle };
 }
@@ -1064,3 +1081,33 @@ let BANK_WACHE = null;
  *  Karte einer anderen erbt.
  *  @param {{karte?: function, geladen?: function}|null} [opts] */
 export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }
+
+// ============================================================
+//  G13 (12.11.2026, décision M2 14:30Z, piste (b), SANS AUS) — LA SPERRE
+//  COMPTE AUSSI LE DÉFAUT D'ÉQUIPE DU PLAN.
+//  Depuis le 30.10, le plan d'équipe lit les tables quand la carte read_from
+//  n'a pas de valeur « planung » (data/repositories/planung.js, TEAM_STANDARD).
+//  La sperre ne lisait que la carte : une carte SANS « planung » passait, et la
+//  Globale Demo écrivait alors dans plan_woche, sans préfixe demo:.
+//  SOUS SA PROPRE CLÉ `planung:globale_demo_sperre`, AUS PAR DÉFAUT (décision
+//  M5 du 14.11 12:32Z, voie b, règle 5 du propriétaire : tout comportement neuf
+//  derrière un AUS). AUS : la garde se tait et la démo s'allume comme
+//  aujourd'hui. AN : en mode équipe, une carte sans valeur de plan valide
+//  compte comme `planung = tables` — SAUF si `planung:globale_demo_kv` est AN
+//  (piste (a) : la démo garde alors son plan au KV, il n'y a donc rien à
+//  refuser). Hors mode équipe, le plan reste au KV (planungBackend) : rien ne
+//  change. Carte absente (null) : comme avant.
+// ============================================================
+import { istTeamModus as g13IstTeamModus } from "../../lib/storage.js";
+import { schalterAn as g13SchalterAn } from "../../data/backendFlag.js";
+const G13_PLAN_WERTE = ["kv", "dual", "tables"];
+export const G13_SPERRE_SCHALTER = "planung:globale_demo_sperre";
+export function g13PlanungKarte(readFrom) {
+  if (!readFrom || typeof readFrom !== "object") return readFrom;
+  let sperre = false; try { sperre = g13SchalterAn(G13_SPERRE_SCHALTER) === true; } catch { sperre = false; }
+  if (!sperre) return readFrom;   // AUS par défaut : la garde se tait, la démo s'allume comme aujourd'hui.
+  if (G13_PLAN_WERTE.includes(readFrom.planung)) return readFrom;
+  if (readFrom["planung:globale_demo_kv"] === "an") return readFrom;
+  let team = false; try { team = g13IstTeamModus() === true; } catch { team = false; }
+  return team ? { ...readFrom, planung: "tables" } : readFrom;
+}

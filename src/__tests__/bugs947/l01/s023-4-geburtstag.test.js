@@ -110,7 +110,7 @@ const SRC = fs.readFileSync(
 
 describe("S023-6 / S023-7 — le voeu au site de l'ecran emprunte", () => {
   const site = SRC.slice(SRC.indexOf('const bd=geburtstagHeute'));
-  const bloc = site.slice(0, site.indexOf("return(<div className=\"maapp\">"));
+  const bloc = site.slice(0, site.indexOf("return(<div className=\"maapp\""));
 
   it("S023-6 : l'ecriture resout l'etat frais, elle n'ecrase plus la boite", () => {
     expect(bloc).toMatch(/setMsgs\(\s*p\s*=>/);

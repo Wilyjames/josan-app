@@ -39,7 +39,8 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
   naechsteEskalationsZeit } from "../logic.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import LvWaechter from "../../projekte/components/LvWaechter.jsx";   // lv-lose L4
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung, waechterTor } from "../../notifications/waechterTor.js"; import { fristErinnerungTour, msBisMorgen, aufErsteGeste } from "../../todo/erinnerungsWaechter.js"; import LvWaechter from "../../projekte/components/LvWaechter.jsx";   // lv-lose L4
+import { eskalationServerFuehrt } from "../eskalationServer.js";   // L7 (C43) : sous koordination:eskalation_server_1130, le serveur mène l'escalade
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -85,6 +86,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
     // le bon champ chez `koSchale` dans App.jsx:4538/4564) distingue « lu, et
     // vide » de « rien n'est revenu » ; lui seul protège contre ce cas.
     if (!ko.gelesen) return;
+    if (eskalationServerFuehrt()) return;   // L7 (C43) : le serveur mène la famille — ni pose ni retrait ici
     const signatur = notifs.map((n) => n.id + "|" + n.text).join(";");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
@@ -111,6 +113,29 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       console.warn("[koordination] waechter", e);
     });
   }, [notifs, ko.gelesen]);
+
+  // L4 · K4 G27 (30.10.2026, Audit 26 F1 ; repris le 14.11 par le couloir
+  // RAPPELS) — LE RAPPEL D'ÉCHÉANCE PART TOUT SEUL, UNE FOIS PAR JOUR.
+  // « Heute fällig » et « überfällig » vont au porteur de la tâche : la porte
+  // (`todoRepository.aufgabeErinnerungenSenden`) existait depuis le 29.09,
+  // personne ne l'appelait. Un tour par jour et par état des tâches dues, par
+  // une porte de sentinelle à lui ; le registre de la porte rend muet un
+  // second montage le même jour (todo/erinnerungsWaechter.js).
+  // DERRIÈRE L'INTERRUPTEUR `read_from["todo:frist_erinnerung"]`, AUS : éteint,
+  // le tour sort avant de lire quoi que ce soit (le minuteur de minuit, lui,
+  // ne fait que recalculer une date — il n'écrit rien).
+  const [erinnerungTor] = useState(() => waechterTor());
+  const [erinnerungTag, setErinnerungTag] = useState(() => Date.now());
+  const [geste, setGeste] = useState(false);   // FEHLER 14 : seulement après la première vraie geste dans le contenu
+  useEffect(() => aufErsteGeste(() => setGeste(true)), []);
+  useEffect(() => {
+    const h = setTimeout(() => setErinnerungTag(Date.now()), msBisMorgen(new Date()));
+    return () => clearTimeout(h);
+  }, [erinnerungTag]);
+  useEffect(() => {
+    fristErinnerungTour({ tor: erinnerungTor, todos: ko.todos, gelesen: ko.gelesen, geste, now: new Date() })
+      .catch((e) => console.warn("[koordination] fristerinnerung", e));
+  }, [ko.todos, ko.gelesen, erinnerungTag, erinnerungTor, geste]);
 
   return <LvWaechter />;   // lv-lose L4 : la cloche LV (25 % du total) vit dans la coque, avec ce Wächter
 }

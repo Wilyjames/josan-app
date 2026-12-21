@@ -17,7 +17,7 @@
 // fort), pastilles rondes sans capitales, notes en pointillés, tables à
 // en-tête pâle. Couleurs : UNIQUEMENT les jetons sémantiques de la maison
 // (--flaeche, --linie, --st-*, --akzent*, --tx-*), qui suivent le thème sombre.
-// Tailles de texte : les px EXACTS des planches 05-11 (Wilfrid, 05.11, « px exacts partout »). Au téléphone,
+// Tailles de texte : les px EXACTS des planches 05-11 (Proprietaire, 05.11, « px exacts partout »). Au téléphone,
 // le chiffre des tuiles prend la taille des planches 75-83 (.m-kpi b, 22 px) ; le titre de page garde celle du bureau.
 export const REFONTE_KOORDINATION_CSS = `
 /* ---- 1 · LE CADRE : les sections empilées, sans double marge ---- */
@@ -107,7 +107,7 @@ export const REFONTE_KOORDINATION_CSS = `
 /* Berichte : Status, Abteilung, Sortierung, Suche sur une rangée de filtre (comme Alle Aufgaben) */
 .ko-berichte .koo-wrap:has(>label.lbl){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
  gap:12px 14px;align-items:end;padding:12px 14px;margin-bottom:14px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche-tief)}
-.ko-berichte .koo-wrap:has(>label.lbl)>:not(label){grid-column:1/-1;justify-self:start}
+.ko-berichte .koo-wrap>:not(label):is(label.lbl~*,:has(~label.lbl)){grid-column:1/-1;justify-self:start}
 
 /* le mois du calendrier (Meine/Alle Aufgaben) : 45505F sur le bleu nuit, contraste 2:1 — l'ivoire de la nuit (jeton de la maison, même dans les deux thèmes) */
 :is(.ko-schirm,.aufg ~ .kf-lt) .td-cal-h b{color:var(--nacht-elfenbein)}

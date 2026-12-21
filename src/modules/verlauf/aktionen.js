@@ -44,7 +44,10 @@ export const AKTION_LABEL = {
   anfrage_abgelehnt: "Anfrage abgelehnt",
   anfrage_angenommen: "Anfrage angenommen",
   anfrage_eingereicht: "Anfrage eingereicht",
-  // 05.09.2026 — DÉCISION n°11 de Wilfrid (S44) : une Kraftstoff-Anfrage qui
+  // 13.11.2026 · T04 (kraftstoff/maNachtraeglich.js) : le Mitarbeiter corrige ou retire lui-même sa demande, derrière l'interrupteur AUS.
+  anfrage_ma_korrigiert: "Anfrage vom Mitarbeiter korrigiert",
+  anfrage_ma_zurueckgezogen: "Anfrage vom Mitarbeiter zurückgezogen",
+  // 05.09.2026 — DÉCISION n°11 de Proprietaire (S44) : une Kraftstoff-Anfrage qui
   // cite un véhicule sans TÜV valable est REFUSÉE à la porte. Le refus est un
   // acte : il se relit avec le véhicule et sa date (`kraftstoff/repository.js`
   // #tuevTor). Banc k1676 : chaque code émis par un dépôt a son libellé.
@@ -65,10 +68,11 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  antrag_folge_erledigt: "Folgeschritt zum Antrag erledigt",   // M9 (01.12) : abwesenheit/zeitMeldungFolgeTor.js (hier : repli brut, k1676 ②)
   // 31.10.2026 · FEHLER 71 (b) — `abwesenheitTor.zurueckziehen` : le Mitarbeiter
   // reprend sa propre demande ouverte (schalter, Standard AUS). Code PROPRE,
   // pour ne pas renommer les traces `antrag_storniert` de la Disposition.
-  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen",
+  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen", urlaub_aenderung_beantragt: "Urlaubsänderung beantragt", urlaub_aenderung_angenommen: "Urlaubsänderung angenommen", urlaub_aenderung_abgelehnt: "Urlaubsänderung abgelehnt",   // T06 (12.11)
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
@@ -109,13 +113,13 @@ export const AKTION_LABEL = {
   lohn_freigegeben: "Lohn freigegeben",
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
-  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
+  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
-  nachweis_erzeugt: "Stundenzettel erzeugt",
+  nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
-  // 05.09 (09 h 05), ordre de Wilfrid : la BOITE des Berichte recus se classe
+  // 05.09 (09 h 05), ordre de Proprietaire : la BOITE des Berichte recus se classe
   // (neu -> gelesen -> in Bearbeitung -> erledigt), et sa piece jointe se
   // retire sans etre detruite. Sans ces deux codes, le journal aurait affiche
   // l identifiant brut a la place d une phrase (n°336).
@@ -189,7 +193,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_zugeordnet: "Leistungsnachweis zugeordnet",
   ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
   ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
-  ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
+  ausgangsdokument_angenommen: "Leistungsnachweis angenommen", ln_nummer_nachgezogen: "LN-Nummer nachgezogen",   // M3 AUDIT C1 (08.12)
   ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert", ln_korrektur_grundliste_geaendert: "Korrektur-Gründe als Auswahlliste umgestellt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
@@ -258,12 +262,12 @@ export const AKTION_LABEL = {
   ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
-  // 22.10.2026, ordre de Wilfrid (23 h) : la LIGNE de correction manuelle du
+  // 22.10.2026, ordre de Proprietaire (23 h) : la LIGNE de correction manuelle du
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
   // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
-  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert", lohn_einstellung_gesetzt: "Lohn-Einstellung gespeichert",   // 14.11.2026 · k1676 ② — l'émetteur lohn/einstellungen/repository.js:55 est au 42 sans libellé. Wortlaut REPRIS d'une source existante, rien d'inventé : le frère de la même famille « gültig ab » append-only est juste à gauche, et l'écran dit « Lohn-Einstellungen » (LohnEinstellungen.jsx:87) et « Gespeichert » (l.79). REMPLACER JAMAIS INSERER (l.1368)
   azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
@@ -308,6 +312,7 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
   // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
   // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
@@ -330,7 +335,7 @@ export const AKTION_LABEL = {
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
   bewertungsregeln_geaendert: "Bewertungsregeln geändert",
   bewertungsregeln_zurueckgesetzt: "Bewertungsregeln zurückgesetzt",
-  // 05.09.2026 — décision n°20 de Wilfrid (« Ponctualité : proposition puis
+  // 05.09.2026 — décision n°20 de Proprietaire (« Ponctualité : proposition puis
   // décision humaine »). `notation/repository.js` écrit sous ces deux codes ;
   // la vague coupée avait posé les écritures et pas leurs libellés — le
   // journal rendait le jeton brut, hors tt(), pour les six langues.
@@ -385,7 +390,7 @@ export const AKTION_LABEL = {
   dokumenttyp_geaendert: "Dokumentart geändert",
   dokumenttyp_geloescht: "Dokumentart gelöscht",
   dokumenttyp_endgueltig_geloescht: "Dokumentart endgültig gelöscht",
-  // 11.09.2026 · ORDRE DE WILFRID — la documentation d'une Abteilung. Trois
+  // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation d'une Abteilung. Trois
   // actes, trois noms : on la PRODUIT, on l'ENVOIE (à la Geschäftsführung, au
   // Teamleiter ou à l'Administrator — la pièce voyage avec la cloche), et on
   // EMPORTE un Postfach entier. Sans libellé, le journal rendrait le jeton
@@ -400,7 +405,7 @@ export const AKTION_LABEL = {
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
-  auditmappe_angelegt: "Audit-Mappe angelegt",
+  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
   auditmappe_umfang: "Umfang der Audit-Mappe festgelegt",
   auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
   auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
@@ -412,7 +417,7 @@ export const AKTION_LABEL = {
   personenzeile_geloescht: "Personenzeile gelöscht",
   zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
-  // 24.10.2026 · le lot Weg-Toleranz (ordre de Wilfrid : « quand on calcule le
+  // 24.10.2026 · le lot Weg-Toleranz (ordre de Proprietaire : « quand on calcule le
   // Verbrauch par rapport au kilometre et au prix de l essence, on peut par
   // exemple ajouter 5% sur le trajet ») emet ce code depuis
   // kraftstoff/repository.js:1157. Le nom suit son voisin ci-dessus :
@@ -468,7 +473,7 @@ export const AKTION_LABEL = {
   // langues — sur l'acte qui décide quel Prüfungsschein est obligatoire pour
   // quelle fonction, donc qui peut être planifié.
   dokumenttypen_pruefungsscheine_je_funktion: "Prüfungsscheine je Funktion eingerichtet",
-  // 11.09.2026 (17 h 50) — ORDRE DE WILFRID : « fusionne SA / SA W également
+  // 11.09.2026 (17 h 50) — ORDRE DE PROPRIETAIRE : « fusionne SA / SA W également
   // ARB et ARB W dans les Prüfungsscheine ». Le semis v3 → v4 réunit deux
   // paires de types, déplace des pièces de dossier et range un type en
   // corbeille : trois gestes que la Verwaltung doit pouvoir relire et défaire.
@@ -509,7 +514,7 @@ export const AKTION_LABEL = {
   durchfuehrung_durchgefuehrt: "Durchführung bestätigt",
   durchfuehrung_zurueckgenommen: "Durchführung zurückgenommen",
   durchgefuehrt: "Durchgeführt",
-  // 06.09.2026 — DECISION 38 de Wilfrid (S05) : « marquer un absent depuis le
+  // 06.09.2026 — DECISION 38 de Proprietaire (S05) : « marquer un absent depuis le
   // telephone — trace oui (n°158), motif facultatif ». Le pointage du Sakra
   // (« Team melden ») ecrivait la presence sans une ligne de journal ; il en
   // laisse une, avec l acteur, l heure et le nom de l absent. Emis par
@@ -597,15 +602,18 @@ export const AKTION_LABEL = {
   funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
+  // 13.11.2026 · gf38 L5 — la GF change ses Leitlinien, Schwerpunkte ou Ampel-Schwellen (koordination/gfLeitlinien.js).
+  gf_leitlinien_geaendert: "Unternehmensleitlinien geändert",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
   // attend DEUX lignes au Verlauf pour cette Schicht : la saisie (akteur
   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
   // seconde existait ; la première n'était émise nulle part.
   ist_gemeldet: "Ist-Zeit gemeldet",
+  ist_korrektur_nach_abschluss: "Korrektur der Ist-Zeit nach Monatsabschluss angefragt",   // rot-h (10.12, k1676 ②) : ma/MaPlan.jsx (audit Lohn 1208 b5aedc6454) — la demande du salarié, Ist inchangée ; mots de l'écran (« Korrektur anfragen », « Ist-Zeit nach Monatsabschluss »)
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
-  kasten_dupliziert: "Kasten dupliziert",
+  kasten_dupliziert: "Kasten dupliziert", kasten_neu_zugeordnet: "Kästen nach Duplikat neu zugeordnet",   // P3 P21 (FAUTE-A2-plan-14, AUS planung:duplikat_neu_zuordnen ; source m2/a2-plan-14-1113 @117606bb42)
   katalog_preis: "Katalogpreis geändert",
   // 01.10.2026 · S6 — LES TROIS GESTES DE L'ERFAHRUNGSGEDÄCHTNIS
   // (`lib/erfahrung/repository.js`). Une leçon ne se supprime pas : elle se
@@ -652,6 +660,7 @@ export const AKTION_LABEL = {
   ln_eingereicht: "Leistungsnachweis eingereicht",
   ln_entfernt: "Leistungsnachweis entfernt",
   ln_erhalten: "Leistungsnachweis erhalten",
+  ln_gedreht: "Leistungsnachweis gedreht",
   ln_hochgeladen: "Leistungsnachweis hochgeladen",
   ln_korrigiert: "Leistungsnachweis korrigiert",
   ln_neu_zugeordnet: "Leistungsnachweis neu zugeordnet",
@@ -662,6 +671,8 @@ export const AKTION_LABEL = {
   // sortirait de tt() et resterait allemand pour cinq langues sur six.
   ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
   ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
+  ln_art_gewaehlt: "Art des Leistungsnachweises gewählt",   // ln/managementRepository.js
+  material_verlust_ma_gemeldet: "Materialverlust vom Mitarbeiter gemeldet",   // material/repository.js
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
@@ -675,13 +686,13 @@ export const AKTION_LABEL = {
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
   lohn_monat_wieder_geoeffnet: "Lohnmonat wieder geöffnet",
-  // 22.10.2026, ordre de Wilfrid (plancher 8 h) : le Sonderfall du mois a ses
+  // 22.10.2026, ordre de Proprietaire (plancher 8 h) : le Sonderfall du mois a ses
   // deux codes — poser et lever se lisent sous leur nom (sonderfall.js).
   lohn_sonderfall_gesetzt: "Lohn-Sonderfall gesetzt",
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
-  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen",
+  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
   // ============================================================
   //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
   //  ALLEMAND BRUT, DANS LES SIX LANGUES.
@@ -714,10 +725,12 @@ export const AKTION_LABEL = {
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
   mitarbeiter_geaendert: "Mitarbeiter geändert",
   nachricht_gesendet: "Nachricht gesendet",
-  // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
+  // 12.09.2026 — l'archivage des anciennes conversations (ordre de Proprietaire).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
-  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst", nachtrag_nachweis_ergaenzt: "Nachweis am Nachtrag ergänzt",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös · PN-08 (15.11.2026 · k1676 ②, VERDICT M4 51mr) : son frère, le Nachweis qui se complète APRES la saisie — émetteur projekte/repository.js:913 (nachtragNachweisSetzen), même porte torWache "nachtrag", même interrupteur projekte:nachtrag_zahlung (AUS) ; ni statut, ni montant, ni Erlös ne bougent. Wortlaut REPRIS, rien d'inventé : le moule est celui de son frère ci-contre (« <Chose> zum Nachtrag <participe> »), « Nachweis am Nachtrag » est la phrase que la porte elle-même dit en refusant (« Nachweis am Nachtrag ist noch nicht freigeschaltet », repository.js:900), « Nachweis » est à l'écran (NachtragNachweis.jsx:51) et dans AKTION_LABEL (nachweis_archiviert, l.730), « ergänzt » est à l'écran (« Deine Angaben wurden ergänzt. »). REMPLACER JAMAIS INSERER (l.1368)
+  nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
+  mehrleistung_gemeldet: "Mehrleistung gemeldet", mehrleistung_bestaetigt: "Mehrleistung bestätigt", mehrleistung_uebernommen: "Mehrleistung als Nachtrag erfasst",   // rot-h (10.12, k1676 ②) : projekte/nachtragTerrainRepository.js, M3-NT 1b269350b1, AUS projekte:nachtrag_terrain_1208, — mots de l'écran (MehrleistungMelden.jsx, NachtragTerrainKarte.jsx)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
@@ -777,13 +790,13 @@ export const AKTION_LABEL = {
   plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
-  problem_gemeldet: "Problem gemeldet",
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
   projekt_angelegt: "Projekt angelegt",
   projekt_geaendert: "Projekt geändert",
-  projekt_geloescht: "Projekt gelöscht",
+  projekt_geloescht: "Projekt gelöscht", projektierung_dossier_gespeichert: "Projektierung gespeichert", projektierung_dossier_geloescht: "Projektierung gelöscht", projektierung_index_neu_aufgebaut: "Liste der Projektierungen neu aufgebaut", projektierung_regelwerk_gespeichert: "Rechenregeln der Projektierung gespeichert", projektierung_regelwerk_zurueckgesetzt: "Rechenregeln der Projektierung zurückgesetzt",   // 16.11.2026 · Projektierung (modules/projektierung/repository.js)
   protokolle_geloescht: "Protokolle gelöscht",
   psa_artikel_angelegt: "PSA-Artikel angelegt",
   psa_artikel_geaendert: "PSA-Artikel geändert",
@@ -792,6 +805,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geaendert: "PSA-Bestellung geändert",
   psa_bestellung_geliefert: "PSA-Bestellung geliefert",
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
+  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert",   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
   rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
@@ -802,16 +816,17 @@ export const AKTION_LABEL = {
   rechnung_vorschlag_wiederhergestellt: "Rechnungsvorschlag wiederhergestellt",
   rechnung_zeitraum_zugeordnet: "Rechnung dem Zeitraum zugeordnet",
   rechnung_zugeordnet: "Rechnung zugeordnet",
-  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben",
+  rechnung_bezahlt: "Zahlungseingang der Rechnung erfasst", rechnung_bezahlt_zurueck: "Zahlungseingang der Rechnung zurückgenommen",   /* L3 v2 (C12) : rechnung:bezahlt_1130, émetteur ln/rechnungRepository.js bezahltSetzen */ rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben", rechnung_zuordnung_zurueckgesetzt: "Zuordnung der Rechnung auf den Stand von vorher zurückgesetzt",   // P3 P40 part ln (M3.lnp3, 14.11.2026 · source m3/t41-ln-a-1114 @d36263e1c6, posé au 41 par 6f53e301f2) : le retour arrière de `rechnungZuordnenMitPlan` quand le plan refuse — l'état d'AVANT revient tel quel, et le journal dit QUI l'a fait ; émetteur modules/ln/rechnungRepository.js:397 (`zuruecksetzen`), sous l'interrupteur ln:rechnung_rueckweg (AUS)
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
   rueckgabe_freigegeben: "Rückgabe freigegeben",
   rueckzahlung_angefordert: "Rückzahlung angefordert",
-  rueckzahlung_erledigt: "Rückzahlung erledigt",
+  rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt", rueckzahlung_ausnahme_zurueckgenommen: "Rückzahlung: Ausnahme zurückgenommen",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  sakra_nachricht_zurueckgenommen: "Nachricht vom SAKRA zurückgenommen",   // ln/kanalRepository.js
   // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
   // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
   // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
@@ -820,6 +835,7 @@ export const AKTION_LABEL = {
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",
+  schicht_geloescht_zurueck: "Löschen der Schicht rückgängig gemacht",   // T29 (12.11) : « Rückgängig » d'une Schicht supprimée
   schicht_status_geaendert: "Status der Schicht geändert",
   schicht_zugewiesen: "Schicht zugewiesen",
   // Update 2 · 29.09.2026 (clause 219) — les Zusatz-Angaben d'une cellule de
@@ -876,6 +892,7 @@ export const AKTION_LABEL = {
   tankbeleg_zugeordnet: "Tankbeleg zugeordnet",
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
+  tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen", tankbeleg_teil_eingereicht: "Teilbeleg eingereicht", tankbeleg_teil_geprueft: "Teilbeleg geprüft", tankbeleg_teil_abgelehnt: "Teilbeleg abgelehnt",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
   tausch_umgesetzt: "Tausch umgesetzt",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
@@ -924,7 +941,7 @@ export const AKTION_LABEL = {
   whatsapp_rueckmeldung_verworfen: "WhatsApp-Rückmeldung verworfen",
   whatsapp_rueckmeldung_zurueckgenommen: "WhatsApp-Rückmeldung zurückgenommen",
   wirtschaftregeln_geaendert: "Wirtschaftsregeln geändert",
-  // 05.09.2026 — code neuf de la décision n°25 de Wilfrid (« semaine courante
+  // 05.09.2026 — code neuf de la décision n°25 de Proprietaire (« semaine courante
   // absente du plan : la CRÉER et y sauter », App.jsx l.828). Il est émis
   // depuis ce matin et n'avait pas encore son mot : l'écran Verlauf le rendait
   // par son repli brut « woche angelegt », hors tt(), pour les six langues —
@@ -944,7 +961,7 @@ export const AKTION_LABEL = {
   ziel_geloescht: "Ziel gelöscht",
   ziel_status_geaendert: "Status des Ziels geändert",
   // ------------------------------------------------------------
-  //  04.09.2026 (19 h 55) · WILFRID — LE CYCLE DE SUIVI D'UN ZIEL ET D'UNE
+  //  04.09.2026 (19 h 55) · PROPRIETAIRE — LE CYCLE DE SUIVI D'UN ZIEL ET D'UNE
   //  AUFGABE : « celui chez qui c'est fixé doit pouvoir faire une Rückmeldung
   //  comme quoi le Ziel est erledigt ; ensuite celui qui a fixé le Ziel doit
   //  pouvoir prüfen et complètement abschließen, ou dire que c'est insuffisant,
@@ -1048,7 +1065,7 @@ export const AKTION_LABEL = {
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
   steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
-  vertragsart_geaendert: "Vertragsart geändert",
+  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",
   zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",
@@ -1175,6 +1192,7 @@ export const AKTION_LABEL = {
   // et son Unterlagenkasten (constat VT2609 n°12). Le code naît avec son
   // libellé : K-1676 ② l'a réclamé le soir même, et il avait raison.
   dokument_angefordert: "Dokument angefordert",
+  anforderung_erfuellt: "Anforderung erfüllt",   // Z1 Q2 6.V2 (13.12) : la pièce reçue ferme la demande (Verwaltung / Datencenter)
   // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
@@ -1186,7 +1204,7 @@ export const AKTION_LABEL = {
   // Tankgeld ») : le candidat à la main, le retour de fin de séjour, les
   // étapes jusqu'à la réservation. Libellés posés le 01.10 (banc k1676 ②).
   unterkunft_kandidat_angelegt: "Unterkunft-Kandidat angelegt",
-  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
+  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt", schluessel_ausgegeben: "Schlüssel ausgegeben", schluessel_zurueck: "Schlüssel zurückgegeben",   // T10 (13.11) : unterkunft/kautionSchluessel.js (k1676 ②)
   unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
   unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
   // 24.10.2026 · la marque que l'Einsatzleiter pose sur un couple (personne,
@@ -1199,7 +1217,7 @@ export const AKTION_LABEL = {
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
   papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
-  bewegung_storniert: "Materialbewegung storniert",
+  bewegung_storniert: "Kraftstoff-Buchung storniert",   // BA-05 · AB-98 (M2.audit-flotte ; libellé posé par VERLAUF, 14.11.2026) — LE LIBELLÉ NOMMAIT LE MAUVAIS MODULE. MESURÉ : `bewegung_storniert` n'a qu'UN émetteur dans tout le dépôt, modules/kraftstoff/repository.js:2314 (`kraftstoffRepository.bewegungStornieren`, domaene "kraftstoff") — aucun code du matériel ne l'émet (le matériel a les siens, `material_verbrauch_zurueckgenommen` et compagnie). La reprise d'une dette carburant se lisait donc « Materialbewegung storniert » : un geste du compte Kraftstoff rangé sous le nom d'un autre module. « Buchung » est le mot que la porte elle-même dit à l'écran (« Diese Buchung ist bereits storniert »). Banc : kraftstoff/__tests__/ba05-ab98-verlauf-label.test.js
   buero_bearbeitet: "Büro-Eintrag bearbeitet",
   buero_wiederhergestellt: "Büro-Eintrag wiederhergestellt",
   dashboards_zurueckgesetzt: "Dashboards zurückgesetzt",
@@ -1268,9 +1286,9 @@ export const AKTION_LABEL = {
   // 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
-  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
+  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt", material_name_zugeordnet: "Name aus der Planung einem Artikel zugeordnet", material_zuordnung_geloest: "Zuordnung eines Namens aus der Planung gelöst",   // hotfix:lager_zuordnen_1215
   material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt", wochen_begruendung_gespeichert: "Wochenbegründung gespeichert", ausgabe_klassiert: "Ausgabe eingeordnet",   // 10.11.2026 · Mietmaterial ; 32b : kraftstoff (HOTFIX-FLOTTE K-PROGNOSE)
-  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
+  material_verlust: "Material als verloren gemeldet", material_verlust_nachtraeglich: "Material nachträglich als verloren gemeldet", material_verlust_storniert: "Nachträglichen Materialverlust storniert", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
@@ -1327,6 +1345,9 @@ export const AKTION_LABEL = {
   zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
   zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
   zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
+  // 17.11.2026 · P56 ZF-06 (zeitbefund/zf06Leser.js:23) : un trou du miroir des Ist-Zeiten, une entrée de Verlauf ; le balayage lit aussi le repli « zeitbefund » de la ligne domaene. Libellés passés par tt() comme les autres (K-1676 ②④).
+  zf06_spiegel_luecke: "Zeitspiegel-Lücke erkannt",
+  zeitbefund: "Zeitbefund",
   // ============================================================
   //  07.10.2026 · Wortlaut 374 et 375 — LES GESTES DU WOCHENPLAN EN LIGNES.
   //
@@ -1341,7 +1362,7 @@ export const AKTION_LABEL = {
   //  naissance, et personne ne pouvait le voir en lisant le haut de la table.
   //  C est le lint qui l a dit (no-dupe-keys). Les mots gardes sont CEUX QUI
   //  PARLAIENT DEJA a l ecran — changer un libelle en passant aurait fait
-  //  bouger ce que Wilfrid lit, sans que ce soit le sujet.
+  //  bouger ce que Proprietaire lit, sans que ce soit le sujet.
   // ============================================================
   tag_dupliziert: "Tag dupliziert",
   tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",
@@ -1352,6 +1373,11 @@ export const AKTION_LABEL = {
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
+  sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
+  woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
+  zwilling_soll: "Sollwert im Zwilling gesetzt",   // Z1 (13.12) : zwillingRegler/stundenKetteLaden.js (étape 7, geste Soll) — banc k1676 ②
+  zwilling_profil_traeger: "Träger eines Profils im Zwilling gewählt",   // t7 (13.12) : zwillingRegler/traeger.js (HF2, onglet Träger) — banc k1676 ②
+  zwilling_vorhersage_festgehalten: "Vorhersage im Zwilling festgehalten",   // Z1 fusion (13.12) : zwillingRegler/verhalten/vorhersageRepository.js, geste festhalten de F5b — banc k1676 ②
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
@@ -1428,6 +1454,7 @@ export const AKTION_HISTORISCH = [
  *  `dokument_` — ici sans objet, mais la règle vaut pour la suite). */
 export const AKTION_PRAEFIX = {
   antrag_: "Antrag", material_miete_: "Mietmaterial",   // 32b : famille dynamique de material/repository.js (ternaires)
+  material_verlust_ma_: "Materialverlust (Mitarbeiter)",   // material/repository.js
   datei_status_: "Dateistatus",
   dokument_: "Dokument",
   durchfuehrung_: "Durchführung",
@@ -1441,7 +1468,8 @@ export const AKTION_PRAEFIX = {
   nachtrag_: "Nachtrag",
   praesenz_: "Präsenz",
   schicht_: "Schicht",
-  tausch_kollege_: "Tausch mit Kollege",
+  tausch_kollege_: "Tausch mit Kollege", kaution_: "Kaution", protokoll_: "Unterkunftsprotokoll",   // T10 (13.11) : familles de unterkunft/kautionSchluessel.js, kaution_<art> et protokoll_<art> (k1676 ⑥)
+  tankbeleg_stellvertretend_: "Tankbeleg stellvertretend",   // M9 (01.12) : kraftstoff/belegStellvertretend.js + repository.js, suffixe hochladen/ersetzen/entfernen (hier : repli brut, k1676 ⑥)
 };
 
 /** Le repli d'avant K-1676, gardé mot pour mot : aucun code ne disparaît. */

@@ -1,0 +1,21 @@
+--- a/src/__tests__/preuves-1111/p028-einsatzleitung-assistent-doku-browser.rouge.test.js
++++ b/src/__tests__/preuves-1111/p028-einsatzleitung-assistent-doku-browser.rouge.test.js
+@@ -122,8 +122,17 @@
+ 
+ describe("Parcours 028 · Einsatzleitung au navigateur — Assistent et Dokumentation", () => {
+   it("témoin : les vues Lohn sont refusées en clair, Monat montre « Lohnsumme: im Lohn » sans aucun montant", async () => {
++    // 12.11 (M2.reste-partiel) : un popstate est un geste « retour » ; depuis P040-03 (décision adoptée, 70bdcc54d4,
++    // App.jsx:4830) un retour vers une vue d'un autre profil est SILENCIEUX — ni toast, ni ligne « Zugriff verweigert ».
++    await page.evaluate(() => { window.__toasts = []; });
+     await geh("/lohnmonat", 3000);
+-    expect((await toasts()).join(" ")).toContain("Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Einsatzleitung)");
++    expect(pfad(), "le retour ne montre pas la vue refusée").not.toBe("/lohnmonat");
++    expect((await toasts()).join(" "), "le retour vers une vue d'un autre profil reste silencieux (P040-03)").not.toContain("nicht freigegeben");
++    // Le refus NOMMÉ vit sur la vraie porte `go` (un ordre, un lien) : l'assistant demande Lohn-Monat.
++    await page.evaluate(() => { window.__toasts = []; });
++    const r = await fragenUndJa("Wie hoch ist die Lohnsumme im November?");
++    expect(r.ja, "précondition : l'ordre est proposé").toBe(true);
++    expect(r.toasts.join(" ")).toContain("Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Einsatzleitung)");
+     await geh("/monat", 4000);
+     const t = await text();
+     expect(t).toContain("Verdienst und Lohnsumme berechnet nur der Lohn");

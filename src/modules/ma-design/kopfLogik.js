@@ -8,7 +8,7 @@ export function kopfGruss(jetzt = new Date(), phase = null) {
   return h < 5 ? "Schöne Nacht" : h < 11 ? "Guten Morgen" : h < 14 ? "Hallo" : h < 18 ? "Guten Tag" : "Guten Abend";
 }
 
-/** « MA-13 » → « 13 » (palette) ; « Fabian Nack » → « FN » ; « Dorian » → « D ». */
+/** « MA-13 » → « 13 » (palette) ; « Mitarbeiter 114 » → « FN » ; « Dorian » → « D ». */
 export function initialen(name = "") {
   const n = String(name || "").trim();
   const ziffern = /-(\d{1,3})$/.exec(n);
@@ -33,7 +33,7 @@ export function offeneUebergaben(bewegungen, meId = "", name = "") {
 }
 
 // Les images : hors Heute, la date SANS « · KW » (plan.png « Mo., 09.11.2026 »).
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 5) : Team porte la MÊME coque que Plan/Stunden — date, cloche, avatar —
+// FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 5) : Team porte la MÊME coque que Plan/Stunden — date, cloche, avatar —
 // plus son geste à droite ; fini l'en-tête « titre seul » de team.png (écart voulu, consigné ROUGE à la porte pixel).
 export const kopfOhneKw = (datum) => String(datum || "").replace(/\s*·\s*KW\s*\d+.*$/, "");
 

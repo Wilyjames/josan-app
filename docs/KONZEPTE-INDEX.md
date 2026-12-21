@@ -1,7 +1,7 @@
 # Les concepts, et où les retrouver
 
 Un concept est un document de `docs/`, nommé `KONZEPT-*.md`. Il porte une
-décision de conception acceptée par Wilfrid, et le registre des ordres
+décision de conception acceptée par Proprietaire, et le registre des ordres
 (`ANFORDERUNGEN-WORTLAUT.md`) dit par quelle clause il est devenu un ordre de
 travail. Un concept n'est pas une livraison : plusieurs d'entre eux le disent
 eux-mêmes, « ce document ne déclare aucune nouvelle fonction livrée ».

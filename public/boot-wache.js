@@ -49,9 +49,34 @@
       }).catch(function () { return null; }).then(los, los);
     } catch { los(); }
   }
+  // 17.11.2026 · DÉPLOIEMENT SANS COUPURE (M6.DIAG) — L'ÉCRAN SANS RECHARGEMENT.
+  // Après le déploiement de 09:24Z, un onglet ouvert avant a reçu l'ancienne
+  // coquille (le Worker la sert après 1,5 s, sw.js NETZ_FRIST_MS) ; son bundle
+  // d'entrée, absent du serveur, est revenu en HTML : main.jsx n'a jamais
+  // tourné, donc AUCUN des rechargements automatiques (src/lib/neuladung.js,
+  // versionsWache, FaulerBildschirm) n'existait. Il ne restait que cet écran,
+  // et son bouton. Clé boot_auto_neu_laden (« an », mémoire de l'appareil
+  // v2:boot_auto_neu_laden, posée par src/data/backendFlag.js) : l'écran
+  // recharge SEUL, une fois, avec la même marque que src/lib/neuladung.js —
+  // jamais deux rechargements automatiques dans la même minute (même règle,
+  // NEULADUNG_SPERRE_MS = 60 s, src/lib/neuLadenNachDeploy.js NEULADEN_MARKEN).
+  // Sans clé, sans stockage : l'écran d'avant, à l'identique.
+  var SPERRE = 60000, MARKEN = ["diag:neuladen", "josan-chunk-neuladung"];
+  function autoErlaubt() {
+    try { if (!window.localStorage || window.localStorage.getItem("v2:boot_auto_neu_laden") !== "an") return false; } catch { return false; }
+    var lager;
+    try { lager = window.sessionStorage; } catch { return false; }
+    if (!lager) return false;
+    var letzte = 0;
+    for (var i = 0; i < MARKEN.length; i++) { try { letzte = Math.max(letzte, +lager.getItem(MARKEN[i]) || 0); } catch { return false; } }
+    if (Date.now() - letzte < SPERRE) return false;
+    try { lager.setItem("josan-chunk-neuladung", String(Date.now())); } catch { return false; }   // sans marque écrite, pas de rechargement : jamais de boucle
+    return true;
+  }
   setTimeout(function () {
     var b = document.getElementById("boot0");
     if (!b || !b.isConnected || b.querySelector("[data-anker='boot.wache']")) return;
+    if (autoErlaubt()) neuLaden();
     var box = document.createElement("div");
     box.setAttribute("role", "alert");
     box.setAttribute("data-anker", "boot.wache");

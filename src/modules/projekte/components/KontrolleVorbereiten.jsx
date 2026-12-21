@@ -46,7 +46,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
   nachfuehrEntscheid, planStaendeDesKastens, vorbereitungInhalt,
@@ -59,7 +59,7 @@ import { clean } from "../../../lib/format.js";
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
 import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js"; import KontrolleErfassung from "./KontrolleErfassung.jsx"; import { erfassungUebernehmen } from "../../../lib/kontrolleErfassung.js";
 import { frage } from "../../../lib/frage.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import {
   kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
   KONTROLLE_UMFANG, UMFANG_SCHICHT, UMFANG_BESUCH, UMFANG_WORT,
@@ -144,7 +144,7 @@ export default function KontrolleVorbereiten({
     if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
   };
   useEffect(() => {
-    if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
+    if (nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
       letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
@@ -375,7 +375,7 @@ export default function KontrolleVorbereiten({
                 nomme ; les autres lisent qui peut la donner ---- */}
         {freigabeGelesen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen) &&
           <div className="kvb-freigabe" data-anker="kontrolle.freigabe">
-            {/* 01.10.2026, correction de Wilfrid relayee par la fenetre integratrice :
+            {/* 01.10.2026, correction de Proprietaire relayee par la fenetre integratrice :
                 « l'or revient a la liberation, le fond pale au choix d'etendue ».
                 J'avais ecrit l'inverse le 30.09 (« liberer est un acte rare du QM :
                 un bouton secondaire »), et c'etait un jugement, pas une mesure.
@@ -443,7 +443,7 @@ export default function KontrolleVorbereiten({
                 data-testid={"kvb-tag-" + t.tag}
                 onClick={() => tagUmschalten(t.tag)}>
                 <b>{tt(DAYS_S[t.tag])}</b>
-                <span>{t.datum}</span>
+                <span>{anzeigeTag(t.datum)}</span>
                 {t.uhrzeit && <small>{t.uhrzeit}</small>}
               </button>
             ))}

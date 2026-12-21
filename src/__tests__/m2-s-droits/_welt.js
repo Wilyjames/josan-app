@@ -54,17 +54,21 @@ export const KONTEN = Object.fromEntries([
  *  profil Geschäftsführung), compte connecté sans profil, anonyme. */
 export const SPALTEN = [...DROLES, "ma", "inaktiv", "ohne", "anon"];
 
-export async function weltAufbauen({ ohne = [], bis = null } = {}) {
+export async function weltAufbauen({ ohne = [], bis = null, vorMigration = null } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   await db.exec(SUPABASE_STANDARDRECHTE);   // les privilèges par défaut de la plateforme (comme scripts/audit-rls.mjs, db-test.mjs)
   await db.exec(STORAGE_DEKOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f) && (!bis || f <= bis)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && (!bis || f <= bis)) {
+    if (vorMigration) await vorMigration(db, f);   // M10 (04.12, T13) : crochet facultatif (poser des données à une date de l'arbre) ; absent = comme hier
+    await spielen(db, f);
+  }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
   await db.exec("set session_replication_role = replica");
   await db.exec("delete from public.role_permissions");
   await db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(prod.zeilen)]);
+  if (!ohne.includes("20261113433000_ld7_lohnfreigabe_brutto_recht.sql") && fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql"))) await db.exec("insert into public.role_permissions (rolle, permission) select rolle, 'lohn.freigabe_brutto_lesen' from public.role_permissions where permission = 'lohn.select' on conflict do nothing");   // A.mig 14.11 (feu CTRL 17:36Z) : même ligne que droits-fuites/_basis.js l.51 — L-D7 v2 (433000) ② donne ce droit à chaque porteur de lohn.select à la pose ; l'instantané prod (03.11) est antérieur, le monde du banc rejoue ce geste
   await db.exec("set session_replication_role = origin");
   await db.exec("update public.app_state_ma_schalter set scharf = true, unbekannt_sperren = true; update public.app_state_matrix_schalter set scharf = true");
   for (const [name, k] of Object.entries(KONTEN)) {

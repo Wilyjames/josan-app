@@ -206,7 +206,7 @@ export const probe = {
     // Doctrine non tranchee (S45.fix.json, « offen ») : le mot exact attendu par le
     // scenario est « abgelaufen SEIT 30.06.2026 » ; l'ecran dit « abgelaufen
     // (2026-06-30) » sans « seit ». Lu ici pour mesure, pas pour verdict —
-    // Wilfrid tranche, le correcteur a explicitement laisse ce mot en l'etat.
+    // Proprietaire tranche, le correcteur a explicitement laisse ce mot en l'etat.
     const motExactSeit = /abgelaufen seit/i.test(texteBrutPerime);
     o.mesure("s45_mot_exact_seit_present", motExactSeit);
 

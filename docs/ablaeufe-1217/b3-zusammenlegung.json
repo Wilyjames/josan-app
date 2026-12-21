@@ -1,0 +1,281 @@
+{
+ "_regel": "B3 (17.12) — décisions de la session B sur les 44 recouvrements entre dissections (même geste ou même ligne d'écriture, relevés par script). fusion : même processus → un seul Ablauf (le premier id garde son nom, les autres y sont absorbés : pas, événements et suites). verwandt : processus voisins → une suite (weiter) du premier vers le second. Les 5 recouvrements restants sont des lignes partagées sans lien de processus. Le banc de cohérence a trouvé 4 doublons de plus à l'intérieur de D2 (ajoutés en fin de liste) ; les Abläufe D5 qui partagent un mécanisme générique (zustand.ereignisMelden, netz.vorschlag) avec des événements différents ne sont pas des doublons.",
+ "fusion": [
+  {
+   "behalten": "D4.smart.dossierAbgleich",
+   "absorbiert": [
+    "D1.app.dossierAbgleich"
+   ],
+   "grund": "même appel src/legacy/App.jsx:4915 (dossiersAbgleichen)"
+  },
+  {
+   "behalten": "D4.smart.bilanzWochenbild",
+   "absorbiert": [
+    "D1.app.wochenbild"
+   ],
+   "grund": "même écriture src/legacy/App.jsx:4616"
+  },
+  {
+   "behalten": "D4.smart.woerterbuch",
+   "absorbiert": [
+    "D1.app.woerterbuch"
+   ],
+   "grund": "même décision src/legacy/App.jsx:6009"
+  },
+  {
+   "behalten": "D4.chat.alleProfil",
+   "absorbiert": [
+    "D1.dispoteam.gruppeVerwalten"
+   ],
+   "grund": "même écriture KommTeam.jsx:1257 (nom et image du canal « Alle »)"
+  },
+  {
+   "behalten": "D4.chat.alleModeration",
+   "absorbiert": [
+    "D1.dispoteam.alleModeration"
+   ],
+   "grund": "même retrait KommTeam.jsx:909"
+  },
+  {
+   "behalten": "D4.smart.dossierFall",
+   "absorbiert": [
+    "D1.app.dossier",
+    "D1.app.dossierUebernahme"
+   ],
+   "grund": "même dossier (App.jsx:4902 anlegen, :4933 Übernahme) mené par smart/dossierRepository.js"
+  },
+  {
+   "behalten": "D4.verwaltung.dokumentAblauf",
+   "absorbiert": [
+    "D1.app.dokumentAblauf"
+   ],
+   "grund": "le signal au démarrage (App.jsx:3718) est le premier pas de « Ablauf eines Nachweises »"
+  },
+  {
+   "behalten": "D4.notifications.meldungAnDispo",
+   "absorbiert": [
+    "D1.ma.meldungen",
+    "D1.maDesign2.problemNotfall"
+   ],
+   "grund": "même envoi MaPlan.jsx:313 vers la Disposition"
+  },
+  {
+   "behalten": "D4.statistik.kostenZuordnung",
+   "absorbiert": [
+    "D1.befehle.kosten"
+   ],
+   "grund": "la commande befehle.metier.js:273 ouvre le même geste"
+  },
+  {
+   "behalten": "D4.statistik.entscheidungUmsetzen",
+   "absorbiert": [
+    "D1.befehle.entscheidung"
+   ],
+   "grund": "la commande befehle.metier.js:331 ouvre le même geste"
+  },
+  {
+   "behalten": "unterkunft.ablauf.belegung",
+   "absorbiert": [
+    "D1.befehle.unterkunft"
+   ],
+   "grund": "la commande befehle.metier.js:165 ouvre le même Einquartieren"
+  },
+  {
+   "behalten": "DL.lohn.kraftstoffAbzugEntscheiden",
+   "absorbiert": [
+    "kraftstoff.ablauf.lohnabzug"
+   ],
+   "grund": "même geste kraftstoff.lohnabzugBestaetigen ; D3 n'avait pas lu l'écran de paie, D-LOHN l'a lu"
+  },
+  {
+   "behalten": "D4.verwaltung.einsatzFreigabe",
+   "absorbiert": [
+    "DL.abwesenheit.einsatzFreigabeEntscheiden"
+   ],
+   "grund": "même geste verwaltung.einsatzFreigabeEntscheiden"
+  },
+  {
+   "behalten": "DL.lohn.vorschussEntscheiden",
+   "absorbiert": [
+    "D4.antraege.vorschuss"
+   ],
+   "grund": "même geste antraege.vorschussEntscheiden ; D-LOHN porte les trois pas"
+  },
+  {
+   "behalten": "DL.lohn.monatAbschluss",
+   "absorbiert": [
+    "D4.abschluss.monatSchliessen"
+   ],
+   "grund": "même geste abschluss.monatSchliessen"
+  },
+  {
+   "behalten": "DL.lohn.monatsabschlussOeffnen",
+   "absorbiert": [
+    "D4.abschluss.monatOeffnen"
+   ],
+   "grund": "même geste abschluss.monatOeffnen"
+  },
+  {
+   "behalten": "D2.ln.anfordern",
+   "absorbiert": [
+    "D5.ln.lnAnfordern"
+   ],
+   "grund": "même geste ln.lnAnfordern ; D5 apporte l'événement autonome (Bandaktion du jumeau)"
+  },
+  {
+   "behalten": "D2.ln.unterschrift",
+   "absorbiert": [
+    "D5.ln.unterschriftAnfordern"
+   ],
+   "grund": "même geste ln.unterschriftAnfordern ; D5 apporte l'événement autonome"
+  },
+  {
+   "behalten": "projekte.ablauf.lvVerbrauchAlarm",
+   "absorbiert": [
+    "D5.projekte.lvVerbrauchAlarm"
+   ],
+   "grund": "même cloche LV (projekte.lvAlarmGlocke) ; D5 apporte l'alarme côté serveur"
+  },
+  {
+   "behalten": "D4.zeitbefund.istFreigabe",
+   "absorbiert": [
+    "D5.zeitbefund.gesammeltFreigeben"
+   ],
+   "grund": "même geste zeitbefund.istFreigeben ; D5 apporte la Freigabe gesammelt (PlanIstAbgleich.jsx:133)"
+  },
+  {
+   "behalten": "D5.assistent.dauerauftragVorbereiten",
+   "absorbiert": [
+    "D4.assistent.dauerauftragServer"
+   ],
+   "grund": "même geste assistent.vorbereitungAntworten (Dauerauftrag préparé par le serveur, Ja)"
+  },
+  {
+   "behalten": "D1.app.wocheKopieren",
+   "absorbiert": [
+    "D1.app.wocheKopieren.2"
+   ],
+   "grund": "même id dans deux parties de D1 (app1, app2) : le même « Woche kopieren » (app.wocheKopieren) ; le second est renommé .2 à la lecture puis absorbé"
+  },
+  {
+   "behalten": "projekte.ablauf.akteAnlegen",
+   "absorbiert": [
+    "D2.ln.akte"
+   ],
+   "grund": "même geste ln.lnwAkteAnlegen, relevé par les lots projekte et ln (doublon interne à D2, trouvé par le banc de cohérence)"
+  },
+  {
+   "behalten": "projekte.ablauf.machbarkeitAnnehmen",
+   "absorbiert": [
+    "projekte.ablauf.machbarkeitGF"
+   ],
+   "grund": "même geste projekte.machbarkeitVarianteAnnehmen (lots projekte1 et projekte2)"
+  },
+  {
+   "behalten": "projekte.ablauf.nachtragAbrechnen",
+   "absorbiert": [
+    "projekte.ablauf.nachtragZahlung"
+   ],
+   "grund": "même geste projekte.nachtragZahlungErfassen (lots projekte1 et projekte2)"
+  },
+  {
+   "behalten": "projekte.ablauf.nachtragNachweisTerrain",
+   "absorbiert": [
+    "projekte.ablauf.nachweisTerrain"
+   ],
+   "grund": "même geste projekte.nachtragNachweisErgaenzen (lots projekte1 et projekte2)"
+  }
+ ],
+ "verwandt": [
+  {
+   "von": "D5.notation.faktVorschlag",
+   "nach": "D2.notation.vorschlagEntscheiden",
+   "grund": "le Fakt proposé (notation.faktVorschlagen) est ensuite décidé dans Notation"
+  },
+  {
+   "von": "D4.verwaltung.sicherheitsrisiko",
+   "nach": "D5.zwillingRegler.stoerungMelden",
+   "grund": "même cloche Sicherheitsrisiko, aussi depuis la bande du jumeau"
+  },
+  {
+   "von": "D4.zeitbefund.istErfassung",
+   "nach": "DL.zeitbefund.sakraMeldungFremd",
+   "grund": "Ist am Zeitbefund d'un collègue (zeitbefund.istSetzen)"
+  },
+  {
+   "von": "DL.zeitbefund.sakraMeldungFremd",
+   "nach": "D4.zeitbefund.istFreigabe",
+   "grund": "Ist gemeldet → Freigabe (repository.js:484)"
+  },
+  {
+   "von": "D4.zeitbefund.sakraMeldung",
+   "nach": "D4.zeitbefund.istFreigabe",
+   "grund": "Präsenz und Ist gemeldet → Freigabe (zeitbefund/repository.js:357)"
+  },
+  {
+   "von": "D4.antraege.tauschEntscheiden",
+   "nach": "D5.autopilotPlanung.tauschImPlanEintragen",
+   "grund": "Tausch genehmigt → Eintrag im Plan ohne zweiten Klick (tauschAuto.js:49)"
+  },
+  {
+   "von": "D1.app.kastenDuplizieren",
+   "nach": "D4.chat.faedenVerschieben",
+   "grund": "les fils de chat suivent la duplication (App.jsx:8556)"
+  },
+  {
+   "von": "D1.app.schichtStornieren",
+   "nach": "D4.antraege.entfallenKaskade",
+   "grund": "Schicht storniert → Anträge entfallen (App.jsx:9387)"
+  },
+  {
+   "von": "D1.app.maUrlaub",
+   "nach": "D4.chat.maEingang",
+   "grund": "Antrag eingereicht → Empfangsbestätigung (App.jsx:19728)"
+  },
+  {
+   "von": "D1.app.maKrank",
+   "nach": "D4.chat.maEingang",
+   "grund": "Krankmeldung eingereicht → Empfangsbestätigung (App.jsx:19728)"
+  },
+  {
+   "von": "D1.app.maAntragSonstige",
+   "nach": "D4.chat.maEingang",
+   "grund": "Antrag eingereicht → Empfangsbestätigung (App.jsx:19728)"
+  },
+  {
+   "von": "D1.app.maZeitMeldung",
+   "nach": "D4.zeitMeldung.nachmelden",
+   "grund": "Tag nachmelden (App.jsx:19658)"
+  },
+  {
+   "von": "D1.maDesign2.zeitMeldung",
+   "nach": "D4.zeitMeldung.reklamieren",
+   "grund": "Stunden reklamieren (App.jsx:19658)"
+  },
+  {
+   "von": "D1.ma-einreichen.antragEinreichen",
+   "nach": "D4.arbeitsunfall.melden",
+   "grund": "le formulaire d'Antrag porte aussi l'Arbeitsunfall (MaC2Antrag.jsx:90)"
+  },
+  {
+   "von": "D1.abwesenheit.entscheiden",
+   "nach": "D4.verwaltung.urlaubAntragWirkung",
+   "grund": "Abwesenheit entschieden → Wirkung (wirkung.js:91)"
+  },
+  {
+   "von": "D1.abwesenheit.urlaubAenderungEntscheiden",
+   "nach": "D4.verwaltung.urlaubAntragWirkung",
+   "grund": "Urlaubsänderung entschieden → Wirkung (wirkung.js:218)"
+  },
+  {
+   "von": "D1.maHeute.schichtDurchfuehren",
+   "nach": "D4.chat.maTeamHeute",
+   "grund": "« Ich bin da » (checkin.js:25)"
+  },
+  {
+   "von": "projekte.ablauf.kontrolleErfassen",
+   "nach": "D4.smart.radarAblage",
+   "grund": "Audit-Probe der Kontrolle → Radar (AkteAnsicht.jsx:262)"
+  }
+ ]
+}

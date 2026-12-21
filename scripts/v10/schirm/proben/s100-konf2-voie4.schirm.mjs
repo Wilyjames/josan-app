@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 — CONFIRMATION A L'ECRAN (KONF2), voie4, LOT « S100 ».
-//  Ordre de Wilfrid (05.09 19h50 puis 06.09 01h50) : confirmer A L'ECRAN
+//  Ordre de Proprietaire (05.09 19h50 puis 06.09 01h50) : confirmer A L'ECRAN
 //  les SEULES lignes repariert[] de docs/AUTOPILOT/SZENARIEN-100-LAUF/
 //  2026-09-05/100.fix.json — aucun replay du scenario S100, aucune
 //  lecture du tableau d'impact entier.

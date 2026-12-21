@@ -1,7 +1,7 @@
 // ============================================================
 //  AUDIT · UN BOUTON QUI REFUSE DOIT DIRE POURQUOI
 //
-//  ORDRE DE WILFRID, 11.09.2026, 18 h : « tu dois ajouter les motifs ».
+//  ORDRE DE PROPRIETAIRE, 11.09.2026, 18 h : « tu dois ajouter les motifs ».
 //  Aucun bouton ne s'enlève. C'est la doctrine de la maison, déjà écrite
 //  dans son propre code (UnbestaetigtBoard.jsx, l.377) :
 //
@@ -72,7 +72,7 @@
 //  décrit la bonne règle ; cela se lit à l'écran, et le rapport du 11.09
 //  porte les phrases une par une.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { parse } from "@babel/parser";

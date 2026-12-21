@@ -17,7 +17,7 @@
 //
 //   (a) LE REPÈRE ÉTAIT LE MAUVAIS. La sonde cherchait le nom au DÉBUT du
 //       texte du bouton (`innerText.startsWith("Marek Nowak")`). Or le
-//       rapport a enregistré, mot pour mot, « AP\nAlain Pierre Nguemnang » :
+//       rapport a enregistré, mot pour mot, « AP\nAlain Kabuza Vegula » :
 //       les INITIALES de l'avatar précèdent le nom. Ce prédicat ne pouvait
 //       matcher AUCUN salarié sans photo — ni témoin, ni l'un des 66 réels.
 //       Le bouton n'a jamais été cliqué : la cloche n'a pas été « lue et
@@ -25,7 +25,7 @@
 //
 //   (b) LA PREUVE D'ABSENCE ÉTAIT TRONQUÉE. La branche d'échec rendait
 //       `.slice(0, 30)`. Les 30 entrées rapportées s'arrêtent à « Jojo
-//       Marco Taguela Vougmo » — la lettre J. « Marek Nowak » commence par
+//       Tepip Rozidop Zemuf » — la lettre J. « Marek Nowak » commence par
 //       M : il était DERRIÈRE la coupe. Une liste coupée à J ne prouve rien
 //       d'un nom en M, et le rendu qui dit « lecture non tronquée » se
 //       contredit avec le code qui l'a produite.
@@ -40,7 +40,7 @@
 //  pas la sonde : le MÊME bouton n'avait pas le MÊME nom selon qu'un
 //  portrait avait été déposé ou non. Photo → `alt=""` (décoratif, invisible
 //  à qui lit par le nom) ; pas de photo → deux lettres de TEXTE devant
-//  chaque nom. Un lecteur d'écran annonçait « AP Alain Pierre Nguemnang »
+//  chaque nom. Un lecteur d'écran annonçait « AP Mikep Kabuza Vegula »
 //  pour 71 entrées. `aria-hidden` sur la pastille d'initiales remet les
 //  deux branches au même rang (src/legacy/App.jsx, `Avatar`).
 //
@@ -76,7 +76,7 @@ const SONDE = readFileSync(
 
 // La chaîne EXACTE rendue par la mesure de 19h41 (SCHIRM-KONF2-VOIE3.json,
 // `s07_k1_ma_ansicht_choisi.offerts[0]`). Elle n'est pas inventée ici.
-const GEMESSEN = "AP\nAlain Pierre Nguemnang";
+const GEMESSEN = "AP\nAlain Kabuza Vegula";
 const MAREK = "Marek Nowak";
 const MONAT = "2026-09";
 const MA_ID = "p-kette-tz80";
@@ -141,7 +141,7 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     // La photo l'était déjà…
     expect(av).toMatch(/<img className="av-img"[^>]*alt=""/);
     // …les initiales le sont enfin : le nom du bouton est le NOM, avec ou
-    // sans portrait (défaut mesuré : « AP Alain Pierre Nguemnang »).
+    // sans portrait (défaut mesuré : « AP Mikep Kabuza Vegula »).
     expect(av).toMatch(/<div className="av" aria-hidden="true"/);
   });
 
@@ -157,8 +157,33 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     expect(APP).toMatch(/<MaViewSwitch\s+list=\{data\.stammdaten\.mitarbeiter\}/);
   });
 
-  it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", () => {
-    expect(APP).toMatch(/const me=maByName\(data\.stammdaten,name\)/);
+  it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", async () => {
+    // 06.11.2026 · recalé, diff NOMMÉ et VOULU : aac5a0346 (LAUF 4 · ma-erreichbarkeit,
+    // D3 tour 2) a réécrit `const me=maByName(data.stammdaten,name)` en `meineFiche(…)` :
+    // le maId de la SESSION d'abord, le nom en repli. La garde de ⑧ (la vue empruntée
+    // prend la fiche du salarié REGARDÉ, jamais celle de la session) tient parce que le
+    // maId n'est passé QUE hors vue empruntée (`!viewAs&&`) — renforcée ici : le texte
+    // exige ce verrou, et le comportement prouve qu'un maId faux retombe sur maByName.
+    // 16.11.2026 · T44 · 41 P44 (M3.ma-b) — RE-ANCRAGE, et la garde de ⑧ en SORT RENFORCÉE.
+    //  T-08 (audit transverse) greffe une troisième voie DEVANT, sous sa propre clé
+    //  `auth:ma_sitzung_id` (livrée ÉTEINTE) : allumée, la fiche se trouve par l'id de la
+    //  SESSION. C'est exactement ce que ⑧ interdit sous vue empruntée — la ligne du dépôt
+    //  `travail/M4/lignes/T41/P44.txt` ne portait PAS le verrou. Il est posé : la voie T-08
+    //  commence par le même `!viewAs&&` que la voie mae:client. Sous vue empruntée, les
+    //  deux clés allumées ou non, `me` reste la fiche du salarié REGARDÉ.
+    //  0 assertion retirée : la voie mae:client est recopiée mot pour mot ci-dessous.
+    expect(APP).toMatch(/const me=\(!viewAs&&authSchalterAn\("auth:ma_sitzung_id"\)&&maId&&\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x\.id===maId\)\)\|\|\(maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\)\);/);   // D5 (39) sous mae:client, précédé de T-08 (41 P44) sous auth:ma_sitzung_id
+    expect(APP).toContain("maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name)");   // la ligne du 39, intacte
+    //  le verrou de ⑧, exigé sur les DEUX voies : aucune ne lit la session sous vue empruntée.
+    expect(APP.match(/const me=\(!viewAs&&[^\n]*/)[0].split("!viewAs&&").length - 1).toBe(2);
+    const { meineFiche } = await import("../../einsatzsteuerung/meineSchicht.js");
+    const { maByName } = await import("../../../lib/lohn.js");
+    const sd = { mitarbeiter: [{ id: "ma-1", name: "Jon Doe" }, { id: "ma-2", name: "Max Muster" }] };
+    // vue empruntée : `!viewAs&&…` vaut false → la fiche est celle du NOM regardé
+    expect(meineFiche(sd, "Max Muster", false)).toBe(maByName(sd, "Max Muster"));
+    expect(meineFiche(sd, "Max Muster", false).id).toBe("ma-2");
+    // hors vue empruntée, la session (ma-1) gagne : c'est ce que le verrou écarte en vue empruntée
+    expect(meineFiche(sd, "Max Muster", "ma-1").id).toBe("ma-1");
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute pour les avis konto:<uuid> ;
     // la cloche lit toujours me.id, et la vue empruntée ne passe aucun kontoId.
     expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id,kontoId\}\}/);
@@ -175,7 +200,7 @@ describe("KONF2 · S07 — la sonde : le prédicat fautif, rejoué sur sa propre
   const neuf = (texteDuSpan, nom) => texteDuSpan.replace(/\s+/g, " ").trim() === nom;
 
   it("⑨ l'ancien repère ratait TOUT LE MONDE, témoins ET réels", () => {
-    expect(ancien(GEMESSEN, "Alain Pierre Nguemnang")).toBe(false);
+    expect(ancien(GEMESSEN, "Mikep Kabuza Vegula")).toBe(false);
     expect(ancien("MN\n" + MAREK, MAREK)).toBe(false);
     // Il n'aurait réussi que sur un salarié AYANT une photo (alt="" : pas
     // d'initiales) — l'asymétrie corrigée en ⑥.
@@ -183,7 +208,7 @@ describe("KONF2 · S07 — la sonde : le prédicat fautif, rejoué sur sa propre
   });
 
   it("⑩ le repère neuf lit le <span> et trouve, avec ou sans portrait", () => {
-    expect(neuf("Alain Pierre Nguemnang", "Alain Pierre Nguemnang")).toBe(true);
+    expect(neuf("Mikep Kabuza Vegula", "Mikep Kabuza Vegula")).toBe(true);
     expect(neuf(MAREK, MAREK)).toBe(true);
   });
 

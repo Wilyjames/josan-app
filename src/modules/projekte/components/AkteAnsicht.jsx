@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -66,6 +66,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
+import { radarAblegen } from "../../smart/radarRepository.js";   // SMART CH6 (12.11)
 import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
@@ -100,6 +101,7 @@ import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import VorplanNeueBaustelle from "../../zwillingRegler/conceptReste/VorplanNeueBaustelle.jsx";   // Z1 ligne 90 (13.12) : pré-plan d'un nouveau chantier (clé zwilling:concept_reste_1213)
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -237,7 +239,7 @@ export default function AkteAnsicht({
   const DURCH_ABFRAGE = { queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) };
   const VERLAUF_ABFRAGE = akteVerlaufAbfrage(bund);   // AUD-X-002 (05.11.2026) : la période de l'Akte, pas le journal entier (akteVerlaufAbfrage.js)
   const qualisQ = useQuery({ ...QUALIS_ABFRAGE, enabled: probeBedarf });
-  // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
+  // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Proprietaire). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
   const durchQ = useQuery({ ...DURCH_ABFRAGE, enabled: probeBedarf });
   // 12.10.2026 · n°484 — LA FENÊTRE VIVE SE DEMANDE AU LECTEUR. Elle s'écrit
@@ -255,6 +257,9 @@ export default function AkteAnsicht({
     return { qualis, durch, verlauf };
   };
   const [probe, setProbe] = useState(null);
+  // SMART CH6 (12.11) : chaque probe calculée (bouton « Audit-Probe » ou paquet) est rangée pour la Lage
+  // (smart.radar_lage ; AUS : aucun appel). Par effet, pour que les deux calculs gardent leur forme (banc AUD-D18-004).
+  useEffect(() => { if (probe) radarAblegen(probe); }, [probe]);
   const [paket, setPaket] = useState(null);
   const [paketDeckung, setPaketDeckung] = useState(null);
   const [laeuft, setLaeuft] = useState("");
@@ -534,11 +539,11 @@ export default function AkteAnsicht({
       try {
         await nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null });
       } catch (e) {
-        setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.")
-          + (e && e.message ? ` (${e.message})` : ""));
+        setFehler(klartextBreit(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.")
+          + (e && e.message ? ` (${e.message})` : "")));
       }
     } catch (e) {
-      setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
+      setFehler(klartextBreit(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden.")));
     } finally { setLaeuft(""); }
   };
 
@@ -902,6 +907,7 @@ export default function AkteAnsicht({
           kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
             projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
           lage={neuerAuftrag.lage} drole={clean(drole) || null} />{/* revue 11.11 (H-1) */}
+        <VorplanNeueBaustelle weeks={weeks} kasten={kasten} />{/* Z1 ligne 90 (13.12) : pré-plan, 4 semaines lues dans le plan — clé zwilling:concept_reste_1213 (AUS : null, aucun nœud) */}
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet

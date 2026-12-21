@@ -1,0 +1,92 @@
+{
+  "basis": "05c911c11",
+  "pur": {
+    "lernSicht": {
+      "md5": "753b412b45691e1cdd2f4124516c6d6b",
+      "laenge": 6183
+    },
+    "lernSichtNull": {
+      "md5": "efd8739f29d06861063feb4cc6d3392b",
+      "laenge": 11
+    },
+    "fristen": {
+      "md5": "e50de6ef74a6b34c31b06dec93a8ecdb",
+      "laenge": 16972
+    },
+    "eskalation": {
+      "md5": "089a0151bdc2f4c442d08f1c7fef5cac",
+      "laenge": 18282
+    },
+    "wandern": {
+      "md5": "78e2df2cfb71f8d76f2b09ab8e69ad1f",
+      "laenge": 1370
+    },
+    "wandernOhneMessung": {
+      "md5": "cfc5bef00f2b2d454c645c62979f1535",
+      "laenge": 7747
+    },
+    "schutz": {
+      "md5": "d8c8d256219a1be0c96df2d8e03f9326",
+      "laenge": 7307
+    },
+    "zeilen": {
+      "md5": "c4d356bda2fc0f440d33da5c4ac44f7c",
+      "laenge": 2526
+    },
+    "entlastung": {
+      "md5": "9fd99fbf7ba1a37fd869772b0ffe22e2",
+      "laenge": 12516
+    },
+    "entlastungOhneLast": {
+      "md5": "6730d02e8dd227cf51bba6cc7b7f178c",
+      "laenge": 10235
+    },
+    "entlastungUngemessen": {
+      "md5": "c1017413327224cbbb6d9f0c4cde63b5",
+      "laenge": 11862
+    }
+  },
+  "rendu": {
+    "lernKarteProd": {
+      "md5": "c18d6ee568336ddcff9c2417e8962a9b",
+      "laenge": 9263
+    },
+    "lernKarteNichtGelesen": {
+      "md5": "51ce4618f820536e693a8a57566fc9ce",
+      "laenge": 507
+    },
+    "lernKarteLeer": {
+      "md5": "c6e35378fd92990370c6128c254ec606",
+      "laenge": 847
+    },
+    "lernKarteAus": {
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "laenge": 0
+    },
+    "lernKarteEL": {
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "laenge": 0
+    },
+    "entlastungKarte": {
+      "md5": "dd77f8d679756ffc10e14157fe22c370",
+      "laenge": 853
+    },
+    "cockpitLernen": {
+      "md5": "8b24b07be2592b7fa25b7df1c8361e5e",
+      "laenge": 25818
+    },
+    "cockpitLernenNichtGelesen": {
+      "md5": "640f9e8e5a2a68dcfaf62545b1931a9d",
+      "laenge": 19552
+    },
+    "cockpitEntlastung": {
+      "md5": "0c35aee4406fd42c312fed7783117efd",
+      "laenge": 26671
+    },
+    "tabLernen": {
+      "md5": "083a464894544f115daa5f2bb3894cdc",
+      "laenge": 25879
+    }
+  },
+  "regelt_1213_q9": "13.12.2026 (t7, décision Z1) : regelé pour Q9 2c14212052 (« 57 tailles hors échelle sur --fs-* ») — dans NetzCockpit.jsx l'icône des lignes passe de font-size:1.5rem à var(--fs-3xl), rien d'autre. Preuve : cette seule ligne retirée (arbre jetable), le banc est vert sur l'ancienne empreinte. Scènes regelées (md5 avant → après) : cockpitLernen a06a2fe7… → 8b24b07b… ; cockpitLernenNichtGelesen 0317b209… → 640f9e8e… ; cockpitEntlastung 81c99880… → 0c35aee4… ; tabLernen 7b10c804… → 083a4648…. Les autres scènes : inchangées."
+}

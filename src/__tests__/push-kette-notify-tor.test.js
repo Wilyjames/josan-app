@@ -2,7 +2,7 @@
 //  24.09.2026 — LES DEUX PORTES QUE LA CHAINE PUSH OUVRE DANS `notify`,
 //  ET LA NOTICE QUI DISAIT ENCORE L ANCIENNE CHAINE.
 //
-//  La chaine push (« Construire la chaine », Wilfrid, 24.09) fait sortir sur
+//  La chaine push (« Construire la chaine », Proprietaire, 24.09) fait sortir sur
 //  des TELEPHONES ce qui n entrait jusqu ici que dans une table. Trois choses
 //  ont alors change dans `supabase/functions/notify/index.ts`, et ce banc les
 //  mesure — parce que trois relectures ont montre que chacune pouvait etre

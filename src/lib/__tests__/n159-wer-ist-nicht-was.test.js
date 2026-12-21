@@ -50,8 +50,8 @@ describe("n°159 · UNIT — qui n'est pas quoi", () => {
   });
 
   it("② une personne passe — e-mail, nom, prénom", () => {
-    expect(akteurPerson("wilfried_r@yahoo.fr")).toBe("wilfried_r@yahoo.fr");
-    expect(akteurPerson("Alex Nguefack")).toBe("Alex Nguefack");
+    expect(akteurPerson("ma-4@example.invalid")).toBe("ma-4@example.invalid");
+    expect(akteurPerson("Pezun Kufof")).toBe("Pezun Kufof");
     expect(akteurPerson("  Anna  ")).toBe("Anna");
   });
 

@@ -1,7 +1,7 @@
 // ============================================================
 //  VT2609 · LA COUVERTURE — QUAND DEUX LIGNES DU DREHBUCH SONT LE MÊME FAIT.
 //
-//  12.09.2026, ordre de Wilfrid : « tout ce qui est nicht gespielt doit se
+//  12.09.2026, ordre de Proprietaire : « tout ce qui est nicht gespielt doit se
 //  jouer et tout ce qui est fail doit se corriger… crée le contexte pour que
 //  tout puisse se jouer et qu'on soit vert à 100 % ».
 //

@@ -653,7 +653,7 @@
   {
    "objet": "Lohnkosten de la Statistik",
    "ou": "state:lohnkosten",
-   "heure": "horloge 30.11, 18:00 heure de Berlin (profil master), puis réécrite à l'heure réelle le 10.10 par la session de Wilfrid",
+   "heure": "horloge 30.11, 18:00 heure de Berlin (profil master), puis réécrite à l'heure réelle le 10.10 par la session de Proprietaire",
    "rueckweg": [
     "Ressaisir l'ancienne valeur dans le même écran (Statistik, Lohnkosten), porte de type R2."
    ]

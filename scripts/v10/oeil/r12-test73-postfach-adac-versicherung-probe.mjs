@@ -9,7 +9,7 @@
 //  aucun tick ne l'avait mesuré à l'écran. Le PDF réel des 69 reste
 //  hors périmètre (sol P-* seulement, jamais les documents réels) :
 //  cette sonde prouve le MÉCANISME avec un véhicule P-* et un PDF
-//  minimal, pas les 155 pages de Wilfrid.
+//  minimal, pas les 155 pages de Proprietaire.
 //
 //  GESTE : créer un véhicule PERSISTANT P-R12-FLOTTE (Wortlaut 174/175
 //  — le sol RESTE pour la suite de la campagne : TEST 70/72/74 et les

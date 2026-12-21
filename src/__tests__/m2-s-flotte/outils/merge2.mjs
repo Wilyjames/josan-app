@@ -1,0 +1,14 @@
+import fs from "node:fs";
+import { basisAufbauen } from "../../droits-fuites/_basis.js";
+const db = await basisAufbauen();
+const src = fs.readFileSync(new URL("./bench.mjs", import.meta.url), "utf8");
+const { fuel } = new Function(src.slice(src.indexOf("const tage"), src.indexOf("const messen")) + "; return { fuel };")();
+const v = JSON.stringify(fuel(500));
+const pf = (await db.query("select x -> 'pfade' p from public.app_state_eigen_spec s, jsonb_array_elements(s.spec -> 'einsatzleitung_ohne') x where grundschluessel = 'state:fuelreq' limit 1")).rows[0].p;
+const m = async (p, label) => { const ts = []; for (let k = 0; k < 3; k++) { const t = performance.now(); await db.query("select length(public.app_state_eigen_lesen_pfade($1::jsonb, $2::jsonb, '{}'::text[], '{\"lesen\":true}'::jsonb)::text)", [v, JSON.stringify(p)]); ts.push(performance.now() - t); } ts.sort((a,b)=>a-b); console.log(label, p.length, Math.round(ts[1]), "ms"); };
+await m(pf, "tout");
+await m(pf.filter((x) => x.length === 3), "profondeur 3");
+await m(pf.filter((x) => x.length === 3 && ["anfragen","belege","transaktionen"].includes(x[0])), "3 listes");
+await m(pf.filter((x) => x.length === 3 && ["betrag","belegBetrag","betragFreigegeben","betragVorschlag"].includes(x[2])), "4 clés");
+await m(pf.filter((x) => x.length === 5), "imbriqués");
+console.log((await db.query("select left(public.app_state_eigen_lesen_sql($1::jsonb, 's0.v0', '{\"lesen\":true}'::jsonb, 1), 1500) s", [JSON.stringify(pf.filter((x) => x.length === 3 && x[0] === "anfragen").slice(0, 3))])).rows[0].s);

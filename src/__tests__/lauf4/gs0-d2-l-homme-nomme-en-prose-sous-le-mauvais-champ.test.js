@@ -143,7 +143,10 @@ describe("LAUF 4 · GS-0 · D2 ⑥ l'homme nommé en prose, sous le mauvais cham
     expect(g.herkunft).toBe("K7 woche3");
     // le drehbuch parle désormais la langue de la porte — et celle de la fiche
     expect(g.eingabe).toEqual({
-      monat: "2026-11", mitarbeiterId: "m14", name: "Stefan Huber",
+    // 14.11.2026 (DIAG, B12) : le Drehbuch nomme le RÔLE, plus la personne — l'attente suit la source
+    //  (valeur relue dans le fichier de jour comparé, pas réécrite de mémoire). Le nom en clair reste
+    //  dans le fixture de prose ci-dessus, qui est le sujet de ce banc : c'est ce qu'il montre réparé.
+      monat: "2026-11", mitarbeiterId: "m14", name: "Mitarbeiter 14",
       bereich: "baustelle", datei: "Stundenzettel-2026-11-M14-Baustelle.pdf",
     });
     expect("mitarbeiter" in g.eingabe).toBe(false);   // plus de prose sous le mauvais champ

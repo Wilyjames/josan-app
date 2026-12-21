@@ -283,7 +283,7 @@ describe("MA-C1 · Profil de la palette", () => {
     ["addQuali", (p) => tippe(p, "nwN", "Sehtest G25"), (a) => a.addQuali(), (p) => p.setQualis.mock.calls.length],
     ["upFoto", () => {}, (a) => a.upFoto({ target: { files: [{ name: "x.jpg" }], value: "x" } }), () => sSet.mock.calls.length],
     ["fotoWeg", () => {}, (a) => a.fotoWeg(), () => sSet.mock.calls.length],
-    ["savePassword", (p) => { tippe(p, "pw1", "geheim123"); tippe(p, "pw2", "geheim123"); }, (a) => a.savePassword(), () => spy.pw.mock.calls.length],
+    ["savePassword", (p) => { tippe(p, "pw1", "geheim12345"); tippe(p, "pw2", "geheim12345"); }, (a) => a.savePassword(), () => spy.pw.mock.calls.length],
     ["panneMelden", () => {}, (a) => a.panneMelden(FZ), () => spy.panne.mock.calls.length],
     ["fahrzeugAnfragen", () => {}, (a) => a.fahrzeugAnfragen(), (p) => alle(Profil(p), (e) => e.type === "input" && e.props.id === "faG").length],
     ["problemMelden", (p) => tippe(p, "untTx", "Heizung", "textarea"), (a) => a.problemMelden(), () => spy.ukMelden.mock.calls.length],
@@ -356,5 +356,20 @@ describe("MA-C1 · Profil de la palette", () => {
       const ohne = [...klassen].filter((k) => !pal.includes("." + k) && !erg.includes("." + k));
       expect(ohne).toEqual([]);
     }
+  });
+
+  // ── T-02b (M2.audit-transverse, 11.11) : le plancher du mot de passe est 10, comme AuthGate.jsx (mot de passe oublié) — M1.ba-01.
+  it("T-02b · 9 caractères : refusé, « mindestens 10 Zeichen », updateUser jamais appelé ; 10 caractères : part", async () => {
+    H.vals = []; H.i = 0; spy.pw.mockClear();
+    const p = props({});
+    tippe(p, "pw1", "geheim123"); tippe(p, "pw2", "geheim123");
+    await geste(p).savePassword(); await ruhe();
+    expect(spy.pw.mock.calls.length, "9 caractères ne doivent pas atteindre supabase.auth.updateUser").toBe(0);
+    expect(p.toast.mock.calls.map(([t]) => t)).toContain("Passwort: mindestens 10 Zeichen");
+    H.vals = []; H.i = 0;
+    const q = props({});
+    tippe(q, "pw1", "geheim1234"); tippe(q, "pw2", "geheim1234");
+    await geste(q).savePassword(); await ruhe();
+    expect(spy.pw.mock.calls).toEqual([[{ password: "geheim1234" }]]);
   });
 });

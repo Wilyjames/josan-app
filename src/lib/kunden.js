@@ -52,7 +52,7 @@
 //  module métier hors `funktionen.js` (le catalogue officiel des treize
 //  codes). Ses bancs se jouent sans horloge et sans magasin.
 // ============================================================
-import { FUNKTIONS_KATALOG, funktionsCode, funktionsKuerzel } from "./funktionen.js";
+import { FUNKTIONS_KATALOG, funktionsCode, funktionsKuerzel } from "./funktionen.js"; import { schalterAn as karteSchalterAn } from "./schalterKarte.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const gross = (v) => txt(v).toUpperCase();
@@ -164,7 +164,7 @@ const MAPPING_FWD = Object.freeze({
   "225": K("Keine Weichen-Variante auf dem FWD-Vordruck"),
   "250": S("M"),
   "275": K("FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer"),
-  "300": S("O"),   // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
+  "300": S("O"),   // 14.10.2026, Proprietaire : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
   "325": S("K"),
   "350": U("L", "FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt"),
   "375": U("G", "FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten"),
@@ -208,11 +208,20 @@ const VERBOT_300_FWD = Object.freeze({
   grund: "„O“ bedeutet auf dem FWD-Vordruck „Schaltantragsteller“. Für 300 SAS wäre das eine falsche Berufsangabe gegenüber dem Auftraggeber.",
 });
 
-// 14.10.2026, Wilfrid : « SAS = Schaltantragsteller ». L'interdit du « O » sur
+// 14.10.2026, Proprietaire : « SAS = Schaltantragsteller ». L'interdit du « O » sur
 // FWD et FSG reposait sur le contraire ; il tombe. La porte (`ROLLEN_VERBOTEN`)
 // reste, vide, pour le jour où un autre contresens devra être tenu.
 void VERBOT_300_FWD;
 export const ROLLEN_VERBOTEN = Object.freeze({});
+
+// 13.12.2026 · funktion:sas_infrago_1213 (Propriétaire : « corrige »). Dans l'app, 300 SAS = Schaltantragsteller
+// (14.10). Sur la légende InfraGO, « O » = « SAS (Sicherungs- und Aufsichtskraft) » : écrire O pour un
+// Schaltantragsteller serait une fausse fonction déclarée au donneur d'ordre, et la légende InfraGO n'a AUCUNE
+// lettre pour lui. Clé AN : 300 n'a plus de lettre « sûre » sur l'InfraGO — la ligne passe « zu ergänzen » et le
+// bureau choisit (lnwBuchstabe de la Schicht, ou rollenCodes du Kunde). Clé AUS : « O », comme hier. FWD/FSG inchangés.
+export const SAS_INFRAGO_SCHALTER = "funktion:sas_infrago_1213";
+export const sasInfragoAn = () => { try { return karteSchalterAn(SAS_INFRAGO_SCHALTER) === true; } catch { return false; } };
+const SAS_INFRAGO_ZEILE = Object.freeze(K("„O“ bedeutet in der InfraGO-Legende „Sicherungs- und Aufsichtskraft“ — für 300 SAS (Schaltantragsteller) gibt es dort keinen Buchstaben; das Büro wählt ihn."));
 
 export const KUNDEN_REFUS = {
   kein_kunde: "Kein Kunde angegeben",
@@ -368,7 +377,7 @@ export function kundeFuer(sd, name) {
  *   · `refus` — nommé, jamais un `false` nu.
  */
 /**
- *  Wortlaut 257 (30.09.2026, Wilfrid) : « pour le type des leistungsnachweis .. quand
+ *  Wortlaut 257 (30.09.2026, Proprietaire) : « pour le type des leistungsnachweis .. quand
  *  c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd
  *  leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste
  *  on doit pouvoir choisir entre 3 pour l instant ».
@@ -467,7 +476,7 @@ export function rollenCodeFuer(kunde, funktion) {
   // garde-fou qui cache le manque — il rendrait « aucun code connu » pour un
   // type dont la table aurait disparu, au lieu de tomber franchement.
   const tabelle = ROLLEN_MAPPING[typ];
-  const zeile = tabelle[josan] || null;
+  const zeile = (typ === LNW_INFRAGO && josan === "300" && sasInfragoAn()) ? SAS_INFRAGO_ZEILE : (tabelle[josan] || null);   // 13.12 · funktion:sas_infrago_1213
 
   // ① l'interdit, avant tout le reste.
   const eigen = kunde && kunde.rollenCodes ? txt(kunde.rollenCodes[josan]).toUpperCase() : "";

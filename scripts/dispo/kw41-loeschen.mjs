@@ -2,7 +2,7 @@
 //  WORTLAUT 515 : SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41
 //  (05.10 à 11.10.2026) ET TOUT CE QUI S'Y RÉFÈRE.
 //
-//  L'ORDRE, MOT POUR MOT. Wilfrid, CEO, 08.10.2026 à 17 h 00 : « supprime
+//  L'ORDRE, MOT POUR MOT. Proprietaire, CEO, 08.10.2026 à 17 h 00 : « supprime
 //  completement toute la planification du kw41..suoprime complement tout les
 //  baustelle tout tout ce qui s y refere pour le kw41 ».
 //
@@ -28,9 +28,9 @@
 //  LA RÈGLE DE PRUDENCE DE LA CLAUSE : un document déjà SIGNÉ ou un
 //  Leistungsnachweis déjà ENVOYÉ au client est listé à part et NON supprimé.
 //  `--auch-signierte` le retire aussi ; cette option est un oui séparé de
-//  Wilfrid, et elle est refusée par défaut.
+//  Proprietaire, et elle est refusée par défaut.
 //
-//  L'ÉCRITURE EN PRODUCTION EST JOUÉE PAR WILFRID LUI-MÊME, commande par
+//  L'ÉCRITURE EN PRODUCTION EST JOUÉE PAR PROPRIETAIRE LUI-MÊME, commande par
 //  commande, comme pour la clause 377. L'outil se livre avec le plan imprimé.
 //
 //  USAGE
@@ -269,7 +269,7 @@ async function main() {
         aktion: "plan_woche_geloescht",
         ref: { tag: TAG, schluessel: schreibt.map((f) => f.key) },
         details: `${TAG} : ${plan.woche.kaesten} Kästen retirés ; ${schreibt.length} clés écrites ; ${schreibt.filter((f) => f.geste === "entfernen").reduce((n, f) => n + f.entfernt, 0)} entrées retirées dans les magasins liés`,
-        grund: "Wortlaut 515 : ordre de Wilfrid du 08.10.2026, 17 h 00",
+        grund: "Wortlaut 515 : ordre de Proprietaire du 08.10.2026, 17 h 00",
         vorher: `${TAG}:${plan.woche.kaesten}`,
         nachher: `${TAG}:0`,
       });

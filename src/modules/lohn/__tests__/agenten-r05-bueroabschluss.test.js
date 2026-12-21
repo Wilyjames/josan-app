@@ -60,7 +60,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
     // Scenario reel : on visait juillet, on a frappe le mois courant.
     await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
     await expect(bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);
     expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual([MONAT]);
 
@@ -70,7 +70,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
     expect(auf.status).toBe("offen");
     expect(auf.wiedergeoeffnetGrund).toBe("falscher Monat getroffen");
     const ein = await bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     });
     expect(ein.stunden, "les heures du mois rentrent de nouveau").toBe(8);
 
@@ -79,13 +79,13 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
     expect(zu.status).toBe("geschlossen");
     expect(zu.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
     await expect(bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);
   });
 
   // 03.09.2026, reparation : le CONSTAT du 02.09 disait « aucune fonction du
   // PRODUIT ne peut defaire la pose ». Le depot avait recu son `monatOeffnen`,
-  // mais aucun ecran ne l'appelait : du fauteuil de Wilfrid le defaut tenait
+  // mais aucun ecran ne l'appelait : du fauteuil de Proprietaire le defaut tenait
   // entier — la chip verte « Monat geschlossen », et rien d'autre. La porte du
   // retour existe maintenant la ou le verrou se pose, avec les mots du
   // Monatsabschluss (motif exige, Verlauf montre).
@@ -107,7 +107,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
 describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => {
   // Le verrou du mois (abschluss/repository.js:38) juge l'appelant :
   // `darfSchreiben("abschluss", rolle, schreibRechte)`. Le verrou du Buero fige
-  // la MEME matiere — la paie d'un mois. Question de REGLE tranchee par Wilfrid
+  // la MEME matiere — la paie d'un mois. Question de REGLE tranchee par Proprietaire
   // le 02.09 (Q14) : memes droits que la cloture du mois de paie.
   //
   // 03.09.2026 : le CONSTAT ne lisait que le TEXTE de la source (`toMatch(
@@ -176,7 +176,7 @@ describe("R05 A12/A5 — le mois du verrou Buero n'est pas verifie", () => {
   it("le mois mal forme ne laisse aucune clef derriere lui", async () => {
     await expect(bueroRepository.monatSchliessen("august", "Lohnbüro", "master")).rejects.toThrow(/JJJJ-MM/);
     const ein = await bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: "2026-08-12", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: "2026-08-12", stunden: 8, akteur: "Lohnbüro",
     });
     expect(ein.stunden, "aout reste ouvert, et on le SAIT").toBe(8);
     expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual([]);
@@ -184,11 +184,11 @@ describe("R05 A12/A5 — le mois du verrou Buero n'est pas verifie", () => {
 
   it("le verrou correctement pose, LUI, tient ses trois portes", async () => {
     const ein = await bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     });
     await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
     await expect(bueroRepository.eintragen({
-      maId: "dorian-hellmann", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
+      maId: "enno-sandmark", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);
     await expect(bueroRepository.loeschen(ein.id, "Lohnbüro")).rejects.toThrow(/geschlossen/);
   });

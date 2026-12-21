@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S02.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "mandat": "ordre Proprietaire 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
   "sol": "Meme Kasten que S01 (P-KETTE-KONF2-S01, Montag, temoin P-R01-VOLLZEIT). Board KOMMUNIKATION > Bestätigungen atteint : le temoin y a EXACTEMENT « 1 offen », mais ce poste pendant correspond a une Schicht ETRANGERE (« Di 22:00-06:00 · P-4103 Frankfurt Ost Gleis 7 · vorbei », posee par un autre lot de mesure sur le meme temoin partage) — notre propre Einsatz du Montag n'apparait NULLE PART sur ce Board (recherche plein texte du nom du Kasten sur la page : absente, 4 lauf consecutifs).",
   "akte": [
     {

@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE · F-BEDARF (ordre de Wilfrid, 11.11.2026) — LE PLAN DEMANDE LA VOITURE.
+//  HOTFIX-FLOTTE · F-BEDARF (ordre de Proprietaire, 11.11.2026) — LE PLAN DEMANDE LA VOITURE.
 //
 //  « Quand le planificateur coche « Auto » pour un collaborateur dans le
 //  Wochenplan, le Fuhrpark-Manager reçoit une notification : ce collaborateur a
@@ -189,12 +189,25 @@ export function bedarfGlockeText(b, datumFmt = (d) => d) {
 }
 
 /** Interrupteur des cloches « braucht ein Fahrzeug » : elles ajoutent du travail
- *  au Fuhrpark-Manager → Standard AUS (règle de la maison) ; A/Wilfrid basculent
+ *  au Fuhrpark-Manager → Standard AUS (règle de la maison) ; A/Proprietaire basculent
  *  `read_from["fuhrpark:bedarf_glocke"] = "an"`. L'écran, lui, est visible tout de suite. */
 export const BEDARF_GLOCKE_SCHALTER = "fuhrpark:bedarf_glocke";
 export const BEDARF_GLOCKE_TYP = "fz_bedarf";
 export function bedarfGlockeAn() { try { return schalterAn(BEDARF_GLOCKE_SCHALTER); } catch { return false; } }
 export const BEDARF_GLOCKE_EMPFAENGER = Object.freeze(["dispo:fuhrpark", "dispo:chefin"]);
+/** 17.11.2026 (M6.DIAG, écart CTRL fz_bedarf) — QUI SONNE. Tout compte Dispo faisait tourner la sentinelle ; or les
+ *  Zuordnungen ne se lisent qu'avec `fuhrpark.select` et les Führerscheine qu'avec la vue pleine (`fuhrpark_fs_voll` :
+ *  voll_lesen, write ou sonder.fuehrerschein_pflegen). Un compte qui voit moins calcule un autre texte (motif) ou un
+ *  autre `soll` : la cloche est réécrite NON LUE, ou retirée puis ravivée, à chaque ouverture — ping-pong entre
+ *  rôles. Sous `read_from["fuhrpark:bedarf_glocke_nur_voll"] = "an"` (AUS) : seul un compte qui voit TOUT envoie et
+ *  retire. AUS : tout compte, comme avant. `darf` = `hatRecht` (lib/rechte.js), injecté. */
+export const BEDARF_GLOCKE_NUR_VOLL_SCHALTER = "fuhrpark:bedarf_glocke_nur_voll";
+export const BEDARF_GLOCKE_VOLL_RECHTE = Object.freeze(["fuhrpark.voll_lesen", "fuhrpark.write", "sonder.fuehrerschein_pflegen"]);
+export function bedarfGlockeSender(darf) {
+  const nurVoll = (() => { try { return schalterAn(BEDARF_GLOCKE_NUR_VOLL_SCHALTER) === true; } catch { return false; } })();
+  if (!nurVoll) return true;
+  try { return typeof darf === "function" && darf("fuhrpark.select") === true && BEDARF_GLOCKE_VOLL_RECHTE.some((r) => darf(r) === true); } catch { return false; }
+}
 
 /** Les cloches qu'émettrait la règle maintenant : une par besoin OUVERT et par
  *  destinataire, id stable (semaine, MA, période) ; `soll` = les ids à garder —
@@ -213,7 +226,7 @@ export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
   return { lot, soll };
 }
 
-/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Wilfrid, 11.11). La résolution est celle de la
+/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Proprietaire, 11.11). La résolution est celle de la
  *  fonction centrale `lib/baustellenOrt.js` (A.chef-lib, asynchrone : lien de carte → point → adresse),
  *  appelée par l'écran. Ici, seulement ce qu'elle lit : le Treffpunkt du jour (`tp`) et l'adresse de base
  *  enregistrée (`adresse`, stammdaten.baustellenAdr). Aucun juge du Treffpunkt dans ce fichier. */
@@ -224,11 +237,11 @@ export const ortSchluessel = (o) => `${(o && o.baustelle) || ""}|${(o && o.tp) |
 
 const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(montag, 6);
 
-/** RÉCAPITULATIF DE LA SEMAINE Fuhrpark (complément 2 de Wilfrid, 11.11) : besoins couverts / ouverts,
+/** RÉCAPITULATIF DE LA SEMAINE Fuhrpark (complément 2 de Proprietaire, 11.11) : besoins couverts / ouverts,
  *  véhicules utilisés avec km et coûts (Kraftstoff-Anfragen genehmigt + Kfz-Kosten datées de la semaine),
  *  échéances TÜV (≤ 30 jours après la fin de semaine ou dépassé) et permis des MA du besoin, véhicules libres.
  *  Pur ; `anfragen` = Kraftstoff-Anfragen (Leitstand), `kfzKosten` = fp.kfzKosten. */
-export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [] } = {}) {
+export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [], jetzt = new Date() } = {}) {
   const sonntag = plusTage(montag, 6);
   const w = bedarf.filter((b) => b.montag === montag);
   const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data).filter((e) => e.auto).map((e) => {
@@ -244,13 +257,18 @@ export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge =
     fahrzeugId: x.fahrzeug.id, kennzeichen: clean(x.fahrzeug.kennzeichen), fahrten: x.summe.anzahl, km: Math.round(x.summe.km * 10) / 10,
     kraftstoff: x.summe.betrag || 0, kfzKosten: kostenFz.get(x.fahrzeug.id) || 0 }));
   const ende = new Date(`${sonntag}T12:00:00`), grenze = new Date(`${plusTage(sonntag, 30)}T12:00:00`);
-  const tuevFaellig = (fahrzeuge || []).filter((f) => f && f.status !== "stillgelegt" && f.tuevBis).map((f) => ({ f, t: tuevInfo(f.tuevBis, ende) }))
+  // BA-05 / R-05 (M2.audit-flotte) : la semaine EN COURS se juge à aujourd'hui, pas au dimanche — un TÜV
+  // encore valable mercredi n'est pas « abgelaufen » ; le permis compte ses jours depuis aujourd'hui.
+  // Semaine passée ou à venir : au dimanche, comme avant. La liste « frei » (planifier la semaine) reste au dimanche.
+  const jt = jetzt instanceof Date && !isNaN(jetzt) ? isoDay(jetzt) : "";
+  const stichtag = jt && jt >= montag && jt <= sonntag ? new Date(`${jt}T12:00:00`) : ende;
+  const tuevFaellig = (fahrzeuge || []).filter((f) => f && f.status !== "stillgelegt" && f.tuevBis).map((f) => ({ f, t: tuevInfo(f.tuevBis, stichtag) }))
     .filter(({ f, t }) => t && (t.stufe === "abgelaufen" || clean(f.tuevBis).slice(0, 10) <= isoDay(grenze)))
     .map(({ f, t }) => ({ fahrzeugId: f.id, kennzeichen: clean(f.kennzeichen), tuevBis: clean(f.tuevBis).slice(0, 10), abgelaufen: t.stufe === "abgelaufen" }));
   const fsFaellig = [];
   for (const b of w) {
     if (!b.maId) continue;
-    const st = fuehrerscheinStatus((fuehrerscheine || {})[b.maId] || null, ende);
+    const st = fuehrerscheinStatus((fuehrerscheine || {})[b.maId] || null, stichtag);
     if (st.status !== "gueltig") fsFaellig.push({ maId: b.maId, name: b.name, status: st.status, label: st.label });
   }
   const frei = (fahrzeuge || []).filter((f) => f && f.status !== "werkstatt" && f.status !== "stillgelegt"

@@ -24,7 +24,7 @@
 //
 //  ⚠ CHIFFRES RÉVISÉS PAR LE n°272 (19.08, Wortlaut 152). Ce banc comptait
 //  aussi le Feiertag 🎌 du 17.08. CHÔMÉ (8 h = 144,00 €), et arrivait à
-//  999,00 €. Wilfrid a tranché que le férié ne se paie qu'au travail
+//  999,00 €. Proprietaire a tranché que le férié ne se paie qu'au travail
 //  réellement fait au chantier : ces 144,00 € n'étaient pas dus. Le SUJET du
 //  n°225 — « le Verlauf et le Lohn-Monat disent le MÊME Brutto » — est
 //  intact et reste prouvé aux mêmes endroits ; seule la somme change, et

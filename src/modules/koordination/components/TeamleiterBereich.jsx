@@ -12,9 +12,9 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js";
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -37,10 +37,10 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // « aucune » là où personne n'avait compté. Il compte désormais par la MÊME
 // porte que le cockpit de la Geschäftsführung — ou il se tait.
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
-import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
+import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx"; import KostenJeAbteilung from "./KostenJeAbteilung.jsx"; import { ueberwachungKostenAn } from "../kostenAbteilung.js";   // n°1020 (22.11) : Kosten je Abteilung, sous ueberwachung:kosten_abteilung_1122 (AUS : non rendu, rien lu)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
-import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { aufgabeTeil, nurUeberfaellige, anfragenLage } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
+import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
@@ -59,20 +59,20 @@ import {
   darfZielPruefen,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen,
-  // 04.09.2026 (14 h 25) - Wilfrid : un Bericht remonte « au Teamleiter, a la
+  // 04.09.2026 (14 h 25) - Proprietaire : un Bericht remonte « au Teamleiter, a la
   // Geschaeftsfuehrung ou a l Admin ». Il les LIT donc ici, dans son cockpit :
   // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
   letzteBerichte, klickbar,
-  // 04.09.2026 (17 h 45) - Wilfrid : « un rapport soit journalier soit de la
+  // 04.09.2026 (17 h 45) - Proprietaire : « un rapport soit journalier soit de la
   // semaine ». Ce que COUVRE un rapport se lit par la seule autorite - et
   // depuis le 29.09 (D3) c est `BerichtLeser` qui l appelle, pas cet ecran :
   // l en-tete de lecture ne s ecrit plus ici. `BerichtChips` porte toujours
   // la paire periode / temps couvert sur chaque ligne de la liste.
-  // 05.09.2026 (09 h 05), ordre de Wilfrid - LA BOITE DES BERICHTE RECUS se
+  // 05.09.2026 (09 h 05), ordre de Proprietaire - LA BOITE DES BERICHTE RECUS se
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
-  berichteEingang, berichteZaehler, berichtStatus, berichtText,
+  berichteEingang, berichteZaehler, berichtStatus, berichtText, fristPflichtFuerAuftrag,   // GF-19 · K23.9 : la MÊME fonction que la porte — l'étoile ne recopie pas la condition
 } from "../logic.js";
 import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -89,7 +89,7 @@ import BerichtLeser from "./BerichtLeser.jsx";
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -162,7 +162,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
 //  ① Koordination-Cockpit
 // ============================================================
 // ============================================================
-//  04.09.2026 (14 h 25) · WILFRID — « le Bericht d'une Abteilung remonte au
+//  04.09.2026 (14 h 25) · PROPRIETAIRE — « le Bericht d'une Abteilung remonte au
 //  TEAMLEITER, à la Geschäftsführung ou à l'Admin ».
 //
 //  CE QUI ÉTAIT MESURÉ. `TodoEcke` (le coin todo de chaque profil) remonte
@@ -308,12 +308,12 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
         {/* 05.09.2026 — l'état vide a une FORME (langue de design, §7). Le
             mot ne bouge pas : la surface, elle, dit « il n'y a rien ici ». */}
         {!zeigen.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📥</span>
             {tt("Keine Berichte.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste koo-liste">
-          {/* Wilfrid, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
+          {/* Proprietaire, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
               stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
           {zeigen.map((b) => (
@@ -349,10 +349,10 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
       </div>
       {archivOffen && <div className="sec-b">
         {!archiv.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">🗂</span>
             {tt("Kein archivierter Bericht.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {archiv.map((b) => (
             <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id}>
@@ -395,7 +395,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  et l'ancre du registre au lieu d'une vue écrite en dur. Ce qu'il perd :
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
-  const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
+  const effektPlan = useEffektPlan(); const radar = useMemo(() => radarNachEffekt(radarSicht(akteur, welt), effektPlan), [akteur, welt, effektPlan]);
   const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (
@@ -552,10 +552,10 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </JosanWahl></label>
-        {/* 04.09 (18 h 20), Wilfrid : « là où il y a les dates, il y a trop
+        {/* 04.09 (18 h 20), Proprietaire : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
-        <label className="lbl">{tt("Deadline")}
+        <label className="lbl">{/* GF-19 · K23.9 : l'étoile vient de `fristPflichtFuerAuftrag`, la fonction que la porte applique ; interrupteur AUS koordination:frist_pflicht_auftrag — AUS, pas d'étoile, l'écran d'aujourd'hui */}{tt("Deadline")}{fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle }) ? " *" : ""}
           <DatumFeld className="inp w-datum" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl taa-breit">{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
@@ -620,7 +620,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+//  04.09.2026 (20 h 00) · PROPRIETAIRE — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
 //  EST DONNÉE ». La boîte du renvoi, exportée pour la même raison que ses
 //  deux sœurs des Ziele : une règle qu'on ne peut pas atteindre ne se met pas
 //  à l'épreuve. Texte OBLIGATOIRE (`pflicht`) — rendre une tâche sans dire ce
@@ -673,7 +673,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   // 04.09.2026 — R6 : le motif de la levée d'Endabnahme, saisi avant le geste.
   const [pruefungOffen, setPruefungOffen] = useState(false);
   const [pruefGrund, setPruefGrund] = useState("");
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-23). Lever une Endabnahme
+  // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-23). Lever une Endabnahme
   // DÉFAIT une décision déjà tranchée : le validateur avait dit « geprüft ».
   // Le motif était devant le geste, la QUESTION manquait. Décision révisable
   // (elle se repose) → pas de mot d'irréversible.
@@ -710,9 +710,9 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   const setStatus = async (status, extra = {}) => {
     const pruefung = status === "geprueft" || status === "unzureichend";
     try {
-      await ko.todoStatus({ id: t.id, status, wer: akteur,
+      const r = await ko.todoStatus({ id: t.id, status, wer: akteur,
         ...(pruefung ? { rolle: akteur } : {}), ...extra });
-      toast && toast("✓ " + tt("Aufgabe aktualisiert"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe aktualisiert"), tt);   // AUDIT A1 : Rückmeldung/Urteil tombés se disent
     }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -732,11 +732,11 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     await setStatus("blockiert", { blockGrund: antwort.text });
   };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
-  const unterSpeichern = async (liste) => {
-    try { await ko.todoSpeichern(aufgabeTeil(t, { unteraufgaben: liste })); }   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
+  const unterSpeichern = async (geste) => {
+    try { await ko.todoSpeichern(geste); }   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément, appliqué par la porte à la tâche relue   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
+  // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — PROPRIETAIRE : « ALLE AUFGABEN,
   // redesign, c'est grossier » puis « là où il y a les dates, il y a trop
   // d'espace ». La tâche n'est plus une CARTE de six étages : c'est UNE LIGNE
   // de la maison (`.drow`) — jeton d'état à largeur fixe à gauche (`.w150
@@ -792,8 +792,8 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           {(t.unteraufgaben || []).map((u) => (
             <label key={u.id} className="chk taa-chk">
               <input type="checkbox" checked={!!u.erledigt}
-                onChange={() => unterSpeichern((t.unteraufgaben || []).map((x) =>
-                  x.id === u.id ? { ...x, erledigt: !x.erledigt } : x))} />
+                onChange={() => unterSpeichern(aufgabeUnterKreuz(t, u))} />{/* PR-gf-c-05 (rev-koordination 1111) : le geste, pas la liste */}
+
               {" "}{u.erledigt ? <s>{u.titel}</s> : u.titel}
             </label>))}
         </div>}
@@ -823,7 +823,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("erledigt")}>✓ {tt("Erledigt")}</button>}
         {/* Bloc 26 : la VALIDATION FINALE — erledigt → geprüft, avec prüfer.
-            04.09.2026 (20 h 00), WILFRID : « le même cycle de suivi ». Une
+            04.09.2026 (20 h 00), PROPRIETAIRE : « le même cycle de suivi ». Une
             tâche rendue « erledigt » est une RÜCKMELDUNG ; celui qui l'a
             donnée a donc DEUX réponses, pas une : clore, ou rendre AVEC ce
             qui reste à faire. « Wieder öffnen » restait le seul retour, et il
@@ -839,7 +839,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>}
         {t.status !== "storniert" && t.status !== "geprueft" &&
           <button className="btn-ghost sm" onClick={async () => {
-            // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-21). « Rien du tout,
+            // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-21). « Rien du tout,
             // et aucun bouton de cet écran ne ramène depuis `storniert` :
             // statut sans issue. » L'irréversible est ici une vérité D'ÉCRAN,
             // pas de base — la boîte doit le dire tel quel, sans promettre plus.
@@ -876,7 +876,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           placeholder={tt("+ Unteraufgabe")} value={neuUnter}
           onChange={(e) => setNeuUnter(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
-            unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
+            unterSpeichern(aufgabeUnterDazu(t, neuUnter)); setNeuUnter(""); } }} />
         {/* Bloc 26 : commentaires — le fil nachrichten existant, ouvert ici. */}
         <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)} data-anker="teamleiter-aufgabe-kommentare" data-id={t.id}>
           💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
@@ -891,13 +891,13 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
                 const bereit = await prepFile(file, 1400);
                 const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
                 await saveFile(id, bereit);
-                await ko.todoSpeichern(aufgabeTeil(t, { dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] }));
+                await ko.todoSpeichern(aufgabeDateiDazu(t, { dateiId: id, name: file.name }));   // PR-gf-c-05 : le geste, pas la liste
               } catch (err) { toast && toast(tt(err.message), "err"); }
             }} /></label>
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
             delegant est annonce, et l erreur d un second clic se dit au lieu de
             remonter nue. */}
-        <button data-anker="teamleiter-aufgabe-loeschen" data-id={t.id} className="linkbtn" onClick={async () => {
+        <button data-anker="teamleiter-aufgabe-loeschen" data-id={t.id} className="linkbtn" aria-label={tt("Löschen")} onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
           catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
@@ -950,7 +950,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const [fFristVon, setFFristVon] = useState("");
   const [fFristBis, setFFristBis] = useState("");
   const [fVon, setFVon] = useState("");
-  // 04.09.2026, ronde FORMATAGE — la barre de filtres nommée par Wilfrid porte
+  // 04.09.2026, ronde FORMATAGE — la barre de filtres nommée par Proprietaire porte
   // aussi la SOURCE (`quelle`, un filtre que `todosFiltern` accepte déjà) et
   // une recherche libre sur le titre. Rien d'autre n'a bougé.
   const [fQuelle, setFQuelle] = useState("");
@@ -985,7 +985,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const tagListe = useMemo(() => (selIso
     ? todosAmTag(gefiltert, selIso)
     : []), [gefiltert, selIso]);
-  const tz = todoZusammenfassung(ko.todos);
+  const tz = todoZusammenfassung(ko.todos); const aufGelesen = ko.gelesen !== false;   // N2 13.12 : useKoordination dit `gelesen` (false = première lecture pas revenue ou lecture TOMBÉE) — alors « — », jamais « 0 offen »
   // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
   // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
   // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
@@ -995,23 +995,23 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async (t) => {
     try {
-      await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
+      const r = await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     }
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
   return (
     <div data-anker="todosall" className="kf-lt ko-schirm ko-aufgaben">
       <section className="sec" data-anker="teamleiter-aufgabe-statut">
-        {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
+        {/* 04.09.2026 (18 h 15), PROPRIETAIRE — « ALLE AUFGABEN : redesign, c'est
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
             compte, puis les actions dans `.sec-act` (jamais une marge écrite à
             la main). Le compte est celui de TOUTES les tâches, comme avant. */}
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
           <span className={"kf-chip " + (tz.ueberfaellig > 0 ? "rot" : "orange")}>
-            {tz.offen} {tt("offen")} · {tz.ueberfaellig} {tt("überfällig")}</span>
+            {aufGelesen ? tz.offen : "—"} {tt("offen")} · {aufGelesen ? tz.ueberfaellig : "—"} {tt("überfällig")}</span>
           <div className="sec-act taa-kopf-akt no-print">
             <div className="td-seg">
               <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
@@ -1026,7 +1026,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {/* Les quatre tuiles de la maison : l'étiquette en petites capitales
               AU-DESSUS, le chiffre seul sur sa ligne, la sous-ligne grise en
               dessous. Chacune POSE son filtre — au clic et au clavier. */}
-          <div className="kpis taa-kpis">
+          {!aufGelesen && !ko.laedt && <div className="warnrow" role="alert" data-anker="koordination.aufgaben-nicht-gelesen">{tt("Aufgaben nicht gelesen — die Liste konnte nicht geladen werden. Die Zahlen sind nicht gemessen.")}</div>}{/* N2 13.12 */}<div className="kpis taa-kpis">
             {TAA_KPIS.map((k) => {
               const an = kpiAktiv(k);
               return (
@@ -1034,9 +1034,9 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
                   data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined} aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
                   <div className={"ka " + k.farbe} />
                   <div className="kl">{tt(k.label)}</div>
-                  <div className="kv">{tz[k.id]}</div>
+                  <div className="kv">{aufGelesen ? tz[k.id] : "—"}</div>
                   <div className="fns kpi-sub">
-                    {tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}
+                    {aufGelesen ? <>{tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}</> : tt(ko.laedt ? "Wird geladen …" : "nicht gelesen")}
                   </div>
                 </div>
               );
@@ -1045,7 +1045,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} toast={toast} />}
           {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
               VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
-              largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
+              largeur d'une date (`.w-datum`) — Proprietaire, 18 h 20. */}
           <div className="taa-filter no-print">
             <div className="taa-f"><span className="lbl">{tt("Abteilung")}</span>
               <JosanWahl className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
@@ -1088,12 +1088,12 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
           {ansicht === "liste" && !gruppen.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📋</span>
               {filterAktiv
                 ? tt("Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.")
                 : tt("Keine Aufgaben.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
         </div>
       </section>
 
@@ -1106,10 +1106,10 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           </div>
           <div className="sec-b">
             {!tagListe.length &&
-              <div className="empty">
+              <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
                 <span className="empty-ic" aria-hidden="true">📅</span>
                 {tt("Keine Aufgabe an diesem Tag.")}
-              </div>}
+              </div></LeerOderFehlerSchalter>}
             <div className="kf-liste">
               {tagListe.map((t) => (
                 <div key={t.id} className="taa-tagzeile">
@@ -1154,7 +1154,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
 const LEER_ZIEL = { periode: "tag", datum: isoDay(new Date()), titel: "", beschreibung: "", rolle: "" };
 
 // ------------------------------------------------------------
-//  04.09.2026 (19 h 55) · WILFRID — LA PRÜFUNG DE CELUI QUI A POSÉ.
+//  04.09.2026 (19 h 55) · PROPRIETAIRE — LA PRÜFUNG DE CELUI QUI A POSÉ.
 //  « Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et complètement
 //  abschließen, ou dire que c'est insuffisant, avec les choses à compléter. »
 //
@@ -1230,10 +1230,10 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
       </div>
       <div className="sec-b">
         {!ziele.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">🎯</span>
             {tt("Noch keine Ziele in diesem Zeitraum.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);
@@ -1280,7 +1280,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                   {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")} data-wert="erreicht">✓ {tt("erreicht")}</button>}
                   {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")} data-wert="verfehlt">✗ {tt("verfehlt")}</button>}
                   {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")} data-wert="offen">↺ {tt("offen")}</button>}
-                  {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
+                  {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-22 : « Rien du
                       tout »). Un Ziel est l'objectif du jour ou de la semaine
                       d'un service : il disparaît définitivement, et avec lui la
                       trace de ce qui avait été visé. Le patron est celui du 🗑
@@ -1367,7 +1367,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   };
 
   return (
-    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele">
+    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele"><ZieleZwillingPanel ko={ko} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
@@ -1449,7 +1449,7 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
       {/* 04.09.2026 — AUDIT DES CHAMPS, fautes (b) + (e) : idem l.449. */}
       <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
         value={grund} onChange={(e) => setGrund(e.target.value)} />
-      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-24). Le bouton était déjà
+      {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-24). Le bouton était déjà
           verrouillé tant que le motif manquait (§D le cite en exemple), mais
           il DÉFAIT une acceptation déjà tranchée sans rien demander. Décision
           révisable → la question, pas le mot d'irréversible. */}
@@ -1499,7 +1499,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   const [fileRolle, setFileRolle] = useState("");
   const gewaehlt = fileRolle ? abt.jeRolle.get(fileRolle) : null;
   // ============================================================
-  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-16.
+  //  04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-16.
   //
   //  CE QUI ÉTAIT MESURÉ : « ÜBERWACHUNG — ALLE ABTEILUNGEN » aligne une
   //  LIGNE PAR ABTEILUNG avec quatre compteurs (offen / überfällig / kritisch
@@ -1558,8 +1558,8 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   // repasse la question de confirmation. Il rend son verdict.
   const zurueckziehen = async (id, grund) => {
     try {
-      await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
-      toast && toast("✓ " + tt("Zurücknehmen"));
+      const r = await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
+      glockeToast(toast, r, "✓ " + tt("Zurücknehmen"), tt);
       return true;
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
@@ -1567,7 +1567,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     <div className="ko-schirm ko-ueberwachung">
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
-    <KraftstoffAbweichungen toast={toast} />
+    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} drole={akteur} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien — n°1065 : drole = le profil (akteur), pour la règle des montants du Mietmaterial */}
     {/* Wortlaut #22 : Überwachung COMPLÈTE — l'état de TOUTES les Abteilungen
         d'un coup d'œil (offen / überfällig / kritisch / erledigt), pas
         seulement les tâches assignées. */}
@@ -1579,7 +1579,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       // validation FINALE) tombait dans « offen » ; une `storniert` ou une
       // `verworfen` aussi, alors qu'elles ne sont ni faites ni ouvertes ; et le
       // retard se lisait sur `deadline` au lieu de la Frist OPPOSABLE — la
-      // décision 22 de Wilfrid, qui nomme expressément l'Überwachung.
+      // décision 22 de Proprietaire, qui nomme expressément l'Überwachung.
       // `todoZusammenfassung` porte les trois familles et la décision 22 en un
       // seul endroit : c'est elle, l'autorité, ici comme ailleurs.
       const proRolle = new Map();
@@ -1597,10 +1597,10 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
             <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
           <div className="sec-b">
             {!zeilen.length &&
-              <div className="empty">
+              <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
                 <span className="empty-ic" aria-hidden="true">🏢</span>
                 {tt("Noch keine Aufgaben in den Abteilungen.")}
-              </div>}
+              </div></LeerOderFehlerSchalter>}
             {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
                 (langue de design premium, §9.2). Cinq colonnes sur 360 px de
                 large ne se lisent pas : elles poussaient la page hors de
@@ -1696,10 +1696,10 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation (Deadline) vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
         {!liste.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">👁️</span>
             {tt("Keine zugewiesenen Aufgaben.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste koo-liste-w">
           {liste.map((t) => {
             const st = statusInfo(t.status);
@@ -1835,18 +1835,18 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
   }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
+    case "todosall":     return <><KoordZwillingPanel view="todosall" ko={ko} welt={welt} profil={akteur} /><AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} /></>;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} mitarbeiter={mitarbeiter || []} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+    case "ueberwachung": return <><KoordZwillingPanel view="ueberwachung" ko={ko} welt={welt} profil={akteur} nks={nkQ.data === undefined || nkQ.isError ? null : nkQ.data} goto={goto} istErreichbar={istErreichbar} /><UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
-      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} /></>;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
+    default:             return <><KoordZwillingPanel view="koord" ko={ko} welt={welt} profil={akteur} /><KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} /></>;
   }
 }
 

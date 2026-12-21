@@ -24,7 +24,7 @@ const files = readFileSync("src/lib/files.js", "utf8");
 describe("audit2 F3 · la phrase d'un envoi raté", () => {
   it("① le motif de prepFile / saveFile arrive tel quel, derrière « Nicht gesendet »", () => {
     // les deux phrases que lib/files.js lève réellement sur ce chemin
-    expect(files).toContain('throw new Error("Datei zu groß (max. ~2,5 MB)")');
+    expect(files).toContain('throw new Error(dateiZuGrossText())'); expect(files).toContain('"Datei zu groß (max. ~2,5 MB)"');   // 17.11.2026 · HF20 : le message vient de dateiZuGrossText (~4 MB sous datei:groesse_4mb, celui d'hier sinon)
     expect(files).toContain('throw new Error("Datei konnte nicht gespeichert werden")');
     expect(DATEI_DATA_URL_MAX).toBeGreaterThan(0);
     expect(sendeFehlerText(new Error("Datei zu groß (max. ~2,5 MB)"))).toBe("Nicht gesendet — Datei zu groß (max. ~2,5 MB)");

@@ -14,6 +14,11 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 vi.mock("react", async (orig) => (await import("./mod-1111-mini.js")).reactMock(await orig()));
 import { zeichnen, zuruecksetzen, ruhe } from "./mod-1111-mini.js";
 import PlanungsVergleich from "../components/PlanungsVergleich.jsx";

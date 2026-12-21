@@ -3,7 +3,7 @@
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
   "socle": "tete mesuree 13e0d5c48, socle d3e1828ec (train 35)",
-  "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
+  "ordre": "Proprietaire, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
     "conduite_des_journees": "Sonnet 5",
@@ -26,7 +26,7 @@
     "source": "scripts/v10/lauf4/geste-schema.mjs (FENSTER, WINTERTAGE)"
   },
   "machine": {
-    "ou": "le PC de Wilfrid (les mots de passe vivent au coffre DPAPI local et n'en sortent pas — concept §12 décision 9)",
+    "ou": "le PC de Proprietaire (les mots de passe vivent au coffre DPAPI local et n'en sortent pas — concept §12 décision 9)",
     "adresse_de_jeu": "http://lauf4.staging.localhost:4609",
     "etats_de_session": "C:/Users/wilfr/JosanV10/lauf4-state/<compte>.json (hors dépôt, README K9 §2)",
     "traces_des_rouges": "C:/Users/wilfr/JosanV10/lauf4-traces/<jour>/ (jeton dedans : jamais commitées, K9 décision 7)",
@@ -144,10 +144,10 @@
       "garde réseau dans anmelden.mjs avant d'enregistrer les 25 restants (M3, contrôle d'innocuité : la marge n'est pas une garde)",
       "les comptes exacts du J0 résolus (J0-PLAN : « compte exact non relevé par M5 »)",
       "la file d'écritures en attente des profils Chrome M01/M02 (constat 93 LAUF 3) vérifiée avant toute réutilisation d'état (M5)",
-      "le mot de passe de p-vt2609-m16 au coffre DPAPI avant le 14.12 du test (préalable Wilfrid, avec sa date) : une invitation ne pose pas de mot de passe, et anmelden.mjs le tape",
+      "le mot de passe de p-vt2609-m16 au coffre DPAPI avant le 14.12 du test (préalable Proprietaire, avec sa date) : une invitation ne pose pas de mot de passe, et anmelden.mjs le tape",
       "zéro compte hors registre : p-rolle-gf (61 gestes) à trancher par les lots du Drehbuch ou la coordination avant le lancement"
     ],
-    "jamais_sur_deux_machines": "README K9 §2 ; la phase F entière sur le PC de Wilfrid ; le cloud « Josan LAUF 4 Écran » ne reçoit AUCUN compte tant que Wilfrid n'y a pas rangé lui-même le mot de passe ; les profils Chrome de l'œil restent fermés pendant les séances",
+    "jamais_sur_deux_machines": "README K9 §2 ; la phase F entière sur le PC de Proprietaire ; le cloud « Josan LAUF 4 Écran » ne reçoit AUCUN compte tant que Proprietaire n'y a pas rangé lui-même le mot de passe ; les profils Chrome de l'œil restent fermés pendant les séances",
     "repartition": null,
     "repartition_note": "null = tout sur le PC. Si le cloud entre un jour : deux listes disjointes écrites ICI avant la séance (--konten @fichier, --maschine), un compte dans UNE seule liste.",
     "mesure_du_12_10": {
@@ -240,7 +240,7 @@
     },
     {
       "nr": 6,
-      "nom": "la signature des exclusions par Wilfrid",
+      "nom": "la signature des exclusions par Proprietaire",
       "mesure": "la liste existe, porte sa mention de signature (date) et couvre les 276 éléments mesurés ; OU ces éléments ont reçu un geste jouable et la liste est vide ; les trous de PROFIL-TAGE#trous y figurent ou bloquent",
       "etat_12_10": "ROUGE, et la liste n est pas vide : 343 gestes à ecran.spielbar false (233 motifs, source v3 pour 340), dont 340 aussi à banc.spielbar false — aucune preuve des deux côtés ; 276 éléments d inventaire (187 fonctions, 87 portes, 2 clauses) ne sont nommés que par ces gestes morts",
       "source": "concept §12 décision 4, §8 porte B, §2 précision 3"
@@ -292,7 +292,7 @@
     },
     {
       "nom": "le Verlauf-Sol attendu par l'oracle",
-      "regle": "les huit actes du 26.11 05:40 (VERLAUF-SOL-2026-11-26.json) sont le sol : AUDIT et NOTIFICATION du jour 1 les soustraient, comme le reliquat du LAUF 3 (42 avis / 164 lignes, 252 entrées de journal, 45 versions — J0-PLAN sans_rueckweg) ; une rectification de Wilfrid AJOUTE huit entrées et se décide avant le J0",
+      "regle": "les huit actes du 26.11 05:40 (VERLAUF-SOL-2026-11-26.json) sont le sol : AUDIT et NOTIFICATION du jour 1 les soustraient, comme le reliquat du LAUF 3 (42 avis / 164 lignes, 252 entrées de journal, 45 versions — J0-PLAN sans_rueckweg) ; une rectification de Proprietaire AJOUTE huit entrées et se décide avant le J0",
       "source": "M3-PHASE-D « Le retour des trois écritures » ; M5-J0.md"
     },
     {
@@ -1573,7 +1573,7 @@
     "a_ecrire": [
       {
         "quoi": "la decision datee de M16 (mot de passe au coffre avant le 14.12, etat cree entre le 11.12 10:30 et le 14.12 08:30)",
-        "qui": "Wilfrid"
+        "qui": "Proprietaire"
       },
       {
         "quoi": "le chemin d execution du J0",
@@ -1718,7 +1718,7 @@
         "tor": 2
       },
       "mesuree_sur": "7 279 gestes, 369 morts",
-      "maigrissement": "226 -> 222 -> 207 en deux lots (7bb780d16 a 02:09 apres le train 8, ec2b7feb2 a 02:50 apres le train 13) ; les 19 departs sont TOUS inscrits dans le journal sorties avec leur preuve — la condition de la delegation de Wilfrid est donc tenue",
+      "maigrissement": "226 -> 222 -> 207 en deux lots (7bb780d16 a 02:09 apres le train 8, ec2b7feb2 a 02:50 apres le train 13) ; les 19 departs sont TOUS inscrits dans le journal sorties avec leur preuve — la condition de la delegation de Proprietaire est donc tenue",
       "le_nombre_226_est_perime": "de 19 : la liste dit 207, et son journal dit pourquoi"
     },
     "plan": {
@@ -1748,7 +1748,7 @@
       "cote": "appliques mais PLUS signes ; ce sont 14 des 19 elements sortis de la liste, tous presents dans les 226 signes du 12.10 (verifie en relisant la version du commit 0a8d30c99)",
       "nature": "le plan a applique la liste de l ere 226, pas la liste courante a 207 : une entree perimee, le meme defaut que celui du paragraphe 7",
       "pourquoi_ce_n_est_pas_comptable": "un element ne sort de la liste que parce qu un lot lui a donne un geste jouable ; l exclure quand meme CACHE un element couvert derriere une exclusion",
-      "second_effet": "chaque entree appliquee porte signiert {von Wilfrid, am 2026-10-12}, les 14 comprises : le tampon survit au registre qui le fondait, il devrait etre lu dans la liste au moment de l application"
+      "second_effet": "chaque entree appliquee porte signiert {von Proprietaire, am 2026-10-12}, les 14 comprises : le tampon survit au registre qui le fondait, il devrait etre lu dans la liste au moment de l application"
     },
     "gain_reel": "les trous de fonction tombent de 372 a 83 (767 fonctions, 187 exclues, 497 prouvees des deux cotes) et les trous totaux de 3 398 a 3 236",
     "reparations": [
@@ -1769,7 +1769,7 @@
       },
       {
         "ecart": "la liste elle-meme",
-        "qui": "Wilfrid seul",
+        "qui": "Proprietaire seul",
         "comment": "ni K11, ni la coordination, ni F1 ne la modifient"
       }
     ],
@@ -1864,7 +1864,7 @@
     "verdicts": {
       "ferme": "A = S exactement, zero doublon, les quatorze absentes, provenance concordante",
       "ouvert_fantome": "A moins S non vide : chaque ligne nommee, avec sa presence dans le registre lu et son entree au journal sorties",
-      "ouvert_interdit": "S moins A non vide — le cas le plus grave, un element exclu par Wilfrid compte comme couvert",
+      "ouvert_interdit": "S moins A non vide — le cas le plus grave, un element exclu par Proprietaire compte comme couvert",
       "non_concluant": "provenance discordante : ni ferme ni ouvert, le couple n est pas comparable, les deux moments sont nommes"
     },
     "piege_que_je_m_interdis": "ne pas figer 207 comme cible : le registre peut legitimement maigrir encore (journal sorties). La cible est l egalite des ensembles au moment de la mesure ; 204 des deux cotes avec ensembles egaux = FERME, 207 des deux cotes avec ensembles differents = OUVERT",
@@ -1892,7 +1892,7 @@
       "nichtAngewendet_note": "il portait ansicht:navigation avant ; cet element a quitte le registre, il n est donc plus ni applique ni refuse"
     },
     "lecture_decisive": "le registre tel que l arbre le portait au commit d application comptait 207 elements (gemessen 00:49), deja commite a 02:50 quand l application a tourne a 05:08 ; A moins (registre lu) = 0 et (registre lu) moins A = 0 : l application a lu l ETAT COURANT",
-    "tampon": "les 207 entrees portent toutes leur signiert, et il n y a qu un seul tampon distinct {von Wilfrid, am 2026-10-12}, desormais pose sur des lignes que le registre porte vraiment : le defaut nomme au paragraphe 8.3 est corrige a sa racine",
+    "tampon": "les 207 entrees portent toutes leur signiert, et il n y a qu un seul tampon distinct {von Proprietaire, am 2026-10-12}, desormais pose sur des lignes que le registre porte vraiment : le defaut nomme au paragraphe 8.3 est corrige a sa racine",
     "gain_mesure": "767 fonctions, 187 exclues, 497 prouvees des deux cotes, 83 trous de fonction",
     "garde_fou_du_9_5": "je n avais pas fige 207 comme cible mais l egalite des ensembles ; le registre n ayant pas maigri depuis, le nombre et l egalite disent la meme chose — c eut ete vrai aussi s il avait maigri",
     "ce_qui_ne_concorde_pas_et_que_je_ne_range_pas_dans_le_verdict": {

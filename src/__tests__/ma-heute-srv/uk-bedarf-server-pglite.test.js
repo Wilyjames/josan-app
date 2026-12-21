@@ -33,6 +33,11 @@
 //     J3 (C.rel-trig bjhl) : state:unterkunft_regeln illisible, aucune règle par défaut — UKB_MUTANT=J3 (traité comme {}) : ⑪ tombe
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import fs from "node:fs";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
@@ -211,7 +216,7 @@ describe("uk-bedarf · le serveur mène « Unterkunft-Bedarf offen »", () => {
     for (const v of [0, 3, 1.5, 0.1 + 0.2, -2, 1e21])
       expect((await q("select public._uk_js_zahl_text($1::float8) r", [v]))[0].r, "String " + v).toBe(String(v));
     for (const m of [mondayIso(M0), M0, M0 + "T00:00:00", "2026-03-30T00:00:00+02:00", "kaputt", "2026-13-40"]) {
-      const d = new Date(m); const erwartet = isNaN(d) ? null : isoDay(d);
+      const d = new Date(m); const erwartet = isNaN(d) ? null : berlinIsoDay(d);   // M9 (01.12) : le jour de Berlin du navigateur, quel que soit le TZ du banc (hier : isoDay(d), jour du TZ du processus — rouge sous TZ=UTC pour « 2026-03-30T00:00:00+02:00 » depuis 2b131cc364)
       const r = (await q("select to_char(public._uk_js_berlin_tag($1), 'YYYY-MM-DD') r", [m]))[0].r;
       expect(r, "lundi " + m).toBe(erwartet);
     }
@@ -367,3 +372,6 @@ describe("uk-bedarf · le serveur mène « Unterkunft-Bedarf offen »", () => {
   });
 
 });
+
+// M9 (01.12) : isoDay(d) tel que le rend un navigateur à l'heure de Berlin (== isoDay(d) sous TZ=Europe/Berlin), indépendant du TZ du processus
+function berlinIsoDay(d) { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }

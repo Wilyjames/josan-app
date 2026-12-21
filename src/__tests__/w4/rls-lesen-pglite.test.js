@@ -153,7 +153,7 @@ describe("W4 · lecture des clés personnelles", () => {
     // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
     const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
     for (const d of DISPO) for (const k of SCHLUESSEL) {
-      // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
+      // DROITS-FUITES B2 (06.11.2026, décision de Proprietaire) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
       const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"]
         : k === "state:verwaltung" ? ["dokumente.medizinisch.select"] : [RECHT[k], "schreiben.abschluss"];
       const soll = k === "state:fuelreq" ? LEITSTAND.includes(d)
@@ -280,7 +280,7 @@ describe("W4 · lecture des clés personnelles", () => {
       fahrzeuge: p.value.fahrzeuge.map((f) => (f.id === "f1" ? { ...f, mitarbeiterId: "ma-1" } : f)),
       zuordnungen: [...p.value.zuordnungen.map((z) => (z.fahrzeugId === "f1" && !z.bis ? { ...z, bis: jetzt, beendetAm: jetzt } : z)),
         { id: "z9", fahrzeugId: "f1", mitarbeiterId: "ma-1", mitarbeiterName: "Anna Muster", von: jetzt, bis: null }],
-      protokolle: [...p.value.protokolle, { id: "p9", fahrzeugId: "f1", maId: "ma-1", art: "uebernahme", km: 1100 }] };
+      protokolle: [...p.value.protokolle, { id: "p9", fahrzeugId: "f1", maId: "ma-1", art: "uebernahme", km: 1100, unterschriftId: "sig-9" }] };   // train52 : PV neuf signé (audit L6 160000/161400 — « Unterschrift auf dem Telefon ist Pflicht »)
     await schreibt(MA1, "state:fuhrpark", neu, p.version);
     const s = await voll("state:fuhrpark");
     expect(s.fahrzeuge[0].mitarbeiterId).toBe("ma-1");

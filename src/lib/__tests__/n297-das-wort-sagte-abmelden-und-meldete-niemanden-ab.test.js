@@ -169,7 +169,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   });
 
   it("⑪ le montage réel du Mitarbeiter, lui, déconnecte pour de bon — et NE passe PAS le drapeau", () => {
-    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(i).toBeGreaterThan(0);
     const montage = bisElementende(APP, i);
     expect(montage).toMatch(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/);
@@ -187,7 +187,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // si des changements attendent, puis appelle onHome — la deconnexion reste reelle (banc ci-dessous).
     expect(APP).toMatch(/className="side-out" onClick=\{(?:onHome|abmelden)\}>\{I\.logout\}/);    // tiroir Dispo
     expect(APP).toMatch(/const abmelden=async\(\)=>\{[\s\S]{0,900}?onHome&&onHome\(\);\s*\};/);
-    expect(APP).toMatch(/className="mbt" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
+    expect(APP).toMatch(/className="mbt" data-anker="schale-abmelden" title=\{tt\("Abmelden"\)\} onClick=\{(?:tranche1Fix\(\)\?\(\)=>abmeldenGefragt\(onHome\):)?onHome\}>\{I\.logout\}/); // en-tête Dispo — M3 08.12 (app:fix_tranche1_1208) : sous AN la barre passe par abmeldenGefragt (même question que le tiroir), puis onHome
     // …et leurs deux montages n'ont qu'un seul acte possible : la déconnexion.
     expect((APP.match(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/g) || []).length).toBe(3);
   });

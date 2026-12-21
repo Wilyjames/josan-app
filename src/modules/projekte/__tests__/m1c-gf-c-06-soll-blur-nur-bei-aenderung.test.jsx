@@ -8,13 +8,14 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { sollMaterialAusText } from "../eingabe.js";
+import { feldGeaendert } from "../feldWert.js";   // m1/ba-04 : la garde lit la valeur au focus (repli : defaultValue — le fait gardé ici ne change pas)
 
 const ECRAN = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");
 
 function onBlurVon(feld) {
   const m = ECRAN.match(new RegExp("onBlur=\\{(\\(e\\) => [^\\n]*?\\{ " + feld + ": [\\s\\S]*?)\\} /></label>"));
   expect(m, `onBlur de ${feld} introuvable`).toBeTruthy();
-  return (sollSetzen) => new Function("sollSetzen", "sollMaterialAusText", `return (${m[1]});`)(sollSetzen, sollMaterialAusText);
+  return (sollSetzen) => new Function("sollSetzen", "sollMaterialAusText", "feldGeaendert", `return (${m[1]});`)(sollSetzen, sollMaterialAusText, feldGeaendert);
 }
 
 describe("PR-gf-c-06 · un champ SOLL libre non touché n'écrit rien", () => {

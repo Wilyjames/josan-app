@@ -29,7 +29,7 @@ Elle tient en une phrase, et elle n'est pas déduite de la table : elle est
 écrite au-dessus de la définition de `WINTERTAGE`, dans
 `scripts/v10/lauf4/geste-schema.mjs:30-40`.
 
-> « Les jours d'hiver ciblés, après les 21 jours (décision de Wilfrid du
+> « Les jours d'hiver ciblés, après les 21 jours (décision de Proprietaire du
 > 11.10.2026 au soir, après la clause 546 : « 21 jours avec les jours d'hiver
 > ciblés »). **Ils ne jouent que ce qui n'arrive jamais avant le 16.12** :
 > Noël et ses Feiertage (le 26.12 tombe un samedi), la fin de l'année, la

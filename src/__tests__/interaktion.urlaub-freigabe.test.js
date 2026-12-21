@@ -33,7 +33,7 @@ function semaine() {
   const days = Array.from({ length: 7 }, () => ({ uhrzeit: "", kunde: "", anr: "", status: "" }));
   for (const d of [0, 1, 2]) days[d] = jour("07:00-15:00");
   const perDay = Array.from({ length: 7 }, () => ({ gemeldet: "", abgerechnet: "", funktion: "" }));
-  for (const d of [0, 1, 2]) perDay[d] = { gemeldet: "Dorian Hellmann", abgerechnet: "", funktion: "100 SI" };
+  for (const d of [0, 1, 2]) perDay[d] = { gemeldet: "Enno Sandmark", abgerechnet: "", funktion: "100 SI" };
   const titles = Array.from({ length: 7 }, (_, d) => ([0, 1, 2].includes(d) ? "Kaiserslautern Hbf" : ""));
   return {
     weeks: [{
@@ -49,44 +49,44 @@ describe("les Schichten touchées par un congé sont retrouvées", () => {
   const data = semaine();
 
   it("un congé qui recouvre les trois jours les trouve tous les trois", () => {
-    const t = einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-03", "2026-08-05");
+    const t = einsaetzeImZeitraum(data, "Enno Sandmark", "2026-08-03", "2026-08-05");
     expect(t, "c'est ce qui était TOUJOURS vide avant le correctif").toHaveLength(3);
     expect(t.map((x) => x.datum)).toEqual(["2026-08-03", "2026-08-04", "2026-08-05"]);
     expect(t[0].baustelle).toBe("Kaiserslautern Hbf");
   });
 
   it("un congé d'un seul jour ne prend que ce jour", () => {
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-04", "2026-08-04")).toHaveLength(1);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", "2026-08-04", "2026-08-04")).toHaveLength(1);
   });
 
   it("sans date de fin, le jour de début suffit", () => {
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-04", null)).toHaveLength(1);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", "2026-08-04", null)).toHaveLength(1);
   });
 
   it("un congé hors de la semaine planifiée ne touche rien", () => {
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-09-01", "2026-09-05")).toEqual([]);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", "2026-09-01", "2026-09-05")).toEqual([]);
   });
 
   it("le congé d'un autre Mitarbeiter ne touche pas les Schichten de Dorian", () => {
-    expect(einsaetzeImZeitraum(data, "Fabian Nack", "2026-08-03", "2026-08-05")).toEqual([]);
+    expect(einsaetzeImZeitraum(data, "Arvid Brachfeld", "2026-08-03", "2026-08-05")).toEqual([]);
   });
 
   it("les bords comptent : le jour de début et le jour de fin sont inclus", () => {
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-03", "2026-08-03")).toHaveLength(1);
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-05", "2026-08-05")).toHaveLength(1);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", "2026-08-03", "2026-08-03")).toHaveLength(1);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", "2026-08-05", "2026-08-05")).toHaveLength(1);
   });
 
   it("données incomplètes : aucune exception, aucune Schicht inventée", () => {
-    expect(einsaetzeImZeitraum(null, "Dorian Hellmann", "2026-08-03", "2026-08-05")).toEqual([]);
+    expect(einsaetzeImZeitraum(null, "Enno Sandmark", "2026-08-03", "2026-08-05")).toEqual([]);
     expect(einsaetzeImZeitraum(data, "", "2026-08-03", "2026-08-05")).toEqual([]);
-    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", null, null)).toEqual([]);
-    expect(einsaetzeImZeitraum({ weeks: [] }, "Dorian Hellmann", "2026-08-03", "2026-08-05")).toEqual([]);
+    expect(einsaetzeImZeitraum(data, "Enno Sandmark", null, null)).toEqual([]);
+    expect(einsaetzeImZeitraum({ weeks: [] }, "Enno Sandmark", "2026-08-03", "2026-08-05")).toEqual([]);
   });
 
   it("le nom facturé prime, comme partout ailleurs dans l'app", () => {
     const d2 = semaine();
-    d2.weeks[0].blocks[0].pers[0].perDay[0].abgerechnet = "Bertil Bornemann";
-    expect(einsaetzeImZeitraum(d2, "Bertil Bornemann", "2026-08-03", "2026-08-03")).toHaveLength(1);
-    expect(einsaetzeImZeitraum(d2, "Dorian Hellmann", "2026-08-03", "2026-08-03")).toEqual([]);
+    d2.weeks[0].blocks[0].pers[0].perDay[0].abgerechnet = "Joris Fernbach";
+    expect(einsaetzeImZeitraum(d2, "Joris Fernbach", "2026-08-03", "2026-08-03")).toHaveLength(1);
+    expect(einsaetzeImZeitraum(d2, "Enno Sandmark", "2026-08-03", "2026-08-03")).toEqual([]);
   });
 });

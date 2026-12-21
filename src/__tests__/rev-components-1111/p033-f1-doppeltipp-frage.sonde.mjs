@@ -36,7 +36,7 @@ try {
   await page.locator("button", { hasText: "☰" }).first().click(); await page.waitForTimeout(400);
   await b.menue(page, "Kraftstoff"); await page.waitForTimeout(3000);
   await page.locator("button:visible").filter({ hasText: "⛽ Anfragen" }).last().click(); await page.waitForTimeout(1500);
-  const karte = page.locator(".kf-lt-karte, .kf-item, [class*=karte]").filter({ hasText: "Milan Alder" })
+  const karte = page.locator(".kf-lt-karte, .kf-item, [class*=karte]").filter({ hasText: "Sverre Morgental" })
     .filter({ has: page.locator('[data-anker="kraftstoff.anfrage.ablehnen"]') }).last();
   await karte.locator('[data-anker="kraftstoff.anfrage.ablehnen"]').click(); await page.waitForTimeout(300);
   await page.locator(".kf-lt-form textarea").first().fill("Fahrt fand nicht statt");

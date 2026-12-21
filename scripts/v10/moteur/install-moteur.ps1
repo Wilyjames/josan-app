@@ -1,12 +1,12 @@
 # ============================================================
-#  V10 - INSTALLER LE MOTEUR (le geste de Wilfrid, jamais du systeme).
+#  V10 - INSTALLER LE MOTEUR (le geste de Proprietaire, jamais du systeme).
 #  Cree la tache planifiee "Josan Moteur v10" : toutes les 5 minutes,
 #  IgnoreNew - si la serie vit, le tir est ignore ; morte, elle est
 #  relevee (lecon 1 de la v6). La serie releve la ronde elle-meme.
 #
 #  AVANT le premier lancement, deux prealables, dits clairement :
 #   1. le profil v10 du navigateur : node scripts/v10/oeil/fenetre-anmeldung.mjs
-#      (Wilfrid entre ses identifiants lui-meme, une fois) ;
+#      (Proprietaire entre ses identifiants lui-meme, une fois) ;
 #   2. retirer le STOP s'il existe : %USERPROFILE%\JosanV10\STOP.
 #  Depuis le 03.09.2026 ces deux prealables ne sont plus RECITES, ils
 #  sont MESURES a la fin du script (voir plus bas) : l'installeur dit
@@ -93,5 +93,5 @@ if (Test-Path $Couloirs) {
   }
 } else {
   Write-Host "Profils du navigateur : AUCUN ($Couloirs absent)."
-  Write-Host "  prealable : node scripts/v10/oeil/fenetre-anmeldung.mjs (Wilfrid saisit ses identifiants, une fois)."
+  Write-Host "  prealable : node scripts/v10/oeil/fenetre-anmeldung.mjs (Proprietaire saisit ses identifiants, une fois)."
 }

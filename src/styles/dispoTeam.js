@@ -139,7 +139,6 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-antworten-edit .inp{margin:0;height:36px;width:120px;max-width:40%}
 .dt-optionen{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .dt-verweis-dazu,.dt-absagen{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--fs-xs);font-weight:650;color:var(--akzent-tx);background:transparent;border:none;padding:0;cursor:pointer;align-self:flex-start}
-.dt-push{margin:0 4px 12px}
 .dt-ehemalige>summary{cursor:pointer;list-style:none}
 .dt-ehemalige>summary::-webkit-details-marker{display:none}
 .dt-ehemalige>summary::before{content:"▸";margin-right:6px}
@@ -416,7 +415,7 @@ button.mbt.dt-kopf.dt-kopf-leer{width:auto;aspect-ratio:1;padding:0;color:var(--
 .dt-anf-text b,.dt-anf-text small{overflow-wrap:break-word}
 .dt-anf-text small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .dt-anf-frist{flex:0 0 auto;padding:2px 10px;border-radius:999px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
-.dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}
+.dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 12%,transparent);color:var(--st-gefahr)}.dt-anf-text small[data-ton="rot"]{color:var(--st-gefahr);font-weight:600}.dt-anf-text small[data-ton="orange"]{color:var(--st-warn)}
 .dt-anf-detail{display:flex;flex-direction:column;gap:var(--sp-2);padding:0 var(--sp-3) var(--sp-3)}
 .dt-anf-notiz{margin:0;overflow-wrap:break-word}
 .dt-anf-lead{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.4}

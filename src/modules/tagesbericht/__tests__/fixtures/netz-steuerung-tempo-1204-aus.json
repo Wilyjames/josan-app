@@ -1,0 +1,20 @@
+{
+  "basis": "35e5c3b641",
+  "ssr": {
+    "zu": "5321a28333aa8748003297b91c4447a6",
+    "offen": "8a617bc6be985d4f5529e4d2fb4b36c2",
+    "offenHinweis": "3ff640893944f6fffbeccb30217540b4",
+    "offenLeer": "6761a45140153c8be06170e337dbe490"
+  },
+  "klick": {
+    "offen": "cc679c9084d2364029bf8088ef8b88c7",
+    "bereit": "d4787634fbb9b9b2650ab4715fe7afec",
+    "simuliert": "106faf56b7a2bc651af0e593a1eaea52",
+    "ansicht:test": "106faf56b7a2bc651af0e593a1eaea52",
+    "ansicht:keine": "2a7e782fa61f05bb1d2ec5b27fbbbf41",
+    "ansicht:alle": "2bd25aa789175f70fccd666571c6e2ef",
+    "zurueckVerweigert": "dd5f670ed5ae6b0587894c29e3d7708b",
+    "zurueckSimuliert": "3ac6afe2711b9876d69bf89458e8ab8b",
+    "server": "a9b517e944a6a470249308d1fb460f8b"
+  }
+}

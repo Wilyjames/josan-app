@@ -204,7 +204,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   nachweis: { schluessel: "state:nachweis", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
     spec: [{ teil: "", pfad: [], form: "objekt" }] },
   azkkorrektur: { schluessel: "state:azkkorrektur", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
-    spec: [{ teil: "", pfad: [], form: "liste" }] },
+    spec: [{ teil: "", pfad: [], form: "liste" }] }, azkeinstellungen: { schluessel: "state:azkeinstellungen", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null, spec: [{ teil: "", pfad: [], form: "liste" }] },   // P1 P26 (14.11, train 41) : miroir seul, 20261113433305_p26_kvs_azkeinstellungen.sql, Schalter kv_spiegel.azkeinstellungen AUS
   buero: { schluessel: "state:buero", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
     spec: [{ teil: "", pfad: [], form: "liste" }] },
   bueroabschluss: { schluessel: "state:bueroabschluss", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,

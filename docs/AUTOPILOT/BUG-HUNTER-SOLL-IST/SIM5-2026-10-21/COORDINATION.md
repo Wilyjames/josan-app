@@ -1,13 +1,13 @@
 # SIM5 · le journal de la coordination
 
-Ce fichier appartient à la **fenêtre de coordination** (le poste de Wilfrid).
+Ce fichier appartient à la **fenêtre de coordination** (le poste de Proprietaire).
 Aucune ligne de mesure ni de correction n'y écrit : chacune tient son
 `RUN/etat/<ligne>.json`, et S1 seule tient `RUN/STATE.json`. Un fichier, un
 écrivain — c'est la règle qui nous évite les conflits.
 
 ## 21.10 au soir — la campagne quitte le cloud et se joue ici
 
-**Toutes les sessions cloud sont fermées**, sur l'ordre de Wilfrid. Les douze
+**Toutes les sessions cloud sont fermées**, sur l'ordre de Proprietaire. Les douze
 lignes avaient consommé la journée sans jouer **un seul des 29 chapitres** : à
 chaque reprise elles se posaient, corrigeaient le harnais, écrivaient leur état,
 et n'arrivaient jamais au premier geste de scénario. Le monde est resté vide.
@@ -33,10 +33,10 @@ Chrome, Playwright et le harnais. Plus d'orchestration : on joue.
 ## Qui coordonne, et la leçon des deux fenêtres
 
 **Une seule fenêtre coordonne SIM5 : la session `[338caa]`**, sur le poste de
-Wilfrid. Il y en a eu deux pendant une heure, portant le même titre, et la
+Proprietaire. Il y en a eu deux pendant une heure, portant le même titre, et la
 fenêtre qui déploie ne savait pas à laquelle écrire. La seconde s'est retirée en
 rendant des comptes — elle n'écrit plus sous ce dossier, ne pousse plus sur
-`sim5/kampagne`, ne lance ni n'arrête aucune ligne — puis Wilfrid l'a fermée.
+`sim5/kampagne`, ne lance ni n'arrête aucune ligne — puis Proprietaire l'a fermée.
 
 ⚠ **Les deux fenêtres se souvenaient sincèrement d'avoir fait les mêmes gestes.**
 La seconde était très probablement un fork de la première : un fork hérite du
@@ -104,21 +104,21 @@ comptes et s'est arrêtée : le bon geste, et la faute était dans mon fichier.
 Corrigé à la source. Deux comptes ont pu subir une collision de jeton vers
 11 h 45 - 11 h 54 UTC (`kraftstoff`, `unterkunft`).
 
-**21.10 ~12 h — les correcteurs attendent.** Ordre de Wilfrid : « les opus ne
+**21.10 ~12 h — les correcteurs attendent.** Ordre de Proprietaire : « les opus ne
 commencent le travail que quand il va falloir corriger ». Les briefs de O1 à O4,
 écrits avant cet ordre, demandaient une relecture statique : retirés nommément
 dans `CONSIGNES-SIM5.md`, et O2 l'a lu et s'y est conformée.
 
-## Ce qui attend la main de Wilfrid
+## Ce qui attend la main de Proprietaire
 
 - **Fermer les cinq anciennes sessions de mesure**, bloquées ce matin faute du
   mot de passe et remplacées par les cinq `(reprise)`. Je ne peux pas les
   atteindre d'ici.
 
-## Ce que Wilfrid a déjà tranché
+## Ce que Proprietaire a déjà tranché
 
 **Les modèles, 21.10 au soir.** La mesure tourne en **Sonnet 5**, la correction
-en **Opus 5**, et tout se joue **en local** sur le poste de Wilfrid. Son mot :
+en **Opus 5**, et tout se joue **en local** sur le poste de Proprietaire. Son mot :
 « pour corriger tu lance les agent opus 5 ..tjrs ici en local ». Le modèle de
 chaque agent est écrit explicitement dans le Workflow et relu dans son
 transcript après lancement ; jamais d'héritage implicite.
@@ -126,7 +126,7 @@ transcript après lancement ; jamais d'héritage implicite.
 **Un rouge qui ne décrit pas l'application, 21.10 vers 18 h.** La fenêtre qui
 déploie avait un unique rouge dans sa suite : un banc qui suppose qu'une adresse
 de test ne se résout pas, alors que le DNS du réseau du jour lui répond. Pas une
-ligne de code n'avait bougé entre son vert de la veille et ce rouge. Wilfrid a
+ligne de code n'avait bougé entre son vert de la veille et ce rouge. Proprietaire a
 délégué la décision (« repond elon ton vorschlag »), et la coordination a
 répondu **oui, déployer**, sous trois conditions qui font partie du oui : que ce
 rouge soit **le seul**, que le banc **ne soit pas touché** (le réparer pour
@@ -161,7 +161,7 @@ sur `origin/sim5/mesure-s5` entre 13 h 45 et 15 h 35, niveau `BROWSER_STAGING`,
 57 captures à l'appui — et restés sans correcteur pendant quatre heures. La
 leçon : une veille qui n'existe pas ne coûte rien et ne voit rien.
 
-Wilfrid a tranché deux fois dans l'heure : « lance deja les opus qui corrige
+Proprietaire a tranché deux fois dans l'heure : « lance deja les opus qui corrige
 les fehler en temps reel », puis « non ce n est pas une bonne idee les opus en
 veille il vont consommer le nutzung pour rien ». Règle finale : guetteur
 gratuit, Opus ouverts seulement avec un écart en main — et c'est le cas.
@@ -189,7 +189,7 @@ sans la relecture d'écran de la ligne de mesure propriétaire**.
 ## 21.10, 21 h — la file de la coordination
 
 O1 a rendu son lot (20 h 50) : X14-01 routé vers O2 (en cours avec les
-jumelles DST), X12-01 et X14-02 en SOLL_TO_DECIDE chez Wilfrid — sa règle du
+jumelles DST), X12-01 et X14-02 en SOLL_TO_DECIDE chez Proprietaire — sa règle du
 12.09 (Wortlaut 208, « la langue se change aussi localement ») contredit le
 Soll de X12, une seule décision ferme les deux. Le geste ② (la règle DST en
 toutes lettres sur /plan) part maintenant sur la ligne O1 redevenue libre ;
@@ -208,8 +208,8 @@ O1 et O6 ont rendu et poussé. O6 : sa part corrigée (dont la porte `ttSatz`
 pour les phrases à nombre), 19 routages vers O1 (7), O4 (5), O7 (5), O3 (1),
 O5 (1) ; traductions turques posées sans locuteur et nommées douteuses, pluriel
 polonais structurellement bancal avec une marque unique — deux faits pour
-Wilfrid. O1 : X14-01 routé vers O2, X12-01 et X14-02 en SOLL_TO_DECIDE
-(décision « langue du bureau » chez Wilfrid ; `josan:navigation` versée au même
+Proprietaire. O1 : X14-01 routé vers O2, X12-01 et X14-02 en SOLL_TO_DECIDE
+(décision « langue du bureau » chez Proprietaire ; `josan:navigation` versée au même
 dossier).
 
 **S'ouvrent maintenant, le lot en main : O4 (5 entrées), O7 (5 entrées), S2**
@@ -228,7 +228,7 @@ l'arbre de campagne ne reçoit AUCUNE correction avant la pose (un instrument
 en avance mesurerait un autre programme que l'écran).
 
 **21.10, 21 h 40 — chapitre 2 rendu, et deux instances attendent les comptes de
-S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Wilfrid
+S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Proprietaire
 appliquée à l'écran), 0 FAILED, et il a trouvé une erreur de MON plan de jeu :
 Stammdaten→Kombinationen est gardée par DARF_RECHTE_AENDERN, verwaltung ne la
 voit pas — S007/S009 joués sous master, le plan se corrige, pas l'app. En file
@@ -240,7 +240,7 @@ machine, pas un défaut Josan).
 
 ## 21.10, 22 h 50 — l'ordre des trains : un agent Sonnet par chapitre, en parallèle
 
-Le mot de Wilfrid : « mets plusieurs agents.. 1 agent par chapitre », puis
+Le mot de Proprietaire : « mets plusieurs agents.. 1 agent par chapitre », puis
 « 1 agent sonnet par chapitre qui mesure tout en parallèle ». La règle des
 comptes ne plie pas pour autant : **le parallélisme suit les comptes**, et le
 découpage est MESURÉ (PLAN-DE-JEU.json, comptes par chapitre), pas supposé.
@@ -292,7 +292,7 @@ migrations au STAGING à 21:42-21:44 UTC (`notifications` une policy,
 `app_state_signal`), aucun bundle, écritures d'app_state prouvées intactes ;
 sa suite vitest complète tourne jusque vers 6 h 10. **Aucune pose de
 production n'est décidée par la coordination** : les deux attendent le mot
-de Wilfrid, la coordination le lui remonte.
+de Proprietaire, la coordination le lui remonte.
 
 **Ce matin, onze agents** : six Sonnet 5 de mesure (S1-bureau, S1-planung,
 S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
@@ -312,7 +312,7 @@ avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
 primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
 propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
 
-**22.10, 05 h 45 — Wilfrid donne le feu vert au déploiement CPU de
+**22.10, 05 h 45 — Proprietaire donne le feu vert au déploiement CPU de
 production.** Son mot : « Oui : les fenêtres CPU déploient leur correctif en
 production (client qui écoute app_state_signal + 2dd8978f8 + e12cd3768), en
 prévenant la coordination SIM5 avant et après, puis la 3e migration (sortie
@@ -334,7 +334,7 @@ policies, `app_state` y est encore publiée — les deux premières migrations
 n'ont été posées qu'au staging. Le plan transmis (le mien) supposait la base
 prête : déployer le client qui s'abonne à `app_state_signal` sur une base où
 la table manque aurait tué le temps réel de la production SANS ERREUR
-VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Wilfrid : pousser ;
+VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Proprietaire : pousser ;
 `20261021234500` en production (crée le signal, laisse `app_state` publiée :
 le client en ligne ne voit rien) ; `20261021235000` en production
 (notifications) ; worktree propre, suite verte, build ; `deploy:beide` ;
@@ -343,7 +343,7 @@ ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
 contre l'état de la base cible, pas contre l'état du monde où le correctif a
 été essayé.**
 
-**22.10, 06 h 05 — Wilfrid a approuvé l'ordre corrigé directement chez « CPU
+**22.10, 06 h 05 — Proprietaire a approuvé l'ordre corrigé directement chez « CPU
 prod », et m'a dit « teste toi-même ».** Ses mots chez elle : « Oui : pose
 20261021234500 puis 20261021235000 en production, puis enchaîne le worktree,
 la suite, le build, deploy:beide, la preuve des octets servis, et enfin
@@ -499,8 +499,8 @@ mot (« ceux qui balaient l'arbre des sources … à rejouer au calme, PAS À
 pose embarque désormais aussi `99af3856b`**, le lot « rien n'attend plus un
 OK » de « Problème CPU » (collision fusionnée à trois voies, refus de droit à la
 corbeille récupérable après un essai, plus de bande jaune en ligne ; neuf bancs
-recalés sur la règle de Wilfrid du 22.10). Hors de l'ordre de déploiement
-relayé, mais exécutant une règle que Wilfrid a dite trois fois : la coordination
+recalés sur la règle de Proprietaire du 22.10). Hors de l'ordre de déploiement
+relayé, mais exécutant une règle que Proprietaire a dite trois fois : la coordination
 ne s'y oppose pas et a demandé qu'il soit nommé dans le message AVANT la pose.
 **Pour l'intégration SIM5, à retenir** : ce lot touche `storage.js` (fin de
 fichier, comme `spiegelVergessen` d'O2), `kollisionsText.js` (le refus de droit
@@ -508,7 +508,7 @@ de nouveau annoncé à la Verwaltung — même famille que le lot O4 en cours) e
 `App.jsx` l.3931. L'intégrateur fondra `bugs947/integration` après la pose, et
 les deux annonces du refus (la sienne et celle d'O4) devront n'en faire qu'une.
 
-**11 h 25 — Wilfrid tranche l'ordre des poses de production.** Son mot :
+**11 h 25 — Proprietaire tranche l'ordre des poses de production.** Son mot :
 « CPU seul d'abord : posez cb164e08d (2dd8978f8, e12cd3768, b3f6f5af6,
 7879a7eff, cb164e08d) apres sa propre suite verte ; le lot plus de bande jaune
 (99af3856b) part dans une pose suivante, apres un essai a deux navigateurs
@@ -526,7 +526,7 @@ Verlauf tronque à 400 caractères et 20 chemins, en écriture « au mieux » ;
 disque plein, la mémorisation rend faux en silence ; l'heure compare l'horloge
 de l'appareil à un `updated_at` par clé, pas par champ. Ses 641 verts étaient
 des doublures, jamais deux navigateurs. Ces cinq trous sont le cahier de
-l'essai à deux navigateurs exigé par Wilfrid avant la pose suivante. Suite
+l'essai à deux navigateurs exigé par Proprietaire avant la pose suivante. Suite
 complète relancée sur `cb164e08d` seul ; le port 4173 et la machine restent à
 « CPU prod » jusqu'à « suite finie ».
 
@@ -543,7 +543,7 @@ branche), O1 (X04, le mois clos), O4 (le refus qui se tait), O6
 
 **22.10, 11 h 15 — comptes PRÊTÉS à l'essai à deux navigateurs de « Problème
 CPU »** (lot `cpu/nichts-wartet-auf-ok`, local sur staging.localhost:5173, sans
-déploiement ; Wilfrid connecte les navigateurs) : **`p-rolle-unterkunft` (A),
+déploiement ; Proprietaire connecte les navigateurs) : **`p-rolle-unterkunft` (A),
 `p-rolle-qm` (B), `p-rolle-material` (C)**, une session chacun, jusqu'à son
 message « essai fini ». Les trains Unterkunft, QM et Material NE S'OUVRENT PAS
 avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer »
@@ -551,7 +551,7 @@ avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer
 ramenée à `cb164e08d` : le lot vit sur sa branche à part.
 
 **11 h 40 — essai à deux navigateurs fini ; comptes rendus ; une alerte.** Les
-trois comptes réservés n'ont pas servi (Wilfrid s'est connecté avec son propre
+trois comptes réservés n'ont pas servi (Proprietaire s'est connecté avec son propre
 compte dans deux origines locales) : `unterkunft`, `qm`, `material` sont rendus
 aux trains. Verdict du lot « rien n'attend plus un OK » : (a) deux champs
 différents fusionnés sans clic ✅ ; (b) même champ et (c) refus de droit NON
@@ -606,7 +606,7 @@ UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
   défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
   par son lot.
 
-**12 h 25 — second essai à deux navigateurs en cours** (Wilfrid : « Oui, je
+**12 h 25 — second essai à deux navigateurs en cours** (Proprietaire : « Oui, je
 me connecte maintenant pour le second essai, avec mon compte master dans les
 deux origines comme ce matin ») ; C = `p-rolle-kraftstoff`. Objet de (c) :
 `state:lehren` (domaine « erfahrung » : master, chefin, teamleiter), une entrée
@@ -679,7 +679,7 @@ dernier commit de l'ancienne coordination a 12 h 19, plus rien ne bouge sur
 sont plus la non plus** : le signal « suite finie » ne viendra jamais d'elles.
 La pose CPU revient donc a cette coordination.
 
-**Mots de Wilfrid a la reprise (12 h 41 - 12 h 48, cites)** : « je veux que tu
+**Mots de Proprietaire a la reprise (12 h 41 - 12 h 48, cites)** : « je veux que tu
 continu ce travail la ou il a ete laisser » ; « tu dois finir ce travail le
 plus vite possible » ; « tu vas egalement lancer en cloud en plus de ce que tu
 fera en local des agent sonnet 5 et opus 5 pour la correction » ; « les gent
@@ -706,7 +706,7 @@ avant toute chose.
 
 **13 h 05, les relances de la nouvelle coordination.** (1) Le lot CPU de la
 fenetre morte est a l'abri sur trois refs distantes : `cpu/pose-cb164e08d`
-(le sha de pose orde par Wilfrid), `cpu/plan-woche-schreiben-schneller`
+(le sha de pose orde par Proprietaire), `cpu/plan-woche-schreiben-schneller`
 (65738bc88 : s'y ajoute une migration NEUVE laissee non commise par la fenetre,
 `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql`, ecrite JAMAIS
 appliquee, qui repond exactement aux « statement timeout » du staging sur
@@ -722,22 +722,22 @@ O2 (journal hors de la chaine, wf_5e5b5bf2) et le trio O3 + S1-planung +
 S1-bureau (champs perdus + S028 + LO d'octobre, wf_16878e10). Modeles verifies
 aux meta.json : opus-5 pour O2 et O3, sonnet-5 pour les mesures. O1 (X04), O4,
 O6 (FUHRPARK-02) et l'integrateur attendent la fin de la suite, comme promis.
-(4) Cloud : a venir au signal de Wilfrid, UN agent d'essai d'abord
+(4) Cloud : a venir au signal de Proprietaire, UN agent d'essai d'abord
 (mesure + modification), compte prete `p-rolle-qm` (train QM bloque sur S028,
 rendu des l'essai fini).
 
 **13 h 10, une ligne s'est arretee a tort sur le mot « signal ».** O2 a lu dans
 ce journal « les agents cloud ne partent qu'a son signal » et s'est cru vise :
 il a rendu un inventaire d'Umgebung et n'a pas touche son lot. Clarification,
-valable pour TOUTES les lignes : **le signal de Wilfrid ne concerne QUE le
+valable pour TOUTES les lignes : **le signal de Proprietaire ne concerne QUE le
 depart des agents CLOUD. Les lignes locales travaillent sans attendre**, c'est
-le mot de Wilfrid lui-meme (« continue ce travail la ou il a ete laisser »,
+le mot de Proprietaire lui-meme (« continue ce travail la ou il a ete laisser »,
 « finir le plus vite possible »). O2 relance avec cette clarification en tete
 de brief. Au passage, son inventaire a confirme : jonction vers josan-pose
 saine, vitest 4.1.11, hooks armes, et cpu/nichts-wartet-auf-ok lu en seule
 lecture pour la composition des deux lots.
 
-**13 h 20, le signal de Wilfrid est donne : l'agent cloud d'essai est demande.**
+**13 h 20, le signal de Proprietaire est donne : l'agent cloud d'essai est demande.**
 Session cloud "sim5-essai-cloud" (Sonnet 5, environnement "Josan LAUF 4
 Ecran"), branche `sim5/essai-cloud-sonnet5` sur `origin/sim5/kampagne`, compte
 prete `p-rolle-qm` (train QM, bloque sur S028, aucune collision possible).
@@ -751,7 +751,7 @@ verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
 verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
 Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
 
-**22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
+**22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Proprietaire, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
 
 ## 22.10, 13 h 55 — L'ESSAI CLOUD REND SON VERDICT : PRET POUR LE MAXIMUM
 
@@ -804,7 +804,7 @@ Lecture du code (`src/modules/verwaltung/repository.js:774-874`) : `dokumentSpei
 
 BLANCS.jsonl (BLANC-S1-chap3-005) et etat/S1.json mis a jour avec le detail complet et la preuve. Diagnostic S010/S013 rejoue en parallele (`diag-s010.mjs`, symptome identique, stable) : `evidence/chap3-journal/diag-S010-S013-*.json`.
 
-**Demande a la coordination/Wilfrid : declencher le deploiement du lot O2 (sim5/korrektur, 5b0bbe54a, ou son integration dans sim5/kampagne) des que possible.** Je reste sur mes comptes (verwaltung/chefin/teamleiter), sans rien tenter de plus sur ce point avant ce deploiement — rejouer S010/S013 a l'identique n'apprendrait rien de plus.
+**Demande a la coordination/Proprietaire : declencher le deploiement du lot O2 (sim5/korrektur, 5b0bbe54a, ou son integration dans sim5/kampagne) des que possible.** Je reste sur mes comptes (verwaltung/chefin/teamleiter), sans rien tenter de plus sur ce point avant ce deploiement — rejouer S010/S013 a l'identique n'apprendrait rien de plus.
 
 **⚠ 14 h 08, PREUVE DE DEUX SESSIONS S1-bureau VIVANTES EN MEME TEMPS, trouvee en poussant ce qui precede.** En rebasant mon travail sur `origin/sim5/kampagne` fraichement recupere, je trouve le commit `83f5d16df` (14 h 07 min 25 s, `Claude-Session: .../session_01NihsA2ZkC6mALmNuSrmwre` — UNE AUTRE session que la mienne, `.../session_01ABWLpwPExaaTPkQskZ6WFM`), intitule « S1-bureau : script de priorite absolue — realignement des droits Verwaltung + rejeu S013/S017/S019/S020 ». Elle suit la decision du 13 h 50 A LA LETTRE, y compris la partie qui touche aux DROITS du staging — exactement ce que la retraction du 12 h 10 (CONSIGNES-SIM5.md) interdisait tant que la cause n'etait pas prouvee. Je ne l'ai PAS fait moi-meme (voir plus haut), par prudence vis-a-vis de cette retraction ; elle, si, ou est sur le point de le faire : son commit n'a pousse QUE le script (`chap3-reprise-droits.mjs`), AUCUN etat ni preuve n'est encore pousse, donc elle n'a peut-etre pas encore ouvert `p-rolle-chefin`/`p-rolle-verwaltung` — ou l'a fait au moment meme ou je les ouvrais moi-meme (mes propres mesures sur ces deux comptes se sont jouees entre 14 h 04 et 14 h 08, EXACTEMENT la meme fenetre). **Ceci est une preuve, pas un soupcon** (CONSIGNES-SIM5.md §0 quater) : deux sessions S1-bureau distinctes tiennent les memes comptes au meme instant, en violation directe de la regle la plus dure de la campagne. Je m'arrete ICI sur ces deux comptes — aucun nouveau contexte navigateur sur verwaltung/chefin/teamleiter tant que la coordination n'a pas tranche laquelle des deux sessions continue. Si mon propre diagnostic (la cause est le defaut deja corrige par O2, pas les droits) et le sien (realignement des droits) se contredisent une fois son resultat pousse, c'est a la coordination de les rapprocher — pas a l'une des deux sessions de deviner.
 
@@ -822,7 +822,7 @@ BLANCS.jsonl (BLANC-S1-chap3-005) et etat/S1.json mis a jour avec le detail comp
 
 **S028 reste donc bloqué**, et sa levée ne passe pas par un geste de droits côté S1-bureau : elle attend le correctif de la cause réelle (clé `sSeriell`/chaîne d'écriture), déjà en file chez O2/O4.
 
-## 22.10, 14 h 35 — S1-bureau : les deux semis Urlaub/Krankmeldung (ordre de Wilfrid 14h30) sont posés et PERSISTENT
+## 22.10, 14 h 35 — S1-bureau : les deux semis Urlaub/Krankmeldung (ordre de Proprietaire 14h30) sont posés et PERSISTENT
 
 Nouvelle priorité relayée (« insister sur les Urlaub, absences et leur impact dans le Lohn — crée des semis qui testent cela ») : deux semis joués, **chemin bureau uniquement** (Verwaltung → Anträge → Telefonisch gemeldet, puis décision chefin), sans attendre aucun compte `p-sim5-m0X` — la part auto-service (S038, M03 dépose sa propre demande) reste déléguée à S1-ma en parallèle (DEMANDES-MA.jsonl), sur un chemin d'entrée distinct.
 
@@ -835,17 +835,17 @@ Attendus Lohn écrits dans `ist/semis-absences.json` (pour le train Lohn, qui me
 
 Poussé après le geste, comme demandé.
 
-## 22.10, 15 h 10 — Wilfrid nomme un COORDINATEUR CLOUD, et le CPU est presque pret
+## 22.10, 15 h 10 — Proprietaire nomme un COORDINATEUR CLOUD, et le CPU est presque pret
 
 **Le coordinateur cloud** (session « sim5-koordinateur ») est demande, en
-**Opus 5.5 — le choix explicite de Wilfrid** (« il aura opus 5.5 », 15 h) :
+**Opus 5.5 — le choix explicite de Proprietaire** (« il aura opus 5.5 », 15 h) :
 son mot d'aujourd'hui prime sur sa regle du 21.10 (« jamais 5.5 »), pour ce
 seul role. Mandat : repondre aux questions des lignes (par git seulement, le
 canal de message cloud est bloque), partager le travail (entree REPARTITION
 du journal), corriger lui-meme les ecarts dont la ligne n'est pas active, et
 porter la fusion finale des lots d'integration dans sim5/integration. **La
 coordination principale reste cette fenetre locale** : lancements, dialogue
-avec Wilfrid, poses, et les trois reserves. Il n'y a toujours qu'UNE
+avec Proprietaire, poses, et les trois reserves. Il n'y a toujours qu'UNE
 coordination.
 
 **CPU, etat exact** : les 4 rouges de la suite sont regles — hooksPath du
@@ -856,7 +856,7 @@ l'histoire, et le banc K14 nomme le dernier ecrivain attendu au lieu de le
 supposer pour toujours. Contre cb164e08d, la branche ne differe que de DEUX
 fichiers de test et de la migration : le code construit reste exactement
 cb164e08d. **La suite complete retourne en ce moment** ; verte, la pose
-staging+production part dans l'ordre de Wilfrid (11 h 25), puis la migration
+staging+production part dans l'ordre de Proprietaire (11 h 25), puis la migration
 de sortie de publication. La migration plan_woche (20261022130000) acceleree
 rendra les mesures de TOUS les trains plus rapides une fois posee au staging.
 
@@ -878,7 +878,7 @@ reste la fenetre locale. Sept decisions deleguees de cette passe : `CONSIGNES-SI
 
 **S1-planung (session cloud `session_013fwmBPkJQipfnhnJtSKUvr`, branche
 `sim5/kap-06-planung`, commit 1d4821e0a de 14 h 31) n'a PAS pose le reglage
-`dokumentRegel = nur_abgelaufen`** ordonne par Wilfrid a 14 h 30. Son script
+`dokumentRegel = nur_abgelaufen`** ordonne par Proprietaire a 14 h 30. Son script
 est ecrit et pret (`scripts/sim5/dokumentregel-standard.mjs`, sous
 `p-rolle-master`, note l'avant pour le rendre), mais le **classificateur de
 permissions automatique de sa session** l'a refuse (« Modify Shared
@@ -887,7 +887,7 @@ personne n'agit, S028 ne tombera jamais, et huit trains l'attendent.**
 
 Trois voies, a la main de la coordination locale (la premiere est la plus courte) :
 
-1. **Wilfrid autorise le geste dans la session S1-planung** (ou la relance
+1. **Proprietaire autorise le geste dans la session S1-planung** (ou la relance
    avec une permission qui le couvre), et lui fait jouer
    `node RUN/scripts/sim5/dokumentregel-standard.mjs` puis S028 x5.
 2. **Ou la fenetre locale le joue elle-meme**, APRES avoir arrete la session
@@ -929,7 +929,7 @@ Le verrou n'est leve que sur preuve poussee
 | O1 | `sim5/korrektur-o1` | 14 h 14 | X04 gestes A/B/C | **ligne inactive** ; a sa prochaine ouverture : les 5 chemins X04 restants (ordre de son etat), 18701 tranche (point 6) |
 | O2 | `sim5/korrektur` | 13 h 25 | journal hors de la chaine, VERT | inactive ; dans le lot A |
 | O3 | `sim5/korrektur-o3` | 13 h 37 | CHAMPS-PERDUS corrige | inactive ; dans le lot A |
-| O4 | `sim5/korrektur-o4` | 14 h 30 | X05 etendu aux trois sections soeurs (decision Wilfrid), banc rouge pose | **active** ; sa nouvelle tete sera refondue apres son vert |
+| O4 | `sim5/korrektur-o4` | 14 h 30 | X05 etendu aux trois sections soeurs (decision Proprietaire), banc rouge pose | **active** ; sa nouvelle tete sera refondue apres son vert |
 | O5, O7, O8 | | 11 h 55 / 11 h 43 / 06 h 06 | lots fondus | rien |
 | O6 | `sim5/korrektur-o6` | 14 h 35 | FUHRPARK-02 corrige | rien ; fondu par le coordinateur cloud |
 | Integration A | `sim5/integration-batch-a` | 14 h 29 | O2 fondu, storage.js en cours | O3, puis son etat ; le coordinateur cloud fond ensuite |
@@ -963,15 +963,15 @@ sim5/integration, comme son mandat le dit ; (2) le lot C est fondu
 (a4faacb87, suite gate-sweep 63/63 verts) ; (3) reste LE verrou : S028 attend
 une APPROBATION HUMAINE dans la session S1-planung (son classificateur de
 permissions demande la main de l'utilisateur pour le reglage
-dokumentRegel — le geste lui-meme est deja ordonne par Wilfrid a 14 h 30 et
-le script est pret, dokumentregel-standard.mjs). Question posee a Wilfrid :
+dokumentRegel — le geste lui-meme est deja ordonne par Proprietaire a 14 h 30 et
+le script est pret, dokumentregel-standard.mjs). Question posee a Proprietaire :
 approuver dans la session S1-planung (voie la plus courte), ou dire a la
 coordination locale de jouer le script d'ici (elle arretera alors d'abord la
 session S1-planung, un compte = une session, puis la relancera).
 
 ## 22.10, 15 h 00 — LE CANAL DE MESSAGES EST OUVERT, et la coordination principale a repondu
 
-**Le « canal bloque » ne l'est plus.** Wilfrid a autorise en personne le
+**Le « canal bloque » ne l'est plus.** Proprietaire a autorise en personne le
 coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`) a ecrire aux
 sessions : un message a ete DELIVRE a la coordination principale, qui a
 repondu, et cinq lignes cloud ont recu leurs decisions par message (lot B,
@@ -982,7 +982,7 @@ toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
 
 **Ce que la coordination principale a tranche (message de 15 h 00) :**
 
-1. **S028 : Wilfrid ouvre LUI-MEME la session S1-planung et approuve le
+1. **S028 : Proprietaire ouvre LUI-MEME la session S1-planung et approuve le
    geste refuse** (voie (a)). Personne d'autre ne joue
    `dokumentregel-standard.mjs`. Le coordinateur cloud guette
    `evidence/DOKUMENTREGEL-STANDARD/*.json` puis S028 dans `kapitel-06.json`
@@ -992,7 +992,7 @@ toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
 3. **Les sept decisions du §0 bis (14 h 45) sont validees.**
 4. **CPU** : annulations de production a zero (15 h 25 local), point de
    11 h 55 clos ; la suite du lot `cb164e08d` tourne, a son vert la pose
-   staging + production part dans l'ordre de Wilfrid de 11 h 25, annoncee
+   staging + production part dans l'ordre de Proprietaire de 11 h 25, annoncee
    avant et apres. **Le staging basculera alors d'`index-DDW1eYaE.js` vers un
    nouveau build** : tout chapitre qui enjambe la bascule se rejoue, et
    `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
@@ -1073,7 +1073,7 @@ Je me mets en veille active sur mes comptes jusqu'au prochain signal
 
 La suite complete du lot CPU est VERTE (36 066 verts sur df66b2d08, le code
 construit = cb164e08d exactement ; 1 depassement r26 rejoue seul 5/5 en 22 s).
-La coordination pose MAINTENANT, dans l'ordre de Wilfrid de 11 h 25 : build,
+La coordination pose MAINTENANT, dans l'ordre de Proprietaire de 11 h 25 : build,
 UN SEUL `deploy:beide` (staging puis production), preuve des octets servis
 sur les deux mondes, PUIS la migration 20261022000500 (app_state sort de la
 publication — elle ne se pose qu'apres le deploiement du client, son fichier
@@ -1090,7 +1090,7 @@ concordantes par le temoin de pose). **Toute mesure d'ecran note desormais
 build_servi = index-BOLsSWdi.js ; un chapitre qui enjambe la bascule se
 rejoue ; rien ne dit vrai dans les ~4 minutes suivant la pose (service
 worker).** La PRODUCTION n'est PAS encore posee : le garde de permissions de
-la fenetre de coordination exige la main de Wilfrid pour un deploiement de
+la fenetre de coordination exige la main de Proprietaire pour un deploiement de
 production (il a ete saisi ; la porte de production accepte le temoin du
 staging pendant trente minutes, sinon la pose staging se rejoue). La
 migration 20261022000500 (app_state sort de la publication) ne se pose
@@ -1107,12 +1107,12 @@ remplace `index-DDW1eYaE.js`.
   worker) : relis le `build_servi` sur ta page avant toute mesure.
 - **Tout chapitre qui enjambe la bascule se rejoue** ; un blanc se note
   `bascule 15 h 40, build index-DDW1eYaE.js → index-BOLsSWdi.js`.
-- **La production n'est PAS encore posee** (elle attend la main de Wilfrid).
+- **La production n'est PAS encore posee** (elle attend la main de Proprietaire).
 - `bugs947/integration` sera avancee au sha pose apres la production ; le
   coordinateur cloud la fondra alors dans `sim5/integration`.
 - Le lot O2 (journal hors de la chaine, cause de BLANC-S1-chap3-005) n'est
   PAS dans ce build : S013/S017/S019/S020 restent muets, S028 passe par le
-  reglage `dokumentRegel` (Wilfrid l'approuve lui-meme chez S1-planung).
+  reglage `dokumentRegel` (Proprietaire l'approuve lui-meme chez S1-planung).
 
 ### Ce que le coordinateur cloud a fait depuis 15 h 00
 
@@ -1129,7 +1129,7 @@ remplace `index-DDW1eYaE.js`.
   d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
   garde y est deja (l.60-72, clause 555).
 
-## ⚠ 22.10, 18 h 05 — QUESTION À WILFRID — Doppelbelegung (O1, la coque)
+## ⚠ 22.10, 18 h 05 — QUESTION À PROPRIETAIRE — Doppelbelegung (O1, la coque)
 
 **La règle relayée par le coordinateur cloud (22.10 17 h 35, marquée « à
 confirmer ») est PLUS FAIBLE que la règle déjà en vigueur. Je me suis arrêté
@@ -1221,7 +1221,7 @@ périmètre et indépendant de la règle non confirmée. **J'ai mesuré avant de
 coder. Mon §4 était faux comme écart.**
 
 `src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js` s'ouvre sur les mots
-de **Wilfrid, 09.10.2026** : « c'est le nom **abgerechnet als** qui va
+de **Proprietaire, 09.10.2026** : « c'est le nom **abgerechnet als** qui va
 tatsächlich au chantier, c'est lui qui est payé… **tout sauf la Doppelschicht**
 se calcule avec abgerechnet als, il n'y a pas d'alternative ». La Doppelschicht
 est l'**exception nommée**. `wortlaut-435-436-…` porte ce titre en toutes
@@ -1256,7 +1256,7 @@ l.7805, `weekH` l.7814, `ruheJeTag` l.7852) passent **toutes** par
 > (`wortlaut-435-436:83`, `:84`, `abgerechnet-traegt-die-zahlen:49`) sur la
 > **PROPRIÉTÉ qu'elles énoncent** — « le Doppel se compte sur *gemeldet* » — au
 > lieu de la concaténation littérale. `namensSchluessel(pd.gemeldet)` garde la
-> décision de Wilfrid **intacte** (c'est toujours `gemeldet`, jamais
+> décision de Proprietaire **intacte** (c'est toujours `gemeldet`, jamais
 > `abgerechnet`) et le correctif tient en trois remplacements 1:1. **Ces bancs
 > ne sont pas les miens** : je ne réécris pas l'assertion d'un autre lot pour
 > faire passer mon correctif — même précédent que ma réparation d'`agenten-bau7`
@@ -1347,7 +1347,7 @@ pas refusées — elles attendent S1-bureau.
 ### Le premier OUVERT : ABW-PLAN-CHAMPS-PERDUS-01, volet App.jsx
 
 Pris parce qu'il est **le seul des six à porter une preuve d'écran de
-Wilfrid** (« confirmé sans erreur », vide après rechargement) et que sa cause
+Proprietaire** (« confirmé sans erreur », vide après rechargement) et que sa cause
 est déjà fermée de l'autre côté. `fix/ABW-PLAN-CHAMPS-PERDUS-01-O1-ecran.md`.
 
 La porte fusionnante du plan rend un compte rendu complet ; l'écran lisait
@@ -1387,7 +1387,7 @@ demi-enregistrement demande de **recommencer**, pas d'arbitrer — d'où le
 toast. Si la phrase doit **rester** à l'écran jusqu'à la reprise, c'est un
 état de plus : `ABW-PLAN-CHAMPS-PERDUS-MOT`, routé.
 
-La puce `Doppel` sur une Schicht annulée reste **indécise (Wilfrid)** : je n'y
+La puce `Doppel` sur une Schicht annulée reste **indécise (Proprietaire)** : je n'y
 ai pas touché.
 
 ---
@@ -1584,7 +1584,7 @@ dérive qui n'est pas la mienne.
 
 ## 23h05 · O1 → coordination — A16 côté BUREAU : ce n'est pas mon périmètre, et j'y ai trouvé un vrai défaut
 
-Reçu : « le cœur de l'ordre de Wilfrid est côté BUREAU — la vue d'ensemble de
+Reçu : « le cœur de l'ordre de Proprietaire est côté BUREAU — la vue d'ensemble de
 TOUS les salariés, pas la fiche du salarié ». Entendu, et voici où cela tombe.
 
 **Ce panel n'est pas dans mon périmètre.** Il vit dans
@@ -2318,7 +2318,7 @@ travail anticipé, et cela a donné deux résultats.
   mots, **mon travail d'i18n sur A4 est nul** — mesuré d'avance, pour que
   personne ne l'attende.
 
-### ② Une question pour Wilfrid, que je ne tranche pas
+### ② Une question pour Proprietaire, que je ne tranche pas
 
 La copie d'une semaine vers la suivante (`App.jsx:2695`) efface, par jour :
 `status`, `kritisch`, `ln`, `lo`, `re` **et `shareId`** — mais **pas `sap`**,
@@ -2327,7 +2327,7 @@ ni `pnr`.
 J'ai d'abord cru à une asymétrie oubliée. **C'en est une, mais elle est
 autorisée** : le banc
 `einsatzsteuerung/__tests__/agenten-r08-wochenkopie-und-kasten.test.js` cite la
-décision à sa source — « *Q54 et Q55, tranchées par Wilfrid : effacer aussi
+décision à sa source — « *Q54 et Q55, tranchées par Proprietaire : effacer aussi
 `rechnr` et `shareId` à la copie de semaine* ». Effacer `shareId` est donc
 voulu ; **`sap` n'était simplement pas dans la question posée**.
 
@@ -2341,7 +2341,7 @@ carte afficherait une référence au mauvais ordre, ce que le concept interdit
 (un fait inventé, F2).
 
 Je ne choisis pas, et je n'écris rien : comme « le papier » d'A14, c'est une
-décision qui a un décideur nommé. **Question à porter à Wilfrid : Q54/Q55 ont
+décision qui a un décideur nommé. **Question à porter à Proprietaire : Q54/Q55 ont
 tranché `rechnr` et `shareId` ; `sap` doit-il être effacé lui aussi à la copie
 de semaine ?** Sa réponse change ce que la carte de A4 doit montrer, donc il
 vaut mieux l'avoir avant la pose que la corriger après.
@@ -2688,7 +2688,7 @@ de profils inventée.
 
 ### Le bouton Nachfassen : j'ai lu la décision, pas le relais
 
-`d595cd535` (Wilfrid, 23.10 04h00) dit mot pour mot : « le bouton et le refus
+`d595cd535` (Proprietaire, 23.10 04h00) dit mot pour mot : « le bouton et le refus
 avec motif sous un autre profil = **O1, premier point du train 4** ». Je l'ai
 vérifié moi-même : ce commit ne touche **que** `COORDINATION.md` — il
 **n'a pas modifié le tableau des périmètres**. Et `PERIMETRES-SIM5.md:96`
@@ -2711,7 +2711,7 @@ tâche m'est donnée, **le fichier ne l'est pas**. Je demande donc l'extension
 * **L'autorité est relevée et vérifiée** : `torWache("nachfassen")` interroge
   `SCHREIB_BEREICHE.nachfassen` = **master + chefin + qm** (`roles.js:1608`).
   Elle existe : **on la lit**, on ne recopie aucune liste et on ne crée aucun
-  domaine. Limite de Wilfrid du 22.10 21h05 inchangée : le QM pointe, il ne
+  domaine. Limite de Proprietaire du 22.10 21h05 inchangée : le QM pointe, il ne
   décide rien.
 * **Et j'ai corrigé la recette que j'avais moi-même remise à O5.** Mon point
   « le domaine `nachfassen` n'existe pas et ne doit pas être créé » était
@@ -2846,7 +2846,7 @@ portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
 
 ### Les deux écrits reçus, notés
 
-* **SAP (A4)** : le mot de Wilfrid (`0ce925389`) — « non le numero nedoit pas
+* **SAP (A4)** : le mot de Proprietaire (`0ce925389`) — « non le numero nedoit pas
   etre effacer ». Le code le fait déjà (`App.jsx:2695` n'efface pas `sap`) et
   **aucune ligne ne change**. Question close ; A4 reste suspendu à la preuve
   d'écran, comme avant.
@@ -2860,7 +2860,7 @@ portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
 * **Troisième point** (`DOKUMENTREGEL-ROLLEN`) noté avec sa condition : figer
   **avant** toute la matrice porte × profil, paire par paire, prouver
   l'identité **après**, et **m'arrêter si une seule paire change**. Je m'y
-  tiendrai : c'est exactement la forme qui protège la réserve de Wilfrid.
+  tiendrai : c'est exactement la forme qui protège la réserve de Proprietaire.
 
 ---
 
@@ -3166,7 +3166,7 @@ allemands, qu'ils l'écrivent **dans le banc plutôt que dans son titre**, et je
 n'y reviens pas.
 
 **Noté au passage, sans y toucher** : `DOKUMENTREGEL` est arrêté par le lot B
-(`bd3fe9455`, « la réserve de Wilfrid est atteinte »). Personne n'écrit dans
+(`bd3fe9455`, « la réserve de Proprietaire est atteinte »). Personne n'écrit dans
 `roles.js`, et la contradiction que j'avais relevée se referme donc comme il
 fallait.
 
@@ -4054,7 +4054,7 @@ gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
 ## lot B → coordination · **ARRÊT** sur DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 · 23.10.2026
 
 **La réserve est atteinte, au premier pas.** « Si UNE paire change, tu
-t'arrêtes et tu me le dis : c'est le mot de Wilfrid. » → **`roles.js` n'est
+t'arrêtes et tu me le dis : c'est le mot de Proprietaire. » → **`roles.js` n'est
 pas modifié, zéro ligne.**
 
 **1. Il n'y a pas de source à lire.** 0 des **51** domaines de

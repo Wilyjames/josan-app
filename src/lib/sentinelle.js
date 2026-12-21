@@ -16,7 +16,7 @@
 //       des semaines trop tard) ;
 //   S3  la paie au centime : la somme des lignes DATEV d'un homme
 //       diverge de son Brutto (doctrine du n°230 et du TEST 48).
-//       03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de cette porte est
+//       03.09.2026 — PROPRIETAIRE TRANCHE (Q6) : l'étalon de cette porte est
 //       le BRUTTO, donc S3 ne somme que les Lohnarten BRUTES et laisse
 //       dehors les deux Lohnarten de retenue (2000 Abzüge, 2001
 //       Rundung) — voir `ABZUG_LOHNARTEN` plus bas.
@@ -26,7 +26,7 @@
 //  dans la même session (§39, pas de bruit) ; le journal est borné
 //  (les 200 derniers constats) ; la Sentinelle n'écrit QUE son journal.
 // ============================================================
-import { sGet, sSet } from "./storage.js";
+import { sGet, sSet } from "./storage.js"; import { planbarkeitMelderSetzen } from "./planbarkeitMelder.js"; planbarkeitMelderSetzen((lage) => meldePlanbarkeit(lage));   // T40 B : planungsAssistent signale par le témoin injecté
 // 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
 // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
 // 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.
@@ -219,7 +219,7 @@ export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
 }
 
 // ---- S3 : la paie au centime ----
-// 03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de la porte DATEV reste le
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q6) : l'étalon de la porte DATEV reste le
 // BRUTTO, donc S3 ne compare que ce qui FAIT le Brutto. Les deux Lohnarten
 // de retenue sortent de la somme : 2000 « Abzuege (Vorschuss/Kraftstoff) »
 // et 2001 « Rundung (Auszahlung) » — elles ne montent pas le brut, elles

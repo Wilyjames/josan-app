@@ -15,10 +15,10 @@ import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./Unt
 // virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
 // `#B06A22` que la palette a relevé à `C.amber` le 04.09 pour le contraste).
 import { euro, prozent } from "../../../lib/format.js";
-import { C } from "../../../styles.js";
+import { C } from "../../../styles.js"; import { lesbar } from "../../../lib/farbeLesbar.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
-import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; const UEBERSICHT_TOR = waechterTor();   // AUD-D12-006 (04.11.2026)
 import { unterkunftRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
@@ -72,7 +72,7 @@ const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 
 // ============================================================
-//  04.09.2026 · RÈGLE (2) DE WILFRID — « toute tuile qui résume un objet
+//  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE — « toute tuile qui résume un objet
 //  s'ouvre ». Audit C-10 : « Cinq alertes financières, zéro clic. »
 //
 //  Chaque `.drow` de cet écran NOMME une Unterkunft précise et un montant
@@ -89,7 +89,7 @@ const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 // ============================================================
 //  04.09.2026 · FORMATAGE — LA LIGNE D'ALERTE EN TROIS COLONNES.
 //
-//  Wilfrid, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
+//  Proprietaire, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
 //  les textes ». Mesuré à l'écran : chaque proposition tenait sur UNE phrase
 //  de 150 à 200 caractères — « P-TEST51-TEILBELEGT: 1/4 · P-TEST49-Unterkunft:
 //  0/4 — 1 Mitarbeiter passen in P-TEST49-Unterkunft (spart 1000,00 €/Monat) »
@@ -141,7 +141,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // savoir QUI parle (Verlauf) et sous quel rôle (garde de la porte) ; le
   // toast dit ce qui s'est passé. Sans ces trois-là, le panneau ne serait
   // qu'une lecture de plus.
-  toast = null, akteur = "Unterkunft", drole = "unterkunft" }) {
+  toast = null, akteur = "Unterkunft", drole = "unterkunft", schreibRechte = null }) {   /* UK-07 (08-B7) : la surcharge des Stammdaten, AUS unterkunft:schreibrechte */
   /** La ligne d'alerte devient une porte — seulement si elle porte un id
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
@@ -607,7 +607,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? C.red : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
           <div className={langerWert(euro(kosten.leerstand))} data-anker="unterkunft.uebersicht.kennzahl.leerstand"
-            style={{ color: kosten.leerstand > 0 ? C.red : undefined }}>{euro(kosten.leerstand)}</div></div>
+            style={{ color: kosten.leerstand > 0 ? lesbar(C.red) : undefined }}>{euro(kosten.leerstand)}</div></div>
         <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
           <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.fristen">{fristenZahl}</div>
@@ -817,15 +817,15 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               </div>))}
           </div>
         </section>}
-      <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
+      <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
       {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
           sans maison rendait une page blanche avec une phrase grise au milieu.
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien
           ici » ; les mots ne changent pas. */}
       {!unterkuenfte.length &&
-        <div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
+        <LeerOderFehlerSchalter quelle={UNTERKUNFT_KEY}><div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
-          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
+          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div></LeerOderFehlerSchalter>}
     </>
   );
 }

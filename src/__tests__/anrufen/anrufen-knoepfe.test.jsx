@@ -24,6 +24,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const kvStore = vi.hoisted(() => ({ werte: {}, geschrieben: [] }));
 vi.mock("../../data/backendFlag.js", async (orig) => {
@@ -208,7 +209,7 @@ describe("⑥ M2 — le lien nettoie le numéro et refuse ce qui n'en est pas un
 });
 
 describe("⑦ App.jsx — deux lignes", () => {
-  const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
+  const app = quelle();
   it("l'en-tête du fil Dispo↔MA appelle par anrufHref, sans recopier la règle (m1)", () => {
     expect(app).toMatch(/<a href=\{anrufHref\(selMa\.tel\)\}/);
     expect(app).not.toMatch(/normTel\(selMa\.tel\)/);
@@ -219,5 +220,5 @@ describe("⑦ App.jsx — deux lignes", () => {
       expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text})`);
     expect(app).not.toMatch(/melder:\{/);
   });
-  it("App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((app.match(/\n/g) || []).length).toBe(22520); });
+  it("App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((appAllein().match(/\n/g) || []).length).toBe(22520); });   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
 });

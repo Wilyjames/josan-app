@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
+import { fgOffen, verfuegbarkeitOffen } from "./logic.js"; import { ohneAbgefahrene } from "./fgAbgefahren.js";   // AUDIT2-1113 FG du jour partie
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
@@ -17,7 +17,7 @@ import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anf
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
-import { gruppenServer } from "../chat/gruppen.js";
+import { gruppenServer } from "../chat/gruppen.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 import { lnRepository } from "../ln/repository.js";
 import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js";
 
@@ -91,7 +91,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
   // A 13:44Z (DEV palette seulement) : les documents du monde palette se sèment après le montage ; toujours vrai ailleurs.
   const saatBereit = usePaletteSaatBereit();
-  const gelesen = !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
+  const gelesen = (!lesbarAn() || nurLesen || gruppenQ.data != null) && !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.
@@ -126,7 +126,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).
         const punkte = psaFuer(sd, s.funktion, s.zweitfunktion).length;
         schicht.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
-          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht(s) : null });
+          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht({ ...s, abschnitt: "psa" }) : null });   // V-19 (ba-01) : la section PSA, pas le haut de la feuille
       }
       if (s.binSakra && s.team.length) {
         const gemeldet = s.team.filter((t) => anwesen && anwesen[t.id]).length;
@@ -143,7 +143,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     if (tu) L.push({ ...tu, tuer: onTeamGruppe ? () => onTeamGruppe(tu.gruppeId) : (onTab ? () => onTab("chat") : null) });
     else if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
-    const fg = fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) });
+    const fg = ohneAbgefahrene(fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) }), zeit);   // AUDIT2-1113 : sous l'interrupteur heute:fg_abgefahren_weg, la voiture du jour partie n'est plus « Ich komme? »
     // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ (fixé, sinon recommandé —
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,

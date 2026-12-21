@@ -806,12 +806,12 @@ const BE_MARKE = /\bBE-EL1\b/;
 /** 24.09.2026 — LA DECISION N°1 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. La garde
  *  `rueckwegIstZeiten` exige la Mitarbeiter-Ansicht (`istAdmin` : master et
  *  chefin seulement) : pour l Einsatzleitung elle ne s ouvre jamais, et
- *  l ancre reste BLOCKED quoi qu on seme. Il faut que Wilfrid dise si le « × »
+ *  l ancre reste BLOCKED quoi qu on seme. Il faut que Proprietaire dise si le « × »
  *  du Kasten marque (cascade `baustellenLoeschplan`, qui purge `state:ist`)
  *  vaut porte de retour, et s il accepte qu une Schicht d essai payee de m01
  *  traverse le lot lohn d un tour. Tant qu il n a pas tranche, rien n est
  *  seme ni clique ici. */
-const ENTSCHEIDUNG_1 = "DECISION DU PUPITRE n°1 (rapport de conception) : la porte de retour d une Ist-Zeit confirmee n existe pas pour l Einsatzleitung (Mitarbeiter-Ansicht = master/chefin) ; accepter le « × » du Kasten BE comme retrait, et une Schicht d essai payee de m01 pendant un tour, est a trancher par Wilfrid";
+const ENTSCHEIDUNG_1 = "DECISION DU PUPITRE n°1 (rapport de conception) : la porte de retour d une Ist-Zeit confirmee n existe pas pour l Einsatzleitung (Mitarbeiter-Ansicht = master/chefin) ; accepter le « × » du Kasten BE comme retrait, et une Schicht d essai payee de m01 pendant un tour, est a trancher par Proprietaire";
 
 /** LA PORTE DE RETOUR DU BLOC IST, CONSTATEE A L ECRAN (regle 2).
  *

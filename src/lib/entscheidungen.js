@@ -86,13 +86,15 @@ import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } fro
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
-import { DAYS } from "./dates.js";
+import { DAYS, berlinTag } from "./dates.js";
 // P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
 // la file reste celle d'avant.
 import { rechtOderStandard } from "./rechteSpeicher.js";
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
+import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
+import { zustandAn, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -192,7 +194,7 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
   // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
   // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
-  // d un écran de lecture pour lui est une décision de Wilfrid.
+  // d un écran de lecture pour lui est une décision de Proprietaire.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -213,7 +215,7 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   qm: "plan",
 });
 
-/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Proprietaire « corrige tt ») — LES SIX
  *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
  *
  *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
@@ -724,7 +726,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "orange", ic: "🚗", impakt: "sicherheit", schicht: "beleg",
     ziel: "fzwartung", besitzer: "fuhrpark",
     text: "TÜV eines Fahrzeugs läuft ab",
-    ursache: "Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 30 Tagen ab.",
+    get ursache() { const n = fuhrparkHorizontTage(); return `Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft ${n === 1 ? "bis morgen" : `in den nächsten ${n} Tagen`} ab.`; },   // HF2 Q1 #65 : l'avance qui agit (AUS : 30, le texte d'hier à l'octet)
     textJeStand: {
       unbekannt: {
         text: "TÜV-Datum eines Fahrzeugs fehlt",
@@ -792,7 +794,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
   //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
   //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
-  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  Proprietaire a demandé si tout avait été appliqué : zéro règle portait son nom.
   //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
   //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
   //  correction a AGI est son travail, pas celui de qui l'a déclarée.
@@ -871,7 +873,7 @@ const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
 
 /** La règle par son code — index construit une fois. */
 const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
-export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
+export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || schalterRegelVon(code) || null;   // SMART CH7 : + les règles à interrupteur (fin de fichier)
 
 // ------------------------------------------------------------
 //  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
@@ -989,7 +991,7 @@ function objektLesen(x) {
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
     stand: text(x.stand),
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1115,7 +1117,7 @@ export function entscheidungRang(e, jetzt) {
     const stunden = (start - now) / STUNDE;
     if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
     else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
-    else if (stunden <= 72) rang += Math.round(RANG_ABFAHRT_72H - stunden);
+    else if (stunden <= fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden", ...fristOrt({ projekt: x.baustelle, profil: x.besitzer }) })) rang += Math.max(0, Math.round(RANG_ABFAHRT_72H - stunden));   // Z1 (13.12) zwilling:fristen_wirken_1213 : la fenêtre réglée (AUS : 72 h, à l'identique)   // Z1-HF4 l. 210 : portées projet / profil sous zwilling:fristen_portee_1213 (AUS : {} — l'appel d'hier)
   }
 
   // ② L'IMPACT.
@@ -1227,7 +1229,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen,
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
   };
 }
 
@@ -1244,7 +1246,7 @@ function roheFile(welt) {
   const w = welt && typeof welt === "object" ? welt : {};
   const out = [];
 
-  for (const r of ENTSCHEIDUNG_REGELN) {
+  for (const r of regelnMitSchalter()) {   // SMART CH7 : la table d'avant, + les règles dont l'interrupteur est « an »
     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
     let gelesen = { art: "stumm" };
@@ -1255,7 +1257,7 @@ function roheFile(welt) {
     }
     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
 
-    if (gelesen.art === "stumm") {
+    if (gelesen.art === "stumm") { if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;   // SMART CH7 : source pas demandée ici → la règle se tait ; `null` → « nicht gemessen »
       out.push(eintrag(regelMitQuelle, {
         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
       }));
@@ -1306,7 +1308,7 @@ export function entscheidungen(welt) {
   const akten = aktenIndex(w.akten);
 
   return roheFile(w)
-    .filter((e) => !akten.has(e.id))
+    .filter((e) => !akteSchliesst(akten, e, jetzt))
     .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
     .sort((a, b) => (b.rang - a.rang)
       || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
@@ -1328,7 +1330,7 @@ function aktenIndex(akten) {
   }
   return m;
 }
-export { aktenIndex as entscheidungsAktenIndex };
+export { aktenIndex as entscheidungsAktenIndex }; const wocheVon = (x) => { const t = berlinTag(x); return t ? Math.floor((Date.parse(`${t}T00:00:00Z`) / 864e5 + 3) / 7) : null; }; function akteSchliesst(akten, e, jetzt) { const a = akten.get(e.id); if (!a) return false; const k = e.id.slice(e.id.indexOf(":") + 1); if (e.sid || (k !== SCHLUESSEL_GESAMT && k !== norm(e.baustelle))) return true; const wa = wocheVon(a.zeit), wj = jetzt == null ? null : wocheVon(jetzt); return wa == null || wj == null || wa === wj; }   // A3-lib-06 (13.11) — UNE DÉCISION FERME LE FAIT TEL QU'IL ÉTAIT. Un fait qui a son identité (sid, identifiant propre) reste fermé par son akte. Un fait D'ENSEMBLE (`gesamt`) ou nommé par son chantier (`ln_fehlt:<chantier>`, sans sid) revient chaque semaine : son akte ne le ferme que la semaine (lundi, jour de Berlin) de la décision. Heure inconnue (akte ou monde) = comme avant, l'akte ferme.
 
 // ------------------------------------------------------------
 //  LA FILE D'UN PROFIL.
@@ -1357,16 +1359,85 @@ function regelDarf(r, p, ein) {
 }
 
 export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
+  if (zustandAn()) return entscheidungenMitZustand(profil, welt, nurRechtEin);   // Z1 (13.12) étape 2 : AUS → la fonction d'hier, à l'octet
+  return entscheidungenFuerLokal(profil, welt, nurRechtEin);
+}
+
+/** Z1 · ÉTAPE 2 (13.12.2026) — UN SEUL ÉTAT (clé zwilling:ein_zustand_1213). La file locale d'hier (étape 1 comprise),
+ *  publiée au serveur pour ce qui a été MESURÉ, puis complétée par la file du serveur (Kompass des autres postes, Netz,
+ *  assistants, événements) : Kompass, Lage, bande et pastilles lisent la même. Un fait déjà présent n'entre pas deux fois. */
+const ZUSTAND_GESEHEN = new WeakSet();
+function entscheidungenMitZustand(profil, welt, nurRechtEin) {
+  const p = text(profil);
+  const lokal = entscheidungenFuerLokal(profil, welt, nurRechtEin);
+  if (!istProfil(p)) return lokal;
+  if (welt && typeof welt === "object" && !ZUSTAND_GESEHEN.has(welt)) {   // un même monde n'est mesuré qu'une fois
+    ZUSTAND_GESEHEN.add(welt);
+    const memo = new Map();
+    const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
+    try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
+  }
+  if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
+  return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
+}
+/** Les profils qui portent un fait de cette règle aujourd'hui : ceux qui atteignent son écran (la porte d'hier). */
+function zustandInhaber(regel) {
+  const r = regelVon(regel);
+  return ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb",
+    "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"].filter((q) => istProfil(q) && new Set(ansichtenVon(q)).has(zielFuer(regel, q)) && regelDarf(r, q, nurRechtAn()));
+}
+
+export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
+  if (kat) return entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat);
   return alle
     .map((e) => {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
-    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+}
+
+/** Z1 · ÉTAPE 1 (13.12.2026) — LA FILE QUAND LE CATALOGUE DISTRIBUE (clé AN, état lu).
+ *  Un fait va à ce profil (1) par le chemin d'hier, inchangé ; (2) EN PLUS quand le catalogue (KATALOG-1213) le nomme
+ *  pour cette règle ; (3) EN PLUS quand il remplace aujourd'hui un profil absent qui le reçoit (Vertretung). Rien n'est
+ *  retiré à personne (retrait = étape 8, avec l'accord de la propriétaire). Les droits restent ceux du profil réel
+ *  (regelDarf sur `p`), un fait nommé pour des profils précis (`fuer`) le reste. Un fait reçu par le catalogue dont
+ *  l'écran n'est pas dans le menu du profil se range dans sa Lage (`zwillingVia` dit par où il est venu). */
+const ZWILLING_HEIM = "lage";
+/** Faits de paie et d'absence d'une personne : le catalogue ne les ouvre JAMAIS au-delà de l'écran d'origine (règle de la
+ *  propriétaire : aucune donnée de paie individuelle ailleurs). Ils ne vont qu'à qui atteint déjà leur écran. */
+export const ZWILLING_GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen"]);
+function entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat) {
+  const empf = empfangsProfile(p, kat);
+  const vertretene = empf.slice(1);
+  const heim = erreichbar.has(ZWILLING_HEIM) ? ZWILLING_HEIM : null;
+  const rueckbau = rueckbauAn();   // Z1 étape 8 : AN — le catalogue seul décide d'une règle qu'il décrit (AUS : le chemin d'hier reste, en plus)
+  const out = [];
+  for (const e of alle) {
+    const r = regelVon(e.regel);
+    const fuerOk = (q) => !Array.isArray(e.fuer) || e.fuer.includes(q);
+    const zielP = zielFuer(e.regel, p);
+    const altWeg = !rueckbau || ZWILLING_GESCHUETZT.includes(r && r.regel) || katalogProfileFuerRegel(e.regel, kat) === null;
+    if (altWeg && erreichbar.has(zielP) && regelDarf(r, p, nurRechtEin) && fuerOk(p)) {   // (1) le chemin d'hier
+      out.push(zielP === e.ziel ? e : { ...e, ziel: zielP });
+      continue;
+    }
+    if (!regelDarf(r, p, nurRechtEin)) continue;   // les droits de la personne réelle
+    if (ZWILLING_GESCHUETZT.includes(r && r.regel)) continue;   // paie, absence : jamais hors de l'écran d'origine
+    const liste = katalogProfileFuerRegel(e.regel, kat) || [];
+    const viaKatalog = empf.some((q) => liste.includes(q) && fuerOk(q));
+    const viaVertretung = !viaKatalog && vertretene.some((q) => new Set(ansichtenVon(q)).has(zielFuer(e.regel, q)) && fuerOk(q));
+    if (!viaKatalog && !viaVertretung) continue;
+    const ziel = erreichbar.has(zielP) ? zielP : heim;
+    if (!ziel) continue;
+    out.push({ ...e, ziel, zwillingVia: viaKatalog ? "katalog" : "vertretung" });
+  }
+  return out;
 }
 
 /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
@@ -1379,6 +1450,13 @@ export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
   if (!istProfil(p)) return false;
   const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
   const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();   // Z1 (13.12) : AN — une source que le catalogue ou une Vertretung rend utile à ce profil se tire aussi ; AUS : la ligne d'hier
+  if (kat) {
+    const empf = empfangsProfile(p, kat);
+    if (ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && regelDarf(r, p, nurRechtEin) && !ZWILLING_GESCHUETZT.includes(r.regel)
+      && (empf.some((q) => (katalogProfileFuerRegel(r.regel, kat) || []).includes(q))
+        || empf.slice(1).some((q) => new Set(ansichtenVon(q)).has(zielFuer(r.regel, q)))))) return true;
+  }
   return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)) && regelDarf(r, p, nurRechtEin));
 }
 
@@ -1393,12 +1471,12 @@ export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
 //  un compteur juste à moitié se dit, il ne se tait pas.
 // ------------------------------------------------------------
 export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
-  const liste = entscheidungenFuer(profil, welt);
+  const liste = entscheidungenFuer(profil, welt).filter(mitPastille);   // TB C2 : une règle `pastille: false` (C2_REGELN) ne compte jamais au menu
   const zahl = new Map();
   const stumm = new Map();
   for (const e of liste) {
     if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; } if (abStichtag && vorStichtag(e.tag || e.frist)) continue;   // 04.11. (Inhaber, « commencer à zéro ») : ein Fall von vor dem 01.11. zählt in der Pastille nicht mehr — er bleibt im Modul sichtbar
-    // 01.10.2026 · Wortlaut 294 · Wilfrid : « les notifications sur les menus ne fonctionnent
+    // 01.10.2026 · Wortlaut 294 · Proprietaire : « les notifications sur les menus ne fonctionnent
     // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
     // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte
     // `anzahl: 7` ; compter les entrées écrivait « 1 » sur un menu qui avait
@@ -1415,7 +1493,7 @@ export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
 /** Les modules dont le chiffre est vrai mais INCOMPLET — au moins une source
  *  muette derrière un compteur qui affiche pourtant un nombre. */
 export function zaehlerUnvollstaendig(profil, welt) {
-  const liste = entscheidungenFuer(profil, welt);
+  const liste = entscheidungenFuer(profil, welt).filter(mitPastille);   // TB C2 : idem
   const mitZahl = new Set(liste.filter((e) => !e.nichtGemessen).map((e) => e.ziel));
   const mitStumm = new Set(liste.filter((e) => e.nichtGemessen).map((e) => e.ziel));
   return [...mitStumm].filter((z) => mitZahl.has(z)).sort();
@@ -1493,7 +1571,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
   const ids = Array.isArray(vorherIds) ? vorherIds.map(text).filter(Boolean) : [];
   const roh = roheFile(welt);
   const akten = aktenIndex(welt && welt.akten);
-  const offen = new Set(roh.filter((e) => !akten.has(e.id)).map((e) => e.id));
+  const offen = new Set(roh.filter((e) => !akteSchliesst(akten, e, welt && welt.jetzt != null ? welt.jetzt : null)).map((e) => e.id));   // A3-lib-06 : la même règle que la file
   // Quelles règles ont répondu ce tour-ci ? Une règle est « muette » quand sa
   // seule entrée est un « nicht gemessen ». On lit la file BRUTE : une
   // décision nommée sur l'entrée « nicht gemessen » ne rend pas la source
@@ -1502,7 +1580,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
 
   const out = {};
   for (const id of ids) {
-    if (akten.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
+    if (akten.has(id) && !offen.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
     if (offen.has(id)) { out[id] = ABSCHLUSS.OFFEN; continue; }
     const regel = id.split(":")[0];
     out[id] = stumm.has(regel) || !regelVon(regel) ? ABSCHLUSS.UNKLAR : ABSCHLUSS.ERLEDIGT;
@@ -1524,3 +1602,223 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
   DELEGIERT: "entscheidung_delegiert",
   GESCHLOSSEN: "entscheidung_geschlossen",
 });
+
+// ------------------------------------------------------------
+//  SMART CH7 · 12.11.2026 — LES RÈGLES PORTÉES PAR UN INTERRUPTEUR.
+//  (docs/PLAN-SMART-1112.md CH7 ; code neuf EN FIN de fichier : les lignes
+//  au-dessus sont citées par numéro.)
+//  Hors de `ENTSCHEIDUNG_REGELN` : interrupteur AUS (aucune entrée), la file
+//  est celle d'avant, au bit près. `nurWennGefragt` : la source n'est livrée
+//  que par l'écran qui la lit (la Lage) ; ailleurs elle est `undefined` et la
+//  règle se tait au lieu d'écrire « nicht gemessen » partout.
+//  Interrupteur : read_from["smart.kette_kompass"] = "an" (docs/schalter/smart-kette-kompass.md).
+// ------------------------------------------------------------
+export const KETTE_KOMPASS_SCHALTER = "smart.kette_kompass";
+export const NK_BEWERTUNG_OFFEN_SCHALTER = "qm:nk_bewertung_offen";   // P84 (T41)
+export const SCHALTER_REGELN = Object.freeze([
+  {
+    // « Chaque étape d'une Kette nourrit le Kompass de son responsable »
+    // (concept V5 §3 ligne 6). Producteur : `kettenSchritteWartend`
+    // (lib/ketten/ketteKompass.js) ; un fait par chaîne, au seul profil qui
+    // doit agir (`fuer`), fermé quand l'étape est faite.
+    regel: "kette_schritt_wartet", herkunft: "smart-ch7",
+    schalter: KETTE_KOMPASS_SCHALTER, nurWennGefragt: true,
+    quellen: ["ketteSchritteWartend"],
+    schwere: "orange", ic: "🔗", impakt: "termin", schicht: "plan",
+    ziel: "lage", besitzer: "einsatzleiter",
+    text: "Kette wartet auf dich",
+    abschluss: "Der Schritt ist erledigt und seine angekündigte Bedingung ist erfüllt: die Kette geht zum nächsten Schritt.",
+    ursache: "Ein Schritt dieser Kette ist an der Reihe und wartet auf dich.",
+    textJeStand: {
+      freigabe: {
+        text: "Kette wartet auf dein Ja",
+        ursache: "Der nächste Schritt dieser Kette wartet auf deine Zustimmung. Ohne Ja geht die Kette nicht weiter.",
+      },
+      antwort: {
+        text: "Kette wartet auf deine Antwort",
+        ursache: "Die Kette hat dir eine Aufgabe gestellt. Sie geht weiter, sobald deine Aufgabe erledigt ist.",
+      },
+    },
+  },
+  // P84 (T41) · QCM E4 (Inhaber, 30.10.2026) : la liste de travail du QM pour les écarts neufs (Audit 24-5).
+  // Derrière read_from["qm:nk_bewertung_offen"] = "an" (docs/schalter/qm-nk-bewertung-offen.md) ; AUS = la file d'avant.
+  { regel: "nk_bewertung_offen", herkunft: "lücke", schalter: NK_BEWERTUNG_OFFEN_SCHALTER, abschluss: "Die Abweichung ist bewertet.", quellen: ["nkBewertungOffen"], schwere: "orange", ic: "🆕", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm", text: "Neue Abweichung — bewerten", ursache: "Eine Abweichung ist erfasst und noch nicht bewertet ; ohne Bewertung beginnen weder Sofortmaßnahme noch Ursachenanalyse." },
+]);
+
+/** Les règles actives : la table d'avant, plus celles dont l'interrupteur est
+ *  « an ». Interrupteur illisible = AUS. */
+function regelnMitSchalter() {
+  let karte = {};
+  try { karte = readFromKarte() || {}; } catch { karte = {}; }
+  const an = [...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN, ...ZB_LN_REGELN].filter((r) => karte[r.schalter] === "an" || (r.auchSchalter && karte[r.auchSchalter] === "an"));   // TB C2 (26.11) : + les règles neuves, chacune sous SA clé ; Z1 N3 (13.12) : + N3_REGELN, et `auchSchalter` (une 2e clé qui allume la règle)
+  return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
+}
+
+/** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
+function schalterRegelVon(code) {
+  const c = String(code || "");
+  return SCHALTER_REGELN.find((r) => r.regel === c) || C2_REGELN.find((r) => r.regel === c) || N3_REGELN.find((r) => r.regel === c) || Q2_REGELN.find((r) => r.regel === c) || ZB_LN_REGELN.find((r) => r.regel === c) || null;   // Z1 N3 (13.12) ; Z1 Q2 6.K2
+}
+
+/** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
+ *  illisible = AUS. Exporté pour lage.js (qui n'importe pas backendFlag.js
+ *  lui-même : la carte temps réel statique reste celle d'avant). */
+export function smartSchalterAn(name) {
+  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
+}
+
+// ------------------------------------------------------------
+//  TB C2 · 26.11.2026 — LES RÈGLES NEUVES DU CONCEPT TAGESBERICHT v7 (§4 « C », axe T2 §4.3).
+//  Six familles de faits que la maison produisait HORS de la file (T2 §1.3 B) entrent dans la file, chacune derrière
+//  SA clé read_from (absente = AUS : aucune entrée, la file d'avant au bit près ; fiches docs/schalter/entscheidungen-*.md).
+//  · `nurWennGefragt` : la source n'est livrée que par `useC2Quellen` (src/hooks/useC2Quellen.js) quand la clé est AN ;
+//    ailleurs elle est `undefined` et la règle se tait (jamais un « nicht gemessen » partout).
+//  · `pastille: false` : concept v7 §4 C « zéro cloche, zéro pastille neuve » — ces faits ne comptent jamais au menu
+//    (zaehlerFuerMenue / zaehlerUnvollstaendig) ; ils vivent dans la file (Entscheidungsfeld, Kompass, Wochenvorrat).
+//  · Aucune règle de paie (liste fermée P3 de tagesbericht/vorrat.js, banc c2-regeln.test.js).
+//  · `anforderung_ueberfaellig_<fluss>` : UNE famille (T2 §4.3), une clé, un code par flux de ANFORDERUNG_TYPEN.
+// ------------------------------------------------------------
+export const C2_SCHALTER = Object.freeze({
+  anforderung_ueberfaellig: "entscheidungen:anforderung_ueberfaellig",
+  tausch_offen: "entscheidungen:tausch_offen",
+  lv_alarm: "entscheidungen:lv_alarm",
+  bestand_niedrig: "entscheidungen:bestand_niedrig",
+  fahrzeug_bedarf: "entscheidungen:fahrzeug_bedarf",
+  rechnung_fehlt: "entscheidungen:rechnung_fehlt",
+});
+/** Les flux d'une Anforderung (`fluss` de ANFORDERUNG_TYPEN) → source de la file et rôle propriétaire. */
+export const C2_ANFORDERUNG_FLUSS = Object.freeze({
+  bestaetigung: Object.freeze({ quelle: "anforderungUeberfaelligBestaetigung", besitzer: "einsatzleiter" }),
+  ln: Object.freeze({ quelle: "anforderungUeberfaelligLn", besitzer: "lnb" }),
+  kraftstoff: Object.freeze({ quelle: "anforderungUeberfaelligKraftstoff", besitzer: "kraftstoff" }),
+  verfuegbarkeit: Object.freeze({ quelle: "anforderungUeberfaelligVerfuegbarkeit", besitzer: "teamleiter" }),
+  anschlaege: Object.freeze({ quelle: "anforderungUeberfaelligAnschlaege", besitzer: "teamleiter" }),
+  checkliste: Object.freeze({ quelle: "anforderungUeberfaelligCheckliste", besitzer: "teamleiter" }),
+});
+const c2 = (r) => Object.freeze({ herkunft: "tb-c2", nurWennGefragt: true, pastille: false, ...r });
+export const C2_REGELN = Object.freeze([
+  ...Object.entries(C2_ANFORDERUNG_FLUSS).map(([fluss, x]) => c2({
+    regel: `anforderung_ueberfaellig_${fluss}`, schalter: C2_SCHALTER.anforderung_ueberfaellig, quellen: [x.quelle],
+    schwere: "orange", ic: "📨", impakt: "termin", schicht: "beleg", ziel: "showroom", besitzer: x.besitzer,
+    text: "Anforderung überfällig",
+    abschluss: "Alle Empfänger haben geantwortet, oder die Anforderung ist zurückgezogen.",
+    ursache: "Die Frist einer Anforderung an Mitarbeiter ist verstrichen, und noch nicht alle haben geantwortet.",
+  })),
+  c2({ regel: "tausch_offen", schalter: C2_SCHALTER.tausch_offen, quellen: ["tauschOffen"],
+    schwere: "orange", ic: "🔁", impakt: "termin", schicht: "beleg", ziel: "antr", besitzer: "einsatzleiter",
+    text: "Schichttausch wartet auf Entscheidung", abschluss: "Der Tauschantrag ist entschieden.",
+    ursache: "Ein Antrag auf Schichttausch ist eingereicht und noch nicht entschieden." }),
+  c2({ regel: "lv_alarm", schalter: C2_SCHALTER.lv_alarm, quellen: ["lvAlarm"],
+    schwere: "orange", ic: "📉", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
+    text: "LV-Budget fast ausgeschöpft — Nachtrag prüfen", abschluss: "Das Los ist wieder im Rahmen (Nachtrag genehmigt).",
+    ursache: "Ein Los oder ein Projekt hat höchstens ein Viertel seines Solls übrig oder ist ausgeschöpft." }),
+  c2({ regel: "bestand_niedrig", schalter: C2_SCHALTER.bestand_niedrig, quellen: ["bestandNiedrig"],
+    schwere: "orange", ic: "📦", impakt: "termin", schicht: "befund", ziel: "material", besitzer: "material",
+    text: "Bestand unter Mindestmenge — nachbestellen", abschluss: "Der Bestand liegt wieder auf oder über der Mindestmenge.",
+    ursache: "Der Lagerbestand eines Artikels liegt unter seiner Mindestmenge." }),
+  c2({ regel: "fahrzeug_bedarf", schalter: C2_SCHALTER.fahrzeug_bedarf, quellen: ["fahrzeugBedarf"],
+    schwere: "orange", ic: "🚐", impakt: "termin", schicht: "plan", ziel: "fzzuord", besitzer: "fuhrpark",
+    text: "Fahrzeug benötigt", abschluss: "Für alle Tage ist ein passendes Fahrzeug zugeordnet, oder der Auto-Bedarf ist entfernt.",
+    ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
+  c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
+    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
+    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
+    ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
+]);
+/** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
+function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu
+// ------------------------------------------------------------
+//  Z1 · LOT N3 (13.12.2026) — LES RÈGLES DES CIRCUITS MÉTIER (audit app-BUSINESS-1213). Chacune sous SA clé, AUS par défaut ;
+//  la source n'est livrée que par useC2Quellen (nurWennGefragt) quand la clé est AN et que le profil a le droit de la lire.
+//  Elles COMPTENT au menu (pastille) : un fait d'argent ou de loi qui ne compte pas ne se voit pas (constat du lot).
+//  Aucune règle de paie ; aucune donnée de santé dans les textes (BG : le fait et l'échéance, jamais le corps ni l'AU).
+// ------------------------------------------------------------
+export const N3_REGEL_SCHALTER = Object.freeze({
+  rechnung_ueberfaellig: "business:rechnung_ueberfaellig_1213",
+  bg_anzeige_frist: "business:bg_unfallanzeige_frist_1213",
+  stunden_ohne_lv: "business:stunden_ohne_lv_position_1213",
+});
+const n3 = (r) => Object.freeze({ herkunft: "z1-n3", nurWennGefragt: true, ...r });
+export const N3_REGELN = Object.freeze([
+  n3({ regel: "rechnung_ueberfaellig", schalter: N3_REGEL_SCHALTER.rechnung_ueberfaellig, quellen: ["rechnungUeberfaellig"],
+    schwere: "orange", ic: "⏰", impakt: "geld", schicht: "beleg", ziel: "finanzen", besitzer: "chefin",
+    text: "Rechnung überfällig — Zahlung nachfassen", abschluss: "Die Rechnung ist bezahlt (Register oder Zahlungseingang) oder storniert.",
+    ursache: "Das Zahlungsziel einer Rechnung ist überschritten; sie ist weder bezahlt noch storniert. Der Fall bleibt, bis eines davon eintritt." }),
+  n3({ regel: "bg_anzeige_frist", schalter: N3_REGEL_SCHALTER.bg_anzeige_frist, quellen: ["bgAnzeigeFrist"],
+    schwere: "rot", ic: "📋", impakt: "sicherheit", schicht: "beleg", ziel: "medizinisch", besitzer: "verwaltung",
+    text: "BG-Unfallanzeige prüfen (Frist 3 Tage)", abschluss: "Die BG-Unfallanzeige ist erstattet oder als nicht nötig vermerkt.",
+    ursache: "Zu einem Arbeitsunfall im Verbandbuch ist über die BG-Unfallanzeige noch nicht entschieden (§ 193 SGB VII: drei Tage)." }),
+  n3({ regel: "stunden_ohne_lv", schalter: N3_REGEL_SCHALTER.stunden_ohne_lv, quellen: ["stundenOhneLv"],
+    schwere: "orange", ic: "🧮", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
+    text: "Stunden ohne LV-Position — Nachtrag prüfen", abschluss: "Ein Nachtrag ist zur Funktion erfasst, oder für die Funktion ist ein Soll vereinbart.",
+    ursache: "Auf einem Projekt wurden Stunden in einer Funktion geleistet, für die das LV keine Position (kein Soll) hat." }),
+  // Z1 N3 « reste Q2 » (13.12) · 6.V5 : clé n3:q2_reste_1213 ; source n3_traeger_ohne_recht (20261213660700), Administrator et GF seulement
+  n3({ regel: "traeger_ohne_recht", schalter: "n3:q2_reste_1213", quellen: ["traegerOhneRecht"],
+    schwere: "orange", ic: "🔑", impakt: "termin", schicht: "befund", ziel: "stamm", besitzer: "master",
+    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Das Konto hat das Recht des Schritts (Hauptprofil), oder die Zuordnung ist geändert.",
+    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Kommt der Schritt zu ihr, bleibt er liegen.",
+    textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
+      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
+]);
+import { fristWirkt, fristOrt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
+
+/** Z1 · CORRECTIF (13.12.2026, clé zwilling:profil_regelkreis_1213, déjà allumée) — CE QUE MESURE UN OBJECTIF DE PROFIL.
+ *  Depuis l'étape 8, le catalogue seul distribue : un profil peut ne plus recevoir le fait qui mesure son objectif, et sa
+ *  file vide disait « erreicht » à tort. Pour chaque règle demandée : `gibt` — la file de CE profil la reçoit-elle (le
+ *  même chemin que `entscheidungenFuer` : catalogue + Vertretung, ou le chemin d'hier) ; `gemessen` — une de ses sources
+ *  a répondu ; `faelle` / `stunden` — ce que la file ENTIÈRE en compte, en lecture seule (aucun texte, aucun nom, aucune
+ *  personne : un compte et des heures). Les droits restent ceux du profil réel : une règle qu'il n'a pas le droit de
+ *  voir, ou un fait de paie et d'absence hors de son écran, n'est pas compté (`gemessen: false` → « nicht gemessen »). */
+const REGELKREIS_FILE = new WeakMap();
+export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()) {
+  const p = text(profil);
+  const out = {};
+  const liste = Array.isArray(regeln) ? [...new Set(regeln.map(text).filter(Boolean))] : [];
+  if (!istProfil(p) || !welt || typeof welt !== "object") return out;
+  let alle = REGELKREIS_FILE.get(welt);   // un même monde n'est jugé qu'une fois (la Lage se redessine souvent)
+  if (!alle) { alle = entscheidungen(welt); REGELKREIS_FILE.set(welt, alle); }
+  const erreichbar = new Set(ansichtenVon(p));
+  const kat = katalogVerteilung();
+  const rueckbau = rueckbauAn();
+  const aktiv = new Set(regelnMitSchalter().map((x) => x.regel));   // une règle dont la clé est AUS ne produit rien : elle ne mesure rien
+  for (const code of liste) {
+    const r = regelVon(code);
+    if (!r) { out[code] = { gibt: false, gemessen: false, faelle: null, stunden: null }; continue; }
+    const darf = regelDarf(r, p, nurRechtEin);
+    const geschuetzt = ZWILLING_GESCHUETZT.includes(r.regel);
+    const alt = erreichbar.has(zielFuer(code, p)) && darf;
+    let gibt;
+    if (!kat) gibt = alt;
+    else {
+      const altWeg = !rueckbau || geschuetzt || katalogProfileFuerRegel(code, kat) === null;
+      if (altWeg && alt) gibt = true;
+      else if (!darf || geschuetzt) gibt = false;
+      else {
+        const empf = empfangsProfile(p, kat);
+        const kl = katalogProfileFuerRegel(code, kat) || [];
+        const via = empf.some((q) => kl.includes(q)) || empf.slice(1).some((q) => new Set(ansichtenVon(q)).has(zielFuer(code, q)));
+        gibt = via && (erreichbar.has(zielFuer(code, p)) || erreichbar.has(ZWILLING_HEIM));
+      }
+    }
+    const eigene = alle.filter((e) => e.regel === code);
+    const gemessen = darf && (!geschuetzt || alt) && eigene.length > 0 && !eigene.some((e) => e.nichtGemessen);
+    const leer = darf && (!geschuetzt || alt) && aktiv.has(code) && !eigene.length && r.quellen.some((q) => quelleLesen(welt[q]).art !== "stumm");
+    if (!gemessen && !leer) { out[code] = { gibt, gemessen: false, faelle: null, stunden: null }; continue; }
+    out[code] = { gibt, gemessen: true, faelle: eigene.reduce((s, e) => s + (Number.isFinite(e.anzahl) && e.anzahl > 0 ? Math.trunc(e.anzahl) : 1), 0),
+      treffer: eigene.map((e) => ({ regel: code, anzahl: e.anzahl, stunden: e.stunden })) };
+  }
+  return out;
+}
+// ------------------------------------------------------------
+//  Z1 · Q2 6.K2 (13.12.2026) — « un problème déclaré devient un événement de la boucle » (Chat). Clé zwilling:q2_konzept_1213,
+//  AUS par défaut. Source `problemGemeldet` livrée par useC2Quellen seulement sous la clé et pour un profil qui lit le thème
+//  « problem » (zwillingRegler/q2/chatProblem.js) : le message « Problem melden » non lu, lié à la Schicht que le plan donne à
+//  la personne ce jour-là. Jamais le texte libre. `pastille: false` : le Cockpit l'annonce déjà (aucune pastille de plus).
+// ------------------------------------------------------------
+export const Q2_REGELN = Object.freeze([
+  Object.freeze({ regel: "problem_gemeldet", herkunft: "z1-q2", nurWennGefragt: true, pastille: false, schalter: "zwilling:q2_konzept_1213",
+    quellen: ["problemGemeldet"], schwere: "orange", ic: "⚠", impakt: "termin", schicht: "befund", ziel: "msgs", besitzer: "einsatzleiter",
+    text: "Problem gemeldet — klären", abschluss: "Die Meldung ist gelesen und beantwortet.",
+    ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
+]);
+import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)

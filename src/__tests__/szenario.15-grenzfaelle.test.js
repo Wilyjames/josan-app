@@ -18,6 +18,11 @@
 //  jour où il coûte cher.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo, sGet, sSet } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import { emptyBlock, weekEinsaetze, allEinsaetze, setDurchfuehrung, setBestaetigungsTor, computeWeek } from "../lib/woche.js";
@@ -188,7 +193,7 @@ describe("15B — l'ordre : ce qui arrive après, et qui change tout", () => {
     expect(st.get(mo.id).st, "① le dernier mot").toBe("abgelehnt");
 
     // ② une modification du Schicht APRÈS confirmation invalide la promesse —
-    // SAUF l'heure seule : depuis l'ordre de Wilfrid du 22.10 (15 h 12,
+    // SAUF l'heure seule : depuis l'ordre de Proprietaire du 22.10 (15 h 12,
     // famille clause 553, volet 5 Istzeiten), l'Uhrzeit ne périme plus une
     // Bestätigung. L'empreinte la garde, la comparaison l'ignore ; la
     // Baustelle, elle, invalide toujours.

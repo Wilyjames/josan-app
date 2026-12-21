@@ -13,7 +13,7 @@
 //  avec le Mitarbeiter rattaché au compte ; PhaseCSchirme le préfère et garde
 //  la personne de session en repli. Un rôle ne signe jamais, un tiret non plus.
 //
-//  CHANGEMENT DE RÈGLE — 06.11.2026, Wilfrid (via la coordination du LAUF 4) :
+//  CHANGEMENT DE RÈGLE — 06.11.2026, Proprietaire (via la coordination du LAUF 4) :
 //  « nom tiré de l'e-mail ». Il REMPLACE le Wortlaut 260 du 30.09 (« le nom
 //  complet, sinon son e-mail »). Désormais : nom du profil → nom tiré de
 //  l'e-mail (nameAusEmail) → rien. Ce qui ne change pas : une signature ne
@@ -35,7 +35,7 @@ describe("Wortlaut 260 · le nom complet du profil Dispo", () => {
     const profile = { "egon.muster@beispiel.test": { name: " Egon Muster " } };
     expect(unterzeichnerName("Egon.Muster@beispiel.test", profile)).toBe("Egon Muster");
     expect(dispoVorname("egon.muster@beispiel.test", profile), "le prénom du Verlauf, inchangé").toBe("Egon");
-    expect(unterzeichnerName("niemand@beispiel.test", profile)).toBe("Niemand");   // 06.11.2026 (Wilfrid) : le nom tiré de l'e-mail, plus l'adresse
+    expect(unterzeichnerName("niemand@beispiel.test", profile)).toBe("Niemand");   // 06.11.2026 (Proprietaire) : le nom tiré de l'e-mail, plus l'adresse
     expect(unterzeichnerName("verwaltung@beispiel.test", {})).toBe("");                 // une adresse de fonction ne signe pas : pas de rôle
     expect(unterzeichnerName("p.nom@beispiel.test", { "p.nom@beispiel.test": { name: "p.nom@beispiel.test" } })).toBe("P. Nom");
     expect(unterzeichnerName("", profile)).toBe("");

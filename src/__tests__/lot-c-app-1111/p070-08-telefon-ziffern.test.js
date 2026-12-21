@@ -5,6 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { normTel } from "../../lib/format.js";
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 
 const code = block("const saveInfo=()=>{if(!em){", 'toast&&toast(tt("Gespeichert"));');
 const sauber = code.slice(0, code.lastIndexOf("};") + 2);
@@ -12,7 +13,7 @@ const STABLE = block("export const stableJson=(v)=>{", "try{return JSON.stringif
 const stableJson = ausfuehren(`${STABLE}\nreturn stableJson;`, {});
 async function saveInfo({ urteil, pTel }) {
   const toasts = []; const geschrieben = [];
-  const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
+  const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
     account: { email: "konto@beispiel.invalid" }, dispoProfiles: { "konto@beispiel.invalid": { tel: "0171 1234567", alt: 1 } },
     setDispoProfiles: (v) => { geschrieben.push(v); return urteil; } });
   fn();

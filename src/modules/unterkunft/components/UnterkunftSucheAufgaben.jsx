@@ -1,7 +1,7 @@
 // ============================================================
 //  A15 ② — « LE UNTERKUNFT MANAGER VOIT QU'IL DOIT CHERCHER LE LOGEMENT ».
 //
-//  Ordre de Wilfrid, 22.10 à 21 h 00, repris dans sa liste de construction du
+//  Ordre de Proprietaire, 22.10 à 21 h 00, repris dans sa liste de construction du
 //  23.10 à 04 h 43 (§0 bis 38267cb2f, ses mots) : « et quand c'est fait le
 //  unterkunft manager voit qu'il doit chercher le logement ».
 //
@@ -38,7 +38,7 @@ import { useRef, useState } from "react"; import { secIkone } from "../../gemein
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { hausKonflikte, hausKonfliktSatz } from "../logic.js";
+import { hausKonflikte, hausKonfliktSatz, datumDe } from "../logic.js";
 import { hausZuordnenMitRuf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
 
 /** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
@@ -47,12 +47,12 @@ import { hausZuordnenMitRuf, schonUntergebrachtText, sucheUnterbringung } from "
 // séjour pris au dossier. Une clef par geste : un double clic ne pose pas
 // deux séjours (même garde que la carte de la maison, 26.10).
 const neuerRuf = () => "r-uk-suche-" + Math.random().toString(36).slice(2, 12);
-function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
+function HausZuordnen({ suche, haeuser, akteur, drole, schreibRechte = null, toast }) {
   const aktive = (Array.isArray(haeuser) ? haeuser : []).filter((u) => u && u.id
     && !["Beendet", "Nicht verfügbar"].includes(u.status || ""));
   const [haus, setHaus] = useState("");
   const ruf = useRef("");
-  if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole)) return null;
+  if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole, schreibRechte)) return null;   // UK-07 (08-B7) : la surcharge des Stammdaten
   if (!aktive.length)
     return <span className="hint" data-anker="unterkunft.uebersicht.suche.kein-haus">{tt("Noch kein Haus angelegt — unter „Häuser“ anlegen.")}</span>;
   const schon = hausKonflikte(haeuser, suche.belegung, haus ? { ausserHaus: haus } : {});
@@ -61,9 +61,9 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
     // REV-1111 : la clef vit dans `hausZuordnenMitRuf`, effacée au SUCCÈS seulement.
     try {
       const r = await hausZuordnenMitRuf({ rufHalter: ruf, neuerRuf, suche, haus, haeuser, akteur, drole });
-      if (!r.zugeordnet) return;
+      if (!r.zugeordnet) { if (r.schonImHaus && toast) toast(tt("Schon in diesem Haus untergebracht — nichts doppelt angelegt."), "warn"); return; }   // AUDIT 1111 · aup-uk-06
       // un échec (plus bas) GARDE la clef : le second clic rejoue le même geste
-      if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
+      if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${datumDe(suche.belegung.von)} → ${datumDe(suche.belegung.bis)}`);
     } catch (e) { if (toast) toast(e.message, "err"); }
   };
   return (
@@ -105,7 +105,7 @@ function SucheKoerper({ suche, ...zuordnung }) {
 
 /** LE PANNEAU, PUR : les tâches en props, du balisage en retour. Rien à lire,
  *  rien à calculer — et donc mesurable sans navigateur. */
-export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", drole = "", toast = null }) {
+export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", drole = "", schreibRechte = null, toast = null }) {
   const liste = Array.isArray(aufgaben) ? aufgaben.filter(Boolean) : [];
   if (!liste.length) return null;
   return (
@@ -137,7 +137,7 @@ export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", d
               ? tt("offen")
               : `${a.naechte} ${tt("Nächte")}`}</span>
           </summary>
-          <SucheKoerper suche={a.suche} haeuser={haeuser} akteur={akteur} drole={drole} toast={toast} />
+          <SucheKoerper suche={a.suche} haeuser={haeuser} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />
           </details>))}
       </div>
     </section>

@@ -24,7 +24,7 @@ Six rouges de la campagne VT2609 portaient cette phrase : « l'app refuse M06 An
 L'INSTRUMENT SE LIT COMME LA LENTEUR DE L'APPLICATION. Ma sonde demandait leur
 valeur à 820 champs un par un (`page.$$` puis un `evaluate` par élément) : trois
 à quatre secondes de va-et-vient avec le navigateur. J'en ai conclu, et écrit à
-Wilfrid, que l'écran des Stammdaten était devenu lent avec 86 fiches. Mesure
+Proprietaire, que l'écran des Stammdaten était devenu lent avec 86 fiches. Mesure
 faite ensuite DANS la page, avec un MutationObserver et un seul aller-retour :
 2 355 champs, 231 lignes, et la ligne neuve paraît en 39 ms. L'écran n'avait
 rien. J'ai failli refactorer un écran très utilisé pour un défaut qui n'existe

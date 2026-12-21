@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX · LA PLANIFICATION NE SONNE PLUS, LE BOUTON SONNE UNE FOIS.
 //
-//  Ordre de Wilfrid, 24.10.2026, verbatim : « pour le bouton c'est urgent ça
+//  Ordre de Proprietaire, 24.10.2026, verbatim : « pour le bouton c'est urgent ça
 //  doit changer en production le plus rapidement possible... et ensuite comment
 //  activer ça ? comment activer la planification sans notif et ensuite envoyer
 //  par ce bouton... ça doit être clair pour le einsatzleiter c'est un hotfix ».
@@ -47,7 +47,7 @@ const SENDEN = readFileSync(fileURLToPath(
 // Un homme planifié CINQ jours, un deuxième planifié un seul : c'est le cas qui
 // distingue « un avis par Mitarbeiter » de « un avis par case ».
 const EINSAETZE = [
-  ...[0, 1, 2, 3, 4].map((tag) => ({ maId: "ma-dorian", name: "Dorian Hellmann",
+  ...[0, 1, 2, 3, 4].map((tag) => ({ maId: "ma-dorian", name: "Enno Sandmark",
     weekTag: "19.10-25.10.26", tag, block: 0, baustelle: "Karlsruhe West" })),
   { maId: "ma-erika", name: "Erika Bauer", weekTag: "19.10-25.10.26", tag: 2, block: 1,
     baustelle: "Mannheim Ost" },
@@ -133,16 +133,16 @@ describe("HOTFIX ③ — le compteur dit vrai", () => {
   });
 
   it("il décroît avec la MÊME clé que celle que l'envoi écrit", () => {
-    const ws = { [wKey(TAG, "Dorian Hellmann")]: new Date().toISOString() };
+    const ws = { [wKey(TAG, "Enno Sandmark")]: new Date().toISOString() };
     const offen = offeneEmpfaenger(EINSAETZE, ws, TAG);
-    expect(offen, "Dorian a reçu, il ne compte plus").not.toContain("Dorian Hellmann");
+    expect(offen, "Dorian a reçu, il ne compte plus").not.toContain("Enno Sandmark");
     expect(offen).toContain("Erika Bauer");
     expect(offen.length).toBe(2);
   });
 
   it("une AUTRE semaine ne compte pas pour celle-ci", () => {
-    const ws = { [wKey("12.10-18.10.26", "Dorian Hellmann")]: new Date().toISOString() };
-    expect(offeneEmpfaenger(EINSAETZE, ws, TAG)).toContain("Dorian Hellmann");
+    const ws = { [wKey("12.10-18.10.26", "Enno Sandmark")]: new Date().toISOString() };
+    expect(offeneEmpfaenger(EINSAETZE, ws, TAG)).toContain("Enno Sandmark");
   });
 
   //  ----------------------------------------------------------------
@@ -154,7 +154,7 @@ describe("HOTFIX ③ — le compteur dit vrai", () => {
   //  et cette autorité-là répond STRICTEMENT PLUS : `zuSenden = offen +
   //  veraltet`. `offen` = n'a jamais reçu — c'est tout ce que calcule
   //  `offeneEmpfaenger`. `veraltet` = A REÇU, PUIS LE PLAN A BOUGÉ, et c'est
-  //  le troisième ordre de Wilfrid sur ce même geste : « il doit avoir un
+  //  le troisième ordre de Proprietaire sur ce même geste : « il doit avoir un
   //  système d'assistance qui lui rappelle qu'une modification qu'il a faite
   //  n'a pas encore été envoyée. »
   //

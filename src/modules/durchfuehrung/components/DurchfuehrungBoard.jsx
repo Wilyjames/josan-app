@@ -11,11 +11,11 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js"; import { DurchfuehrungAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx";   /* Z1 fix 5 (13.12) : Plan/Ist, clé zwilling:modul_verhalten_1213 (AUS : rien) */   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-10 (13.11) : interrupteur du motif ✗→✓ (fin de fichier ; les numéros de ce fichier sont cités)
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
@@ -31,10 +31,10 @@ import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
 // Cahier §3/§4 (Bloc 4.3) : les questions du LN-Managements atterrissent ICI —
 // l'Einsatzleitung répond, la réponse reste accrochée à la Schicht.
-import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
+import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js"; import KlaerungFristChip from "../../ln/components/KlaerungFristChip.jsx";   // L3 v2 (C11) : ln:klaerung_frist_1130
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
-import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
+import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht,
@@ -43,9 +43,9 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 // §14.1/§14.2 — le droit vient de la matrice des profils, et l acte passe
 // par la commande qui porte ses sept etapes.
 import { rechteDienst } from "../../../lib/dienste.js";
-import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
-import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Wilfrid) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
-import KpiKachel from "../../../components/KpiKachel.jsx";
+import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
+import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
 const Kpi = KpiKachel;
@@ -213,7 +213,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // jour — un seul fait, réclamé deux fois sous deux noms. Le groupement vit
   // désormais dans `abschluss.js`, où chaque question lit SA donnée : les
   // constats de ligne pour l'un, le statut du jour pour l'autre.
-  // 02.09.2026 — décision de Wilfrid, les 245 : la TROISIÈME question, « les
+  // 02.09.2026 — décision de Proprietaire, les 245 : la TROISIÈME question, « les
   // Ist-Zeiten ont-elles été saisies ? », reçoit enfin SA donnée. `df.liste`
   // ne porte que les heures du PLAN (`{ ...e }`) ; le dossier réel est celui
   // que l'écran tient déjà en main — `ist`, clé `Einsatz.id`, la table même
@@ -231,16 +231,16 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
-      await durchfuehrungAbschliessen({
-        tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
-        status, akteur, drole, baustelle: z.baustelle,
+      const erg = await durchfuehrungAbschliessen({
+        tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey, planRef: planRefVon(z),
+        status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
         // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
         // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
         schichtDatum: z.datum ? isoDay(z.datum) : "",
         ...extra,
       });
-      toast && toast("✓ " + tt(durchMeta(status).label)); return true;
+      toast && toast("✓ " + tt(durchMeta(status).label)); const km = erg && erg.ergebnis && erg.ergebnis.krankmeldung; if (km && km.benachrichtigt === false) toast && toast(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); return true;   // N4 (13.12, app-A MOYEN) : la Verwaltung non sonnée (cloche tombée) — l'écran le DIT
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
 
@@ -252,7 +252,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const ausfallSpeichern = async (z) => {
     if (!grundId) return toast && toast(tt("Bitte einen Grund wählen"), "warn");
     // ============================================================
-    //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-7.
+    //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-7.
     //  « Nicht durchgeführt » RETIRE la paie de cette Schicht — l'étiquette
     //  du champ le dit elle-même. C'était l'un des rares actes d'argent de
     //  l'app à partir sur un seul clic, sans question.
@@ -273,7 +273,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   // ============================================================
-  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-8.
+  //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-8.
   //  « Feststellung zurücknehmen » DÉFAIT un constat déjà tranché, donc une
   //  décision de paie déjà prise — dans les deux sens : une Schicht payée
   //  redevient ouverte, une Schicht non payée aussi. Le motif est
@@ -299,7 +299,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     // qu'il écrase, mais reprendre une note demande de savoir DE QUI : les
     // constats écrits avant cette date ne portent pas encore leur maId. On le
     // donne donc ici aussi, comme le fait `setze` ligne par ligne.
-    const offene = machbareOffene.map((z) => ({ ...z, maId: maIdVon(z.name) }));
+    const offene = machbareOffene.map((z) => ({ ...z, planRef: planRefVon(z), maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
     if (!offene.length) return;
     // Un constat en lot engage la paie de plusieurs personnes : la boîte les
     // nomme, pour qu'on voie CE QU'ON valide avant de le valider.
@@ -315,7 +315,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       // Schichten non traitées ferait croire que tout est fait.
       const ueber = (res && res.uebersprungen ? res.uebersprungen.length : 0);
       toast && toast("✓ " + tt("Alle als durchgeführt erfasst") + ` (${(res && res.anzahl) || 0})`
-        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : ""));
+        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : ""));   // FAUTE-A2-partiels-22
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
@@ -422,7 +422,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             {offeneFragen.map((k) => (
               <div key={k.id} className="ln-panel" style={{ marginBottom: 8 }} data-anker="einsatzleiter-durch-klaerung-ln" data-id={k.id}>
                 <div className="fns"><b>🚧 {k.baustelle || `${k.ref.weekTag} · Kasten ${k.ref.bi + 1}`}</b>
-                  {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+                  {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} <KlaerungFristChip k={k} /></div>
                 <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
                 {antwortFuer === k.id
                   ? <div className="rowbtns no-print" style={{ marginTop: "var(--sp-2)" }}>
@@ -509,15 +509,15 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         </div>
       </section>
 
-      <section className="sec">
+      <DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} /><section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("BEENDETE SCHICHTEN")} ({sichtbar.length})</span></div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
           {!df.laedt && !sichtbar.length &&
-            <div className="empty">{filter === "offen"
+            <LeerOderFehlerSchalter quelle={DURCH_KEY}><div className="empty">{filter === "offen"
               ? tt("Nichts offen — alle beendeten Schichten sind erfasst.")
-              : tt("Noch keine Schicht dieser Woche ist beendet.")}</div>}
+              : tt("Noch keine Schicht dieser Woche ist beendet.")}</div></LeerOderFehlerSchalter>}
 
           {sichtbar.map((z) => {
             const m = durchMeta(z.status);
@@ -535,7 +535,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
-                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Wilfrid) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
+                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Proprietaire) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
 
                 {z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">
@@ -552,8 +552,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       <button className="bst-ok" data-anker="df.durchgefuehrt" disabled={df.busy}
                         title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                         onClick={() => (imAbschluss(z)
-                          ? (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund(""))
-                          : setze(z, "durchgefuehrt"))}>
+                          ? (monatZuVorab(isoDay(z.datum)) ? (toast && toast(monatZuVorab(isoDay(z.datum)), "err")) : (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund("")))
+                          : hakenSetzen(z, { setze, zeileText }))}>
                         ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
@@ -586,7 +586,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {z.status !== "offen" &&
                       <div className="jt-tor" data-anker="einsatzleiter-durch-zuruecknehmen" data-id={zeilenId(z)}>
                       <button className="linkbtn" data-anker="df.zuruecknehmen" data-testid="chefin-durchfuehrung" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
-                        ↩ {tt("Feststellung zurücknehmen")}
+                        <span data-anker="durchfuehrung.krank-df-zuruecknehmen">↩ {tt("Feststellung zurücknehmen")}</span>{/* T41 ba04-8 (K7, décision M4) : l'ancre du retrait de la Krankmeldung krank-df — même geste, aucun changement d'écran */}
                       </button>
                       </div>}
                   </div>}
@@ -653,4 +653,31 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-10 — ✗ → ✓ EST AUSSI UN RETOUR SUR UN
+//  CONSTAT DE PAIE. A1-8 (feststellungZuruecknehmen) : défaire un constat
+//  tranché, « dans les deux sens », demande un motif. ✗→offen le demandait ;
+//  ✗→✓ (qui repaie la Schicht et retire la note et la cloche) partait sur un
+//  clic, Verlauf `grund: null`. Interrupteur
+//  read_from["durchfuehrung.haken_mit_grund"] = "an"
+//  (docs/schalter/durchfuehrung-haken-mit-grund.md). Absent = AUS : le même
+//  appel qu'avant, mot pour mot. Une ligne « offen » ne change jamais.
+//  Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
+// ============================================================
+export const HAKEN_MIT_GRUND_SCHALTER = "durchfuehrung.haken_mit_grund";
+export const hakenMitGrundAn = () => { try { return schalterAn(HAKEN_MIT_GRUND_SCHALTER); } catch { return false; } };
+export async function hakenSetzen(z, { setze, zeileText, frageFn = frage }) {
+  if (!z || z.status !== "nicht_durchgefuehrt" || !hakenMitGrundAn()) return setze(z, "durchgefuehrt");
+  const a = await frageFn({
+    titel: tt("Schicht doch als durchgeführt festhalten?"),
+    text: zeileText(z),
+    details: tt("Die Schicht wird wieder vergütet. Die Feststellung „nicht durchgeführt“ und ihr Grund fallen weg."),
+    gefahr: true,
+    eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+    okLabel: tt("Durchgeführt festhalten"),
+  });
+  if (!a || !a.ok || !String(a.text || "").trim()) return false;
+  return setze(z, "durchgefuehrt", { notiz: String(a.text).trim() });
 }

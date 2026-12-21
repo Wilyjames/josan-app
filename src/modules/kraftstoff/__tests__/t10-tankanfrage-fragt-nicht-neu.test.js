@@ -1,7 +1,7 @@
 // ============================================================
 //  T10 · 24.10.2026 — LA TANKANFRAGE REDEMANDAIT UNE BESTÄTIGUNG DÉJÀ DONNÉE.
 //
-//  Mot de Wilfrid, 24.10 : « les Baustellen déjà bestätigt redemandent une
+//  Mot de Proprietaire, 24.10 : « les Baustellen déjà bestätigt redemandent une
 //  neue Bestätigung .. et [ça] fait pareil dans les Anfragen des carburants ».
 //
 //  Même cause racine que `bestaetigung/__tests__/t10-bestaetigung-selbstkipp`,
@@ -132,7 +132,7 @@ beforeEach(async () => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   setBestaetigungsTor(null);
   await planungRepository.writeWeek(TAG, woche());
   MEM[CONF_KEY] = {};

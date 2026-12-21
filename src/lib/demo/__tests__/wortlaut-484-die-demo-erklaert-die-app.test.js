@@ -39,7 +39,7 @@ const TABLE = Object.freeze([
   { schirm: "Kraftstoff (Anfragen, Motive)", key: "state:fuelreq", schritt: null },
 ]);
 
-const MA = ["Dorian Hellmann", "Timon Neuber", "Fabian Nack", "Milan Alder", "Bertil Bornemann"];
+const MA = ["Enno Sandmark", "Linus Tannreich", "Arvid Brachfeld", "Sverre Morgental", "Joris Fernbach"];
 const NEU = ["smart", "auditMappe", "datencenterVorschlaege", "altSchirme", "zwillingKette"];
 
 let d; let erst; let zweit; let schnappErst;

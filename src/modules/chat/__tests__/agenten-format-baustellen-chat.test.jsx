@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMAT — « BAUSTELLEN-CHAT » (écran Dispo), 04.09.2026 18 h 50.
 //
-//  CE QUE WILFRID A LU SUR L'ÉCRAN MASTER, EN PRODUCTION :
+//  CE QUE PROPRIETAIRE A LU SUR L'ÉCRAN MASTER, EN PRODUCTION :
 //    « BAUSTELLEN-CHAT — P-R01-A12-MITTERNACHT · archiviert · 31.08. ·
 //      23:00-07:00 · Mo · P · P-R01-VOLLZEIT : c'est mal formaté ; quand on
 //      clique sur le fil archivé, c'est très très moche. »
@@ -42,7 +42,7 @@ function baueWoche(montag, baustelle = "P-R01-A12-MITTERNACHT") {
     tag: wochenTag(montag), monday: montag,
     blocks: [{
       titles: [baustelle], addr: baustelle, days,
-      pers: ["Dorian Hellmann", "Erika Bauer"].map((name) => ({
+      pers: ["Enno Sandmark", "Erika Bauer"].map((name) => ({
         perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (tage.includes(d) ? { gemeldet: name, funktion: "Monteur" } : {})),
       })),
     }],
@@ -54,7 +54,7 @@ const WOCHE = baueWoche(inTagen(2));    // fil OUVERT
 const ALT = baueWoche(inTagen(-30));    // fil ARCHIVÉ
 const DATA = { weeks: [WOCHE, ALT],
   stammdaten: { mitarbeiter: [
-    { id: "dorian-hellmann", name: "Dorian Hellmann" },
+    { id: "enno-sandmark", name: "Enno Sandmark" },
     { id: "erika-bauer", name: "Erika Bauer" },
   ] } };
 
@@ -175,7 +175,7 @@ describe("FORMAT · BAUSTELLEN-CHAT ① — la liste des fils", () => {
 
   it("l'équipe : des prénoms en casse normale, jetons légers — plus de lettre-avatar orpheline", () => {
     const html = liste(WOCHE);
-    expect(html).toContain('class="bc-chip">Dorian<');
+    expect(html).toContain('class="bc-chip">Enno<');
     expect(html).toContain('class="bc-chip">Erika<');
     expect(html, "plus de jetons en capitales serrées").not.toContain("wchip");
     expect(html, "aucune pastille d'initiales dessinée à la main")

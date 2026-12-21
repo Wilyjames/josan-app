@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — « on doit également voir qui est online dans le Team Dispo » (Wilfrid).
+//  09.11.2026 · KOMM-12 — « on doit également voir qui est online dans le Team Dispo » (Proprietaire).
 //  ① une rangée « Online · N » au-dessus de la liste — HORS du bloc repliable (#km-kopf, replié par défaut) ;
 //  ② la source est la présence (personen[].online, praesenzSpeicher.js), soi-même exclu, sans adresse exclu ;
 //  ③ un clic ouvre le chat direct ; ④ la pastille verte sur l'avatar du chat direct de qui est là ;

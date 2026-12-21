@@ -7,17 +7,18 @@
 //  chez l'auteur (.bub.me, fond doré en clair) ; + « Sprachnachricht abgelaufen » et « Gelöscht ».
 //  Usage : node scripts/css-mobil/ma-chat-plus-kontrast.mjs <url> <markup.json> <sortie.json>
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { readFileSync, writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5201"; const M = JSON.parse(readFileSync(process.argv[3], "utf8")); const AUS = process.argv[4] || "ma-chat-plus-kontrast.json";
 const SEL = [".ter-text small", ".ter-titel", ".ter-abgesagt", ".umf-hinweis", ".umf-zahl", ".umf-fuss", ".spr-dauer", ".cst-puce", ".spr-abgelaufen", ".bub-t > em"];
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const thema of ["hell", "dunkel"]) {
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: thema === "dunkel" ? "dark" : "light" })).newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   const R = await p.evaluate(({ M, SEL }) => {
     const bb = document.querySelector(".chatwrap .bubbles"); const z = document.createElement("div"); z.style.display = "contents";
     z.innerHTML = M.blasen + M.blasen.replace(/class="bub"/g, 'class="bub me"'); bb.appendChild(z);

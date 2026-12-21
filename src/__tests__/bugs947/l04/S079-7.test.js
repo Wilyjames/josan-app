@@ -27,8 +27,8 @@ const kasten = (titel, nom, funktion) => ({
 
 // UNE grappe, DEUX Kaesten : le meme chantier, deux postes.
 const WOCHE = { tag: "KW40", monday: new Date("2026-09-28T00:00:00"), blocks: [
-  kasten("Kaiserslautern Hbf", "Fabian Nack", "150 SA"),
-  kasten("Kaiserslautern Hbf", "Bertil Bornemann", "325 BÜP"),
+  kasten("Kaiserslautern Hbf", "Arvid Brachfeld", "150 SA"),
+  kasten("Kaiserslautern Hbf", "Joris Fernbach", "325 BÜP"),
 ] };
 const DATA = { weeks: [WOCHE], stammdaten: { mitarbeiter: [] } };
 
@@ -48,24 +48,24 @@ describe("BUGS-947 L04 · S079-7 · un LN de grappe se voit depuis chacun de ses
   });
 
   it("② la Schicht du SECOND Kasten voit la feuille qu elle doit signer", () => {
-    const r = dokumenteDerSchicht(DATA, schicht(1, "Bertil Bornemann"), [LN],
-      { name: "Bertil Bornemann", maId: "" });
+    const r = dokumenteDerSchicht(DATA, schicht(1, "Joris Fernbach"), [LN],
+      { name: "Joris Fernbach", maId: "" });
     expect(r.gemessen).toBe(true);
     expect(r.liste.map((d) => d.id), "le Bauueberwacher du second poste").toContain("ln1");
   });
 
   it("③ et la voie d acces d avant tient toujours : le premier Kasten la voit aussi", () => {
-    const r = dokumenteDerSchicht(DATA, schicht(0, "Fabian Nack"), [LN],
-      { name: "Fabian Nack", maId: "" });
+    const r = dokumenteDerSchicht(DATA, schicht(0, "Arvid Brachfeld"), [LN],
+      { name: "Arvid Brachfeld", maId: "" });
     expect(r.liste.map((d) => d.id)).toContain("ln1");
   });
 
   it("④ une Schicht d un AUTRE chantier ne la voit pas pour autant", () => {
     const autre = { tag: "KW41", monday: new Date("2026-10-05T00:00:00"),
-      blocks: [kasten("Speyer Bf", "Milan Alder", "150 SA")] };
+      blocks: [kasten("Speyer Bf", "Sverre Morgental", "150 SA")] };
     const data2 = { weeks: [WOCHE, autre], stammdaten: { mitarbeiter: [] } };
-    const r = dokumenteDerSchicht(data2, { weekTag: "KW41", block: 0, tag: 0, name: "Milan Alder", funktion: "150 SA" },
-      [LN], { name: "Milan Alder", maId: "" });
+    const r = dokumenteDerSchicht(data2, { weekTag: "KW41", block: 0, tag: 0, name: "Sverre Morgental", funktion: "150 SA" },
+      [LN], { name: "Sverre Morgental", maId: "" });
     expect(r.liste.map((d) => d.id), "l appartenance, pas l a-peu-pres").not.toContain("ln1");
   });
 });

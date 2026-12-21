@@ -46,9 +46,10 @@ export const REST_LESBAR = [
   "state:eventlog_stand", "state:fahrgemeinschaften", "state:fileindex",
   "state:hinweise", "state:sentinelle",
   "state:wa",
+  "state:wa_ohne", // 06.11.2026 LAUF 4 · ma-erreichbarkeit tour 9 : la liste des orphelines de state:wa, même droit (Ergänzung S1, 20261106150500)
   "state:dispomsgs", // 03.11.2026 Dispo-Team : écrit sans porte, comme le Showroom — aucun droit nouveau (Inhaber)
 ];
-/** G41 (Wilfrid 09.11.2026, 20261109110100) : les deux journaux quittent le repli
+/** G41 (Proprietaire 09.11.2026, 20261109110100) : les deux journaux quittent le repli
  *  lesbar ; ils sont jugés par la table des lacunes et écrits en ajout seul
  *  (banc g41-planwoche-journale-pglite). */
 export const G41_JOURNALE = ["state:admin_reset_audit", "state:kaskade_journal"];
@@ -62,6 +63,12 @@ const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis"
   // branche S1 app_state_dispo_schreib_urteil (Ergänzung 'state:msgs', 20261103180000, EIN 180290) ;
   // côté Mitarbeiter, le repli lesbar reste (r35 : ses seules lignes). Prouvé par ⑥.
   "state:msgs"];
+/** rot-c (10.12) · Nachtrag terrain (M3-NT 08.12, 1b269350b1 / 2f79cb9fd4, clé projekte:nachtrag_terrain_1208) : la dérivation
+ *  écarte ces deux clés — nachtragTerrainRepository.js les écrit par sSet derrière torWache(NACHWEIS_BEREICH) / torWache("nachtrag")
+ *  tenues dans des variables (pruefen(wacheTerrain|wacheVoll, …)), forme qu'elle ne lit pas. Le serveur les juge : la matrice
+ *  (20261208011700 ② : nachtraege + nachtrag_nachweis ; mehrleistungen + nachtrag_nachweis, nachtrag) ET la garde de champ
+ *  trg_18n_nachtrag_terrain (③). Vérifié en base au ⑤. */
+const NACHTRAG_TERRAIN = { "state:nachtraege": ["nachtrag_nachweis"], "state:mehrleistungen": ["nachtrag", "nachtrag_nachweis"] };
 
 const soll = (key) => new Set(LUECKEN[key].flatMap((b) => SCHREIB_BEREICHE[b].standard));
 const uid = (i) => `00000000-0000-4000-8000-0000031a${String(i).padStart(4, "0")}`;
@@ -159,13 +166,17 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
     }
   });
 
-  it("⑤ l'inventaire est complet : chaque clé écartée est jugée ici ou nommée au repli", () => {
+  it("⑤ l'inventaire est complet : chaque clé écartée est jugée ici ou nommée au repli", async () => {
     const aus = matrixAusDemCode(process.cwd());
     const gardee = new Set(aus.paare.map(([k]) => k));
     const ecartees = new Set([...aus.offen.keys(), ...aus.ausnahmen.keys(), ...aus.befreit.keys(),
       ...aus.exaktAlle.map((e) => e.schluessel)].filter((k) => !gardee.has(k)));
-    const bekannt = new Set([...Object.keys(LUECKEN), ...REST_LESBAR, ...G41_JOURNALE, ...EIGENE_ZWEIGE]);
+    const bekannt = new Set([...Object.keys(LUECKEN), ...REST_LESBAR, ...G41_JOURNALE, ...EIGENE_ZWEIGE, ...Object.keys(NACHTRAG_TERRAIN)]);
     expect([...ecartees].filter((k) => !bekannt.has(k)).sort(), "clé écartée sans verdict").toEqual([]);
+    // rot-c (10.12) : le verdict Nachtrag terrain — la matrice serveur porte EXACTEMENT ces domaines (au moins), et la garde existe
+    for (const [k, bs] of Object.entries(NACHTRAG_TERRAIN))
+      expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = $1", [k])).map((r) => r.bereich).filter((b) => bs.includes(b)).sort(), k).toEqual([...bs].sort());
+    expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_18n_nachtrag_terrain' and tgrelid = 'public.app_state'::regclass"))[0].n).toBe(1);
     // R33 · 27.10.2026 (coordination, variante A) : state:material est passee
     // dans la matrice (20261029120200) avec EXACTEMENT les domaines de sa lacune.
     expect(Object.keys(LUECKEN).filter((k) => gardee.has(k) && !IN_DER_MATRIX.includes(k)),

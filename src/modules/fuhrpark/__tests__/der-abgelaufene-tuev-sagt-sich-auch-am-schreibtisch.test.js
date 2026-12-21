@@ -1,6 +1,6 @@
 // ============================================================
 //  Q27 — LE TÜV EXPIRÉ SE DIT AUSSI LÀ OÙ PERSONNE NE CONDUIT.
-//  Décision de Wilfrid, 02.09.2026 : « un signal visible, jamais un refus ».
+//  Décision de Proprietaire, 02.09.2026 : « un signal visible, jamais un refus ».
 //
 //  MESURÉ À L'ÉCRAN LE 22.08 (différentiel A → B sur P-TEST70-FZ, TÜV ramené du
 //  11.09.26 au 01.08.26) : les trois surfaces d'écriture COMPTABLE — Kfz-Kosten,

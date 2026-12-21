@@ -24,7 +24,7 @@ import { dateLabel, revDate } from "../../../lib/dates.js";
 import { getFile } from "../../../lib/files.js";
 import { pdfHerunterladen } from "../../../lib/dokument/geraet.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "./LnDrehAnsicht.jsx";   // HF22 : DateiVorschau, plus l'outil « drehen » sous la clé ln:drehen
 import { nachweisDatei, nachweisDateiName, fuerKasten } from "../kastenNachweise.js";
 import { useLnDossiers } from "../useLnDossiers.js";
 
@@ -66,7 +66,7 @@ export default function LnNachweisListe({ dossiers, leer = "", anker = "ln-nachw
     setLaedt(d.id);
     try {
       const f = await getFile(datei.fileId);
-      if (f && f.data) return { ...f, name: nachweisDateiName(d) };
+      if (f && f.data) return { ...f, name: nachweisDateiName(d), fileId: datei.fileId };
       setFehlt((x) => ({ ...x, [d.id]: true }));
     } catch { setFehlt((x) => ({ ...x, [d.id]: true })); } finally { setLaedt(""); }
     return null;

@@ -1,7 +1,7 @@
 # ORDRE PAIE n°3 — « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 »
 
 **Ligne** O4 (paie et administration) · **branche** `sim5/korrektur-o4` · **22.10.2026**
-**Ordre de Wilfrid**, `CONSIGNES-SIM5.md:279`, relaye par §0 bis du 23 h 20 (commit `a5339c116`),
+**Ordre de Proprietaire**, `CONSIGNES-SIM5.md:279`, relaye par §0 bis du 23 h 20 (commit `a5339c116`),
 qui etend le perimetre d'O4 **pour ce seul ordre** a `src/lib/lohn.js`, `src/lib/lohnarten.js`,
 `src/lib/lnw.js` et aux generateurs PDF/export qui lisent un pourcentage de paie.
 
@@ -52,7 +52,7 @@ export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0
 
 Trois decisions, chacune mesuree et non deduite :
 
-**a) TRONQUE, jamais arrondi.** Les chiffres de Wilfrid l'imposent : `6,59 = 6,5`, pas 6,6.
+**a) TRONQUE, jamais arrondi.** Les chiffres de Proprietaire l'imposent : `6,59 = 6,5`, pas 6,6.
 Tenu par la clause ① avec `not.toBe(6.6)` en regard.
 
 **b) `toPrecision(12)` d'ABORD — sans lui, vingt-neuf pour cent devient 28,9 %.**
@@ -125,7 +125,7 @@ premier **est une perte d'argent**, minuscule et bornee (au plus 0,1 % de la bas
 0,10 € pour 100 € de base) et pourtant reelle, et aucun des deux ne doit etre devine :
 d'ou cette section, en plus du commentaire a `lib/lohn.js:651`.
 
-Si Wilfrid veut que les taux sous 0,1 % gardent leur centime, la troncature n'est pas la
+Si Proprietaire veut que les taux sous 0,1 % gardent leur centime, la troncature n'est pas la
 bonne regle pour eux et il faut un plancher — un mot de sa part. S'il veut seulement que la
 ligne subsiste a 0,00 €, c'est un seul caractere dans la garde.
 
@@ -141,7 +141,7 @@ Lohnmanager se demande pourquoi sa touche ne repond pas), ou l'**accepter puis r
 champ sous ses doigts (il voit son 6,59 devenir 6,5 sans qu'on le lui dise) ? La seconde est
 un refus muet, c'est-a-dire exactement le defaut que X05 me charge de poursuivre. Trancher
 cela, c'est un choix de produit, et un choix de produit n'est pas a moi.
-**Il reste donc chez Wilfrid**, avec ma recommandation : accepter la frappe, et **dire** sous
+**Il reste donc chez Proprietaire**, avec ma recommandation : accepter la frappe, et **dire** sous
 le champ « applique : 6,5 % » — le chiffre tronque affiche a cote du chiffre saisi, pour que
 personne n'ait a le deviner.
 
@@ -173,7 +173,7 @@ Le chemin LNW passe par `nachweis.js` et `nachweisVorlage.js`, tous deux cables 
 casse la loi de deux facons et verifie que le banc le voit, sur des mutations jetables,
 jamais commises. En remettant le taux brut dans la garde de `:651`, **seule la clause ⑨
 tombe** (1 rouge / 8 verts) — c'est bien elle qui tient le seuil. En **arrondissant** au lieu
-de tronquer (`Math.round(n*10)`), **les neuf tombent**, ① la premiere : l'ordre de Wilfrid
+de tronquer (`Math.round(n*10)`), **les neuf tombent**, ① la premiere : l'ordre de Proprietaire
 « 6,59 = 6,5 » est tenu de bout en bout, pas seulement en surface. `src/lib/lohn.js` a ete
 restaure a l'identique apres chaque mutation (3 pour 3, memes hunks).
 

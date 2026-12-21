@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-E · 04.09.2026 — LES TROIS GESTES DU CIRCUIT LN SE DEMANDENT.
 //
-//  RÈGLE DE WILFRID (04.09) : avant un acte TRÈS IMPORTANT, la boîte de la
+//  RÈGLE DE PROPRIETAIRE (04.09) : avant un acte TRÈS IMPORTANT, la boîte de la
 //  maison demande « Bist du sicher ? » ; avant un acte IRRÉVERSIBLE elle dit
 //  EN PLUS que c'est irréversible.
 //
@@ -30,9 +30,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const KOMP = join(dirname(fileURLToPath(import.meta.url)), "..", "components");
-const MGMT = readFileSync(join(KOMP, "LnManagementView.jsx"), "utf8");
+const MGMT = lmvQuelle();
 const SAKRA = readFileSync(join(KOMP, "SakraLnBereich.jsx"), "utf8");
 
 const IRREVERSIBLE = /unwiderruflich|endgültig|nicht rückgängig/i;

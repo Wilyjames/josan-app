@@ -44,4 +44,4 @@ de fichiers d'entrée absents (et non du code), garder la version commitée
 (`git checkout --` dans l'arbre de déploiement seulement), reconstruire, et
 prévenir la fenêtre qui produit ces preuves de les commiter.
 
-Lié : [[deploiement-arbre-propre]], [[ne-pas-ecraser-l-autre-fenetre]], [[arbre-partage-avec-wilfrid]].
+Lié : [[deploiement-arbre-propre]], [[ne-pas-ecraser-l-autre-fenetre]], [[arbre-partage-avec-proprietaire]].

@@ -1,4 +1,4 @@
-// ROUGE VOULU : « Eigene Kosten erfassen » montre « 🎯 Direkt auf EINE Baustelle » alors que la
+// (repris de a/parcours-098-1111, vert depuis rev-statistik P098) « Eigene Kosten erfassen » montre « 🎯 Direkt auf EINE Baustelle » alors que la
 // Baustelle est « — Pauschal / global — » ; le coût enregistré part en PAUSCHAL (nach Einsatztagen) —
 // le formulaire annonce une ventilation, le moteur en applique une autre. À verdir par la correction
 // dans src/modules/statistik/components/StatistikBereich.jsx (KostenTab, `leer` l.1495 et la valeur

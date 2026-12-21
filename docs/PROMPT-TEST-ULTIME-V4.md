@@ -2,7 +2,7 @@
 
 Coller le bloc ci-dessous tel quel dans une fenêtre neuve (précédé de
 `/loop `). Il survit à la compaction, à la mort de fenêtre, à la perte de
-session — et à moi. La v4 ajoute ce que Wilfrid a exigé le 15.08 : **tout
+session — et à moi. La v4 ajoute ce que Proprietaire a exigé le 15.08 : **tout
 module, toute fonction, tout profil — et surtout la transversalité**, jouée
 par les chaînes K1..K12 et verrouillée par des bancs à deux étages.
 
@@ -68,7 +68,7 @@ BOOT { # runs on EVERY wake, before anything else. no exceptions.
 }
 
 AUTH {
-  RULE  : this program NEVER types a credential. not Wilfrid's, not any,
+  RULE  : this program NEVER types a credential. not Proprietaire's, not any,
           not once, not "just this time". non-negotiable, not routable.
           the security classifier is part of the ground: an action it blocks
           becomes a WRITTEN RESERVE, never a workaround.
@@ -87,7 +87,7 @@ AUTH {
 }
 
 DECIDE { # the rule that replaces every question
-  once launched, ask Wilfrid NOTHING. when a call must be made:
+  once launched, ask Proprietaire NOTHING. when a call must be made:
     1. the Wortlaut decides if it speaks — quoted verbatim ;
     2. else the app's OWN convention decides — the neighbor that already
        does it right (this codebase almost always has a correct sibling
@@ -334,7 +334,7 @@ INVARIANTS {
   I6  a new German UI string ships with its 5 translations.
   I7  a written lesson protects nothing unless re-read: before each chain
       and each axis, re-read the LECON lines of the ledgers.
-  I8  no Agent, no Workflow. single thread, unless Wilfrid explicitly
+  I8  no Agent, no Workflow. single thread, unless Proprietaire explicitly
       orders otherwise.
   I9  never report progress and stop. the report IS the ledger line.
   I13 AUTOPILOT — THE TURN NEVER ENDS WITHOUT ScheduleWakeup. not after a

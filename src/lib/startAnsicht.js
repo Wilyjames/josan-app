@@ -1,5 +1,5 @@
 // ============================================================
-//  05.11.2026 · LA PREMIÈRE VUE EST L'ACCUEIL (Inhaber, Wilfrid :
+//  05.11.2026 · LA PREMIÈRE VUE EST L'ACCUEIL (Inhaber, Proprietaire :
 //  « force toujours la première ouverture de l'application à l'accueil..
 //  après une déconnexion et une reconnexion... une reconnexion après une
 //  déconnexion pour la disposition doit toujours erstmal mener à l'accueil »,

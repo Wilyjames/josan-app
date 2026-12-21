@@ -8,7 +8,7 @@ Base : `origin/v2-socle` à `0e7437f88`, branche `lauf4-k16v-video`. Le traceur 
 
 **Correction du 13.10.2026 (après fusion d'un train de `v2-socle` postérieur au paquet 5) : `fahrgemeinschaftenRepository.statusSetzen` passe de CHAÎNE NON RÉSOLUE à RÉSOLU.** `scripts/v10/lauf4/ecran/seite.mjs` reconnaît désormais `data-geste` comme une quatrième écriture d'ancre, à côté de `data-anker`/`data-testid`/`id` — décision de la coordination du 13.10, prise sur la découverte du lot K16V (ce traceur) que ce même attribut existait déjà sur les boutons réels sans que l'exécuteur le lise. Les trois boutons de `FgVorschlaege.jsx` (`data-geste="wieder-aktivieren"/"beenden"/"problem-melden"`) sont donc une ancre valide depuis ce train, pas avant — ancien classement correct au moment où il a été écrit, corrigé dès la règle changée. Nouveau compte : **58 RÉSOLU, 80 CHAÎNE NON RÉSOLUE, 33 SANS ANCRE — 58 + 80 + 33 = 171.**
 
-## Les 33 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
+## Les 33 « sans ancre dans l'app » — famille « écrans à construire » (décision de Proprietaire)
 
 Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 portes (certaines n'ont qu'un semis/migration, qu'un passage automatique, ou qu'un composant jamais importé comme appelant). Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard.
 
@@ -228,7 +228,7 @@ Toutes vérifiées à la main, constat écrit pour chacune — plus aucune en at
 
 - **RÉSOLU** : la ligne est prête à entrer dans le générateur K4 (inheritance par porte) ou dans un gabarit `scripts/v10/lauf4/ecran/rezepte/<famille>.json` — l'ancre et sa preuve sont données, rien à rechercher de plus.
 - **CHAÎNE NON RÉSOLUE** (les 81, toutes vérifiées) : le constat dit précisément ce qui manque — un bouton réel sans la moindre ancre, un effet secondaire d'un geste déjà ancré, un événement du navigateur sans clic, ou une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`). Pour la poignée de portes sans appelant d'écran trouvé (`antragLoeschen`, `vorschlagen`), la coordination peut les croiser avec son propre catalogue avant de décider si elles rejoignent la famille « écrans à construire ».
-- **SANS ANCRE DANS L'APP** : routées par Wilfrid comme écrans à construire, pas comme ancres à chercher.
+- **SANS ANCRE DANS L'APP** : routées par Proprietaire comme écrans à construire, pas comme ancres à chercher.
 
 ## Ce qui n'a pas été touché
 

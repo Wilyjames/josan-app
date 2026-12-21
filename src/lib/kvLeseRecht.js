@@ -54,15 +54,15 @@ import { verlaufAkteur, aufAkteur } from "./verlauf.js";
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 
 /** SPIEGEL der Lesezeilen von public.app_state_lesematrix für die Schlüssel
- *  mit einer Dispo-Projektion (20261029180500 ; die Bank
- *  quelle-fehlt-lesematrix vergleicht Zeile für Zeile mit der Migration).
+ *  mit einer Dispo-Projektion (letzte Zeile der Kette ; die Bank quelle-fehlt-
+ *  lesematrix vergleicht mit ALLEN Migrationen ; A2-droits-02 : verwaltung = B2 20261106120500).
  *  Je Schlüssel ALLE Rechte seiner Lesezeile « a|b|c » : das Menü-Recht und
  *  die benannten Ausnahmen. Kommt ein Schlüssel oder ein Recht hinzu, gehört
  *  es hierher — der Code leitet nichts aus einem Namen ab. */
 export const STATE_GANZ_RECHTE = Object.freeze({
   "state:notation": Object.freeze(["notation.daten_lesen", "schreiben.durchfuehrung", "schreiben.abschluss"]),
   "state:fuhrpark": Object.freeze(["fuhrpark.daten_lesen", "schreiben.abschluss"]),
-  "state:verwaltung": Object.freeze(["verwaltung.daten_lesen", "schreiben.abschluss"]),
+  "state:verwaltung": Object.freeze(["dokumente.medizinisch.select"]),   // A2-droits-02 (13.11.2026) : depuis B2 (20261106120500 l.177-180) la ligne ENTIÈRE est au médical ; les autres lisent la part « dispo »
 });
 
 /** Die Rechte, von denen das GANZE Lesen eines Schlüssels abhängt — oder null
@@ -97,10 +97,10 @@ export const kvLesenErlaubt = (key, rollen) => kvGanzLesbar(key, rollen) !== fal
  *  `eingeschraenkt` (gewusstes Nein : die Projektion IST das Recht). */
 export function quelleFehltGeteilt(liste, rollen) {
   const lesefehler = []; const eingeschraenkt = [];
-  for (const k of Array.isArray(liste) ? liste : []) (kvGanzLesbar(k, rollen) === false ? eingeschraenkt : lesefehler).push(k);
+  for (const k of Array.isArray(liste) ? liste : []) if (!maGeschlossen(k, rollen)) (kvGanzLesbar(k, rollen) === false ? eingeschraenkt : lesefehler).push(k);   // HOTFIX 13.11 (prod, app MA, Plan) : « Quelle fehlt — Dokumente » — voir MA_GESCHLOSSEN
   return { lesefehler, eingeschraenkt };
 }
-
+/** HOTFIX 13.11.2026 : la ligne ENTIÈRE de ces clés est fermée par droit à la session Mitarbeiter (app_state_ma_lese_urteil, e16_01 ; ses documents passent par ses portes, dokumente_ma_koepfe_lesen / dokumente_ketten_der_ids) : sa chute n'est pas une source perdue — aucune bande pour lui (ni « Quelle fehlt » ni « Eingeschränkte Sicht », choix B de M4) ; tout autre profil, toute autre clé : comme avant. Banc : src/__tests__/hotfix-1311-quelle-dokumente/ */ export const MA_GESCHLOSSEN = Object.freeze(["state:dokumente"]); const maGeschlossen = (key, rollen) => MA_GESCHLOSSEN.includes(grund(key)) && Array.isArray(rollen) && rollen.length > 0 && rollen.every((r) => String(r) === "mitarbeiter");   // strict (relecture s-lib37, OUI M4 18:30Z) : un double rôle Dispo + MA garde sa vraie panne
 /** Ein Zähler, der bei jedem Wechsel der Rechte oder des Akteurs springt. */
 export function useRechteStand() {
   const [stand, setStand] = useState(0);

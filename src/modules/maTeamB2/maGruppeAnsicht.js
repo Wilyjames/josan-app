@@ -2,7 +2,7 @@
 //  08.11.2026 · LAUF 4 · B2 — LE GROUPE VU PAR LE MITARBEITER (carte CH-06, AU-05).
 //  Modèle pur : ce que l'écran du groupe (fil, fiche Info) montre, calculé à
 //  partir de la réponse de `team_gruppe_lesen` (chat/gruppen.js · gruppenServer.lesen).
-//  Décision de Wilfrid (08.11, 03:40Z, G7) : dans un groupe Unterweisung, le MA
+//  Décision de Proprietaire (08.11, 03:40Z, G7) : dans un groupe Unterweisung, le MA
 //  LIT et CONFIRME ; il n'écrit pas. « Gruppe verlassen » attend la RPC serveur
 //  (carte CH-06, SERVEUR) : le geste est montré inactif, avec son mot.
 //  Aucune horloge lue ici (« jetzt » est passé par l'écran), aucune écriture.

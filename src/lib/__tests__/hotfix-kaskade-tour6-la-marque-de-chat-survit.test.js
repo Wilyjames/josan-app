@@ -356,7 +356,7 @@ describe("ANGLE 2 — pas de reprise automatique ; avis ; reprise explicite", ()
       .split("\n").filter(Boolean).filter((l) => !/^\S+:\d+:\s*(\/\/|\*)/.test(l.replace(/^(\S+?:\d+:)\s*/, "$1")));
     const code = hits.filter((l) => !/:\s*(\/\/|\/\*|\*)/.test(l.split(":").slice(2).join(":").trimStart().slice(0, 3)));
     const ausserhalb = code.filter((l) => !l.startsWith("src/lib/baustelleCascade.js") && !l.startsWith("src/lib/kaskade-journal.js"));
-    expect(ausserhalb.map((l) => l.split(":")[0])).toEqual(["src/components/OfflineLeiste.jsx", "src/components/OfflineLeiste.jsx"]);
+    expect(ausserhalb.map((l) => l.split(":")[0])).toEqual(["src/modules/verwaltung/repository.js", "src/components/OfflineLeiste.jsx", "src/components/OfflineLeiste.jsx"]);   // VW-05 part 3 (t41, 15.11.2026) : la première entrée est la PORTE de reprise du retrait d'un MA (verwaltungKaskadenWiederaufnehmen), pas un déclencheur — elle n'a AUCUN appelant hors banc (`grep -rnE "verwaltungKaskadenWiederaufnehmen" src public` ne rend que sa définition, repository.js:4092), donc ni useEffect, ni timer, ni online/visibility, ni démarrage. L'appel d'écran n'est pas posé (TROUS VW-05-REPRISE-AU-CLIC) ; les deux lignes d'OfflineLeiste restent celles du clic de la barre, et les trois clauses qui suivent les vérifient inchangées.
     const leiste = readFileSync("src/components/OfflineLeiste.jsx", "utf8");
     const i = leiste.indexOf("const kaskadePruefen");
     const block = leiste.slice(i, leiste.indexOf("const kaskadeHinweis"));

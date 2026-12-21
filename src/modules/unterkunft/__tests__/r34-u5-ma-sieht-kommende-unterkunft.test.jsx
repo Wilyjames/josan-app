@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { kommendeAufenthalte } from "../logic.js";
 import { SchichtUnterkunftAnzeige, MaUnterkunftKommendListe } from "../components/MaUnterkunftKommend.jsx";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const HAUS = { id: "h1", name: "Pension Rhein", adresse: "Rheinstraße 3, 68159 Mannheim", kontakt: "0621 123456",
   kostenMonat: 600, belegungen: [
@@ -42,7 +43,7 @@ describe("R34 · U5 — le logement à venir chez le Mitarbeiter", () => {
   });
 
   it("l'app monte les deux lectures : carte de la Schicht et panneau du profil", () => {
-    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toMatch(/<MaSchichtInfo m=\{sm\} tt=\{tt\}\/><SchichtUnterkunft maId=\{me\?\.id\|\|""\} name=\{name\}/);
     const panel = app.slice(app.indexOf("function MaUnterkunftPanel("), app.indexOf("function MaFahrgemeinschaftPanel("));
     expect(panel).toContain('<MaUnterkunftKommend maId={me?.id||""} name={name}/>');

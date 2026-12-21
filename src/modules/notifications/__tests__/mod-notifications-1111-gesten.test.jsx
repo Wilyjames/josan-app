@@ -38,10 +38,10 @@ vi.mock("../components/NotificationCenter.jsx", () => ({
 const { queryClient } = await import("../../../data/queryClient.js");
 const { default: NotificationBell } = await import("../components/NotificationBell.jsx");
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const INFO = { id: "kritisch:1", an: "ma:dorian-hellmann", typ: "baustelle_storniert", prioritaet: "kritisch",
+const WHO = { art: "ma", id: "enno-sandmark" };
+const INFO = { id: "kritisch:1", an: "ma:enno-sandmark", typ: "baustelle_storniert", prioritaet: "kritisch",
   titel: "Baustelle storniert", text: "", created_at: "2026-11-10T08:00:00.000Z", gelesen_am: null, bestaetigt_am: null };
-const SCHICHT = { id: "schicht-zuweisung:1", an: "ma:dorian-hellmann", typ: "schicht_zuweisung", prioritaet: "wichtig",
+const SCHICHT = { id: "schicht-zuweisung:1", an: "ma:enno-sandmark", typ: "schicht_zuweisung", prioritaet: "wichtig",
   titel: "Neue Schicht zugewiesen", text: "", ziel: { tab: "plan", weekTag: "07.12-13.12.26", block: 0, tag: 2 },
   created_at: "2026-11-10T08:00:00.000Z", gelesen_am: null, bestaetigt_am: null };
 const BEST = { key: "best", label: "Bestätigen", kind: "bestaetigen", prim: true };

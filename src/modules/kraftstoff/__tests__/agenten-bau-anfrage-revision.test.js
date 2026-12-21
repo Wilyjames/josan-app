@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — LA DEMANDE TRANCHÉE QUI NE POUVAIT PLUS ÊTRE REPRISE
 //
-//  WILFRID, 02 h 40, devant la carte « T4-MA-STORNO — ABGELEHNT »
+//  PROPRIETAIRE, 02 h 40, devant la carte « T4-MA-STORNO — ABGELEHNT »
 //  (Vorschlag 6,98 €, « Freigegeben — », Ablehnungsgrund) :
 //    « Ce n'est pas possible de WIEDER BEARBEITEN quelque chose de déjà
 //      tranché ; il y a des écrans et fonctions manquantes ; et il y a
@@ -16,7 +16,7 @@
 //    · bilan du module : 2 révisables · 9 IRRÉVERSIBLES · 0 à dessein — dont
 //      la retenue sur salaire confirmée, l'argent d'un homme, sans recours.
 //
-//  LA RÈGLE POSÉE PAR WILFRID (04.09) : toute décision tranchée reste
+//  LA RÈGLE POSÉE PAR PROPRIETAIRE (04.09) : toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après (n°158), la cloche au demandeur, et le refus quand le
 //  mois de paie est clos.
@@ -37,11 +37,12 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import LeitstandAnfragen from "../components/LeitstandAnfragen.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
-// L'identité et l'euro mesurés à l'écran par Wilfrid le 04.09.2026.
+// L'identité et l'euro mesurés à l'écran par Proprietaire le 04.09.2026.
 const MA = { id: "t4-ma-storno", name: "T4-MA-STORNO" };
 const VORSCHLAG = 6.98;
-const MONAT = new Date().toISOString().slice(0, 7);
+const MONAT = berlinTag(new Date()).slice(0, 7);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 const MOTIF = "Beleg nachgereicht — die Ablehnung war ein Irrtum";
 
 const txt = (n) => (n.titel || "") + " " + (n.text || "");

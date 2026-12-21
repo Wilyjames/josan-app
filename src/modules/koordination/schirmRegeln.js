@@ -36,3 +36,35 @@ export function anfragenLage({ gelesen = false, laedt = false, kraftstoffOffen =
   if (!gelesen) return laedt ? "laedt" : "ungemessen";
   return kraftstoffOffen === 0 && lnOffen === 0 ? "beantwortet" : "offen";
 }
+
+/** PR-gf-c-05 (rev-koordination 1111) — UN GESTE PAR ÉLÉMENT, PAS LA LISTE.
+ *  Cocher, ajouter une sous-tâche, joindre une pièce envoyaient la liste entière
+ *  tenue par l'écran : deux gestes partis du même instantané (deux clics avant
+ *  relecture, deux onglets, GF et Teamleiter) se défaisaient sans erreur.
+ *  L'écran envoie le GESTE ; la porte (`todoSpeichern`) l'applique à la tâche
+ *  RELUE dans sa file sérielle (`unterGeste`, `dateienGeste`). La coche porte la
+ *  valeur VOULUE (pas « inverser ») : la même coche dans deux onglets reste cochée. */
+export function aufgabeUnterKreuz(t, u) {
+  return { id: (t || {}).id, unteraufgabe: { id: (u || {}).id, erledigt: !(u || {}).erledigt } };
+}
+export function aufgabeUnterDazu(t, titel) {
+  return { id: (t || {}).id, unteraufgabeDazu: { titel } };
+}
+export function aufgabeDateiDazu(t, d) {
+  return { id: (t || {}).id, dateiDazu: { dateiId: (d || {}).dateiId, name: (d || {}).name } };
+}
+/** La liste qui RÉSULTE : la liste nommée (formulaire) ou celle relue, puis le geste. */
+export function unterGeste(t, bisher) {
+  const x = t || {};
+  let l = Array.isArray(x.unteraufgaben) ? x.unteraufgaben : ((bisher && bisher.unteraufgaben) || []);
+  const g = x.unteraufgabe;
+  if (g && g.id) l = l.map((u) => (u && u.id === g.id ? { ...u, erledigt: !!g.erledigt } : u));
+  if (x.unteraufgabeDazu) l = [...l, { titel: x.unteraufgabeDazu.titel }];
+  return l;
+}
+export function dateienGeste(t, bisher) {
+  const x = t || {};
+  const l = Array.isArray(x.dateien) ? x.dateien : ((bisher && bisher.dateien) || []);
+  const d = x.dateiDazu;
+  return d && d.dateiId && !l.some((y) => y && y.dateiId === d.dateiId) ? [...l, d] : l;
+}

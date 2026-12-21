@@ -1,0 +1,1136 @@
+{
+ "hinweis": "I154j · instantané FIGÉ de la part de paie de src/lib/echtzeitKarte.js, tiré par différence (carte committée − carte sans paie). Aucun fichier de paie ouvert. À renouveler par le compte 1 si la liste paieNamen change.",
+ "tete": "ad8ba85aea",
+ "zielePlus": {
+  "app:stammdaten": [
+   "anschlaege",
+   "chat",
+   "chat-abt-buero",
+   "chat-abt-ma",
+   "chat-unread",
+   "durchfuehrung",
+   "ln",
+   "lohn",
+   "lohnkosten"
+  ],
+  "chat:bilanz": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "file:kfd-demo-5": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "file:kfd-demo-6": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "file:kfd-demo-za": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "file:kfd-demo-zb": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "file:kfd-demo-zm": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "file:kfd-demo-zp": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "ln:papier_haken_ln_1128": [
+   "lohn"
+  ],
+  "lohn:abrechnung_fenster_nur_ok_1117": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:abrechnung_gilt_bestaetigt_1117": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:abzug_verfuegbar_alles_1117": [
+   "lohn"
+  ],
+  "lohn:abzug_verfuegbar_altformat": [
+   "lohn"
+  ],
+  "lohn:algo_okt_1114": [
+   "antraege",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:audit_fix_1208": [
+   "lohn",
+   "zeitbefund"
+  ],
+  "lohn:azk_journal_berlintag_1117": [
+   "antraege",
+   "nachweis"
+  ],
+  "lohn:azk_kette_befund_1117": [
+   "antraege",
+   "nachweis"
+  ],
+  "lohn:azk_lesefehler_sperre": [
+   "abschluss",
+   "antraege",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:bestaetigt_ein_richter": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "bestaetigung",
+   "chat",
+   "chat-abt-buero",
+   "chat-abt-ma",
+   "chat-unread",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erfahrung",
+   "erloeszuordnung",
+   "eventlog",
+   "fahrgemeinschaft",
+   "kraftstoff",
+   "lehren",
+   "ln",
+   "lohn",
+   "nachweis",
+   "nichtkonformitaeten",
+   "planungsfaelle",
+   "projekte",
+   "sonstige_antraege",
+   "team-gruppen-meine",
+   "unbestaetigt",
+   "unterkunft",
+   "unterweisung",
+   "verwaltung",
+   "zb-ln-1214",
+   "zeitbefund",
+   "zwilling-ma"
+  ],
+  "lohn:buero_arbeit_vor_urlaub_1117": [
+   "erloeszuordnung",
+   "lohnkosten",
+   "verwaltung"
+  ],
+  "lohn:buero_einsatz_rueckfrage_1114": [
+   "antraege",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:buero_fixgehalt_unbezahlt": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:buero_freigabe_tueren": [
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "statistik",
+   "verwaltung"
+  ],
+  "lohn:buero_kondition_datiert": [
+   "lohn"
+  ],
+  "lohn:buero_korrektur_uhr": [
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "statistik",
+   "verwaltung"
+  ],
+  "lohn:buero_ueberlappung_server": [
+   "antraege",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:doppelzeile_einmal_1117": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:einstellungen": [
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "lohn-einstellungen"
+  ],
+  "lohn:entscheide_1111_azk_konto": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_beginn_ende": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_lohngruppe_vertrag": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_nz6h": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_uhrzeit": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_vma999_okt": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:entscheide_1111_werkstudent_okt": [
+   "chat-unread",
+   "datencenter",
+   "dokumente",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "lohn",
+   "verwaltung"
+  ],
+  "lohn:export_gesamt_csv": [
+   "abschluss",
+   "dateien",
+   "datencenter",
+   "lohn"
+  ],
+  "lohn:feiertag_arbeitsort": [
+   "dokumente",
+   "kraftstoff"
+  ],
+  "lohn:feiertag_im_urlaub_1117": [
+   "antraege",
+   "nachweis"
+  ],
+  "lohn:feiertag_stundengenau": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:feiertag_zusatz_behaelt_kalender_1117": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:freigabe_sperre_401_1122": [
+   "lohn"
+  ],
+  "lohn:freigabe_sperre_lesefehler": [
+   "lohn"
+  ],
+  "lohn:fuhrpark_abzug_glocke_1121": [
+   "lohn"
+  ],
+  "lohn:fz_beginn_plantag_1117": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:fz_ganze_schicht_okt_1117": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:gilt_case_nach_plan_1119": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:glocken_nur_lohn": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:grundlohn_je_satz": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:gruppe_maid_1122": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:ist_gilt_bestaetigt_1117": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:klaerung_monat_real": [
+   "lohn"
+  ],
+  "lohn:ln_versionen_uez_schutz_1117": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:lnw_bis_2400": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:lnw_zuschlaege_wie_paie": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:minijob_baustelle_mindest": [
+   "lohn"
+  ],
+  "lohn:minuten_seit_basis_berlin": [
+   "antraege",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:nachtschicht_gestern_1117": [
+   "lohn"
+  ],
+  "lohn:nachweis_eigene_zeilen_1114": [
+   "antraege",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:nachweis_feiertag_unbezahlte_schicht": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:nachweis_feiertag_vertrag_am": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:nachweis_pause_abrechnung_1117": [
+   "antraege",
+   "nachweis"
+  ],
+  "lohn:nachweis_pause_gelebt": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:nachweis_verlauf_feiertage_berechnet": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:nachweis_zuschlag_vertrag_tag": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:netminutes_24h_null": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:nz_ohne_pause_1117": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:ohne_pause_schicht": [
+   "dokumente",
+   "kraftstoff"
+  ],
+  "lohn:pruef_vertrag_volumen": [
+   "lohn"
+  ],
+  "lohn:pruef_vorschuss_faellig": [
+   "lohn"
+  ],
+  "lohn:pruefassistent_mineurs": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:rentabilitaet_wie_paie": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:sperre_failclosed": [
+   "lohn"
+  ],
+  "lohn:teamleiter_lesen": [
+   "lohn"
+  ],
+  "lohn:uez_je_tag": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:uez_wochentag_sperre_1118": [
+   "abschluss",
+   "alle-profil",
+   "anschlaege",
+   "antraege",
+   "bestaetigung",
+   "dokumente",
+   "durchfuehrung",
+   "einsatzsteuerung",
+   "erloeszuordnung",
+   "eventlog",
+   "fin",
+   "kraftstoff",
+   "ln",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "notifications",
+   "projekte",
+   "team-gruppen-meine",
+   "unterkunft",
+   "verwaltung"
+  ],
+  "lohn:urlaub_arbeit_mit_ist_1117": [
+   "antraege",
+   "nachweis",
+   "verwaltung"
+  ],
+  "lohn:urlaub_kuerzung_entscheidung": [
+   "lohn"
+  ],
+  "lohn:urlaub_ohne_vertrag_unbezahlt": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:urlaub_regel": [
+   "lohn"
+  ],
+  "lohn:urlaub_regel_tage": [
+   "lohn"
+  ],
+  "lohn:urlaubsentgelt_nur_bezahlt": [
+   "antraege",
+   "nachweis"
+  ],
+  "lohn:verlauf_jahr_monatssumme_1117": [
+   "lohn"
+  ],
+  "lohn:vertrag_verlauf_nachtrag": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:vertragwechsel_rueckwirkend": [
+   "antraege",
+   "dokumente",
+   "kraftstoff",
+   "lohn",
+   "nachweis"
+  ],
+  "lohn:vma_regel_geschlossen": [
+   "lohn"
+  ],
+  "lohn:wartezeit_krank_baustelle": [
+   "abschluss",
+   "antraege",
+   "erloeszuordnung",
+   "ln",
+   "lohn",
+   "nachweis"
+  ],
+  "plan:index": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "plan:schreiben_eine_lesung": [
+   "sonstige_antraege"
+  ],
+  "state:anschlaege": [
+   "lohn"
+  ],
+  "state:anschlag_lesungen": [
+   "lohn"
+  ],
+  "state:antraege": [
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:anwesen": [
+   "lohn",
+   "lohnkosten"
+  ],
+  "state:azkeinstellungen": [
+   "antraege",
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "statistik",
+   "verwaltung"
+  ],
+  "state:azkkorrektur": [
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "statistik",
+   "verwaltung"
+  ],
+  "state:bareme": [
+   "sonstige_antraege"
+  ],
+  "state:buero": [
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "statistik",
+   "verwaltung"
+  ],
+  "state:bueroabschluss": [
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "statistik",
+   "verwaltung"
+  ],
+  "state:buerokonfig": [
+   "erloeszuordnung",
+   "lohn",
+   "lohnkosten",
+   "statistik",
+   "verwaltung"
+  ],
+  "state:conf": [
+   "lohn",
+   "lohnkosten",
+   "nachweis",
+   "sonstige_antraege",
+   "verwaltung"
+  ],
+  "state:conf2": [
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:dispoprofiles": [
+   "lohn"
+  ],
+  "state:distanzmatrix": [
+   "sonstige_antraege"
+  ],
+  "state:dokumente": [
+   "lohn"
+  ],
+  "state:durchfuehrung": [
+   "lohn",
+   "lohnkosten"
+  ],
+  "state:erinner": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "sonstige_antraege",
+   "verwaltung"
+  ],
+  "state:eventlog": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ],
+  "state:eventlog_archiv": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ],
+  "state:eventlog_archiv_stand": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ],
+  "state:eventlog_stand": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ],
+  "state:fahrgemeinschaft": [
+   "lohn"
+  ],
+  "state:fahrgemeinschaften": [
+   "lohn"
+  ],
+  "state:finanzen": [
+   "lohn"
+  ],
+  "state:fuelreq": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "state:fuhrpark": [
+   "lohn"
+  ],
+  "state:hinweise": [
+   "lohn"
+  ],
+  "state:ist": [
+   "antraege",
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:kaskade_journal": [
+   "lohn"
+  ],
+  "state:lehren": [
+   "lohn"
+  ],
+  "state:ln": [
+   "lohn"
+  ],
+  "state:lohnabschluss": [
+   "antraege",
+   "nachweis"
+  ],
+  "state:lohnabzug_fuhrpark": [
+   "fuhrpark",
+   "lohn"
+  ],
+  "state:lohneinstellungen": [
+   "lohn-einstellungen"
+  ],
+  "state:lohnexporte": [
+   "abschluss",
+   "lohn"
+  ],
+  "state:lohnfreigabe": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "state:lohnklaerung": [
+   "abschluss",
+   "antraege",
+   "lohn"
+  ],
+  "state:lohnkonditionen": [
+   "lohn"
+  ],
+  "state:lohnkonfig": [
+   "lohn"
+  ],
+  "state:lohnkosten": [
+   "erloeszuordnung",
+   "lohnkosten"
+  ],
+  "state:lohnsaetze": [
+   "chat",
+   "chat-abt-buero",
+   "chat-abt-ma",
+   "chat-unread",
+   "dateien",
+   "datencenter",
+   "lohn",
+   "verwaltung"
+  ],
+  "state:lohnsonderfall": [
+   "lohnkosten"
+  ],
+  "state:material": [
+   "lohn"
+  ],
+  "state:monatsabschluss": [
+   "lohn",
+   "lohn-einstellungen",
+   "nachweis"
+  ],
+  "state:nachweis": [
+   "abschluss",
+   "antraege",
+   "lohnkosten",
+   "nachweis",
+   "verwaltung"
+  ],
+  "state:notation": [
+   "lohn"
+  ],
+  "state:notifstatus": [
+   "lohn"
+  ],
+  "state:notifv2": [
+   "lohn"
+  ],
+  "state:personalakte": [
+   "abschluss",
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:planungsfaelle": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "sonstige_antraege",
+   "verwaltung"
+  ],
+  "state:qualis": [
+   "abschluss",
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:sentinelle": [
+   "lohnkosten"
+  ],
+  "state:sonstige_antraege": [
+   "lohn"
+  ],
+  "state:statistik": [
+   "abschluss",
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:steuerfaelle": [
+   "sonstige_antraege"
+  ],
+  "state:tankbelegzuordnung": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "state:unterkunft": [
+   "lohn",
+   "lohnkosten",
+   "sonstige_antraege"
+  ],
+  "state:unterkunft:elmarke": [
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_entscheidung_regeln": [
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_entscheidungen": [
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_regeln": [
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_vertraege": [
+   "lohnkosten",
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_zahlungen": [
+   "lohnkosten",
+   "sonstige_antraege"
+  ],
+  "state:unterkunft_zuordnungen": [
+   "lohn",
+   "lohnkosten",
+   "sonstige_antraege"
+  ],
+  "state:urlaubkuerzung": [
+   "lohn"
+  ],
+  "state:verwaltung": [
+   "abschluss",
+   "antraege",
+   "lohn",
+   "lohnkosten",
+   "nachweis"
+  ],
+  "state:warueck": [
+   "abschluss",
+   "lohn",
+   "nachweis",
+   "sonstige_antraege",
+   "verwaltung"
+  ],
+  "state:zeitbefunde": [
+   "abschluss",
+   "antraege",
+   "lohn",
+   "nachweis",
+   "verwaltung"
+  ],
+  "backup:*": [
+   "lohn"
+  ],
+  "chat:*": [
+   "lohn"
+  ],
+  "file:*": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "plan:praesenz:*": [
+   "sonstige_antraege"
+  ],
+  "plan:week:*": [
+   "lohn",
+   "sonstige_antraege"
+  ],
+  "state:eventlog_archiv_tag_*": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ],
+  "state:eventlog_tag_*": [
+   "lohn",
+   "lohn-einstellungen",
+   "lohnkosten"
+  ]
+ },
+ "zieleWeg": {},
+ "bekanntPlus": [
+  "lohn:abrechnung_fenster_nur_ok_1117",
+  "lohn:abrechnung_gilt_bestaetigt_1117",
+  "lohn:abrechnung_loeschen_glocke_1121",
+  "lohn:abrechnungen_gruppen",
+  "lohn:abzug_verfuegbar_alles_1117",
+  "lohn:abzug_verfuegbar_altformat",
+  "lohn:audit_fix_1208",
+  "lohn:azk_journal_berlintag_1117",
+  "lohn:azk_kette_befund_1117",
+  "lohn:azk_lesefehler_sperre",
+  "lohn:azk_vormonat_grund_folgemonat",
+  "lohn:azk_vormonat_monat_zu",
+  "lohn:bestaetigt_ein_richter",
+  "lohn:brutto_hinweis",
+  "lohn:buero_arbeit_vor_urlaub_1117",
+  "lohn:buero_einsatz_rueckfrage_1114",
+  "lohn:buero_fixgehalt_unbezahlt",
+  "lohn:buero_freigabe_tueren",
+  "lohn:buero_kondition_datiert",
+  "lohn:buero_korrektur_uhr",
+  "lohn:buero_satz_ein_ort",
+  "lohn:buero_ueberlappung_server",
+  "lohn:doppelzeile_einmal_1117",
+  "lohn:einstellungen",
+  "lohn:entscheide_1111_azk_konto",
+  "lohn:entscheide_1111_beginn_ende",
+  "lohn:entscheide_1111_lohngruppe_vertrag",
+  "lohn:entscheide_1111_nz6h",
+  "lohn:entscheide_1111_uhrzeit",
+  "lohn:entscheide_1111_vma999_okt",
+  "lohn:entscheide_1111_werkstudent_okt",
+  "lohn:export_gesamt_csv",
+  "lohn:feiertag_alteditor_kalender_1117",
+  "lohn:feiertag_im_urlaub_1117",
+  "lohn:feiertag_zusatz_behaelt_kalender_1117",
+  "lohn:freigabe_sperre_401_1122",
+  "lohn:freigabe_sperre_lesefehler",
+  "lohn:fuhrpark_abzug_glocke_1121",
+  "lohn:gilt_case_nach_plan_1119",
+  "lohn:glocken_nur_lohn",
+  "lohn:grundlohn_je_satz",
+  "lohn:gruppe_maid_1122",
+  "lohn:gutschrift_personentage",
+  "lohn:ist_gilt_bestaetigt_1117",
+  "lohn:klaerung_monat_real",
+  "lohn:krank_kette_feiertag_1117",
+  "lohn:ln_versionen_marke_1117",
+  "lohn:ln_versionen_uez_schutz_1117",
+  "lohn:lnw_bis_2400",
+  "lohn:lnw_zuschlaege_wie_paie",
+  "lohn:minijob_baustelle_mindest",
+  "lohn:monat_export_geldspalten_1117",
+  "lohn:monat_geteilt",
+  "lohn:monat_liste_lueckenlos_1118",
+  "lohn:nachtschicht_gestern_1117",
+  "lohn:nachweis_eigene_zeilen_1114",
+  "lohn:nachweis_feiertag_unbezahlte_schicht",
+  "lohn:nachweis_feiertag_vertrag_am",
+  "lohn:nachweis_pause_abrechnung_1117",
+  "lohn:nachweis_pause_gelebt",
+  "lohn:nachweis_pdf_azk_folgemonat",
+  "lohn:nachweis_verlauf_feiertage_berechnet",
+  "lohn:nachweis_zuschlag_vertrag_tag",
+  "lohn:netminutes_24h_null",
+  "lohn:pruef_vertrag_volumen",
+  "lohn:rentabilitaet_wie_paie",
+  "lohn:sammelruecknahme",
+  "lohn:segment_merken",
+  "lohn:uez_editor_sperre_1118",
+  "lohn:uez_je_tag",
+  "lohn:uez_wochentag_sperre_1118",
+  "lohn:urlaub_arbeit_mit_ist_1117",
+  "lohn:urlaub_kuerzung_ausblenden",
+  "lohn:urlaubsentgelt_nur_bezahlt",
+  "lohn:verlauf_jahr_monatssumme_1117",
+  "lohn:vertrag_verlauf_nachtrag",
+  "lohn:vma_regel_geschlossen",
+  "lohn:vws_zeile_eingabe_1121",
+  "lohn:wartezeit_krank_baustelle",
+  "lohn:wochenstunden_vertrag_am",
+  "state:lohnabzug_fuhrpark",
+  "state:lohneinstellungen",
+  "state:urlaubkuerzung"
+ ],
+ "bekanntWeg": [],
+ "offenWeg": [
+  "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx · queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepos",
+  "src/modules/koordination/components/GfCockpit.jsx · queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository",
+  "src/modules/statistik/components/StatistikBereich.jsx · queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository",
+  "src/modules/statistik/useFirmenErgebnisse.js · queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository",
+  "src/modules/statistik/useFirmenErgebnisse.js · queryKey: [...LOHNKOSTEN_QK, \"server\", lkMonate.join(\",\")], ",
+  "src/modules/zeitbefund/components/Zeiterfassung.jsx · queryKey: MINDEST_SD_QK, queryFn: mindestStammdatenLesen, en"
+ ],
+ "paieNamen": [
+  "src/components/LohnAusgleichHinweis.jsx",
+  "src/components/lohnAusgleichSaetze.js",
+  "src/lib/lohn.js",
+  "src/lib/lohnEinstellungenWirkung.js",
+  "src/lib/lohnEntscheide1111.js",
+  "src/lib/lohnKontoProfile.js",
+  "src/lib/lohnMineurs.js",
+  "src/lib/lohnPauseDeklariert.js",
+  "src/lib/lohnSchalter1114.js",
+  "src/lib/lohnSchalter1117.js",
+  "src/lib/lohnSchalter1117b1.js",
+  "src/lib/lohnSchalter1117b1e.js",
+  "src/lib/lohnWocheSchaetzung.js",
+  "src/lib/lohnarten.js",
+  "src/lib/lohnsaetze.js",
+  "src/lib/tutorial/kapitel/lohn.js",
+  "src/lib/vorschau/lohn.js",
+  "src/lib/woche.js",
+  "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+  "src/modules/antraege/lohnAuditFix1208.js",
+  "src/modules/dateien/lohnexport.js",
+  "src/modules/dokumentation/buecher/lohn.js",
+  "src/modules/fuhrpark/lohnEntscheidung.js",
+  "src/modules/lohn",
+  "src/modules/ma-profil/lohnNeuMarke.js",
+  "src/modules/statistik/components/LohnkostenAblage.jsx",
+  "src/modules/statistik/lohnPforte.js",
+  "src/modules/statistik/lohnSichtbarkeit.js",
+  "src/modules/statistik/lohnkosten.js",
+  "src/modules/tagesbericht/vertretungQuelle.js",
+  "src/modules/verlauf/lohnMaske.js",
+  "src/modules/zeitbefund/maLohnSicht.js",
+  "src/modules/zwillingZustand/lohnPruefung.js",
+  "src/styles/refonte/lohn.js"
+ ]
+}

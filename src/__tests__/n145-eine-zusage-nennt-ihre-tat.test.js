@@ -2,7 +2,7 @@
 //  14.08 · DÉFAUT n°145 — LA BOÎTE DE CONFIRMATION NOMMAIT UN ACTE
 //  QUI N'AVAIT PAS LIEU.
 //
-//  MESURÉ EN PRODUCTION, TEST 44, deux fois, à l'écran. Alex Nguefack
+//  MESURÉ EN PRODUCTION, TEST 44, deux fois, à l'écran. Pezun Kufof
 //  refuse du matériel livré sur T12-C. La boîte qui lui demande de
 //  confirmer affiche, mot pour mot :
 //
@@ -46,7 +46,7 @@
 //  suppression imaginaire enseigne exactement le réflexe qu'elle combat.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 

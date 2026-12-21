@@ -9,8 +9,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const i = APP.indexOf('data-testid="mc-ln-ist"');
 const KARTE = APP.slice(i, APP.indexOf('data-anker="ma-ist-abgerechnet"', i));
 

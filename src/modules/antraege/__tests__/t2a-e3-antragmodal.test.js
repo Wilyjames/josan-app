@@ -22,11 +22,22 @@ const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
 const ligne = (n) => APP[n - 1];
 const hash = (a, b) => createHash("sha256").update(APP.slice(a - 1, b).join("\n")).digest("hex").slice(0, 16);
+// fix-app4 1208 (6528f3dd26, app:fix_tranche4_1208 n°43) : l'envoi est enveloppé d'un try/catch qui, AUS (`!FIX4()`), relance
+// l'erreur telle quelle — les contrôles et l'envoi sont ceux d'avant. On retire exactement cette paire avant l'empreinte.
+const OHNE_FIX4 = [
+  ["    try{await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,", "    await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,"],
+  ["        :detail||M.label});}catch(err){if(!FIX4())throw err;sendetRef.current=false;setBusy(false);return setFehler(klartextBreit((err&&err.message)||String(err)));}   // app:fix_tranche4_1208 (n°43) : un rejet ne laisse plus le bouton bloqué", "        :detail||M.label});"],
+];
+const hashOhneFix4 = (a, b) => {
+  let z = APP.slice(a - 1, b).join("\n");
+  for (const [neu, alt] of OHNE_FIX4) { expect(z.split(neu).length - 1, neu).toBe(1); z = z.replace(neu, alt); }
+  return createHash("sha256").update(z).digest("hex").slice(0, 16);
+};
 
 describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien décider", () => {
   it("① le destinataire vient de la table de routage, le décideur de ENTSCHEID_RECHT", () => {
     expect(antragZiel("urlaub").kommtAn).toBe("Verwaltung");
-    // DÉCISION DE WILFRID 09.11.2026 (audit fonctions ③) : Krank → Verwaltung + Lohn ; Gespräch → Verwaltung + GF + EL.
+    // DÉCISION DE PROPRIETAIRE 09.11.2026 (audit fonctions ③) : Krank → Verwaltung + Lohn ; Gespräch → Verwaltung + GF + EL.
     expect(antragZiel("krank").kommtAn).toBe("Verwaltung & Lohnbuchhaltung");
     expect(antragZiel("gespraech").kommtAn).toBe("Verwaltung, Geschäftsführung & Einsatzleitung");
     expect(antragZiel("sonstige").kommtAn).toBe(einreichenAbteilungLabel("sonstiges"));
@@ -80,20 +91,36 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     expect(ligne(22027)).toContain('"Optional"');
     expect(ligne(22062)).toContain('<span className="antrag-eur" aria-hidden="true">€</span>');
     // JETON A (B 15:56Z, décision B 3t74) : l'aide Krank dit le destinataire de la table de routage.
-    // DÉCISION DE WILFRID 09.11.2026 (③, jeton mnwf, une ligne remplacée) : elle le LIT dans la table (antragZiel), plus en dur.
-    expect(ligne(22041)).toContain('{tt("Geht direkt an")+" "+tt(antragZiel("krank").kommtAn)+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    // DÉCISION DE PROPRIETAIRE 09.11.2026 (③, jeton mnwf, une ligne remplacée) : elle le LIT dans la table (antragZiel), plus en dur.
+    // J2 · 13.12 (décision Z1, couche Z1ANTRAGMODAL) : pour la Krankmeldung, elle nomme les profils que la CLOCHE atteint
+    // (krankEmpfaengerText, la source de la tuile du MA) — plus large que le fil ; toujours lue, jamais en dur.
+    expect(ligne(22041)).toContain('{tt("Geht direkt an")+" "+tt(krankEmpfaengerText())+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    expect(ligne(21987)).toContain("(antragZielMitGlocke(typ))");
     expect(antragZiel("krank").kommtAn).toBe("Verwaltung & Lohnbuchhaltung");
     expect(ligne(22062)).toContain("value={betrag} onChange={e=>setBetrag(e.target.value)}");
   });
 
   it("⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3", () => {
     expect(ligne(21936)).toBe("  const ok=async()=>{");
-    expect(hash(21936, 21983)).toBe("236ca5f40acad580"); // audit 10.11 Urlaub m2 : la ligne 21946 pose frage() pour un Urlaub qui commence dans le passé (remplacée, pas insérée) — l'ancienne empreinte était 4538fbff0a1a61f2
+    expect(hashOhneFix4(21936, 21983)).toBe("65d49cb2a877af16"); // T44-I1 16.11 : la ligne 21965 enveloppe setFehler(err.message) dans klartextBreit (AUS = identité) — l'empreinte d'avant était 236ca5f40acad580 // audit 10.11 Urlaub m2 : la ligne 21946 pose frage() pour un Urlaub qui commence dans le passé (remplacée, pas insérée) — l'ancienne empreinte était 4538fbff0a1a61f2
     // A 08.11 : seule la ligne 21935 a changé depuis fa50f0de3 — 2c (d1a68e6253, recette APRÈS-A) y ajoute
     // la fermeture de la feuille par Échap (un useEffect keydown → onClose), rien sur les contrôles ni l'envoi.
     // L'empreinte suit cette ligne, toujours exacte ; ok() (21936-21983) reste celle de fa50f0de3.
     expect(ligne(21935)).toContain('if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();');
-    expect(hash(21911, 21935)).toBe("de87e90f11d7d449");
+    // LOT C 11.11 (P005-01) : la ligne 21911 — la signature — reçoit `sd=null` (les fériés de la maison pour le
+    // compteur de jours), remplacée, pas insérée ; rien sur les contrôles ni l'envoi. L'ancienne empreinte était de87e90f11d7d449.
+    expect(ligne(21911)).toBe('function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005-01 : `sd` = les Stammdaten, pour les fériés de la maison dans le compteur de jours');
+    // TRAIN 41, 14.11.2026 (P3 P57 A, posé par d9c0e7cda9 depuis le fichier de lignes T41/P57-A.txt) :
+    // UNE SEULE ligne de l'intervalle a changé, la 21920 — repère « 04-9 : Änderung melden ouvre le
+    // sonstiger Antrag déjà rempli » : `const[detail,setDetail]=useState("")` devient
+    // `useState(()=>typ==="sonstige"?antragVorlageNehmen():"")`. C'est l'état d'ouverture du formulaire,
+    // remplacée et non insérée ; rien sur les contrôles ni sur l'envoi, qui restent ceux de fa50f0de3
+    // (l'empreinte de ok(), 21936–21983, est intacte ci-dessus). Les deux empreintes suivent cette ligne.
+    // Anciennes empreintes, avant le 41 : cbafba75a16a6b7e et 3781478ee724589d.
+    expect(hash(21912, 21935)).toBe("aeb592c9e23040a6");   // les lignes 21912–21935 : à l'octet celles du 41
+    expect(hash(21911, 21935)).toBe("a78134ee8250d420");
+    // la 21920 est bien la SEULE qui bouge : les deux bornes de l'intervalle sont épinglées en clair.
+    expect(ligne(21912)).toBe("  const M=ANTRAG_META[typ];");
   });
 
   it("⑥ testids, JosanWahl et liste des Arten : gardés", () => {

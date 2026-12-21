@@ -8,7 +8,7 @@ import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rec
 //  Le rendu 15.json est ROUGE, et son unique rouge dit « cellules non
 //  lues ». Deux des cellules qu'il nomme sont des gestes que l'écran ne
 //  pouvait pas jouer un soir d'exploitation — le Demo-Modus (geste GLOBAL,
-//  interdit par Wilfrid le 04.09) et le retrait de `lohn.export` sur le
+//  interdit par Proprietaire le 04.09) et le retrait de `lohn.export` sur le
 //  compte `p-rolle-lohn` (partagé entre quatre voies simultanées). Elles
 //  restent hors de ce banc.
 //

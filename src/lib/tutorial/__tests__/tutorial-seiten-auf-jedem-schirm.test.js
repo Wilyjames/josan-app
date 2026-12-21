@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL INTÉGRÉ · PHASE 2 (05.11.2026) — LA VISITE D'UN ÉCRAN.
-//  Ordre de Wilfrid : « ça ne doit pas être un module séparé mais un tutoriel
+//  Ordre de Proprietaire : « ça ne doit pas être un module séparé mais un tutoriel
 //  qui vit sur chaque écran et qui peut être activable sur chaque écran ».
 //
 //  CE QUE CE BANC TIENT :

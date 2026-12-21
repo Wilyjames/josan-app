@@ -55,6 +55,7 @@ import fs from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { SCHREIB_BEREICHE, darfSchreiben } from "../../../lib/roles.js";
 import { darfLohn, rechtEntzogenText } from "../../lohn/rechte.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
@@ -67,7 +68,7 @@ const { sonstigeAntraegeRepository: repo } = await import("../repository.js");
 // `__dirname` n'existe pas dans un module ES.
 const lies = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const TAB = lies("../../lohn/components/LohnabzuegeTab.jsx");
-const APP = lies("../../../legacy/App.jsx");
+const APP = quelle();
 
 // Le semis porte le préfixe de la maison : jamais un des 66 noms réels.
 const MA = { id: "p-kette-s19-ma", name: "P-KETTE-S19 Irena" };

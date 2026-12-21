@@ -1,9 +1,9 @@
 # HOTFIX 25.10.2026 — STAMMDATEN REPARABLE, ET LES DEUX NUMÉROS VIENNENT DU WOCHENPLAN
 
-**Branche de travail : `pose-train26`** (ordre de Wilfrid dans sa fenêtre : « va à
+**Branche de travail : `pose-train26`** (ordre de Proprietaire dans sa fenêtre : « va à
 pose-train 26 »). Rien n'est posé : ce document et le code attendent la poseuse.
 
-**Les deux demandes, mot pour mot** (Wilfrid, 25.10, fenêtre unique) :
+**Les deux demandes, mot pour mot** (Proprietaire, 25.10, fenêtre unique) :
 
 1. « Le SAP Nummer et le Share-ID doivent être pris du Wochenplan, pas de Stammdaten. »
 2. « Le Stammdaten ne fonctionne pas, les choses sont gâtées à l'intérieur …

@@ -18,7 +18,7 @@
 //  les fichiers de production livrés.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import * as Stammdaten from "../stammdaten.js";
@@ -109,7 +109,7 @@ describe("mitStandardStammdaten — les clients oui, les personnes non", () => {
   it("ne réécrit plus le téléphone ni l'adresse — la saisie fait foi", () => {
     // C'était le second défaut : la constante gagnait, et la correction
     // faite dans l'app disparaissait au rechargement suivant.
-    const saisi = { id: "m1", name: "Dorian Hellmann", tel: "0000 111", start: "Neue Adresse 1", sprache: "fr", pin: "9999" };
+    const saisi = { id: "m1", name: "Enno Sandmark", tel: "0000 111", start: "Neue Adresse 1", sprache: "fr", pin: "9999" };
     const sd = mitStandardStammdaten({ mitarbeiter: [saisi] });
     expect(sd.mitarbeiter).toHaveLength(1);
     expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0000 111", start: "Neue Adresse 1", pin: "9999", sprache: "fr" });

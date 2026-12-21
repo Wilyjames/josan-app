@@ -13,10 +13,11 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { zahlEingabeLesen, zahlAnzeige, zahlPunktText, zahlAusWert } from "../../lib/zahlEingabe.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
+import { kostenAusText } from "../../modules/v2/ansicht/zwilling/kostenText.js";   // K-ROUGES-C (remarque A6)
 
 describe("① la lecture d'un nombre tapé à l'allemande", () => {
   it.each([
@@ -94,16 +95,23 @@ describe("③ le champ", () => {
 //  fractionnaire, ou dont l'étiquette proche parle d'€ / l/100 / km / %.
 // ------------------------------------------------------------
 const RACINE = join(__dirname, "..", "..");
+const STRIKT_ECARTES = new Set();
+// Règle 13:18Z : « digita·lOhne » et « signa·lOhne » ne sont PAS de la paie — chemin EXACT, casse comprise, rien d'autre.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
 function fichiers(d, out = []) {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
     if (n === "__tests__" || n === "node_modules") continue;
+    const dep = "src" + p.slice(RACINE.length).replace(/\\/g, "/");   // chemin relatif au dépôt (jamais le préfixe absolu)
+    if (/lohn/i.test(dep) && !LOHN_EXAKT.has(dep)) { STRIKT_ECARTES.add(dep.replace(/^src\//, "")); continue; }   // STRICT (ordre n°18) : /lohn/i sur le chemin ENTIER, écarté AVANT toute lecture ou stat ; seules les 2 exceptions exactes (13:18Z) sont lues et jugées
     if (statSync(p).isDirectory()) fichiers(p, out);
     else if (/\.jsx?$/.test(n)) out.push(p);
   }
   return out;
 }
 const HORS_PERIMETRE = [/legacy[\\/]App\.jsx$/, /modules[\\/]lohn[\\/]/, /components[\\/]TarifFeld\.jsx$/];
+// T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) : la dispense héritée d'App.jsx (3 champs Kraftstoff de
+// StammdatenSchirm.jsx en <input type="number">) est LEVÉE — les trois passent par `ZahlFeld`, le fichier est jugé comme les autres.
 
 describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
   it("aucun step fractionnaire, aucun champ € / l/100 km en type=number", () => {
@@ -121,9 +129,37 @@ describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
     expect(fautifs).toEqual([]);
   });
 
+  it("règle stricte : hors paie nommée, seul austrittLohnGlocke.js est écarté par /lohn/i (les 2 exceptions exactes sont lues) — un nouveau venu doit être nommé ici", () => {
+    fichiers(RACINE);
+    const PAIE_NOMMEE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|lohnPruefung|LohnAusgleichHinweis|LohnkostenAblage/i;
+    const nurStrikt = [...STRIKT_ECARTES].filter((x) => /\.jsx?$/.test(x) && !PAIE_NOMMEE.test(x)).sort();
+    expect(nurStrikt).toEqual(["modules/stammdaten/austrittLohnGlocke.js"]);   // « …Lohn… » : écarté par la règle stricte, non lu
+    // les 2 exceptions exactes ne sont PAS écartées : elles sont dans le parcours, donc lues et jugées comme les autres
+    const parcourus = fichiers(RACINE).map((f) => "src" + f.slice(RACINE.length).replace(/\\/g, "/"));
+    for (const x of LOHN_EXAKT) expect(parcourus, x).toContain(x);
+  });
+
   it("Fuhrpark : les huit champs de l'audit passent par ZahlFeld", () => {
     const s = readFileSync(join(RACINE, "modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");
     expect((s.match(/<ZahlFeld /g) || []).length).toBeGreaterThanOrEqual(8);
     expect(s).not.toMatch(/type="number" step="0\.0?1"/);
+  });
+});
+
+describe("⑤ V2Zwilling « Kosten in € » : une frappe illisible vide le coût (K-ROUGES-C, remarque A6)", () => {
+  it("lu à l'allemande", () => {
+    expect(kostenAusText("1.200,50")).toBe("1200.5");   // texte à point, comme e.target.value de l'ancien type=number
+    expect(kostenAusText("12")).toBe("12");
+  });
+  it("contre-épreuve : « 12a » → \"\", \"\" reste \"\", jamais 0", () => {
+    for (const t of ["12a", "", "  ", "abc", "-5", null, undefined]) {
+      expect(kostenAusText(t), String(t)).toBe("");
+      expect(kostenAusText(t), String(t)).not.toBe(0);
+    }
+  });
+  it("le champ écrit kosten par ce lecteur à CHAQUE frappe (aucune valeur lisible ne survit)", () => {
+    const s = readFileSync(join(RACINE, "modules/v2/ansicht/zwilling/V2Zwilling.jsx"), "utf8");
+    expect(s).toMatch(/kostenText: t, kosten: kostenAusText\(t\)/);
+    expect(s).not.toMatch(/z !== null \? \{ kosten: z \}/);
   });
 });

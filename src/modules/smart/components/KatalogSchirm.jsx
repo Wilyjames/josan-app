@@ -21,6 +21,12 @@
 //     « noch nicht lesbar ». Le catalogue est complet, la lecture ne l'est pas,
 //     et l'écran dit lequel des deux il montre.
 //
+//  M13 · 05.12.2026 · V9 (audit, décision M3 08:20Z) : la page du Josan-Assistent mesurait 29 531 px à 390
+//  (17 009 à 1280), dont 14 879 pour ce catalogue, ses 19 domaines tous dépliés. Le cadre borné est exclu
+//  (Inhaber 03.11 : « la page doit défiler directement », scrollFein.js l.86-95). Chaque domaine est donc
+//  un <details> fermé, titre + nombre de phrases ; une recherche les ouvre tous. Aucune phrase ne quitte
+//  le DOM : le catalogue reste complet, et les droits restent dits phrase par phrase.
+//
 //  SANS `onFrage`, AUCUN BOUTON. L'hôte décide si une phrase est cliquable ;
 //  tant qu'il ne donne pas la porte, le catalogue est une LISTE et le dit par
 //  sa forme, jamais un bouton qui ne ferait rien.
@@ -29,6 +35,8 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { katalogLesbar } from "../../../lib/smart/katalogZiel1214.js";   // Z1 14.12
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */
@@ -64,7 +72,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
     .filter((g) => g.saetze.length > 0), [zeilen]);
 
   const zahlErlaubt = erlaubt.length;
-  const zahlLesbar = erlaubt.filter((e) => e.stand === STAND.LESBAR).length;
+  const zahlLesbar = erlaubt.filter((e) => katalogLesbar(e)).length;   // Z1 14.12 josan:katalog_ziel_1214 : AUS, la règle d'hier (stand) ; AN, + le lecteur d'aiguillage
 
   return (
     <section className="kat-wrap" data-anker="katalog">
@@ -100,13 +108,13 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
       )}
 
       {gruppen.map((g) => (
-        <section className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`}>
-          <h3 className="kat-gruppe-titel">{tt(g.titel)}</h3>
+        <details className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`} open={suche.trim() !== ""}>
+          <summary><h3 className="kat-gruppe-titel">{tt(g.titel)}</h3><span className="kat-gruppe-n">{g.saetze.length}</span><LinienIcon name="chevron" size={16} /></summary>
           <ul className="kat-liste">
             {g.saetze.map((e) => {
               const klickbar = e.darf && typeof onFrage === "function";
               const klassen = ["kat-zeile", e.darf ? "" : "kat-gesperrt",
-                e.stand === STAND.GEPLANT ? "kat-geplant" : ""].filter(Boolean).join(" ");
+                !katalogLesbar(e) ? "kat-geplant" : ""].filter(Boolean).join(" ");
               const marke = e.art === ART.AUFTRAG ? tt("Auftrag") : tt("Frage");
               return (
                 <li className={klassen} key={e.id} data-anker={`katalog-satz-${e.id}`}>
@@ -119,7 +127,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
                     <button type="button" className="jd-g kat-oeffnen" data-anker="katalog-oeffnen"
                       onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
                   ) : null}
-                  {e.stand === STAND.GEPLANT && !(e.zeigt && e.zeigt.anker) && (
+                  {!katalogLesbar(e) && !(e.zeigt && e.zeigt.anker) && (
                     <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
                       {tt("noch nicht lesbar")}
                     </span>
@@ -133,7 +141,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
               );
             })}
           </ul>
-        </section>
+        </details>
       ))}
     </section>
   );

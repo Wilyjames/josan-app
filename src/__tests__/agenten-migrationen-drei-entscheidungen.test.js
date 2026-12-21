@@ -1,7 +1,7 @@
 // ============================================================
 //  MIGRATIONEN · LES TROIS DÉCISIONS DU 03.09.2026, LUES À LA SOURCE.
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme réponse ta
+//  03.09.2026 — PROPRIETAIRE TRANCHE : « toutes les questions ont comme réponse ta
 //  recommandation », « tout ce qui doit encore être tranché se tranche selon ta
 //  recommandation, et tu implémentes tout ». Trois fichiers sont nés le même
 //  matin, et ce banc mesure ce qu'ils DISENT — leur effet sur une vraie base
@@ -24,7 +24,7 @@
 //  phase MIGRATIONS-ENDPRÜFUNG qui répondent à celle-là.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { DISPO_ALLOW, STATS_BASE } from "../lib/roles.js";
 
 const MIGRATIONEN = new URL("../../supabase/migrations/", import.meta.url);

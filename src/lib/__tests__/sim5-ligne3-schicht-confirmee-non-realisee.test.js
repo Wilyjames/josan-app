@@ -4,7 +4,7 @@
 //  CE BANC EXISTE PARCE QU'UNE DÉCISION A ÉTÉ GRAVÉE, ET PARCE QU'UNE
 //  ACCUSATION PORTÉE CONTRE CE CODE ÉTAIT FAUSSE — LA MIENNE.
 //
-//  La décision de Wilfrid du 25.10.2026 (DECISIONS/
+//  La décision de Proprietaire du 25.10.2026 (DECISIONS/
 //  LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md, verbatim) :
 //    « Pour les schichtd confirmées non réalisées, il y a 3 cas. […] Lorsque
 //    le schicht est storniert, le mitarbeiter ne reçoit pas d'argent. Il y a le
@@ -93,7 +93,7 @@ describe("SIM5 ligne ③ — les trois cas de la Schicht confirmée non réalis�
 //  RÉPONSE : non, pas au réglage par défaut — le test ③ ci-dessus le prouve.
 //  MAIS l'application offre une CASE qui inverse la règle (« Ausfall
 //  (bezahlt): Zuschläge einrechnen », Konditionen, data-anker
-//  `lohn.konfig.ausfallBezahltZuschlaege`). Wilfrid a tranché le 25.10
+//  `lohn.konfig.ausfallBezahltZuschlaege`). Proprietaire a tranché le 25.10
 //  (« B / Non a ») : sa règle est ABSOLUE, donc cette case est un défaut —
 //  déclaré au dossier KORREKTUR-LOHN sous
 //  ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01.

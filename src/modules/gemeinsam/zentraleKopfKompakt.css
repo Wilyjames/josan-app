@@ -1,0 +1,29 @@
+/* ============================================================
+   HF8 (17.11.2026, M6.DIAG) — l'en-tête « Ressort » des Zentralen, compact.
+   Clé ui:zentrale_kopf_kompakt (STANDARD AUS). Chaque règle est sous
+   .mod-kopf.mod-kopf[data-kompakt] : sans l'attribut, rien ne s'applique.
+   Une ligne en haut, avant la recherche : RESSORT · Titel · Satz … Zahl Label.
+   Pas de fond, pas de bande pleine largeur, pas de ring de 104 px.
+   !important : la refonte (refonte/szene.js, kopfPremium, modulPremium,
+   zentraleV2) peint la bande à plusieurs étages ; ici on la retire toute.
+   Jetons --tinte / --linie / --tx-muted / --akzent : ils basculent seuls en sombre.
+   ============================================================ */
+.mod-kopf.mod-kopf[data-kompakt]{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:space-between!important;gap:4px 16px!important;min-height:0!important;width:auto!important;margin:0 0 12px!important;padding:2px 0 8px!important;background:none!important;background-image:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--linie) 80%,transparent)!important;border-radius:0!important;box-shadow:none!important;color:var(--tinte)!important;overflow:visible!important;isolation:auto!important}
+.mod-kopf.mod-kopf[data-kompakt]::before,.mod-kopf.mod-kopf[data-kompakt]::after{content:none!important;display:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-kurz{display:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-text{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 10px!important;flex:1 1 auto!important;min-width:0!important;padding:0!important;margin:0!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ueber{display:inline!important;margin:0!important;font-size:11px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--akzent)!important;line-height:1.3!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ueber::before{content:none!important;display:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-titel{margin:0!important;font-size:15px!important;font-weight:650!important;letter-spacing:0!important;line-height:1.3!important;color:var(--tinte)!important;text-shadow:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-satz{margin:0!important;max-width:none!important;font-size:13px!important;font-weight:400!important;line-height:1.3!important;color:var(--tx-muted)!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-rechts{display:flex!important;align-items:baseline!important;gap:12px!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-rechts::before{content:none!important;display:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ring{display:inline-flex!important;flex-direction:row!important;align-items:baseline!important;gap:5px!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ring b{font-size:15px!important;font-weight:700!important;letter-spacing:0!important;line-height:1.3!important;color:var(--tinte)!important;text-shadow:none!important}
+.mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ring span{margin:0!important;font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx-muted)!important;white-space:nowrap!important}
+[data-theme=dark] .mod-kopf.mod-kopf[data-kompakt]{border-bottom-color:color-mix(in srgb,var(--linie) 90%,transparent)!important}
+[data-theme=dark] .mod-kopf.mod-kopf[data-kompakt] .mod-kopf-ueber{color:color-mix(in srgb,var(--akzent) 80%,#fff)!important}
+@media (max-width: 640px){
+  .mod-kopf.mod-kopf[data-kompakt]{margin:0 0 10px!important;padding:0 0 6px!important}
+  .mod-kopf.mod-kopf[data-kompakt] .mod-kopf-satz{flex-basis:100%!important;font-size:12px!important}
+}

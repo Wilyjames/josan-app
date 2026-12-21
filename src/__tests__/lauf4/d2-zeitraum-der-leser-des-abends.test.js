@@ -48,7 +48,7 @@ const INVARIANT = "GESCHLOSSENER-MONAT-KEINE-SCHRIFT";
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Le monde de l'exemple, dont la ligne de rattachement est REMPLACÉE par

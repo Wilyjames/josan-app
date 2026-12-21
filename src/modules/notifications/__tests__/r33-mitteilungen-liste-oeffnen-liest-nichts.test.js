@@ -16,8 +16,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { appMitMsgsView } from "../../../__tests__/t36/appMitMsgsView.js";
 
-const APP = readFileSync(fileURLToPath(new URL("../../../legacy/App.jsx", import.meta.url)), "utf8");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 const STYLES = readFileSync(fileURLToPath(new URL("../../../styles.js", import.meta.url)), "utf8");
 
 function msgsView() {

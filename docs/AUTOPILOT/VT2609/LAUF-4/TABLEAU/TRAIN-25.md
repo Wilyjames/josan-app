@@ -1,7 +1,7 @@
 # REGISTRE DU TRAIN 25 (A.t24) — branche k3/deploy-t25
 
 ## 07.11.2026 ~12:00Z — lots SORTIS du train 25, partis en train 26
-Ordre de A, 11:57Z (sur l'ordre de Wilfrid « déploie dès que possible ») : les lots encore rouges à NEUF sortent maintenant. Retrait par `git revert -m 1` des fusions, sans réécrire l'historique ; leurs entrées (ausstehend, compteurs) sont retirées avec eux.
+Ordre de A, 11:57Z (sur l'ordre de Proprietaire « déploie dès que possible ») : les lots encore rouges à NEUF sortent maintenant. Retrait par `git revert -m 1` des fusions, sans réécrire l'historique ; leurs entrées (ausstehend, compteurs) sont retirées avec eux.
 
 | lot | tête(s) fusionnée(s) | rouge(s) neuf(s) à la sortie | correctif livré, en attente de verdict |
 |---|---|---|---|

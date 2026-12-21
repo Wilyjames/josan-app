@@ -1,5 +1,6 @@
 // MA-DESIGN-2 · Vue Dispo viewAs : ?dev=dispo → Administrator → Mitarbeiter-Ansicht → Dorian, puis 390×844 ; compte les requêtes auth/v1 après le choix de l'onglet.
-const {chromium}=require('playwright');
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const {chromium}=require("../../lib/playwright-garde.mjs");
 // node viewas.cjs <TabLabel> <out> [js]
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});
 const req=[];p.on('request',r=>{const u=r.url();if(/auth\/v1\//.test(u))req.push(u.slice(0,120))});

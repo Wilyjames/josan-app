@@ -33,7 +33,7 @@
 //  voile couvre tout, le retour est retenu, le pad se dessine au doigt) se
 //  prouve par une recette sur staging, pas par le banc de rendu.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt as ttGeraet, ttFor } from "../i18n.js";
 import { clean } from "../lib/format.js";
@@ -56,7 +56,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../lib/dokument/original/unte
 // ============================================================
 //  07.10.2026 · CLAUSE 393 — LE CLIENT LIT L'ALLEMAND, D'OFFICE.
 //
-//  Décision de Wilfrid (« Allemand d'office ») : le Bauüberwacher tient le
+//  Décision de Proprietaire (« Allemand d'office ») : le Bauüberwacher tient le
 //  téléphone d'une Sakra qui peut travailler en turc ou en polonais ; ce
 //  qu'il signe est un document allemand, et l'écran qu'il lit doit l'être
 //  aussi. Tout ce que le CLIENT voit passe donc par `tt`, qui rend
@@ -276,7 +276,7 @@ export default function KundenModus({
       // Wortlaut 475 : « Alle Seiten ansehen » ouvre la feuille en grand.
       if (oeffnen) setLesen(true);
     } catch (e) {
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 
@@ -315,7 +315,7 @@ export default function KundenModus({
     } catch (e) {
       // Une porte qui JETTE (stockage refusé, binaire hors ligne) : le trait
       // reste, et le message de la panne se montre tel quel.
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 
@@ -338,7 +338,7 @@ export default function KundenModus({
       // « unhandled rejection », la demande de correction n'était jamais
       // envoyée, et personne ne le savait. Même règle, même lieu que sa
       // voisine — une panne se dit, elle ne se perd pas.
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 
@@ -454,7 +454,7 @@ export default function KundenModus({
               <button type="button" className="btn-ghost kmo-lesen" data-anker="kundenmodus.lesen-vor-unterschrift"
                 title={tt("Das Dokument in voller Größe lesen.")}
                 onClick={() => setLesen(true)}>{tt("Vor dem Unterschreiben ganz lesen")}</button>}
-            {/* 02.10.2026 — Wilfrid : « le Bauüberwacher signe à l'endroit
+            {/* 02.10.2026 — Proprietaire : « le Bauüberwacher signe à l'endroit
                 indiqué… sur le template », avec le pad du Übergabeprotokoll.
                 La feuille porte la case mise en évidence, et le trait du pad
                 s'y pose pendant qu'il signe. */}

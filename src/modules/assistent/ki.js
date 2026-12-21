@@ -11,6 +11,14 @@
 // ============================================================
 import { pseudonymisieren, zuruecksetzen } from "../../lib/ki/pseudonym.js";
 import { kiAnfrage, kiAntwortLesen } from "../../lib/ki/kiVertrag.js";
+//  SMART CH13 · 12.11.2026 (PLAN-SMART-1112) — LA FRONTIÈRE DES DONNÉES.
+//  V5 §15 réponse 4 (07.10) dit « aucun modèle » ; cet appel date du 27.10.
+//  RIEN N'EST RETIRÉ avant la décision du propriétaire
+//  (docs/smart/CH13-FRONTIERE-DES-DONNEES.md). Le retrait est prêt derrière
+//  `read_from["smart.kein_modell"]` : « ein » = aucun appel, aucune
+//  pseudonymisation, `kiBereit()` faux ; absent (défaut) = comme aujourd'hui.
+import { smartSchalterAn, SMART_SCHALTER } from "../smart/schalter.js";
+const keinModell = () => smartSchalterAn(SMART_SCHALTER.KEIN_MODELL);
 
 export const KI_FUNKTION = "assistent-ki";
 export const KI_ZEITLIMIT_MS = 12000;
@@ -18,7 +26,7 @@ export const KI_ZEITLIMIT_MS = 12000;
 let aus = false;
 /** Pour les bancs : rallume l'appel. */
 export function kiZuruecksetzen() { aus = false; }
-export const kiBereit = () => !aus;
+export const kiBereit = () => !aus && !keinModell();
 
 async function standardAufruf(body) {
   const { supabase } = await import("../../supabase.js");
@@ -41,6 +49,7 @@ const mitZeitlimit = (p, ms) => {
  */
 export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heute = null,
   aufruf = standardAufruf, zeitlimit = KI_ZEITLIMIT_MS } = {}) {
+  if (keinModell()) return null;   // CH13 : avant toute pseudonymisation et tout appel
   if (aus) return null;
   const { text, karte } = pseudonymisieren(frage, woerter);
   const body = kiAnfrage({ frage: text, sprache, heute });

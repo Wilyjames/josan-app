@@ -6,11 +6,11 @@ import { AVATAR_TOENE, avatarTon, avatarTonKlasse, sortiereChatListe } from "../
 
 describe("avatarTon — deterministischer Ton aus dem Namen", () => {
   it("gleicher Name, gleicher Ton (auch mit Leerzeichen und Groß/klein)", () => {
-    expect(avatarTon("Fabian Nack")).toBe(avatarTon("Fabian Nack"));
-    expect(avatarTon("  fabian nack ")).toBe(avatarTon("Fabian Nack"));
+    expect(avatarTon("Arvid Brachfeld")).toBe(avatarTon("Arvid Brachfeld"));
+    expect(avatarTon("  arvid brachfeld ")).toBe(avatarTon("Arvid Brachfeld"));
   });
   it("bleibt im Bereich 0 … AVATAR_TOENE-1, auch für leere Namen", () => {
-    for (const n of ["", null, undefined, "A", "Ölçer Şahin", "Zoë", "Bertil Bornemann", "x".repeat(400)]) {
+    for (const n of ["", null, undefined, "A", "Ölçer Şahin", "Zoë", "Joris Fernbach", "x".repeat(400)]) {
       const t = avatarTon(n);
       expect(Number.isInteger(t)).toBe(true);
       expect(t).toBeGreaterThanOrEqual(0);
@@ -18,14 +18,14 @@ describe("avatarTon — deterministischer Ton aus dem Namen", () => {
     }
   });
   it("verteilt echte Namen auf mehrere Töne (nicht alle gleich gold)", () => {
-    const namen = ["Bertil Bornemann", "Dorian Hellmann", "Fabian Nack", "Milan Alder", "Timon Neuber",
+    const namen = ["Joris Fernbach", "Enno Sandmark", "Arvid Brachfeld", "Sverre Morgental", "Linus Tannreich",
       "Marek Nowak", "Ion Popescu", "Ahmet Yilmaz", "Jean Dupont", "Anna Schmidt"];
     expect(new Set(namen.map(avatarTon)).size).toBeGreaterThanOrEqual(3);
   });
   it("die Klasse ist die, die die Feuille kennt", async () => {
     const { MITTEILUNGEN_CHAT_CSS } = await import("../../../styles/mitteilungenChat.js");
     for (let i = 0; i < AVATAR_TOENE; i++) expect(MITTEILUNGEN_CHAT_CSS).toContain(".mc-ton-" + i);
-    expect(avatarTonKlasse("Fabian Nack")).toMatch(/^mc-ton-[0-5]$/);
+    expect(avatarTonKlasse("Arvid Brachfeld")).toMatch(/^mc-ton-[0-5]$/);
   });
 });
 

@@ -15,7 +15,8 @@
 //  d'après, relu par les lecteurs du geste sur l'état d'avant et l'état remis,
 //  puis l'état d'après est rendu.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { berlinZurueck } from "./_berlin.js";   // M9 (01.12) : en premier — le joueur exige Europe/Berlin (spieler.mjs:92) ; sous TZ=UTC le passage tombait sur ce refus (hier : aucun fuseau posé)
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { join } from "node:path";
 import { erzeugeKontrollen, FAKTEN } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -28,6 +29,7 @@ const PASSAGE = `${TAG}|material|passage|${TOR}#kontrolle`;
 
 let ERZ;
 beforeAll(() => { ERZ = erzeugeKontrollen(); });
+afterAll(berlinZurueck);   // M9 (01.12) : le fuseau d'avant le banc
 const gestenDes = (tag) => ERZ.tage[tag] || [];
 
 describe("LAUF 4 · un retour déclaré « imPassage » se joue dans le passage de l'aller", () => {

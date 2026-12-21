@@ -318,7 +318,7 @@ describe("Fonction dormante · la règle ① se déclenche enfin", () => {
 // ============================================================
 //  DÉFAUT n°47 — UNE JOURNÉE ANNULÉE N'A RIEN À LIBÉRER.
 //
-//  Question de Wilfrid (10.08) : « est-ce qu'un Schicht storniert ou gelöscht
+//  Question de Proprietaire (10.08) : « est-ce qu'un Schicht storniert ou gelöscht
 //  est complètement weg de toute l'app ? »
 //
 //  Le balayage a montré que oui presque partout — Wochenbilanz,

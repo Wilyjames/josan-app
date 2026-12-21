@@ -28,7 +28,7 @@
 import { verlaufListe, verlaufListeKv } from "./verlauf.js";
 import { verlaufModus, verlaufNurEinfuegen, liveGrenze } from "./verlaufTabelle.js";
 import { DOMAENE_ANSICHT, nutzungJeAnsicht } from "./menue.js";
-import { readFromKarte } from "../data/backendFlag.js";
+import { readFromKarte } from "../data/backendFlag.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";
 
 /** Wie die Tür (verlauf_nutzung) : mehr Ids → volle Lesung. */
 export const OHNE_IDS_MAX = 20000;
@@ -58,7 +58,7 @@ function summe(a, b) {
 }
 
 function schalterAus() {
-  try { return readFromKarte().verlauf_nutzung === "aus"; } catch { return false; }
+  try { return readFromKarte().verlauf_nutzung === "aus" || verlaufGanzAus(); } catch { return false; }   // HOTFIX 15.11 : le journal entier éteint
 }
 
 async function zaehlenAmServer(profil, ohneIds) {

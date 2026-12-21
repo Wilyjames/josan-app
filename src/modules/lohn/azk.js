@@ -1,6 +1,6 @@
 // ============================================================
 //  LE RÉGLAGE MANUEL DE L'AZK — LA PORTE DU LOHNMANAGER.
-//  22.10.2026 · ordre de Wilfrid (23 h, ses mots) : « le lohnmanager peut
+//  22.10.2026 · ordre de Proprietaire (23 h, ses mots) : « le lohnmanager peut
 //  pouvoir einstellen le Azk manuellement ». Répartition du coordinateur
 //  cloud (23 h 20) : une LIGNE DE CORRECTION motivée, visible, journalisée
 //  au Verlauf, JAMAIS d'effacement de l'historique ; le solde du compte de
@@ -23,7 +23,7 @@
 //  LA PORTE (la leçon de `sonderfall.aufheben`, prise AVANT la porte) :
 //  grund OBLIGATOIRE dans les DEUX sens, garde `torWache("lohn")` (le
 //  Bereich EXISTANT de la paie — le droit du Lohnmanager est ici le mot de
-//  Wilfrid, aucune seconde liste), mois clos refusé, Verlauf et cloche à
+//  Proprietaire, aucune seconde liste), mois clos refusé, Verlauf et cloche à
 //  chaque écriture.
 // ============================================================
 import { seriellesRepository, sGet, sSet } from "../../lib/storage.js";
@@ -95,7 +95,7 @@ const _roh = {
       monat: m, stunden: st, grund: clean(grund), akteur: akteurVon(akteur),
       ts: new Date().toISOString(), zurueckgenommen: null,
     };
-    // La garde de contenu du train 4 (didem-19, forme tranchée par Wilfrid
+    // La garde de contenu du train 4 (didem-19, forme tranchée par Proprietaire
     // pour buero le 14-16.10) : un rejeu SANS clef — double clic, F5 pendant
     // l'envoi — ne pose pas deux lignes. L'égalité de contenu ENTIÈRE dans la
     // minute, reprises écartées ; deux corrections voulues du même contenu à

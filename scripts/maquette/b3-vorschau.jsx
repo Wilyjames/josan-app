@@ -19,7 +19,7 @@ const ecran = new URLSearchParams(location.search).get("ecran") || "tank";
   const ma = await seedTank();
   await seedWoche().catch((e) => console.error("seedWoche", e.message));
   if (ecran === "material") await seedMaterial();
-  const me = { id: ma, name: "Dorian Hellmann", start: DEMO_START };
+  const me = { id: ma, name: "Enno Sandmark", start: DEMO_START };
   const E = ecran === "material"
     ? <MaterialMa maName={me.name} maId={ma} weeks={[]} toast={() => {}} mitKopf />
     : <TankMa me={me} name={me.name} sd={{ preis: DEMO_PREIS }} toast={() => {}} mitKopf />;

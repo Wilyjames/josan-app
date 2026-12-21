@@ -11,7 +11,7 @@
 //   S51  chefin-rentab-defizit  Rentabilität je Baustelle / Defizit-Analyse — lecture
 // ============================================================
 //
-//  LA REGLE QUI COMMANDE TOUT CE FICHIER (ordre de Wilfrid du 13.09 : « ne pas
+//  LA REGLE QUI COMMANDE TOUT CE FICHIER (ordre de Proprietaire du 13.09 : « ne pas
 //  effacer les donnees de test »). Le staging porte la campagne VT2609 jouee
 //  sur quatorze jours. Une recette a le droit de defaire CE QU ELLE A FABRIQUE
 //  ELLE-MEME. Elle n a PAS le droit de decider, defaire, ecraser ni rouvrir un

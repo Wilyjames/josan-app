@@ -21,16 +21,16 @@
 //
 // Couleurs : uniquement les jetons sémantiques de la maison (clair et sombre suivent
 // seuls) ; aucune couleur en dur, aucun dégradé, aucun !important.
-// Tailles : les px EXACTS des planches 12-17 (Wilfrid, 05.11, « px exacts partout ») ; le jeton reste là où
+// Tailles : les px EXACTS des planches 12-17 (Proprietaire, 05.11, « px exacts partout ») ; le jeton reste là où
 // la planche n a pas d équivalent (.kv.long, chiffre long propre à l app). Au téléphone, le chiffre des tuiles
 // prend la taille des planches 75-83 (.m-kpi b, 22 px).
 
 const EBENE = [".co-monat", ".co-finanzen", ".wis", ".wis ~ .sec"];
-const HAS = [
-  ".kf-lt.stk:has(.st-sortl)",
-  ".kf-lt.stk:has(> .sec tr[data-baustelle])",
-  ".kf-lt.stk:has(.ki-tabelle)",
-  ".kf-lt.stk:has(> .sec > .sec-b > .st-form:not([style]))",
+const HAS = [ // M3 11.11 (PR-verw-l-06) : plus de :has hors sujet — l'élément témoin marque sa racine (src/modules/statistik/wurzelMarke.js) ; spécificité tenue
+  ".kf-lt.stk[data-rf-sortl]",                 // = .kf-lt.stk:has(.st-sortl)                                  (0,3,0)
+  "div.kf-lt.stk.stk[data-rf-pilotage]",       // = .kf-lt.stk:has(> .sec tr[data-baustelle])                  (0,4,1)
+  ".kf-lt.stk[data-rf-kinv]",                  // = .kf-lt.stk:has(.ki-tabelle)                                (0,3,0)
+  ".kf-lt.stk.stk.stk.stk[data-rf-form]",      // = .kf-lt.stk:has(> .sec > .sec-b > .st-form:not([style]))    (0,6,0)
 ];
 
 /** Une règle posée sous chaque racine du domaine : une fois pour les racines

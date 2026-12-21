@@ -17,7 +17,7 @@
 //    ④ `rueckzahlungErledigen` est une QUITTANCE : elle dit qu'on ne
 //       redemandera plus rien. Cochée à tort, la créance était perdue.
 //
-//  RÈGLE POSÉE PAR WILFRID (04.09) et vérifiée ici pour chacune : rôle
+//  RÈGLE POSÉE PAR PROPRIETAIRE (04.09) et vérifiée ici pour chacune : rôle
 //  habilité, MOTIF obligatoire, verrou du mois clos, ligne de Verlauf
 //  avant/après (n°158), cloche au salarié — et rien d'effacé.
 //

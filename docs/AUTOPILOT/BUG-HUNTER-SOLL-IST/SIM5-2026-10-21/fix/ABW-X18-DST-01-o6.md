@@ -1,7 +1,7 @@
 # ABW-X18-DST-01 · geste ③ (O6) — la règle du changement d'heure entre au dictionnaire
 
 **Ligne :** O6 (les moyens, Opus 5, local) · **Branche :** `sim5/korrektur-o6`
-**Décision de Wilfrid :** CONSIGNES-SIM5.md §0 bis, les trois gestes · geste ③
+**Décision de Proprietaire :** CONSIGNES-SIM5.md §0 bis, les trois gestes · geste ③
 **Routage reçu :** `ROUTAGE.jsonl`, entrée `ABW-X18-DST-01`, de O1 vers O6
 **Prêt du dictionnaire :** `PERIMETRES-SIM5.md`, 21.10 à 21 h 20 — « chacune les
 siennes, en fin de bloc, jamais une retouche des clefs d'autrui »
@@ -12,7 +12,7 @@ ailleurs, chacun sur sa branche.
 
 ## La cause
 
-Wilfrid a tranché le 21.10 au soir : la nuit du changement d'heure se compte en
+Proprietaire a tranché le 21.10 au soir : la nuit du changement d'heure se compte en
 temps **réellement écoulé** — la nuit du 24 au 25.10.2026 dure 25 heures, celle
 de fin mars 23, et cela vaut **pour le repos comme pour la paie**.
 

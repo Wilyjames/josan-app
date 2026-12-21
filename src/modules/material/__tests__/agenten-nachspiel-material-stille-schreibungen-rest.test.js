@@ -29,7 +29,7 @@ import { materialRepository, MATERIAL_KEY } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -55,7 +55,7 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
     const { neu } = await gespielt(() => materialRepository.vorschlagEntscheiden({
       vorschlag: { key: "v-1", titel: "Rückgabe vorschlagen",
         aktion: { typ: "rueckgabe", artikelId: a.id, baustelle: "B1", menge: 1 } },
-      status: "abgelehnt", wer: "Wilfrid", notiz: "Material bleibt vor Ort" }));
+      status: "abgelehnt", wer: "Proprietaire", notiz: "Material bleibt vor Ort" }));
     ligneGeprueft(neu, "vorschlagEntscheiden");
     expect(neu[0].vorher, "la décision n'a pas d'avant — on ne sait pas d'où elle part").toBe("offen");
     expect(neu[0].nachher).toBe("abgelehnt");
@@ -65,9 +65,9 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
   it("bewegungLoeschen : annuler un mouvement est une correction — elle s'écrit", async () => {
     const a = await artikel("Rest-Weste");
     const b = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "B1", menge: 2, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
+      baustelle: "B1", menge: 2, wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" });
     const { neu } = await gespielt(() => materialRepository.bewegungLoeschen(
-      b.id, "Wilfrid", "Falsche Baustelle"));
+      b.id, "Proprietaire", "Falsche Baustelle"));
     ligneGeprueft(neu, "bewegungLoeschen");
     expect(JSON.stringify(neu[0]), "la correction ne dit pas son motif").toContain("Falsche Baustelle");
   });
@@ -75,8 +75,8 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
   it("bewegungenLeeren : vider le tableau de bord est le geste le plus lourd — il s'écrit", async () => {
     const a = await artikel("Rest-Kegel");
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "B1", menge: 1, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
-    const { neu } = await gespielt(() => materialRepository.bewegungenLeeren("Wilfrid", "Jahreswechsel"));
+      baustelle: "B1", menge: 1, wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" });
+    const { neu } = await gespielt(() => materialRepository.bewegungenLeeren("Proprietaire", "Jahreswechsel"));
     ligneGeprueft(neu, "bewegungenLeeren");
     // et le magasin est bien vide : sans cela le banc mesurerait un geste qui
     // n'a rien fait, et son verdict ne vaudrait rien.
@@ -86,7 +86,7 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
 
   it("qrEinzelKategorieSetzen : ouvrir le QR par unité s'écrit, avec son avant → après", async () => {
     const { neu } = await gespielt(() => materialRepository.qrEinzelKategorieSetzen(
-      "psa", true, "Wilfrid"));
+      "psa", true, "Proprietaire"));
     ligneGeprueft(neu, "qrEinzelKategorieSetzen");
     expect(neu[0].vorher).toBe("inaktiv");
     expect(neu[0].nachher).toBe("aktiv");
@@ -95,11 +95,11 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
   it("rueckgabeEntscheiden : la FREIGABE qui remet le matériel au stock s'écrit", async () => {
     const a = await artikel("Rest-Bock");
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "B1", menge: 3, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
+      baustelle: "B1", menge: 3, wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" });
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: a.id, baustelle: "B1",
       menge: 2, maId: "ma-1", maName: "Anna", fotoId: "f-1", zustand: "einsatzbereit" });
     const { neu } = await gespielt(() => materialRepository.rueckgabeEntscheiden(
-      { rolle: "material", id: r.id, status: "akzeptiert", wer: "Wilfrid", notiz: "geprüft" }));
+      { rolle: "material", id: r.id, status: "akzeptiert", wer: "Proprietaire", notiz: "geprüft" }));
     ligneGeprueft(neu, "rueckgabeEntscheiden");
   });
 });
@@ -108,7 +108,7 @@ describe("REJEU n°158 · material — la Rückgabe DÉPOSÉE : logée ailleurs,
   it("rueckgabeEinreichen tient sa trace dans le Journal Material, avec avant → après et la personne", async () => {
     const a = await artikel("Rest-Handschuh");
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "B1", menge: 4, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
+      baustelle: "B1", menge: 4, wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" });
     const { res, neu } = await gespielt(() => materialRepository.rueckgabeEinreichen(
       { artikelId: a.id, baustelle: "B1", menge: 2, maId: "ma-1", maName: "Anna",
         fotoId: "f-2", zustand: "einsatzbereit" }));
@@ -117,7 +117,7 @@ describe("REJEU n°158 · material — la Rückgabe DÉPOSÉE : logée ailleurs,
     // (1) 11.09.2026 — LE VERLAUF CENTRAL NE SE TAIT PLUS, et c'est dit.
     //     Ce banc gardait « en creux » le choix du 15.08 (la Rückgabe déposée
     //     n'écrit qu'au Journal Material), avec la consigne expresse : « si
-    //     quelqu'un l'y ajoute un jour, il faudra LE DIRE ». L'ordre de Wilfrid
+    //     quelqu'un l'y ajoute un jour, il faudra LE DIRE ». L'ordre de Proprietaire
     //     du 11.09 — « l'app doit être programmée de telle sorte que TOUT soit
     //     documentable » — le renverse : la DEMANDE de retour avait sa
     //     décision au journal universel (`rueckgabe_entschieden`) et pas sa

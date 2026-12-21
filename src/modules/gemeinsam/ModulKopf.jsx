@@ -5,15 +5,16 @@
 //  seine Zahlen, schon gerechnet.
 // ============================================================
 import { tt } from "../../i18n.js";
+import "./zentraleKopfKompakt.css";   // HF8 : règles seulement sous [data-kompakt] (ui:zentrale_kopf_kompakt)
 
 // REFONTE 11.2026 (canvas v32, ModulKopf.dc.html) : la pastille du sigle du Ressort, a gauche.
 // Le sigle est un attribut peint par la feuille (refonte/szene.js) : aucun texte ajoute au DOM.
 const KURZ = Object.freeze({ material: "MA", "material-qr": "MA", kraftstoff: "KS", unterkunft: "UK", fg: "FG", projekte: "PJ", mitteilungen: "KM" });
 
-export default function ModulKopf({ ueber = "", titel = "", satz = "", kennzahl = null, aktionen = [], anker = "modul" }) {
+export default function ModulKopf({ ueber = "", titel = "", satz = "", kennzahl = null, aktionen = [], anker = "modul", kompakt = false }) {
   const gesten = (aktionen || []).filter(Boolean);
   return (
-    <header className="mod-kopf" data-anker={`${anker}.kopf`}>
+    <header className="mod-kopf" data-anker={`${anker}.kopf`} {...(kompakt ? { "data-kompakt": "" } : {})}>
       {KURZ[anker] && <span className="mod-kopf-kurz" aria-hidden="true" data-kurz={KURZ[anker]} />}
       <div className="mod-kopf-text">
         {ueber && <span className="mod-kopf-ueber">{ueber}</span>}

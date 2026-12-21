@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de Wilfrid relayé par A) : « chaque Abteilung a son émoticône ». Côté Dispo, un service se montre
+// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de Proprietaire relayé par A) : « chaque Abteilung a son émoticône ». Côté Dispo, un service se montre
 // par un rond de SA couleur et un pictogramme blanc (table partagée src/lib/abteilungIkonen.js) — plus jamais d'initiales (LN, KR, EI…).
 // Le banc (app locale, ?dev=dispo&welt=komm, Geschäftsführung), à 1440 et 390 :
 //  ① Team › Postfach : chaque ligne de service porte un rond .km-abt avec son pictogramme (svg path), sans texte ; ≥ 5 services ;
@@ -7,8 +7,9 @@
 //  ③ Team › Aufgaben : une tâche d'Abteilung ne montre pas d'initiales.
 // Mutant : MUTANT=initialen (les ronds reprennent des initiales « KR ») → ROUGE.
 // Usage : node scripts/maquette/komm-abteilung-ikonen.mjs [url-dev-local]   — sortie 1 si un rouge.
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://127.0.0.1:5198";
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS)) { console.error("dev local seulement"); process.exit(2); }
 const MUTANT = process.env.MUTANT || "";

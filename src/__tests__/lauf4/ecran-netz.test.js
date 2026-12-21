@@ -1,7 +1,7 @@
 // ============================================================
 //  LAUF 4 · K9 · LA GARDE RÉSEAU DU JEU À BLANC (Wortlaut 540, Wortlaut 541).
 //
-//  Mesure du lot M3, le 12.10.2026, sur la machine de Wilfrid : le jeu à blanc
+//  Mesure du lot M3, le 12.10.2026, sur la machine de Proprietaire : le jeu à blanc
 //  ne cliquait rien et le staging recevait trois écritures à la première
 //  passe, parce que l'APP les rejoue d'elle-même en se chargeant.
 //
@@ -116,7 +116,7 @@ describe("LAUF 4 · K9 · la garde réseau du jeu à blanc", () => {
   it("⑤ la preuve est la liste des requêtes abandonnées, groupée par cible, et sans secret", () => {
     const z = (methode, host, pfad, geste, blockiert = true, abfrage = []) => ({ methode, host, pfad, geste, uhr: null, abfrage, grund: "g", blockiert });
     const b = netzBericht({
-      tag: "2026-11-26", basis: KOPIE, maschine: "PC-WILFRID", gesten: 48,
+      tag: "2026-11-26", basis: KOPIE, maschine: "PC-PROPRIETAIRE", gesten: 48,
       zeilen: [
         z("POST", "x.supabase.co", "/rest/v1/rpc/glocke_senden", "g1"),
         z("POST", "x.supabase.co", "/rest/v1/rpc/glocke_senden", "g2"),

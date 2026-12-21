@@ -47,7 +47,7 @@ export const probe = {
         await klick(page, "Lohn-Monat", { genau: true, tag: ".plan-toolbar .seg2 button" });
         await warten(2500);
         const t = await inhalt(page);
-        lu.konditionen = { saetze: (t.match(/\d{1,3}(\.\d{3})*,\d{2}\s*€/g) || []).length, hebinger: /Hebinger/.test(t), auszug: t.slice(0, 200) };
+        lu.konditionen = { saetze: (t.match(/\d{1,3}(\.\d{3})*,\d{2}\s*€/g) || []).length, hellmann: /Hellmann/.test(t), auszug: t.slice(0, 200) };
       } else lu.konditionen = { grund: n1.grund };
       // 2. Fahrgemeinschaft → Statistik : les équipages bestätigt comptent.
       const n2 = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft");

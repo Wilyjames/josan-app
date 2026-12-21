@@ -23,11 +23,11 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
-import { queryClient } from "../data/queryClient.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
+import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
+import { archivTabelleAn, archivTageLesen, archivGezieltLesen } from "./verlaufArchivTabelle.js"; /* T20 : read_from["verlauf:archiv_tabelle"], AUS = app_state par préfixe */ import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -177,7 +177,7 @@ const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // exactement le défaut qu'on corrige. Elle reste donc toujours sous les cinq
 // cents, et descend à quatre cent cinquante après chaque paquet.
 const EVENTLOG_RAND = 50;
-// 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
+// 02.09.2026 — décision de Proprietaire, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
 // s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
 const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
@@ -228,7 +228,7 @@ export function akteurErwarten(an = true) { AKTEUR_ERWARTET = !!an; }
 export function akteurWirdErwartet() { return AKTEUR_ERWARTET; }
 /** Appelée à chaque acteur qui porte un profil ; rend sa désinscription. */
 export function aufAkteur(f) { AKTEUR_HOERER.add(f); return () => AKTEUR_HOERER.delete(f); }
-export function verlaufAkteur() { return AKTEUR; }
+export function verlaufAkteur() { return AKTEUR; } import { akteurLeserSetzen } from "./akteurKarte.js"; akteurLeserSetzen(() => AKTEUR);   // T40 B : datevPersonalnr lit l'acteur sans tirer le journal
 
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -281,7 +281,7 @@ export function akteurPerson(a) {
   // textuel, mesuré deux fois en production et cité dans l'en-tête du n°159.
   // Il n'est pas quelqu'un : il s'efface au profit de l'acteur de session.
   if (/^\[object [A-Za-z]+\]$/.test(s)) return null;
-  // Q10 (02.09.2026, agents ; tranché par Wilfrid : « bug franc ») — un
+  // Q10 (02.09.2026, agents ; tranché par Proprietaire : « bug franc ») — un
   // IDENTIFIANT BRUT (0c5fz6o, p99mdwp) est nommé au n°159 parmi ce qui n'est
   // PAS une personne. Sa forme est celle de `rid()` / `uid()` : minuscules et
   // chiffres mêlés, sans espace ni ponctuation. Aucun nom ne s'écrit ainsi.
@@ -330,7 +330,7 @@ async function archivStandLesen() {
  *  abgeschnitten }`. LÈVE si la lecture échoue : un appelant qui sauvegarde
  *  ou qui efface doit savoir qu'il ne sait pas, et non recevoir une liste
  *  vide qui se lirait « il n'y en a aucune ». */
-export async function archivScheiben() {
+export async function archivScheiben() { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   return sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
 }
 
@@ -379,7 +379,7 @@ export const liveTagKey = (ts) => EVENTLOG_TAG_PRAEFIX + liveTag(ts);
 /** Les tranches vives qui existent, pour la sauvegarde et la sortie d'usine —
  *  même raison que `archivScheiben`, et elle LÈVE pour la même raison : un
  *  appelant qui sauvegarde doit savoir qu'il ne sait pas. */
-export async function liveScheiben() {
+export async function liveScheiben() { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   return sGetPraefix(EVENTLOG_TAG_PRAEFIX);
 }
 
@@ -428,7 +428,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   vorher = null, nachher = null, grund = null, dateien = null, demo = false, id = null, ts = null }) {
   const eid = id || rid();
   const ets = ts || new Date().toISOString();
-  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
+  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets }; pontGemeldet("verlauf", aktion, e); if (verlaufGanzAus()) return Promise.resolve(e);   // HOTFIX 15.11 : rien n'est écrit
   // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
   // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
   // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est
@@ -650,10 +650,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
         return oa !== ob ? oa - ob : a2.key.localeCompare(b2.key);
       })) {
         if (genug <= 0) break;
-        if (!frischGelesen(z.key)) continue;     // pas relue : on n'y touche pas
-        const raus = z.wert.slice(0, Math.min(genug, z.wert.length));
+        let wert = z.wert; if (!frischGelesen(z.key)) { const frisch = await sGet(z.key, null); if (!frischGelesen(z.key)) continue; wert = Array.isArray(frisch) ? frisch : []; } if (!wert.length) continue;   /* F3 (n°484-PAQUET, 25.10.2026 ; repris de lot-n484-paquet @0871a980d9) : `liveScheiben()` lit PAR PRÉFIXE et `sGetPraefix` ne pose AUCUNE version — `frischGelesen(z.key)` était donc toujours faux et le corps de cette boucle ne drainait JAMAIS rien : cent actes faisaient cent écritures d'archive là où le paquet de cinquante en promet deux. La garde ne se LÈVE pas, elle se MÉRITE : on relit la tranche par `sGet`, la seule porte qui pose une version ; si cette lecture-là ne vient pas du serveur (hors ligne, repli), on passe comme avant — conserver passe avant borner, une tranche non relue n'est jamais réécrite. Le coût est d'UNE lecture par tranche et par session de page, pas par acte : la version posée tient ensuite. Aucune politique d'éviction ne change : le plus vieux sort d'abord, par paquets de cinquante. */
+        const raus = wert.slice(0, Math.min(genug, wert.length));   // F3 : c'est la valeur RELUE qu'on draine, pas celle du préfixe — l'écriture qui suit (`liveKuerzen`) devient un vrai compare-and-swap contre la version qu'on vient de lire
         ueberlauf = [...ueberlauf, ...raus];
-        liveKuerzen.push({ key: z.key, rest: z.wert.slice(raus.length) });
+        liveKuerzen.push({ key: z.key, rest: wert.slice(raus.length) });
         genug -= raus.length;
         zuviel -= raus.length;
       }
@@ -715,8 +715,8 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       // puisqu'on ne la lit plus en entier. `null` = « je ne sais pas » : on
       // archive quand même (conserver passe avant alerter) et on se taira.
       const standVorher = await archivStandLesen();
-      const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
-      // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
+      const nurNeu = new Map([...nachTag].map(([k, v]) => { const da = new Set((gelesen.get(k) || []).map((x) => x && x.id).filter(Boolean)); return [k, v.filter((x) => !(x && x.id && da.has(x.id)))]; })); const echtNeu = [...nurNeu.values()].reduce((n, v) => n + v.length, 0); const standNachher = standVorher == null ? null : standVorher + echtNeu;   /* F3 bis (M4 T41, 14.11.2026 ; écart S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01, banc sim5-n484-paquet-02 ②) — LE COMPTEUR NE SUIT PLUS `ueberlauf.length`, MAIS CE QUI ENTRE VRAIMENT. `logEreignis` tourne dans `sSeriell`, qui enveloppe le rappel ENTIER dans `mitWiederholung` (dix reprises) : à la reprise, les écritures d'archive ont déjà abouti, le contenu est protégé par la déduplication par `id` (perf-0311, plus bas), mais le compteur avançait de `ueberlauf.length` à CHAQUE reprise — mesuré : 500 pour 50 entrées, et c'est le compteur qui porte le seuil d'alerte. Les entrées neuves sont donc comptées UNE fois, ici, avant la marque de franchissement, qui se décide sur le même chiffre. */
+      // 02.09.2026 — décision de Proprietaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
       // la TÊTE, donc à 4000 archives la doyenne quittait la maison sans
@@ -767,8 +767,8 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       for (const k of tage) {
         // perf-0311 : une tranche ne se réécrit que si elle CHANGE — une entrée
         // déjà archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois.
-        const da = new Set(gelesen.get(k).map((x) => x && x.id).filter(Boolean));
-        const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k)).filter((x) => !(x && x.id && da.has(x.id)));
+        // perf-0311 : la déduplication par `id` est faite une fois, au-dessus (`nurNeu`) — une entrée déjà
+        const dazu = k === letzte ? [...nurNeu.get(k), ...marke] : nurNeu.get(k);   // archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois ; le compteur suit le même chiffre
         if (dazu.length) await sSet(k, [...gelesen.get(k), ...dazu]);
       }
       // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un
@@ -938,13 +938,13 @@ export function richtigstellungsArchiv(archiv, vive = []) {
  *  rectification, et le Wochenplan réaffichait « AUSFALL · UNBEZAHLT » sans un
  *  mot — le défaut n°160 revenait tout seul. Ce point d'entrée-ci apporte les
  *  DEUX sources ; il ne réécrit rien, il retrouve la paire. */
-export async function richtigstellungenMitArchiv(bezug) {
+export async function richtigstellungenMitArchiv(bezug) { if (verlaufGanzAus()) return [];
   const vive = verlaufListe(), archiv = await richtigstellungsArchivGezielt(vive);   // W2 P16 : l'archive CIBLÉE (fin de fichier) — la même paire, sans les 33 Mo
   return richtigstellungenZu(await vive, bezug, archiv);
 }
 
 /** La fenêtre vive du KV, le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+export async function verlaufListeKv(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
@@ -1015,7 +1015,7 @@ export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-0
 // ============================================================
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null, spanne = null) {
+export async function verlaufListe(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];
   if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
   // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
   // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
@@ -1026,7 +1026,7 @@ export async function verlaufListe(domaene = null, spanne = null) {
   return tabellenTeil(domaene, spanne, liveGrenze(), null);
 }
 
-export async function verlaufArchiv(domaene = null, spanne = null) {
+export async function verlaufArchiv(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];
   if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
   return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
 }
@@ -1285,11 +1285,11 @@ function verlaufGemerkt(e, lauf) {
   // L'id est frappé HORS du try : le registre suit l'écriture même quand le
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
-  if (verlaufRejeu) return lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
+  if (verlaufRejeu) return verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
   const id = verlaufSpurId();
   let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
-  const p = lauf();
+  const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
   return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
@@ -1320,7 +1320,7 @@ async function verlaufBereit(lesen) {
 /** Rejoue les lignes qui attendent. Une ligne déjà en route est ATTENDUE, pas
  *  doublée. Rend le NOMBRE de lignes écrites pendant l'appel — ce qui a été
  *  fait, pas ce qu'on comptait faire. */
-export async function verlaufNachholen() {
+export async function verlaufNachholen() { if (verlaufGanzAus()) return;
   let n = 0;
   for (const ok of await Promise.all([...VERLAUF_UNTERWEGS.values()])) if (ok) n++;
   for (const z of verlaufOffeneListe()) {
@@ -1358,7 +1358,7 @@ export function verlaufOffen() {
 //  SIM5 · OPT-01 (23.10.2026, O4) — LE JOURNAL NE RELIT PLUS TOUTES SES
 //  TRANCHES POUR MONTRER UN MOIS.
 //
-//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  Ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
 //  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
 //  corrige ». La seule de l'app qui dépasse est
 //  `select key, value from app_state where key like $1` — 213 appels, 274 ms
@@ -1429,7 +1429,7 @@ export function spanneWeit(spanne) {
  *  lire comme avant, parce qu'amputer en silence serait pire que payer. */
 async function scheibenLesen(praefix, spanne) {
   const weit = spanneWeit(spanne);
-  return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
+  if (praefix === EVENTLOG_ARCHIV_TAG_PRAEFIX && archivTabelleAn()) return archivTageLesen(weit || {});   /* T20 */ return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
 }
 
 // ============================================================
@@ -1559,7 +1559,7 @@ const TABELLE_ALLEIN = Symbol("verlauf:tabelle-allein");
 const nachTsAbsteigend = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
 /** Les entrées de l'archive dont l'action est dans `aktionen` ou l'id dans
  *  `ids`, comme `verlaufArchiv()` les rendrait, filtrées. Tableau, jamais null. */
-export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
+export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) { if (verlaufGanzAus()) return [];
   const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
   const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
   if (!akt.size && !idSet.size) return [];
@@ -1567,7 +1567,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   let arr, luecke = false;
   try {
     if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
-    const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
+    const { zeilen, abgeschnitten } = await (archivTabelleAn() ? archivGezieltLesen : sGetPraefixMit)(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);   // T20
     if (abgeschnitten) {
       luecke = true;
       console.warn("[verlauf] archive ciblée tronquée par le plafond du serveur : " + zeilen.length + " tranches lues");
@@ -1737,7 +1737,7 @@ export function _torPauseFuerBank() { torGefallenAm = 0; }
  *  (`verlauf_gezielt`, voir verlaufTabelle.js) au lieu de feuilleter toute la
  *  fenêtre ; ailleurs, la lecture d'hier filtrée. Tableau, jamais null ; une
  *  lecture incomplète le dit (`unvollstaendig`). */
-export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) {
+export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) { if (verlaufGanzAus()) return [];
   const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
   const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
   if (!akt.size && !idSet.size) return [];
@@ -1761,3 +1761,22 @@ async function mitTabelleLesen() {
   if (DEMO || !istTeamModus()) return false;
   return !(await kvJournalOffenSicher());
 }
+
+// ============================================================
+//  L-REFUS-7 · BA01-LIB-1 (11.11.2026, TERRAIN) — HORS LIGNE, LE VERLAUF ATTEND DANS SA PROPRE FILE.
+//  Un Mitarbeiter dépose une Krankmeldung hors ligne. Le verdict « journal KV fermé à ce compte » (S1,
+//  kvJournalOffen) ne se demande pas sans réseau : il valait « ouvert », l'écriture de state:eventlog
+//  partait dans la file KV de storage, et à la reconnexion elle était rejouée en écriture DIRECTE → 403 →
+//  verweigertBeiseitelegen → « 1 Eingabe vom Server abgelehnt … Papierkorb » — alors que sa demande était
+//  enregistrée. Désormais, hors ligne (navigator.onLine === false, mode équipe), une ligne DÉJÀ déposée
+//  sur le disque (verlaufVormerken) n'est pas tentée : elle attend, le geste ne tombe pas (P084-05), et
+//  `verlaufNachholen` la rejoue au retour du réseau (événement `online`), en ligne — là où le verdict se
+//  demande et où la table (verlauf_anhaengen, idempotente par l'id) la reçoit si le KV est fermé.
+//  Une ligne que le disque n'a pas prise suit le chemin d'avant (rien ne se perd).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+function verlaufOffline() {
+  try { return !DEMO && istTeamModus() && typeof navigator !== "undefined" && navigator && navigator.onLine === false; }
+  catch { return false; }
+}
+function verlaufOfflineFehler() { return new Error("network offline — die Verlauf-Zeile wartet auf dem Gerät (verlaufNachholen)"); }

@@ -1,0 +1,38 @@
+{
+ "keys": 1008,
+ "bericht": [
+  {
+   "w": 390,
+   "legende": "5 · Beobachter passt eigene Schwellen an (3 Zeilen möglich, 1 auf Stufe 5)",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 1440,
+   "legende": "5 · Beobachter passt eigene Schwellen an (3 Zeilen möglich, 1 auf Stufe 5)",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  },
+  {
+   "w": 2560,
+   "legende": "5 · Beobachter passt eigene Schwellen an (3 Zeilen möglich, 1 auf Stufe 5)",
+   "hscroll": false,
+   "selects": 0,
+   "dates": 0,
+   "bloecke": 1,
+   "marke": true,
+   "roh": false,
+   "fehler": []
+  }
+ ]
+}

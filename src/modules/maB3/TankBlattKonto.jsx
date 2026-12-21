@@ -1,6 +1,6 @@
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkKonto » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
-// NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
+// NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs. — converti à la main depuis c009632a0d ; ne pas régénérer
 import { euro } from "../../lib/format.js"; import { tasteKlick } from "./tasteKlick.js";
 
 // Das echte Minuszeichen (U+2212), nicht der Bindestrich von euro() — wie TankMa.
@@ -8,7 +8,7 @@ const minus = (t) => String(t).replace(/^-/, "\u2212");
 const GRUND_TITEL = { lohnabzug: "Vom Lohn abgezogen", tankbeleg_differenz: "Tankbeleg-Differenz", storno_vorschuss: "Fehlendes Geld" };
 const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 
-export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege = [], onClose, onTeam }) {
+export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege = [], onClose, onTeam, saldoSatz = null }) {   // saldoSatz : HOTFIX 14.12 hotfix:tank_ma_premium_1214 H3 (fourni par TankMa sous AN ; absent = la phrase d'hier)
   const vorschlag = (lohnabzuege || []).find((l) => l.status === "vorgeschlagen") || null;
   const verlauf = [...bewegungen].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   return (
@@ -42,7 +42,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
             {vorschlag && <i className="mx-lab">
               {"LOHNABZUG VORGESCHLAGEN"}
             </i>}
-            {vorschlag ? " Die Kraftstoff-Stelle schlägt vor, die offene Differenz mit der nächsten Lohnabrechnung zu verrechnen. Fragen dazu im Chat Kraftstoff." : (saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag.")}
+            {vorschlag ? " Die Kraftstoff-Stelle schlägt vor, die offene Differenz mit der nächsten Lohnabrechnung zu verrechnen. Fragen dazu im Chat Kraftstoff." : (saldoSatz || (saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : "Kein offener Betrag."))}
           </span>
         </div>
         <h4 className="mx-nkq">

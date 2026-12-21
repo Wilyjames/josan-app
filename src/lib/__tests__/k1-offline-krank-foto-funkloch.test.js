@@ -59,11 +59,13 @@ describe("K1-OFFLINE 02-H3 · Krankmeldung mit Foto ohne Netz", () => {
   });
 
   it("④ der Dépôt des MA nutzt die Tür für die Krankmeldung, schreibt den Antrag ohne Foto und sagt es auf Deutsch", () => {
-    expect(APP).toMatch(/if\(typ==="krank"\)auOhneNetz=!\(await anhangOderOhneNetz\(fid,payload\.fileAtt\)\)\.gespeichert;/);
-    expect(APP).toMatch(/if\(!auOhneNetz\)\{payload\.fileId=fid;payload\.fname=payload\.fileAtt\.name;\}delete payload\.fileAtt;/);
-    expect(APP).toMatch(/if\(auOhneNetz\)return toast\(KRANK_AU_OHNE_NETZ_TEXT,"warn"\);/);
+    // ma-audit-fix-1208 (G2, M3 08.12.2026) — BANC ADAPTÉ SUR SON MOTIF : la même porte sert aussi Sonstige et Vorschuss
+    // (ANHANG_OHNE_NETZ_TYPEN) ; la Krankmeldung garde SON mot (auOhneNetz, KRANK_AU_OHNE_NETZ_TEXT) ; la porte rend un verdict.
+    expect(APP).toMatch(/if\(ANHANG_OHNE_NETZ_TYPEN\.includes\(typ\)\)\{const an=await anhangOderOhneNetz\(fid0,payload\.fileAtt[^)]*\)\);if\(an\.gespeichert\)fid=an\.id\|\|fid0;else if\(typ==="krank"\)auOhneNetz=true;/);
+    expect(APP).toMatch(/if\(!auOhneNetz&&!dokOhneNetz\)\{payload\.fileId=fid;payload\.fname=payload\.fileAtt\.name;\}delete payload\.fileAtt;/);
+    expect(APP).toMatch(/if\(auOhneNetz\)return toast\(KRANK_AU_OHNE_NETZ_TEXT,"warn"\),\{ok:true\};/);
     // Der Toast kommt NACH dem Schreiben (Tor) und der Glocke — der Antrag ist geschrieben.
-    const i = APP.indexOf("auOhneNetz=!(await anhangOderOhneNetz(");
+    const i = APP.indexOf("await anhangOderOhneNetz(fid0,");
     expect(i).toBeGreaterThan(0);
     expect(APP.indexOf("await abwesenheitTor.erfassen({neu,schreibe:setAntraege})", i)).toBeGreaterThan(i);
     expect(APP.indexOf("if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT", i)).toBeGreaterThan(APP.indexOf("await abwesenheitTor.erfassen({neu,schreibe:setAntraege})", i));

@@ -51,6 +51,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { effektiveZelle } from "../../lib/woche.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { personDerZelle } from "./logic.js";
+import { austragGrund } from "../../lib/planung/bestaetigteSchichtSchutz.js";   // R9 (19.11) : le motif d une case vidée, sous planung:bestaetigte_schicht_schutz_1119
 
 /** La personne EFFECTIVE d'une cellule de jour, fiche comprise.
  *
@@ -191,6 +192,10 @@ export const ENTZUG_GRUND = {
 /** Le motif du retrait, pour un `wechsel` rendu par `empfaengerWechsel`.
  *  Jamais vide : un retrait sans motif est un retrait muet. */
 export const entzugGrund = (wechsel) => {
+  // R9 (19.11) · planung:bestaetigte_schicht_schutz_1119 (AUS) : AN, une case VIDÉE a son
+  // propre motif (bestaetigteSchichtSchutz.js `austragGrund`) ; AUS, rien ne change.
+  const aus = austragGrund(wechsel);
+  if (aus) return aus;
   const wegen = (wechsel && wechsel.wegen) || "";
   return (wegen === "abgerechnet" || wegen === "gemeldet")
     ? ENTZUG_GRUND[wegen] : ENTZUG_GRUND.standard;

@@ -7,7 +7,7 @@
 //  `state:qualis` réunis (défaut C4), le Fuhrpark, les Anträge, l'Aushang, les
 //  Berichte ; la paie EN DERNIER parmi les domaines anciens ; l'Unterkunft à
 //  part, puisqu'elle n'a rien à migrer (C10). L'ordre définitif est la
-//  décision ② de Wilfrid (§15) : elle n'est pas tombée (Q-Datencenter ① ne
+//  décision ② de Proprietaire (§15) : elle n'est pas tombée (Q-Datencenter ① ne
 //  tranche que la bascule de lecture, et la refuse). Ce fichier suit donc la
 //  recommandation du concept, et le rapport le met dans `offen`.
 //

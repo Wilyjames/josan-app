@@ -6,7 +6,7 @@
 //    node scripts/handbuch/einfuehrung-bilder.mjs de plan,antr     reprise
 //    JOSAN_GERAETE=pc node scripts/handbuch/einfuehrung-bilder.mjs  un appareil
 //
-//  Demandes de Wilfrid (24.09.2026) : une Einleitung du profil Mitarbeiter
+//  Demandes de Proprietaire (24.09.2026) : une Einleitung du profil Mitarbeiter
 //  avec le maximum de photos, cinq rappels pour la semaine avant le
 //  lancement du 05.10 ; en allemand, turc et anglais, en insistant sur le
 //  CHOIX DE LA LANGUE. Puis, le soir : « les captures c'est à la fois sur
@@ -44,7 +44,7 @@ const OUT = process.env.JOSAN_EINF_OUT || resolve(ICI, "../../docs/handbuch/einf
 // (`?dev=dispo`, plus bas) et non le sol de staging : l'ancien nom n'y existe
 // plus, et la capture s'arrêtait sur « Profil introuvable ». C'est la MÊME
 // personne, renommée ; la ligne 273 échoue bruyamment si elle change encore.
-const PERSONNE = process.env.JOSAN_MA || "Dorian Hellmann";
+const PERSONNE = process.env.JOSAN_MA || "Enno Sandmark";
 const LANGUES = (process.argv[2] || "de,tr,en").split(",").map((s) => s.trim()).filter(Boolean);
 const NUR = process.argv[3] ? new Set(process.argv[3].split(",").map((s) => s.trim())) : null;
 const GERAETE = (process.env.JOSAN_GERAETE || "tel,pc").split(",").map((s) => s.trim());

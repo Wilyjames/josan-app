@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — Wilfrid : « on doit pouvoir bien cropper la photo avant de la mettre… bien centrer ;
+//  09.11.2026 · KOMM-12 — Proprietaire : « on doit pouvoir bien cropper la photo avant de la mettre… bien centrer ;
 //  pourquoi quand je mets une photo ça la noircit ? »
 //  ① CAUSE du noir : compressImage dessinait sur un canvas VIDE puis sortait un JPEG — le transparent d'un PNG
 //     devenait noir. Le recadrage peint le carré en BLANC avant l'image (rouge sur l'ancien chemin).
@@ -54,7 +54,7 @@ describe("KOMM-12 · recadrer la photo de groupe, sans noircir", () => {
       expect(s, f).not.toMatch(/compressImage\(f, 256, 0\.85\)/);
     }
   });
-  it("Wilfrid (« trop petit ») : le carré de recadrage suit l'écran, de 240 à 440 px (plus 260 figé)", async () => {
+  it("Proprietaire (« trop petit ») : le carré de recadrage suit l'écran, de 240 à 440 px (plus 260 figé)", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../BildZuschnitt.jsx", import.meta.url), "utf8");
     expect(src).toContain("Math.max(240, Math.min(440, window.innerWidth - 68, window.innerHeight - 300))");   // audit 11.11 (G12) : 68 = le cadre (16 + 18 de chaque côté), plus 64 — bornes inchangées

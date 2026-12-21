@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
 import { sGet } from "../../lib/storage.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
@@ -238,17 +238,19 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
     };
     const aktion = (fn) => async (...args) => {
       const r = await fn(...args);
-      refresh();
+      if (aktionWartetAn()) await dreiQuellenNeuLesen(); else refresh();   // ST-11 (41) : EIN = l'action rend la main après la relecture des 3 files
       return r;
     };
     return {
       laedt: q.isLoading,
+      // M3 audit-fix 08.12 (16) : une lecture tombée rendait LEER — l'écran affichait 0 € comme un vrai total. L'erreur se dit.
+      fehler: q.isError && !q.data ? (q.error || true) : null,   // M3 (08.12) : des données déjà en cache restent à l'écran ; seule une lecture sans rien la remplace
       zuordnungen: daten.zuordnungen,
       eigeneKosten: daten.eigeneKosten,
       papierkorb: daten.papierkorb || [],
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
-      alleKosten: daten.alleKosten,
+      alleKosten: daten.alleKosten, fahrzeugPlan: daten.fahrzeugPlan || null,   // c-stat 02 (11.11.2026) : le plan des véhicules (EXT-01, 28.10) n'était jamais rendu par ce hook — la règle « coûts du véhicule sur les chantiers de ses jours planifiés » n'agissait qu'au Wirtschaftsbuch, pas à l'écran
       abgeleiteteKosten: daten.abgeleiteteKosten || [],
       echterKraftstoff: daten.echterKraftstoff || new Set(),
       lagerwert: daten.lagerwert || 0,
@@ -271,5 +273,22 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
       kostenmodellZuruecksetzen: aktion((a) => statistikRepository.kostenmodellZuruecksetzen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.error]);
+}
+
+// ============================================================
+//  ST-11 (train 41, C2b Statistik) — interrupteur `statistik.aktion_wartet_relesen`
+//  (fiche docs/schalter/statistik-aktion-wartet-relesen.md). Code neuf en FIN de fichier :
+//  ce fichier est cité par numéro de ligne (drehbuch).
+//  AUS (défaut) : une action de useStatistik lance la relecture de statistik, verwaltung et fuhrpark
+//  et rend la main tout de suite ; l'écran peut montrer un instant les chiffres d'avant.
+//  EIN (« an ») : l'action attend que les 3 files soient relues avant de rendre la main.
+//  Une relecture qui échoue ne fait pas échouer l'action (l'écriture est faite) : elle reste à l'écran de la file.
+// ============================================================
+export const AKTION_WARTET_SCHALTER = "statistik.aktion_wartet_relesen";
+export const AKTION_QUELLEN = [["statistik"], ["verwaltung"], ["fuhrpark"]];
+function aktionWartetAn() { try { return schalterAn(AKTION_WARTET_SCHALTER); } catch { return false; } }
+export async function dreiQuellenNeuLesen(qc = queryClient) {
+  await Promise.all(AKTION_QUELLEN.map((queryKey) => Promise.resolve()
+    .then(() => qc.invalidateQueries({ queryKey })).catch(() => {})));
 }

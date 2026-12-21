@@ -111,13 +111,14 @@ describe("S009-1 — la demande de correction dit sa panne, comme sa voisine", (
 
   it("⭐ `anfrage` a maintenant un `catch`, et il MONTRE la panne", () => {
     expect(anfrage).toContain("} catch (e) {");
-    expect(anfrage).toContain("setFehler(String((e && e.message) || e));");
+    // T44-I1 (16.11, M6.DIAG) : fehler:klartext_breit enveloppe le motif ; la panne est toujours MONTRÉE, élargie en clair.
+    expect(anfrage).toContain("setFehler(klartextBreit(String((e && e.message) || e)));");
   });
 
   it("⭐ la symétrie avec sa voisine est rétablie — mot pour mot", () => {
     // C'est la mesure qui compte : le défaut était l'ASYMÉTRIE entre deux
     // portes qui font le même genre d'acte dans le même écran.
-    const motif = "setFehler(String((e && e.message) || e));";
+    const motif = "setFehler(klartextBreit(String((e && e.message) || e)));";
     expect(bestaetigen, "la référence").toContain(motif);
     expect(anfrage, "et désormais l'autre aussi").toContain(motif);
   });
@@ -148,7 +149,7 @@ describe("S010-4 — les deux gestes du panier disent leur panne", () => {
   for (const [nom, corps] of [["verwerfenBestaetigen", verwerfen], ["wiederherstellen", wieder]]) {
     it(`⭐ ${nom} attrape la panne et la montre`, () => {
       expect(corps).toContain("} catch (e) {");
-      expect(corps).toContain("if (lebt.current) setFehler(String((e && e.message) || e));");
+      expect(corps).toContain("if (lebt.current) setFehler(klartextBreit(String((e && e.message) || e)));");
     });
 
     it(`⭐ ${nom} ne lit plus \`r.refus\` sans garde`, () => {
@@ -168,7 +169,7 @@ describe("S010-4 — les deux gestes du panier disent leur panne", () => {
 
   it("⭐ la symétrie avec `uebertragen` est rétablie — c'est la référence du fichier", () => {
     expect(uebertragen, "la voisine avait déjà les deux").toContain("} catch (e) {");
-    expect(uebertragen).toContain("if (lebt.current) setFehler(String((e && e.message) || e));");
+    expect(uebertragen).toContain("if (lebt.current) setFehler(klartextBreit(String((e && e.message) || e)));");
   });
 
   it("le relevé se refait après chaque geste réussi", () => {

@@ -5,7 +5,7 @@
 //  Depuis le n°403 aucune porte d ecran n ecrit l ancien format : la
 //  migration `personalakteTrennen` rendait `{ verschoben: 0 }` partout, et la
 //  fonction « Personalakte trennen » n avait aucun temoin (PLAN-42 fiche 42).
-//  Decision de Wilfrid : une semence P- (saat.js, 6 bis ; panneau `?saat=1`)
+//  Decision de Proprietaire : une semence P- (saat.js, 6 bis ; panneau `?saat=1`)
 //  depose UNE piece a l ancien format pour une personne d essai, la migration
 //  la deplace, la purge la retire. L application ne change pas.
 //
@@ -160,8 +160,8 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
     expect(PANEL).toContain("sagen(`Personalakte purgiert: ${r.verwaltung} aus Verwaltung, ${r.personalakte} aus der Personalakte`);");
     expect(M4).toMatch(/\/\^Personalakte \.\* : 1 Dokument im alten Format\//);
     expect(M4).toMatch(/\/\^Personalakte purgiert:\//);
-    expect(SAAT).toContain("la piece de la semence est deja dans state:verwaltung");
-    expect(M4).toMatch(/\/deja dans state:verwaltung\//);
+    expect(SAAT).toContain("Das Saat-Dokument liegt schon in state:verwaltung");   // SPRACHE 1218 : le motif dit en allemand
+    expect(M4).toMatch(/\/schon in state:verwaltung\//);
     // ordre : semer, mesurer, purger
     const anker = M4.slice(M4.indexOf('"master-personalakte-trennen": async'));
     const i1 = anker.indexOf("akteSaatPosieren(page, o)"), i2 = anker.indexOf("personalakteMessen(page, o, saat)"), i3 = anker.indexOf("akteSaatRaeumen(page, o)");

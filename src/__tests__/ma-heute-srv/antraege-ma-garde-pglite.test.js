@@ -186,7 +186,8 @@ describe("250600 · state:antraege — le MA dépose, répond, reprend ; il ne j
     const au = (fileId) => an("k1", (a) => ({ ...a, fileId, fname: "AU.pdf", auNachgereicht: { am: "2026-11-08T05:00:00Z", von: "Anna Muster" }, auVorhanden: true }));
     expect(await ma(au("au-nirgends")), "pièce absente").toMatch(/nur durch/);
     expect(letzterCode).toBe("42501");
-    expect(await ma(au("au-bert")), "pièce de Bert").toMatch(/nur durch/);
+    // M3 30.11 (20261130190000) : la pièce d'un autre est refusée dès trg_15 (« fremde Datei »), avant trg_15v
+    expect(await ma(au("au-bert")), "pièce de Bert").toMatch(/nur durch|state:antraege: fremde Datei/);
     expect(letzterCode).toBe("42501");
     expect((await zeile("k1")).fileId).toBeUndefined();
     expect(await ma(au("au-neu")), "sa pièce").toBeNull();

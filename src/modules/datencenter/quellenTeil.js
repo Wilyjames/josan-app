@@ -139,3 +139,43 @@ export function quellenFuerKategorie(kat, overlayDokumente = null) {
   }
   return [...set].sort();
 }
+
+// ============================================================
+//  14.11.2026 · TRAIN 41 · B3 (audit G5, 22-1, 22-4) — LES SOURCES DES
+//  CATÉGORIES QU'UN PROFIL PEUT VOIR, ET PAS UNE DE PLUS.
+//
+//  LE DÉFAUT. L'écran sans catégorie lisait les seize sources pour tout
+//  profil — la paie, l'AU et la Personalakte comprises — puis le voile
+//  (`nurSichtbareKategorien`) les cachait DANS LE NAVIGATEUR. Les pièces
+//  étaient donc descendues chez quelqu'un qui n'avait pas le droit de les
+//  lire : un voile n'est pas un droit.
+//
+//  CE QUI EST FAIT. L'union des sources de chaque catégorie visible
+//  (`quellenFuerKategorie`, reclassements de la couche d'affichage compris).
+//  Une catégorie que l'on ne sait pas borner → `null` : on lit tout, comme
+//  avant. On ne retire JAMAIS une pièce que l'on devait montrer.
+// ============================================================
+
+/** L'union des sources des catégories données. `null` = ne pas borner (tout lire). */
+export function quellenFuerKategorien(kategorien, overlayDokumente = null) {
+  if (!Array.isArray(kategorien) || !kategorien.length) return null;
+  const set = new Set();
+  for (const kat of kategorien) {
+    const q = quellenFuerKategorie(kat, overlayDokumente);
+    if (!q) return null;                       // une seule catégorie non bornable → tout lire
+    for (const x of q) set.add(x);
+  }
+  return [...set].sort();
+}
+
+/** L'interrupteur de B3 : `datencenter:nur_sichtbare_quellen` (AUS au 41). */
+export const DATENCENTER_SICHTBARE_QUELLEN = "datencenter:nur_sichtbare_quellen";
+
+/**
+ *  La borne de l'écran SANS catégorie choisie. `an` vient de l'interrupteur :
+ *  ÉTEINT → `null`, c'est-à-dire la lecture d'avant, inchangée.
+ */
+export function quellenFuerSicht(kategorien, overlayDokumente, an) {
+  if (!an) return null;
+  return quellenFuerKategorien(kategorien, overlayDokumente);
+}

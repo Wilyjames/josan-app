@@ -54,7 +54,7 @@
    C  bueroLohnMonat paie une ecriture NON validee
          1 rouge  / 29 verts        -- la clause de la revue, seule
    D  UN SEUL CENTIME de trop dans le brut  (eff.net/60*rate + 0.01)
-        16 rouges / 14 verts        -- LE COEUR DE LA REGLE DE WILFRID :
+        16 rouges / 14 verts        -- LE COEUR DE LA REGLE DE PROPRIETAIRE :
                                       un centime ne passe pas
    E  abzuegeJeMitarbeiter oublie le filtre du MOIS
          1 rouge  / 29 verts        -- la retenue d un autre mois, seule
@@ -156,7 +156,7 @@
    JE NE L AI PAS APPLIQUE, et ce n est pas un oubli : src/lib/format.js est
    HORS de mon perimetre, et le gel de n°482 a ete pose par un autre lot pour
    prouver qu un remaniement ne changeait rien — pas pour trancher la regle du
-   demi. Trancher, c est une decision ; elle est a Wilfrid, et elle est
+   demi. Trancher, c est une decision ; elle est a Proprietaire, et elle est
    maintenant chiffree.
 
 ## 8. Vert final de la seconde passe

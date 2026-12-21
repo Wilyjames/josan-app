@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — UN CLIC QUI DIT « OUVRIR » DOIT OUVRIR.
+//  23.10.2026 · Wortlaut de Proprietaire — UN CLIC QUI DIT « OUVRIR » DOIT OUVRIR.
 //
 //  « tout ce qui est upload dans l app doit pouvoir etre visible
 //  etreouvrable..lorsquon clik dessus..par la dispo ou par le mitarbeiter »
-//  (Wilfrid, 23.10.2026).
+//  (Proprietaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ. La maison a la bonne visionneuse depuis longtemps
@@ -77,7 +77,7 @@ export async function dateiOeffnenGeste(fileId, name, { lesen = getFile, toast, 
   // Le NOM vient de l'écran quand il en a un (`fname` du rec, titre de la
   // ligne) : celui du binaire est parfois `blob`, et un en-tête d'aperçu qui
   // dit « blob » ne nomme rien à personne.
-  return { ...f, name: name || f.name || tt("Dokument") };
+  return { ...f, name: name || f.name || tt("Dokument"), fileId: id };   // HF22 : la pièce dit sous quelle id elle est rangée (l'outil « LN drehen » la relit au magasin)
 }
 
 /**

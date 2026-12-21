@@ -27,15 +27,16 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
-// 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
+// 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
 // que le Statistik-Modul (statistik/sammler.js) pour « cette Zuordnung
 // compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
 // (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
 // diverger au premier champ ajouté au sidecar `state:tankbelegzuordnung`.
-import { istZuordnungFreigegeben } from "../kraftstoff/logic.js";
+import { istZuordnungFreigegeben } from "../kraftstoff/logic.js"; import { startAbweichungText } from "../kraftstoff/startAbweichung.js";   // HOTFIX 10.12
+import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
 // défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
@@ -183,7 +184,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // dérivé du plan (507) et rangé dans la Dokumentenablage fait foi :
       // la Schicht N'EST PLUS « ohne LN », elle est « zur Unterschrift » ou
       // « unterschrieben ». Un rec (déposé, refusé, accepté) garde la main.
-      const roh = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
+      const roh = boxNeuer ? "akzeptiert" : lnStatusListe(rec, planX);
       const dokument = roh === "angefordert" ? abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)) : null;
       const lnStatus = dokument ? dokument.lnStatus : roh;
       const reFlag = isX(D.re);
@@ -191,7 +192,11 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;
       // SEUL un jour Storniert n'exige aucun Nachweis. (≠ zaehlt, qui exempte à tort
       // les Ausfall unbezahlt/offen.)
-      const nachweisPflichtig = clean(D.status) !== "Storniert";
+      // m-L1 (i), 07.11.2026 : règle du LN-MANAGER et de la FACTURATION
+      // (Wortlaut 55, 42) — volontairement ≠ `lnGrund` (règle du Sakra, qui
+      // exclut l'Ausfall, le futur et le non confirmé). Ne pas aligner : voir
+      // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
+      const nachweisPflichtig = !istStorniert(D.status);   // A3-lib-09 : « storniert » plié (décision M4 …b7a2 / chef-39 …rblh) ; règle m-L1 inchangée
       out.push({
         bi, d, key,
         title: (b.titles && b.titles[d]) || fallback,
@@ -390,7 +395,7 @@ export const boxKey = (tag, bi) => `${tag}|${bi}|box`;
 //  08.10.2026 · WORTLAUT 516 — LE LEISTUNGSNACHWEIS DÉRIVÉ DU PLAN COMPTE.
 //
 //  « ouvre le server...tume montre comment unterschreiben..il ya pasl
-//  ecran....ce que u vois n est que pour la demo.. » (Wilfrid, CEO, 17 h 25).
+//  ecran....ce que u vois n est que pour la demo.. » (Proprietaire, CEO, 17 h 25).
 //  Mesuré sur la production : huit Leistungsnachweise dérivés (507) étaient
 //  rangés dans la Dokumentenablage, et l'écran comptait « 35 OHNE LN »,
 //  parce qu'il ne lisait que state:ln, le magasin des FICHIERS déposés.
@@ -418,13 +423,14 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
-  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
+  const nurKreuz = alleGecoched && lnPlanxZuPruefenAn() && !recs.some((r) => r && LN_AKZEPTIERT_ST.includes(r.st));   // L3 v2 : AN → des croix sans pièce acceptée ne valent pas acceptation
+  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz)))
     return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
   const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
   const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
-  if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
+  if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" }; if (nurKreuz) return { lnStatus: "eingereicht", boxRec, quelle: "" };   // L3 v2 : zu prüfen
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
   const stuecke = tage.map((d) => abgeleiteterLn(abgeleitete, sidFuer(((b.days && b.days[d]) || {}).sid, week.tag, bi, d)));
@@ -455,7 +461,9 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
     // exigent un Nachweis = tous SAUF Storniert (un Ausfallschicht payé OU non
     // reste dû ; seul Storniert n'exige aucun Nachweis/Zuordnung).
-    const zaehlendTage = aktiveTage.filter((d) => clean((b.days[d] || {}).status) !== "Storniert");
+    // m-L1 (i), 07.11.2026 : même règle que `nachweisPflichtig` (Wortlaut 55,
+    // 42 : l'Ausfall reste facturé), volontairement ≠ `lnGrund` du Sakra.
+    const zaehlendTage = aktiveTage.filter((d) => !istStorniert((b.days[d] || {}).status));   // A3-lib-09 : plié (M4 …b7a2) ; règle m-L1 inchangée
     const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
     const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
     const von = dayDate(week.monday, vonD), bis = dayDate(week.monday, bisD);
@@ -504,7 +512,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
         uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
         statusLabel: statusWirkung(D.status).label || D.status || "",
         zaehlt: !!dz, planX: isX(D.ln), reFlag: isX(D.re),
-        lnStatus: mapStatus(rec, isX(D.ln)),
+        lnStatus: lnStatusListe(rec, isX(D.ln)),
         title: (b.titles && b.titles[d]) || fallback,
       };
     });
@@ -605,7 +613,7 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     const aktiv = tagNachweisbar(b, d);
-    if (!aktiv || clean(D.status) === "Storniert") continue;
+    if (!aktiv || istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const iso = dd ? isoDay(dd) : null;
     if (iso && iso >= lo && iso <= hi) out.push(d);
@@ -648,7 +656,7 @@ export function reTageDesBlocks(week, bi, quellen = []) {
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     if (!(tagNachweisbar(b, d))) continue;
-    if (clean(D.status) === "Storniert") continue;
+    if (istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const t = dd ? isoDay(dd) : null;
     const gedeckt = quellen.some((q) => {
@@ -923,6 +931,8 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         belegBetrag: b.belegBetrag, betragGesendet: b.betragGesendet,
         status: b.status || "eingereicht", createdAt: b.createdAt || "",
         fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
+        // HOTFIX 10.12 : départ ≠ Wohnadresse — le LN-Manager voit l'adresse et le Grund (clé kraftstoff:start_abweichung_grund_1210 ; AUS : "")
+        startAbweichung: startAbweichungText(anf) ? { text: startAbweichungText(anf), startAdresse: (anf && anf.startAdresse) || "", wohnadresse: (anf && anf.startAbweichung && anf.startAbweichung.wohnadresse) || "" } : null,
         // Attribution à un/des Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
         // → un même Kasten, avec note ; §131/§139 : un Tankbeleg peut couvrir
         // plusieurs Kästen par Leistungszeitraum ou par A-Nummer).
@@ -934,7 +944,7 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         zrVon: z ? z.zr_von || null : null, zrBis: z ? z.zr_bis || null : null,
         anr: z ? z.anr || null : null,
         zugeordnet: ziele.length > 0,
-        // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+        // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
         // MORTE. `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen`
         // existent (managementRepository.js), mais AUCUN écran ne les
         // appelait — ce mapping-ci ne rendait même pas `z.automatisch`/
@@ -978,7 +988,7 @@ export const VERLAUF_LABEL = {
   ln_zeitraum_manuell:    { label: "LN-Zeitraum manuell zugeordnet", ic: "🗓", farbe: "blue" },
   ln_zeitraum_alle:  { label: "LN-Zeitraum auf alle Baustellen angewendet", ic: "🗓", farbe: "green" },
   ln_erhalten:       { label: "LN als erhalten markiert", ic: "📱", farbe: "green" },
-  ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" },
+  ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" }, ln_gedreht: { label: "LN gedreht", ic: "↻", farbe: "blue" },   // HF22 (17.11.2026) : modules/ln/lnDrehen.js
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
   sakra_angeschrieben: { label: "Sakra angeschrieben", ic: "📨", farbe: "amber" },
   datei_geloescht:   { label: "Datei gelöscht", ic: "🗑", farbe: "amber" },
@@ -1021,7 +1031,7 @@ export const verlaufMeta = (aktion) =>
 //  MÊME A-NUMMER sur le Einsatzzeitraum programmé, lors de l'upload du
 //  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
 //
-//  Décisions actées avec Wilfrid : regroupement = NOM **ET** A-Nummer (les
+//  Décisions actées avec Proprietaire : regroupement = NOM **ET** A-Nummer (les
 //  deux) ; Einsatzzeitraum = DATES LIBRES von→bis.
 //
 //  Pourquoi une fonction à part : les attributions groupées existantes
@@ -1118,4 +1128,17 @@ function neuesteZuerst(recs) {
   return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
     .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
     .map(([r]) => r);
+}
+
+/** M10-B2 (04.12) — LES JOURS QU'UNE ACCEPTATION COCHE (akzeptieren, alsErhalten) :
+ *  chaque jour zählend du Zeitraum ET le jour de la clé, comme `hakenTageZurueck`
+ *  les retire. Un Zeitraum qui ne touche aucun jour du Kasten rend [] (l'appelant
+ *  retombe alors sur le seul jour de la carte, comme hier). */
+export function hakenTageAkzeptanz(week, bi, key, zeitraum) {
+  if (!zeitraum || !zeitraum.von || !zeitraum.bis) return [];
+  const tage = new Set(tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis));
+  if (!tage.size) return [];
+  const eigen = Number(String(key || "").split("|")[2]);
+  if (Number.isInteger(eigen) && eigen >= 0 && eigen < 7) tage.add(eigen);
+  return [...tage].sort((a, b) => a - b);
 }

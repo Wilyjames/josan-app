@@ -23,7 +23,7 @@
 
 Banc existant réécrit aussi strict : `src/__tests__/hotfix-0211-ma-kw-aktuell.test.js:21` (condition de l'en-tête, P001-2) ; `smart-h-woerterbuch-schirm.test.jsx` (par l'audit, plus strict).
 
-## Décisions tranchées (délégation de Wilfrid du 10.11 / ordre du 11.11)
+## Décisions tranchées (délégation de Proprietaire du 10.11 / ordre du 11.11)
 - **D1** : la Nachtschicht d'hier reste « la » Schicht jusqu'à sa fin (`lage.naechste`) — révisé par P001-2 ; alternative écartée : statu quo (« Heute frei » en plein service).
 - **D2** : après la fin de la Schicht du jour, `naechste` passe à la suivante ; le héros réel (HeuteHeld, maHeute) garde la Schicht du jour en phase « nach » jusqu'à minuit.
 - **P071-2** : « Heute im Einsatz » ajoute les Nacht de la veille encore en cours (rangées au jour où elles commencent).

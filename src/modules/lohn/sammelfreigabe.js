@@ -66,7 +66,7 @@ function dokumentGrund({ ma, name, vw, sd, lohnRes, jetzt }) {
   const typen = vw.dokumentTypen || [];
   const p = lohnRes
     ? maPlanbarFuerEinsaetze(docs, typen, gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt, { maId: ma.id })
-    : maPlanbar(docs, typen, funktionenVon(ma, vw.maFunktionen), jetzt, sd, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+    : maPlanbar(docs, typen, funktionenVon(ma, vw.maFunktionen), jetzt, sd, { maId: ma.id, lohn: true });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
   if (!p || p.planbar) return null;
   return lohnDokumentSperrText(ma.name || ma.id, p.gruende);
 }

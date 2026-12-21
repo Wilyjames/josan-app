@@ -92,7 +92,7 @@ D. STRUCTURES DE src/legacy/App.jsx A CHANGER, LIGNE PAR LIGNE (je n y ai pas to
 
 1. App.jsx:3986 a 3988, le site d appel <UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter} baustellen={...} baustellenAdr={data.stammdaten.baustellenAdr||{}} weeks={data.weeks} toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"} drole={drole}/>. AUCUN CHANGEMENT REQUIS : l ecran vit dans UnterkunftBereich et se nourrit des props deja passees. A revoir seulement si une de ces props est renommee.
 2. App.jsx:2512, NAVG, groupe « UNTERKUNFT & FAHRTEN », entree ["unterkunft","Unterkunft",I.box]. AUCUN CHANGEMENT : le concept veut la decision comme premier ONGLET du module, pas comme entree de menu.
-3. App.jsx:7276 a 7288, la colonne maison de l Einsatztabelle (stufeText puis uhTitel). A CHANGER SI Wilfrid veut que la colonne mene a la decision : quand stufe vaut "fehlt" ou "pruefung", ajouter dans la cellule un bouton qui appelle le meme setView("unterkunft") que le menu, avec son title qui dit pourquoi. C est le SEUL changement dont la decision a besoin dans App.jsx, et il est facultatif.
+3. App.jsx:7276 a 7288, la colonne maison de l Einsatztabelle (stufeText puis uhTitel). A CHANGER SI Proprietaire veut que la colonne mene a la decision : quand stufe vaut "fehlt" ou "pruefung", ajouter dans la cellule un bouton qui appelle le meme setView("unterkunft") que le menu, avec son title qui dit pourquoi. C est le SEUL changement dont la decision a besoin dans App.jsx, et il est facultatif.
 4. App.jsx:4784 et 4785, return maHausStatus({maStart:startVon(nmw), baustellenAdr:bAdr, regeln:ukRegeln}).stufe. AUCUN CHANGEMENT : maHausStatus reste la reponse rapide de la colonne. Si la colonne doit un jour montrer l URGENCE, importer entscheidungFuerMitarbeiter depuis ../modules/unterkunft/index.js plutot que recopier le calcul (lecon du numero 99, le quatrieme lecteur du meme fait).
 5. App.jsx:243 a 248, la liste d import depuis ../modules/unterkunft/index.js. A ETENDRE seulement si le point 3 ou le point 4 est fait : ajouter entscheidungFuerMitarbeiter et, le cas echeant, unterkunftEntscheidungRepository. La facade les exporte deja.
 
@@ -117,7 +117,7 @@ F. RECETTE (registre F7, a jouer sur ordinateur PUIS a 375 px, dans les deux the
 
 ## Ce qui reste ouvert
 
-1. L ATTERRISSAGE. Le concept dit « Unterkunft-Entscheidung entre dans Unterkunft comme premier onglet ». Je l ai mis en PREMIERE POSITION mais l ecran d arrivee reste l Uebersicht. Deplacer un atterrissage sans le dire ferait passer un choix pour une consequence : a Wilfrid de trancher. Une ligne a changer dans UnterkunftBereich.jsx (useState("uebersicht")).
+1. L ATTERRISSAGE. Le concept dit « Unterkunft-Entscheidung entre dans Unterkunft comme premier onglet ». Je l ai mis en PREMIERE POSITION mais l ecran d arrivee reste l Uebersicht. Deplacer un atterrissage sans le dire ferait passer un choix pour une consequence : a Proprietaire de trancher. Une ligne a changer dans UnterkunftBereich.jsx (useState("uebersicht")).
 
 2. LA DISTANCE « berechnet » SE PAIE D UN CLIC. Elle vient de distanceKm (src/lib/geo.js, Nominatim puis OSRM), un itineraire a la fois, sur demande, parce qu une liste de vingt cas declencherait vingt appels reseau a l ouverture. Le concept confie a Kraftstoff le « kilometrage par Einsatz pour le LNW et Unterkunft » (table du concept, ligne Kraftstoff, F7 et U13) : le jour ou ce kilometrage existe, le prop routeKm le lira et le clic disparait. Non fait ici, nomme.
 
@@ -129,7 +129,7 @@ F. RECETTE (registre F7, a jouer sur ordinateur PUIS a 375 px, dans les deux the
 
 6. LE PARTAGE DE CHAMBRE EST CALCULE MAIS PAS MONTRE. zimmerTeilenPruefen est ecrit, prouve et exporte, avec ses cinq refus nommes. L ecran ne pose pas encore la question, parce que le module n a ni chambres ni lits : le Konzept 07.08, regle 20, dit « pas un systeme hotelier », et le nombre de lits libres est global. Poser la question sans ce modele donnerait une reponse que rien ne fonde.
 
-7. anreiseVorabend ET abreiseFolgetag sont des entrees de naechteRechnen, prouvees au banc, mais aucun champ de l ecran ne les nourrit encore : le plan ne dit pas qu une equipe arrive la veille. A decider avec Wilfrid ou cette information se saisit.
+7. anreiseVorabend ET abreiseFolgetag sont des entrees de naechteRechnen, prouvees au banc, mais aucun champ de l ecran ne les nourrit encore : le plan ne dit pas qu une equipe arrive la veille. A decider avec Proprietaire ou cette information se saisit.
 
 8. LES SEPT PARAMETRES NE SE REGLENT PAS ENCORE DEPUIS L ECRAN. Le panneau « Parameter » les MONTRE avec leur marque ; la porte parameterSetzen existe, est verte et est prouvee au banc, mais aucun formulaire ne l appelle. Je l ai laissee ainsi exprès : tant que JOSAN n a pas confirme les valeurs, un formulaire inviterait a les changer avant de les confirmer. Un geste « von JOSAN bestaetigen » est le prochain pas naturel.
 
@@ -137,7 +137,7 @@ F. RECETTE (registre F7, a jouer sur ordinateur PUIS a 375 px, dans les deux the
 
 10. AUCUNE MIGRATION SQL n a ete ecrite ni jouee, sur aucun monde.
 
-11. UN POINT DE CONCEPTION POUR WILFRID : quand la decision choisit une offre EXTERNE (pas une de nos maisons), aucune Zuordnung ne se propose, donc ni le Wochenplan ni l affectation des couts ne bougent. Il faudrait d abord creer l Unterkunft par sa propre porte. Fabriquer une maison depuis une offre serait creer une maison que personne n a decidee : je ne l ai pas fait.
+11. UN POINT DE CONCEPTION POUR PROPRIETAIRE : quand la decision choisit une offre EXTERNE (pas une de nos maisons), aucune Zuordnung ne se propose, donc ni le Wochenplan ni l affectation des couts ne bougent. Il faudrait d abord creer l Unterkunft par sa propre porte. Fabriquer une maison depuis une offre serait creer une maison que personne n a decidee : je ne l ai pas fait.
 
 ## Résumé
 
@@ -153,4 +153,4 @@ LES PREUVES. 504 portes au Gate Sweep, 0 rouge. Deux bancs a deux etages, 51 ver
 
 CE QUE LE BANC A TROUVE. Le banc de rendu a attrape un vrai defaut que la relecture n aurait pas vu : deux sorties anticipees de unterkunftKosten ne portaient pas deckelStand, l ecran lisait undefined et affirmait « innerhalb des Deckels » pour un dossier sans prix et sans plafond. Un inconnu montre comme un fait. Corrige, avec une quatrieme branche a l ecran et deux bancs qui la gardent.
 
-CE QUI RESTE. Onze points nommes dans offen. Les trois qui comptent : la duree routiere en minutes manque encore dans src/lib/geo.js, donc le seuil des 3 h 00 ne se declenche pas seul ; aucun service de recherche externe n a ete verifie, donc l ecran montre les termes et dit pourquoi il n y a pas de lien ; l atterrissage du module reste l Uebersicht, la decision etant premiere en position seulement, et c est a Wilfrid de trancher. La preuve d ecran dans un vrai navigateur reste due.
+CE QUI RESTE. Onze points nommes dans offen. Les trois qui comptent : la duree routiere en minutes manque encore dans src/lib/geo.js, donc le seuil des 3 h 00 ne se declenche pas seul ; aucun service de recherche externe n a ete verifie, donc l ecran montre les termes et dit pourquoi il n y a pas de lien ; l atterrissage du module reste l Uebersicht, la decision etant premiere en position seulement, et c est a Proprietaire de trancher. La preuve d ecran dans un vrai navigateur reste due.

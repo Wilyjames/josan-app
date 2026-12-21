@@ -168,7 +168,7 @@ describe("n°328 · KETTE — ce que le dépôt écrit, ce que la porte annonce,
       .meldungenVomTyp(["unterkunft_vertrag_beendet"])).slice(avant);
     expect(neufs.length, "l'avis part bien").toBeGreaterThan(0);
     for (const n of neufs) {
-      expect(n.text).toBe("P-N328-HAUS: beendet zum 2026-08-22.");
+      expect(n.text).toBe("P-N328-HAUS: beendet zum 22.08.2026.");
       expect(n.text, "l'UUID ne s'écrit plus dans le texte").not.toContain(v.id);
     }
   });

@@ -1,5 +1,5 @@
 // ============================================================
-//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE WILFRID LE DESSINE.
+//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE PROPRIETAIRE LE DESSINE.
 //
 //  Structure : la conversion brute de la maquette (scripts/maquette/extraire.mjs,
 //  commit 308b053f4f), classes passées à la palette « mx- » par
@@ -19,42 +19,55 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../i18n.js";
+import { tt, ttSatz } from "../../i18n.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
+import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
 import { supabase } from "../../supabase.js";
-import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js";
-import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl } from "../../lib/files.js";
+import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { compressImage, prepFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
+import { nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { profilGlockenTypen, lohnNeuFuer } from "./lohnNeuMarke.js";   // nuit 21.11 : bulletin A, clé ma:lohn_neu_marke_1121 (AUS)
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
-import { qualisVon, qualisMit, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
+import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { meineDokumente } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
 import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
-import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
+import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { MeineProtokolle } from "../fuhrpark/protokollAnsicht.jsx";   // HF 18.11 (AN fuhrpark:fahrzeug_akte) : mes protocoles en lecture, la cloche ouvre la pièce
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
-import { maUnterkunftAm } from "../unterkunft/logic.js";
+import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { meldenZeigen } from "../unterkunft/meldenNurMitHaus.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
-import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
+import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
+import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
+import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
+import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText } from "../../ma/profilHilfen.js";
+export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
+import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
+import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
+import { meineMeldungen } from "../fuhrpark/meineMeldungen.js";
+import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
+import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
-import { BUERO_SPALTEN } from "./spalten.js";
-import { PROFIL_STIL } from "./profilStil.js";
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js"; import { absageWeiterAn, eigeneAbsageWeiterText, kollegenAbsageWeiterText } from "../fahrgemeinschaft/absageWeiter.js";   // J2 13.12 (tableau C l. 101)
+import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
+import { PROFIL_STIL } from "./profilStil.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   /* AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208 */ import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden, { MeineAbzuege } from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
+import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x));
+const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
 const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
-const BUERO = "(min-width:1024px)";
+const BUERO = "(min-width:1024px)"; const NICHT_GESPEICHERT = "Nicht gespeichert — deine Eingabe bleibt stehen. Bitte noch einmal speichern.";
 
 /** Bureau ou téléphone : la maquette rend deux arbres différents (1 colonne / 2 colonnes). */
 function useBuero() {
@@ -87,7 +100,7 @@ const PFS_IC = {
   haus: "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5",
   gruppe: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6",
 };
-const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+/** REV 1111 D3 : la clé du magasin, prise au dépôt qui la lit (jamais écrite ici : ce fichier ne lit pas le magasin) ; un banc qui simule le dépôt sans elle → null. */ const kleKey = (mod, name) => { try { return mod[name] || null; } catch { return null; } }; const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const WARN = "M12 3 2 21h20zM12 10v5M12 18h.01";
 const PROTOKOLL = "M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M8.5 12h7M8.5 16h5";
 const Kopf = ({ n, t, sub }) => (
@@ -99,7 +112,21 @@ const Kopf = ({ n, t, sub }) => (
     </span>
   </div>);
 
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null, unterschriften = null}) {
+// ============================================================
+//  T44.9 · PORTAGE MQ_PROFIL — P57 A (entrée DIAG travail/M6.diag/MQ-PROFIL-PORTAGE.md,
+//  décision M6 9b4q du 16.11). Neuf lignes qui vivaient dans l'écran MORT
+//  (App.jsx, sous !MQ_PROFIL) et que l'écran VIVANT n'avait jamais reçues :
+//  trois phrases au lieu d'une quand une pièce ne s'ouvre pas, un refus
+//  d'écriture qui ne se fait plus passer pour une photo illisible, le dernier
+//  bulletin gardé en mémoire, l'erreur de mot de passe en allemand, et la
+//  phrase « noch N Tage » passée par ttSatz.
+//  TOUT est derrière `ma:profil_p57a`, livrée AUS : à AUS, cet écran se
+//  comporte exactement comme aujourd'hui, au mot près. Si le lecteur de la
+//  carte jette, on reste AUS — le profil ne tombe pas à cause d'une clé.
+//  Fiche : docs/schalter/ma-profil-p57a.md
+// ============================================================
+
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, onAntrag = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -119,18 +146,56 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
   const [meineUw, setMeineUw] = useState(null);
   const [vomServer, setVomServer] = useState(null);
+  const [meineDok, setMeineDok] = useState(null);   // E7 433050 : null = je ne sais pas, [] = rien (AUS compris)
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
   const [glocken, setGlocken] = useState([]);
+  const [verwMa, setVerwMa] = useState(null); const [nachId, setNachId] = useState(null);   // TERRAIN documents (ba-04) : SES maDokumente (verdict du bureau) ; la ligne dont on nachreicht le fichier
   const [gebV, setGebV] = useState(null);
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null); const [panneFotoPrep, setPanneFotoPrep] = useState(false); const panneLauf = useRef(false);   // AUDIT 08.12 (G4) : photo en préparation, un envoi à la fois   // BA-05 terrain (12.11, geste 2)
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), pwSendetRef = useRef(false);
+  const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+  // ------------------------------------------------------------
+  //  T44.9 · PORTAGE MQ_PROFIL — FZ-09 / audit 07-B-01 : LES FAHRTEN DU
+  //  « HANDWEG ». La carte ne lisait que les Fahrgemeinschaften CONFIRMÉES.
+  //  Une Fahrt où la Dispo inscrit quelqu'un À LA MAIN (domaine « Fahrten »,
+  //  state:fahrgemeinschaft) n'y paraissait jamais : l'homme lisait « tu n'es
+  //  dans aucune Fahrgemeinschaft » alors qu'il était inscrit dans la voiture.
+  //  Le portage était dans la zone morte Z4 ; l'écran vivant ne l'a jamais eu.
+  //  Clé `fahrgemeinschaft:handfahrten_ma`, AUS : la lecture ne part même pas
+  //  et la phrase « keiner » d'aujourd'hui reste exactement à sa place.
+  //  Le plafond des places côté porte ne bouge pas (clé plaetze_deckel).
+  // ------------------------------------------------------------
+  //  Le dépôt du Handweg se prend par l'espace de noms déjà importé (`fgRepo`),
+  //  pas par un import NOMMÉ de plus : les bancs qui montent cet écran doublent
+  //  ce module, et un import nommé absent de leur double les fait tous tomber.
+  //  S'il manque, la clé vaut AUS — comme toute lecture ratée.
+  //  L'accès passe par un try : un banc qui DOUBLE ce module n'expose pas
+  //  forcément ces deux-là, et vitest LÈVE à la lecture d'un export absent du
+  //  double — un import nommé de plus aurait fait tomber les sept bancs qui
+  //  montent cet écran. Absent : la clé vaut AUS, comme toute lecture ratée.
+  const handRepo = handfahrtenRepo(fgRepo);
+  const handQK = ["fahrgemeinschaft", "handweg"];   /*  racine littérale : le relevé echtzeit-karte.mjs doit pouvoir la LIRE, sinon quatre liens d'invalidation tombent (voir la fiche)  */
+  const handAn = handfahrtenProfilAn(handRepo);
+  const handQ = useQuery({ queryKey: handQK, queryFn: () => handRepo.liste(), enabled: handAn });
+  //  T44.9 · PORTAGE MQ_PROFIL — P64 + FZ-08 : « MEINE MELDUNGEN ».
+  //  Le MA signale une panne, demande un véhicule, signale un problème de
+  //  covoiturage — et n'avait aucun endroit où REVOIR ce qu'il a signalé ni où
+  //  en est. Les deux listes vivaient dans l'écran MORT (App.jsx, MaFahrzeugPanel
+  //  et MaFahrgemeinschaftPanel) ; l'écran vivant ne les a jamais eues.
+  //  LECTURE SEULE : aucune de ces listes n'offre de bouton d'écriture.
+  //  Clé `ma:meine_meldungen`, AUS. À AUS, rien n'est lu (enabled:false) et
+  //  rien ne s'affiche. Toute lecture ratée de la carte vaut AUS.
+  // ------------------------------------------------------------
+  const meldAnMa = meineMeldungenProfilAn();
+  const FG_MELD_QK = ["fahrgemeinschaft", "meine-probleme", nm];
+  const fgMeldQ = useQuery({ queryKey: FG_MELD_QK, queryFn: () => fgProblemRepository.liste(), enabled: meldAnMa && !!clean(nm) });
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
   // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
@@ -148,6 +213,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (!meId || viewAs) return undefined;
     let lebt = true;
     meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
+    meineDokumente().then((r) => { if (lebt) setMeineDok(r); }).catch(() => {});   // E7 433050 : la RPC se referme sur auth.uid() — jamais sous viewAs
     return () => { lebt = false; };
   }, [meId, viewAs]);
   // Push, « Nicht stören », cloches (Dokument angefordert, Lohnabrechnung) : la session.
@@ -156,29 +222,49 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
-    notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"])
-      .then((l) => { if (lebt) setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId)); }, () => {});
+    Promise.all([notificationsRepository.meldungenVomTyp(profilGlockenTypen()), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
+      .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
-  if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
+  //  T44 · 42 C10 : un compte sans fiche se dit à la Diagnose, derrière
+  //  `auth:konto_ohne_akte_hinweis`. AUS : rien du tout — l'écran d'aujourd'hui.
+  if (!me) { kontoOhneAkteMelden("ma-profil", meId); return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>; }
 
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
     if (nurLesen) return sperrHinweis();
-    return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });
+    if (typeof mutiereStammdaten === "function") return mutiereStammdaten((roh) => ({ ...(roh || {}), mitarbeiter: ((roh && roh.mitarbeiter) || []).map((m) => (m && m.id === me.id ? { ...m, ...extra } : m)) })); return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });   // REV 1111 D2 : avec mutiereStammdaten (App), SA ligne rejouée sur la vérité fraîche — sans, l'ancien chemin
   };
-  const speichern = (extra, ok, zurueck) => {
+  //  T44.9 P60 (a) : `nachOk` ne part QU'APRÈS une écriture tenue (r.ok). Les
+  //  appelants qui n'en passent pas se comportent exactement comme avant.
+  const speichern = (extra, ok, zurueck, nachOk) => {
     if (nurLesen) return sperrHinweis();
     rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
-      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else zurueck();
-    }).catch(() => {});
+      if (r.ok) { toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); if (nachOk) { try { nachOk(r); } catch (err) { console.warn("[b9] startpunkt", err); } } } else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
+    }).catch((e) => toast(tt(fehlerKlartext(e) || NICHT_GESPEICHERT), "err"));   // J2 (Z1 d) : le rohtext passe par fehlerKlartext
   };
   const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
-  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
-  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
+  // ------------------------------------------------------------
+  //  T44.9 · PORTAGE MQ_PROFIL — P60 (a) : LA CLOCHE « STARTPUNKT GEÄNDERT ».
+  //  B9 : le Startpunkt vaut tout de suite, et Kraftstoff et la Dispo doivent
+  //  l'apprendre — sans Antrag, sans Freigabe. L'avis vivait dans l'écran MORT
+  //  (App.jsx, MaProfil) ; l'écran vivant ne l'a jamais eu.
+  //  ⚠ LA SOURCE NE POUVAIT PAS MARCHER : elle lisait `kastenKarte(SCHALTER)`,
+  //  or `readFromKarte()` ne prend AUCUN argument et rend la CARTE — la
+  //  comparaison à "an" était donc toujours fausse. On lit ici comme partout
+  //  ailleurs dans App.jsx (l.2601, l.4040) : `kastenKarte()[SCHALTER]`.
+  //  Clé `ma:startpunkt_meldung`, AUS. Toute lecture ratée vaut AUS.
+  // ------------------------------------------------------------
+  const startpunktMelden = () => startpunktMeldungSenden({ ma: me, zeit: new Date().toISOString(), karte: kastenKarte, senden: (avis) => notificationsRepository.sendeAlle(avis) });
+  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || ""), startpunktMelden); };
+  // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
+  const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);
+  const saveTel = () => { const roh = refT.current ? refT.current.value : ""; const v = normTel(roh); if (telUngueltig(roh, v)) { markBad("pdT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); } if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
   const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
   const saveNotfall = () => {
-    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
+    const rohT = refNfT.current ? refNfT.current.value : "";
+    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(rohT);
+    if (telUngueltig(rohT, t)) { markBad("nfT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); }
     if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
   };
   // ---------- Verfügbarkeit (AV-01) ----------
@@ -190,29 +276,61 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     setVerf({ ...(verf || {}), [me.id]: my });
   };
   // ---------- Nachweise (NW-01, NW-02) ----------
-  const meineQ = qualisVon(qualis, me.id);
+  const meineQ = qualisVon(qualis, me.id); const folgen = nachweisFolgenAn() && Array.isArray(meineQ) ? nachweisFolgenGemerkt({ qualis: meineQ, weeks: data && data.weeks, sd: data && data.stammdaten, name: nm, maId: me.id }) : null;   // J2 13.12 (tableau C l. 101) : les Schichten qu'il perdrait — ma:zwilling_einfach_1213 (AUS : null, rien)
   const addQuali = async () => {
     if (nurLesen) return sperrHinweis();
+    if (qLaeuft.current) return;   // 006-F5 : le second tap n'écrit rien tant que le premier vole
     const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
     try {
-      let fileId, fname;
-      if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
-      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
+      let fileId, fname, ohneDatei = false;
+      // TERRAIN documents (ba-04, 12.11) : sans réseau la ligne part SANS le fichier (n°416, règle K1-OFFLINE) — nachweisStand.js ②
+      if (qf) { const pf = await prepFile(qf, 1400); const id = uid(); const a = await anhangOderOhneNetz(id, pf); if (a.gespeichert) { fileId = id; fname = pf.name; } else ohneDatei = true; }
+      const qid = uid(); const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: qid, maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");   // M9 L5 (30.11) : l'id du Nachweis est gardé pour la cloche de la Verwaltung (C40 étape 2)
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
-      setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
-    } catch (err) { toast(err.message, "err"); }
-  };
-  const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
+      nachweisEingangMelden({ nachweisId: qid, ma: me, senden: (m) => notificationsRepository.sende(m) }); setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);   // M9 L5 (30.11) · C40 : « Nachweis eingereicht » → dispo:verwaltung, sous verwaltung:nachweis_eingang_glocke_1130 (AUS = rien ; hier : aucune cloche)
+    } catch (err) { toast(tt(fehlerKlartext(err)), "err"); } finally { qLaeuft.current = false; }
+  }; const dateiNachreichen = async (f) => {   // TERRAIN documents (ba-04) : le fichier d'une ligne partie sans réseau
+    const id0 = nachId; setNachId(null);
+    if (nurLesen) return sperrHinweis();
+    if (!f || !id0 || qLaeuft.current) return;
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
+    try {
+      const pf = await prepFile(f, 1400); const fileId = uid(); const a = await anhangOderOhneNetz(fileId, pf);
+      if (!a.gespeichert) return toast(tt(DATEI_NACHREICHEN_OHNE_NETZ_TEXT), "warn");
+      const nz = nachreichenZiel(qualis, id0, fileId, pf.name, { neuId: uid(), maId: me.id }); const r = await rueckmeldung(setQualis(nz.liste), "state:qualis");   // M9 L5-v2 (30.11) · C40 : AUS = qualisDateiNachgereicht comme hier ; sous ma:nachreichen_unklar_1130, le fichier d’une pièce contrôlée part en pièce nouvelle (sinon qualisZumSchreiben le perdait)
+      if (!r.ok) { dateiEntfernen(fileId).catch(() => {}); return; }
+      nachweisEingangMelden({ nachweisId: nz.nachweisId, ma: me, nachgereicht: true, senden: (m) => notificationsRepository.sende(m) }); toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));   // M9 L5 (30.11) · C40 : la même cloche (même id), « Datei nachgereicht »
+    } catch (err) { toast(tt(fehlerKlartext(err)), "err"); } finally { qLaeuft.current = false; }
+  }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
+  const angefordert = angeforderteKarten(glocken);   // nuit 21.11 : sous ma:anforderung_karte_bis_dokument_1121 le carton reste jusqu'à la pièce (anforderungKarte.js) ; AUS = les cloches non lues, comme avant
   // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
   const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
-  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
-  const down = async (l) => { const f = await getFile(l.fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  //  P57 A ① et ③ — hors ligne, absent et refusé ne se confondent plus, et le
+  //  dernier bulletin ouvert reste en mémoire (lié au COMPTE). AUS : getFile nu
+  //  et la phrase unique d'aujourd'hui.
+  const maAnsehen = async (fileId, nom) => {
+    if (p57aAn()) { const r = await dateiLaden(fileId, { lesen: getFile }); if (r.fehler) return toast(tt(r.fehler), "err"); return setMaVorschau({ ...r.datei, name: r.datei.name || nom }); }
+    const f = await getFile(fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom });
+  };
+  const down = async (l) => {
+    if (p57aAn()) { const r = await dateiLaden(l.fileId, { lesen: getFile, merken: true }); if (r.fehler) return toast(tt(r.fehler), "err"); return downloadDataUrl(r.datei.name || `Lohn_${l.monat}.pdf`, r.datei.data); }
+    const f = await getFile(l.fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data);
+  };
   // ---------- Foto (NW-04) ----------
   const upFoto = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
     if (nurLesen) { e.target.value = ""; return sperrHinweis(); }
+    //  P57 A ② — un REFUS D'ÉCRITURE ne doit pas s'afficher comme « photo
+    //  illisible » : les deux pas ont leur propre phrase. AUS : le catch unique.
+    if (p57aAn()) {
+      let d; try { d = await compressImage(f, 256, 0.85); } catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); e.target.value = ""; return; }
+      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+      e.target.value = ""; return;
+    }
     try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
     catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
     e.target.value = "";
@@ -225,11 +343,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
     if (viewAs) return sperrHinweis();
-    if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
+    if (p1.length < 10) { markBad("pw1"); return toast(tt("Passwort: mindestens 10 Zeichen"), "warn"); }   // T-02b (M2.audit-transverse, 11.11) : le plancher de 10 d'AuthGate.jsx:974, aussi ici — M1.ba-01
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
-    setBusyPw(true); const { error } = await supabase.auth.updateUser({ password: p1 }); setBusyPw(false);
-    if (error) return toast(error.message, "warn");
-    setP1(""); setP2(""); toast(tt("Passwort geändert"));
+    if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
+    try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
+    if (error) return toast(p57aAn() ? tt(passwortFehlerText(error)) : (error.message || tt("Speichern fehlgeschlagen")), "warn");   /*  P57 A ④ : jamais le texte anglais brut du serveur d'authentification  */ setP1(""); setP2(""); toast(tt("Passwort geändert"));
   };
   const pushUmschalten = async () => {
     if (viewAs || pushBusy) return;
@@ -253,14 +371,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const nsUmschalten = async () => {
     if (viewAs || !ns) return;
-    const r = await nichtStoerenSetzen(!ns.an);
+    const r = await Promise.resolve().then(() => nichtStoerenSetzen(!ns.an)).catch(() => ({ ok: false }));   // REV 1111 : une panne réseau se dit (plus de promesse rejetée sans écoute)
     if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
   };
   // ---------- Fahrzeug (FZ-01 … FZ-04), comme MaFahrzeugPanel ----------
   const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
-    if (nurLesen) return sperrHinweis();
+    if (nurLesen) return sperrHinweis(); const foto = panneFoto; /* BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne */ if (panneFotoPrep) { toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; } if (panneLauf.current) return; panneLauf.current = true; try {   // AUDIT 08.12 (G4) : la panne ne part plus sans la photo en cours ; double appui — une seule boîte, un seul envoi
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -268,10 +386,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
-      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, clientRequestId: ruf(panneRufRef) });
-      panneRufRef.current = null;
-      toast("✓ " + tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));
-    } catch (e) { toast(tt(e.message), "err"); }
+      const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })(); const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
+      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
+      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0, fotoWartet: !!fa.wartend }); toast(tt(q.text), q.art);
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); } } finally { panneLauf.current = false; }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
   const anfrageSenden = async () => {
@@ -282,10 +400,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
       anfrageRufRef.current = null; setAnfrage(null);
       toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
-    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
+    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(fehlerKlartext(e)), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
-  const heute = isoDay(new Date());
+  const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer(kleKey(ukRepo, "UNTERKUNFT_KEY")));   // REV 1111 D3 : lecture tombée ≠ « keine »
   const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
   const problemMelden = async () => {
     if (nurLesen) return sperrHinweis();
@@ -296,58 +414,60 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
       setUkText("");
       toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
-    } catch (e) { toast(tt(e.message), "err"); }
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
     finally { ukSendetRef.current = false; setUkSendet(false); }
   };
   // ---------- Fahrgemeinschaft (FG-01 … FG-05), comme MaFahrgemeinschaftPanel ----------
   const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
   const fgMeine = (fgQ.data || [])
     .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4);
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));
+  const fgHand = (handAn && !fgQ.isLoading) ? meineHandFahrten(handQ.data, { maId: me.id, name: nm }, heute) : [];   /* FZ-09 : AUS → liste vide, et rien n'a été lu */   // REV 1111 D3
   const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
   const fgMelden = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
-      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${f.datum}): ${a.text}` }, nm);
+      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${textTag(f.datum)}): ${a.text}` }, nm);
+      if (meldAnMa && fgMeldQ && typeof fgMeldQ.refetch === "function") { try { fgMeldQ.refetch(); } catch { /* T44.9 FZ-08 (b) : le rafraîchissement n'est pas la livraison du signalement — et on n'ajoute pas un hook de plus à cet écran */ } }
       toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
-    } catch (e) { toast(tt(e.message), "err"); }
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
   const fgKomme = async (f) => {
     if (nurLesen) return sperrHinweis();
-    try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
-    catch (e) { toast(tt(e.message), "err"); }
+    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
+    catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
   };
   const fgZurueck = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       details: tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
       eingabe: { label: tt("Warum kannst du doch nicht mitfahren? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Zurückziehen") });
     if (!a || !a.ok) return;
     try { await fahrgemeinschaftenRepository.empfangZurueckziehen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Zusage zurückgezogen — der Fahrer ist informiert.")); }
-    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); }
+    catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); }
   };
   const fgAbsagen = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a.ok) return;
     try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
-    catch (e) { toast(tt(e.message), "err"); }
+    catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
 
   const soc = (data.stammdaten && data.stammdaten.social) || {};
   const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
-  const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
+  const oeffnen = (u) => { linkAussenOeffnen(href(u)); };   // MOBIL-B (30.11.2026) : sans `noopener` la réponse se mesure ; refusé (PWA iOS), la page suit le lien au lieu de ne rien faire
   const foto = fotos[me.id];
   const t0 = today0();
   const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
   const meineVerf = (verf || {})[me.id] || {};
-  const vPlus = Object.values(meineVerf).filter((x) => x === "plus").length, vNein = Object.values(meineVerf).filter((x) => x === "nein").length;
+  const vPlus = tage.filter((d) => meineVerf[isoDay(d)] === "plus").length, vNein = tage.filter((d) => meineVerf[isoDay(d)] === "nein").length;   // AUDIT 1111 : les 21 jours AFFICHÉS, pas les marques passées du magasin
   const fs = ui.fsProzent || 100;
 
   const sFoto = (
@@ -396,14 +516,27 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </svg>
           </span>
           <span className="mx-tx">
-            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
+            <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
           </span>
-          <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
-          <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
+          {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+          {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
         </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);
+  // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),
+  // SEULEMENT si le serveur rend au moins une pièce (AUS → [] → rien à l'écran) ; jamais sous viewAs.
+  const dokBlock = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
+    <div id="pf-dok" data-anker="mitarbeiter-meine-dokumente">
+      <div className="mx-mat"><span className="mx-tx"><b>{tt("Meine Dokumente")}</b><small>{tt("von der Verwaltung hinterlegt")}</small></span></div>
+      {meineDok.map((d) => <div className="mx-mat" key={d.id}>
+        <span className="mx-tx">
+          <b>{d.name}</b>
+          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt("gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
+        </span>
+        {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
+      </div>)}
+    </div>) : null;
   const sDaten = (
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
       <Kopf n="daten" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
@@ -415,10 +548,17 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </label>
           {!nurLesen && <button className="mx-btn line sm2" onClick={saveStart}>{tt("Speichern")}</button>}
         </div>
+        {/*  P57 A ⑥ — « Änderung melden » : le sonstiger Antrag s'ouvre DÉJÀ REMPLI de son
+            sujet (nom, banque, classe d'impôt, adresse, permis). Le relais `antragVorlageSetzen`
+            existe depuis le 30.10 mais n'avait AUCUN appelant hors bancs : le pré-remplissage
+            n'a jamais marché. AUS : pas de bouton, rien ne change.  */}
+        {p57aAn() && !nurLesen && !viewAs && onAntrag && <div className="mx-prof-fr">
+          <button className="mx-btn line sm2" data-anker="mitarbeiter-aenderung-melden" onClick={() => { antragVorlageSetzen(AENDERUNG_VORLAGE); onAntrag("sonstige"); }}>{tt("Änderung melden")}</button>
+        </div>}
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Telefon")}
-            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.pdT ? "true" : undefined} onInput={() => klar("pdT")} {...nurLesenFeld} />
           </label>
           {!nurLesen && <button className="mx-btn line sm2" onClick={saveTel}>{tt("Speichern")}</button>}
         </div>
@@ -435,18 +575,24 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </svg>
           <span>
             <b>{tt("Dokument angefordert")}</b>
-            {(n.text || "") + " · von der Verwaltung"}
+            {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
           </span>
         </div>)}
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
-          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : (p57aAn() ? ttSatz(`noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`) : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`)]   /*  P57 A ⑤ : la phrase ENTIÈRE passe par ttSatz  */ : ["g", "gültig"];
+          const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
-              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
             </span>
             <span className={"mx-mst " + c}>{lab}</span>
+            {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
+            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
+            {dateiNachreichenMoeglich(q, pr) && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}   {/* M9 L5-v2 (30.11) · C40 : sous ma:nachreichen_unklar_1130, aussi sur une pièce « unklar » / « ungültig » (hier : seulement une ligne partie sans fichier) */}
+            {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
+            {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
         }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
         <div className="mx-prof-add">
@@ -467,9 +613,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>}
-          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => setQf(e.target.files?.[0] || null)} />}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
+          {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && dateiNachreichenMoeglich(q, verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null)) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
+        {dokBlock}
       </div>
     </section>);
   const sSchul = (
@@ -538,10 +686,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <label className="mx-fld">
           {tt("Notfallkontakt — Telefon")}
-          <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.nfT ? "true" : undefined} onInput={() => klar("nfT")} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
-        <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
+        <p className="mx-hint2">{tt(NOTFALL_SICHT_TEXT)}</p>   {/* VW-04 · K09.19 : le texte vient de la RÈGLE du serveur (notfallkontakt.js), il n'est plus recopié — l'ancien nommait l'Einsatzleitung, qui n'a jamais eu le droit, et taisait Verwaltung et Teamleiter */}
       </div>
     </section>);
   const sVerf = (
@@ -562,8 +710,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           })}
         </div>
         <div className="mx-vleg">
-          <span className="mx-b"><i>✚</i>{vPlus} {tt("Tage möchte arbeiten")}</span>
-          <span className="mx-r"><i>✕</i>{vNein} {tt("Tage nicht verfügbar")}</span>
+          <span className="mx-b"><i>✚</i>{vPlus} {vPlus === 1 ? tt("Tag möchte arbeiten") : tt("Tage möchte arbeiten")}</span>
+          <span className="mx-r"><i>✕</i>{vNein} {vNein === 1 ? tt("Tag nicht verfügbar") : tt("Tage nicht verfügbar")}</span>
         </div>
         <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
       </div>
@@ -600,12 +748,21 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <div className="mx-prof-row">
           <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
-          <small className="mx-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
+          <small className="mx-hint2">{tt(pwHinweisText(pwHinweisAn()))}</small>
         </div>
         <button className="mx-btn pri full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
       </div>
     </section>);
   const tuev = meins ? maTuevChip(meins) : null;
+  //  T44.9 P64 + FZ-08 — LES DEUX RÉDUCTIONS SONT POSÉES ICI, À CÔTÉ DES CARTES
+  //  QUI LES CONSOMMENT, ET LOIN DES REQUÊTES. Ce n'est pas une question de goût :
+  //  `scripts/echtzeit-karte.mjs` lit les sources d'une requête dans une FENÊTRE DE
+  //  TEXTE qui suit son `queryFn`. Posées juste sous `fgMeldQ`, elles changeaient ce
+  //  que le relevé voyait, et la racine « fahrgemeinschaft » perdait quatre lecteurs
+  //  (app:stammdaten, state:qualis, state:verwaltung, foto:) : l'écran du MA pouvait
+  //  alors rester périmé après une écriture des Stammdaten. Mesuré, pas supposé.
+  const meineMeld = meldAnMa ? meineMeldungen(fp, { maId: (me && me.id) || null, maName: (me && me.name) || "" }) : { pannen: [], anfragen: [] };
+  const meineFg = meldAnMa ? meineFgMeldungen(fgMeldQ.data || [], { maName: nm }) : [];
   const sFz = (
     <section className="mx-card mx-pfs" id="pf-fz" data-anker="fuhrpark-qr-selfservice-ma" key="fz">
       <Kopf n="auto" t={tt("MEIN FAHRZEUG")} />
@@ -617,24 +774,24 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <span>Bei mir</span>
               <b>{[meins.name, meins.modell].filter(Boolean).join(" · ") || meins.kennzeichen}</b>
               <span>Kennzeichen</span>
-              <b>{meins.kennzeichen || "—"}</b>
+              <b className="mx-plak">{meins.kennzeichen || "—"}</b>   {/* P104 (ORDRES-LOT-17 l.115) : une plaque ne se coupe pas au trait d'union */}
               {tuev && <><span>{tt(tuev.text)}</span><b>{dateLabel(tuev.datum)}</b></>}
             </div>
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFotoPrep ? tt("Foto wird vorbereitet …") : panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" hidden disabled={panneFotoPrep} onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; setPanneFotoPrep(true); try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } finally { setPanneFotoPrep(false); } }} /></label>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
             {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
-          </>}
+          </>}{!fp.laedt && !fp.fehler && <MeineProtokolle fp={fp} me={me} toast={toast} />}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} fahrten={handQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
         {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}
             <JosanWahl id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
               <option value="">— egal —</option>
-              {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
+              {(fp.fahrzeuge || []).filter((f) => f && (!auditFix1208An() || f.status !== "stillgelegt")).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
                 .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
             </JosanWahl>
           </label>
@@ -648,6 +805,16 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </div>
         </div> : (!nurLesen && <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>)}
         <p className="mx-hint2">{tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}</p>
+        {/*  T44.9 P64 + FZ-08 (a) — MES signalements Fahrzeug : pannes et demandes,
+             même source que la fiche. LECTURE SEULE, aucun bouton d'écriture.
+             AUS : rien du tout.  */}
+        {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
+          ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
+              <div className="lbl">{tt("Meine Meldungen")}</div>
+              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(auditFix1208An() ? (x.art || "Panne") : "Panne")}{auditFix1208An() && x.datum ? " · " + dateLabel(x.datum) : ""}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(auditFix1208An() && x.entscheidung ? x.entscheidung : x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
+            </div>
+          : null}{!fp.laedt && !fp.fehler && auditFix1208An() && <MeineAbzuege maId={me.id} />}{/* AUDIT 08.12 (G15, clé) : SA retenue Fuhrpark, statut et montant, lecture seule */}
       </div>
     </section>);
   const sUnterk = (
@@ -664,12 +831,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {u.kontakt && <><span>☎</span><b>{u.kontakt}</b></>}
             {u.baustelle && <><span>🏗</span><b>{u.baustelle}</b></>}
           </div>; })()
-          : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
-        <label className="mx-fld">
+          : ukLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Unterkunft konnte nicht geladen werden — ob dir eine zugeordnet ist, ist also offen.")}</div> : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
+        <MaUnterkunftKommendListe unterkuenfte={ukQ.data || []} maId={me.id || ""} name={nm} />
+        {meldenZeigen(uh) && <label className="mx-fld">
           {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
-        </label>
-        {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+        </label>}
+        {!nurLesen && meldenZeigen(uh) && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
       </div>
     </section>);
   const sFg = (
@@ -678,7 +846,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       <div className="mx-pfs-b">
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
-          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f);
+          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f, { eintraege: planEintraegeAm(data && data.weeks, f.datum), nur: { maId: me.id, name: nm } }).length > 0;   // P009-01 : une liste vide n'est pas un changement
           const empfangen = !!(f.empfangen || {})[me.id || clean(nm)];
           const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
             : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
@@ -696,9 +864,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
               (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
-            {eigeneAbsage && <small>{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>}
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
-            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
+            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
               {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
               {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
@@ -707,7 +875,30 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>}
             {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
-        }) : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : (handAn ? null : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}
+        {/*  FZ-09 — les Fahrten du Handweg : où, quand, avec qui on part. Lecture
+             seule, pas de nom d'autrui, pas d'adresse (meineHandFahrten).  */}
+        {fgHand.map((f) => <div className="mx-prof-fg" key={"h" + f.id} data-testid="ma-fg-handfahrt">
+          <div className="mx-prof-fgh">
+            <b>{"🚗 " + f.baustelle + " · " + (f.datum ? tag(f.datum) : "")}</b>
+            <span className="mx-mst b">{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</span>
+          </div>
+          <small>{[f.abfahrtZeit ? tt("Abfahrt") + " " + f.abfahrtZeit : null, f.treffpunkt ? tt("Treffpunkt") + " " + f.treffpunkt : null].filter(Boolean).join(" · ")}</small>
+        </div>)}
+        {/*  La phrase « keiner » attend LES DEUX sources : sans ça, elle dirait
+             « tu n'es dans aucune Fahrgemeinschaft » à quelqu'un que la Dispo
+             vient d'inscrire à la main. C'est le défaut même de 07-B-01.  */}
+        {handAn && !fgQ.isLoading && !handQ.isLoading && !fgMeine.length && !fgHand.length && <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        {/*  T44.9 P64 + FZ-08 (b) — MES signalements de covoiturage. LECTURE SEULE.
+             La lecture compare le NOM : c'est sous ce même nom que `fgMelden`
+             signale (`fgProblemRepository.melden(…, nm)`), sinon le MA ne verrait
+             jamais ce qu'il vient d'envoyer. AUS : rien n'est lu, rien ne s'affiche.  */}
+        {meldAnMa && meineFg.length
+          ? <div className="mx-prof-meld" data-anker="fg-meine-meldungen-ma">
+              <div className="lbl">{tt("Meine Meldungen")}</div>
+              {meineFg.map((x) => <div key={x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(x.art)}{x.text ? " · " + x.text : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+            </div>
+          : null}
       </div>
     </section>);
   const fuss = (

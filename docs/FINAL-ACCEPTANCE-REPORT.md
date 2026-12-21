@@ -17,7 +17,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 2 | Authentification & permissions | **PASS** après correction | PGlite sous vrais JWT : 7 rôles ne lisent plus `state:lohn`, 3 autorisés le lisent, écriture interdite = 0 ligne touchée · prod : `lohn.select` accordé à 3 rôles, `app_state_lesbar` installée, aucune régression d'écran | Permission `lohn.select` créée + policies `app_state` par clé (migration `20260813120000`) |
 | 3 | Verlauf global | **PASS** après correction | 139 entrées / 13 domaines · 0 champ manquant, 0 horodatage invalide · les 8 verbes exigés présents · écran rouvert sans barrière ni `[object Object]` · `ts=14:08 UTC` → « 13.08.2026, 16:08 » (UTC+2) | Écran d'audit **cassé en production** (React #31) : l'émetteur passait un objet là où un nom est attendu → émetteur corrigé **et** afficheur rendu incassable |
 | 4 | Schicht storniert | **PASS** | Bandeau semaine `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · Statistik : `0,00 €` partout · Lohn-Monat : « Keine Einsätze » · Verlauf : `geplant → Storniert` avec acteur, rôle, horodatage et référence · carte conservée avec badge `STORNIERT` | Aucune — la règle tient. Une fausse alerte de ma part écartée (voir section) |
-| 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 wilfried_r@yahoo.fr` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
+| 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 ma-4@example.invalid` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
 | 6 | Ausfallschicht bezahlt | **PASS** | Lohn `137,11 € → 112,50 €` : le Grundlohn reste, le Nachtzuschlag de **24,61 €** tombe · heures inchangées `7:30 h` · badge `AUSFALL · BEZAHLT` · absente du module Kraftstoff (mesuré) · exclue du matériel (`material/logic.js:479`) · motif porté au Verlauf | Aucune — la règle tient au centime |
 | 7 | Ausfallschicht unbezahlt | **PASS** | `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · badge `AUSFALL · UNBEZAHLT` · Verlauf chaîné : `geplant → bezahlt → unbezahlt`, acteur et référence à chaque pas · matériel et carburant exclus a fortiori (`zaehlt:false`) | Aucune |
 | 8 | Changement de statut en cascade | **PASS** | `geplant 7:30/179,30 · 0/1` → `bestätigt 1/1 · 7:30 h` → `Ausfall bezahlt 112,50 €` → `storniert 0:00 h · 0,00 € · 0/1` — **le compteur de confirmations retombe**, aucune valeur ancienne ne survit | Aucune |
@@ -144,7 +144,7 @@ lohn · geschaeftsfuehrung · administrator    lisent lohn ET nachweis
 un mitarbeiter qui écrit state:lohn          0 ligne touchée, valeur intacte
 ```
 
-Production, après application par Wilfrid dans le SQL Editor :
+Production, après application par Proprietaire dans le SQL Editor :
 
 | Contrôle | Résultat |
 |---|---|
@@ -282,7 +282,7 @@ La règle est **écrite à l'écran**, au-dessus du tableau de paie :
 
 ```
 🗓 Einsatzplanung · schicht status geaendert · 13.08.2026, 19:52
-👤 wilfried_r@yahoo.fr · Administrator
+👤 ma-4@example.invalid · Administrator
 geplant → Storniert
 weekTag: 10.08-16.08.26 · bi: 0 · tag: 1 · baustelle: T4-BAU-STORNO · datum: 2026-08-11
 ```
@@ -381,7 +381,7 @@ s'agit de l'acte le plus destructeur de l'application.
 
 On passait `drole` : l'identifiant du **profil**. Or plusieurs personnes
 partagent `master`. Le même journal portait, quarante minutes plus tôt,
-« wilfried_r@yahoo.fr · Administrator » pour un simple changement de statut :
+« ma-4@example.invalid · Administrator » pour un simple changement de statut :
 deux actes de la même session, deux identités.
 
 L'ironie : supprimer **tout** le plan passait déjà `account?.email`. C'était le
@@ -394,7 +394,7 @@ geste le plus **fréquent** qui était le moins traçable.
 
 ```
 🗓 Einsatzplanung · baustelle geloescht · 13.08.2026, 20:16
-👤 wilfried_r@yahoo.fr · Administrator
+👤 ma-4@example.invalid · Administrator
 💬 Baustelle im Einsatzplan gelöscht
 🗑 T5-VERIF-129 — 1 Kasten/Kästen · 41 Bereiche
 ```
@@ -497,8 +497,8 @@ montré (`/Ausfall/.test(w.label)`).
 ### L'historique est chaîné
 
 ```
-20:36 · geplant → Ausfallschicht bezahlt              👤 wilfried_r@yahoo.fr · Administrator
-20:42 · Ausfallschicht bezahlt → Ausfallschicht unbezahlt   👤 wilfried_r@yahoo.fr · Administrator
+20:36 · geplant → Ausfallschicht bezahlt              👤 ma-4@example.invalid · Administrator
+20:42 · Ausfallschicht bezahlt → Ausfallschicht unbezahlt   👤 ma-4@example.invalid · Administrator
         weekTag: 10.08-16.08.26 · bi: 1 · tag: 0 · baustelle: T6-BAU-AUSFALL · datum: 2026-08-10
 ```
 
@@ -1374,7 +1374,7 @@ au Wortlaut du Bloc 13 (« Frage an die Einsatzleitung ») et cela évite qu'une
 question reste bloquée sur un absent — mais sur une Schicht donnée, c'est
 l'Einsatzleiter **de cette Schicht** qui sait, et l'envoi au groupe dilue la
 responsabilité. **Ajouter un destinataire nominatif est un choix métier**, pas
-une correction technique : il attend l'arbitrage de Wilfrid.
+une correction technique : il attend l'arbitrage de Proprietaire.
 
 ---
 
@@ -1455,7 +1455,7 @@ famille « une valeur que personne ne lit » — puis j'ai lu les quatre lignes
 au-dessus du tableau.
 
 **Le Wortlaut fait foi.** Réintroduire la colonne aurait annulé une décision de
-Wilfrid pour satisfaire un test. Aucune modification n'a été faite.
+Proprietaire pour satisfaire un test. Aucune modification n'a été faite.
 **Arbitrage attendu :** soit le TEST 32 accepte que « Gesamt » n'existe pas
 (et la clause tombe), soit le n°143 est révisé — mais c'est un choix métier,
 et il n'appartient pas à cette campagne de le trancher seule.
@@ -2058,7 +2058,7 @@ reprise**, avant même l'Umbuchung.
 
 ### TEST 42 — l'observation est tranchée : c'est la lecture (1), et le lien existe
 
-Question de Wilfrid : « l'Umbuchung se joue dans le Wochenplan, ça veut dire
+Question de Proprietaire : « l'Umbuchung se joue dans le Wochenplan, ça veut dire
 quoi ? » — ma formulation précédente était une **déduction** (le catalogue
 `MAT_STATUS` vit dans `lib/woche.js`, donc j'ai supposé le Wochenplan). Mesuré
 maintenant, `App.jsx:2932` :
@@ -2100,7 +2100,7 @@ Standort `T12-B` + statut `umgebucht` et mesurer les clauses restantes
 ### TEST 42 — RECTIFICATION : l'Umbuchung existe, elle s'appelle `transferBuchen`
 
 **J'ai écrit deux fois que l'Umbuchung se jouait au Wochenplan. C'est faux.**
-Wilfrid a insisté (« regarde le umbuchung c'est très wichtig »), et il avait
+Proprietaire a insisté (« regarde le umbuchung c'est très wichtig »), et il avait
 raison de le faire.
 
 La cause de mon erreur est exactement le piège **P5 — « not found » ≠
@@ -2175,12 +2175,12 @@ sortie » est visible à l'œil :
 | historique | deux écritures liées, marquées `⇄ TRANSFER` |
 | date | 14.08.2026 |
 | heure | **09:04 sur les deux** — donc une seule transaction, pas deux gestes |
-| responsable | `erfasst von wilfried_r@yahoo.fr` **et** Empfänger `T4-MA-STORNO` |
+| responsable | `erfasst von ma-4@example.invalid` **et** Empfänger `T4-MA-STORNO` |
 
 Le sélecteur d'Empfänger porte même un **✓** devant les Mitarbeiter *planifiés
 sur la Baustelle cible* — `empfaengerGeplant` rendu visible, avant le choix.
 
-### TEST 42 — vérifié jusqu'au COMPTE DU MITARBEITER (exigence de Wilfrid)
+### TEST 42 — vérifié jusqu'au COMPTE DU MITARBEITER (exigence de Proprietaire)
 
 « Tu dois vérifier l'Umbuchung même au niveau des comptes Mitarbeiter pour dire
 que ça passe. » — c'est la bonne exigence : le transfert a désigné
@@ -2217,7 +2217,7 @@ Et il garde son geste de sortie : « ↩ Ins Lager zurückbringen ».
 **L'Umbuchung est donc complète sur les quatre niveaux** : stock du lager,
 plan (Mosaik), journal d'audit, et compte du Mitarbeiter.
 
-### TEST 42 — deux défauts trouvés PAR WILFRID, après le PASS
+### TEST 42 — deux défauts trouvés PAR PROPRIETAIRE, après le PASS
 
 Le test était clos. Deux questions l'ont rouvert, et les deux étaient justes.
 
@@ -2235,7 +2235,7 @@ Famille (i) : une porte de trop annule la règle en amont.
 **n°143 — « c'est une faute, pourquoi c'est à Bericht ? ».**
 Le seul geste qui déplace du matériel vivait sous « BERICHT JE BAUSTELLE (für
 Teamleitung & Geschäftsführung) » — un écran de lecture — sous un « ⇄ » sans
-libellé. *La preuve que c'était une faute :* Wilfrid, qui a conçu l'app,
+libellé. *La preuve que c'était une faute :* Proprietaire, qui a conçu l'app,
 cherchait l'Umbuchung dans « Bedarf aus der Historie » ; et moi, code sous les
 yeux, j'avais conclu qu'aucun bouton n'existait (`grep umbuch` ne rend rien —
 la fonction s'appelle `transferBuchen`). Le formulaire est extrait et rendu
@@ -2253,7 +2253,7 @@ déployé dans cet état.
 L'écran sépare les destinataires en deux groupes nommés, **avant** tout choix :
 
     Auf der Ziel-Baustelle eingeplant   →  ✓ T4-MA-STORNO
-    Andere (Grund Pflicht)              →  Alain Pierre Nguemnang, Alex Nguefack, …
+    Andere (Grund Pflicht)              →  Mikep Kabuza Vegula, Pezun Kufof, …
 
 Le libellé du second groupe annonce la règle avant qu'on la heurte.
 
@@ -2280,7 +2280,7 @@ seul indice visible du refus.
 obligatoirement fournir un Grund. Teste par exemple : `Material defekt`.
 Vérifie l'état du stock et du matériel. »
 
-**Terrain.** 4 `P-TEST40-Kegel` déposés sur `T12-C` au nom d'Alex Nguefack,
+**Terrain.** 4 `P-TEST40-Kegel` déposés sur `T12-C` au nom d'Pezun Kufof,
 en attente de confirmation (`uebergabeArt: "depot"`, héritage du TEST 43).
 
 **AVANT**, mesuré dans `Bestand & Radar` :
@@ -2312,7 +2312,7 @@ regardant ce que le Lager APPREND que le test s'est ouvert.
 Le seul message qui parvient au Materialwirtschaft disait, sous **INFOS** :
 
     Material-Uebergabe bestaetigt
-    Alex Nguefack: P-TEST40-Kegel · 4 · T12-C · Zustand: einsatzbereit.
+    Pezun Kufof: P-TEST40-Kegel · 4 · T12-C · Zustand: einsatzbereit.
 
 Il a reçu **zéro**. Le « 4 » est ce qu'il a **refusé**. Le motif obligatoire
 n'apparaît pas. Le Lager lisait l'exact contraire du fait, en priorité
@@ -2337,7 +2337,7 @@ Le correctif aligne le troisième sur eux.
 *Re-mesuré à l'écran après déploiement, sur un refus neuf :*
 
     ZU ERLEDIGEN — Material-Übergabe abgelehnt
-    Alex Nguefack: P-TEST40-Kegel · 2 zurück ins Lager · T12-C ·
+    Pezun Kufof: P-TEST40-Kegel · 2 zurück ins Lager · T12-C ·
     Zustand: einsatzbereit · Grund: Material defekt.
 
 *Pourquoi aucun banc ne l'avait vu :* `repository.test.js` vérifiait le stock
@@ -2387,7 +2387,7 @@ Mitarbeiter reste comptable des 10 alors que le Lager a déjà repris 4 — la
 même quantité comptée deux fois — soit l'inverse. Les deux sont mortes.
 
 **AVANT** : `GESAMT 10 · DRAUSSEN – · VERFÜGBAR 10`. Les 10 unités partent
-vers T12-B, puis Umbuchung vers T12-C au nom d'Alex Nguefack (naissance en
+vers T12-B, puis Umbuchung vers T12-C au nom d'Pezun Kufof (naissance en
 `depot`, donc en attente).
 
 L'écran ouvre le mode partiel en **annonçant sa règle avant qu'on la heurte** :
@@ -2406,7 +2406,7 @@ Besonderheiten" — Pflicht. »
 
 | Clause | Mesure |
 |---|---|
-| 6 acceptées | `NOCH BEI MIR (1) : 6` · Übersicht `6 · Alex Nguefack · T12-C` |
+| 6 acceptées | `NOCH BEI MIR (1) : 6` · Übersicht `6 · Pezun Kufof · T12-C` |
 | 4 refusées | « Abgelehnt (geht zurück): 4 » en direct · `↩ Rückgabe 4 · T12-C → Lager` |
 | Grund | annoncé AVANT, exigé, et transporté jusqu'au Journal ET à la notification |
 | stock | `GESAMT 10 · DRAUSSEN 6 · DEFEKT – · VERFÜGBAR 4` · KPI `AKTUELL DRAUSSEN 6` |
@@ -2417,7 +2417,7 @@ La notification au Lager — écrite par le correctif n°144 du tick précédent
 dit désormais l'issue en toutes lettres :
 
     ZU ERLEDIGEN — Material-Übergabe nur teilweise angenommen
-    Alex Nguefack: P-TEST40-Kegel · 6 angenommen, 4 zurück ins Lager ·
+    Pezun Kufof: P-TEST40-Kegel · 6 angenommen, 4 zurück ins Lager ·
     T12-C · Zustand: einsatzbereit · Grund: 4 Kegel beschädigt.
 
 ### n°146 — un groupe de notifications s'annonçait avec sa clé machine
@@ -2472,7 +2472,7 @@ Ausgabe de 2 P-TEST40-Kegel vers T12-B à 10:25, Storno à 10:29.
 | Ausgabe toujours visible | ✔ la ligne de 10:25 demeure au Journal |
 | date · heure | ✔ `14.08.2026, 10:25` et `10:29` |
 | Grund | ✔ « Baustelle storniert — TEST 46 » |
-| utilisateur | ✔ `erfasst von wilfried_r@yahoo.fr` |
+| utilisateur | ✔ `erfasst von ma-4@example.invalid` |
 
 Le geste refuse de partir sans motif : **le bouton reste désactivé** tant que
 le Grund manque (mesuré : `boutonDesactive: true`, dialogue ouvert, ligne
@@ -2548,7 +2548,7 @@ Ausgaben sur T12-B, horodatages UTC :
 
 | Ausgabe | menge | `storniert` |
 |---|---|---|
-| 07:04Z — « Transfer T12-A → T12-B — **TEST 42** » | 4 | **true** · von `wilfried_r@yahoo.fr` · Grund « Nicht abgeholt — TEST 46 re-mesure » |
+| 07:04Z — « Transfer T12-A → T12-B — **TEST 42** » | 4 | **true** · von `ma-4@example.invalid` · Grund « Nicht abgeholt — TEST 46 re-mesure » |
 | 08:25Z — « P-TEST46 » | 2 | absent |
 | 08:38Z — « P-TEST46b » | 2 | absent |
 
@@ -2599,7 +2599,7 @@ est touchée** :
 Puis à l'écran, au Journal :
 
     10:59  ➡ Ausgabe   chip STORNIERT [TEST 46 — cible correcte
-                                       · wilfried_r@yahoo.fr]
+                                       · ma-4@example.invalid]
     10:38  ➡ Ausgabe   aucun chip
     10:25  ➡ Ausgabe   aucun chip
 
@@ -2613,7 +2613,7 @@ Puis à l'écran, au Journal :
 | date | ✔ 14.08.2026 |
 | heure | ✔ 10:59 |
 | Grund | ✔ dans le chip **et** dans la note du mouvement compensatoire |
-| utilisateur | ✔ `wilfried_r@yahoo.fr` |
+| utilisateur | ✔ `ma-4@example.invalid` |
 
 *Note d'ergonomie, sans gravité :* le Grund et l'auteur du storno vivent dans
 l'attribut `title` du chip — donc dans une infobulle, invisible au doigt sur
@@ -2632,7 +2632,7 @@ ce chemin plutôt que d'écrire à côté du domaine.
 Mesuré à l'écran, Verlauf global (186 → 188 entrées) :
 
     📦 Material · eintrag richtiggestellt · 14.08.2026, 11:10
-    👤 wilfried_r@yahoo.fr · Administrator · ausgabe_storniert → —
+    👤 ma-4@example.invalid · Administrator · ausgabe_storniert → —
     💬 « Storno auf die FALSCHE Ausgabe gebucht. Getroffen wurde die
         Umbuchung vom 14.08. 09:04 (T12-A - T12-B, 4 Stueck, TEST 42).
         Gemeint war die Ausgabe vom 14.08. 10:38 (2 Stueck, T12-B).
@@ -2645,7 +2645,7 @@ Mesuré à l'écran, Verlauf global (186 → 188 entrées) :
 Le Journal Material continue d'afficher, sur ce même mouvement :
 
     ⇄ TRANSFER    STORNIERT [Nicht abgeholt — TEST 46 re-mesure
-                             · wilfried_r@yahoo.fr]
+                             · ma-4@example.invalid]
 
 La rectification vit dans le Verlauf ; l'information fausse vit dans le
 Journal. Rien, sur l'écran où l'on travaille, n'indique qu'elle a été
@@ -2673,7 +2673,7 @@ doit rester visible. »
 **Hypothèse adverse**, héritée du n°147 : l'existence d'une fonction juste ne
 dit rien de ce que le bouton appelle, ni de l'objet qu'il vise.
 
-Terrain : 2 P-TEST40-Kegel déposés sur T12-C au nom d'Alex Nguefack
+Terrain : 2 P-TEST40-Kegel déposés sur T12-C au nom d'Pezun Kufof
 (`uebergabeArt: "depot"`), jamais confirmés — état serveur v52
 `empfangBestaetigt —, annahme —, fehlgeschlagen —`. C'est exactement une
 Ausgabe qui n'arrive jamais.
@@ -2732,7 +2732,7 @@ portait le même défaut depuis toujours — les deux sont corrigés.
 ### Mesure finale
 
 Serveur (v53) : `fehlgeschlagen: true` · Grund « Material nie an der Baustelle
-angekommen — TEST 47 » · von `wilfried_r@yahoo.fr` · retour `quelle:
+angekommen — TEST 47 » · von `ma-4@example.invalid` · retour `quelle:
 "fehlschlag"`, 2 pièces, lien `fehlschlagVon` · audit `ausgabe_fehlgeschlagen`
 = 1 entrée.
 
@@ -3045,7 +3045,7 @@ Einsatzplanung et Fuhrpark. »
 
 **Terrain construit, pas emprunté.** Le 14.08 personne n'était planifié ; le
 dimanche 16.08, T10-BAU-CONFIRM portait une Schicht confirmée. J'y ai ajouté
-un second Mitarbeiter (Daniel Hebinger) pour satisfaire « plusieurs
+un second Mitarbeiter (Enno Sandmark) pour satisfaire « plusieurs
 Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 
 **Les six champs, joués et mesurés :**
@@ -3053,7 +3053,7 @@ Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 | Wortlaut | Mesure à l'écran |
 |---|---|
 | conducteur | `👤 Fahrer: T4-MA-STORNO` |
-| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Daniel Hebinger` + `↩` pour descendre |
+| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Enno Sandmark` + `↩` pour descendre |
 | véhicule | `🚙 DA-AB 1100` |
 | places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** à l'embarquement |
 | Baustelle | `🚗 T10-BAU-CONFIRM` |
@@ -3108,7 +3108,7 @@ règle n'est écrite qu'une fois.
 ### Ce correctif a été FAUX avant d'être juste
 
 Première version : tout Fahrer non `fahrbereit` était refusé. Mesuré aussitôt
-— la liste des Fahrer est indexée par slug (`alex-nguefack`) tandis que la
+— la liste des Fahrer est indexée par slug (`pezun-kufof`) tandis que la
 table des permis ne portait qu'**une** entrée, sous un autre id (`22zxqsj`).
 `fuehrerscheine[fahrerId]` valait donc `undefined` **pour tout le monde** : le
 geste devenait impossible. Une règle juste qui interdit tout n'est plus une

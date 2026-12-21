@@ -17,7 +17,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js";
+import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js"; import { warumErstesAn } from "../warumErstes.js"; import { HerkunftZeitleiste } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
 /** Le mot de l'état, pour l'œil : mesuré, en partie, pas mesuré. */
 const STAND_WORT = Object.freeze({
@@ -28,9 +28,16 @@ const STAND_WORT = Object.freeze({
 
 /** Un nombre, ou le tiret de l'absence. Jamais un zéro à la place d'un vide :
  *  « rien » et « zéro » sont deux faits différents. */
+/** JA3 : l'heure de lecture, lisible (de-DE), ou l'ISO tel quel si illisible. */
+const datumZeit = (iso) => {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  try { return d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return d.toISOString(); }   // AUDIT2-1113 A2-outils-15 : l heure de la maison (Berlin), pas celle de l appareil
+};
+
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
 
-export default function Herkunft({ herkunft, titel = "", onSimulation = null }) {
+export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null }) {
   const [offen, setOffen] = useState(false);
   if (!herkunft) return null;
   const fehlt = fehlendeQuellen(herkunft);
@@ -60,6 +67,19 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null }) 
             <p className="hk-grund" data-anker="herkunft.grund">{tt(herkunft.grund)}</p>
           ) : null}
 
+          {/* JA3 (12.11) — « Woher? » d'une réponse de Josan : la fonction qui a
+              lu (tabelle), l'heure de lecture (datum) et le filtre (la question
+              et le profil). Absents (toutes les autres provenances) : rien. */}
+          {herkunft.tabelle || herkunft.datum || (herkunft.filter && herkunft.filter.length) ? (
+            <dl data-anker="herkunft.woher">
+              {herkunft.tabelle ? (<><dt>{tt("Gelesen aus")}</dt><dd data-anker="herkunft.tabelle">{herkunft.tabelle}</dd></>) : null}
+              {herkunft.datum ? (<><dt>{tt("Stand")}</dt><dd data-anker="herkunft.datum">{datumZeit(herkunft.datum)}</dd></>) : null}
+              {herkunft.filter && herkunft.filter.length ? (
+                <><dt>{tt("Filter")}</dt><dd data-anker="herkunft.filter">{herkunft.filter.map((x) => `${tt(x.feld)}: ${x.wert}`).join(" · ")}</dd></>
+              ) : null}
+            </dl>
+          ) : null}
+
           <section className="hk-abschnitt" data-anker="herkunft.quellen">
             <h4 className="hk-h">{tt("Quellen")}</h4>
             <ul className="hk-liste">
@@ -75,7 +95,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null }) 
             </ul>
           </section>
 
-          {herkunft.rechnung.length ? (
+          {warumErstesAn() ? <HerkunftZeitleiste herkunft={herkunft} erstes={erstes} /> : null}{herkunft.rechnung.length ? (
             <section className="hk-abschnitt" data-anker="herkunft.rechnung">
               <h4 className="hk-h">{tt("Rechnung")}</h4>
               <ul className="hk-liste">

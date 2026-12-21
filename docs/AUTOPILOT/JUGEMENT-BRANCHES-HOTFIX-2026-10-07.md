@@ -60,12 +60,12 @@ du côté du socle (36afb3cd). Les deux branches sont closes.
 Aucune de ces cinq branches ne doit être fusionnée : fusionner l'une d'elles
 ramènerait un socle de plusieurs jours en arrière. Il reste un seul geste, et il
 n'est pas le mien : leur SUPPRESSION, locale et sur `origin`, est irréversible et
-revient à Wilfrid. Tant qu'il ne l'a pas dit, elles restent en place, jugées et
+revient à Proprietaire. Tant qu'il ne l'a pas dit, elles restent en place, jugées et
 sans effet. Le point 7 de l'inventaire du 07.10 est clos par ce document.
 
 ## La sauvegarde, posée AVANT la suppression (07.10.2026)
 
-Wilfrid a dit le 07.10 : « on supprime mais avant on sauvegarde ». Une branche
+Proprietaire a dit le 07.10 : « on supprime mais avant on sauvegarde ». Une branche
 supprimée ne laisse qu'un reflog, qui vit sur UNE machine et s'efface tout seul
 au bout de quelques semaines : ce n'est pas une sauvegarde. Chaque tête est donc
 posée sur une ÉTIQUETTE, et les cinq étiquettes sont poussées sur `origin`, où

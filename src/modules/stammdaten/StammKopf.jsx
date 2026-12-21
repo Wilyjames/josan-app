@@ -1,6 +1,7 @@
 // 30.10.2026 · Audit 19-M2 / 19-K4 — Kopf des Stammdaten-Schirms:
 // Sprungleiste zu den Abschnitten und eine Zeile zu den eigenen Rechten.
 import { STAMM_ORDNUNG, STAMM_SPRUENGE, sprungId, stammRechteZeile } from "./stammSchirm.js";
+import "./stammZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 export default function StammKopf({ darf, tt = (s) => s }) {
   // Nur Ziele zeigen, die für diese Rolle gerendert werden: Der Abschnitt

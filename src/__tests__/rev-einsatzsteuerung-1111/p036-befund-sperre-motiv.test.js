@@ -5,7 +5,7 @@
 //  Joué dans le build local : une personne dont le Pflicht-Nachweis est échu
 //  depuis le 01.11.2026 est encore dans un Kasten de la KW 46. Le Kasten
 //  affiche :
-//      ⛔ NICHT MÖGLICH 1 — Dorian Hellmann  Testschein Pflicht
+//      ⛔ NICHT MÖGLICH 1 — Enno Sandmark  Testschein Pflicht
 //                           → Nachweis erneuern oder prüfen lassen
 //  Le même écran, quand on retape ce nom dans un autre Kasten, refuse avec :
 //      « … kann nicht eingeplant werden — Testschein Pflicht (abgelaufen · 01.11.26) »

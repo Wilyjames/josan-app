@@ -14,7 +14,7 @@
 //   · « La retenue confirmee SANS NOM s'evapore : le compte carburant est
 //     solde a zero, la paie ne coupe rien ».
 //
-//  Wilfrid, le 03.09 : « tout ce qui a ete mis en faux positif doit etre
+//  Proprietaire, le 03.09 : « tout ce qui a ete mis en faux positif doit etre
 //  REJOUE et RE-EVALUE ». Ce banc n'ouvre aucun fichier source : il fait
 //  tourner les DEPOTS REELS (`sonstigeAntraegeRepository`,
 //  `kraftstoffRepository`) sur le magasin en memoire, puis passe ce que les

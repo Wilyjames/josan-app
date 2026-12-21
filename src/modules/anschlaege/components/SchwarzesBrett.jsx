@@ -7,16 +7,17 @@
 //  lecture + accusé « gelesen ».
 // ============================================================
 import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { uid } from "../../../lib/format.js";
+import { uid } from "../../../lib/format.js"; import { BERLIN_TZ } from "../../../lib/dates.js";   // audit modA 08.12 : le jour de publication est celui de Berlin
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js";
+import { q2An } from "../../zwillingRegler/q2/schalter.js"; import { schichtenInGefahr, risikoFenster, tagKurz, planFuerAushang } from "../../zwillingRegler/q2/aushangRisiko.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 · Q2 (13.12) : Schichten en risque d'un Aushang non signé, clé zwilling:q2_konzept_1213
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js"; import { aushangAnforderungAn, aushangAnforderungBezug } from "../anforderungAusAushang.js";   // F3 C48 (30.11) : l'Anforderung part d'un Aushang · AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -29,7 +30,8 @@ function revDatum(iso) {
 }
 
 export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast,
-  empfaengerQuellen = null }) {
+  empfaengerQuellen: empfaengerQuellenRoh = null, onAnforderung = null, risikoPlanStart = null }) { const anfAusAushang = darfVerwalten && typeof onAnforderung === "function" && aushangAnforderungAn();   // F3 C48 : KommTeam passe onAnforderung (hors lecture seule) ; clé anschlaege:anforderung_aus_aushang_1130, AUS = aucun bouton
+  const empfaengerQuellen = empfaengerQuellenRoh && (() => { try { return schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { return false; } })() ? { ...empfaengerQuellenRoh, nurBesetzteRollen: true } : empfaengerQuellenRoh;   // AUDIT2-1113 A2-gestes-10 (AUS = l'objet reçu, tel quel)
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
@@ -174,13 +176,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   };
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UN AUSHANG.
+  //  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE · EFFACER UN AUSHANG.
   //  (audit A2-35 : « ni phrase, ni motif ».) La question existait mais
   //  réduite au titre : elle ne disait pas que l'annonce ne revient pas.
   //
   //  UN POINT DE L'AUDIT EST REFUSÉ ICI, PIÈCE EN MAIN. Il écrit « l'annonce
   //  et ses Lesebestätigungen partent ». Le dépôt dit l'inverse depuis la
-  //  décision de Wilfrid du 02.09 (les 245), et le code l'applique :
+  //  décision de Proprietaire du 02.09 (les 245), et le code l'applique :
   //  `anschlaegeRepository.loeschen` GARDE `state:anschlag_lesungen` et
   //  compte les signatures laissées debout dans son entrée de Verlauf
   //  (`signaturenBehalten: true`). Écrire dans la boîte que les signatures
@@ -264,6 +266,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
   //  S62 — « 2/6 » ne dit pas QUI manque. On nomme, et on peut rappeler.
   const [offenFuer, setOffenFuer] = useState(null);
+  // Z1 · Q2 (13.12, concept ch. 6 « Anschläge : quelles Schichten sont en risque ») — clé zwilling:q2_konzept_1213 (AUS : rien n'est lu, rien ne change)
+  const risikoAn = darfVerwalten && q2An(); const [risikoPlan, setRisikoPlan] = useState(risikoPlanStart); const heuteBerlin = berlinTag(new Date());
+  useEffect(() => { if (!risikoAn || risikoPlanStart) return undefined; let lebt = true; planFuerAushang(heuteBerlin).then((w) => { if (lebt) setRisikoPlan(Array.isArray(w) ? w : null); }, () => { if (lebt) setRisikoPlan(null); }); return () => { lebt = false; }; }, [risikoAn, heuteBerlin, risikoPlanStart]);
   const erinnern = async (a) => {
     try {
       const r = await an.erinnern(a.id);
@@ -332,7 +337,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
         <div className="an-liste">
           {an.liste.length === 0
-            ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
+            ? <LeerOderFehlerSchalter quelle={ANSCHLAEGE_KEY}><div className="empty">{tt("Noch keine Anschläge.")}</div></LeerOderFehlerSchalter>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
                 //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle
@@ -341,7 +346,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
                 // POUVAIT PAS DIRE « SUR COMBIEN ».
                 //
-                // Wilfrid : « le Lesebestätigung est obsolète ». Il l'était.
+                // Proprietaire : « le Lesebestätigung est obsolète ». Il l'était.
                 // L'ancien calcul lisait `zielgruppe.includes("mitarbeiter")`
                 // — un test de TABLEAU — alors que le sélecteur produit une
                 // CHAÎNE. « Alle Mitarbeiter », le cas le plus courant,
@@ -373,6 +378,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // S62 — les NOMS, pas le ratio. Calculé seulement en vue
                 // gestion : c'est là que la relance se décide.
                 const offene = darfVerwalten ? an.offeneLeser(a.id) : [];
+                const risiko = risikoAn && risikoPlan && offene.length ? schichtenInGefahr(offene, risikoPlan, risikoFenster(heuteBerlin, gueltigBisTag(a.gueltigBis) || "")) : null;   // Q2 : les Schichten à venir de ceux qui n'ont pas signé
                 return (
                   <div data-anker="teamleiter-schwarzes-brett" key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
                     <div className="an-item-h">
@@ -380,6 +386,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
                       {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(gueltigBisTag(a.gueltigBis) || a.gueltigBis)}</span>}
                       <span className="grow" />
+                      {anfAusAushang && aushangAnforderungBezug(a.id) && <button data-anker="pm-aushang-anforderung" className="btn-ghost sm no-print"
+                        title={tt("Anforderung an Mitarbeiter")} onClick={() => onAnforderung(aushangAnforderungBezug(a.id))}>{tt("Anforderung an Mitarbeiter")}</button>}
                       {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
                       {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
@@ -454,7 +462,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
                     )}
                     <div className="an-item-f">
-                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
+                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", timeZone: BERLIN_TZ }) : ""}</span>
                       <span className="grow" />
                       {/* n°54 : le ratio ne compte QUE les Mitarbeiter, comme
                           son total. Les lectures de la Disposition existent
@@ -500,6 +508,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                         </button>
                         <button className="btn-ghost sm" onClick={() => erinnern(a)}>
                           🔔 {tt("Erinnern")}</button>
+                        {risiko && risiko.schichten > 0 ? <span className="wchip red" data-anker="aushang.schichten.gefahr" title={tt("Geplante Schichten von Personen ohne Lesebestätigung")}>⚠ {risiko.schichten} {tt(risiko.schichten === 1 ? "Schicht in Gefahr" : "Schichten in Gefahr")} · {tt("ab")} {tagKurz(risiko.erste)}</span> : null}
                         {/* 05.09.2026, S62 — LES DEUX POPULATIONS SONT NOMMÉES.
                             Un ouvrier porte son nom propre ; un profil de bureau
                             porte le libellé ALLEMAND de son métier (logic.js,
@@ -509,7 +518,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             dictionnaire des six langues. */}
                         {offenFuer === a.id && (
                           <div className="fns an-offene-namen">
-                            {offene.map((p) => (p.art === "dispo" ? tt(p.name) : p.name)).join(" · ")}</div>
+                            {risiko && risiko.personen.length ? <div data-anker="aushang.schichten.liste">{risiko.personen.map((p) => <div key={p.id || p.name}><b>{p.name}</b> — {p.schichten.map((s) => `${tagKurz(s.iso)} ${s.baustelle}`).join(" · ")}</div>)}</div> : null}
+                            {offene.filter((p) => !(risiko && risiko.personen.some((r) => (r.id && r.id === p.id) || r.name === p.name))).map((p) => (p.art === "dispo" ? tt(p.name) : p.name)).join(" · ")}</div>
                         )}
                       </div>
                     )}

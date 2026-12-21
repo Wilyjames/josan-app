@@ -1,0 +1,39 @@
+VW-02 / AV-08 — 2 lignes pour src/modules/verwaltung/medizinSicht.js
+M1.ba-18, 14.11.2026 20:52Z. Ordre M5 ...9ii6 (point 4).
+
+Ce fichier est a a2-droits (fenetre M6). Je ne l ai PAS touche.
+Numeros verifies sur le candidat 41 m4/train41-cand-v2-1114 @a7d49295c2
+(medizinSicht.js y fait 71 lignes ; meme numeros que sur le gel fe28c08b14).
+
+Tant que ces 2 lignes ne sont pas posees, AV-08 est MUET meme interrupteur
+AN : la WeakMap ne connait aucun original, et entmaskiert laisse le nom
+masque en place. Le reste d AV-08 (medizinOriginal.js, plansperreFunktion.js
+l.50 et l.104, repository.js l.242 et l.572) est deja pose sur
+m5/t41-vw02-1114.
+
+Interrupteur : verwaltung:medizin_name_bewahren (AUS par defaut).
+Fiche : docs/schalter/verwaltung-medizin-name-bewahren.md
+
+--------------------------------------------------------------------------
+1) fichier : src/modules/verwaltung/medizinSicht.js
+   no      : 31
+   ancienne ligne (exacte) :
+import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js";
+   nouvelle ligne :
+import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js"; import { merkeOriginal } from "./medizinOriginal.js";   // AV-08
+
+--------------------------------------------------------------------------
+2) fichier : src/modules/verwaltung/medizinSicht.js
+   no      : 50
+   ancienne ligne (exacte) :
+      ? { ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true } : t));
+   nouvelle ligne :
+      ? merkeOriginal({ ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true }, t) : t));
+
+--------------------------------------------------------------------------
+Remarques pour qui pose :
+- 2 lignes REMPLACEES, 0 inseree : medizinSicht.js reste a 71 lignes.
+- merkeOriginal ne rend rien de neuf : il range l original dans une WeakMap
+  (rien d enumerable, rien de rendu, rien de serialise) et rend l objet recu.
+  Sous AUS comme sous AN, cet appel ne change RIEN a ce que voit l ecran.
+- aucune migration, aucun droit touche.

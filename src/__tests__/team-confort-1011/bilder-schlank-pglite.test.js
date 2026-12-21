@@ -1,7 +1,7 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 1 — 20261110111000 sous un vrai Postgres (PGlite) :
 //  les listes de Team sans les photos de groupe, et la lecture groupée des photos.
-//  Wilfrid : « la liste les renvoie toutes à chaque rafraîchissement ».
+//  Proprietaire : « la liste les renvoie toutes à chaque rafraîchissement ».
 //   ① CONTRAT : chaque lecture « schlank » = la lecture d'origine, `bild` remplacé par
 //      `bild_v` (md5, null sans photo) — AUCUNE autre clé ne change ; les fonctions
 //      d'origine rendent toujours la photo (clients encore en cache) ;
@@ -12,7 +12,7 @@
 //   ⑤ la migration ne supprime rien et ne redéfinit aucune fonction existante.
 //  Tout est INVENTÉ.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";

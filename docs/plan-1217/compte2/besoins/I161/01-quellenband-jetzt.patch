@@ -1,0 +1,26 @@
+diff --git a/src/modules/v2/anschluss/QuellenBand.jsx b/src/modules/v2/anschluss/QuellenBand.jsx
+index aa721e97fc..b87b15c807 100644
+--- a/src/modules/v2/anschluss/QuellenBand.jsx
++++ b/src/modules/v2/anschluss/QuellenBand.jsx
+@@ -83,7 +83,7 @@ export function QuellenBand() {
+ function QuellenZeit({ q, stand, L }) {
+   const [liest, setLiest] = useState(false);
+   const [versuch, setVersuch] = useState(() => zusatzZuletzt());
+-  const mA = maxAlterFuer(), z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: mA }), [q, stand, L, mA]);   // I22 : maxAlterFuer() hors du useMemo, dans ses dépendances (bascule à chaud)
++  const mA = maxAlterFuer(), z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: mA, jetzt: Math.floor(Date.now() / 60000) }), [q, stand, L, mA]);   // I22 : maxAlterFuer() hors du useMemo, dans ses dépendances (bascule à chaud)
+   const neuLesen = () => {
+     setLiest(true);
+     Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
+diff --git a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+index 2e96f35bdb..2fea2200df 100644
+--- a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
++++ b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+@@ -36,7 +36,7 @@ describe("concept 13.3 — maxAlter dans le bandeau des sources", () => {
+   });
+   it("QuellenBand complète sa ligne existante (aucune ligne ajoutée) et passe maxAlterFuer()", () => {
+     const src = readFileSync("src/modules/v2/anschluss/QuellenBand.jsx", "utf8");
+-    expect(src).toMatch(/const mA = maxAlterFuer\(\), z = useMemo\(\(\) => quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: mA \}\), \[q, stand, L, mA\]\)/);   // I22 : dans les dépendances
++    expect(src).toMatch(/const mA = maxAlterFuer\(\), z = useMemo\(\(\) => quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: mA, jetzt: Math\.floor\(Date\.now\(\) \/ 60000\) \}\), \[q, stand, L, mA\]\)/);   // I22 : dans les dépendances ; I161 : jetzt (« veraltet » à l'heure de l'écran)
+     expect(src.split("\n").filter((l) => l.length).length).toBe(100);   // réépinglé I145 sur la tête 5943522338 (QuellenBand réécrit par #137 et QUELLEN) : la ligne maxAlter n'en ajoute aucune
+   });
+ });

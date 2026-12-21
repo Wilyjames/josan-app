@@ -446,7 +446,7 @@ describe("R01 · TRANSVERSAL/frontieres — ma porte LIT juste", () => {
     const res = monat([nachtSonntag()], sd);
     // `csvMonat` recoit l'abschluss DU MOIS (pas la carte des mois) —
     // `abschlussVermerk(abschluss, res)`, modules/abschluss/logic.js:345.
-    const abschluss = { status: "geschlossen", von: "Wilfrid Nya",
+    const abschluss = { status: "geschlossen", von: "Proprietaire",
       ts: "2026-09-01T08:00:00.000Z",
       schnappschuss: { lohn: { brutto: 111.11, auszahlung: 111.11 } } };
     const csv = csvMonat(res, sd, abschluss);

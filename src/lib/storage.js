@@ -4,7 +4,7 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
-import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -16,8 +16,8 @@ export const istVerweigert=(fehler)=>{
   return (String(fehler&&fehler.code||"")==="42501"||/Keine Berechtigung/i.test(String(fehler&&fehler.message||""))||Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429)&&!istSitzungTot(fehler);  // ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE : voir en fin de fichier
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
-const HALTEGRUENDE=new Set(["kollision","verweigert"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"]);
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+const HALTEGRUENDE=new Set(["kollision","verweigert","veraltet"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert","veraltet"]);   /* QCM O3 (G5) : « veraltet » = une saisie hors ligne restee trop longtemps. Regle et frise a la FIN du fichier (le drehbuch cite ce fichier par numero de ligne). */
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
 //
@@ -243,7 +243,7 @@ const GLOBAL_DEMO_PREFIX="demo:";
 // d'être recopié à l'activation de la démo (il se remplit de nouveau au
 // premier calcul manqué) : l'isolement par préfixe suffit, pas de liste
 // supplémentaire à tenir dans modules/demo/global.js.
-const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/.test(key)
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:|projektierung:)/.test(key)
   &&!key.startsWith(GLOBAL_DEMO_PREFIX);
 const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 
@@ -458,7 +458,7 @@ function gleichGeschrieben(key,json,ent,teil){
   if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
   const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
-const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false;   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
+const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===false)||netzTotJetzt();   /* PR-off-l-03 suite (12.11) : réseau mort, onLine vrai — src/data/netzTot.js, interrupteur AUS */   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){const fremdImGeste=intern?intern.fremd:gesteFremd(key);   // PR-dispo-c-08 (11.11) : un geste `sSeriell` est ouvert sur la clé et sa lecture est déjà partie — CETTE lecture (relecture d'écran) ne touche pas sa version
     if(VERSIONS_GEPRUEFT.has(key)&&!ohneNetzJetzt()){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
@@ -536,7 +536,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   return aus;
   async function gruppenLesen(liste){
   const max=Number(window.storage.VIELE_MAX)||60;
-  for(let i=0;i<liste.length;i+=max){
+  const lose=[];for(let i=0;i<liste.length;i+=max)lose.push(i);const einLos=async(los)=>{for(const i of [los]){   // HOTFIX 15.11 (lenteur, chaîne du journal de prod 12:24Z) : les lots de 60 partent GRUPPEN_PARALLEL à la fois, plus l'un après l'autre (16 lots de fils de chat en série ≈ 6,5 s au téléphone)
     const teil=liste.slice(i,i+max);
     const echt=teil.map(echteKey);
     const losAm=Date.now(),losZ=zeileUhr();const fremde=echt.map(key=>gesteFremd(key));   // PR-dispo-c-08 : le rôle (geste / relecture) se décide au DÉPART de la lecture, comme dans `sGet`
@@ -551,7 +551,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
       if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});if(nachlesen.length)await einzeln(nachlesen);
-  }}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
+  }};const warten=[...lose];await Promise.all(Array.from({length:Math.min(GRUPPEN_PARALLEL,warten.length)},async()=>{while(warten.length)await einLos(warten.shift());}));}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
 export function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return Promise.resolve(null);if(key===FRISCHE_KOPF&&frischeAn())return frischLesen("kv:kopf:"+key,()=>sKopfGeteilt(key));return sKopfGeteilt(key);}const FRISCHE_KOPF="state:dokumente";   // LOT FRAÎCHEUR (PR-tl-l-03, 11.11) : interrupteur lesen:frische_15s allumé, la tête de state:dokumente rendue est resservie ≤ 15 s (src/lib/frische.js) ; éteint, le partage en vol seul, comme avant
 function sKopfGeteilt(key){const fl=kopfImFlug.get(key);if(fl&&fl.konto===kontoGen)return fl.p.then(r=>r&&{...r});const p=sKopfRoh(key).finally(()=>{if(kopfImFlug.get(key)===eintrag)kopfImFlug.delete(key);});const eintrag={p,konto:kontoGen};kopfImFlug.set(key,eintrag);return p;}
 async function sKopfRoh(key){try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
@@ -609,8 +609,17 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
     if(typeof window.storage.getPraefix!=="function"){
       throw new Error("sGetPraefix : ce backend ne sait pas lire par préfixe");
     }
-    const r=await window.storage.getPraefix(praefix);
-    sitzungWiederDa();
+    // I3 (14.11.2026) — UNE LECTURE DE FAMILLE TOMBÉE SE DIT, comme dans
+    // `sGet` : `leseFehler.js` la garde sous la clef « <prefixe>* », l'écran
+    // peut donc dire « Konnte nicht geladen werden » au lieu de montrer une
+    // liste vide. Elle LÈVE ENSUITE comme avant — rien ne change pour
+    // l'appelant : c'est lui qui décide quoi faire de son ignorance, et
+    // l'archive tronquée reste interdite. Une lecture réussie efface le
+    // Lesefehler de la famille, toujours comme `sGet`.
+    let r;
+    try{r=await window.storage.getPraefix(praefix);}
+    catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}
+    sitzungWiederDa();leseFehlerFrei(praefix+"*");
     const zeilen=[];
     for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
       if(!z||typeof z.key!=="string"||z.value==null)continue;
@@ -678,7 +687,7 @@ function meldeSchreiben(key){
 }
 
 // ============================================================
-//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Proprietaire : « la saisie est
 //  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
@@ -776,7 +785,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
 //  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
 //
-//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  LE FAIT (Proprietaire, 28.09.2026) : « a peine on change quelque choses dans
 //  l app il ya ce genre d erreur ».
 //
 //  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file
@@ -812,7 +821,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.delete(key);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision (mehrdeutig): "+key+" — Eintrag "+zb.mehrdeutig+" wurde gerade von jemand anderem geändert, nichts wurde überschrieben");k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.delete(key);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision: Ein Eintrag wurde gerade von jemand anderem geändert — nichts wurde überschrieben. Bitte den aktuellen Stand ansehen und erneut eintragen.");k.schluessel=key;try{console.warn("[kollision mehrdeutig]",key,zb.mehrdeutig);}catch{/* console absente */}k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
      // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
@@ -850,7 +859,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
     // rejuge devant le réseau, sur l'état que la file vient de produire :
     // même refus, même mise en file, même doctrine.
-    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else if(spiegelLesen(key,undefined)!==undefined&&!(sp&&sp.da===true&&sp.v==null))nachKollision.add(key);}/* H2 · 492 tour 2 : la lecture tombée a servi le MIROIR → l'écriture se pose sous le CAS de sa version datée, sinon rien ne part. Sans miroir servi (clé jamais lue ici), ou lue ici sans version (hôte sans colonne version), il n'y a rien à garder : comme ca85 (szenario.17 ⑥, S41 ⑤⑨⑩ : un refus RLS reste « verweigert », le tunnel ne jette pas) */if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
+    if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key)){versionen.set(key,zuletztBekannt.get(key));if(memVersionGeparktAn())memVersion.set(key,versionen.get(key).v);}zuletztBekannt.delete(key);/* n°233 (AUS) : l'écriture prend la version garée — la valeur de MEM qu'elle envoie en est issue (lib/memVersionGeparkt.js) */let ausSpiegel=false;if(!versionen.has(key)&&!nachKollision.has(key)&&leseOhneVersion.has(key)){const sp=spiegelStandLesen(key);if(sp&&(sp.da===false||sp.v!=null)){versionen.set(key,sp);ausSpiegel=true;}else if(spiegelLesen(key,undefined)!==undefined&&!(sp&&sp.da===true&&sp.v==null))nachKollision.add(key);}/* H2 · 492 tour 2 : la lecture tombée a servi le MIROIR → l'écriture se pose sous le CAS de sa version datée, sinon rien ne part. Sans miroir servi (clé jamais lue ici), ou lue ici sans version (hôte sans colonne version), il n'y a rien à garder : comme ca85 (szenario.17 ⑥, S41 ⑤⑨⑩ : un refus RLS reste « verweigert », le tunnel ne jette pas) */if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
     try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
@@ -1165,7 +1174,7 @@ function ausstandGrundSetzen(key,grund){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;if(h2Geparkt(o[key])&&o[key].geparkt.ursache==="spur_zu_gross")return false;/* tour 5 · B-1 : jamais envoyée, décidée ou non */schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
-  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.ursache==="sensibel"?{meinsGilt:true}:{}),...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -1305,7 +1314,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
  *
  *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
  *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
-/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen!==true&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
+/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen!==true&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null,...(v.serverGrund?{serverGrund:v.serverGrund}:{})}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
   const id=kontoAngleichen();
   return Object.entries(korbLesen())
     .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
@@ -1522,12 +1531,12 @@ async function ausstandSendenIntern(){
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
-    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(rejeuTorAn(key)&&await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
     // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+    /* QCM O3 : zu alt → festhalten, NICHT senden, und nicht in den Selbst-Erledigen-Zweig unten fallen (der fuehrt zusammen und SENDET). Sie wartet auf `ausstandBestaetigen`, wie eine Kollision. G5 : hinter dem Schalter offline:ausstand_verfall (AUS) — AUS bleibt der Rejeu genau der heutige. DIE REINE FRAGE KOMMT ZUERST, der Schalter danach — und das ist kein Geschmack : `ausstandVerfallAn()` liest ueber backendFlag.schalterAnGemerkt, und das ruft `ladeKonfig()`, das eine ASYNCHRONE Kartenlesung anstoesst. Bei jedem Rejeu gefragt, faerbte das einen Bank eines anderen Korridors rot (lib/__tests__/agenten-konf2-S10 : `window.storage` blieb stehen, `vormerkenWeek` gab true statt false — gemessen 14.11). So gefragt, wird der Schalter nur beruehrt, wenn wirklich eine Zeile zu alt ist. */ if(o[key]&&o[key].grund!=="veraltet"&&ausstandVeraltet(o[key])&&ausstandVerfallAn()){ausstandGrundSetzen(key,"veraltet");o[key]={...o[key],grund:"veraltet"};} if(o[key]&&o[key].grund==="veraltet"&&ausstandVerfallAn())continue; if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{if(await quittungErledigt(key,o[key],vorab.get(key))){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
@@ -1598,7 +1607,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true,fehler:e});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -2110,7 +2119,7 @@ export async function sGetBereich(rohPraefix, von, bis) { werteKontoAngleichen()
 //
 //  Banc : src/lib/__tests__/sim5-t5-refus-muet-beim-nachsenden.test.js
 // ============================================================
-//  22.10.2026 — TROISIÈME ORDRE DE WILFRID : RIEN N'ATTEND PLUS UN OK.
+//  22.10.2026 — TROISIÈME ORDRE DE PROPRIETAIRE : RIEN N'ATTEND PLUS UN OK.
 //
 //  « on a pas besoin de bestätigen un changement ça doit se faire tout seul »
 //  (14.10) ; « je ne veux plus voir cette ligne jaune » (16.10) ; « je ne veux
@@ -2180,9 +2189,9 @@ const kanonisch=(x)=>Array.isArray(x)?x.map(kanonisch)
   :(x&&typeof x==="object")?Object.fromEntries(Object.keys(x).sort().map((k)=>[k,kanonisch(x[k])])):x;
 const gleichwertig=(a,b)=>JSON.stringify(kanonisch(a))===JSON.stringify(kanonisch(b));
 const istObjekt=(x)=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-const kennung=(x)=>istObjekt(x)?(x.id??x.sid??x.tag??null):null;
-const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e)!=null)
-  &&new Set(a.map((e)=>String(kennung(e)))).size===a.length;
+const kennung=elementKennung;   // LOT C (11.11.2026) : `sid` d'élément (e1-…) d'abord, sinon id ?? sid ?? tag comme avant (lib/elementSid.js)
+const istKennungsListe=(a,k=kennung)=>Array.isArray(a)&&a.length>0&&a.every((e)=>k(e)!=null)
+  &&new Set(a.map((e)=>String(k(e)))).size===a.length;
 /** Fusion à trois voies, PURE. `basis` = ta lecture, `meins` = ta saisie,
  *  `server` = ce que le serveur porte maintenant. Rend `{wert, konflikte}` :
  *  `konflikte` liste les chemins changés des deux côtés, avec les deux valeurs
@@ -2199,16 +2208,16 @@ const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e
 // en est une : la rotation du jour la vide). Le prix, nommé : une ligne que l'autre
 // côté a déplacée vers une tranche peut y figurer deux fois — un doublon vaut mieux
 // qu'une perte.
-const zeilenListe=(a)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a));
+const zeilenListe=(a,k=kennung)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a,k));
 export function zeilenVereinigen(meins,server,{meinsGewinnt=true}={}){
-  const konflikte=[];const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
+  const konflikte=[];const kennung=elementSchluessel(meins,server);const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
   const wert=server.map((s)=>{
     const id=String(kennung(s));if(!m.has(id))return s;
     const e=m.get(id);m.delete(id);if(gleichwertig(e,s))return s;
     konflikte.push({pfad:`[${id}]`,server:s,meins:e,gewinner:meinsGewinnt?"meins":"server"});
     return meinsGewinnt?e:s;
   });
-  return{wert:[...wert,...m.values()],konflikte};
+  return{wert:idsEntkollidieren([...wert,...m.values()],((r)=>(e)=>!r.has(e))(new Set(m.values()))),konflikte};   // LOT C : deux naissances, la même id calculée, deux sid → deux éléments
 }
 // Les compteurs de ces listes ({anzahl, stand}) ne se choisissent pas : ils
 // s'ADDITIONNENT. Avec la lecture de départ, le serveur plus ce que ta saisie y
@@ -2247,20 +2256,20 @@ function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
     }
     return wert;
   }
-  const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis));
+  const kennung=Array.isArray(meins)&&Array.isArray(server)?elementSchluessel(basis,meins,server):elementKennung;const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis,kennung));
   // une liste VIDE est une liste de lignes (la rotation du jour vide state:eventlog) :
   // sinon la clé entière allait au plus récent et la ligne ajoutée se perdait (essai réel ②)
-  if(zeilenListe(meins)&&zeilenListe(server)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
+  if(zeilenListe(meins,kennung)&&zeilenListe(server,kennung)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
     const b=new Map((Array.isArray(basis)?basis:[]).map((e)=>[String(kennung(e)),e]));
     const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
     const s=new Map(server.map((e)=>[String(kennung(e)),e]));
     const folge=[...m.keys(),...[...s.keys()].filter((id)=>!m.has(id))];
-    const wert=[];
+    const wert=[];const srv=new Set();
     for(const id of folge){
       const r=dreiWege(b.get(id),m.get(id),s.get(id),`${pfad}[${id}]`,konflikte,meinsGewinnt);
-      if(r!==undefined)wert.push(r);
+      if(r!==undefined){wert.push(r);if(s.has(id))srv.add(r);}
     }
-    return wert;
+    return idsEntkollidieren(wert,(e)=>srv.has(e));   // LOT C : la naissance en attente garde son élément, sa `id` calculée en double est dérivée de sa sid
   }
   konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});
   return meinsGewinnt?meins:server;
@@ -2369,8 +2378,8 @@ export function ueberschriebeneWerte(){
   try{const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);const o=v?JSON.parse(v):{};
     for(const k of Object.keys(o))if(!Array.isArray(o[k]))o[k]=[o[k]];return o;}catch{return{};}
 }
-async function verweigertBeiseitelegen(key,eintrag){
-  const neu={...eintrag,verworfenAm:Date.now(),
+async function verweigertBeiseitelegen(key,eintrag,fehler=null){
+  const sg=fehler&&abgelehntGrundAn()?serverGrundAus(fehler):null; const neu={...eintrag,...(sg?{serverGrund:sg}:{}),verworfenAm:Date.now(),   /* UI-TEXTE 1119 (a50h) : AN = la cause du refus serveur, pour le bandeau */
     verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbAnhaengen(key,neu))return"offen";   // K1-BAU-MAT3 (M1) : la 2e et la 3e mise de côté s'ajoutent, la 1re reste
   const n={...ausstandLesen()};fileJournal("beiseitegelegt",key,n[key]);delete n[key];ausstandSchreiben(n);basisVergessen(key);
@@ -2391,12 +2400,12 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
   // d'un second règlement qui croiserait le premier encore en route.
   return mitFrist(ausstandSelbstErledigenRoh(key,eintrag,optionen),SCHRITT_FRIST_MS,"offen");
 }
-async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
+async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null,fehler=null}={}){
   if(!eintrag)return"offen";
-  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
+  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag,fehler);
   if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
   if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);if(r==="gesendet")schleifeZaehlen(key,eintrag);return r;}
-  catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
+  catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag,e);throw e;}
 }
 const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
 /** L'état du serveur, avec son heure quand on peut l'avoir : la collision la
@@ -2426,7 +2435,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
     const serverZeit=da&&(stand.updated_at||stand.am)?Date.parse(stand.updated_at||stand.am):NaN;
-    meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+    const eg=entschiedenGilt(key,eintrag,stand);meinsGewinnt=eg&&eg.entschieden&&(eg.meinsGilt||eg.serverGilt)?!eg.serverGilt:!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);   // LOT G 1 (11.11.2026) : sur une entrée garée « sensibel », c'est le CHOIX de la personne qui tranche, pas l'heure
     const basis=typeof basisJson==="string"?lies(basisJson):undefined;
     const z=!da?{wert:meins,konflikte:[]}
       :ZAEHLER_SCHLUESSEL.has(key)?zaehlerZusammenfuehren(basis,meins,server)
@@ -2435,8 +2444,8 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:entschiedenGilt(key,eintrag,stand)});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
-    {const eg=entschiedenGilt(key,eintrag,stand);if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2466,7 +2475,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);rejeuMelden(key,json);   // K1-OFFLINE G36 (Befund 4) : passée par l'envoi conditionnel (`h.durch`), la semaine rejoint AUSSI les tables
-  meldeSchreiben(key);
+  meldeSchreiben(key);if(konflikte.length&&!meinsGewinnt)serverGewonnenNeuLesen(key);   // M3 10.12 : clé sync:server_gewonnen_neu_lesen_1210 (AUS : rien)
   if(!imVerlauf&&!schonDa)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
 }
@@ -2474,7 +2483,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  24.10.2026 · LOT CORBEILLE 1424 — DEUX CORRECTIFS JUSTES, POSÉS SUR DEUX
 //  BASES QUI NE SE VOYAIENT PAS : LE SECOND N'A JAMAIS TOURNÉ.
 //
-//  LE FAIT. Le 22.10 à 10:18, Wilfrid écrit `99af3856b` (« le refus de droit
+//  LE FAIT. Le 22.10 à 10:18, Proprietaire écrit `99af3856b` (« le refus de droit
 //  va a la corbeille ») : au rejeu de la file, un refus de droit n'attend plus
 //  un geste — il part à la corbeille (`verweigertBeiseitelegen`, spure
 //  `ausstand_automatisch_beiseitegelegt`), récupérable, et le serveur qui
@@ -2486,9 +2495,9 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  garde, on réessaiera », gardait `netz`, et repartait toutes les dix
 //  secondes, refusé, sans un mot. Les deux lignes se sont retrouvées à la
 //  fusion, trois lignes l'une au-dessus de l'autre. La PREMIÈRE `continue` :
-//  depuis le 23.10 12:54, la ligne de Wilfrid était DU CODE MORT.
+//  depuis le 23.10 12:54, la ligne de Proprietaire était DU CODE MORT.
 //
-//  LA MESURE. Un `throw` planté dans la ligne de Wilfrid laissait 44 bancs et
+//  LA MESURE. Un `throw` planté dans la ligne de Proprietaire laissait 44 bancs et
 //  530 essais ENTIÈREMENT VERTS — y compris son propre banc canonique
 //  (urgence-2210-nichts-wartet-auf-ok) : sa clause ④ entre par `sSet`, donc
 //  la file est déjà garée et c'est le chemin des `HALTEGRUENDE` (plus haut
@@ -2502,7 +2511,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  Verlauf) pour une saisie que la file réglait elle-même, ce que la ronde S41
 //  interdit nommément (« l'alarme criait sur un fait qui n'avait pas eu lieu »).
 //
-//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Wilfrid
+//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Proprietaire
 //  D'ABORD, et ne retombe sur celui de SIM5 que si la mise de côté n'aboutit
 //  PAS (`korbSchreiben` rend `false` sur un disque plein, ou le pas est figé
 //  et `mitFrist` rend « offen », ou ça jette) : alors, et alors seulement,
@@ -2697,7 +2706,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, zustandNeuLesen } from "./leseFehler.js"; import { schalterAn as gewonnenSchalterAn } from "./schalterKarte.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 // PR-off-l-01 (complément, 11.11.2026, M2.p-off-l : « rejeu séquentiel, 2 requêtes par entrée », 500 entrées ≈ 100 s
 // à 100 ms d'aller-retour) — la quittance (« cette saisie est-elle déjà arrivée ? ») ne change pas : c'est la garantie
 // qu'une saisie arrivée ne repart pas. Elle est seulement DEMANDÉE D'AVANCE, QUITTUNG_PARALLEL à la fois, pendant que
@@ -3035,29 +3044,29 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
 //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
 //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
 // ============================================================
-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js";
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js"; import { sensibleKonflikte } from "./offlineSensibel.js";   // LOT G 1 (11.11.2026) : champs sensibles, module pur
 const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
 const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 const H2_UEBERHOLT="Automatisch zurückgehalten (Zusammenführung unsicher), dann von einer neuen Eingabe abgelöst — hier aufbewahrt";   // une saisie garée qu'une nouvelle remplace va au Papierkorb, jamais à la trappe ; quota plein → elle reste en file
-function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
+function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));} const h2Sensibel=(key,konflikte)=>offlineSensibelAn&&!istEventlogFamilie(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&sensibleKonflikte(key,konflikte).felder.length>0;   // LOT G 1 : un champ sensible (heures, paie, argent, quantités, statut) changé des DEUX côtés ne se tranche jamais seul — derrière l'interrupteur read_from["offline_sensibel"] (AUS par défaut : l'ordre du 22.10 « tout automatiquement, sans OK » reste la règle ; fin du fichier)
 /** Le jeu des chemins (index compris) de deux valeurs est-il le même ? Une ré-indexation retire, ajoute ou décale des chemins. */
 function h2Pfade(v,pre="",aus=new Set()){if(v&&typeof v==="object"){const k=Object.keys(v);if(!k.length)aus.add(pre+"{}");for(const x of k)h2Pfade(v[x],pre+"/"+x,aus);}else aus.add(pre);return aus;}
 function h2GleicheIndizes(a,b){const x=h2Pfade(a),y=h2Pfade(b);if(x.size!==y.size)return false;for(const p of x)if(!y.has(p))return false;return true;}
 /** La cause qui interdit la fusion automatique, ou null. */
 function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   if(!da||gleichwertig(meins,server)||(eintrag&&eintrag.entschieden))return null;   // tour 6 : la personne a décidé → la fusion de ca85                     // rien à écraser / déjà là
-  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
+  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?(h2Sensibel(key,konflikte)?"sensibel":null):"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
   if(basis===undefined&&eintrag&&eintrag.vorab&&!istEventlogFamilie(key))return"vorab_ohne_ausgangsstand";   // 819 : dépôt pré-réseau / pagehide mort avant la réponse — copie peut-être périmée, aucune base : jamais la clé entière
   if(basis===undefined&&zeilenListe(meins)&&zeilenListe(server)&&!istEventlogFamilie(key))return"ohne_ausgangsstand";   // 2374 : l'union sans lecture de départ ressuscite ce que l'autre a supprimé — réservée aux clés à lignes ajoutées (state:eventlog*)
-  return null;
+  return h2Sensibel(key,konflikte)?"sensibel":null;   // LOT G 1 (11.11.2026) : garée avec les deux valeurs, la personne choisit
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
 function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
   const o=ausstandLesen();const e=o[key];
   if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
-  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr&&typeof mehr==="object"?mehr:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
+  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,meinsGilt,serverGilt,...r}=e;void entschieden;void entschiedenAuf;void meinsGilt;void serverGilt;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr&&typeof mehr==="object"?mehr:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
@@ -3075,7 +3084,7 @@ function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
 //  seul un geste la relâche : `ausstandBestaetigen`, `teilErneutSenden`,
 //  `ausstandWiederherstellen` (`rfFrei`). Empreinte inconnue = doute = garée.
 // ============================================================
-import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { letzteRolleLesen } from "./letzteRolle.js";
+import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { abgelehntGrundAn, serverGrundAus } from "./abgelehntGrund.js"; import { memVersionGeparktAn } from "./memVersionGeparkt.js";   /* n°233 */   /* UI-TEXTE 1119 (a50h) */ import { letzteRolleLesen } from "./letzteRolle.js";
 let rfCache=null;
 function rechteFp(){
   try{
@@ -3375,7 +3384,7 @@ export function ausstandAlsDatei(key){
 function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
 function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
 function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
-function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Wilfrid 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
+function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Proprietaire 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
 function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)
 // ------------------------------------------------------------
 //  H2-ter · 4 (supabase.js:353) — UNE PART LUE AVANT UN CHANGEMENT DE DROITS. Une saisie composée sur une PART
@@ -3386,7 +3395,7 @@ function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return
 //  jamais un CAS de la part sur la valeur entière. Toujours lue en part : elle repart par eigen_schreiben.
 //  Reprend c34265b29 / 17b26727c (retirés par 2c107f52c faute de sortie à l'écran). Banc : h2ter-teil-353.
 // ------------------------------------------------------------
-import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js";   // LOT FRAÎCHEUR 11.11
+import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js"; import { netzTotJetzt } from "../data/netzTot.js"; import { ausstandVerfallAn } from "../data/ausstandVerfall.js";   // G5 : l'interrupteur offline:ausstand_verfall (module-feuille, comme netzTot.js)   // LOT FRAÎCHEUR 11.11
 const TEIL_GEPARKT=Symbol("teil-umfang"),TEIL_FUSION=Symbol("teil-fusion");
 function alsTeilGelesenJetzt(key){const s=typeof window!=="undefined"?window.storage:null;return !!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}
 function teilMerken(e,key,vor,json){if(!e||!eigenSchluesselLokal(key)||!teilSchluessel(key))return;if(alsTeilGelesenJetzt(key))e.teil=true;else if(vor&&vor.teil&&vor.json===json)e.teil=true;}
@@ -3406,6 +3415,37 @@ async function teilFusion(key){
   const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
   return zusammenfuehrenUndSenden(key,e,stand);
 }
+// ============================================================
+//  11.11.2026 · LOT G 1 — LE SECOND CHOIX D'UNE ENTRÉE GARÉE « sensibel » :
+//  « Gespeicherten Wert behalten ». Sur les champs changés des deux côtés,
+//  la valeur ENREGISTRÉE reste ; tout le reste de la saisie part (fusion à
+//  trois voies, tracée : la valeur écartée est gardée sur l'appareil,
+//  `ueberschriebeneWerte`, et au Verlauf). Comme `ausstandBestaetigen`, la
+//  décision vaut pour la version du serveur VUE au parcage : si le serveur a
+//  encore changé, l'entrée est rejugée (et regarée avec les valeurs fraîches).
+//  Le premier choix (« Meine Eingabe senden ») est `ausstandBestaetigen`.
+//  Banc : src/__tests__/lot-g-1111/offline-sensibel-file.test.js
+// ============================================================
+export function ausstandServerBehalten(key){
+  const o=ausstandLesen();const e=o[key];
+  if(!e||!h2Geparkt(e)||e.geparkt.ursache!=="sensibel")return false;
+  schleifeVergessen(key);
+  const{geparkt,...rest}=e;
+  ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,serverGilt:true,...(geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});
+  meldeSchreiben(key);return true;
+}
+// ============================================================
+//  11.11.2026 · LOT G 1 — L'INTERRUPTEUR. `app_config.read_from["offline_sensibel"] = "ein"`
+//  (data/backendFlag.js le pose ici à chaque lecture de la carte ; surcharge locale `v2:read_from`
+//  comme partout). Absent ou toute autre valeur : AUS — la file règle seule, à l'heure, tracé, exactement
+//  comme depuis le 22.10 (ordre de Proprietaire : « tout doit se faire automatiquement, sans qu'on ne clique
+//  sur ok », banc urgence-2210-nichts-wartet-auf-ok). EIN : un champ sensible changé des deux côtés est
+//  garé et la personne choisit. Retour : retirer la valeur (relue toutes les 5 minutes) ; une entrée déjà
+//  garée reste garée jusqu'à sa décision. Runbook : docs/schalter/offline-sensibel.md
+// ============================================================
+let offlineSensibelAn=false;
+export function offlineSensibelSetzen(w){offlineSensibelAn=w==="ein";}
+export function offlineSensibelIstAn(){return offlineSensibelAn;}
 
 // ============================================================
 //  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
@@ -3432,4 +3472,128 @@ function nachPruefungGrund(key,lage){
     catch(e){console.warn("[storage] Nachprüfung nicht ausführbar — die Eingabe wartet auf Entscheidung:",key,t.name,e);return"Regel „"+t.name+"“ nicht prüfbar";}
   }
   return null;
+}
+
+
+// ============================================================
+//  QCM O3 (30.10.2026, Entscheid des Inhabers) — EINE SAISIE, DIE ZU LANGE
+//  IN DER TASCHE LAG, GEHT NICHT MEHR BLIND RAUS.
+//
+//  Frage des QCM : « Protection contre les saisies hors ligne périmées ».
+//  Antwort : « a) Oui, lot suivant » — LOS-M2 ist dieses Folge-Los.
+//
+//  WARUM AM DATEIENDE. Diese Datei wird vom LAUF-4-Drehbuch nach ZEILE
+//  zitiert (ein Motiv liest sich an `src/lib/storage.js:329`, Banc
+//  `__tests__/lauf4/kontrollen.test.js` ⑦). Ein Block oben verschiebt jedes
+//  dieser Zitate. Die Regel wohnt darum hier ; oben steht nur, was auf eine
+//  bestehende Zeile passte: die zwei Mengen und die Wache im Rejeu.
+//
+//  BEFUND auf der Basis. Die Datei hielt schon drei Dinge auseinander : eine
+//  Kollision, einen Serverrefus und eine tote Sitzung. Alle drei sind
+//  ANTWORTEN des Servers. Was nirgends geprüft wurde, ist die ZEIT: eine
+//  Eingabe vom Dienstag ging am Freitag genauso raus wie eine von vor fünf
+//  Minuten — und ohne Kollision (niemand hatte inzwischen geschrieben)
+//  GEWINNT sie sogar, weil sie die letzte Schreibung ist. Ein Telefon, das
+//  eine Woche ohne Netz in der Jacke lag, überschrieb damit still alles, was
+//  in der Woche richtiggestellt worden war.
+//
+//  DIE REGEL. Jede Zeile trägt schon ihr `ts` (R24 · A10⑧). Ist sie älter
+//  als `AUSSTAND_VERFALL_MS`, wird sie beim Rejeu NICHT gesendet, sondern
+//  mit dem Grund « veraltet » festgehalten — ein Haltegrund wie die
+//  Kollision: nichts ist verloren, das Band nennt sie (`haltGrundSatz`,
+//  lib/kollisionsText.js), und `ausstandBestaetigen(key)` lässt sie raus,
+//  sobald der Mensch seine eigene Eingabe noch einmal gesehen hat. Doktrin
+//  des Hauses, wörtlich: eine Zeile der Warteschlange ist eine Eingabe, die
+//  jemand getippt hat — sie wird nie weggeworfen, sie wartet auf eine Geste.
+//
+//  ENTSCHIEDEN (die Antwort nennt keine Frist): SIEBEN TAGE. Großzügig
+//  genug, dass eine echte Offline-Strecke — Wochenende, Baustelle ohne Netz —
+//  nie festgehalten wird, und knapp genug, dass eine wirklich vergessene
+//  Eingabe nicht mehr von allein gewinnt. Eine einzige benannte Konstante.
+//  Bank : src/__tests__/qcm/o3-veraltete-offline-eingaben.test.js
+// ============================================================
+export const AUSSTAND_VERFALL_MS=7*24*60*60*1000;
+//  G5 (14.11.2026) — RETENIR est un comportement NEUF : il passe par un
+//  interrupteur, AUS. AUS, le rejeu est exactement celui d'aujourd'hui (une
+//  saisie vieille part comme avant). Le lecteur est pose par backendFlag.js
+//  (`schalterAnGemerkt`, memoire de l'appareil) : un telephone reste des jours
+//  sans reseau, et c'est la que la regle sert — la carte du serveur, elle,
+//  n'est pas lisible dans ces heures-la.
+export const AUSSTAND_VERFALL_SCHALTER="offline:ausstand_verfall";
+//  L'INTERRUPTEUR vit dans son propre module-feuille,
+//  `data/ausstandVerfall.js` : 23 bancs doublent storage.js (`vi.mock`), et
+//  un export neuf appele ici par backendFlag.js les casse tous (mesure : 8
+//  rouges). Ce fichier ne fait donc que LIRE l'interrupteur.
+
+//  DER DRITTE RAND, und er ist der wichtigste: EIN UNGLAUBWÜRDIGER
+//  ZEITSTEMPEL IST KEIN ZEITSTEMPEL. Eine Zeile aus der Zeit vor dieser App
+//  (`ts:1`, das Platzhalter-Datum, das eine vor dem Fix n°404 geöffnete Seite
+//  hinterließ — bancs n404 ⑤ und r24 ⑦) oder von einem Telefon mit falsch
+//  gestellter Uhr trägt keine Zeit, die ein Urteil hergibt. Sie würde auf
+//  ewig festgehalten, für ein Alter, das niemand gemessen hat. Vor dieser
+//  Schwelle wird darum nicht geurteilt — dieselbe Regel wie ohne `ts`.
+export const AUSSTAND_TS_FRUEHESTES=Date.parse("2026-01-01T00:00:00.000Z");
+/** O3 — ist diese Zeile zu alt, um noch von allein rauszugehen ? Rein. */
+export function ausstandVeraltet(e,jetzt=Date.now(),grenze=AUSSTAND_VERFALL_MS){
+  if(!e||typeof e!=="object")return false;
+  if(e.grund==="bestaetigt")return false;              // der Mensch hat gerade entschieden
+  const ts=Number(e.ts);
+  if(!Number.isFinite(ts)||ts<=0)return false;         // ohne Zeitstempel kein Urteil
+  if(ts<AUSSTAND_TS_FRUEHESTES)return false;           // unglaubwuerdige Uhr: auch kein Urteil
+  return (Number(jetzt)-ts)>Number(grenze);}
+/** HOTFIX 15.11 (lenteur) : combien de lots de sGetViele (60 clés chacun) sont en vol à la fois. */
+export const GRUPPEN_PARALLEL=6;
+// ============================================================
+//  21.11.2026 · CONF2-1 — LA PORTE D'UN MODULE DEVANT LE RENVOI DE LA FILE.
+//  La file renvoie une VALEUR, pas un geste : une réponse de Schicht donnée
+//  hors ligne repartait des heures plus tard sous la clé de position d'alors,
+//  sans repasser par la porte du plan (bestaetigung/planTor.js). Un module
+//  inscrit ici UNE porte par clé ; elle est interrogée juste avant le renvoi.
+//  `true` : la clé ne part pas à ce tour (elle reste en file, ou le module l'a
+//  prise pour rejouer ses gestes par sa propre porte). Une porte qui lève ne
+//  retient rien : le renvoi d'hier. Sans porte inscrite sur la clé : rien ne
+//  change, pas même un tour de boucle d'attente (banc urgence-2210 ⑪ a).
+// ============================================================
+const REJEU_TORE=new Map();
+export function aufRejeuTor(rohKey,f,{an=null}={}){const key=echteKey(rohKey);if(typeof f!=="function")return()=>{};f.an=typeof an==="function"?an:null;REJEU_TORE.set(key,f);return()=>{if(REJEU_TORE.get(key)===f)REJEU_TORE.delete(key);};}
+/** La porte est-elle à interroger ? Synchrone : porte absente ou éteinte (`an` du module), le renvoi est celui d'hier, sans un tour d'attente. */
+function rejeuTorAn(key){const f=REJEU_TORE.get(key);if(!f)return false;try{return f.an?f.an()===true:true;}catch{return false;}}
+async function rejeuTorHaelt(key){const f=REJEU_TORE.get(key);if(!f)return false;try{return(await f(key))===true;}catch(e){console.warn("[storage] Rejeu-Tor",key,String(e&&e.message||e));return false;}}
+/** Le module retire SA saisie de la file pour la rejouer geste par geste : elle
+ *  va au Papierkorb de la file (jamais perdue en silence), comme une saisie
+ *  abandonnée, avec son motif. Rend `false` si rien n'a pu être retiré. */
+export function ausstandFuerTorNehmen(rohKey,grund,nurDieseSaisie){
+  const key=echteKey(rohKey);const id=kontoAngleichen();const o=ausstandLesen();const e=o[key];
+  if(!e||(e.konto&&id&&e.konto!==id))return false;
+  if(nurDieseSaisie!==undefined&&e.json!==nurDieseSaisie)return false;   // réserve CTRL (21.11) : seule la saisie que le module a JUGÉE est retirée — changée entre-temps, elle reste telle quelle
+  const motiv=String(grund||"").trim()||"rejeu-tor";
+  if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:null}))return false;
+  const n={...o};delete n[key];fileJournal("verworfen",key,e,fileGrundHash(motiv));
+  return ausstandSchreiben(n)!==false;
+}
+/** Réserve CTRL (21.11) : la saisie en file d'une clé pour le compte connecté, telle qu'elle repartirait (`null` : rien n'attend).
+ *  Lue par la porte d'un module pour décider si SES gestes notés couvrent tout ce que la file porte. */
+export function ausstandSaisieFuerTor(rohKey){
+  const key=echteKey(rohKey);const id=kontoAngleichen();const e=ausstandLesen()[key];
+  if(!e||(e.konto&&id&&e.konto!==id)||typeof e.json!=="string")return null;
+  return e.json;
+}
+
+// ============================================================
+//  M3 · 10.12.2026 — LE SERVEUR A GAGNÉ : L'ÉCRAN REPREND LE STAND ENREGISTRÉ (clé sync:server_gewonnen_neu_lesen_1210).
+//  Prod, 10.12 12:25Z : une saisie en file de « plan:week:07.12-13.12.26 », sans état de départ, a été fusionnée et le
+//  SERVEUR a gagné (« (ganz, ohne Ausgangsstand) »). Le magasin portait alors la version du serveur (MEM), mais l'écran
+//  gardait la sienne : la relecture saute une clé que la page vient elle-même d'écrire. « Plan senden » comparait l'écran
+//  au serveur et refusait — « 3 Schichten sind auf dem Server noch nicht gespeichert », à chaque clic.
+//  Sous la clé : la marque d'écriture de la page est oubliée et la clé est relue (la même relecture ciblée que n°460 ③ :
+//  état React ET requêtes). La version perdue reste sur l'appareil (ausstand:ueberschrieben), comme avant. AUS : rien.
+// ============================================================
+export const SERVER_GEWONNEN_SCHALTER="sync:server_gewonnen_neu_lesen_1210";
+export function serverGewonnenNeuLesenAn(){try{return gewonnenSchalterAn(SERVER_GEWONNEN_SCHALTER)===true;}catch{return false;}}
+function serverGewonnenNeuLesen(key){
+  if(!serverGewonnenNeuLesenAn())return false;
+  try{schreibMarkeVergessen(key);}catch{/* la relecture décide */}
+  setTimeout(()=>{zustandNeuLesen([key]).catch(()=>{});},0);
+  console.info("[storage]",key,"— Server hat gewonnen: das Schirm liest den gespeicherten Stand neu");
+  return true;
 }

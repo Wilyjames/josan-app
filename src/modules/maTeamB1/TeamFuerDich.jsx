@@ -6,9 +6,10 @@
 // ============================================================
 import { useState } from "react";
 import "./team-b1.css";
+import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import I from "./Ikon.jsx";
 import { P, HAKEN } from "./teamIkonen.js";
-import TeamKopf from "./TeamKopf.jsx";
+import TeamKopf from "./TeamKopf.jsx"; import { TAUSCH_GESPERRT_TEXT } from "./tauschGesperrt.js";   // n°301
 const GRUND_SENDET = "Wird gerade gesendet …";
 
 const TIC = { tausch: ["var(--st-info)", "var(--mx-info-fl)"], dringend: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], sonst: ["var(--mx-gold-tief)", "var(--st-warn-fl)"] };
@@ -58,7 +59,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
         {daten.fehler && (
           <p className="mx-team-fehler" role="alert" data-anker="ma-team-b1.fuer-dich-fehler">{"Deine offenen Punkte konnten nicht vollständig geladen werden. Prüfe die Verbindung."}
             {onNeu && <>{" "}<button type="button" className="mx-btn sm" data-a="w-neu-laden" onClick={onNeu}>{"Erneut versuchen"}</button></>}</p>
-        )}
+        )}{daten.tauschGesperrt && <p className="mx-sysm" role="status">{TAUSCH_GESPERRT_TEXT}</p>}{/* n°301 : la lecture Tausch refusée (403) se dit, sans « Prüfe die Verbindung » (team:tausch_403_text_1121) */}
         {daten.ts1.length > 0 && (<>
           <div className="mx-sec-h"><h3>{"Schichttausch · deine Zusage"}</h3><small>{daten.ts1.length}</small></div>
           {daten.ts1.map((a) => (
@@ -110,7 +111,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
             ))}
           </section>
         ))}
-        {/* FIX-TEAM 09.11 (Wilfrid : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
+        {/* FIX-TEAM 09.11 (Proprietaire : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
         {hinweise.length > 0 && (<section data-gruppe="hinweise" data-anker="ma-team-b1.hinweise">
           <div className="mx-sec-h"><h3>{"Hinweise"}</h3><small>{hinweise.length}</small></div>
           {hinweise.map((r) => (

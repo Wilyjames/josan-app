@@ -1,10 +1,10 @@
 # Wortlaut 513 · la signature du Bauüberwacher la plus simple possible (08.10.2026)
 
-Les mots de Wilfrid, 16 h 40 : « la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. ». Lu avec 448, 475 (le document en pleine taille au moment de signer), 507 (le défilement au téléphone, le lecteur) et 510 (le geste de signature toujours visible, la ligne du Mitarbeiter).
+Les mots de Proprietaire, 16 h 40 : « la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. ». Lu avec 448, 475 (le document en pleine taille au moment de signer), 507 (le défilement au téléphone, le lecteur) et 510 (le geste de signature toujours visible, la ligne du Mitarbeiter).
 
 ## Le banc
 
-Chrome headless (puppeteer-core), émulation iPhone 390 x 844 tactile et paysage 844 x 390, Vite du worktree josan-513 (port 5278, cache propre au worktree), profil `?dev=ma&mid=fabian-nack` (Sakra de la démo), le Leistungsnachweis InfraGO de Karlsruhe Gbf semé par la démo, ouvert depuis « Zur Unterschrift » de la Mappe. Script : scripts/handbuch/ln-513/beweis.mjs (réutilise la forme de ln-510/beweis.mjs). Le compte commence une fois le document ouvert et s'arrête à la signature enregistrée et au retour chez la Sakra. Un tap est un tap d'ancre ou le trait au doigt ; une saisie au clavier compte à part.
+Chrome headless (puppeteer-core), émulation iPhone 390 x 844 tactile et paysage 844 x 390, Vite du worktree josan-513 (port 5278, cache propre au worktree), profil `?dev=ma&mid=arvid-brachfeld` (Sakra de la démo), le Leistungsnachweis InfraGO de Karlsruhe Gbf semé par la démo, ouvert depuis « Zur Unterschrift » de la Mappe. Script : scripts/handbuch/ln-513/beweis.mjs (réutilise la forme de ln-510/beweis.mjs). Le compte commence une fois le document ouvert et s'arrête à la signature enregistrée et au retour chez la Sakra. Un tap est un tap d'ancre ou le trait au doigt ; une saisie au clavier compte à part.
 
 ## Avant (vorher, les sources d'origin/v2-socle, 657b3b16b)
 
@@ -12,11 +12,11 @@ Captures docs/AUTOPILOT/LN-513/vorher (10 à 16), journal beweis.log.
 
 Le geste n'existe qu'au fond de l'écran : la zone « Nr. 12 · Sachlich richtig durch Auftraggeber » vit dans la section « Unterschriften », à 4 728 px du haut (scrollY mesuré après `scrollIntoView`). Puis :
 
-1. tap « Bauüberwacher unterschreiben lassen » (dans la zone) : le mode client explicite prend l'écran (Kundenmodus, « auf dem Gerät des Sakra Fabian Nack ») ;
+1. tap « Bauüberwacher unterschreiben lassen » (dans la zone) : le mode client explicite prend l'écran (Kundenmodus, « auf dem Gerät des Sakra Arvid Brachfeld ») ;
 2. tap le champ du nom, vide, et le nom au clavier ;
 3. tap « Unterschreiben » (la décision, parmi Korrektur et Papier) ;
 4. le trait au doigt ;
-5. tap « Unterschrift bestätigen · Version 1 » : « GESPEICHERT … HERR KELLER · 08.10.2026, 16:25 · auf dem Gerät des Sakra Fabian Nack » ;
+5. tap « Unterschrift bestätigen · Version 1 » : « GESPEICHERT … HERR KELLER · 08.10.2026, 16:25 · auf dem Gerät des Sakra Arvid Brachfeld » ;
 6. tap « Gerät an den Sakra zurückgeben » ;
 7. tap le champ du mot de passe de la Sakra, le mot de passe au clavier ;
 8. tap « Entsperren ».
@@ -29,7 +29,7 @@ Captures docs/AUTOPILOT/LN-513/nachher (19 à 26), journal beweis.log.
 
 1. tap « Bauüberwacher unterschreiben lassen », en tête de l'écran du document, à côté de « In der App unterschreiben », sans dérouler : le lecteur 475 s'ouvre en plein écran sur l'original avec la case du Bauüberwacher dessinée, et le pad déjà ouvert dessous, le nom pré-rempli depuis le Kasten (« Fr. Lang », l'Ansprechpartner de la Schicht), modifiable d'un tap ;
 2. le trait au doigt : il se pose aussi dans la case de la feuille ;
-3. tap « Fertig » : la porte écrit et date la signature (« auf dem Gerät des Sakra Fabian Nack »), le lecteur se ferme, le téléphone est chez la Sakra, la rangée dit « Der Bauüberwacher hat schon unterschrieben: Fr. Lang · 08.10.2026, hh:mm », la zone de la liste dit « unterschrieben ».
+3. tap « Fertig » : la porte écrit et date la signature (« auf dem Gerät des Sakra Arvid Brachfeld »), le lecteur se ferme, le téléphone est chez la Sakra, la rangée dit « Der Bauüberwacher hat schon unterschrieben: Fr. Lang · 08.10.2026, hh:mm », la zone de la liste dit « unterschrieben ».
 
 TROIS taps, TROIS écrans (Dokument → Leser + Pad → Dokument), aucune saisie au clavier quand le Kasten connaît l'Ansprechpartner, 0 px à dérouler. En paysage (capture 19) la feuille occupe la gauche (456 x 337) et le pad la droite (388 x 337). Pendant le pad, le verrou de l'appareil est posé (`josan:kundenmodus` dans localStorage) et il est levé à « Fertig » (mesuré : « verrou après Fertig: aucun »). Un second tap sur le bouton rend le motif (capture 26). Aucune erreur de console.
 
@@ -49,7 +49,7 @@ i18n : neuf phrases en cinq langues (scripts/smart/i18n-lot-513.json, par i18n-e
 
 ## Décisions (456), avec leur motif
 
-Ce qui reste du mode client : la session figée, le verrou de l'appareil pendant le pad (un rechargement retombe sur `KundenModusSperre`, pas sur la Mappe), le masquage (le lecteur est un voile plein écran, opaque aussi au bureau), l'écriture par la même porte avec « auf dem Gerät des Sakra ». Ce qui part du chemin : l'écran du Kundenmodus avec ses trois choix et la sortie par mot de passe. Motif : la Sakra est à côté, le geste dure un trait, et c'est cette sortie que Wilfrid a nommée trop longue ; le ✕ du lecteur rend l'appareil sans signature. « Korrektur anfordern » et « Auf Papier » restent des gestes de la Sakra sur son écran (ils y existent déjà). L'écran KundenModus.jsx et le verrou après rechargement restent en place.
+Ce qui reste du mode client : la session figée, le verrou de l'appareil pendant le pad (un rechargement retombe sur `KundenModusSperre`, pas sur la Mappe), le masquage (le lecteur est un voile plein écran, opaque aussi au bureau), l'écriture par la même porte avec « auf dem Gerät des Sakra ». Ce qui part du chemin : l'écran du Kundenmodus avec ses trois choix et la sortie par mot de passe. Motif : la Sakra est à côté, le geste dure un trait, et c'est cette sortie que Proprietaire a nommée trop longue ; le ✕ du lecteur rend l'appareil sans signature. « Korrektur anfordern » et « Auf Papier » restent des gestes de la Sakra sur son écran (ils y existent déjà). L'écran KundenModus.jsx et le verrou après rechargement restent en place.
 
 Aucun Ansprechpartner connu : le champ est vide, le bouton « Fertig » dit « Zuerst den Namen des Bauüberwachers eintragen », rien n'est inventé. L'Ansprechpartner du Kasten n'est pas tenu pour le Bauüberwacher (KONTROLLE_GRUENDE le dit) : il est PROPOSÉ et le nom enregistré est celui du champ au moment de « Fertig ».
 

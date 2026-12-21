@@ -45,10 +45,10 @@ function mkData(status) {
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2316", status };
   b.days[1] = { ...b.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2317", status: "" };
   b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
-  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "X" };
-  b.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "X" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Enno Sandmark", abgerechnet: "", auto: "X" };
+  b.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Enno Sandmark", abgerechnet: "", auto: "X" };
   return {
-    stammdaten: mitStandardStammdaten({ ma: [{ id: "ma-1", name: "Dorian Hellmann", funktion: "100 SI" }] }),
+    stammdaten: mitStandardStammdaten({ ma: [{ id: "ma-1", name: "Enno Sandmark", funktion: "100 SI" }] }),
     weeks: [{ tag: WEEK_TAG, monday: MONTAG.toISOString(), blocks: [b] }],
   };
 }
@@ -126,7 +126,7 @@ describe("S-080 · Statistik : rien de fictif, tout ce qui a réellement coûté
     // effacement rétroactif du coût.
     const fuelreq = {
       anfragen: [{ id: "A1", schichtId: `${WEEK_TAG}_0_0_0`, status: "angenommen",
-        maId: "ma-1", name: "Dorian Hellmann", betragFreigegeben: 42.5, kmBerechnet: 120,
+        maId: "ma-1", name: "Enno Sandmark", betragFreigegeben: 42.5, kmBerechnet: 120,
         schichtInfo: { baustelle: "FINALTEST-BAU-009" } }],
       transaktionen: [{ id: "T1", anfrageId: "A1", betrag: 42.5, maId: "ma-1" }],
       belege: [{ id: "B1", transaktionId: "T1", status: "fehlt" }], bewegungen: [],

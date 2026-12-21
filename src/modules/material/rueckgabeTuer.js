@@ -85,7 +85,7 @@ export function ausstehendeSenden({ senden = (a) => rueckgabeTuerSenden(a) } = {
       let r;
       try { r = await senden({ rueckgabe: x.rueckgabe, audit: x.audit || null }); }
       catch (e) {
-        if (!ENDGUELTIG.includes(String(e && e.code))) break;   // M2 : 401/5xx/Zeit — bleibt, geht beim nächsten Online-Gang erneut
+        if (!ENDGUELTIG.includes(String(e && e.code))) continue;   // M2 : 401/5xx/Zeit — bleibt, geht beim nächsten Online-Gang erneut ; audit A2 (30.11) : sautée, sie sperrt die folgenden nicht mehr (war : break)
         const l = lsLesen(AUSSTAND_BASIS).map((y) => (y && y.rueckgabe && y.rueckgabe.id === x.rueckgabe.id ? { ...y, abgelehnt: String((e && e.message) || e), code: String(e.code) } : y)); lsSchreiben(l, AUSSTAND_BASIS); aus.abgelehnt++; continue;
       }
       if (r && r.gesendet) {

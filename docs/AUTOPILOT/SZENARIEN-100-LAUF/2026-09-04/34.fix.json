@@ -38,7 +38,7 @@
     {
       "was": "FAUX ROUGE doctrinal — « Klärung +215,00 € validé par la Geschäftsführung »",
       "detail": "L'attendu du scénario contredit une doctrine ÉCRITE dans le module. src/modules/lohn/klaerung.js, bloc n°236 : « Elle NE retire aucun euro : un cas porte un Mitarbeiter et un mois, pas un montant. Déduire serait inventer une règle. » Un cas de Klärung n'a donc, par construction, ni champ montant ni validation d'argent ; ses cloches vont à `dispo:einsatzleiter` et `dispo:lohn` (l.266, 284, 350, 404), jamais à la Geschäftsführung — le circuit du Wortlaut (mission 48) est Lohnmanager ↔ Einsatzleitung.",
-      "reste": "Une prime de solde de tout compte est de l'ARGENT : sa place est le Lohn-Büro (saisie + Freigabe, domaine `abschluss`) ou une contre-écriture d'Abzug, pas la Klärung. Construire un champ montant dans la Klärung reviendrait à défaire le n°236 : DÉCISION DE WILFRID demandée, pas un correctif d'agent."
+      "reste": "Une prime de solde de tout compte est de l'ARGENT : sa place est le Lohn-Büro (saisie + Freigabe, domaine `abschluss`) ou une contre-écriture d'Abzug, pas la Klärung. Construire un champ montant dans la Klärung reviendrait à défaire le n°236 : DÉCISION DE PROPRIETAIRE demandée, pas un correctif d'agent."
     },
     {
       "was": "401 admin-accounts en console à chaque navigation",

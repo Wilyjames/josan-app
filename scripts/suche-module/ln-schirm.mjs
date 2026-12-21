@@ -1,6 +1,6 @@
 // 09.11.2026 · SUCHE-MODULE L2 — preuve à l'écran : recherche LN (démo locale, Administrator, réseau coupé hors 127.0.0.1).
 // Usage : node scripts/suche-module/ln-schirm.mjs <dossier-captures> [port=5311]   — vite doit tourner sur ce port. Code 0 = 0 défaut.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 const OUT = process.argv[2] || "."; const PORT = process.argv[3] || "5311";
 const fehler = []; const b = await chromium.launch();
 for (const schema of ["light", "dark"]) {

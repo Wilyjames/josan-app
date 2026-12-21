@@ -29,7 +29,7 @@
 //  CE QU'IL NE PEUT PAS DIRE, et il ne fait pas semblant : L'AUTEUR. La table
 //  `app_state` porte `key`, `value`, `version`, `updated_at` — et aucune
 //  colonne d'auteur (migration 20260717000000, l.97). Nommer « qui » exige
-//  une colonne et une migration, c'est-à-dire un geste de Wilfrid : la
+//  une colonne et une migration, c'est-à-dire un geste de Proprietaire : la
 //  cellule reste donc rendue à l'heure et à la valeur, et le manque est dit
 //  dans `offen`, pas maquillé par un « jemand » qui aurait l'air d'un nom.
 // ============================================================
@@ -83,7 +83,7 @@ const FESTE_SCHLUESSEL = {
   // ligne, document, Fahrgemeinschaft…) sortaient brutes dans la Leiste. Noms
   // pris à l'écran, aucun inventé.
   "state:fuelreq": "Kraftstoff-Anfragen", "state:sonstige_antraege": "Sonstige Anträge", "state:dokumente": "Dokumente",
-  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",
+  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:fahrgemeinschaft": "Fahrten", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",   // NUIT 21.11 : « Fahrten » (onglet de FahrgemeinschaftBereich) — les Fahrten saisies à la main
   "state:koordination": "Koordination",
   "state:msgs": "Nachrichten",
   "state:ln": "Leistungsnachweise",
@@ -118,10 +118,11 @@ const FESTE_SCHLUESSEL = {
   if (woche) return { text: `${tt("Wochenplan")} ${woche[1]}`, roh };
   if (/^file:/.test(roh)) return { text: tt("Datei"), roh };
   if (/^foto:/.test(roh)) return { text: tt("Foto"), roh };
-  if (/^chat:/.test(roh)) return { text: tt("Chat"), roh };
+  if (/^chat:/.test(roh)) return { text: tt("Chat"), roh }; if (/^state:eventlog_tag_/.test(roh)) return { text: tt("Verlauf"), roh };   // PORTE-3 13.12 (prod 19:05) : les tranches du jour du Verlauf (lib/verlauf.js EVENTLOG_TAG_PRAEFIX), « state:eventlog_tag_* » paraissait tel quel
   if (/^backup:/.test(roh)) return { text: tt("Sicherung"), roh };
+  const lesefehler = /^lesefehler:(.+)$/.exec(roh); if (lesefehler) return { text: tt(lesefehler[1]), roh };   // T44 I2 : le nom d'une requête tombée (lib/lesefehlerKanal.js)
   return { text: roh, roh };
-}
+} /** PORTE-3 13.12 (prod 19:05) : ce qui va À L'ÉCRAN — une clé sans nom de la maison (text === roh, « state: », « * ») devient « Weitere Daten », jamais la clé brute ; schluesselText garde sa convention (kollisionsMeldung s'y fie). */ export function anzeigeText(key) { const s = schluesselText(key); return !s.text || s.text === s.roh || /state:|\*|^[a-z_]+:/.test(s.text) ? tt("Weitere Daten") : s.text; }
 
 // ------------------------------------------------------------
 //  ② POURQUOI ELLE EST RETENUE — une phrase, jamais un jeton.
@@ -134,6 +135,7 @@ const GRUND_SATZ = {
   sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
   bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
   netz: "Kein Netz — sie geht von allein raus, sobald du wieder online bist.",
+  veraltet: "Diese Eingabe lag zu lange ohne Netz — sie geht erst raus, wenn du sie noch einmal angesehen und freigegeben hast.",   /* QCM O3 (30.10.2026) */
 };
 
 /** La cause d'une entrée retenue, dite en une phrase. Une cause inconnue ne
@@ -214,7 +216,7 @@ export function zeitText(ts) {
 const KONTO_URSACHE = {
   konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
   konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
-  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen",
+  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen", sensibel: "Derselbe Wert wurde inzwischen von jemand anderem geändert — bitte entscheiden",   // LOT G 1 (11.11.2026) : garée pour un champ sensible (lib/offlineSensibel.js)
 };
 // l-revue-b (11.11.2026) · P094-01 : les causes de GARAGE de la fusion H2
 // (storage.js `h2ParkGrund`). Une saisie garée ne part jamais seule : la phrase

@@ -104,7 +104,9 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
   // sur la carte d'une voiture saisie une minute plus tôt. Sous `mindestTage`
   // jours observés (création → aujourd'hui), le score n'a pas de quoi juger :
   // il le dit (« Noch keine Bewertung ») au lieu de condamner.
-  if (periodeTage > 0 && periodeTage < R.mindestTage)
+  // BA-05 / R-03 (M2.audit-flotte) : « erst N Tage im Bestand » seulement pour un véhicule ARRIVÉ ce mois-ci ;
+  // du 1er au 6 du mois, une voiture de 2025 n'est pas neuve (`neuImMonat: false`). Sans le drapeau : comme avant.
+  if (periodeTage > 0 && periodeTage < R.mindestTage && d.neuImMonat !== false)
     return { fahrzeugId: fahrzeug && fahrzeug.id, kennzeichen: (fahrzeug && fahrzeug.kennzeichen) || "",
       punkte: [{ p: 0, grund: `erst ${anzahlText(periodeTage, "Tag", "Tage")} im Bestand` }], summe: 0, stufe: "neu",
       auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null };
@@ -349,7 +351,7 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
     const ab = (f && f.createdAt && (berlinTag(f.createdAt) || String(f.createdAt).slice(0, 10))) || "";   // REV-FUHRPARK 10 (P069-01) : le jour de BERLIN, comme `heute` — créé à 00:33 se lisait « erst 2 Tage »
     if (ab.slice(0, 7) === monat) von = Math.max(von, +ab.slice(8, 10) || 1);
     else if (ab && ab.slice(0, 7) > monat) return { tage: 0, von: 1, bis: 0 };
-    return { tage: Math.max(0, bis - von + 1), von, bis };   // MOD-FUHRPARK 3 (11.11.2026) : la fenêtre, pas seulement son compte
+    return { tage: Math.max(0, bis - von + 1), von, bis, neu: !ab || ab.slice(0, 7) === monat };   // BA-05 / R-03 : `neu` = créé dans CE mois (ou date inconnue, comme avant) ; MOD-FUHRPARK 3 (11.11.2026) : la fenêtre, pas seulement son compte
   };
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
@@ -361,7 +363,7 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
     const pannen = eig.filter((e) => e.typ === "panne").length;
     const b = beobachtet(f); daten[f.id] = tageImMonat
-      ? { periodeTage: b.tage,   // MOD-FUHRPARK 3 : numérateur et dénominateur sur les MÊMES jours — affectée le 9, vue le 10, la voiture se lisait « 100 % der Tage » (22 jours à venir sur 10 observés)
+      ? { periodeTage: b.tage, neuImMonat: b.neu,   // MOD-FUHRPARK 3 : numérateur et dénominateur sur les MÊMES jours — affectée le 9, vue le 10, la voiture se lisait « 100 % der Tage » (22 jours à venir sur 10 observés)
         einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, b.bis, b.von),
         kostenMonat, pannen }
       // Sans mois lisible on ne sait rien des jours : le repli d avant.

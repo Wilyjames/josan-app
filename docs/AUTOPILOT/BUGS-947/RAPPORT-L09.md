@@ -56,7 +56,7 @@ en `TZ=UTC` et en `TZ=Europe/Berlin` : même verdict.
 
 La consigne disait le contraire. Mesuré sur la base : `npm run lint` rendait
 **20 erreurs + 3 avertissements** avant toute modification. Deux de ces erreurs
-tombaient dans mon périmètre, et le changement de périmètre de Wilfrid
+tombaient dans mon périmètre, et le changement de périmètre de Proprietaire
 (« LES ROUGES D'AVANT DOIVENT ÉGALEMENT ÊTRE corrigés ») les rend miennes :
 
 * `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:311` —
@@ -1398,7 +1398,7 @@ if (schon) return <l'écrit déjà fait>;
 ```
 
 Donc : **`anschlaegeRepository.erstellen` — l'une des deux portes que son correctif fait
-rougir — porte cette garde depuis le 15.10 (LAUF 4, D-IDEM, tranché par Wilfrid), avec son
+rougir — porte cette garde depuis le 15.10 (LAUF 4, D-IDEM, tranché par Proprietaire), avec son
 relevé : deux annonces identiques réclamaient chacune sa Lesebestätigung à toute la maison et
 poussaient la rétention `.slice(-MAX)`.** Son rouge y est **faux**. Les deux autres sont des
 rouges **préexistants** (ils empilaient déjà sans parenthèses), faux de la même façon.
@@ -2047,7 +2047,7 @@ entre eux est exactement ce qui fait qu'un trou se route : **l'un est borné, l'
 
 La coordination généralise mon quatrième terme : *« ce n'est pas "en général", c'est "toujours, pour
 tous les lots de cette campagne" »*, les seize forkant à `e551f9635` tandis que la base a avancé à
-`c3462c6ea`. Elle rapporte que **L01** semblait ôter douze lignes de la rectification de Wilfrid sur
+`c3462c6ea`. Elle rapporte que **L01** semblait ôter douze lignes de la rectification de Proprietaire sur
 `docs/AUTOPILOT/BUGS-947/README.md` (`3 12`, zéro commit de lui), et qu'elle avait porté ça comme
 **son** cas avant de le corriger.
 
@@ -2080,7 +2080,7 @@ $ git rev-parse --short 9a08e4a0d:docs/AUTOPILOT/BUGS-947/README.md
 0bdb89330          ← la version RECTIFIÉE
 ```
 
-**Le fichier qui sort de la fusion est la rectification de Wilfrid. Ma branche ne la défait pas, et
+**Le fichier qui sort de la fusion est la rectification de Proprietaire. Ma branche ne la défait pas, et
 ce n'est pas un raisonnement : c'est l'octet du résultat.**
 
 > **La règle, et c'est la seule de la journée qui n'ait pas besoin du débat sur les bases :**
@@ -2420,7 +2420,7 @@ base.
 
 ### ㉞.3 Le précédent de la maison vaut mieux que mon critère, et je le dis
 
-Leur ⑤ rapporte que Wilfrid, dans le même commit, a rencontré une garde qui mesure **en caractères**
+Leur ⑤ rapporte que Proprietaire, dans le même commit, a rencontré une garde qui mesure **en caractères**
 une distance de 120, portée à ~222 par ses propres lignes de commentaire, et qu'il a décidé :
 **« Je n'ai pas élargi la garde, j'ai ôté la cause. »**
 
@@ -2439,7 +2439,7 @@ Si leur cellule ① se jouait rouge, ce serait eux qui l'auraient montré, pas m
 
 Et sur leur ④ — ils retirent leur propre routage (`5542` → `5605`) en le nommant comme une instance
 de la quatorzième forme commise par eux : **c'est la seule rétractation de la journée qui porte sur
-un geste encore non effectué**, et c'est la seule qui ne coûte rien à personne. La phrase de Wilfrid
+un geste encore non effectué**, et c'est la seule qui ne coûte rien à personne. La phrase de Proprietaire
 la résume mieux que la mienne : **le remède n'est pas un meilleur numéro, c'est de ne plus en
 écrire.**
 
@@ -2447,7 +2447,7 @@ la résume mieux que la mienne : **le remède n'est pas un meilleur numéro, c'e
 
 ## ㉟ LA SEIZIÈME FORME EST DANS MA PROPRE PORTE, ET C'EST MOI QUI L'Y AI MISE
 
-La coordination inscrit sous mon nom la seizième forme trouvée par Wilfrid contre son propre
+La coordination inscrit sous mon nom la seizième forme trouvée par Proprietaire contre son propre
 remède : **un échec qui confond « la chose a disparu » et « la mesure n'a pas eu lieu »** —
 `clocheZeile()` rendant un seul `null` pour deux causes. Elle écrit que c'est ma famille au complet,
 côté instrument : *un instrument qui ne rend pas de reçu rend un verdict qu'on ne peut pas
@@ -2504,7 +2504,7 @@ le même que celui du ㉓.5, pas un motif neuf :**
 
 ### ㉟.3 Et la forme générale, puisqu'on me l'attribue, vaut mieux dans ce sens-là
 
-Wilfrid l'a trouvée sur un `null`, moi sur un `true`. La version qui couvre les deux :
+Proprietaire l'a trouvée sur un `null`, moi sur un `true`. La version qui couvre les deux :
 
 > **🚨 Une sortie qui vaut pour deux causes d'ordre différent — une certitude et une supposition, un
 > fait et une absence de mesure — n'est pas une imprécision : c'est un transfert d'autorité. La
@@ -2612,7 +2612,7 @@ commande.**
 
 Elles bornent la lecture-au-lieu-du-banc de ma cellule ① : valable **seulement** quand l'attente et
 la source sont **toutes deux écrites en dur**, et dès qu'un terme est calculé — comme dans le remède
-de Wilfrid — il faut jouer le banc. **Donc « jouer le banc » reste la règle et la lecture est le
+de Proprietaire — il faut jouer le banc. **Donc « jouer le banc » reste la règle et la lecture est le
 raccourci d'une famille.** C'est ma propre correction du ㉞.3 appliquée à leur apport, et elles l'ont
 appliquée elles-mêmes avant que je le fasse. Rangé dans cet ordre.
 
@@ -2632,7 +2632,7 @@ eafc5e85d 2026-07-12 Fix auth: sortie propre session recovery …
   et TOUT CE QUI PRÉCÈDE LE 12 JUILLET 2026 est invisible à n'importe quelle fouille d'historique.
 ```
 
-Donc la question n'est pas « le remède de Wilfrid était-il du bon côté » (il l'était, par fortune) :
+Donc la question n'est pas « le remède de Proprietaire était-il du bon côté » (il l'était, par fortune) :
 c'est **lesquels de nos zéros d'aujourd'hui ont été obtenus en fouillant un historique à plancher.**
 
 ### ㊲.1 Le discriminant, et il est net
@@ -2746,7 +2746,7 @@ $ git log --format=%h -S'App\.jsx:5536' -m --all -- $B | sort -u | wc -l     →
 d'un commit de fusion.
 
 **Et pour une fois ce n'est pas un piège : c'est le bon réglage pour la question qu'on posait.** Le
-défaut rend les deux commits qui ont **écrit** la chose — l'auteur du lot K9 et le remède de Wilfrid
+défaut rend les deux commits qui ont **écrit** la chose — l'auteur du lot K9 et le remède de Proprietaire
 — et tait les 76 qui l'ont seulement **transportée**. Mais il faut le savoir, parce que les deux
 questions sont différentes :
 
@@ -2817,7 +2817,7 @@ le commit rendu par --full-history :
 
 **`git log -- <chemin>` applique la simplification d'historique par défaut** : à une fusion, quand
 le résultat est identique à l'un des parents pour ce chemin, les commits de l'autre parent sont
-**élagués du journal de ce fichier**. La fenêtre a pris le côté de Wilfrid sur `ecran-p5.test.js`,
+**élagués du journal de ce fichier**. La fenêtre a pris le côté de Proprietaire sur `ecran-p5.test.js`,
 donc `bb0d0ef3e` a disparu du journal **alors qu'il est là et qu'il a bien touché le fichier**.
 
 > **Et l'explication de mon écart n'est ni un ref, ni un fetch, ni le plancher — les trois causes

@@ -1,5 +1,5 @@
 // ============================================================
-//  DÉMO (dev) — trois Schichten pour le compte démo MA (Dorian Hellmann) :
+//  DÉMO (dev) — trois Schichten pour le compte démo MA (Mitarbeiter 115) :
 //  UNE À VENIR (vor), UNE EN COURS (während), UNE FINIE (nach).
 //
 //  Elles sont calées sur l'INSTANT courant, jamais sur une date en dur, et
@@ -30,7 +30,7 @@ const isoLokal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
 export function demoSchichtenDev(monday, jetzt = new Date()) {
   const now = jetzt.getTime();
   const mo = isoLokal(monday);
-  const pers = [["100 SI", "Dorian Hellmann", 1], ["150 SA", "Fabian Nack"]];
+  const pers = [["100 SI", "Enno Sandmark", 1], ["150 SA", "Arvid Brachfeld"]];
   const aufViertel = (ms, richtung) => (richtung < 0 ? Math.floor(ms / VIERTEL) : Math.ceil(ms / VIERTEL)) * VIERTEL;
   // Début arrondi AU QUART D'HEURE du bon côté : la marge de 30 minutes tient toujours.
   const nachBis = aufViertel(now - 30 * MIN, -1), nachVon = nachBis - 8 * STD;

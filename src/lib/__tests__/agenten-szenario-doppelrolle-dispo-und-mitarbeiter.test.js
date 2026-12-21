@@ -2,7 +2,7 @@
 //  13.10.2026 · LA DOUBLE CASQUETTE — « Dimitri, Nya, Arthur : Disposition
 //  UND Mitarbeiter, un seul compte, un seul monde ».
 //
-//  CE QUE WILFRID A RAPPORTÉ. Une personne qui travaille à la Disposition et
+//  CE QUE PROPRIETAIRE A RAPPORTÉ. Une personne qui travaille à la Disposition et
 //  sur les chantiers n'a qu'un compte (Auth refuse deux comptes sur un même
 //  e-mail, admin-accounts l.287). Ce compte n'avait qu'un monde :
 //    · `role=disposition` → la coquille dispo, où sa propre fiche ne se regarde
@@ -20,7 +20,7 @@
 //  LA LIGNE ROUGE : pour un compte SANS fiche, `profilEinstieg` rend mot pour
 //  mot l'ancienne règle du 03.09 (« les deux replis master s'en vont »).
 //
-//  14.10.2026 · URGENCE (Wilfrid) — DEUX PORTES, DEUX MONDES. La fiche ne se
+//  14.10.2026 · URGENCE (Proprietaire) — DEUX PORTES, DEUX MONDES. La fiche ne se
 //  choisit plus sur « Profil wählen » ni par « Profil wechseln » : elle
 //  s'ouvre par l'onglet « Mitarbeiter » de la porte, et seulement par lui.
 //  `profilEinstieg` garde sa règle (ci-dessous, inchangée) ; App.jsx ne lui
@@ -122,7 +122,7 @@ describe("doppelrolle · App.jsx est câblé sur la règle, pas sur une copie", 
   const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
   it("① le routeur Disposition attend les fiches et passe par `profilEinstieg`", () => {
     expect(APP).toContain("if(!data)return;\n      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
-    expect(APP).toContain('if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");');
+    expect(APP).toContain('if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name,maId:(eigeneFiche&&eigeneFiche.id)||null});setScreen("ma");');
   });
   it("② la validation du choix dispo (chooseDrole) n'a pas bougé d'un octet", () => {
     expect(APP).toContain("const chooseDrole=(d)=>{if(!droleList.includes(d))return;");
@@ -135,11 +135,11 @@ describe("doppelrolle · App.jsx est câblé sur la règle, pas sur une copie", 
     expect(APP).toContain('onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null}');
     // La vue salarié n'offre plus « Profil wechseln » vers la Disposition.
     expect(APP).not.toContain('onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}');
-    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}[\s\S]{0,240}?onProfilwahl=\{null/);
+    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}(?:(?!\/>\})[\s\S]){0,600}?onProfilwahl=\{null/);   // 10.12 : 00452f902d (konto-fix 1208 G2) allonge `name=` (nom actuel de la fiche) — même montage (pas de `/>}` entre les deux), même fait
     expect(APP).toContain('data-anker="ma-profilwahl"');
   });
   it("④ sa vue salarié s'ouvre en ÉCRITURE : jamais par `viewAsMa`, qui n'écrit rien", () => {
-    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");');
     expect(APP).not.toMatch(/chooseEigeneAkte=\(\)=>\{[^}]*setViewAsMa\(eigeneFiche/);
   });
 });

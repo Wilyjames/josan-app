@@ -38,7 +38,7 @@ function klausel(n) {
 }
 
 const WHO = { art: "dispo", drole: "lohn" };
-const MA = { art: "ma", id: "dorian-hellmann" };
+const MA = { art: "ma", id: "enno-sandmark" };
 const NOW = new Date("2026-09-03T10:00:00.000Z");
 
 afterEach(() => setVerlaufAkteur(null));
@@ -123,9 +123,9 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
   });
 
   it("A4 ③ — l'avis d'une fabrique nommee arrive REELLEMENT dans la cloche visee", async () => {
-    const avis = ereignisse.schichtZuweisungNotif("dorian-hellmann",
+    const avis = ereignisse.schichtZuweisungNotif("enno-sandmark",
       { name: "Speyer Bf" }, { weekTag: "2026-09-07", tag: 1 });
-    expect(avis && avis.an, "la fabrique adresse la personne").toBe("ma:dorian-hellmann");
+    expect(avis && avis.an, "la fabrique adresse la personne").toBe("ma:enno-sandmark");
     await _kvBackend.sende(avis);
     const chezLui = await _kvBackend.list(MA);
     const chezDispo = await _kvBackend.list(WHO);
@@ -136,13 +136,32 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
       .toBeGreaterThan(0);
   });
 
-  it("A4 ④ — un avis emis SANS adresse ne pretend pas etre livre", async () => {
+  it("A4 ④ — un avis emis SANS adresse ne pretend pas etre livre : il SE REFUSE", async () => {
+    // 15.10.2026 · LAUF 4, D1 — LA CLAIM DE CET ESSAI N'A PAS CHANGE, SON
+    // MECANISME SI, ET C'EST UN ARBITRAGE DU BOSS (commission COORD) : un
+    // objet qui n'est pas un avis SE REFUSE, avec motif nomme, AU LIEU DE
+    // S'ECRIRE. Avant, la porte rendait l'entree apres l'avoir RANGEE avec un
+    // id fabrique (`nx-…`) et un `console.warn` ; elle n'arrivait chez
+    // personne — ce que cet essai verifiait deja — mais elle restait dans le
+    // magasin et chaque remise du monde la reemettait.
+    //   Les deux assertions d'origine sont GARDEES telles quelles (l'emetteur
+    // est averti ; l'orphelin n'est dans la liste de personne). Ce qui
+    // s'ajoute : il n'est plus ecrit DU TOUT, et l'emetteur est averti par le
+    // MOTIF de son refus, ce qui est plus fort qu'un cri de console.
+    // Banc de la commission : src/__tests__/rappels-1114/p72-d1-24-un-non-avis-ne-s-ecrit-pas.test.js
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     // La porte PUBLIQUE (celle que les producteurs appellent) controle l'adresse.
-    await notificationsRepository.sende({ id: "a4-orphelin", typ: "x", titel: "Sans adresse" });
-    expect(warn, "l'emetteur est averti").toHaveBeenCalled();
+    let motif = null;
+    try {
+      await notificationsRepository.sende({ id: "a4-orphelin", typ: "x", titel: "Sans adresse" });
+    } catch (e) { motif = e && e.message; }
+    expect(motif, "l'emetteur est averti — par le motif de son refus").toMatch(/ohne Empfänger/);
     for (const who of [MA, WHO, { art: "dispo", drole: "master" }])
       expect((await _kvBackend.list(who)).map((n) => n.id)).not.toContain("a4-orphelin");
+    // ET IL N'EST PLUS ECRIT NULLE PART, pas meme hors des listes routees.
+    expect((await notificationsRepository.meldungenVomTyp(null)).map((n) => n.id))
+      .not.toContain("a4-orphelin");
+    warn.mockRestore();
   });
 });
 
@@ -334,7 +353,7 @@ describe("R17 · A12 — le bon moment, les echeanciers dates", () => {
   });
 
   it("A12 ⑤ — le snooze repousse d'un nombre d'heures REEL", async () => {
-    await _kvBackend.sende({ id: "a12-5", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
+    await _kvBackend.sende({ id: "a12-5", an: "ma:enno-sandmark", typ: "schicht_zuweisung",
       titel: "Schicht", prioritaet: "wichtig", deadline: NOW.toISOString(),
       created_at: NOW.toISOString() });
     await _kvBackend.erinnern(MA, "a12-5", 3);
@@ -508,7 +527,7 @@ describe("R17 · A15 — les charnieres du Wortlaut, lues a la source", () => {
 // ------------------------------------------------------------
 describe("R17 · A8 — la cloche parle la langue du LECTEUR (etalon n163)", () => {
   it("A8 ① — le titre voyage en ALLEMAND et se traduit AU RENDU, jamais apres coup", () => {
-    const avis = ereignisse.schichtZuweisungNotif("dorian-hellmann", { name: "Speyer Bf" }, {});
+    const avis = ereignisse.schichtZuweisungNotif("enno-sandmark", { name: "Speyer Bf" }, {});
     expect(typeof avis.titel, "le titre est une clef allemande").toBe("string");
     const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx");
     expect(CENTER, "…et l'ecran la passe par tt() au moment de peindre")
@@ -639,7 +658,7 @@ describe("R17 · TRANSVERSAL — concurrence, integrite, panne, repetition, fron
   });
 
   it("T-integrite — le fait a devoir et sa cloche : jamais l'un sans l'autre", async () => {
-    await _kvBackend.sende({ id: "ti-1", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
+    await _kvBackend.sende({ id: "ti-1", an: "ma:enno-sandmark", typ: "schicht_zuweisung",
       titel: "Schicht Speyer", prioritaet: "kritisch", created_at: NOW.toISOString() });
     const [n] = await _kvBackend.list(MA);
     expect(istOffen(n), "le devoir existe").toBe(true);

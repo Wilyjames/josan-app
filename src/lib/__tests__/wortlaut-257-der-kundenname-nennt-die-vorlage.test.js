@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 257 — LE NOM DU KUNDE DESIGNE SON GABARIT.
 //
-//  Wilfrid (30.09.2026, 07h54) : « Un chantier InfraGO produit le
+//  Proprietaire (30.09.2026, 07h54) : « Un chantier InfraGO produit le
 //  Leistungsnachweis InfraGO, un chantier FWD le Leistungsnachweis FWD, un
 //  chantier FSG le Leistungsnachweis FSG (le gabarit FWD au nom de FSG GmbH,
 //  clause 230). Pour tout autre Kunde, le planificateur choisit parmi ces

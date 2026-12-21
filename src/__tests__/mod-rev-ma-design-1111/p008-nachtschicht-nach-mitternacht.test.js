@@ -18,7 +18,7 @@ import { gleicherName } from "../../lib/format.js";
 import { demoData } from "../../lib/demoData.js";
 import { Plan } from "../../modules/maDesign2/plan/Plan.jsx";
 
-const NAME = "Dorian Hellmann";   // personne INVENTÉE de demoData.js
+const NAME = "Enno Sandmark";   // personne INVENTÉE de demoData.js
 beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-11T00:30:00+01:00")); setBestaetigungsTor(null); });
 afterAll(() => { vi.useRealTimers(); });
 
@@ -30,7 +30,7 @@ describe("PARCOURS 008 · minuit : une Nachtschicht en cours n'est pas « vorbei
     const di = all.filter((e) => gleicherName(e.name, NAME) && e.tag === 1);
     expect(di.length).toBe(1); expect(di[0].von).toBe("20:00"); expect(di[0].bis).toBe("04:30");
     const html = renderToStaticMarkup(createElement(Plan, { k: {
-      data: { weeks: [week], stammdaten: d.stammdaten }, name: NAME, me: { id: "dorian-hellmann", name: NAME }, week, wi: 0, abs: new Map(),
+      data: { weeks: [week], stammdaten: d.stammdaten }, name: NAME, me: { id: "enno-sandmark", name: NAME }, week, wi: 0, abs: new Map(),
       eins: di, all, karten: di, total: di[0].net, hinweise: [], onProfil: () => {}, wocheFreigegeben: true,
       lnState: {}, ist: {}, anwesen: {}, psaq: {}, slots: {},
       best: { neueSeit: () => ({ neue: [] }), statusVon: () => ({ st: "bestaetigt" }), faellige: [] } } }));

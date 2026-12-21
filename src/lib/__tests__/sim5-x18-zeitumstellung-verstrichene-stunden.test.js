@@ -2,7 +2,7 @@ import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orak
 // ============================================================
 //  SIM5 · X18 — UNE NUIT DE CHANGEMENT D'HEURE SE COMPTE EN TEMPS ÉCOULÉ.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 au soir, qui ferme
+//  DÉCISION DE PROPRIETAIRE, 21.10.2026 au soir, qui ferme
 //  `SOLL-TO-DECIDE-X18-DST-01` : « la nuit du 25.10 compte le temps
 //  réellement écoulé (la nuit fait 9 h de présence réelle), pour le repos
 //  ET la paie ». La lecture déjà écrite dans `ruheVerstoesse`
@@ -37,6 +37,8 @@ import { arbzgMap } from "../planungsAssistent.js";
 import { namensSchluessel } from "../format.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
 import { netMinutes } from "../lohn.js";
+// Le banc veut TZ=Europe/Berlin (sa garde le dit) : les nuits du changement d'heure n'existent qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const OKT = new Date(2026, 9, 19);   // lundi 19.10.2026 — la semaine de la nuit de 25 h
 const MRZ = new Date(2026, 2, 23);   // lundi 23.03.2026 — la semaine de la nuit de 23 h

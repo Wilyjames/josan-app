@@ -81,5 +81,25 @@ Base : `git merge origin/coord/train-ecrans-5` (1649 commits, merge propre @f9f6
 - `npx eslint` des fichiers touchés → 0 ; `npm run build` → 0
 - après fusion du train (+11) : bancs ciblés (9 fichiers, 41 tests) → 0
 
+## Fait (lot 3, RENDU 3 — périmètre réduit par le chef)
+- D1–D3 de `lib/dates.js`, TRANCHÉS (PROTOCOLE §5, Wortlaut : la maison écrit les dates à l'allemande ; le jour est celui de Berlin, n°252) et posés derrière l'interrupteur `datum_streng`, **AUS par défaut** : chacun range des heures et des euros (monthKey, isoWeek, minutes d'une Schicht) = règle de paie. AUS = la lecture d'hier, au caractère près.
+  - D1 `revDate`, `zuDatum`, `isoWeek`/`isoJahr` : « JJ.MM.AAAA », « J.M.AA », « JJ.MM.AAAA HH:MM » se lisent jour.mois ; jour seul = minuit UTC dans `revDate` (comme l'ISO), minuit local dans `zuDatum` (comme l'ISO) ; avec heure = heure de Berlin.
+  - D2 `zuDatum` (monthKey, tagStart, tagEnde) : « 2026-02-30 », « 2026-13-01 » → null.
+  - D3 `minutenSeitBasis` : minuit de Berlin (sur un appareil en UTC, la semaine de la bascule du 25.10.2026 compte 8880 et non 8820).
+  - Banc `src/__tests__/l-f19-1111/d1-d3-datum-streng.test.js` : 1 (3 rouges) → 0 ; AUS et AN.
+- P083-F1, part auftragLauf.js : rien à changer — `tuerAntwortRefus` (l.77-78, f400ac1dc4) solde déjà « gescheitert » une porte qui rend false / {ok:false} ; banc `src/lib/assistent/__tests__/wortlaut-456-5-die-tuer-die-nein-sagt.test.js` → 0. Accord écrit à A.l-p083 (bus …r5hi) : sa part auftragKatalog.js, A.u-app2 la part App.jsx.
+
+### § datum_streng — notice de l'interrupteur
+- Position par défaut : **AUS**. La bascule revient à A, après preuve.
+- Bascule : variable de build `VITE_DATUM_STRENG=an` (puis redéployer) ; retour : supprimer la variable. Banc : `datumStrengSetzen(true|false)` (src/lib/dates.js, vide aussi les mémoires de lecture).
+- Avant de basculer : compter (lecture prod, en comptages) les dates écrites « JJ.MM.AAAA » et les dates ISO impossibles dans les champs qui passent par monthKey/isoWeek/tagStart ; zéro → bascule sans effet sur la paie. Les appareils à Berlin ne voient aucune différence pour D3.
+- Aucune clôture ni instantané enregistré ne bouge ; seuls les calculs refaits après la bascule suivent.
+
+### Bancs du RENDU 3 (codes nus)
+- `npx vitest run src/__tests__/l-f19-1111/d1-d3-datum-streng.test.js` → 0 (avant : 1)
+- lecteurs de lib/dates (`git grep -l "lib/dates"`, 180 fichiers, 2688 tests) → 1 : SEULS rouges `einsatzsteuerung/hotfix-0611-rpc-woche-pglite` ⑨-bis (RLS 42501) et `verwaltung/sim5-t6u-cascade-16` ⑨ (longueur d'unterkunft/repository.js) — rouges à l'identique sur origin/coord/train-ecrans-5 (worktree), pas de mon fait
+- `wortlaut-456-5` + `f19-auftrag-offen-fuer-immer` → 0 ; eslint → 0 ; build → 0
+- Migrations : aucune.
+
 ## POINT D'ARRÊT
-RENDU 2 envoyé (D-1, suite F23 index, S-INDEX-08, PR-dispo-c-05, PR-dispo-l-01, F23/F27 ; PR-dispo-l-03 acquittée VERT). Reste au poste : P083-F1 (auftragLauf.js:171, avec A.l-p083) ; revue serveur/lenteur de planung.js ; D1–D3 de dates.js (décision, interrupteur AUS). Part App.jsx de S-INDEX-08 : A.u-app2. Part schreibfile.js de D-1 : A.l-revue-d.
+FINI. RENDU 3 envoyé (D1–D3 derrière `datum_streng` AUS, P083-F1 vérifiée). Rien d'ouvert au poste. Bascule de `datum_streng` : décision de A.

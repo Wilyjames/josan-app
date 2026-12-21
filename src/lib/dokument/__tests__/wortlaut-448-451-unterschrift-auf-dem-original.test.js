@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · Wortlaut 448 à 452 — ON SIGNE DANS L'APP SUR LE
 //  LEISTUNGSNACHWEIS, ET LE LEISTUNGSNACHWEIS N'EXISTE QUE SUR LE TEMPLATE DE
-//  WILFRID.
+//  PROPRIETAIRE.
 //
 //  448 : « peut on deja unterschreiben de l app directement sur les
 //  eistungsnachweis? » puis « ca doit etre fait... ».
@@ -75,7 +75,7 @@ function lnw(typ) {
   const es = dreiTage();
   const v = lnwVorbereiten({ kunde, einsaetze: es, ist: istAlle(es), kopf: KOPF, material: [], akte: "AKTE-2026-0448" }).vorbereitungen[0];
   const dok = neuesDokument({ id: `dok-448-${typ}`, jetzt: "2026-06-18T06:00:00.000Z", ...v.entwurf });
-  // La libération du LN-Manager (décision de Wilfrid du 02.10) : elle ouvre la
+  // La libération du LN-Manager (décision de Proprietaire du 02.10) : elle ouvre la
   // signature même si une obligation reste ouverte. Une vraie entrée, posée par
   // la vraie fonction.
   const f = entscheidungEintrag({ art: D_FREIGABE, am: "2026-06-18T06:30:00.000Z", von: "P-Manager", version: dok.version, grund: "" });
@@ -109,7 +109,7 @@ describe("449 · aucun Leistungsnachweis sur un gabarit de la maison", () => {
     }
   }, 60000);
 
-  it("la règle commune (nurOriginal.js) porte les trois Leistungsnachweise, chacun sur un original de Wilfrid", () => {
+  it("la règle commune (nurOriginal.js) porte les trois Leistungsnachweise, chacun sur un original de Proprietaire", () => {
     for (const id of ["LNW-FWD", "LNW-FSG", "LNW-INFRAGO"]) {
       expect(nurOriginalGabarit({ id }), id).toBe(true);
       expect(NUR_ORIGINAL_VORLAGEN, id).toContain(id);

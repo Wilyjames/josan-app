@@ -143,7 +143,7 @@ export function MaWochenBlick({ tage = [], onSchicht = null }) {
             {t.schichten.length
               ? <span className="ma-blick-schichten">{t.schichten.map((s) => (
                 <button key={s.id} type="button" className="ma-blick-schicht" data-anker="ma-plan-wochenblick-schicht"
-                  title={s.baustelle + " · " + s.zeit + " · " + tt(PUNKT_WORT[s.punkt] || PUNKT_WORT.offen)}
+                  title={s.baustelle + " · " + s.zeit + " · " + tt(s.label || PUNKT_WORT[s.punkt] || PUNKT_WORT.offen)}
                   onClick={onSchicht ? () => onSchicht(s) : undefined}>
                   <i className={"ma-blick-punkt " + s.punkt} aria-label={tt(PUNKT_WORT[s.punkt] || PUNKT_WORT.offen)} />
                   <span className="ma-blick-ort">{s.baustelle}</span>

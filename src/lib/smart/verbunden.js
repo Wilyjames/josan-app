@@ -55,7 +55,7 @@ import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonN
 import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
-import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js";
+import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js"; import { lohnZeilenDerPerson } from "../../modules/lohn/zeilenDerPerson.js";
 import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
 import { belegungAm } from "../../modules/unterkunft/logic.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, tuevInfo } from "../../modules/fuhrpark/logic.js";
@@ -68,8 +68,8 @@ import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
 import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
-import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
-import { dayDate, isoDay, DAYS } from "../dates.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js"; import { lehreKontextFuerBaustelle } from "../../modules/erfahrung/verbundenLehren.js";   // PLAN SMART 12.11 · CH10 : le client du chantier juge ses leçons (AUS smart.erfahrung_verbunden = { kunde: null }, comme hier)
+import { dayDate, isoDay, DAYS, berlinTag } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -429,8 +429,8 @@ function lohnDerPerson(welt, name) {
     statusMap: hat(welt, "statusMap") ? welt.statusMap : null,
     sd: hat(welt, "stammdaten") ? welt.stammdaten : null,
   });
-  const meine = zeilen.filter((z) => gleicherName(z.name, name));
-  const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, welt.jetzt || null)
+  const meine = lohnZeilenDerPerson(zeilen, (n) => gleicherName(n, name));   // 17.11.2026 (M6) : mit der Meldung « abgelehnt / geändert, aber Istzeit freigegeben » dieser Person
+  const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, c3oxPaieTag(welt.jetzt) || null)   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt`, comme PruefassistentPanel et LohnBereich (heuteIso) (hier : l'instant brut, comparé au jour d'une Schicht — une Schicht du jour passait « in der Zukunft » entre 00:00 et 01:00/02:00)
     .filter((a) => gleicherName(a.name, name));
   const eintraege = anomalien.map((a) => eintrag(txt(a.typ) || "Abweichung", {
     namen: [txt(a.text)].filter(Boolean),
@@ -479,7 +479,7 @@ function unterkunftDerPerson(welt, name) {
   if (!hat(welt, "unterkuenfte") || !hat(welt, "jetzt")) {
     return ungelesen("Unterkunft", "zwilling", "quelle_fehlt");
   }
-  const tag = txt(welt.jetzt).slice(0, 10);
+  const tag = c3oxPaieTag(welt.jetzt);   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt` (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   const eintraege = [];
   for (const u of welt.unterkuenfte || []) {
     for (const b of belegungAm(u, tag)) {
@@ -503,7 +503,7 @@ function fahrzeugDerPerson(welt, name) {
   const ma = ((welt.stammdaten && welt.stammdaten.mitarbeiter) || [])
     .find((m) => m && gleicherName(m.name, name));
   const id = ma && ma.id
-    ? fahrzeugFuerMitarbeiterAm(welt.fzZuordnungen, ma.id, txt(welt.jetzt).slice(0, 10))
+    ? fahrzeugFuerMitarbeiterAm(welt.fzZuordnungen, ma.id, c3oxPaieTag(welt.jetzt))   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt` (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     : null;
   const fz = id ? (welt.fahrzeuge || []).find((f) => f && f.id === id) : null;
   const eintraege = id
@@ -843,7 +843,7 @@ function unterkuenfteDerBaustelle(welt, name) {
   if (!hat(welt, "unterkuenfte") || !hat(welt, "jetzt")) {
     return ungelesen("Unterkünfte", "zwilling", "quelle_fehlt");
   }
-  const tag = txt(welt.jetzt).slice(0, 10);
+  const tag = c3oxPaieTag(welt.jetzt);   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt` (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   const ziel = txt(name).toLowerCase();
   const eintraege = (welt.unterkuenfte || [])
     .filter((u) => txt(u && u.baustelle).toLowerCase() === ziel)
@@ -1016,12 +1016,12 @@ function standDesLn(welt, baustelle, weekTag) {
 /** LE VÉHICULE : celui qui le conduit aujourd'hui, par la période du jour. */
 function fahrerDesFahrzeugs(welt, id) {
   if (!hat(welt, "fzZuordnungen") || !hat(welt, "jetzt")) return ungelesen("Fahrer", "zwilling", "quelle_fehlt");
-  const z = mitarbeiterFuerFahrzeugAm(welt.fzZuordnungen, id, txt(welt.jetzt).slice(0, 10));
+  const z = mitarbeiterFuerFahrzeugAm(welt.fzZuordnungen, id, c3oxPaieTag(welt.jetzt));   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt` (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
   const ma = z && hat(welt, "stammdaten")
     ? ((welt.stammdaten.mitarbeiter || []).find((m) => m && m.id === z.mitarbeiterId) || null) : null;
   const name = txt(ma && ma.name) || txt(z && z.mitarbeiterName);
   const eintraege = z
-    ? [eintrag("Fährt dieses Fahrzeug", { namen: [name, txt(z.von).slice(0, 10)].filter(Boolean),
+    ? [eintrag("Fährt dieses Fahrzeug", { namen: [name, c3oxPaieTag(z.von)].filter(Boolean),   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN du début de la Zuordnung, un instant (fuhrpark/logic.js l.339) (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
       ziel: { view: "fzzuord", anker: "fuhrpark.zuordnung" } })]
     : [];
   return gruppe("Fahrer", "zwilling", eintraege);
@@ -1094,7 +1094,7 @@ function anomalienDesMonats(welt, monat) {
     return ungelesen("Anomalien des Monats", "radar", "quelle_fehlt");
   }
   const jeTyp = new Map();
-  for (const a of lohnAnomalien(lohnZeilenDesMonats(welt), welt.lohnRegeln || null, welt.jetzt || null)) {
+  for (const a of lohnAnomalien(lohnZeilenDesMonats(welt), welt.lohnRegeln || null, c3oxPaieTag(welt.jetzt) || null)) {   // M9 c3ox-paie (30.11) : le JOUR DE BERLIN de `jetzt`, comme PruefassistentPanel et LohnBereich (heuteIso) (hier : l'instant brut, comparé au jour d'une Schicht — une Schicht du jour passait « in der Zukunft » entre 00:00 et 01:00/02:00)
     const t = txt(a.typ) || "Abweichung";
     jeTyp.set(t, (jeTyp.get(t) || 0) + 1);
   }
@@ -1226,7 +1226,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       auftragDerBaustelle(welt, name),
       unterkuenfteDerBaustelle(welt, name),
       margeDerBaustelle(welt, name),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, name)),
       auditProbeDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
@@ -1258,7 +1258,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, baustelle, weekTag }, gruppen: [
       personenDesLn(welt, baustelle, weekTag),
       standDesLn(welt, baustelle, weekTag),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, baustelle)),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle })),
       ...nochNicht("ln"),
     ] };
@@ -1310,3 +1310,5 @@ export function verbundenStand(ergebnis) {
   const gelesen = g.filter((x) => x.gelesen).length;
   return { gesamt: g.length, gelesen, ungelesen: g.length - gelesen };
 }
+// M9 c3ox-paie (30.11) : le JOUR DE BERLIN d'un instant (`welt.jetzt` l.433, 482, 506, 846, 1019, 1097 ; `z.von` l.1024), modèle `instantTag` (kraftstoff/belegStellvertretend.js). Une Date → son jour de Berlin ; un jour seul (« 2026-11-20 ») reste ce jour ; un instant SANS fuseau se lit en UTC (on ajoute « Z ») ; un instant que le moteur ne sait pas lire garde ses dix premiers caractères (la lecture d'hier) ; un illisible : "".
+function c3oxPaieTag(x) { if (x instanceof Date) return Number.isNaN(x.getTime()) ? "" : (berlinTag(x) || ""); const s = String(x == null ? "" : x).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}.*)$/.exec(s); if (!m) return ""; const iso = m[1] + "T" + m[2]; return berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(iso) ? iso : iso + "Z") || m[1]; }

@@ -22,11 +22,12 @@
 //  und jede Entscheidung dort frischt diese Schlange von selbst auf.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
-import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
+import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */
 import { chatRepository } from "../../chat/repository.js";
+import { maFadenSichtbar } from "../../chat/logic.js"; import { tlOhneDispoFadenAn } from "../../chat/schalter.js";   // BA09-F2 (203)
 import { DispoFaden } from "../../chat/components/DispoChatFaeden.jsx";
 import {
   ARTEN, anfragenWarteschlange, filtereWarteschlange, warteschlangeZahlen,
@@ -122,10 +123,13 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   // Die Arten dieses Profils zuerst — die Quellen lesen nur, was gezeigt wird. 11.11 (revue) : le CONTENU de `ansichten`/`topics`
   //  (`allow` est une liste neuve à chaque rendu de App.jsx) — la file n'est plus refaite à chaque rendu ni à chaque frappe.
   const ansichtenKey = (ansichten || KEINE).join("|"), topicsKey = Array.isArray(topics) ? topics.join("|") : topics;
-  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte }).arten, [drole, ansichtenKey, schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // BA09-F2 (Wortlaut 203, M1 11.11) : interrupteur AUS `komm:tl_ohne_dispo_faden` — AN, le Teamleiter (et Statistiker,
+  // Projektmanager) ne lit plus les messages des Mitarbeiter ici ; AUS : comme aujourd'hui.
+  const ohneMaFaden = !maFadenSichtbar(drole, tlOhneDispoFadenAn());
+  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, ohneMaFaden }).arten, [drole, ansichtenKey, schreibRechte, ohneMaFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
   const quellen = useQuellen({ arten: artenVorab, drole, michId, marke, data, msgs, antraege, lnState });
-  const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics }),
-    [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics, ohneMaFaden }),
+    [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey, ohneMaFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zahlen = useMemo(() => warteschlangeZahlen(schlange.zeilen), [schlange.zeilen]);
   const artGueltig = art === "alle" || schlange.arten.includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(schlange.zeilen, { art: artGueltig, suche }), [schlange.zeilen, artGueltig, suche]);
@@ -155,9 +159,9 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
       if (archiviert.current) return;
       archiviert.current = true; setBusy(true);
       try {
-        await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
+        const ar = await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
         auffrischen();
-        if (toast) toast(tt("Unterhaltung archiviert"));
+        if (toast) toast(ar && ar.nurAnsicht ? tt("Nur Ansicht — archivieren kann nur die Abteilung") : ar && ar.fehler ? tt("Unterhaltung nicht gefunden — nichts archiviert") : ar && ar.schon ? tt("Unterhaltung war schon archiviert") : tt("Unterhaltung archiviert"), ar && (ar.fehler || ar.nurAnsicht) ? "warn" : undefined);   // FAUTE-A2-partiels-36 (13.11) : la porte rend `{fehler:"keinFaden"}` ou `{schon:true}` (chat/repository.js) — le toast dit ce qui s'est passé
       } catch (e) { console.warn("[mitteilungen] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }
       finally { archiviert.current = false; setBusy(false); }
       return;
@@ -170,19 +174,19 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
     }
   };
 
-  const satz = kopfSatz(zahlen, schlange.ungelesen.length);
+  const satz = kopfSatz(zahlen, schlange.ungelesen.length); const bandAn = !imTeam && enteteVueAn("msgs"); useModulBandMelden("msgs", bandAn ? { bereiche: MZ_BEREICHE, aktiv: bereich, onWahl: setBereich } : null);   // n°1058-c : garde défensive — `msgs` ouvre Team (App.jsx), cet écran n'est rendu que dans Team (imTeam, inchangé) ; s'il l'était seul sous AN, la bande porterait ses Bereiche
   // ANFR-1 : eine Reihe statt zweier — eine Art ohne Anfrage steht nicht im Weg
   // (sie kommt zurück, sobald sie wieder etwas hat) ; die gewählte bleibt immer sichtbar.
-  const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
+  const teilGelesen = keinFalschesGruenAn() && schlange.ungelesen.length > 0; const gesamtText = teilGelesen ? (zahlen.gesamt ? `mind. ${zahlen.gesamt}` : "nicht gelesen") : zahlen.gesamt;   /* fix:kein_falsches_gruen_1219 : une source non lue → le compte n'est pas « 0 » */ const chips = [{ id: "alle", label: "Alle", n: gesamtText }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
     .filter((c) => c.id === "alle" || c.n > 0 || c.id === artGueltig);
   const versteckt = schlange.arten.length + 1 - chips.length;
 
   return (
     <section className="mz-zentrale rf-komm rf-komm-msgs" data-mz-bereich={bereich} data-anker="mitteilungen.zentrale" aria-label={tt(imTeam ? "Anfragen" : "Mitteilungen")}>
-      {!imTeam && <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
-        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? "wartet" : "warten" }} />}
-      <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
-        zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />
+      {!imTeam && !bandAn && <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
+        kennzahl={{ wert: gesamtText, label: zahlen.gesamt === 1 && !teilGelesen ? "wartet" : "warten" }} />}
+      {bandAn ? null : <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
+        zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />}
 
       {bereich === "anfragen" && (offen ? (
         <div className="mz-faden" data-anker="mitteilungen.faden">

@@ -219,7 +219,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
     <div className="geld-banner no-print reihe" id="geo-lauf"
       >
       <b>{tt("Entfernungs-Matrix")}</b>
-      <span className="fns" style={{ color: s.offen ? "#B0893C" : "#3E7A4C" }}>
+      <span className="fns" style={{ color: s.offen ? "var(--st-warn, #B0893C)" : "#3E7A4C" }}>
         {`${s.fertig} / ${s.gesamt}`}
       </span>
       {s.offen > 0 && <span className="wchip" title={tt("Ein Aufruf pro Sekunde — Nominatim-Regel")}>

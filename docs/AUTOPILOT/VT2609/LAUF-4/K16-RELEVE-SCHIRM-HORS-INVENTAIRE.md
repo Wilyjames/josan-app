@@ -10,7 +10,7 @@ RÉSULTAT : 197 noms refusés sur 17 630 cités, soit 1,1 %, en 26 têtes distin
 
 ## Les causes, et la troisième que la question n'attendait pas
 
-On me demandait de séparer NOM FAUTIF (requalifiable par une pose mécanique) et ÉCRAN À CONSTRUIRE (décision groupée à Wilfrid). La mesure en fait apparaître une troisième, et c'est elle qui porte tout.
+On me demandait de séparer NOM FAUTIF (requalifiable par une pose mécanique) et ÉCRAN À CONSTRUIRE (décision groupée à Proprietaire). La mesure en fait apparaître une troisième, et c'est elle qui porte tout.
 
 | cause | messages | portes |
 |---|---|---|

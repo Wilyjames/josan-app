@@ -2,6 +2,7 @@
 // le lot coord/droits-fuites, pour mesurer ce qu'il NE couvre PAS), seed, droits de PRODUCTION
 // (supabase/baseline/rollenrechte-produktion.json), interrupteurs MA « scharf » comme la prod.
 // Repris de src/__tests__/droits-fuites/_basis.js (coord/droits-fuites). Données inventées.
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -20,17 +21,18 @@ export const KONTEN = Object.fromEntries([
 ]);
 export const DF_DIR = process.env.AUDIT_DF_DIR || "";
 
-export async function weltAufbauen() {
+// ohne : noms de migrations du tree à NE PAS jouer (banc « rouge sans le correctif » ; vide = toutes).
+export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const extra = DF_DIR ? fs.readdirSync(DF_DIR).filter((f) => f.endsWith(".sql")) : [];
-  const alle = migrationsListe().map((f) => [f, path.join(MIG, f)]);
+  const alle = migrationsListe().filter((f) => !ohne.includes(f)).map((f) => [f, path.join(MIG, f)]);
   for (const f of extra.sort()) {
     const i = alle.findIndex(([g]) => g > f);
     alle.splice(i < 0 ? alle.length : i, 0, [f, path.join(DF_DIR, f)]);
   }
   for (const [f, p] of alle) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(p, "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(p, "utf8")))); }   // C 1219d : appliquée, jamais lue
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`); }
   }
   await db.exec(fs.readFileSync(SEED, "utf8"));

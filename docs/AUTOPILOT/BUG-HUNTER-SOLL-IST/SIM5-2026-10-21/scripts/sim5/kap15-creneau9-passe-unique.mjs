@@ -1,11 +1,11 @@
 // Train Kraftstoff — créneau 9 (00h00, fenêtre de 10 min narratives), UNE
 // SEULE connexion, ordre du coordinateur cloud (COORDINATION.md 22h35,
 // df123537d ; répartition 23h50, 998330ea5 ; 4e règle 23h55) et de
-// CONSIGNES-SIM5.md §0 bis (23h45/23h50, mots de Wilfrid).
+// CONSIGNES-SIM5.md §0 bis (23h45/23h50, mots de Proprietaire).
 //
 // Couvre, dans l'ordre de priorité : (0) build_servi (abort si faux),
 // (1) Verbrauch / clause 523① + recherche d'un "Kraftstoffpostfach" dédié
-// (523③), (2) les quatre règles Kraftstoff de Wilfrid (preuve à l'écran
+// (523③), (2) les quatre règles Kraftstoff de Proprietaire (preuve à l'écran
 // SEULEMENT, aucune correction), (3) si le temps le permet : Soll (Belege
 // A/B/C, balayage des écrans jamais chargés).
 //
@@ -69,7 +69,7 @@ async function main() {
   mkdirSync(dir, { recursive: true });
   const resultats = {
     quand_debut: new Date().toISOString(),
-    creneau: "9 (00h00 narratif), Soll + 523 + 4 regles Wilfrid (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
+    creneau: "9 (00h00 narratif), Soll + 523 + 4 regles Proprietaire (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
     build_servi_attendu: BUILD_ATTENDU,
   };
   let c = null;
@@ -115,8 +115,8 @@ async function main() {
       resultats.phase1_verbrauch_523.erreur = e.message;
     }
 
-    // ---------- PHASE 2 : les 4 règles Kraftstoff de Wilfrid (preuve seule) ----------
-    resultats.phase2_regles_wilfrid = {};
+    // ---------- PHASE 2 : les 4 règles Kraftstoff de Proprietaire (preuve seule) ----------
+    resultats.phase2_regles_proprietaire = {};
 
     // 2a — Anfragen : relever ce qui existe déjà (statuts), pour choisir une
     // carte "angenommen" (règle FREIGABE) sans inventer de donnée.
@@ -130,7 +130,7 @@ async function main() {
         await captureEcran(page, dir, "02a-anfragen-liste");
         const cartes = page.locator('[data-anker="kraftstoff.anfrage"]');
         const nCartes = await cartes.count().catch(() => 0);
-        resultats.phase2_regles_wilfrid.anfragen_liste = { nombre_cartes: nCartes, capture: "02a-anfragen-liste.png" };
+        resultats.phase2_regles_proprietaire.anfragen_liste = { nombre_cartes: nCartes, capture: "02a-anfragen-liste.png" };
 
         // ---- ABW-KRAFTSTOFF-FREIGABE-01 : chercher une carte "angenommen"
         //      avec le bouton "Freigegeben — Korrigieren".
@@ -165,24 +165,24 @@ async function main() {
             const carteApresReload = page.locator(`[data-anfrage="${idAnfrage}"]`).first();
             const apresReload = (await carteApresReload.innerText().catch(() => "")).slice(0, 400);
             await captureEcran(page, dir, "02d-freigabe-apres-reload");
-            resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-FREIGABE-01"] = {
+            resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-FREIGABE-01"] = {
               anfrageId_teste: idAnfrage, avant, apres, apres_reload: apresReload, toasts: toastsApres,
               captures: ["02b-freigabe-avant-enregistrement.png", "02c-freigabe-apres-enregistrement.png", "02d-freigabe-apres-reload.png"],
               lecture: "Montant+etat actualises dans le MEME geste (un seul formulaire, un seul clic Speichern) -- a juger PASS/FAILED par relecture humaine des 3 captures (texte complet de la carte avant/apres/apres-reload).",
             };
           } else {
-            resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-FREIGABE-01"] = { ok: false, cause: "bouton Korrigieren clique mais champ input.kf-betrag introuvable ensuite" };
+            resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-FREIGABE-01"] = { ok: false, cause: "bouton Korrigieren clique mais champ input.kf-betrag introuvable ensuite" };
           }
         } else {
-          resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-FREIGABE-01"] = {
+          resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-FREIGABE-01"] = {
             ok: false, cause: "aucune carte Anfrage au statut 'angenommen' avec bouton Korrigieren visible dans la liste actuelle -- non testable sans donnee (ni PASS ni FAILED ni BLANC) ; code relu confirme l'existence de kraftstoffRepository.freigabeKorrigieren (repository.js ~1573) deja cable a l'ecran (LeitstandAnfragen.jsx:723), donc la fonction N'EST PAS absente.",
           };
         }
       } catch (e) {
-        resultats.phase2_regles_wilfrid.anfragen_erreur = e.message;
+        resultats.phase2_regles_proprietaire.anfragen_erreur = e.message;
       }
     } else {
-      resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-FREIGABE-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
+      resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-FREIGABE-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
     }
 
     // ---- ABW-KRAFTSTOFF-ZWEITBELEG-01 : deux Belege sur le MEME chantier (Postfach direct).
@@ -242,12 +242,12 @@ async function main() {
           await captureEcran(page, dir, "03c-zweitbeleg-apres-reload-postfach");
           resultatsZweitbeleg.capture_apres_reload = "03c-zweitbeleg-apres-reload-postfach.png";
         }
-        resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = resultatsZweitbeleg;
+        resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = resultatsZweitbeleg;
       } catch (e) {
-        resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = { ok: false, erreur: e.message };
+        resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = { ok: false, erreur: e.message };
       }
     } else {
-      resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
+      resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-ZWEITBELEG-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
     }
 
     // ---- ABW-KRAFTSTOFF-DOPPELBELEG-01 : deux Belege IDENTIQUES (meme chantier,
@@ -278,15 +278,15 @@ async function main() {
             await page.keyboard.press("Escape").catch(() => {});
             await page.waitForTimeout(400);
           }
-          resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = resultatsDoppel;
+          resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = resultatsDoppel;
         } else {
-          resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, cause: `bloc ${nomChantier} introuvable` };
+          resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, cause: `bloc ${nomChantier} introuvable` };
         }
       } catch (e) {
-        resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, erreur: e.message };
+        resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, erreur: e.message };
       }
     } else {
-      resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
+      resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-DOPPELBELEG-01"] = { ok: false, cause: "BLOQUE_TEMPS avant tentative" };
     }
 
     // ---- ABW-KRAFTSTOFF-TREFFPUNKT-01 : la creation d'une Tankanfrage (choix
@@ -297,7 +297,7 @@ async function main() {
     //      occurrence de "Treffpunkt" dans tout src/modules/kraftstoff/ --
     //      constat fort de BLANC a construire, mais la preuve reste a l'ECRAN
         // de la carte Anfrage (detail) cote gestionnaire, jamais de l'inventer.
-    resultats.phase2_regles_wilfrid["ABW-KRAFTSTOFF-TREFFPUNKT-01"] = {
+    resultats.phase2_regles_proprietaire["ABW-KRAFTSTOFF-TREFFPUNKT-01"] = {
       ok: null,
       cause: "NON TESTABLE avec le compte p-rolle-kraftstoff : la saisie d'une Tankanfrage (choix du chantier) est l'ecran MITARBEITER (KraftstoffBereich.jsx, bouton + Neue Anfrage, desactive en nurLesen) -- ouvrir un compte MA est interdit (une session = un compte). Delegation necessaire a une ligne MA (comme S073), a consigner dans DEMANDES-MA.jsonl.",
       indice_code: "grep -rn Treffpunkt src/modules/kraftstoff/ -> AUCUNE occurrence (lu avant cette passe) -- tres probablement BLANC a construire, a confirmer par l'ecran MA quand delegue.",

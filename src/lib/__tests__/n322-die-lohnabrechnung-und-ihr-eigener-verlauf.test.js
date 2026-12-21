@@ -85,7 +85,7 @@
 //
 //    l. 1040  la PORTE DE CONNEXION (`onMA`). Élargir la reconnaissance d'un
 //             nom sur la porte d'identité est une décision de RÈGLE, pas
-//             d'implémentation : elle appartient à Wilfrid. Et il n'y a rien
+//             d'implémentation : elle appartient à Proprietaire. Et il n'y a rien
 //             à corriger — la liste du formulaire (l. 1099) est faite des
 //             noms des Stammdaten eux-mêmes, donc identiques à l'octet.
 //    l. 4930/4945  `names` vient de `eins` (l. 4895), la MÊME source que le
@@ -200,7 +200,7 @@ describe("n°322 · UNIT ② — la règle EXISTAIT, dans le module, à côté",
 describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même question", () => {
   it("`maAll` demande `gleicherName`, et la forme brute a disparu de cette ligne", () => {
     expect(APP, "la ligne 6977 corrigée")
-      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre
+      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>(selFiche3\?einsatzGehoert\(e,\{sd,name:selMa,maId:selFiche3\.id\}\):)?gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre   // 10.12 : bd391de374 (app:fix_tranche3_1208 B2) — AN l'homonyme se départage par maId (einsatzGehoert, qui retombe sur gleicherName) ; AUS selFiche3=null = gleicherName
     expect(APP, "…et son ancienne forme n'existe plus nulle part")
       .not.toMatch(/all\.filter\(e=>e\.name===selMa\)/);
   });
@@ -221,7 +221,7 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
 
   it("LA LIMITE, ASSERTÉE : la porte de connexion N'A PAS été élargie", () => {
     // Élargir l'identité sur la porte d'entrée est une décision de RÈGLE.
-    // Elle appartient à Wilfrid ; le banc la GÈLE pour qu'un balayage futur
+    // Elle appartient à Proprietaire ; le banc la GÈLE pour qu'un balayage futur
     // ne la franchisse pas par distraction.
     // 27.10.2026 (R3.2) : plus étroite encore — la porte PIN est éteinte, `onMA` n'ouvre rien.
     expect(APP, "`onMA` n'ouvre aucune fiche").toMatch(/      onMA=\{\(\)=>\{\n[^\n]*\n        return false;/);
@@ -238,7 +238,7 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
     // AVEC SON MOTIF. Une nouvelle fait ÉCHOUER ce banc : c'est voulu — elle
     // demande une décision, pas une distraction.
     const AUTORISEES = [
-      // — la porte d'identité : élargir est une décision de RÈGLE (Wilfrid).
+      // — la porte d'identité : élargir est une décision de RÈGLE (Proprietaire).
       "x.name===name",
       // — listes bâties sur LEUR PROPRE source : élargir fusionnerait des lignes.
       "e.name===cur", "e.name===n", "e.name===sakName",

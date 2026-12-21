@@ -1,6 +1,6 @@
 import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
-//  D1 — 26.10.2026 · DÉCISION DE WILFRID : « jamais de Zuschläge » sur un
+//  D1 — 26.10.2026 · DÉCISION DE PROPRIETAIRE : « jamais de Zuschläge » sur un
 //  Ausfall bezahlt, et la case des Konditionen disparaît.
 //
 //  Le dernier mois payé est SEPTEMBRE 2026 : un mois payé ne bouge pas d'un

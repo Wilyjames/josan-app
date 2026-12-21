@@ -3,7 +3,7 @@
 //   ① la coque ET son générateur portent le libellé 14 (--mx-fs-14) et le pas sans écart (gap 0) ; la cible 44 reste ;
 //   ② sonde navigateur (scripts/css-mobil/ma-seitenleiste.mjs, 1285, clair/sombre) : 0 — rangées ≥ 44, libellé 14,
 //      pas ≤ 44, aucun libellé rogné ;
-//   ④ en haut, le logo au trait blanc et or et « JOSAN COCKPIT » (Wilfrid 08.11), jamais la pastille « J » ;
+//   ④ en haut, le logo au trait blanc et or et « JOSAN COCKPIT » (Proprietaire 08.11), jamais la pastille « J » ;
 //   ③ mutants : règle retirée → rouge ; relevé du mutant (gap 2, libellé 16) rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";

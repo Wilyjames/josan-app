@@ -1,0 +1,906 @@
+{
+ "stand": "2026-12-15 · Maquette V23 (docs/planspiel-1215) gegen befund-profile.json (erzeugt 2026-12-15T19:35Z, App 16f54f2f85) und FOND-V23.md; Muster = JS-RegExp-Quelle (ohne Flags), auf gerenderten deutschen Text",
+ "eintraege": [
+  {
+   "id": "hebel-zahl-chefin",
+   "quelle": "befund:chefin#1",
+   "maquette": "Hebel 7",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Geschäftsführung“: 5 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*7(?!\\d)",
+   "profil": "chefin",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 7)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-einsatzleiter",
+   "quelle": "befund:einsatzleiter#1",
+   "maquette": "Hebel 10",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Einsatzleitung“: 5 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*10(?!\\d)",
+   "profil": "einsatzleiter",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 10)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-kraftstoff",
+   "quelle": "befund:kraftstoff#1",
+   "maquette": "Hebel 1",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Kraftstoff“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*1(?!\\d)",
+   "profil": "kraftstoff",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 1)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-master",
+   "quelle": "befund:master#1",
+   "maquette": "Hebel 0",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Administrator“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*0(?!\\d)",
+   "profil": "master",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 0)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-fuhrpark",
+   "quelle": "befund:fuhrpark#1",
+   "maquette": "Hebel 0",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Fuhrpark“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*0(?!\\d)",
+   "profil": "fuhrpark",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 0)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-statistiker",
+   "quelle": "befund:statistiker#1",
+   "maquette": "Hebel 0",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Statistiker“: 3 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*0(?!\\d)",
+   "profil": "statistiker",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 0)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-material",
+   "quelle": "befund:material#1",
+   "maquette": "Hebel 2",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Materialwirtschaft“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*2(?!\\d)",
+   "profil": "material",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 2)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-unterkunft",
+   "quelle": "befund:unterkunft#1",
+   "maquette": "Hebel 2",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Unterkunft“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*2(?!\\d)",
+   "profil": "unterkunft",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 2)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-fahrgemeinschaft",
+   "quelle": "befund:fahrgemeinschaft#1",
+   "maquette": "Hebel 2",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Fahrgemeinschaft“: 3 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*2(?!\\d)",
+   "profil": "fahrgemeinschaft",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 2)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-qm",
+   "quelle": "befund:qm#1",
+   "maquette": "Hebel 2",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Qualitätsmanagement“: 5 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*2(?!\\d)",
+   "profil": "qm",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 2)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-projektmanager",
+   "quelle": "befund:projektmanager#1",
+   "maquette": "Hebel 2",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Projektmanager“: 4 Hebel aus Kap. 11",
+   "muster": "\\bHebel\\s*2(?!\\d)",
+   "profil": "projektmanager",
+   "fundstelle": [
+    "audit: Maquette-Stand 2026-12-15T14:34Z (Profilblatt), in den aktuellen Dateien nicht mehr",
+    "(Vorlage gerendert: Hebel 2)"
+   ]
+  },
+  {
+   "id": "hebel-zahl-projektmanager-stellwerk",
+   "quelle": "befund:projektmanager#1",
+   "maquette": "Stellwerk Projektmanager: … vorn 3 Hebel als Knöpfe",
+   "app": "„Deine Hebel“ in „Mein Regelkreis · Projektmanager“: 4 Hebel aus Kap. 11",
+   "muster": "Stellwerk Projektmanager:[\\s\\S]{0,600}?vorn 3 Hebel als Knöpfe",
+   "profil": "projektmanager",
+   "fundstelle": [
+    "(Vorlage gerendert: Stellwerk Projektmanager: Hält jedes Projekt im Vertrag: Zie)"
+   ]
+  },
+  {
+   "id": "ziel-durchgestrichen",
+   "quelle": "befund:allgemein#16 ; befund:teamleiter#2 ; befund:master#3 ; befund:lohn#1 ; befund:lohn#2 ; befund:verwaltung#3 ; befund:lnb#2 ; befund:kraftstoff#2 ; befund:kraftstoff#3 ; befund:fuhrpark#2 ; befund:fuhrpark#3 ; befund:material#3 ; befund:qm#3 ; befund:qm#4 ; befund:qm#5",
+   "maquette": "Es wird gemessen, aber keine Zeile des Katalogs ist sein Hebel: darum durchgestrichen.",
+   "app": "Das Ziel hat Hebel (Kap. 11 / Katalogzeile), „Mein Regelkreis“ zeigt „Hebel: a · b“; nur bei Zielen ohne jeden Hebel: „Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.“",
+   "muster": "darum durchgestrichen",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ziel-ohne-hebel-zustand",
+   "quelle": "befund:allgemein#16",
+   "maquette": "ohne Hebel (Zustand des Ziels) · „ohne Hebel: dafür gibt es noch keine Aktion“ · „Kein Ziel ohne Hebel“",
+   "app": "Die App zeigt „Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.“ (nur bei Zielen ohne jeden Hebel) bzw. im Regler den Satz „… wird kein Ziel gesetzt“; Zustand der Regelschleife: „Kein Hebel“",
+   "muster": "(?<!« )ohne Hebel(?!\\s+wird kein Ziel gesetzt)",
+   "profil": null,
+   "fundstelle": [
+    "plan/p4-blatt.js",
+    "stadt.json",
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-kern.js"
+   ]
+  },
+  {
+   "id": "ziel-nie-erreicht",
+   "quelle": "befund:allgemein#2 ; befund:teamleiter#7 ; befund:master#12 ; befund:master#13 ; befund:lohn#11 ; befund:lohn#12 ; befund:projektmanager#4 ; befund:projektmanager#5 ; befund:fuhrpark#8 ; befund:unterkunft#6 ; befund:unterkunft#7 ; befund:statistiker#4 ; befund:statistiker#5",
+   "maquette": "Keine Regel misst es, darum grau: es gilt nie als erreicht.",
+   "app": "„Mein Regelkreis“ misst diese Ziele über eine Quelle außerhalb der Aufgabenliste; „erreicht“ = kein offener Fall (bzw. keiner über der Frist), sonst „nicht gemessen“ / „Noch keine Messung seit <Datum>“",
+   "muster": "gilt nie als erreicht",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ziel-keine-regel-misst",
+   "quelle": "befund:allgemein#2",
+   "maquette": "Keine Regel misst es, darum grau",
+   "app": "Die Ziele werden gemessen (Quelle außerhalb der Aufgabenliste)",
+   "muster": "Keine Regel misst es",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ziel-ohne-regel-nie-erreicht",
+   "quelle": "befund:allgemein#2",
+   "maquette": "ein Ziel ohne Regel → „noch nicht messbar“, nie „erreicht“.",
+   "app": "„Mein Regelkreis“ (zwilling:messung_alles_1213) misst alle 52 Ziele; „noch nicht messbar“ gibt es nur im Regler",
+   "muster": "ohne Regel\\s*→\\s*„noch nicht messbar“",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ziel-faelle-le-soll",
+   "quelle": "befund:allgemein#1",
+   "maquette": "Fälle ≤ Soll → „erreicht“, sonst „Abweichung“.",
+   "app": "„Mein Regelkreis“ liest das Soll je Ziel nicht: die Frist entscheidet („erreicht“, solange kein Fall über seiner Frist liegt)",
+   "muster": "Fälle\\s*≤\\s*Soll\\s*→",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-1.json",
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "autonomie-765-770",
+   "quelle": "befund:allgemein#11 ; FOND:§6",
+   "maquette": "765 Zeilen auf 2, 770 auf 1",
+   "app": "Unter dem Autopiloten: Stufe 1: 784 · Stufe 2: 90 · Stufe 4: 661 von 1535 Zeilen; Vorschau „661 Aktionen dürfen von allein laufen · 104 bleiben bei dir“",
+   "muster": "765\\s*(?:Zeilen auf 2,?\\s*|/\\s*)770",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "autonomie-startregel",
+   "quelle": "befund:allgemein#11",
+   "maquette": "Start: Aktion = 2, Meldung / Entscheidung = 1",
+   "app": "Aktions-Zeile (keine Entscheidung der Inhaberin) startet auf der globalen Stufe 4 (Projekte: 2); Meldungen/Entscheidungen 1, Aktionen der Inhaberin 2",
+   "muster": "Aktion\\s*=\\s*2,\\s*Meldung\\s*/\\s*Entscheidung\\s*=\\s*1",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "autonomie-aktion-stufe2",
+   "quelle": "befund:allgemein#11",
+   "maquette": "Eine Aktion startet auf Stufe 2 (Vorschlagen).",
+   "app": "Eine Aktion startet auf der globalen Stufe 4 (Projekte 2), gedeckelt (Lohn 1, Anker 2)",
+   "muster": "Aktion startet auf Stufe 2",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kern.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "autonomie-start-1-2",
+   "quelle": "befund:allgemein#11 ; befund:chefin#9 ; befund:teamleiter#8 ; befund:master#14 ; befund:einsatzleiter#9 ; befund:verwaltung#11 ; befund:lnb#8 ; befund:projektmanager#6 ; befund:kraftstoff#9 ; befund:fuhrpark#9 ; befund:material#9 ; befund:unterkunft#8 ; befund:fahrgemeinschaft#8 ; befund:qm#11 ; befund:statistiker#6",
+   "maquette": "Selbstständigkeit Start 1–2, je Zeile.",
+   "app": "Startstufen je Zeile 1, 2 oder 4 (Autopilot: global 4, Projekte 2)",
+   "muster": "Start\\s*1\\s*[–-]\\s*2,\\s*je Zeile",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-zeit.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "autonomie-lohn-grenze",
+   "quelle": "befund:lohn#3",
+   "maquette": "Selbstständigkeit Stufe 1 (Grenze Lohn)",
+   "app": "Die Grenze gilt je Katalogzeile des Moduls Lohn: von 266 Zeilen 42 auf Stufe 1 gedeckelt, 4 auf Stufe 2, 220 bis Stufe 4",
+   "muster": "Stufe 1 \\(Grenze Lohn\\)",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/schicht-zeit.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-nie-einstellbar",
+   "quelle": "befund:lohn#4",
+   "maquette": "Lohn bleibt außen: sichtbar, aber nie gespielt und nie einstellbar.",
+   "app": "Im Regler ist die Lohnbuchhaltung ein Profil wie die anderen 14: „Soll je Regelkreis“ speichert ein Soll je Lohn-Ziel; die Frist „Ziel Lohn: Vorschüsse“ ist einstellbar",
+   "muster": "nie gespielt und nie einstellbar",
+   "profil": "lohn",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-nie-einstellbar-kurz",
+   "quelle": "befund:lohn#4",
+   "maquette": "nie einstellbar",
+   "app": "Soll je Lohn-Ziel und Frist „Ziel Lohn: Vorschüsse“ sind in der App einstellbar (Leitung)",
+   "muster": "\\bnie einstellbar",
+   "profil": "lohn",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-ziele-nicht-bedienbar",
+   "quelle": "befund:lohn#4",
+   "maquette": "Die Ziele der Lohnbuchhaltung werden im Bild nicht bedienbar gezeigt.",
+   "app": "„Soll je Regelkreis“ bietet die Lohnbuchhaltung unter „Profil wählen“ an und speichert ein Soll je Lohn-Ziel",
+   "muster": "Ziele der Lohnbuchhaltung werden im Bild nicht bedienbar",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/einstellungen-1.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-frist-ohne-bedienung",
+   "quelle": "befund:lohn#4",
+   "maquette": "Die Frist gehört zum Ziel der Lohnbuchhaltung (Vorschüsse); sie steht im Katalog, wird im Bild aber grau und ohne Bedienung gezeigt.",
+   "app": "Die Frist „Ziel Lohn: Vorschüsse“ (2 Werktage) steht im Katalog der einstellbaren Fristen und ist Parameter von Glied 6",
+   "muster": "Ziel der Lohnbuchhaltung \\(Vorschüsse\\)[^.]*grau und ohne Bedienung",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/einstellungen-1.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-stellschraube-ohne-bedienung",
+   "quelle": "befund:lohn#4",
+   "maquette": "Glied 6 gehört der Lohnbuchhaltung: seine Stellschraube wird grau und ohne Bedienung gezeigt.",
+   "app": "Die Stellschraube von Glied 6 ist die einstellbare Frist „Ziel Lohn: Vorschüsse“",
+   "muster": "Stellschraube wird grau und ohne Bedienung",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/einstellungen-1.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-kurz-bleibt-aussen",
+   "quelle": "befund:allgemein#15 ; befund:lohn#4",
+   "maquette": "rechnet ab · bleibt außen",
+   "app": "Rolle: „Erhält alles, was Stunden, Abwesenheiten und Geld ändert. Die Lohnberechnung ändert der Zwilling nie.“",
+   "muster": "rechnet ab\\s*·\\s*bleibt außen",
+   "profil": "lohn",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-vertretung-begruendung",
+   "quelle": "befund:lohn#15",
+   "maquette": "(die einzige andere, die den Lohn sieht)",
+   "app": "Begründung nur Kommentar im Code; Lohn-Ansichten auch bei Administrator, Qualitätsmanagement (Beträge verdeckt) und lesend beim Teamleiter",
+   "muster": "die einzige andere, die den Lohn sieht",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-soll-glied6",
+   "quelle": "FOND:E6 ; FOND:§8",
+   "maquette": "Soll · Bahnhof 6",
+   "app": "Der Soll der Lohnbuchhaltung (Glied 6) wird nie angezeigt; soll.glied.6 ist zu verwerfen",
+   "muster": "Soll\\s*·\\s*Bahnhof\\s*6",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "lohn-soll-tafel-tresor",
+   "quelle": "FOND:E6 ; FOND:§8",
+   "maquette": "Soll-Tafel am Tresor: 95 % (Rang 6 Startwert)",
+   "app": "Kein Soll für Glied 6 sichtbar",
+   "muster": "Soll-Tafel am Tresor",
+   "profil": "lohn",
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "einheit-belege-ohne-betrag",
+   "quelle": "befund:kraftstoff#4",
+   "maquette": "Kraftstoff: 7 Belege ohne Betrag",
+   "app": "Die Bedingung Kraftstoff zählt „Fälle“ (kraftstoff_offen, beleg_fehlt), unter fix:stundenkette_wahrheit_1213 blockierte Stunden",
+   "muster": "Belege? ohne Betrag",
+   "profil": "kraftstoff",
+   "fundstelle": [
+    "daten.json",
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "einheit-stoerungen",
+   "quelle": "befund:master#4",
+   "maquette": "System: … Störungen (Einheit)",
+   "app": "Keine Einheit „Störungen“; System wird mit konto_fehlt in blockierten Stunden gemessen („Soll je Regelkreis“: Fälle)",
+   "muster": "(?:\\b\\d+\\s+Störung(?:en)?\\b|System:\\s*\\d+\\s*Störung)",
+   "profil": "master",
+   "fundstelle": [
+    "stadt/schicht-essenz.js"
+   ]
+  },
+  {
+   "id": "einheit-eigene",
+   "quelle": "befund:master#4 ; befund:kraftstoff#4",
+   "maquette": "keine Stunden — eigene Einheit",
+   "app": "Die Bedingungen zählen Fälle bzw. blockierte Stunden; eine „eigene Einheit“ gibt es nicht",
+   "muster": "keine Stunden\\s*(?:—|–|-|\\()\\s*eigene Einheit",
+   "profil": null,
+   "fundstelle": [
+    "komponenten.js"
+   ]
+  },
+  {
+   "id": "kurz-projektmanager",
+   "quelle": "befund:projektmanager#10",
+   "maquette": "holt den Auftrag, zieht Bilanz",
+   "app": "Rolle: „Hält jedes Projekt im Vertrag: Soll, Ist, Nachtrag.“ — keine Akquise",
+   "muster": "holt den Auftrag",
+   "profil": "projektmanager",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "kurz-kraftstoff",
+   "quelle": "befund:kraftstoff#11",
+   "maquette": "sorgt für Kraftstoff",
+   "app": "Rolle: „Prüft den Kraftstoff und sendet ihn an Lexoffice — die einzige Verbindung der App zu Lexoffice.“",
+   "muster": "sorgt für Kraftstoff",
+   "profil": "kraftstoff",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "kurz-fuhrpark",
+   "quelle": "befund:fuhrpark#10",
+   "maquette": "stellt Fahrzeug und Fahrer",
+   "app": "Rolle: „Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeitsunfälle.“",
+   "muster": "stellt Fahrzeug und Fahrer",
+   "profil": "fuhrpark",
+   "fundstelle": [
+    "plan/p1-daten.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "rolle-projektmanager",
+   "quelle": "befund:projektmanager#9",
+   "maquette": "Hält jedes Projekt im Vertrag: Ziel, Ist, Nachtrag.",
+   "app": "Hält jedes Projekt im Vertrag: Soll, Ist, Nachtrag.",
+   "muster": "im Vertrag:\\s*Ziel,\\s*Ist,\\s*Nachtrag",
+   "profil": "projektmanager",
+   "fundstelle": [
+    "stadt.json"
+   ]
+  },
+  {
+   "id": "sakra-vor-ort",
+   "quelle": "befund:sakra#1 ; befund:sakra#2",
+   "maquette": "Sakra vor Ort",
+   "app": "Kein Profil mit Konto; Verteilung: „SAKRA“, Zwilling des Mitarbeiters: „Sakra der Schicht“ (die Wendung kommt in der App nur in drei Sätzen vor — Lohn-Rückfrage, zwei Bemerkungen des Projektierungs-Blatts —, nie als Name eines Profils)",
+   "muster": "(?<!dem )(?<!laut )\\b(?:Sakra|SAKRA) vor Ort\\b",
+   "profil": "sakra",
+   "fundstelle": [
+    "adapter.js",
+    "komponenten.js",
+    "plan/p1-daten.js",
+    "plan/p4-blatt.js"
+   ]
+  },
+  {
+   "id": "ma-band-heute",
+   "quelle": "befund:mitarbeiter#2",
+   "maquette": "Jede Person sieht in der Mitarbeiter-App ihr Band „Heute“: nächste Schicht, eine nächste Aktion, Meine Schicht, Meine Aufgaben, Was mich betrifft.",
+   "app": "Unter ma:zwilling_einfach_1213 sind Band und Schublade nicht mehr montiert; auf „Heute“ steht die Karte „Mein digitaler Zwilling“",
+   "muster": "ihr Band „Heute“",
+   "profil": "mitarbeiter",
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ma-unterlagen-unterschreiben",
+   "quelle": "befund:mitarbeiter#3",
+   "maquette": "Schicht, Fahrt, Unterkunft, Material, Unterlagen zum Unterschreiben",
+   "app": "Karte „Mein digitaler Zwilling“: Schicht · Fahrt · Unterkunft · Material · Dokumente",
+   "muster": "Unterlagen zum Unterschreiben",
+   "profil": "mitarbeiter",
+   "fundstelle": [
+    "stadt/schicht-netz.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "ma-zwilling-leiste",
+   "quelle": "befund:mitarbeiter#2",
+   "maquette": "Sie sieht in der Mitarbeiter-App ihre eigene kleine Zwilling-Leiste, nur lesend",
+   "app": "Auf „Heute“ steht die Karte „Mein digitaler Zwilling“ („Dein Stand für <Tag>“)",
+   "muster": "eigene kleine Zwilling-Leiste",
+   "profil": "mitarbeiter",
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "zeilen-chefin",
+   "quelle": "befund:chefin#12",
+   "maquette": "Zeilen im Katalog 275",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 351 Zeilen (275 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}275(?!\\d)|\\b275 Zeilen des Katalogs",
+   "profil": "chefin",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 275)"
+   ]
+  },
+  {
+   "id": "zeilen-teamleiter",
+   "quelle": "befund:teamleiter#11",
+   "maquette": "Zeilen im Katalog 170",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 246 Zeilen (170 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}170(?!\\d)|\\b170 Zeilen des Katalogs",
+   "profil": "teamleiter",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 170)"
+   ]
+  },
+  {
+   "id": "zeilen-master",
+   "quelle": "befund:master#15",
+   "maquette": "Zeilen im Katalog 141",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 217 Zeilen (141 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}141(?!\\d)|\\b141 Zeilen des Katalogs",
+   "profil": "master",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 141)"
+   ]
+  },
+  {
+   "id": "zeilen-einsatzleiter",
+   "quelle": "befund:einsatzleiter#12",
+   "maquette": "Zeilen im Katalog 264",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 340 Zeilen (264 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}264(?!\\d)|\\b264 Zeilen des Katalogs",
+   "profil": "einsatzleiter",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 264)"
+   ]
+  },
+  {
+   "id": "zeilen-verwaltung",
+   "quelle": "befund:verwaltung#14",
+   "maquette": "Zeilen im Katalog 148",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 224 Zeilen (148 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}148(?!\\d)|\\b148 Zeilen des Katalogs",
+   "profil": "verwaltung",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 148)"
+   ]
+  },
+  {
+   "id": "zeilen-lnb",
+   "quelle": "befund:lnb#11",
+   "maquette": "Zeilen im Katalog 111",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 187 Zeilen (111 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}111(?!\\d)|\\b111 Zeilen des Katalogs",
+   "profil": "lnb",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 111)"
+   ]
+  },
+  {
+   "id": "zeilen-projektmanager",
+   "quelle": "befund:projektmanager#11",
+   "maquette": "Zeilen im Katalog 70",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 146 Zeilen (70 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}70(?!\\d)|\\b70 Zeilen des Katalogs",
+   "profil": "projektmanager",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 70)"
+   ]
+  },
+  {
+   "id": "zeilen-kraftstoff",
+   "quelle": "befund:kraftstoff#12",
+   "maquette": "Zeilen im Katalog 100",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 176 Zeilen (100 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}100(?!\\d)|\\b100 Zeilen des Katalogs",
+   "profil": "kraftstoff",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 100)"
+   ]
+  },
+  {
+   "id": "zeilen-fuhrpark",
+   "quelle": "befund:fuhrpark#11",
+   "maquette": "Zeilen im Katalog 101",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 177 Zeilen (101 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}101(?!\\d)|\\b101 Zeilen des Katalogs",
+   "profil": "fuhrpark",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 101)"
+   ]
+  },
+  {
+   "id": "zeilen-material",
+   "quelle": "befund:material#11",
+   "maquette": "Zeilen im Katalog 132",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 208 Zeilen (132 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}132(?!\\d)|\\b132 Zeilen des Katalogs",
+   "profil": "material",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 132)"
+   ]
+  },
+  {
+   "id": "zeilen-unterkunft",
+   "quelle": "befund:unterkunft#11",
+   "maquette": "Zeilen im Katalog 82",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 158 Zeilen (82 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}82(?!\\d)|\\b82 Zeilen des Katalogs",
+   "profil": "unterkunft",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 82)"
+   ]
+  },
+  {
+   "id": "zeilen-fahrgemeinschaft",
+   "quelle": "befund:fahrgemeinschaft#10",
+   "maquette": "Zeilen im Katalog 56",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 132 Zeilen (56 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}56(?!\\d)|\\b56 Zeilen des Katalogs",
+   "profil": "fahrgemeinschaft",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 56)"
+   ]
+  },
+  {
+   "id": "zeilen-qm",
+   "quelle": "befund:qm#14",
+   "maquette": "Zeilen im Katalog 114",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 190 Zeilen (114 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}114(?!\\d)|\\b114 Zeilen des Katalogs",
+   "profil": "qm",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 114)"
+   ]
+  },
+  {
+   "id": "zeilen-statistiker",
+   "quelle": "befund:statistiker#9 ; befund:sakra#1",
+   "maquette": "Zeilen im Katalog 22",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 98 Zeilen (22 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "Zeilen im Katalog\\W{0,3}22(?!\\d)|\\b22 Zeilen des Katalogs",
+   "profil": "statistiker",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 22)"
+   ]
+  },
+  {
+   "id": "zeilen-lohn",
+   "quelle": "befund:lohn#13",
+   "maquette": "Es bekommt 190 Zeilen des Katalogs · Zeilen 190",
+   "app": "Regler-Matrix („Zeilen und Stufen“): 266 Zeilen (190 direkte + 76 „Ganzes Cockpit“)",
+   "muster": "bekommt 190 Zeilen des Katalogs",
+   "profil": "lohn",
+   "fundstelle": [
+    "(Vorlage gerendert: Stellwerk der Lohnbuchhaltung: hält Glied 6 „Freigegeben“. E)"
+   ]
+  },
+  {
+   "id": "zeilen-mitarbeiter",
+   "quelle": "befund:mitarbeiter#4",
+   "maquette": "Zeilen im Katalog 186",
+   "app": "Kein Büro-Profil: Verteilung „betroffene_person“, keine Zeile in der Regler-Matrix",
+   "muster": "Zeilen im Katalog\\W{0,3}186(?!\\d)|\\(186 Zeilen des Katalogs\\)",
+   "profil": "mitarbeiter",
+   "fundstelle": [
+    "(Vorlage gerendert: Zeilen im Katalog 186)"
+   ]
+  },
+  {
+   "id": "signal-teamleiter-lohnmonat",
+   "quelle": "FOND:E3",
+   "maquette": "Signal „lohn_ist_abweichung“ / „monat_nicht_abschliessbar“: geht an Administrator, Geschäftsführung, Teamleiter, Lohnbuchhaltung, Qualitätsmanagement",
+   "app": "Nach roles.js DISPO_ALLOW öffnet „lohnmonat“ nicht beim Teamleiter: 4 Profile (Administrator, Geschäftsführung, Lohnbuchhaltung, Qualitätsmanagement); Teamleiter bekommt 4 Signale, nicht 6",
+   "muster": "Administrator,\\s*Geschäftsführung,\\s*Teamleiter,\\s*Lohnbuchhaltung,\\s*(?:Qualitätsmanagement|QM)",
+   "profil": "teamleiter",
+   "fundstelle": [
+    "(Vorlage gerendert: Signal „lohn_ist_abweichung“: geht an Administrator, Geschäf)"
+   ]
+  },
+  {
+   "id": "verwaltung-bed-person-in-ordnung",
+   "quelle": "befund:verwaltung#13",
+   "maquette": "Das Profil hält: Bedingung „Person in Ordnung“. (Soll je Regelkreis)",
+   "app": "„Soll je Regelkreis“, Kette und Leitstand: „Person in Regel · Verwaltung“; nur „Mein Regelkreis“ sagt „Bedingung: Person in Ordnung“",
+   "muster": "Bedingung\\s+„Person in Ordnung“",
+   "profil": "verwaltung",
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "verwaltung-bed-person-in-regel",
+   "quelle": "befund:verwaltung#13",
+   "maquette": "Hält: Bedingung Person in Regel (Profilblatt)",
+   "app": "„Mein Regelkreis · Verwaltung“: „Bedingung: Person in Ordnung“",
+   "muster": "Bedingung\\s+Person in Regel",
+   "profil": "verwaltung",
+   "fundstelle": [
+    "(Vorlage gerendert: Hält Bedingung Person in Regel)"
+   ]
+  },
+  {
+   "id": "jetzt-zuerst-sortierung",
+   "quelle": "befund:allgemein#3",
+   "maquette": "Höchstens drei Aktionen, sortiert nach freigegebenen Stunden.",
+   "app": "Gereiht wird zuerst nach Dringlichkeit (Frist aus dem Plan, feste Frist, im Takt), dann Engpass, erst dann Stunden",
+   "muster": "sortiert nach freigegebenen Stunden",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "karte-gereiht-nach-stunden",
+   "quelle": "befund:allgemein#5",
+   "maquette": "gereiht nach Stunden für die ganze Kette (höchstens drei)",
+   "app": "„Mein Regelkreis“: höchstens drei Aktionen nach Dringlichkeit, Engpass, Stunden",
+   "muster": "gereiht nach Stunden für die ganze Kette",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "karte-verteilregel",
+   "quelle": "befund:allgemein#5",
+   "maquette": "Jede Karte sagt, nach welcher Verteilregel sie hier liegt.",
+   "app": "Eine Aktion in „Mein Regelkreis“ sagt nicht, warum sie dort liegt; den Grund („Dein Profil: …“, „In Vertretung für …“) nennen nur die Karten in „Mein digitaler Zwilling“",
+   "muster": "nach welcher Verteilregel sie hier liegt",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "vertretung-rang-heute",
+   "quelle": "befund:allgemein#6",
+   "maquette": "„Meine Vertretung“ zeigt: „Ich vertrete“ / „Mich vertreten“ (Rang, heute).",
+   "app": "Vertretung je Profil: „Ich vertrete · <Profil>“ mit „heute“ oder Datum — nie eine Person, kein Rang",
+   "muster": "\\(Rang, heute\\)",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "vertretung-bypass-farben",
+   "quelle": "befund:allgemein#6",
+   "maquette": "beide zeigen, zwei Bypass-Farben.",
+   "app": "Unter zwilling:q2_konzept_1213 und zwilling:ein_zustand_1213 zeigt „Mein digitaler Zwilling“ nur die Vertretung je Profil",
+   "muster": "zwei Bypass-Farben",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "traeger-nie-genannt",
+   "quelle": "befund:allgemein#8",
+   "maquette": "Der Träger wird gezählt, nie genannt.",
+   "app": "Spalte „Getragen von“ nennt für Geschäftsführung und Administrator die Träger mit Namen",
+   "muster": "Träger wird gezählt, nie genannt",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-zeit.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "gewicht-faden",
+   "quelle": "befund:allgemein#9",
+   "maquette": "Die Dicke des Fadens ist das Gewicht des Profils in der Gesamtschleife: sein Verlust geteilt durch die Lücke (profilSollAusGesamt)",
+   "app": "Zwei Gewichte: „Gewicht im Gesamtziel: n %“ (profilSollAusGesamt, „Mein Regelkreis“) und „Dein Gewicht in der Gesamtschleife“ (Anteil der blockierten Stunden / offenen Punkte, „Mein Zwilling“)",
+   "muster": "Gewicht des Profils in der Gesamtschleife",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "gewicht-zwillingaccueil",
+   "quelle": "befund:allgemein#9",
+   "maquette": "„Dein Gewicht in der Gesamtschleife“ zeigt der ZwillingAccueil.",
+   "app": "Das Gewicht aus profilSollAusGesamt zeigt „Mein Regelkreis“ („Gewicht im Gesamtziel“)",
+   "muster": "zeigt der ZwillingAccueil",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "stand-produktion-nicht-gelesen",
+   "quelle": "befund:allgemein#10",
+   "maquette": "Stand in der Produktion: nicht gelesen.",
+   "app": "Die Schalterkarte der Produktion liegt im Repository: die Schlüssel dieser Bildschirme sind an",
+   "muster": "Stand in der Produktion: nicht gelesen",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-3.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "geldschritte-filter",
+   "quelle": "befund:allgemein#12",
+   "maquette": "„Meine Schritte“ filtert Lohn und Geld, auch für den Titular.",
+   "app": "Unter zwilling:autopilot_1214 liefert der Server Lohn- und Geld-Schritte als Liste „nur Titel“: Karte „Bleibt bei dir“",
+   "muster": "filtert Lohn und Geld",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "geldschritte-ausgeblendet",
+   "quelle": "befund:allgemein#12",
+   "maquette": "Heute blendet „Meine Schritte“ Lohn- und Geldschritte aus, auch für ihre Inhaber: darum gestrichelt.",
+   "app": "Karte „Bleibt bei dir“ · „Lohn und Geld laufen nicht automatisch. Bearbeite sie in ihrem Bereich.“ (je Schritt der Titel)",
+   "muster": "blendet „Meine Schritte“ Lohn- und Geldschritte aus",
+   "profil": null,
+   "fundstelle": [
+    "stadt/schicht-kette.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "geldschritte-ohne",
+   "quelle": "befund:allgemein#12",
+   "maquette": "Meine Schritte (ohne Lohn- und Geldschritte)",
+   "app": "Lohn- und Geld-Schritte erscheinen als Titel in „Bleibt bei dir“",
+   "muster": "ohne Lohn- und Geldschritte",
+   "profil": null,
+   "fundstelle": [
+    "stadt/motor-kette.json",
+    "stadt/schicht-kette.js",
+    "stadt/schicht-wechsel.js",
+    "veroeffentlicht/index.html"
+   ]
+  },
+  {
+   "id": "geste-bildschirm-nicht-benannt",
+   "quelle": "befund:chefin#11 ; befund:einsatzleiter#11 ; befund:unterkunft#10 ; befund:statistiker#8",
+   "maquette": "Auf welchem Bildschirm die Geste liegt: in den gelesenen Unterlagen nicht benannt.",
+   "app": "Die Geste liegt in „Mein Regelkreis · <Profil>“ unter ihrem Ziel (Knopf „In der Notation entscheiden“, „Belegung angepasst“, „Wirtschaftlichkeit geprüft“)",
+   "muster": "Auf welchem Bildschirm die Geste liegt",
+   "profil": null,
+   "fundstelle": [
+    "stadt/einstellungen-2.json",
+    "stadt/schicht-stell.js",
+    "veroeffentlicht/index.html"
+   ]
+  }
+ ]
+}

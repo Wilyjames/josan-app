@@ -182,9 +182,9 @@ describe("n°313 · KETTE amont — ce que les modules voisins écrivent réelle
 
   it("⑬ Notifications : les builders réels d'`ereignisse.js` restent intacts", () => {
     const refus = materialUebergabeAnnahmeNotif({ artikel: "P-TEST40-Kegel", menge: 0,
-      mengeAbgelehnt: 2, maName: "Alex Nguefack", annahme: "abgelehnt" });
+      mengeAbgelehnt: 2, maName: "Pezun Kufof", annahme: "abgelehnt" });
     const ok = materialUebergabeAnnahmeNotif({ artikel: "P-TEST40-Kegel", menge: 2,
-      maName: "Alex Nguefack", annahme: "voll" });
+      maName: "Pezun Kufof", annahme: "voll" });
     expect(refus.prioritaet).toBe("wichtig");
     expect(ok.prioritaet).toBe("info");
     expect(prioKlasse(refus.prioritaet)).toBe("wichtig");
@@ -237,7 +237,7 @@ describe("n°313 · KETTE aval — ce que la feuille de style et les autres lect
     // cela aurait fait basculer ces avis de « Infos » vers « Zu erledigen »
     // SANS décision. Ce cas gardait donc la mesure d'alors : `istOffen` ne
     // bougeait pas, et la question partait en file (Q13).
-    // Le 27.08, Wilfrid a tranché — Wortlaut 173, branche (a) : « partout où
+    // Le 27.08, Proprietaire a tranché — Wortlaut 173, branche (a) : « partout où
     // la cloche et ses suites jugent une priorité, `hoch` est entendu comme
     // `wichtig` ». Le n°344 l'exécute. Le cas garde son objet (l'AUTRE
     // lecteur), il porte maintenant la règle décidée.

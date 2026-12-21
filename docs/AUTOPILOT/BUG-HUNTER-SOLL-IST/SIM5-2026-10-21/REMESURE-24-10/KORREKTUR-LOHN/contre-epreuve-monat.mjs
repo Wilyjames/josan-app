@@ -2,7 +2,7 @@
 //  SIM5 · KORREKTUR-LOHN · ⑥ CONTRE-ÉPREUVE DE L'ÉCART CANDIDAT
 //  « DEUX ÉCRANS, DEUX VÉRITÉS SUR LE MÊME MOIS » (25.10.2026)
 //
-//  Ordre de Wilfrid relayé par d2 (« Lance tt ») : jouer la contre-épreuve du
+//  Ordre de Proprietaire relayé par d2 (« Lance tt ») : jouer la contre-épreuve du
 //  scénario n°15 là où elle est jouable. Elle l'est ici, entièrement dans mon
 //  périmètre et en lecture seule.
 //
@@ -159,7 +159,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-contre-epreuve-monat-v1", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
-    ordre: "Wilfrid via d2, 25.10 ~07h55 UTC (« Lance tt ») : jouer la contre-épreuve du scénario n°15 là où elle est jouable",
+    ordre: "Proprietaire via d2, 25.10 ~07h55 UTC (« Lance tt ») : jouer la contre-épreuve du scénario n°15 là où elle est jouable",
     ecart_sous_contre_epreuve: "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01",
     build_servi: lohnMonat.build_servi,
     hypotheses_testees: {

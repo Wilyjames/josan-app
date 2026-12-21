@@ -15,7 +15,7 @@
 //  saisie groupée) garde sa place, devant la rangée.
 // ============================================================
 import { Children, isValidElement } from "react";
-import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js";
+import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js"; import { entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx"; import { tt } from "../../../i18n.js";   // hotfix:entlasten_1215 (AUS : rien appelé)
 
 /** Un panneau de la Dispo. Au bureau : ses enfants, tels quels. Au téléphone :
  *  un dépliant d'une ligne, fermé ; son corps borné défile à l'intérieur. Un
@@ -23,7 +23,7 @@ import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js";
  *  dépliant dont le corps est vide). `offen` : un mode actif (le Zwilling
  *  allumé) se montre ouvert, il ne se cache pas derrière une ligne. */
 export function DispoFalte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {
-  if (!telefon) return <>{children}</>;
+  if (entlastenAn()) return <EntlastenFalte id={"plan." + k + "." + String(titel || "").replace(/[^a-zA-Z0-9äöüÄÖÜß]+/g, "-").toLowerCase()} titel={titel} standardOffen={offen} ohneKurz={k === "kosten"}>{children}</EntlastenFalte>;   /* hotfix:entlasten_1215 : au bureau aussi, une ligne repliée (Kosten : le titre seul, aucun chiffre de paie relu) */ if (!telefon) return <>{children}</>;
   if (children == null || children === false) return null;
   return (
     <details className="dispo-falte" data-anker="dispo.falte" data-falte={k} open={offen || undefined}>
@@ -37,7 +37,7 @@ export function DispoFalte({ k, titel, zahl = null, telefon = false, offen = fal
   );
 }
 
-const rang = (el) => {
+const FALTE_TITEL = { assistent: "Planungsassistent" }; const rang = (el) => {
   if (!isValidElement(el)) return -1;
   const k = el.props && (el.props.k || el.props.falteK);
   const i = k ? DISPO_FALTEN.indexOf(k) : -1;
@@ -48,7 +48,7 @@ const rang = (el) => {
  *  Au téléphone : ce qui n'est pas un dépliant d'abord (les modales gardent
  *  leur hôte), puis les dépliants dans l'ordre de `DISPO_FALTEN`. */
 export function DispoFalten({ telefon = false, children = null }) {
-  if (!telefon) return <>{children}</>;
+  if (entlastenAn()) { const alle = Children.toArray(children); const frei = telefon ? alle.filter((c) => rang(c) < 0) : []; const falten = telefon ? alle.filter((c) => rang(c) >= 0).sort((a, b) => rang(a) - rang(b)) : alle; return <>{frei}<EntlastenGruppe>{falten.map((c) => (!telefon && isValidElement(c) && c.type !== DispoFalte && c.props && c.props.falteK ? <EntlastenFalte key={c.key || c.props.falteK} id={"plan." + c.props.falteK} titel={tt(FALTE_TITEL[c.props.falteK] || c.props.falteK)}>{c}</EntlastenFalte> : c))}</EntlastenGruppe></>; } if (!telefon) return <>{children}</>;   // hotfix:entlasten_1215 : les dépliants côte à côte (une colonne au téléphone) ; le Planungsassistent replié au bureau
   const alle = Children.toArray(children);
   const frei = alle.filter((c) => rang(c) < 0);
   const falten = alle.filter((c) => rang(c) >= 0).sort((a, b) => rang(a) - rang(b));

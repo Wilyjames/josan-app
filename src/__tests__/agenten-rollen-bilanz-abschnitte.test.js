@@ -35,7 +35,7 @@
 //     rend [] — même doctrine que Q06/Q41 du 02.09 (un profil que la matrice
 //     ignore ne retombe jamais sur le plus puissant).
 //
-//  CE QUI RESTE À WILFRID, et que ce banc n'invente pas : ÉLARGIR un profil
+//  CE QUI RESTE À PROPRIETAIRE, et que ce banc n'invente pas : ÉLARGIR un profil
 //  bloc par bloc (le Material lit-il « 06 · Material im Einsatz » ? le
 //  LN-Management lit-il « 07 · ohne LN » et « 08 · ohne RE » ? le Kraftstoff
 //  lit-il les euros du « 04 » dans la Bilanz, alors qu'il a déjà sa vue
@@ -112,7 +112,7 @@ describe("ROLLEN · la Bilanz, bloc par bloc", () => {
     expect(BILANZ_SOCKEL).not.toContain("04");
     // Personne n'a reçu, au passage, un bloc que la matrice refuse déjà au
     // profil qui planifie.
-    // 03.09.2026 — WILFRID TRANCHE (Q17, Q18, Q19) : chacun lit le bloc de son
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q17, Q18, Q19) : chacun lit le bloc de son
     // propre metier. Le 04 (les euros) va au carburant et au parc, dont c est la
     // matiere ; le materiel lit le 06, le LN les 07 et 08 ; le Teamleiter monte a
     // huit blocs sans le 04. Les profils non tranches restent au socle.

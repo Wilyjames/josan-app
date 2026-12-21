@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · A15 — LE PLAN DECIDE, LE MANAGER CHERCHE, LE MA LE SAIT.
 //
-//  Wilfrid, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
+//  Proprietaire, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
 //  le wochenplannung ». Et a 21 h 00, le complement qui fait la chaine :
 //  « et quand c est fait le unterkunft manager voit qu il doit chercher le
 //  logement,, et la personne concerner voit sur ces info q un unterkunft a
@@ -22,7 +22,7 @@
 //  ATTEINDRE LE PREMIER PAS : il faut deja avoir trouve l'offre pour avoir
 //  le droit de dire qu'on la cherche. Le pas n°1 est inaccessible.
 //
-//  Or c'est EXACTEMENT l'etat que l'ordre de Wilfrid demande : le manager
+//  Or c'est EXACTEMENT l'etat que l'ordre de Proprietaire demande : le manager
 //  « voit qu il doit chercher ». Sans cet etat, ni sa tache ni l'avis au MA
 //  ne peuvent exister — et c'est pourquoi aucun des deux n'existe.
 //
@@ -50,7 +50,7 @@ beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k])
 // Le dossier tel que le PLAN le pose : qui, quelles nuits, quel chantier,
 // qui a decide — et AUCUNE offre, puisque personne ne l'a cherchee encore.
 const vomPlan = (p = {}) => ({
-  baustelle: "Speyer Bf", mitarbeiterName: "Milan Alder", mitarbeiterId: "milan-alder",
+  baustelle: "Speyer Bf", mitarbeiterName: "Sverre Morgental", mitarbeiterId: "sverre-morgental",
   wahl: "unterkunft", von: "2026-11-02", bis: "2026-11-06",
   schritt: PLAN_FREIGABE_SCHRITT, entschiedenVon: "Einsatzplanung", ...p });
 
@@ -112,10 +112,10 @@ describe("A15 ③ — la tache NOMMEE du Unterkunft-Manager", () => {
     const a = sucheAufgabe(vomPlan({ id: "e1" }));
     expect(a.typ).toBe(UK_SUCHE_TYP);
     expect(UK_SUCHE_LESER).toContain("unterkunft");
-    expect(a.text).toContain("Milan Alder");
+    expect(a.text).toContain("Sverre Morgental");
     expect(a.text).toContain("Speyer Bf");
-    expect(a.text).toContain("2026-11-02");
-    expect(a.text).toContain("2026-11-06");
+    expect(a.text).toContain("02.11.2026");
+    expect(a.text).toContain("06.11.2026");
     expect(a.naechte).toBe(4);      // du 02 au 06 : quatre nuits
   });
 
@@ -146,10 +146,10 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
   it("⑬ il dit que c'est pour ELLE, et il porte les nuits", () => {
     const h = freigabeHinweis(vomPlan({ id: "e1" }));
     expect(h.typ).toBe(UK_FREIGABE_TYP);
-    expect(h.an).toBe("ma:milan-alder");
+    expect(h.an).toBe("ma:sverre-morgental");
     expect(h.naechte).toBe(4);
-    expect(h.text).toContain("2026-11-02");
-    expect(h.text).toContain("2026-11-06");
+    expect(h.text).toContain("02.11.2026");
+    expect(h.text).toContain("06.11.2026");
   });
 
   it("⑭ il ne nomme AUCUNE maison tant qu'aucune n'est choisie", () => {
@@ -165,7 +165,7 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
 
   it("⑮ UNE SEULE SOURCE : la tache et l'avis sortent du MEME dossier", () => {
     const dossiers = [vomPlan({ id: "e1" }),
-      vomPlan({ id: "e2", mitarbeiterId: "timon-neuber", mitarbeiterName: "Timon Neuber", gebucht: true }),
+      vomPlan({ id: "e2", mitarbeiterId: "linus-tannreich", mitarbeiterName: "Linus Tannreich", gebucht: true }),
       vomPlan({ id: "e3", mitarbeiterId: "lea-horn", mitarbeiterName: "Lea Horn", zurueckgenommen: true })];
     const r = planFreigaben({ entscheidungen: dossiers });
     // e1 cherche encore ; e2 est reserve (plus de tache, l'avis reste) ; e3 est repris.

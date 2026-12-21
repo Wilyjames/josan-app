@@ -1,0 +1,91 @@
+// ============================================================
+//  Z1 · ÉTAPE 2 — LIRE LA FILE DU SERVEUR ET Y PUBLIER (clé zwilling:ein_zustand_1213).
+//  Le crochet tourne dans la coque (useTagesberichtSchalter) : AUS, il ne lit rien et ne publie rien.
+//  AN : une lecture au montage, toutes les deux minutes, au retour sur l'onglet ; la porte de publication est posée.
+//  Les assistants et les événements publient par assistentMelden / ereignisMelden (refus rendus, jamais levés).
+// ============================================================
+import { useEffect, useSyncExternalStore } from "react";
+import { zwillingEchtzeit } from "./echtzeit.js";   // HF1 ligne 11
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
+import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+
+export const LESEN_MS = 2 * 60 * 1000;
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
+
+export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
+  if (!an()) return null;
+  if (vorabGesperrt("zwilling_fakten_lesen", {}, zwillingBuero)) return null;   // FIX-SERVEUR 16.12 B1 : pas de profil du bureau → pas d'appel
+  let d;
+  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
+  if (!d || !Array.isArray(d.fakten)) return null;
+  const s = { fakten: d.fakten, ich: Array.isArray(d.ich) ? d.ich : [], gelesenAm: d.gelesen_am || null };
+  zustandSetzen(s);
+  return s;
+}
+
+let laufend = null;
+export function zustandNeuLesen(opt) {
+  if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
+  return laufend;
+}
+
+/** Un assistant publie ses constats : [{ id, titel, frist?, schwere?, objekt_art?, objekt_ref?, regel?, inhaber?, daten? }].
+ *  `name` = l'assistant (ex. ln_pruefscore). Jamais de montant : seuls les champs d'affichage passent (le serveur filtre). */
+export async function assistentMelden(name, konstate, { rpc = echtesRpc, an = zustandAn } = {}) {
+  if (!an() || !/^[a-z0-9_]{2,60}$/.test(String(name || ""))) return null;
+  const fakten = (Array.isArray(konstate) ? konstate : []).filter((k) => k && k.id && k.titel).map((k) => ({
+    id: `${name}:${String(k.id).toLowerCase()}`.slice(0, 190), herkunft: name, regel: k.regel || null,
+    objekt_art: k.objekt_art || null, objekt_ref: k.objekt_ref || null, titel: String(k.titel).slice(0, 300), frist: k.frist || null,
+    schwere: k.schwere || "info", inhaber: Array.isArray(k.inhaber) ? k.inhaber : [], daten: k.daten || {},
+    ...(GESCHUETZT.includes(k.regel) ? {} : { katalog_id: k.katalog_id || null }),
+  }));
+  try { return await rpc("zwilling_fakten_melden", { p_quelle: "assistent", p_herkunft: [name], p_fakten: fakten }); } catch (e) { return fehler(e); }
+}
+
+/** Un événement du ch. 13 (krankmeldung, planaenderung, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf,
+ *  ln_abgelehnt, arbeitsunfall) : un fait, adressé d'un coup à tous ses profils. */
+export async function ereignisMelden({ art, objektArt, objektRef, titel, frist = null }, { rpc = echtesRpc, an = zustandAn } = {}) {
+  if (!an()) return null;
+  try {
+    const r = await rpc("zwilling_ereignis_melden", { p_art: art, p_objekt_art: objektArt, p_objekt_ref: objektRef, p_titel: titel, p_frist: frist });
+    zustandNeuLesen();
+    return r;
+  } catch (e) { return fehler(e); }
+}
+
+/** Correctif 13.12 (migration 20261213110000) — une Schicht découverte : la Schicht (référence HACHÉE), la date, le profil
+ *  qui doit agir. Aucun motif, aucun type d'absence, aucun nom ne part : le serveur bâtit le titre. */
+export async function ausfallMelden({ schichtRef, tag, handelt = "einsatzleiter" }, { rpc = echtesRpc, an = zustandAn } = {}) {
+  if (!an() || !/^[0-9a-f]{16}$/.test(String(schichtRef || "")) || !/^\d{4}-\d{2}-\d{2}$/.test(String(tag || ""))) return null;
+  try {
+    const r = await rpc("zwilling_ausfall_melden", { p_schicht_ref: schichtRef, p_tag: tag, p_handelt: handelt });
+    zustandNeuLesen();
+    return r;
+  } catch (e) { return fehler(e); }
+}
+
+export function useZwillingZustand() {
+  const an = zustandAn();
+  useEffect(() => {
+    if (!an) return undefined;
+    zustandTorSetzen(q2An() ? async (n, a) => { const r = await echtesRpc(n, a); if (n === "zwilling_fakten_melden") zustandNeuLesen(); return r; } : echtesRpc);   // Z1 Q2 ligne 140 : la file vient du serveur seul — relue dès la publication (AUS : la porte d'hier)
+    let aus = false;
+    const lies = () => { if (!aus) zustandNeuLesen(); };
+    lies();
+    const t = setInterval(lies, LESEN_MS);
+    const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
+    if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
+    const echt = zwillingEchtzeit(lies, { an: zustandAn });   // HF1 ligne 11 : le signal du serveur → relecture aussitôt (les minuteries restent le filet)
+    Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
+    return () => { aus = true; clearInterval(t); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
+  }, [an]);
+  return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
+}

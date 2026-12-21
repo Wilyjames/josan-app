@@ -1,7 +1,7 @@
 // ============================================================
 //  LES 200 SCÉNARIOS — ① L'INFINIMENT PETIT (1 à 40)
 //
-//  Demande de Wilfrid (07.08) : « 200 scénarios qui simulent tous les
+//  Demande de Proprietaire (07.08) : « 200 scénarios qui simulent tous les
 //  workflows de tous les modules et fonctions — de l'action infiniment
 //  petite à l'infiniment grande ».
 //
@@ -24,7 +24,7 @@ import { zusatzFuer } from "../lib/lohn.js";
 describe("① l'infiniment petit — un geste, un champ, une valeur limite", () => {
   // ---------- La saisie brute : ce que l'utilisateur tape ----------
   it("001 · un nom tapé avec des espaces en trop est nettoyé, jamais rejeté", () => {
-    expect(clean("  Dorian   Hellmann  ")).toBe("Dorian Hellmann");
+    expect(clean("  Enno   Sandmark  ")).toBe("Enno Sandmark");
   });
 
   it("002 · un champ vide, null ou undefined donne la même chaîne vide", () => {
@@ -69,7 +69,7 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
   });
 
   it("010 · les initiales d'un nom composé prennent deux lettres", () => {
-    expect(initials("Dorian Hellmann")).toBe("DH");
+    expect(initials("Enno Sandmark")).toBe("ES");
     expect(initials("")).toBe("");
   });
 
@@ -231,7 +231,7 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
 
   // ---------- Le Kasten : la brique de la planification ----------
   it("039 · le catalogue des statuts ne contient QUE ceux décidés", () => {
-    // Wilfrid le 06.08 : « les seuls statuts sont Erfolgreich, Ausfallschicht
+    // Proprietaire le 06.08 : « les seuls statuts sont Erfolgreich, Ausfallschicht
     // bezahlt, Ausfallschicht unbezahlt, Storniert et Problem ».
     expect(STATUS).toEqual(["", "Erfolgreich", "Ausfallschicht bezahlt",
       "Ausfallschicht unbezahlt", "Storniert", "Problem"]);

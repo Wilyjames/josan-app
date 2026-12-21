@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { useSinnMelden } from "../../zwillingZustand/assistenten.js"; import { pflichtenDeckungKonstate, pflichtenSinnName } from "../pflichtenDeckungSinn1214.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -129,7 +129,7 @@ export default function PflichtenDeckung({
   const medT = medizinStand(); const deckungen = useMemo(() => { void medT; const r = deckungenVon(ergebnis.pflichten, (p) => { if (VERDECKT(p)) return null; try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } });
     return r.liste ? { ...r, liste: r.liste.map((x) => (VERDECKT(x.pflicht) ? { ...x, deckung: { ...x.deckung, blockierend: null } } : x)) } : r; }, [ergebnis, nachweiseFuer, medT]);   // D1 : « nicht bewertet », et aucun blocage affirmé sur une pièce invisible   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
 
-  const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
+  const score = useMemo(() => deckungsScore(deckungen), [deckungen]); useSinnMelden(pflichtenSinnName(objekt), pflichtenDeckungKonstate, objekt && deckungen && deckungen.liste ? { objekt, liste: deckungen.liste } : null);   /* AUTO-GELD 14.12 concept #133 : le sens Pflichten-Deckung (clé concept:lv_waechter_1214 + alle_sinne + ein_zustand ; AUS : rien n'est bâti, aucun appel) */
   // ------------------------------------------------------------
   //  S182-3 (BUGS-947) — UN VERT QUI COUVRAIT DES LIGNES NON COUVERTES.
   //
@@ -152,6 +152,15 @@ export default function PflichtenDeckung({
       .find((e) => score.je[e] > 0) || false;
   }, [score]);
   const offen = useMemo(() => offeneEntscheidungen(ergebnis), [ergebnis]);
+  // audit modA 08.12 (clé `pflichten:audit_fix_modA_1208`, AUS par défaut) — UNE LIGNE ROUGE CONNUE NE SE CACHE PAS
+  // DERRIÈRE UNE INCONNUE. AUS : une seule obligation « nicht bewertet » peignait la pastille du haut en bleu
+  // « nicht bewertet », même quand une autre ligne, juste en dessous, était « Nachweis fehlt » (le §5 : « une exigence
+  // ne disparaît pas derrière un résumé »). AN : le résultat connu le plus grave passe avant l'inconnue ; le compte
+  // « nicht bewertet » reste dit sur la ligne de périmètre, juste en dessous.
+  const bekanntVorUnbekannt = (() => { try { return schalterAn("pflichten:audit_fix_modA_1208"); } catch { return false; } })();
+  const kopfStufe = score.blockierend && score.blockierend.anzahl ? "sperrend"
+    : bekanntVorUnbekannt && teilweise ? "teilweise"
+      : score.unbekannt ? "unbekannt" : teilweise ? "teilweise" : "gedeckt";
 
   // Les limites, dédoublonnées par (motif, source) : une même source muette
   // nommée par trois familles reste UNE limite.
@@ -181,12 +190,12 @@ export default function PflichtenDeckung({
           <b className="kf-item-t">🛡 {tt("Pflichten und Deckung")}{zr ? " · " + zr : ""}</b>
           {score.gemessen && !score.umfang.pflichten && schalterAn("pflichten:umfang0_ohne_plakette") ? null /* D2, INTERRUPTEUR AUS par défaut (docs/schalter/pflichten-umfang0-ohne-plakette.md) : aucune obligation, aucune pastille */ : score.gemessen
             ? (
-              <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
-                : score.unbekannt ? "blau" : teilweise ? FARBE[teilweise] : "gruen")}>
-                {score.blockierend.anzahl
+              <span className={"kf-chip " + (kopfStufe === "sperrend" ? "rot"
+                : kopfStufe === "unbekannt" ? "blau" : kopfStufe === "teilweise" ? FARBE[teilweise] : "gruen")}>
+                {kopfStufe === "sperrend"
                   ? tt("sperrende Pflicht offen")
-                  : score.unbekannt ? tt("nicht bewertet")
-                    : teilweise ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
+                  : kopfStufe === "unbekannt" ? tt("nicht bewertet")
+                    : kopfStufe === "teilweise" ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
               </span>)
             : <span className="kf-chip blau">{tt("nicht gemessen")}</span>}
         </div>
@@ -289,7 +298,7 @@ export default function PflichtenDeckung({
 
       {/* LES DÉCISIONS QUI MANQUENT NE SONT PAS DES MANQUEMENTS. §16 :
           « Obligations : nommer les autorités, échéances, exigences bloquantes
-          et exceptions autorisées » est une décision de Wilfrid. Elle se montre
+          et exceptions autorisées » est une décision de Proprietaire. Elle se montre
           à part, pour que personne ne la lise comme une faute de la maison. */}
       {offen.gemessen && (!!offen.autoritaet.length || !!offen.frist.length
         || !!offen.blockierend.length) && (

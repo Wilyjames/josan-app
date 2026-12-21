@@ -7,6 +7,7 @@
 // ============================================================
 import { Fragment } from "react";
 import "./team-b1.css";
+import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import { gesendetZahl } from "./gesendetGruppen.js";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
@@ -34,6 +35,7 @@ export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, 
                   {(k.zeile || k.tage != null || k.am) && <small className="mx-team-zeitraum" data-testid="gesendet-zeitraum">{[k.zeile, k.tage != null ? `${k.tage} ${tt(k.tage === 1 ? "Arbeitstag" : "Arbeitstage")}` : "", k.am ? `${tt("gesendet am")} ${k.am}` : ""].filter(Boolean).join(" · ")}</small>}
                   <small>{k.an}</small>
                   {k.grund && <small className="mx-team-grund">{k.grund}</small>}
+                  {k.weiter && <small data-anker="ma-team-b1.weiter">{tt(k.weiter)}</small>}
                   <span className="mx-steps2">
                     {k.schritte.map((l, i) => (
                       <span className={k.abgelehnt && i === 2 ? "mx-no" : i <= k.st ? "mx-on" : undefined} key={i}><i />{l}</span>

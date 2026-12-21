@@ -18,7 +18,7 @@ import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { hatRec
 import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
 import { darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
+import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js"; import { urlaubAnspruchAusFiche } from "../verwaltung/urlaubSaisieFest.js";   // fix congés ③ (11.11)
 export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
@@ -30,6 +30,9 @@ import { lohnRepository } from "./repository.js"; import { konditionFehler, kond
 // aus der Dispo-Rolle), E-Mail (nur ohne Konto, nur mit Verwaltungsrecht),
 // Geburtsdatum, Adresse (`start`, wie die Stammdaten-Maske), Eintritt/Austritt,
 // Urlaub — und der Schalter « nicht über die App abrechnen » (9′).
+import { ARBEITSTAGE_FELD, arbeitstageGleich, arbeitstageAb } from "./arbeitstageFeld.js";   /* T44 · P1 P54 (d2) (c) : les jours de travail, sous la cle, M6 rv0j */
+import { arbeitstageNormalisieren, urlaubRegelTageAn, arbeitstageWechsel } from "../../lib/arbeitstage.js";
+
 export const FICHE_FELDER = Object.freeze(["name", "tel", "bueroFunktion", "email", "geburtstag", "start",
   "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"]);
 
@@ -63,6 +66,10 @@ export function bueroFicheFelder(felder = {}) {
     f.urlaubTage = u != null && Number.isFinite(u) ? u : "";
   }
   if (da("nichtAbrechnen")) f.nichtAbrechnen = !!felder.nichtAbrechnen;
+  //  T44 P1 P54 (d2) (c) : les jours de travail. SOUS LA CLÉ SEULEMENT — éteinte,
+  //  le champ n'existe pas pour cette porte, et rien ne peut l'écrire. Une
+  //  saisie illisible retombe sur null = lun–ven, jamais sur « aucun jour ».
+  if (urlaubRegelTageAn() && da(ARBEITSTAGE_FELD)) f[ARBEITSTAGE_FELD] = arbeitstageNormalisieren(felder[ARBEITSTAGE_FELD]);
   return f;
 }
 
@@ -134,7 +141,7 @@ export const siehtBueroPersonal = (drole) => BUERO_PERSONAL_ROLLEN.includes(Stri
 // Die FICHE — zwei Türen, EINE Regel, dieselbe wie am Server (Feldprojektion
 // app:stammdaten, 20261028020400 + 20261030150000) :
 //   · `mitarbeiter.write` (Stammdaten-Tür) — jede Fiche, wie bisher ;
-//   · `lohn.write` (ordre Wilfrid 28.10 « oui, même au lohn ») — eine Fiche
+//   · `lohn.write` (ordre Proprietaire 28.10 « oui, même au lohn ») — eine Fiche
 //     ANLEGEN, die als Büro entsteht ; eine Fiche ÄNDERN, die schon Büro ist ;
 //     den Einsatzbereich JEDER Fiche umstellen — sonst nichts an Baustellen-Fiches.
 export const ficheRechtVoll = (drole) => !!drole && drole !== "mitarbeiter"
@@ -301,24 +308,37 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
   const patch = {};
   for (const k of FICHE_FELDER)
     if (Object.prototype.hasOwnProperty.call(neu, k) && (neu[k] ?? "") !== (ma[k] ?? (k === "nichtAbrechnen" ? false : ""))) patch[k] = neu[k];
+  //  Les jours se comparent par VALEUR : deux tableaux égaux ne sont jamais
+  //  `===`, et la boucle ci-dessus écrirait donc à chaque enregistrement.
+  //  LES JOURS S'ÉCRIVENT DATÉS, JAMAIS À PLAT (M5, jxcx) : `arbeitstageWechsel`
+  //  garde les anciens jours jusqu'à la VEILLE du 1er du mois en cours. Une
+  //  case cochée aujourd'hui ne change donc pas un mois passé — ni le crédit
+  //  AZK, ni le férié lu à sa date, ni la mesure d'une demande ancienne.
+  //  Décocher jusqu'à revenir à lun–ven passe par le même chemin (null daté),
+  //  pas par un effacement.
+  const abTag = arbeitstageAb();
+  if (urlaubRegelTageAn() && Object.prototype.hasOwnProperty.call(neu, ARBEITSTAGE_FELD)
+    && !arbeitstageGleich(neu[ARBEITSTAGE_FELD], ma[ARBEITSTAGE_FELD])) Object.assign(patch, arbeitstageWechsel(ma, neu[ARBEITSTAGE_FELD], abTag));
   if (!Object.keys(patch).length) return { ok: true, nichts: true };
   if (Object.prototype.hasOwnProperty.call(patch, "datevPersonalnr") && !darfDatevPnr(drole))
     return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
   if (Object.prototype.hasOwnProperty.call(patch, "email") && !darfFicheEmail(drole, schreibRechte))
     return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
-  await mutiere(ficheAendern(maId, patch));
+  await mutiere(ficheAendern(maId, patch)); let urlaubKontoFehler = null; if (Object.prototype.hasOwnProperty.call(patch, "urlaubTage")) await urlaubAnspruchAusFiche(maId, patch.urlaubTage).catch((e) => { urlaubKontoFehler = String((e && e.message) || e); });   // fix congés ③ (verwaltung:urlaub_saisie_fest, EIN) : « Urlaub/J. » s'écrit aussi au compte — la dernière saisie fait le droit ; AUS = rien
   for (const [feld, wert] of Object.entries(patch)) {
     if (feld === "nichtAbrechnen") {
       nebenweg(() => logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
         vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }));
       continue;
     }
+    if (feld === "arbeitstageVerlauf") continue;   //  la trace est portée par `arbeitstage`, avec son « ab » — le Verlauf de la fiche n'est pas une ligne de cloche
     const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
     const b = wert == null || wert === "" ? "—" : String(wert);
     nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
-      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }));
+      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero",
+        ...(feld === ARBEITSTAGE_FELD ? { ab: abTag } : {}) } }));
   }
-  return { ok: true, patch };
+  return urlaubKontoFehler ? { ok: true, patch, urlaubKontoFehler } : { ok: true, patch };
 }
 
 /** Ist die Person zum Tag `heute` ausgetreten ? (Austritt liegt davor) */

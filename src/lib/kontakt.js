@@ -12,14 +12,14 @@ import { normTel, waLink } from "./format.js";
 
 /** Lien tel: normalisé (garde le + international, retire les séparateurs).
  *
- *  S068-4 / S068-5 — UN ESPACE DE TETE MANGEAIT LE « + ». La garde
- *  `/(?!^)\+/g` ne garde le plus QUE s'il est au tout premier caractere ;
- *  « +49 171 123 » recopie d'un courriel arrive souvent precede d'un blanc, et
- *  le lien devenait alors `tel:49171123` — un numero que le telephone compose
- *  comme un numero LOCAL, sans un mot. On coupe donc les blancs avant de
- *  juger la place du plus. */
+ *  S068-4 / S068-5, puis SIM5 (22.10.2026) — UN SIGNE DE TETE MANGEAIT LE
+ *  « + ». La garde `/(?!^)\+/g` ne garde le plus QUE s'il est au tout premier
+ *  caractere : un blanc recopie d'un courriel, une parenthese de carte de
+ *  visite (« (+49) 171 … ») ou un « Tel. » suffisait, et le lien devenait
+ *  `tel:49171123` — un numero que le telephone compose comme un numero LOCAL,
+ *  sans un mot. On retire les separateurs AVANT de juger la place du plus. */
 export function telHref(tel) {
-  const d = String(tel || "").trim().replace(/(?!^)\+/g, "").replace(/[^\d+]/g, "");
+  const d = String(tel || "").replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
   return d ? "tel:" + d : "";
 }
 

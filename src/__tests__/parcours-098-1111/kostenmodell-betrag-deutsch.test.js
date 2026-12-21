@@ -1,4 +1,4 @@
-// ROUGE VOULU : au Kostenmodell (« Eigene Kosten erfassen »), le Betrag se lit par `parseFloat` :
+// (repris de a/parcours-098-1111, vert depuis rev-statistik P098) au Kostenmodell (« Eigene Kosten erfassen »), le Betrag se lit par `parseFloat` :
 // « 1.234,50 » s'enregistre 1,23 € (et entre ainsi dans la Rentabilität), « 12abc » s'enregistre 12,00 €,
 // « abc » répond « Betrag ist Pflicht » (pas « keine Zahl ») ; au mode « Satz », « 5,5 » n'est pas lu
 // (le champ brut part à `eigeneKostenFehler`, `+"5,5"` = NaN). À verdir par la correction dans

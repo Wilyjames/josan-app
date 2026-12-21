@@ -1,0 +1,54 @@
+diff --git a/src/modules/v2/anschluss/__tests__/audit16-a54-1219.test.js b/src/modules/v2/anschluss/__tests__/audit16-a54-1219.test.js
+new file mode 100644
+index 0000000000..9dee3497cf
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/audit16-a54-1219.test.js
+@@ -0,0 +1,25 @@
++// C2-A54-APPELANTS (patch compte 1, 5.3) — un seul vocabulaire de la relation dans le contrôle 16.3.
++// Clé concept:v2_audit54_1219 AUS : vertragPruefen("relation") rend exactement ce qu'il rendait (le mot du dossier est
++// refusé). AN : « alternativ / fakultativ / provisorisch » passent comme leurs équivalents de zeit/vertraege.
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { vertragPruefen } from "../audit16.js";
++import { pruefeRelation } from "../../zeit/vertraege.js";
++
++const R = (art) => ({ von: "a", nach: "b", art, quelle: "q", version: 1, beginn: 0 });
++const aus16 = () => false;
++
++describe("5.3 · contrôle 16.3 de la relation", () => {
++  afterEach(() => schalterLeserSetzen(null));
++  it("AUS : même résultat qu'avant (le mot du dossier est refusé)", () => {
++    for (const w of ["fakultativ", "optional", "xyz"]) expect(vertragPruefen("relation", R(w), { an: aus16 })).toEqual(pruefeRelation(R(w)));
++    expect(vertragPruefen("relation", R("fakultativ"), { an: aus16 }).fehler).toEqual(["Relation: art unbekannt"]);
++  });
++  it("AN : un seul vocabulaire — le mot du dossier passe ; un mot inconnu reste refusé", () => {
++    schalterLeserSetzen(() => ({ "concept:v2_audit54_1219": "an" }));
++    for (const w of ["alternativ", "fakultativ", "provisorisch", "pflicht", "alternative", "optional", "vorlaeufig"]) {
++      expect(vertragPruefen("relation", R(w), { an: aus16 })).toEqual({ ok: true, fehler: [] });
++    }
++    expect(vertragPruefen("relation", R("xyz"), { an: aus16 }).fehler).toEqual(["Relation: art unbekannt"]);
++  });
++});
+diff --git a/src/modules/v2/anschluss/audit16.js b/src/modules/v2/anschluss/audit16.js
+index 57ee1cd24e..884e8b50ca 100644
+--- a/src/modules/v2/anschluss/audit16.js
++++ b/src/modules/v2/anschluss/audit16.js
+@@ -14,6 +14,7 @@
+ // ============================================================
+ import { schalterAn } from "../../../lib/schalterKarte.js";
+ import { istSegment } from "../kern/zeit.js";
++import { relationVertraege as relation54 } from "../modell/audit54Tor.js";   // C2-A54 (5.3, concept:v2_audit54_1219 AUS)
+ import {
+   pruefeFakt, pruefeRelation, pruefeEngagement, pruefeSlot, pruefeSzenario, pruefeResultat, pruefeOperation, pruefeMessung,
+   slotUeberbucht,
+@@ -63,7 +64,9 @@ const fehltFeld = (o, k) => {
+ export function vertragPruefen(art, o, { an = audit16An } = {}) {
+   const f = ORIGINAL[art];
+   if (!f) throw new TypeError(`Vertrag unbekannt: ${art}`);
+-  const basis = f(o);
++  // 5.3 (clé A54) : AN → un seul vocabulaire, le mot du dossier passe le contrôle de vertraege.js ; AUS → null, objet d'origine.
++  const r54 = art === "relation" ? relation54(o) : null;
++  const basis = f(r54 || o);
+   if (!an()) return basis;
+   const mehr = FELDER_16_3[art].filter((k) => fehltFeld(o, k)).map((k) => `${WO[art]}: ${k} fehlt (16.3)`);
+   if (art === "slot" && o && o.nachlauf != null && !(Number.isFinite(o.nachlauf) && o.nachlauf >= 0)) mehr.push("Slot: nachlauf ≥ 0 nötig (16.3)");

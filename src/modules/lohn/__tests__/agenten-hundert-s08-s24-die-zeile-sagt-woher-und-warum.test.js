@@ -120,8 +120,8 @@ describe("S24 — le cadenas se lit SUR LA LIGNE de l'homme", () => {
     // pour les TROIS lecteurs (pré-contrôle du clic, bandeau, jeton) :
     // l'exigence d'origine — une seule source — est tenue plus fort, pas
     // relâchée. Banc : agenten-konf2-S24-das-schloss-sprach-ohne-datum.
-    expect(ECRAN).toContain("dokSperre={sperrGruende(A.name)}");
-    expect(ECRAN).toContain("const s = lohnSperren.get(maIdVon(name));");
+    expect(ECRAN).toContain("dokSperre={sperrGruende(A.name, A)}");   // M3.w9 : + la ligne A (lohn:gruppe_maid_1122)
+    expect(ECRAN).toContain("const s = lohnSperren.get(maIdVon(name, A));");   // M3.w9 : + la ligne A
     expect(ECRAN, "la carte s'indexe sur l'homme, jamais sur son nom")
       .not.toContain("lohnSperren.get(A.name)");
     expect(ECRAN).toContain("dokSperre = null,");

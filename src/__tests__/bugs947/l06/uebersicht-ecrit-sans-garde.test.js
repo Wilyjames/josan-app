@@ -73,7 +73,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   _resetDemo();
-  // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un droit ») :
+  // TRAIN 2 (17.10.2026, Proprietaire : « une porte qui écrit demande un droit ») :
   // le semis d'`uebersicht` demande désormais le droit du domaine `material`,
   // lu sur l'acteur de SESSION — les cas de persistance jouent donc avec un
   // `drole` ayant droit (MATERIAL_SCHREIBT), et le cas ⑧ joue l'autre côté.
@@ -134,7 +134,7 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     expect(vue.inventar.length, "la vue du croisement est pleine aussi").toBeGreaterThan(1);
   });
 
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1. Ils sont DEUX desormais a voir `material` sans l ecrire, et la raison de ne PAS poser la garde n en est que plus forte : la garde rendrait au Teamleiter un ecran VIDE, alors que l ordre lui promet « il peut voir sans ecrire ». Mesure refaite : `uebersicht` ne porte aucun `torWache("material")`, la lecture reste entiere.
+  // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1. Ils sont DEUX desormais a voir `material` sans l ecrire, et la raison de ne PAS poser la garde n en est que plus forte : la garde rendrait au Teamleiter un ecran VIDE, alors que l ordre lui promet « il peut voir sans ecrire ». Mesure refaite : `uebersicht` ne porte aucun `torWache("material")`, la lecture reste entiere.
   it("⑤ et pourquoi la garde n'a PAS ete posee : `teamleiter` et `qm` lisent `material` sans l'ecrire", () => {
     // La seule mesure qui tranche entre les deux sorties. Si un profil VOIT
     // `material` sans pouvoir l'ECRIRE, alors `torWache("material")` devant
@@ -170,20 +170,16 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     expect(relu.inventar.find((a) => a.id === kat.id).bestand).toBe(5);
   });
 
-  it("⑦ ce que la tranche ne corrige pas : le semis date l'article de la LECTURE", async () => {
-    // `createdAt: new Date().toISOString()` est pose au moment ou quelqu'un
-    // ouvre l'ecran. La date de creation d'un article du catalogue est donc
-    // « quand on a regarde », ce qui n'est l'histoire de personne. Hors
-    // perimetre L06 — ecrit ici pour que ce ne soit pas re-trouve comme neuf.
+  it("⑦ le semis ne date plus l'article de la LECTURE (corrigé BA-05 · L06 §10)", async () => {
+    // Ce témoin figeait le défaut (« createdAt: new Date() » à chaque lecture).
+    // Corrigé par BA-05 (banc M2 audit-1111-material-e, L06 §10) : la date du
+    // catalogue est STABLE ; le témoin dit désormais la correction.
     const REPO = lire("../../../modules/material/repository.js");
     const i = REPO.indexOf("const mitStammdaten = (S) => {");
     expect(i).toBeGreaterThan(-1);
-    expect(koerperAb(REPO, i)).toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
-
+    expect(koerperAb(REPO, i)).not.toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
     const avant = new Date().toISOString();
     const u = await materialRepository.uebersicht();
-    const seme = u.inventar[0];
-    expect(seme.createdAt >= avant,
-      "l'article du catalogue est date de cette lecture-ci").toBe(true);
+    expect(u.inventar[0].createdAt < avant, "l'article du catalogue n'est plus daté de cette lecture-ci").toBe(true);
   });
 });

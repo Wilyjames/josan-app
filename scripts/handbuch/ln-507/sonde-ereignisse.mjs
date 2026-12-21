@@ -14,7 +14,7 @@ await page.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 3, 
 async function swipe(x, y, dy) { await page.touchscreen.touchStart(x, y); for (let i = 1; i <= 8; i++) await page.touchscreen.touchMove(x, y - (dy * i) / 8); await page.touchscreen.touchEnd(); await warte(500); }
 const st = () => page.evaluate(() => document.scrollingElement.scrollTop);
 const reset = async () => { await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; document.scrollingElement.scrollTop = 0; window.__ev = []; }); await warte(600); };
-await page.goto(BASE + "/?dev=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 120000 });
+await page.goto(BASE + "/?dev=ma&mid=enno-sandmark", { waitUntil: "domcontentloaded", timeout: 120000 });
 await page.waitForSelector('[data-anker="sakra-mappe-zu-oeffnen"]', { timeout: 90000 });
 await warte(1500);
 await page.evaluate(() => { const l = [...document.querySelectorAll('[data-anker="sakra-mappe-zu-oeffnen"]')]; (l.find((x) => x.classList.contains("btn-prim")) || l[0]).click(); });

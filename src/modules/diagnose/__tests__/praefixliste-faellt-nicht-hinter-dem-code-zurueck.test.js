@@ -23,7 +23,7 @@
 //  volontaire — il faut alors le regarder à la main, pas l'ignorer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ERLAUBTE_PREFIXE, LEGACY_PREFIXE, diagnoseDaten } from "../sammler.js";
@@ -51,7 +51,7 @@ function quellDateien(dir, aus = []) {
  *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
  *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
  *  « speicher.setItem(MERK_KEY, …) » ; ils étaient invisibles, et leurs
- *  clés sont ressorties sur l'écran de Wilfrid en « Schlüssel außerhalb
+ *  clés sont ressorties sur l'écran de Proprietaire en « Schlüssel außerhalb
  *  des Schemas ». Un garde qui surveille un nom se contourne sans le
  *  vouloir, par une bonne pratique : injecter son magasin rend un module
  *  testable, et le rendait muet ici.
@@ -184,7 +184,6 @@ const DYNAMISCHE_STELLEN = [
   //    les retirer en fin de session ; il n'en crée pas.
   "AuthGate.jsx  k",
   "legacy/App.jsx  droleKey",
-  "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
   // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
   //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
@@ -235,11 +234,37 @@ const DYNAMISCHE_STELLEN = [
   //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
   //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
   "modules/bestaetigung/logic.js  marke.schluessel",
+  // 15.11.2026 · VERLAUF (M4 9c1a) — MÊME ACCÈS, AUTRE FICHIER : 5C-R1 a sorti
+  //  l écran Speicher d App.jsx vers src/modules/dateien/SpeicherView.jsx, et le
+  //  vidage du cache (`clearCache`) a déménagé avec lui. Relu à la main à sa
+  //  nouvelle ligne (SpeicherView.jsx:115) : `k` parcourt `Object.keys(localStorage)`,
+  //  c est-à-dire des clés DÉJÀ posées, et n en retire que celles que
+  //  `wirdVomCacheGeleert` (lib/geraete-schluessel.js) désigne. Il n invente aucun
+  //  magasin — exactement la même lecture qu au 13.09 pour « legacy/App.jsx  k »,
+  //  que cette ligne REMPLACE : une entrée pour une entrée, le compte ne bouge pas.
+  "modules/dateien/SpeicherView.jsx  k",
   // 06.11.2026 (K3/wiedervorlage-t4) : `zurueckKey()` vaut « josan.datencenter.zurueckgestellt.<drole|ohne-profil> »,
   //  et `lies(k)` ne reçoit que lui ou ZURUECK_KEY — préfixe admis « josan.datencenter. » — lu, sain.
+  // 15.11.2026 · VERLAUF (M4 46ss) — ARRIVÉ AVEC B5 DATENCENTER au 42 (@be0eb73f1f,
+  //  m4/t42-b5-1114@1163aaf437) ; son porteur n a pas de fenêtre ouverte, M4 m a
+  //  demandé de poser l entrée avec MA lecture. Lue à la main (planErledigt.js:36-40) :
+  //  `planErledigtKey()` rend « josan.datencenter.plan_erledigt.<profil> » — le profil
+  //  de l acteur, nettoyé ([^\\w-] → _), « ohne-profil » à défaut. La base est une
+  //  CONSTANTE du fichier, jamais une entrée de l utilisateur, et le préfixe
+  //  « josan.datencenter. » est déjà admis (sammler.js:136, posé pour zurueckstellung.js).
+  //  Elle n invente donc aucun magasin hors des préfixes admis — lue, saine.
+  "modules/datencenter/planErledigt.js  planErledigtKey(",
   "modules/datencenter/zurueckstellung.js  k",
   "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",
+  // 10.12.2026 (rot-b ; M3 gros-3 n°33, 13d3a44576, projekte:fix_gros3_1208) : les fonds et les marques de Team PAR COMPTE.
+  //  `kontoK(x)` = kontoSchluessel(x, ich.kontoId) (lib/fixGros31208.js) vaut « <x>:<kontoId> » sous la clé, sinon <x> tel quel ;
+  //  x n'est jamais que WAND_KEY « komm.team.wand », FADEN_WAND_KEY « komm.team.wand.faden » ou MARKE_KEY
+  //  « komm.team.ungelesen-markiert » — tous sous les préfixes admis « komm.team.wand » / « komm.team.ungelesen-markiert ».
+  //  `k` est le paramètre de wandLesen / fadenWandLesen / markeLesen / markeSchreiben, que seuls ces trois noms (ou leur kontoK) remplissent — lu, sain.
+  "modules/dispoteam/komm/KommTeam.jsx  k",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(FADEN_WAND_KEY",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(WAND_KEY",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
   "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
@@ -258,6 +283,45 @@ const DYNAMISCHE_STELLEN = [
   //  reçoivent SEULEMENT les quatre constantes du même fichier (SPAETER_KEY, SPAETER_N_KEY,
   //  TAG_KEY, VERWEIGERT_KEY), toutes sous « josan.push.einladung. », admis (sammler.js) — lu, sain.
   "modules/notifications/einladungRhythmus.js  k",
+  // 18.11.2026 (FA Telefon, hf/1129b2) : `telefonGemerkt` / `telefonMerken` lisent, posent et retirent
+  //  `k = schluessel(email)`, qui vaut « pj:fa1:telefon:<adresse du compte en minuscules> » — le téléphone de
+  //  l'Abschnitt 1 que la personne a tapé une fois, sur CET appareil. Sans adresse de compte valide `k` est
+  //  null et rien n'est lu ni écrit (pas de clé d'appareil). Préfixe « pj:fa1:telefon: » admis le même jour
+  //  (sammler.js). Valeur : un numéro de téléphone, contrôlé par telefonOk — lu, sain.
+  "modules/projektierung/faTelefon.js  k",
+  // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
+  //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour
+  //  les deux clés de KONTO_LISTEN — même préfixe admis — lu, sain.
+  "modules/smart/auftragRepository.js  key",
+  "modules/smart/auftragRepository.js  kontoSchluessel(key",
+  "modules/smart/auftragRepository.js  lk",
+  // 12.11.2026 (suite JOSAN G8, migration 431320) : la mémoire de Josan par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (gedaechtnis.js / veille.js : « josan:assistent:verlauf »,
+  //  « …:favoriten », « …:veilles ») ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> »,
+  //  `basisSchluessel` « <cette clé>@basis:<id> », SEULEMENT pour les trois clés de GEDAECHTNIS_LISTEN,
+  //  et la marque GEDAECHTNIS_ERBE_KEY est « josan:assistent:gedaechtnis-erbe » — même préfixe admis — lu, sain.
+  "modules/smart/gedaechtnisRepository.js  key",
+  "modules/smart/gedaechtnisRepository.js  kontoSchluessel(key",
+  "modules/smart/gedaechtnisRepository.js  lk",
+  // 25.11.2026 (Tagesbericht A4/A4e, lu par A10e) : les brouillons locaux du TagEditor (entwurfAblage.js).
+  //  `entwurfLesen(k)` / `entwurfSchreiben(k)` / `entwurfLoeschen(k)` ne touchent `k` que si
+  //  `k.startsWith(ENTWURF_PRAEFIX)` (istSchluessel) ; `k` vient de `entwurfSchluessel(profil, datum)`,
+  //  « tagesbericht:entwurf:<profil>:<datum> », et vaut null SANS profil (rien n'est lu ni écrit). Les
+  //  `removeItem(k)` de entwuerfeAufraeumen / alleEntwuerfeLoeschen balaient des clés DÉJÀ posées
+  //  (`a.key(i)`, filtrées par le même préfixe) ; aucun autre nom ne peut en sortir. Valeur : { am, wert },
+  //  14 jours au plus. Le préfixe « tagesbericht:entwurf: » manquait à ERLAUBTE_PREFIXE (sammler.js) :
+  //  l'écran Diagnose comptait un brouillon présent parmi les « Schlüssel außerhalb des Schemas ».
+  //  Ajouté le 25.11.2026 (A-ersatz, AX) ; cas nommé plus bas (« les brouillons du Tagesbericht »).
+  "modules/tagesbericht/entwurfAblage.js  k",
+  // 29.11.2026 (M9, relevé des rouges préexistants du train38) : la Schrift du lecteur (schrift.js, 26.11).
+  //  `lesen(key)` est l'aide de lecture du fichier ; ses SEULS appelants sont SCHRIFT_KEY (« tagesbericht:schrift »)
+  //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
+  //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
+  "modules/tagesbericht/schrift.js  key",
+  // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
+  //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
+  "modules/zwillingRegler/q6/weitere.js  k",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
@@ -322,5 +386,20 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     for (const k of schluessel) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
     const b = (diagnose(diagnoseDaten({ schluessel })).befunde || []).find((x) => x.pruefung === "schluessel");
     expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+  });
+
+  it("les brouillons du Tagesbericht (« tagesbericht:entwurf: ») ne sont pas « außerhalb des Schemas » (25.11, A-ersatz)", async () => {
+    // Relevé par A10e : entwurfAblage.js range ses brouillons sous ENTWURF_PRAEFIX + <profil>:<datum>
+    // (une clé calculée, hors du relevé statique) ; c'est la constante elle-même, importée, qui dit la clé.
+    const { ENTWURF_PRAEFIX, entwurfSchluessel } = await import("../../tagesbericht/entwurfAblage.js");
+    expect(ENTWURF_PRAEFIX).toBe("tagesbericht:entwurf:");
+    expect(ERLAUBTE_PREFIXE, "le préfixe des brouillons manque à la liste").toContain(ENTWURF_PRAEFIX);
+    const k = entwurfSchluessel("kraftstoff", "2026-11-25");
+    expect(k.startsWith(ENTWURF_PRAEFIX)).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel: [k] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+    // le préfixe seul, pas tout « tagesbericht: » : une autre clé du module reste jugée
+    const fremd = (diagnose(diagnoseDaten({ schluessel: ["tagesbericht:irgendwas"] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(fremd.schwere).toBe("warnung");
   });
 });

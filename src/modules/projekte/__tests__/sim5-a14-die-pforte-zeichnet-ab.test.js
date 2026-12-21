@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · A14 — LA PORTE QUI ABZEICHNET UN PUNKT DE LA CHECKLISTE.
 //
-//  Wortlaut, note 29, amendée le 22.10.2026 sur la parole de Wilfrid, donnée
+//  Wortlaut, note 29, amendée le 22.10.2026 sur la parole de Proprietaire, donnée
 //  directement : « oui, la personne qui a contrôlé peut cocher elle-même dans
 //  l'app avec son nom et l'heure ».
 //
@@ -111,7 +111,7 @@ describe("A14 ③ · une reprise GARDE SA TRACE", () => {
     await dossier(null);
     await aktenRepository.punktGeprueft(NR, "A.3.2", true, DROIT);
     const pose = (await lire())["A.3.2"];
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter perd `projekte` (roles.js
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter perd `projekte` (roles.js
     // l.1575, metier du Projektmanager), et `punktGeprueft` demande CE domaine
     // (projekte/repository.js l.205). Le SECOND ACTEUR de cette clause devient donc
     // le Projektmanager : ce que la clause mesure — « decocher n efface ni qui avait

@@ -11,7 +11,7 @@
 //  S078-6 — REJETE. Le constat est juste (une surcharge ecrite a la main peut
 //  retirer chefin ou teamleiter alors que `unentziehbar` le leur promet), mais
 //  la correction proposee — rajouter ces profils dans la liste EFFECTIVE —
-//  contredit une decision de Wilfrid : le commit bb017ec2c (03.09.2026), celui
+//  contredit une decision de Proprietaire : le commit bb017ec2c (03.09.2026), celui
 //  qui POSE Q9, ajoute Q9 a la section « validation a la saisie » de
 //  `src/lib/__tests__/schreibrechte.test.js` et laisse dans le MEME COMMIT le
 //  banc « …et un autre se la voir retirer » exiger l'inverse. ③ et ④ ci-dessous

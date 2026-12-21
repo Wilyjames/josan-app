@@ -5,7 +5,7 @@
   "motif": "kein Bildschirm",
   "sonde": null,
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S95.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[0], LIGNE UNIQUE — `dashboardsZuruecksetzen()` (backup.js, le bouton « Tabellen zuruecksetzen ») sonne desormais UNE fois chez dispo:chefin (typ `dashboards_zurueckgesetzt`, priorite hoch, ziel {view:'verlauf'}), ecrite APRES le vidage pour survivre a la purge de state:notifv2.",

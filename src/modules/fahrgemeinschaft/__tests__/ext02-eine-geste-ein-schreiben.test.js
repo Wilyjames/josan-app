@@ -35,7 +35,7 @@ vi.mock("../../../lib/storage.js", async (orig) => {
 });
 const { MEM, setDemo, setGlobalDemo, sSet } = await import("../../../lib/storage.js");
 const { setVerlaufAkteur, verlaufListe } = await import("../../../lib/verlauf.js");
-const { fahrgemeinschaftenRepository: R, fgProblemRepository, FAHRGN_KEY } = await import("../repository.js");
+const { fahrgemeinschaftenRepository: R, fgProblemRepository, FAHRGN_KEY, _fgGlockenRuhe } = await import("../repository.js");
 const { notificationsRepository, _resetDemo } = await import("../../notifications/repository.js");
 
 const APP = readFileSync(join(import.meta.dirname, "..", "..", "..", "legacy", "App.jsx"), "utf8");
@@ -58,7 +58,7 @@ beforeEach(async () => {
 
 describe("EXT-02 · une geste, une écriture", () => {
   it("① « Kann nicht mitfahren » : UN appel, et le cas est là pour la Dispo — posé au nom du MA", async () => {
-    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit");
+    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit"); await _fgGlockenRuhe();
     const probleme = await fgProblemRepository.liste();
     const meins = probleme.filter((p) => p.fgId === "fg-e2" && p.typ === "passagier_offen");
     expect(meins.length, "la porte pose le cas").toBe(1);
@@ -78,7 +78,7 @@ describe("EXT-02 · une geste, une écriture", () => {
   it("① la Dispo reçoit UNE cloche par profil pour un refus, celle du cas (retirée quand il est geklärt)", async () => {
     const vor = { fahrgemeinschaft: (await fuerDispo("fahrgemeinschaft")).length,
       einsatzleiter: (await fuerDispo("einsatzleiter")).length };
-    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit");
+    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit"); await _fgGlockenRuhe();
     for (const d of ["fahrgemeinschaft", "einsatzleiter"]) {
       const alle = await fuerDispo(d);
       expect(alle.length - vor[d], d).toBe(1);
@@ -88,7 +88,7 @@ describe("EXT-02 · une geste, une écriture", () => {
 
   it("② celui qui se décommande n'est pas prévenu de son propre refus ; le conducteur et l'autre passager, si", async () => {
     const vor3 = (await fuerMa("m3")).length;
-    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit");
+    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit"); await _fgGlockenRuhe();
     expect((await fuerMa("m3")).length, "pas de cloche pour lui-même").toBe(vor3);
     expect((await fuerMa("m1")).some((n) => /Cem Mit/.test(n.text))).toBe(true);
     expect((await fuerMa("m2")).some((n) => /Cem Mit/.test(n.text))).toBe(true);
@@ -96,13 +96,13 @@ describe("EXT-02 · une geste, une écriture", () => {
 
   it("② idem pour « Doch nicht mitfahren »", async () => {
     const vor3 = (await fuerMa("m3")).length;
-    await R.empfangZurueckziehen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Zug verpasst", "Cem Mit");
+    await R.empfangZurueckziehen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Zug verpasst", "Cem Mit"); await _fgGlockenRuhe();
     expect((await fuerMa("m3")).length).toBe(vor3);
     expect((await fuerMa("m1")).some((n) => /Zug verpasst/.test(n.text))).toBe(true);
   });
 
   it("le rejeu (double clic) de l'absage n'écrit plus rien, nulle part", async () => {
-    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit");
+    await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit"); await _fgGlockenRuhe();
     W.splice(0);
     await R.mitfahrtAbsagen("fg-e2", { maId: "m3", name: "Cem Mit" }, "Kind krank", "Cem Mit");
     expect(W).toEqual([]);

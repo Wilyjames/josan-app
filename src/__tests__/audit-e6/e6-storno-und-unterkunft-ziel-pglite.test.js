@@ -10,6 +10,7 @@
 //    (pas de seconde sonnerie). Migration 20261105040500.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -32,7 +33,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await db.exec(`
     insert into auth.users (id, email) values ('${MA1}', 'ma1@e6c.test'), ('${UK}', 'uk@e6c.test');
     insert into public.profiles (id, email, role, drole, droles, aktiv, mitarbeiter_id) values
@@ -92,7 +93,7 @@ describe("E6 ⑥ · « Unterkunft prüfen » mène à la Unterkunft de la Dispos
     await intern(`update public.notifications set gelesen_am = now() where quelle_id = '${avis.id}'`);
     await intern(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, ziel, quelle_id, zurueckgezogen_am)
       values ('${UK}', 'dispo:unterkunft', 'unterkunft_pruefung_kandidat', 'info', 'Alt', '{"tab": "dispo", "bereich": "unterkunft"}', 'uk-pruefung:alt', now())`);
-    await db.exec(fs.readFileSync(path.join(MIG, "20261105040500_audit_e6_unterkunft_pruefung_ziel.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(MIG, "20261105040500_audit_e6_unterkunft_pruefung_ziel.sql"), "utf8")));
     const vor = await eins(`select ziel, gelesen_am is not null as gelesen, created_at from public.notifications where quelle_id = $1`, [avis.id]);
     expect(vor.ziel).toEqual({ view: "unterkunft" });
     expect(vor.gelesen).toBe(true);

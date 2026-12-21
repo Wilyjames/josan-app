@@ -54,7 +54,7 @@ describe("Wortlaut 196 · les drapeaux — aucun monde par défaut, rien ne s'é
 describe("Wortlaut 196 · l'acte fondateur a la forme exacte de logEreignis, et nomme une personne", () => {
   const jetzt = new Date("2026-09-12T08:30:00.000Z");
   const bk = backupKey(backupStempel(jetzt));
-  const e = gruendungsEintrag({ wer: "Wilfrid", grund: grundText(WORTLAUT_196), backupKey: bk,
+  const e = gruendungsEintrag({ wer: "Proprietaire", grund: grundText(WORTLAUT_196), backupKey: bk,
     backupAm: jetzt.toISOString(), umfang: [EVENTLOG_KEY, EVENTLOG_ARCHIV_KEY], jetzt });
 
   it("⑥ les champs de la forme canonique (verlauf.js) sont tous là, demo=false", () => {
@@ -70,7 +70,7 @@ describe("Wortlaut 196 · l'acte fondateur a la forme exacte de logEreignis, et 
     expect(AKTION_LABEL[e.aktion]).toBe("Protokolle gelöscht");
   });
   it("⑧ QUI : un être humain, que la garde du n°159 accepte comme personne — jamais « Administrator » ni un outil", () => {
-    expect(akteurPerson(e.akteur)).toBe("Wilfrid");
+    expect(akteurPerson(e.akteur)).toBe("Proprietaire");
     expect(akteurPerson("Administrator")).toBeNull();
     expect(e.rolle).toBe("Administrator");
     expect(e.details.werkzeug).toMatch(/verlauf-zuruecksetzen\.mjs$/);
@@ -83,9 +83,9 @@ describe("Wortlaut 196 · l'acte fondateur a la forme exacte de logEreignis, et 
     expect(e.details.umfang).toEqual([EVENTLOG_KEY, EVENTLOG_ARCHIV_KEY]);
   });
   it("⑩ la ligne d'audit porte ce que DiagnoseView lit (ts, wer, grund) et le chemin de retour", () => {
-    const a = auditEintrag({ wer: "Wilfrid", grund: e.grund, backupAm: jetzt.toISOString(), backupKey: bk, umfang: e.details.umfang, jetzt });
+    const a = auditEintrag({ wer: "Proprietaire", grund: e.grund, backupAm: jetzt.toISOString(), backupKey: bk, umfang: e.details.umfang, jetzt });
     expect(a.aktion).toBe("protokolle_geloescht");
-    expect(a.wer).toBe("Wilfrid");
+    expect(a.wer).toBe("Proprietaire");
     expect(a.ts).toBe(jetzt.toISOString());
     expect(a.backupKey).toBe(bk);
     expect(a.id).toBe("admin-protokolle-" + jetzt.getTime());

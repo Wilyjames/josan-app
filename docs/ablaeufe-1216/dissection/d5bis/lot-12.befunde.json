@@ -1,0 +1,2722 @@
+{
+  "lot": 12,
+  "ablaeufe": [
+    {
+      "weiter": [
+        "D5.ln.ruecklaufSignal (Trigger auf ln_mail_eingang, ausgeloest durch ln_mail_eingang_ablegen)"
+      ],
+      "weiter_soll": [
+        {
+          "nach": "D5.ln.ruecklaufSignal",
+          "anschluss_de": "Gesendet-Status als Fakt in den Netz-Motor geben (heute nur Tabellenstatus)"
+        }
+      ],
+      "katalog_alt": [
+        "ln_anforderung"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.ln.mailVersand",
+      "titel_de": "Freigegebene Leistungsnachweise per E-Mail versenden (Microsoft Graph)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Versandtermin eines Projekts (plan in ln_mail_einstellungen) erreicht; Cron alle 10 Minuten",
+        "beleg": "supabase/migrations/20261203001200_ln_mail.sql:774"
+      },
+      "erkennung": {
+        "heute": "ln_mail_ticken supabase/migrations/20261203001200_ln_mail.sql:593 per pg_cron ln-mail supabase/migrations/20261203001200_ln_mail.sql:774, Faelligkeit entscheidet die Edge-Funktion ln-mail",
+        "fehlt_de": "Faelligkeitslogik liegt in der Edge-Funktion (nicht in diesem Los gelesen); kein Signal an den Zwilling beim Versand"
+      },
+      "signal": {
+        "name": "http_post aktion faellig an Edge-Funktion ln-mail",
+        "beleg": "supabase/migrations/20261203001200_ln_mail.sql:625"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "ln.mailTicken",
+          "titel_de": "Takt ruft Edge-Funktion (nur Schalter ln:mail_ms_1203, Sperre 8 Min)",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:593",
+          "schreibt": "ln_mail_uhr (letzter_aufruf, letzter_grund)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:632",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet bei Schalter AN ohne Rueckfrage",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet bei Schalter AN ohne Rueckfrage",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet bei Schalter AN ohne Rueckfrage",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet bei Schalter AN ohne Rueckfrage",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet bei Schalter AN ohne Rueckfrage"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "ln.versandBeginnen",
+          "titel_de": "Versand oeffnen: Goldene Regel (nur freigegebene LN-Version mit Freigabe-PDF), Idempotenz",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:360",
+          "schreibt": "ln_mail_versand, ln_mail_versand_ln",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:424",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: versendet automatisch, sobald Schalter AN; keine Vorschlag/Ja-Stufe",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: versendet automatisch, sobald Schalter AN; keine Vorschlag/Ja-Stufe",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: versendet automatisch, sobald Schalter AN; keine Vorschlag/Ja-Stufe",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: versendet automatisch, sobald Schalter AN; keine Vorschlag/Ja-Stufe",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: versendet automatisch, sobald Schalter AN; keine Vorschlag/Ja-Stufe"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.ln.goldeneRegel"
+        },
+        {
+          "nr": 3,
+          "geste": "ln.freigabePruefen",
+          "titel_de": "Unmittelbar vor Graph-Versand Freigabe erneut pruefen, sonst fehler nicht_mehr_freigegeben",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:447",
+          "schreibt": "ln_mail_versand.status",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:473",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Pruefung immer",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Pruefung immer",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Pruefung immer",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Pruefung immer",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Pruefung immer"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.ln.goldeneRegel"
+        },
+        {
+          "nr": 4,
+          "geste": "ln.mailGlocke",
+          "titel_de": "Glocken ln_mail_fehlt/fehler/erinnerung/nachholen an dispo:lnb",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:709",
+          "schreibt": "notifications",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:746",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert LN-Management; verpasster Termin nur Glocke 'Versand nachholen?'",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert LN-Management; verpasster Termin nur Glocke 'Versand nachholen?'",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert LN-Management; verpasster Termin nur Glocke 'Versand nachholen?'",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert LN-Management; verpasster Termin nur Glocke 'Versand nachholen?'",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert LN-Management; verpasster Termin nur Glocke 'Versand nachholen?'"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "ln_mail_versand.status = gesendet",
+        "beleg": "supabase/migrations/20261203001200_ln_mail.sql:435"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "ln_anforderung Schritt 3 / einsatz_zur_rechnung",
+          "anschluss_de": "Fakt ln_ruecklauf_bestaetigt direkt als Startsignal verdrahten (heute nur Vorschlag laut Kommentar in drahtLnOffenbach1208.js, im Code dieses Loses nicht belegt)"
+        }
+      ],
+      "katalog_alt": [
+        "ln_anforderung",
+        "einsatz_zur_rechnung"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.ln.ruecklaufSignal",
+      "titel_de": "Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "INSERT bzw. Statuswechsel auf ln_mail_eingang",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150"
+      },
+      "erkennung": {
+        "heute": "Trigger trg_ln_mail_eingang_signal_ins/_upd supabase/migrations/20261208003400_ln_offenbach_signal.sql:150 / supabase/migrations/20261208003400_ln_offenbach_signal.sql:153",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ ln_ruecklauf_eingegangen",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:120"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "ln.eingangAblegen",
+          "titel_de": "Edge-Funktion legt PDF-Ruecklauf mit vorgeschlagener Zuordnung ab (nie Schreiben in den LN)",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:525",
+          "schreibt": "ln_mail_eingang, ln_mail_eingang_datei",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:557",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Vorschlag (status vorschlag/zuordnen)",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Vorschlag (status vorschlag/zuordnen)",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Vorschlag (status vorschlag/zuordnen)",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Vorschlag (status vorschlag/zuordnen)",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Vorschlag (status vorschlag/zuordnen)"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "ln.ruecklaufGlocke",
+          "titel_de": "Glocke 'Ruecklauf eingegangen — zuordnen' an dispo:lnb",
+          "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:120",
+          "schreibt": "notifications",
+          "profil": "system (Trigger, security definer)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:147",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer bei Schalter ln:offenbach_signal_1208",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer bei Schalter ln:offenbach_signal_1208",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer bei Schalter ln:offenbach_signal_1208",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer bei Schalter ln:offenbach_signal_1208",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer bei Schalter ln:offenbach_signal_1208"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "ln.eingangErledigen",
+          "titel_de": "Mensch bestaetigt oder verwirft den Ruecklauf",
+          "beleg": "supabase/migrations/20261203001200_ln_mail.sql:561",
+          "schreibt": "ln_mail_eingang.status/dok_id/erledigt_von",
+          "profil": "lnb/chefin/master (sonder.ln_mail_senden)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:572",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Entscheidung bleibt immer menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Entscheidung bleibt immer menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Entscheidung bleibt immer menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Entscheidung bleibt immer menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Entscheidung bleibt immer menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.ln.zuordnungMenschlich"
+        },
+        {
+          "nr": 4,
+          "geste": "ln.ruecklaufBestaetigtFakt",
+          "titel_de": "Fakt ln_ruecklauf_bestaetigt (ln-ruecklauf-ok:<LN>) und Rueckzug der Eingangsglocke",
+          "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:133",
+          "schreibt": "notifications",
+          "profil": "system (Trigger)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:147",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Fakt immer",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Fakt immer",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Fakt immer",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Fakt immer",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: Fakt immer"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "notifications typ ln_ruecklauf_bestaetigt (quelle ln-ruecklauf-ok:<dok>)",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:133"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "ln_anforderung",
+          "anschluss_de": "Bei Stufe >= 3 LN-Entwurf vorbereiten und auf Ja warten (heute gibt es keinen Stufenregler)"
+        }
+      ],
+      "katalog_alt": [
+        "ln_anforderung"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.ln.kwFehlt",
+      "titel_de": "Wochennetz: LN der abgelaufenen KW noch nicht erzeugt (Buero und alle Modi)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Montag: Kaesten der Vorwoche mit faelligen Tagen ohne LN",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:344"
+      },
+      "erkennung": {
+        "heute": "ln_offenbach_ln_fehlt_ticken supabase/migrations/20261208003400_ln_offenbach_signal.sql:323 und n3_ln_kw_fehlt_alle_ticken supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:155",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ ln_kw_fehlt",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:303"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "ln.kwFehltBuero",
+          "titel_de": "Buero-Projekte (infrago_buero): Glocke an dispo:lnb und dispo:chefin, 7 KW rueckwirkend, Abgedecktes zurueckgezogen",
+          "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:250",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:321",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "ln.kwFehltAlle",
+          "titel_de": "Alle anderen Modi (LN-Kreuz, state:ln, Dokument-sid): gleiche Glocke",
+          "beleg": "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:153",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur Glocke; LN wird nie automatisch erzeugt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "Rueckzug ln_kw_fehlt (zurueckgezogen_am)",
+        "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:311"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "fahrzeug (Netz-Fakt fuhrpark:tuev_faellig)",
+          "anschluss_de": "Fakt ist im Netz vorhanden (ADAC-Datei Zeile 294); Ablauf-Start mit Stufe verdrahten"
+        }
+      ],
+      "katalog_alt": [
+        "fahrzeug"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.fuhrpark.tuevFrist",
+      "titel_de": "TUeV-Frist: 60-Tage-Stufe am Server und Ausgang erledigter TUeV-Glocken",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "tuevBis eines Fahrzeugs in 31..60 Tagen (Berliner Tag)",
+        "beleg": "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:83"
+      },
+      "erkennung": {
+        "heute": "fuhrpark_tuev60_ticken supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:24 (Job fuhrpark-tuev-60 supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180); Stufen 30/7/0 in 20261130020000 (nicht in diesem Los)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ fz_tuev (fz-tuev:<fz>:<bis>:60:<an>)",
+        "beleg": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:77"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "fuhrpark.tuev60Glocke",
+          "titel_de": "Glocke 'TUeV-Termin planen' an dispo:fuhrpark, dispo:chefin, Fahrer; MA ohne Konto -> dispo:verwaltung (D7)",
+          "beleg": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:68",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:117",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Termin wird nie gebucht",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Termin wird nie gebucht",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Termin wird nie gebucht",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Termin wird nie gebucht",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Termin wird nie gebucht"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "fuhrpark.tuevSortie",
+          "titel_de": "Glocken erneuerter/stillgelegter/entfernter Fahrzeuge zurueckziehen",
+          "beleg": "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:48",
+          "schreibt": "notifications.zurueckgezogen_am",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:57",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: raeumt immer auf",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: raeumt immer auf",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: raeumt immer auf",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: raeumt immer auf",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: raeumt immer auf"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "fz_tuev zurueckgezogen",
+        "beleg": "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:48"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "fuehrerschein_kontrolle",
+          "anschluss_de": "Bei abgelaufen: Ablauf fuehrerschein_kontrolle starten und bei Stufe >= 3 Fahrzeugsperre vorschlagen"
+        }
+      ],
+      "katalog_alt": [
+        "fuehrerschein_kontrolle"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.fuhrpark.fuehrerscheinFrist",
+      "titel_de": "Fuehrerschein-Frist: 60/30/7/abgelaufen am Server",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "gueltigBis eines Fuehrerscheins in 60/30/7 Tagen oder abgelaufen",
+        "beleg": "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:63"
+      },
+      "erkennung": {
+        "heute": "fuhrpark_fs60_ticken supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:20 (Job fuhrpark-fs-60 supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172) und fuhrpark_fristen_ticken supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:19",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ fz_fuehrerschein",
+        "beleg": "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:91"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "fuhrpark.fs60Glocke",
+          "titel_de": "60-Tage-Glocke an dispo:fuhrpark und ma:<id> (ohne Konto -> dispo:verwaltung), alte Fiche als Ersatz (D10)",
+          "beleg": "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:82",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:131",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "fuhrpark.fsFristGlocke",
+          "titel_de": "30/7/abgelaufen-Glocken (_fz_fs_soll), D10-Ersatz unter glocke_lot3",
+          "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:89",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:152",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Fahrsperre wird nie gesetzt",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Fahrsperre wird nie gesetzt",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Fahrsperre wird nie gesetzt",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Fahrsperre wird nie gesetzt",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Fahrsperre wird nie gesetzt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "fahrzeug",
+          "anschluss_de": "Fakt fuhrpark:adac_faellig an Ablauf fahrzeug (Netz) mit Stufenregler; heute nur Kommentar-Behauptung (Schutz geld <= 1) ohne Code in diesem Los"
+        }
+      ],
+      "katalog_alt": [
+        "fahrzeug"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.fuhrpark.adacFrist",
+      "titel_de": "ADAC-Schutz laeuft ab: Glocke an Tagestraeger und Netz-Fakt",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "adacBis in 30/7/0 Tagen oder abgelaufen",
+        "beleg": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:89"
+      },
+      "erkennung": {
+        "heute": "fuhrpark_adac_ticken supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:21 (Job fuhrpark-adac supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327); Netz-Fakt fuhrpark:adac_faellig supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:308",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "Netz-Fakt fuhrpark:adac_faellig",
+        "beleg": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:308"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "fuhrpark.adacGlocke",
+          "titel_de": "Glocke an Tagestraeger lager_fuhrpark (netz_motor_traeger) sonst dispo:fuhrpark; ein Fakt eine Glocke; Ausgang unter glocke_lot2",
+          "beleg": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:78",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:120",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Verlaengerung nie automatisch",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Verlaengerung nie automatisch",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Verlaengerung nie automatisch",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Verlaengerung nie automatisch",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Verlaengerung nie automatisch"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "fuhrpark.netzFakten",
+          "titel_de": "Fakten-Liste fuer den Netz-Motor (wartung, versicherung, bussgeld, tuev, rueckgabe_mangel, adac)",
+          "beleg": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:192",
+          "schreibt": "nichts (liefert {typ, objekt})",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:319",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: liefert Fakten; Stufe entscheidet der Netz-Motor ausserhalb dieses Loses",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: liefert Fakten; Stufe entscheidet der Netz-Motor ausserhalb dieses Loses",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: liefert Fakten; Stufe entscheidet der Netz-Motor ausserhalb dieses Loses",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: liefert Fakten; Stufe entscheidet der Netz-Motor ausserhalb dieses Loses",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: liefert Fakten; Stufe entscheidet der Netz-Motor ausserhalb dieses Loses"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "fz_adac zurueckgezogen",
+        "beleg": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:102"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "fahrzeug"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.fuhrpark.versicherungFrist",
+      "titel_de": "Versicherungsende eines Fahrzeugs: Morgenglocke",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Ende einer Fahrzeugversicherung naht",
+        "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:107"
+      },
+      "erkennung": {
+        "heute": "fuhrpark_fristen_ticken supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:106",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ fz_versicherung",
+        "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:113"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "fuhrpark.versicherungGlocke",
+          "titel_de": "Glocke laut _fz_vers_soll (Schalter versicherung_frist_glocke_1130)",
+          "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:107",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:152",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "fahrzeug"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.fuhrpark.panneLeitungErinnerung",
+      "titel_de": "Pannenrechnung wartet auf Entscheidung der Leitung",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Ereignis mit panneStatus an_leitung seit 3 Tagen ohne Entscheidung",
+        "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:122"
+      },
+      "erkennung": {
+        "heute": "fuhrpark_fristen_ticken supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:121",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ fz_panne",
+        "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:128"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "fuhrpark.panneErinnerung",
+          "titel_de": "Erinnerung an die Leitung, Rueckzug wenn nicht mehr an_leitung",
+          "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:122",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:152",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Entscheidung menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Entscheidung menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Entscheidung menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Entscheidung menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Entscheidung menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "fz_panne zurueckgezogen",
+        "beleg": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:135"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "mietmaterial",
+          "anschluss_de": "Netz-Fakt material:miete_ende (laut Kommentar in 20261204200150, nicht in diesem Los) mit Stufenregler verdrahten"
+        }
+      ],
+      "katalog_alt": [
+        "mietmaterial"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.material.mieteEnde",
+      "titel_de": "Mietmaterial: Rueckgabe an Vermieter faellig/ueberfaellig",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "rueckgabeGeplant einer offenen Miete in <= 3 Tagen oder vorbei",
+        "beleg": "supabase/migrations/20261204200130_material_miete_ende_server.sql:80"
+      },
+      "erkennung": {
+        "heute": "material_miete_ende_ticken supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:122 (Job material-miete-ende supabase/migrations/20261204200130_material_miete_ende_server.sql:187)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ mat_miete_ende",
+        "beleg": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:193"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "material.mieteEndeGlocke",
+          "titel_de": "Glocke an Tagestraeger material_logistik sonst dispo:material, ohne Betraege; Ausgang unter glocke_lot2",
+          "beleg": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:179",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:221",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Rueckgabe nie ausgeloest",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Rueckgabe nie ausgeloest",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Rueckgabe nie ausgeloest",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Rueckgabe nie ausgeloest",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Rueckgabe nie ausgeloest"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "mat_miete_ende zurueckgezogen",
+        "beleg": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:203"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "materialbestellung",
+          "anschluss_de": "Bei Stufe >= 3 Bestellvorschlag vorbereiten, >= 4 mit Einspruchsfrist bestellen"
+        }
+      ],
+      "katalog_alt": [
+        "materialbestellung"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.material.bestandNiedrig",
+      "titel_de": "Mindestbestand unterschritten: stuendliche Glocke am Server",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "imLager < mindest eines Artikels (stuendlich berechnet)",
+        "beleg": "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:184"
+      },
+      "erkennung": {
+        "heute": "material_bestand_ticken supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:19 (Job material-bestand supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324)",
+        "fehlt_de": "Kein Datenbank-Trigger auf Bewegungen; bis zu einer Stunde Verzug"
+      },
+      "signal": {
+        "name": "notifications typ material_bestand_niedrig",
+        "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:131"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "material.bestandGlocke",
+          "titel_de": "Glocke an dispo:material (D4) bzw. Tagestraeger, Prio-Anstieg oeffnet neu, Nachtruhe 20-6 Uhr (sichtbar_ab), Ausgang",
+          "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:99",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:168",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'bitte nachbestellen', Bestellung nie automatisch",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'bitte nachbestellen', Bestellung nie automatisch",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'bitte nachbestellen', Bestellung nie automatisch",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'bitte nachbestellen', Bestellung nie automatisch",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'bitte nachbestellen', Bestellung nie automatisch"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.glocke.nachtruhe"
+        }
+      ],
+      "endSignal": {
+        "name": "material_bestand_niedrig zurueckgezogen",
+        "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:154"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "tankbeleg"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.kraftstoff.lexofficeVersandTakt",
+      "titel_de": "Tankbelege an Lexoffice: Takt ruft die Versandfunktion",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Belege wartet/fehler faellig in kraftstoff_lexoffice_belege",
+        "beleg": "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:58"
+      },
+      "erkennung": {
+        "heute": "kraftstoff_lexoffice_ticken supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:42 (Job aus 20261201005110, nicht in diesem Los)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "http_post menge 10 an Edge-Funktion",
+        "beleg": "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:99"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "kraftstoff.lexofficeTicken",
+          "titel_de": "Edge aufrufen; bei nur Testlaeufen hoechstens stuendlich (tick_trocken_1206)",
+          "beleg": "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:73",
+          "schreibt": "kraftstoff_lexoffice_uhr",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:107",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet freigegebene Belege; Freigabe selbst bleibt menschlich (siehe D5.geld.lexofficeFreigabe)",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet freigegebene Belege; Freigabe selbst bleibt menschlich (siehe D5.geld.lexofficeFreigabe)",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet freigegebene Belege; Freigabe selbst bleibt menschlich (siehe D5.geld.lexofficeFreigabe)",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet freigegebene Belege; Freigabe selbst bleibt menschlich (siehe D5.geld.lexofficeFreigabe)",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: sendet freigegebene Belege; Freigabe selbst bleibt menschlich (siehe D5.geld.lexofficeFreigabe)"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "nachtrag",
+          "anschluss_de": "Bei kritisch Ablauf nachtrag starten, Stufe >= 3 Nachtragsentwurf vorbereiten"
+        }
+      ],
+      "katalog_alt": [
+        "nachtrag",
+        "projekt_controlling"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.projekte.lvVerbrauchAlarm",
+      "titel_de": "LV fast verbraucht / ueberschritten: Alarm am Server",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Rest/Soll einer LV-Position <= Schwelle oder Rest <= 0",
+        "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:119"
+      },
+      "erkennung": {
+        "heute": "n3_lv_verbrauch_ticken supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:138 (Job n3-lv-verbrauch supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ lv_alarm (lv-verbrauch:<p>:<los>:<rolle>)",
+        "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:179"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "projekte.lvAlarmGlocke",
+          "titel_de": "Glocke an dispo:projektmanager und dispo:chefin, In-place, Ausgang",
+          "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:166",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:200",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'Nachtrag pruefen/beantragen' wird nie angelegt",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'Nachtrag pruefen/beantragen' wird nie angelegt",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'Nachtrag pruefen/beantragen' wird nie angelegt",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'Nachtrag pruefen/beantragen' wird nie angelegt",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; 'Nachtrag pruefen/beantragen' wird nie angelegt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "lv_alarm zurueckgezogen",
+        "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:191"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "arbeitsunfall"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.verwaltung.bgUnfallanzeigeFrist",
+      "titel_de": "BG-Unfallanzeige binnen 3 Tagen",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "Arbeitsunfall mit Arbeitsunfaehigkeit ohne BG-Entscheidung (arbeitsunfaelle)",
+        "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:49"
+      },
+      "erkennung": {
+        "heute": "n3_bg_frist_ticken taeglich supabase/migrations/20261213200200_n3_bg_frist.sql:32 (Job supabase/migrations/20261213200200_n3_bg_frist.sql:87)",
+        "fehlt_de": "Kein Trigger beim Anlegen des Unfalls; Erkennung erst beim naechsten Tageslauf"
+      },
+      "signal": {
+        "name": "notifications typ arbeitsunfall_bg_frist",
+        "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:66"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "verwaltung.bgFristGlocke",
+          "titel_de": "Glocke an dispo:verwaltung, ab Tag+3 kritisch auch dispo:chefin, ohne medizinische Details",
+          "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:47",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213200200_n3_bg_frist.sql:82",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Anzeige bleibt menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Anzeige bleibt menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Anzeige bleibt menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Anzeige bleibt menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; Anzeige bleibt menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.bg.keineGesundheitsdaten"
+        }
+      ],
+      "endSignal": {
+        "name": "arbeitsunfall_bg_frist zurueckgezogen (bg_anzeige gesetzt)",
+        "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:74"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.system.sicherungTaeglich",
+      "titel_de": "Taegliche schlanke Sicherung mit Rotation",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Taeglich 01:17 UTC",
+        "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347"
+      },
+      "erkennung": {
+        "heute": "sicherung_taeglich supabase/migrations/20261213500100_n5_sicherung_schlank.sql:160, Job wieder aktiviert supabase/migrations/20261213500100_n5_sicherung_schlank.sql:349",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": null,
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "system.sicherungSchreiben",
+          "titel_de": "Sicherung ohne event_log im 256-MB-Budget, lohn_freigaben immer",
+          "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:55",
+          "schreibt": "sicherungen, sicherung_tabellen(_teile)",
+          "profil": "system (service_role, sicherung_robot)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:186",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft immer",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft immer",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft immer",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft immer",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft immer"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "system.sicherungRotieren",
+          "titel_de": "Leeren schlanker Sicherungen ausserhalb 7 Tage/2 Monate per UPDATE",
+          "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:121",
+          "schreibt": "sicherung_tabellen, sicherungen.geleert_am",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:185",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: leert immer, auch ohne R2-Nachweis",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: leert immer, auch ohne R2-Nachweis",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: leert immer, auch ohne R2-Nachweis",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: leert immer, auch ohne R2-Nachweis",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: leert immer, auch ohne R2-Nachweis"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "system.wiederherstellen",
+          "titel_de": "Wiederherstellung durch Menschen mit config.write, Bestaetigung bei Lohnfreigaben",
+          "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:194",
+          "schreibt": "alle Tabellen betrieb/gemischt, audit_kette",
+          "profil": "config.write (authorize)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:207",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: nur menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": "schutz.lohn.wiederherstellungBestaetigung"
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.system.dateiWaisen",
+      "titel_de": "Verwaiste Dateien markieren (Vorfilter)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Periodischer Lauf ueber file:*-Schluessel aelter 1 Std.",
+        "beleg": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:87"
+      },
+      "erkennung": {
+        "heute": null,
+        "fehlt_de": "Cron-Aufruf nicht in diesem Los belegt (nur Funktion)"
+      },
+      "signal": {
+        "name": null,
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "system.waisenBerechnen",
+          "titel_de": "Waisen markieren/entmarkieren",
+          "beleg": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:71",
+          "schreibt": "app_state_datei_waise",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:206",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: markiert nur, loescht nie",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: markiert nur, loescht nie",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: markiert nur, loescht nie",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: markiert nur, loescht nie",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: markiert nur, loescht nie"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.zwilling.ketteWocheMahnen",
+      "titel_de": "Kettenwoche nicht gesichert: Mahnung an Leitung",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Vorwoche fehlt in zwilling_kette_woche (Mo-Fr 06:23 UTC)",
+        "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:46"
+      },
+      "erkennung": {
+        "heute": "zwilling_kette_woche_mahnen supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:24 (Job supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80)",
+        "fehlt_de": "Server misst die Woche nicht selbst (Variante A Edge-Funktion fehlt)"
+      },
+      "signal": {
+        "name": "notifications typ zwilling_kette_woche_fehlt",
+        "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:55"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "zwilling.ketteWocheGlocke",
+          "titel_de": "Glocke an dispo:chefin und dispo:master, Rueckzug wenn gesichert",
+          "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:75",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; sichert die Woche nie selbst",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; sichert die Woche nie selbst",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; sichert die Woche nie selbst",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; sichert die Woche nie selbst",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert nur; sichert die Woche nie selbst"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "zwilling_kette_woche_fehlt zurueckgezogen",
+        "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:65"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "abwesenheit_ersatz",
+          "anschluss_de": "Bei Stufe >= 3 Besetzungsvorschlag vorbereiten (ohne Lohnbezug)"
+        }
+      ],
+      "katalog_alt": [
+        "abwesenheit_ersatz"
+      ],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:30"
+      },
+      "id": "D5.plan.planungsfallErinnerung",
+      "titel_de": "Offener Planungsfall: taegliche Erinnerung an die Einsatzleitung (Autopilot Plan)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Planungsfall mit status offen in state:planungsfaelle",
+        "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:140"
+      },
+      "erkennung": {
+        "heute": "planungsfall_offen_erinnern supabase/migrations/20261214130000_autopilot_planung.sql:98 (Job aus 20261130197000, nicht in diesem Los)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ abwesenheit_konflikt (planungsfall-offen:<fall>:<tag>)",
+        "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:176"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "plan.planungsfallGlocke",
+          "titel_de": "Tagesglocke an dispo:einsatzleiter, 7-21 Uhr, Vortage zurueck; Spur autopilot_planung_spur",
+          "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:172",
+          "schreibt": "notifications, autopilot_planung_spur",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214130000_autopilot_planung.sql:221",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: Stufe 1 (Informieren) schaltet die Erinnerung AUS (autopilot_darf plan 2 falsch), ausser Schalter bestaetigung:planungsfall_erinnerung_1130",
+            "2": "Erinnert taeglich die Einsatzleitung und schreibt Spur 'automatisch erinnert'",
+            "3": "Regler ohne Wirkung: identisch zu 2 (kein Vorbereiten, kein Ja)",
+            "4": "Regler ohne Wirkung: identisch zu 2 (Fall wird nie selbst geloest)",
+            "5": "Regler ohne Wirkung: identisch zu 2"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/migrations/20261214130000_autopilot_planung.sql:118",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:30"
+          },
+          "schutz": "schutz.glocke.nachtruhe"
+        }
+      ],
+      "endSignal": {
+        "name": "planungsfall-offen zurueckgezogen",
+        "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:206"
+      }
+    },
+    {
+      "weiter": [
+        "D5.terrain.anforderungAbsender",
+        "D5.terrain.anforderungSchliessen"
+      ],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:111"
+      },
+      "id": "D5.terrain.anforderungFristErinnerung",
+      "titel_de": "Team-Anforderung: Erinnerung an Mitarbeiter vor/nach Frist und Autopilot-Takt",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Frist einer Team-Anforderung in 2 Std. oder abgelaufen (Job alle 15 Min, aus 20261108203050)",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:358"
+      },
+      "erkennung": {
+        "heute": "team_anforderung_auto_erinnern supabase/migrations/20261214140000_autopilot_terrain.sql:343",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ team_anforderung (anf:<id>:vor|nach:<profil>)",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:361"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "terrain.anforderungMaErinnern",
+          "titel_de": "Erinnerung 2 Std. vor und nach Frist an Empfaenger, Verlauf auto_vor/nach_frist",
+          "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:354",
+          "schreibt": "team_anforderung_empfaenger, notifications, team_anforderung_verlauf",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:384",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: informiert immer"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "Aufruf autopilot_terrain_1214_takt",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:380"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:111"
+      },
+      "id": "D5.terrain.anforderungAbsender",
+      "titel_de": "Anforderung 24 Std. nach Frist offen: Absender informieren",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Frist + 24 Std. vorbei (< 7 Tage), Empfaenger offen",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:177"
+      },
+      "erkennung": {
+        "heute": "autopilot_terrain_1214_lauf supabase/migrations/20261214140000_autopilot_terrain.sql:172",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications team_anforderung 'Automatisch: Anforderung noch offen'",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:191"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "terrain.anforderungAbsenderGlocke",
+          "titel_de": "Einmalige Info an das Absender-Profil, Journal erledigt, Deckel Netz",
+          "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:191",
+          "schreibt": "notifications, autopilot_terrain_1214_journal",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:244",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert den Absender (noetig 1)",
+            "2": "Regler ohne Wirkung: identisch zu 1",
+            "3": "Regler ohne Wirkung: identisch zu 1",
+            "4": "Regler ohne Wirkung: identisch zu 1",
+            "5": "Regler ohne Wirkung: identisch zu 1"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20261214140000_autopilot_terrain.sql:176",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:111"
+          },
+          "schutz": "schutz.netz.glockenDeckel"
+        }
+      ],
+      "endSignal": {
+        "name": "Journal anforderung_absender erledigt",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:196"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:111"
+      },
+      "id": "D5.terrain.anforderungSchliessen",
+      "titel_de": "Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Frist + 7 Tage, 7 Tage keine Antwort/Erinnerung",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:209"
+      },
+      "erkennung": {
+        "heute": "autopilot_terrain_1214_lauf supabase/migrations/20261214140000_autopilot_terrain.sql:205",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications team_anforderung 'wird in 24 Std. geschlossen'",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:231"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "terrain.anforderungSchliessenAnkuendigen",
+          "titel_de": "Journal einspruch + Ankuendigungsglocke an Absender",
+          "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:225",
+          "schreibt": "autopilot_terrain_1214_journal, notifications",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:244",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts (noetig 4)",
+            "2": "Regler ohne Wirkung: nichts",
+            "3": "Regler ohne Wirkung: kein Vorbereiten/Ja-Pfad, nichts",
+            "4": "Kuendigt Schliessung mit 24 Std. Einspruch an",
+            "5": "Regler ohne Wirkung: identisch zu 4"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261214140000_autopilot_terrain.sql:208",
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:88"
+          },
+          "schutz": "schutz.terrain.einspruch24h"
+        },
+        {
+          "nr": 2,
+          "geste": "terrain.einspruch",
+          "titel_de": "Empfaenger erhebt Einspruch",
+          "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:247",
+          "schreibt": "autopilot_terrain_1214_journal.stand",
+          "profil": "authenticated (aktives Profil, nur eigene Zeile)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:272",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "terrain.anforderungZurueckziehen",
+          "titel_de": "Nach Fristablauf Anforderung zurueckziehen, Glocken zurueck, Verlauf",
+          "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:155",
+          "schreibt": "team_anforderung.zurueckgezogen_am, notifications, team_anforderung_verlauf",
+          "profil": "system (service_role)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:244",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: Vollzug prueft die Stufe nicht erneut",
+            "2": "Regler ohne Wirkung: Vollzug prueft die Stufe nicht erneut",
+            "3": "Regler ohne Wirkung: Vollzug prueft die Stufe nicht erneut",
+            "4": "Zieht die Anforderung nach 24 Std. ohne Einspruch zurueck",
+            "5": "Regler ohne Wirkung: identisch zu 4"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261214140000_autopilot_terrain.sql:155",
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:140"
+          },
+          "schutz": "schutz.terrain.einspruch24h"
+        }
+      ],
+      "endSignal": {
+        "name": "team_anforderung_verlauf aktion zurueckgezogen",
+        "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:162"
+      }
+    },
+    {
+      "weiter": [
+        "D5.kraftstoff.lexofficeVersandTakt (nach menschlicher Freigabe status wartet)"
+      ],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "tankbeleg"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.geld.lexofficeFreigabe",
+      "titel_de": "Gepruefte Tankbelege zur Lexoffice-Freigabe vorschlagen",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "Tankbeleg in kraftstoff_lexoffice_belege mit status wartet_freigabe (Job alle 15 Min)",
+        "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:51"
+      },
+      "erkennung": {
+        "heute": "geld_lexoffice_auto_freigeben supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:37 (Job supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications typ geld_autopilot_lexoffice_bereit",
+        "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:54"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "geld.lexofficeBereitGlocke",
+          "titel_de": "Eine Tagesglocke 'Tankbelege warten auf deine Freigabe' an dispo:kraftstoff (sonst chefin)",
+          "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:54",
+          "schreibt": "notifications",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:63",
+          "schirm": null,
+          "stufen": {
+            "1": "Schlaegt vor: Tagesglocke (Stufe wird nicht mehr gelesen)",
+            "2": "Regler ohne Wirkung: identisch",
+            "3": "Regler ohne Wirkung: identisch (der Klick 'An Lexoffice freigeben' ist das Ja)",
+            "4": "Regler ohne Wirkung: Freigabe nie automatisch (Hotfix 160200)",
+            "5": "Regler ohne Wirkung: Freigabe nie automatisch"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:50",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:50"
+          },
+          "schutz": "schutz.geld.lexofficeNieAutomatisch"
+        },
+        {
+          "nr": 2,
+          "geste": "geld.einspruchSetzen",
+          "titel_de": "Einspruch gegen automatische Freigabe (ohne Gegenstand seit Hotfix)",
+          "beleg": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:409",
+          "schreibt": "geld_lexoffice_einspruch, geld_autopilot_verlauf",
+          "profil": "Kraftstoff-Manager/Leitung (kraftstoff_lexoffice_tor)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:419",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: menschlich"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "tankbeleg"
+      ],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:101"
+      },
+      "id": "D5.geld.tankbelegZuordnungArchiv",
+      "titel_de": "Tankbeleg-Zuordnung und Wochenarchiv automatisch (Client fuehrt aus, Server reserviert)",
+      "ereignis": {
+        "art": "app_eingabe",
+        "text_de": "Oeffnen des Kraftstoff-Schirms durch berechtigtes Profil (Client geldAutopilotLauf1214.js)",
+        "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:93"
+      },
+      "erkennung": {
+        "heute": "geld_autopilot_vormerken supabase/migrations/20261214160100_geld_autopilot_lot2.sql:93",
+        "fehlt_de": "Ohne geoeffneten Schirm passiert nichts; serverseitiger Lauf fehlt"
+      },
+      "signal": {
+        "name": null,
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "geld.vormerken",
+          "titel_de": "Reservierung von bis zu 25 Refs (nie nach menschlicher Aufhebung)",
+          "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:115",
+          "schreibt": "geld_autopilot_vormerkung",
+          "profil": "kraftstoff.bearbeiten oder sonder.vollzugriff",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:75",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts (Stufe < 4 -> leere Liste)",
+            "2": "Regler ohne Wirkung: nichts",
+            "3": "Regler ohne Wirkung: nichts (kein Ja-Pfad)",
+            "4": "Reserviert Einheiten, Client uebernimmt Vorschlag/archiviert",
+            "5": "Regler ohne Wirkung: identisch zu 4"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:101",
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:88"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "geld.erledigt",
+          "titel_de": "Erledigt melden, Spur 'automatisch', gebuendelte Glocke",
+          "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:163",
+          "schreibt": "geld_autopilot_vormerkung, geld_autopilot_verlauf, notifications",
+          "profil": "kraftstoff.bearbeiten oder sonder.vollzugriff",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:169",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: prueft nur Schalter, nicht die Stufe",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: prueft nur Schalter, nicht die Stufe",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: prueft nur Schalter, nicht die Stufe",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: prueft nur Schalter, nicht die Stufe",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: prueft nur Schalter, nicht die Stufe"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "notifications geld_autopilot_zuordnung",
+        "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:155"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [
+        "tankbeleg"
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "id": "D5.geld.lexofficeAbgleich",
+      "titel_de": "Taeglicher Lexoffice-Abgleich ohne Klick",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Taeglich 04:52 UTC, abgleichbare Einheiten vorhanden",
+        "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250"
+      },
+      "erkennung": {
+        "heute": "geld_lexoffice_auto_abgleichen supabase/migrations/20261214160100_geld_autopilot_lot2.sql:191",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "http_post aktion abgleichen",
+        "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "geld.abgleichAufrufen",
+          "titel_de": "Edge-Funktion abgleichen (nur Lesen), Spur je Tag",
+          "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
+          "schreibt": "kraftstoff_lexoffice_uhr, geld_autopilot_verlauf",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:244",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft bei Schaltern AN auf jeder Stufe",
+            "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft bei Schaltern AN auf jeder Stufe",
+            "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft bei Schaltern AN auf jeder Stufe",
+            "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft bei Schaltern AN auf jeder Stufe",
+            "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen — fest: laeuft bei Schaltern AN auf jeder Stufe"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": null
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [
+        "Schritt 3 im selben Tick (Reihenfolge)"
+      ],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:478"
+      },
+      "id": "D5.komm.weitergabeEntscheiden",
+      "titel_de": "Weitergabe einer Tagesbericht-Aufgabe ohne Antwort: erinnern, ablehnen, uebernehmen",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "tagesbericht_weitergaben mit status angeboten (Tick alle 30 Min)",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:234"
+      },
+      "erkennung": {
+        "heute": "komm_autopilot_1214_ticken supabase/migrations/20261214190000_komm_autopilot_1214.sql:466 (Job supabase/migrations/20261214190000_komm_autopilot_1214.sql:523)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications tagesbericht_weitergabe (tb:wg:<id>:konto:<an>:e<n>)",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:263"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "komm.weitergabeErinnern",
+          "titel_de": "Erinnerung je 24-Std.-Stufe, Deckel 3/Tag",
+          "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:253",
+          "schreibt": "notifications, komm_autopilot_1214_spur",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:311",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts",
+            "2": "Regler ohne Wirkung: nichts",
+            "3": "Erinnert 'Bitte annehmen oder ablehnen'",
+            "4": "Erinnert mit Ankuendigung der automatischen Uebernahme",
+            "5": "Regler ohne Wirkung: identisch zu 4"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:213",
+            "4": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:212",
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:127"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "komm.weitergabeEntscheiden",
+          "titel_de": "abwesend -> abgelehnt; nach 72 Std. angenommen (oder abgelehnt wenn schon vorhanden)",
+          "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:278",
+          "schreibt": "tagesbericht_weitergaben.status, notifications, komm_autopilot_1214_spur",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:311",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts",
+            "2": "Regler ohne Wirkung: nichts",
+            "3": "Regler ohne Wirkung: nichts (bei Abwesenheit auch keine Erinnerung — Fehler)",
+            "4": "Entscheidet selbst (Ablehnung bei Abwesenheit, Uebernahme nach 72 Std.)",
+            "5": "Regler ohne Wirkung: identisch zu 4"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:245",
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:109"
+          },
+          "schutz": "schutz.komm.weitergabe72h"
+        },
+        {
+          "nr": 3,
+          "geste": "komm.weitergabeGlockeErloeschen",
+          "titel_de": "Glocken entschiedener/vergangener Weitergaben zurueckziehen",
+          "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:171",
+          "schreibt": "notifications.zurueckgezogen_am",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:188",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts",
+            "2": "Zieht erledigte Glocken zurueck",
+            "3": "Regler ohne Wirkung: identisch zu 2",
+            "4": "Regler ohne Wirkung: identisch zu 2",
+            "5": "Regler ohne Wirkung: identisch zu 2"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:166",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:106"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "notifications tagesbericht_weitergabe_entschieden",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:283"
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:480"
+      },
+      "id": "D5.komm.vertretungGlocke",
+      "titel_de": "Vertretung meldet sich von allein (Traeger bzw. Leitung bei ungedeckter Funktion)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Funktion heute zu vertreten / ungedeckt (Tick alle 30 Min)",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146"
+      },
+      "erkennung": {
+        "heute": "komm_autopilot_1214_vertretung supabase/migrations/20261214190000_komm_autopilot_1214.sql:136",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "Glocken aus tagesbericht_uebergabe_glocken(true)",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "komm.vertretungGlocke",
+          "titel_de": "tagesbericht_uebergabe_glocken ausfuehren, Spur",
+          "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146",
+          "schreibt": "notifications (ueber tagesbericht_uebergabe_glocken), komm_autopilot_1214_spur",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:154",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts",
+            "2": "Benachrichtigt Traeger/Leitung",
+            "3": "Regler ohne Wirkung: identisch zu 2",
+            "4": "Regler ohne Wirkung: identisch zu 2",
+            "5": "Regler ohne Wirkung: identisch zu 2"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:142",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:105"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": null,
+        "beleg": null
+      }
+    },
+    {
+      "weiter": [],
+      "weiter_soll": [],
+      "katalog_alt": [],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:481"
+      },
+      "id": "D5.komm.uebergabeOffen",
+      "titel_de": "Uebergabe offen: Quittung und Rueckgabe-Notiz erinnern",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Vertretungstraeger ohne Quittung / Fenster beendet ohne Rueckgabe-Notiz",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333"
+      },
+      "erkennung": {
+        "heute": "komm_autopilot_1214_uebergabe_glocken supabase/migrations/20261214190000_komm_autopilot_1214.sql:442",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications tagesbericht_erinnerung (komm:uebergabe-erinnerung)",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:427"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "komm.uebergabeGlocke",
+          "titel_de": "Eigene Glocke 'Uebergabe offen' werktags 7-19 Uhr, einmal taeglich erneut, Rueckzug wenn erledigt",
+          "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
+          "schreibt": "notifications, komm_autopilot_1214_spur",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:439",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts (bestehende Glocke wird zurueckgezogen)",
+            "2": "Erinnert an Quittung/Rueckgabe-Notiz",
+            "3": "Regler ohne Wirkung: identisch zu 2",
+            "4": "Regler ohne Wirkung: identisch zu 2 (Quittung bleibt menschlich)",
+            "5": "Regler ohne Wirkung: identisch zu 2"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:110"
+          },
+          "schutz": "schutz.glocke.nachtruhe"
+        }
+      ],
+      "endSignal": {
+        "name": "komm:uebergabe-erinnerung zurueckgezogen",
+        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:397"
+      }
+    }
+  ],
+  "regler_ohne_wirkung": [
+    {
+      "id": "row.ln.mail",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (kein Leser)",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:604",
+      "anschluss_de": "Versand an autopilot_darf('ln', n) haengen: 1-2 Glocke 'bereit', 3 Ja-Knopf, 4 Versand mit Einspruchsfrist"
+    },
+    {
+      "id": "row.ln.offenbach",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (kein Leser)",
+      "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:114",
+      "anschluss_de": "Ruecklauf-Fakt mit autopilot_darf('ln', n) an ln_anforderung/einsatz_zur_rechnung verdrahten"
+    },
+    {
+      "id": "row.ln.kwFehlt",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (kein Leser)",
+      "beleg": "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:113",
+      "anschluss_de": "Stufe 3: LN-Entwurf vorbereiten, Stufe 4: LN erzeugen mit Einspruch"
+    },
+    {
+      "id": "row.fuhrpark.fristen",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (nur read_from-Schalter und waechter_uhr)",
+      "beleg": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:48",
+      "anschluss_de": "TUeV/Fuehrerschein/ADAC/Versicherung/Panne-Ticks an autopilot_darf('res' oder 'netz', n) haengen"
+    },
+    {
+      "id": "row.material",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (nur Schalter)",
+      "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:51",
+      "anschluss_de": "Mietende/Mindestbestand an autopilot_darf koppeln (Bestellvorschlag ab 3)"
+    },
+    {
+      "id": "row.projekte.lv",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (nur Schalter)",
+      "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:146",
+      "anschluss_de": "LV-Alarm an Stufe koppeln (Nachtragsentwurf ab 3)"
+    },
+    {
+      "id": "row.verwaltung.bg",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (nur Schalter)",
+      "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:39",
+      "anschluss_de": "Stufe 3: BG-Anzeige vorausfuellen und Ja abwarten"
+    },
+    {
+      "id": "row.zwilling.kette",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe (nur Schalter)",
+      "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:38",
+      "anschluss_de": "Variante A (Edge-Funktion misst Woche) ab Stufe 4"
+    },
+    {
+      "id": "row.plan.stufe1",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "autopilot_darf('plan', 2)",
+      "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:30",
+      "anschluss_de": "Stufe 1 sollte informieren statt abschalten; Stufen 3-5 brauchen eigene Gesten (laut Kommentar 20261214130100, nicht in diesem Los)"
+    },
+    {
+      "id": "row.terrain.a1",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "autopilot_darf('terrain', 1)",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:88",
+      "anschluss_de": "Stufen 2-5 ergeben dieselbe Info-Glocke; Abstufung fehlt"
+    },
+    {
+      "id": "row.terrain.a2Vollzug",
+      "art": "server_ignoriert",
+      "regler": "autopilot_darf('terrain', 4) beim Vollzug",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:149",
+      "anschluss_de": "Im Vollzugsblock autopilot_terrain_1214_darf(4) erneut pruefen, sonst wird nach Herabsetzen der Stufe trotzdem zurueckgezogen"
+    },
+    {
+      "id": "row.terrain.ohneLeser",
+      "art": "server_ignoriert",
+      "regler": "autopilot_terrain_1214_darf",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:108",
+      "anschluss_de": "Ohne Leser gibt _darf true zurueck (Stufe ignoriert); wie geld auf false setzen"
+    },
+    {
+      "id": "row.terrain.stufe3",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Stufe 3 (Nach Ja ausfuehren)",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:88",
+      "anschluss_de": "Ja-Pfad fuer anforderung_schliessen anbieten"
+    },
+    {
+      "id": "row.geld.lexoffice45",
+      "art": "nie_gelesen",
+      "regler": "autopilot_darf('geld', 4/5) fuer Lexoffice",
+      "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:50",
+      "anschluss_de": "Bewusst als Schutz; als sichtbaren Deckel im Regler zeigen"
+    },
+    {
+      "id": "row.geld.abgleich",
+      "art": "nie_gelesen",
+      "regler": "Autonomiestufe geld",
+      "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:199",
+      "anschluss_de": "Abgleich ab Stufe 2 an autopilot_darf koppeln"
+    },
+    {
+      "id": "row.geld.erledigt",
+      "art": "server_ignoriert",
+      "regler": "Stufe geld beim Erledigt-Melden",
+      "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:166",
+      "anschluss_de": "geld_autopilot_darf(4) auch in geld_autopilot_erledigt pruefen"
+    },
+    {
+      "id": "row.komm.stufe5",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Stufe 5 (Lernt selbst) und Stufe 1 komm",
+      "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:105",
+      "anschluss_de": "Keine Regel verlangt 1 oder 5; Stufe 1 = nichts, Stufe 5 = Stufe 4"
+    },
+    {
+      "id": "row.komm.abwesendStufe3",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Stufe 3 bei abwesender Person",
+      "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:240",
+      "anschluss_de": "elsif-Kette: bei Abwesenheit und Stufe < 4 weder Ablehnung noch Erinnerung; Erinnerung an Anbieter ergaenzen"
+    },
+    {
+      "id": "row.lot.stufe5",
+      "art": "nie_gelesen",
+      "regler": "Stufe 5 Lernt selbst",
+      "beleg": "supabase/migrations/20261214120400_autopilot_lecteur.sql:17",
+      "anschluss_de": "Kein Code in diesem Los liest erfahrung/Lernen; Stufe 5 wirkt wie 4 oder gar nicht"
+    }
+  ],
+  "schutz": [
+    {
+      "id": "schutz.geld.lexofficeNieAutomatisch",
+      "art": "geld_2",
+      "deckel": 2,
+      "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:50",
+      "text_de": "Lexoffice-Freigabe nie automatisch, auf jeder Stufe nur Vorschlag",
+      "als_regler_de": "Regler 'Lexoffice' mit Deckel 2 (Standard = heute), hoeher nur durch Inhaberin mit Pruefblatt"
+    },
+    {
+      "id": "schutz.ln.goldeneRegel",
+      "art": "inhalt_garde",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:387",
+      "text_de": "Nur freigegebene LN-Version mit Freigabe-PDF darf versendet werden, Pruefung zweimal",
+      "als_regler_de": "Kein Regler; feste Garde, im Regler-Schirm als Bedingung anzeigen"
+    },
+    {
+      "id": "schutz.ln.zuordnungMenschlich",
+      "art": "mensch_2",
+      "deckel": 2,
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:572",
+      "text_de": "Ruecklauf-Zuordnung nur Vorschlag, Bestaetigung durch Recht ln_mail_senden",
+      "als_regler_de": "Regler Ruecklauf-Zuordnung Deckel 2 (heute), 3 = Ja-Knopf bei eindeutiger Nummer"
+    },
+    {
+      "id": "schutz.terrain.einspruch24h",
+      "art": "frist_fest",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:88",
+      "text_de": "Schliessen einer Anforderung erst nach 24 Std. Einspruchsfrist",
+      "als_regler_de": "Einspruchsstunden als Regler (Standard 24)"
+    },
+    {
+      "id": "schutz.komm.weitergabe72h",
+      "art": "frist_fest",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:109",
+      "text_de": "Automatische Uebernahme erst nach 72 Std. (begrenzt 1..168)",
+      "als_regler_de": "Einspruchsstunden als Regler (Standard 72)"
+    },
+    {
+      "id": "schutz.netz.glockenDeckel",
+      "art": "spam_deckel",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:143",
+      "text_de": "Glocken je Lauf 10, je Empfaenger/Tag 3, Aktionen je Lauf 25 (netz_motor_einstellungen)",
+      "als_regler_de": "Bereits Werte im Netz-Motor; im Regler anzeigen"
+    },
+    {
+      "id": "schutz.glocke.deckel500",
+      "art": "spam_deckel",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:130",
+      "text_de": "Hoechstens 500 Glocken je Lauf in allen Fristen-Ticks",
+      "als_regler_de": "Feste Grenze, nicht regelbar"
+    },
+    {
+      "id": "schutz.glocke.nachtruhe",
+      "art": "zeitfenster",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:85",
+      "text_de": "Nachtruhe: Bestand sichtbar_ab 06:00, Planungsfall 7-21 Uhr, Uebergabe werktags 7-19 Uhr",
+      "als_regler_de": "Ruhezeiten als globaler Regler (Standard heute)"
+    },
+    {
+      "id": "schutz.lohn.wiederherstellungBestaetigung",
+      "art": "lohn_3",
+      "deckel": 3,
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:231",
+      "text_de": "Wiederherstellung, die Lohnfreigaben zuruecknimmt, braucht Bestaetigung",
+      "als_regler_de": "Nicht regelbar (Lohn — D-LOHN)"
+    },
+    {
+      "id": "schutz.bg.keineGesundheitsdaten",
+      "art": "datenschutz",
+      "deckel": null,
+      "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:58",
+      "text_de": "BG-Glocke ohne Name, Hergang oder Arbeitsunfaehigkeit",
+      "als_regler_de": "Nicht regelbar"
+    }
+  ],
+  "lohn_einstiege": [
+    {
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:63",
+      "text_de": "Taegliche Sicherung nimmt lohn_freigaben immer mit (auch ueber Budget)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:232",
+      "text_de": "Wiederherstellung meldet zurueckgenommene Lohnfreigaben und verlangt Bestaetigung (wiederherstellung_pruefen)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:271",
+      "text_de": "Wiederherstellung spielt buero_monatsabschluss und lohn_freigaben zuletzt ein",
+      "marke": "Lohn — D-LOHN"
+    }
+  ],
+  "katalog_alt": [
+    {
+      "id": "ln_anforderung",
+      "urteil": "ersetzt",
+      "durch": "D5.ln.mailVersand",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:360"
+    },
+    {
+      "id": "einsatz_zur_rechnung",
+      "urteil": "ersetzt",
+      "durch": "D5.ln.ruecklaufSignal",
+      "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:133"
+    },
+    {
+      "id": "fahrzeug",
+      "urteil": "ersetzt",
+      "durch": "D5.fuhrpark.tuevFrist",
+      "beleg": "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:83"
+    },
+    {
+      "id": "fuehrerschein_kontrolle",
+      "urteil": "ersetzt",
+      "durch": "D5.fuhrpark.fuehrerscheinFrist",
+      "beleg": "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:63"
+    },
+    {
+      "id": "mietmaterial",
+      "urteil": "ersetzt",
+      "durch": "D5.material.mieteEnde",
+      "beleg": "supabase/migrations/20261204200130_material_miete_ende_server.sql:80"
+    },
+    {
+      "id": "materialbestellung",
+      "urteil": "ersetzt",
+      "durch": "D5.material.bestandNiedrig",
+      "beleg": "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:184"
+    },
+    {
+      "id": "nachtrag",
+      "urteil": "ersetzt",
+      "durch": "D5.projekte.lvVerbrauchAlarm",
+      "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:129"
+    },
+    {
+      "id": "arbeitsunfall",
+      "urteil": "ersetzt",
+      "durch": "D5.verwaltung.bgUnfallanzeigeFrist",
+      "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:49"
+    },
+    {
+      "id": "tankbeleg",
+      "urteil": "ersetzt",
+      "durch": "D5.geld.lexofficeFreigabe",
+      "beleg": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:51"
+    }
+  ],
+  "schreibgesten": [
+    {
+      "id": "ln.versandBeginnen",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:360",
+      "schreibt": "ln_mail_versand, ln_mail_versand_ln",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:424"
+    },
+    {
+      "id": "ln.versandErgebnis",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:426",
+      "schreibt": "ln_mail_versand",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:443"
+    },
+    {
+      "id": "ln.eingangAblegen",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:525",
+      "schreibt": "ln_mail_eingang(_datei)",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:557"
+    },
+    {
+      "id": "ln.eingangErledigen",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:561",
+      "schreibt": "ln_mail_eingang",
+      "profil": "lnb/chefin/master (sonder.ln_mail_senden)",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:572"
+    },
+    {
+      "id": "ln.einstellungenAendern",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:256",
+      "schreibt": "ln_mail_einstellungen, ln_mail_absender",
+      "profil": "sonder.vollzugriff (chefin, master) und Schalter AN",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:254"
+    },
+    {
+      "id": "ln.mailGlocke",
+      "beleg": "supabase/migrations/20261203001200_ln_mail.sql:709",
+      "schreibt": "notifications",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261203001200_ln_mail.sql:746"
+    },
+    {
+      "id": "ln.offenbachGlocke",
+      "beleg": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:65",
+      "schreibt": "notifications",
+      "profil": "system (intern)",
+      "rechtZeile": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:99"
+    },
+    {
+      "id": "fuhrpark.glockenTicks",
+      "beleg": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:75",
+      "schreibt": "notifications typ fz_tuev/fz_fuehrerschein/fz_adac/fz_versicherung/fz_panne",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:117"
+    },
+    {
+      "id": "material.glockenTicks",
+      "beleg": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:129",
+      "schreibt": "notifications typ material_bestand_niedrig/mat_miete_ende",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:168"
+    },
+    {
+      "id": "projekte.lvAlarm",
+      "beleg": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:178",
+      "schreibt": "notifications typ lv_alarm",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:200"
+    },
+    {
+      "id": "verwaltung.bgFrist",
+      "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
+      "schreibt": "notifications typ arbeitsunfall_bg_frist",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261213200200_n3_bg_frist.sql:82"
+    },
+    {
+      "id": "zwilling.ketteWocheMahnen",
+      "beleg": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
+      "schreibt": "notifications typ zwilling_kette_woche_fehlt",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:75"
+    },
+    {
+      "id": "system.sicherungTaeglich",
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:167",
+      "schreibt": "sicherungen, sicherung_tabellen",
+      "profil": "system (service_role, sicherung_robot)",
+      "rechtZeile": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:186"
+    },
+    {
+      "id": "system.wiederherstellung",
+      "beleg": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:252",
+      "schreibt": "alle Tabellen betrieb/gemischt (delete/insert), audit_kette",
+      "profil": "config.write",
+      "rechtZeile": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:207"
+    },
+    {
+      "id": "system.waisen",
+      "beleg": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:180",
+      "schreibt": "app_state_datei_waise",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:206"
+    },
+    {
+      "id": "plan.spur",
+      "beleg": "supabase/migrations/20261214130000_autopilot_planung.sql:212",
+      "schreibt": "autopilot_planung_spur",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261214130000_autopilot_planung.sql:221"
+    },
+    {
+      "id": "terrain.zurueckziehen",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:155",
+      "schreibt": "team_anforderung, notifications, team_anforderung_verlauf, Journal",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:244"
+    },
+    {
+      "id": "terrain.einspruch",
+      "beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:264",
+      "schreibt": "autopilot_terrain_1214_journal",
+      "profil": "authenticated (eigene Zeile)",
+      "rechtZeile": "supabase/migrations/20261214140000_autopilot_terrain.sql:272"
+    },
+    {
+      "id": "geld.einspruchSetzen",
+      "beleg": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:438",
+      "schreibt": "geld_lexoffice_einspruch, geld_autopilot_verlauf",
+      "profil": "Kraftstoff-Manager/Leitung",
+      "rechtZeile": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:419"
+    },
+    {
+      "id": "geld.fristFolgen",
+      "beleg": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:199",
+      "schreibt": "geld_lexoffice_frist (Trigger)",
+      "profil": "system (Trigger)",
+      "rechtZeile": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:207"
+    },
+    {
+      "id": "geld.vormerken",
+      "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:115",
+      "schreibt": "geld_autopilot_vormerkung",
+      "profil": "kraftstoff.bearbeiten / sonder.vollzugriff",
+      "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:75"
+    },
+    {
+      "id": "geld.erledigt",
+      "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:172",
+      "schreibt": "geld_autopilot_vormerkung, geld_autopilot_verlauf, notifications",
+      "profil": "kraftstoff.bearbeiten / sonder.vollzugriff",
+      "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:169"
+    },
+    {
+      "id": "geld.abgleich",
+      "beleg": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:233",
+      "schreibt": "kraftstoff_lexoffice_uhr, geld_autopilot_verlauf",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:244"
+    },
+    {
+      "id": "komm.weitergabeEntscheiden",
+      "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:278",
+      "schreibt": "tagesbericht_weitergaben.status",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:311"
+    },
+    {
+      "id": "komm.spur",
+      "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:90",
+      "schreibt": "komm_autopilot_1214_spur",
+      "profil": "system (service_role)",
+      "rechtZeile": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:94"
+    }
+  ],
+  "zweifel": [
+    "Scratchpad mit parallelen Lesern geteilt: eine fremde add.mjs schrieb fremde Dateien in lot-12.registre.json; bereinigt auf die 26 Dateien der Liste (fremde Eintraege anderer Lose koennen dort verloren sein).",
+    "katalog_alt 'ersetzt' bedeutet hier Teilabdeckung: die Server-Ticks tragen nur den Erkennungsschritt (Schritt 1) der Modelle, nicht deren Folgeschritte.",
+    "Die Verknuepfung Netz-Fakt -> Ablauf (fahrzeug S100, mietmaterial S101, materialbestellung S102, ln_anforderung R39/S109) steht nur in Kommentaren; der Code liegt in drahtVorschlaege.js / drahtLnOffenbach1208.js / 20261204200150 (nicht in diesem Los).",
+    "n3_lv_verbrauch_ticken: v_upd wird je Schleife ueberschrieben ('aktualisiert' zaehlt nur die letzte Paarung), v_neu zaehlt jede Paarung (20261213200000:174, :187).",
+    "Kommentar 20261214190000:199 nennt fuer weitergabe_uebernehmen 'niveau 2', die Regel verlangt 4 (:109) — Code gilt.",
+    "fuhrpark_fristen_ticken laeuft weiter, wenn die Tabelle waechter_uhr fehlt (20261205100930:52), die anderen Ticks brechen dann ab; ausserdem ohne Deckel 500.",
+    "Netz-Kommentar von tagesbericht_netz_ereignisse_fuhrpark nennt ADAC nicht (20261204200120:321), veraltet.",
+    "tracker.alarm / lvSchwelle (20261213200000:73) ist ein wirksamer Projekt-Regler fuer die LV-Schwelle, aber kein Autonomie-Regler.",
+    "Der Trigger trg_97_geld_lexoffice_frist schreibt nach dem Hotfix 160200 weiter frist_ab, das nicht mehr gelesen wird (tote Schreiblast)."
+  ]
+}

@@ -51,15 +51,15 @@ describe("Rückgabe mit Foto und Prüfung", () => {
     MEM[MATERIAL_KEY] = {
       inventar: [{ id: "a1", name: "ATWS Test", bestand: 2, mindest: 0, kategorie: "atws" }],
       bewegungen: [{ id: "b1", artikelId: "a1", typ: "ausgabe", baustelle: "Bf Test", menge: 1,
-        empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann", ts: "2026-07-20T08:00:00Z" }],
+        empfaenger: "Enno Sandmark", empfaengerId: "enno-sandmark", ts: "2026-07-20T08:00:00Z" }],
       rueckgaben: [], vorschlagEntscheidungen: {},
     };
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: "a1", baustelle: "Bf Test", menge: 1,
-      maId: "dorian-hellmann", maName: "Dorian Hellmann", fotoId: "foto-1", fotoName: "retour.jpg", zustand: "beschaedigt", notiz: "Kabel prüfen" });
+      maId: "enno-sandmark", maName: "Enno Sandmark", fotoId: "foto-1", fotoName: "retour.jpg", zustand: "beschaedigt", notiz: "Kabel prüfen" });
     let u = await materialRepository.uebersicht();
     expect(r.status).toBe("pruefung");
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe")).toHaveLength(0);
-    expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")[0].menge).toBe(1);
+    expect(meinMaterial(u.inventar, u.bewegungen, "Enno Sandmark")[0].menge).toBe(1);
 
     await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
     await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
@@ -74,7 +74,7 @@ describe("Rückgabe mit Foto und Prüfung", () => {
       wer:"Material Manager",fotoId:"foto-1",zustand:"beschaedigt",
       vorher:{status:"Rückgabe in Prüfung"},nachher:{status:"im Lager"},
     });
-    expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")).toHaveLength(0);
+    expect(meinMaterial(u.inventar, u.bewegungen, "Enno Sandmark")).toHaveLength(0);
   });
 
   it("refuse une Rückgabe Mitarbeiter sans photo", async () => {
@@ -120,7 +120,7 @@ describe("QR individuel, audit et Übergabe", () => {
   it("documente une Mitnahme QR du Mitarbeiter et notifie Materialwirtschaft", async () => {
     MEM[MATERIAL_KEY]={inventar:[{id:"g",name:"GMSR",bestand:2,kategorie:"signalmittel",einheit:"Stück"}],bewegungen:[],rueckgaben:[],audit:[]};
     const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,
-      wer:"Dorian Hellmann",empfaenger:"Dorian Hellmann",empfaengerId:"dorian-hellmann",zustand:"einsatzbereit",notiz:"Koffer komplett"});
+      wer:"Enno Sandmark",empfaenger:"Enno Sandmark",empfaengerId:"enno-sandmark",zustand:"einsatzbereit",notiz:"Koffer komplett"});
     expect(b).toMatchObject({zustand:"einsatzbereit",notiz:"Koffer komplett"});
     const notifs=await notificationsRepository.list({art:"dispo",drole:"material"});
     expect(notifs.some((n)=>n.typ==="material_mitgenommen"&&n.text.includes("Hamburg"))).toBe(true);

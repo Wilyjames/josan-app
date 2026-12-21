@@ -173,7 +173,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-tagn{min-width:100px;font-size:12px;font-weight:650;color:var(--tinte)}
 .rf-komm-wa .wax-dbtns .btn-wa{min-height:36px;padding:0 14px;border-radius:12px;border:0;background:var(--akzent);color:var(--rf-k-nacht);font-size:13px;font-weight:650;box-shadow:none}
 .rf-komm-wa .wax-tagst{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:999px;font-size:12px;font-weight:600}
-.rf-komm-wa .wax-tagst.st-offen{background:var(--st-warn-fl);color:var(--st-warn)}
+.rf-komm-wa .wax-tagst.st-offen{background:var(--st-warn-fl);color:var(--akzent-tx)}
 .rf-komm-wa .wax-vorschau{padding:12px 18px 0}
 
 /* == 33 Bestätigungen : lignes de personnes, pastilles du canvas == */

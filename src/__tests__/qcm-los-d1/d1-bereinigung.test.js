@@ -49,7 +49,8 @@ describe("QCM D1 · die leeren Probe-Akten", () => {
 });
 
 describe("QCM D14 · die bezifferte Liste, für den Inhaber, OHNE NAMEN", () => {
-  const liste = D.bezifferteListe({ mitarbeiter: MA, profile: PROFILE, testMuster: ["+test"] });
+  // K1E-02 : ohne Angabe ist der Konto-Bezug ungeprüft ; hier ist er ausdrücklich leer.
+  const liste = D.bezifferteListe({ mitarbeiter: MA, profile: PROFILE, testMuster: ["+test"], kontoBezug: [] });
 
   it("sie trägt Zahlen und IDs", () => {
     expect(liste.zahlen).toMatchObject({

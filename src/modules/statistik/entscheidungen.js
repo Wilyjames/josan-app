@@ -13,7 +13,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer, geldSichtAn } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-10 (41) : interrupteur statistik.korrektur_nur_geaendert, voir fin de fichier
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ENTSCHEIDUNG_STATUS, entscheidungFehler, wirkungBewerten,
@@ -216,7 +216,7 @@ const _entscheidungen = {
     if (f.vertrauen != null) patch.vertrauen = clean(f.vertrauen) || "mittel";
     for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
       if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
-    if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
+    if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren."); if (korrekturNurGeaendertAn()) nurGeaenderteFelder(patch, e);   // ST-10 (41), EIN seulement
     // 18.10.2026 · train 4 (famille Q20) — UNE CORRECTION QUI NE CHANGE RIEN
     // N'EST PAS UNE CORRECTION : le rejeu du même formulaire (double clic,
     // F5) réécrivait la carte avec un korrigiertAm neuf, une ligne « Korrektur »
@@ -436,3 +436,17 @@ export const wirtschaftRegelnRepository =
   // Kosten-Zuordnung : domaine `kosten`.
   wache: torWache("kosten"),
 });
+
+// ============================================================
+//  ST-10 (train 41, C2b Statistik) — interrupteur `statistik.korrektur_nur_geaendert`
+//  (fiche docs/schalter/statistik-korrektur-nur-geaendert.md). Code neuf en FIN de fichier :
+//  ce fichier est cité par numéro de ligne (gate-sweep, drehbuch, liens).
+//  AUS (défaut) : `korrigieren` garde tous les champs envoyés, comme avant.
+//  EIN (« an ») : un champ renvoyé avec la même valeur sort du patch, donc de `details.felder`
+//  au Verlauf ; s'il ne reste rien, la garde « unveraendert » de `korrigieren` rend la carte telle quelle.
+// ============================================================
+export const KORREKTUR_NUR_GEAENDERT_SCHALTER = "statistik.korrektur_nur_geaendert";
+function korrekturNurGeaendertAn() { try { return schalterAn(KORREKTUR_NUR_GEAENDERT_SCHALTER); } catch { return false; } }
+function nurGeaenderteFelder(patch, e) {
+  for (const k of Object.keys(patch)) if (String(patch[k] ?? "") === String(e[k] ?? "")) delete patch[k];
+}

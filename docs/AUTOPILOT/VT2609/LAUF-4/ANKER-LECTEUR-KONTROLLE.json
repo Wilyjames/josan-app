@@ -764,15 +764,11 @@
    "vocabulaire": "nom-de-vue"
   },
   "material": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `material`, lire `material` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 22 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#MaterialView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaterialView",
-    "von": 15312,
-    "bis": 15850,
-    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"material\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-14, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:15613), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `material`, lire `material` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 22 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#MaterialView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "anker": [
+    "material"
+   ],
    "vocabulaire": "nom-de-vue"
   },
   "msgs": {
@@ -2367,14 +2363,65 @@
    "proposition": "resolu",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/legacy/App.jsx:19210",
+    "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:1041",
     "praefix": "verwaltung.dokumentregel."
    },
-   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/legacy/App.jsx:19210 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel."
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/modules/stammdaten/StammdatenSchirm.jsx:1017 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel. M9 (01.12) : la même ligne est descendue à :1021 (4dac4b7904 L8 v2 C50 +3, 66905c4814 F4 C50 +1) (hier : :1017). rot-i (11.12) : la même ligne, mot pour mot, est descendue à :1041 (konto-fix 1208 12ffd8151a/160b8f0046/01af1c32c9, gros-1 1304bed6b9, fusion train-1208d) (hier : :1021)."
   },
   "entscheidungen": {
    "proposition": "resolu",
    "motif": "05.11.2026 (gate-sweep) : ce nom n'est pas une ancre à poser, c'est l'ID DE LA VUE « Entscheidungen » de la Leitung (src/legacy/App.jsx:3440, menu SMART ; rendue par GfCockpit, App.jsx:6101). Les fiches koordinationRepository.entscheidung* la nomment en `ansicht` : le geste se lit sur cette vue, que l'app pose déjà."
+  },
+  "mitarbeiter-kraftstoff-korrigieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Korrigieren » d'une Anfrage encore ouverte du Mitarbeiter — src/modules/maB3/TankNachtraeglich.jsx:123 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkKorrigieren\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.anfrageKorrigieren » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-korrigieren\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 123,
+    "quoi": "le bouton « Korrigieren » d'une Anfrage encore ouverte du Mitarbeiter"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-kraftstoff-zurueckziehen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Zurückziehen » d'une Anfrage encore ouverte du Mitarbeiter (le motif est demandé par frage()) — src/modules/maB3/TankNachtraeglich.jsx:124 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkZurueckziehen\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.anfrageZurueckziehen » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-zurueckziehen\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 124,
+    "quoi": "le bouton « Zurückziehen » d'une Anfrage encore ouverte du Mitarbeiter (le motif est demandé par frage())"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-kraftstoff-beleg-verloren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage()) — src/modules/maB3/TankNachtraeglich.jsx:125 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkBelegVerloren\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.belegVerlustMelden » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-beleg-verloren\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 125,
+    "quoi": "le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage())"
+   },
+   "vocabulaire": "fiche"
+  },
+  "durchfuehrung.krank-df-zuruecknehmen": {
+   "proposition": "resolu",
+   "motif": "POSÉE DANS LE CODE (T41, lot ba04-8, décision M4) : `<span data-anker=\"durchfuehrung.krank-df-zuruecknehmen\">` autour du libellé du bouton « ↩ Feststellung zurücknehmen » (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589), dans le bouton `df.zuruecknehmen` / `chefin-durchfuehrung` (l.588) et le cadre `einsatzleiter-durch-zuruecknehmen` (l.587). MÊME GESTE, QUATRIÈME NOM : le Drehbuch lit ici le retrait de la Krankmeldung krank-df (abwesenheitTor.ausDurchfuehrungErledigen, ba04-8 sous read_from[\"abwesenheit:krank_df_zuruecknehmen\"], AUS). Le bouton et le cadre portent déjà leurs deux attributs : le span est la seule place qui reste sans toucher à ce qui est consommé. L'attribut ne change pas l'écran.",
+   "anker": [
+    "durchfuehrung.krank-df-zuruecknehmen"
+   ],
+   "vocabulaire": "nom-du-code"
+  },
+  "zwilling.vorhersage-festhalten": {
+   "proposition": "resolu",
+   "anker": [
+    "zwilling.vorhersage-festhalten"
+   ],
+   "preuve": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:126",
+   "preuveRendu": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx:85",
+   "motif": "[F5b, 2026-12-13, Gate Sweep de vorhersageRepository.festhalten] L'APP PORTE CE NOM EN TOUTES LETTRES : le Befund « Vorhersage gegen Ist » le pose sur son action (`anker: \"zwilling.vorhersage-festhalten\"`, vorhersageZwilling.js:126), et le panneau commun le rend sur le bouton (`data-anker={a.anker || \"zwilling.befund-aktion\"}`, ZwillingBefund.jsx:85). Le relevé ne le voit pas parce que le nom traverse une FONCTION (rechne → befund.aktion) avant la balise : preuve signée en deux moitiés. L'écran est la Diagnose (DiagnoseZwilling.jsx), sous zwilling:modul_verhalten_1213.",
+   "vocabulaire": "nom-du-code"
   }
  },
  "ce_qui_reste": {

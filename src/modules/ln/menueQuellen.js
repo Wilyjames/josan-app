@@ -2,7 +2,7 @@
 //  01.10.2026 · CLAUSE 305 (mission MENU-305) : LES SOURCES DU
 //  LEISTUNGSNACHWEIS POUR LES PASTILLES DU MENU.
 //
-//  Wilfrid : « les menu n ont pas de notification..c est pas normal », puis
+//  Proprietaire : « les menu n ont pas de notification..c est pas normal », puis
 //  « les menus c est incomplet..les notifications st manquantes ». La pastille
 //  « ln » du menu compte par `zaehlerFuerMenue` sur le monde `menueWelt` de la
 //  coque ; ce monde ne portait que `lnFehlt`, et les huit autres sources des

@@ -50,7 +50,7 @@ const ziel = arg("--ziel", ici);
  *  Elle est écrite ici en DONNÉES pour que les deux phases jouent la MÊME. */
 const SZENE = {
   mitarbeiter: [
-    { id: "m01", name: "M01 Dorian Hellmann" },
+    { id: "m01", name: "M01 Enno Sandmark" },
     { id: "m02", name: "M02 Emre Kaya" },
     { id: "m03", name: "M03 Jonas Weber" },
   ],

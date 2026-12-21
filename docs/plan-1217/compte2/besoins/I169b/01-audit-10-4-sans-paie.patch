@@ -1,0 +1,42 @@
+diff --git a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+index ec499283d1..2b8dbb8a41 100644
+--- a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
++++ b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+@@ -10,7 +10,16 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
+-import { describe, it, expect, afterEach } from "vitest";
++import { describe, it, expect, afterEach, vi } from "vitest";
++// I169b (compte 2, recette BUEHNE-KERN) : le banc zielPur importe l'original koordination/logic.js, qui tire la paie par roles.js
++// (→ lohnKontoProfile.js) et kraftstoff/logic.js (→ woche.js ; → verbrauchSchaetzung.js → einsatzsteuerung, unterkunft, maHeute… → 30 modules
++// de paie). Trois coupes suffisent (traceur _paieSpur, arrêt au nom : 0 paie atteinte) : les deux modules de paie REMPLACÉS PAR LEUR NOM
++// (factory vi.mock : jamais lus ni chargés, noms relevés chez les importeurs) et verbrauchSchaetzung.js (hors paie ; kraftstoff/logic.js:21
++// n'en prend que la constante, valeur relevée l.56). zieleDerPeriode n'utilise que periodenKey (dates.js#berlinTag) : la comparaison est intacte.
++// Contrôle : scripts/paie-garde.wache.mjs « [wache] N lectures, 0 paie ».
++vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // roles.js
++vi.mock("../../../../lib/woche.js", () => ({ weekEinsaetze: () => [], niemandVorOrt: () => false }));   // kraftstoff/logic.js:16
++vi.mock("../../../kraftstoff/verbrauchSchaetzung.js", () => ({ VERBRAUCH_SCHWELLE_STANDARD: 20 }));   // kraftstoff/logic.js:21
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+@@ -19,9 +28,11 @@ import { V2_ECRAN_MZ } from "../../ansicht/mz/schalter.js";
+ import { mzModell, kopieVerdikte, KOPIE_JETZT } from "../../ansicht/mz/modell.js";
+ import { tagesziel, ersterSchirm, PRIO_MAX } from "../erster.js";
+ import { HeuteZuerstBlock, mitAudit104 } from "../HeuteZuerst.jsx";
++import { PAIE } from "../../__tests__/_paieSpur.js";   // I169b : PAIE_NAME (même liste), testé AVANT toute lecture
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../..");
+ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
++const istPaie = (p) => PAIE.test(`/${p}`) || /(^|\/)lohn/i.test(p);   // I169b : un chemin de paie n'est jamais ouvert (dossier ni fichier)
+ const karte = (k) => schalterLeserSetzen(() => k);
+ afterEach(() => schalterLeserSetzen(null));
+ const HEUTE = "2026-12-14";
+@@ -171,6 +182,7 @@ describe("concept 10.4 · clé AUS = app identique (relais mitAudit104)", () =>
+     const treffer = []; const hz = [];
+     const gehen = (d) => { for (const e of fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true })) {
+       const p = `${d}/${e.name}`;
++      if (istPaie(p)) continue;   // I169b : filtré AVANT lecture
+       if (e.isDirectory()) { if (p !== "src/modules/v2/audit104" && e.name !== "__tests__") gehen(p); } else if (/\.(jsx?|mjs)$/.test(e.name)) {
+         const s = fs.readFileSync(path.join(WURZEL, p), "utf8");
+         if (s.includes("audit104/")) treffer.push(p);

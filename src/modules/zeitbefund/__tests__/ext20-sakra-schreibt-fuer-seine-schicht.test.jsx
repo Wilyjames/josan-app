@@ -1,6 +1,6 @@
 // ============================================================
 //  EXT-20 · Hotfix 3.5.2 (28.10.2026) — DER SAKRA SCHREIBT DIE ZEITERFASSUNG
-//  SEINER SCHICHT, DER LOHN-MANAGER PRÜFT (ordre de Wilfrid, Wortlaut) :
+//  SEINER SCHICHT, DER LOHN-MANAGER PRÜFT (ordre de Proprietaire, Wortlaut) :
 //   « le mitarbeiter a le droit d'écrire son Zeiterfassung mais ce serait
 //     geprüft par le Lohn-Manager qui peut le modifier à sa guise »
 //   « non, le Sakra est le chef de la Baustelle, il doit écrire les entrées

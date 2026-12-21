@@ -6,8 +6,9 @@
 // Cause : src/legacy/App.jsx `upLn` (≈ l.20516-20531) : aucun verrou entre le choix du fichier et `setLnForm(null)`.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const app = quelle();
 const a = app.indexOf("const upLn=async(ev)=>"); const upLn = app.slice(a, app.indexOf("setLnForm(null);};", a) + 18);
 
 describe("PR-ma-c-05 · un seul dépôt LN à la fois", () => {

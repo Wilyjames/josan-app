@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · ORDRE DE WILFRID (hotfix prod) — « je n'avais pas cliqué sur
+//  07.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — « je n'avais pas cliqué sur
 //  Plan senden ; j'ai mis une Schicht, puis j'ai démarré le Zwilling, changé
 //  la Schicht, Zwilling fertig : j'ai reçu une notification alors que je ne
 //  pouvais pas voir le plan. »
@@ -24,7 +24,7 @@ describe("Zwilling fertig — pas de cloche pour un plan non envoyé", () => {
     const pose = corps.indexOf("betroffen.set(");
     expect(juge).toBeGreaterThan(0);
     expect(juge).toBeLessThan(pose);
-    expect(corps).toMatch(/if\(!nm9\|\|!schichtFreigegeben\(\{tag:week\.tag,monday:week\.monday,name:nm9,waState\}\)\)return;/);
+    expect(corps).toMatch(/if\(!nm9\|\|\(!schichtFreigegeben\(\{tag:week\.tag,monday:week\.monday,name:nm9,maId:id,waState\}\)&&!wocheAnMaIdGesendet\(waState,week\.tag,id\)\)\)return;/);   // L1 (30.11, couche L1PLAN) : le même juge, nom OU maId de la case (constat M9 B6bis b)
   });
   it("le juge : semaine non envoyée → non ; envoyée → oui", () => {
     const tag = "2026-11-09";

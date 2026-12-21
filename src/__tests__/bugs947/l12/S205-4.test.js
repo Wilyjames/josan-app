@@ -37,7 +37,7 @@ beforeEach(() => {
 
 const monatSchliessen = async (monat) => {
   await sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: new Date().toISOString() } });
+    von: "Proprietaire", ts: new Date().toISOString() } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 };
 const leer = { maDokumente: [], dokumentTypen: [{ id: "t1", name: "BÜP", kategorie: "sonstiges" }],

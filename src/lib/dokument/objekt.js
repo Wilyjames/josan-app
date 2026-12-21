@@ -75,6 +75,8 @@
 //  `DOKUMENT_REFUS` et le `text` est de l'allemand d'écran.
 // ============================================================
 
+import { lnNummerFuerKopf } from "./lnNummerKopf1204.js";   // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS)
+
 /** Version du MODÈLE (pas du gabarit) : elle change quand la forme de l'objet
  *  change, pour qu'un document écrit par une version ancienne se reconnaisse. */
 export const DOKUMENT_MODELL_VERSION = 1;
@@ -191,7 +193,7 @@ export const DOKUMENT_REFUS = {
   schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
   kein_sakra_auf_den_schichten:
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
-  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.", freigabe_vor_unterschrift: "Erst nach der Freigabe durch das LN-Management wird unterschrieben — diese Fassung ist noch ein Entwurf.", ohne_zuordnung: "Erst zuordnen: ohne Baustelle und Leistungszeitraum wird ein Leistungsnachweis nicht angenommen.",   // P76 · QCM K10.6b, K10.3b (sous dokument:unterschrift_nach_freigabe, ln:annehmen_nach_zuordnung)
   nicht_freigegeben:     "Diese Fassung ist noch nicht zur Unterschrift freigegeben.",   // AUD-D08-401 (04.11.2026)
   vor_der_leistung:      "Vor dem ersten Tag des Leistungszeitraums wird der Leistungsnachweis nicht unterschrieben.",   // AUD-D08-420 (04.11.2026)
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
@@ -539,7 +541,7 @@ export function unterschriftEintrag(u) {
   if (!u || typeof u !== "object") return null;
   const bild = txt(u.bild);
   const e = {
-    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null,
+    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null, ...(txt(u.konto) ? { konto: txt(u.konto) } : {}),   // T41 (12.11) : le compte du signataire (signaturKonto.js) ; absent = aucune clé, comme hier
     zeit: txt(u.zeit), bild: bild.startsWith("data:image/") ? bild : "",
     geraet: txt(u.geraet) || null, von: txt(u.von) || null,
     // 01.10.2026 · concept LN digital §6.2 — LES TROIS PREUVES SERVEUR, et
@@ -595,11 +597,14 @@ export function normDokument(d) {
   return {
     id: txt(d.id),
     wurzel: txt(d.wurzel) || txt(d.id),
-    vorgaenger: txt(d.vorgaenger) || null,
+    vorgaenger: txt(d.vorgaenger) || null, ...(txt(d.folgeVon) ? { folgeVon: txt(d.folgeVon) } : {}),   // P75 · QCM D4 : der Folge-LN zeigt auf die signierte Fassung (folgeLn.js) ; nur wenn gesetzt (AUS ln:folge_ln : nie gesetzt)
     version: Number(d.version) > 0 ? Number(d.version) : 1,
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
     vorlageVersion: txt(d.vorlageVersion),
+    // OF-1 (03.12) · la variante de gabarit FIGÉE à la signature bureau (« infrago_buero ») ; nommée
+    // SEULEMENT quand elle est posée (absente = l'objet d'aujourd'hui, clé ln:projekt_buero_1203 AUS à l'octet).
+    ...(txt(d.variante) ? { variante: txt(d.variante) } : {}), ...(txt(d.lnNummer) ? { lnNummer: txt(d.lnNummer) } : {}), ...(txt(d.lnProjekt) ? { lnProjekt: txt(d.lnProjekt) } : {}), ...(d.lnProjekt && typeof d.lnSchicht === "string" ? { lnSchicht: txt(d.lnSchicht) } : {}),   // OF-1 : le numéro du LN Büro (attribué à la naissance, gardé par les versions) ; absent = aujourd'hui
     akte: txt(d.akte) || null,
     // 29.09.2026 · Wortlaut 246 — L'A-NUMMER D'UNE CHECKLISTE. Une Checkliste
     // appartient à UNE A-Nummer, et deux A-Nummern d'une même AKTE font deux
@@ -730,18 +735,20 @@ export function dokumentFeld(dok, name) {
   const inconnu = { bekannt: false, wert: null, schicht: null, herkunft: null };
   const n = txt(name);
   if (!n || !dok || typeof dok !== "object") return inconnu;
+  // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS = hier) : un en-tête « lnNr » vide se lit comme le numéro F/K/L/M du LN
+  const nrKopf = lnNummerFuerKopf(dok, n); const nrFeld = { bekannt: true, wert: nrKopf, schicht: null, herkunft: "lnNummer" };
   const F = dok.felder;
-  if (!F || typeof F !== "object") return inconnu;
+  if (!F || typeof F !== "object") return nrKopf ? nrFeld : inconnu;
   const f = F[n];
-  if (f == null) return inconnu;
+  if (f == null) return nrKopf ? nrFeld : inconnu;
   // Une valeur nue (le module a écrit `felder.akte = "AKTE-2026-0001"`) est
   // acceptée, mais SANS couche : elle ne vaut pas preuve, et `schicht` le dit.
   if (typeof f !== "object") {
     const v = typeof f === "string" ? f.trim() : f;
-    return v === "" || v == null ? inconnu : { bekannt: true, wert: v, schicht: null, herkunft: null };
+    return v === "" || v == null ? (nrKopf ? nrFeld : inconnu) : { bekannt: true, wert: v, schicht: null, herkunft: null };
   }
   const v = typeof f.wert === "string" ? f.wert.trim() : f.wert;
-  if (v == null || v === "") return inconnu;
+  if (v == null || v === "") return nrKopf ? nrFeld : inconnu;
   return {
     bekannt: true, wert: v,
     schicht: F2_SCHICHTEN.includes(f.schicht) ? f.schicht : null,
@@ -801,7 +808,7 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = 
 //
 //  « une fois que le leistungsnachweis a ete vorbereitet par l app..le
 //  leistungsnachweis manager peut modifier manuellement toutes les infos »
-//  (Wilfrid, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
+//  (Proprietaire, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
 //  chaque cellule de chaque feuille — heure, pause, lettre de fonction,
 //  remarque, colonnes de matériel — et la table du matériel.
 //
@@ -847,8 +854,8 @@ export function dokumentZelle(dok, tabelle, zeile, feld) {
   const T = dok.tabellen;
   const roh = T && typeof T === "object" ? T[t] : undefined;
   if (!Array.isArray(roh)) return inconnu;
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) return inconnu;
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) return inconnu;
   const r = roh[i];
   if (!r || typeof r !== "object") return inconnu;
   const leer = r.leer === true;
@@ -887,8 +894,8 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
   if (!Array.isArray(roh)) {
     return { refus: refus("unbekannte_tabelle", { tabelle: t, gelesen: roh === undefined ? null : "keine Liste" }) };
   }
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) {
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) {
     return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: zeile == null ? null : String(zeile), zeilen: roh.length }) };
   }
   const alt = roh[i] && typeof roh[i] === "object" ? roh[i] : null;
@@ -1068,7 +1075,7 @@ export function inhaltSpur(dok) {
  *  La version de départ n'est PAS modifiée (F4 : « toute régénération crée une
  *  version neuve reliée, jamais une réécriture »).
  */
-export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null } = {}) {
+export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null, freigabeMitnehmen = true } = {}) {   // P76 · QCM K10.16b : `freigabeMitnehmen: false` (ablage.js, AN dokument:freigabe_je_fassung) — la Freigabe ne passe plus à vN+1
   const d = normDokument(dok);
   if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
   if (!txt(id)) return { refus: refus("kein_feldname") };
@@ -1151,7 +1158,9 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
   const frei = letzteFreigabe(d);
-  if (frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {
+  // OF-1 (03.12) : un LN Büro (variante figée) repart SANS signature (plus haut) et donc sans Freigabe : la
+  // Freigabe d'un LN Büro suit la signature bureau, jamais une reprise. Sans variante : la règle d'hier.
+  if (freigabeMitnehmen && frei && !d.variante && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
     const text = `Freigabe übernommen aus v${d.version}`;
     neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
     neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];
@@ -1213,3 +1222,31 @@ export function geltendeFassung(kette) {
 }
 /** 29.10.2026 (Koordinator #36 6498153114 ④) : comparaison par unités de code (`<`/`>`), pas localeCompare — le même ordre sur chaque appareil. */
 function vgl(x, y) { return x < y ? -1 : x > y ? 1 : 0; }
+
+// l-revue-b · n°48 — repliée en fin de fichier (règle de forme s-lib37) ; déclaration de fonction : remontée, utilisable plus haut.
+/**
+ *  l-revue-b (11.11.2026) · n°48 — L'INDICE D'UNE LIGNE, jugé en UN endroit.
+ *
+ *  Une ligne est un INDICE, ou elle n'est pas : un entier ≥ 0, ou son écriture
+ *  en chiffres (l'écran envoie parfois `"1"`). Rend `null` pour tout le reste.
+ *
+ *  POURQUOI CE CORPS EXISTE. Les deux lectures de la maison faisaient
+ *  `Number(zeile)` — et `Number("")`, `Number(null)`, `Number(false)`,
+ *  `Number([])` valent **0**. Une demande qui ne nommait PAS sa ligne
+ *  désignait donc la PREMIÈRE ligne de la feuille. `korrekturPruefenAlle` en
+ *  faisait un ordre d'écriture silencieux sur les heures d'un salarié nommé
+ *  (mesuré sur un vrai FWD) ; ici, un `0` au lieu d'un refus.
+ *
+ *  La BORNE de la table n'est pas jugée ici : `zeilenIndex` dit la FORME, et
+ *  l'appelant dit l'EXISTENCE (`i >= roh.length`), parce qu'il est le seul à
+ *  savoir combien de lignes il a. Mais la forme, elle, n'a qu'un corps : deux
+ *  copies d'une règle finissent par différer.
+ */
+export function zeilenIndex(v) {
+  if (typeof v === "number") return Number.isInteger(v) && v >= 0 ? v : null;
+  if (typeof v !== "string") return null;
+  const s = v.trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) ? n : null;
+}

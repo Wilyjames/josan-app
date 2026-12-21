@@ -50,7 +50,7 @@ const REST = Array.from({ length: 7 }, (_, i) => ({
 //  ajouter d'un clic ». C'est donc un RÉGLAGE de la maison, pas un défaut de
 //  code : ce banc ne se l'arroge pas. Il joue le geste avec `einsatzleiter`,
 //  qui tient le Postfach du chantier, et prouve au passage que `material` est
-//  refusé aujourd'hui — pour que la décision de Wilfrid porte sur un fait.
+//  refusé aujourd'hui — pour que la décision de Proprietaire porte sur un fait.
 const OHNE_RECHT = ["statistiker", "unterkunft", "fahrgemeinschaft", "material"];
 
 const dossier = (k) => (MEM[BAUSTELLENFOTOS_KEY] || {})[k] || [];

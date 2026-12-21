@@ -18,7 +18,7 @@ export const GRUPPE_NAME = "Dispo";
 /** KOMM-12 : le nom AFFICHÉ du groupe tant que personne ne l'a changé — « Dispo » est son nom INTERNE
  *  (GRUPPE_ID = "gruppe:dispo") et, dans la liste, un groupe de Team s'appelle déjà « Dispo ». */
 export const GRUPPE_ANZEIGE = "Ganzes Team";
-/** Was im Gruppen-Faden geschrieben werden kann (Wilfrid : Text, Emojis, Reaktionen, Antworten, Audio). */
+/** Was im Gruppen-Faden geschrieben werden kann (Proprietaire : Text, Emojis, Reaktionen, Antworten, Audio). */
 // Décision coordination 06.11 : Nachricht, Sprachnachricht, Empfehlung, Verweis — jamais Aufgabe, Frage, Erinnerung
 // (non proposées au composer ; refusées par dispo_gruppe_senden, 20261106150100).
 export const GRUPPE_ARTEN = Object.freeze(["nachricht", "audio", "empfehlung", "verweis"]);
@@ -81,7 +81,7 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
   return { nachrichten, mitglieder, stumm: !!r.stumm, profil: gruppeProfil(r.gruppe) };
 }
 
-/** KOMM-12 (ordre de Wilfrid : photo et nom d'un groupe) — le profil du groupe Dispo.
+/** KOMM-12 (ordre de Proprietaire : photo et nom d'un groupe) — le profil du groupe Dispo.
  *  Le serveur ne le rend QUE si 20261109100000 est posée ; sans elle on garde le nom d'avant,
  *  aucune photo, et personne ne peut l'ouvrir : l'écran marche exactement comme avant. */
 export function gruppeProfil(roh) {

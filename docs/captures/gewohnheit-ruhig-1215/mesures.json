@@ -1,0 +1,141 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "breite": 1440,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 172490,
+   "planAufRem": 37.85,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 74.6650390625,
+    "gewohnheitRem": 41.125,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 6 Abweichungen von der Gewohnheit Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen.",
+    "gewohnheitTitel": "KW 51: 6 Abweichungen von der Gewohnheit",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 36.8134765625,
+    "gewohnheitRem": 3.7734375,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (nicht gemessen) Liste zeigen Details",
+    "gewohnheitTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "anDetailsTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden"
+  },
+  {
+   "name": "plan-1440-sombre",
+   "breite": 1440,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 172490,
+   "planAufRem": 37.85,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 74.6650390625,
+    "gewohnheitRem": 41.125,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 6 Abweichungen von der Gewohnheit Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen.",
+    "gewohnheitTitel": "KW 51: 6 Abweichungen von der Gewohnheit",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 36.8134765625,
+    "gewohnheitRem": 3.7734375,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (nicht gemessen) Liste zeigen Details",
+    "gewohnheitTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "anDetailsTitel": null
+  },
+  {
+   "name": "plan-390-clair",
+   "breite": 390,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 176515,
+   "planAufRem": 59.01,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 121.5771484375,
+    "gewohnheitRem": 64.7294921875,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 6 Abweichungen von der Gewohnheit Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen.",
+    "gewohnheitTitel": "KW 51: 6 Abweichungen von der Gewohnheit",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 62.5703125,
+    "gewohnheitRem": 6.22265625,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details",
+    "gewohnheitTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 390,
+    "iw": 390
+   },
+   "anDetailsTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden"
+  },
+  {
+   "name": "plan-390-sombre",
+   "breite": 390,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 176515,
+   "planAufRem": 59.01,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 121.5771484375,
+    "gewohnheitRem": 64.7294921875,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 6 Abweichungen von der Gewohnheit Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen.",
+    "gewohnheitTitel": "KW 51: 6 Abweichungen von der Gewohnheit",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 62.5703125,
+    "gewohnheitRem": 6.22265625,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details",
+    "gewohnheitTitel": "KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden",
+    "alleZeigen": "Alle zeigen (7)",
+    "sw": 390,
+    "iw": 390
+   },
+   "anDetailsTitel": null
+  }
+ ]
+}

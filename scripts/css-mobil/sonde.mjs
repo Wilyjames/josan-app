@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · LOT css-mobile — LA SONDE DU TÉLÉPHONE.
 //
-//  Ordre de Wilfrid (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
+//  Ordre de Proprietaire (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
 //  Mitteilungen de la Dispo à 412 px montre six défauts (titre coupé, barre
 //  KW qui recouvre, double défilement, badges irréguliers, bas sous la barre
 //  de navigation, « 99+ » qui déborde), puis tour de tous les écrans
@@ -31,10 +31,11 @@
 //          [--titel]  (titres de toutes les vues du menu, 360 à 620 px, clair)
 //  Code de sortie : 0 = vert, 1 = au moins un rouge, 2 = sonde cassée.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); };
 const BASIS = arg("url", "http://localhost:5199");
@@ -222,7 +223,7 @@ async function main() {
     try {
       let sichten = f.sichten;
       if (sichten === "menue") { await rolleOeffnen(p, f.rolle); sichten = await p.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]); }
-      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
+      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
       else if (!TITEL) { await rolleOeffnen(p, f.rolle); await thema(p, f.th); sichten = sichten || await p.evaluate(() => ["", ...[...document.querySelectorAll(".mobbar [data-view]")].map((e) => e.getAttribute("data-view"))]); }
       for (const v of sichten) {
         if (v && v.startsWith("#")) { await p.evaluate((a) => { const e = document.querySelector(`.tabbar [data-anker="${a}"]`); if (e) e.click(); }, v.slice(1)); await warte(p, 1800); }

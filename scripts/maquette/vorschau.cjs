@@ -8,7 +8,8 @@
 // une police de repli fausserait les mesures d'écart (défaut signalé par B).
 // 08.11.2026 (B1, ajout, les positionnels restent ceux de A1) : --stil </src/…css|js> (style de plus), --element <sél>
 //   (capture de cet élément seul), --viewport LxH (= largeur hauteur), --dsf <n> (= échelle), --app-schrift ja (sans effet).
-const { chromium } = require("playwright");
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../lib/playwright-garde.mjs");
 const [, , comp, png, ...rest] = process.argv;
 const pos = []; const opt = {};
 for (let i = 0; i < rest.length; i++) {

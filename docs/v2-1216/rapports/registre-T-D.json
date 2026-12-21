@@ -1,0 +1,659 @@
+{
+ "fichiers": {
+  "scripts/v2-gedaechtnis/gedaechtnis-lesen.mjs": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tête des règles (nurLesend, colonnes minimales sans grund/von, aucun env imprimé, « Prod nicht gelesen ») ; imports des lecteurs purs register/profil/nachspielen/nutzen ; garde SCHREIBEND par mots-clés après effacement des littéraux ; ABFRAGEN figées : table statistik_entscheidungen sans texte libre (profil calculé en SQL, paie exclue et seulement comptée), verlauf avec mit_grund booléen, ancienne clé app_state, spur 180 j sans grund, kette/verlauf 182 j ; vérification au chargement que chaque requête est lecture seule."
+    ],
+    [
+     42,
+     78,
+     "auswerten : la table l'emporte si elle a des lignes ou un compte paie, sinon app_state ; agrégats par profil sans id/nom/montant (gewinn → « keiner ») ; rejeu Q6 via wochenRejeu avec glied choisi ; nutzen limité à key/stand ; texte « Tabelle leer, Schlüssel app_state fehlt » distinct de non lu. prodLesen : import dynamique de sql-mondes, refus sans refs.production, chaque requête re-vérifiée nurLesend, erreurs expurgées d'hôtes/URL/Bearer. Risque : registre vide en prod rend 0 profils, ce qui est un « gelesen, leer » et pas un faux 0."
+    ],
+    [
+     79,
+     93,
+     "CLI : arguments --clé=valeur ; zeitpunkt par défaut = maintenant − 7 jours (horloge machine, acceptable pour un script) ; --lesen-aus lit un JSON de test, --prod passe par prodLesen et imprime « Prod nicht gelesen: … » avec exit 0 ; sans argument usage + exit 2 ; sortie JSON d'agrégats uniquement, aucun fichier écrit."
+    ]
+   ]
+  },
+  "src/modules/v2/autonomie/index.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Point d'entrée L7 lecture seule : réexporte zulaessigkeit.js et katalog.js ; mentionne la clé concept:v2_autonomie_1216 livrée AUS et qu'aucun écran ne l'importe (vérifié par le test de pureté)."
+    ]
+   ]
+  },
+  "src/modules/v2/autonomie/katalog.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "katalogStand (§14.5, R56) : réglage ≠ geste ≠ résultat ; INVENTAR_1214 témoin 765/661/104 avec répartition par bereich (somme 661) et raisons des 104 (projekte 52, eigene 38, lohn 14) ; entrée = lecture déjà faite, sortie texte allemand ; trace du jour absente → « nicht gelesen », jamais 0 ; stimmig = allein+bleiben==eintraege. Pur, aucune lecture."
+    ]
+   ]
+  },
+  "src/modules/v2/autonomie/zulaessigkeit.js": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     48,
+     "En-tête des sources reproduites sans import (autopilot.js clés/domaines/REGEL, migrations 120200/120400/160200/20261201001000, selbst.js, stufe5, tauschAuto.js:21, INTERFACE-1214) ; constantes MEISTER, 8 DOMAENEN, EIGENE_BEREICHE zentral/projekte, BEREICH domaine→bereich, STANDARD_STUFE 2, EINSPRUCH 24 Std., LOHN_SATZ ; regex LOHN/LEXOFFICE/TAUSCH ; vertragsModus 1–2 vorschlag, 3 nach_ja, 4–5 allein."
+    ],
+    [
+     49,
+     100,
+     "effektiveStufe : réglage du bereich, sinon global (sauf projekte), sinon 2 ; niveau 5 sans stufe5Verfuegbar plafonné à 4 (gedeckelt) ; Netz signale son échelle propre 0–3. gesteZulaessig commence par la paie : domaine lohn ou id de paie → « Lohn: immer Stufe 1, menschlich » rendu AVANT toute lecture de lage (aucune donnée de paie lue) ; noetig par défaut 4."
+    ],
+    [
+     101,
+     141,
+     "Points ① à ④ : geste inconnu, Lexoffice jamais automatique (anciennes annonces et réactivation de clé sans valeur d'accord), tausch_eintragen bloqué ; droit du responsable/exécutant, délégation expirée, version ; carte non lue, maîtresse et clé de domaine (netz = maîtresse seule) ; niveau non lu, niveau 5 non forçable, ≤ 2 propose seulement ; toute source non « gelesen » bloque."
+    ],
+    [
+     142,
+     164,
+     "Point ⑤ : opposition reçue, Ja exigé pour la version au niveau 3, client/irréversible = annonce + délai 24 Std. avant Date.parse(jetzt) ; ⑥ simple indication (rien n'est démarré) ; blocages triés par point, texte allemand « Könnte von allein laufen » / « Läuft nicht von allein · … weitere Gründe » ; ausgefuehrt toujours false. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js": {
+   "lignes": 166,
+   "tranches": [
+    [
+     1,
+     55,
+     "Banc L7 sans aucun import de l'app : lit le TEXTE de lib/autopilot/autopilot.js, stufe5/stand.js, selbst/selbst.js (ces modules tirent la paie transitivement) ; darfReferenz recopie autopilotAn/Stufe/Darf et le test vérifie que ces lignes existent mot pour mot ; concordance des clés, domaines, REGEL, STUFE5 et des bereiche ; même verdict que autopilotDarf(d,4) sur cinq cartes et quatre domaines."
+    ],
+    [
+     56,
+     134,
+     "§14.6 : geste admissible mais non exécuté, blocages ordonnés 2→5, origine du niveau (bereich/global/défaut, projekte ignore global, Netz 0–3), Ja par version au niveau 3, délai 24 Std. client, zentral sans clé de domaine. R59 : Lexoffice bloqué à tous niveaux malgré vieille annonce et réactivation, geld_1214 aus, paie via Proxy piège prouvant qu'aucun champ de lage n'est lu, niveau 5 non forçable, tausch non inscrit."
+    ],
+    [
+     135,
+     166,
+     "R56 : katalogStand 765/661/104, 0 exécution, trace non lue → « nicht gelesen », sommes de l'inventaire. R33 : carte et niveaux non lus bloquent ; aucune fonction async, aucun rpc/fetch/insert dans les sources ; pureté transitive via reinheit (erlaubtUnter v2) et aucun fichier hors v2 n'importe v2/autonomie."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/index.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Point d'entrée L6 : constante GEDAECHTNIS_SCHLUESSEL concept:v2_gedaechtnis_1216 (AUS) et réexport de wochen, beweis, nachspielen, kette, dossierBezug, profil, lektion, assistent, nutzen et lesen/register ; pas de collision de noms exportés constatée (pas de doublon d'export entre modules)."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/dossierBezug.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Adaptateur vers T-A (v2/dossier/entscheidung.js) : réexporte entscheidungsId/operationsId/operationsSchluessel/OP_STATUS/PHASEN sans copie ; ajoute des lectures pures : zeitMinute (ISO→minute), belegtZeit (première réponse « bestaetigt » datée), istBelegt, gehoertZu (même format d'id que T-A), istVersuch (≠ geplant), zielSchichten, normBeobachtung (minuten ≥ 0 sinon null). En-tête ligne 2 dit « ce n est » sans apostrophe (coquille de texte, sans effet). — CORRIGÉ après lecture (dfa4b85621) : apostrophe du commentaire"
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/kette.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Relie Hebel du Regelkreis et registre économique avec les mêmes niveaux de preuve : REGISTER_STATUS recopié de wirtschaft.js:357 (égalité vérifiée par test sur le texte), registerAussage traduit le statut en mots de preuve (Umgesetzt = « als umgesetzt gemeldet », pas une exécution), gedaechtnisDossier combine beweisLesen, registerAussage et hebelBewerten et ajoute deux avertissements en allemand."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/beweis.js": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     76,
+     "Niveaux de preuve 15.1 (six STUFEN) ; einmalJeSchluessel dédoublonne par schluessel T-A en gardant l'attestée ; beweisLesen : opérations du dossier, observations après stichtag, « gezielt » seulement sur Schicht visée ET après la première exécution attestée, le reste « nebenbei » ; effet estimé exige exécution + méthode + période ; résultat économique exige exécution attestée ; zugeschriebenMinuten jamais issu des réponses observées."
+    ],
+    [
+     77,
+     133,
+     "beweisText en Std. via stundenText, « kein Gewinn zugeschrieben » par défaut ; hebelBewerten (R21) : recul de l'écart affiché, stufe vorschlag_offen sans exécution, gewinn toujours null ; nachfassZaehlen (§14.7) : tentatives ≠ dossiers, belegt, dernière confirmation, mitAntwort = pruefung.beobachtet mesuré, clos seulement en phase abgeschlossen, texte allemand."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/wochen.js": {
+   "lignes": 213,
+   "tranches": [
+    [
+     1,
+     62,
+     "Alignement Q6 (§15.1, essai 5, R46/R47) : diagnostic du défaut q6/wirkung.js:26/:18/:43 (filtrage sans date, alignement par la fin) ; réutilise l0/regeln.js wochenPaare et zeit/lesen/ketteWoche.js ; wochenSchluessel jahr-Wkw|umfang ; serieNormalisieren : une entrée par semaine/périmètre, révision la plus haute gagne et l'autre est rendue."
+    ],
+    [
+     63,
+     132,
+     "wochenPaare : jointure par périmètre puis R-A, exclusions nommées (a/b/beide nicht gemessen, anderer_umfang) ; zusammenhangAusgerichtet : non mesurable si plusieurs périmètres, < 4 paires ou série constante, sinon r de R-A et texte prudent « kein Beleg für eine Wirkung » ; reihenAusHistorie = lecteur R-A + umfang (semaine sans maillon 1 > 0 exclue, null ≠ 0)."
+    ],
+    [
+     133,
+     213,
+     "Ancienne méthode versionnée METHODE_ALT (réplique de q6/wirkung.js sans date, slice(-12), alignement par la fin, R2) ; wirkungAusgerichtet : aval touché si r ≥ 0,5 sur ≥ 4 paires, liens négatifs à part, sinon non mesuré ; methodenVergleich liste les maillons « zu prüfen » (gegenläufig, nicht messbar, unter Schwelle), autonomErlaubt false. Les liens 0 ≤ r < 0,5 ne figurent dans aucune liste de wirkungAusgerichtet (voulu, mais non signalé)."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/nachspielen.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     51,
+     "Rejeu §13/§15.1 sur les faits de R-A (fakt, wissenAm, korrekturenNach) ; piège réel q7b:212 (korrigieren réécrit geschrieben_am=now()) documenté ; zeileAlsFakten : réception d'origine = geschrieben_am seulement s'il précède la première correction, sinon inconnue ; corrections chaînées par ersetzt ; widerspruch si dernière correction ≠ valeur du jour ; vorher null reste « nicht gemessen »."
+    ],
+    [
+     52,
+     89,
+     "wertZumZeitpunkt : instant illisible → bekannt false ; avant la première correction avec réception perdue → bekannt null, valeur d'avant, eingangUnbekannt ; sinon wissenAm de R-A (dernier fait reçu) et nombre de corrections postérieures. wocheZumZeitpunkt : par maillon, corrections filtrées par montag+glied, listes korrigiert/unbekannt/unsicher et texte allemand « Stand zur Entscheidung »."
+    ],
+    [
+     90,
+     116,
+     "wochenRejeu : groupe les lignes par lundi, reconstruit les lignes « damals » (inconnues exclues, réception inconnue gardée et comptée) et « heute », puis methodenVergleich sur les deux ; texte « n Wochen nachgespielt · … damalige Aussage prüfen », autonomErlaubt false. Pur : aucune lecture de base."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/lesen/register.js": {
+   "lignes": 112,
+   "tranches": [
+    [
+     1,
+     47,
+     "Lecteur PUR du registre réel et de la trace Autopilot (aucun import ; statistik/entscheidungen.js non importé car il tire la paie) ; constantes recopiées : clé state:statistik_entscheidungen, BEREICH_PROFIL (entscheidungen.js:31), STANDARD_PROFIL einsatzleiter, six PROFILE connus, GESCHLOSSEN ; sicheresId ; profilVon n'utilise verantwortlich que s'il a la forme d'un profil, sinon routage par bereich."
+    ],
+    [
+     48,
+     90,
+     "registerLesen : JSON ou objet, forme attendue sinon « nicht gelesen » ; bereich lohn compté et jamais lu ; sortie sans nom/chantier/texte libre (notiz → booléen mitGrund) ; geld : geplant = somme des potentiels ou null (un potentiel 0 réel devient null, donc « nicht gemessen »). spurLesen : ne reprend pas grund, profil dispo:* sinon défaut, objekt seulement si identifiant, anzahl = cloches pour planungsfall_erinnert."
+    ],
+    [
+     91,
+     112,
+     "registerAusTabelle : adapte les lignes de public.statistik_entscheidungen/verlauf (migration 20260912220000:449-495) au même assainissement ; wirkung JSON texte parsée ; verlauf regroupé par entscheidung_id ; compte paie = lohnAnzahl + lignes lohn reçues ; quelle « tabelle » et texte allemand du nombre lu."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/profil.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     45,
+     "Mémoire PAR PROFIL « Was du entschieden hast und was daraus wurde » (§15.1, §14.5, §14.7) : registre = déclarations humaines (Umgesetzt → ausfuehrung_gemeldet, résultat saisi → ergebnis_gemeldet), gewinn toujours null ; SPUR_ART planungsfall_erinnert en Glocken (cas non mesurés), tausch_umgesetzt en Anträge ; euro formaté de-DE ; leer() initialise les compteurs à 0 avant agrégation."
+    ],
+    [
+     46,
+     97,
+     "profilGedaechtnis : filtre de période en minutes, agrégation par profil, compteurs offen/abgelehnt/gemeldet/geschlossen/unbekannt, geld cumulé seulement si présent sinon « nicht gemessen » ; actes automatiques comptés avec objets distincts ; phrases allemandes en « du » (registre non lu, rien décidé, actes automatiques, aucun gain attribué). « offen » inclut le statut « Entschieden » (décidé mais non mis en œuvre), libellé discutable."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/lektion.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Fiche de leçon §15.2 : champs requis listés dans fehlt, responsable = profil connu sinon null ; cas non comparables, non clos ou sans donnée exclus et nommés (jamais des succès) ; effet médian/p10/p90 en Std., dispersion seulement à partir de 5 cas. schwelleAnpassen : vorschlag → nachgespielt → beobachtet, ancienne valeur gardée, autonomErlaubt false, adoption par un humain selon les niveaux."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/assistent.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     43,
+     "Logique §15.3 sans UI ni modèle : trois intentions et six FRAGETYPEN avec calcul et réponse attendus. BUG : absichtErkennen ligne 33 utilise \\b devant « üben »/« übung » ; en JS \\b est ASCII, donc « Üben wir das » ou « Eine Übung » rendent « frage » au lieu de « uebung » (vérifié avec node). frageTyp rend null si rien ne correspond (aucun calcul inventé). — CORRIGÉ après lecture (dfa4b85621) : \\b remplacé par (^|[^a-zäöüß]), « Üben »/« Übung » → uebung, test ajouté"
+    ],
+    [
+     44,
+     91,
+     "antwortRahmen : date/périmètre/source/calcul obligatoires sinon « nicht gelesen », chiffres gardés seulement si quelle « motor », les autres retirés et listés ; anwendungPruefen passe par gesteZulaessig de v2/autonomie, n'exécute jamais ; kontextBehalten filtre par ids autorisés ; nachEntscheidungAntworten relit le dossier T-A via beweisLesen et compte les étapes ouvertes. Coquille : « 1 offene Schritt » (ligne 88) au lieu de « 1 offener Schritt ». — CORRIGÉ après lecture (dfa4b85621) : « 1 offener Schritt »"
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/nutzen.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Les dix indicateurs §18.6 avec calcul et donnée manquante ; mesurés depuis la mémoire : rappels (nachfassZaehlen), prévisions (fehlerMasse R-A), Autopilot (actes tausch + Glocken, « teilweise »), économie (registre gemeldet, écart erreicht−geplant) ; sans référence décrite pas de comparaison. Risque : dossiers = [] (tableau vide) donne « teilweise » avec 0 tentatives (ligne 36-38), un zéro de lecture vide plutôt que « nicht gemessen ». — CORRIGÉ après lecture (dfa4b85621) : dossiers vide → erinnerungen reste « nicht gemessen » (« Keine Dossiers im Zeitraum »), plus de « teilweise » avec 0"
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/__tests__/beweis.test.js": {
+   "lignes": 223,
+   "tranches": [
+    [
+     1,
+     81,
+     "Banc sans import d'app : lit le texte de regelschleife.js et wirtschaft.js ; dossierMit construit de vrais dossiers T-A ; alignement des ids/champs T-A ; R21 : état « wirkt » de la boucle en données (vérifié contre le texte source), aucun gain sans exécution, envoi sans réponse non attesté, confirmations spontanées « nebenbei »."
+    ],
+    [
+     82,
+     152,
+     "Exemple §15.1 75 Std. (39 ciblées, 8 hors intervention, effet estimé seulement avec méthode et période) ; résultat économique seulement avec exécution attestée, Umgesetzt ≠ exécution ; REGISTER_STATUS égal au texte de wirtschaft.js ; R56 : tentatives ≠ dossiers, même requête comptée une fois, exemple 12/10/9/6/4."
+    ],
+    [
+     153,
+     223,
+     "Rejeu : faits R-A à quatre dates, piège q7b:212 vérifié sur le texte de la migration (réception perdue → bekannt null), R24 avec réception connue, semaine rejouée à l'heure de décision, prognoseGegenIst de R-A (trois écarts non additionnés), six semaines réelles inventées rejouées : ancienne méthode +1, alignée −1, « 1 damalige Aussage prüfen »."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/__tests__/wochen-q6.test.js": {
+   "lignes": 140,
+   "tranches": [
+    [
+     1,
+     77,
+     "Essai 5 sans import de q6/wirkung.js (vérification sur son texte : MIN_WOCHEN, SCHWELLE, slice(-n), slice(-12), R2) ; réplique ancienne donne +1 vers maillon 5, méthode alignée −1 sur 4 paires S2–S5 avec exclusions nommées ; methodenVergleich liste le maillon 5 ; séries identiques au lecteur R-A et r identique à R-A et au Pearson de référence."
+    ],
+    [
+     78,
+     140,
+     "R46 : −1 quel que soit l'ordre de réception. R47 : zéro mesuré gardé, absence écartée après jointure, trois paires → non mesurable sans r, série constante, semaine 45 de deux années non jointe, année ISO W53, périmètres séparés, révision rendue, null distinct de 0 dans reihenAusHistorie."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/__tests__/reinheit.test.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Pureté L6 : index.js sans supabase/réseau/stockage, hors v2 seulement autopilotRessourcen/planer.js et inventar.js (via T-A), aucun fichier de paie dans la chaîne (regex keine-lohn) ; les tests du lot n'importent rien hors v2 ; aucun fichier hors v2 n'importe le lot ; aucun import lohn/AbwesenheitenView dans les sources."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/__tests__/lesen-skript.test.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Lecteur nurLesend testé en processus fils sur fixture inventée : table prioritaire, paie comptée (2), profils einsatzleiter/kraftstoff, rejeu Q6 6 semaines avec maillon 5 gegenläufig, aucun nom/id/montant/€ en sortie ; toutes les ABFRAGEN lecture seule, quatre écritures refusées, aucune colonne nominative ; sans argument exit ≠ 0, sans adresse prod « Prod nicht gelesen »."
+    ]
+   ]
+  },
+  "src/modules/v2/gedaechtnis/__tests__/register-profil.test.js": {
+   "lignes": 200,
+   "tranches": [
+    [
+     1,
+     72,
+     "Registre inventé avec un nom fictif qui ne doit jamais ressortir ; concordance sur le texte source d'entscheidungen.js (clé, BEREICH_DROLE, défaut einsatzleiter, profils connus) et de wirtschaft.js (statuts clos) ; assainissement, paie non lue, id illisible écarté ; profilVon ; forme des migrations 130000/130100 et spurLesen sans grund."
+    ],
+    [
+     73,
+     134,
+     "§15.1 par profil : niveaux de preuve du registre, profils séparés, Glocken vs Fälle, montants « nur mit Geldsicht », chefin absent car sa seule décision était en paie, phrases exactes, non lu ≠ 0, filtre de période. §15.2 : exclusions nommées, dispersion insuffisante, responsable profil, seuil rejoué/observé non adopté seul."
+    ],
+    [
+     135,
+     200,
+     "§15.3 : trois intentions (cas testés ne couvrent pas « Üben »/« Übung », d'où le bug non vu), six types, cadre de réponse et chiffres sans source retirés, circuit d'autorisation et paie humaine, contexte filtré, type 6 via dossier T-A. §18.6 : dix indicateurs « nicht gemessen » sans données, mesures partielles depuis spur/registre/prévisions. — CORRIGÉ après lecture (dfa4b85621) : attentes mises à jour (offener, Üben/Übung, erinnerungen nicht gemessen)"
+    ]
+   ]
+  },
+  "src/modules/statistik/entscheidungen.js": {
+   "lignes": 452,
+   "tranches": [
+    [
+     1,
+     60,
+     "En-tête et imports : storage.js (sGet/sSet), backendFlag.js, notifications, wirtschaft.js — chaîne transitive vers la paie (constat T-D : jamais importer ce module, seulement lire son texte). Clé ENTSCHEIDUNG_KEY state:statistik_entscheidungen, BEREICH_DROLE (lohn→chefin, unterkunft→verwaltung), WIRKUNG_MESSBAR_STATUS, rid(), melde() vers notificationsRepository."
+    ],
+    [
+     61,
+     120,
+     "Forme du registre {id, baustelle, problem, massnahme, verantwortlich, bereich, kostenAktuell, potenzial*, frist, vertrauen, status, erreicht, wirkung, verlauf[{status, ts, von}], ts} ; vorschlagen déduplique un « Vorgeschlagen » identique, écrit app_state via sSet, logEreignis ; cloche dispo:<verantwortlichDrole|BEREICH_DROLE|einsatzleiter> — verantwortlichDrole n'est PAS stocké, T-D ne peut que rejouer BEREICH_DROLE ; verantwortlich est du texte libre (souvent un nom)."
+    ],
+    [
+     121,
+     170,
+     "statusSetzen : « Wirkung bestätigt »/« Ohne Wirkung » interdits par clic (seulement par mesure), Abgelehnt exige une notiz, idempotence par clientRequestId rangé dans verlauf ; « Umgesetzt » est donc une déclaration humaine par clic, aucune attestation de module — T-D le classe « Ausführung gemeldet »."
+    ],
+    [
+     171,
+     240,
+     "korrigieren : seulement en « Vorgeschlagen », motif obligatoire, patch des champs saisis, bereich/vertrauen gardent leur défaut, garde ST-10 ; ajoute au verlauf une ligne status « Vorgeschlagen » avec notiz « Korrektur: … » — risque pour T-D : une ligne Vorgeschlagen du verlauf n'est pas forcément une nouvelle proposition ; logEreignis vorher/nachher avec euros."
+    ],
+    [
+     241,
+     310,
+     "Avis de correction : destinataires dispo:statistiker, le profil du domaine ET le texte brut verantwortlich (ancien et nouveau) — donc un nom peut servir d'adresse ; wirkungErfassen : montant ≥ 0 obligatoire, idempotence clientRequestId, commentaires S191 sur la mesure d'une décision non mise en œuvre."
+    ],
+    [
+     311,
+     380,
+     "wirkungErfassen : refuse hors WIRKUNG_MESSBAR_STATUS, sous-montants ≥ 0, wirkungBewerten (≥ 60 % du prévu → Wirkung bestätigt), une rectification exige une notiz, status = urteil, verlauf + logEreignis en euros ; entscheidungRepository sérialisé avec torWache entscheidung/entscheidung_vorschlag ; début des Wirtschaftsregeln (setzen, bornes)."
+    ],
+    [
+     381,
+     452,
+     "Wirtschaftsregeln : setzen vérifie l'échelle fusionnée, écrit state:statistik_wirtschaftregeln, journal ; zuruecksetzen efface la clé avec motif et cloche statistiker/chefin ; interrupteur ST-10 statistik.korrektur_nur_geaendert lu via schalterAn (backendFlag). Aucun lien registre → opération module : ausfuehrung_belegt reste non mesurable depuis ce registre."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q6/wirkung.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     27,
+     "Q6 wirkt-auf mesuré : MIN_WOCHEN = 4, SCHWELLE = 0,5, korrelation() aligne PAR LA FIN (slice(-n), l.18) et reihe() (l.26) jette les dates et les non-mesurés puis garde les 12 dernières — c'est le défaut d'alignement que T-D réplique en « alte Methode » versionnée."
+    ],
+    [
+     28,
+     48,
+     "wirkungGemessen : sous hotfix:wirkung_datum_1215 délègue à wirkungDatiert ; sinon compare q.slice(-n) et z.slice(-n) (l.43) : S1–S5 contre S2–S6 donne r = +1 au lieu de −1. Le fichier importe wirkungDatum.js → backendFlag (chaîne vers la paie) : T-D ne l'importe pas, il vérifie le texte."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q6/wirkungDatum.js": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     57,
+     "Hotfix 15.12 (clé hotfix:wirkung_datum_1215, lue via backendFlag.schalterAn) : chaque série garde ses lundis en propriété non énumérable `wochen` ; datiert() rend [{montag, wert}] ; gemeinsam() joint par lundi seulement (sans année ISO ni périmètre explicites, le lundi complet sert de clé)."
+    ],
+    [
+     58,
+     114,
+     "wirkungDatiert : jointure par lundi, zuWenig/flach nommés (R47), mais une corrélation négative n'est ni rendue ni signalée (seul r ≥ SCHWELLE entre dans aval) ; querwirkungDatiert et querWirkungDatiert (taux de transmission joints par date). T-D rend en plus les liens gegenläufig et les révisions d'une même semaine."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q1Konzept/regelschleife.js": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     47,
+     "Boucle de régulation Q1 (clé zwilling:q1_konzept_1213) : mémoire localStorage zwilling:q1_regelschleife, imports stundenKette/leitstand ziele/aktoren ; besterHebel choisit l'option au plus grand poids qui aide le goulot, gliedHebel le levier du ch. 11 par profil (GLIED_VIEW 6 = lohnmonat, vue seulement)."
+    ],
+    [
+     48,
+     96,
+     "schleifeSchritt : « wirkt » dès que l'écart passe sous start_luecke (l.69), sans aucune exécution attestée — risque repris par T-D (hebelBewerten : kein Gewinn zugeschrieben) ; wirkt_nicht après 3 mesures ; schleifeStarten (l.85) pose gestartet/start_luecke ; schleifeLesen/Schreiben écrivent localStorage (non pur)."
+    ]
+   ]
+  },
+  "src/lib/autopilot/autopilot.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     36,
+     "Lecteur commun de l'autopilote : AUTOPILOT_SCHALTER zwilling:autopilot_1214, 8 domaines (netz…komm), clés autopilot:<d>_1214 ; netz suit la maîtresse seule ; lohn/paie n'ont pas de domaine. Importe schalterKarte.js ; T-D (autonomie) recopie ces constantes et les vérifie sur ce texte."
+    ],
+    [
+     37,
+     72,
+     "AUTOPILOT_REGEL {VORSCHLAG:2, NACH_JA:3, ALLEIN:4} ; autopilotStufenLaden appelle la RPC autopilot_stufen_lesen par import dynamique de supabase.js (d'où la chaîne vers la paie à la résolution) ; autopilotStufe borne 1–5, autopilotDarf n ≥ noetig ; autopilotKarteGekommen relit une fois au passage à AN."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/selbst/selbst.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     52,
+     "Selbstständigkeit 1–5 : SELBST_STUFEN (phrases), SELBST_BEREICHE (planung, terrain, leistung, projekte, geld, ressourcen, konformitaet, kommunikation, ablaeufe, zentral ; Lohn absent = immer Stufe 1), textes ; vorschauSatz (661/104) sous hotfix lesbar/chiffres. Imports hotfixLesbar1215 etc. et autopilot.js."
+    ],
+    [
+     53,
+     89,
+     "selbstPorten : RPC zwilling_selbststaendigkeit_lesen/setzen et netz_automatik_heute via supabase importé dynamiquement ; registre d'interrupteurs de fenêtre (selbstSchalterRegistrieren, Map en mémoire). Écritures seulement via RPC serveur ; aucun effet pour T-D, qui ne lit que les noms de bereich."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stufe5/stand.js": {
+   "lignes": 105,
+   "tranches": [
+    [
+     1,
+     62,
+     "Stufe 5 (clé zwilling:stufe5_1213, lue par backendFlag) : REFUS5 par code SQL, portes RPC zwilling_stufe5_lesen/setzen/rueckgaengig, journal logEreignis avec akteur = nom du compte (verlaufAkteur) — donnée nominative côté app, non reprise par T-D."
+    ],
+    [
+     63,
+     105,
+     "Aides d'affichage : wertText (Stunde/Tag), schwelleText, grenzenOk/grenzenGrund (720 Std. ou 90 jours), wann() en Europe/Berlin. Purs. T-D n'en reprend que la constante STUFE5_SCHALTER (vérifiée sur le texte)."
+    ]
+   ]
+  },
+  "src/modules/autopilotPlanung/tauschAuto.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     35,
+     "Tausch automatique sous autopilot:plan_1214 : TAUSCH_AUTO_FREIGEGEBEN = false (l.21) — jamais automatique tant que la propriétaire n'a pas changé d'avis ; tauschAutoBereit exige un Antrag genehmigt, daté, non passé. Conséquence pour T-D : aucune ligne « tausch_umgesetzt » ne peut apparaître en prod aujourd'hui."
+    ],
+    [
+     36,
+     65,
+     "tauschAutoMelden : RPC autopilot_planung_melden(p_art 'tausch_umgesetzt', p_objekt = id de l'Antrag), appelée APRÈS tauschUmsetzen réussi, erreurs avalées (une trace peut manquer) ; VERSUCHT par session ; hook React useTauschAutoUmsetzen."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/entscheidung.js": {
+   "lignes": 227,
+   "tranches": [
+    [
+     1,
+     62,
+     "Dossier T-A : PHASEN, PHASE_TEXT, UEBERGAENGE ; ids stables entscheidungsId « ent-<fnv64> », variantenId, operationsSchluessel « v2:<ent>:<schritt> » (sicher de planer.js), operationsId « op-<fnv64> ». Import planer.js → inventar.js (seul hors-v2 admis par la pureté). Réexportés par gedaechtnis/dossierBezug.js."
+    ],
+    [
+     63,
+     126,
+     "dossierOeffnen (phase uebung, quellen gelesen/nicht gelesen, fehlendeLesung), uebergang (refus sans exception, in_ausfuehrung refusé si une source n'est pas lue), varianteHinzufuegen, waehlen, mandatPruefen (dépassement → neue Freigabe). Objets gelés, aucune écriture."
+    ],
+    [
+     127,
+     186,
+     "Opérations : OP_ARTEN, OP_STATUS, garde NIE (lohn/paie/gehalt refusés), NUR_MENSCH (geld/lexoffice → zustimmungspflichtig) ; operationPlanen sans doublon ; antwortEmpfangen idempotent (même antwortId ou statut final), versuche +1 par « gesendet » — base de beweis.istBelegt/istVersuch de T-D ; naechsterSchritt."
+    ],
+    [
+     187,
+     227,
+     "ausfuehrungsStand (propagation des échecs), stornoPlanen (nouvelle opération, irréversible refusé), pruefungSetzen (beobachtet = « nicht gemessen » par défaut : T-D doit traiter cette chaîne comme non mesurée), folgeSetzen (wirtschaft « nicht gemessen »)."
+    ]
+   ]
+  },
+  "src/modules/v2/zeit/zeitachse.js": {
+   "lignes": 194,
+   "tranches": [
+    [
+     1,
+     72,
+     "R-A ch. 13 : HORIZONTE, horizontVon, ausfuehrungsBasis ; fakt() exige wirkung ET eingang entiers (minutes) — une ligne dont la réception d'origine est perdue (q7b) ne peut pas devenir un fait, d'où le cas bekannt = null de T-D ; wissenAm (dernière correction reçue l'emporte), korrekturenNach, lokalerTag."
+    ],
+    [
+     73,
+     136,
+     "quelleBewerten (nicht erlaubt / nicht gelesen / widerspruch / veraltet / teilweise / gelesen), gesamtFrisch ; ISTZIELE plan/durchfuehrung/nachweis ; prognose() nomme l'Ist à la sauvegarde ; prognoseGegenIst : nicht_reif avant échéance, écarts séparés jamais additionnés (remplace le prognoseVergleichen local de T-D) ; ersterStart."
+    ],
+    [
+     137,
+     194,
+     "fehlerMasse (MAE, biais, part évaluable, référence naïve) — repris par gedaechtnis/nutzen.js pour l'indicateur Prognosen ; wahrscheinlichkeitErlaubt ; 13.6 naechsteWoche, antwortGilt, varianteNeuBerechnen ; istMontag. Pur, minutes passées en argument."
+    ]
+   ]
+  },
+  "src/modules/v2/zeit/lesen/ketteWoche.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "reihenAusKetteWoche : séries datées par maillon 2–7, part du maillon 1, null ≠ 0, semaine sans maillon 1 > 0 écartée ; exige montag exactement « AAAA-MM-JJ » (T-D tronque montag à 10 caractères avant l'appel). lesung() pour quelleBewerten. Repris tel quel par gedaechtnis/wochen.js reihenAusHistorie."
+    ]
+   ]
+  },
+  "src/modules/v2/l0/regeln.js": {
+   "lignes": 257,
+   "tranches": [
+    [
+     1,
+     67,
+     "L0 R-A : en-tête des six mesures ; postenEinmal (recherche exhaustive bornée par LIMIT = 200000, une personne un poste à la fois, vollstaendig=false si arrêt). Hors du champ L6 mais lu en entier : aucune écriture, pur (kern seul)."
+    ],
+    [
+     68,
+     150,
+     "gemeinsameTage (équipe indivisible : tout ou rien), naechteDecken (nuitées-personnes, capacité vs occupants nommés), stundenEinmal (union des segments, gain par levée de cause). Purs, sans lien avec la mémoire T-D."
+    ],
+    [
+     151,
+     205,
+     "wochenPaare : clé année ISO + semaine, MIN_PAARE = 4, une semaine en double est EXCLUE (« Revision klären ») au lieu d'être résolue — T-D ajoute la résolution par révision et le périmètre ; zéro gardé, < 4 paires ou série constante → non mesurable ; texte « kleine Stichprobe, keine Wirkung belegt »."
+    ],
+    [
+     206,
+     257,
+     "bestandEinmal : un stock par article × lieu, retransmission comptée une fois (zeileId), pic simultané, quantité non lue → « nicht gemessen ». Hors du champ L6."
+    ]
+   ]
+  },
+  "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql": {
+   "lignes": 251,
+   "tranches": [
+    [
+     1,
+     79,
+     "Table zwilling_kette_woche (PK montag+glied, stunden null = nicht gemessen, geschrieben_am, geschrieben_von, RLS sans accès direct) et zwilling_autonomie_beleg ; interrupteurs leitstand/fristen via app_config read_from ; garde bureau ; zwilling_montag_heute (lundi Berlin)."
+    ],
+    [
+     80,
+     136,
+     "zwilling_kette_woche_schreiben : semaine close (≤ 84 jours), écrite une fois (on conflict do nothing) ; zwilling_kette_woche_lesen rend les 12 dernières semaines (montag, glied, stunden — sans geschrieben_am : un lecteur via cette RPC ne peut pas rejouer la date de réception)."
+    ],
+    [
+     137,
+     195,
+     "zwilling_leitstand_soll_setzen : refuse un Soll sur un maillon non mesuré (5 semaines) ; zwilling_autonomie_melden : une pièce par (ligne, fait), ergebnis ausgefuehrt/korrigiert/fehler — source possible d'« Ausführung belegt » que T-D ne lit pas encore."
+    ],
+    [
+     196,
+     251,
+     "zwilling_netz_stufe / zwilling_netz_als_stufe (0→1, 1→2, 2 et 3→4), zwilling_autonomie_einheitlich (réglage Leitung, sinon Netz, sinon départ, sous plafond) ; zwilling_fristen_wirksam. Lecture seule hormis les tables posées plus haut."
+    ]
+   ]
+  },
+  "supabase/migrations/20261213650100_q7b_messung_nur_server_leitung.sql": {
+   "lignes": 228,
+   "tranches": [
+    [
+     1,
+     49,
+     "Q7b : seules les écritures de mesure du serveur ou de la Leitung passent ; zwilling_messung_hand rend null pour le serveur (service_role ou hors PostgREST), l'uid pour chefin/master, 42501 sinon."
+    ],
+    [
+     50,
+     145,
+     "Les trois écritures (kette_woche_schreiben, autonomie_melden, eine_hand_messen) reprises de 140000/120000 avec la nouvelle garde ; zwilling_kette_woche_schreiben reste « écrite une fois »."
+    ],
+    [
+     146,
+     174,
+     "Table zwilling_kette_woche_verlauf {nr, montag, glied, vorher, nachher, von, am, grund} (RLS, aucun accès direct), classée betrieb ; commentaire : réécriture seulement par korrigieren, avec trace. `grund` est du texte libre (T-D ne le sélectionne pas)."
+    ],
+    [
+     175,
+     228,
+     "zwilling_kette_woche_korrigieren : l.212 UPDATE … geschrieben_am = now() — la date de première réception est PERDUE après correction (T-D : eingang « nicht gemessen », bekannt = null) ; une ligne absente est INSÉRÉE avec vorher null, indiscernable d'un « nicht gemessen » ; une valeur identique n'écrit rien."
+    ]
+   ]
+  },
+  "supabase/migrations/20261214130000_autopilot_planung.sql": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     59,
+     "AUTO-PLAN : autopilot_planung_an() = autopilot_darf('plan', 2) ; table autopilot_planung_spur {id, am, art, grund, profil, anzahl ≥ 0, objekt nullable} append-only, RLS sans politique, classée system. T-D la lit en lecture seule sans la colonne grund."
+    ],
+    [
+     60,
+     115,
+     "autopilot_planung_heute (Disposition active seulement) : somme d'anzahl du jour, je_art, 5 dernières lignes avec grund ; puis début de la redéfinition de planungsfall_offen_erinnern (cloche à dispo:einsatzleiter, garde 1064, clé propre v_eigen)."
+    ],
+    [
+     116,
+     175,
+     "planungsfall_offen_erinnern : tourne si la clé propre OU l'autopilote est allumé, jamais la nuit (7–21 h), lit app_state state:planungsfaelle, construit le texte « Planungsfall offen seit … »."
+    ],
+    [
+     176,
+     224,
+     "Upsert d'une notification par destinataire de glocke_empfaenger ; v_geschr compte les cloches insérées OU réécrites (pas des cas) ; l.212-213 : une ligne de spur planungsfall_erinnert avec anzahl = v_geschr et objekt NULL, seulement si c'est l'autopilote qui tourne — T-D compte donc des « Glocken », jamais des Fälle."
+    ]
+   ]
+  },
+  "supabase/migrations/20261214130100_autopilot_planung_tausch.sql": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Index unique (art, objekt) pour tausch_umgesetzt ; RPC autopilot_planung_melden : Disposition active, autopilot_darf('plan', 4), art fermée, objekt identifiant d'Antrag (regex), grund/profil fixés serveur (dispo:einsatzleiter), on conflict do nothing. Combinée à TAUSCH_AUTO_FREIGEGEBEN = false, aucune ligne n'est attendue aujourd'hui."
+    ]
+   ]
+  },
+  "scripts/v10/balayage/sql-mondes.mjs": {
+   "lignes": 182,
+   "tranches": [
+    [
+     1,
+     79,
+     "Porte SQL des deux mondes : refs lus dans .env puis dans l'environnement (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL, VITE_SUPABASE_URL_STAGING) ; motif String.raw corrigé. Le lecteur T-D importe refs et sql, jamais les valeurs imprimées."
+    ],
+    [
+     80,
+     154,
+     "jeton() : SUPABASE_ACCESS_TOKEN, puis ~/.supabase/access-token, puis PowerShell ; jamais imprimé. FRIST_MS 180 s ; MONDES ; motifMondeSansAdresse. Aucune garde de lecture seule ici : la porte exécute n'importe quel SQL — la garde nurLesend est donc dans le lecteur T-D."
+    ],
+    [
+     155,
+     182,
+     "sql(env, query) : POST vers api.supabase.com /database/query avec Bearer, erreur « <monde> <status>: <corps 400 car.> » ; usage en ligne de commande qui imprime le résultat de n'importe quelle requête (écritures comprises) — à ne jamais utiliser sans garde."
+    ]
+   ]
+  },
+  "scripts/lecture/registre-pruefen.mjs": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Vérificateur de lecture intégrale : liste les fichiers .js/.mjs/.cjs/.ts/.tsx/.sql du périmètre (node_modules exclus), compte les lignes (split moins la dernière vide), exige couverture 1..N sans trou, total exact et constat ≥ 12 caractères hors ok/rien/idem ; imprime « LECTURE INTÉGRALE PROUVÉE » ou la liste des manques (code 1)."
+    ]
+   ]
+  }
+ }
+}

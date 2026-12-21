@@ -1,7 +1,7 @@
 // ============================================================
 //  TUTORIAL INTÉGRÉ · LA VISITE SUR PLACE D'UN ÉCRAN. (05.11.2026, phase 2.)
 //
-//  Ordre de Wilfrid : « le système de tutorium doit être actualisé... ça ne
+//  Ordre de Proprietaire : « le système de tutorium doit être actualisé... ça ne
 //  doit pas être un module séparé mais un tutoriel qui vit sur chaque écran
 //  et qui peut être activable sur chaque écran ».
 //
@@ -39,7 +39,7 @@ import { seitenTour, artVon, ankerZaehlt, gueltigerSchritt } from "../../lib/tut
 import { besuchMerken, besuchVergessen, fortsetzenNehmen } from "../../lib/tutorial/fortsetzen.js";
 import { eingabeBeginnt } from "../pwa/neue-version.js";
 import { laufendesBuendel } from "../../lib/versionsWache.js";
-import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt } from "../tutorial/hostGesten.js"; import { zurueckZiel, pfeilRichtung } from "./schrittWahl.js";
+import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt, ausserSicht } from "../tutorial/hostGesten.js"; import { zurueckZiel, pfeilRichtung } from "./schrittWahl.js";
 const RAND = 6;            // l'air entre la zone et le halo, en px
 const TAKT_MS = 200;
 const SUCHEN_MS = 2400;    // le temps laissé à l'écran pour se construire
@@ -281,7 +281,7 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
         const gross = el.getBoundingClientRect().height > window.innerHeight * 0.55;
         try { el.scrollIntoView({ block: gross ? "start" : "center", inline: "nearest", behavior: "instant" }); } catch { el.scrollIntoView(); }
       }
-      const r = el.getBoundingClientRect();
+      const r = el.getBoundingClientRect(); if (ausserSicht(r, window.innerWidth, window.innerHeight)) gerolltRef.current = null;
       setRahmen((alt) => (alt && alt.anker === schritt.anker && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { anker: schritt.anker, x: r.left, y: r.top, b: r.width, h: r.height }));
     };

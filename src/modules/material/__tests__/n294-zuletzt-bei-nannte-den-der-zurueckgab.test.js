@@ -10,7 +10,7 @@
 //
 //  Or T4-MA-STORNO ne portait plus rien sur T12-C : son unité `M-DAFD86-003`
 //  était rentrée au Lager à 10:45 (reprise au comptoir, `wer` = l'opérateur),
-//  et l'aperçu juste au-dessus le disait déjà — « 6 · Alex Nguefack ». Les six
+//  et l'aperçu juste au-dessus le disait déjà — « 6 · Pezun Kufof ». Les six
 //  pièces étaient chez Alex, servi à 07:45, 08:24 et 08:40 ; T4-MA-STORNO
 //  n'était que le DERNIER SERVI (10:41), pas un porteur.
 //
@@ -60,8 +60,8 @@ import { notificationsRepository, _resetDemo as resetNotifications } from "../..
 const A = "a-kegel";
 const ART = { id: A, name: "P-TEST40-Kegel", bestand: 10, mindest: 2, standort: "Lager", kategorie: "absperrung" };
 const BAU = "T12-C";
-const ALEX = "Alex Nguefack";
-const ID_ALEX = "alex-nguefack";
+const ALEX = "Pezun Kufof";
+const ID_ALEX = "pezun-kufof";
 const STORNO = "T4-MA-STORNO";
 const ID_STORNO = "t4-ma-storno";
 const LAGER = "Geschäftsführung"; // l'opérateur du comptoir : il n'a jamais rien porté
@@ -101,7 +101,7 @@ const chip = (bewegungen, weeks = WEEKS) => {
 //  UNIT — la règle du module par sa surface exportée
 // ============================================================
 describe("n294 UNIT — la ligne nomme QUI PORTE, pas qui a été servi en dernier", () => {
-  it("① L'ÉTAT DE PRODUCTION — la ligne nomme Alex Nguefack, jamais T4-MA-STORNO", () => {
+  it("① L'ÉTAT DE PRODUCTION — la ligne nomme Pezun Kufof, jamais T4-MA-STORNO", () => {
     const { traeger, ohneTraeger } = chip(PROD);
     expect(traeger.map((t) => t.name),
       "l'écran écrivait « zuletzt bei T4-MA-STORNO » — il avait rendu à 10:45").toEqual([ALEX]);
@@ -311,7 +311,7 @@ describe("n294 KETTE — magasin → ligne → aperçu, carte du MA et cloche", 
       .filter((r) => r.material === ART.name && r.status === "zugewiesen");
     const { traeger } = positionsTraeger(u.bewegungen, { artikelId: A, baustelle: BAU, menge: 6 });
     expect(zeilen.map((r) => [r.empfaenger, r.menge]),
-      "l'aperçu disait déjà « 6 · Alex Nguefack » quand la ligne disait T4-MA-STORNO")
+      "l'aperçu disait déjà « 6 · Pezun Kufof » quand la ligne disait T4-MA-STORNO")
       .toEqual(traeger.map((t) => [t.name, t.menge]));
   });
 

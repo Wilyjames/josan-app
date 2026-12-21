@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL, l'écran.
-//  HOTFIX-FLOTTE, complément 2 de Wilfrid, point 4. Lecture seule.
+//  HOTFIX-FLOTTE, complément 2 de Proprietaire, point 4. Lecture seule.
 //  TOUTES LES DONNÉES SONT FICTIVES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -126,11 +126,17 @@ describe("l'écran du récapitulatif", () => {
     expect(h).toContain("28,00");
   });
 
-  it("sans la vue des montants, la valeur du Verlust est « — », jamais un chiffre", () => {
+  // Deux sortes d'argent, deux lignes, déjà tracées par la maison : le PRIX
+  // DU CATALOGUE est ouvert à qui voit le module (`App.jsx:15896` écrit
+  // `euro(a.preis)` sans garde, et l'analyse §6.6 de `MaterialLage` affiche
+  // déjà en euros ce que la perte coûte) ; le PRIX DU LOUEUR est réservé à
+  // `mieteGeldSicht`. La valeur du Verlust est du premier genre — quantité
+  // perdue × prix de la fiche, deux colonnes déjà sous les yeux du lecteur.
+  it("la valeur du Verlust se lit SANS la vue des montants — mais pas la Kaution", () => {
     const h = avecVerlust("teamleiter");
     expect(h).toContain('data-anker="material-woche-verlust-wert"');
-    expect(h).not.toContain("28,00");
-    expect(h).toContain("Beträge sieht nur");
+    expect(h).toContain("28,00");
+    expect(h).toContain("Beträge sieht nur");   // la phrase reste : elle parle des montants de LOCATION
   });
 
   it("sans perte, la tuile de valeur n'apparaît pas — pas de « 0,00 € » pour rien", () => {

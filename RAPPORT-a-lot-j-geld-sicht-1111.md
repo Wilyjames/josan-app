@@ -17,7 +17,7 @@
 
 ## Reste
 - Rien dans le périmètre du lot.
-- POUR WILFRID (rien n'est basculé) : les quatre interrupteurs `geld_sicht.*` (profil par profil dans le runbook) ; Rentabilität du Teamleiter ; saisie des locations par le Fuhrpark.
+- POUR PROPRIETAIRE (rien n'est basculé) : les quatre interrupteurs `geld_sicht.*` (profil par profil dans le runbook) ; Rentabilität du Teamleiter ; saisie des locations par le Fuhrpark.
 
 ---
 

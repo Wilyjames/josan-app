@@ -231,7 +231,7 @@ async function lokalLauf() {
           }
           for (const z of tafelnVon(ids)) zeile("lokal-dispo", vp, z, await tafelMessen(page, ruhig, vp, z));
         } else {
-          await page.goto(`http://${HOST}:${vite.port}/?dev=ma&mid=milan-alder`, { waitUntil: "domcontentloaded" });
+          await page.goto(`http://${HOST}:${vite.port}/?dev=ma&mid=sverre-morgental`, { waitUntil: "domcontentloaded" });
           if (!(await page.waitForSelector("[data-anker^='ma-tab-']", { state: "attached", timeout: 120000 }).catch(() => null))) { bericht.push(`BANK ${vp.width}x${vp.height} MA-Ansicht erscheint nicht`); code = 2; await ctx.close(); continue; }
           await page.waitForTimeout(2500);
           for (const z of MA_TABS.filter((t) => !NUR || t.name.includes(NUR))) zeile("lokal-ma", vp, z, await tafelMessen(page, ruhig, vp, z));

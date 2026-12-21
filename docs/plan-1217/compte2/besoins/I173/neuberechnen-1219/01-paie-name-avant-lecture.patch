@@ -1,0 +1,21 @@
+diff --git a/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js b/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
+index 705f7f1092..037d8e9098 100644
+--- a/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
++++ b/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
+@@ -12,6 +12,7 @@ import {
+ } from "../neuBewertung168.js";
+ import { anschlussLesen, ZEILEN_168, aenderungenErkennen, invalidierung, neuRechnenNoetig } from "../../anschluss/index.js";
+ import { app, woche, OPT } from "../../anschluss/__tests__/_welt.js";
++import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // I173 : liste complète, testée AVANT stat/lecture
+ 
+ // C2-168-PURETE : comme anschluss/echt.js à son chargement (raccord n° 19), le banc pose la clé et le moteur.
+ neuberechnenEinrichten({ an: () => schalterAn(V2_NEUBERECHNEN), motor: NEUBERECHNEN });
+@@ -130,6 +131,8 @@ describe("concept 16.8 · clé AUS = app identique (aucun fichier de l'app n'imp
+     const treffer = [];
+     const lauf = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+       const p = path.join(d, f.name);
++      const rel = `src/${path.relative(racine, p).split(path.sep).join("/")}`;
++      if (PAIE_NAME.test(rel) || PAIE_NAME.test(`${rel}/`) || /(^|\/)lohn/i.test(rel) || /lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|(^|\/)woche\.js$/i.test(rel)) continue;   // I173 : paie exclue par son NOM, AVANT stat et lecture (LohnAusgleichHinweis.jsx était OUVERT)
+       if (f.isDirectory()) { if (f.name !== "__tests__" && f.name !== "node_modules") lauf(p); }
+       else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("neuBewertung168.js") && /neuBewertung168/.test(fs.readFileSync(p, "utf8"))) treffer.push(path.relative(racine, p));
+     } };

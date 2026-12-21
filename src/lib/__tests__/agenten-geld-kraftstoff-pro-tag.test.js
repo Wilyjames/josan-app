@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
 //  SE LIT AUSSI JOUR PAR JOUR.
 //
 //  CE QUE MESURAIT L'ÉTAT D'AVANT. `calcFuelWeek` (src/lib/geld.js) ne rendait
@@ -23,7 +23,7 @@
 //  (+1 dixième de km, +1 dixième de litre, −1 centime). Affichés côte à côte, ils
 //  font douter des deux nombres. Le résidu est donc recollé sur le plus gros jour.
 //
-//  RÉFÉRENCE : la décision de Wilfrid du 03.09.2026 (Q23) et le contrat annoncé
+//  RÉFÉRENCE : la décision de Proprietaire du 03.09.2026 (Q23) et le contrat annoncé
 //  par l'en-tête de `calcFuelWeek` — jamais son implémentation.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";

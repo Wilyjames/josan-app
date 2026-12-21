@@ -21,7 +21,7 @@
 //
 //  Le banc etait ne en `it.fails` : la mesure PASSAIT parce que l'assertion
 //  echouait. Les sept portes denoncees ont ete reparees dans le code de
-//  l'app (02.09, agents ; Q37 tranchee par Wilfrid pour la trace du retrait),
+//  l'app (02.09, agents ; Q37 tranchee par Proprietaire pour la trace du retrait),
 //  les preuves ont ete retournees en `it(...)` — mais leurs TITRES annonçaient
 //  encore le defaut, alors que les assertions, elles, epinglaient deja la
 //  regle reparee. Un titre qui raconte un etat disparu est un mensonge de
@@ -193,7 +193,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // son auteur (rien n'est efface), seuls le nom et la note — ce que l'ecran
   // vient de saisir — sont remis a jour.
   it("REPARE · le double clic retrouve LE MEME exemplaire (l'id derive du fileId)", async () => {
-    const foto = { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann", ts: "2027-02-15T07:30:00Z" };
+    const foto = { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Enno Sandmark", ts: "2027-02-15T07:30:00Z" };
     await dateienRepository.fotoHinzufuegen(KEY, foto);
     await dateienRepository.fotoHinzufuegen(KEY, foto);
     const liste = (await dateienRepository.fotosList())[KEY];
@@ -206,11 +206,11 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // met le nom et la note a jour, mais l'heure et l'auteur du PREMIER depot
   // restent — c'est eux que le dossier date.
   it("REPARE · le rejeu garde l'heure et l'auteur du PREMIER depot", async () => {
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann", ts: "2027-02-15T07:30:00Z" });
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "foto-1", name: "Gleisbereich (vorher) — korrigiert", note: "Zustand bei Ankunft", von: "Timon Neuber", ts: "2027-02-15T09:00:00Z" });
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Enno Sandmark", ts: "2027-02-15T07:30:00Z" });
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "foto-1", name: "Gleisbereich (vorher) — korrigiert", note: "Zustand bei Ankunft", von: "Linus Tannreich", ts: "2027-02-15T09:00:00Z" });
     const [f] = (await dateienRepository.fotosList())[KEY];
     expect(f.ts, "l'heure du depot d'origine").toBe("2027-02-15T07:30:00Z");
-    expect(f.von, "l'auteur du depot d'origine").toBe("Dorian Hellmann");
+    expect(f.von, "l'auteur du depot d'origine").toBe("Enno Sandmark");
     expect(f.name, "le nom, lui, suit la derniere saisie").toBe("Gleisbereich (vorher) — korrigiert");
     expect(f.note).toBe("Zustand bei Ankunft");
   });
@@ -222,7 +222,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // chantier disparaissait, plus rien dans l'application ne disait qui l'avait
   // retiree.
   // REGLE METIER : la maison doit dire si le Verlauf des photos est du.
-  // TRANCHE — Q37 (02.09.2026), Wilfrid : « bug franc, reparer comme la
+  // TRANCHE — Q37 (02.09.2026), Proprietaire : « bug franc, reparer comme la
   // recommandation de la page des 59 ». REPARE : la signature prend `wer`
   // (repository.js l.95), l'ecran le passe (BaustellenPostfach.jsx l.586, le
   // MEME `akteur` que les trois autres suppressions du panneau) et le retrait
@@ -236,18 +236,18 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // on mesure l'ETAT REEL du journal apres le geste.
   it("REPARE · A13 · le retrait laisse au Verlauf le nom, la photo et son auteur d'origine", async () => {
     await dateienRepository.fotoHinzufuegen(KEY, {
-      fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann", ts: "2027-02-15T07:30:00Z",
+      fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Enno Sandmark", ts: "2027-02-15T07:30:00Z",
     });
-    await dateienRepository.fotoLoeschen(KEY, "foto-foto-1", "Timon Neuber", "", "Falsch einsortiert");
+    await dateienRepository.fotoLoeschen(KEY, "foto-foto-1", "Linus Tannreich", "", "Falsch einsortiert");
     expect((await dateienRepository.fotosList())[KEY], "la photo est bien partie").toEqual([]);
     const log = await sGet(EVENTLOG_KEY, []);
     const e = log.find((x) => x && x.aktion === "foto_geloescht");
     expect(e, "le retrait laisse une trace").toBeTruthy();
     expect(e.domaene).toBe("dateien");
-    expect(e.akteur, "QUI a retire").toBe("Timon Neuber");
+    expect(e.akteur, "QUI a retire").toBe("Linus Tannreich");
     expect(e.ref, "QUOI — l'id de la photo").toBe("foto-foto-1");
     expect(e.vorher, "et ce qui disparait : le nom + qui l'avait deposee")
-      .toBe("Gleisbereich (vorher) · Dorian Hellmann");
+      .toBe("Gleisbereich (vorher) · Enno Sandmark");
     expect(e.details.baustelleKey, "OU — le dossier du chantier").toBe(KEY);
   });
 });

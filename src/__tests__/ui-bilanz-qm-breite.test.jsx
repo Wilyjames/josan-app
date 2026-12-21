@@ -30,7 +30,7 @@ const regeln = (sel) => [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
 
 describe("Lot UI · la feuille arrive, et en dernier", () => {
   it("BREITE_FEIN_CSS est la dernière pièce de QUALITAET_CSS", () => {
-    // 05.11.2026 · refonte (K3, go de Wilfrid) : la feuille de la refonte se branche en
+    // 05.11.2026 · refonte (K3, go de Proprietaire) : la feuille de la refonte se branche en
     // DERNIER (point d'accroche 8a8b22ce2) ; BREITE_FEIN_CSS reste la dernière pièce AVANT elle.
     // 07.11.2026 · B.t25 (refusion train 25) : le lot css-mobile (accepté C.rel-css,
     // 7ddbdf0a9) branche MOBIL_FEIN_CSS après la refonte (« le téléphone, en dernier »).
@@ -39,7 +39,7 @@ describe("Lot UI · la feuille arrive, et en dernier", () => {
   });
   it("les fichiers comptés à la ligne ne bougent pas", () => {
     expect(APP.split("\n").length - 1).toBe(22520);
-    expect(lies("src/styles.js").split("\n").length - 1).toBe(21440);
+    expect(lies("src/styles.js").split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(lies("src/styles/qualitaet.js").split("\n").length - 1).toBe(178);
   });
   it("aucune couleur en dur, aucun !important", () => {

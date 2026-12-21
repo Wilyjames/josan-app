@@ -1,11 +1,11 @@
 ---
 name: staging-pas-abbildung
-description: "27.08 — Wilfrid : le staging n'est PAS l'exacte Abbildung de l'app ; jamais de preuve dessus tant qu'il n'est pas régénéré mécaniquement depuis la prod"
+description: "27.08 — Proprietaire : le staging n'est PAS l'exacte Abbildung de l'app ; jamais de preuve dessus tant qu'il n'est pas régénéré mécaniquement depuis la prod"
 metadata:
   type: project
 ---
 
-Wilfrid, 27.08.2026, verbatim : « le stagging n etais pas bien
+Proprietaire, 27.08.2026, verbatim : « le stagging n etais pas bien
 programmer..il n es pas lui meme l exacte abbildung de l app normal..
 c est ca le probleme. »
 

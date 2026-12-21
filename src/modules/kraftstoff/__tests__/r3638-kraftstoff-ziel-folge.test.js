@@ -86,7 +86,8 @@ describe("B — eigene Eingabe bleibt, die neue Schicht OHNE Treffpunkt sagt es"
     const w = src.match(/const waehleSchicht = \(s\) => \{[\s\S]*?\n {2}\};/)[0];
     expect(w).toMatch(/zielBehalten: ziel\.zielQuelle === ZIEL_QUELLE\.manuell/);
     expect(src).toMatch(/<ZielBehaltenHinweis entwurf=\{entwurf\}/);
-    expect(src).toMatch(/onUebernehmen=\{\(v\) => patch\(\{ \.\.\.v, zielBehalten: false \}\)\}/);
+    // HOTFIX TANK 07.12 : le geste passe par zielGeste (adressPruefung.js) — même patch, plus la revérification.
+    expect(src).toMatch(/onUebernehmen=\{\(v\) => zielGeste\(\{ \.\.\.v, zielBehalten: false \}\)\}/);
   });
 });
 

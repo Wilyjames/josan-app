@@ -19,6 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
+import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnwVarianteFuerDokument } from "../ln/projektBuero.js";   // OF-1 (03.12, AUS)
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -31,7 +32,7 @@ import { clean } from "../../lib/format.js";
 // getMonth / getDate), qui lit le fuseau de l'APPAREIL, et ailleurs il passait
 // une Date à `clean`, qui en rend « Mon Sep 07 2026 ».
 import { berlinTag } from "../../lib/dates.js";
-import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
+import { AKTEN_KEY, aktenRegisterAus, akteZuordnen } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
 // nulle part — lire une clé inconnue rendait « aucun numéro » comme un fait
@@ -45,9 +46,9 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
-import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION } from "../../lib/kontrolle.js";
+import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, kontrolleBesuchZeitraum, KONTROLLE_JE_BESUCH_SCHALTER } from "../../lib/kontrolle.js"; import { schalterAn } from "../../data/backendFlag.js";   // P84 (T41) : QCM D8 derrière un Schalter (Standard AUS)
 // Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
-import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js";
+import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js"; import { gesperrteGeste } from "./freigabeSperre.js";   // n°241
 import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
@@ -78,7 +79,7 @@ import {
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx"; import { usePanelEscape } from "./escape.js";   // REV-PHASEC 2 : Échap ferme, le pad garde la priorité
-import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
+import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; import { nachfuehrenAufKommandoAn } from "../../lib/dokument/nachfuehrenAufKommando.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
 
 /**
  *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
@@ -202,7 +203,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // PAR SON MODÈLE. Cette branche passait `dokument.gabarit` : un champ que
   // `normDokument` ne nomme pas, donc TOUJOURS `null` — DokumentAnsicht
   // rendait un panneau vide, et le PDF n'avait rien à imprimer.
-  const dokGabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]);
+  const bueroProjekte = useBueroProjekte();   // OF-1 (ln:projekt_buero_1203) : AUS = null, le gabarit d'aujourd'hui ; AN = la variante Büro recalculée tant que le LN n'est pas signé
+  const dokGabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument, { variante: lnwVarianteFuerDokument(dokument, bueroProjekte) }) : null), [dokument, bueroProjekte]);
 
   // LES CONCERNÉS D'UN DOCUMENT, lus au PLAN : les Schichten de son chantier
   // (sa grappe, son A-Nummer quand il en porte une), bornées à sa période
@@ -262,7 +264,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // au compteur de la maison et invalide la racine « akten » : la Checkliste
   // se relit et montre le numéro. Trois choses se règlent ICI :
   //   · le droit est celui de la porte, le domaine `akte`, ouvert aux
-  //     quatorze profils sur décision de Wilfrid (« le bouton doit s'afficher
+  //     quatorze profils sur décision de Proprietaire (« le bouton doit s'afficher
   //     pour tout le monde », 29.09, roles.js) ; sans lui, le geste n'est pas
   //     offert (la Checkliste ne montre le bouton que si on le lui passe) ;
   //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
@@ -278,6 +280,20 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     [weeks, gruppe]);
   const kannAkteAnlegen = darfSchreiben("akte", drole, schreibRechte);
   const akteLaeuft = useRef(false);
+  // A3-lib-08 (13.11) — « EIN MENSCH ENTSCHEIDET », ET IL A ENFIN UN GESTE. Le dossier choisi prend la grappe,
+  // les autres la rendent ; l'écriture passe par la porte du registre (droit « projekte », trace au Verlauf avec son motif).
+  const waehlenLaeuft = useRef(false);   // audit modA 08.12 : comme `akteAnlegen` — deux taps du même tour écrivaient deux fois le registre (et deux traces « Akte gewählt »)
+  const akteWaehlen = (g, nr) => {
+    if (waehlenLaeuft.current) return;
+    waehlenLaeuft.current = true;
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    aktenRepository.lesen()
+      .then((reg) => { const r = akteZuordnen(reg, g, nr); if (!r.ok) throw new Error(r.grund);
+        return aktenRepository.setzen(r.register, { drole, schreibRechte, akteur, grund: `Akte ${nr} gewählt (mehrere Akten berührt)` }); })
+      .then(() => sag(`${tt("Akte gewählt")}: ${nr}`))
+      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"))
+      .finally(() => { waehlenLaeuft.current = false; });
+  };
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;
     akteLaeuft.current = true;
@@ -296,7 +312,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         // 30.09.2026 · P5 (clause 235) — LA CHECKLISTE NAÎT AVEC LE DOSSIER.
         //
         // « chaque baustelle doit erzeugen automatiquement un baustelle
-        // checkliste … c'est 1 par baustelle » (Wilfrid). Elle n'attendait
+        // checkliste … c'est 1 par baustelle » (Proprietaire). Elle n'attendait
         // pourtant qu'un second clic sur un second bouton : un chantier
         // consolidé repartait SANS sa Checkliste, et rien ne le disait.
         // Elle naît donc ici, avec l'AKTE, par la porte idempotente : une
@@ -327,18 +343,19 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
    *  Sans A-Nummer choisie il n'y a rien à engendrer : la clause veut une
    *  Checkliste par A-Nummer, et en deviner une serait fabriquer un fait. */
   const checklisteMitAkte = async (g, nummer, sag) => {
+    if (await (await import("../../lib/dokument/planFolger.js")).planFolgerAufKommando()) return;   // P3 P74 (T41, reprise de m2/hotfix-ln-zeitraum-1111) : interrupteur ln:auf_kommando EIN — la Checkliste naît du bouton, pas de l'Akte ; AUS = écran d'hier. Ligne posée par C-LN-a, accord écrit de C-QM (…093426Z-rufy).
     if (!g || !gewaehlteAnr) return;
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);
     const alle = await dokumenteListeAbfrage().queryFn();   // DOKUMENTE-TETES : les têtes (vorlage, akte, baustelle, anr, zeitraum)
-    if (!Array.isArray(alle)) return;
+    if (!Array.isArray(alle)) { if (typeof sag === "function") sag(tt("Die Dokumente konnten nicht gelesen werden — die Checkliste wurde nicht angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 (13.11) : « c'est un effet, pas un silence » (l.306)
     const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
       && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
       && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum));
     if (schon) return;
     const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr, zeitraum: (checklistenGruppe && checklistenGruppe.zeitraum) || null });
     const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
-    if (!entwurf) return;
+    if (!entwurf) { if (typeof sag === "function") sag(tt("Für diese A-Nummer liegt kein Plan vor — keine Checkliste angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 : le second retour muet se dit aussi
     const r = await dokumentAblage.nachfuehren({
       ...entwurf, akte: entwurf.akte || nummer || null,
       baustellen: checklistenKaesten, von: akteur,
@@ -349,7 +366,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
 
   // 29.09.2026 — LE SECOND GESTE DE LA CHECKLISTE, BRANCHÉ (« fais le
-  // câblage », Wilfrid). « Entwurf in das Baustellen-Postfach legen » /
+  // câblage », Proprietaire). « Entwurf in das Baustellen-Postfach legen » /
   // « Neue Version aus dem aktuellen Plan erzeugen » n'avait, lui non plus,
   // aucun fil. Il passe `dokumentAblage.nachfuehren`, qui tient UNE
   // Checkliste par dossier (Wortlaut 235) : la chaîne est ouverte si elle
@@ -417,7 +434,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef("");
   useEffect(() => {
-    if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
+    if (nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
@@ -458,7 +475,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const kontrollKaesten = checklistenKaesten;
   // ------------------------------------------------------------
   //  A14 · 22.10.2026 — ABZEICHNEN EINES PUNKTES DER CHECKLISTE.
-  //  Note 29 du Wortlaut, amendée sur la parole de Wilfrid : « oui, la
+  //  Note 29 du Wortlaut, amendée sur la parole de Proprietaire : « oui, la
   //  personne qui a contrôlé peut cocher elle-même dans l'app avec son nom et
   //  l'heure ». Le geste vit ICI, avec ses frères `akteAnlegen` et
   //  `entwurfLegen`, chacun sous SON droit — l'écran n'écrit pas, il rend.
@@ -546,10 +563,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       // (clause 236 : « sa date est la période d'intervention du chantier »).
       // Les jours restent, parce que c'est eux que l'écran a mesurés ; seules
       // les bornes deviennent celles de la grappe entière.
-      const zeitraum = kontrollZeitraum
-        ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis,
-          monate: kontrollZeitraum.monate, art: "einsatzzeitraum" }
-        : (entwurf.zeitraum || null);
+      // QCM D8 (30.10.2026) : « par visite » — die Kette schlüsselt der BESUCH (Tage des Entwurfs) ;
+      // der Einsatzzeitraum der Baustelle reist daneben mit (lib/kontrolle.js#kontrolleBesuchZeitraum).
+      // P84 (T41) : nur unter read_from["qm:kontrolle_je_besuch"] = "an" ; AUS (Standard) = wie bisher, eine Kette je Baustelle.
+      const jeBesuch = (() => { try { return schalterAn(KONTROLLE_JE_BESUCH_SCHALTER); } catch { return false; } })(); const zeitraum = jeBesuch ? kontrolleBesuchZeitraum(entwurf.zeitraum || null, kontrollZeitraum) : (kontrollZeitraum ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis, monate: kontrollZeitraum.monate, art: "einsatzzeitraum" } : (entwurf.zeitraum || null));
       const r = await dokumentAblage.nachfuehren({
         ...entwurf, zeitraum,
         akte: entwurf.akte || (kontrollAkte && kontrollAkte.nummer) || null,
@@ -594,7 +611,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE || !aktenRegister) return null; const g = checklistenGruppe || (dok.baustelle ? gruppeAusBaustelleKey(weeks, dok.baustelle) : null); const a = (dok.akte && aktenRegister.eintraege.find((e) => e && e.nummer === dok.akte)) || (g ? checklisteAbgleich(aktenRegister, g, projekte).akte : null) || null; const wahl = anrAuswahl || (g ? checklisteAnrWahl(weeks, g, { baustelleKey: dok.baustelle }) : null); return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!wahl && wahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF · MOD-PHASEC 1 (11.11.2026) : le dossier et la grappe se lisent du DOCUMENT (son numéro d'Akte, son Kasten) — le panneau DOKUMENT, seul à tirer ce PDF, n'a pas de grappe d'écran
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, bueroProjekte) }) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE || !aktenRegister) return null; const g = checklistenGruppe || (dok.baustelle ? gruppeAusBaustelleKey(weeks, dok.baustelle) : null); const a = (dok.akte && aktenRegister.eintraege.find((e) => e && e.nummer === dok.akte)) || (g ? checklisteAbgleich(aktenRegister, g, projekte).akte : null) || null; const wahl = anrAuswahl || (g ? checklisteAnrWahl(weeks, g, { baustelleKey: dok.baustelle }) : null); return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!wahl && wahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF · MOD-PHASEC 1 (11.11.2026) : le dossier et la grappe se lisent du DOCUMENT (son numéro d'Akte, son Kasten) — le panneau DOKUMENT, seul à tirer ce PDF, n'a pas de grappe d'écran
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
@@ -613,7 +630,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  30.09.2026 · WORTLAUT 258 — LE PDF SE VOIT AVANT DE DESCENDRE.
   //
   //  « ca doi etre pouvoir visible avant de tellecharger » « en pdf ». Le
-  //  panneau montrait un aperçu HTML ; Wilfrid demande LE fichier, celui qui
+  //  panneau montrait un aperçu HTML ; Proprietaire demande LE fichier, celui qui
   //  part. Le geste fabrique donc exactement la même pièce que
   //  `herunterladenGeste` — MÊME `pdfErzeugen`, même gabarit, même plan — et
   //  la rend à l'appareil sans rien écrire (`pdfAnsehen`, geraet.js).
@@ -798,9 +815,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  entier, comme celle qui signe : un prénom seul ne nomme personne.
   // ------------------------------------------------------------
   const kannFreigeben = darfSchreiben("qm_freigabe", drole, schreibRechte);
+  const freigabeLaeuftRef = useRef(null);   // n°241 : la libération en cours (ui:qm_freigabe_sperre, AUS)
   const freigabeGeste = async (tat) => {
     try {
-      const r = await tat();
+      const r = await gesperrteGeste(freigabeLaeuftRef, tat);
       qc.invalidateQueries({ queryKey: QM_FREIGABEN_QK });
       return r;
     } catch (e) {
@@ -953,6 +971,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
             pruefungen={checklistenPruefungen} material={matQuelle} ketten={checklistenKetten} darfZeitraum={kannEntwurfLegen} onZeitraum={(z) => { setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z }); zeitraumMerken(zrMerkKey, z); }}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
+            onAkteWaehlen={darfSchreiben("projekte", drole, schreibRechte) ? akteWaehlen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}
             /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
                `setZiel` direct : une seconde entrée aurait échappé au contrôle

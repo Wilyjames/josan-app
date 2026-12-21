@@ -126,7 +126,9 @@ describe("Dispo-Team · privater Präsenz-Kanal nur für die Disposition", () =>
     expect(f, "die Migration fehlt in der Liste").toBeTruthy();
     await spielen(db, f);
     // 06.11 (MJ-B) : + les deux policies Broadcast bornées de 20261106150100.
-    expect(await policies()).toEqual(["dispo_praesenz_broadcast_lesen", "dispo_praesenz_broadcast_senden", "dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen"]);
+    // 13.12 (Z1 fusion) : + zwilling_echtzeit_lesen de 20261213730500 (HF1 ligne 11) — topic « zwilling » seul, message vide {} (« relis »),
+    // lecture par compte connecté, aucune écriture ; ne touche pas le topic dispo-praesenz (darfLesen(MA) reste false ci-dessous).
+    expect(await policies()).toEqual(["dispo_praesenz_broadcast_lesen", "dispo_praesenz_broadcast_senden", "dispo_praesenz_lesen", "dispo_praesenz_senden", "ext04_kanal_lesen", "zwilling_echtzeit_lesen"]);
     expect(await darfLesen(DISPO)).toBe(true);
     expect(await darfLesen(MA)).toBe(false);
   });

@@ -1,7 +1,7 @@
 // ============================================================
 //  07.11.2026 · HOTFIX — LE LOGO DE CHARGEMENT NE BOUGE PLUS.
 //
-//  Wilfrid (relayé par A, lz2x) : « au chargement de la page comme c est
+//  Proprietaire (relayé par A, lz2x) : « au chargement de la page comme c est
 //  rapide il faut laisser le logo non animé ». Le chargement dure moins que
 //  l'animation : le tracé en boucle (3,6 s) et le flottement (2,8 s) n'ont
 //  jamais le temps d'aller au bout, on ne voit qu'un trait qui hésite.

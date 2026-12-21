@@ -12,9 +12,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Plan, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
 import { MQ2_CSS } from "../stil.js";
+import { quelle, appAllein, zeilenIndex } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const PLAN = readFileSync(new URL("../plan/Plan.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+const APP = quelle().split("\n");
 const KNOPF = '{onProfil && <button className="mx-btn line mx-q-verf" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>';
 const leer = (k) => renderToStaticMarkup(createElement(Plan, { k: { data: { weeks: [], stammdaten: {} }, name: "MA-13", me: { id: "ma-13", name: "MA-13" }, week: null, wi: 0, abs: [], eins: [], all: [], karten: [], hinweise: [], best: {}, ...k } }));
 
@@ -33,10 +34,10 @@ describe("MA-DESIGN-2b · Plan, semaine vide → Meine Verfügbarkeit (M6)", () 
     expect(ziel).toBe("ma-verfuegbarkeit");
   });
   it("② App.jsx : MaPlan reçoit onProfil, le même chemin que Heute, et le passe à Plan", () => {
-    expect(APP.length).toBe(22521);
+    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
     expect(APP[20004]).toContain('onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}');
-    expect(APP[20491]).toMatch(/^function MaPlan\(\{[^}]*onProfil=null/);
-    expect(APP[20783]).toMatch(/<Plan k=\{\{[^}]*\bonProfil\b/);
+    expect(APP[zeilenIndex(20492)]).toMatch(/^(?:export )?function MaPlan\(\{[^}]*onProfil=null/);
+    expect(APP[zeilenIndex(20784)]).toMatch(/<Plan k=\{\{[^}]*\bonProfil\b/);
     expect(APP[19961]).toContain('onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});}');
   });
   it("③ mutants : sans onProfil, ou vers une autre ancre → rouge", () => {

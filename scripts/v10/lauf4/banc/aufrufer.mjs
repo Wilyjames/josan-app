@@ -811,6 +811,25 @@ async function wocheLesen(tag, basis = false) {
   return planungRepository.readWeek(tag, { basis });
 }
 
+/** remède 3 (16.11.2026) : l'entrée du geste, avec la semaine RELUE au magasin
+ *  à la place de `{ tag, monday }` ; puis le même chemin que sans adaptateur. */
+async function rueckMitWoche(e, ctx) {
+  const tag = e && e.week && e.week.tag;
+  let eingabe = e;
+  if (tag) {
+    const week = await wocheLesen(tag, true);
+    if (!week) return { monde: `la semaine ${tag} n'est pas dans le magasin : aucune Schicht à couvrir` };
+    eingabe = { ...e, week };
+  }
+  const roh = ctx && ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
+  const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, eingabe, ctx) : null;
+  if (nachSig) return { args: nachSig, objekt: { id: e.id, woche: tag || null } };
+  const sauber = ohneMessschluessel(eingabe, ctx);
+  const einzig = einzelArgument(roh, sauber, ctx);
+  if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], objekt: { id: e.id, woche: tag || null } };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], objekt: { id: e.id, woche: tag || null } };
+}
+
 /** L'Einsatz d'un homme, à un chantier, un jour (et à une heure si elle est dite). */
 // ------------------------------------------------------------
 //  L'INDEX DU PLAN, LU TOLÉRAMMENT, ET POURQUOI IL FALLAIT L'ÊTRE (13.10.2026)
@@ -960,6 +979,12 @@ const SITZUNGSFELD = {
   // contrôle LIVE RIGHT REMOVED venait d'en poser une — et l'essai accusait
   // la porte de l'ignorer. Mesuré sur aktenRepository.konsolidieren, course 3.
   schreibRechte: () => schreibRechteAktuell(),
+  // 20.12.2026 · K-CORR-PREEX-B — L'ÉTAT DU FORMULAIRE CONCURRENT (`gzOpt`,
+  // 115821cf592, unterkunftRepository.aendern). L'écran ne le passe que sous
+  // la clé gleichzeitig (UnterkunftHaeuser.jsx : `...(gleichzeitigAn() ? [{…}] : [])`),
+  // AUS → trois arguments. Le rejeu rend donc `undefined` : la porte reçoit
+  // son défaut, exactement comme l'appel de l'écran clé AUS.
+  gzOpt: () => undefined,
 };
 
 /** LES NOMS des champs de session, pour qui MESURE (banc du Wächter des
@@ -1925,8 +1950,25 @@ export const AUFRUFER = {
   },
 
   //  9/14 · LES RÉPONSES DE SEMAINE (8 lignes).
-  "rueckRepository.erfassen": registerTor("rueck", ["week", "istEinsatzleiter"],
-    { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" }),
+  //  16.11.2026 · remède 3 pas 2 — le nom du retour peut être un gabarit
+  //  « {{ma:m09.name}} » : B12 retire les noms du dépôt, le monde les garde
+  //  (namen-rollen.mjs), et la validation apparie le retour aux cellules PAR
+  //  LE NOM (gleicherName). Le gabarit se résout au monde ; sans gabarit,
+  //  l'entrée passe telle quelle (gabaritAufloesen rend la chaîne intacte).
+  "rueckRepository.erfassen": (e, ctx) => registerTor("rueck", ["week", "istEinsatzleiter"],
+    { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" })(
+    e && e.rueck && typeof e.rueck === "object" ? { ...e, rueck: gabaritAufloesen(e.rueck, ctx) } : e, ctx),
+
+  //  16.11.2026 · train 43, remède 3 (OUI M4 75yd) — LES DÉCISIONS SUR UN RETOUR
+  //  REÇOIVENT LA SEMAINE DU MAGASIN, comme à l'écran (bestaetigung/befehle.js:338,
+  //  :375 : la semaine affichée, avec ses blocs). Sans adaptateur, la porte
+  //  recevait l'entrée du geste, `week = { tag, monday }` SANS `blocks` :
+  //  weekEinsaetze(week) était vide, aucune Schicht n'était couverte et la garde
+  //  rückwirkend ne parlait jamais. Le reste de l'appel ne change pas : même
+  //  chemin que sans adaptateur (signature, sinon objet avec la session).
+  //  `verwerfen` ne prend pas de semaine (UnbestaetigtBoard.jsx:498).
+  "rueckRepository.validieren": (e, ctx) => rueckMitWoche(e, ctx),
+  "rueckRepository.zuruecknehmen": (e, ctx) => rueckMitWoche(e, ctx),
 
   //  10/14 · LE DATENCENTER (8 lignes) — l'acteur et le rôle sont DANS l'objet
   //  d'options, pas en position : c'est la porte qui le veut ainsi (:315).
@@ -2696,7 +2738,7 @@ export const AUFRUFER = {
   //  `keinRecht` — un refus qui ne parlait ni de la Lohn ni de l'Abteilung. La
   //  porte est saine aux deux étages : `darfAbteilungChat("lohn","lohn")` rend
   //  vrai, et appelée avec ses trois arguments elle ne rend pas `keinRecht`.
-  //  La règle écrite sous l'ordre de Wilfrid du 12.09.2026 tient.
+  //  La règle écrite sous l'ordre de Proprietaire du 12.09.2026 tient.
   //
   //  MA PREUVE LE DISAIT DÉJÀ, sans qu'on ait à deviner : `aufruf.modus:
   //  "objet"` est la signature de ce repli. Sur le seul 26.11 mes preuves
@@ -2785,7 +2827,10 @@ export const AUFRUFER = {
   "lohnKlaerungRepository.anlegen": async (eingabe, ctx) => {
     const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : maDes(eingabe, ctx);
     if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
-    return { args: [{ name: ma.name, monat: String(datumDes(eingabe, ctx)).slice(0, 7),
+    // 15.11.2026 (remède 1, OUI M4 qowz) : le mois que le geste NOMME passe
+    // d abord ; le jour joué ne le remplace plus (la cellule monat-zu du 03.12
+    // nomme novembre clos, l adaptateur posait décembre ouvert).
+    return { args: [{ name: ma.name, monat: eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7),
       schicht: eingabe.schicht || null, grund: eingabe.grund, frist: eingabe.frist || null },
       ctx.akteur.name], objekt: { name: ma.name } };
   },

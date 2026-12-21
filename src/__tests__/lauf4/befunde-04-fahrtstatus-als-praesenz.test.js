@@ -100,7 +100,12 @@ describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
     expect(l.findIndex((zPropre) => zPropre.includes("zb.praesenz = { status: aw.st,")),
       "le geste a disparu du fichier : " + "zb.praesenz = { status: aw.st,").toBeGreaterThanOrEqual(0);
     // Aucun filtre : la ligne ne connaît ni PRAESENZ_STATUS ni FAHRT_STATUS.
-    expect(ADAPTER).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
+    // T41 · P1 P19 (M3.rech) : la correction D1 vit à côté, sous read_from["zeit:schicht_fahrt_nachtrag"]
+    // (AUS par défaut) ; le geste cité ci-dessus reste celui d'AUS, et c'est LUI qui ne filtre rien.
+    const debut = l.findIndex((zPropre) => zPropre.includes("const aw = anwesenLesen(A[k]);"));
+    const fin = l.findIndex((zPropre, i) => i > debut && zPropre.includes("zb.praesenz = { status: \"offen\","));
+    expect(fin, "le bloc du geste d'aujourd'hui").toBeGreaterThan(debut);
+    expect(l.slice(debut, fin + 2).join("\n")).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
   });
 
   it("les trois états de trajet sont nommés, et exclus des présences", () => {
@@ -247,13 +252,13 @@ describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6308) est vert
 
   it("et tout état qui n'est ni `vorort` ni `unterwegs` est nommé « Feierabend »", () => {
     const bloc = blocLesen();
-    expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 vor Ort":a\.st==="unterwegs"\?"🚗 unterwegs":"🏁 Feierabend"/);
+    expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 Vor Ort":a\.st==="unterwegs"\?"🚗 Unterwegs":"🏁 Feierabend"/);
     // Conséquence, par la table de vérité de ce ternaire : un `abwesend`
     // constaté par la porte de présence s'affiche « 🏁 Feierabend » en vert.
-    const libelle = (st) => (st === "vorort" ? "🟢 vor Ort"
-      : st === "unterwegs" ? "🚗 unterwegs" : "🏁 Feierabend");
+    const libelle = (st) => (st === "vorort" ? "🟢 Vor Ort"
+      : st === "unterwegs" ? "🚗 Unterwegs" : "🏁 Feierabend");
     expect(libelle("abwesend")).toBe("🏁 Feierabend");
     expect(libelle("anwesend")).toBe("🏁 Feierabend");
-    expect(libelle("unterwegs")).toBe("🚗 unterwegs");
+    expect(libelle("unterwegs")).toBe("🚗 Unterwegs");   // 17.11.2026 · HF11 (suite, jeton M6) : la majuscule, comme au téléphone
   });
 });

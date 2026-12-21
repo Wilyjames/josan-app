@@ -6,7 +6,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js";
+// TERRAIN Tausch (M1.ba-04, 12.11.2026) — SANS RÉSEAU, L'ÉCRAN DIT CE QUI S'EST PASSÉ. Le dépôt et le « ja » du collègue partent en
+// file (storage n°404) : l'écran disait « gesendet ». Et un document joint sans réseau faisait jeter `saveFile` (n°416) : message
+// brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
+// Banc : src/modules/antraege/__tests__/ba04-tausch-ohne-netz-ehrlich.test.js
+const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
 import { uid, gleicherName, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -14,12 +20,12 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { useSonstigeAntraege } from "../hooks.js";
+import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
+import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -56,7 +62,16 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
     return r;
   };
+  // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un « vor Ort » court pour CETTE Schicht, le second ne part pas
+  // (même règle que Heute, maHeute/checkin.js `UNTERWEGS`) ; AUS : comme avant.
+  const unterwegs = useRef(new Set());
   const check = async (s) => {
+    if (!auditFix1208An()) return checkRoh(s);
+    if (unterwegs.current.has(s.ref)) return false;
+    unterwegs.current.add(s.ref);
+    try { return await checkRoh(s); } finally { unterwegs.current.delete(s.ref); }
+  };
+  const checkRoh = async (s) => {
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
@@ -124,7 +139,7 @@ const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "", schi
 // fixTyp : rend le formulaire pour UN seul type (Tausch OU Vorschuss) — les deux
 // sont désormais découplés en sections distinctes (Wortlaut 19.07 : « chez les MA
 // Tausch et Vorschuss doivent être décollés »).
-function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = false }) {
+function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, nurLesen = false }) {   // B2 : `weeks` = les semaines du MA (N, N+1, N+2 en sont tirées) ; sans elles, la semaine `week` comme avant
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const [datei, setDatei] = useState(null);
   const fRef = useRef();
@@ -158,7 +173,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   //  MESURÉ (S10.confirm.json, repariert[0]) : un Vorschuss déposé depuis cet
   //  écran, le verrou d'envoi confirmé actif — et ZÉRO ligne des deux côtés,
   //  ni chez l'homme ni chez la gestion. La porte avait raison : la décision 9
-  //  de Wilfrid (« un Vorschuss par homme et par jour ») refusait le dépôt,
+  //  de Proprietaire (« un Vorschuss par homme et par jour ») refusait le dépôt,
   //  parce qu'un premier Vorschuss du même homme, du même jour, attendait
   //  encore une décision. Le refus est NOMMÉ (montant, heure de Berlin) — mais
   //  il ne vivait que dans un toast qui s'efface tout seul.
@@ -186,7 +201,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   //
   // On réutilise le même relevé que le Check-in (`weekEinsaetze` filtré sur
   // son nom) : une seule façon de lire « mes Schichten de la semaine ».
+  const heute = heuteIso();
   const meineSchichten = useMemo(() => {
+    if (weeks) return tauschSchichten({ weeks, me, heute });   // B2
     if (!week || !me) return [];
     return weekEinsaetze(week)
       // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
@@ -204,8 +221,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
         };
       })
       .sort((a, b) => a.tag - b.tag);
-  }, [week, me]);
-  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;
+  }, [week, weeks, me, heute]);
+  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;   // B2 : la liste ne porte que des Schichten d'aujourd'hui ou après — une Schicht passée (minuit franchi) n'est plus choisie ; la règle de forme `antragFehler(…, { heute })` le dit aussi
   const stellen = async () => {
     // S10 — la première serrure : tant que l'envoi n'est pas revenu, l'écran
     // n'émet plus. Un second clic ne fabrique rien du tout.
@@ -215,8 +232,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
     // Le refus d'AVANT ne commente pas l'envoi d'APRÈS.
     setAbsage("");
     try {
-      let dateiId = null, fname = null;
-      if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
+      let dateiId = null, fname = null, ohneDokument = false;
+      if (datei) { const id = uid(); const an = await anhangOderOhneNetz(id, datei); if (an.gespeichert) { dateiId = id; fname = datei.name; } else ohneDokument = true; }
       // `schichtKey` ne sert qu'au <select> ; ce qui part au magasin est la
       // référence complète — c'est elle qui permettra d'écrire le plan.
       const rest = { ...f };
@@ -227,7 +244,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
       await sa.antragStellen({ ...rest, id: entwurfRef.current, dateiId, fname,
         mitarbeiterId: me.id, name: me.name,
         schichtRef: gewaehlt ? { ...gewaehlt } : null });
-      toast && toast("✓ " + tt("Antrag gesendet"));
+      if (ohneDokument) toast && toast(tt(ANTRAG_DOKUMENT_OHNE_NETZ_TEXT), "warn");
+      if (wartetInSchlange(SONSTIGE_KEY)) toast && toast(tt(WARTET_TEXT), "warn");
+      else toast && toast("✓ " + tt("Antrag gesendet"));
       // Le brouillon est parti : le suivant est quelqu'un d'autre.
       entwurfRef.current = uid();
       setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
@@ -248,7 +267,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   // `antragStellen` appelle la même règle AVEC `schichtRef` : l'écran était
   // plus strict que lui. Depuis la décision 37, les deux exigent la Schicht,
   // et cette ligne reste ce qui les fait dire la même chose au même instant.
-  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
+  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt }, { heute: heuteIso() });   // revue (réserve 1) : la garde des dates passées (B2) aussi au bouton
   return (
     <div>
       {!fixTyp &&
@@ -277,7 +296,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
               {meineSchichten.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
             </JosanWahl>
             {!meineSchichten.length &&
-              <span className="fns">{tt("Diese Woche keine eingeplanten Schichten.")}</span>}
+              <span className="fns">{tt(weeks ? "Keine kommenden Schichten in den nächsten drei Wochen." : "Diese Woche keine eingeplanten Schichten.")}</span>}
           </label>}
         {f.typ === "tausch" &&
           <label className="lbl">{tt("Tausch mit")} *
@@ -329,7 +348,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
 //  de Check-in : le Check-in dit « je suis SUR PLACE », un fait de présence
 //  que seule sa présence peut créer. Ses demandes déjà déposées, elles,
 //  restent listées et lues.
-export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
+export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks = null, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
     .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
@@ -391,6 +410,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     setAntwortet(a.id);
     try {
       await sa.tauschKollegeAntwort({ id: a.id, mitarbeiterId: me.id, antwort, grund });
+      if (wartetInSchlange(SONSTIGE_KEY)) { toast && toast(tt(WARTET_TEXT), "warn"); return; }
       toast && toast(antwort === "ja"
         ? "✓ " + tt("Zusage gesendet — die Einsatzleitung entscheidet jetzt")
         : tt("Absage gesendet"));
@@ -398,7 +418,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     finally { setAntwortet(null); }
   };
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LE DEMANDEUR
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LE DEMANDEUR
   //  RETIRE SA PROPRE DEMANDE, AVANT TOUTE DÉCISION.
   //
   //  « MEINE TAUSCHANTRÄGE » (plus bas) n'affichait la carte que pour la
@@ -440,13 +460,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
-          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} nurLesen={nurLesen} /></div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} weeks={weeks} nurLesen={nurLesen} /></div>
       </section>}
 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
           PROPRES demandes : celui qu'on voulait faire travailler à la place
           d'un autre ne voyait donc rien, et son nom servait seulement à
-          décorer l'écran de la Disposition. Wilfrid : « il doit accepter
+          décorer l'écran de la Disposition. Proprietaire : « il doit accepter
           d'abord ». Sans cette section, il n'a nulle part où le faire. */}
       {ansicht === "tausch" && anMich.length > 0 &&
         <section className="sec">
@@ -469,12 +489,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                       d'actions de la maison — 44 px, repli, et pleine largeur
                       chacune sous 390 px, pour qu'un doigt ganté ne dise
                       jamais oui à la place de non. */}
-                  <div className="kf-lt-akt">
-                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
+                  {(() => { const knoepfe = (q2Gesperrt) => (<div className="kf-lt-akt">
+                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} {...(q2Gesperrt ? { disabled: true } : {})} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
                     <button className="bst-nein solid" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>
-                  </div>
+                  </div>);
+                  return tauschPruefungAn() ? <MaTauschZusage a={a}>{knoepfe}</MaTauschZusage> : knoepfe(false); })()}{/* N3 Q2 (13.12) · clé n3:q2_reste_1213 : la Zusage vérifiée (fonction, Nachweis) — AUS : les boutons d'hier */}
                 </div>))}
             </div></div>
         </section>}
@@ -512,7 +533,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
                     <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></div>
-                  {a.grund && <div className="kf-item-g">{a.grund}</div>}
+                  {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
                       le Mitarbeiter lirait une fin sans savoir si on l'a

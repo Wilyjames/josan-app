@@ -37,7 +37,7 @@ async function karte(lnState) {
   const props = {
     data: { weeks: [unpackWeek(WOCHE)], stammdaten: normSd(STAMM) },
     name: NAME, wi: 0, hinweise: {}, conf: {}, lohn: [], qualis: [], ist: {}, verf: {}, ui: {},
-    //  06.11.2026, ordre de Wilfrid (hotfix Schicht) : la Schicht n'existe pour le Mitarbeiter qu'ENVOYÉE (state:wa).
+    //  06.11.2026, ordre de Proprietaire (hotfix Schicht) : la Schicht n'existe pour le Mitarbeiter qu'ENVOYÉE (state:wa).
     waState: { [`KW44_${NAME.toLowerCase()}`]: "2026-01-01T00:00:00.000Z" },
     antraege: [], msgs: [], anwesen: {}, psaq: {}, lnState,
     toast: noop, setWi: noop, updateWeek: noop, setAntraege: noop, setConf: noop, setMsgs: noop, setStammdaten: noop,

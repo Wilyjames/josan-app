@@ -69,7 +69,7 @@ Règle d'or : l'app **propose** (Vorschlag), l'humain **coche/valide** (LN · RE
 ---
 
 ## ⚪ Backlog / à reconsidérer
-- **Ist-Zeiten (check-in/out GPS)** — écarté à la demande de Wilfrid. ⚠️ Mais **n°1 du marché** et **obligatoire via ElBa (DB InfraGO, depuis 07/2025)** + Arbeitszeiterfassung légale → **à reconsidérer**.
+- **Ist-Zeiten (check-in/out GPS)** — écarté à la demande de Proprietaire. ⚠️ Mais **n°1 du marché** et **obligatoire via ElBa (DB InfraGO, depuis 07/2025)** + Arbeitszeiterfassung légale → **à reconsidérer**.
 - Zahlungsabgleich bancaire · SEPA-Export (pain.001) · Mahnwesen · X-Rechnung · Onboarding-Workflow · Arbeitszeitkonto (dépend des Ist-Zeiten).
 
 ## Concurrents identifiés (marché niche)

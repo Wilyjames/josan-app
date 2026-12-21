@@ -38,6 +38,12 @@ export const VOLATILE_LESER = Object.freeze({
   // EXT-28 D2 (20261031021000) : ein Dokument bzw. seine Versionskette; im Modus dual notiert der Server Abweichungen.
   dokument_lesen: "schreibt nur im Modus dual eine Abweichungsnotiz (kv_lese_abweichungen, ohne Wert) (EXT-28 D2, 20261031021000)",
   dokument_kette_lesen: "wie dokument_lesen, für die Versionskette einer Wurzel (EXT-28 D2, 20261031021000)",
+  // rot-g 10.12 : les trois lecteurs du réglage Netz du 04.12. VOLATILE parce que le juge netz_reglage_schutz (VOLATILE) tient
+  // son cache dans des réglages LOCAUX à la transaction (set_config(…, true), 20261202000480 / 20261204200300) ; aucune
+  // ligne de table écrite. Leur nom suit déjà la Hausregel (_lesen) : rien ne change pour frische.js ni la Wächter-Bank.
+  netz_eskalation_lesen: "liest Ketten, Standard und Verlauf der Eskalation; VOLATILE nur wegen des transaktionslokalen Schutz-Caches (set_config) des Richters netz_reglage_schutz — keine Tabellenzeile (20261204100050)",
+  netz_schritt_steuerung_lesen: "liest Verlauf, Abläufe und Klassen der Schritt-Steuerung; VOLATILE nur wegen des transaktionslokalen Schutz-Caches (set_config) — keine Tabellenzeile (20261204201000)",
+  netz_verantwortung_lesen: "liest Verantwortung je Ablauf und Verlauf; VOLATILE nur wegen des transaktionslokalen Schutz-Caches (set_config) des Richters netz_reglage_schutz — keine Tabellenzeile (20261204201320)",
 });
 
 /** Edge-Funktionen: die Aktionen, die nur lesen. */

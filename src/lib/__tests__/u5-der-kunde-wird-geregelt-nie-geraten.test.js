@@ -39,7 +39,7 @@ const INFRAGO_KUNDE = {
 describe("Le Kunde se règle, il ne se devine pas", () => {
   it("Wortlaut 257 : un nom qui PORTE un modèle, à mot entier, le donne ; un fragment ne donne rien", () => {
     // Avant la clause 257 (30.09), « InfraGo Test » ne devait rien décider.
-    // Wilfrid a tranché : « quand c est infrago c est infrago leistungsnachweis ».
+    // Proprietaire a tranché : « quand c est infrago c est infrago leistungsnachweis ».
     const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }, { name: "Infragosse Bau" }] });
     const e = kundeEntscheidung(sd, "InfraGo Test");
     expect(e.geregelt).toBe(true);
@@ -139,7 +139,7 @@ describe("Les codes de rôle : sûr, incertain, impossible — trois degrés", (
     expect(r.refus.grund).toMatch(/Hilfsposten/);
   });
 
-  // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller ». « O » est donc la
+  // 14.10.2026, Proprietaire : « SAS = Schaltantragsteller ». « O » est donc la
   // lettre JUSTE pour 300 sur le FWD comme sur InfraGO ; l'interdit tombe.
   it("300 SAS vers O est SÛR côté FWD comme côté InfraGO (14.10.2026)", () => {
     const r = rollenCodeFuer(fwd, "300 SAS");

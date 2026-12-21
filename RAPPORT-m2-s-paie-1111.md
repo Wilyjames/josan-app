@@ -117,7 +117,7 @@ L'ordre « sauvegarde et arrête-toi » venait d'un chef serveur en doublon ; M2
 - Effet sur la paie : aucun calcul changé ; EIN protège les données de temps contre l'écriture et la suppression hors du chemin gardé.
 - Bancs, codes nus : `npx vitest run src/__tests__/m2-s-paie src/__tests__/w4/migrationen-versionen-eindeutig.test.js src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js src/__tests__/droits-fuites/matrix-16-pglite.test.js` → 0 (21 verts, 4 sautés = `.rouge`) ; `S_PAIE_ROT=1 npx vitest run src/__tests__/m2-s-paie/s-paie-07-spiegel-nur-server-pglite.test.js` → 1 (voulu).
 
-## RENDU — wagon 4 (S-PAIE-08 + S-PAIE-09), à M2.chef-serveur (ordre de Wilfrid 10:00Z) et A
+## RENDU — wagon 4 (S-PAIE-08 + S-PAIE-09), à M2.chef-serveur (ordre de Proprietaire 10:00Z) et A
 - Migrations : 20261111420300 (`app_state_eigen_mischen`), 20261111420400 (`app_state_pfad_ohne`). Greffes sur le corps en place, motifs mot pour mot (sinon P0001, rien changé), idempotentes, aucune donnée touchée. Interrupteur : aucun (rien réduit, aucun calcul changé).
 - Bancs : s-paie-08 code 0, rouge 1 ; s-paie-09 code 0, rouge 1.
 - Chiffres : mischen 2 000 entrées 1 181 → 226 ms ; règle « ohne » de `sonstige_antraege` 2 000 Anträge 15 337 → 605 ms.

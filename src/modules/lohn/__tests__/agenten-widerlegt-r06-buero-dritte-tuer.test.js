@@ -4,7 +4,7 @@
 //
 //  POURQUOI CE BANC EXISTE. Le refus du 02.09 avait ete rendu a la LECTURE
 //  (« la surcharge n'existe nulle part dans l'app : grep ne rend que trois
-//  lecteurs »). Wilfrid n'accepte plus un verdict lu. Le rejeu du 03.09 a
+//  lecteurs »). Proprietaire n'accepte plus un verdict lu. Le rejeu du 03.09 a
 //  mesure les DEUX etages nommes par le cas — la logique `darfSchreiben` et
 //  le depot `abschlussRepository` (banc agenten-widerlegt-r05-r06 du module
 //  abschluss). Il reste une porte que PERSONNE n'a jouee et qui fige la MEME
@@ -48,7 +48,7 @@ const MIT_VERWALTUNG = { buero: ["master", "chefin", "lohn", "verwaltung"],
 /** Le mois ne se ferme que s'il porte des heures (buero.js l.218) : on les
  *  pose par la porte REELLE de saisie, jamais en ecrivant la cle a la main. */
 const stundenErfassen = () => bueroRepository.eintragen({
-  maId: "dorian-hellmann", datum: `${MONAT}-14`, von: "08:00", bis: "16:00",
+  maId: "enno-sandmark", datum: `${MONAT}-14`, von: "08:00", bis: "16:00",
   notiz: "Dispo-Telefon", akteur: "Lohnbüro" });
 
 describe("R06 · la TROISIEME porte du mois de paie — le verrou du Buero", () => {

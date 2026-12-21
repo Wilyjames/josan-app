@@ -94,7 +94,7 @@ const uebernahme = (zusatz = {}) => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, dossier());
 });
 

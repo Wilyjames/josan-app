@@ -3,11 +3,11 @@
 //
 //  « quand on veut ecrire un nom au spalte abgerechnet als ca met directement
 //  l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca
-//  propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO,
+//  propose le dit nom sur sa liste deroulante.. » (29.09.2026, Proprietaire, CEO,
 //  capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht
 //  eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
 //  « et il ya bcp derreur de ce genre dans le planning et dans tout l
-//  app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+//  app..ces erreurs doivent etre toutes corriger » (29.09.2026, Proprietaire, CEO)
 //
 //  LE MÉCANISME DU DÉFAUT : un champ CONTRÔLÉ dont le `onChange` passe par une
 //  porte (droit, verrou du mois, catalogue, format) qui refuse et `return`
@@ -36,7 +36,7 @@
 //  toast réel se mesurent à l'écran, par une recette.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -413,7 +413,7 @@ describe("LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249)", () => {
   //
   //  Tant que la liste blanche portait cinq entrées, le banc disait « ce qui
   //  crie est nommé » — une phrase vraie, et qui n'était PAS la clause 249.
-  //  Wilfrid a dit « ces erreurs doivent etre toutes corriger ». Les dix-sept
+  //  Proprietaire a dit « ces erreurs doivent etre toutes corriger ». Les dix-sept
   //  saisies d'App.jsx sont remplacées ; la liste est vide, et la clause peut
   //  enfin s'écrire telle qu'elle a été dite.
   //
@@ -433,7 +433,9 @@ describe("LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249)", () => {
     // le relevé cessait de lire App.jsx, « aucune ne crie » serait vrai et
     // ne prouverait rien [[la-sonde-change-le-monde]].
     const app = RELEVE.filter((f) => f.datei === "src/legacy/App.jsx");
-    expect(app.length, "le relevé lit bien le monolithe").toBeGreaterThan(100);
+    // MOBIL-B (30.11.2026) : cinq montants d'App.jsx sont passés à ZahlFeld (hors SAISIE_TAGS) — le monolithe
+    // garde 100 saisies relevées ; le témoin de non-vacuité reste bien au-dessus de zéro.
+    expect(app.length, "le relevé lit bien le monolithe").toBeGreaterThan(90);
     expect(app.filter((f) => f.getippt).length, "et ses champs à frappe").toBeGreaterThan(50);
     expect(schreiendeFelder(app).map(zeileText)).toEqual([]);
   });

@@ -39,7 +39,7 @@ import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } f
 import { ausstehendeSchreibungen, gelesenVersion, kontoAktuell } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 (NOTFALL Prod) : la lecture par les portes serveur compte comme fraîche — sinon chaque geste en ligne partait en file
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
-import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
+import { gabaritFuerDokument } from "../lib/dokument/gabarite.js"; import { lnAuditFixAn } from "../modules/ln/auditFix1208.js"; import { lnwVarianteFuerDokument } from "../modules/ln/projektBuero.js";   // M3 AUDIT C13
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
@@ -62,7 +62,7 @@ import {
   GESTE_ART, GESTE_STATUS, GESTE_STATUS_CHIP, GESTE_ART_LABEL, UNTERWEGS_EREIGNIS,
   gesteErfassen, gesteGehtInDieFile, gestenLesen, zeitText,
 } from "../lib/unterwegs-mappe.js";
-import { inhaltSchluessel } from "../lib/dokument/unterwegs-sync.js";
+import { inhaltSchluessel } from "../lib/dokument/unterwegs-sync.js"; import { sakraFaeden } from "../lib/dokument/sakraAendern.js";   // P94 (T42) : le Sakra modifie son LN en nouvelle Fassung, sous ln:sakra_aendern (AUS : {})
 
 /** L'état vide de la maison : ce qui manque, POURQUOI, et le geste qui sort
  *  de là. Les trois pièces, jamais une phrase seule (P2). */
@@ -133,7 +133,7 @@ export default function MaDokument({
   const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
-  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
+  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument, lnAuditFixAn() ? { variante: lnwVarianteFuerDokument(dokument, null) } : undefined) : null), [dokument]);   /* M3 AUDIT C13 (clé ln:audit_fix_1208) : AN, un LN Büro (lnProjekt, C14) se montre et se signe sur SON gabarit Büro, comme au bureau ; AUS = hier */ const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
   // Les Schichten du document : c'est sur elles que se juge la zone d'une SA
   // ou d'une Sakra (Wortlaut 245 : le nom EFFECTIF de la ligne). `null` quand
   // le plan n'a pas été lu — et une zone de fonction se refuse alors, elle ne
@@ -422,7 +422,7 @@ export default function MaDokument({
     //  « auf dem Gerät des Sakra ». À « Fertig » ou au ✕ du lecteur, le verrou
     //  part (`kundenModusVergessen`) : la sortie ne demande plus le mot de
     //  passe (décision 456 : la Sakra est à côté, le geste dure un trait, et
-    //  c'est cette étape que Wilfrid a nommée trop longue). Hors ligne, le
+    //  c'est cette étape que Proprietaire a nommée trop longue). Hors ligne, le
     //  geste part dans la file de l'appareil comme dans le mode explicite.
     // ------------------------------------------------------------
     kundenDirekt: {
@@ -491,7 +491,7 @@ export default function MaDokument({
         dokument={dokument} kette={kette} gabarit={gabarit}
         /* Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni
            état. Ces trois-là ne sont pas « oubliés », ils sont refusés. */
-        darfSchreiben={false} darfSenden={false} empfaenger={null}
+        darfSchreiben={false} darfSenden={false} empfaenger={null} {...sakraFaeden({ dokument, kette, gabarit, data, person, nurLesen, onOeffnen, toast: sag })}
         akteur={clean(person && person.name)} toast={toast}
         /* Un clic sur une version l'OUVRE — il n'en crée pas une neuve. */
         onVersion={typeof onOeffnen === "function" ? onOeffnen : undefined}

@@ -25,7 +25,7 @@
     "werte": [
      {
       "was": "Ereignis KA-VT 2603",
-      "wert": "panne · gemeldet · 12.12.2026 · Sarah Collins"
+      "wert": "panne · gemeldet · 12.12.2026 · Mitarbeiter 11"
      },
      {
       "was": "Cloches dispo:fuhrpark",
@@ -458,7 +458,7 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "plan.fg-indikator",
-     "wert": "Fahrer Mehmet Yıldız",
+     "wert": "Fahrer Mitarbeiter 9",
      "konto": "p-vt2609-m11"
     }
    ],

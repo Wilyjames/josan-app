@@ -1,5 +1,5 @@
 // ============================================================
-//  KraftstoffEinstellungen — NOUVEL ORDRE DE WILFRID (23.10, §0 bis) :
+//  KraftstoffEinstellungen — NOUVEL ORDRE DE PROPRIETAIRE (23.10, §0 bis) :
 //  « pour le carburant au nveau des parametres, il faut ajouter un endroit
 //    ou on met einstellen la tolerance.. »
 //

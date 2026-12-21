@@ -11,12 +11,30 @@
 //  alimentent le Lohn-Monat v1, buildGeld (Statistiker) et ce module. Ce
 //  repository ne porte QUE les réglages propres au calcul automatique v2.
 //
-//  Backends (comme statistik/verwaltung) :
+//  Backend, AU SINGULIER :
 //    'kv'     → sidecar en mémoire/localStorage — mode DÉMO = banc de recette.
-//    'tables' → miroir best-effort (app_config) non consommé tant que la
-//               bascule tables n'est pas câblée.
+//
+//  24.10.2026 · LOT T10 — LE SECOND BACKEND EST PARTI, PARCE QU'IL N'EN ÉTAIT
+//  PAS UN. Le 'tables' n'a jamais été qu'un miroir best-effort poussant la
+//  config dans `app_config` sous la clef `lohn_konfig`, « en attendant que la
+//  bascule tables soit câblée ». Elle ne l'a pas été, et le LECTEUR n'a jamais
+//  été écrit : MESURÉ sur tout `src/` et tout `supabase/` — les trois lectures
+//  de `app_config` en JS et celle de la fonction de bord filtrent toutes
+//  `key = 'read_from'`, les quinze du SQL portent une autre clef littérale, et
+//  aucune n'est non filtrée. L'écriture partait donc vers une ligne que
+//  personne n'a jamais relue.
+//  CE N'EST PAS UNE PRÉPARATION, c'est une porte ouverte sur une table : un
+//  upsert qui s'exécute, échoue parfois (le 401 que les leçons du Verlauf
+//  citent encore), et ne sert à rien. `lohnBackend()` rend 'kv' et le dira
+//  tant que la bascule n'est pas câblée par quelqu'un qui aura AUSSI écrit le
+//  lecteur — et à ce moment-là, il écrira le miroir avec lui, pas avant.
+//  NE PAS CONFONDRE avec la table `public.lohn_konfig` (migration
+//  20260912170000) : celle-là est la vraie destination d'une bascule, un
+//  réglage par LIGNE ; le miroir retiré ici empilait tout l'objet dans UNE
+//  ligne de `app_config`, qui n'est pas la même chose.
+//  Le banc qui le tient : src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ①②.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
@@ -94,19 +112,6 @@ const kv = {
 };
 
 // ============================================================
-//  Backend TABLES — miroir best-effort (app_config), le KV reste le
-//  modèle de lecture (comme statistik/verwaltung/kraftstoff).
-// ============================================================
-async function tUpsertConfig(neu) {
-  try {
-    const m = await import("../../supabase.js");
-    const { error } = await m.supabase.from("app_config")
-      .upsert({ key: "lohn_konfig", value: neu }, { onConflict: "key" });
-    if (error) throw new Error(error.message);
-  } catch (e) { console.error("[lohn] tables app_config", e); }
-}
-
-// ============================================================
 //  Façade
 // ============================================================
 /** n°233 — la case « Ausfall (bezahlt): Zuschläge einrechnen » change la PAIE,
@@ -140,7 +145,7 @@ const anwenden = (k) => {
 //  portes de la paie la posent avant d'écrire. Le verrou se lève par une
 //  REPRISE MOTIVÉE — jamais en silence, jamais par effacement.
 //
-//  LA RÈGLE DE LA MAISON, mot pour mot (Wilfrid, 04.09) :
+//  LA RÈGLE DE LA MAISON, mot pour mot (Proprietaire, 04.09) :
 //   · un rôle habilité — domaine « lohn » (`rechte.js`, surcharge comprise) ;
 //   · un MOTIF obligatoire à la reprise ;
 //   · une ligne de Verlauf avant/après avec le motif (doctrine n°158) ;
@@ -457,7 +462,7 @@ const geschlossenGetroffen = async (alle, kondition, satz) => {
     geschlosseneMonate(await abschlussRepository.list()));
   return m ? tt(satz).replace("{monat}", m) : null;
 };
-export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen"; export const FREIGABE_LESEFEHLER_SCHALTER = "lohn:freigabe_sperre_lesefehler";   // S5 (c-lohn1, 11.11) : sous ce schalter (AUS), Freigaben illisibles = verrou fermé
+export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen"; export const FREIGABE_LESEFEHLER_SCHALTER = "lohn:freigabe_sperre_lesefehler"; export const FREIGABE_401_SCHALTER = "lohn:freigabe_sperre_401_1122";   // S5 (c-lohn1, 11.11) : sous ce schalter (AUS), Freigaben illisibles = verrou fermé · n°678 ⑥ (M8, 22.11, AUS) : FREIGABE_401_SCHALTER, une lecture tombée en 401 (sitzungTotMelden, aucun Lesefehler) ferme aussi le verrou — fiche docs/schalter/lohn-freigabe-sperre-401-1122.md
 const schalterIst = async (s) => { try { const { schalterAn } = await import("../../data/backendFlag.js"); return schalterAn(s) === true; } catch { return false; } }; async function vmaGeschlossenSperreAn() {
   try {
     const { schalterAn } = await import("../../data/backendFlag.js");
@@ -481,8 +486,8 @@ const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
 
   /** Toutes les lignes de Freigabe (objet clé → rec). */
-  async freigaben() {
-    const l = await sGet(LOHN_FREIGABE_KEY, {});
+  async freigaben(aus) {
+    const l = await sGet(LOHN_FREIGABE_KEY, {}, aus);   // n°678 : `aus` (facultatif) apprend à freigabeSperre si la lecture est tombée, et pourquoi (sGet F27)
     return l && typeof l === "object" && !Array.isArray(l) ? l : {};
   },
 
@@ -491,7 +496,7 @@ const _lohnRepositoryRoh = {
    *  test écrit ailleurs finirait par dire autre chose (`buero.js#eintragen`
    *  et `#bearbeiten` la posent avant d'écrire une heure). */
   async freigabeSperre({ monat, mitarbeiterId }) {
-    const alle = await _lohnRepositoryRoh.freigaben(); if (leseFehlerFuer([LOHN_FREIGABE_KEY]) && await schalterIst(FREIGABE_LESEFEHLER_SCHALTER)) return `${tt("Freigaben nicht lesbar")} (${clean(monat)}) — ${tt("bitte neu laden")}`;
+    const gef = { gefallen: null }; const alle = await _lohnRepositoryRoh.freigaben(gef); if ((leseFehlerFuer([LOHN_FREIGABE_KEY]) && await schalterIst(FREIGABE_LESEFEHLER_SCHALTER)) || (gef.gefallen === "sitzung" && await schalterIst(FREIGABE_401_SCHALTER))) return `${tt("Freigaben nicht lesbar")} (${clean(monat)}) — ${tt("bitte neu laden")}`;
     const f = alle[freigabeSchluessel(monat, mitarbeiterId)] || null;
     if (!f || f.status !== FREIGEGEBEN) return null;
     return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
@@ -536,7 +541,7 @@ const _lohnRepositoryRoh = {
     const urteil = () => (lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
         gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date(), { maId: ma.id })
-      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd, { maId: ma.id, lohn: true })); let p = urteil(); if (medizinVerdeckt()) { await medizinAbwarten(); p = urteil(); }   // DROITS-FUITES B2 (06.11.2026) : sans les pièces médicales, la question part au serveur ; la porte attend sa réponse avant de juger — une réponse qui manque ferme (« Prüfung nicht möglich »). Une seule ligne : ce fichier est cité par numéro de ligne.
     if (!p || p.planbar) return null;
     const pflichtIds = new Set(typen.filter((t) => t && t.pflicht).map((t) => t.id)); return lohnDokumentSperrText(ma.name || id, p.gruende.map((g) => (g && pflichtIds.has(g.typId) ? { ...g, funktionen: [] } : g)));   // train 28 : dans la phrase de la Lohn-Sperre, un Pflicht ne nomme pas de fonction (texte signé ORAKEL-LOHN) — le hotfix Sperre du 10.11 décide QUI est fermé, pas cette phrase
   },
@@ -672,12 +677,11 @@ const _lohnRepositoryRoh = {
     return rec;
   },
   // La ligne de Verlauf part APRÈS l'écriture, jamais avant : un témoin ne
-  // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, 401 au
-  // miroir app_config). Et elle ne défait pas une écriture déjà vraie.
+  // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, magasin
+  // qui refuse). Et elle ne défait pas une écriture déjà vraie.
   async konfigSetzen(patch, akteur) {
     const alt = await kv.konfig();
     const neu = anwenden(await kv.konfigSetzen(patch));
-    if (dualSchreiben()) await tUpsertConfig(neu);
     const geaendert = Object.keys(patch || {}).filter((k) => alt[k] !== neu[k]);
     if (geaendert.length) {
       const je = (o) => JSON.stringify(Object.fromEntries(geaendert.map((k) => [k, o[k]])));
@@ -692,7 +696,7 @@ const _lohnRepositoryRoh = {
         // remplace pas ») est déjà écrit dans `logEreignis` : ce repli-ci le
         // COURT-CIRCUITAIT, puisqu'un texte non vide gagne avant que le
         // journal n'ait pu regarder la session.
-        // RÉPARATION MINIMALE, qui ne tranche RIEN à la place de Wilfrid :
+        // RÉPARATION MINIMALE, qui ne tranche RIEN à la place de Proprietaire :
         // l'ordre seul change — la personne de la session passe devant le nom
         // de la porte, qui reste le dernier recours. Le banc voisin
         // `agenten-lohnkern-konfig-spur.test.js` (« sans acteur nommé, le
@@ -710,7 +714,7 @@ const _lohnRepositoryRoh = {
   // ============================================================
   //  05.09.2026 · BEFUND LNS-005 — LA PORTE DU RÉGIME VMA.
   //
-  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  ORDRE DE PROPRIETAIRE (05.09, 23 h 15) : « programme de telle sorte qu'on
   //  puisse choisir soit A soit B ». Deux lectures légitimes du VMA — le
   //  verser comme Lohnart (cahier VT-LNS §8, gabarit « Lohnkosten-VMA »), ou
   //  l'imprimer sans le verser (cahier des 150, S039) — donc un RÉGLAGE, et
@@ -1087,7 +1091,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
   const vor = (h) => new Date(jetztD.getTime() - h * 3600000).toISOString();
   const monat = monthKey(new Date(jetztD));
   sSet(LOHN_KLAERUNG_KEY, [
-    { id: "lk-frage", name: "Milan Alder", monat, schicht: "Speyer Bf · Di",
+    { id: "lk-frage", name: "Sverre Morgental", monat, schicht: "Speyer Bf · Di",
       grund: "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen",
       status: "Frage gesendet",
       frage: "Ausfall am Dienstag: bezahlt oder unbezahlt? Kunde hat erst vor Ort abgesagt.",
@@ -1095,7 +1099,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: "Lohnbüro (Demo)", createdAt: vor(4) },
-    { id: "lk-antwort", name: "Fabian Nack", monat, schicht: "Karlsruhe Gbf · Mo",
+    { id: "lk-antwort", name: "Arvid Brachfeld", monat, schicht: "Karlsruhe Gbf · Mo",
       grund: "Schicht nicht bestätigt — zählt noch nicht",
       status: "Antwort erhalten",
       frage: "Fabian war laut Sakra vor Ort — Bestätigung nachtragen?",
@@ -1105,7 +1109,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: "Lohnbüro (Demo)", createdAt: vor(31) },
-    { id: "lk-frei", name: "Timon Neuber", monat, schicht: "Homburg · Fr",
+    { id: "lk-frei", name: "Linus Tannreich", monat, schicht: "Homburg · Fr",
       grund: "Nachtzuschlag strittig (Schichtende 06:10)",
       status: "für Lohn freigegeben",
       frage: "Zählt der Freitag als Nachtschicht?",

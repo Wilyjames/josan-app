@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11 · MA-DESIGN-2c (finitions) — Tank, tuile « Rest » de nuit : un montant négatif gardait le rouge de jour
 //  (contraste 2,6). ① règle (MQ2_CSS, jeton --mx-rot-nacht) ; ② sonde (scripts/css-mobil/ma-tank-rest-kontrast.mjs,
-//  milan-alder, 412/1440, clair/sombre) : contraste ≥ 4,5 ; ③ mutant (rouge de jour) → rouge.
+//  sverre-morgental, 412/1440, clair/sombre) : contraste ≥ 4,5 ; ③ mutant (rouge de jour) → rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

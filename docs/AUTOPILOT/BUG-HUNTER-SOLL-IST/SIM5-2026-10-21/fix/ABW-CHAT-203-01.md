@@ -25,9 +25,9 @@ fil d'Abteilung est `a_<abteilung>_<slug(nom)>` : pas de semaine, donc jamais
 `true`. **Le seul garde-fou restant était l'écran** (`DispoChatFaeden.jsx`,
 `const darf = darfSchreibenHier && !nurLesen && !faden.archiviert`).
 
-C'est mot pour mot le cas que Wilfrid a déjà tranché, et que la façade cite
+C'est mot pour mot le cas que Proprietaire a déjà tranché, et que la façade cite
 au-dessus d'elle-même : « Q30 (“La lecture seule … n'existe qu'à l'écran”,
-02.09.2026) — Wilfrid a tranché : **bug franc** ». La garde avait été descendue
+02.09.2026) — Proprietaire a tranché : **bug franc** ». La garde avait été descendue
 dans `fassadeSenden` pour tenir « pour tout appelant (autre écran, rejeu, vue
 empruntée qui oublie `nurLesen`) ». Pour les fils d'Abteilung, elle n'y tenait
 pas.

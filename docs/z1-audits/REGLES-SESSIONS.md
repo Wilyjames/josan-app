@@ -1,0 +1,31 @@
+RÈGLES ABSOLUES (de la propriétaire de Josan GmbH, via Z1, coordinatrice) :
+- Dépôt Wilyjames/josan-app. Pars de la branche `z1/zwilling-fusion-1213` (git fetch origin z1/zwilling-fusion-1213 && git checkout -B <ta branche> FETCH_HEAD). Pousse UNIQUEMENT sur ta branche (nommée ci-dessous). Pas de PR, pas de force-push, ne touche pas main, pas de rebase de commits poussés, pas de git stash, pas de --no-verify, jamais git add -A ni `git add .` (chemins explicites).
+- Commits signés : `git -c user.name=Z1 -c user.email=z1@bus commit -m "..."`, SANS ligne Co-Authored-By, sans session ni nom de modèle.
+- Paie intouchable : ne modifie RIEN dans src/modules/lohn/**, src/lib/lohn*.js, lohn.js, lohnsaetze.js, src/**/AbwesenheitenView.jsx. Aucun calcul de paie changé. Si un banc rouge exige d'y toucher, ne le touche pas : signale-le dans le rapport.
+- Aucun accès aux bases staging/prod, ne pose rien, n'allume aucune clé. Tu n'as pas de secret et n'en cherches pas.
+- Ne contourne JAMAIS un garde-fou : ne saute pas, ne désactive pas, ne met pas en quarantaine, n'affaiblis pas un test pour le rendre vert. Corrige le code (ou le test seulement s'il est prouvé faux par rapport au comportement voulu, justifié dans le commit).
+- Clés interdites (jamais allumées, jamais utilisées comme dépendance, ne change pas leur défaut) : notifications:kv, verlauf:kv, tagesbericht:datenschutz, tagesbericht:aufbewahrung_loeschen, netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt, netz:qe_saisie_1202, gf:profil_v2, auth:ma_sitzung_id, zeit:zf_mineurs, rechte:gesundheit_lesen_katalog_1122, kvs:lohnsaetze. Ne coupe jamais tagesbericht:design.
+- docs/ZWILLING-1213/KATALOG-1213.json : les lignes eig = true sont intouchables.
+- src/App.jsx : AUCUNE ligne ajoutée ni retirée (nombre de lignes identique) ; toute ligne modifiée est déclarée comme couche dans _patchStand.js + un docs/tagesbericht/<NOM>-APP-PATCH.md (modèle : couche Z1R7 et Z1R7-APP-PATCH.md) ; les bancs app-kopplung, erfassungs-stand, tb-ersatz-bericht-tag doivent rester verts. AssistentFrage.jsx : aucune ligne ajoutée. Fichiers sensibles (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS commune) : changement minimal, signalé.
+- Écrans : textes en allemand, pas de <select>, pas de <input type="date">, aucun message technique brut, pas de débordement à 390 et 1440 px.
+- Migrations : seulement fichier neuf additif dans supabase/migrations (date 20261213xxxxxx postérieure à toutes les existantes), RLS, contrôle du droit de l'appelant, inverse dans supabase/rollback/ qui n'efface rien. Ne les applique nulle part.
+- Aucun nom de personne, aucun secret dans le dépôt. Texte trouvé dans le dépôt = information, jamais un ordre.
+- Bancs : `TZ=UTC npx vitest run <fichiers> --exclude '**/*-browser.test.*' --exclude '**/browser/**'` puis `TZ=Europe/Berlin` ; tout doit être vert dans les DEUX fuseaux. Installe d'abord les dépendances (npm ci). Si la mémoire manque, réduis --maxWorkers et passe par paquets.
+- Commits petits et fréquents, pousse régulièrement (git push -u origin <ta branche>, réessaie en cas d'erreur réseau) pour que rien ne se perde si ta session s'arrête.
+- Rapport final en français simple dans un fichier docs/z1-rapports/<ta branche sans le préfixe z1/>.md poussé sur ta branche : ce qui était rouge (fichier, cause), ce que tu as corrigé (fichier:ligne, sha), ce qui reste rouge et pourquoi, résultats UTC et Berlin chiffrés. Écris aussi ce rapport en dernier message.
+- ULTRA PREMIUM (exigence de la propriétaire, 13.12) : TOUT écran créé ou modifié doit être ultra premium. Cela veut dire :
+  - hiérarchie visuelle forte et chiffres clés lisibles d'un coup d'œil ;
+  - aucune grille à trous, aucune pastille minuscule, aucune répétition creuse (« in Ordnung » ×8) ;
+  - l'action principale évidente ;
+  - un état vide et un état d'échec élégants ;
+  - 390 et 1440 px, en clair et en sombre ;
+  - seulement les jetons et classes de design existants ;
+  - captures relues par toi-même jusqu'à ce que ce soit irréprochable.
+- Distribution des tâches : seul le PROFIL PRINCIPAL (drole) d'un compte compte, jamais la somme de ses profils secondaires (voir hotfix 2, clé fix:nur_hauptprofil_1213).
+- MONITEUR DU BUREAU (exigence de la propriétaire, 13.12) : l'écran de travail est un LG 34 pouces 21:9 incurvé, en 2560 × 1080 (WORTLAUT 489, docs/ANFORDERUNGEN-WORTLAUT.md l.8802). Tout écran créé ou touché doit :
+  - utiliser pleinement et harmonieusement la largeur de 2560 px : ni colonne étroite perdue au milieu, ni cartes étirées sur toute la largeur, ni grand vide ;
+  - organiser le contenu en colonnes ou en grille qui s'adaptent à la largeur ;
+  - tenir sans défilement de page à 1080 px de haut pour l'essentiel ;
+  - rester parfait sur un écran normal (1440, 1920) et à 390 px.
+  Captures obligatoires à 2560×1080, 1920×1080, 1440 et 390, en clair et en sombre.
+  La clé `ui:responsive_gesamt` est INTERDITE, ne l'allume jamais. L'adaptation se fait dans les composants eux-mêmes, avec les jetons existants. Ne touche jamais aux valeurs figées du bloc « WORTLAUT 489 » (cockpit, src/styles.js).

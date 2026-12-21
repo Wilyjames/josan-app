@@ -136,6 +136,7 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     await roh("grant usage on schema public to okt_sans_bypass");
     await roh("grant select, insert, update on public.app_state to okt_sans_bypass");
     await roh("grant select on public.profiles to okt_sans_bypass");
+    await roh("grant select on public.app_config to okt_sans_bypass");   // hf/1129b (M5 cka4) : le droit réel du compte d'import depuis NOMS-A (IMPORT_KONFIG_SQL) ; le cas teste de nouveau une clé d'app_state invisible
     const vorher = await roh("select key, version from public.app_state order by key");
     await db.exec("alter table public.app_state enable row level security");
     await db.exec("drop policy if exists okt_alles on public.app_state");
@@ -148,6 +149,32 @@ describe("okt-pruefen : verrou, visibilité, relecture", { timeout: 600000 }, ()
     expect(r.text).toMatch(/REFUS : .*state:lnklaerung/);
     expect(r.text).toMatch(/okt_sans_bypass/);
     expect(await roh("select key, version from public.app_state order by key")).toEqual(vorher);
+  });
+
+  //  hf/1129b (M5 cka4) : un compte SANS droit sur app_config — la lecture IMPORT_KONFIG_SQL (NOMS-A, étape ⑤)
+  //  est un REFUS propre (rc 2), pas une exception ; app_state et event_log mesurés AVANT le rollback.
+  it("un compte sans droit sur app_config : rc 2, « REFUS : app_config illisible », rien n'est écrit (mesuré avant le rollback)", async () => {
+    const etat = async () => ({ kv: await roh("select key, version, md5(value) as h from public.app_state order by key"), ev: (await roh("select count(*)::int as n from public.event_log"))[0].n });
+    const r = await mitAenderung(async () => {
+      await roh("do $$ begin if not exists (select 1 from pg_roles where rolname = 'okt_ohne_konfig') then create role okt_ohne_konfig nobypassrls; end if; end $$");
+      await roh("grant usage on schema public to okt_ohne_konfig");
+      await roh("grant select, insert, update on public.app_state to okt_ohne_konfig");
+      await roh("grant select on public.profiles to okt_ohne_konfig");
+      await roh("revoke all on public.app_config from okt_ohne_konfig");
+      await db.exec("alter table public.app_state enable row level security");
+      await db.exec("create policy okt_ohne_konfig_alles on public.app_state to okt_ohne_konfig using (true) with check (true)");
+    }, async () => {
+      const vor = await etat();
+      await db.exec("set role okt_ohne_konfig");
+      let x;
+      try { x = await jouer(ANWENDEN(), { sqlTuer: sqlSp, freigabe: true }); }
+      finally { await db.exec("reset role"); }
+      return { ...x, vor, nach: await etat() };
+    });
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/REFUS : app_config illisible pour okt_ohne_konfig/);
+    expect(r.text).toMatch(/Rien n'est écrit/);
+    expect(r.nach).toEqual(r.vor);
   });
 
   //  06.11 (relecture R6, « A » et « C ») : l'akteur NOMMÉ et la trace éprouvée AVANT toute écriture ;

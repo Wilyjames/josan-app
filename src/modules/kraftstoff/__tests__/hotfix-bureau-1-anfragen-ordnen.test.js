@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ① (Wilfrid 11.11 13:45Z) — « ANFRAGEN — FREIGABE » : les
+//  HOTFIX BUREAU ① (Proprietaire 11.11 13:45Z) — « ANFRAGEN — FREIGABE » : les
 //  cartes de deux jours différents étaient mêlées dans une grille sans
 //  en-tête. Attendu : Tag / KW / Monat, en-têtes, compte par groupe, le jour
 //  de la SCHICHT ; Vorschlag et Freigegeben inchangés. Données fictives.
@@ -34,7 +34,7 @@ describe("① Anfragen — Freigabe, rangées par le jour de la Schicht", () => 
   });
   it("l'écran range ses cartes par cette règle, avec le sélecteur", () => {
     const s = readFileSync(new URL("../components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
-    expect(s).toMatch(/anfragenNachZeit\(sortiert, ordnung, anfrageZeitpunkt\)/);
+    expect(s).toMatch(/anfragenNachZeit\(sortiert, ordnung, anfrageZeitpunkt, \{ heute: berlinHeute \|\| null \}\)/);   // acte de registre 17.11 (M6.DIAG, kraftstoff:chronologisch_heute_zuerst) : les MÊMES trois arguments, plus l'aujourd'hui de Berlin que la règle AN lit ; AUS l'ignore
     expect(s).toMatch(/<ZeitOrdnungWahl wert=\{ordnung\}/);
     expect(s).not.toMatch(/\{sortiert\.map\(\(a\) => \(\s*<AnfrageKarte/);
   });

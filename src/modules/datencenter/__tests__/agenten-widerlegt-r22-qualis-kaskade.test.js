@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid).
+//  03.09.2026 — REJEU DES REFUTES (ordre de Proprietaire).
 //
 //  CAS REJOUE — R22 : « La cascade du retrait n'atteint pas state:qualis —
 //  l'angle mort du n°168, rejoue sur les Nachweise » (le retrait d'un

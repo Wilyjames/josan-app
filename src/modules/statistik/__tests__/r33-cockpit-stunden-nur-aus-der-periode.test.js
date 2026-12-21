@@ -37,6 +37,7 @@ describe("R3.3 Statistik — Stunden und unbestätigte Schichten je Periode", ()
   });
   it("das Cockpit liest die Kennzahlen mit seiner Periode", () => {
     const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "components", "WirtschaftCockpit.jsx"), "utf8");
-    expect(src).toMatch(/einsatzKennzahlenJeBaustelle\(\{\s*einsaetze:\s*geld\.all,\s*periode:\s*ctx\.periode,\s*anker:\s*ctx\.anker/);
+    // c-stat 07 (P038-1, 11.11.2026) : la liste de la période est celle que la porte de la paie a MARQUÉE (lohnPforteMarkiert) — même période, même ancre.
+    expect(src).toMatch(/einsatzKennzahlenJeBaustelle\(\{\s*einsaetze:\s*lohnPforteMarkiert\(geld\.all,\s*geld\),\s*periode:\s*ctx\.periode,\s*anker:\s*ctx\.anker/);
   });
 });

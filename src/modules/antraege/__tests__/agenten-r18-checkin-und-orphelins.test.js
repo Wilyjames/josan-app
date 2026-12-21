@@ -95,7 +95,7 @@ describe("R18 · A6 — deux fois le même pointage", () => {
   it("…et la note ne reçoit pas deux fois le delta d'un seul pointage", async () => {
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
-    // 05.09.2026 — décision n°20 de Wilfrid (S65) : le pointage PROPOSE, il ne
+    // 05.09.2026 — décision n°20 de Proprietaire (S65) : le pointage PROPOSE, il ne
     // book plus. La clause tient au même endroit : un seul pointage, une seule
     // écriture — et zéro point dans la note avant l'OK humain.
     const { bewertungEreignisse, notenVorschlaege } = await notationRepository.uebersicht();
@@ -172,7 +172,7 @@ describe("R18 · A13 — le pointage et le Verlauf", () => {
 
 // ------------------------------------------------------------
 //  A4/A10 — LA DEMANDE SUPPRIMÉE, ET SES CLOCHES QUI SURVIVENT.
-//  [MESURÉ 02.09 · RÉPARÉ — Q33, tranchée par Wilfrid : « bug franc »]
+//  [MESURÉ 02.09 · RÉPARÉ — Q33, tranchée par Proprietaire : « bug franc »]
 //
 //  CE QUI A ÉTÉ MESURÉ (02.09.2026) : `antragLoeschen` retirait la ligne
 //  et écrivait sa trace. Il ne retirait AUCUNE des notifications que le
@@ -262,7 +262,7 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 //  partout » est tenu par le statut lui-même, pas par une seconde
 //  serrure au bout du circuit.
 //
-//  02.09.2026 — décision de Wilfrid, les 245 : chaque défaut mesuré est
+//  02.09.2026 — décision de Proprietaire, les 245 : chaque défaut mesuré est
 //  corrigé. Celui-ci revient SANS changement de code, parce que sa
 //  prémisse est fausse ; la mesure ne se perd pas pour autant. Les deux
 //  `it.fails` deviennent des `it` ordinaires à l'assertion inversée, qui

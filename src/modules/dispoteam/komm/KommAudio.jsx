@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import { BlaseAnsicht } from "../audio/AudioBlase.jsx";
-import { getFile } from "../../../lib/files.js";
+import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import { dateiSpielbar, wellenformGueltig } from "../audio/vertrag.js";
 import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitSetzen, blaseVerbinden } from "../audio/wiedergabe.js";
 import { audioStilEinhaengen } from "../audio/audioStil.js";
@@ -27,7 +27,7 @@ export function KommAudioAufnahme({ onAufnahme }) {
 // → error → « fehlt ». Vite n'envoie aucun CSP. Remède, ICI (dispoteam/audio reste intact, garde ma-chat-sprache-ui ⑥) :
 // la même bulle (BlaseAnsicht, wiedergabe.js), mais les octets sont décodés sur place et joués par une URL blob:
 // (abspielQuelle.js, comme DateiVorschau). Le CSP n'est pas élargi. Banc : komm-12-audio-csp.
-export function KommAudioBlase({ audio, ladeDatei = getFile }) {
+export function KommAudioBlase({ audio, ladeDatei = dateiFuerAnsicht }) {
   const dateiId = audio && audio.dateiId;
   const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
   const [geladen, setGeladen] = useState({ key: null, datei: undefined });

@@ -95,7 +95,7 @@ describe("BESTÄTIGUNG · A1-20 — jeter la parole d'un Mitarbeiter se demande"
 
   it("LE REGISTRE GARDE LE MOTIF — sinon « verworfen » sans personne pour dire pourquoi", async () => {
     const r = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: "2026-09-07", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-09-07", name: "Pezun Kufof", umfang: "woche",
       antwort: "abgelehnt", grund: "krank", quelle: "telefon", erfasstVon: "Disposition" }));
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung",
       grund: "Doppelt erfasst — die App-Antwort ist neuer" });
@@ -107,7 +107,7 @@ describe("BESTÄTIGUNG · A1-20 — jeter la parole d'un Mitarbeiter se demande"
 
   it("un appel SANS motif reste possible : le paramètre est facultatif", async () => {
     const r = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: "2026-09-07", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-09-07", name: "Pezun Kufof", umfang: "woche",
       antwort: "bestaetigt", quelle: "whatsapp", erfasstVon: "Disposition" }));
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung" });
     const nach = (MEM[RUECK_KEY] || []).find((x) => x.id === r.id);

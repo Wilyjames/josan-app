@@ -71,7 +71,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const PORT = Number(arg("port", 5195));
@@ -309,7 +309,7 @@ async function oeffneDispo(browser, view, w, h) {
 async function oeffneMa(browser, w, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: "de-DE", timezoneId: "Europe/Berlin", hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
-  await page.goto(`${BASIS}/?dev=ma&mid=fabian-nack`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASIS}/?dev=ma&mid=arvid-brachfeld`, { waitUntil: "domcontentloaded" });
   const spaeter = page.getByText("Später einrichten", { exact: false }).first();
   await spaeter.waitFor({ timeout: 120000 }).catch(() => {});
   if (await spaeter.isVisible().catch(() => false)) { await spaeter.click(); await page.waitForTimeout(1500); }

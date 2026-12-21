@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository } from "../repository.js";
+import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const TAG = "2026-08-10", BS = "Frankfurt West";
@@ -39,10 +39,10 @@ beforeEach(() => {
 
 describe("27.10.2026 · n°3 — la cascade d'annulation prévient ceux qui restent", () => {
   it("conducteur annulé → chaque passager restant reçoit sa cloche `fg-ausfall`", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
     const w = await fahrgemeinschaftenRepository.stornoKaskade({ datum: TAG, baustelle: BS,
-      eintraege: plan(["Anton"]) }, "EL");
+      eintraege: plan(["Anton"]) }, "EL"); await _fgGlockenRuhe();
     expect(w).toEqual([{ id: fg.id, wirkung: "pruefen" }]);
     for (const id of ["ma-b", "ma-c"]) {
       const n = await anMa(id);
@@ -52,10 +52,10 @@ describe("27.10.2026 · n°3 — la cascade d'annulation prévient ceux qui rest
   });
 
   it("passager annulé → le conducteur l'apprend", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
     await fahrgemeinschaftenRepository.stornoKaskade({ datum: TAG, baustelle: BS,
-      eintraege: plan(["Carlo"]) }, "EL");
+      eintraege: plan(["Carlo"]) }, "EL"); await _fgGlockenRuhe();
     const n = await anMa("ma-a");
     expect(n.length).toBe(1);
     expect(n[0].id).toBe(`fg-ausfall:${fg.id}:ma-a`);

@@ -73,7 +73,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
       "⑤ après le contrôle, plus de blocage").toBeFalsy();
 
     // ⑥ trois affectations sur PÉRIODES précises
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({

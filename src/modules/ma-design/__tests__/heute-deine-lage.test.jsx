@@ -100,6 +100,6 @@ describe("Heute · Deine Lage (parité b)", () => {
     expect(kopf.replace(PIN, "onLage={() => setLageBlatt(deineLageQuelle())}")).not.toContain(PIN);   // mutant : source de Heute seule → rouge
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const kopfTag = app.slice(app.indexOf("<MaHeuteTor.Kopf"), app.indexOf("altEl={<header className=\"mahead\">"));
-    expect(kopfTag).toContain("lageQuelle={()=>({lage:lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())}),dimensionen:DIMENSIONEN,");
+    const ZAEHLT = ",zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}";   /* AUDIT2-1113 A2-ma-16 (OUI M1 …073600Z-gx7f) : menu et Heute, le MÊME zaehlt */ expect(kopfTag).toContain("lageQuelle={()=>({lage:lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())" + ZAEHLT + "}),dimensionen:DIMENSIONEN,"); expect(app).toContain("lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())" + ZAEHLT + "})}");
   });
 });

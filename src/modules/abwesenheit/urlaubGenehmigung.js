@@ -17,6 +17,7 @@
 // ============================================================
 import { istUrlaubAnrechenbar, neueUrlaubstage, jahreVonTagen, urlaubRestAnzeige } from "../verwaltung/logic.js";
 import { urlaubUnbezahlt } from "./regeln.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T44 P103 : interrupteur du panneau, AUS par défaut
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -57,8 +58,9 @@ export function vorschauZeile(v) {
   if (!v) return "";
   if (v.art === "unbezahlt") return "Unbezahlt frei · nicht vom Urlaubskonto";
   if (v.art === "bezahltNichtVomKonto") return "⚠ Sonstiges/Fortbildung = bezahlt, nicht vom Urlaubskonto";
-  if (v.art === "ohneKonto") return "Kein Urlaubskonto gefunden — Rest nicht prüfbar";
+  if (v.art === "ohneKonto") return "Kein Urlaubskonto — die Tage werden gezählt, ein Konto ohne Anspruch wird angelegt";   // BA06-B5 : ce que urlaubVerbuchen fait vraiment
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
+  if (v.art === "nichtGelesen") return "Rest nicht gelesen — die Bürotage konnten nicht geladen werden";   // N4 (13.12) : useUrlaubVorschau, lecture de state:buero tombée
   const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
   if (v.vorher == null) return `${v.tage} Urlaubstag(e)${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
   return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} Tag(e))${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;
@@ -72,7 +74,38 @@ export function genehmigungDetails(a, v) {
       ? "Diese Tage werden bezahlt, aber NICHT vom Urlaubskonto abgezogen."
       : "Unbezahlte Freistellung — nichts wird vom Urlaubskonto abgezogen.") + " Der Mitarbeiter wird benachrichtigt.";
   const zeile = vorschauZeile(v);
+  if (v && v.art === "ohneKonto") return zeile + ". Der Mitarbeiter wird benachrichtigt.";   // BA06-B5 : pas « vom Urlaubskonto abgezogen » sans compte
   return "Die beantragten Tage werden vom Urlaubskonto abgezogen." + (zeile ? " " + zeile + "." : "") + " Der Mitarbeiter wird benachrichtigt.";
+}
+
+/** P3 P103 (train 42) — LE PANNEAU « AUSWIRKUNGEN », AUSSI SUR UN CONGÉ.
+ *
+ *  Une Krankmeldung se confirme depuis le 04.11 dans une boîte qui NOMME ce
+ *  que la décision touche (`krankIstDetails`, AUD-D06-G2-009). Un congé
+ *  accordé déplace pourtant les mêmes choses — des Schichten, un covoiturage,
+ *  un véhicule, du matériel, un logement — et sa boîte ne disait que le
+ *  compte de congés. Qui accorde ne voyait pas qu'il vidait un chantier.
+ *
+ *  Même source que la maladie (`abwesenheitsImpakt`), même mot, même ordre :
+ *  les conséquences d'abord, le compte ensuite. Sans conséquence, le texte
+ *  est exactement celui d'avant — la boîte ne grossit que lorsqu'il y a
+ *  quelque chose à dire.
+ *  `auswirkungen` : les textes déjà traduits de `impakt.betroffen`.
+ */
+export const AUSWIRKUNGEN_URLAUB_SCHALTER = "abwesenheit:auswirkungen_urlaub";
+/** T44 (reprise du lot 42 P103) — le panneau change CE QUE VOIT celui qui accorde,
+ *  donc il passe derrière une clé et il est livré ÉTEINT. AUS = le texte d'avant,
+ *  mot pour mot. Si le lecteur de la carte jette, on reste AUS : la boîte ne
+ *  tombe jamais à cause de l'interrupteur.
+ *  Fiche : docs/schalter/abwesenheit-auswirkungen-urlaub.md */
+export function auswirkungenUrlaubAn() { try { return schalterAn(AUSWIRKUNGEN_URLAUB_SCHALTER) === true; } catch { return false; } }
+
+export function genehmigungDetailsMitImpakt(a, v, { auswirkungen = [] } = {}) {
+  const satz = genehmigungDetails(a, v);
+  if (!auswirkungenUrlaubAn()) return satz;          //  AUS : exactement genehmigungDetails, au bit près
+  const liste = (auswirkungen || []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+  if (!liste.length) return satz;
+  return "⚠ Auswirkungen: " + liste.join(" · ") + "\n\n" + satz;
 }
 
 /** Der Text der Rückfrage „Genehmigten Antrag stornieren?“ — derselbe Fehler wie 02-K3. */

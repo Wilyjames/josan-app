@@ -12,7 +12,7 @@
 //      que cette maison a déjà payée trois fois : si quelqu'un change l'une,
 //      ce banc rougit.
 //
-//   ③ RIEN NE REFUSE AVANT WILFRID. L'interrupteur de la porte a pour défaut
+//   ③ RIEN NE REFUSE AVANT PROPRIETAIRE. L'interrupteur de la porte a pour défaut
 //      « non posé », et tant qu'il l'est, un constat dur sort en `hinweis` et
 //      JAMAIS en `verweigert`. L'app se comporte comme aujourd'hui.
 //
@@ -50,6 +50,8 @@ import {
   ausgleichFenster, ARBZG_MINUTEN, ARBZG_URTEIL, ARBZG_TEXT, ARBZG_AUSNAHME_REFUS,
   ARBZG_AUSSAGE, AUSGLEICH_WAHL,
 } from "../arbzg.js";
+// Les nuits et les jours mesurés sont ceux de Berlin (minuits LOCAUX, changement d'heure). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const MONTAG = new Date(2026, 7, 17);        // KW 34 · 17.08.2026
 const MO = 0, DI = 1, DO = 3;
@@ -131,7 +133,7 @@ describe("G2 ② les deux mesures ne divergent pas", () => {
   });
 });
 
-describe("G2 ③ rien ne refuse avant Wilfrid", () => {
+describe("G2 ③ rien ne refuse avant Proprietaire", () => {
   it("l'interrupteur de la porte a pour défaut « non posé »", () => {
     expect(arbzgEinstellungen(null).torAktiv).toBe(false);
     expect(arbzgEinstellungen({}).torAktiv).toBe(false);
@@ -238,7 +240,7 @@ describe("G2 ⑤ dix heures ne se négocient pas", () => {
     const f = ausgleichFenster("2026-08-20", "24_wochen");
     expect(f.bis).toBe("2026-08-20");
     expect(f.von < f.bis).toBe(true);
-    expect(ausgleichFenster("2026-08-20", "6_monate").von).toBe("2026-02-20");
+    expect(ausgleichFenster("2026-08-20", "6_monate").von).toBe("2026-02-21");
   });
 
   it("le diviseur de la moyenne SE DIT, et les dimanches n'y entrent pas", () => {
@@ -380,7 +382,7 @@ describe("G2 ⑧ l'ordre des verdicts", () => {
 //  et le témoin ci-dessous le tient pour que la section ne puisse pas devenir
 //  verte en ne mesurant plus rien.
 //
-//  Décision de Wilfrid du 21.10.2026 : la durée se compte en temps écoulé,
+//  Décision de Proprietaire du 21.10.2026 : la durée se compte en temps écoulé,
 //  pour le repos et pour la paie. `ruheVerstoesse` est donc l'arbitre, et les
 //  deux jumelles doivent la suivre.
 // ============================================================

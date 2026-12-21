@@ -12,7 +12,7 @@
 //  n'a choisi la règle qui l'a supprimée.
 //
 //  AUCUNE DURÉE N'A DE DÉFAUT. Les durées de conservation sont une décision
-//  de Wilfrid (elle est dans sa liste depuis le 30.09), et leur défaut est
+//  de Proprietaire (elle est dans sa liste depuis le 30.09), et leur défaut est
 //  « non fixée », pas dix ans. Tant qu'une catégorie n'a pas sa durée, l'état
 //  d'une pièce de cette catégorie est `nicht_festgelegt`, qui n'est ni
 //  « à conserver » ni « conservable plus longtemps » : c'est l'absence de
@@ -24,7 +24,7 @@
 //  deux se défendent, elles diffèrent d'un an au plus, et celle qui se compte
 //  à la date déclarerait une pièce échue jusqu'à un an trop tôt. Devant un
 //  auditeur, garder trop longtemps est une maladresse ; avoir jeté trop tôt
-//  est un manquement. Le choix reste celui de Wilfrid et il est réglable ;
+//  est un manquement. Le choix reste celui de Proprietaire et il est réglable ;
 //  c'est le DÉFAUT qui est choisi ici, et il est choisi dans ce sens-là.
 //
 //  AUCUN LIBELLÉ NE CITE UN PARAGRAPHE, même quand la durée vient d'une loi :
@@ -177,7 +177,7 @@ export function aufbewahrungOffen(einstellungen) {
  *
  *  La reprise d'une sauvegarde quotidienne externe ne dépend pas de l'app :
  *  elle dépend d'un service dont l'abonnement a été résilié le 01.10.2026, et
- *  la décision de le reprendre appartient à Wilfrid. Ce que l'app peut faire
+ *  la décision de le reprendre appartient à Proprietaire. Ce que l'app peut faire
  *  est de DIRE l'âge de la dernière sauvegarde réussie, et de se taire quand
  *  elle ne le sait pas.
  *

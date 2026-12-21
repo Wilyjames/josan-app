@@ -71,3 +71,16 @@ export async function rueckwegAusfuehren({ art, befund, akteur, ruf,
   return true;
 }
 
+/** c-stat 03 (11.11.2026, S-INDEX-15) — les mois CLOS parmi ceux des Befunde affichés, en UNE lecture de
+ *  `state:abschluss` (`repo.list()`), plus une par mois (`istGeschlossen` relit la clé entière à chaque appel).
+ *  Même règle que `istGeschlossen` : clos = status « geschlossen » ; la clé du mois se lit sans ses espaces
+ *  (mod-abschluss F3). Lecture en échec : tous ouverts — « Inconnu = ouvert », comme avant. */
+export async function befundMonateZu(monate, repo) {
+  const zu = {};
+  let S;
+  try { S = (await repo.list()) || {}; } catch { S = {}; }
+  const status = {};
+  for (const [k, v] of Object.entries(S && typeof S === "object" ? S : {})) status[String(k).trim()] = v && v.status;
+  for (const m of monate || []) zu[m] = status[String(m).trim()] === "geschlossen";
+  return zu;
+}

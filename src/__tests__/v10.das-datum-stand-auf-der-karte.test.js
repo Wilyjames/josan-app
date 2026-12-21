@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA DATE ÉTAIT SUR LA CARTE, ET ON LA CHERCHAIT MAL.
 //
-//  12.09.2026, ordre de Wilfrid : « corrige les rouges ».
+//  12.09.2026, ordre de Proprietaire : « corrige les rouges ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu du 27.09, le Beleg nr 14 de M13 rendait
 //  BLOCKED « le Beleg n'est peut-être pas encore déposé ». Il l'était : son
@@ -69,7 +69,7 @@ describe("les étiquettes du jour", () => {
 
 describe("le calcul vit à un seul endroit", () => {
   it("aucune recette ne garde sa propre copie de tagLabelsVon", async () => {
-    const { readdirSync, readFileSync } = await import("node:fs");
+    const { readdirSync, readFileSync } = (await import("../../scripts/paie-garde.mjs")).gardeFsStreng((await import("node:fs")).default);   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
     const { fileURLToPath } = await import("node:url");
     const P = fileURLToPath(new URL("../../scripts/v10/schirm/proben/", import.meta.url));
     const coupables = readdirSync(P)

@@ -82,7 +82,7 @@ export function offenePosten(week, { tage = null, kaesten = null } = {}) {
           adresse: clean(b.addr) || null,
           uhrzeit: clean(D.uhrzeit), von: von || "", bis: bis || "",
         });
-      });
+      }); sollPostenAnhaengen(out, week, b, bi, d);   // L-REFUS-7 · F-BA02-01b : la Sollbesetzung compte aussi
     });
   }
   return out;
@@ -100,7 +100,7 @@ function kopie(week) {
 export const OFFEN_GRUND = Object.freeze({
   NIEMAND_FREI: "niemand_frei",
   KEIN_NACHWEIS: "kein_nachweis",
-  RUHE: "ruhe", WOCHE: "woche",   // 27.10.2026 : WOCHE — wer frei ist, käme über WOCHE_MAX_MINUTEN
+  RUHE: "ruhe", WOCHE: "woche", SOLL_OHNE_ZEILE: "soll_ohne_zeile",   // L-REFUS-7 · F-BA02-01b ; 27.10.2026 : WOCHE — wer frei ist, käme über WOCHE_MAX_MINUTEN
 });
 
 /** Pourquoi un candidat a été passé. */
@@ -141,7 +141,7 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
   const sim = kopie(week); let basis = weekEinsaetze(sim); const plus = new Map(); const vorherJe = new Map();   // 27.10.2026 : les Einsätze de la copie, lus une fois (puis Kasten par Kasten) ; les minutes que le brouillon a déjà posées ; la mesure du repos d'avant, par personne
   const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
   const zeilen = [];
-  for (const posten of offenePosten(sim, { tage, kaesten })) {
+  for (const posten of offenePosten(sim, { tage, kaesten })) { if (posten.virtuell) { zeilen.push(sollZeile(posten)); continue; }   // L-REFUS-7 · F-BA02-01b : pas de ligne où poser un nom
     const dd = dayDate(week.monday, posten.d);
     const ctx = mitEntwurf(ctxFuer(dd), plus);
     const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });
@@ -242,7 +242,7 @@ export const VORSCHLAG_SATZ = Object.freeze({
   uebergangen_ruhe: "nur {stunden} h Ruhe", uebergangen_woche: "schon {stunden} h in dieser Woche (höchstens 60 h)",
   offen_niemand_frei: "Niemand ist an diesem Tag frei.",
   offen_kein_nachweis: "Niemand mit gültigem Nachweis für diese Funktion ist frei.",
-  offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.", offen_woche: "Wer frei ist, käme über 60 h in dieser Woche.",
+  offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.", offen_woche: "Wer frei ist, käme über 60 h in dieser Woche.", offen_soll_ohne_zeile: "Laut Sollbesetzung fehlt hier eine Person; im Kasten gibt es dafür noch keine Zeile.",
   gesperrt: "{zahl} Personen schließt die Planungsregel aus.",
 });
 
@@ -275,7 +275,7 @@ export function uebergangenText(u, t = (x) => x) {
 /** Pourquoi un poste reste vide. */
 export function offenText(z, t = (x) => x) {
   if (!z || !z.offenGrund) return "";
-  const k = { [OFFEN_GRUND.NIEMAND_FREI]: "offen_niemand_frei", [OFFEN_GRUND.KEIN_NACHWEIS]: "offen_kein_nachweis", [OFFEN_GRUND.RUHE]: "offen_ruhe", [OFFEN_GRUND.WOCHE]: "offen_woche" }[z.offenGrund];
+  const k = { [OFFEN_GRUND.NIEMAND_FREI]: "offen_niemand_frei", [OFFEN_GRUND.KEIN_NACHWEIS]: "offen_kein_nachweis", [OFFEN_GRUND.RUHE]: "offen_ruhe", [OFFEN_GRUND.WOCHE]: "offen_woche", [OFFEN_GRUND.SOLL_OHNE_ZEILE]: "offen_soll_ohne_zeile" }[z.offenGrund];
   return t(VORSCHLAG_SATZ[k]);
 }
 
@@ -333,3 +333,43 @@ function nachSetzen(sim, basis, posten, name, plus, vorherJe) {
   vorherJe.delete(name);
   return basis.filter((x) => x.block !== posten.bi).concat(frisch);
 }
+
+// ------------------------------------------------------------
+//  L-REFUS-7 · F-BA02-01b (12.11.2026) — LA SOLLBESETZUNG ÉTAIT IGNORÉE.
+//  `offenePosten` ne voyait que les LIGNES posées : un Kasten « 3 × 100 SI »
+//  avec un seul homme nommé et aucune autre ligne ne comptait aucun poste
+//  ouvert, alors que `sollAbgleich` (le même que la couleur « incomplet » de
+//  l'écran) dit « 100 SI · 2 fehlt ». Chaque personne qui manque devient un
+//  POSTE VIRTUEL (`virtuell: true`, `pi` négatif, unique dans le Kasten et le
+//  jour), moins les lignes ouvertes déjà listées pour la même fonction.
+//  La porte de l'hôte pose un nom sur une ligne `bi|pi|d` existante et ne sait
+//  pas en ajouter une : le brouillon garde donc ce poste pour le COMPTE, sans
+//  proposer de nom, avec son motif (`soll_ohne_zeile`). Rien n'est inventé.
+// ------------------------------------------------------------
+const sollFn = (f) => normFunktion(f) || clean(f);
+function sollPostenAnhaengen(out, week, b, bi, d) {
+  const fehlt = sollAbgleich(b, d);
+  if (!fehlt.length) return;
+  const D = (b.days && b.days[d]) || {};
+  const [von, bis] = splitUhrzeit(D.uhrzeit);
+  let k = 0;
+  for (const m of fehlt) {
+    const schon = out.filter((p) => p.bi === bi && p.d === d && !p.virtuell && sollFn(p.funktion) === m.funktion).length;
+    for (let i = schon; i < m.fehlt; i++) {
+      k += 1;
+      out.push({
+        bi, pi: -k, d,
+        datum: week.monday ? isoDay(dayDate(week.monday, d)) : null,
+        funktion: m.funktion,
+        baustelle: clean((b.titles && b.titles[d]) || ""),
+        adresse: clean(b.addr) || null,
+        uhrzeit: clean(D.uhrzeit), von: von || "", bis: bis || "",
+        virtuell: true, grund: OFFEN_GRUND.SOLL_OHNE_ZEILE,
+      });
+    }
+  }
+}
+function sollZeile(posten) {
+  return { ...posten, vorschlag: null, fakten: null, alternativen: [], uebergangen: [], gesperrt: 0, offenGrund: OFFEN_GRUND.SOLL_OHNE_ZEILE };
+}
+import { sollAbgleich } from "../sollBesetzung.js"; import { normFunktion } from "../funktionen.js";   // L-REFUS-7 · F-BA02-01b (import en fin de module)

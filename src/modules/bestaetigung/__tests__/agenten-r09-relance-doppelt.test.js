@@ -4,7 +4,7 @@
 //  CE QUI L'A FAIT NAÎTRE. Trois étalons du dossier R9 se tiennent la main :
 //  n°198 (« la relance groupée ne disait ni qui ni pour quel chantier »),
 //  n°199 (« elle n'atteignait qu'un chantier sur deux ») et n°345/Wortlaut 169,
-//  la décision de Wilfrid du 26.08 : « Hans Müller » et « hans müller » sont le
+//  la décision de Proprietaire du 26.08 : « Hans Müller » et « hans müller » sont le
 //  MÊME homme, PARTOUT. `namensSchluessel` (lib/format.js l.70) porte cette
 //  décision, et `wKey` s'en sert. Le board, lui, ne s'en sert pas : il INDEXE
 //  par le nom brut de la cellule (rueck.js l.49-50, `proName.set(e.name, …)`)

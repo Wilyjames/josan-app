@@ -1,0 +1,78 @@
+{
+ "taille": "360x740",
+ "cas": [
+  {
+   "feuille": "feuille de Schicht (Plan)",
+   "onglet": "plan",
+   "ouvertes": 1,
+   "cheminApres": "/ma/plan",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "menu du profil",
+   "onglet": "stunden",
+   "ouvertes": 1,
+   "cheminApres": "/ma/stunden",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "cloche",
+   "onglet": "material",
+   "ouvertes": 1,
+   "cheminApres": "/ma/material",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "Suchen",
+   "onglet": "stunden",
+   "ouvertes": 1,
+   "cheminApres": "/ma/stunden",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "Abweichung melden (Heute)",
+   "onglet": "heute",
+   "ouvertes": 2,
+   "cheminApres": "/ma/heute",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "Antrag stellen (Team)",
+   "onglet": "chat",
+   "ouvertes": 1,
+   "cheminApres": "/ma/chat",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "Neue Anfrage (Tank)",
+   "onglet": "tank",
+   "ouvertes": 1,
+   "cheminApres": "/ma/tank",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  },
+  {
+   "feuille": "QR-Code scannen (Material)",
+   "onglet": "material",
+   "ouvertes": 1,
+   "cheminApres": "/ma/material",
+   "resteSurOnglet": true,
+   "encoreOuvertes": 0,
+   "verdict": "vert"
+  }
+ ],
+ "etrangeres": 0
+}

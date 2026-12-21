@@ -62,11 +62,14 @@ export function useGeschlosseneMonate(monate) {
   useEffect(() => {
     let ab = false;
     (async () => {
-      const stand = {};
-      for (const m of schluessel ? schluessel.split(",") : []) {
-        try { stand[m] = !!(await abschlussRepository.istGeschlossen(m)); }
-        catch (e) { console.warn("[ln] Abschluss-Stand", e); stand[m] = false; }
-      }
+      // HOTFIX 18.11 (lenteur MA-Ansicht) : les mois sont demandés EN PARALLÈLE, plus un par un
+      // (chaque question relit la même clé ; en série, N mois = N allers-retours). Même réponse.
+      const monate = schluessel ? schluessel.split(",") : [];
+      const werte = await Promise.all(monate.map(async (m) => {
+        try { return !!(await abschlussRepository.istGeschlossen(m)); }
+        catch (e) { console.warn("[ln] Abschluss-Stand", e); return false; }
+      }));
+      const stand = {}; monate.forEach((m, i) => { stand[m] = werte[i]; });
       if (!ab) setZu(stand);
     })();
     return () => { ab = true; };

@@ -1,0 +1,22 @@
+{
+ "_quelle": "src/modules/planspiel1215/__tests__/planspiel-1215-garde/_regeln.js#VERBOTENE_SCHLUESSEL (H4, prod reprise/planspiel-prod-1215)",
+ "_zweck": "app-bauen.mjs : ces clés ne sont jamais nommées dans le bundle de l app",
+ "schluessel": [
+  "notifications:kv",
+  "verlauf:kv",
+  "tagesbericht:datenschutz",
+  "tagesbericht:aufbewahrung_loeschen",
+  "netz:testmodus_1201",
+  "netz:qe_saisie_1202",
+  "planung:arbzg_streng",
+  "planung:woche_archivieren",
+  "plan:treffpunkt_nur_uk_kraft",
+  "josan.arbzg_tor",
+  "ui:responsive_gesamt",
+  "gf:profil_v2",
+  "auth:ma_sitzung_id",
+  "zeit:zf_mineurs",
+  "rechte:gesundheit_lesen_katalog_1122",
+  "kvs:lohnsaetze"
+ ]
+}

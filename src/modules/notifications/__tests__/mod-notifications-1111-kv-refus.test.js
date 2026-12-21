@@ -12,8 +12,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { _kvBackend, KV_STATUS_KEY } from "../repository.js";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const status = async (id) => (((await sGet(KV_STATUS_KEY, {})) || {})["ma:dorian-hellmann"] || {})[id] || {};
+const WHO = { art: "ma", id: "enno-sandmark" };
+const status = async (id) => (((await sGet(KV_STATUS_KEY, {})) || {})["ma:enno-sandmark"] || {})[id] || {};
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(false); });
 

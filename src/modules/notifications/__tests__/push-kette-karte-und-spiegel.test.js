@@ -2,7 +2,7 @@
 //  LA CHAINE PUSH, COTE APPLICATION : LA CARTE QUI NE MENT PLUS, ET LE
 //  MIROIR QUI NE REPOUSSE PAS.
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine »). Deux etages.
+//  24.09.2026, decision de Proprietaire (« Construire la chaine »). Deux etages.
 //
 //  UNIT (push.js, le repository remplace par un faux qui retient chaque appel,
 //  le navigateur simule : service worker, PushManager, Notification) :

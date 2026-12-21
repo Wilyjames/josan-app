@@ -231,7 +231,7 @@ relecture future ne reprenne pas la decision pour un oubli.
 L audit demande `paar(T("Route"), e.route)` dans `kartenRubriken` : le message
 WhatsApp ecrit « ➡️ Route: … » et la carte s arretait au Treffpunkt.
 
-L omission est VOULUE. Decision de Wilfrid du 12.10.2026 — « un texte lunaire qui
+L omission est VOULUE. Decision de Proprietaire du 12.10.2026 — « un texte lunaire qui
 n a rien a voir » : les routes en longues URL noyaient l image. Le banc
 `src/lib/__tests__/plan-als-bild.test.js` (13.10.2026) la tient mot pour mot :
 « ni l image ni sa legende ne portent d URL », et il interdit jusqu au LIBELLE
@@ -442,7 +442,7 @@ change : la ligne du seul statut porte une decision numerotee (n°116), ce
 n est pas un de mes 64 defauts, et surtout **rien dans le depot n enonce ce que
 la checkliste doit faire d un Ausfall paye** — l annexe Personal a peut-etre
 besoin de l y voir. Changer en silence ce qu un document client affirme serait
-exactement ce que ce lot combat. C est une question pour Wilfrid, comme la
+exactement ce que ce lot combat. C est une question pour Proprietaire, comme la
 seconde moitie de S032-3.
 
 ## A ROUTER — ce que je n ai pas pu faire dans mon perimetre
@@ -536,7 +536,7 @@ pieges muets pour qui ecrira un `import` de memoire.
 
 ### ⑧ `lohn.js` ligne 651 (544 sur la base) — la seconde moitie de S164-7, MESUREE et NON changee
 
-La tranche vient de **L12**, pas de moi, et elle est a Wilfrid : un `proz` VIDE
+La tranche vient de **L12**, pas de moi, et elle est a Proprietaire : un `proz` VIDE
 sur une regle de Zuschlag **cochee active** doit-il valoir le STANDARD de la
 regle — ce que fait `setNachweisSatz` dans SON ecran (« leeres Feld =
 Standard ») — ou rester 0 EUR ? Sa mesure : **une nuit de dimanche sortait a
@@ -601,7 +601,7 @@ Je n ai pas de mesure qui CONTREDISE L12 : son fait est juste, et son
 incoherence entre les deux ecrans est reelle. J ajoute ce que la garde protege,
 le cas de la virgule, et la limite du mot « standard ».
 
-## Les deux tranches rendues par Wilfrid le 16.10.2026, et posees
+## Les deux tranches rendues par Proprietaire le 16.10.2026, et posees
 
 Elles me reviennent par la coordinatrice cloud, qui porte la parole de la
 fenetre de bureau. Les deux etaient dans « Ce que je n ai PAS change » : je les
@@ -687,8 +687,8 @@ jour.
 
 **Resolu le 16.10.2026.** Je l avais laisse en l etat parce que refuser aussi le
 jour de depart refuse une Schicht a cause d une Schicht POSTERIEURE, et que
-c est un choix de politique, pas une lecture. Wilfrid l a tranche et la ligne
-est posee : voir « Les deux tranches rendues par Wilfrid », Q1.
+c est un choix de politique, pas une lecture. Proprietaire l a tranche et la ligne
+est posee : voir « Les deux tranches rendues par Proprietaire », Q1.
 
 ### Le quatrieme piege de L05 ne s applique pas a mes fichiers
 
@@ -704,7 +704,7 @@ perimetre de L05/L14, qui l a trouve chez lui.
 **Resolu le 16.10.2026.** Je refusais d inventer une regle legale en silence ;
 la fenetre m a rendu la main en demandant la tranche ET son motif ecrit. La
 regle est desormais ECRITE dans le code, avec sa mesure : voir « Les deux
-tranches rendues par Wilfrid », Q3. Le comportement ne change pas — ce qui
+tranches rendues par Proprietaire », Q3. Le comportement ne change pas — ce qui
 change, c est qu il est enonce et garde par un banc.
 
 ### Un banc rouge sur la base, qui n est PAS un defaut de code

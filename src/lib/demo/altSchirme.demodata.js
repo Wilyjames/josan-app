@@ -10,14 +10,14 @@
 //  ① LA BOÎTE DES ABTEILUNGEN (« Noch keine Nachricht von einem Mitarbeiter
 //    an deine Abteilung », sur neuf profils, et « Noch keine Nachricht » dans
 //    l'onglet Chat du Mitarbeiter). Les hommes de la démo écrivent à leur
-//    Abteilung, chacun avec une vraie question de chantier : Dorian Hellmann
+//    Abteilung, chacun avec une vraie question de chantier : Mitarbeiter 115
 //    demande à la Lohnbuchhaltung pourquoi son supplément de nuit manque, et
-//    la Lohnbuchhaltung lui RÉPOND (le fil montre les deux sens) ; Milan Alder
-//    signale au Kraftstoff que la carte carburant est refusée ; Timon Neuber
+//    la Lohnbuchhaltung lui RÉPOND (le fil montre les deux sens) ; Mitarbeiter 90
+//    signale au Kraftstoff que la carte carburant est refusée ; Mitarbeiter 84
 //    dit au Fuhrpark que le Crafter fait un bruit au freinage ; Bertil
 //    Bornemann demande à l'Unterkunft s'il garde sa chambre à Wiesloch ;
-//    Fabian Nack envoie à la Verwaltung la question de son permis qui expire ;
-//    Dorian Hellmann demande à la Fahrgemeinschaft s'il peut prendre Milan.
+//    Mitarbeiter 114 envoie à la Verwaltung la question de son permis qui expire ;
+//    Mitarbeiter 115 demande à la Fahrgemeinschaft s'il peut prendre Milan.
 //    Chaque message passe par la porte du chat (`senden`, et `dispoSenden`
 //    pour la réponse) : il sonne dans l'Abteilung comme un vrai message.
 //
@@ -37,13 +37,13 @@ const TAG_MS = 24 * 3600 * 1000;
 /** Les fils : l'Abteilung, l'homme (par son id de la démo), sa question, et
  *  la réponse du bureau quand il y en a une. */
 const FAEDEN = Object.freeze([
-  { abteilung: "lohn", maId: "dorian-hellmann", text: "Auf meiner letzten Abrechnung fehlt der Nachtzuschlag für die Schicht in Karlsruhe.",
+  { abteilung: "lohn", maId: "enno-sandmark", text: "Auf meiner letzten Abrechnung fehlt der Nachtzuschlag für die Schicht in Karlsruhe.",
     antwort: { drole: "lohn", text: "Danke, ist notiert: der Zuschlag kommt mit der nächsten Abrechnung." } },
-  { abteilung: "kraftstoff", maId: "milan-alder", text: "Die Tankkarte 2 wird an der Tankstelle abgelehnt. Ich habe privat vorgestreckt." },
-  { abteilung: "fuhrpark", maId: "timon-neuber", text: "Der Crafter quietscht beim Bremsen. Bitte vor der Nachtschicht in Bruchsal ansehen." },
-  { abteilung: "unterkunft", maId: "bertil-bornemann", text: "Behalte ich mein Zimmer für die Schichten am Bahnübergang Wiesloch?" },
-  { abteilung: "verwaltung", maId: "fabian-nack", text: "Mein Nachweis läuft bald ab. Welche Unterlagen braucht ihr von mir?" },
-  { abteilung: "fahrgemeinschaft", maId: "dorian-hellmann", text: "Kann ich Milan am Montag nach Kaiserslautern mitnehmen?" },
+  { abteilung: "kraftstoff", maId: "sverre-morgental", text: "Die Tankkarte 2 wird an der Tankstelle abgelehnt. Ich habe privat vorgestreckt." },
+  { abteilung: "fuhrpark", maId: "linus-tannreich", text: "Der Crafter quietscht beim Bremsen. Bitte vor der Nachtschicht in Bruchsal ansehen." },
+  { abteilung: "unterkunft", maId: "joris-fernbach", text: "Behalte ich mein Zimmer für die Schichten am Bahnübergang Wiesloch?" },
+  { abteilung: "verwaltung", maId: "arvid-brachfeld", text: "Mein Nachweis läuft bald ab. Welche Unterlagen braucht ihr von mir?" },
+  { abteilung: "fahrgemeinschaft", maId: "enno-sandmark", text: "Kann ich Milan am Montag nach Kaiserslautern mitnehmen?" },
 ]);
 
 async function chats(l) {

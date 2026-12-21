@@ -30,7 +30,7 @@ import { woerterVon } from "../../src/lib/assistent/worte.js";
 /**
  *  LA DATE D UN MANUEL, lue dans le journal du depot.
  *
- *  02.10.2026, Wilfrid : « ils sont deja vieux.. l app a eu tellement d
+ *  02.10.2026, Proprietaire : « ils sont deja vieux.. l app a eu tellement d
  *  update entre temps », puis « Les manuels ne sont plus adapter a la
  *  version de l app actuelle ». Mesure : dix-huit manuels de profil datent
  *  du 09.08.2026, et src/ a recu 1678 commits depuis.

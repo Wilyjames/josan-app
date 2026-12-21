@@ -1,6 +1,6 @@
 # KONZEPT Josan-Assistent, version 5, et SMART, deuxième étage : un seul collègue qui comprend, qui prévient, qui exécute
 
-Version 1 du 07.10.2026, clause 380. Proposition de conception et d'architecture : ce qui est décrit comme cible reste à construire, et ce document ne construit rien. Il attend l'accord de Wilfrid et la réponse aux sept questions du §14.
+Version 1 du 07.10.2026, clause 380. Proposition de conception et d'architecture : ce qui est décrit comme cible reste à construire, et ce document ne construit rien. Il attend l'accord de Proprietaire et la réponse aux sept questions du §14.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -109,7 +109,7 @@ Le catalogue s'allonge par domaine, un ordre à la fois, chacun avec son banc. U
 3. **Le compte rendu exact.** Une exécution partielle se dit mot pour mot, comme la chaîne de remplacement le fait déjà : « Plan geändert. Bestätigung von Adel offen. Nachricht nicht gesendet : kein Kanal. Unterkunft zu prüfen. » Jamais un « Erledigt » qui résume.
 4. **Réversible.** « Mach das rückgängig » défait la dernière chaîne, geste inverse par geste inverse, là où la porte le permet ; là où elle ne le permet pas (un message parti), Josan le dit et propose le geste qui répare (un second message).
 5. **Les longs travaux vivent dans le Auftragsbuch.** La liste « Aufträge » devient le livre des ordres : reçu, en cours, attend un oui, fait, échoué avec sa raison. Chaque ligne ouvre sa trace au Verlauf. Josan vient chercher la personne par la cloche quand un travail est prêt.
-6. **Un ordre peut être posé à l'avance.** « Jeden Freitag um 15 Uhr : bereite die LN der Woche vor » devient un ordre permanent, qui prépare et attend le oui à chaque fois. Si Wilfrid l'accorde (§14, question 1).
+6. **Un ordre peut être posé à l'avance.** « Jeden Freitag um 15 Uhr : bereite die LN der Woche vor » devient un ordre permanent, qui prépare et attend le oui à chaque fois. Si Proprietaire l'accorde (§14, question 1).
 
 ### 4.3 Le relais entre profils (« Staffelstab »)
 
@@ -162,7 +162,7 @@ Tout nombre affiché dans l'app peut être interrogé : un appui long au télép
 
 ## 10 La frontière des données : la décision 56 renouvelée, trois chemins
 
-La décision 56 dit : rien ne sort de la maison, aucun modèle externe. Ce concept tient entièrement sans modèle : la grammaire du §3 est déterministe, les faits viennent du Faktenraum, les gestes passent les portes. Pour l'étage d'après, trois chemins, et c'est Wilfrid qui choisit :
+La décision 56 dit : rien ne sort de la maison, aucun modèle externe. Ce concept tient entièrement sans modèle : la grammaire du §3 est déterministe, les faits viennent du Faktenraum, les gestes passent les portes. Pour l'étage d'après, trois chemins, et c'est Proprietaire qui choisit :
 
 1. **Aucun modèle.** La lecture par grammaire, la formulation par les phrases de la maison. Limite : on parle à Josan avec les mots de la maison, pas avec n'importe lesquels.
 2. **Un modèle sur l'appareil.** Un petit modèle chargé une fois dans le navigateur (WebGPU), qui tourne hors ligne et dont rien ne sort de l'appareil. Son rôle se limite à la lecture (la phrase vers les cases) et à la formulation ; il ne voit jamais un fait qu'il n'a pas à voir, et il ne décide de rien. Coûts : un téléchargement de l'ordre du gigaoctet, la mémoire du téléphone, la vitesse ; les ordinateurs du bureau le portent, les téléphones inégalement.
@@ -197,7 +197,7 @@ J. La frontière des données (§10), selon la décision.
 
 Chaque lot : bancs à deux étages, Gate Sweep, chaîne, staging, captures, puis les deux mondes. Les lots A et B d'abord, parce qu'ils portent le second message mot pour mot ; C et D ensuite, parce qu'ils portent la capture.
 
-## 14 Les sept questions à Wilfrid
+## 14 Les sept questions à Proprietaire
 
 1. Les ordres permanents (« jeden Freitag … ») sont-ils permis, sachant que chacun prépare et attend un oui à chaque fois ?
 2. La frontière des données : chemin 1, 2 ou 3 du §10 ?

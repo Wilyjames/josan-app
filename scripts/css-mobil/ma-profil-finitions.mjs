@@ -1,24 +1,25 @@
 // ============================================================
-//  09.11.2026 · B.finitions-ma (ordre de Wilfrid via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
+//  09.11.2026 · B.finitions-ma (ordre de Proprietaire via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
 //   ① au téléphone (412), la page se resserre : monde vide < 4450 px de document (avant : 4618), monde réel < 4850 (avant : 4991),
 //      sans débordement horizontal à 360 et 412 ;
 //   ② « Schriftart » est une pilule de la palette (coin ≥ moitié de la hauteur, ▾ texte effacé, ≥ 44 px, contraste ≥ 4,5:1), à 412 ET 1440 ;
 //   ③ les Lesebestätigungen du Team-Chat reviennent dans « MEINE UNTERWEISUNGEN & SCHULUNGEN » ([data-anker=profil.gruppen-nachweise]),
 //      au dessin palette (lignes .mx-mat), contraste ≥ 4,5:1.
-//  Monde réel (?dev=ma&mid=dorian-hellmann) et vide (?dev=ma&mid=milan-alder), 412 et 1440, clair et sombre.
+//  Monde réel (?dev=ma&mid=enno-sandmark) et vide (?dev=ma&mid=sverre-morgental), 412 et 1440, clair et sombre.
 //  App réelle du serveur de dev LOCAL ; réseau coupé hors localhost. Jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-profil-finitions.mjs [url] [sortie.json] [--mutant]
 //   --mutant : les règles « B.finitions-ma » de profilStil.js retirées de la feuille posée, et le bloc ③ retiré → ROUGE attendu.
 //  Code de sortie : 0 = vert, 1 = rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-profil-finitions.json";
 const BORNE = { vide: 4450, reel: 4850 };
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 const faelle = [];
-for (const [welt, mid] of [["reel", "dorian-hellmann"], ["vide", "milan-alder"]]) {
+for (const [welt, mid] of [["reel", "enno-sandmark"], ["vide", "sverre-morgental"]]) {
   for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) faelle.push([welt, mid, w, thema]);
   faelle.push([welt, mid, 360, "hell"]);
 }

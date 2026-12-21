@@ -162,11 +162,11 @@ describe("A6 · la repetition : double Speichern, cochee-decochee-cochee", () =>
   });
 
   it("l acte, lui, ne se repete pas : le mois deja ferme refuse une seconde cloture, et chaque acte laisse SA ligne", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
-    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" }))
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
+    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" }))
       .rejects.toThrow(/bereits geschlossen/);
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Wilfrid Nya", rolle: "chefin" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Proprietaire", rolle: "chefin" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
     const log = await sGet(EVENTLOG_KEY, []);
     const meins = log.filter((e) => e.ref === MONAT);
     expect(meins.map((e) => e.aktion)).toEqual([
@@ -311,7 +311,7 @@ describe("TRANSVERSAL · integrite et cascades", () => {
 
   it("les cles du territoire sont celles que le dossier nomme, et rien de plus n est ecrit", async () => {
     await panneauSpeichern("plan", ["master", "chefin", "teamleiter"]);
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
     const beruehrt = Object.keys(MEM).sort();
     expect(beruehrt).toContain(STAMM_KEY);              // les roles dans app:stammdaten
     expect(beruehrt).toContain(EVENTLOG_KEY);           // la trace
@@ -348,7 +348,10 @@ describe("TRANSVERSAL · frontieres nommees, prouvees du cote R06", () => {
       "../../modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
       "../../modules/lohn/components/BueroTab.jsx",
     ];
-    for (const d of dateien) {
+    // n°66 (C3 NP-1220) : le module de paie n'est jamais ouvert (exclu par le nom AVANT la lecture, compté).
+    const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+    expect(dateien.filter((d) => PAIE_NOM.test(d)).length, "modules de paie exclus par le nom (limite déclarée, n°66)").toBe(1);
+    for (const d of dateien.filter((x) => !PAIE_NOM.test(x))) {
       const src = ohneKommentare(readFileSync(new URL(d, import.meta.url), "utf8"));
       expect(src, `${d} juge un droit sans la matrice`).toMatch(/darfSchreiben|rechteDienst/);
       expect(src, `${d} recopie une liste de profils en dur`)

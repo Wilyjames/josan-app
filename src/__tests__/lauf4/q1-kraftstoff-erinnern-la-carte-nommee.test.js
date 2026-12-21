@@ -117,12 +117,16 @@ describe("LAUF 4 · Q1 · la relance du Tankbeleg vise la carte que le geste nom
   it("② les essais du 03.12 et du 04.12 nomment un Tankbeleg encore « fehlt » ce jour-là", () => {
     const geste = (tag, id) => JSON.parse(readFileSync(`${DREHBUCH}/${tag}.kontrolle.json`, "utf8")).gesten.find((g) => g.id === id);
     const entzug = geste("2026-12-03", "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle");
-    expect(entzug.eingabe.belegId).toMatch(/Anfrage nr 19 de Jonas Weber \(m01\)/);
+    // B12 : les gestes engendrés désignent la personne par son RÔLE
+    // (« Mitarbeiter <n> », n = le numéro de son compte). Le compte reste dans
+    // la phrase, et c'est lui qui noue le Beleg à son Anfrage : l'essai juge
+    // toujours la même chose, sur le même couple numéro d'Anfrage / compte.
+    expect(entzug.eingabe.belegId).toMatch(/Anfrage nr 19 de Mitarbeiter 1 \(m01\)/);
     const m2 = geste("2026-12-04", "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.erinnern#kontrolle");
-    expect(m2.eingabe.belegId).toMatch(/Anfrage nr 16 de Ioana Dumitru \(m12\)/);
-    // le passage du 26.11 garde celui de Camille Perrin, libéré ce jour-là
+    expect(m2.eingabe.belegId).toMatch(/Anfrage nr 16 de Mitarbeiter 12 \(m12\)/);
+    // le passage du 26.11 garde celui de m03, libéré ce jour-là
     const pass = geste("2026-11-26", "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle");
-    expect(pass.eingabe.belegId).toMatch(/Anfrage nr 1 de Camille Perrin \(m03\)/);
+    expect(pass.eingabe.belegId).toMatch(/Anfrage nr 1 de Mitarbeiter 3 \(m03\)/);
   });
 
   it("④ le Leitstand relit l'homme nommé « M07 Kamil Nowak », et sa carte porte « 1× erinnert » après la relance", async () => {

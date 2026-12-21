@@ -7,15 +7,17 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import PdfSeiten from "../../../components/PdfSeiten.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { DatencenterZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx";
+import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.js"; datencenterZieleStil();   // M3.css-fuhrpark-kw 12.11 : cibles 44 px (🗑, Suche) à 768/820, posées une fois dans <head> au chargement du module (aucun fichier de plus dans dist/assets ; pas de hook : les bancs appellent la vue comme une fonction)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx"; import { ueberlauf } from "../../gemeinsam/ueberlauf.js";   // 13.11 hotfix : à 390 la ligne « Mein Bereich · Ganzes Haus · Nur uner… » défilait sans le dire
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { sGet } from "../../../lib/storage.js";
+import { aufSchreiben } from "../../../lib/storage.js";
+import { loeschProtokollLesen, loeschProtokollGemerkt } from "../loeschProtokoll.js";   // B3 (22-14) : le protocole par cache
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { schluesselText } from "../../../lib/kollisionsText.js";   // G6 (30.10)
@@ -53,7 +55,7 @@ import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay, heuteIso } from "../../../lib/dates.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   /* M3 fix-gros2 (08.12) */ import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut ; J1 (14.11) : les fenêtres se disent fenêtres, sous ui:barrierefrei
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -63,7 +65,7 @@ const datumLabel = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
   return isNaN(d.getTime()) ? "—"
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit", ...(fixGros2An() ? { timeZone: "Europe/Berlin" } : {}) });   // M3 fix-gros2 n°32 : le jour de Berlin, pas celui de l'appareil
 };
 
 /** Un onglet de regard. `anker` est posé tel quel en `data-anker`. */
@@ -86,6 +88,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
+  const fix = fixGros2An();   // M3 fix-gros2 (08.12) : read_from["doku:fix_gros2_1208"] — AUS = l'écran d'avant
   // R3.3 — WER NICHT SCHREIBT, SIEHT KEINE SCHREIBKNÖPFE. Die Porte (Wache
   // « dateien ») lehnt ab ; die Ansicht bot Stand, Prüfen, Bearbeiten, 🗑 …
   // trotzdem an, und jeder Klick endete in « Keine Berechtigung » — nach
@@ -99,8 +102,19 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
-  const [protokoll, setProtokoll] = useState([]);
-  useEffect(() => { let lebt = true; sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => { if (lebt) setProtokoll(Array.isArray(p) ? p : []); }, () => {}); return () => { lebt = false; }; }, []);   // 11.11 rev : magasin en panne = protocole vide, pas une promesse rejetée sans témoin ; rien après le démontage
+  // 14.11.2026 · B3 (22-14) : le protocole ne se relit plus à chaque ouverture —
+  // cache de cinq minutes (loeschProtokoll.js), et une écriture à nous le relit
+  // tout de suite. 11.11 rev gardée : magasin en panne = protocole vide, pas une
+  // promesse rejetée sans témoin ; rien après le démontage.
+  const [protokoll, setProtokoll] = useState(() => loeschProtokollGemerkt() || []);
+  const [protokollFehler, setProtokollFehler] = useState(false);   // M3 fix-gros2 n°33 : une lecture tombée n'est pas « aucune suppression » (affiché sous l'interrupteur)
+  useEffect(() => {
+    let lebt = true;
+    const lesen = (frisch) => loeschProtokollLesen(frisch).then((p) => { if (lebt) { setProtokoll(Array.isArray(p) ? p : []); setProtokollFehler(false); } }, () => { if (lebt) setProtokollFehler(true); });
+    lesen(false);
+    const ab = aufSchreiben((k) => { if (k === BAUSTELLE_DELETE_AUDIT_KEY) lesen(true); });
+    return () => { lebt = false; try { ab && ab(); } catch { /* déjà libéré */ } };
+  }, []);
   // PHASE C · 29.09.2026 — ouvrir l'objet Dokument derrière la ligne. Le refus
   // se DIT par un toast : cet écran n'a pas de bandeau d'erreur, et un clic
   // muet serait pire qu'un message.
@@ -151,6 +165,13 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const [ficheZuordnen, setFicheZuordnen] = useState(null);
   // Rouvrir un Zeiger clos : un clic, une question avec motif, la porte du registre (droit « dateien »).
   const zeigerAufmachen = async (z) => {
+    if (fix) {   // M3 fix-gros2 n°37 : une porte qui lève ne laisse plus une promesse rejetée sans témoin
+      let r;
+      try { r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur }); }
+      catch (e) { toast && toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return; }
+      if (r && r.text && toast) toast(r.text, r.ton);
+      return;
+    }
     const r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur });
     if (r.text && toast) toast(r.text, r.ton);
   };
@@ -159,7 +180,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Elle n'agit que quand on l'allume : la recherche d'aujourd'hui reste
   // celle que les sondes et les habitudes connaissent.
   const suchErgebnis = useMemo(() => {
-    if (!volltext || !String(dz.suche || "").trim() || !lz.lesung) return null;
+    if (!volltext || dz.papierkorb || !String(dz.suche || "").trim() || !lz.lesung) return null;   // BA06-B3 (12.11) : la lecture ne porte que les pièces ACTIVES — au Papierkorb, la recherche filtre la liste du Papierkorb (`dz.sichtbar`)
     const dateiIds = eintraege.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean);
     return dokumenteSuchen(eintraege, dz.suche, {
       personen: (dz.quellen && dz.quellen.mitarbeiter) || [],
@@ -169,7 +190,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     });
     // textStandNr : l'index vit hors de React ; ce compteur dit qu'il a bougé.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [volltext, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
+  }, [volltext, dz.papierkorb, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
   const fundGruende = useMemo(() => (suchErgebnis ? suchTrefferZeilen(suchErgebnis) : null), [suchErgebnis]);
   const zeilen = fundGruende ? dz.sichtbarOhneSuche.filter((d) => fundGruende.has(String(d.id))) : dz.sichtbar;
   const textStand = suchErgebnis ? textStandAnzeige(suchErgebnis.stand) : null;
@@ -224,9 +245,9 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     if (!ansicht || !lz.lesung) return null;
     const e = eintragZurZeile(eintraege, ansicht.dok.id);
     const anforderungen = e ? abgedeckteAnforderungen({ eintraege, stand: lz.lesung.stand,
-      verwaltung: dz.quellen ? dz.quellen.verwaltung : null, stammdaten, eintrag: e, stichtag: isoDay(new Date()) }) : null;
+      verwaltung: dz.quellen ? dz.quellen.verwaltung : null, stammdaten, eintrag: e, stichtag: fix ? heuteIso() : isoDay(new Date()) }) : null;
     return ficheAus({ eintraege, zeilenId: ansicht.dok.id, quellen: dz.quellen || {}, zeigerAlle: lz.zeiger, anforderungen });
-  }, [ansicht, lz.lesung, lz.zeiger, eintraege, dz.quellen, stammdaten]);
+  }, [ansicht, lz.lesung, lz.zeiger, eintraege, dz.quellen, stammdaten, fix]);
 
   // L'ADRESSE (clause 407, N1) : le regard et la fiche ouverte s'écrivent
   // dans le chemin (`/datencenter/dc-dossiers`, `/datencenter/dc-dok-…`),
@@ -307,7 +328,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   //  posee `geloescht` etait carrement HORS du `<select>` (BEARB_STATUS,
   //  datencenter/logic.js, n en compte que quatre) — le statut existait, la
   //  case pour en revenir n existait pas. C est le meme mensonge que la
-  //  Kraftstoff-Karte de Wilfrid : un etat qu on peut poser et pas defaire.
+  //  Kraftstoff-Karte de Proprietaire : un etat qu on peut poser et pas defaire.
   //  Le geste porte donc son propre bouton, la ou la piece se voit, et il
   //  appelle la porte NOMMEE — pas l homonyme.
   // ------------------------------------------------------------
@@ -345,7 +366,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       gefahr: true,
       // 04.09.2026, ronde des audits · A2-38 — le code se décrivait lui-même
       // comme TERMINAL (garde G8, rouge), et la boîte ne le disait pas. La
-      // règle de Wilfrid demande les DEUX moitiés : « Bist du sicher ? » ET la
+      // règle de Proprietaire demande les DEUX moitiés : « Bist du sicher ? » ET la
       // phrase qui nomme l'irréversible. `statusEntfernen` n'a pas de
       // corbeille (audit §0.3) : ni le suivi, ni QUI l'avait posé, ni QUAND ne
       // reviennent — seule une nouvelle saisie peut les recréer.
@@ -376,6 +397,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   //  lieu.
   // ------------------------------------------------------------
   const standSetzen = async (d, status) => {
+    if (fix && dz.statusUngelesen) { toast && toast(tt("Stand nicht gelesen — erst neu laden, sonst würde ein unbekannter Stand überschrieben."), "warn"); return; }   // M3 fix-gros2 n°14
     try {
       const r = await dz.bearbStatusSetzen(d.id, status, akteur);
       if (!r) {
@@ -435,7 +457,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
      forme K16), comme `BilanzSchirm.jsx:39`. `datencenter` (14 cit., KONTROLLE)
      et `hoch474-datencenter` (4 cit., V3) demandent la MÊME valeur : une pose. */
   return (
-    <div className="kf-lt rf-dispo-datencenter" data-anker="datencenter">
+    <div className="kf-lt rf-dispo-datencenter" data-anker="datencenter"><DatencenterZwilling dz={dz} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || []} akteur={akteur} drole={drole} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗄")}</span>
           {/* CORRECTION 25.07 (démo) : le titre comptait TOUT le centre alors que
@@ -474,7 +496,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               trois écrans : la place et l'entrée de menu du centre ne bougent
               pas (« les menus existants ne bougent pas »). Le compte de
               « Zu klären » est celui des trois files qu'il porte. */}
-          <div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
+          <DomaenenPostfach drole={drole} an={schalterAn(POSTFACH_SCHALTER)} /><div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
             {/* Une prise LITTÉRALE par onglet (`anker`) : chaque onglet est la
                 porte d'un regard au registre des écrans, et une porte se vise
                 par son nom écrit, jamais par un gabarit. */}
@@ -485,7 +507,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               zahl={situationen.anzahl > 0 ? situationen.anzahl : null} />
           </div>
 
-          {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
+          {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} nichtGelesen={!dz.laedt && !!dz.quellenFehler} />}
           {blick === "situationen" &&
             <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh} auffaelligkeiten={veilleErgebnis} kandidaten={kandidaten} dokName={dokNameVonWurzel}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
@@ -495,17 +517,17 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
               „Eingang", der hier aufgegangen ist. */}
           <div className="kpis vw-abstand dz-kpis">
-            <div className="kpi"><div className="ka" style={{ background: C.blue }} />
-              <div className="kpi-row"><div className="kv">{dz.bilanz.neu}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-info)" : C.blue }} />
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.neu}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.amber }} />
-              <div className="kpi-row"><div className="kv">{dz.bilanz.in_bearbeitung}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-warn)" : C.amber }} />
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.in_bearbeitung}</div></div>
               <div className="kl">{tt("In Bearbeitung")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.green }} />
-              <div className="kpi-row"><div className="kv">{dz.bilanz.bearbeitet}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-ok)" : C.green }} />
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.bearbeitet}</div></div>
               <div className="kl">{tt("Bearbeitet")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} />
-              <div className="kpi-row"><div className="kv">{dz.bilanz.archiviert}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-neutral)" : C.slate }} />
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.archiviert}</div></div>
               <div className="kl">{tt("Archiviert")}</div></div>
           </div>
 
@@ -515,7 +537,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               par une seule classe (`.dz-leiste`) : même cadence, gouttière de
               l'échelle, et au pouce des boutons qui se répartissent la ligne
               au lieu de se serrer. `.kf-lt-akt` porte déjà le repli. */}
-          <div className="kf-lt-akt dz-leiste no-print">
+          <div className="kf-lt-akt dz-leiste no-print" ref={ueberlauf}>
             <button className={"btn-ghost sm" + (dz.nurMeine ? " fp-typ-on" : "")}
               aria-pressed={!!dz.nurMeine}
               onClick={() => dz.setNurMeine(true)}>📥 {tt("Mein Bereich")}</button>
@@ -593,12 +615,12 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     onClick={() => verschieben(id, 1)}>↓</button>
                 </div>
               ))}
-              <div className="fns" style={{ marginTop: 6, opacity: .75 }}>
+              <div className="fns" style={{ marginTop: 6 }}>
                 {tt("Gilt für die Sortierung nach Kategorie.")}</div>
             </div>}
 
           {/* Filtres par catégorie (comptés) */}
-          <div className="kf-lt-akt dz-leiste no-print">
+          <div className="kf-lt-akt dz-leiste no-print" ref={ueberlauf}>
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
@@ -699,7 +721,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
-                      </JosanWahl>
+                      </JosanWahl>{dz.statusUngelesen && <div className="fns" data-testid={"stand-ungelesen-" + d.id}>{tt("Stand nicht gelesen")}</div>}
                       {/* S68 — la note SE LIT sans ouvrir la boîte : une raison
                           qu'il faut aller chercher n'est pas une raison. */}
                       {d.bearbNotiz &&
@@ -752,7 +774,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {" "}
                           <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
-                          <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
+                          <button className="linkbtn del" aria-label={tt("Löschen")} onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
                             {" "}
                             <button className="linkbtn" onClick={() => suiviWiederherstellen(d)}>
@@ -806,7 +828,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           toast={toast} />}
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
-      <div data-anker={DC_PAKET_TOR}><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
+      <div data-anker={DC_PAKET_TOR}><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={fix ? akteur : akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
+      {fix && protokollFehler && !protokoll.length &&
+        <LeseFehlerHinweis fehler className="hint" onErneut={() => loeschProtokollLesen(true).then((p) => { setProtokoll(Array.isArray(p) ? p : []); setProtokollFehler(false); })}
+          text={tt("Das Lösch-Protokoll konnte nicht gelesen werden — keine Einträge heißt hier nicht „keine Löschung“.")} />}
       {protokoll.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
@@ -821,7 +846,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {[...protokoll].reverse().map((p) => (
                   <tr key={p.id}>
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
-                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
+                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", ...(fix ? { timeZone: "Europe/Berlin" } : {}) }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
                     <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>
@@ -838,11 +863,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&
         <div className="modal-bg" onMouseDown={(e) => { fondAnsicht.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondAnsicht.current = fondAnsicht.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondAnsicht.current && e.target === e.currentTarget) setAnsicht(null); }}>
-          <div className="modal gross">
+          <div className="modal gross" {...dialogA11y(ansicht.dok.name)}>
             <div className="modal-h">
               <span className="antrag-ic blau">👁</span>
               <b>{ansicht.dok.name}</b>
-              <button className="m-x" onClick={() => setAnsicht(null)}>{tt("×")}</button>
+              <button className="m-x" aria-label={tt("Schließen")} onClick={() => setAnsicht(null)}>{tt("×")}</button>
             </div>
             <div style={{ padding: "12px 18px" }}>
               <div className="fns" style={{ marginBottom: 8 }}>
@@ -883,11 +908,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       {/* MODIFIER — nom et catégorie, DANS LE CENTRE uniquement */}
       {bearbeiten &&
         <div className="modal-bg" onMouseDown={(e) => { fondBearb.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondBearb.current = fondBearb.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondBearb.current && e.target === e.currentTarget) fondBearbVerlassen(); }}>
-          <div className="modal">
+          <div className="modal" {...dialogA11y(tt("Dokument bearbeiten"))}>
             <div className="modal-h">
               <span className="antrag-ic blau">✎</span>
               <b>{tt("Dokument bearbeiten")}</b>
-              <button className="m-x" onClick={() => setBearbeiten(null)}>{tt("×")}</button>
+              <button className="m-x" aria-label={tt("Schließen")} onClick={() => setBearbeiten(null)}>{tt("×")}</button>
             </div>
             <div style={{ padding: "12px 18px 20px" }}>
               <label className="lbl">{tt("Name")}

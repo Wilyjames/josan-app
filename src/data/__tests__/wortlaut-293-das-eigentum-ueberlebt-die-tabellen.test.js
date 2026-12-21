@@ -1,5 +1,5 @@
 // ============================================================
-//  Wortlaut 293 · 01.10.2026 — Wilfrid : « quand on choisi josan ca ne se
+//  Wortlaut 293 · 01.10.2026 — Proprietaire : « quand on choisi josan ca ne se
 //  choisi tjrs po ».
 //
 //  La marque d'Eigentum du Baustellenkasten (`block.eigentum`) traversait

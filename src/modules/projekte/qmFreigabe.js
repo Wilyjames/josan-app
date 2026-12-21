@@ -9,7 +9,7 @@
 //  ne pouvait la donner : `freigabe` arrivait toujours `null`, aucun écran ne
 //  la saisissait, aucun magasin ne la portait (revue premium du 30.09).
 //
-//  QUI LA DONNE. Wilfrid, le 30.09 au soir : « teamleiter , geschaftführen ,
+//  QUI LA DONNE. Proprietaire, le 30.09 au soir : « teamleiter , geschaftführen ,
 //  administrateur ». C'est le domaine « qm_freigabe » de la matrice
 //  (lib/roles.js), réglable par la Geschäftsführung comme les autres. Cette
 //  porte ne recopie aucune liste de profils : elle juge par `torWache`.
@@ -53,7 +53,7 @@ export const QM_VORLAGEN = Object.freeze({
   [KONTROLLE_VORLAGE_ID]: Object.freeze({ version: KONTROLLE_INTERNE_VERSION, titel: "Interne Baustellenkontrolle" }),
 });
 
-/** Qui la cloche prévient : les deux profils que Wilfrid a nommés avec
+/** Qui la cloche prévient : les deux profils que Proprietaire a nommés avec
  *  l'Administrator. Celui qui fait le geste ne se prévient pas lui-même. */
 //  01.10.2026 · le Qualitätsmanagement y entre, et c'est une ligne qui compte :
 //  la libération d'un modèle est SA première Aufgabe, et sans ce nom il
@@ -102,7 +102,7 @@ function handelnde(von, drole) {
 /** LA LIBÉRATION TELLE QU'ON LA LIT AU VERLAUF — 01.10.2026.
  *
  *  Mesuré à l'écran du Verlauf ce matin : la ligne du retrait affichait
- *  `{"version":"2.0","am":"2026-10-01T03:52:40.555Z","von":"Wilfrid",
+ *  `{"version":"2.0","am":"2026-10-01T03:52:40.555Z","von":"Proprietaire",
  *  "rolle":"master"} → —`. Le magasin, lui, est juste. C'est l'AFFICHAGE qui
  *  était faux : `vorher` et `nachher` sont les deux valeurs que le Verlauf
  *  montre côte à côte, et toute la maison y écrit une valeur courte et lisible
@@ -126,9 +126,9 @@ async function spure(e) {
 }
 
 async function melde(n) {
-  try { await notificationsRepository.sende(n); }
+  try { imHintergrund(() => notificationsRepository.sende(n), "[qm-freigabe] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin
   catch (e) { console.warn("[qm-freigabe] notification", e); }
-}
+} /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DE LA QM-FREIGABE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que QM_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_qmGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const QM_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, QM_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _qmGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
 
 const nurObjekt = (roh) => (roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {});
 

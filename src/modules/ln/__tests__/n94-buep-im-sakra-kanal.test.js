@@ -1,7 +1,7 @@
 // ============================================================
 //  12.08 · DÉFAUT n°94 — LE CANAL EXCLUAIT CEUX QUI PORTENT LE MÊME LN.
 //
-//  Question de Wilfrid : « le groupe Sakra-Kanal est-il lui aussi une réalité
+//  Question de Proprietaire : « le groupe Sakra-Kanal est-il lui aussi une réalité
 //  dans les comptes Mitarbeiter qui sont Sakra ? le Sakra-Kanal doit intégrer
 //  également les BÜP. »
 //

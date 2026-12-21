@@ -1,7 +1,7 @@
 // 09.11.2026 · SUCHE-MODULE (reprise, choix « a ») — preuve à l'écran d'un FILTRE au dessin de la barre (démo locale, Administrator, réseau coupé hors 127.0.0.1).
 // Usage : node scripts/suche-module/filter-schirm.mjs <dossier> <entrée du menu | /adresse> <aria-label du champ> <frappe> <nom> [port=5311]
 // Code 0 = barre `.fsearch-bar` présente, une ligne, aucun défilement horizontal (412/768/1194/1440, clair + sombre), la frappe RÉDUIT le texte de l'écran, « × » vide.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 const [OUT = ".", MENU, LABEL, FRAGE, NAME = "filter", PORT = "5311"] = process.argv.slice(2);
 const fehler = []; const b = await chromium.launch();
 for (const schema of ["light", "dark"]) {

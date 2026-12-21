@@ -18,7 +18,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { SchulungenTab, PsaKleidungTab, MaDokumente } from "../components/VerwaltungBereich.jsx";
 
-const MA = { id: "m1", name: "Dorian Hellmann" };
+const MA = { id: "m1", name: "Enno Sandmark" };
 const vw = {
   schulungen: [{ id: "s1", thema: "SiPO-Auffrischung", mitarbeiterId: "m1", von: "2026-09-17", bis: "2026-09-17", kosten: 320, bezahlt: "offen" }],
   psaArtikel: [{ id: "a1", name: "Arbeitshandschuhe", groesse: "gemischt", bestand: 4, mindest: 10, einheit: "Paar" }],
@@ -83,7 +83,7 @@ describe("Schulungen: Beträge je Person nur für Schreibende oder sonder.verdie
     setVerlaufAkteur({ name: "QM", rolle: "qm", drole: "qm" });
     const m = html(SchulungenTab, "qm");
     expect(m).toContain("SiPO-Auffrischung");
-    expect(m).toContain("Dorian Hellmann");
+    expect(m).toContain("Enno Sandmark");
     expect(m).not.toContain("€");
     expect(m).not.toContain("320,00");
   });

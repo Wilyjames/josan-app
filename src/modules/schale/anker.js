@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : les écrans posent leurs ancres eux-mêmes (attribut data-anker écrit dans le JSX) ; ce fichier ne les pose pas.
 //  P3 · LA COQUE — LES ANCRES (clause 232 du Wortlaut).
 //  29.09.2026. « Tout écran que tu livres porte des ancres stables
 //  (`data-anker` ou `id` sur chaque zone et chaque geste) » — et le rapport

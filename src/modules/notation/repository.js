@@ -5,7 +5,7 @@
 //  modules P5. Ajouter un Verursacher crée AUTOMATIQUEMENT un événement négatif
 //  (miroir du trigger stellungnahme_verursacher_bewertung).
 //
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  `stellungnahmeStatus` — le bouton « erledigt » — écrit désormais ancien →
 //  nouveau au journal universel, comme `schuldEntscheiden` le fait déjà.
 //  Clore une Stellungnahme, c'est arrêter de réclamer leur version des faits
@@ -28,10 +28,10 @@ import {
   // 05.09.2026 — décision n°20 : la ponctualité est une PROPOSITION jugée par
   // un humain. `vorschlagEntscheiden` (l.409) appelait cette porte de logic.js
   // sans que la vague coupée en ait posé l'import.
-  vorschlagEntscheidungFehler,
+  vorschlagEntscheidungFehler, schuldStand, deltaFuer,   // AUDIT2-1113 A2-gestes-13 ; deltaFuer : Z1 Q2 6.V4
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
-// photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
+// photographié ne se réécrit pas par la bande (règle posée par Proprietaire).
 import { abschlussRepository } from "../abschluss/repository.js";
 import { schalterAn } from "../../data/backendFlag.js";
 /** REV33 · W1 — le même nom que la migration 20261111309000. Standard AUS. */
@@ -131,7 +131,7 @@ async function bitteUmStellungnahme(st, maId) {
       // des notations — que le Wortlaut n°32 lui interdit de voir.
       text: `${st.betreff}${st.baustelle ? " · " + st.baustelle : ""}`
         + " — " + "bitte schildere kurz, was passiert ist — dein Text geht direkt an die Disposition.",
-      ziel: { tab: "antr", modal: "gespraech" },
+      ziel: { tab: "antr", modal: "gespraech" }, ...(bitteZurKarte() ? { ziel: { tab: "antr" } } : {}),   // AUDIT2-1113 A2-gestes-07 (décision du propriétaire 04:40Z, choix a) : sous l'interrupteur AUS notation:bitte_zur_karte, la cloche mène à la CARTE du dossier (même onglet, sans le modal)
     });
   } catch (e) { console.warn("[notation] notification", e); }
 }
@@ -271,7 +271,7 @@ const kv = {
     // qui existe déjà.
     const schon = e.id && S.bewertungEreignisse.find((x) => x && x.id === e.id);
     if (schon) return schon;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
     // POINT, POSE DEUX FOIS, NE COMPTE PLUS DOUBLE. La garde du dessus n'est
     // armee que « quand l'appelant nomme son ecriture » (l.233-238) — et
     // l'ecran ne la nommait pas. Mesure du banc rouge : deux poses du meme -3
@@ -432,7 +432,7 @@ const kv = {
   },
 
   // ============================================================
-  //  05.09.2026 — DÉCISION 20 DE WILFRID (S65), CONTRE LA RECOMMANDATION DE
+  //  05.09.2026 — DÉCISION 20 DE PROPRIETAIRE (S65), CONTRE LA RECOMMANDATION DE
   //  LA SESSION : **LE RETARD SE PROPOSE, IL NE SE BOOKE PLUS.**
   //
   //  CE QUE CETTE PORTE FAISAIT : appelée en cascade par
@@ -510,6 +510,34 @@ const kv = {
   },
 
   // ============================================================
+  //  Z1 · Q2 6.V4 (13.12.2026, clé zwilling:q2_konzept_1213) — UN FAIT ENREGISTRÉ DEVIENT UNE PROPOSITION.
+  //  Le même chemin que la ponctualité (décision n°20) : la machine propose, un homme tranche
+  //  (`ereignisEntscheiden`). Seulement les sources objectives du barème que l'écran sait lire
+  //  (zwillingRegler/q2/notationFakten.js) ; une par fait (quelle + refId) ; 0 point = rien ; aucune cloche
+  //  au Mitarbeiter (la note est interne). Appelée seulement par l'écran Notation, sous la clé.
+  // ============================================================
+  async faktVorschlagen({ mitarbeiterId, quelle, refTabelle = null, refId, notiz = "", seit = null } = {}) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
+    if (!["tankbeleg_fehlt", "dokument_verspaetung"].includes(quelle)) throw new Error("Unbekannte Quelle");
+    if (!clean(refId)) throw new Error("Ohne erfassten Fakt kein Vorschlag");
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const liste = S.notenVorschlaege || [];
+    const da = liste.find((v) => v && v.quelle === quelle && v.refId === refId && v.mitarbeiterId === mitarbeiterId);
+    if (da) return da;
+    if ((S.bewertungEreignisse || []).some((e) => e && e.quelle === quelle && e.refId === refId && e.mitarbeiterId === mitarbeiterId)) return null;
+    const delta = deltaFuer(quelle, S.regeln);
+    if (!delta) return null;
+    const neu = { id: uid(), mitarbeiterId, quelle, delta, refTabelle: refTabelle || null, refId,
+      notiz: clean(notiz) || null, am: seit || null, status: "vorgeschlagen", createdAt: jetzt(),
+      entschiedenAm: null, entschiedenVon: null, begruendung: null, ereignisId: null };
+    await sSet(NOTATION_KEY, { ...S, notenVorschlaege: [...liste, neu] });
+    const offenVorher = liste.filter((v) => v && v.status === "vorgeschlagen").length;
+    await spure({ aktion: "notenvorschlag_erstellt", ref: neu.id, vorher: String(offenVorher), nachher: String(offenVorher + 1),
+      details: { mitarbeiterId, quelle, delta, refId } });
+    return neu;
+  },
+
+  // ============================================================
   //  L'AUTRE MOITIÉ DE LA DÉCISION 20 : LA MAIN QUI TRANCHE.
   //
   //  Même forme que `schuldEntscheiden` (08.08.2026) — un motif obligatoire
@@ -532,7 +560,7 @@ const kv = {
     if (!v) throw new Error("Vorschlag nicht gefunden");
     if (v.status === entscheidung) return v;
     // 18.10.2026 · train 4, colonne PRÜFSTAND (réparation ordonnée par
-    // Wilfrid) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
+    // Proprietaire) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
     // (schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen,
     // bewertungZuruecknehmen) demandent `notenMonateFrei` ; celle-ci retirait
     // le point qu'une acceptation avait posé — daté, donc d'un mois qui peut
@@ -555,11 +583,11 @@ const kv = {
     // emportait aussi les autres points `puenktlichkeit` du même pointage.
     if (v.status === "angenommen" && v.ereignisId)
       await kv.bewertungZuruecknehmen({ mitarbeiterId: v.mitarbeiterId,
-        quelle: "puenktlichkeit", refId: v.refId, ereignisId: v.ereignisId });
+        quelle: v.quelle || "puenktlichkeit", refId: v.refId, ereignisId: v.ereignisId });   // Z1 Q2 6.V4 : la source de la proposition (toutes celles d'hier : puenktlichkeit)
     let ereignisId = null;
     if (entscheidung === "angenommen") {
       const e = await kv.bewertungHinzufuegen({
-        mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
+        mitarbeiterId: v.mitarbeiterId, quelle: v.quelle || "puenktlichkeit", delta: v.delta,   // Z1 Q2 6.V4 : idem
         refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
         notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
         erstelltVon: wer || null, clientRequestId: "vorschlag:" + v.id,   // mod-notation 1111 ② : le geste rejoué (collision sur l'écriture du statut, plus bas) retrouve SON point au lieu d'en poser un second
@@ -690,7 +718,7 @@ const kv = {
   },
 
 
-  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) : `wer` est
   // ACCEPTÉ, jamais exigé. Aucun appelant ne le passe encore
   // (components/StellungnahmeBereich.jsx l.319 appelle `no.stellungnahmeStatus
   // ({ id, status: "erledigt" })`) ; quand il manque, `logEreignis` reprend
@@ -837,7 +865,7 @@ const kv = {
           // l'état du dossier : a-t-on encore quelque chose à attendre de lui ?
           beantwortet: !!(a && clean(a.text)),
           antwort: a ? { text: a.text, sprache: a.sprache || null,
-            beantwortetAm: a.beantwortetAm || null } : null,
+            beantwortetAm: a.beantwortetAm || null } : null, ...(bewertetSchliesst() ? { bewertet: schuldStand(s, maId, S.bewertungEreignisse).status !== "offen" } : {}),   // AUDIT2-1113 A2-gestes-13 (AUS) : jugé = le champ se ferme ; un booléen, jamais le chiffre (n°32)
         };
       })
       // La plus récente d'abord : c'est celle qu'on lui réclame.
@@ -855,8 +883,8 @@ const kv = {
     if ((s.status || null) === (status || null)) return s;
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
-    await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) }); if (status === "erledigt") for (const maId of (s.verursacher || [])) { try { await notificationsRepository.zurueckziehen(MELDUNG_BITTE(id, maId)); } catch (e) { console.warn("[notation] Meldung zurückziehen", e); } }   // AUDIT2-1113 A2-gestes-06 : une affaire close ne réclame plus « Stellungnahme erbeten »
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Clore une Stellungnahme, c'est arrêter de
     // réclamer sa version des faits à des hommes NOMMÉS dans une affaire qui
     // pèse sur leur note (`verursacher`). `schuldEntscheiden`, deux méthodes
@@ -1036,7 +1064,7 @@ const kv = {
   },
 
   // 04.09.2026 — `grund` est OPTIONNEL dans la signature et OBLIGATOIRE à
-  // l'écran (règle 1 de Wilfrid : la boîte exige un motif avant d'effacer une
+  // l'écran (règle 1 de Proprietaire : la boîte exige un motif avant d'effacer une
   // affaire). Il n'est pas gardé ici par une exception : les appelants
   // techniques d'avant ce jour n'en passent pas, et refuser leur geste
   // effacerait une trace au lieu d'en ajouter une.
@@ -1069,7 +1097,7 @@ const kv = {
     // plus rien et n'annonce plus rien. Sans cela le Mitarbeiter gardait
     // « explique-toi » sur un dossier qui n'existe plus — impossible à
     // classer, impossible à comprendre.
-    for (const maId of ((alt && alt.verursacher) || [])) await zieheMeldungenZurueck(id, maId);
+    for (const maId of ((alt && alt.verursacher) || [])) { await zieheMeldungenZurueck(id, maId); try { await notificationsRepository.zurueckziehen(MELDUNG_ANTWORT(id, maId)); } catch (e) { console.warn("[notation] Meldung zurückziehen", e); } }   // AUDIT2-1113 A2-gestes-11 : la cloche bureau « beantwortet » tombe aussi
     // 03.09.2026 — banc SPUR (A10). Ce geste efface une AFFAIRE et le malus
     // qu'elle portait : deux notes bougent d'un coup. C'est l'acte qu'on relit
     // le plus tard, quand plus personne ne se souvient — il se nomme (n°129).
@@ -1120,6 +1148,7 @@ const _notationRepositoryRoh = {
    *  rejuge (l.441 : un « angenommen » repris avant de trancher autrement).
    *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
   async ereignisEntscheiden(a) { maSperre(); return kv.ereignisEntscheiden(a); },
+  async faktVorschlagen(a) { maSperre(); return kv.faktVorschlagen(a); },   // Z1 Q2 6.V4
   async stellungnahmeSpeichern(a) { maSperre(); return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeAntworten(a) { await eigeneAntwortPruefen(a); return kv.stellungnahmeAntworten(a); },   // R33 E3 : le compte Mitarbeiter ne répond que pour lui-même (antwortIdentitaet.js)
   // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que
@@ -1159,9 +1188,9 @@ export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRep
 export function seedeDemoNotation(mitarbeiter = []) {
   const jetztIso = jetzt();
   const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const timon = id(1) || "timon-neuber";
-  const milan = id(3) || "milan-alder";
-  const dorian = id(0) || "dorian-hellmann";
+  const timon = id(1) || "linus-tannreich";
+  const milan = id(3) || "sverre-morgental";
+  const dorian = id(0) || "enno-sandmark";
 
   const ev = (mitarbeiterId, quelle, delta, notiz, ref) => ({
     id: "bw-" + quelle + "-" + mitarbeiterId, mitarbeiterId, quelle, delta,
@@ -1205,4 +1234,23 @@ export function seedeDemoNotation(mitarbeiter = []) {
 
   sSet(NOTATION_KEY, { bewertungEreignisse, stellungnahmen });
   try { queryClient.invalidateQueries({ queryKey: ["notation"] }); } catch { /* hors React */ }
+}
+
+// AUDIT2-1113 · A2-gestes-07 — LA DEMANDE MÈNE AU DOSSIER (décision du propriétaire, 13.11 04:40Z, choix a).
+// AUS (aujourd'hui, n°205) : `{tab:"antr", modal:"gespraech"}` ouvre le formulaire « Gespräch » PAR-DESSUS la carte
+// MaStellungnahme ; ce qu'il y écrit part en demande d'entretien, détachée de l'affaire.
+// EIN : `{tab:"antr"}` seul — l'onglet où vit la carte de réponse (`MaStellungnahme`, App.jsx tab antr), dont la
+// réponse va dans `stellungnahme.antworten`. Le formulaire Gespräch reste ouvert par son bouton. Fiche : docs/schalter/notation-bitte-zur-karte.md.
+export const BITTE_ZUR_KARTE_SCHALTER = "notation:bitte_zur_karte";
+function bitteZurKarte() {
+  try { return schalterAn(BITTE_ZUR_KARTE_SCHALTER); } catch { return false; }
+}
+
+// AUDIT2-1113 · A2-gestes-13 — UNE FOIS LA FAUTE JUGÉE, LA CARTE DU MA DIT « bewertet » ET FERME LE CHAMP
+// (décision du propriétaire, 13.11 05:00Z, choix a). Aujourd'hui la cloche dit « Stellungnahme abgeschlossen » pendant
+// que la carte réclame encore « Antwort steht aus » avec son champ. Sous l'interrupteur `notation:bewertet_schliesst`
+// (AUS = aujourd'hui, la lecture étroite ne porte pas le champ `bewertet`). Fiche : docs/schalter/notation-bewertet-schliesst.md.
+export const BEWERTET_SCHLIESST_SCHALTER = "notation:bewertet_schliesst";
+function bewertetSchliesst() {
+  try { return schalterAn(BEWERTET_SCHLIESST_SCHALTER); } catch { return false; }
 }

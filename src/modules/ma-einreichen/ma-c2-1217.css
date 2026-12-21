@@ -1,0 +1,20 @@
+/* HOTFIX 17.12.2026 (Chefin, capture mobile) — clé hotfix:antraege_css_1217 (AUS par défaut). Portée : l'attribut data-hotfix1217="an", posé sur l'hôte
+   par MaC2EinreichenBlatt.jsx seulement sous la clé ; AUS : l'attribut n'existe pas, aucune de ces règles ne s'applique.
+   Attribut doublé : passe devant la couche Telefon-Premium (html[data-tel-premium][data-tel-premium] …).
+   Fiche : docs/schalter/hotfix-antraege-css-1217.md. Aucune valeur en px (1px seul admis) : jetons, rem, %, cqi. */
+
+/* ① ② Tuiles « Häufig » : 2 × 2 sous 44rem, 4 colonnes au-delà ; même hauteur ; titre + destinataire posés en bas, au même endroit
+   dans les 4 tuiles ; titre sans césure (hyphens:none ignore aussi le &shy; de « Leistungs&shy;nachweis ») ; destinataire sur une
+   ligne, coupé par « … » (le détail complet reste dans la feuille ouverte). */
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+@media (min-width:44rem){.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt button{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;height:100%;min-width:0;container-type:inline-size}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt button .mx-tic{align-self:flex-start}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt button>span:last-child{display:flex;flex-direction:column;gap:calc(var(--sp-1)/2);margin-top:auto;min-width:0;width:100%}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt button b{display:block;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;font-size:min(var(--sp-4),11cqi);line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-qt button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+
+/* ③ En-tête : un seul fond, pleine largeur (il couvre le retrait latéral de la feuille), collant, la croix alignée à droite sur le
+   bord du contenu ; même fond que la feuille (inherit), sans rectangle propre. */
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;margin-left:calc(var(--sp-4) * -1 - var(--sp-1)/2);margin-right:calc(var(--sp-4) * -1 - var(--sp-1)/2);padding:var(--sp-2) calc(var(--sp-4) + var(--sp-1)/2);background:inherit;background-color:inherit;border-radius:0;box-shadow:none;align-items:center;justify-content:space-between}
+.maapp .ma-c2-hote[data-hotfix1217="an"][data-hotfix1217="an"] .mx-sh-b>.mx-sh-h .mx-x{flex:none}

@@ -14,6 +14,7 @@
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { BILANZ_STAND } from "../../../lib/smart/bilanz.js";
 import { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT, QUELLE_WORT } from "../bilanzWorte.js";
+import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import BilanzPremium from "../../zwillingRegler/premium/BilanzPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 
 /** Les cinq listes, dans l'ordre où l'on raisonne : ce qui a marché, ce qui
  *  a disparu sans qu'on sache pourquoi, puis les reports, les refus, les
@@ -34,6 +35,7 @@ function Eintrag({ listeId, e }) {
 }
 
 export default function BilanzSchirm({ bilanz = null }) {
+  if (premiumUeberallAn()) return <BilanzPremium bilanz={bilanz} />;   // Z1 D1 : AUS → la suite, d'hier
   if (!bilanz || bilanz.stand === BILANZ_STAND.NICHT_GELESEN) {
     return (
       <section className="bz card" data-anker="bilanz">

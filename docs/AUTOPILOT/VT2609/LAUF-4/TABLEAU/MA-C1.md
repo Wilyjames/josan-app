@@ -1,4 +1,4 @@
-# MA-C1 — Profil (app Mitarbeiter, palette de Wilfrid)
+# MA-C1 — Profil (app Mitarbeiter, palette de Proprietaire)
 
 Branche `claude/ma-design-c1`, base `coord/hotfix-accueil` d74040e7a0 (= prod).
 Référence : `coord/uebergabe` `maquettes/palette/` (INTEGRATION.md) ; Profil n'a pas d'image dans `ecrans/`.

@@ -17,7 +17,7 @@
       "tor": "materialRepository.nichtErhaltenMelden",
       "torOrt": "src/modules/material/repository.js:2279",
       "eingabe": {
-        "mitarbeiter": "M04 Oliver Grant",
+        "mitarbeiter": "M04 Mitarbeiter 4",
         "baustelle": "VT2609-B07 Kaiserslautern",
         "datum": "2026-12-02",
         "artikel": "VT2609 Signalmittel",
@@ -30,7 +30,7 @@
         "werte": [
           {
             "was": "Meldung",
-            "wert": "offen · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Oliver Grant"
+            "wert": "offen · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Mitarbeiter 4"
           },
           {
             "was": "Bestand Signalmittel",
@@ -120,7 +120,7 @@
         "werte": [
           {
             "was": "Cloche kritisch dispo:material",
-            "wert": "Material nicht erhalten · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Oliver Grant"
+            "wert": "Material nicht erhalten · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Mitarbeiter 4"
           }
         ]
       },
@@ -235,7 +235,7 @@
       "tor": "materialRepository.nichtErhaltenMelden",
       "torOrt": "src/modules/material/repository.js:2279",
       "eingabe": {
-        "mitarbeiter": "M04 Oliver Grant",
+        "mitarbeiter": "M04 Mitarbeiter 4",
         "baustelle": "VT2609-B07 Kaiserslautern",
         "datum": "2026-12-02",
         "artikel": "VT2609 Signalmittel",
@@ -321,7 +321,7 @@
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "torOrt": "src/modules/material/repository.js:2280",
       "eingabe": {
-        "mitarbeiter": "M04 Oliver Grant",
+        "mitarbeiter": "M04 Mitarbeiter 4",
         "baustelle": "VT2609-B07 Kaiserslautern",
         "datum": "2026-12-02",
         "artikel": "VT2609 Signalmittel",
@@ -390,7 +390,7 @@
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "torOrt": "src/modules/material/repository.js:2280",
       "eingabe": {
-        "mitarbeiter": "M04 Oliver Grant",
+        "mitarbeiter": "M04 Mitarbeiter 4",
         "baustelle": "VT2609-B07 Kaiserslautern",
         "datum": "2026-12-02",
         "artikel": "VT2609 Signalmittel",

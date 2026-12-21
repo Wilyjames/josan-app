@@ -32,9 +32,10 @@
 //  tombe pas quand on casse ce qu'il surveille ne prouve rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
+import { quelle, appAllein } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const SRC = path.resolve(process.cwd(), "src");
 
@@ -73,6 +74,10 @@ const ERLAUBT = {
   // `[...qualis, neu]` APRÈS `Array.isArray(qualis)` : c'est la porte elle-même.
   "lib/qualisStand.js": ["ecrivain-sans-lecture"],
   "modules/einsatzsteuerung/saat.js": ["ecrivain-sans-lecture"],
+  // M9 L5-v2 C40 (`nachreichenZiel`, 9a4bccc773) : `[...qualis, neu]` n'est atteint que si `q` a été trouvé DANS
+  // `qualis`, et `q` n'est cherché que si `Array.isArray(qualis)` ; une liste non lue (null) prend le chemin d'hier
+  // (`qualisDateiNachgereicht`, qui rend null) — « pas lu » ne devient jamais « lu ». (M13, 03.12)
+  "modules/ma-profil/nachweisStand.js": ["ecrivain-sans-lecture"],
   // `sammleDokumente` est un AGRÉGAT : chaque source est optionnelle, et une
   // source illisible est NOMMÉE par `_stand.fehlendeQuellen` (K0). Un `[]` y
   // veut dire « rien à lister », pas « registre lu et vide » — c'est la
@@ -246,7 +251,8 @@ export const HOTE_LIGNES = [
     // 27.10.2026 (Dokumente & Befähigungen) — le « × » se tait sur une pièce
     // tirée du lieu (`q.ausDokument`) : la ligne a grandi d'une condition. Le
     // fait gardé ne bouge pas : le retrait passe par `qualisOhne`.
-    posee: (hote) => hote.includes('onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})') },
+    // Wagon e ④ (11.11.2026) : une question (frage) précède le retrait, une trace le suit ; le retrait passe toujours par `qualisOhne`.
+    posee: (hote) => hote.includes('))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt"') },
   { id: "maprofil-liste",
     vorher: `const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));`,
     nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu` },
@@ -314,7 +320,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · cliquet : seules les lignes de la table peuvent encore porter une faute", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     const bekannt = new Set(HOTE_LIGNES.map((l) => l.vorher));
     const lines = ohneKommentare(text).split("\n");
     const fremde = [];
@@ -327,7 +333,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · chaque ancre `vorher` est UNIQUE dans l'hôte, ou déjà remplacée", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     for (const l of HOTE_LIGNES) {
       const n = zaehle(text, l.vorher);
       // Une ligne peut declarer une DERIVATION (`posee`) au lieu de se laisser
@@ -342,7 +348,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · la table appliquée ne laisse AUCUNE faute — les lignes du rapport suffisent", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     const v = qualisVerstoesse(hoteGepatcht(text));
     expect(v, v.map((x) => `${x.zeile}: ${x.text}`).join("\n")).toEqual([]);
   });
@@ -352,10 +358,10 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
     for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
       expect(typeof stand[nom], nom).not.toBe("undefined");
     }
-    const text = ohneKommentare(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
+    const text = ohneKommentare(quelle() /* T36 : l’hôte = App.jsx + écrans sortis */);
     const vorherHote = text; // l'hôte AVANT la table : aucun de ces noms ne doit y exister déjà
-    const gepatcht = hoteGepatcht(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
-    if (gepatcht !== fs.readFileSync(path.join(SRC, HOTE), "utf8")) {
+    const gepatcht = hoteGepatcht(quelle() /* T36 : l’hôte = App.jsx + écrans sortis */);
+    if (gepatcht !== quelle() /* T36 : l’hôte = App.jsx + écrans sortis */) {
       for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
         expect(new RegExp("\\b" + nom + "\\b").test(vorherHote), `${nom} existe déjà dans l'hôte`).toBe(false);
       }
@@ -450,7 +456,7 @@ describe("GARDE · B3 — la porte du SaatPanel est posée AVANT la première é
 });
 
 describe("GARDE · B3 — l'hôte, la table appliquée, est encore du JSX valide", () => {
-  const roh = () => fs.readFileSync(path.join(SRC, HOTE), "utf8");
+  const roh = () => appAllein();   // T36 : on PARSE un module à la fois — App.jsx seul (le mutant y vit)
   const parse = async (text) => {
     const { parse: babelParse } = await import("@babel/parser");
     return babelParse(text, { sourceType: "module", plugins: ["jsx"], errorRecovery: false });

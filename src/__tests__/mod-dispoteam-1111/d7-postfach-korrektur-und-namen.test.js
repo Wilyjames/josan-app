@@ -12,7 +12,7 @@
 //  D10 Der eigene Info-Text wurde geleert, bevor das Speichern gelungen war.
 //  D11 Eine gescheiterte Lesung der markierten Nachrichten galt die ganze Sitzung als « nichts markiert ».
 // ============================================================
-import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
+import { describe, it, expect, vi, afterAll, beforeEach } from "vitest";
 import process from "node:process";
 
 const rpc = vi.hoisted(() => ({ f: null }));
@@ -23,8 +23,10 @@ const { neuAm, korrekturVorgabe } = await import("../../modules/dispoteam/komm/p
 const { maFuer, eigenAbsenden } = await import("../../modules/dispoteam/komm/kommRubriken.js");
 const { markiertBekannt, _bekanntVergessen } = await import("../../modules/dispoteam/komm/markiert.js");
 
+// Le fuseau est fixé AU CHARGEMENT : les fixtures `lokal(...)` des blocs describe sont calculées à la collecte,
+// avant tout beforeAll ; fixé dans beforeAll, elles naissaient en fuseau machine (UTC en CI → 17:02 au lieu de 16:02).
 const TZ = process.env.TZ;
-beforeAll(() => { process.env.TZ = "Europe/Berlin"; });
+process.env.TZ = "Europe/Berlin";
 afterAll(() => { process.env.TZ = TZ; });
 const lokal = (tag, h, m) => new Date(2026, 10, tag, h, m, 0, 0).toISOString();
 

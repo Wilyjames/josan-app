@@ -45,8 +45,8 @@
 //  CE QUE CE DÉFAUT NE TRANCHE PAS. Le recensement du 20.08 montre que
 //  la vue empruntée peut AGIR partout ailleurs sans garde (Anträge,
 //  Bestätigung, adresse, disponibilité, matériel…). Savoir si elle en a
-//  le DROIT est une règle de droits : elle appartient à Wilfrid, et la
-//  question lui est posée avec la liste (FRAGEN-WILFRID). Aucune réponse
+//  le DROIT est une règle de droits : elle appartient à Proprietaire, et la
+//  question lui est posée avec la liste (FRAGEN-PROPRIETAIRE). Aucune réponse
 //  ne peut en revanche rendre VRAIE la phrase « il l'a lu » quand il
 //  n'était pas là. Les actes métier restent donc intacts — ce banc le
 //  vérifie explicitement, pour que la correction ne préjuge de rien.
@@ -201,7 +201,7 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
 
   it("⑫ le montage `viewAs` tend le drapeau, le montage réel du salarié ne le tend pas", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
-    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(i).toBeGreaterThan(0);
     expect(bisElementende(APP, i)).not.toMatch(/\bviewAs\b/);
   });

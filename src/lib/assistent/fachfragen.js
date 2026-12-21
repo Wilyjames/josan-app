@@ -21,7 +21,7 @@
 //  dit), un fait de procédure que l'hôte n'a pas lu reste « nicht geprüft ».
 // ============================================================
 import { ansichtenVon } from "../roles.js";
-import { dayDate, isoDay, berlinTag } from "../dates.js";
+import { dayDate, isoDay, berlinTag, kwGibtEs } from "../dates.js";   // T-07 : la KW existe-t-elle dans cette année — une règle, un fabricant
 import { nkSichtbarFuer } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
@@ -106,7 +106,14 @@ function seiteAus(roh, welt) {
   const kw = /\b(?:kw|woche|semaine|week|sem)\s*\.?\s*(\d{1,2})\b/.exec(n);
   if (kw) {
     const nr = Number(kw[1]);
-    if (nr < 1 || nr > 53) return null;
+    //  T-07 (audit transverse 11.11) — UNE KW QUE L'ANNÉE NE PORTE PAS N'EST
+    //  PAS UNE KW. Seul l'intervalle 1..53 était contrôlé ; or 2025 n'a que 52
+    //  semaines ISO, et « KW 53 2025 » glissait au lundi 29.12.2025, qui est la
+    //  KW 1 de 2026. La comparaison portait donc sur une AUTRE semaine que
+    //  celle de son propre titre « KW 53/2025 », et rien ne le disait.
+    //  `faktenraum` posait déjà la question (S034-5) ; cette porte-ci, non.
+    //  Sans semaine qui existe, la page n'est pas trouvée : on ne compare pas.
+    if (!kwGibtEs(nr, jahr)) return null;
     const jan4 = new Date(jahr, 0, 4, 12);
     const mo = new Date(jan4); mo.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (nr - 1) * 7);
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
@@ -185,6 +192,34 @@ const RECHT_AUSGANG = Object.freeze({
   abweichungen: "Wer die Ansicht Abweichungen & Maßnahmen hat, kann sie stellen.",
   ln: "Wer die Ansicht Leistungsnachweise hat, kann sie stellen.",
 });
+// ------------------------------------------------------------
+//  11.11.2026 (P083-F2 puis revue, wagon 2) — UN SUJET QUE CES FAMILLES NE
+//  MESURENT PAS SE REFUSE, il ne se rabat pas sur les heures du plan.
+//  `massAus` rend STUNDEN à tout ce qui n'est ni écart ni LN : « Was ist beim
+//  Kraftstoff auffällig? » recevait « nichts sticht heraus · Quelle:
+//  Wochenplan », « Vergleiche den Lohn Oktober mit September » les heures du
+//  plan. Le refus ne vaut que si la phrase NE NOMME PAS elle-même une mesure
+//  lue (« Sind die Stunden beim Tanklager Nord auffällig? » reste une question
+//  d'heures), et les mots sont des mots entiers (un chantier « Tanklager » ou
+//  « Materiallager » n'est pas un sujet).
+// ------------------------------------------------------------
+const GEMESSEN_WORT = /\b(stunden\w*|arbeitszeit\w*|heures?|hours?|abweichung\w*|ecart\w*|deviation\w*|nichtkonformit\w*|ln|lnw|leistungsnachweis\w*|dossier\w*)\b/;
+const KRAFTSTOFF_WORT = /\b(kraftstoff\w*|tank|tanken|tank(?:beleg|anfrage|quittung|rechnung|karte|kosten|fullung)\w*|sprit\w*|diesel|benzin|carburant|fuel)\b/;
+const FREMD_WORT = /\b(lohn|lohne|lohnkosten|gehalt|gehalter|kosten|umsatz|umsatze|material|materialien|urlaub|urlaube|krankheit\w*|krankmeldung\w*|fahrzeug|fahrzeuge|unterkunft|unterkunfte)\b/;
+const NICHT_GEMESSEN = Object.freeze({
+  kraftstoff_anomalie: "Auffälligkeiten beim Kraftstoff misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
+  anomalie: "Auffälligkeiten dazu misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
+  vergleich: "Das kann Josan noch nicht vergleichen — verglichen werden nur die Stunden im Plan, die Abweichungen und die Leistungsnachweise.",
+});
+/** `null`, ou le refus « nicht_gemessen » d'un sujet hors mesure. */
+function fremdesThema(n, familie) {
+  if (GEMESSEN_WORT.test(n)) return null;
+  const kraftstoff = KRAFTSTOFF_WORT.test(n);
+  if (!kraftstoff && !FREMD_WORT.test(n)) return null;
+  const text = familie === FACH.ANOMALIE
+    ? (kraftstoff ? NICHT_GEMESSEN.kraftstoff_anomalie : NICHT_GEMESSEN.anomalie) : NICHT_GEMESSEN.vergleich;
+  return { code: "nicht_gemessen", text, ausgang: null };
+}
 const VERGLEICH_BEISPIEL = "Was soll ich vergleichen? Zum Beispiel: Vergleiche Oktober mit September.";
 
 // ------------------------------------------------------------
@@ -195,6 +230,8 @@ function vergleichFrage(n, text, kontext, welt) {
   const ansicht = RECHT_ANSICHT[mass];
   const refus = darfAnsicht(kontext, ansicht, RECHT_AUSGANG[ansicht]);
   const kopf = { erkannt: true, frage: FACH.VERGLEICH, spracheDerFrage: "de" };
+  const fremd = fremdesThema(n, FACH.VERGLEICH);
+  if (fremd) return { ...kopf, refus: fremd };
   if (refus) return { ...kopf, refus };
 
   // « Vergleiche X mit Y » : tout ce qui suit le verbe, coupé sur le premier lien.
@@ -267,7 +304,12 @@ function simulationFrage(n, text, kontext, welt, woerter) {
 
 function anomalieFrage(n, kontext, welt) {
   const kopf = { erkannt: true, frage: FACH.ANOMALIE, spracheDerFrage: "de" };
-  if (/\b(kraftstoff\w*|tank\w*|sprit\w*|diesel|benzin)\b/.test(n)) return { ...kopf, refus: { code: "nicht_gemessen", text: "Auffälligkeiten beim Kraftstoff misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.", ausgang: null } }; const mass = massAus(n) === MASS.ABWEICHUNGEN ? MASS.ABWEICHUNGEN : MASS.STUNDEN;
+  const fremd = fremdesThema(n, FACH.ANOMALIE);
+  if (fremd) return { ...kopf, refus: fremd };
+  //  Une anomalie des LN n'est pas mesurée non plus (`anomalien` ne lit que les
+  //  heures et les écarts) : la ramener aux heures du plan était le même faux.
+  if (massAus(n) === MASS.LN && !/\b(stunden\w*|arbeitszeit\w*)\b/.test(n)) return { ...kopf, refus: { code: "nicht_gemessen", text: NICHT_GEMESSEN.anomalie, ausgang: null } };
+  const mass = massAus(n) === MASS.ABWEICHUNGEN ? MASS.ABWEICHUNGEN : MASS.STUNDEN;
   const ansicht = RECHT_ANSICHT[mass];
   const refus = darfAnsicht(kontext, ansicht, RECHT_AUSGANG[ansicht]);
   if (refus) return { ...kopf, refus };

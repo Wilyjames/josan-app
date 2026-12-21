@@ -28,7 +28,7 @@ Périmètre de la fenêtre : `src/modules/verlauf/`. Ce qui suit appartient à d
 
 ---
 
-# Décisions (délégation de Wilfrid du 10.11, transmise par le chef de groupe 4)
+# Décisions (délégation de Proprietaire du 10.11, transmise par le chef de groupe 4)
 
 ## TRANCHÉ · la correction d'une ligne de Fixgehalt n'écrit pas le montant d'avant dans sa propre ligne
 - Choix : garder ce que la branche fait depuis `6db4da547b` — `vorher` de la correction passe par la règle du masque avant d'être écrit (`{"modus":"fix","fixgehalt":"—"}`).
@@ -36,12 +36,12 @@ Périmètre de la fenêtre : `src/modules/verlauf/`. Ce qui suit appartient à d
 - Alternative écartée : recopier le montant en clair dans la correction pour Master et Lohn — le serveur ne masque que par action (H1), donc le montant repartirait par le réseau vers un Teamleiter tant que H1 n'est pas posé.
 - Banc : `richtigstellung-erbt-die-vertraulichkeit.test.js` ① (« ce qui est ÉCRIT ne porte pas le montant recopié », « le profil qui a le droit lit tout »).
 
-## POUR WILFRID · les taux horaires par personne dans le journal global
+## POUR PROPRIETAIRE · les taux horaires par personne dans le journal global
 - Constat : `lohn_kondition_gesetzt`, `lohn_kondition_zurueckgenommen`, `verwaister_stundenlohn_entfernt` et les lignes « Lohn » d'App.jsx portent un taux €/h par personne ; le Teamleiter (journal global) les lit. La décision du 27.10 dit « les taux horaires sont une autre décision, inchangée ».
-- Les masquer serait cacher à un profil ce qu'il voit aujourd'hui : cela reste chez Wilfrid. RIEN n'est changé ni construit sur cette branche (pas d'interrupteur livré : il n'y a pas de comportement neuf à éteindre).
+- Les masquer serait cacher à un profil ce qu'il voit aujourd'hui : cela reste chez Proprietaire. RIEN n'est changé ni construit sur cette branche (pas d'interrupteur livré : il n'y a pas de comportement neuf à éteindre).
 - Si la réponse est « masquer » : étendre `GEHALT_AKTIONEN` (`lohnMaske.js`) et la liste de `verlauf_seite` côté serveur, ensemble, derrière un interrupteur AUS.
 
-## POUR WILFRID · H1, H2, H4 demandent une migration en production
+## POUR PROPRIETAIRE · H1, H2, H4 demandent une migration en production
 - Elles sont décrites plus haut avec leur correction ; elles appartiennent aux fenêtres qui tiennent `verlauf_seite` et sante-prod. Aucune migration n'est livrée ici.
 
 ## Non mesuré

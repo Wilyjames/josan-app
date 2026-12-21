@@ -6,7 +6,7 @@
 //  mobilité, indisponibilité du logement ou dépassement — entraîne une
 //  réévaluation ciblée avec historique. »
 //
-//  C'était la DERNIÈRE fonction du concept portée « ouvert », et Wilfrid l'a
+//  C'était la DERNIÈRE fonction du concept portée « ouvert », et Proprietaire l'a
 //  redemandée : « tu dois tout programmer le concept ».
 //
 //  CE QUE CE BANC TIENT, et les trois mots de la phrase y sont :
@@ -116,8 +116,8 @@ describe("Une modification importante rouvre CE dossier", () => {
     expect(r.faellig).toBe(true);
     const a = r.aenderungen.find((x) => x.art === "zeitraum");
     expect(a.text).toBe(AENDERUNG_TEXT.zeitraum);
-    expect(a.vorher).toBe("2026-09-28 → 2026-10-02");
-    expect(a.nachher).toBe("2026-10-05 → 2026-10-09");
+    expect(a.vorher).toBe("28.09.2026 → 02.10.2026");   // n°157 : TT.MM.JJJJ à l'écran
+    expect(a.nachher).toBe("05.10.2026 → 09.10.2026");
   });
 
   it("le jour est devenu la nuit", () => {

@@ -1,6 +1,6 @@
 # Les décisions du Datencenter, tranchées le 01.10.2026 sur délégation
 
-Ordre de Wilfrid, 01.10.2026 : « verifie le schema de production » puis « decide tout selon ton vorschlag ». Les décisions ci-dessous sont celles que le concept Datencenter version 3 (clause 267, §15) et le concept DB laissaient ouvertes pour lui. Chacune porte sa raison et le prix de son retour en arrière, comme les trente-sept décisions du Wortlaut 289.
+Ordre de Proprietaire, 01.10.2026 : « verifie le schema de production » puis « decide tout selon ton vorschlag ». Les décisions ci-dessous sont celles que le concept Datencenter version 3 (clause 267, §15) et le concept DB laissaient ouvertes pour lui. Chacune porte sa raison et le prix de son retour en arrière, comme les trente-sept décisions du Wortlaut 289.
 
 Elles sont prises sur des FAITS LUS, pas sur la parole d'un outil. Ce qui suit a été mesuré par `scripts/v10/balayage/schema-vergleich.mjs`, en lecture seule, le 01.10.2026.
 
@@ -24,7 +24,7 @@ Condition d'un oui plus tard, et elle est entière : les deux mondes alignés ; 
 
 **Le staging reçoit les trois migrations manquantes avant tout autre pas sur ces tables.** Un staging qui ne porte pas la table qu'on prétend éprouver ne prouve rien : toute recette documentaire du registre y serait un faux vert.
 
-**C'est fait, sur l'ordre exprès de Wilfrid (« applique les trois migrations sur staging »), et par la porte de la maison** : `scripts/v10/balayage/migration-anwenden.mjs`, qui n'écrit rien sans le mot `--anwenden`. Les trois tables viennent en réalité de DEUX fichiers, et c'est une précision qui compte pour qui relira : `20260930120000_ln_postfach_abschluesse.sql`, puis `20261001010000_dokumentregister_tabellen_und_klassen.sql`, dans l'ordre de leurs horodatages. Chacun a été passé d'abord à blanc.
+**C'est fait, sur l'ordre exprès de Proprietaire (« applique les trois migrations sur staging »), et par la porte de la maison** : `scripts/v10/balayage/migration-anwenden.mjs`, qui n'écrit rien sans le mot `--anwenden`. Les trois tables viennent en réalité de DEUX fichiers, et c'est une précision qui compte pour qui relira : `20260930120000_ln_postfach_abschluesse.sql`, puis `20261001010000_dokumentregister_tabellen_und_klassen.sql`, dans l'ordre de leurs horodatages. Chacun a été passé d'abord à blanc.
 
 Relu par le SCHÉMA et non par la parole de l'outil, après chaque pose : les deux mondes portent désormais 222 tables chacun, les mêmes seize règles sur les trois tables, les mêmes dix index, les mêmes six politiques, la même classe `betrieb` avec la même clé KV d'origine, zéro ligne partout, et aucune table sans classe dans aucun des deux. `schema-vergleich.mjs` rend 0 : **les deux mondes s'accordent**.
 
@@ -72,7 +72,7 @@ Il ne répare rien, et c'est voulu : une comparaison qui corrigerait ce qu'elle 
 
 *Prix du retour :* un fichier de scripts, qui n'est appelé par rien d'autre.
 
-## Ce qui reste à Wilfrid, et à lui seul
+## Ce qui reste à Proprietaire, et à lui seul
 
 Dire, quand son conseil aura répondu, les durées de conservation de la décision 5. La décision 2 est exécutée : il l'a ordonnée le 01.10 et le staging porte les trois tables.
 

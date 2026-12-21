@@ -2,7 +2,7 @@
 //  07.10.2026 · Q1 et Q4 — LES ACCÈS DU QUALITÄTSMANAGERS, ET LA MESURE QUI
 //  REVIENT À L'EINSATZLEITUNG.
 //
-//  L'ORDRE DE WILFRID, ses mots : « il doit avoir l acces egalement a
+//  L'ORDRE DE PROPRIETAIRE, ses mots : « il doit avoir l acces egalement a
 //  document & scheine » et « Les abweichungen doivent etre egalement envoyer
 //  au Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
 //  Qualitätsmanager. »
@@ -36,7 +36,7 @@ describe("Q1 · les six vues que le concept donnait au Qualitätsmanagement", ()
   // Chacune porte la raison qui la fait entrer : une vue ouverte sans motif
   // est une vue qu'on refermera au hasard.
   const NEUE = [
-    ["dokumente", "les Scheine eux-mêmes — la demande de Wilfrid, mot pour mot"],
+    ["dokumente", "les Scheine eux-mêmes — la demande de Proprietaire, mot pour mot"],
     ["schulungen", "les Unterweisungen et la date de la dernière Fortbildung"],
     ["durchfuehrung", "le CONSTATÉ, sans quoi il n'a que deux des trois états"],
     ["berichte", "son Qualitätsbericht à la Geschäftsführung, Aufgabe 8"],

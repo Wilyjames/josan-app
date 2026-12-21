@@ -13,7 +13,7 @@
 //  Échap vide le filtre. Le compte « n von m » est un statut poli.
 // ============================================================
 import { useInsertionEffect } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { gemI } from "./emojiGemeinsam.jsx";   // M12 lot 5 : ui:emoji_gemeinsam_1205 (AUS : la loupe d'hier)
 import { stilEinsetzen } from "./modulSucheStil.js"; import { zahlDe } from "./modulNavigation.js";
 
 export default function ListenFilter({ lf, label, platzhalter, einheit = ["Eintrag", "Einträge"], Eingabe = "input", Knopf = "button" }) {
@@ -27,7 +27,7 @@ export default function ListenFilter({ lf, label, platzhalter, einheit = ["Eintr
           comme un doublon. Elle dit ce qu'elle fait : elle filtre la liste de cet écran, rien d'autre. */}
       {label && <div className="lfilter-t" aria-hidden="true">{label} · {tt("nur diese Liste")}</div>}
       <div className="fsearch-bar" role="search" aria-label={label}>
-        <span className="fsearch-ic" aria-hidden="true">🔍</span>
+        <span className="fsearch-ic" aria-hidden="true">{gemI("🔍")}</span>
         <Eingabe className="lfilter-feld" aria-label={label} placeholder={platzhalter || tt("Filtern …")} title={platzhalter}
           value={lf.q} onChange={(e) => lf.setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape" && lf.q) { e.preventDefault(); e.stopPropagation(); leeren(); } }} />

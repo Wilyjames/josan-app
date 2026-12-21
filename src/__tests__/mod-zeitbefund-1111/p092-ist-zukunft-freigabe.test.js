@@ -5,7 +5,7 @@
 //  GESTE JOUÉ (build de prod local, monde de banc PGlite, Playwright,
 //  1366×768, horloge du poste : mardi 10.11.2026, 23:58 Berlin) :
 //  Kommunikation › Durchführung › 🕐 Zeiterfassung › BÜ Wiesloch, vendredi
-//  13.11.2026, Bertil Bornemann (Plan 22:00–06:00) : Ist von 22:00, Ist bis
+//  13.11.2026, Joris Fernbach (Plan 22:00–06:00) : Ist von 22:00, Ist bis
 //  06:00 › « Speichern » → « Gespeichert. » › « Freigeben » →
 //  « Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit. »
 //  `state:ist` porte alors { von 22:00, bis 06:00, st: "ok", geprueft:

@@ -34,8 +34,8 @@ const SPANNE = periodeSpanne({ art: "monat", datum: "2026-06-01" });
 
 // Quatre occupations, lues contre le mois de JUIN 2026 :
 const LANG = { id: "B-lang", bett: "H1-01", name: "Marek Nowak", von: "2026-03-01", bis: "2026-09-30", akteur: "Nina Kessler" };   // enjambe tout juin
-const OFFEN = { id: "B-offen", bett: "H1-02", name: "Timon Neuber", von: "2026-04-15", bis: "", akteur: "Nina Kessler" };            // en cours, sans fin
-const DRIN = { id: "B-drin", bett: "H1-03", name: "Dorian Hellmann", von: "2026-06-10", bis: "2026-06-20", akteur: "Nina Kessler" }; // dedans
+const OFFEN = { id: "B-offen", bett: "H1-02", name: "Linus Tannreich", von: "2026-04-15", bis: "", akteur: "Nina Kessler" };            // en cours, sans fin
+const DRIN = { id: "B-drin", bett: "H1-03", name: "Enno Sandmark", von: "2026-06-10", bis: "2026-06-20", akteur: "Nina Kessler" }; // dedans
 const DAVOR = { id: "B-davor", bett: "H1-04", name: "Anna Schoen", von: "2026-01-05", bis: "2026-02-10", akteur: "Nina Kessler" };   // finie avant
 const DANACH = { id: "B-danach", bett: "H1-05", name: "Isil Yildiz", von: "2026-08-01", bis: "2026-08-30", akteur: "Nina Kessler" }; // commence apres
 
@@ -66,12 +66,12 @@ describe("JOSAN-V2-F14 · le livre de la maison porte ce qui DURE", () => {
 
   it("l'occupation EN COURS, sans date de fin, y est aussi", async () => {
     const a = abschnitt(await faktenFuer("unterkunft", SPANNE), "Belegungen");
-    expect(namen(a), "pas de `bis` ne veut pas dire pas d'occupation").toContain("Timon Neuber");
+    expect(namen(a), "pas de `bis` ne veut pas dire pas d'occupation").toContain("Linus Tannreich");
   });
 
   it("celle qui commence et finit dans le mois y reste — on n'a rien perdu en reparant", async () => {
     const a = abschnitt(await faktenFuer("unterkunft", SPANNE), "Belegungen");
-    expect(namen(a)).toContain("Dorian Hellmann");
+    expect(namen(a)).toContain("Enno Sandmark");
   });
 
   it("et celles qui sont hors du mois restent dehors — le filtre filtre encore", async () => {

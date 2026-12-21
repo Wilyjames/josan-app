@@ -4,7 +4,7 @@
 // ============================================================
 //  DOKUMENTATION — l'écran d'UNE Abteilung.
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189 : « Chaque Abteilung doit pouvoir
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189 : « Chaque Abteilung doit pouvoir
 //  télécharger une documentation de tout ce qui se fait dans son Abteilung,
 //  télécharger la documentation par jour, par mois ou par an. La documentation
 //  de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou
@@ -28,14 +28,14 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dokumentAbschnitte } from "../../../lib/export/dokument.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { DokumentationZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx";
 import {
   PERIODEN, PERIODE_LABEL, EMPFAENGER, abteilungenFuer, periodeSpanne,
   dokuDateiname, tagLabel,
@@ -44,7 +44,7 @@ import {
 import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js"; import { mitNetzWache } from "../netzWache.js";
 import { SCHWELLEN } from "../regeln.js";
-import { hatRecht } from "../../../lib/rechte.js";
+import { hatRecht } from "../../../lib/rechte.js"; import BautagebuchBuero from "../../bautagebuch/components/BautagebuchBuero.jsx";   // T48
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -65,7 +65,7 @@ const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + D
 
 export default function DokumentationBereich({ drole = "", akteur = "",
   schreibRechte = null, toast = null, mitarbeiter = [] }) {
-  //  23.10.2026 · Wortlaut de Wilfrid — la piece d archive se REGARDE.
+  //  23.10.2026 · Wortlaut de Proprietaire — la piece d archive se REGARDE.
   const ansicht = useDateiAnsicht({ toast });
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
   const [abteilungId, setAbteilungId] = useState(() => (meine[0] ? meine[0].id : ""));
@@ -265,12 +265,12 @@ export default function DokumentationBereich({ drole = "", akteur = "",
      mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
      (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
-    <div className="jt-tor rf-qm-doku" data-anker="dokumentation">
+    <div className="jt-tor rf-qm-doku" data-anker="dokumentation"><ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" /><DokumentationZwilling archiv={archivFehler ? null : archiv} mitarbeiter={mitarbeiter} oeffnen={archivOeffnen} />
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
 
-      {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
+      {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Proprietaire) :
           trois pas lisibles, une feuille. Pas 1 le choix, pas 2 la lecture à
           l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2.
           08.10.2026 · Wortlaut 455 (inventaire des manques) : l'écran ne
@@ -299,7 +299,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           </JosanWahl></label>
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
-        {/* 12.09.2026, ordre de Wilfrid : « on peut sélectionner le Mitarbeiter
+        {/* 12.09.2026, ordre de Proprietaire : « on peut sélectionner le Mitarbeiter
             et on voit toute sa documentation par jour, par semaine, par mois,
             par an ». On CHOISIT dans la liste de la maison : un nom tapé à la
             main se trompe d'une lettre et rend un livre vide sans le dire. */}
@@ -426,7 +426,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
-
+      {kundenVariante && <BautagebuchBuero spanne={spanne} />}{/* T48 : les entrées du Bautagebuch et leurs cases « an Auftraggeber freigeben » (AUS : rien) */}
       {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
           versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
           se rouvre telle qu'elle est partie. */}
@@ -515,7 +515,7 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
 
 // ============================================================
 //  11.09.2026, 22 h 45 — WORTLAUT 191 : LE DOCUMENT LUI-MÊME, SUR LA PAGE.
-//  Wilfrid : « il faut qu'on puisse voir d'abord cette documentation sur la
+//  Proprietaire : « il faut qu'on puisse voir d'abord cette documentation sur la
 //  page […] elle n'est pas visible ». Cette vue rend le MÊME objet que le PDF
 //  (`dok` de buchZuDokument : titre, bornes, KPIs, remarques, les titres
 //  d'objets, les paragraphes, chaque table avec ses colonnes et ses lignes),

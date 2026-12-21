@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (17 h 45) · DÉCISION DE WILFRID — « ÇA DOIT ÊTRE UN RAPPORT
+//  04.09.2026 (17 h 45) · DÉCISION DE PROPRIETAIRE — « ÇA DOIT ÊTRE UN RAPPORT
 //  SOIT JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent
 //  les Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer
 //  qu'à ces trois profils, uniquement. »
@@ -63,7 +63,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ============================================================
@@ -182,7 +182,7 @@ describe("② Un rapport ANCIEN se lit encore — rien n'est cassé", () => {
 
 // ============================================================
 //  ③ CHAQUE PROFIL, LES DEUX PÉRIODES — AUX TROIS LECTEURS, ET À PERSONNE
-//    D'AUTRE (« uniquement », Wilfrid)
+//    D'AUTRE (« uniquement », Proprietaire)
 // ============================================================
 describe("③ « uniquement ces trois profils » — pour chaque Abteilung et chaque période", () => {
   it("la liste des lecteurs n'a pas bougé d'un nom", () => {
@@ -222,7 +222,7 @@ describe("③ « uniquement ces trois profils » — pour chaque Abteilung et ch
     const notifs = berichtGemeldetNotifs({ id: "b1", abteilung: "fuhrpark", titel: "T",
       periode: "tag", datum: TAG });
     expect(notifs).toHaveLength(3);
-    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — la liste des lecteurs EST
+    // 05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — la liste des lecteurs EST
     // désormais le domaine `berichte_lesen` de la matrice (réglable par la
     // GF), et non plus une copie gravée à côté de la porte. Cette table range
     // `master` en tête partout : c'est du rangement, pas un droit. Le banc se
@@ -237,7 +237,7 @@ describe("③ « uniquement ces trois profils » — pour chaque Abteilung et ch
     // L'id reste l'ADRESSE du fait : un rapport corrigé remplace sa cloche.
     expect([...notifs.map((n) => n.id)].sort())
       .toEqual([...BERICHT_LESER].map((r) => `bericht:b1:${r}`).sort());
-    // Wilfrid : « Tagesbericht Fuhrpark, 04.09.2026 ».
+    // Proprietaire : « Tagesbericht Fuhrpark, 04.09.2026 ».
     expect(notifs[0].text).toBe("Tagesbericht fuhrpark, 04.09.2026 — T — bitte lesen.");
   });
 });
@@ -383,7 +383,7 @@ describe("⑥ Aucun champ de destinataire n'est apparu", () => {
 
   it("le formulaire n'offre aucun destinataire — il signe du profil COURANT", () => {
     const box = berichtBoxQuelle();
-    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tous les Berichte doivent
+    // 05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « tous les Berichte doivent
     // pouvoir porter un Anlage » et « l'auteur voit toujours SES Berichte ».
     // Le dépôt porte donc DEUX champs de plus : `autor` (celui qui signe) et
     // `anlagen` (les références des pièces déjà déposées par la porte de

@@ -1,5 +1,5 @@
 // ============================================================
-//  DÉCISION n°7 DE WILFRID — 05.09.2026, ENTSCHEIDUNGEN-26 (§A, ligne 7) :
+//  DÉCISION n°7 DE PROPRIETAIRE — 05.09.2026, ENTSCHEIDUNGEN-26 (§A, ligne 7) :
 //
 //    « Écart de 12,57 € sur un Beleg (S51) → GARDER LE KRAFTSTOFF-KONTO,
 //      L'AFFICHER AUSSI DANS RÜCKZAHLUNGEN. »
@@ -8,7 +8,7 @@
 //  Kowalski, 87,43 € justifiés au ticket, 12,57 € d'écart. Le cahier veut lire
 //  cet écart dans l'écran Rückzahlungen, au statut `offen`.
 //
-//  CE QUI ÉTAIT MESURÉ (51.fix.json, `offen` ①, question remontée à Wilfrid) :
+//  CE QUI ÉTAIT MESURÉ (51.fix.json, `offen` ①, question remontée à Proprietaire) :
 //  l'app portait l'écart sur l'AUTRE canal — une `bewegung` « korrektur » au
 //  Kraftstoff-Konto, datée, visible chez l'homme et chez le gestionnaire.
 //  L'argent n'était donc pas encaissé en silence ; il n'apparaissait pas là où

@@ -42,7 +42,7 @@
 //      depot ne peut s'authentifier sous `p-rolle-mitarbeiter`. Ce n'est
 //      pas « temps insuffisant », c'est un mecanisme ABSENT, nomme ici.
 //
-//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Wilfrid rapporte la
+//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Proprietaire rapporte la
 //  double casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter, un
 //  seul compte parce qu'Auth refuse deux comptes sur un e-mail). Ce que ⑥
 //  nommait « mécanisme ABSENT » existe désormais, et SEULEMENT sous cette
@@ -148,14 +148,15 @@ describe("KONF2 · S37 ② — la porte des profils ne fabrique jamais de sessio
     // porte une prop de plus (`onProfilwahl`, le retour de la double
     // casquette vers « Profil wählen ») — la fenetre de lecture s'elargit,
     // le fait garde ne change pas.
-    const propre = APP.match(/screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\}[\s\S]{0,360}?\/>\}/);
+    // 10.12 : 00452f902d (konto-fix 1208 G2) — `name=` lit le nom actuel de la fiche de session.maId (repli session.name) : la fenetre suit.
+    const propre = APP.match(/screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{[^\n]*?\|\|session\.name\/\*[^*]*\*\/\}[\s\S]{0,360}?\/>\}/);
     expect(propre, "le montage `screen===\"ma\"` du portail").toBeTruthy();
     expect(propre[0]).not.toMatch(/\bviewAs\b/);
   });
 
   it("13.10.2026 — la troisieme porte pose une session REELLE, jamais la vue empruntee", () => {
     expect(APP).toContain('const chooseEigeneAkte=()=>{if(!eigeneFiche)return;');
-    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");');
     // et `chooseDrole`, lui, ne la fabrique toujours pas.
     expect(APP).toContain("const chooseDrole=(d)=>{if(!droleList.includes(d))return;");
   });
@@ -266,7 +267,8 @@ describe("KONF2 · S37 ⑥ — la porte d'ecriture est un COMPTE, et le coffre n
     // Une session Dispo — celle du couloir — n'y entre par aucun chemin.
     expect(maStartZiel({ role: "disposition", mitarbeiterId: "w3a8s42", mitarbeiter }))
       .toEqual({ ziel: "rolle_unbekannt", name: null });
-    expect(APP).toMatch(/setSession\(\{role:"ma",name:ziel\.name\}\);setScreen\("ma"\);routedRef\.current=true;/);
+    // 10.12 : 00452f902d (konto-fix 1208 G1) — la maId est celle de la fiche TROUVEE par eigeneAkte (id du compte, sinon e-mail).
+    expect(APP).toContain('setSession({role:"ma",name:ziel.name,maId:(eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})||{}).id||null});setScreen("ma");routedRef.current=true;');
   });
 
   it("le compte existe et pointe le temoin — mais le coffre DPAPI ne choisit aucun compte", () => {
@@ -284,8 +286,9 @@ describe("KONF2 · S37 ⑥ — la porte d'ecriture est un COMPTE, et le coffre n
 describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source servi", () => {
   it("[0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences", () => {
     expect(APP).toMatch(/sonstige:\{label:"Sonstiger Antrag",ic:"📝"/);
-    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\]\};/);
-    expect(APP).toMatch(/sonstige:"Sonstiger Antrag"\};/);
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) ajoute nachmeldung et reklamation APRÈS sonstige ; la cible de sonstige ne bouge pas.
+    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\],nachmeldung:\["dispo:einsatzleiter"\],reklamation:\["dispo:lohn"\]\};/);
+    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"\};/);   // 15.11.2026 : d9c0e7cda9 (T05) ajoute les deux mots après le Gespräch   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
     expect(ABWESENHEIT_TYPEN).not.toContain("sonstige");
   });
 
@@ -293,13 +296,14 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
     expect(APP).toMatch(/const entwurfRef=useRef\("a"\+Date\.now\(\)\+"-"\+Math\.random\(\)/);
     expect(APP).toMatch(/const sendetRef=useRef\(false\);/);
     expect(APP).toMatch(/const antragId=payload\.entwurfId\|\|\("a"\+Date\.now\(\)\);/);
-    expect(APP).toMatch(/if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return;\}/);
+    // 10.12 : f62359f0df (ma-audit-fix-1208 B1/G1) — submit rend un verdict ; le doublon sort toujours sans rien ecrire.
+    expect(APP).toMatch(/if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);
   });
 
   it("[2] l'heure naît du GESTE — et `...payload` ne peut pas la rendre indefinie", () => {
     expect(APP).toMatch(/const erstelltIso=payload\.erstellt\|\|new Date\(\)\.toISOString\(\);/);
     expect(APP).toMatch(/delete payload\.entwurfId;delete payload\.erstellt;/);
-    const ligne = APP.match(/const neu=\{id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,\.\.\.payload\};/);
+    const ligne = APP.match(/const neu=(?:antragMitMaId\()?\{id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,\.\.\.payload\}(?:,me\))?;/);   // 23.11 : HF 22.11 (d9e14eee70) emballe l'objet dans antragMitMaId(…,me) — l'étalement reste après erstellt
     expect(ligne, "les deux champs de transport sortent AVANT l'etalement").toBeTruthy();
     // Cote modal : l'instant est pris avant le verrou d'envoi et avant le fichier.
     const ok = APP.match(/const erstellt=new Date\(\)\.toISOString\(\);[\s\S]{0,200}?sendetRef\.current=true;setBusy\(true\);/);
@@ -376,8 +380,10 @@ describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
 
   it("(c) NOMME — un toast n'est traduit qu'au point de rendu unique", () => {
     expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
-    expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\);/);
+    // 10.12 : 463fb86661 (ui:toast_ohne_doppel_1210) — l'ajout passe par toastHinzu ; la traduction reste au seul point toastText.
+    expect(APP).toMatch(/setToasts\(t=>toastHinzu\(t,\{id,msg:toastText\(msg\),type\}\)\);/);
     // Le toast du depot d'Antrag passe deux chaines NUES a cette porte.
-    expect(APP).toMatch(/toast\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\);/);
+    // 10.12 : 6528f3dd26 (app:fix_tranche4_1208, constat 36) — sous FIX4 les deux chaines passent aussi par tt ; AUS : NUES comme avant.
+    expect(APP).toMatch(/toast\(wartetInSchlange\("state:antraege"\)\?WARTET_TEXT:\(FIX4\(\)\?tt\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\):\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\)\)\);/);   // hotfix 33a BA01-APP-3 : transposé (WARTET_TEXT hors ligne) ; les chaînes restent NUES
   });
 });

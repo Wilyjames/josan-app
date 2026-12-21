@@ -35,7 +35,7 @@ describe("n°9 (DB-2) — Nachweise im Dokumentenregister", () => {
 
   it("② alte Einträge bleiben lesbar ; × nur für freie Einträge, die Pièce des Orts nennt ihren Ort", () => {
     expect(Z).toContain("const list=qualisVon(qualis,maId);");
-    expect(Z).toContain("{!q.ausDokument&&<button className=\"edp-del\" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>");
+    expect(Z).toContain('{!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));');   // wagon e ④ : une question avant le même retrait
     expect(Z).toContain('{q.ausDokument?tt("Dokumente & Befähigungen"):(q.von||"")}');
   });
 

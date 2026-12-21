@@ -33,11 +33,13 @@ let db;
 let saetze;
 const sql = async (_welt, q) => { saetze.push(q); return (await db.query(q)).rows; };
 const ruhig = { log: () => {}, fehler: () => {} };
-const lauf = (opt = {}) => fitBereinigen({ sql, welt: "production", weltKurz: "prod", ...ruhig, ...opt });
+//  NOMS-3f : la vraie liste vit hors dépôt (privat/) ; le banc passe la sienne, FICTIVE, même nombre (21).
+const FIKTIV = Array.from({ length: 21 }, (_, i) => ({ id: `fikt${String(i + 1).padStart(3, "0")}`, name: `Mitarbeiter ${String(i + 1).padStart(2, "0")}` }));
+const lauf = (opt = {}) => fitBereinigen({ sql, welt: "production", weltKurz: "prod", ...ruhig, entfernt: FIKTIV, doublon: null, ...opt });
 
 //  Die Kopie : eingefroren, mit einer Glocke, die die Tabelle schon nicht mehr kennt.
 const KOPIE = [
-  { id: "alt-kv:1", an: "dispo:verwaltung", typ: "dokument_ablauf", titel: "FIT läuft ab", text: "Hamza Kaddouri: FIT läuft ab" },
+  { id: "alt-kv:1", an: "dispo:verwaltung", typ: "dokument_ablauf", titel: "FIT läuft ab", text: "Mitarbeiter 07: FIT läuft ab" },
   //  bleibt:1 ist absichtlich KEINE Glocke eines Dokuments (typ « nachricht ») : droits-fuites M-2
   //  (trg_13_notifv2_ohne_stueck, 20261106120500) entfernt jede Glocke eines Stücks aus state:notifv2,
   //  gewollt. Der Banc prüft weiter, dass eine Glocke, die nicht zu bereinigen ist, in der Kopie bleibt.
@@ -45,11 +47,11 @@ const KOPIE = [
 ];
 //  Die Tabelle : [quelle_id, an, text, Empfänger]
 const ZEILEN = [
-  ["dok-ablauf:ufpve0w:fit", "ma:ufpve0w", "Deine FIT läuft ab", [MASTER, VERW]],
-  ["fit-neu:1", "dispo:verwaltung", "Kaan Yilmazer: FIT läuft ab", [MASTER, VERW]],
+  ["dok-ablauf:fikt001:fit", "ma:fikt001", "Deine FIT läuft ab", [MASTER, VERW]],
+  ["fit-neu:1", "dispo:verwaltung", "Mitarbeiter 10: FIT läuft ab", [MASTER, VERW]],
   ["bleibt:1", "dispo:verwaltung", "Peter Bleibt: FIT läuft ab", [MASTER, VERW]],
 ];
-const WEG = ["dok-ablauf:ufpve0w:fit", "fit-neu:1"];
+const WEG = ["dok-ablauf:fikt001:fit", "fit-neu:1"];
 
 async function welt(readFrom) {
   await db.query("delete from public.notifications");

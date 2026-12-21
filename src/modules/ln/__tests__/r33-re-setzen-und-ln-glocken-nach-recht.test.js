@@ -7,6 +7,7 @@ import { it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { profileMitAnsicht } from "../../../lib/roles.js";
 import { setRechteZeilen } from "../../../lib/rechteSpeicher.js";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 afterEach(() => setRechteZeilen(null));
 
@@ -25,7 +26,7 @@ it("② die Glocken folgen der Live-Matrix : neu freigegeben bekommt sie, entzog
 });
 
 it("① RE setzen : Knopf nur mit Recht `ln`, die Geste prüft Recht und Monatssperre", () => {
-  const view = readFileSync(new URL("../components/LnManagementView.jsx", import.meta.url), "utf8");
+  const view = lmvQuelle();
   expect(view).toMatch(/const darfLnSchreiben = darfSchreiben\("ln", drole \|\| null,/);
   expect(view).toMatch(/\{e\.needsRe && darfLnSchreiben &&/);
   expect(view).toMatch(/mgmt\.reSetzen\(e, true, drole \|\| null,/);

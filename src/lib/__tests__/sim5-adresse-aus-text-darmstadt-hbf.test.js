@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
+//  SIM5 · 23.10.2026 — ORDRE DE PROPRIETAIRE (ses mots) : « si on ecrit par exemple
 //  darmstadt hbf (le systeme doit connaitre l adresse en cherchant sur le
 //  net).. si on ecrit fulda hbf.. le systeme cherche l adresse tout seule..
 //  bref le systeme doit etre capable de tirer l adresse de ce qui est ecrit ».
@@ -30,7 +30,7 @@ const PHOTON_PARIS = { features: [{ geometry: { coordinates: [2.3522, 48.8566] }
 beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
 afterEach(() => { globalThis.fetch = echterFetch; vi.restoreAllMocks(); });
 
-describe("Wilfrid 23.10 · l adresse se tire de ce qui est ecrit", () => {
+describe("Proprietaire 23.10 · l adresse se tire de ce qui est ecrit", () => {
   it("① « Darmstadt Hbf » rend l adresse postale complete, avec son point et sa source", async () => {
     globalThis.fetch = vi.fn(async (url) => antwort(200, String(url).includes("nominatim") ? NOMINATIM_DARMSTADT : { features: [] }));
     const r = await adresseAusText("Darmstadt Hbf");

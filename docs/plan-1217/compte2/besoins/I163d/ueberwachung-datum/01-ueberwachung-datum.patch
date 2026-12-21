@@ -1,0 +1,299 @@
+From 7a7fd0ae8f48f5e3f5ed035e52493f7fa00246b3 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:04:25 +0100
+Subject: [PATCH] =?UTF-8?q?I163d=20:=20fix:v2=5Fueberwachung=5Fdatum=5F121?=
+ =?UTF-8?q?9=20=E2=80=94=20l'=C3=A9cran=20=C3=9Cberwachung=20(v2/ansicht/u?=
+ =?UTF-8?q?eberwachung,=20modell.js=20zeitText,=20lignes=20REPRISE=2030d6e?=
+ =?UTF-8?q?b36c3)=20dit=20ses=20dates=20TT.MM.JJJJ=20(zeit/anzeigeDatum.js?=
+ =?UTF-8?q?)=20;=20AUS=20=3D=20page=20identique=20=C3=A0=20l'octet=20au=20?=
+ =?UTF-8?q?code=20d'avant=20(Chromium,=20sha=2033e82b0ed797829d)=20;=20c2-?=
+ =?UTF-8?q?cles-2bis=20:=2066=20cl=C3=A9s=20sur=20la=20t=C3=AAte=20bb612c9?=
+ =?UTF-8?q?80c?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
+---
+ .../fix-v2-ueberwachung-datum-1219.md         |  27 ++++
+ .../ueberwachung-datum.chromium.test.mjs      | 119 ++++++++++++++++++
+ .../v2/__tests__/c2-cles-2bis-1219.test.js    |   3 +-
+ .../ansicht/ueberwachung/V2Ueberwachung.jsx   |   4 +-
+ src/modules/v2/ansicht/ueberwachung/modell.js |  14 ++-
+ .../v2/ansicht/ueberwachung/schalter.js       |   3 +
+ 6 files changed, 161 insertions(+), 9 deletions(-)
+ create mode 100644 docs/schalter/fix-v2-ueberwachung-datum-1219.md
+ create mode 100644 scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs
+
+diff --git a/docs/schalter/fix-v2-ueberwachung-datum-1219.md b/docs/schalter/fix-v2-ueberwachung-datum-1219.md
+new file mode 100644
+index 0000000000..fa058f8ff5
+--- /dev/null
++++ b/docs/schalter/fix-v2-ueberwachung-datum-1219.md
+@@ -0,0 +1,27 @@
++# `fix:v2_ueberwachung_datum_1219` — l'écran « Überwachung » dit ses dates TT.MM.JJJJ
++
++**Clé** : `read_from["fix:v2_ueberwachung_datum_1219"] = "an"` — AUS par défaut (absente), client seulement. Lecteur :
++`src/modules/v2/ansicht/ueberwachung/schalter.js#ueberwachungDatumAn` (`schalterAn(clé) === true` : « an » strict ; absente,
++« aus », « AUS », "", `false` → AUS). Lot I163d (compte 2, 19.12.2026), défaut remonté par I165.
++
++**Profil** : nur die Geschäftsführung, die unter „Selbstständigkeit“ die Überwachung öffnet (hinter `concept:v2_ueberwachung_1218`);
++Disponenten und Mitarbeiter sehen dieses Fenster nicht.
++
++**Ce que fait la clé AN** : « Stand », « Letzte Meldung (eines Browsers) » et la dernière exécution de chaque job disent
++« Fr 18.12.2026, 19:00 » (heure de Berlin, `src/modules/v2/zeit/anzeigeDatum.js`) au lieu de « Fr 18.12., 19:00 » (règle d'écran :
++TT.MM.JJJJ). `modell.js` reste pur : l'écran (`V2Ueberwachung.jsx`) lui passe le format sous AN. Rien d'autre ne change ; aucune
++lecture de plus, aucune écriture.
++
++**Empfehlung: an** : une date sans année est ambiguë au passage de l'année (« letzte Meldung 30.12. » lue le 02.01.).
++
++**Valeurs par défaut** : aucune valeur à régler — interrupteur (source : `ansicht/ueberwachung/schalter.js`), le format vient de
++`zeit/anzeigeDatum.js` (TT.MM.JJJJ, heure de Berlin).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La clé ne lit ni n'affiche aucune donnée de paie ni de projet.
++
++**Rückweg** : clé absente ou ≠ "an" (« aus », « AUS », "", false) → App identique : l'écran est identique à l'octet au code
++d'avant (banc Chromium : même sha 33e82b0ed797829d). Rien n'est écrit, aucune migration : rien ne reste en base, rien n'est à
++défaire.
++
++**Banc** : `scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs` (UTC et Europe/Berlin) ;
++`src/modules/v2/__tests__/c2-cles-2bis-1219.test.js` (lecteur strict, fiche, index).
+diff --git a/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs b/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs
+new file mode 100644
+index 0000000000..7185fa991e
+--- /dev/null
++++ b/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs
+@@ -0,0 +1,119 @@
++// ============================================================
++//  I163d · C2-UEBERWACHUNG-DATUM (compte 2, 19.12.2026) — clé fix:v2_ueberwachung_datum_1219 : l'écran « Überwachung »
++//  (v2/ansicht/ueberwachung, modell.js zeitText, lignes REPRISE 30d6eb36c3) dit ses dates TT.MM.JJJJ (zeit/anzeigeDatum.js) :
++//  « Fr 18.12.2026, 19:00 » au lieu de « Fr 18.12., 19:00 ». VRAI Chromium :
++//   • AUS (absente, "aus", "AUS", "", false) : la page entière identique à l'octet (même sha que le code d'avant) ;
++//   • AN ("an") : chaque date porte l'année ; la page = la page AUS où seules les dates changent ;
++//   • contre-épreuve : sur le code d'avant, le test AN est rouge ;
++//   • écran monté et non vide ; porte A61 remplie ; 0 requête réseau, 0 erreur de page.
++//  Aucune paie : ni lue, ni importée, ni affichée. Données inventées.
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import crypto from "node:crypto";
++import process from "node:process";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
++import { chromiumOeffnen, einSkript } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const UHR = "2026-12-16T08:00:00Z";
++const SCHALTER = "fix:v2_ueberwachung_datum_1219";
++const BASIS = {};
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
++import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
++appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });
++window.__porte = typeof __faul;
++import { V2Ueberwachung } from "src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx";
++// données inventées (celles du banc ueberwachung-r8-chromium) : Stand 18.12. 19:00 Berlin, un job, un navigateur
++const ROH = { stand: "2026-12-18T18:00:00Z", quellen: [
++  { quelle: "kompass", herkunft: "kraftstoff_offen", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 0, ohne_grund: 0 },
++  { quelle: "ereignis", herkunft: "planaenderung", zuletzt: null, offen: 1, nicht_mehr_gemeldet: 0, geschlossen: 2, ohne_grund: 0 }],
++  jobs: [{ name: "vernetzung-tick", zeitplan: "* * * * *", aktiv: true, zuletzt: "2026-12-18T17:59:00Z", status: "succeeded" },
++    { name: "ln-mail", zeitplan: "0 6 * * *", aktiv: false, zuletzt: null, status: null }] };
++const ruhe = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => setTimeout(r, 40)), 40));
++window.__anfragen = [];
++window.__zeigen = async (karte) => {
++  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole: "chefin" }));
++  const rpc = async (name) => { window.__anfragen.push(name); return ROH; };
++  if (window.__root) window.__root.unmount();
++  const w = document.getElementById("wurzel"); w.innerHTML = "";
++  window.__root = createRoot(w);
++  window.__root.render(h(V2Ueberwachung, { rpc }));
++  await ruhe(); await ruhe();
++  for (const d of w.querySelectorAll("details")) d.open = true;   // tous les Bereiche ouverts : chaque date est dans la page
++  await ruhe();
++  return { html: w.innerHTML, text: w.innerText, porte: window.__porte };
++};
++`;
++// L'assemblage de _chromium.js#zusammensetzen à l'identique, plus import.meta.env FACTICE (src/supabase.js le lit au chargement).
++const ENV_FACTICE = JSON.stringify({ DEV: false, PROD: true, MODE: "production", VITE_SUPABASE_URL: "https://factice.invalid", VITE_SUPABASE_KEY: "factice",
++  VITE_SUPABASE_URL_PRODUKTION: "https://factice.invalid", VITE_SUPABASE_KEY_PRODUKTION: "factice", VITE_SUPABASE_URL_STAGING: "", VITE_SUPABASE_KEY_STAGING: "" });
++async function buendeln(quelle) {
++  const { rolldown } = await import("rolldown");
++  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".ueberwachung-datum-"));
++  const eingang = path.join(dir, "eingang.jsx");
++  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
++  try {
++    return await einSkript((zusatz) => rolldown({ input: eingang,
++      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
++      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
++        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" }));
++  } catch (e) { const g = String((e && e.message) || e).split("\n")[0]; return `window.__buendelFehler = ${JSON.stringify(g)}; throw new Error(${JSON.stringify(g)});`; }
++  finally { fs.rmSync(dir, { recursive: true, force: true }); }
++}
++const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
++const R = { absente: {}, aus: { [SCHALTER]: "aus" }, AUS: { [SCHALTER]: "AUS" }, vide: { [SCHALTER]: "" }, false: { [SCHALTER]: false }, an: { [SCHALTER]: "an" } };
++let b, ERG = { anfragen: 0, fehler: [], r: {} };
++beforeAll(async () => {
++  const c = await chromiumOeffnen();
++  b = c.browser ? { browser: c.browser, skript: await buendeln(BUEHNE) } : { grund: c.grund };
++  if (!b.browser) return;
++  const page = await seite(b, { breite: 390, dunkel: false });
++  await page.clock.setFixedTime(new Date(UHR));
++  ERG.lade = page.fehler.slice();
++  // les écrans `faul()` (lazy) se chargent au premier rendu : on rend jusqu'à ce que la page ne change plus (comme t36/e2)
++  let vorher = "";
++  for (let runde = 0; runde < 30; runde++) { const r = await page.evaluate((x) => window.__zeigen(x), BASIS); if (r.html === vorher) break; vorher = r.html; }
++  for (const [n, k] of Object.entries(R)) ERG.r[n] = await page.evaluate((x) => window.__zeigen(x), { ...BASIS, ...k });
++  ERG.rpc = await page.evaluate(() => [...new Set(window.__anfragen)].sort());
++  if (process.env.UEBERWACHUNG_DATUM_AUS) fs.writeFileSync(process.env.UEBERWACHUNG_DATUM_AUS, JSON.stringify(Object.fromEntries(Object.entries(ERG.r).map(([n, r]) => [n, { text: r.text.slice(0, 1200), sha: sha(r.html) }])), null, 1));
++  ERG.anfragen = page.anfragen.length; ERG.fehler = page.fehler.slice();
++  await page.context().close();
++}, 600000);
++afterAll(async () => { if (b && b.browser) await b.browser.close(); });
++
++const AUS_N = ["aus", "AUS", "vide", "false"];
++const MIT_JAHR = (x) => x.replace(/(\b(?:Mo|Di|Mi|Do|Fr|Sa|So) \d{2}\.\d{2}\.), /g, "$12026, ");
++describe("I163d · fix:v2_ueberwachung_datum_1219 — Überwachung : TT.MM.JJJJ (Chromium)", () => {
++  it("la scène s'assemble ; porte A61 : faul est une fonction ; 0 requête réseau, 0 erreur de page ; une seule porte lue", () => {
++    expect(b.browser, b.grund).toBeTruthy();
++    expect(b.skript).not.toMatch(/__buendelFehler/);
++    expect(ERG.r.absente.porte).toBe("function");
++    expect(ERG.anfragen).toBe(0);
++    expect(ERG.fehler).toEqual([]);
++    expect(ERG.rpc).toEqual(["zwilling_ueberwachung_stand"]);
++  });
++  it("écran monté et non vide : Stand, Befunde, Bereiche ouverts", () => {
++    for (const r of Object.values(ERG.r)) { expect(r.text.length).toBeGreaterThan(200); expect(r.text).toMatch(/Was läuft ohne offenen Browser/); expect(r.text).toMatch(/vernetzung-tick/); }
++  });
++  it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet ; dates sans année comme avant", () => {
++    for (const n of AUS_N) expect(sha(ERG.r[n].html), n).toBe(sha(ERG.r.absente.html));
++    expect(sha(ERG.r.absente.html)).toBe("33e82b0ed797829d");   // le sha du code d'AVANT le correctif (tête bb612c980c + I158), mesuré en UTC et Berlin
++    expect(ERG.r.absente.html).toContain("Stand Fr 18.12., 19:00");   // html : l’en-tête est en capitales par le CSS (innerText)
++    expect(ERG.r.absente.text).toContain("Letzte Meldung eines Browsers: Fr 18.12., 18:30");
++  });
++  it("AN : chaque date avec l'année ; rien d'autre ne change", () => {
++    const an = ERG.r.an, aus = ERG.r.absente;
++    expect(an.html).toContain("Stand Fr 18.12.2026, 19:00");
++    expect(an.text).toContain("Letzte Meldung eines Browsers: Fr 18.12.2026, 18:30");
++    expect(an.text).toContain("Fr 18.12.2026, 18:59");
++    expect(an.text).not.toMatch(/\b\d{2}\.\d{2}\.,/);   // plus aucune date sans année
++    expect(an.html).toBe(MIT_JAHR(aus.html));
++    expect(an.html).not.toBe(aus.html);
++  });
++});
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index 9c1e165717..c821a81b27 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -91,6 +91,7 @@ const LECTEUR = {
+   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
+   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
+   "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
++  "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
+ };
+ const CLES = Object.keys(LECTEUR);
+ // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
+@@ -158,7 +159,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+     expect(ohne).toEqual([]);
+   });
+   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(65);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219
++    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I163d : + fix:v2_ueberwachung_datum_1219
+     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+   });
+diff --git a/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx b/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
+index f902815667..c0543fc803 100644
+--- a/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
++++ b/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
+@@ -7,7 +7,7 @@
+ import { useCallback, useEffect, useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { V2Stil, NeuMarke } from "../Teile.jsx";
+-import { ueberwachungAn } from "./schalter.js";
++import { ueberwachungAn, ueberwachungDatumAn } from "./schalter.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163d : fix:v2_ueberwachung_datum_1219
+ import { ueberwachungBild, standLesen } from "./modell.js";
+ 
+ async function echtesRpc(name, args) {
+@@ -19,7 +19,7 @@ async function echtesRpc(name, args) {
+ const online = () => (typeof navigator === "undefined" || navigator.onLine !== false);
+ 
+ export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {
+-  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null), [roh]);
++  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null, ueberwachungDatumAn() ? anzeigeDatum : null), [roh]);   // I163d : AUS → null, les dates comme avant
+   const fehler = roh && roh.fehler ? roh.text : null;
+   return (
+     <section className="v2e" aria-label={tt("Überwachung ohne offenen Browser")} data-anker="v2.ueberwachung" data-gelesen={b.gelesen ? "ja" : "nein"}>
+diff --git a/src/modules/v2/ansicht/ueberwachung/modell.js b/src/modules/v2/ansicht/ueberwachung/modell.js
+index 09eb6ca16f..046aebd1c5 100644
+--- a/src/modules/v2/ansicht/ueberwachung/modell.js
++++ b/src/modules/v2/ansicht/ueberwachung/modell.js
+@@ -7,20 +7,22 @@
+ import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "./register.js";
+ 
+ const TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+-/** « Mo 14.12., 18:00 » en heure de Berlin ; illisible → null. */
+-export function zeitText(iso) {
++/** « Mo 14.12., 18:00 » en heure de Berlin ; illisible → null.
++ *  I163d, `neu` (clé fix:v2_ueberwachung_datum_1219 AN) = anzeigeDatum, passé par l'écran : « Mo 14.12.2026, 18:00 » (TT.MM.JJJJ). */
++export function zeitText(iso, neu = null) {
+   const t = Date.parse(iso || "");
+   if (!Number.isFinite(t)) return null;
+   const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+   const p = Object.fromEntries(f.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+   const wd = TAG[new Date(new Date(t).toLocaleString("en-US", { timeZone: "Europe/Berlin" })).getDay()];
++  if (typeof neu === "function") return `${wd} ${neu(new Date(t).toISOString())}`;
+   return `${wd} ${p.day}.${p.month}., ${p.hour}:${p.minute}`;
+ }
+ 
+ const zahl = (n) => (Number.isInteger(n) && n >= 0 ? n : 0);
+ const STATUS = { succeeded: "erfolgreich", failed: "fehlgeschlagen", running: "läuft", starting: "startet" };
+ 
+-export function ueberwachungBild(stand) {
++export function ueberwachungBild(stand, neu = null) {   // I163d : `neu` = le format TT.MM.JJJJ sous la clé AN ; null = comme avant
+   const gelesen = !!(stand && Array.isArray(stand.quellen));
+   const jobsGelesen = !!(stand && Array.isArray(stand.jobs));
+   const jobDaten = new Map(jobsGelesen ? stand.jobs.map((j) => [j.name, j]) : []);
+@@ -30,14 +32,14 @@ export function ueberwachungBild(stand) {
+     const j = eigen || (durch ? jobDaten.get(durch) : undefined);
+     return { name, bereich: bereichVonJob(name), laeuft: "am Server", durch: durch && j ? durch : null,
+       zustand: !jobsGelesen ? "nicht gelesen" : !j ? "nicht eingeplant" : j.aktiv === false ? (durch ? `durch ${durch} · ausgeschaltet` : "ausgeschaltet") : durch ? `durch ${durch}` : "eingeplant",
+-      zeitplan: j ? j.zeitplan : null, zuletzt: j ? zeitText(j.zuletzt) : null, status: j && j.status ? STATUS[j.status] || j.status : null };
++      zeitplan: j ? j.zeitplan : null, zuletzt: j ? zeitText(j.zuletzt, neu) : null, status: j && j.status ? STATUS[j.status] || j.status : null };
+   });
+   const quellen = gelesen ? stand.quellen : [];
+   const browser = BROWSER.map((b) => {
+     const qs = b.quelle ? quellen.filter((q) => q.quelle === b.quelle) : [];
+     const puls = qs.map((q) => Date.parse(q.zuletzt || "")).filter(Number.isFinite);
+     return { ...b, laeuft: "nur mit offenem Browser",
+-      zuletzt: !b.quelle ? null : !gelesen ? "nicht gelesen" : puls.length ? zeitText(new Date(Math.max(...puls)).toISOString()) : "noch keine Meldung seit dem Einschalten" };
++      zuletzt: !b.quelle ? null : !gelesen ? "nicht gelesen" : puls.length ? zeitText(new Date(Math.max(...puls)).toISOString(), neu) : "noch keine Meldung seit dem Einschalten" };
+   });
+   const sum = (k) => quellen.reduce((n, q) => n + zahl(q[k]), 0);
+   const faelle = gelesen ? { offen: sum("offen"), nichtMehrGemeldet: sum("nicht_mehr_gemeldet"), geschlossen: sum("geschlossen"), ohneGrund: sum("ohne_grund") } : null;
+@@ -47,7 +49,7 @@ export function ueberwachungBild(stand) {
+     ? "Überwachung nicht gelesen: ob ohne offenen Browser etwas geprüft wird, ist nicht bekannt."
+     : `Nur mit offenem Browser: Kompass-Prüfungen, Assistenten, fällige Vernetzungs-Aufträge. Letzte Meldung eines Browsers: ${kompass.zuletzt}. Ob seither ein Browser offen war, ist nicht gemessen.`;
+   return {
+-    gelesen, jobsGelesen, stand: gelesen ? zeitText(stand.stand) : null, band,
++    gelesen, jobsGelesen, stand: gelesen ? zeitText(stand.stand, neu) : null, band,
+     bereiche: bereiche.map((b) => ({ bereich: b, server: server.filter((s) => s.bereich === b), browser: browser.filter((x) => x.bereich === b) })),
+     faelle, faelleText: faelle
+       ? `${faelle.nichtMehrGemeldet} nicht mehr gemeldet · ${faelle.geschlossen} von einer Person geschlossen${faelle.ohneGrund ? ` · ${faelle.ohneGrund} geschlossen vor dem Einschalten (Grund nicht erfasst)` : ""} · ${faelle.offen} offen`
+diff --git a/src/modules/v2/ansicht/ueberwachung/schalter.js b/src/modules/v2/ansicht/ueberwachung/schalter.js
+index aa489997e8..c101569219 100644
+--- a/src/modules/v2/ansicht/ueberwachung/schalter.js
++++ b/src/modules/v2/ansicht/ueberwachung/schalter.js
+@@ -4,3 +4,6 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_UEBERWACHUNG = "concept:v2_ueberwachung_1218";
+ export const ueberwachungAn = () => { try { return schalterAn(V2_UEBERWACHUNG) === true; } catch { return false; } };
++// I163d (19.12) : les dates de la surveillance en TT.MM.JJJJ (zeit/anzeigeDatum.js) — clé fix:v2_ueberwachung_datum_1219, livrée AUS.
++export const V2_UEBERWACHUNG_DATUM = "fix:v2_ueberwachung_datum_1219";
++export const ueberwachungDatumAn = () => { try { return schalterAn(V2_UEBERWACHUNG_DATUM) === true; } catch { return false; } };
+-- 
+2.43.0
+

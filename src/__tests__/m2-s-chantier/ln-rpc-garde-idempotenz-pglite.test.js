@@ -7,6 +7,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, KONTEN, DROLES } from "../droits-fuites/_basis.js";
+import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const ALLE = [...DROLES, "ma"];
 let db;
@@ -34,7 +35,7 @@ const neuesLn = (schicht, baustelle, ma, status) =>
   w("insert into public.leistungsnachweise (schicht_id, baustelle_id, sakra_mitarbeiter_id, status) values ($1,$2,$3,$4) returning id", [schicht, baustelle, ma, status]);
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) ; le vert d'après : ln-erfassen-einmal-pglite
+  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql", "20261112418550_s_chantier_ln_idempotenz_je_ln.sql", "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) et d'avant 418550 (ln-04) ; les verts d'après : ln-erfassen-einmal-pglite, ln-idempotenz-je-ln-pglite
   o.MA1 = await w("insert into public.mitarbeiter (source_key, name) values ('anna-a','Anna Arndt') returning id");
   o.MA2 = await w("insert into public.mitarbeiter (source_key, name) values ('bert-b','Bert Brandt') returning id");
   await q("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [o.MA1, KONTEN.ma.sub]);
@@ -87,8 +88,18 @@ describe("ln-01 · garde des RPC ln_* × 16 rôles", () => {
     const rechte = await q("select permission from public.role_permissions where rolle = 'geschaeftsfuehrung' and permission in ('ln.bearbeiten','schreiben.ln','ln.select') order by 1");
     expect(rechte.map((r) => r.permission)).toEqual(["ln.select", "schreiben.ln"]);   // elle écrit le KV (schreiben.ln), pas les tables
   });
-  it.fails("S-CHANTIER ln-02 : la chefin, que l'app laisse juger un LN (roles.js ln.standard = master, chefin, lnb), passe ln_pruefen", async () => {
-    expect(await probe("chefin", "select public.ln_pruefen($1,true,null,null,null)", [o.L3])).toBe("ok");
+  // RETOURNÉ (M1.ba-02, 12.11) : décision du propriétaire (M2 13:48Z) ; correctif 20261112418610, garde de
+  // ln_pruefen greffée, derrière read_from["chantier:ln_gf_pruefen"] = "an" (STANDARD AUS). Ce monde est
+  // monté SANS 418610 : l'it la pose et allume l'interrupteur dans une transaction ANNULÉE.
+  // ROUGE sans le fichier, VERT avec. Vert d'après complet : ln-gf-pruefen-pglite.
+  it("S-CHANTIER ln-02 : la chefin, que l'app laisse juger un LN (roles.js ln.standard = master, chefin, lnb), passe ln_pruefen (avec 418610, chantier:ln_gf_pruefen = an)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql");
+      await q(`insert into public.app_config (key, value) values ('read_from', '{"chantier:ln_gf_pruefen":"an"}'::jsonb)
+               on conflict (key) do update set value = public.app_config.value || excluded.value`);
+      expect(await als(db, "chefin", () => code(db.query("select public.ln_pruefen($1,true,null,null,null)", [o.L3])))).toBe("ok");
+    } finally { await db.exec("rollback"); }
   });
 
   it("ln_einreichen · JUSTE avec le claim user_role : le Mitarbeiter dépose SON LN (ok), pas celui d'un autre (42501)", async () => {
@@ -122,13 +133,21 @@ describe("ln-03/04 · idempotence des RPC ln_*", () => {
     expect(r[0].ln_id).not.toBe(r[1].ln_id);
     expect(ev).toBe(1);
   });
-  it.fails("S-CHANTIER ln-03 : ln_erfassen rejoué avec le même p_request_id ne crée PAS un second LN", async () => {
-    const vor = await w("select count(*)::int from public.leistungsnachweise where schicht_id is null");
-    await als(db, "lnb", async () => {
-      await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
-      await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
-    });
-    expect((await w("select count(*)::int from public.leistungsnachweise where schicht_id is null")) - vor).toBe(1);
+  // RETOURNÉ (M1.ba-02, 12.11, décision M1 sur le plan …pild) : le correctif est en prod,
+  // 20261111421930_s_chantier_ln_erfassen_einmal (S-CHANTIER-23) ; ce monde est monté SANS lui
+  // (beforeAll). L'it la pose dans une transaction ANNULÉE et affirme la même valeur qu'avant :
+  // ROUGE sans le fichier 421930, VERT avec. Vert d'après complet : ln-erfassen-einmal-pglite.
+  it("S-CHANTIER ln-03 : ln_erfassen rejoué avec le même p_request_id ne crée PAS un second LN (avec 421930, transaction annulée)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261111421930_s_chantier_ln_erfassen_einmal.sql");
+      const vor = await w("select count(*)::int from public.leistungsnachweise where schicht_id is null");
+      await als(db, "lnb", async () => {
+        await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
+        await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
+      });
+      expect((await w("select count(*)::int from public.leistungsnachweise where schicht_id is null")) - vor).toBe(1);
+    } finally { await db.exec("rollback"); }
   });
 
   it("JUSTE : ln_pruefen (refus) rejoué avec le même p_request_id → 1 refus compté, « bereits_verarbeitet » ; sans id, le second → P0001", async () => {
@@ -155,12 +174,16 @@ describe("ln-03/04 · idempotence des RPC ln_*", () => {
     expect(r.bereits_verarbeitet).toBe(true);
     expect(await w("select status::text from public.leistungsnachweise where id = $1", [o.L3])).toBe("eingereicht");
   });
-  it.fails("S-CHANTIER ln-04 : un p_request_id déjà vu pour un autre LN ne fait pas taire la Prüfung de celui-ci", async () => {
-    const r = await als(db, "lnb", async () => {
-      await db.exec("begin");
-      try { return (await q("select public.ln_pruefen($1,true,null,null,'rid-p-1') r", [o.L3]))[0].r; } finally { await db.exec("rollback"); }
-    });
-    expect(r.bereits_verarbeitet).toBe(false);
+  // RETOURNÉ (M1.ba-02, 12.11, OUI de M1 sur le plan …pild) : correctif 20261112418550 (clé
+  // rpc:<fn>:<ln_id>:<request_id>, greffée). Ce monde est monté SANS lui (beforeAll) : l'it la
+  // pose dans la transaction ANNULÉE et affirme la même valeur. ROUGE sans le fichier, VERT avec.
+  it("S-CHANTIER ln-04 : un p_request_id déjà vu pour un autre LN ne fait pas taire la Prüfung de celui-ci (avec 418550, transaction annulée)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261112418550_s_chantier_ln_idempotenz_je_ln.sql");
+      const r = await als(db, "lnb", async () => (await q("select public.ln_pruefen($1,true,null,null,'rid-p-1') r", [o.L3]))[0].r);
+      expect(r.bereits_verarbeitet).toBe(false);
+    } finally { await db.exec("rollback"); }
   });
 
   it("JUSTE : ln_einreichen rejoué (même id) → une seule cloche LN-Manager de plus ; ln_zeitraum_vorschlag rejoué → un seul LN de Zeitraum", async () => {
@@ -194,6 +217,15 @@ describe("ln-05 · le miroir client de leistungsnachweise (src/modules/ln/reposi
     expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive = 'PERMISSIVE'")).toBe(0);
     expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive <> 'PERMISSIVE' and policyname <> 'konto_gueltig_sperre'")).toBe(0);
   });
+  // RECLASSÉ D (décision), M1 12.11 13:32Z, constat M1.ba-02 — RESTE it.fails, on ne touche PAS au JS :
+  //  · 3 appelants VIVANTS de spiegleLnRec : src/modules/ln/repository.js:330 et :343,
+  //    src/modules/ln/managementRepository.js:119, tous derrière dualSchreiben() (src/lib/storage.js:1810) ;
+  //  · dualSchreiben() n'est vrai que si localStorage « v2:write_to » = « tables » SUR L'APPAREIL ; aucun code
+  //    ne pose ce drapeau (seul le commentaire storage.js:1807 ; note de 20261105030400) : drapeau MANUEL ;
+  //  · son état en prod ne se prouve pas sans lire les appareils (interdit) ; les sondes de prod
+  //    (scripts/v10/schirm/proben/be/*) le vérifient justement sur les profils Chrome réels ;
+  //  · le mécanisme couvre 16 fichiers : retirer le seul miroir LN rendrait le backend « tables » incohérent.
+  //  Pas de RPC qui élargirait l'écriture d'un backend dormant tant que personne ne le rallume.
   it.fails("S-CHANTIER ln-05 : le LN-Manager (lnb), qui écrit le miroir v2kv depuis l'app, touche bien 1 ligne", async () => {
     const n = await als(db, "lnb", async () => {
       await db.exec("begin");

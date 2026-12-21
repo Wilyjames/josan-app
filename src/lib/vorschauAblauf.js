@@ -83,7 +83,7 @@
 //  L'HORIZON EST UN PARAMÈTRE, PAS UN NOMBRE ÉCRIT DANS LE CODE.
 //
 //  Trente jours est la valeur DE DÉPART (§7 du concept Smart : « l'horizon par
-//  défaut (trente jours ?) » — la question est posée à Wilfrid, pas tranchée
+//  défaut (trente jours ?) » — la question est posée à Proprietaire, pas tranchée
 //  ici). Elle se lit par `vorschauHorizont(sd)` exactement comme la maison lit
 //  déjà `dokumentRegel(sd)` : la valeur réglée si elle est connue, sinon le
 //  défaut nommé. Un appelant peut passer `horizontTage` à la main (un banc
@@ -95,7 +95,7 @@
 //  sur un champ absent.
 // ============================================================
 import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { geplanteSchicht } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 import { clean, slug, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, mitStandardFunktion } from "./funktionen.js";
 import { maByName } from "./lohn.js";
@@ -513,7 +513,7 @@ export function ablaufVorschau({
   // n'arrive à échéance » — un faux vert parfait. L'absence se teste avant la
   // conversion, jamais après.
   const horizontJe = (horizontTage === null || horizontTage === undefined || horizontTage === "")
-    ? vorschauHorizont(sd)
+    ? Math.min(VORSCHAU_HORIZONT_MAX, Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(q1FristWirkt("vorwarnung", "nachweis", vorschauHorizont(sd), { einheit: "tage", profil: "verwaltung" }))))   // Q1 #70 (zwilling:q1_konzept_1213) : la Frist du Regler, sinon les Stammdaten ; AUS : vorschauHorizont(sd)
     : (Number.isFinite(Number(horizontTage))
       // S088-2 — LE PLAFOND NE GARDAIT QUE LE REGLAGE, PAS L'APPEL. Le MIN
       // s'appliquait aux deux, le MAX a la seule valeur rangee : un appelant
@@ -793,3 +793,4 @@ export const UNBEKANNT_GRUND_TEXT = Object.freeze({
 /** Le slug d'une personne, pour une ancre d'écran. Exporté parce que l'écran
  *  et le banc doivent viser la même chaîne. */
 export const personAnker = (name) => slug(name);
+import { q1FristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

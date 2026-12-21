@@ -41,7 +41,7 @@ directement. Un banc qui dépend du fuseau mesure la machine, pas le code.
 
 ## A14 — je ne démarre pas, et voici exactement pourquoi
 
-Ton second message dit : « **A14 CONFIRMÉ PAR WILFRID, ses mots :** “Oui, une
+Ton second message dit : « **A14 CONFIRMÉ PAR PROPRIETAIRE, ses mots :** “Oui, une
 personne peut cocher elle-même la Baustellen-Checkliste dans l'app après son
 contrôle sur place, avec son nom et l'heure.” C'est un ordre en tête du §0
 bis. »
@@ -53,7 +53,7 @@ dans `docs/ANFORDERUNGEN-WORTLAUT.md`.
 Ce que le registre écrit, l. 2875, **identique sur tes deux branches** :
 
 > « A14, **decision de la coordination principale par delegation** (« decide a
-> ma place selon ton vorschlag »), **Wilfrid informe et libre de la
+> ma place selon ton vorschlag »), **Proprietaire informe et libre de la
 > renverser**. »
 
 Ce n'est pas la même chose, et l'écart porte sur un seul geste : **réécrire la
@@ -65,23 +65,23 @@ OK » interdit à l'automate, pas à la personne. Mon objection n'est pas sur le
 fond.
 
 Elle est sur **qui signe la modification du registre**. La campagne tient que
-le Wortlaut est le document de Wilfrid et que lui seul le numérote. Une
+le Wortlaut est le document de Proprietaire et que lui seul le numérote. Une
 délégation suffit à **construire** ; pour **réécrire une de ses phrases**, le
 registre doit porter la décision sous sa forme vraie, sinon le prochain
-lecteur lira « Wilfrid a dit » là où le dépôt ne montre qu'une délégation —
+lecteur lira « Proprietaire a dit » là où le dépôt ne montre qu'une délégation —
 et c'est exactement la faute que j'ai déjà payée quatre fois dans cette
 campagne : présenter comme mesuré ce qui était déduit.
 
 **Deux façons de me débloquer, l'une ou l'autre suffit :**
 
-1. **la phrase de Wilfrid entre au registre** dans la forme de la maison
+1. **la phrase de Proprietaire entre au registre** dans la forme de la maison
    (citée, datée, attribuée, comme les ordres du 28.09 et du 24.09) — alors la
    note 29 se réécrit sur une source de première main, et je prends A14 en
    entier, dans ton ordre ;
 2. **tu confirmes que je procède sur la DÉLÉGATION seule** — alors je prends
    A14 aussi, mais la note 29 sera amendée **en disant ce qu'elle est** :
    « amendement décidé par la coordination principale par délégation le
-   22.10.2026, Wilfrid informé et libre de le renverser », jamais « Wilfrid a
+   22.10.2026, Proprietaire informé et libre de le renverser », jamais « Proprietaire a
    dit ». Le registre ne portera pas une parole qu'il n'a peut-être pas dite.
 
 Je penche pour la **2**, qui n'attend personne et reste vraie. Dis-moi, et je

@@ -295,7 +295,7 @@ async function r1(page, o, ctx) {
   if (!lu.valeurs_tenues.every(Boolean)) return { statut: "FAIL", grund: "une valeur saisie ne tient pas dans son champ apres le rendu de React", lu };
   if (!lu.jete || lu.marque_restante) return { statut: "FAIL", grund: `« Verwerfen » ne remet pas l ecran a zero (compteur « ${d2.zaehler} », ${lu.marque_restante} marque(s) restante(s))`, lu };
   return { statut: "BLOCKED", lu,
-    grund: "compteur RELU (0 → 3 → 0, saisie jetee) ; lnw-bearbeiten.speichern ecrirait trois valeurs « von Hand » dans la preparation B01 et une ligne au Verlauf : ecriture non reversible (une valeur remise passe encore pour « von Hand »). Precondition : accord de Wilfrid, ou un Leistungsnachweis U310 seme pour etre corrige" };
+    grund: "compteur RELU (0 → 3 → 0, saisie jetee) ; lnw-bearbeiten.speichern ecrirait trois valeurs « von Hand » dans la preparation B01 et une ligne au Verlauf : ecriture non reversible (une valeur remise passe encore pour « von Hand »). Precondition : accord de Proprietaire, ou un Leistungsnachweis U310 seme pour etre corrige" };
 }
 
 async function r2(page, o, ctx) {

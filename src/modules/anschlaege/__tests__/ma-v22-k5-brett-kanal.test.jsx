@@ -11,7 +11,7 @@ import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const zustand = { liste: [], lesungen: {}, ungelesen: 0, leserId: "dorian-hellmann" };
+const zustand = { liste: [], lesungen: {}, ungelesen: 0, leserId: "enno-sandmark" };
 vi.mock("../hooks.js", () => ({
   useAnschlaege: () => ({
     laedt: false, liste: zustand.liste, lesungen: zustand.lesungen, ungelesen: zustand.ungelesen, leserId: zustand.leserId,
@@ -29,7 +29,7 @@ const avis = { id: "a1", titel: "Sicherheitsunterweisung", text: "PSA-Pflicht ab
 describe("MA v22 k5 · Schwarzes Brett als Kanal", () => {
   it("① en canal : une ligne « Schwarzes Brett · Aushänge der Firma », avec le compteur, sans la liste", () => {
     zustand.liste = [avis]; zustand.lesungen = {}; zustand.ungelesen = 1;
-    const html = renderToStaticMarkup(<BrettAlsKanal><MaAnschlaege me={{ id: "dorian-hellmann" }} /></BrettAlsKanal>);
+    const html = renderToStaticMarkup(<BrettAlsKanal><MaAnschlaege me={{ id: "enno-sandmark" }} /></BrettAlsKanal>);
     expect(html).toContain('data-anker="team.ma.brett"');
     expect(html).toContain("Aushänge der Firma");
     expect(html).toContain("1 neu");
@@ -38,7 +38,7 @@ describe("MA v22 k5 · Schwarzes Brett als Kanal", () => {
 
   it("② hors canal (Heute) : la bannière d'avant, inchangée", () => {
     zustand.liste = [avis]; zustand.lesungen = {};
-    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "dorian-hellmann" }} />);
+    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "enno-sandmark" }} />);
     expect(html).toContain("PSA-Pflicht ab Montag");
     expect(html).toContain("gelesen &amp; verstanden ✓");
     expect(html).not.toContain("team.ma.brett");

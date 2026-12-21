@@ -19,7 +19,7 @@
 //  déjà les Baustellen (plan, verwaltung, stammdaten_import). Aucun droit neuf.
 // ============================================================
 
-const sauber = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+import { dayDate, berlinTag } from "./dates.js"; import { tagGeplant } from "./tagMarken.js"; const sauber = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();   // A3-lib-10 : imports pour le jour du plan
 const norm = (s) => sauber(s).toLowerCase();
 
 /** La clé déjà écrite pour ce nom (même norme que la lecture), sinon le nom propre. */
@@ -53,7 +53,7 @@ export function ohneBaustelleArchiviert(sd, name) {
   return { ...(sd || {}), baustellenArchiv: a };
 }
 
-/** Les noms d'une liste de choix, sans les Baustellen archivées. */
-export function ohneArchivierte(namen, sd) {
-  return (namen || []).filter((n) => !istBaustelleArchiviert(sd, n));
-}
+/** Les noms d'une liste de choix, sans les Baustellen archivées — A3-lib-10 (13.11) : SAUF celle qui a du plan APRÈS son archivage (jour de Berlin, même règle que mieteEndeLeser), quand `weeks` est donné. Sans `weeks` : comme avant. Archive sans date lisible : cachée, comme avant. */
+export function ohneArchivierte(namen, sd, weeks = null) { const spaet = Array.isArray(weeks) ? letzterPlanTag(weeks) : null;
+  return (namen || []).filter((n) => !istBaustelleArchiviert(sd, n) || (!!spaet && (spaet.get(norm(n)) || "") > archivTag(sd, n)));
+} function letzterPlanTag(weeks) { const m = new Map(); for (const w of weeks) for (const b of ((w && w.blocks) || [])) for (let d = 0; b && d < 7; d++) { const t = sauber(b.titles && b.titles[d]); if (!t || !tagGeplant((b.days && b.days[d]) || null)) continue; const dd = dayDate(w.monday, d); const tg = dd ? berlinTag(dd) : ""; if (tg > (m.get(norm(t)) || "")) m.set(norm(t), tg); } return m; } function archivTag(sd, name) { const a = (sd && sd.baustellenArchiv) || {}; const e = a[schluessel(sd, name)]; const d = e && e.am ? new Date(e.am) : null; return d && !isNaN(d) ? berlinTag(d) : "9999-12-31"; }   // A3-lib-10 : le dernier jour planifié de chaque Baustelle (titre + jour planifié) ; le jour de Berlin de l'archivage

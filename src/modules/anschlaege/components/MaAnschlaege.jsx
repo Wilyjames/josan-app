@@ -16,9 +16,9 @@ import { lesungGueltig, tagLokal } from "../logic.js";
 // MA v22 · B.k5 point 2 — la ligne de canal du Brett (Team MA) ; posée au premier rendu en canal.
 const STIL_ID = "ma-brett-kanal-stil";
 const CSS = `
-.brk-zeile{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap,48px);margin:0 0 var(--sp-3,12px);padding:10px 16px;border-radius:16px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.brk-zeile{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap,48px);margin:0 0 var(--sp-3,12px);padding:calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-4);border-radius:var(--sp-4);border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;min-width:0}
 .brk-zeile:focus-visible{outline:none;box-shadow:var(--ring)}
-.brk-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--flaeche-tief);font-size:var(--fs-xl)}
+.brk-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--sp-6) + var(--sp-1));height:calc(var(--sp-6) + var(--sp-1));border-radius:50%;background:var(--flaeche-tief);font-size:var(--mx-ic-m)}
 .brk-t{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
 .brk-t b{font-weight:var(--fw-stark,700)}
 .brk-t small{color:var(--tx-muted);font-size:var(--t-klein,13px)}
@@ -62,7 +62,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
 
   if (an.liste.length === 0) return null;
 
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,
+  // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A2-36 : « motif via `eingabe`,
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
   // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
   // verstanden ✓ » est une signature (n°302), pas une case à cocher.

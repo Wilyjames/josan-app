@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — voie2, PASSAGE DE CONFIRMATION KONF2, lot S19/S20/S21.
-//  ORDRE DE WILFRID (19h30/19h50) : retester A L'ECRAN les correctifs du
+//  ORDRE DE PROPRIETAIRE (19h30/19h50) : retester A L'ECRAN les correctifs du
 //  jour, sans rejouer les scenarios ni leur tableau d'impact entier — SEULES
 //  les lignes repariert[] de S19.fix.json / S20.fix.json / S21.fix.json
 //  (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/) comptent ici.

@@ -30,7 +30,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
 import { schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // GF-19 (K23.9) : lecteur PUR de la carte des interrupteurs — ce fichier reste pur, et aucune ligne n'est ajoutée ici (les numéros sont cités par les registres).   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
 
 // ---------- Rôles-cibles d'une tâche / d'un rapport (= Abteilungen Dispo) ----------
@@ -69,7 +69,7 @@ export const KOORD_ROLLEN = [
 // — offen, zugewiesen, in Bearbeitung (id historique in_arbeit), blockiert,
 // erledigt, geprüft, storniert. « verworfen » reste lisible (historique).
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+//  04.09.2026 (20 h 00) · PROPRIETAIRE — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
 //  EST DONNÉE : LE MÊME CYCLE DE SUIVI. » (extension de l'ordre de 19 h 55
 //  sur les Ziele.) Le cycle avait DEUX temps et il en manquait un troisième :
 //  le porteur disait « erledigt », le poseur pouvait clore (`geprueft`) — mais
@@ -134,7 +134,7 @@ const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert", "
 
 // « Une Aufgabe geprueft ne compte ni comme ouverte ni comme faite » et
 // « Une Aufgabe ANNULEE est rangee dans le bac erledigt » (02.09.2026,
-// agents). Wilfrid a tranché : bug franc, on répare comme la page des 59
+// agents). Proprietaire a tranché : bug franc, on répare comme la page des 59
 // le recommande. Les huit statuts se rangent donc en TROIS familles, une
 // seule fois, ici — et plus « tout ce qui n'est pas ouvert » sous le nom
 // d'un seul des quatre états fermés :
@@ -161,12 +161,12 @@ export function todoFehler(t) {
   // née — la porte de NAISSANCE, elle, laissait tout passer : la tâche
   // existait (gesamt 1) et n'était nulle part (offen 0, erledigt 0).
   if (x.status && !TODO_STATUS.includes(x.status)) return "Unbekannter Status";
-  if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";
+  if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";   if (fristPflichtFuerAuftrag(x) && !clean(x.deadline)) return "Ein zugewiesener Auftrag braucht einen Termin (K23.9)";   /* GF-19 · K23.9 (30.10, Entscheid des Inhabers : « obligatoire pour une tâche donnée à un autre service, facultative pour ses propres tâches »). Derrière l'interrupteur AUS koordination:frist_pflicht_auftrag : AUS, fristPflichtFuerAuftrag rend toujours false et cette porte juge comme aujourd'hui. La règle porte sur la tâche TELLE QU'ELLE SERA : en édition, repository.js:257 appelle déjà todoFehler({ ...bisher, ...t }). Déclaré en fin de fichier : aucun numéro ne bouge. */
   return null;
 }
 
 // ============================================================
-//  05.09.2026 — DÉCISION 22 DE WILFRID (S64, « Zwei Fristen ») :
+//  05.09.2026 — DÉCISION 22 DE PROPRIETAIRE (S64, « Zwei Fristen ») :
 //  **L'ACCEPTÉE EST OPPOSABLE AUX COMPTEURS ET AU TRI.**
 //
 //  CE QUI ÉTAIT MESURÉ (rendu S64 du 05.09, champ `offen` ①) : une Aufgabe
@@ -445,7 +445,7 @@ export function ueberwachung(todos, now = new Date()) {
 //  2) ZIELE — objectifs jour/semaine (« erreicht ? », Wortlaut 18.07)
 // ============================================================
 // ------------------------------------------------------------
-//  04.09.2026 (19 h 55) · WILFRID — LE ZIEL A MAINTENANT UN CYCLE, PAS UN
+//  04.09.2026 (19 h 55) · PROPRIETAIRE — LE ZIEL A MAINTENANT UN CYCLE, PAS UN
 //  VERDICT UNILATÉRAL. « Quand le Tagesziel est fixé, celui chez qui c'est
 //  fixé doit pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt.
 //  Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et complètement
@@ -602,7 +602,7 @@ export function zielFortschritt(ziele) {
 //  3) BERICHTE — rapports des Abteilungen vers la GF (Wortlaut 18.07)
 // ============================================================
 // ------------------------------------------------------------
-//  04.09.2026 (17 h 45) · WILFRID — « ÇA DOIT ÊTRE UN RAPPORT SOIT
+//  04.09.2026 (17 h 45) · PROPRIETAIRE — « ÇA DOIT ÊTRE UN RAPPORT SOIT
 //  JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent les
 //  Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer qu'à
 //  ces trois profils, uniquement. »
@@ -743,7 +743,7 @@ export function berichtFehler(b) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi être ARCHIVABLE ».
+//  04.09.2026 (14 h 32) · PROPRIETAIRE — « le Bericht doit aussi être ARCHIVABLE ».
 //
 //  Un rapport rendu ne se supprime pas pour faire de la place : la série
 //  statistique d'une Abteilung est faite de ses rapports, et `berichtLoeschen`
@@ -790,7 +790,7 @@ export function letzteBerichte(berichte) {
 //  QUI ARCHIVE, ET QUI EFFACE — deux questions, deux réponses.
 //
 //  Le rapport monte « au Teamleiter, à la Geschäftsführung ou à l'Admin »
-//  (Wilfrid, 04.09, 14 h 25). Ces trois-là le LISENT ; ranger ce qu'on a lu
+//  (Proprietaire, 04.09, 14 h 25). Ces trois-là le LISENT ; ranger ce qu'on a lu
 //  fait partie de le lire, et le geste est réversible — donc l'archive leur
 //  appartient à tous les trois.
 //
@@ -811,7 +811,7 @@ export function letzteBerichte(berichte) {
 export const BERICHT_LESER = ["chefin", "master", "teamleiter"];
 
 // ------------------------------------------------------------
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne peuvent
 //  être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
 //
 //  Le droit vit dans la matrice (`berichte_lesen`, roles.js) : la liste
@@ -852,7 +852,7 @@ export function darfBerichtArchivieren(wer, schreibRechte = null) {
 }
 
 // ------------------------------------------------------------
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT DES BERICHTE
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — LE CLASSEMENT DES BERICHTE
 //  REÇUS : « il doit y avoir un suivi ou un système de classement ».
 //
 //  CE QUI ÉTAIT MESURÉ. Un Bericht n'avait que DEUX états : dans la liste, ou
@@ -868,7 +868,7 @@ export function darfBerichtArchivieren(wer, schreibRechte = null) {
 //  dans un seul champ auraient rendu impossible de savoir ce qu'un rapport
 //  archivé était AVANT qu'on le range.
 //
-//  LES ANCIENS RAPPORTS S'OUVRENT COMME AVANT. Wilfrid : « le fond des
+//  LES ANCIENS RAPPORTS S'OUVRENT COMME AVANT. Proprietaire : « le fond des
 //  Berichte existants ne change pas … avec un statut “gelesen” par défaut
 //  s'ils sont antérieurs ». Un rapport déposé AVANT ce matin ne porte aucun
 //  champ `status` ; `berichtStatus` lui rend donc « gelesen » — et non
@@ -925,7 +925,7 @@ export function berichtGelesenText(b, uebersetze = (s) => s, rolleName = (r) => 
 }
 
 // ------------------------------------------------------------
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE D'UN BERICHT :
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — L'ANLAGE D'UN BERICHT :
 //  « tous les Berichte doivent pouvoir porter un Anlage (on doit pouvoir
 //  uploader un document) lorsqu'un profil envoie un Bericht au GF, à l'Admin
 //  ou au Teamleiter ».
@@ -967,7 +967,7 @@ export function berichtAnlagen(b) {
   return out;
 }
 /** Les pièces ENCORE portées par le rapport. Une pièce retirée est ARCHIVÉE,
- *  jamais détruite (Wilfrid : « jamais détruite (archiviert) ») — elle reste
+ *  jamais détruite (Proprietaire : « jamais détruite (archiviert) ») — elle reste
  *  au Datencenter, elle n'est plus au Bericht. */
 export const aktiveAnlagen = (b) => berichtAnlagen(b).filter((a) => !a.archiviert);
 
@@ -981,7 +981,7 @@ export function anlageGroesse(bytes) {
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Wilfrid :
+/** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Proprietaire :
  *  « retirable par l'auteur tant que le Bericht n'est pas lu »). Une fois
  *  ouvert par la Leitung, la pièce fait partie de ce qui A ÉTÉ LU : la
  *  retirer réécrirait la lecture de quelqu'un d'autre.
@@ -1041,7 +1041,7 @@ export function darfAnlageEntfernen(b, akteur, drole = "") {
 //  ne puissent pas en appliquer trois :
 //   1) qui a `berichte_lesen` voit TOUT ce qui est remonté ;
 //   2) qui ne l'a pas voit SES rapports — ceux qu'il a signés, ou ceux de son
-//      Abteilung. « L'auteur voit toujours SES Berichte » (Wilfrid).
+//      Abteilung. « L'auteur voit toujours SES Berichte » (Proprietaire).
 //  Un profil qui SE NOMME sans droit et sans rapport voit une liste VIDE : ni
 //  la boîte, ni les pièces. C'est le refus par ABSENCE, pas par message
 //  d'erreur — la même doctrine que `sichtbarFuer` au Schwarzes Brett.
@@ -1068,7 +1068,7 @@ export function sichtbareBerichte(berichte, { drole = "", akteur = "", schreibRe
 // ------------------------------------------------------------
 //  05.09.2026 (09 h 05) — LA BOÎTE D'ENTRÉE : tri, filtres, recherche.
 //  « tri par date, auteur, Abteilung, type (Tag/Woche/Sonstiges), filtre,
-//  recherche » (Wilfrid).
+//  recherche » (Proprietaire).
 //
 //  Fonction PURE et unique : la GF et le Teamleiter lisent la même boîte, et
 //  deux copies auraient divergé au premier correctif — c'est le mot de
@@ -1342,7 +1342,7 @@ export function anlageFehler(datei, { max = BERICHT_ANLAGE_MAX, typen = BERICHT_
 
 /** LE COMPLÉMENT DATÉ APRÈS DÉPÔT. L'auteur (ou son Abteilung) complète son
  *  propre rapport ; ceux qui ont le droit de LIRE la boîte y ajoutent la pièce
- *  qui manquait — c'est le geste que Wilfrid décrit par « en complément daté
+ *  qui manquait — c'est le geste que Proprietaire décrit par « en complément daté
  *  après dépôt ». Un rapport ARCHIVÉ ne se complète plus : ce qui est rangé
  *  date un état, et on ne réécrit pas un état daté. */
 export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = null) {
@@ -1365,7 +1365,7 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
 // GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
 // l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
 // devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
-export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
+export function berichtAufgabeVorlage(b, aufgaben = null, { frist = "" } = {}) {   /* GF-19 · K23.9 : la Frist de la tâche née d'un rapport est SAISIE (3e argument), jamais déduite de la période du rapport — déduire fabriquerait un engagement que personne n'a pris. Sans elle, la Vorlage part sans `deadline` et la porte refuse, avec son mot, à l'écran. */   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
@@ -1377,7 +1377,7 @@ export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod
     refId: x.id,
     baustelle: ort ? ort.baustelle : null,
     sid: ort ? ort.sid : null,
-    quelle: "zugewiesen", ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
+    quelle: "zugewiesen", ...(clean(frist) ? { deadline: clean(frist) } : {}), ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
   };
 }
 
@@ -1445,10 +1445,10 @@ export function berichtAufgabeVerweis(b, aufgabe) {
   if (!t.besitzerRolle && !t.besitzerId) return null;
   const ort = berichtOrt(x);
   return {
-    id,
-    titel,
-    besitzerRolle: t.besitzerRolle || null,
-    besitzerId: t.besitzerId || null,
+    id,   // L2-1 (rev-koordination 1111) : ni titre ni porteur — ceux d'un écran périmé défaisaient une réattribution ;
+    // la porte conserve ce qu'on ne nomme pas (rev-koordination 3) et juge la tâche qui en résulte.
+    // Les deux refus ci-dessus (sans titre, sans destinataire) restent : on ne relie pas à une tâche que la porte refuserait.
+    // `titel` reste lu pour ce refus.
     refTabelle: "berichte",
     refId: x.id,
     ...(ort && ort.baustelle ? { baustelle: ort.baustelle } : {}),
@@ -1457,7 +1457,7 @@ export function berichtAufgabeVerweis(b, aufgabe) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (14 h 25) · WILFRID — À QUI LE RAPPORT EST-IL REMONTÉ ?
+//  04.09.2026 (14 h 25) · PROPRIETAIRE — À QUI LE RAPPORT EST-IL REMONTÉ ?
 //  « au Teamleiter, à la Geschäftsführung ou à l'Admin ».
 //
 //  `berichtSpeichern` traçait (n°158) et se taisait : le rapport entrait dans
@@ -1487,7 +1487,7 @@ export function berichtAufgabeVerweis(b, aufgabe) {
 // lire un rapport.
 export const BERICHT_ZIEL = { chefin: "berichte", master: "berichte", teamleiter: "koord" };
 // ------------------------------------------------------------
-//  04.09.2026 (14 h 30) · WILFRID — « le Bericht doit être ouvrable et
+//  04.09.2026 (14 h 30) · PROPRIETAIRE — « le Bericht doit être ouvrable et
 //  CLIQUABLE ». Un bouton « 📖 Lesen » posé dans un coin de la carte laisse
 //  la carte elle-même inerte : on clique le rapport, il ne se passe rien, et
 //  l'œil cherche le seul pixel qui répond. La carte ENTIÈRE devient la porte.
@@ -1541,7 +1541,7 @@ export function berichtGemeldetNotifs(b, schreibRechte = null) {
   //
   //  Ce n'est pas un droit retiré : il voit tout sur l'écran, il le consulte
   //  quand il prépare son rapport. C'est un AVIS qu'on ne lui envoie pas.
-  //  Le jour où Wilfrid voudra qu'il soit prévenu, une ligne suffit — et ce
+  //  Le jour où Proprietaire voudra qu'il soit prévenu, une ligne suffit — et ce
   //  sera sa décision, écrite ici avec son motif comme celle-ci.
   // ------------------------------------------------------------
   const empfaenger = berichtLeser(schreibRechte).filter((r) => r !== "qm");
@@ -1596,7 +1596,7 @@ export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null,
 }
 
 // ------------------------------------------------------------
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ACCUSÉ DE RÉCEPTION :
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — L'ACCUSÉ DE RÉCEPTION :
 //  « accusé visible chez l'auteur ».
 //
 //  CE QUI ÉTAIT MESURÉ. Le rapport partait vers trois cloches et l'auteur
@@ -1699,12 +1699,12 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"), ...((d.nichtGemessen === true && ez.schichten == null) ? { haupt: NICHT_GEMESSEN_KACHEL } : {}),   // GF-07 K23.16 (gf:kachel_nicht_gemessen, AUS = comme avant) : nicht gemessen ≠ 0
     metriken: [
-      { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
+      { label: "nicht bestätigt", wert: (d.nichtGemessen === true && ez.unbestaetigt == null) ? NICHT_GEMESSEN_KACHEL : num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },   // GF-07 K23.16 : un compteur vide n'est pas une levée d'alerte
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
     ],
-    farbe: chip(num(ez.unbestaetigt)),
+    farbe: (d.nichtGemessen === true && ez.unbestaetigt == null) ? "grau" : chip(num(ez.unbestaetigt)),
   });
 
   const kf = d.kraftstoff || {};
@@ -1802,7 +1802,7 @@ export function abteilungsKacheln(d = {}) {
     farbe: st.gewinn == null ? "" : st.gewinn < 0 ? "rot" : "gruen",
   });
 
-  // 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-14 : « une carte par Abteilung
+  // 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE, relevé C-14 : « une carte par Abteilung
   // avec ses chiffres et ses alarmes ⚠ → l'écran complet de l'Abteilung ».
   // La destination se décide ICI, avec la Kachel, et non dans la vue : c'est
   // le même choix que `BERICHT_ZIEL` deux cents lignes plus haut, et la même
@@ -1958,7 +1958,7 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
 
 // ------------------------------------------------------------
 //  04.09.2026 — R6 · QUI DÉFAIT QUOI.
-//  Règle posée par Wilfrid : « toute décision tranchée reste RÉVISABLE par un
+//  Règle posée par Proprietaire : « toute décision tranchée reste RÉVISABLE par un
 //  rôle habilité — LE DÉCIDEUR OU PLUS HAUT ». Les deux fonctions ci-dessous
 //  disent exactement cela, en pur, pour que la porte ET l'écran refusent la
 //  même chose (A1 : « écran ET réseau »).
@@ -2053,7 +2053,7 @@ export function darfPruefungAufheben(todo, wer) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 00) · WILFRID — LE MÊME CYCLE POUR UNE AUFGABE.
+//  04.09.2026 (20 h 00) · PROPRIETAIRE — LE MÊME CYCLE POUR UNE AUFGABE.
 //
 //  QUI A DONNÉ LA TÂCHE ? Le champ existe déjà et il porte un RÔLE :
 //  `zugewiesenVon` — c'est lui que `organisationVorgeschlagenNotif` adresse
@@ -2104,7 +2104,7 @@ export function aufgabePoseur(t) {
 //  CE QU'ELLE NE FAIT PAS : elle ne juge pas, ne change aucun statut, ne
 //  déplace aucune Frist. Elle DÉSIGNE, et c'est la cloche qui parle.
 // ============================================================
-export const AUFGABE_ESKALATION_STUNDEN = 24;
+export const AUFGABE_ESKALATION_STUNDEN = 24; export const ESKALATION_AB_UEBERGABE_SCHALTER = "koordination:eskalation_ab_uebergabe_1130"; /** Vague 4 G1 (30.11.2026, C43, 20261130196100) : le DÉPART du délai — createdAt ; sous la clé (AUS par défaut), la dernière réattribution (uebergabeAm, posée par todoSpeichern quand le porteur change) si elle est plus récente. Même règle que aufgabe_eskalation_soll. NaN : aucun délai mesurable. Aucune ligne ajoutée (numéros cités par les registres). */ export const aufgabeEskalationAb = (t) => { const g = t && t.createdAt ? new Date(t.createdAt).getTime() : NaN; if (!Number.isFinite(g) || !schalterAn(ESKALATION_AB_UEBERGABE_SCHALTER)) return g; const u = t.uebergabeAm ? new Date(t.uebergabeAm).getTime() : NaN; return Number.isFinite(u) && u > g ? u : g; };
 
 /** Les statuts qui prouvent que RIEN n'est venu : la tâche est là où le
  *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
@@ -2122,7 +2122,7 @@ export function naechsteEskalationsZeit(todos, now = new Date(),
   let min = null;
   // Les mêmes conditions que l'escalade, l'heure mise à part.
   for (const t of eskalationsFaelligeAufgaben(todos, new Date(8.64e15), stunden)) {
-    const faellig = new Date(t.createdAt).getTime() + dauer;
+    const faellig = aufgabeEskalationAb(t) + dauer;   // vague 4 G1 : depuis la réattribution sous la clé
     if (faellig > jetzt && (min == null || faellig < min)) min = faellig;
   }
   return min;
@@ -2140,7 +2140,7 @@ export function eskalationsFaelligeAufgaben(todos, now = new Date(),
     if (!aufgabePoseur(t)) return false;
     if (t.organisationStatus) return false;                 // une organisation EST une réponse
     if (!AUFGABE_UNBERUEHRT.includes(t.status)) return false;
-    const geboren = t.createdAt ? new Date(t.createdAt).getTime() : NaN;
+    const geboren = aufgabeEskalationAb(t);   // vague 4 G1 (196100) : createdAt, ou sous la clé la réattribution plus récente
     if (!Number.isFinite(geboren)) return false;            // sans date de pose, aucun délai mesurable
     return geboren <= grenze;
   });
@@ -2316,3 +2316,126 @@ function lvKachel(lv) {
   };
 }
 
+// ============================================================
+//  GF-07 · COCKPIT-TEST K23.16 (train 41, C1a ; source fix/cockpit-k23-kachel-luecke @2892a16e9c,
+//  réécrit sur la tête du jour) — « UN COMPTEUR VIDE N'EST PAS UNE LEVÉE D'ALERTE QUAND LA MESURE
+//  MANQUE ». Derrière read_from["gf:kachel_nicht_gemessen"] = "an" (AUS par défaut) : sous AUS,
+//  `abteilungsKacheln` ne reçoit jamais `nichtGemessen: true` et rend exactement ce qu'il rendait.
+//  Sous « an », une Kachel dont le chiffre n'a pas été lu dit « nicht gemessen », en gris, au lieu
+//  d'un 0 vert. Le mot est celui que la Gesamtlage écrit déjà. Déclaré en fin de fichier (lignes
+//  citées par les registres), lu plus haut à l'appel (`const` levée à l'appel, pas à la déclaration).
+// ============================================================
+export const NICHT_GEMESSEN_KACHEL = "nicht gemessen";
+export const KACHEL_NICHT_GEMESSEN_SCHALTER = "gf:kachel_nicht_gemessen";
+// Kacheln dont le chiffre principal est de l'argent : sous « an », elles se taisent quand l'argent
+// n'a pas été mesuré (`geldFehler`), comme la Gesamtlage.
+export const KACHEL_GELD_DOMAENEN = Object.freeze(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);   // ROLLEN-VRAIS-DROITS (17.11) : des RUBRIQUES de tuile (c.rolle), pas des profils ; ex-KACHEL_GELD_ROLLEN
+
+// ============================================================
+//  GF-19 · COCKPIT-TEST K23.9 (train 41, C1b ; source feat/qcm-g1 @d2702ad865, réécrite sur la
+//  tête du jour) — « EIN AUFTRAG ZUR BEARBEITUNG BRAUCHT EINEN VERANTWORTLICHEN UND EINEN TERMIN ».
+//  Derrière read_from["koordination:frist_pflicht_auftrag"] = "an" (AUS par défaut).
+//
+//  CE QUI ÉTAIT MESURÉ : le destinataire était exigé depuis toujours, le TERMIN jamais. Une Aufgabe
+//  assignée SANS Termin passait ; elle s'affichait « ohne Termin » et ne devenait jamais überfällig
+//  (`istUeberfaellig` lit `massgeblicheFrist`, donc null) : l'Überwachung ne la relance pas, et le
+//  service qui l'a reçue n'a aucune date à opposer.
+//
+//  LA LIGNE DE PARTAGE EST CELLE DE L'ENTSCHEID, PAS « toute Aufgabe » : ce qu'on se donne à soi-même
+//  reste libre — une liste de travail n'est pas un engagement envers un tiers. Est « donnée à un autre
+//  service » une Aufgabe DÉLÉGUÉE (`quelle: "zugewiesen"`, posée par les deux écrans d'assignation avec
+//  `zugewiesenVon`) dont le service porteur n'est pas celui qui l'a confiée. Un destinataire NOMMÉ sans
+//  service (`besitzerId` seul) ne permet pas d'affirmer que c'est le même service : la Frist est alors
+//  exigée — le côté prudent de l'entscheid, et l'écran la propose déjà.
+//  Les Vorschläge de la machine (`auto_vorschlag`) ne sont pas visés : ils naissent sans porteur (K26.8)
+//  et ne sont confiés par personne.
+//
+//  UNE SEULE AUTORITÉ : la porte l'exige (todoFehler), l'écran marque le champ d'une étoile
+//  (TeamleiterBereich, BerichtLeser), le banc la lit — tous appellent CETTE fonction, personne ne
+//  recopie la condition. AUS = l'app d'aujourd'hui, octet pour octet.
+//  Déclaré en fin de fichier (lignes citées par les registres), lu plus haut à l'appel.
+//  Fiche : docs/schalter/koordination-frist-pflicht-auftrag.md
+//  Banc : __tests__/gf19-frist-pflicht-auftrag.test.js
+// ============================================================
+export const FRIST_PFLICHT_SCHALTER = "koordination:frist_pflicht_auftrag";
+/** K23.9 — cette Aufgabe est-elle confiée À UN AUTRE SERVICE ? `false` partout tant que
+ *  l'interrupteur est AUS. */
+export function fristPflichtFuerAuftrag(t) {
+  if (!schalterAn(FRIST_PFLICHT_SCHALTER)) return false;
+  const x = t || {};
+  if (x.quelle !== "zugewiesen") return false;
+  const von = clean(x.zugewiesenVon);
+  if (!von) return false;
+  return clean(x.besitzerRolle) !== von;
+}
+
+// ============================================================
+//  GF-21 · COCKPIT-TEST K23.7 (train 41, C1b ; source feat/qcm-g1 @25a02790c4, réécrite sur la
+//  tête du jour) — « UN MÊME FAIT VU TROIS JOURS SUR VINGT-HUIT N'EST PLUS UN FAIT : C'EST UN
+//  PROBLÈME D'ORGANISATION ». Derrière read_from["koordination:befund_wiederkehr"] = "an".
+//
+//  AUS (défaut, carte vide) : `befundWiederkehrAn()` rend false. La porte `faktenGesehen` n'écrit
+//  aucun journal et ne pose aucune Aufgabe ; l'écran n'affiche pas la marque. L'app d'aujourd'hui,
+//  octet pour octet.
+//  EIN : le troisième jour DISTINCT dans la fenêtre, une Aufgabe « wichtig » naît pour le
+//  Teamleiter — puis le compteur de ce fait repart à zéro, sinon la condition resterait vraie des
+//  semaines et la tâche renaîtrait le lendemain de sa clôture.
+//
+//  Déclaré en fin de fichier (les numéros de ce fichier sont cités par les registres), lu plus haut
+//  à l'appel. Fiche : docs/schalter/koordination-befund-wiederkehr.md
+//  Banc : __tests__/gf21-befund-wiederkehr.test.js
+// ============================================================
+export const BEFUND_WIEDERKEHR_SCHALTER = "koordination:befund_wiederkehr";
+/** L'interrupteur de K23.7. Tant qu'il est AUS, rien de ce qui suit ne s'allume. */
+export function befundWiederkehrAn() { return schalterAn(BEFUND_WIEDERKEHR_SCHALTER); }
+
+export const WIEDERKEHR_REF_TABELLE = "koordination_wiederkehr";
+/** Combien de fois, et dans quelle fenêtre — les deux nombres de l'entscheid, nommés UNE fois pour
+ *  la porte, l'écran et le banc. Personne ne recopie le seuil. */
+export const WIEDERKEHR_MAL = 3;
+export const WIEDERKEHR_TAGE = 28;   // quatre semaines
+
+/** Les jours (ISO) d'un fait qui tombent dans la fenêtre, dédoublés et triés. */
+export function wiederkehrTage(tage, { jetzt = new Date(), fenster = WIEDERKEHR_TAGE } = {}) {
+  const ab = berlinTag(new Date(jetzt.getTime() - fenster * 24 * 3600 * 1000));
+  return [...new Set((Array.isArray(tage) ? tage : []).map((t) => clean(t)).filter((t) => t && t >= ab))].sort();
+}
+
+/** K23.7 — ce fait est-il WIEDERKEHREND ? Trois jours DISTINCTS dans les quatre dernières semaines.
+ *  Deux passages le même matin ne font pas deux occurrences. */
+export function istWiederkehrend(tage, opts = {}) {
+  return wiederkehrTage(tage, opts).length >= (opts.mal || WIEDERKEHR_MAL);
+}
+
+/** K23.7 — les faits du journal qui ont franchi le seuil, avec les jours qui le prouvent.
+ *  L'écran et la porte lisent la MÊME fonction. */
+export function wiederkehrendeFakten(verlauf, opts = {}) {
+  return (Array.isArray(verlauf) ? verlauf : [])
+    .map((e) => ({ ...e, tage: wiederkehrTage(e && e.tage, opts) }))
+    .filter((e) => istWiederkehrend(e.tage, opts))
+    .sort((a, b) => b.tage.length - a.tage.length || String(a.faktId || "").localeCompare(String(b.faktId || "")));
+}
+
+/** K23.7 — CE QUI NAÎT À LA PLACE D'UNE ÉNIÈME ALARME : une Aufgabe pour le Teamleiter, qui dit que
+ *  le problème n'est plus le fait mais sa RÉPÉTITION.
+ *  `quelle: "auto_vorschlag"` — elle naît d'une mesure, personne ne l'a confiée : K23.9 (GF-19) ne
+ *  lui demande donc pas de Termin, et le Teamleiter fixe la date quand il s'en saisit.
+ *  `refTabelle`/`refId` renvoient au FAIT : la porte s'en sert pour ne pas poser deux fois la même,
+ *  l'écran pour remonter à la source. */
+export function wiederkehrAufgabe(eintrag) {
+  const e = eintrag || {};
+  const faktId = clean(e.faktId);
+  if (!faktId) return null;
+  const was = clean(e.text) || faktId;
+  const tage = Array.isArray(e.tage) ? e.tage : [];
+  return {
+    titel: `Organisatorisches Problem klären: ${was}`,
+    beschreibung: `Derselbe Punkt ${tage.length}× in ${WIEDERKEHR_TAGE / 7} Wochen (${tage.join(", ")}).`
+      + " Nicht noch eine Erinnerung — die Wiederholung ist das Problem.",
+    besitzerRolle: "teamleiter",
+    prioritaet: "wichtig",
+    quelle: "auto_vorschlag",
+    refTabelle: WIEDERKEHR_REF_TABELLE,
+    refId: faktId,
+  };
+}

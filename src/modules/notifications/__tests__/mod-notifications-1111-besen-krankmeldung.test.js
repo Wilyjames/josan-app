@@ -23,7 +23,7 @@ import { offeneFakten, aufraeumenAusfuehren } from "../aufraeumen.js";
 const MASTER = { art: "dispo", drole: "master" };
 const tagPlus = (n) => berlinTag(new Date(Date.now() + n * 86400000));
 const glocke = (id, an, o = {}) => notificationsRepository.sende({ id, an, typ: "antrag_neu", prioritaet: "wichtig",
-  titel: "Neu: Urlaubsantrag", text: "Fabian Nack", ziel: { view: "antr" }, ...o });
+  titel: "Neu: Urlaubsantrag", text: "Arvid Brachfeld", ziel: { view: "antr" }, ...o });
 const ids = async () => (await notificationsRepository.meldungenVomTyp()).map((n) => n.id).filter((x) => x.startsWith("antrag:")).sort();
 
 afterEach(() => setVerlaufAkteur(null));
@@ -37,7 +37,7 @@ beforeEach(async () => {
 
 describe("🧹 und die Glocken der Abwesenheits-Anträge (state:antraege)", () => {
   it("Krankmeldung von heute, « eingereicht » : die kritische Glocke der Einsatzleitung BLEIBT", async () => {
-    await sSet("state:antraege", [{ id: "a1762850000000", typ: "krank", name: "Milan Alder", status: "eingereicht", von: tagPlus(0), bis: tagPlus(2) }]);
+    await sSet("state:antraege", [{ id: "a1762850000000", typ: "krank", name: "Sverre Morgental", status: "eingereicht", von: tagPlus(0), bis: tagPlus(2) }]);
     await glocke("antrag:a1762850000000", "dispo:einsatzleiter", { prioritaet: "kritisch", titel: "Neu: Krankmeldung" });
     expect((await offeneFakten()).fakten.has("antrag:a1762850000000")).toBe(true);
     const r = await aufraeumenAusfuehren(await notificationsRepository.list(MASTER));
@@ -45,7 +45,7 @@ describe("🧹 und die Glocken der Abwesenheits-Anträge (state:antraege)", () =
     expect(await ids()).toEqual(["antrag:a1762850000000"]);
   });
   it("Urlaubsantrag in Prüfung : alle vier Glocken (Verwaltung, Lohn, Teamleiter, Chefin) bleiben", async () => {
-    await sSet("state:antraege", [{ id: "u7", typ: "urlaub", name: "Fabian Nack", status: "in_pruefung", von: tagPlus(20), bis: tagPlus(25) }]);
+    await sSet("state:antraege", [{ id: "u7", typ: "urlaub", name: "Arvid Brachfeld", status: "in_pruefung", von: tagPlus(20), bis: tagPlus(25) }]);
     await glocke("antrag:u7", "dispo:verwaltung"); await glocke("antrag:u7:lohn", "dispo:lohn");
     await glocke("antrag:u7:teamleiter", "dispo:teamleiter"); await glocke("antrag:u7:chefin", "dispo:chefin");
     const r = await aufraeumenAusfuehren(await notificationsRepository.list(MASTER));
@@ -54,8 +54,8 @@ describe("🧹 und die Glocken der Abwesenheits-Anträge (state:antraege)", () =
   });
   it("genehmigte Krankmeldung, der Mann ist NOCH krank (Ersatz nötig) : bleibt ; ist sie vorbei : geht", async () => {
     await sSet("state:antraege", [
-      { id: "k-laeuft", typ: "krank", name: "Milan Alder", status: "genehmigt", von: tagPlus(-1), bis: tagPlus(1) },
-      { id: "k-vorbei", typ: "krank", name: "Bertil Bornemann", status: "genehmigt", von: tagPlus(-9), bis: tagPlus(-7) }]);
+      { id: "k-laeuft", typ: "krank", name: "Sverre Morgental", status: "genehmigt", von: tagPlus(-1), bis: tagPlus(1) },
+      { id: "k-vorbei", typ: "krank", name: "Joris Fernbach", status: "genehmigt", von: tagPlus(-9), bis: tagPlus(-7) }]);
     await glocke("antrag:k-laeuft", "dispo:einsatzleiter", { prioritaet: "kritisch", titel: "Neu: Krankmeldung" });
     await glocke("antrag:k-vorbei", "dispo:einsatzleiter", { prioritaet: "kritisch", titel: "Neu: Krankmeldung" });
     const r = await aufraeumenAusfuehren(await notificationsRepository.list(MASTER));

@@ -16,7 +16,7 @@
 //     que personne n'a publies et reprend des quittances de lecture sous de
 //     nouveaux ids. Il se dit desormais au Verlauf.
 //   · `alsGelesen` ne se trace PAS, et ce n'est pas un oubli : Q8, tranchee
-//     par Wilfrid — une LECTURE ne va pas au journal universel. Le banc le
+//     par Proprietaire — une LECTURE ne va pas au journal universel. Le banc le
 //     PROUVE (aucune entree apres un accuse) au lieu de le declarer.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -27,7 +27,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                    // KV en memoire — I/O seulement
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -54,7 +54,7 @@ describe("SPUR anschlaege · migriereVomLegacy laisse une trace", () => {
     expect(e, "la migration est passee en silence").toBeTruthy();
     // La forme du cahier §1 : quand, qui, quel role, quel objet.
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(e.akteur, "sans auteur").toBe("Wilfrid");
+    expect(e.akteur, "sans auteur").toBe("Proprietaire");
     expect(e.rolle, "le cahier exige utilisateur ET role").toBe("Administrator");
     expect(e.ref, "sans reference de source").toBe("state:brett");
     // ancien → nouveau, en chiffres (le journal ne fige aucune langue).
@@ -91,10 +91,10 @@ describe("SPUR anschlaege · loeschen ne peut pas redevenir muet", () => {
   it("retirer un Aushang s'inscrit, avec le nombre de signatures qu'il laisse debout", async () => {
     const { anschlag } = await anschlaegeRepository.erstellen({
       titel: "PSA-Pflicht", text: "Helm und Weste auf allen Baustellen.",
-      von: "Wilfrid", vonRolle: "master", zielgruppe: "alle" });
+      von: "Proprietaire", vonRolle: "master", zielgruppe: "alle" });
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-dorian" });
 
-    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Wilfrid", vonRolle: "master", grund: "Aushang ist veraltet" });
+    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Proprietaire", vonRolle: "master", grund: "Aushang ist veraltet" });
     const e = (await verlaufListe("anschlaege")).find((x) => x.aktion === "geloescht");
     expect(e, "le retrait d'un Aushang est passe en silence").toBeTruthy();
     expect(e.ref).toBe(anschlag.id);
@@ -109,7 +109,7 @@ describe("SPUR anschlaege · loeschen ne peut pas redevenir muet", () => {
 describe("SPUR anschlaege · Q8 — la lecture ne se trace pas", () => {
   it("alsGelesen ecrit la quittance dans son propre magasin, PAS au Verlauf", async () => {
     const { anschlag } = await anschlaegeRepository.erstellen({
-      titel: "Betriebsversammlung", text: "Freitag 15:00 im Lager.", von: "Wilfrid" });
+      titel: "Betriebsversammlung", text: "Freitag 15:00 im Lager.", von: "Proprietaire" });
     const vorher = (await verlaufListe("anschlaege")).length;
 
     const r = await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-dorian" });
@@ -122,7 +122,7 @@ describe("SPUR anschlaege · Q8 — la lecture ne se trace pas", () => {
 
   it("dix lecteurs = dix quittances et ZERO ligne de journal (le journal resterait illisible)", async () => {
     const { anschlag } = await anschlaegeRepository.erstellen({
-      titel: "Winterdienst", text: "Streugut ab Lager 2.", von: "Wilfrid" });
+      titel: "Winterdienst", text: "Streugut ab Lager 2.", von: "Proprietaire" });
     const vorher = (await verlaufListe("anschlaege")).length;
     for (let i = 0; i < 10; i++)
       await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-" + i });

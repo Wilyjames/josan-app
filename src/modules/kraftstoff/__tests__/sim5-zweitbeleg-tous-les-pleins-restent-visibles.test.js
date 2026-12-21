@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 — O6 · KRAFTSTOFF, REGLE ① de Wilfrid (§0 bis, 22.10 23 h 45)
+//  SIM5 — O6 · KRAFTSTOFF, REGLE ① de Proprietaire (§0 bis, 22.10 23 h 45)
 //  « quand on met un deuxieme tankbeleg tout les tank doivent etre bien
 //    visible.. »
 //  Lecture de la consigne (CONSIGNES-SIM5.md l.318) : « TOUS les Belege

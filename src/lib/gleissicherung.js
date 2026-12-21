@@ -2,7 +2,7 @@
 //  07.10.2026 · Q7 — CE QUE LA GLEISSICHERUNG EXIGE, ET QUE L'APP NE
 //  REGARDAIT PAS.
 //
-//  ORDRE DE WILFRID : « fait les recherche sur internet pour un
+//  ORDRE DE PROPRIETAIRE : « fait les recherche sur internet pour un
 //  Qualitätsmanager dans le gleichsicherung dans notre contexte et oriente
 //  son profil vers ce sens egalement ».
 //
@@ -54,7 +54,7 @@ export const FORTBILDUNG_MONATE = 18;
  *  par le silence, et non celles dont le métier est dangereux : un Arbeiter
  *  travaille près de la voie sans porter la sécurité des autres.
  *
- *  LA LISTE EXACTE EST UNE DÉCISION D'ENTREPRISE, et elle attend Wilfrid :
+ *  LA LISTE EXACTE EST UNE DÉCISION D'ENTREPRISE, et elle attend Proprietaire :
  *  la source nomme le Sicherungsüberwacher et le Sicherungsposten pour la
  *  qualification DB Netz. Les trois codes ci-dessous sont ceux que la maison
  *  emploie pour ces rôles. Tant que la décision n'est pas prise, élargir

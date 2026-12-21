@@ -1,6 +1,6 @@
 # PLAN-MINEURS (B.r1, 07.11.2026) — relecteur C.aud-plan
 
-Demande : A → B 20261107T064822Z-A-B-x577 (« oui traite tt », Wilfrid), confiée à B.r1 07:02Z.
+Demande : A → B 20261107T064822Z-A-B-x577 (« oui traite tt », Proprietaire), confiée à B.r1 07:02Z.
 Branche : coord/plan-mineurs, depuis k3/deploy-t24d 8b38f205d + hotfix Plan senden (0ecc9f0af) fusionné.
 Migrations : 20261107138100, 20261107138200 (plage 137500–139999, après 138000).
 

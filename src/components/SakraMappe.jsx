@@ -142,7 +142,7 @@ export default function SakraMappe({
   // ============================================================
   //  02.10.2026 — CE QUI ATTEND SA SIGNATURE, QUEL QUE SOIT LE JOUR.
   //
-  //  Wilfrid : « celui qui reçoit le Leistungsnachweis a-t-il un écran pour
+  //  Proprietaire : « celui qui reçoit le Leistungsnachweis a-t-il un écran pour
   //  gérer et pour signer ? », puis « même checkliste n existe pas chez
   //  franknami ». Les documents de la Mappe ne vivaient que dans la Schicht
   //  DU JOUR : sans Schicht aujourd'hui, ou pour un LN signé après ses

@@ -347,7 +347,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
       else for (const n of namen) eingeplant.add(n.toLowerCase());
     });
     if (!storniert.length) continue;
-    const posten = offenePosten(week, { tage: [d] });
+    const posten = offenePosten(week, { tage: [d] }).filter((p) => !p.virtuell);   // L-REFUS-7 · F-BA02-01b : un poste virtuel n'a pas de ligne où l'hôte poserait le nom
     const befunde = new Map();
     const befundFuer = (p) => {
       const k = `${p.funktion}|${p.adresse || ""}`;

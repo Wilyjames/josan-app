@@ -1,7 +1,8 @@
 // 07.11.2026 · ln-grund-angleich (B.dispo) · « nicht möglich » du Sakra (m-L3) aux 8 tailles, sur la page scripts/css-mobil/ln-sonde.html (dev `npx vite`).
 // Contrôles : quer, hors-ecran, coupe ; compte les Schichten listées (prod 52b8e99e5 : 12, lot : 8 — horizon 7 jours).
 // Usage : node scripts/css-mobil/ln-nicht-moeglich-responsive.mjs <url> <sortie.json>
-import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const require = createRequire(import.meta.url); const { chromium } = require("../lib/playwright-garde.mjs");
 const G = [[320, 640], [375, 812], [414, 896], [768, 1024], [1024, 768], [1440, 900], [568, 320], [844, 390]];
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const [w, h] of G) {

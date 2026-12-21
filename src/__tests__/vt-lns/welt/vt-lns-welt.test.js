@@ -110,7 +110,7 @@ describe("décision 13 · les trois dossiers portent TOUS leurs documents Pflich
     // le nombre se lit donc au catalogue, il ne se recopie plus à la main.
     expect(pflicht.length, "le monde rend obligatoire chaque type du catalogue")
       .toBe((u.dokumentTypen || []).length);
-    // 11.09.2026 (17 h 50, ordre de Wilfrid) : Sakra couvre aussi Sakra Weiche, Arbeiter aussi
+    // 11.09.2026 (17 h 50, ordre de Proprietaire) : Sakra couvre aussi Sakra Weiche, Arbeiter aussi
     // Arbeiter Weiche : onze Prüfungsscheine pour treize fonctions (PRUEFUNGSSCHEIN_TYPEN_STANDARD).
     expect(pflicht.length, "quatre pièces de base + un Prüfungsschein par type (onze, fusions comprises)")
       .toBe(4 + PRUEFUNGSSCHEIN_TYPEN_STANDARD.length);

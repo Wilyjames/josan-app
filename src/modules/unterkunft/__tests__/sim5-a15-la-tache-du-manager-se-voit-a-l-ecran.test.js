@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 — O6 · A15, POINT ② : LA TÂCHE DU MANAGER SE VOIT À L'ÉCRAN.
 //
-//  ORDRE DE WILFRID, 23.10.2026 à 04 h 43 (ses mots, §0 bis 38267cb2f,
+//  ORDRE DE PROPRIETAIRE, 23.10.2026 à 04 h 43 (ses mots, §0 bis 38267cb2f,
 //  vérifié à la source) : « construit stp c est urgent et corrige tout..
 //  optimise ». Point (1) de sa liste : « Unterkunft décidée dans le
 //  Wochenplan, tâche "chercher le logement" chez le Unterkunft-Manager,

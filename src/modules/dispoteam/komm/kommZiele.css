@@ -69,3 +69,16 @@
 @media (pointer:coarse),(max-width:760px){
   #komm-maquette.teamapp .rowmenu{min-width:var(--tap);min-height:var(--tap);margin-left:-20px;position:relative}
 }
+/* 14.11.2026 · P3 P99 (A11Y-TUTO, train 42) — LES ICÔNES DE L'EN-TÊTE DE LISTE FONT 44 À LA SOURIS AUSSI.
+   Source : ORDRES-LOT-17 l.23 (preuves-komm-design:PREUVE-komm-design-T1.md:14) — « Icônes d'en-tête de liste
+   (Neuer Chat, Suchen, Alle als gelesen) à 40×40 à la souris », PAS EN PROD, et la cause y est nommée : cette
+   feuille-ci dit l.30 « À la souris, rien ne change ». kommRahmen.css l.1398 les dessine à 40×40 ; la montée à
+   44 (l.1826) n'arrive qu'au toucher ou sous 760 px. Au bureau, à la souris, la cible restait donc à 40.
+   Ici : le DESSIN ne change pas (le rond reste à 40, la palette et la porte du bureau restent celles du bureau) ;
+   seule la cible s'étend à 44 par un ::after centré, comme les autres blocs de cette feuille. L'en-tête a gap:4px
+   (kommRahmen.css l.1401) : 40 + 2 de chaque côté = 44, les cibles se touchent sans se recouvrir.
+   Banc : src/modules/dispoteam/komm/__tests__/p99-ziele-souris.test.js. */
+@media (hover:hover) and (pointer:fine){
+  #komm-maquette.teamapp #left>.lh .ib{position:relative}
+  #komm-maquette.teamapp #left>.lh .ib::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}

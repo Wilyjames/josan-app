@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { entwurfLesen, entwurfSchreiben, ENTWURF_PRAEFIX } from "../teamEntwurf.js";
+import { entwurfLesen, entwurfSchreiben, ENTWURF_PRAEFIX } from "../teamEntwurf.js"; import { entwurfPerson } from "../entwurfPerson.js";
 
 const fake = () => { const m = new Map(); return { m, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; };
 const lies = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
@@ -26,7 +26,7 @@ describe("PR-ma-c-06 · brouillon par fil", () => {
     expect(entwurfLesen("konv:a", kaputt)).toBe(""); expect(() => entwurfSchreiben("konv:a", "x", kaputt)).not.toThrow();
   });
   it("③ les quatre fils gardent leur saisie, sans fil en Nur-Ansicht", () => {
-    expect(lies("../TeamFil.jsx")).toMatch(/useTeamEntwurf\(nurLesen \? null : "konv:" \+ aktiv\.konvId, aktiv\.vorlage \|\| ""\)/);
+    expect(lies("../TeamFil.jsx")).toMatch(/useTeamEntwurf\(nurLesen \? null : "konv:" \+ aktiv\.konvId \+ entwurfPerson\(michId\), aktiv\.vorlage \|\| ""\)/);   /* AUDIT2-1113 (OUI M1 08:10Z) : la clé du fil + la personne sous EIN */ expect([entwurfPerson("ma-1", false), entwurfPerson("ma-1", true), entwurfPerson("", true)]).toEqual(["", ":ma-1", ""]);
     expect(lies("../DispoFaden.jsx")).toMatch(/useTeamEntwurf\(nurLesen \|\| !maId \? null : "dispo:" \+ maId\)/);
     const b2 = lies("../../maTeamB2/MaTeamUnterSchirm.jsx");
     expect(b2).toMatch(/useTeamEntwurf\(nurLesen \|\| !id \? null : "gruppe:" \+ id\)/);

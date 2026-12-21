@@ -1,6 +1,6 @@
 # SIM5 · X05 MISSING REASON — lohn et dateien : ROUGE D ABORD
 #
-# DEMANDE : Wilfrid, 22.10 apres-midi — « etends la regle aux autres domaines
+# DEMANDE : Proprietaire, 22.10 apres-midi — « etends la regle aux autres domaines
 # (lohn, dateien, abwesenheit) ». abwesenheit est a O3 : ROUTE, pas touche.
 #
 # ET LA REPONSE N EST PAS « etendre le hook partout ». La relecture montre que

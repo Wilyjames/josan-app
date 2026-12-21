@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 444 (08.10.2026, Wilfrid) : « le compte  mitarbeiter et dispo
+//  WORTLAUT 444 (08.10.2026, Proprietaire) : « le compte  mitarbeiter et dispo
 //  doit etre egalement etre  redesigner ...version mobile comme dektop..tout
 //  doit etre premium chic et beau ». Et 447 : « meme l app mitarbeiter sur
 //  mobile est trop touffu ». Et 453 : les micro-interactions premium.
@@ -23,7 +23,7 @@ const iDebut = css.indexOf(DEBUT);
 const iFin = css.indexOf(FIN);
 // Le bloc commence a l ouverture du commentaire qui porte son titre.
 const bloc = css.slice(css.lastIndexOf("/*", iDebut), iFin);
-// Les regles seules, sans les commentaires (ils citent Wilfrid).
+// Les regles seules, sans les commentaires (ils citent Proprietaire).
 const regeln = bloc.replace(/\/\*[\s\S]*?\*\//g, "");
 const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
 

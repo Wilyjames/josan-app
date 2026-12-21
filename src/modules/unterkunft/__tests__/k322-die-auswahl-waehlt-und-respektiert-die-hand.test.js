@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — WORTLAUT 322, SECOND TEMPS : LA PRÜFUNG SÉLECTIONNE.
 //
-//  WILFRID, mot pour mot : « le prüfung se fait automatiquement et
+//  PROPRIETAIRE, mot pour mot : « le prüfung se fait automatiquement et
 //  selectionne les canditats.. ensuite un examen se fait humainement. »
 //
 //  Donc la Prüfung inscrit ce qu'elle a trouvé, pour qu'on le retrouve sans

@@ -8,14 +8,14 @@
     "integration": "sim5/integration (seul ecrivain depuis 15 h 00, mandat confirme)"
   },
   "maj": "2026-10-22T16:05:00+02:00",
-  "canal": "send_message ouvert depuis ~15 h (Wilfrid l'a autorise) ; coordination principale = session_01MRiNX3kDKvo3NrPv6XSnRc",
+  "canal": "send_message ouvert depuis ~15 h (Proprietaire l'a autorise) ; coordination principale = session_01MRiNX3kDKvo3NrPv6XSnRc",
   "build_servi": "index-BOLsSWdi.js sur les deux mondes (sha 15945679a, code cb164e08d), pose 15 h 40 staging / 15 h 50 production",
   "integration": {
     "branche": "sim5/integration",
     "sha": "d7367e253",
     "derniere_fusion": "O1 X04 geste H 014e7302b, 22 bancs monat/x04/i2 verts 344/344"
   },
-  "verrou_campagne": "S028 : Wilfrid approuve lui-meme dokumentregel-standard.mjs chez S1-planung ; guetteur sur evidence/DOKUMENTREGEL-STANDARD et kapitel-06.json S028 PASS",
+  "verrou_campagne": "S028 : Proprietaire approuve lui-meme dokumentregel-standard.mjs chez S1-planung ; guetteur sur evidence/DOKUMENTREGEL-STANDARD et kapitel-06.json S028 PASS",
   "decisions": "CONSIGNES §0 bis 14 h 45 (sept), validees par la coordination principale",
   "corrections_faites": [
     "ABW-X04 volet assistant — fix/ABW-X04-ASSISTENT.md (sim5-koordinateur) ; LagerAbgleich : pas un ecart"
@@ -24,7 +24,7 @@
   "prochaine_action_exacte": "lire voisins élargis 9fc703d83, voisins conf2 v3, bancs Istzeiten a1bd0df5d ; composer train 2 ; écrire STAGING PRÊT au mot de la principale",
   "mis_a_jour": "2026-10-22T20:40+02:00 (horloge du journal)",
   "passe_22_10_soir": {
-    "incident_production": "Bestaetigung Einsatzleiter (17h15) : diagnostic partage (chemin f7c4044bd, candidats, separation code / queue de charge) ; declencheur trg_90_app_state_signal retire par Wilfrid (prod ~17h30, staging 18h).",
+    "incident_production": "Bestaetigung Einsatzleiter (17h15) : diagnostic partage (chemin f7c4044bd, candidats, separation code / queue de charge) ; declencheur trg_90_app_state_signal retire par Proprietaire (prod ~17h30, staging 18h).",
     "train_de_nuit": {
       "branche": "sim5/repose-nuit",
       "tete": "877d188a0",
@@ -64,7 +64,7 @@
       "rouge_restant": "banc S010 (rouge ouvert O2)"
     },
     "lignes": {
-      "O1": "Doppelbelegung mesuree, ARRET sur question a Wilfrid (relayee) ; en attendant puce gemeldet vs abgerechnet||gemeldet",
+      "O1": "Doppelbelegung mesuree, ARRET sur question a Proprietaire (relayee) ; en attendant puce gemeldet vs abgerechnet||gemeldet",
       "O4": "famille X05 res muet dans son perimetre",
       "O3": "inactive ; ses ecarts pris par le coordinateur (BESTAETIGUNG-RES-MUET)",
       "mesure": "10 lignes prevenues de recharger et reprendre (staging retabli 18h)"
@@ -76,9 +76,9 @@
       "20 h 30 S10 ① inversé (lot A)",
       "20 h 30 rappel de 36 clauses fantômes du Wortlaut (24 trous réels)"
     ],
-    "train_2_istzeiten": "a1bd0df5d poussé (fusion faite par le coordinateur, permissions de la session Istzeiten refusées) ; bancs en cours ; départ au mot de Wilfrid",
+    "train_2_istzeiten": "a1bd0df5d poussé (fusion faite par le coordinateur, permissions de la session Istzeiten refusées) ; bancs en cours ; départ au mot de Proprietaire",
     "conf2_v3": "88c226350 ; O6 seconde lecture 8c2e4364c : aucun défaut neuf, fragilité parken acceptée ; voisins v3 en cours",
-    "attendent_wilfrid": [
+    "attendent_proprietaire": [
       "lot B session_01G8xn4uhM4UeqkseLCcECkk (prends A et B)",
       "lot C session_01HS5Kob3ZPgnbP8GGmPYFTT (LAUF 4)"
     ],

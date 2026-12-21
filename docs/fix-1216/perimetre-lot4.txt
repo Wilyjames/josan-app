@@ -1,0 +1,1 @@
+supabase/migrations/20261216100200_zwilling_regler_schnell.sql supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql src/modules/zwillingRegler/__tests__/regler-schnell-1216-pglite.test.js supabase/migrations/20261213140000_zwilling_leitstand_voll.sql supabase/migrations/20261213600300_n1_zwilling_lesen_schneller.sql

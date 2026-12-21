@@ -11,6 +11,7 @@
 //  Les chiffres (Prod 440 → 23–30 ms, Staging 1 034–1 084 → 45–49 ms) sont
 //  dans l'en-tête de la migration et le rapport du lot. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { r32Base } from "../w4/_r32.js";
@@ -88,7 +89,7 @@ describe("LOT H — chat_faden_bilanz : même bilan, index d'abord", () => {
     expect((await q("select provolatile v, prosecdef s from pg_proc where proname = 'chat_faden_bilanz'"))[0]).toEqual({ v: "s", s: false });
     expect((await q("select has_function_privilege('anon', 'public.chat_faden_bilanz(jsonb, text, boolean)', 'execute') d"))[0].d).toBe(false);
     expect((await q("select has_function_privilege('authenticated', 'public.chat_faden_bilanz(jsonb, text, boolean)', 'execute') d"))[0].d).toBe(true);
-    await db.exec(readFileSync(`supabase/migrations/${NEU}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${NEU}`, "utf8")));
     expect((await q("select count(*)::int n from pg_proc where proname = 'chat_faden_bilanz'"))[0].n).toBe(1);
     expect(await lauf("chat_faden_bilanz", "gf", true)).toEqual(await lauf("chat_faden_bilanz_alt", "gf", true));
   });

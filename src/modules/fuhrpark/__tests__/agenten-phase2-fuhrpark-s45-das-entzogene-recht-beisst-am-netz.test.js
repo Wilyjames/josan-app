@@ -2,7 +2,7 @@
 //  S45 — « KEIN SCHEIN, KEINE ZUORDNUNG », LE VOLET QUI RESTAIT OUVERT :
 //  LE DROIT RETIRÉ AGIT SUR LA SESSION VIVANTE, ÉCRAN **ET** RÉSEAU.
 //
-//  LE TERRAIN, mot pour mot : « Mar. 08.09, 08:35 — Wilfrid, en master, retire
+//  LE TERRAIN, mot pour mot : « Mar. 08.09, 08:35 — Proprietaire, en master, retire
 //  à Silke Adam le droit d'écriture `fuhrpark` PENDANT SA SESSION VIVANTE.
 //  Adam, sans se reconnecter, voit le bouton disparaître et le refus
 //  s'afficher AU RÉSEAU AUSSI. » Valeur attendue de la cellule « Rollen &
@@ -35,7 +35,7 @@ import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { darfSchreiben, FUHRPARK_SCHREIBT } from "../../../lib/roles.js";
 
 const REFUS = "Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen";
-/** Le tableau SCHREIBRECHTE des Stammdaten, tel que Wilfrid le règle à 08:35 :
+/** Le tableau SCHREIBRECHTE des Stammdaten, tel que Proprietaire le règle à 08:35 :
  *  la Verwaltung — donc Silke Adam — sort du domaine `fuhrpark`. */
 const OHNE_VERWALTUNG = { fuhrpark: ["master", "chefin", "fuhrpark"] };
 const MIT_VERWALTUNG = { fuhrpark: ["master", "chefin", "fuhrpark", "verwaltung"] };
@@ -134,13 +134,13 @@ describe("S45 · CE QUE LA GARDE NE DOIT PAS CASSER", () => {
     expect((await uebersicht()).fahrzeuge.find((x) => x.id === f.id).mitarbeiterId).toBe("P-MA-2");
   });
 
-  it("⑦ LA SESSION VIVANTE — le MÊME rôle, avant et après le geste de Wilfrid", async () => {
+  it("⑦ LA SESSION VIVANTE — le MÊME rôle, avant et après le geste de Proprietaire", async () => {
     // 08:34 : la Verwaltung a encore le domaine (surcharge des Stammdaten).
     await fuhrparkRepository.zuordnen({ fahrzeugId: "FZ-88", mitarbeiterId: "P-MA-LEROY",
       mitarbeiterName: "P-Michel Leroy", akteur: "P-Silke Adam",
       rolle: "verwaltung", schreibRechte: MIT_VERWALTUNG });
     expect((await uebersicht()).fahrzeuge[0].mitarbeiterId).toBe("P-MA-LEROY");
-    // 08:35 : Wilfrid le retire. Aucune reconnexion, aucun rechargement — la
+    // 08:35 : Proprietaire le retire. Aucune reconnexion, aucun rechargement — la
     // MÊME session, le MÊME rôle, la surcharge neuve : la porte refuse.
     await expect(fuhrparkRepository.zuordnen({ fahrzeugId: "FZ-88", mitarbeiterId: null,
       mitarbeiterName: null, akteur: "P-Silke Adam",

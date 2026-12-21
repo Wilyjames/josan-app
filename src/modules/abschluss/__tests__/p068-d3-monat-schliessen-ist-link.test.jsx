@@ -13,6 +13,6 @@ describe("P068-D3 · le renvoi vers le Lohn-Monat s'ouvre", () => {
   it("la ligne « Öffnen in Lohn-Monat » est un bouton qui appelle goto(\"lohnauto\")", () => {
     const zeile = SRC.split("\n").find((l) => l.includes('{tt("Öffnen in")} {tt("Lohn-Monat")}'));
     expect(zeile, "la ligne du renvoi existe").toBeTruthy();
-    expect(zeile).toMatch(/<button[^>]*onClick=\{\(\) => goto\("lohnauto"\)\}/);
+    expect(zeile).toMatch(/<button[^>]*onClick=\{\(\) => goto\("lohnauto"(, \{ tab: "monat", monat \})?\)\}/);   // m1/ba-04 (geste terrain A1) : le renvoi garde le mois — le fait gardé (un bouton vers le Lohn-Monat) ne change pas
   });
 });

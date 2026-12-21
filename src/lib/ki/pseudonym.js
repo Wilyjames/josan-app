@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Proprietaire : « Cloudflare
 //  Workers AI », « Répondre + proposer »). CE QUI SORT DE LA MAISON.
 //
 //  La décision 56 (« aucune donnée ne sort de la maison ») cède sur UN point,

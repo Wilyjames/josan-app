@@ -1,4 +1,4 @@
-// MA-13 · 09.11.2026 — LE RENDU DES MESSAGES DE TEAM MA (Wilfrid : « ça a l'air vraiment très très touffu »).
+// MA-13 · 09.11.2026 — LE RENDU DES MESSAGES DE TEAM MA (Proprietaire : « ça a l'air vraiment très très touffu »).
 // Le plan de semaine que la Disposition envoie en texte brut arrivait tel quel : astérisques visibles, URL de
 // 140 signes, quarante lignes d'un bloc. Ce banc VERROUILLE le rendu voulu :
 //  ① *gras* _italique_ ~barré~ `code` → <b>/<i>/<s>/<code>, les bornes disparaissent ;

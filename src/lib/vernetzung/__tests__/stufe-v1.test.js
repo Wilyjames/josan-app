@@ -1,0 +1,80 @@
+// ============================================================
+//  VERNETZUNG V1 (17.12.2026) — banc du lecteur unique (client) : les cas communs, la correspondance 0–3 → 0–5,
+//  le texte allemand, la pureté du fichier, et la clé AUS (aucun fichier de l'app n'importe le module).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect } from "vitest";
+import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
+import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
+import { FAELLE, quellenVon } from "./_faelle-v1.js";
+const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+  "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
+  "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
+  "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
+  "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx",
+  "src/modules/datencenter/registerNachfuehrung.js",
+  // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
+  "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js", "src/modules/planspiel1215/host/pupitre/probe.js", "src/modules/planspiel1215/host/innenMotor.jsx",   // + lot 53 (C, c-probe-fix 4aa7b552bd) : la Probe du pupitre lit les chaînes (ketten.gen.js) pour annoncer la Stufe wirksam, lecture seule · + innenMotor.jsx:24 : l'intérieur « zentrale » charge le lecteur de la Vernetzung (leser.js) à l'ouverture, lecture seule
+  // + 18.12 (coordination, pose k) : B56 « pont » (logEreignis du Verlauf annonce la fin d'un Ablauf fait à la main, pont.js chargé clé AN) ; V2-SELBST 3b : la V2 lit le niveau ln par la Vernetzung (tore.js, zulaessigkeit.js), jamais l'inverse
+  // + 18.12 (B, LOT 57-59 « pont ») : fin d'un Ablauf fait à la main, annoncée par pontEnde / pontGemeldet (pontHoerer.js, clé vernetzung:pont_1218, AUS : rien) — befehle.js, planSenden.js, unterkunft/planBedarf.js, unterkunft/repository.js
+  "src/lib/befehle.js", "src/modules/einsatzsteuerung/planSenden.js", "src/modules/unterkunft/planBedarf.js", "src/modules/unterkunft/repository.js",
+  // + 18.12 (B, LOT 60 « pont projekte ») : pontEnde explicite — anschlaege/hooks.js, projektierung/PlanungAusSipla.jsx, projektierung/ProjektierungBereich.jsx
+  "src/modules/anschlaege/hooks.js", "src/modules/projektierung/components/PlanungAusSipla.jsx", "src/modules/projektierung/components/ProjektierungBereich.jsx",
+  "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js",
+  // + 18.12 (LOT E, fenêtre DOSSIER) : l'écran d'exécution des dossiers agit par l'exécuteur UNIQUE de la Vernetzung (ausfuehren.js, gesten.js) — clé concept:v2_ausfuehrung_1218
+  "src/modules/v2/" + "ansicht/ausfuehrung/V2Ausfuehrung.jsx",
+  "src/modules/v2/" + "ansicht/entscheidung/EntscheidungAnlegen.jsx",   // A2 (19.12) : l'écran Entscheidung anlegen — stufeHandeln / neinSagen (exécuteur unique), gestenAlle ; clé concept:v2_entscheidung_anlegen_1219 AUS : non monté
+  // + 18.12 (PLANSPIEL-2 E6, clé planspiel:quartier_autopilot_1218 AUS) : le quartier Autopilot / Vernetzung lit le plafond réel des
+  //   Schutz-Regler (stufe.js#netzDeckel, fichier pur) — lecteur pur du Planspiel, aucune écriture, aucun exécuteur
+  "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+
+describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
+  for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
+    const r = stufeFuer(f.ziel, quellenVon(f));
+    expect({ stufe: r.stufe, quelle: r.quelle, deckel: r.deckel, deckelQuelle: r.deckelQuelle, wirksam: r.wirksam, ohneEinspruch: r.ohneEinspruch }).toEqual(f.soll);
+  });
+  it("Netz 0–3 → 0, 2, 4, 4 ; plafonds paie 0, Schutz 2, sinon 4 ; hors échelle → null", () => {
+    expect([0, 1, 2, 3].map(netzZuStufe)).toEqual([0, 2, 4, 4]);
+    expect([netzZuStufe(4), netzZuStufe(-1), netzZuStufe("2"), netzZuStufe(null)]).toEqual([null, null, null, null]);
+    expect([netzDeckel("paie"), netzDeckel("kunde"), netzDeckel(null)]).toEqual([0, 2, 4]);
+    expect(Object.isFrozen(NETZ_ZU_STUFE)).toBe(true);
+  });
+  it("sans source du tout : défaut 1, aucun plafond ; entrées vides tolérées", () => {
+    expect(stufeFuer()).toMatchObject({ stufe: 1, quelle: "standard", wirksam: 1, deckelQuelle: "keiner" });
+    expect(stufeFuer({ schritt: "x" }, { netz: { "schritt:x": 9 } }).quelle).toBe("standard");
+  });
+  it("le domaine se lit dans la table générée quand l'appelant ne le donne pas", () => {
+    const [id, d] = Object.entries(ABLAUF_DOMAENE).find(([, x]) => x === "verw");
+    expect(stufeFuer({ ablauf: id }, { domaenen: { verw: 3 }, ablaufDomaene: ABLAUF_DOMAENE })).toMatchObject({ stufe: 3, quelle: "domaene" });
+    expect(d).toBe("verw");
+    expect(Object.values(ABLAUF_DOMAENE).filter((x) => x === "lohn").length).toBeGreaterThan(0);
+  });
+  it("le texte affiché est allemand et dit le plafond", () => {
+    expect(grundText(3, "katalogzeile", 4, "katalogzeile", 3)).toBe("Stufe 3 aus der Katalogzeile");
+    expect(grundText(5, "katalogzeile", 1, "katalogzeile", 1)).toBe("Stufe 5 aus der Katalogzeile, gedeckelt auf 1 (Grenze der Katalogzeile)");
+    expect(grundText(1, "standard", 0, "lohn", 0)).toBe("Stufe 1 Standard, gedeckelt auf 0 (Lohn)");
+  });
+});
+
+// K-TROUS-FILS : git grep avec la pathspec COMPLÈTE de paie (positif « src » de 1er niveau : les exclusions tiennent).
+const PAIE_PATHSPEC = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];
+describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
+  const RACINE = process.cwd();
+  it("stufe.js n'importe rien (ni I/O, ni horloge)", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/lib/vernetzung/stufe.js"), "utf8");
+    expect(/^\s*import\s/m.test(t)).toBe(false);
+    expect(/Date\.now|new Date|fetch\(|supabase/.test(t.replace(/\/\/.*$/gm, ""))).toBe(false);
+    expect(VERNETZUNG_SCHALTER).toBe("concept:vernetzung_1217");
+  });
+  // V2 (17.12) : les quatre lecteurs importent leser.js (clé vernetzung:leser_1217) — la liste est FERMÉE ; personne d'autre.
+  it("seuls les lecteurs branchés par V2 importent src/lib/vernetzung (liste fermée)", () => {
+    let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src", ...PAIE_PATHSPEC], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+    const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
+    expect(nutzer.sort()).toEqual(V2_LESER);
+  });
+  it("domaenen.gen.js est à jour (généré par script)", () => {
+    expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
+  });
+});

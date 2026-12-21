@@ -14,7 +14,7 @@ export const DC_PAKET_ANKER = Object.freeze([
   "datencenter.nachweis-paket.von", "datencenter.nachweis-paket.bis",
   "datencenter.nachweis-paket.vorbereiten", "datencenter.nachweis-paket.stand",
   "datencenter.nachweis-paket.deckung", "datencenter.nachweis-paket.offen",
-  "datencenter.nachweis-paket.aussage",
+  "datencenter.nachweis-paket.aussage", "datencenter.nachweis-paket.zeitraum-hinweis", "datencenter.nachweis-paket.ganze-baustelle",   // BA06-B4
 ]);
 
 /** Le composant que l'hôte doit monter pour que la porte existe. */

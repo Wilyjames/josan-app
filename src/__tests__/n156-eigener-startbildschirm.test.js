@@ -36,7 +36,7 @@ import { DISPO_ALLOW, DROLE_DESC, DROLE_LABEL, startAnsicht, metierAnsicht, LAGE
 // MÉTIER, celui que la fiche annonce en premier, se lit par `metierAnsicht`
 // et la Lage y mène. La règle du 15.08 (« on entre par la porte que la fiche
 // annonce ») reste vraie pour le métier ; l'arrivée, elle, est la décision
-// de Wilfrid du 07.10.
+// de Proprietaire du 07.10.
 // vrai voisin, pas un mock : c'est lui qui décide où atterrit un clic de cloche
 // dont la cible n'est pas permise — l'autre endroit où « allow[0] » servait de repli.
 import { sicheresZiel } from "../modules/notifications/logic.js";

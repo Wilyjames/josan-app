@@ -31,7 +31,7 @@ git grep -i -cE "Zeitumstellung|Sommerzeit|Winterzeit" HEAD -- "src/*" \
 
 Le fait mesuré tient mot pour mot sur le code que l'écran sert.
 
-## 3. La règle, telle que Wilfrid l'a tranchée
+## 3. La règle, telle que Proprietaire l'a tranchée
 
 `CONSIGNES-SIM5.md` §0 bis, 21.10 au soir, verbatim :
 

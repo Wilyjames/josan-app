@@ -14,7 +14,7 @@ export const F2U_FAHRGEMEINSCHAFT = ["fahrgemeinschaft", "fahrgemeinschaft_papie
 export const F2U_DOMAENEN = [...F2U_UNTERKUNFT, ...F2U_FAHRGEMEINSCHAFT];
 
 const haus = (id, name, extra = {}) => ({ id, name, adresse: "Bahnhofstr. 12, 67346 Speyer", betten: 4, preisNacht: 32.5,
-  baustelle: "Baustelle Süd", belegungen: [{ id: "ub-" + id, maId: "milan-alder", name: "Milan Älder", von: "2026-10-20", bis: "" }],
+  baustelle: "Baustelle Süd", belegungen: [{ id: "ub-" + id, maId: "sverre-morgental", name: "Milan Älder", von: "2026-10-20", bis: "" }],
   zahlungen: [], notiz: null, ...extra });
 const fahrt = (id, extra = {}) => ({ id, datum: "2026-10-30", baustelle: "Baustelle Süd", fahrer: { maId: "ma1", name: "Jürgen" },
   mitfahrer: [{ maId: "ma2", name: "B" }], km: 41.7, notiz: null, ...extra });

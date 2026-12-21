@@ -1,8 +1,8 @@
 - [État du projet Josan](project-state.md) — stack, Cloudflare Workers (josan-cockpit.de), phases
 - [Plan refonte authentification](auth-redesign-plan.md) — email/password, rôles serveur
 - [Refonte Kasten + modules](kasten-redesign-plan.md) — source unique, Lohn auto, Urlaub 30.03
-- Refonte v2, juillet et août (clos) : [exigences 16.07](refonte-v2-anforderungen.md), [propositions 17.07](refonte-v2-propositions.md), [mode autonome](mode-autonome-v2.md), [reprise 07.08](reprise-v2-etat.md) — P0→P8, RLS à Wilfrid
-- [Le Wortlaut fait foi](wortlaut-fait-foi.md) — ne jamais résumer Wilfrid
+- Refonte v2, juillet et août (clos) : [exigences 16.07](refonte-v2-anforderungen.md), [propositions 17.07](refonte-v2-propositions.md), [mode autonome](mode-autonome-v2.md), [reprise 07.08](reprise-v2-etat.md) — P0→P8, RLS à Proprietaire
+- [Le Wortlaut fait foi](wortlaut-fait-foi.md) — ne jamais résumer Proprietaire
 - [Concepts en file](konzepte-warteschlange.md) — Unterkunft d'abord, Fahrgemeinschaft après
 - [Pas d'agents](pas-d-agents.md) — interdits par défaut ; demande explicite = exception
 - [Agents : Sonnet ou Opus 5](agents-modele-sonnet-ou-opus.md) — `model` explicite, `claude-opus-5`
@@ -26,12 +26,12 @@
 - [Bancs à deux étages](bancs-deux-etages.md) — UNIT + KETTE ; docs/TEST-ULTIME
 - [Enchaînement sans pause](enchainement-sans-pause.md) — jamais rendre la main entre TESTs
 - Android et PWA : [paquet Google Play TWA](google-play-paquet.md), [recompiler, `--help` EXÉCUTE](google-play-build.md), [icône PWA et distribution](pwa-icone-et-distribution-17-09.md)
-- Migrations : [ECHEC_MIGRATION ≠ prod intacte](migration-echec-production-touchee.md), [le registre ment](migrations-le-registre-ment.md), [prod refusée par le classifieur](migration-production-refusee-par-le-classifieur.md) — compter les `OK`, juger par le schéma, prod à Wilfrid
+- Migrations : [ECHEC_MIGRATION ≠ prod intacte](migration-echec-production-touchee.md), [le registre ment](migrations-le-registre-ment.md), [prod refusée par le classifieur](migration-production-refusee-par-le-classifieur.md) — compter les `OK`, juger par le schéma, prod à Proprietaire
 - [Rédaction sans tirets](redaction-sans-tirets.md) — ni « — » ni listes « - »
 - [Anhörung DB — Vergabesperre](anhoerung-db-vergabesperre.md) — dossier DE + 19 captures
 - [Catégorie inconnue = fiche condamnée](dokumenttyp-kategorie-defaut.md) — « aufenthalt »
 - [App josan-finanzportal](finanzportal-app.md) — OneDrive, 8787+5178, VITE_API_MODE
-- [Arbre partagé avec Wilfrid](arbre-partage-avec-wilfrid.md) — adresser par TITRE
+- [Arbre partagé avec Proprietaire](arbre-partage-avec-proprietaire.md) — adresser par TITRE
 - [Masquage des captures](captures-masquage.md) — Gemeldet/Abgerechnet, titre de séjour
 - [Unterweisungen — les quatorze](unterweisungen-quatorze.md) — livrées 10.09
 - [Sol de staging](sol-staging.md) — staging seul se sonde
@@ -47,7 +47,7 @@
 - [Tiroir : vestiges retirés](tiroir-vestiges-apres-tour-be.md) — 24121be7, 3 pièges du banc
 - [Banc de cascade CSS hors ligne](banc-cascade-css-hors-ligne.md) — postcss + témoin positif
 - [Dokumentation = chronique](dokumentation-chronik-konzept.md) — Wortlaut 197
-- [Remise à zéro du Verlauf](verlauf-reset-outil.md) — prod à Wilfrid
+- [Remise à zéro du Verlauf](verlauf-reset-outil.md) — prod à Proprietaire
 - [Livre de bord A+B+C](dokumentation-livre-de-bord-realisation.md) — quinze livres, 12.09
 - [Un clic hors écran reste vert](clic-hors-ecran-vert.md) — mesurer le rectangle
 - [Voile fixed cadré sur un ancêtre](voile-cadre-sur-un-ancetre.md) — transform recadre (n°301)
@@ -78,9 +78,9 @@
 - [Zweitfunktion](zweitfunktion-eine-person-zwei-funktionen.md) — la première seule pour le Lohn
 - [PDF de nouveau permis](documentation-et-pdf-abandonnes.md) — levé 28.09 ; jamais de signature fabriquée
 - [Annulation Supabase 01.10](supabase-annulation-01-10.md) — plus de sauvegarde sur Free
-- [Un rouge se corrige sans demander](rouge-se-corrige-sans-demander.md) — droit et conception à Wilfrid
+- [Un rouge se corrige sans demander](rouge-se-corrige-sans-demander.md) — droit et conception à Proprietaire
 - [Bloc BE — point de reprise](bloc-be-point-de-reprise.md) — 399/469 au 24.09 ; wf_e1b0fffe-ad6
-- [git add -A et profils Chrome](git-add-a-ramasse-les-profils-chrome.md) — push force = Wilfrid
+- [git add -A et profils Chrome](git-add-a-ramasse-les-profils-chrome.md) — push force = Proprietaire
 - [Agents de fond et RAM](agents-de-fond-mangent-la-ram.md) — un seul jeu d'écran à la fois
 - [Défilement animé](defilement-anime-trompe-la-mesure.md) — behavior:"instant"
 - [innerText sous details fermé](innertext-sous-details-ferme-et-morceau-a-la-demande.md) — section à la demande
@@ -102,7 +102,7 @@
 - [Les onze contrôles de System-Health](system-health-onze-controles-alimentes.md) — deux `sammler.js`
 - [Page /download et programmes](page-download-et-programmes.md) — Mac/iPhone = compte Apple
 - [Code d'action = libellé (k1676)](code-action-libelle-k1676.md) — AKTION_LABEL + 5 langues
-- [Cascade rejouée à chaque chargement](kaskade-rejeu-a-chaque-chargement.md) — droits à Wilfrid
+- [Cascade rejouée à chaque chargement](kaskade-rejeu-a-chaque-chargement.md) — droits à Proprietaire
 - [Un texte posé sans être mesuré](text-an-fester-stelle-ohne-mass.md) — mesurer, lire par pdfjs
 - [Décisions du 24.09 — TRANCHÉES](decisions-en-attente-24-09.md) — les dix recos sont des ordres
 - [md5 entre deux mondes](md5-entre-deux-mondes-strippe-les-retours-chariot.md) — comparer les corps
@@ -134,5 +134,5 @@
 - [Unterkunft et Tankgeld (269)](unterkunft-tankgeld-269.md) — 269 + 271 (mémoire des logements, bilan) ; 11ab9f42 remis, vérifié au navigateur
 - [En colonne, la base devient hauteur](en-colonne-la-base-devient-hauteur.md) — 30.09 revue : champs de 160 px, titre de 280 px ; mesurer basis contre hauteur
 - [Concept Datencenter v3 et K0](datencenter-konzept-v3.md) — v3 fusionnée db03613a ; K0 19a16ac0 + d8c7ef0b remis ; reste bouton Nachweis-Paket
-- [Revue premium 30.09](revue-premium-30-09.md) — 110 clichés, 9 défauts corrigés (b2ee814b, 40d78908, 22f499e2) ; ouvert à Wilfrid et à la voisine
+- [Revue premium 30.09](revue-premium-30-09.md) — 110 clichés, 9 défauts corrigés (b2ee814b, 40d78908, 22f499e2) ; ouvert à Proprietaire et à la voisine
 - [Reprise 01.10 depuis l'autre compte](reprise-01-10-autre-compte.md) — Wortlaut 275 ; docs/AUTOPILOT/REPRISE-2026-10-01.md ; 13 rouges, rien déployé après e21fc26c

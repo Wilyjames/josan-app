@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ, datumsFormat } from "./dates.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js"; import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -39,7 +39,7 @@ const CLEAN_PUFFER=new Map(),PUFFER_MAX=50000,PUFFER_LAENGE=256;const gepuffert=
 /** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
  *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
  *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
-export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Wilfrid (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
+export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Proprietaire (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
 // ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //
@@ -86,7 +86,7 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 // ============================================================
 // ------------------------------------------------------------
 //  n°345 — LA CASSE NE DISTINGUE PLUS DEUX HOMMES (Wortlaut 169,
-//  décision de Wilfrid du 26.08 : « Hans Müller » et « hans müller »
+//  décision de Proprietaire du 26.08 : « Hans Müller » et « hans müller »
 //  sont le MÊME homme, partout).
 //
 //  Sonde de production du 29.08, AVANT d'écrire : ZÉRO paire réelle ne
@@ -110,8 +110,8 @@ export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
 //  — la loi du n°321 — et quatre lecteurs la redemandaient chacun avec sa
 //  propre concaténation : le nom de la cellule ici, celui des Stammdaten
 //  là, le nom brut ailleurs. Un seul, celui des candidats libres de
-//  l'assistant, appelait l'autorité. « Alain Pierre Nguemnang|5 » ne
-//  trouvait jamais « alain pierre nguemnang|5 » : mesuré à l'écran en
+//  l'assistant, appelait l'autorité. « Mitarbeiter 113|5 » ne
+//  trouvait jamais « mitarbeiter 113|5 » : mesuré à l'écran en
 //  production (K-0083, K-0089), le chip « ⚠ ArbZG » de la ligne et la
 //  pastille « ⚠ » de la carte du mosaïque se taisaient pendant une
 //  violation RÉELLE — douze heures de travail, puis dix heures de repos.
@@ -135,7 +135,7 @@ export const schluesselKarteNormalisieren=(karte)=>{
   if(!karte||typeof karte!=="object")return karte;
   let geaendert=false;const neu={};
   for(const k of Object.keys(karte)){
-    const i=k.indexOf("_");
+    const i=/^[^_#]+#/.test(k)?-1:k.indexOf("_");   // M9 B6bis-2 (30.11) : une clé « <tag>#<maId> » (planSenden.js waMaIdKey) reste telle quelle — sa maId n'est pas un nom (hier : une maId à « _ » était coupée et minusculée, la clé ne se relisait plus)
     const nk=i<0?k:`${k.slice(0,i)}_${namensSchluessel(k.slice(i+1))}`;
     if(nk!==k)geaendert=true;
     // S064-3 — `String(v)` rend « [object Object] » pour TOUT objet : deux
@@ -234,7 +234,7 @@ const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
 export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(/^-(0\.0)$/,"$1").replace(".",",")} h`;   // audit 11.11 (mod-lib K2) : jamais « -0,0 h »
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
-export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
+export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:uhrzeitLesenAn()?uhrzeitLesen1215(u):[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
 // un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
@@ -309,7 +309,7 @@ export function landesVorwahl(d){
 //  pas chez eux). `normTel` est idempotent : normaliser deux fois ne coûte
 //  rien à ceux qui le faisaient déjà.
 //
-//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Wilfrid : « même
+//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Proprietaire : « même
 //  le texte quand on l'envoie n'a pas d'émoticône ». Mesuré (Edge, numéro
 //  factice, texte « 🕒 Test ») : wa.me redirige vers api.whatsapp.com/send et,
 //  dans la redirection, tout caractère sur quatre octets (les émoticônes)

@@ -24,7 +24,7 @@ const SID = emptyBlock().days[0].sid;
 const AKTEUR = "P-Teamleiter (erfunden)";
 
 const schreiben = (von, bis) => zeitbefundRepository.istSetzen({ sid: SID, tag: MONTAG,
-  person: { name: "Fabian Nack (erfunden)" }, ort: ORT, von, bis, abgleich: "offen",
+  person: { name: "Arvid Brachfeld (erfunden)" }, ort: ORT, von, bis, abgleich: "offen",
   planNetto: 450, akteur: AKTEUR, rolle: "teamleiter", kanal: "einsatzleiter" });
 
 beforeEach(() => {

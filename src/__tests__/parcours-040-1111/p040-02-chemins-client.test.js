@@ -7,7 +7,7 @@
 //  ② CHAQUE PORTE, AUS et EIN, pour CHAQUE profil de la maison (menu `ansichtenVon`) : AUS = la loupe d'avant ;
 //     EIN = la facture se lit si et seulement si le menu porte finanzen ou ln. Données inventées.
 import { describe, it, expect, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { sucheAlles, RECHNUNGEN_NUR_RECHT_SCHALTER } from "../../lib/globalSuche.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";

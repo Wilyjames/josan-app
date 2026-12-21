@@ -15,9 +15,9 @@
 //      laisse passer — sinon un banc vert prouverait seulement qu'on refuse
 //      tout.
 //
-//   ② LE OUI COLLECTIF ATTEND WILFRID (§16). `SAMMEL_JA_ERLAUBT` est faux,
+//   ② LE OUI COLLECTIF ATTEND PROPRIETAIRE (§16). `SAMMEL_JA_ERLAUBT` est faux,
 //      donc le bouton unique n'autorise QUE l'étape noyau. Le banc mesure
-//      AUSSI l'état `true`, pour que la bascule du jour où Wilfrid répond ne
+//      AUSSI l'état `true`, pour que la bascule du jour où Proprietaire répond ne
 //      soit pas une surprise.
 //
 //   ③ LE RANG TRANCHE, PAS L'HORLOGE. Deux décisions du même instant à la
@@ -165,7 +165,7 @@ describe("S3 ① sans oui, aucun effet — et le témoin positif", () => {
 });
 
 // ============================================================
-describe("S3 ② le oui collectif est une décision ouverte de Wilfrid (§16)", () => {
+describe("S3 ② le oui collectif est une décision ouverte de Proprietaire (§16)", () => {
   it("tant qu'il n'a pas répondu, le bouton unique n'autorise QUE l'étape noyau", () => {
     expect(SAMMEL_JA_ERLAUBT, "la décision du §16 n'est pas tranchée par nous").toBe(false);
     const r = sammelFreigabe(ABWESENHEIT_KETTE, { darfBereich: () => true, sammelErlaubt: SAMMEL_JA_ERLAUBT });

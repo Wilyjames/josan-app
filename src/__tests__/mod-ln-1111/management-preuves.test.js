@@ -30,7 +30,7 @@ function woche(haken = false) {
   b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => ({ funktion: "150 SA", gemeldet: d < 5 ? "Anna Weber" : "", abgerechnet: "", auto: "" })) }];
   return { tag: TAG, monday: "2026-10-19", blocks: [b] };
 }
-beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" }); });
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" }); });
 
 it("F1 · accepter la carte d'un jour COUVERT par la période accepte le Nachweis", async () => {
   await lnRepository.einreichen({ key: K(0), fileId: "f1", fname: "LN.pdf", wer: "Anna Weber", zeitraum: { von: "2026-10-19", bis: "2026-10-23" }, baustelle: "Mainz" });

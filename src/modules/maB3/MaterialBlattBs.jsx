@@ -73,13 +73,13 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
         <button className="mx-btn line" data-a="close" onClick={onClose}>
           {"Schließen"}
         </button>
-        <button className="mx-btn gold" data-a="mtScan" onClick={onScan}>
+        {onScan ? <button className="mx-btn gold" data-a="mtScan" onClick={onScan}>{/* AUDIT2-1113 A2-ma-22 : sans scanner (Nur-Ansicht), pas de bouton */}
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
             <circle cx="12" cy="13" r="3.5" />
           </svg>
           {"QR-Code scannen"}
-        </button>
+        </button> : null}
       </div>
     </>
   );

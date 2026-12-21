@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 308 · 01.10.2026 — LA COLONNE DE TEXTE A DE NOUVEAU UN PLANCHER.
 //
-//  CE QUE WILFRID A ENVOYÉ, mot pour mot, avec une capture de son téléphone :
+//  CE QUE PROPRIETAIRE A ENVOYÉ, mot pour mot, avec une capture de son téléphone :
 //  « Ca par exemple c est une honte », puis « il y a tellement d endroit dans
 //  l app avec le meme defaut... c est deprimant ».
 //
@@ -40,7 +40,7 @@ const FREI = [{ tag: "div", classes: ["kfs-nav"], attrs: {} }, { tag: "span", cl
 /** LE VRAI CAS DE LA CAPTURE : la rangee vit DANS le territoire (`.stk`), ou
  *  une regle PLUS FORTE reposait `min-width:0`. Mesure du 01.10 : sans ce
  *  cas, la correction d au-dessus etait un faux vert, verte hors du
- *  territoire et sans effet la ou Wilfrid a pris sa photo. */
+ *  territoire et sans effet la ou Proprietaire a pris sa photo. */
 const STK = [{ tag: "div", classes: ["stk"], attrs: {} },
   { tag: "div", classes: ["drow"], attrs: {} }, { tag: "span", classes: ["fns", "grow"], attrs: {} }];
 

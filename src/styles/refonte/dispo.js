@@ -12,7 +12,7 @@
 //
 // Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900) : le clair
 // et le sombre suivent les variables de la maison. Tailles de texte : les px EXACTS des planches
-// (décision de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
+// (décision de Proprietaire, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
 // à l'app, sans pendant dans la planche.
 // Le canvas v32 : carte 20 px, tuile 16 px, ombre douce, étiquette en petites capitales
 // au-dessus du chiffre, en-tête de carte 40 px d'or pâle, tableau à en-tête ivoire.
@@ -249,6 +249,19 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .k2-team .k2-in-uk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dispo-plan .k2-team .uk-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
+/* ⑥ 13.11 (train 38, wagon 36, ba-24) — téléphone ≤ 420 px : l'équipe du Kasten ne déborde plus de côté.
+   Sous 820 px la table prend min-width:max-content (styles.js) : à 390 px le select « Funktion » sortait à
+   gauche, les « Name … » de « Gemeldet als » à droite (104→416 px). Ici chaque ligne se replie en grille de
+   deux colonnes ; l'en-tête suit la MÊME grille, chaque titre reste au-dessus de sa cellule. Rien n'est retiré. */
+@media screen and (max-width:420px){
+.dispo-plan .k2-teamwrap table.k2-team{display:block;width:100%;min-width:0}
+.dispo-plan .k2-team>thead,.dispo-plan .k2-team>tbody{display:block}
+.dispo-plan .k2-team tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-2)}
+.dispo-plan .k2-team th,.dispo-plan .k2-team td,.dispo-plan .k2-team th.c,.dispo-plan .k2-team td.c{min-width:0;padding-left:4px;padding-right:4px}
+.dispo-plan .k2-team td>*,.dispo-plan .k2-team .nwahl,.dispo-plan .k2-team .nwahl-feld{max-width:100%;min-width:0}
+.dispo-plan .k2-team select,.dispo-plan .k2-team .k2-in{min-width:0;max-width:100%}
+.dispo-plan .k2-team .nwahl-refus{white-space:normal;max-width:100%}
+}
 /* ---- fin ANKER-css-seite-wochenplan ---- */
 /* == ANKER-css-seite-postfach-datencenter == ① Postfach : la phrase d aide des filtres (« Erst „Von
    Mitarbeitern eingegangen“ … ») occupait une seule case de la grille des champs, 188 px, en serpent de
@@ -287,4 +300,24 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .wb-bilanz .kpis>.kpi{flex-basis:calc(50% - 1px)}
 }
 /* ---- fin ANKER-css-seite-wochenbilanz ---- */
+/* 12.11.2026 · M2.reste-non-fait (403, /postfach coupé de 31 px à 1024 px / 160 %, relevé chef-preuves @6199a4bd13) :
+   le label « Baustelle » (.lbl.grow) s'écrasait à 40 px sous son propre mot (97 px) — .feld-reihe>.lbl{min-width:0}
+   + .grow{flex:1 1 0}. Il prend la base de son champ (24ch, comme .inp.w-text) : la barre passe à la ligne. */
+.ln-mgmt.rf-dispo-postfach>.plan-toolbar>.lbl.grow{flex:1 1 24ch;min-width:min(100%,24ch)}
+/* 14.11.2026 · RETOUR VOULU PAR LE PROPRIÉTAIRE (deux captures de la Dispo du bureau) : tout le bloc du hotfix du 13.11 (Planungsassistent « respire » : marges, barre, colonnes, bouton, lignes .geld-banner.reihe) est retiré ; le Planungsassistent et les lignes de la Dispo reprennent le CSS d'avant. Le hotfix 2 ci-dessous reste (dégagement de la bulle « J »). */
+/* 14.11.2026 · PASTILLES DE LA DISPO DU BUREAU (capture du propriétaire : « Karlsruhe West · 2026-11-09 (2) Antworten », ~2,2× plus hautes que « 26× überfällig »).
+   Cause mesurée : le bouton « Antworten » est un .linkbtn DANS la pastille ; la loi du pouce de styles.js (button / .linkbtn : min-height 44 px) le fait
+   monter à 44 px, donc la pastille à 50 px au lieu de 22,8 px (même chose avant le 13.11). À la souris seulement : au doigt la cible de 44 px reste. */
+@media (pointer:fine){
+ .dispo-plan .wchip>.linkbtn{min-height:0;min-width:0;display:inline;padding:0 2px;font-size:inherit;line-height:inherit;vertical-align:baseline}
+}
+/* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Une règle restante, bornée à .dispo-plan :
+   ① RETIRÉ le 14.11 (décision M4 18:45Z : le propriétaire veut le panneau aussi mince que la référence) : le corps défilant ne garde plus
+      72 px libres en bas à ≥ 621 px ;
+   ② sous 431 px la ligne passe en colonne, et « .pa2-was » (flex: 1 1 12ch) y prenait 12ch de HAUTEUR : un grand
+      vide avant la note jaune du bloc « Frei geworden ». En colonne, la phrase prend sa hauteur, rien de plus. */
+@media (max-width:430px){
+ .dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}
+}
+/* ---- fin HOTFIX Planungsassistent ---- */
 `;

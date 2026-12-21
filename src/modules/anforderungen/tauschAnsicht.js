@@ -10,7 +10,7 @@ export function tauschKarte(t) {
     id: t.id,
     titel: "Tausch an mich",
     von: (t.von && t.von.name) || "",
-    schicht: datum ? TAGE[s.d % 7] + ", " + datum : [s.woche, tag].filter(Boolean).join(" · "),
+    schicht: datum ? TAGE[s.d % 7] + ", " + datum : [s.woche, tag].filter(Boolean).join(" · ") || t.schichtLabel || "",   // BA-04 : la route des Anträge porte le libellé de la Schicht
     grund: t.grund || "",
   };
 }

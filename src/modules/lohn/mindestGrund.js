@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑨ — DAS IST DES LOHN-MANAGERS UNTER DEM 8-H-MINIMUM BRAUCHT EINEN GRUND.
 //
-//  Wilfrid (QCM, 09.11.2026) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
+//  Proprietaire (QCM, 09.11.2026) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
 //  Ein Decompte (Abrechnung / Nachtrag) UNTER 8 h für einen Tag, der den 8-h-Boden öffnen würde (Baustelle — nicht
 //  Code 999 —, kein Minijob, mehr als 0 Minuten), braucht einen eigenen Grund — ab dem 09.11.2026, wie der Boden
 //  selbst (MINDEST_V2_AB, in Prod) : der Rappel mit Pflicht-Grund ist das, was den Boden schützt (Entscheid A, 09.11.
@@ -14,9 +14,9 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
-import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js";
+import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js"; import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js";   // P1 P49 · A14
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { MINDEST_V2_AB, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestZeileIstBuero, mindestIstMinijob } from "./logic.js";
+import { MINDEST_V2_AB, MINDEST_NUR_BAUSTELLE, mindestOhneMinijob, mindestZeileIstBuero, mindestIstMinijob } from "./logic.js";   // T47 d) : mindestOhneMinijob() = MINDEST_OHNE_MINIJOB sous AUS
 
 export const MINDEST_GRUND_PFLICHT = true;
 export const MINDEST_GRUND_AB = MINDEST_V2_AB;   // "2026-11-09"
@@ -37,9 +37,9 @@ const minutenVon = (m) => { if (m == null || m === "") return null; const n = Nu
 export function mindestGrundPflicht({ tag, minuten, funktion = "", sd = null, name = "", andereMinuten = 0 } = {}) {   // audit 10.11 Lohn m2 : `andereMinuten` — les minutes des AUTRES Schichten du même homme ce jour-là : le plancher se juge par JOUR (mindestJeTag), pas par Schicht
   if (!MINDEST_GRUND_PFLICHT) return false;
   const t = tagIso(tag); if (!t || t < MINDEST_V2_AB) return false;
-  const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN || m + Math.max(0, +andereMinuten || 0) >= MINDEST_TAG_MINUTEN) return false;
+  const m = minutenVon(minuten); const boden = lohnEinstellungWert("mindest.tagMinuten", t, MINDEST_TAG_MINUTEN); if (m == null || m <= 0 || m >= boden || m + Math.max(0, +andereMinuten || 0) >= boden) return false;   // P1 P49 · A14 : le même plancher que l'Aufstockung ; AUS = 480
   if (MINDEST_NUR_BAUSTELLE && mindestZeileIstBuero({ funktion: clean(funktion || "") })) return false;
-  if (MINDEST_OHNE_MINIJOB && sd && name && mindestIstMinijob(sd, name)) return false;
+  if (mindestOhneMinijob() && sd && name && mindestIstMinijob(sd, name)) return false;
   return t >= mindestGrundAb(sd);
 }
 /** Der Refus (Text) oder "". */

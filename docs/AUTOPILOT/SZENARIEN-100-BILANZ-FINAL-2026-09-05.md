@@ -1,7 +1,7 @@
 # BILAN FINAL DES CENT SCÉNARIOS — 05.09.2026
 
 **Superviseur des Cent (Opus), à blanc.**
-Ordre de Wilfrid du 05.09, 11 h 30, au-dessus de tout :
+Ordre de Proprietaire du 05.09, 11 h 30, au-dessus de tout :
 « tout ce qui reste se fait À BLANC, la correction ET la vérification, sur le
 code et au banc, jamais sur l'application ».
 
@@ -248,7 +248,7 @@ réparé en assouplissant sa mesure :
 
 ---
 
-## 4. LES MIGRATIONS QUI ATTENDENT LE GESTE DE WILFRID
+## 4. LES MIGRATIONS QUI ATTENDENT LE GESTE DE PROPRIETAIRE
 
 Trois fichiers sont **au dépôt et NON APPLIQUÉS**. Un fichier au dépôt n'est pas
 un droit en base (leçon n°367) : c'est `scripts/v10/balayage/migrations-wache.mjs`
@@ -313,10 +313,10 @@ vivante SANS F5, restitution à 08:30) ; le rouge porte sur des cellules
 périphériques. Le mécanisme est par ailleurs tenu au banc par
 `agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung`, qui cite S83 dans son
 texte. **Mais aucun banc ne porte le nom de S83, et son `.fix.json` n'existe
-pas** : à trancher par Wilfrid — écrire le correctif, ou déclarer le rouge
+pas** : à trancher par Proprietaire — écrire le correctif, ou déclarer le rouge
 périmé.
 
-> **RÉGLÉ le 05.09 (phase 6).** Wilfrid a tranché par la **décision n° 17** : un
+> **RÉGLÉ le 05.09 (phase 6).** Proprietaire a tranché par la **décision n° 17** : un
 > seul droit `material`, qui ferme le Lager **et** la colonne Material du plan —
 > le rouge de S83 perd sa prémisse et est **périmé**. Le banc qui porte son
 > numéro existe désormais
@@ -330,7 +330,7 @@ périmé.
 > dépend du domaine `plan`, pas de `material`, et était déjà affiché à 08:05).
 > Le mécanisme reste vrai ; c'est l'instrument qui lisait le mauvais repère.
 
-### 5.4 Les questions d'argent rendues à Wilfrid, non tranchées ici
+### 5.4 Les questions d'argent rendues à Proprietaire, non tranchées ici
 
 Elles viennent des rendus de la phase 2 et restent entières :
 
@@ -384,7 +384,7 @@ Les cent scénarios ont été joués à l'écran ; quatre-vingt-neuf ont reçu u
 correctif ; **les quatre-vingt-neuf ont maintenant un banc qui les nomme**, et
 quinze d'entre eux ont vu leur correction d'écran passer d'une promesse faite à
 une sonde à une mesure qui rougit si on la retire. La suite complète et le build
-sont verts. Trois migrations attendent un geste de Wilfrid. Un scénario — la
+sont verts. Trois migrations attendent un geste de Proprietaire. Un scénario — la
 caméra — n'a jamais été joué et ne le sera pas.
 
 *Établi à blanc, sans écran, le 05.09.2026.*

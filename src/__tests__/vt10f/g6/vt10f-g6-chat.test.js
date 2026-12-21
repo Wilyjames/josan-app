@@ -143,7 +143,7 @@ describe("④ Chat · pièce jointe — un message sans texte mais avec fichier 
 });
 
 // ============================================================
-//  ⑤ FENÊTRE DE SUPPRESSION — 30 minutes, tenues (R6, décision de Wilfrid).
+//  ⑤ FENÊTRE DE SUPPRESSION — 30 minutes, tenues (R6, décision de Proprietaire).
 // ============================================================
 describe("⑤ Chat · fenêtre de suppression — la promesse des 30 minutes est tenue", () => {
   it("l'auteur retire son message DANS la fenêtre — le texte est vidé, marqué zurückgenommen", async () => {

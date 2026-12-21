@@ -18,7 +18,7 @@
 //  dans un mois ouvert et FINIT dans un mois clos passe donc les deux portes,
 //  et de l'argent se rattache à un mois déjà arrêté.
 //
-//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Wilfrid du
+//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Proprietaire du
 //  12.10.2026 : resserrer ce verrou change ce que l'app REFUSE sur de
 //  l'argent, donc la facturation d'une entreprise en service. Le constat est
 //  traité APRÈS le LAUF 4. Ce banc est donc VERT en prouvant ce que l'app
@@ -84,7 +84,7 @@ const AKTEUR = "LN-Management";
 
 async function monatSchliessen(monat) {
   await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: "2026-12-03T17:00:00.000Z" } });
+    von: "Proprietaire", ts: "2026-12-03T17:00:00.000Z" } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 }
 
@@ -93,7 +93,7 @@ const sidecar = () => S.sGet(RECHNUNG_ZUORDNUNG_KEY, {});
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -155,7 +155,11 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
       "...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage)",
       "...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))",
       "...tageDesKastens(key, tage)", "...tageDesKastens(key, tage)",
-      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)"]);
+      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)",
+      // 14.11.2026 · TRAIN 41 · P3 P40 (F-PLAN-08) — RÉÉCRITURE DÉCLARÉE : une 5e porte,
+      // `zuruecksetzen` (le retour arrière quand le plan refuse), lit la période de l'état
+      // qu'elle REMET et le Kasten par ses jours — la même règle que `aufheben` ci-dessus.
+      "...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage)"]);
     expect(SRC).toMatch(/async function geschlosseneMonate\(\.\.\.tage\) \{/);
   });
 });

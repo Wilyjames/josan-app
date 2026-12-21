@@ -1,0 +1,1 @@
+supabase/migrations/20261216100100_notifications_muster_index_purge.sql supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql src/modules/notifications/__tests__/notif-purge-1216-pglite.test.js supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql supabase/migrations/20261214130000_autopilot_planung.sql

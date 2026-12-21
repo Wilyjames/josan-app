@@ -51,9 +51,9 @@ concept est un ORDRE : la reconnaissance d'abord, l'écriture ensuite.
    nomme. Il refuse aussi `akzeptiert` et `abgelehnt`, qui ont déjà leurs
    propres portes : deux portes pour un même fait, ce sont deux vérités.
 
-### 3. Les trois mensonges fermés (Wilfrid, update 11)
+### 3. Les trois mensonges fermés (Proprietaire, update 11)
 
-| Phrase de Wilfrid | Où elle est tenue |
+| Phrase de Proprietaire | Où elle est tenue |
 |---|---|
 | un brouillon jamais envoyé n'est pas `eingereicht` | `dossierStatusVonRec` lit `rec.phase` avant tout |
 | un document envoyé n'est pas `akzeptiert` | `st: hochgeladen` ou `digital` rend `eingereicht`, jamais mieux |
@@ -224,7 +224,7 @@ La question est posée par `istEchterTag` dans `konditionen.js`, à la porte qui
 
 ### 8. La réduction des clics, mesurée
 
-Wilfrid (update 10) : « Mesurer la réduction des clics/redondances, pas seulement renommer les onglets. »
+Proprietaire (update 10) : « Mesurer la réduction des clics/redondances, pas seulement renommer les onglets. »
 
 Ce que E2 retire, en lignes de code et en chemins :
 

@@ -7,7 +7,7 @@
 //  ici, chacune avec la faute qu'elle ferme (banc :
 //  src/__tests__/mod-verlauf-1111/).
 // ============================================================
-import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { KORREKTUR_AKTION } from "./lohnMaske.js";   // ⑤ VW-03 : la Richtigstellung hérite le silence de la ligne qu'elle dément
 
 const jour = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -92,4 +92,53 @@ export function msBisBerlinMitternacht(jetzt) {
   const mitternacht = berlinInstant(+m[1], +m[2], +m[3]);
   const ms = mitternacht ? mitternacht.getTime() - t : NaN;
   return Number.isFinite(ms) ? Math.max(1000, ms + 50) : null;
+}
+
+// ============================================================
+//  ⑤ VW-03 · 14.11.2026 — UNE VUE BORNÉE NE MONTRE PAS LE RETRAIT D'UN MA.
+//
+//  `EIGENE_VERLAUF_DOMAENEN` (App.jsx:3825-3827) donne à un profil SANS le
+//  droit `verlauf` son propre journal, borné à ses domaines ; AV-18 y ajoute
+//  `stammdaten`, pour que la Verwaltung voie enfin les gestes de fiche.
+//
+//  Mais l'entrée `stammdaten/mitarbeiter_entfernt` (StammdatenSchirm.jsx:488)
+//  RECOPIE le `details.stundenlohn` de la personne qui s'en va, et ce taux
+//  n'est masqué QUE derrière l'interrupteur n°26 `verlauf:lohnsatz_maske`
+//  (lohnMaske.js#gehaltMaskieren, AUS par défaut) — alors que la Verwaltung
+//  n'a pas `sonder.verdienst_je_person`. Une vue bornée est donnée à un
+//  profil qui ne lit PAS le journal entier : elle se tait sur cette paire,
+//  interrupteur ou pas (fail-closed, et rien à poser côté serveur).
+//
+//  C'est une PAIRE (domaine, action), jamais une action seule : le retrait
+//  écrit AUSSI sa ligne de tête `verwaltung/mitarbeiter_entfernt`
+//  (verwaltung/repository.js:1263 #spure), qui ne porte aucun taux et que la
+//  Verwaltung lit déjà aujourd'hui — elle reste lisible, sinon l'élargissement
+//  d'AV-18 retirerait au passage ce qui est montré depuis le train 4.
+//
+//  La Richtigstellung HÉRITE le silence de la ligne qu'elle dément (même
+//  raison qu'au masque n°26 : `details.vorher` recopie ce que la ligne
+//  affirmait, taux compris, et `korrigiertStundensatz` ne couvre pas cette
+//  action-là). Banc : vw03-enge-sicht-ohne-ma-abgang.test.js.
+// ============================================================
+export const ENGE_SICHT_OHNE = Object.freeze([
+  Object.freeze({ domaene: "stammdaten", aktion: "mitarbeiter_entfernt" }),
+]);
+
+/** Cette entrée se tait-elle dans une vue bornée à certains domaines ? */
+export function inEngerSichtVerdeckt(e) {
+  if (!e || typeof e !== "object") return false;
+  const d = String(e.domaene || "");
+  const paare = ENGE_SICHT_OHNE.filter((p) => p.domaene === d);
+  if (!paare.length) return false;
+  const a = String(e.aktion || "");
+  if (paare.some((p) => p.aktion === a)) return true;
+  if (a !== KORREKTUR_AKTION || !e.details || typeof e.details !== "object") return false;
+  const vor = e.details.vorher && typeof e.details.vorher === "object" ? String(e.details.vorher.aktion || "") : "";
+  const korr = String(e.details.korrigierteAktion || "");
+  return paare.some((p) => p.aktion === vor || p.aktion === korr);
+}
+
+/** La liste telle qu'une vue bornée la montre. `null` / absent → `[]`. */
+export function ohneVerdeckteInEngerSicht(liste) {
+  return (liste || []).filter((e) => !inEngerSichtVerdeckt(e));
 }

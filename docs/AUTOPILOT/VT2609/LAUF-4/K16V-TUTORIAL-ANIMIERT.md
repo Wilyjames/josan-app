@@ -4,7 +4,7 @@
 
 ## 0 L'ordre qui fait foi
 
-Ordre de Wilfrid (12.10.2026), mot pour mot :
+Ordre de Proprietaire (12.10.2026), mot pour mot :
 
 « A chaque module il doit avoir un tutoriel interactif..avec des animations...bref moderne..voire video..bref un bon truck moderne »
 
@@ -39,7 +39,7 @@ Ce qui passe encore par la page : l'ouverture (onglet « Tutorial » du menu, bo
 
 La chaîne du Handbuch (`scripts/handbuch/`, lue, pas touchée) reste la réserve de matière pédagogique : l'Einführung Mitarbeiter en trois langues (installation point par point, les six onglets, cinq rappels), les seize Unterweisungen (ce qu'un homme DOIT faire, les délais, les questions), les notices par profil. Quand un module voudra un chapitre de plus, le vocabulaire et l'ordre des gestes y sont déjà écrits et validés.
 
-Les fichiers nommés dans l'ordre de départ du lot (`scripts/handbuch/video-*`, `docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md`, le film « Eine Woche mit Josan ») n'existent dans AUCUNE branche de ce dépôt (mesuré sur les 177 branches distantes) : d'après les Wortlaut 486, 491 et 493, la chaîne du film vit dans l'arbre séparé `josan-video` sur la machine de Wilfrid, et le Wortlaut 491 interdit que ses mp4 entrent dans le dépôt. L'annulation de la vidéo (§0) clôt la question pour ce lot : la matière des scènes par module est le REGISTRE, pas le film.
+Les fichiers nommés dans l'ordre de départ du lot (`scripts/handbuch/video-*`, `docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md`, le film « Eine Woche mit Josan ») n'existent dans AUCUNE branche de ce dépôt (mesuré sur les 177 branches distantes) : d'après les Wortlaut 486, 491 et 493, la chaîne du film vit dans l'arbre séparé `josan-video` sur la machine de Proprietaire, et le Wortlaut 491 interdit que ses mp4 entrent dans le dépôt. L'annulation de la vidéo (§0) clôt la question pour ce lot : la matière des scènes par module est le REGISTRE, pas le film.
 
 ## 2 La mécanique d'animation retenue : du code, poids ~0
 

@@ -9,7 +9,7 @@ import { dateLabel, DAYS_S } from "../../lib/dates.js";
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../lib/export/dokument.js";
 import { exEuro, exStundenDez, dateiName } from "../../lib/export/brand.js";
 import { periodeLabel, stundenDez, stundenDezSumme } from "./logic.js";
-import { aufstockungAn, aufstockungSumme, mitAufstockung } from "./aufstockungSpalte.js";
+import { aufstockungAn, aufstockungSumme, mitAufstockung } from "./aufstockungSpalte.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "./bruttoHinweis.js";   // P24 (lohn:brutto_hinweis)
 
 const leer = "-";
 
@@ -47,7 +47,7 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
     meta: [
       [tt("Mitarbeiter"), name],
       [tt("Zeitraum"), zeitraum],
-      [tt("Ansicht"), tt(periodeLabel(periode))],
+      [tt("Ansicht"), tt(periodeLabel(periode))], ...(bruttoHinweisAn() ? [[tt("Hinweis"), tt(LOHN_BRUTTO_HINWEIS)]] : []),   // P24 (K18.25) : AUS = la ligne d'avant
     ],
     dateiname: dateiName("Mitarbeiter-Verlauf", "pdf", `${name}-${periode}`),
     bloecke: [

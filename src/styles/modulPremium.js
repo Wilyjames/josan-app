@@ -185,6 +185,9 @@ export const MODUL_PREMIUM_CSS = `
 /* — 10.11.2026 · Mietmaterial (MaterialMiete.jsx) : Karten im Raster, Formular in Spalten, Tabelle als Karten am Telefon — */
 .mat-miete{display:flex;flex-direction:column;gap:14px;min-width:0}
 .mat-miete-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+/* Audit 05.12 (M11, D7, décision M3) : la bulle de l'assistant (.jd-knopf, fixe en bas à droite, ~56 px) couvrait
+   « + Mietmaterial erfassen », aligné à droite. La barre garde à droite la place de la bulle — à toute hauteur de défilement. */
+.mat-miete-leiste{padding-inline-end:calc(56px + var(--sp-2))}
 .mat-miete-zahlen{margin-top:12px}
 .mat-miete-alarm ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .mat-miete-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
@@ -210,6 +213,7 @@ export const MODUL_PREMIUM_CSS = `
 .mat-miete-neben-zeile{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 .mat-miete-neben-zeile>input:nth-of-type(2){grid-column:1/-1;grid-row:2}
 .mat-miete-leiste>.btn-dark{width:100%}
+.mat-miete-leiste{padding-inline-end:calc(48px + var(--sp-2))}
 .mat-miete-knoepfe>button{flex:1 1 auto}
 }
 `;

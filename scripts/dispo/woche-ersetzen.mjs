@@ -2,7 +2,7 @@
 //  WORTLAUT 527 : UNE SEMAINE DU PLAN REMPLACÉE PAR SON ONGLET DU CLASSEUR,
 //  SELON LES EXIGENCES DE L'APPLICATION.
 //
-//  Wilfrid, CEO, 09.10.2026 : « dsponieren ce plan dans le KW 42. adapte et
+//  Proprietaire, CEO, 09.10.2026 : « dsponieren ce plan dans le KW 42. adapte et
 //  n oublie aucune info..,,le kw42 doit a 100% entprechen ce plan », puis
 //  « corrige », puis « u dois le faire selon les aufforderung de l app ».
 //
@@ -17,7 +17,7 @@
 //  clause 433 l'a fait le 07.10 pour les KW 41 et 42.
 //
 //  CE QUE L'APPLICATION EXIGE EN PLUS, et qui fait « adapter » :
-//    ① les noms déjà tranchés par Wilfrid (clause 432) ;
+//    ① les noms déjà tranchés par Proprietaire (clause 432) ;
 //    ② chaque nom rattaché à sa fiche par la règle de la maison (n°321, n°343,
 //       n°345), parce que la porte du planning refuse un nom sans fiche et
 //       que la paie retrouve l'homme par son nom ;
@@ -32,7 +32,7 @@
 //    · PHOTO `backup:woche-ersetzen:<ts>` dans la base, insérée puis relue ;
 //    · COMPARE-AND-SWAP sur la version lue ; TRACE au Verlauf ;
 //    · RETOUR : `--wiederherstellen=<ts> --anwenden`.
-//  L'écriture en production est jouée par Wilfrid lui-même, comme pour 377
+//  L'écriture en production est jouée par Proprietaire lui-même, comme pour 377
 //  et 515.
 //
 //  USAGE
@@ -93,7 +93,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, inNamenListe, namenTabellenAusZeilen, IMPORT_KONFIG_SQL, IMPORT_NAMEN_KEY } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen, schreibReihenfolge } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
@@ -130,7 +130,7 @@ export function dateiSql(daten) {
   const d = daten && typeof daten === "object" ? daten : {};
   const literal = (x) => x.replace(/''/g, "'");
   return async (_welt, query) => {
-    const q = String(query);
+    const q = String(query); if (q === IMPORT_KONFIG_SQL) return Array.isArray(d.app_config) ? d.app_config : [];   // NOMS-A : la carte app_config du fichier, sinon aucune ligne = AUS
     const k = new RegExp(`^select value, version from ${APP_STATE.replace(".", "\\.")} where key = '((?:[^']|'')*)'$`).exec(q.trim());
     if (k) {
       const schluessel = literal(k[1]);
@@ -154,7 +154,7 @@ export function schluesselListe(tag) {
   return { appState: [...new Set(["plan:index", "app:stammdaten", `plan:week:${tag}`, ...umschluesselnZuLesen(tag)])],
     //  Le plan à blanc n'appelle aucune RPC : plan_woche_lesen n'est appelée
     //  que par l'écriture des tables (--anwenden), refusée avec --lesen-aus.
-    rpc: [] };
+    rpc: [], appConfig: [IMPORT_NAMEN_KEY] };   // NOMS-A : la seule lecture d'app_config (IMPORT_KONFIG_SQL) ; l'interrupteur est DANS cette ligne (an:true)
 }
 
 async function lesen(welt, key) {
@@ -368,7 +368,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   if (!klassor) { console.error("REFUS : --klassor=<chemin du classeur> est obligatoire."); process.exit(2); }
 
   //  ① LE CLASSEUR, lu avant de toucher au monde. Son heure s'imprime : le
-  //     07.10, un classeur lu pendant que Wilfrid l'enregistrait a donné un
+  //     07.10, un classeur lu pendant que Proprietaire l'enregistrait a donné un
   //     plan de 7 Kästen et une écriture de 11.
   let wb, mtime;
   let klassorSha256;
@@ -413,19 +413,19 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   //  ⑤ LE PLAN : le classeur, puis les trois exigences de l'application.
   const alt = unpackWeek(jsonOderNull(jetzt.value) || {});
   const neu = unpackWeek(packWeek(ausKlassor.week));
-  const entschieden = namenAnwenden(neu);
+  const NT = namenTabellenAusZeilen(await importKonfigLesen(SQL, welt));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
   //  06.11.2026 (okt-entscheidungen) : le matériel décidé prend le nom et
   //  l'identifiant du Lager ; le texte qui n'a pas de champ est gardé et dit.
   const material = materialAnwenden(neu);
   //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
   //  case qui la nomme reçoive son identifiant par la règle commune.
-  const neueFiches = fichenPlanen(mitarbeiter, uidQuelle);
+  const neueFiches = fichenPlanen(mitarbeiter, uidQuelle, NT.fichesAnlegen);
   //  09.10.2026, classeur (8) : « prendre tous les noms ». Les noms qui
   //  restaient sans fiche sont reliés (une seule fiche proche) ou reçoivent
   //  leur fiche, AVANT l'écriture de la semaine. Voir alleNamenAufloesen.
-  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uidQuelle);
+  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uidQuelle, { tabellen: NT });
   neueFiches.push(...aufgeloest.neueFiches);
-  const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
+  const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches], NT);
   const sids = sidsUebernehmen(alt, neu);
   //  OKT-UMSCHLÜSSELN : la semaine finale (jours partiels) et le recalage des
   //  clés positionnelles, lus dans le MÊME monde, avec leur version.
@@ -456,20 +456,20 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   console.log(`  avant    : ${vorher.kaesten} Kästen, ${vorher.schichten} Schichten, ${vorher.personen} affectations, ${vorher.material} matériels, ${vorher.zellenMitId} cases avec identifiant`);
   console.log(`  après    : ${nachher.kaesten} Kästen, ${nachher.schichten} Schichten, ${nachher.personen} affectations, ${nachher.material} matériels, ${nachher.zellenMitId} cases avec identifiant`);
   console.log(`  Baustellen après : ${nachher.baustellen.join(" · ")}`);
-  console.log(`\n  NOMS TRANCHÉS par Wilfrid (${entschieden.length} cases) :`);
+  console.log(`\n  NOMS TRANCHÉS par Proprietaire (${entschieden.length} cases) :`);
   for (const n of entschieden) console.log(`    · Kasten ${n.bi}, jour ${n.d}, ${n.feld} : « ${n.von} » → « ${n.nach} »`);
   const nachArt = (a) => namen.filter((n) => n.art === a);
   console.log(`\n  NOMS RATTACHÉS À LEUR FICHE (${fiches(namen, "gleich")} égaux, ${fiches(namen, "umgestellt")} réordonnés, ${fiches(namen, "schon-entschieden")} déjà tranchés) :`);
   for (const n of [...nachArt("gleich"), ...nachArt("umgestellt"), ...nachArt("schon-entschieden")])
     console.log(`    · ${n.art.padEnd(17)} « ${n.roh} » → « ${n.nach} » (${n.maId}) × ${n.zellen}`);
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
-  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid (${offen.length}) :`);
+  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Proprietaire (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
   console.log(`\n  NOMS SANS FICHE PAR DÉCISION (06.11), cases laissées telles que le classeur les écrit (${aufgeloest.ohneFiche.length}) :`);
   for (const o of aufgeloest.ohneFiche) console.log(`    ! « ${o.roh} » × ${o.zellen}`);
-  const offenDecide = offen.filter((n) => istOffenBleiben(n.roh));
+  const offenDecide = offen.filter((n) => inNamenListe(NT.offenBleiben, n.roh));
   console.log(`\n  NOMS LAISSÉS OUVERTS PAR DÉCISION (06.11), sans fiche (${offenDecide.length}) :`);
   for (const n of offenDecide) console.log(`    ! « ${n.roh} » × ${n.zellen}`);
   console.log(`\n  MATÉRIEL RATTACHÉ AU LAGER (06.11) (${material.treffer.length}) :`);
@@ -668,10 +668,10 @@ export function verlaufSpuren({ neueFiches, tag, klassor, ausKlassor, vorher, na
   const spuren = [];
   //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
   for (const f of neueFiches) spuren.push({ ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
-    vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" });
+    vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Proprietaire du 09.10.2026" }), domaene: "stammdaten" });
   if (woche) spuren.push(verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: String(klassor).split(/[\\/]/).pop().slice(0, 200) },
     details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
-    grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
+    grund: "Wortlaut 527, ordre de Proprietaire du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
   if (geplant.length) {
     const sorted = [...geplant].sort();
     const ref = { tags: [tag], familien: sorted.length, hash: createHash("sha256").update(sorted.join("\n")).digest("hex").slice(0, 12) };
@@ -703,6 +703,18 @@ async function tabellenNachziehen(welt, tag, gepackt, akteurId) {
 // ------------------------------------------------------------
 //  06.11.2026 (étape 6) — LA VISIBILITÉ, LA RELECTURE.
 // ------------------------------------------------------------
+/** hf/1129b (M5 cka4) : la lecture IMPORT_KONFIG_SQL (NOMS-A) se fait AVANT toute écriture ; un compte
+ *  sans droit sur app_config est un REFUS propre (rc 2), pas une exception brute. Rien n'est écrit. */
+export async function importKonfigLesen(sqlFn, welt) {
+  try { return await sqlFn(welt, IMPORT_KONFIG_SQL); }
+  catch (e) {
+    let rolle = "?";
+    try { const r = (await sqlFn(welt, "select current_user::text as rolle"))[0]; if (r && r.rolle) rolle = r.rolle; } catch { /* le nom reste « ? » */ }
+    console.error(`REFUS : app_config illisible pour ${rolle} (${e && e.message ? e.message : e}). Rien n'est écrit.`);
+    process.exit(2);
+  }
+}
+
 /** Le compte qui parle à la base voit-il TOUTE app_state ? Preuve : droit de
  *  lecture, et RLS contournée (superuser / bypassrls) ou absente. */
 export const SICHT_SQL = "select current_user::text as rolle, coalesce((select rolsuper or rolbypassrls from pg_catalog.pg_roles where rolname = current_user), false) as umgeht_rls, "

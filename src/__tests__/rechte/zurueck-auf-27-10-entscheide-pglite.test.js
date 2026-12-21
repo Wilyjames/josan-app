@@ -32,7 +32,7 @@
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT, DOKU_MINEURS, LOT_L_1111 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT, DOKU_MINEURS, LOT_L_1111, UK_PROBLEME_1112, P60B_BUERO_1119 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
@@ -159,12 +159,38 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(await W.psr()).toEqual(W.SH.psr);
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
-    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && !LOT_L_1111.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
+    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && !LOT_L_1111.includes(k) && !UK_PROBLEME_1112.includes(k) && !P60B_BUERO_1119.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
-    const NACH_STICHTAG_ENGER = ["state:notation", ...LOT_L_1111];   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
-    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : "LOT L 11.11.2026");
+    const NACH_STICHTAG_ENGER = ["state:notation", "state:fuelreq", ...LOT_L_1111];   // train 33 : + state:fuelreq (20261111422100, S-FLOTTE-03)   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k) && k !== "state:antraege" && k !== "app:stammdaten") expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);   // state:antraege : acte de registre 17.11 ci-dessous ; app:stammdaten : acte de registre 24.11 ci-dessous
+    // ACTE DE REGISTRE (HOTFIX 24.11.2026, ordre direct du propriétaire) — 20261124130000 déplace APRÈS le Stichtag le seul chemin
+    // mitarbeiter[*fremd].vertrag (la Vertragsart, aucun montant) de la règle « lohn.betraege_lesen|personal.select|mitarbeiter.write »
+    // vers une règle à lui, ouverte en plus à plan.anlegen, et ajoute une phrase de notiz. Le Rückweg ne la défait pas.
+    // Remis à sa place (le ROLLBACK de la migration, mot pour mot) et la phrase ôtée, app:stammdaten est le Stichtag à l'identique.
+    { const ist = sch["C1.b"]["app:stammdaten"];
+      const ALT = "lohn.betraege_lesen|personal.select|mitarbeiter.write", NEU = ALT + "|plan.anlegen", VERTRAG = ["mitarbeiter", "*fremd", "vertrag"];
+      const neu = (ist.spec.ohne || []).filter((r) => r && r.recht === NEU);
+      expect(neu).toEqual([{ recht: NEU, pfade: [VERTRAG] }]);
+      const ohne = ist.spec.ohne.filter((r) => !(r && r.recht === NEU)).map((r) => {
+        if (!r || r.recht !== ALT) return r;
+        expect(r.pfade.some((p) => JSON.stringify(p) === JSON.stringify(VERTRAG))).toBe(false);
+        const i = r.pfade.findIndex((p) => JSON.stringify(p) === JSON.stringify(["mitarbeiter", "*fremd", "steuerklasse"]));
+        expect(i).toBeGreaterThanOrEqual(0);
+        return { ...r, pfade: [...r.pfade.slice(0, i + 1), VERTRAG, ...r.pfade.slice(i + 1)] };
+      });
+      const ohne1124 = { ...ist, spec: { ...ist.spec, ohne }, notiz: String(ist.notiz).replace(/ · 24\.11\.2026 HOTFIX : mitarbeiter\[\*fremd\]\.vertrag \(Vertragsart\) lisible aussi par plan\.anlegen \(Einsatzleiter, Planung nach Vertrag\)\.$/, "") };
+      expect(["app:stammdaten", ohneDispo(ohne1124)]).toEqual(["app:stammdaten", W.S27.schalter["C1.b"]["app:stammdaten"]]); }
+    // ACTE DE REGISTRE (17.11.2026, décision de M6) — 20261118090000 (le motif d'un Antrag reste à son auteur et à son décideur)
+    // resserre APRÈS le Stichtag state:antraege : elle n'ajoute QUE trois règles « ohne » marquées motiv1117 (urlaub, gespraech,
+    // sonstige ; jetons antraege.motiv_*, sautées tant que read_from["antraege:motiv_nur_entscheider"] n'est pas « an »).
+    // Le Rückweg ne les retire pas. Ôtées ces trois règles, state:antraege est le Stichtag à l'identique.
+    { const ist = sch["C1.b"]["state:antraege"];
+      const motiv = (ist.spec.ohne || []).filter((r) => r && r.motiv1117);
+      expect(motiv.map((r) => [r.wenn && r.wenn.typ, r.recht, r.durch])).toEqual([["urlaub", "antraege.motiv_urlaub", "state:antraege"], ["gespraech", "antraege.motiv_sonstige", "state:antraege"], ["sonstige", "antraege.motiv_sonstige", "state:antraege"]]);
+      const ohneMotiv = { ...ist, spec: { ...ist.spec, ohne: ist.spec.ohne.filter((r) => !(r && r.motiv1117)) } };
+      expect(["state:antraege", ohneDispo(ohneMotiv)]).toEqual(["state:antraege", W.S27.schalter["C1.b"]["state:antraege"]]); }
+    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : k === "state:fuelreq" ? "(20261111422100)" : "LOT L 11.11.2026");
     // A.mig (train 32) : la note ne suffit pas — lot L n'ajoute QUE la part « ma » (statut seul) et sa clé d'interrupteur ;
     // ôtées ces deux clés et la phrase « LOT L », state:monatsabschluss est le Stichtag (à L-D1 près), à l'identique.
     { const ist = sch["C1.b"]["state:monatsabschluss"];
@@ -173,11 +199,21 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
       const s = { ...ist.spec }; delete s.ma; delete s.ma_schalter;
       const ohneLotL = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · LOT L 11\.11\.2026 : .*$/, "") };
       expect(["state:monatsabschluss", ohneDispo(ohneLotL)]).toEqual(["state:monatsabschluss", W.S27.schalter["C1.b"]["state:monatsabschluss"]]); }
+    // ACTE DE REGISTRE (A.mig, 12.11.2026, train 33 ; modèle t24) — 20261111422100 (S-FLOTTE-03 / P023-D1) resserre APRÈS le Stichtag
+    // state:fuelreq : elle n'ajoute QUE la clé « einsatzleitung_ohne » (lue par app_state_eigen_spec_von seulement pour l'Einsatzleitung,
+    // derrière kraftstoff:geld_einsatzleitung_maske) et une phrase de notiz. Le Rückweg ne la rouvre pas. Ôtées cette clé et cette phrase,
+    // state:fuelreq est le Stichtag à l'identique ; aucune autre assertion n'est touchée.
+    { const ist = sch["C1.b"]["state:fuelreq"];
+      expect(Array.isArray(ist.spec.einsatzleitung_ohne) && ist.spec.einsatzleitung_ohne.length > 0).toBe(true);
+      expect("ma" in ist.spec).toBe(false);
+      const s = { ...ist.spec }; delete s.einsatzleitung_ohne; s.teile = (s.teile || []).filter((t) => t.feld !== "wochenArchiv");   // M2.reste-non-fait (20261112431150, Wortlaut 523 ①) : la part MA reçoit APRÈS le Stichtag le seul teil « wochenArchiv » (ses semaines archivées, lecture seule) ; sa phrase de notiz suit celle de 422100 (ôtée par la même expression) ; le reste : le Stichtag à l'identique
+      const ohne422100 = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · S-FLOTTE-03 \/ P023-D1 11\.11\.2026 \(20261111422100\) : .*$/, "") };
+      expect(["state:fuelreq", ohneDispo(ohne422100)]).toEqual(["state:fuelreq", W.S27.schalter["C1.b"]["state:fuelreq"]]); }
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
     expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"])).sort())
-      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT, ...DOKU_MINEURS].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200)
+      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT, ...DOKU_MINEURS, ...UK_PROBLEME_1112, ...P60B_BUERO_1119, "state:lohnfreigabe"].sort());   // T45.3 19.11 : + state:buero (20261119100100, part MA née après le Stichtag)   // M1.ba-01 12.11 : + state:unterkunft_probleme (20261113432590 ex-418420, clé née après le Stichtag)   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200) ; 14.11.2026 P04 (L-D7 v2, 20261113433000, décision M4 13:37Z) : la ligne state:lohnfreigabe naît APRÈS le Stichtag — même cas que QCM C3 b (buerokonfig, bueroabschluss) : le Rückweg la laisse   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200)
     expect(sch["C1.d.2"]).toEqual(W.S27.schalter["C1.d.2"]);
     expect(sch["C1.d.5"]).toEqual(W.S27.schalter["C1.d.5"]);
   });

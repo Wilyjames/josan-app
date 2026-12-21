@@ -1,0 +1,43 @@
+diff --git a/src/modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js b/src/modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js
+index bb3722a55d..171c310ab8 100644
+--- a/src/modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js
++++ b/src/modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js
+@@ -20,7 +20,7 @@ export function wocheKw51() {
+     spur: extra.spur || "",
+     addr: "Hauptstraße 9, Kassel",
+   });
+-  const per = (eintraege) => ({ perDay: tage(7, (d) => (eintraege[d] ? { abgerechnet: "X", funktion: "SiPo", ...eintraege[d] } : {})) });
++  const per = (eintraege) => ({ perDay: tage(7, (d) => (eintraege[d] ? { funktion: "SiPo", ...eintraege[d], abgerechnet: eintraege[d].gemeldet, ...(eintraege[d].maId ? { abMaId: eintraege[d].maId } : {}) } : {})) });
+   return [{ tag: "w51", monday: "2026-12-14", blocks: [
+     block("BS Nord", [0, 1, 2], { pers: [per({ 0: { maId: "m1", gemeldet: "Anna Muster" }, 1: { gemeldet: "Bert Beispiel" } })],
+       days: (d) => ({ ln: d === 0 ? "eingereicht" : d === 1 ? "abgelehnt" : "", anr: "A-100" }) }),
+diff --git a/src/modules/planspiel1215/lesen/innen/_schichten.js b/src/modules/planspiel1215/lesen/innen/_schichten.js
+index b3b7eddcdf..9c9b9c02d4 100644
+--- a/src/modules/planspiel1215/lesen/innen/_schichten.js
++++ b/src/modules/planspiel1215/lesen/innen/_schichten.js
+@@ -58,7 +58,7 @@ export function schichtenAusWeeks(weeks, { sperren = null, baustellen = null, mi
+         for (const r of liste(b.pers)) {
+           const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null;
+           if (!p) continue;
+-          const id = txt(p.maId) || idVonName.get(norm(p.gemeldet)) || null;
++          const ab = typeof p.abgerechnet === "string" ? txt(p.abgerechnet) : "", id = (ab ? txt(p.abMaId) : txt(p.maId)) || idVonName.get(norm(ab || p.gemeldet)) || null;   // Wortlaut 436 : abgerechnet d'abord (abgerechnet ↔ abMaId, gemeldet ↔ maId)
+           if (id && !ids.includes(id)) ids.push(id);
+         }
+         if (!ids.length) aus.push({ ...basis, ma: null, abwesend: SP ? false : null });
+diff --git a/src/modules/planspiel1215/lesen/innen/wochenplan.js b/src/modules/planspiel1215/lesen/innen/wochenplan.js
+index 00142ed818..def4e0d883 100644
+--- a/src/modules/planspiel1215/lesen/innen/wochenplan.js
++++ b/src/modules/planspiel1215/lesen/innen/wochenplan.js
+@@ -91,8 +91,10 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
+       const leute = [];
+       for (const r of liste(b.pers)) {
+         const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null;
+-        if (!p || !(txt(p.maId) || txt(p.gemeldet))) continue;
+-        leute.push({ maId: txt(p.maId) || idVonName.get(norm(p.gemeldet)) || null, name: txt(p.gemeldet) });
++        if (!p) continue;
++        const ab = typeof p.abgerechnet === "string" ? txt(p.abgerechnet) : "", name = ab || txt(p.gemeldet), mid = ab ? txt(p.abMaId) : txt(p.maId);   // Wortlaut 436 : abgerechnet d'abord (abgerechnet ↔ abMaId, gemeldet ↔ maId)
++        if (!(mid || name)) continue;
++        leute.push({ maId: mid || idVonName.get(norm(name)) || null, name });
+       }
+       const st = storniert(day);
+       const luecke = !st && leute.length === 0;

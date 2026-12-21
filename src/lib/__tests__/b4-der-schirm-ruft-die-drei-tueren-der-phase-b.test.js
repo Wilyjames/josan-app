@@ -52,9 +52,10 @@ import { unbekannteZellen, darfBestaetigen, zellenSchluessel,
   hinweisSetzen } from "../../modules/einsatzsteuerung/zusatz.js";
 import ImportVorschau from "../../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
-const APP = lire("src/legacy/App.jsx");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  Le classeur inventé — la grammaire de la Dispo, aucun vrai nom.
@@ -331,7 +332,7 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(bloc[0], "…et la règle du Zusatz vide aussi").toContain("zusatzLeer");
     expect(APP).toContain("const zz=zusatzZusammenfassen(D.z);");
     expect(APP).toContain("onClick={()=>setZDetail({bi,d})}");
-    expect(APP).toContain("import SchichtDetail from \"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"");
+    expect(APP).toContain("const SchichtDetail=faul(()=>import(\"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"));");   // u-app1-f : L-PERF-C2 ② — le même écran, chargé à la demande
     // L'état vide DIT POURQUOI — il n'affiche pas un tiret.
     expect(APP).toContain("Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.");
   });
@@ -385,7 +386,7 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(corps).toContain("const gelesen=dispoLesen(wb,{von,bis});");
     expect(corps).toContain("setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:\"\",von,bis,datei:fnameRoh});");
     expect(corps, "un échec de lecture doit écrire son motif, jamais disparaître")
-      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:String\(/);
+      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:klartextBreit\(String\(/);   // T44-I1 : le motif passe par klartextBreit (AUS = identité)
     const iLaedt = corps.indexOf("laedt:true");
     const iLesen = corps.indexOf("const gelesen=dispoLesen(");
     expect(iLaedt, "l'écran s'ouvre AVANT la lecture").toBeGreaterThan(0);

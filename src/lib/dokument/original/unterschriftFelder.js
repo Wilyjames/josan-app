@@ -2,7 +2,7 @@
 //  02.10.2026 — OÙ SE POSE LE TRAIT DE CHAQUE SIGNATAIRE, SUR LA FEUILLE.
 //
 //  Ces rectangles étaient écrits EN DUR dans les appels `s.bild` qui peignent
-//  le PDF (`original/lnw.js`). Wilfrid veut que le Bauüberwacher signe SUR le
+//  le PDF (`original/lnw.js`). Proprietaire veut que le Bauüberwacher signe SUR le
 //  template, à l'endroit indiqué : l'écran doit poser son calque exactement
 //  là où le PDF posera le trait. Deux lecteurs, une seule table : recopier ces
 //  chiffres à l'écran ferait deux vérités, et la seconde s'écarterait au
@@ -31,7 +31,7 @@ export const UNTERSCHRIFT_FELDER = Object.freeze({
     auftraggeber: Object.freeze({ x: 690, y: 448.5, w: 41, h: 17 }),
     vorgesetzter: Object.freeze({ x: 678, y: 51, w: 122, h: 26 }),
   }),
-  // 06.10.2026 — Wilfrid : « de même pour les Checklisten et la Baustelle-
+  // 06.10.2026 — Proprietaire : « de même pour les Checklisten et la Baustelle-
   // kontrolle ». Les rectangles sont ceux que `original/checkliste.js` et
   // `original/kontrolle.js` peignaient en dur ; ils les lisent ici désormais.
   // La Checkliste : trois cases côte à côte en bas de la page 1.

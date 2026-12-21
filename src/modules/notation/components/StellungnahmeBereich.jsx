@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 04.09.2026, règle (1) de Wilfrid : `stellungnahmeLoeschenMitFrage` est la GARDE de ce 🗑 (la question posée avant `stellungnahmeLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. Même patron que todo/TodoEcke.jsx:210. */
+/* eslint-disable react-refresh/only-export-components -- 04.09.2026, règle (1) de Proprietaire : `stellungnahmeLoeschenMitFrage` est la GARDE de ce 🗑 (la question posée avant `stellungnahmeLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. Même patron que todo/TodoEcke.jsx:210. */
 // ============================================================
 //  StellungnahmeBereich — écran « Notation & Stellungnahme » (P5 §2.6).
 //    · Stellungnahme erfassen : Baustelle + Mitarbeiter CONCERNÉ(s).
@@ -11,15 +11,15 @@
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 // 05.09.2026 — S65 : toute date de la maison passe par le champ de la maison.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { useNotation } from "../hooks.js";
-import { notationRepository } from "../repository.js";
+import { notationRepository } from "../repository.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import NotationFakten from "../../zwillingRegler/q2/NotationFakten.jsx"; import NotationZwilling from "../../zwillingRegler/verhalten/NotationZwilling.jsx";   // Z1 Q2 6.V4 (AUS : rien) · ligne 202 : aussi sous zwilling:modul_verhalten_1213
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
@@ -29,7 +29,7 @@ import {
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
   darfNoteKorrigieren, regelZahl,
   // 05.09.2026 — S75 : la porte du PREMIER point (voir plus bas).
-  ohneBewertung,
+  ohneBewertung, objektivAnzeige,
 } from "../logic.js";
 // n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
 // pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
@@ -37,7 +37,7 @@ import {
 import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
 // R33 : l'écriture de la vue suit la matrice (`schreiben.notation`) — le
 // Teamleiter garde la VUE, il a perdu l'écriture le 24.10 (roles.js).
-import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { NOTATION_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** La clef d'idempotence d'un envoi de point objectif — une par (homme,
  *  motif), frappee au premier clic. Au MODULE : le corps d'un composant ne
@@ -244,7 +244,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
           try { await onSave(r); toast && toast("✓ " + tt("Bewertungsregeln gespeichert")); setOffen(false); }
           catch (e) { toast && toast(tt(e.message), "err"); }
         }}>{tt("Speichern")}</button>
-        {/* 04.09.2026 — RÈGLE (1) DE WILFRID. Ce bouton remet le barème de
+        {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE. Ce bouton remet le barème de
             TOUTE LA MAISON au standard : les réglages propres de l'entreprise
             disparaissent d'un clic. Acte « qui emporte beaucoup » → question,
             rouge, phrase d'irréversibilité ET mot à saisir.
@@ -340,7 +340,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort, nurLesen 
         title={antwort ? tt("Stellungnahme beantwortet") : tt("Antwort steht aus")}>
         {antwort ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
       {stand.delta != null && <span className="kf-chip rot">{stand.delta}</span>}
-      {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
+      {stand.widerspruch && <Hinweis label={tt("Entscheidung und Note stimmen nicht überein")} className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</Hinweis>}
       {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
       {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
       <span className="grow" />
@@ -512,7 +512,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
 }
 
 // ============================================================
-//  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UNE STELLUNGNAHME.
+//  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE · EFFACER UNE STELLUNGNAHME.
 //  (audit CONFIRMATION AVANT L'IRRÉVERSIBLE, A1-25 : « Rien du tout, et le
 //  geste efface aussi les `bewertungEreignisse` (malus de note) attachés ».)
 //
@@ -572,8 +572,8 @@ export function VorschlagZeile({ v, name, onEntscheiden, nurLesen = false }) {
           n'est décidé, la note de cet homme n'a pas bougé d'un point. */}
       <span className={"kf-chip " + (delta > 0 ? "gruen" : "rot")}>
         {delta > 0 ? "+" + delta : delta}</span>
-      <span className="kf-chip orange" title={tt("Check-in")}>
-        {minuten > 0 ? "+" + minuten + "′" : "0′"}</span>
+      {v.quelle && v.quelle !== "puenktlichkeit" ? <span className="fns">{v.notiz}</span> : <span className="kf-chip orange" title={tt("Check-in")}>
+        {minuten > 0 ? "+" + minuten + "′" : "0′"}</span>}{/* Z1 Q2 6.V4 : un fait proposé dit son fait, pas un check-in (ponctualité : la ligne d'hier) */}
       {v.baustelle && <span className="fns">{v.baustelle}</span>}
       <span className="fns">{tagLbl(v.am || v.createdAt)}</span>
       <span className="grow" />
@@ -655,7 +655,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   // 05.09.2026 — décision n°20 : ce que la machine a constaté et que personne
   // n'a encore tranché. La règle de tri vit dans `logic.js` (les plus récentes
   // d'abord) — l'écran ne s'en refait pas une seconde.
-  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]);
+  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]); useSinnMelden("notation", notationKonstate, no.laedt === false ? { vorschlaege: offeneVs, stellungnahmen: offen } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part ; seuls des nombres partent)
   // Le barème réglé par l'entreprise — toujours complété par le standard.
   const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
   const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);
@@ -798,10 +798,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium,
               §7). Le mot ne bouge pas : la surface, elle, dit « rien ici ». */}
           {!offen.length && !form &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📝</span>
               {tt("Keine offenen Stellungnahmen.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {offen.map((s) => (
               <div key={s.id} className="kf-item rot" data-notation-key={s.id}>
@@ -861,7 +861,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       </section>
 
       {/* ============================================================
-          05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ RECO : « Pünktlichkeit
+          05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ RECO : « Pünktlichkeit
           — PROPOSITION PUIS DÉCISION HUMAINE ».
 
           La porte était écrite (repository `puenktlichkeitBuchen` ne pose plus
@@ -878,7 +878,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           sont devenues des points de note et se reprennent là où les points se
           reprennent (`NotenPosten`, ↺ Zurücknehmen), jamais deux portes pour
           le même geste. ============================================================ */}
-      {offeneVs.length > 0 && (
+      {q2An() ? <NotationFakten notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} /> : <NotationZwilling notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} />}{offeneVs.length > 0 && (
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("Notenpunkt vorgeschlagen")} ({offeneVs.length})</span>
@@ -898,12 +898,12 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-h"><span className="sec-n">{secIkone("★")}</span>
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>
+          {(() => { try { return schalterAn("notation:hilfe_objektiv"); } catch { return false; } })() ? <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote, laufend aus den Antworten gerechnet. LN-Termintreue, Tankbelege und Dokumente zählen nur, wenn sie hier per Knopf gebucht werden.")}</div> : <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>}{/* P85 · QCM K27.3b : texte corrigé sous Schalter notation:hilfe_objektiv EIN ; AUS = texte d'hier */}
           {!noten.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
               {tt("Noch keine Bewertungen.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
               // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui
@@ -928,7 +928,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   {/* n°201 : la note objective CALCULÉE passe devant celle
                       déduite d'événements — c'est elle que le Wortlaut
                       demande. À défaut, l'ancienne reste. */}
-                  <NoteChip wert={objektivLive != null ? objektivLive : n.objektiv} label={tt("objektiv")} regeln={regeln} />
+                  <NoteChip wert={objektivAnzeige(objektivLive, n)} label={tt("objektiv")} regeln={regeln} />{/* AUDIT2-1113 A2-gestes-08 : AUS = objektivLive ?? n.objektiv, au bit près */}
                   {quote != null && (
                     <span className="kf-chip grau st-quelle"
                       title={tt(quelleLabel("bestaetigungs_quote"))}>
@@ -992,7 +992,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
             <span className="sec-t">{tt("ERLEDIGT")} ({erledigt.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
-            {/* 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-18. La carte
+            {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE, relevé C-18. La carte
                 « erledigt » ne montrait QUE le titre, la Baustelle et le
                 statut : le texte de l'affaire, les hommes nommés et la
                 Schuldfrage — que la MÊME Stellungnahme affichait tant qu'elle

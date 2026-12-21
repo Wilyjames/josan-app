@@ -14,7 +14,7 @@
 //  unique de vérité) : on ne redéfinit rien, on ré-exporte.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, dayDate } from "../../lib/dates.js";
 import {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
@@ -27,7 +27,7 @@ import {
   // ré-exportés ici comme tout le reste : une seule source de vérité.
   bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
 } from "../koordination/logic.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../data/backendFlag.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-14 : schalterAn
 
 export {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
@@ -48,7 +48,7 @@ const MONATE_LANG = [
  *  ou besitzerId == mon compte. */
 export function meineTodos(todos, { rolle, id } = {}) {
   return (todos || []).filter((t) =>
-    (rolle && t.besitzerRolle === rolle) ||
+    (rolle && t.besitzerRolle === rolle && !nurDiePerson(t)) ||   // AUDIT2-1113 A2-gestes-14 (AUS) : la tâche Team d'UNE personne n'est que chez elle
     (id && t.besitzerId === id));
 }
 
@@ -56,7 +56,7 @@ export function meineTodos(todos, { rolle, id } = {}) {
 // ============================================================
 //  29.09.2026 — MISSION D2 (F6) : « LE CALENDRIER LIT LA FRIST OPPOSABLE ».
 //
-//  CE QUI ÉTAIT MESURÉ. La décision 22 de Wilfrid (05.09, S64) a tranché
+//  CE QUI ÉTAIT MESURÉ. La décision 22 de Proprietaire (05.09, S64) a tranché
 //  qu'une Aufgabe porte DEUX dates — celle que le demandeur a écrite et
 //  celle que le porteur a proposée et que le demandeur a ACCEPTÉE — et que
 //  c'est la seconde qui est opposable « aux compteurs et au tri ». Elle l'est
@@ -320,6 +320,28 @@ function inhaltsRef(x) {
 }
 const vorschlagKeyFuer = (praefix, ref, x, rang) =>
   praefix + (clean(ref) || "#" + (inhaltsRef(x) || rang));
+
+/** « Rechnung fehlt » (TB C2, 26.11) : la règle de TodoEcke.useVorschlaege, MOT POUR MOT, pour la règle
+ *  `rechnung_fehlt` de la file. TodoEcke garde son bloc (le fichier est épinglé ligne à ligne par
+ *  tb-ersatz-bericht-tag) ; le banc c2-regeln.test.js ⑥ compare les deux textes. Baustelle active de la semaine
+ *  OUVERTE sans RE-Haken ni Rechnungs-Nr. ; `datum` = le dernier jour actif (n154). Sans semaine : []. */
+export function rechnungOffenListe(week) {
+  const rechnungOffen = [];
+  const cl = (x) => String(x || "").trim();
+  if (week) (week.blocks || []).forEach((b, bi) => {
+    const titel = (b.titles || []).find(Boolean) || "";
+    const aktiv = (b.days || []).some((d) => cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr));
+    const hatRe = cl(b.rechnr) || (b.days || []).some((d) => String(d && d.re) === "X");
+    let letzterTag = null;
+    (b.days || []).forEach((d, di) => {
+      if (cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr)) letzterTag = di;
+    });
+    if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel,
+      key: `${week.tag}|${bi}`,
+      datum: letzterTag == null ? null : dayDate(week.monday, letzterTag) });
+  });
+  return rechnungOffen;
+}
 
 /** Dérive les tâches auto (drafts) depuis les anomalies. Chaque draft a une
  *  `vorschlagKey` STABLE (idempotence de l'übernehmen). */
@@ -602,4 +624,15 @@ export function kostenAnomalieTitel(a) {
 function montagDerWoche(ms) {
   const d = new Date(ms);
   return new Date(ms - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+}
+
+// AUDIT2-1113 · A2-gestes-14 — UNE TÂCHE TEAM DONNÉE À UNE PERSONNE N'EST QU'À ELLE (décision du propriétaire,
+// 13.11 05:00Z, choix a). Aujourd'hui `teamAufgabeAusNachricht` pose `besitzerRolle` = le rôle de la personne en plus
+// de `besitzerId` : la tâche apparaît dans le TodoEcke de TOUT son rôle, et un collègue peut la déclarer « Erledigt »,
+// alors que le panneau Team « Für mich » filtre sur la personne. Sous l'interrupteur `todo:team_person_allein`
+// (AUS = aujourd'hui) : seule la personne nommée la voit dans « Meine » et la ferme. Fiche : docs/schalter/todo-team-person-allein.md.
+export const TEAM_PERSON_ALLEIN_SCHALTER = "todo:team_person_allein";
+export function nurDiePerson(t) {
+  if (!t || t.refTabelle !== "team_nachrichten" || !clean(t.besitzerId)) return false;   // TEAM_AUFGABE_REF (teamAufgabe.js)
+  try { return schalterAn(TEAM_PERSON_ALLEIN_SCHALTER); } catch { return false; }
 }

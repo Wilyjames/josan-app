@@ -4,7 +4,7 @@
 //  (raccourci, captures), pas de flash blanc, iPhone sans installation.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { ziehenUrteil, SEUIL_PX, istInstalliert, obenAngekommen } from "../ziehenZumAktualisieren.js";
 import { vorNeuladenMerken, hinweisNehmen, UPDATE_HINWEIS_KEY } from "../updateHinweis.js";
 import { iosOhneInstallation, installHinweisZeigen } from "../../notifications/iosInstallation.js";
@@ -53,7 +53,7 @@ describe("retour de mise à jour", () => {
     expect(m).toMatch(/vorNeuladenMerken\(e\.data\.build\);[^\n]*\n\s*nachDerEingabe\(\(\) => saisieLaeuftIrgendwo\(\), \(\) => window\.location\.reload\(\)\);/);
     expect(m).toContain("const e5Start = () => { updateHinweisZeigen(); };");
   });
-  it("08.11 Wilfrid : aucun glissé du doigt ne recharge l'app (ni geste maison, ni geste natif)", () => {
+  it("08.11 Proprietaire : aucun glissé du doigt ne recharge l'app (ni geste maison, ni geste natif)", () => {
     const m = fs.readFileSync("src/main.jsx", "utf8");
     expect(m).not.toMatch(/ziehenZumAktualisierenInstallieren\(/);
     expect(m).not.toMatch(/from "\.\/modules\/pwa\/ziehenZumAktualisieren\.js"/);

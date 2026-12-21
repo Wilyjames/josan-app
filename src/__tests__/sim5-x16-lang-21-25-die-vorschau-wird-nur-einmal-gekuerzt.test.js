@@ -43,9 +43,10 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { appMitMsgsView } from "./t36/appMitMsgsView.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
-const APP = lies("src/legacy/App.jsx");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 const FEUILLE = lies("src/styles.js");
 
 /** La ligne de l'apercu, visee par son CONTENU. */

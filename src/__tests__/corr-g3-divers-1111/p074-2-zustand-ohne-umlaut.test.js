@@ -18,19 +18,19 @@ beforeEach(() => {
   setDemo(true); setGlobalDemo(false);
 });
 
-const MA = "Dorian Hellmann";   // personne inventée (demoData)
+const MA = "Enno Sandmark";   // personne inventée (demoData)
 const jetzt = Date.now();
 const mat = () => ({
   inventar: [{ id: "a-lampe", name: "Handlampe LED", kategorie: "signalmittel", einheit: "Stk", bestand: 20, mindest: 1, preis: 10 }],
   bewegungen: [{ id: "b1", typ: "ausgabe", artikelId: "a-lampe", name: "Handlampe LED", menge: 3, einheit: "Stk", baustelle: "Baustelle Nord",
-    empfaenger: MA, empfaengerId: "dorian-hellmann", wer: "Lager", zustand: "unvollstaendig", ts: new Date(jetzt - 3 * 86400000).toISOString() }],
-  rueckgaben: [{ id: "r1", artikelId: "a-lampe", baustelle: "Baustelle Nord", menge: 1, maId: "dorian-hellmann", maName: MA,
+    empfaenger: MA, empfaengerId: "enno-sandmark", wer: "Lager", zustand: "unvollstaendig", ts: new Date(jetzt - 3 * 86400000).toISOString() }],
+  rueckgaben: [{ id: "r1", artikelId: "a-lampe", baustelle: "Baustelle Nord", menge: 1, maId: "enno-sandmark", maName: MA,
     fotoId: null, fotoName: "Material-Rückgabe.jpg", notiz: "Glas gesprungen", zustand: "beschaedigt", status: "pruefung",
     createdAt: new Date(jetzt - 3600000).toISOString() }],
   verbrauch: [], audit: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {},
 });
 const rendern = (startTab) => renderToStaticMarkup(createElement(MaterialVerfolgung, {
-  mat: mat(), weeks: [], mitarbeiter: [{ id: "dorian-hellmann", name: MA }], wer: "P-Rolle", toast: () => {},
+  mat: mat(), weeks: [], mitarbeiter: [{ id: "enno-sandmark", name: MA }], wer: "P-Rolle", toast: () => {},
   drole: "qm", startTab, admin: false, darfStorno: false }));
 
 describe("p074-2 · l'état se lit en allemand, pas en code", () => {

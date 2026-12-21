@@ -12,12 +12,12 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt, activeLocale } from "../../../i18n.js";
+import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import { boardStilEinsetzen } from "../boardStil.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
+import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
-import { maByName } from "../../../lib/lohn.js";
+import { maVon } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
@@ -35,7 +35,7 @@ import { relanceStufe, stundenBisNaechste, BESTAETIGUNG_QUELLEN, QUELLE_WORT } f
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde, farbeFuer, standProPerson } from "../logic.js";
 import { useMinutenTakt } from "../hooks.js";
-import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer } from "../sendeSchluessel.js";
+import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer, rufGegenSchluesselFuer } from "../sendeSchluessel.js"; import { erinnernGlockeAn, erinnerungenAblegenMitGlocke } from "../erinnernGlocke.js";
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
 // le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
 import { sGet } from "../../../lib/storage.js";
@@ -43,8 +43,9 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
-import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
-import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Wilfrid) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
+import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js";   // F3 C03 (30.11) : les Fälle des autres semaines
+import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
+import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}${e.funktion ? ` · ${e.funktion}` : ""}`;   // PR-dispo-f-02 (11.11.2026) : deux fonctions le même jour → deux lignes distinctes
@@ -70,7 +71,11 @@ const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
 const OFFENE_RUFE = new Map();
 
 export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast, antraege = [] }) {
-  const ub = useUnbestaetigt(week, { waState });
+  const ub = useUnbestaetigt(week, { waState }); const zRisiko = useBestaetigungRisiko({ week, zeilen: ub.zeilen, waState });   useLayoutEffect(() => { boardStilEinsetzen(); }, []);   // décision 118 (M10, 05.12) : la feuille du board au premier montage, avant la peinture — plus à l'import
+  // F3 C03 (clé bestaetigung:planungsfaelle_alle_1130) : les Planungs-Fälle encore ouverts des AUTRES semaines. AUS : rien n'est lu.
+  const alleFaelleAn = planungsfaelleAlleAn();
+  const qAlleFaelle = useQuery({ queryKey: ["planungsfaelle", "alle"], queryFn: () => rueckRepository.offeneFaelleAlle(), enabled: alleFaelleAn });
+  const andereFaelle = alleFaelleAn ? faelleAndererWochen(qAlleFaelle.data, week && week.tag) : [];
   // 04.11.2026 · AUD-D05-G2-008 — une Schicht couverte par une absence ACCORDÉE
   // (AU bestätigt, Urlaub freigegeben) n'attend plus de réponse : on ne relance
   // pas « bitte bestätigen » un homme malade ou en congé (deckung.js).
@@ -90,7 +95,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  argument. La Geschäftsführung ajoutait `teamleiter` au domaine dans
   //  Stammdaten → Schreibrechte ; ici, rien ne changeait, ni après le F5 ni
   //  après une reconnexion. Le réglage était décoratif. C'est le défaut que
-  //  Wilfrid a tranché le 02.09 pour `abschluss` (MonatsAbschluss.jsx l.83) :
+  //  Proprietaire a tranché le 02.09 pour `abschluss` (MonatsAbschluss.jsx l.83) :
   //  « elle rendait la matrice réglable pour rien ».
   //
   //  ② ET LE REFUS ÉTAIT MUET. `{darf && <button …>}` : pour qui n'a pas le
@@ -195,9 +200,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
   };
-  const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
+  const telOf = (n, id) => { const m = maVon(sd, n, id); return (m && m.tel) || ""; };
   // 12.10.2026 — pour solder sa cloche « Bitte bestätigen » (Wortlaut 477).
-  const maIdOf = (n) => { const m = maByName(sd, n); return (m && m.id) || null; };
+  const maIdOf = (n, id) => { const m = maVon(sd, n, id); return (m && m.id) || null; };
 
   if (!week) return null;
   const alleVon = (name) => weekEinsaetze(week)
@@ -299,7 +304,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  qu'elle a relancé tout le monde.
       // ------------------------------------------------------------
       const erreichbar = []; const ohneStamm = [];
-      zuErinnern.forEach((z) => { const m = maByName(sd, z.name);
+      zuErinnern.forEach((z) => { const m = maVon(sd, z.name, z.maId);
         if (m) erreichbar.push({ z, m }); else ohneStamm.push(z.name); });
       // 07.10.2026 — LA MITTEILUNG PORTE LE MÊME DOCUMENT QUE LE WHATSAPP.
       // Elle tenait en « ⏰ Wochenplan bestätigen · KW 41 · 5 offen » : six
@@ -334,18 +339,18 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  ③ Il n'y avait qu'un `finally`, pas de `catch` : un refus de la porte
       //  ne disait rien et repartait en rejet de promesse non capté.
       // ------------------------------------------------------------
-      erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
+      erreichbar.forEach(({ z }) => { const tel = telOf(z.name, z.maId);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
-      await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
-      setMsgs([...(msgs || []), ...add]);
-      toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
+      const mitGlocke = erinnernGlockeAn(); if (!mitGlocke) await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));   // n°152 (21.11) : sous la clé, l'échelon monte APRÈS l'écriture acceptée des Mitteilungen (`danach`) ; clé éteinte : d'abord, comme avant
+      const abgelegt = mitGlocke ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs, danach: () => rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name)) }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
+      if (abgelegt) toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
 
   // ---- 2) Erfassen du retour WhatsApp, appliqué tout de suite
   // ------------------------------------------------------------
-  //  12.10.2026 — Wilfrid, en urgence : « quand l'Einsatzleiter veut bestätigen
+  //  12.10.2026 — Proprietaire, en urgence : « quand l'Einsatzleiter veut bestätigen
   //  manuellement la Schicht, on lui demande d'attendre la décision de
   //  l'Einsatzleitung ». La saisie posait le retour dans la file et
   //  répondait « wartet auf Validierung durch die Einsatzleitung » — à
@@ -375,7 +380,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const erfasse = async (name, umfang, antwort, schichtKey) => {
     if (busy) return;
     const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort });   // revue 11.11 (D1, sendeSchluessel.js) : la réponse fait partie de l'envoi — ✓ refusé puis ✕ n'écrit plus « bestätigt »
-    if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());
+    OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort })); if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());   // M10-B1 (04.12) : ✓ échoué → ✕ → ✓ reprenait le PREMIER retour (sauté, Schicht rouge) ; la réponse opposée perd sa clef (même ligne : les bancs citent les lignes du board)
     setBusy(true);
     try {
       const rueckmeldung = {
@@ -384,7 +389,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
           // pour un refus — il dit pourquoi c'est inscrit après coup.
           grund: grund.trim() || null, quelle, erfasstVon: wer }),
-        // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par Wilfrid) — LA
+        // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par Proprietaire) — LA
         // CLEF DE CETTE TRANSCRIPTION. `neueRueckmeldung` frappe un id NEUF à
         // chaque appel : deux transcriptions de la même parole posaient deux
         // retours dans la file de l'Einsatzleitung, chacun se laissant
@@ -413,7 +418,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  casserait dans un flux qui écrit de la PRÉSENCE. On lit le retour
       //  rendu, et le repli garde l'ancien chemin si une porte ne rend rien.
       // ------------------------------------------------------------
-      const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
+      const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung, nachConf2: true });   // LOHN 18.11 ticket M3 (b) : sous bestaetigung:erfassen_nach_conf2_1118 (AUS), conf2 d'abord
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
         week, drole, schreibRechte, id: (erfasst && erfasst.id) || rueckmeldung.id,
         entschiedenVon: wer, maId: maIdOf(name) });
@@ -473,7 +478,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
   // ============================================================
-  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-20.
+  //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-20.
   //  « ✕ Verwerfen » jetait la réponse d'un Mitarbeiter — recueillie par
   //  téléphone ou par WhatsApp, souvent la seule trace de ce qu'il a dit —
   //  sur un seul clic, sans un mot. Le retour n'est PAS restaurable : le
@@ -505,7 +510,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   };
 
   // ============================================================
-  //  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+  //  12.10.2026 — Proprietaire : « le chemin retour doit pouvoir se faire ».
   //  Une décision de l'Einsatzleitung (validée ici ou saisie par
   //  « Rückmeldung erfassen ») se reprend : les Schichten retrouvent leur état
   //  d'avant. Même question que pour valider — un acte positif, révisable,
@@ -570,7 +575,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const abgelehnteSchichten = planEins.map((e) => ({ e, st: ub.statusMap && ub.statusMap.get(e.id) })).filter((x) => x.st && x.st.st === "abgelehnt"); const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),   // HOTFIX 10.11.2026 — CHAQUE REFUS DE LA SEMAINE, ET SON GESTE DE CORRECTION : un refus déjà « entschieden » (inscrit en Vertretung) quitte « Wer hat nicht bestätigt » (rueck.js, `abgelehntEntschieden`) et « Rückgängig » ne remet que la situation antérieure — sans cette liste, un homme qui a refusé puis travaillé ne pouvait plus être confirmé
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
-  return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} />
+  return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} /><BestaetigungRisikoPanel bild={zRisiko} week={week} /><ErsatzZwilling weeks={(data && data.weeks) || []} abwesend={abwesend} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || []} einstellungen={(data && data.stammdaten) || null} drole={drole} /><AushangVorSchicht data={data} drole={drole} />
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
@@ -579,7 +584,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && zuErinnern.length > 0 && <span className="sec-act">
           <button data-anker="einsatzleiter-unbest-erinnern" className="btn-dark" disabled={busy} onClick={alleErinnern}>
-            ⏰ <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
+            <LinienIcon name="glocke" size={14} className="ub-ic" /> <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
           les lignes touchaient le bord de la carte pendant que les listes
@@ -591,20 +596,20 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           demander — et pour qu'un droit accordé se VOIE sans recharger. */}
       {!darf && <div className="hint">⛔ {tt(REFUS_BEST)}
         {inhaber ? ` · ${tt("Bestätigungen (stellvertretend)")}: ${inhaber}` : ""}</div>}
-      {/* 12.10.2026 — Wilfrid : « quand c'est déjà long dans certains
+      {/* 12.10.2026 — Proprietaire : « quand c'est déjà long dans certains
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
-      {ub.zeilen.length ? <div className="feed-scroll">{ub.zeilen.map((z) => {
+      {ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
         const offenPanel = erfassenFuer === z.name;
-        const tel = telOf(z.name);
+        const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
-            <div className="ub-name"><b>{z.name}</b>
+            <div className="ub-name"><b>{z.name}</b><RisikoChip bild={zRisiko} zeile={z} />
               {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
                 return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
                   {p.n}/{p.m}</span> : null; })()}
-              {chip(z.offen.length, "rot", "offen")}
+              {chip(z.offen.length, "orange", "offen")}   {/* QCM K07.12 */}
               {chip(z.pendeln.length, "orange", "unsicher")}
               {chip(z.geaendert.length, "orange", "neu zu bestätigen")}
               {chip(z.abgelehnt.length, "rot2", "abgelehnt")}
@@ -622,13 +627,13 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>
             <div className="ub-meta">
               {z.gesendetAm
-                ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
-                    {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}
+                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Deadline")}{" "}
+                    {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
-                : <i>📤 {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
-              <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
+                : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
+              <Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
-                {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</span>
+                {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</Hinweis>
               {/* §3.4 — ce que le TEMPS RESTANT dicte. Un refus ne se relance
                   pas : il se remplace, quel que soit le délai. */}
               {(() => {
@@ -691,7 +696,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <button data-anker="einsatzleiter-unbest-rueckmeldung-erfassen" className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
-              💬 {tt("Rückmeldung erfassen")}</button>
+              <LinienIcon name="chat" size={14} className="ub-ic" /> {tt("Rückmeldung erfassen")}</button>
           </div>
           {offenPanel && (() => {
             // §3.4 — le motif n'est obligatoire QUE pour ce qui est déjà
@@ -739,11 +744,11 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                   title={fehltGrund ? tt("Grund angeben") : ""}
                   onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
                   ✕ {tt("Ganze Woche abgelehnt")}</button>
-              </div>
+              </div><ImpaktVorschau geste="bestaetigung" einsaetze={alleVon(z.name).filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st === "offen")} />{/* Z1 5b (13.12) : aperçu d'impact de la Rückmeldung — clé zwilling:modul_band_1213 (AUS : rien) */}
               {alleVon(z.name).map((e) => {
                 const nach = vergangen(e);
                 const sperre = busy || (nach && fehltGrund);
-                // 12.10.2026 — MESURÉ EN PRODUCTION (Wilfrid : « même l'écran
+                // 12.10.2026 — MESURÉ EN PRODUCTION (Proprietaire : « même l'écran
                 // ne montre rien ») : six confirmations de suite sur le
                 // mercredi d'un homme, mercredi DÉJÀ vert, pendant que jeudi,
                 // vendredi et samedi restaient « offen ». La liste offrait le
@@ -773,7 +778,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       </div>
     </section>
 
-    {/* ---------- 1b) Entschieden — 12.10.2026, Wilfrid : « la proposition
+    {/* ---------- 1b) Entschieden — 12.10.2026, Proprietaire : « la proposition
         traitée par l'Einsatzleiter ne doit pas paraître comme si elle était
         non traitée », « on doit voir les bestätigt et les non bestätigt »,
         « le chemin retour doit pouvoir se faire ». Ce que l'Einsatzleitung a
@@ -885,6 +890,25 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           }}>
           ✓ {tt("Als entschieden markieren")}</button>}
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+      {andereFaelle.length > 0 && <div data-anker="bestaetigung.faelle-andere">
+        <div className="ub-fall-t"><b>{tt("Offen aus anderen Wochen")} ({andereFaelle.length})</b></div>
+        {andereFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall-andere" data-id={f.id}>
+          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {f.tag} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+          <div className="ub-fall-b">{f.beschreibung}</div>
+          {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-andere-erledigt" data-id={f.id} disabled={busy}
+            onClick={async () => {
+              if (busy) return;
+              setBusy(true);
+              try {
+                await rueckRepository.fallErledigt(f.id, wer);
+                toast(tt("Fall als entschieden markiert"));
+                await queryClient.invalidateQueries({ queryKey: ["planungsfaelle", "alle"] });
+                ub.refresh();
+              } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+            }}>
+            ✓ {tt("Als entschieden markieren")}</button>}
+        </div>))}
+      </div>}
       </div>
     </section>
 

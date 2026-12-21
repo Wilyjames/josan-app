@@ -2,7 +2,7 @@
 //  LE BAUTAGEBUCH — la Baustellen-Chronik de l'Einsatzleitung (12.09.2026).
 //  Pur : aucune I/O.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « pour l'Einsatzleitung je veux la
+//  ORDRE DE PROPRIETAIRE (Wortlaut 195) : « pour l'Einsatzleitung je veux la
 //  documentation de tout ce qui s'est fait au chantier avec tout ce qui a été
 //  planifié ». Concept §4.1 : l'objet est la Baustelle, puis le jour ; chaque
 //  Schicht se raconte sur UNE ligne, de bout en bout : Geplant · Zusage ·
@@ -25,6 +25,7 @@
 //  (clé `sKey`), les heures Ist de `state:ist`, le LN de `state:ln`, le motif
 //  d'Ausfall de `AUSFALL_GRUENDE`, le statut du plan de `lib/lohn.js#statusWirkung`.
 // ============================================================
+import { wochenEintrag } from "../../../lib/wochenEintrag.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { namensSchluessel, isX, anzahlText } from "../../../lib/format.js";
@@ -38,6 +39,7 @@ import {
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
   vonN, jaNein, schwelle, dez,
 } from "./_gemeinsam.js";
+import { fuerAuftraggeber, wetterText, behinderungLabel } from "../../bautagebuch/logic.js";   // T48 : le Bautagebuch du chantier (derrière read_from doku:bautagebuch — sans entrées, rien ne change)
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
 export const EL_DOMAENEN = ["plan", "planung", "einsatzsteuerung", "bestaetigung", "durchfuehrung"];
@@ -56,8 +58,8 @@ function zusageText(z) {
 function durchText(d, { kunde = false } = {}) {
   if (!d || !d.st || d.st === "offen") return kunde ? "offen" : "noch nicht bestätigt";
   if (d.st === "durchgefuehrt") return kunde ? "durchgeführt" : `durchgeführt${d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
-  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");
-  return `nicht durchgeführt${grund ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
+  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");   // FAUTE-DOKU-01 : jamais pour l'Auftraggeber (motif de santé ou de conduite d'une personne nommée)
+  return `nicht durchgeführt${grund && !kunde ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
 }
 
 /** Les heures Ist (state:ist, clé = id de l'Einsatz). « nicht erfasst » se dit. */
@@ -103,7 +105,8 @@ export function schichtenDerPeriode(welt, spanne) {
       if (!imZeitraum(datum, spanne)) continue;
       const sk = dsKey(e);
       const wk = `${week.tag}_${namensSchluessel(e.name)}`;
-      const z = (conf2[wk] && conf2[wk].schichten && conf2[wk].schichten[sk]) || null;
+      const cw = wochenEintrag(conf2, week.tag, e.name, e.maId);   // HF 19.11 (homonym-lesen) : la clé A22 par maId ; AUS : conf2[wk]
+      const z = (cw && cw.schichten && cw.schichten[sk]) || null;
       const du = (durch[wk] && durch[wk].schichten && durch[wk].schichten[sk]) || null;
       const lnRec = lnState[`${week.tag}|${e.block}|${e.tag}`] || null;
       const storniert = /storniert/i.test(clean(e.status));
@@ -236,6 +239,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   const auff = [];
   const offen = [];
   const anlagen = [];
+  const btFotos = [];   // T48 : les photos du Bautagebuch LIBÉRÉES pour l'Auftraggeber (variante kunde seulement)
 
   const beurteileSchicht = (e, bTitel) => {
     zaehler.mitarbeiter.add(namensSchluessel(e.name));
@@ -467,6 +471,31 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       bloecke.push(tabelle(buch, { titel: "Stellungnahmen", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Text", "_text"], ["Status", "status"]],
         objekte: stellB.map((s) => ({ _datum: s.erstellt || s.ts || s.datum, _name: m(clean(s.name || s.mitarbeiterName)), _text: m(clean(s.text || s.beschreibung).slice(0, 200)), status: s.status || "" })) }));
 
+    // T48 (12.11.2026) · LE BAUTAGEBUCH DU CHANTIER — Wetter, Leistung, Behinderungen, Mängel,
+    // Fotos, Personal, écrits par le Sakra (bautagebuch_eintraege). Seuls l'Einsatzleitung et sa
+    // variante client le portent ; chez l'Auftraggeber, SEULS les éléments que le bureau a
+    // libérés (`fuerAuftraggeber`, décision ② du propriétaire). Sans entrée (AUS) : rien.
+    const btB = (sicht === "einsatzleitung" || kunde)
+      ? (welt.bautagebuchEintraege || []).filter((x) => x && gleich(x.baustelle, b.titel) && imZeitraum(x.tag, spanne))
+        .map((x) => (kunde ? fuerAuftraggeber(x) : x)).filter(Boolean)
+        .sort((x, y) => String(x.tag).localeCompare(String(y.tag)))
+      : [];
+    if (btB.length) {
+      const strich = (t) => clean(t) || "—";
+      bloecke.push(tabelle(buch, { titel: "Bautagebuch der Baustelle",
+        spalten: [["Datum", "tag", "datum"], ["Wetter", "_wetter"], ["Leistung", "_leistung"], ["Behinderungen", "_beh"], ["Mängel", "_mg"], ["Personal", "_ps"], ["Fotos", "_fotos"]],
+        objekte: btB.map((x) => ({ tag: x.tag, _wetter: strich(wetterText(x)), _leistung: strich(x.leistung),
+          _beh: strich((x.behinderungen || []).map((y) => behinderungLabel(y.art) + (clean(y.text) ? ": " + clean(y.text) : "")).join("; ")),
+          _mg: strich((x.maengel || []).map((y) => clean(y.text)).join("; ")),
+          _ps: strich((x.personal || []).map((y) => clean(y.name) + (clean(y.funktion) ? " (" + clean(y.funktion) + ")" : "")).join(", ")),
+          _fotos: (x.fotos || []).length ? (x.fotos || []).map((y) => clean(y.name) || "Foto").join(", ") : "—" })) }));
+      // Les photos : à l'interne, la liste ci-dessus les nomme ; pour le client, les SEULES libérées
+      // vont dans ses images (buch.bautagebuchFotos, repository.js) — jamais par buch.anlagen, que la
+      // variante client reçoit aussi en images (décision ⑭).
+      if (kunde) for (const x of btB) for (const f of x.fotos || [])
+        btFotos.push(anlage({ name: f.name || "Foto", art: "Bautagebuch-Foto", datum: x.tag, wer: "", dateiId: f.datei, objekt: b.titel }));
+    }
+
     // La Zusammenfassung du chantier.
     const posten = [
       ["Schichten geplant", zaehlerB.geplant], ["Storniert", zaehlerB.storniert || 0], ["Durchgeführt", zaehlerB.durch], ["Nicht durchgeführt", zaehlerB.nicht],
@@ -524,7 +553,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     { label: "Schichten geplant", wert: zaehler.geplant },
     ...(zaehler.storniert ? [{ label: "Storniert", wert: zaehler.storniert }] : []),
     { label: "Durchgeführt", wert: zaehler.durchgefuehrt },
-    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },
+    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: kunde ? "" : [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },   // FAUTE-DOKU-01 (12.11.2026) : pour l'Auftraggeber, aucun motif d'Ausfall (« Krank gemeldet » = donnée de santé nommée) — décision ④ « rien d'interne »
     ...(kunde ? [] : [{ label: "Durchführung offen", wert: zaehler.offen }]),
     { label: "Stunden geplant", wert: fmtH(zaehler.stdSoll) + " h" },
     ...(kunde ? [] : [{ label: "Stunden Ist (erfasst)", wert: zaehler.istFaellig ? `${fmtH(zaehler.stdIst)} h`: "—", sub: zaehler.istFaellig ? `erfasst bei ${vonN(zaehler.istErfasst, zaehler.istFaellig)} durchgeführten Schichten` : "" }]),
@@ -533,7 +562,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     ...(kunde ? [] : [{ label: "Zusagen offen", wert: zaehler.zusageOffen }]),
   ];
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE PROPRIETAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il
@@ -565,6 +594,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   buch.offen = kunde ? [] : offen;
   buch.korrekturen = kunde ? [] : korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: EL_DOMAENEN, aktionName, maskieren });
   buch.anlagen = kunde ? [] : anlagenSammeln(anlagen);
+  if (kunde && btFotos.length) buch.bautagebuchFotos = btFotos;   // T48
   return { buch, maskieren, ohneAbrechnung, schichten: gefiltert };
 }
 

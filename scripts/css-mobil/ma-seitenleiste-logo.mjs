@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · MA-DESIGN-2c (Wilfrid 18:07Z « je garde josan cockpit », A 18:06Z) — le logo au trait « JOSAN COCKPIT »
+//  08.11.2026 · MA-DESIGN-2c (Proprietaire 18:07Z « je garde josan cockpit », A 18:06Z) — le logo au trait « JOSAN COCKPIT »
 //  COMPACT : la liste du menu commence où dk-*.png la met. Protocole de la porte bureau (1285 CSS × DPR 1374/1285) :
 //  le CENTRE de « Heute » à y ≈ 101 px image (± 2), le pas de la liste ≈ 45 px image (la cible 44 CSS = 47 px image
 //  reste le plancher), le logo entier dans l'en-tête (au-dessus de Heute), rien de rogné, en clair et sombre.
@@ -7,8 +7,9 @@
 //  Usage : node scripts/css-mobil/ma-seitenleiste-logo.mjs [url] [sortie.json] [--mutant]
 //   --mutant : l'ancien logo (168 de large, ~100 px image de haut, marges d'avant) → Heute descend : rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-seitenleiste-logo.json";
 const DPR = 1374 / 1285; const b = await chromium.launch(); const out = { mutant: MUTANT, dpr: DPR, themen: {} }; let rot = 0;

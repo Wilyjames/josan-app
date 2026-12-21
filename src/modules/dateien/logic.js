@@ -23,10 +23,12 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
+import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js"; import { readFromKarte } from "../../data/backendFlag.js";   // 28.11 · ln:papier_haken_ln_1128
 import { dayDate } from "../../lib/dates.js";
-import { lnRecMitInhalt } from "../ln/logic.js";
+import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
+import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2 · P016-F5
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -306,7 +308,7 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
       dateien: (Array.isArray(b.dateien) && b.dateien.length
         ? b.dateien : [b.dateiId]).filter(Boolean),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
-      maName: (anf && anf.name) || "", note: z.note || "",
+      maName: (anf && anf.name) || clean(b.erfasstVon) || "", note: z.note || "",   // AUDIT 1111 · aup-dt-01 (VT #124) : un Beleg déposé sans demande nomme qui l'a déposé
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
       herkunft: herkunftText(z), // qui a rattaché ce Beleg au chantier, et quand
     });
@@ -371,7 +373,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
         // le rangement retombait sur le nom, donc sur une graphie.
         artikelId: clean(m.artikelId) || "",
-        //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage avec la
+        //  16.10.2026 (ordre de Proprietaire) : la regle de la ligne voyage avec la
         //  position — planBedarf ne doit pas deviner ce que l'Einsatzleiter a dit.
         regel: m.regel === "taeglich" ? "taeglich" : "",
         dayStatus, ohneAusgang,
@@ -412,10 +414,12 @@ export function postfachEreignisse(week, bi, stellungnahmen = [], nks = []) {   
 
 /** Équipe (dédupliquée) de la Baustelle sur toute la semaine — pour la
  *  communication (contacts) et l'en-tête du dossier. */
-export function postfachTeam(week, bi, einsaetze) {
+export function postfachTeam(week, bi, einsaetze, { nachId = false } = {}) {
   const seen = new Map();
   for (const e of einsaetze || []) {
     if (e.block !== bi || !e.name) continue;
+    // M3 fix-gros2 n°10 (08.12, sous read_from doku:fix_gros2_1208) : deux homonymes = deux personnes, par leur maId.
+    if (nachId) { const k = e.maId ? "id:" + e.maId : "n:" + e.name; if (!seen.has(k)) seen.set(k, { name: e.name, funktion: e.funktion || "", maId: e.maId || "" }); continue; }
     if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "" });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -507,4 +511,109 @@ export async function dateiLaden(laden, fileId, online = true) {
   try { datei = await laden(fileId); } catch { geworfen = true; }
   if (datei) return { datei, fehler: "" };
   return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
+}
+// ------------------------------------------------------------
+//  11.11.2026 · P016-F5 — UN DÉPÔT RÉUSSI NE CRIE PAS « KEINE BERECHTIGUNG ».
+//  Le dépôt d'un LN au Postfach pose aussi la marque `ln = "X"` sur les jours
+//  du plan. Le Teamleiter peut déposer (garde `dateien`) mais pas écrire le
+//  plan : `updateWeek` était refusé et l'écran affichait une erreur après un
+//  dépôt réussi. La marque n'est posée que si la porte du plan l'accepte ; le
+//  LN se lit de toute façon depuis state:ln (`postfachLn`). Aucun droit ne
+//  change : qui ne pouvait pas écrire le plan ne l'écrit toujours pas.
+// ------------------------------------------------------------
+// ------------------------------------------------------------
+//  28.11.2026 · AUDIT APP LOT LN — LA CROIX LN DU PAPIER, POSÉE PAR QUI JUGE LE LN.
+//  Le dépôt papier du LN-Management au Postfach (« erhalten » = accepté) ne posait pas la
+//  croix LN du plan : le profil lnb n'a pas `plan`. Or l'écran 07 la pose pour ce même profil
+//  (useLnManagement.akzeptieren / lnSelbstHochladen, colonne ln_nr permise au serveur), et le
+//  serveur R9 (read_from["db:pflichten"] = "ein") refuse ensuite toute RE d'un jour sans croix :
+//  « Rechnung zuordnen » de la box retombe en « der Plan wurde nicht gespeichert ».
+//  Mesuré en prod (lecture seule, 28.11) : 4 LN « whatsapp » du Postfach, sans croix.
+//  Clé NEUVE, ÉTEINTE : `ln:papier_haken_ln_1128`. AUS (absente, autre valeur, carte
+//  illisible) = la garde d'hier, octet pour octet. AN = la croix LN passe aussi pour qui écrit
+//  le domaine `ln` (jamais pour le Teamleiter : ni `plan` ni `ln`). Fiche :
+//  docs/schalter/ln-papier-haken-ln-1128.md. Banc : src/__tests__/app-audit-ln/.
+// ------------------------------------------------------------
+export const LN_PAPIER_HAKEN_SCHALTER = "ln:papier_haken_ln_1128";
+function lnMarkeDurchLnRecht() {
+  try { if (readFromKarte()[LN_PAPIER_HAKEN_SCHALTER] !== "an") return false; } catch { return false; }
+  return !schreibWacheFehler("ln", "lnMarke");
+}
+export function lnPlanMarkeSetzen(updateWeek, z) {
+  if (typeof updateWeek !== "function" || !z || (schreibWacheFehler("plan", "lnMarke") && !lnMarkeDurchLnRecht())) return false;
+  updateWeek(z.wi, (ww) => {
+    const b = ww && ww.blocks && ww.blocks[z.bi]; if (!b) return;
+    (z.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].ln = "X"; });
+  });
+  return true;
+}
+
+// P016-F5, même famille : la facture rattachée (`rechnr`, croix RE) et les
+// retraits LN/RE touchent aussi le plan. Même garde : le registre fait foi,
+// le plan ne reçoit la marque que de qui peut l'écrire.
+export function planSchreiben(updateWeek, wi, fn) {
+  if (typeof updateWeek !== "function" || schreibWacheFehler("plan", "postfachMarke")) return false;
+  updateWeek(wi, fn);
+  return true;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 13 (P023-F4) — LA PHRASE NOMME CE QUI EST OFFERT.
+//  « Dokument hinzufügen » filtrait ses choix par les droits, mais la phrase
+//  restait fixe : l'Einsatzleitung, qui ne reçoit que « Foto », lisait
+//  « Leistungsnachweis, Rechnung, Tankbeleg oder Foto … mit Einsatzzeitraum ».
+//  La phrase suit maintenant les choix ; le Zeitraum n'est annoncé que si une
+//  pièce offerte en demande un (la photo va au dossier ouvert, sans Zeitraum).
+//  Les quatre pièces → la phrase d'avant, mot pour mot.
+// ------------------------------------------------------------
+const HINZUFUEGEN_WORT = { ln: "Leistungsnachweis", rechnung: "Rechnung", tankbeleg: "Tankbeleg", foto: "Foto" };
+export function hinzufuegenSatz(typen, tt = (x) => x) {
+  const da = Object.keys(HINZUFUEGEN_WORT).filter((k) => Array.isArray(typen) && typen.includes(k));
+  if (!da.length) return "";
+  const worte = da.map((k) => tt(HINZUFUEGEN_WORT[k]));
+  const liste = worte.length > 1 ? `${worte.slice(0, -1).join(", ")} ${tt("oder")} ${worte[worte.length - 1]}` : worte[0];
+  const zeitraum = da.some((k) => k !== "foto");
+  return `${liste} ${tt("zu dieser Baustelle hinzufügen")}${zeitraum ? ` — ${tt("mit Einsatzzeitraum")}.` : "."}`;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 14 — LA VIGNETTE NE LIT SON FICHIER QU'EN ENTRANT EN VUE.
+//  MESURÉ : `FotoThumb` lisait `file:<id>` (l'image entière) dès son montage.
+//  Un Kasten de 40 photos + 12 à la corbeille (repliée) lançait 52 lectures à
+//  l'ouverture du dossier, alors que FOTOS est sa dernière section. La règle
+//  de la maison (`sichtBeobachten`, marge 300 px) déclenche la lecture à
+//  l'entrée en vue ; un `<details>` fermé n'est jamais « en vue ». Sans
+//  IntersectionObserver, lecture immédiate comme hier. Rend le nettoyage :
+//  après lui, rien n'est lu ni rendu (composant démonté).
+// ------------------------------------------------------------
+export function fotoBeiSichtLaden(el, fileId, laden, onDatei, { IO, marge = "300px" } = {}) {
+  let lebt = true;
+  const opt = IO === undefined ? { marge } : { marge, IO };
+  const ab = sichtBeobachten(el, () => {
+    if (!lebt) return;
+    dateiLaden(laden, fileId).then((r) => { if (lebt && onDatei) onDatei(r.datei); });
+  }, opt);
+  return () => { lebt = false; ab(); };
+}
+// Le clic sur une vignette : la pièce déjà lue s'ouvre telle quelle ; sinon on
+// la lit maintenant (avant REV 14, un clic avant la fin du chargement — ou sur
+// une pièce illisible — ne faisait rien et ne disait rien).
+export async function fotoOeffnen(datei, fileId, laden, online = true) {
+  if (datei) return { datei, fehler: "" };
+  return dateiLaden(laden, fileId, online);
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · BA-06 T1 — UN JOUR DÉJÀ GEPRÜFT NE FAIT PLUS ÉCHOUER LE DÉPÔT.
+//  La porte `lnHochladen` (ln/managementRepository.js, rev-ln P092-3) refuse
+//  de remplacer un LN accepté sans `ersetzenBestaetigt`. Le Postfach dépose sur
+//  N cases : il sépare d'abord celles qui portent un LN accepté (à confirmer)
+//  des cases libres. La porte reste juge ; ceci ne fait que préparer la question.
+// ------------------------------------------------------------
+export const lnZielKey = (z) => `${z.weekTag}|${z.bi}|${(z.tage || [])[0]}`;
+export function lnZieleTeilen(ziele, lnState) {
+  const ln = lnState && typeof lnState === "object" ? lnState : {};
+  const geprueft = []; const frei = [];
+  for (const z of ziele || []) (lnRecAkzeptiert(ln[lnZielKey(z)]) ? geprueft : frei).push(z);
+  return { geprueft, frei };
 }

@@ -10,7 +10,7 @@
 //  à (1) pour toujours, aucun écran n'y mène plus, et la suppression du
 //  Dokumenttyp est REFUSÉE (n°70 compte les documents vivants).
 //
-//  DÉCISION DE WILFRID (02.09) : archiver — deletedAt comme dokumentLoeschen,
+//  DÉCISION DE PROPRIETAIRE (02.09) : archiver — deletedAt comme dokumentLoeschen,
 //  et une ligne au Verlauf par document. Rien n'est détruit.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
@@ -19,6 +19,7 @@ import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { laeuftAbListe, nichtPlanbar } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
@@ -55,7 +56,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     expect(ev.details).toEqual({ mitarbeiterId: "ma-430", typId: t.id });
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : la cascade du retrait atteint
+  // 02.09.2026 — décision de Proprietaire, les 245 : la cascade du retrait atteint
   // désormais AUSSI les Nachweise (`state:qualis`), archivés comme les
   // Dokumente. Le geste rend donc deux comptes, `archiviert` ET `nachweise` —
   // ce `toEqual` protégeait la forme d'avant. Il est adapté, pas supprimé :
@@ -86,14 +87,14 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   });
 
   it("④ KETTE — la suppression à l'écran Stammdaten appelle la cascade", () => {
-    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id", null, null, "Banc: Austritt");
     expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
   });
 });
 
 // ------------------------------------------------------------
-//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LA CASCADE VA AUSSI AUX
+//  02.09.2026 — DÉCISION DE PROPRIETAIRE, LES 245 : LA CASCADE VA AUSSI AUX
 //  NACHWEISE (`state:qualis`).
 //
 //  CE QUE CELA REMPLACE : la doctrine du n°168, écrite au-dessus du `del` des

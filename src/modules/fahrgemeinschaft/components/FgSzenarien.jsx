@@ -8,11 +8,11 @@
 //  bewertet » : une distance inconnue ne devient pas un petit nombre, et le
 //  confort n est pas note, on montre les faits qui le fondent.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { szenarienHinRueck } from "../szenarien.js";
-import { zahl } from "./FgStatistik.jsx";
+import { zahl } from "./FgStatistik.jsx"; import { FgSzenarioUebernehmen } from "../../zwillingRegler/q6/FgSzenarioUebernehmen.jsx";   // Z1 · Q6 l.166 (13.12) : un scénario → Vorschläge (clé zwilling:q6_konzept_1213 ; AUS : rien)
 
 function SzenarioKarte({ s, empfohlen }) {
   const best = empfohlen === s.id;
@@ -87,7 +87,7 @@ export default function FgSzenarien({ eingabeBauen, regeln = {}, gewaehlt = "" }
   const vergleichen = () => {
     setFehler("");
     try { setErg(szenarienHinRueck(eingabeBauen(), regeln)); }
-    catch (e) { setErg(null); setFehler(e.message || String(e)); }
+    catch (e) { setErg(null); setFehler(klartextBreit(e.message || String(e))); }
   };
   return (
     <div className="uk-karte" data-anker="fg.szenarien">
@@ -100,7 +100,7 @@ export default function FgSzenarien({ eingabeBauen, regeln = {}, gewaehlt = "" }
       <div className="hint">{tt("Dieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.")}</div>
       {fehler && <div className="warnrow">⚠️ {fehler}</div>}
       {erg && <>
-        <Richtung titel={tt("Hinfahrt")} ergebnis={erg.hin} />
+        <Richtung titel={tt("Hinfahrt")} ergebnis={erg.hin} /><FgSzenarioUebernehmen erg={erg} eingabeBauen={eingabeBauen} regeln={regeln} />
         {erg.getrennt
           ? <>
             <div className="hint" data-anker="fg.szenarien-getrennt">

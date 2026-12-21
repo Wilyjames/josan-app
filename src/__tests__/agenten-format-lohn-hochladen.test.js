@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC · FORMATAGE — « LOHNABRECHNUNG HOCHLADEN » (04.09.2026, 17 h 20)
 //
-//  Wilfrid, en regardant l'ecran : « LOHNABRECHNUNG HOCHLADEN : la date
+//  Proprietaire, en regardant l'ecran : « LOHNABRECHNUNG HOCHLADEN : la date
 //  n'entre pas dans le cadre. »
 //
 //  Ce qui etait pose : `.lohn-form` etait une grille FIGEE a quatre
@@ -63,7 +63,9 @@ describe("Formatage · la rangee d'envoi de la Lohnabrechnung", () => {
   });
 
   it("le champ du mois a sa largeur propre — icone comprise", () => {
-    expect(BLOC).toContain('className="inp w-monat" type="month"');
+    // N2 13.12 (couche N2ECRANS) : le mois est MonatFeld — la largeur nommée reste sur l'enveloppe `.inp.w-monat`, le natif nu disparaît.
+    expect(BLOC).toContain('<MonatFeld className="inp w-monat" value={monat}');
+    expect(BLOC).not.toContain('type="month"');
     // Il ne reste plus un seul `.inp` nu (largeur 100 % heritee) dans la rangee.
     expect(BLOC).not.toContain('<input className="inp" type="month"');
     expect(BLOC).not.toContain('<select className="inp" value={sel}');

@@ -23,7 +23,7 @@
 //    person-<empreinte>          la Personalakte d'un Mitarbeiter (lot N3), par
 //                                l'EMPREINTE de son id : mesuré au navigateur,
 //                                un id peut être le nom lui-même
-//                                (« dorian-hellmann »)
+//                                (« enno-sandmark »)
 //
 //  RÈGLE 2 DU CONCEPT : une adresse porte des identifiants, JAMAIS un nom. La
 //  clé d'une décision peut contenir le nom d'un homme (`entscheidungen.js`,
@@ -35,7 +35,7 @@
 //  écrire des chemins ; l'écran passe toujours par `go`, qui juge.
 // ============================================================
 import { MA_START_REITER } from "../maStartPlan.js";
-import { isoWeek, revDate } from "../dates.js";
+import { isoWeek, isoJahr, revDate } from "../dates.js";
 
 /** Les écrans qui portent une semaine (le sélecteur de semaine de la coque). */
 export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "fuel", "material", "ln", "durchfuehrung", "msgs"]);
@@ -43,12 +43,12 @@ export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "
 const SICHT_RE = /^[a-z][a-z0-9_]{0,40}$/;
 const KW_RE = /^kw(\d{1,2})-(\d{4})$/;
 
-/** L'année ISO d'un lundi : celle de son jeudi. Le 29.12.2025 est en KW 1 de 2026. */
-function isoJahr(montag) {
-  const d = new Date(montag.getTime());
-  d.setDate(d.getDate() + 3);
-  return d.getFullYear();
-}
+//  T-01 (audit transverse 11.11) — la copie privée d'`isoJahr` (champs LOCAUX) est
+//  retirée : à l'ouest de UTC, le lundi 29.12.2025 (KW 1 de 2026) donnait « kw1-2025 ».
+//  `isoJahr` vient désormais de `dates.js`, jumelle de `isoWeek` (calendrier de Berlin).
+//  Une règle, un fabricant. Six lignes pour six lignes : aucune ligne ne se décale.
+//  (Note complète en fin de fichier.)
+//
 
 /** « kw41-2026 » pour le lundi donné ; "" pour une date illisible. */
 export function kwSegment(montag) {
@@ -243,3 +243,45 @@ export function ansichtVerweigertText({ label, profil, tt } = {}) {
   if (!l) return t("Diese Seite gibt es nicht (mehr).");
   return `${l} — ${t("Diese Ansicht ist für dein Profil nicht freigegeben")} (${String(profil == null ? "" : profil)})`;
 }
+
+// ============================================================
+//  11.11.2026 · « LINK KOPIEREN » (décision du propriétaire, bus …a6t4 ;
+//  020-F1, P070-02, P060-F6) — LES DEUX PORTES DU LIEN COPIÉ, PURES.
+//
+//  Depuis le 05.11 (lib/startAnsicht.js ①②), tout CHEMIN redevient
+//  l'accueil au démarrage et à la connexion : un rechargement repart de
+//  « / ». Un lien COPIÉ porte donc l'endroit dans la query, que la garde
+//  garde : `/?ort=/verlauf`. La coque le relit UNE fois au montage, l'efface
+//  de l'adresse, et l'ouvre PAR `go` (App.jsx, `ortAnwenden`) : sans le droit,
+//  `go` refuse, rien ne s'ouvre et l'adresse revient à l'accueil.
+//  App.jsx (l.4948 lecture, l.4961 lien) fait exactement ceci en ligne ;
+//  src/__tests__/m2-link-kopieren-1111/link-coque-gleich-adresse.test.js tient
+//  les deux écritures ensemble.
+// ============================================================
+/** Le lien qu'on copie pour un chemin d'endroit : l'accueil, l'endroit en query. */
+export function linkAdresse(pfad) {
+  return "/?ort=" + encodeURIComponent(String(pfad || "/"));
+}
+
+/** L'endroit qu'une arrivée demande : la marque `?ort=` d'un lien copié
+ *  (un chemin local, jamais `//hôte`), sinon le chemin. `null` = l'accueil. */
+export function ortAusAdresse(loc) {
+  const l = loc || {};
+  let ort = null;
+  try {
+    const q = new URLSearchParams(String(l.search || "")).get("ort");
+    if (q && /^\/(?!\/)/.test(q)) ort = q;
+  } catch { ort = null; }
+  return adresseLesen(ort || l.pathname);
+}
+// ------------------------------------------------------------
+//  T-01 (audit transverse 11.11, ancien constat RAPPORT-L04 « A ROUTER » n°15)
+//  — L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO. Ce module avait
+//  sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX (setDate puis
+//  getFullYear), alors que son voisin `isoWeek` lit déjà le calendrier de
+//  Berlin. À l'ouest de UTC, le lundi 29.12.2025 — KW 1 de 2026 — donnait
+//  l'adresse « kw1-2025 » : le lien ouvrait une semaine d'un an trop tôt.
+//  La copie est retirée ; c'est la jumelle de `isoWeek` dans `dates.js`
+//  (BUGS-947, 16.10.2026) qui répond, par la même autorité et le même
+//  calendrier. Une règle, un fabricant.
+// ------------------------------------------------------------

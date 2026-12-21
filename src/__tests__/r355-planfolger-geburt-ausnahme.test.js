@@ -77,7 +77,7 @@ describe("R3.5.5 · Nachtrag2: verweigerte Geburt ohne Geste wird nie nachgespie
     const PF = readFileSync("src/lib/dokument/planFolger.js", "utf8");
     // 28.10.2026 · train-r355 (EXT-14): mit EXT-27 26ab5a1fe trägt derselbe Aufruf zusätzlich { gebuendelt: true }
     // (eine Invalidierung je Durchgang). Die Marke ohneGeste bleibt Pflicht, nur der Aufruf ist länger.
-    expect(PF).toContain("const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });");
+    expect(PF).toContain("const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: !geste, ...(haltNachKommando ? { nurGeburt: true } : {}) }, { gebuendelt: true });"); expect(PF).toContain("const geste = freigabe instanceof Set && freigabe.size > 0;");   // acte de registre 17.11 (M6.DIAG, dokument:nachfuehren_auf_kommando) : la même écriture groupée ; `ohneGeste` vaut `!geste`, VRAI pour tout passage (geste = un clic « Nach Plan aktualisieren » seulement) — la définition de `geste` est exigée à côté
     const AB = readFileSync("src/lib/dokument/ablage.js", "utf8");
     expect(AB).toContain("const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok });");
     const i = AB.indexOf("  async nachfuehren({");

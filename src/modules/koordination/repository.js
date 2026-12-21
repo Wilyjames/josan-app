@@ -15,7 +15,7 @@
 //  « notifié » (log) → il peut passer 'akzeptiert' ; à la clôture,
 //  retour au demandeur (überwachung de l'avancée).
 //
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  les DEUX décisions muettes du module écrivent au journal universel.
 //  `todoStatus` gardait son histoire dans l'objet (`statusVerlauf`),
 //  `zielStatus` n'en gardait aucune ; les deux nomment désormais ancien →
@@ -42,9 +42,9 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
+import { isoDay } from "../../lib/dates.js"; import { faktenVerlaufLauf } from "./faktenVerlauf.js";   // GF-21 · K23.7 : le journal des faits, en fichier PUR — rien n'est inséré ici, les numéros de ce fichier sont cités par les registres
+import { schalterAn } from "../../data/backendFlag.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // M3 audit-fix 08.12 (11)
 // 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
 // `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
 // profil : interrupteur, AUS par défaut (docs/schalter/koordination-anhang-glocke-wie-bericht.md).
@@ -68,7 +68,7 @@ import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren,
-  // 05.09.2026 (09 h 05), ORDRE DE WILFRID - LA BOITE DES BERICHTE RECUS :
+  // 05.09.2026 (09 h 05), ORDRE DE PROPRIETAIRE - LA BOITE DES BERICHTE RECUS :
   // le droit de lecture (`berichte_lesen`), le classement (neu -> gelesen ->
   // in Bearbeitung -> erledigt), l accuse de reception chez l auteur et la
   // piece jointe. La porte ne recopie AUCUNE de ces regles : elle les lit.
@@ -79,7 +79,7 @@ import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS
   // porte ne recopie aucune de ces regles : elle les lit.
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
   // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
-  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr,
+  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr, befundWiederkehrAn, wiederkehrAufgabe, WIEDERKEHR_REF_TABELLE,   /* GF-21 · K23.7 : la porte ne recopie NI le seuil NI le libellé — elle les lit */
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -95,11 +95,11 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { zielGesendetNotif } from "../notifications/zielAdresseNotif.js";   // HOTFIX Nr. 3 : module propre (ereignisse.js reste à 2081 lignes)
-import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
+import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif, aufgabeEskalationTraeger,   // vague 4 G1 (C43) : le porteur, pour dater la réattribution (uebergabeAm)
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
   organisationZurueckgezogenNotif,
-  // 04.09.2026 (16 h 35) - WILFRID : « les Ziele fixes doivent etre RECUS
+  // 04.09.2026 (16 h 35) - PROPRIETAIRE : « les Ziele fixes doivent etre RECUS
   // par les differentes Abteilungen ».
   zielZugewiesenNotif,
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
@@ -114,11 +114,11 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js"; import { glockeErledigtRaeumtAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */ import { neueGlocke, mitGlockeFehler } from "./glockeVerdikt.js";   /* AUDIT A1 : la cloche tombée se dit */
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
-async function melde(payload) {
-  try { if (payload) await notificationsRepository.sende(payload); } catch { /* notif indisponible */ }
+async function melde(payload, glocke) {   // AUDIT A1 : rend false et le dit (console.warn) ; `glocke` (neueGlocke) garde le verdict du geste
+  try { if (payload) await notificationsRepository.sende(payload); return true; } catch (e) { console.warn("[koordination] Benachrichtigung nicht zugestellt", e); if (glocke) glocke.ok = false; return false; }
 }
 
 /** Retrait best-effort d'une cloche devenue fausse (§11.1 : « retirer la
@@ -172,9 +172,9 @@ const uid = () =>
 // celui-ci porte celles qui ne ferment rien. Les mêler aurait fait
 // disparaître de la file un fait simplement repoussé — « un refus répété
 // n'efface pas une obligation active », et un report encore moins.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] };
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [], faktenVerlauf: [] };   /* GF-21 · K23.7 : `faktenVerlauf` = par fait de la file, les JOURS où il a été vu. La seule mémoire que la répétition demande, et elle est bornée (fenêtre de quatre semaines, remise à zéro après un signalement). Dans LEER pour que les magasins d'avant aujourd'hui la lisent comme une liste VIDE, jamais `undefined`. */
 const norm = (s) => ({ ...LEER, ...(s || {}),
-  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [] });
+  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [], faktenVerlauf: (s && Array.isArray(s.faktenVerlauf)) ? s.faktenVerlauf : [] });   // GF-21 · K23.7
 const jetzt = () => new Date().toISOString();
 
 // ------------------------------------------------------------
@@ -203,9 +203,9 @@ function schonGelesenVon(liste, wer, rolle) {
     && (clean(e.rolle) || null) === (rolle || null));
 }
 
-const kv = {
+const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-21 · K23.7 — la porte qui se souvient ; son corps est en FIN DE FICHIER, et cet ajout tient sur la ligne existante : aucun numéro de ce fichier ne bouge */
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne
   //  peuvent être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
   //
   //  CE QUI ÉTAIT MESURÉ : cette lecture rendait la TOTALITÉ des rapports de
@@ -239,7 +239,10 @@ const kv = {
       // 01.10.2026 · S4 — les reports et les refus motivés voyagent avec le
       // reste. Sans eux, le Kompass redemanderait chaque matin ce qu'on a
       // accepté de repousser hier, et le refus d'avant-hier serait muet.
-      entscheidungAufschuebe: S.entscheidungAufschuebe };
+      entscheidungAufschuebe: S.entscheidungAufschuebe,
+      // M3 audit-fix 08.12 (11) : `sGet` ne lève jamais — une lecture tombée rend le repli (aucune tâche). Le dire : « nicht
+      // gelesen » n'est pas « keine Aufgabe ».
+      leseFehler: !!leseFehlerFuer(KOORD_KEY) };
   },
 
   // ---------- TODOS ----------
@@ -251,7 +254,7 @@ const kv = {
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
     // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce
     // divergent au premier retrait, et c'est celle du dossier qui fait foi.
-    const anlagen = anlagenVerbot(t);
+    const anlagen = anlagenVerbot(t && t.dateiDazu ? { ...t, dateien: [t.dateiDazu] } : t);   // PR-gf-c-05 : la pièce ajoutée par geste passe la même garde que la liste
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id); { const f2 = !t.id ? null : bisher ? todoFehler({ ...bisher, ...Object.fromEntries(Object.entries(t).filter(([, v]) => v !== undefined)) }) : todoFehler(t); if (f2) throw new Error(f2); }   // une édition partielle ({ id, unteraufgaben }) ne renvoie plus titre et porteur d'un écran peut-être périmé
@@ -302,8 +305,8 @@ const kv = {
       // ne les renvoie pas (une édition du titre n'efface pas la checklist).
       mitwirkende: Array.isArray(t.mitwirkende) ? t.mitwirkende
         : ((bisher && bisher.mitwirkende) || []),
-      unteraufgaben: Array.isArray(t.unteraufgaben)
-        ? t.unteraufgaben.filter((u) => u && clean(u.titel))
+      unteraufgaben: Array.isArray(t.unteraufgaben) || t.unteraufgabe || t.unteraufgabeDazu   // PR-gf-c-05 : le geste s'applique à la liste RELUE
+        ? unterGeste(t, bisher).filter((u) => u && clean(u.titel))
             .map((u) => ({ id: u.id || uid(), titel: clean(u.titel), erledigt: !!u.erledigt }))
         : ((bisher && bisher.unteraufgaben) || []),
       // BUGS-947 S144-3 — QUATRE CHAMPS CONTREDISAIENT LE COMMENTAIRE DE LA
@@ -372,7 +375,7 @@ const kv = {
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
       // [{dateiId, name}] via le mécanisme file: existant. Bloc 26 : comme
       // les sous-tâches, préservées quand l'appelant ne les renvoie pas.
-      dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId)
+      dateien: Array.isArray(t.dateien) || t.dateiDazu ? dateienGeste(t, bisher).filter((d) => d && d.dateiId)   // PR-gf-c-05
         : ((bisher && bisher.dateien) || []),
     };
     const alt = t.id && S.todos.find((x) => x.id === t.id); if (alt && clean(alt.besitzerId) && clean(t.besitzerId) && clean(t.besitzerId) !== clean(alt.besitzerId) && felder.status === "in_arbeit" && t.status !== undefined) throw new Error("Schon übernommen");   // H3 (rev-koordination 1111) : deux « übernehmen » simultanés — le second ne remplace pas en silence le porteur déjà posé (une réattribution passe par « zugewiesen »)
@@ -388,7 +391,7 @@ const kv = {
       && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
     const neu = alt
-      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf
+      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), ...(aufgabeEskalationTraeger(alt) !== aufgabeEskalationTraeger({ ...alt, ...felder }) ? { uebergabeAm: jetzt() } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf   // vague 4 G1 (C43, 20261130196100) : le porteur change → uebergabeAm, départ du délai d'escalade sous koordination:eskalation_ab_uebergabe_1130
       : { id: t.id || uid(), ...felder, clientRequestId,
           erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {
@@ -414,17 +417,17 @@ const kv = {
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
     // Wortlaut 18.07 : une NOUVELLE tâche assignée à une Abteilung → ce profil
     // reçoit la notification (organiser + tenir la Frist).
-    if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
+    const glocke = neueGlocke(); if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id })); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
-    return neu;
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke);   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
+    return mitGlockeFehler(neu, glocke);   // AUDIT A1 : `glockeFehler: true` (non énumérable) si l'Abteilung n'a pas été prévenue
   },
 
   /** Changement de statut — Bloc 26 : les sept statuts de la mission, un
    *  HISTORIQUE par tâche (statusVerlauf : ancien → nouveau, qui, quand),
    *  et la VALIDATION FINALE (« geprüft » porte son prüfer). */
   // ------------------------------------------------------------
-  //  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+  //  04.09.2026 (20 h 00) · PROPRIETAIRE — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
   //  EST DONNÉE : LE MÊME CYCLE DE SUIVI. »
   //
   //  QUATRE AJOUTS, dans la porte qui existait déjà — parce que le cycle des
@@ -440,7 +443,7 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund, konto = "" }) {   // AUDIT2-1113 A2-gestes-14 : `konto` (compte de l'écran) pour la tâche Team d'une personne
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -474,7 +477,7 @@ const kv = {
     const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
-      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund, konto });
     if (verbot) throw new Error(verbot);
     // 05.11.2026 — LE MÊME STATUT, DEUX FOIS, N'EST PAS DEUX ÉTAPES. Un rejeu
     // (ou un double clic) de « erledigt » sur une tâche déjà « erledigt »
@@ -524,7 +527,7 @@ const kv = {
         : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }),
       ...(status === "geprueft" ? { geprueftVon: wer || null, geprueftAm: jetzt() } : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : une
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) : une
     // DECISION ne s'écrit plus en silence. `statusVerlauf` est l'histoire
     // PRIVÉE de la tâche — l'écran Verlauf, dont le titre annonce « Jede
     // Entscheidung der App steht hier », ne la lisait pas ; les deux
@@ -572,30 +575,30 @@ const kv = {
     //  Une tâche sans poseur (`selbst`, `auto_vorschlag`) ne réveille
     //  personne : on ne diffuse pas.
     // ------------------------------------------------------------
-    const poseur = aufgabePoseur(t);
+    const poseur = aufgabePoseur(t); const glocke = neueGlocke();
     if (status === "erledigt" && poseur)
       await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel,
-        rolle: t.besitzerRolle || null, deadline: t.deadline || null }));
+        rolle: t.besitzerRolle || null, deadline: t.deadline || null }), glocke);
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
-        status, nachbesserung: nb || null, wer: wer || null }));
+        status, nachbesserung: nb || null, wer: wer || null }), glocke);
     // 27.10.2026 · R3.3 — storniert/verworfen rouverte : les anciens
     // responsables et le poseur l'apprennent, une cloche par Vorgang.
     if (wieder && t.status !== "geprueft")
       for (const n of aufgabeWiedergeoeffnetNotifs(t, { nr: wiederoeffnenNr(t),
         grund: wGrund, wer: wer || alsRolle || null, status }))
-        await melde(n);
+        await melde(n, glocke);
     if (wieder && t.status === "geprueft" && t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
-        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }));
+        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }), glocke);
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
     // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
     // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
     // le fait est réglé. Best-effort, comme les deux autres.
     if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
-      await ziehZurueck(erinnerungsId(id));
-    return neu;
+      await ziehZurueck(erinnerungsId(id)); if (glockeErledigtRaeumtAn() && ["erledigt", "geprueft", "storniert", "verworfen"].includes(status)) await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle));   // n°1061-a · glocke:erledigt_raeumt_1123 : la cloche « Neue Aufgabe zugewiesen » du porteur s'éteint avec le fait
+    return mitGlockeFehler(neu, glocke);
   },
 
   /** Le porteur propose une organisation (deadline) → retour au demandeur. */
@@ -604,7 +607,7 @@ const kv = {
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
     // Q34 · « Une organisation ACCEPTEE se retrograde en silence par une
-    // re-proposition » (02.09.2026, agents). Wilfrid a tranché : on REFUSE
+    // re-proposition » (02.09.2026, agents). Proprietaire a tranché : on REFUSE
     // une re-proposition sur une organisation acceptée tant qu'elle n'est
     // pas retirée explicitement, et le refus dit son motif. L'acceptation
     // du demandeur n'est pas au porteur de l'effacer.
@@ -672,10 +675,10 @@ const kv = {
         // sinon deux entrées du Verlauf se contredisent à la lecture.
         ...(status !== t.status ? { statusVorher: t.status || "offen", statusNachher: status } : {}) } });
     // Retour à l'Auftraggeber:in (Teamleiter/GF) : organisation à valider.
-    if (neu.zugewiesenVon)
+    const glocke = neueGlocke(); if (neu.zugewiesenVon)
       await melde(organisationVorgeschlagenNotif(neu.zugewiesenVon,
-        { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }));
-    return neu;
+        { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   // ------------------------------------------------------------
@@ -723,10 +726,10 @@ const kv = {
     // Le porteur avait reçu une promesse tenue pour acquise : il apprend
     // qu'elle est reprise, sinon il continue d'organiser contre une Frist qui
     // n'engage plus personne.
-    if (neu.besitzerRolle)
+    const glocke = neueGlocke(); if (neu.besitzerRolle)
       await melde(organisationZurueckgezogenNotif(neu.besitzerRolle,
-        { titel: neu.titel, organisationDeadline: neu.organisationDeadline, grund: clean(grund) }));
-    return neu;
+        { titel: neu.titel, organisationDeadline: neu.organisationDeadline, grund: clean(grund) }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   // ------------------------------------------------------------
@@ -778,10 +781,10 @@ const kv = {
     // « geprüft » (`aufgabeUrteilNotif`, l.330) ; l'Endabnahme levée, cette
     // cloche affirmait une réception qui n'existe plus. MÊME id : l'avis n'est
     // pas doublé, il est REMPLACÉ par son issue, avec le motif du Prüfer.
-    if (t.besitzerRolle)
+    const glocke = neueGlocke(); if (t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
-        titel: t.titel, status, grund: clean(grund), wer: wer || null }));
-    return neu;
+        titel: t.titel, status, grund: clean(grund), wer: wer || null }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   /** Le demandeur (Teamleiter/GF) accepte l'organisation proposée. */
@@ -999,7 +1002,7 @@ const kv = {
       gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
     if (felder.rolle === ZIEL_AN_ALLE || (z.empfaenger && typeof z.empfaenger === "object")) return zielAnAlleSchreiben(S, felder, alt, z);   // HOTFIX Nr. 3 : plusieurs Empfänger = un Ziel par cible, UNE écriture (voir fin de fichier)
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme objectif posaient 2 objectifs dans la semaine 48, et le taux d'atteinte comptait deux fois le meme objectif.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1030,7 +1033,7 @@ const kv = {
         periode: neu.periode || null, datum: neu.datum || null,
         status: neu.status || null, gesetztVon: neu.gesetztVon || null,
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
-    // 04.09.2026 (16 h 35) — WILFRID : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
+    // 04.09.2026 (16 h 35) — PROPRIETAIRE : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
     // PAR LES DIFFÉRENTES ABTEILUNGEN ». La trace disait au JOURNAL qu'un
     // objectif était posé ; l'Abteilung visée, elle, n'en savait rien — et
     // l'écran `ziele` n'est ouvert qu'à master / chefin / teamleiter
@@ -1054,7 +1057,7 @@ const kv = {
   },
 
   // ------------------------------------------------------------
-  //  04.09.2026 (19 h 55) · WILFRID — LA RÜCKMELDUNG DE L'ABTEILUNG.
+  //  04.09.2026 (19 h 55) · PROPRIETAIRE — LA RÜCKMELDUNG DE L'ABTEILUNG.
   //  « Celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi
   //  le Ziel est erledigt. »
   //
@@ -1107,7 +1110,7 @@ const kv = {
     return neu;
   },
 
-  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) : `wer` est
   // ACCEPTÉ ici, jamais exigé. Aucun appelant ne le passe encore
   // (components/TeamleiterBereich.jsx l.500 appelle `ko.zielStatus({ id,
   // status })`) ; quand il manque, `logEreignis` reprend l'acteur de session
@@ -1139,13 +1142,13 @@ const kv = {
     // tombent dans NEUF bancs (agenten-jede-abteilung-ziele,
     // agenten-nachspiel-ziel-bleibt-erreicht, repository.test, …). Ce n'est
     // pas une forme perimee, c'est une DECISION, ecrite en toutes lettres
-    // vingt lignes plus haut : « 03.09.2026 — WILFRID TRANCHE (toutes les
+    // vingt lignes plus haut : « 03.09.2026 — PROPRIETAIRE TRANCHE (toutes les
     // corrections, A13) : `wer` est ACCEPTE ici, jamais exige » — et `rolle`
     // a suivi la meme regle le 04.09 (« facultative comme `wer` l'est depuis
     // le matin »). La garde s'applique des que l'ecran NOMME sa rolle, et les
     // ecrans de la maison la nomment (`ZieleTab#setStatus` passe
     // `rolle: akteur`). Rendre le champ obligatoire est un changement de
-    // politique, pas une correction de defaut : il appartient a Wilfrid, et
+    // politique, pas une correction de defaut : il appartient a Proprietaire, et
     // il demande un balayage de tous les appelants.
     if (rolle !== undefined && rolle !== null && rolle !== "" && !darfZielPruefen(z, rolle))
       throw new Error("Nur wer das Ziel gesetzt hat, kann es prüfen");
@@ -1192,7 +1195,7 @@ const kv = {
         ? { nachbesserung: nb, nachbesserungAm: jetzt(), nachbesserungVon: clean(rolle) || clean(wer) || null }
         : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }) };
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. `zielLoeschen` nommait déjà son objet ; le
     // passage « offen → erreicht / verfehlt » — celui que la GF relit au
     // trimestre pour juger une Abteilung — ne laissait RIEN. Un objectif
@@ -1217,7 +1220,7 @@ const kv = {
         // c'est là que « le passé ne se réécrit pas » devient lisible.
         erreichtAm: neu.erreichtAm || null,
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}) } });
-    // 04.09.2026 (16 h 35) — WILFRID : L'ABTEILUNG APPREND LE VERDICT PORTÉ
+    // 04.09.2026 (16 h 35) — PROPRIETAIRE : L'ABTEILUNG APPREND LE VERDICT PORTÉ
     // SUR ELLE. « offen → erreicht / verfehlt » est la ligne que la GF relit
     // au trimestre pour juger un service ; ce service-là était le seul à ne
     // pas la voir passer. Sa cloche porte son PROPRE id
@@ -1257,7 +1260,7 @@ const kv = {
     // suivant doit savoir si l'objectif était faux, dépassé ou abandonné.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections ») : la trace
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections ») : la trace
     // nomme les champs QUE LE ZIEL PORTE. Elle citait `abteilung` et `frist`,
     // deux noms que `zielSpeichern` n'écrit nulle part (les champs réels sont
     // periode / datum / rolle) : la ligne du Verlauf affichait donc deux
@@ -1343,7 +1346,7 @@ const kv = {
       baustelle: behalten("baustelle"), sid: behalten("sid"),
     };
     // ------------------------------------------------------------
-    //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE, ET LE STATUT.
+    //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — L'ANLAGE, ET LE STATUT.
     //
     //  ① LA PIÈCE JOINTE. Le rapport ne transporte que la RÉFÉRENCE
     //    (`dateiId` + nom + type + poids) : le binaire vit dans `file:<id>`,
@@ -1412,7 +1415,7 @@ const kv = {
         // leurs noms — la pièce vit au Datencenter). Un rapport qui perd son
         // PDF d'une correction à l'autre se lit alors dans le Verlauf.
         anlagen: (neu.anlagen || []).filter((a) => a && !a.archiviert).length } });
-    // 04.09.2026 (14 h 25) — WILFRID : un Bericht remonte « au Teamleiter, a
+    // 04.09.2026 (14 h 25) — PROPRIETAIRE : un Bericht remonte « au Teamleiter, a
     // la Geschaeftsfuehrung ou a l Admin ». La trace disait au JOURNAL qu un
     // rapport etait arrive ; personne n en etait AVERTI. Les trois cloches
     // partent apres l ecriture reussie, best-effort (`melde` n echoue jamais
@@ -1422,7 +1425,7 @@ const kv = {
     return neu;
   },
 
-  // ---------- ARCHIV (04.09.2026, 14 h 32 — Wilfrid : « le Bericht doit
+  // ---------- ARCHIV (04.09.2026, 14 h 32 — Proprietaire : « le Bericht doit
   //  aussi etre ARCHIVABLE ») ----------
   //  Archiver n EFFACE rien : le rapport garde son texte, ses Kennzahlen, sa
   //  date et son autrice ; il quitte seulement les listes courantes
@@ -1478,7 +1481,7 @@ const kv = {
   },
 
   // ============================================================
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT DE LA BOÎTE :
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — LE CLASSEMENT DE LA BOÎTE :
   //  « neu → gelesen → in Bearbeitung → erledigt / archiviert … “gelesen von
   //  <nom> le <date>” tracé, accusé visible chez l'auteur ».
   //
@@ -1633,7 +1636,7 @@ const kv = {
   //  AVANT d'appeler — l'écran ne recopie pas la règle, il l'appelle.
   //
   //  SON CHEMIN DE RETOUR est sa sœur `berichtAnlageEntfernen`, qui ARCHIVE
-  //  la pièce au lieu de la détruire (Wilfrid : « jamais détruite »).
+  //  la pièce au lieu de la détruire (Proprietaire : « jamais détruite »).
   // ============================================================
   async berichtAnlageNachreichen({ id, anlage = null, akteur = null, rolle = null, schreibRechte = null } = {}) {
     const S = norm(await sGet(KOORD_KEY, null));
@@ -1673,7 +1676,7 @@ const kv = {
   },
 
   // ------------------------------------------------------------
-  //  05.09.2026 · WILFRID — « retirable par l'auteur tant que le Bericht
+  //  05.09.2026 · PROPRIETAIRE — « retirable par l'auteur tant que le Bericht
   //  n'est pas lu ; ARCHIVÉE, jamais détruite ».
   //
   //  La pièce garde son `dateiId` : le binaire reste dans `file:<id>` et la
@@ -1923,14 +1926,14 @@ const kv = {
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const S = norm(await sGet(KOORD_KEY, null));
     const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
-    const alt = liste.find((x) => x && clean(x.lfd) === schluessel);
+    const treffer = liste.filter((x) => x && clean(x.lfd) === schluessel); const ziel = treffer.filter((x) => x.zurueckgezogen !== true).pop() || treffer[treffer.length - 1]; const alt = ziel;   // AUDIT2-1113 A2-gestes-02 : une même date re-vertagée porte le MÊME lfd ; c'est la ligne VIVANTE qu'on retire
     if (!alt) throw new Error("Vertagung nicht gefunden");
     if (alt.zurueckgezogen === true) return alt;
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const neu = { ...alt, zurueckgezogen: true, zurueckGrund: clean(grund),
       zurueckVon: mich, zurueckAm: jetzt() };
     await sSet(KOORD_KEY, { ...S,
-      entscheidungAufschuebe: liste.map((x) => (x && clean(x.lfd) === schluessel ? neu : x)) });
+      entscheidungAufschuebe: liste.map((x) => (x === ziel ? neu : x)) });
     await spure({ aktion: "entscheidung_aufschub_zurueckgenommen", akteur: mich,
       ref: alt.id, grund: clean(grund), vorher: alt.art, nachher: "offen",
       details: { regel: alt.regel || null, sid: alt.sid || null,
@@ -1988,7 +1991,7 @@ const kv = {
 // ============================================================
 //  Façade (miroir tables best-effort plus tard, comme les autres modules)
 // ============================================================
-const _koordinationRepositoryRoh = {
+const _koordinationRepositoryRoh = {   async faktenGesehen(a) { return kv.faktenGesehen(a); },   /* GF-21 · K23.7 : ce que le digest a VU, et la tâche qui naît de la répétition */
   // 05.09.2026 — la lecture porte désormais QUI lit (voir `kv.uebersicht`) :
   // sans argument elle rend tout, comme hier ; avec un `drole`, elle applique
   // le droit `berichte_lesen` aux rapports remontés.
@@ -2194,6 +2197,46 @@ async function zielAnAlleSchreiben(S, felder, alt, z) {
   const glocken = plan.angelegt.map((x) => (x.rolle
     ? zielZugewiesenNotif(x.rolle, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum, status: x.status, neu: true })
     : zielGesendetNotif(x.an, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum }))).filter(Boolean);
-  try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch { /* notif indisponible */ }
-  return plan.alle;
+  const glocke = neueGlocke(); try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch (e) { console.warn("[koordination] Benachrichtigung nicht zugestellt", e); glocke.ok = false; }   // AUDIT A1 : la cloche tombée se dit
+  return mitGlockeFehler(plan.alle, glocke);
 }
+
+// ============================================================
+//  GF-21 · K23.7 — LA PORTE QUI SE SOUVIENT, ET CE QU'ELLE FAIT AU TROISIÈME JOUR.
+//  EN FIN DE FICHIER À DESSEIN : les numéros de `koordination/repository.js` sont cités par des
+//  milliers de références (registres, docs, bancs). Rien n'est inséré plus haut : LEER, norm, `kv`
+//  et le repository ne reçoivent qu'un ajout sur une ligne existante.
+//  Le calcul lui-même est PUR et vit dans ./faktenVerlauf.js ; ici il ne reste que la lecture du
+//  magasin, l'écriture, et le passage par la PORTE des tâches.
+//
+//  DERRIÈRE L'INTERRUPTEUR AUS `koordination:befund_wiederkehr` : AUS, cette porte n'écrit RIEN et
+//  ne pose AUCUNE Aufgabe — elle rend la même forme de réponse, vide. L'app d'aujourd'hui.
+// ============================================================
+async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
+  if (!befundWiederkehrAn()) return { neueAufgaben: [] };   // AUS : rien n'est écrit, rien n'est posé
+  const heute = clean(tag) || isoDay(new Date());
+  const S = norm(await sGet(KOORD_KEY, null));
+  const { verlauf, faellig } = faktenVerlaufLauf({ verlauf: S.faktenVerlauf, fakten, heute, jetzt });
+  if (!faellig.length && verlauf === S.faktenVerlauf) return { neueAufgaben: [] };
+  await sSet(KOORD_KEY, { ...S, faktenVerlauf: verlauf });
+  // Les tâches passent par la PORTE des tâches — mêmes règles, même trace, même cloche. Une tâche
+  // encore OUVERTE sur le même fait suffit : on n'en empile pas une seconde.
+  const neueAufgaben = [];
+  for (const e of faellig) {
+    const schonOffen = S.todos.some((t) => t && t.refTabelle === WIEDERKEHR_REF_TABELLE
+      && t.refId === e.faktId && !istEndzustand(t) && t.status !== "erledigt");
+    if (schonOffen) continue;
+    const vorlage = wiederkehrAufgabe(e);
+    if (!vorlage) continue;
+    try { neueAufgaben.push(await kv.todoSpeichern(vorlage)); }
+    catch (err) { console.warn("[koordination] K23.7 Aufgabe", err); }
+  }
+  // `todoSpeichern` rafraîchit déjà quand il a écrit ; le journal des faits vit dans la MÊME clef,
+  // donc l'écran le relit avec.
+  queryClient.invalidateQueries({ queryKey: ["koordination"] });
+  return { neueAufgaben };
+}
+// RACCORD (19.12) · « Heute zuerst » (E-1/E-2) : ce module, chargé au démarrage par la coque et déjà maître de la lecture des Ziele,
+// pose la porte de Tagesbericht (tagesbericht/zieleQuelle.js) ; Tagesbericht ne le nomme jamais (Brandmauer ⑨ de ziele-pglite).
+import { zieleQuellePorteSetzen } from "../tagesbericht/zieleQuelle.js";
+zieleQuellePorteSetzen((drole) => koordinationRepository.uebersicht({ drole }));

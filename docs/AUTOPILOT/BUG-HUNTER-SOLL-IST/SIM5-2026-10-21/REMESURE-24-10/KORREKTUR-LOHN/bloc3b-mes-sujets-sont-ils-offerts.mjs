@@ -123,7 +123,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-bloc3b-sujets-offerts-v1", ligne: "KORREKTUR-LOHN",
     konto_ouvert: COMPTE, konto_habituel: "p-rolle-lohn",
-    mandat: "Wilfrid, 25.10 : « Fait s028 tu as mon approbation.. u as ma signature »",
+    mandat: "Proprietaire, 25.10 : « Fait s028 tu as mon approbation.. u as ma signature »",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
     question: "un de mes cinq sujets est-il OFFERT à l'affectation sur une ligne dont la fonction est la sienne, et la liste porte-t-elle une marque de refus à côté de son nom ?",
     ce_que_cette_passe_fait: "elle OUVRE une liste de noms et relève ce qu'elle contient, puis la referme par Échap. Aucun choix, aucune validation, aucune écriture",

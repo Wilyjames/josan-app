@@ -82,7 +82,7 @@ async function sol() {
 beforeEach(async () => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sol();
 });
 
@@ -91,7 +91,7 @@ const zeile = (bs, id) => bs.find((b) => b.id === id);
 
 describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son identifiant", () => {
   it("① la sortie faite AU NOM du partant, sans identifiant, est enfin marquée", async () => {
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     expect(r.positionen, "deux positions : celle de l'identifiant ET celle du nom").toBe(2);
     expect(r.artikel).toBe(2);
     const bs = await lies();
@@ -105,14 +105,14 @@ describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son i
   });
 
   it("② l'HOMONYME est protégé : un nom ne prend jamais le pas sur un identifiant", async () => {
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     const h = zeile(await lies(), "m-k2-homonym");
     expect(h.austrittOffen, "le matériel du voisin ne part pas avec le nom").toBeUndefined();
     expect(h.empfaengerId).toBe(BLEIBT);
   });
 
   it("③ sans nom transmis, la porte se comporte EXACTEMENT comme avant", async () => {
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", null, "Banc: Austritt");
     expect(r.positionen, "seule la ligne à l'identifiant").toBe(1);
     const bs = await lies();
     expect(zeile(bs, "m-k2-id").austrittOffen).toBe(true);
@@ -121,7 +121,7 @@ describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son i
 
   it("④ la signature d'échec du scénario tient : RIEN ne rentre tout seul", async () => {
     const vorher = await lies();
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     expect(S.bewegungen, "aucun mouvement de retour ne s'invente").toHaveLength(vorher.length);
     expect(S.bewegungen.some((b) => b.typ === "rueckgabe")).toBe(false);
@@ -133,7 +133,7 @@ describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son i
   });
 
   it("⑤ la position marquée est bien celle que l'écran affiche — le chip a une ligne à porter", async () => {
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     const offen = offeneRueckgaben(S.inventar, S.bewegungen, [], new Date(), []);
     // La condition EXACTE du chip « 🚪 Empfänger entfernt » (MaterialVerfolgung).
@@ -150,8 +150,8 @@ describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son i
   });
 
   it("⑥ le rejeu ne double rien — la marque est posée une seule fois", async () => {
-    const a = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
-    const b = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    const a = await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
+    const b = await materialRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     expect(a.positionen).toBe(2);
     expect(b.positionen, "la seconde cascade ne fabrique rien").toBe(0);
     const v = (await verlaufListe()).filter((e) => e.aktion === "ausgabe_offen_nach_austritt");
@@ -161,7 +161,7 @@ describe("S33 · KONF2 — la marque suit le NOM du partant, pas seulement son i
 
 describe("S33 · KONF2 — la cascade que l'écran des Stammdaten appelle transporte le nom", () => {
   it("⑦ `verwaltungRepository.mitarbeiterEntfernt(id, akteur, nom)` atteint la ligne au nom", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     expect(r.material, "le compte rendu chiffre les DEUX positions").toBe(2);
     const bs = await lies();
     expect(zeile(bs, "m-k2-name").austrittOffen).toBe(true);
@@ -169,11 +169,11 @@ describe("S33 · KONF2 — la cascade que l'écran des Stammdaten appelle transp
   });
 
   it("⑧ le Verlauf nomme la conséquence, avec sa référence et son motif", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Proprietaire", NAME, "Banc: Austritt");
     const v = (await verlaufListe()).filter((e) => e.aktion === "ausgabe_offen_nach_austritt");
     expect(v).toHaveLength(2);
     for (const e of v) {
-      expect(e.akteur, "sans auteur").toBe("Wilfrid");
+      expect(e.akteur, "sans auteur").toBe("Proprietaire");
       expect(e.grund, "le motif du scénario, écrit").toBe("Mitarbeiter entfernt");
       expect(e.vorher).toBe("ausgegeben");
       expect(e.nachher).toBe("offen nach Austritt");
@@ -184,7 +184,7 @@ describe("S33 · KONF2 — la cascade que l'écran des Stammdaten appelle transp
   });
 
   it("⑨ la cascade appelée SANS nom ne change pas de comportement", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Proprietaire", null, "Banc: Austritt");
     expect(r.material).toBe(1);
     expect(zeile(await lies(), "m-k2-name").austrittOffen).toBeUndefined();
   });

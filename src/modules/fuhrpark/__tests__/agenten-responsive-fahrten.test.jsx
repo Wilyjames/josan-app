@@ -1,6 +1,6 @@
 // ============================================================
 //  BANC RESPONSIVE — FUHRPARK · UNTERKUNFT · FAHRGEMEINSCHAFT
-//  (04.09.2026, 20 h 25 — Wilfrid : « rends d'urgence toute l'application
+//  (04.09.2026, 20 h 25 — Proprietaire : « rends d'urgence toute l'application
 //   mobile responsive, c'est très très moche »)
 //
 //  CE QUI A ÉTÉ MESURÉ AVANT LE GESTE, dans ces trois territoires :

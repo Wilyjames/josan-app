@@ -1,0 +1,59 @@
+diff --git a/src/modules/projekte/components/AkteAnsicht.jsx b/src/modules/projekte/components/AkteAnsicht.jsx
+index 194ff9c4fa..ce9d118a46 100644
+--- a/src/modules/projekte/components/AkteAnsicht.jsx
++++ b/src/modules/projekte/components/AkteAnsicht.jsx
+@@ -84,7 +84,7 @@ import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
+ import { KETTE_NEUER_AUFTRAG, neuerAuftragAusVarianten } from "../../../lib/ketten/neuerAuftrag.js";
+ import { KETTE_AUDIT_PROBE, auditProbeLage } from "../../../lib/ketten/auditProbe.js";
+ import { unterkunftEntscheidungRegelnRepository, unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+-import { lehrenRepository } from "../../../lib/erfahrung/repository.js";
++import { lehrenRepository } from "../../../lib/erfahrung/repository.js"; import { erfahrungVerbundenAn, kundeDerBaustelle, lektionSchritteFuerKontext } from "../../erfahrung/verbundenLehren.js"; import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";   // PLAN SMART 12.11 · CH10 (AUS smart.erfahrung_verbunden)
+ import { akteVerbundenWelt } from "../akteVerbundenWelt.js";   // AUD-D18-003 (04.11.2026) : le monde du volet, en fonction pure
+ import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
+ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
+@@ -361,7 +361,7 @@ export default function AkteAnsicht({
+   // qu'au clic « Weitere Quellen lesen ». Voir akteVerbundenWelt.js.
+   const [mehrQuellen, setMehrQuellen] = useState(false);
+   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: mehrQuellen });
+-  const lehrenQ = useQuery({ queryKey: ["lehren"], queryFn: () => lehrenRepository.liste(), enabled: mehrQuellen });
++  const erfahrungAn = erfahrungVerbundenAn(); const lehrenQ = useQuery({ queryKey: ["lehren"], queryFn: () => lehrenRepository.liste(), enabled: mehrQuellen || (erfahrungAn && endeOffen) });   // CH10 : la fin de chantier lit les leçons à l'ouverture (EIN seulement), pour l'étape qu'une leçon exige
+   const verbundenWelt = useMemo(() => akteVerbundenWelt({
+     jetzt: isoDay(new Date()), weeks,
+     lnState: lnQ.data, nichtkonformitaeten: nkQ.data,
+@@ -373,7 +373,7 @@ export default function AkteAnsicht({
+ 
+   const verbunden = useMemo(
+     () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt, { profil: clean(drole) }),   // AUD-D18-003 : « Offene Aufgaben » se lit pour CE profil (sans lui : « ohne Profil »)
+-    [kasten, verbundenWelt, drole]);
++    [kasten, verbundenWelt, drole]); const kundeHier = useMemo(() => kundeDerBaustelle(weeks, clean(kasten && kasten.title)), [weeks, kasten]); const endeKontext = useMemo(() => { const k = { baustelleKey, baustelle: clean(kasten && kasten.title) }; if (!erfahrungAn) return k; const ls = lektionSchritteFuerKontext(lehrenQ.data == null ? null : lehrenQ.data, { kunde: kundeHier }, { an: true }); return ls.length ? { ...k, lektionSchritte: ls } : k; }, [baustelleKey, kasten, erfahrungAn, lehrenQ.data, kundeHier]);   // PLAN SMART 12.11 · CH10 : AUS = le contexte d'hier ; EIN = + les étapes que les leçons du client exigent
+ 
+   // LE NOUVEAU CHANTIER (clause 385, chaîne « neuer Auftrag ») : ce que la
+   // chaîne sait avant le oui vient de la variante RANGÉE au projet, jamais
+@@ -874,7 +874,17 @@ export default function AkteAnsicht({
+         <VerbundenPanel ergebnis={verbunden} />
+         {!mehrQuellen && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
+           onClick={() => setMehrQuellen(true)}>{tt("Weitere Quellen lesen (Unterkünfte, Lektionen)")}</button>}
+-      </section>
++      </section>{erfahrungAn && kasten && (
++        // PLAN SMART 12.11 · CH10 — « les leçons écrites par le Teamleiter » (V5 §3) depuis SON écran :
++        // la section Erfahrung du chantier, un domaine par bloc, sous le client du chantier. Le geste
++        // d'écrire ne se montre qu'au profil qui a le droit `erfahrung` (la carte le lit dans la matrice).
++        <section className="akt-sek" data-anker="akte.erfahrung-schirm">
++          <h4 className="akt-h4">{tt("Erfahrung")}</h4>
++          {["ln", "unterkunft", "material"].map((b) => (
++            <ErfahrungAbschnitt key={b} bereich={b} kontext={{ kunde: kundeHier }} weeks={weeks}
++              stammdaten={data && data.stammdaten} archiv="auf-klick" kompakt
++              titel={b === "ln" ? "Erfahrung · Leistungsnachweis" : b === "unterkunft" ? "Erfahrung · Unterkunft" : "Erfahrung · Material"} />))}
++        </section>)}
+ 
+       <section className="akt-sek" data-anker="akte.abschluss-schirm">
+         <h4 className="akt-h4">{tt("Abschluss der Baustelle")}</h4>
+@@ -886,7 +896,7 @@ export default function AkteAnsicht({
+         </div>
+         {endeOffen && (
+           <ErsatzKetteHost ketteCode={KETTE_BAUSTELLENENDE} titel="Abschluss der Baustelle vorbereiten"
+-            kontext={{ baustelleKey, baustelle: clean(kasten && kasten.title) }}
++            kontext={endeKontext}
+             drole={clean(drole) || null} onSchliessen={() => setEndeOffen(false)} />)}{/* revue 11.11 (H-1) */}
+       </section>
+ 

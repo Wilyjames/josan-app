@@ -26,8 +26,14 @@ export const PRUEFUNGEN = Object.freeze([
   // FG_PROBLEM_TYPEN (fahrgemeinschaft/repository.js) ; colonne NOT NULL default 'sonstiges'
   { tabelle: "fahrgemeinschaft_probleme", spalte: "typ",
     werte: ["sonstiges", "adresse_pruefen", "passagier_offen", "fahrer_ausgefallen", "fahrzeug_problem"] },
-  // KASKADE_ART_BAUSTELLE (lib/baustelleCascade.js), seul appelant d'absichtSchreiben ; NULL = `clean(art) || null`
-  { tabelle: "kaskaden", spalte: "art", nullErlaubt: true, werte: ["baustelle_geloescht"] },
+  // KASKADE_ART_BAUSTELLE (lib/baustelleCascade.js) ET KASKADE_ART_AUSTRITT
+  // (verwaltung/repository.js:4013), l'art du RETRAIT d'un Mitarbeiter : depuis
+  // VW-05 part 3, absichtSchreiben a DEUX appelants qui posent un art, plus
+  // lib/kaskade-journal.js — « seul appelant » n'est plus vrai et a été retiré.
+  // 15.11.2026, train 41, migration 20261113433312 : UNE RÈGLE EN SQL = LA MÊME
+  // EN JS. Le CHECK kaskaden_art_liste admet les deux arts, cette liste aussi.
+  // NULL = `clean(art) || null`
+  { tabelle: "kaskaden", spalte: "art", nullErlaubt: true, werte: ["baustelle_geloescht", "mitarbeiter_entfernt"] },
   // exportSpur (lohn/components/LohnBereich.jsx), seul appelant de lohnExportAblegen ; NULL admis (colonne sans NOT NULL)
   { tabelle: "lohn_exporte", spalte: "art", nullErlaubt: true, werte: ["csv", "datev", "gesamt", "pdf", "excel"] },
   // PERIODEN (dokumentation/logic.js#periodeSpanne) + '?' (reprise : coalesce(nullif(art, ''), '?')) ; NOT NULL

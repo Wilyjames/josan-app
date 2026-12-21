@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CONVERSION BRUTE maquette → JSX (ordre de Wilfrid, 08.11.2026, via A).
+// CONVERSION BRUTE maquette → JSX (ordre de Proprietaire, 08.11.2026, via A).
 //
 // La maquette (maquettes/ma-mitarbeiter-app.html, branche coord/uebergabe) fabrique
 // son HTML en JavaScript. Ce script l'ouvre dans Chromium à 390×844, choisit l'onglet
@@ -22,9 +22,10 @@
 //   --body-klassen       ajoute à la portée les classes du <body>, préfixées (team.html#ma : body.embed)
 //   onglet « - »         ne touche ni W ni render() (maquette sans W : team.html)
 //   --viewport <LxH>     taille de la page (défaut 390x844) : bureau, ex. 1208x900 (1440 − menu 232)
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const fs = require("fs");
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 const { stilTeilen } = require("./stil-teilen.cjs");   // 08.11 : « ; » hors parenthèses et guillemets (url(data:…;base64,…))
 
 const [, , quelle, tab, moment, name, ziel, ...rest] = process.argv;

@@ -1,6 +1,6 @@
 # V10 · LE REGISTRE DES REVIERE : LE TEST UNIQUE
 
-Fondé le 28.08.2026 sur trois phrases de Wilfrid, verbatim :
+Fondé le 28.08.2026 sur trois phrases de Proprietaire, verbatim :
 « je veux que la v10 reprend tout a zero » ·
 « oui la v10 doit optimiser tout les 3 test en 1 seul..donc a partir des
 100 text , les traverseau et les axes creer..un test qui englobe tout
@@ -38,13 +38,13 @@ de campagne : 69 des 73 clés FERMÉES par RELECTURE DU BANC — on clôt
 sur la preuve qui s'est retournée en `it(…)`, jamais sur un rapport
 (« un rapport n'est pas un constat ») ; quatre restent ouvertes —
 K-1462, K-1463, K-1468, K-1469. Les 31 questions de règle laissées par la vague
-des 42 sont TRANCHÉES en bloc par Wilfrid et POSÉES par quinze agents
+des 42 sont TRANCHÉES en bloc par Proprietaire et POSÉES par quinze agents
 d'implémentation (§3quinquies). La garde des migrations est à 57.
 
 
 ## 1. LA LOI DE COMPLÉTUDE
 
-La troisième phrase de Wilfrid est la loi du registre : la fusion de
+La troisième phrase de Proprietaire est la loi du registre : la fusion de
 trois séries en une seule doit être prouvée SANS PERTE, par énumération
 mécanique, jamais par bonne intention. Sept gardes, tous exécutables,
 tous rouges tant qu'un trou existe :
@@ -108,7 +108,7 @@ ne compte, lui, que les n<NNN> : les clés agenten-… se tiennent au
 registre, pas dans son compte.
 
 G7, les fins ouvertes de la v6, ajouté le 28.08 (le trou que la
-question de Wilfrid a découvert) : tout ce que la v6 laisse EN VOL est
+question de Proprietaire a découvert) : tout ce que la v6 laisse EN VOL est
 hérité nommément, pas seulement ses verdicts clos. Chaque RESERVE de la
 RETEST-QUEUE (elles sont plus de trente), chaque ligne d'ABDECKUNG,
 chaque STALE-PASS du PASS-REGISTRY et chaque condition de sortie datée
@@ -165,7 +165,7 @@ ne dorme six mois.
 
 ## 1bis. LA LOI ANTI-SIMPLIFICATION
 
-Ajoutée le 28.08 après la question de Wilfrid : « tu n as pas simplifier
+Ajoutée le 28.08 après la question de Proprietaire : « tu n as pas simplifier
 les scenarios? je ne veux pas de simplification..tu es sure que ta
 fusion n a rien gater? ». La règle, absolue :
 
@@ -257,7 +257,7 @@ le garde G5 le prouve.
 
 ## 3ter. LE TRANSVERSAL DE BOUT EN BOUT (Wortlaut 176, 27.08)
 
-Décision de Wilfrid, verbatim dans l'entrée 176 : le transversal
+Décision de Proprietaire, verbatim dans l'entrée 176 : le transversal
 POUSSE le scénario plus loin — à travers TOUS les modules que ses
 effets touchent, jusqu'à la fin de la chaîne. Concrètement, dans
 chaque dossier : la section « transversal du lieu » gagne la POURSUITE
@@ -317,14 +317,14 @@ correction de routage se fait dans la table, jamais en silence.
      lit ce registre avant sa suite. -->
 ## 3quater. LA NUIT DES AGENTS (02.09.2026) ET LA CONVENTION it.fails
 
-Sur ordre de Wilfrid, HORS du moteur et sans toucher ni à git, ni au
+Sur ordre de Proprietaire, HORS du moteur et sans toucher ni à git, ni au
 navigateur, ni à la production : 32 agents de mesure — les six points
 centraux (PLAN, SPEICHER, ROLLEN, LOHNKERN, ZEIT, SPUR) puis les 26
 Reviere — ont rapporté 245 défauts, dont 112 graves et **73 graves
 CONFIRMÉS** par un réfutateur (registre K-1452..K-1524) ; 39 graves ont
 été RÉFUTÉS et restent au bilan pour ne pas être redécouverts ; 133
 moyens et bas restent à juger par les ticks. Les 59 questions de règle
-sont parties en un dossier unique (K-1525), clos par K-1542 : Wilfrid a
+sont parties en un dossier unique (K-1525), clos par K-1542 : Proprietaire a
 retenu TOUTES les recommandations. Bilan :
 docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md. Puis 45 agents de
 réparation ont traité la quasi-totalité des listes de travail
@@ -454,7 +454,7 @@ existe déjà ; le dupliquer est un défaut d'instrument) :
 
 La vague des 42 agents (un par banc, moteur en STOP) a rendu **146
 preuves réparées, 39 déclarées SAINES, 13 laissées** et **31 questions
-de règle**. Wilfrid a répondu EN BLOC — « toutes les questions ont comme
+de règle**. Proprietaire a répondu EN BLOC — « toutes les questions ont comme
 réponse ta recommandation », puis « tout ce qui doit encore être tranché
 se tranche selon ta recommandation et tu implémentes tout » — et quinze
 agents d'implémentation, territoires DISJOINTS, les ont posées le matin
@@ -531,7 +531,7 @@ tourne — remise à zéro du 27.08 comprise (docs/AUTOPILOT/V10/KAMPAGNE-STAND.
 les registres et les DOSSIERS se conservent, la série n ne repart jamais
 de zéro). La règle « un seul processus, aucun sous agent » reste
 entière POUR LA SÉRIE DU MOTEUR : elle dit comment un Revier se joue,
-elle n'interdit pas ce que Wilfrid ordonne HORS du moteur. Les 32 agents
+elle n'interdit pas ce que Proprietaire ordonne HORS du moteur. Les 32 agents
 de mesure et les 45 agents de réparation du 02.09 ont travaillé dehors,
 sans git, sans navigateur, sans production, et n'ont rien joué de la
 série (§3quater).

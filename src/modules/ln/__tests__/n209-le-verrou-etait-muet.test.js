@@ -23,13 +23,15 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { ungeleseneDateien, entscheidungGesperrt } from "../management.js";
+import { lmvQuelle } from "./_ln-struktur-a.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 /** Le texte source sans ses commentaires — un banc qui casse quand on
  *  documente apprend a ne plus documenter. */
 function sansCommentaires(rel) {
-  return readFileSync(join(RACINE, rel), "utf8")
+  // M9 (03.12) LN-STRUKTUR A : le source de l'écran LN = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
+  return (rel.endsWith("LnManagementView.jsx") ? lmvQuelle() : readFileSync(join(RACINE, rel), "utf8"))
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/^[ \t]*\/\/.*$/gm, " ");
 }

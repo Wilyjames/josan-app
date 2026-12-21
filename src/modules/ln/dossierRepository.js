@@ -47,6 +47,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusMitBox, dossierMeta } from "./dossier.js";
 import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
+import { readFromKarte } from "../../data/backendFlag.js"; import { inKorrekturGlocke, glockenIdInKorrektur, lnInKorrekturGlockeAn, fristIso } from "./inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
 
@@ -68,11 +69,20 @@ const PHASEN_MIT_GRUND = ["archiviert", "in_korrektur"];
 const jetztIso = () => new Date().toISOString();
 const glockenId = (key) => `ln-phase:${key}`;
 
+// 22.11.2026 · M8 — LA RELECTURE EST ATTENDUE. L'invalidation partait sans être attendue : sur
+//  l'écran LN-Dossier (« Phase setzen » / « Phase zurücknehmen »), le toast de succès partait et
+//  le champ Grund se vidait pendant que l'ancienne phase restait affichée, le temps d'une
+//  relecture. Les deux portes attendent désormais la relecture des deux racines (comme
+//  notation/hooks.js et projekte/repository.js) ; un échec de relecture ne défait pas l'écriture.
+//  Les lecteurs de ["ln"] / ["lnDossier"] passent hors de la file de `state:ln` (`list` est
+//  `nurLesen`) : attendre ici ne bloque pas la file sur elle-même.
 const invalidiere = () => {
   try {
-    queryClient.invalidateQueries({ queryKey: ["ln"] });
-    queryClient.invalidateQueries({ queryKey: ["lnDossier"] });
-  } catch { /* hors React */ }
+    return Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["ln"] }),   // racines EN CLAIR : la garde interaktion.invalidation-clefs les lit
+      queryClient.invalidateQueries({ queryKey: ["lnDossier"] }),
+    ]).then(() => {}, (e) => { console.warn("[ln-dossier] Auffrischung", e); });
+  } catch { return Promise.resolve(); /* hors React */ }
 };
 
 /**
@@ -115,9 +125,26 @@ async function monatGeschlossen(key) {
   return zu ? monat : (unlesbar || !monatSicherGelesen()) ? { monat, unlesbar: true } : null;
 }
 
+/** La phrase de la serrure du mois — UNE source pour la porte (refus au clic) et pour l'écran (bouton grisé). */
+export function monatSperrSatz(zu) {
+  if (!zu) return "";
+  return zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`;
+}
+
+// 12.11.2026 · lot ln-dossier-props (M3 INVENTAIRE §D) — l'écran LnDossier voit le mois clos AVANT le clic.
+// INTERRUPTEUR AUS par défaut : read_from["ln:dossier_monatssperre"] = "ein". À AUS, `monatSperre` rend ""
+// sans rien lire : l'écran est celui de c502, la porte serveur ci-dessous refuse au clic comme avant.
+// Fiche : docs/schalter/ln-dossier-monatssperre.md.
+export const LN_DOSSIER_MONATSSPERRE_SCHALTER = "ln:dossier_monatssperre";
+export function lnDossierMonatssperreAn(karte = readFromKarte()) {
+  return !!karte && karte[LN_DOSSIER_MONATSSPERRE_SCHALTER] === "ein";
+}
+
 const _roh = {
   /** Lecture pure — la map `state:ln` telle quelle. */
   async list() { return sGet(LN_DOSSIER_KEY, {}); },
+  /** Lecture pure — la phrase de la serrure du mois pour cette clé, ou "" (mois ouvert, ou interrupteur AUS). */
+  async monatSperre(key) { if (!lnDossierMonatssperreAn() || !clean(key)) return ""; return monatSperrSatz(await monatGeschlossen(clean(key))); },
 
   // ============================================================
   //  PORTE ① — POSER UNE PHASE.
@@ -130,14 +157,14 @@ const _roh = {
   //  ELLE N'EFFACE RIEN. Le rec v1 reste entier : `st`, `fileId`, `motiv`,
   //  `anzahlAblehnungen`. Un lecteur d'avant lit le même rec qu'hier.
   // ============================================================
-  async phaseSetzen({ key, phase, akteur, rolle, grund = "", frist = null } = {}) {
+  async phaseSetzen({ key, phase, akteur, rolle, grund = "", frist = null, einreicher = null, baustelle = "" } = {}) { if (lnInKorrekturGlockeAn() && clean(frist) && !fristIso(frist)) throw new Error("Korrekturfrist unlesbar — bitte ein Datum wählen");   // L3 v2 : AN → une Frist illisible ne s'écrit pas
     const k = clean(key);
     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
     const p = clean(phase);
     if (!statusBekannt(p) || !SCHREIBBARE_PHASEN.includes(p)) throw new Error(`${PHASE_UNBEKANNT}: ${p || "—"}`);
     if (PHASEN_MIT_GRUND.includes(p) && !clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(monatSperrSatz(zu));
 
     // ⑥ La relecture est DANS la file : `seriellesRepository` sérialise déjà
     //    cette porte sur `state:ln` (une deuxième file sur la MÊME clé se
@@ -178,8 +205,8 @@ const _roh = {
         text: [k, clean(grund)].filter(Boolean).join(" · "),
         ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
       });
-    } catch (e) { console.warn("[ln-dossier] Glocke", e); }
-    invalidiere();
+    } catch (e) { console.warn("[ln-dossier] Glocke", e); } try { const g = inKorrekturGlocke({ key: k, phase: p, grund, frist, einreicher, baustelle }); if (g) await notificationsRepository.sende(g); } catch (e) { console.warn("[ln-dossier] Glocke Einreicher", e); }   // L3 v2 (C10) : AN → l'émetteur apprend la reprise, le motif et la Frist
+    await invalidiere();
     return { key: k, phase: p, vorher, rec: geschrieben };
   },
 
@@ -196,7 +223,7 @@ const _roh = {
     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
     if (!clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(monatSperrSatz(zu));
 
     // ⑥ Même règle que la porte sœur : la relecture vit dans la file de
     //    `seriellesRepository`, jamais dans une seconde file sur la même clé.
@@ -214,9 +241,9 @@ const _roh = {
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher, nachher: "—", grund: clean(grund),
       ref: { key: k }, details: null });
-    try { await notificationsRepository.zurueckziehen(glockenId(k)); }
+    try { await notificationsRepository.zurueckziehen(glockenId(k)); if (lnInKorrekturGlockeAn() && vorher === "in_korrektur") await notificationsRepository.zurueckziehen(glockenIdInKorrektur(k)); }   // L3 v2 : AN → la reprise retire aussi la cloche de l'émetteur
     catch (e) { console.warn("[ln-dossier] Glocke zurueck", e); }
-    invalidiere();
+    await invalidiere();
     return { key: k, vorher, phase: null };
   },
 };
@@ -225,6 +252,6 @@ const _roh = {
 // celui du Leistungsnachweis, réglable dans les Stammdaten (SCHREIB_BEREICHE)
 // — la matrice tranche, aucune liste de profils n'est recopiée ici.
 export const lnDossierRepository = seriellesRepository(LN_DOSSIER_KEY, _roh, {
-  nurLesen: ["list"],
+  nurLesen: ["list", "monatSperre"],
   wache: torWache("ln"),
 });

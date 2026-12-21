@@ -30,8 +30,8 @@ export const KAPITEL_LOHN = Object.freeze([
         satz: "Die Pastillen sagen für jede Person, was bekannt ist. Die Präsenz zuerst." },
       { id: "durchfuehrung", anker: "ze-chip-durchfuehrung", geste: "lesen",
         satz: "Die Durchführung sagt, ob die Schicht stattgefunden hat. Eine nicht durchgeführte Schicht wird nicht bezahlt." },
-      { id: "abweichung", anker: "ze-chip-abweichung", geste: "lesen",
-        satz: "„Abweichung“ heißt: die gemeldeten Stunden weichen vom Plan ab. „Nicht gemessen“ heißt: niemand hat Stunden gemeldet." },
+      { id: "abweichung", anker: "ze-zeile", geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : la pastille n'existe que pour une ligne mesurée ; la ligne, elle, est toujours là, et sa colonne « Abweichung » dit l'un ou l'autre.
+        satz: "In der Zeile heißt „Abweichung“: die gemeldeten Stunden weichen vom Plan ab. „Nicht gemessen“ heißt: niemand hat Stunden gemeldet." },
       { id: "abrechnung", anker: "ze-kopf-abrechnung", geste: "lesen",
         satz: "Die Spalte „Abrechnung“ ist deine. Dort steht, was du für den Lohn festhältst." },
     ],
@@ -51,14 +51,14 @@ export const KAPITEL_LOHN = Object.freeze([
       { id: "volet", anker: "lm-volet-zeit", geste: "tippen",
         satz: "Du beginnst in der Zeiterfassung des Monats.",
         beweis: { art: "anker_da", anker: "ze-kopf" } },
-      { id: "abweichung", anker: "ze-chip-abweichung", geste: "lesen",
-        satz: "Fang bei den Abweichungen an. Dein Kompass nennt sie auch, sobald die Ist-Zeit bestätigt ist." },
+      { id: "abweichung", anker: "ze-filter-abweichung", geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : la pastille n'existe que pour une ligne mesurée ; le filtre « Abweichung » est toujours là.
+        satz: "Fang bei den Abweichungen an: dieser Filter zeigt nur sie. Dein Kompass nennt sie auch, sobald die Ist-Zeit bestätigt ist." },
       { id: "oeffnen", anker: "ze-abr-oeffnen", geste: "tippen",
         satz: "„Abrechnen“ öffnet das Formular für diese Schicht.",
         beweis: { art: "anker_da", anker: "ze-abr-form" } },
       { id: "vorschlag", anker: "ze-abr-vorschlag", geste: "lesen",
         satz: "Der Vorschlag kommt aus der bestätigten Ist-Zeit, sonst aus dem Plan. Er ist kein Urteil." },
-      { id: "minuten", anker: "ze-abr-minuten", geste: "lesen",
+      { id: "minuten", anker: "ze-abr-form", geste: "lesen",   // 11.11.2026 (audit) : `ze-abr-minuten` est la valeur ENREGISTRÉE ; dans le formulaire ouvert, le champ est `ze-abr-eingabe-minuten`. 13.11.2026 (M3, poste 23) : ce champ est posé par `ankerName=` (GeduldigesFeld), que le banc des ancres ne lit pas ; on montre le formulaire.
         satz: "Die Minuten sind deine Entscheidung. Die Abweichung zum Vorschlag steht in Minuten und in Euro daneben." },
       { id: "kategorie", anker: "ze-abr-eingabe-kategorie", geste: "lesen",
         satz: "Kategorie und Grund sind Pflicht. Ein Beleg kommt aus der Ablage, nie von einem losen Foto." },

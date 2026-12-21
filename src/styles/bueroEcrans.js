@@ -50,6 +50,10 @@ export const BUERO_ECRANS_CSS = `
  .shell .main .linkbtn{min-width:var(--tap,44px);min-height:var(--tap,44px)}
  .shell .main :is(.btn,.btn-p,.btn-prim,.btn-ghost,.jd-g,.ja-chip,.ja-reit,.ja-ic,.ja-btn,.jar-btn,.chip-pick,.lage-tab){min-height:var(--tap,44px)}
  .shell .main :is(.ja-ic,.ja-reit,.seg2 button,.seg button){min-width:var(--tap,44px)}
+ /* lot 3 — champs à 38-40 px des écrans (Dokumentation, Löhne, Kosten, Statistik), petits gestes de modules */
+ html .shell .main :is(input.inp,select.inp,input.inp.cell,input.inp.w-betrag){min-height:var(--tap,44px)}
+ html .shell .main :is(.ca-btn.ca-sm,.qmu-btn,.btn-dark.sm,.btn-addp,.dc-blick-tab,.btn-wa.sm,.drow.klickbar){min-height:var(--tap,44px)}   /* 14.11 · rouge neuf du 40 (nav37, banc smart-ziele44/ziele-44-browser) : .sx-link est RETIRE de cette liste. « Tagesplan oeffnen » de la Lage appartient a SMART (src/modules/smart/zieleStil.js) et passe a 44 px sous SA cle smart.ziele_44, eteinte par defaut. Ici le prefixe html .shell .main (0,3,1) battait le 32 px de startseiteReal.js l.67 (0,1,0) et forcait 44 px meme sous AUS — le .sx-link de la l.37, a specificite egale, perdait deja contre startseiteReal et ne changeait donc rien. Un comportement = une cle = un ecrivain. */
+ html .shell .main :is(.ca-btn.ca-sm){min-width:var(--tap,44px);display:inline-flex;align-items:center;justify-content:center}
  .shell label:has(>input[type=checkbox]),.shell label:has(>input[type=radio]){min-height:var(--tap,44px);display:inline-flex;align-items:center}
 }
 /* HOTFIX-ECRANS bureau ② — la barre basse du téléphone ne recouvre plus ce que le défilement amène en bas */

@@ -18,7 +18,7 @@
 //  le jour où la porte s'ouvrira. `statusBekannt()` est cette promesse, et
 //  son banc la tient.
 //
-//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (Wilfrid, update 11) :
+//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (Proprietaire, update 11) :
 //    · « un brouillon jamais envoyé n'est pas `eingereicht` » ;
 //    · « un document envoyé n'est pas `akzeptiert` » — et donc `planX` ne
 //      fabrique plus d'`akzeptiert` : la croix du plan dit « le bureau a vu
@@ -44,7 +44,7 @@ import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
 // propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
 // UNIT, lui, importe les deux et prouve que l'ancien lecteur ne bouge pas.
-import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
+import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   // M3 08.12
 import { boxKey } from "./management.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -73,7 +73,7 @@ export const LN_STATUS_ALT = ["angefordert", "eingereicht", "abgelehnt", "akzept
 /**
  *  Libellé allemand, couleur de la maison, pictogramme, et la PHRASE qui dit
  *  ce que l'état affirme. La phrase n'est pas décorative : c'est elle qui
- *  empêche le contresens que Wilfrid nomme (« envoyé » lu comme « accepté »).
+ *  empêche le contresens que Proprietaire nomme (« envoyé » lu comme « accepté »).
  *  `endgueltig` : l'état ne se quitte plus sans une reprise motivée.
  *  `zaehltAlsErledigt` : le Nachweis n'est plus dû (la bannière se tait).
  */
@@ -190,7 +190,7 @@ export function uebergangErlaubt(von, nach) {
 // ------------------------------------------------------------
 /**
  *  L'état v2 étendu d'un rec, pour le DOSSIER. Trois différences avec
- *  `mapStatus` (logic.js), et chacune répond à une phrase de Wilfrid :
+ *  `mapStatus` (logic.js), et chacune répond à une phrase de Proprietaire :
  *
  *   ① `planX` NE FABRIQUE PLUS D'`akzeptiert`. `mapStatus` rend
  *      « akzeptiert » dès que la croix du plan est posée et qu'aucun rec
@@ -222,7 +222,7 @@ export function dossierStatusVonRec(rec, { planX = false } = {}) {
   const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
-  if (!r || r.st == null || r.st === "") return planX ? "eingereicht" : "angefordert";
+  if (!r || r.st == null || r.st === "" || lnRecZaehltNicht(r)) return planX ? "eingereicht" : "angefordert";   // M3 08.12 : « digital » sans document = rien de remis
   if (r.st === "rueckgabe") return "rueckgabe_erhalten";
   if (r.st === "abgelehnt") return r.korrekturFrist ? "in_korrektur" : "abgelehnt";
   if (LN_AKZEPTIERT_ST.includes(r.st)) return "akzeptiert";

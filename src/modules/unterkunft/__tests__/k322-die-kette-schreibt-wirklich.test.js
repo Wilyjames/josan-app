@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — WORTLAUT 322 : LA CHAÎNE ÉCRIT VRAIMENT.
 //
-//  POURQUOI CE BANC EXISTE, et c'est une question de Wilfrid : « tu as
+//  POURQUOI CE BANC EXISTE, et c'est une question de Proprietaire : « tu as
 //  testé ? »
 //
 //  Jusqu'ici, deux choses étaient mesurées et une troisième ne l'était pas.

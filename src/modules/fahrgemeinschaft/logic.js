@@ -10,7 +10,8 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { wohnadresseAm } from "./adresseGiltAb.js";   // 42 FZ-14 (T44)
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -63,7 +64,7 @@ export function maFahrtAm(fahrten, maIdOderName, datum) {
 //  conception, pas de calcul : la clause 269 ④ parle de celui qui CONDUIT
 //  (« un Mitarbeiter ne conduit pas du lundi au dimanche »), et un passager
 //  ne conduit pas. Elle rend donc le FAIT — combien de jours comme passager —
-//  et laisse le signal décider ; la question est posée à Wilfrid.
+//  et laisse le signal décider ; la question est posée à Proprietaire.
 // ------------------------------------------------------------
 /**
  * Le rôle d'un homme sur une liste de jours : conducteur, passager, ou ni
@@ -177,7 +178,7 @@ export function leerfahrten(fahrten, datum) {
     const platzWoanders = andere.reduce((s, x) => s + freiePlaetze(x), 0);
     if (andere.length && platzWoanders >= 1)
       out.push({ fahrtId: f.id, baustelle: f.baustelle, fahrer: f.fahrerName,
-        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} freie(r) Platz/Plätze in anderen Autos` });
+        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} ${platzWoanders === 1 ? "freier Platz" : "freie Plätze"} in anderen Autos` });
   }
   return out;
 }
@@ -186,7 +187,7 @@ export function fahrtFehler(f) {
   if (!clean(f && f.datum)) return "Datum ist Pflicht";
   if (!clean(f && f.baustelle)) return "Ziel (Baustelle) ist Pflicht";
   if (!clean(f && f.fahrerName) && !(f && f.fahrerId)) return "Fahrer ist Pflicht";
-  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0";
+  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0"; if (clean(f.abfahrtZeit) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(clean(f.abfahrtZeit))) return "Abfahrt: Uhrzeit HH:MM";   // P069-05
   return null;
 }
 
@@ -227,7 +228,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 //  crée la Fahrt (n°34).
 // ============================================================
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { dayDate, berlinTag } from "../../lib/dates.js";
+import { dayDate, berlinTag, berlinInstant, berlinTeile, berlinTageDiff } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
@@ -692,7 +693,10 @@ export function startpunktVon({ ma, name, datum, unterkuenfte = [], manuell = nu
   if (uh && uh.unterkunft && String(uh.unterkunft.adresse || "").trim())
     return { adresse: uh.unterkunft.adresse, quelle: "unterkunft",
       unterkunftId: uh.unterkunft.id, unterkunftName: uh.unterkunft.name };
-  const wohnort = (ma && ma.start) || "";
+  // 42 FZ-14 (T44) : le domicile aussi porte sa date d'effet, derriere la cle
+  // `fahrgemeinschaft:adresse_gilt_ab` (ETEINTE). Sous AUS, et sans histoire
+  // dans la fiche, `wohnadresseAm` rend `ma.start` — la ligne d'avant.
+  const wohnort = wohnadresseAm(ma, datum);
   if (String(wohnort).trim()) return { adresse: wohnort, quelle: "wohnort" };
   return { adresse: "", quelle: "unbekannt" };
 }
@@ -744,7 +748,7 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
   // « ABGELAUFEN » ET « FEHLT » NE SE VALENT PAS, et les confondre coûte cher.
   // Première version de ce correctif : tout ce qui n'était pas `fahrbereit`
   // était refusé. Mesuré aussitôt — la liste des Fahrer est indexée par slug
-  // (`alex-nguefack`) alors que la table des permis ne portait qu'une entrée
+  // (`mitarbeiter-79`) alors que la table des permis ne portait qu'une entrée
   // sous un autre id : `fuehrerscheine[fahrerId]` était `undefined` pour TOUT
   // LE MONDE, et le geste devenait impossible. Une règle juste qui interdit
   // tout n'est plus une règle, c'est une panne.
@@ -758,7 +762,7 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
     throw new Error(`Kein Fahrer mit abgelaufenem Führerschein — ${st.label}`);
   // ------------------------------------------------------------
   //  n°347 — L'ABSENT REFUSE COMME LE PÉRIMÉ (Wortlaut 170, décision de
-  //  Wilfrid du 26.08 : « Q16)a », qui CONFIRME sa décision du 07.08,
+  //  Proprietaire du 26.08 : « Q16)a », qui CONFIRME sa décision du 07.08,
   //  JOSAN-P1-033 : « pas de Zuordnung sans permis valable »).
   //
   //  La doctrine d'avant (« fehlt : on le DIT, on ne condamne pas ») est
@@ -794,7 +798,7 @@ export function ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft, regeln } = {}
   const km = Math.max(0, kmReferenz - kmFahrgemeinschaft);
   // « Les euros sont calculés sur des litres que l'écran n'affiche pas —
   // l'argent arrondi à deux endroits » — Q25, 02.09.2026, agents ; règle
-  // retenue par Wilfrid : bug franc, on répare.
+  // retenue par Proprietaire : bug franc, on répare.
   // Les litres SORTAIENT arrondis au dixième (R1) pendant que les euros
   // partaient de la valeur non arrondie : 8,6 L affichés × 1,80 €/L = 15,48 €
   // alors que l'app annonçait 15,45 €. Trois centimes qu'on ne peut pas
@@ -1045,7 +1049,7 @@ export function fgAnalyse({
         for (const { p, umweg } of bewertet) {
           if (mitfahrer.length >= kand.plaetze) break;
           if (umweg != null && (umweg > (+R.umwegMaxKm || 15)
-            || umwegMin(umweg) > (+R.umwegMaxMin || 20))) continue;
+            || umwegMin(umweg) > Math.max(+R.umwegMaxMin || 20, umwegMin(+R.umwegMaxKm || 15)))) continue;   // BA-05 · G-04 : la limite en minutes ne coupe jamais sous la « Umweg-Grenze (km) » réglée à l'écran
           mitfahrer.push({ ...p, umweg });
           genommen.add(p);
         }
@@ -1111,9 +1115,9 @@ export function fgAnalyse({
         const abfahrt = (() => {
           const frueh = alle.reduce((f, p) => (p.min != null && (f == null || p.min < f) ? p.min : f), null); if (frueh == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };   // audit 11.11.2026 : le début le plus TÔT de l'équipage fait foi, pas celui du conducteur
           const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
-          const roh = frueh - fahrminuten;
-          const tageVorher = roh < 0 ? Math.ceil(-roh / 1440) : 0;
-          const t = roh + tageVorher * 1440;
+          const roh = frueh - fahrminuten; const [jj, mm, tt0] = String(datum || "").split("-").map(Number); const ab = berlinInstant(jj, mm, tt0, 0, frueh); const real = ab ? berlinTeile(new Date(ab.getTime() - fahrminuten * 60000)) : null;   // BA-05 · G-05 : en INSTANTS (nuit de bascule 23/25 h), pas en minutes d'horloge
+          const tageVorher = real ? Math.max(0, berlinTageDiff(berlinInstant(real.jahr, real.monat, real.tag, 12), berlinInstant(jj, mm, tt0, 12)) || 0) : (roh < 0 ? Math.ceil(-roh / 1440) : 0);
+          const t = real ? real.stunde * 60 + real.minute : roh + tageVorher * 1440;
           return { zeit: String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"),
             tageVorher };
         })();
@@ -1148,7 +1152,7 @@ export function fgAnalyse({
           // intégrée définitivement (le repository refuse de la valider).
           simulation: alle.some((p) => p.unbestaetigt),
           // ============================================================
-          //  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+          //  05.09.2026 — DÉCISION n°12 DE PROPRIETAIRE (S47) : « Depuis le
           //  départ réel du conducteur (95,6 km), détour compté ET
           //  AFFICHÉ. » Le trajet sortait déjà (`kmFahrgemeinschaft`,
           //  dans `ersparnis`) ; LE DÉTOUR, LUI, MOURAIT ICI. `gesamtUmweg`
@@ -1218,7 +1222,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   const nennung = (p) => clean(p && p.name) || clean(p && p.maId) || "—";
   if (fg.fahrer && !istDa(fg.fahrer))
     probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${nennung(fg.fahrer)} ist nicht mehr für ${fg.baustelle} am ${fg.datum} eingeplant` });
+      text: `Fahrer ${nennung(fg.fahrer)} ist nicht mehr für ${fg.baustelle} am ${textTag(fg.datum)} eingeplant` });
   for (const m of fg.mitfahrer || [])
     if (!istDa(m))
       probleme.push({ typ: "passagier_offen",
@@ -1241,7 +1245,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
     // conduire le 11, et l'app doit le dire dès aujourd'hui.
     const st = fahrbereitAm(fuehrerscheine[fg.fahrer.maId] || null, fg.datum);
     if (!st.fahrbereit) probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${fg.fahrer.name}: ${st.label} (Stand ${fg.datum}) — darf nicht fahren` });
+      text: `Fahrer ${fg.fahrer.name}: ${st.label} (Stand ${textTag(fg.datum)}) — darf nicht fahren` });
   }
   // Règle 8 : la capacité ne se dépasse jamais — même après une modification.
   if (fg.plaetze != null && (fg.mitfahrer || []).length > (+fg.plaetze || 0))
@@ -1261,7 +1265,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
 //
 //  Wortlaut (grand scénario n°8) : « Fahrgemeinschaft → dissoute /
 //  invalide ». Mesuré avant correction, sur FINALTEST-BAU-009 passée en
-//  Storniert avec une FG confirmée (Dorian Hellmann conducteur, Milan
+//  Storniert avec une FG confirmée (Mitarbeiter 115 conducteur, Milan
 //  Alder passager) :
 //
 //      maFgStatusAm(Dorian)  →  « fahrer »      (inchangé)
@@ -1317,7 +1321,7 @@ function stornoWirkungRoh(x, eintraege) {
  *  l'Einsatzplanung crée à la main — l'autre moitié du même écran, celle
  *  que le Fuhrpark lit. Sur une Schicht annulée à 01:29, la carte
  *  affichait encore, sans un mot : « 🚗 FINALTEST-BAU-007 · 05:30 ·
- *  Fahrer Dorian Hellmann · DA-AB 1070 · FINALTEST-MA-04 ». Deux hommes
+ *  Fahrer Mitarbeiter 115 · DA-AB 1070 · FINALTEST-MA-04 ». Deux hommes
  *  et une voiture de société pointés sur un chantier qui n'existe plus.
  *
  *  Une Fahrt n'a pas de statut : rien à basculer, donc rien à purger. On
@@ -1532,11 +1536,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
   //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
   //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
   // ============================================================
-  if (regeln) {
-    const R = fgRegelnMitStandard(regeln);
-    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
-      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
-      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+  if (regeln) {   // BA-05 · G-07b (décision M1, 12.11.2026) : la tuile = la SOMME DES CARTES affichées (chaque carte arrondie comme elle s'affiche, `ersparnisAnzeige`), ce que la GF et le Büro vérifient à la main — plus « arrondie une fois »
+    const karten = (fahrgemeinschaften || []).filter((f) => f && f.status === "Bestätigt" && f.kmErsparnis != null).map((f) => ({ real: !!f.durchgefuehrt, k: ersparnisAnzeige(f, regeln) }));
+    for (const [t, nurReal] of [[st.geschaetzt, false], [st.bestaetigtReal, true]]) {
+      t.liter = R1(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.liter || 0), 0));
+      t.betrag = R2(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.betrag || 0), 0));
     }
   }
   return st;
@@ -1674,7 +1678,7 @@ export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
     .map((fg) => ({
       id: "fg:" + fg.id, ausFahrgemeinschaft: true, fgId: fg.id, fgStatus: fg.status,
       datum: fg.datum, baustelle: clean(fg.baustelle), zielOrt: clean(fg.baustelle),
-      abfahrtZeit: clean(fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""),
+      abfahrtZeit: clean(fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""), abfahrtTageVorher: +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0,   // BA-05 · G-02 : l'heure CONFIRMÉE d'abord, et son jour
       fahrerId: (fg.fahrer && fg.fahrer.maId) || "", fahrerName: (fg.fahrer && clean(fg.fahrer.name)) || "",
       fahrzeugId: fg.fahrzeugId || "", privatAuto: fg.fahrzeugArt === "privat" || fg.fahrzeugId === "privat",
       plaetze: fg.plaetze != null ? +fg.plaetze || 0 : null,
@@ -1690,4 +1694,49 @@ export function ersparnisAnzeige(x, regeln) {
   const R = fgRegelnMitStandard(regeln);
   const liter = R1(+x.kmErsparnis * (+R.verbrauchL100 || 0) / 100);
   return { km: +x.kmErsparnis, liter, betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+}
+
+// ============================================================
+//  PR-dispo-c-01 / -02 (MAJEURS, 11.11.2026) — UNE VOITURE, UN CONDUCTEUR : UNE FAHRT À LA FOIS.
+//  Deux Disponenten donnaient le même véhicule (ou le même conducteur) à deux Fahrten le même jour à la même
+//  heure : le magasin rejouait bien le perdant, mais aucune RÈGLE ne relisait la liste fraîche. Elle est ici,
+//  appelée par `anlegen` et `aendern` APRÈS la relecture (`sSeriell` : elle vaut aussi pour la course).
+//  Même jour + (même heure, ou une heure vide de l'un des deux côtés) = collision. Deux heures différentes
+//  le même jour restent permises (aller du matin, autre course l'après-midi). « privat » n'est pas un véhicule.
+// ============================================================
+const zeitGleich = (a, b) => !clean(a) || !clean(b) || clean(a) === clean(b);
+export function belegungsFehler(fahrten, kandidat, { ausserId = null, fahrzeuge = null } = {}) {
+  const k = kandidat || {};
+  if (!k.datum) return null;
+  const andere = (fahrten || []).filter((x) => x && x.id !== ausserId && x.datum === k.datum && zeitGleich(x.abfahrtZeit, k.abfahrtZeit));
+  const tag = String(k.datum).split("-").reverse().join(".");
+  if (k.fahrzeugId && k.fahrzeugId !== "privat") {
+    const f = andere.find((x) => x.fahrzeugId === k.fahrzeugId);
+    if (f) {
+      const fz = (fahrzeuge || []).find((x) => x && x.id === k.fahrzeugId);
+      return `Fahrzeug ${clean(fz && fz.kennzeichen) || k.fahrzeugId} fährt am ${tag} schon: ${clean(f.baustelle) || "—"} (${clean(f.fahrerName) || "—"}) — anderes Fahrzeug wählen.`;
+    }
+  }
+  if (k.fahrerId) {
+    const f = andere.find((x) => x.fahrerId === k.fahrerId);
+    if (f) return `${clean(k.fahrerName) || clean(f.fahrerName) || "Der Fahrer"} fährt am ${tag} schon als Fahrer: ${clean(f.baustelle) || "—"} — anderen Fahrer wählen.`;
+  }
+  return null;
+}
+
+/** K14.9b (K4-COCKPIT-K14, 30.10.2026) — PAS PLUS DE PLACES QUE DE SIÈGES.
+ *  Une Fahrt dans un véhicule du Fuhrpark ne promet pas une place que la
+ *  voiture n'a pas : un nombre EXPRÈS au-delà de `sitzplaetze(fz)` est refusé,
+ *  avec le motif. Voiture privée ou véhicule inconnu : la maison ne connaît
+ *  pas ses sièges, rien n'est jugé. Rend le motif, ou null.
+ *  FZ-09 (T41) : la porte ne l'applique que sous le Schalter `fahrgemeinschaft:plaetze_deckel` (Standard AUS). */
+export function plaetzeDeckelFehler(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (!(n > 0) || !fahrzeugId || fahrzeugId === "privat") return null;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  if (!fz) return null;
+  const sitze = sitzplaetze(fz);
+  return Math.floor(n) > sitze
+    ? `Mehr Plätze (${Math.floor(n)}) als das Fahrzeug Sitze hat (${sitze}) — bitte höchstens ${sitze} eintragen.`
+    : null;
 }

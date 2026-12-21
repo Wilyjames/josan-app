@@ -24,7 +24,7 @@ import { dashboardsZuruecksetzen, dashboardResetAudit } from "../../../lib/backu
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 async function zeile(aktion) {
@@ -35,25 +35,25 @@ async function zeile(aktion) {
 describe("La remise à zéro des tableaux parle enfin au Verlauf (S95)", () => {
   it("SANS MOTIF, rien ne bouge et rien n'est écrit", async () => {
     await sSet("state:finanzen", { rechnungen: [{ nr: "RE-1" }] });
-    await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "  " }))
+    await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "  " }))
       .rejects.toThrow(/Grund/i);
     expect((await sGet("state:finanzen", {})).rechnungen).toHaveLength(1);
     expect(await zeile("dashboards_zurueckgesetzt")).toBeUndefined();
   });
 
   it("le geste laisse SA ligne au journal — motif, acteur, avant/après", async () => {
-    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Ende Baustelle V10" });
+    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Ende Baustelle V10" });
     const z = await zeile("dashboards_zurueckgesetzt");
     expect(z).toBeTruthy();
     expect(z.grund).toBe("Ende Baustelle V10");
-    expect(z.akteur).toBe("Wilfrid");
+    expect(z.akteur).toBe("Proprietaire");
     expect(z.nachher).toBe("zurückgesetzt");
     expect(z.details.bereiche).toBe(eintrag.bereiche);
   });
 
   it("la ligne SURVIT au vidage : elle est écrite après lui", async () => {
     await sSet("state:eventlog", [{ id: "alt", aktion: "irgendwas" }]);
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Test" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Test" });
     const log = await verlaufListe("system");
     // Le journal d'avant est parti (c'est le geste), celui du geste est là :
     // le Verlauf n'est plus « vide et innocent ».
@@ -61,7 +61,7 @@ describe("La remise à zéro des tableaux parle enfin au Verlauf (S95)", () => {
   });
 
   it("l'audit séparé continue de dire la même chose — les deux écrans concordent", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Ende Baustelle V10" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Ende Baustelle V10" });
     const audit = await dashboardResetAudit();
     const letzte = audit.at(-1);
     expect(letzte.aktion).toBe("dashboards_zurueckgesetzt");

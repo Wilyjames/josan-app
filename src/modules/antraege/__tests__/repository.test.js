@@ -42,7 +42,7 @@ describe("Anträge — dépôt & traitement", () => {
 });
 
 // ============================================================
-//  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+//  05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ recommandation :
 //  « Ponctualité : PROPOSITION puis décision humaine. Le retard mesuré au
 //  check-in devient une proposition d'événement, la note ne bouge qu'après
 //  un OK humain, comme la Schuldfrage. »
@@ -92,8 +92,8 @@ describe("Check-in → Pünktlichkeit (proposition, puis décision)", () => {
 
 describe("seed démo", () => {
   const MA = [
-    { id: "dorian-hellmann", name: "Dorian" }, { id: "timon-neuber", name: "Timon" },
-    { id: "fabian-nack", name: "Fabian" }, { id: "milan-alder", name: "Milan" }, { id: "bertil-bornemann", name: "Bertil" },
+    { id: "enno-sandmark", name: "Dorian" }, { id: "linus-tannreich", name: "Timon" },
+    { id: "arvid-brachfeld", name: "Fabian" }, { id: "sverre-morgental", name: "Milan" }, { id: "joris-fernbach", name: "Bertil" },
   ];
   beforeEach(() => seedeDemoSonstigeAntraege(MA));
   it("contient 1 Tausch + 1 Vorschuss, tous beantragt — visibles des Abteilungen (n°96)", async () => {
@@ -117,7 +117,7 @@ describe("seed démo", () => {
 describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
   it("création → décision → suppression : trois traces, ancien→nouveau exacts", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Fabian Nack", typ: "vorschuss", betrag: 200,
+      mitarbeiterId: "m1", name: "Arvid Brachfeld", typ: "vorschuss", betrag: 200,
       grund: "Vorschuss nächster Lohn" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", notiz: "OK", bearbeitetVon: "Verwaltung Anna" });
@@ -127,7 +127,7 @@ describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
     const decide = v.find((x) => x.aktion === "antrag_genehmigt");
     const weg = v.find((x) => x.aktion === "antrag_geloescht");
     expect(stellen, "① création tracée").toBeTruthy();
-    expect(stellen.akteur).toBe("Fabian Nack");
+    expect(stellen.akteur).toBe("Arvid Brachfeld");
     expect(stellen.rolle).toBe("mitarbeiter");
     expect(decide, "② décision tracée").toBeTruthy();
     expect(decide.akteur).toBe("Verwaltung Anna");
@@ -166,7 +166,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
   it("le solde se prend le mois SUIVANT, et là seulement l'Antrag se ferme", async () => {
     const a = await genehmigt(300);
     const m1 = a.abzugFaellig.slice(0, 7);
-    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    const m2 = (([j, m]) => (m === 12 ? `${j + 1}-01` : `${j}-${String(m + 1).padStart(2, "0")}`))(m1.split("-").map(Number));   // M3 08.12 : en décembre, « 2026-13 » n'est pas le mois suivant (le banc ne passait que parce que la porte acceptait ce mois inexistant)
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn",
       monat: m1, betrag: 100, aenderungsGrund: "Teilzahlung" });
     const fertig = await sonstigeAntraegeRepository.vorschussAbziehen({
@@ -191,7 +191,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
   it("une fois tout pris, il n'y a plus rien à prendre", async () => {
     const a = await genehmigt(300);
     const m1 = a.abzugFaellig.slice(0, 7);
-    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    const m2 = (([j, m]) => (m === 12 ? `${j + 1}-01` : `${j}-${String(m + 1).padStart(2, "0")}`))(m1.split("-").map(Number));   // M3 08.12 : en décembre, « 2026-13 » n'est pas le mois suivant (le banc ne passait que parce que la porte acceptait ce mois inexistant)
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: m1 });
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
       abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01 : un Vorschuss déjà retenu se dit « bereits … abgezogen », pas « ohne Genehmigung »

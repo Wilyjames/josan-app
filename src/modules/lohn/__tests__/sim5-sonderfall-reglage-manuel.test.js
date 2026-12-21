@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LE RÉGLAGE MANUEL DES
+//  22.10.2026 · ORDRE DE PROPRIETAIRE (15 h 05) — LE RÉGLAGE MANUEL DES
 //  SONDERFAELLE : « on doit avoir un reglage manuel pour manuellement
 //  parametrer les sonderfall ». Ce banc tient la PORTE du réglage :
 //   ① un Sonderfall sans grund est REFUSÉ (c'est de l'argent : motivé) ;

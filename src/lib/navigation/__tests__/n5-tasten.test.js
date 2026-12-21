@@ -62,7 +62,7 @@ describe("N5 · étage 2 : la coque et la feuille", () => {
 
   it("la coque exécute la décision, et « G puis lettre » passe par `go`", () => {
     expect(APP).toMatch(/const r=tasteDeuten\(e,tastenStand\.current\);tastenStand\.current=r\.stand;/);
-    expect(APP).toMatch(/else if\(r\.aktion==="gehe"\)tastenGo\.current\(r\.view\);/);
+    expect(APP).toMatch(/else if\(r\.aktion==="gehe"\)\{setTastenBlatt\(false\);tastenGo\.current\(r\.view\);\}/);   // 11.11.2026 (lot C, navigation H2) : la feuille « ? » se ferme avant de naviguer
     expect(APP).toMatch(/useEffect\(\(\)=>\{tastenGo\.current=go;\}\);/);
     // Ctrl+K reste à l'effet d'origine de la loupe.
     expect(APP).toMatch(/if\(!r\.aktion\|\|r\.aktion==="lupe"\)return;/);

@@ -1,8 +1,8 @@
 // ============================================================
 //  08.10.2026 · Wortlaut 451 : POUR LA CHECKLISTE ET LA BAUSTELLENKONTROLLE,
-//  LE TEMPLATE DE WILFRID FAIT FOI, PAS CELUI ENGENDRÉ PAR L'APP.
+//  LE TEMPLATE DE PROPRIETAIRE FAIT FOI, PAS CELUI ENGENDRÉ PAR L'APP.
 //  « pour ces 3 cathegories de document c est le template que je t ai donné
-//  qui fait foi..pas celui erzeugt par l app » (Wilfrid, 08.10.2026).
+//  qui fait foi..pas celui erzeugt par l app » (Proprietaire, 08.10.2026).
 //
 //  Un banc par règle :
 //   ① la règle pure (`nurOriginal.js`) nomme les MÊMES identifiants que les
@@ -21,7 +21,7 @@
 //  Les fixtures sont inventées, et elles le disent.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import {
   NUR_ORIGINAL_GABARITE, NUR_ORIGINAL_VORLAGEN, KEIN_ORIGINAL_TEXT, KATEGORIE_SYSTEM_ERZEUGT,
@@ -126,7 +126,7 @@ describe("451 ⑤ au Datencenter, la pièce engendrée quitte la catégorie, rie
     const out = sammleDokumente({ ausgangsdokumente: [alt, neu, lnw] });
     const kat = (id) => (out.find((d) => d.id === id) || {}).kategorie;
     expect(kat("ausgangsdokument:dok-alt"), "la pièce reste, hors catégorie").toBe(KATEGORIE_SYSTEM_ERZEUGT);
-    expect(kat("ausgangsdokument-rueckgabe:dok-alt"), "le scan signé est le papier de Wilfrid").toBe("ausgangsdokument");
+    expect(kat("ausgangsdokument-rueckgabe:dok-alt"), "le scan signé est le papier de Proprietaire").toBe("ausgangsdokument");
     expect(kat("ausgangsdokument:dok-neu")).toBe("ausgangsdokument");
     expect(kat("ausgangsdokument:dok-lnw"), "lot 448 : la pièce LNW sans marque rejoint la rubrique").toBe(KATEGORIE_SYSTEM_ERZEUGT);
   });

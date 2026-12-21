@@ -23,7 +23,7 @@ export default defineConfig([
   // (docs/AUTOPILOT/**/workflows) sont des corps de Workflow, à `return` au
   // premier niveau : ce ne sont pas des modules, ils ne partent jamais.
   // (une seule ligne : le banc v10.moteur ㊼ lit cette liste telle quelle.)
-  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', 'docs/AUTOPILOT/**/workflows', '_staging-prod-mirror-*', '.codex_*', '.claude']),
+  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', 'docs/AUTOPILOT/**/workflows', '_staging-prod-mirror-*', '.codex_*', '.claude', 'docs/planspiel-1215/**/*.js']),   // 16.12 (Planspiel-Korrektur) : les sources de la maquette (scripts de page concaténés par scripts/planspiel-1215/app-bauen.mjs dans planspiel.gen.js, lui-même eslint-disable)
   {
     files: ['**/*.{js,jsx}'],
     extends: [

@@ -7,7 +7,7 @@
 //     (App.jsx MaFahrzeugPanel ~l.20401-20550, anker
 //     "fuhrpark-qr-selfservice-ma", onglet /ma/profil) : maVorgabe fixe le
 //     Mitarbeiter sur SOI-MÊME, rolle=null (seul le conducteur courant
-//     signe sa Rückgabe — décision Wilfrid Q58).
+//     signe sa Rückgabe — décision Proprietaire Q58).
 //   - panneMelden (App.jsx ~l.20424-20451) : boîte frage() à UN SEUL champ
 //     texte (Pflicht, multi-lignes) — AUCUNE option de pièce jointe pour
 //     le salarié qui signale. Le Fuhrpark peut en ajouter une ENSUITE en

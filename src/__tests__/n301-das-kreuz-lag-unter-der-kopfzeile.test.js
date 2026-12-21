@@ -63,7 +63,7 @@
 //  au registre, pas une règle que ce banc s'autoriserait à inventer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 // La feuille RÉELLE, telle que l'app la sert — pas le texte du fichier.
 import { css } from "../styles.js";
@@ -366,7 +366,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
     //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
     //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
-    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de Wilfrid) :
+    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de Proprietaire) :
     //  `modules/dispoteam/komm/KommTeam.jsx` ouvre la fenêtre de gestion du groupe depuis le fil. Le cadre
     //  KOMM porte `container-type`, qui devient le bloc conteneur des `position: fixed` : la fenêtre y serait
     //  prise, le défaut de ce n°301. Elle vise donc `document.body` (vérifié ci-dessous) et son import le dit.
@@ -376,7 +376,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(kt).toMatch(/<GruppeBearbeiten[\s\S]*?<\/Suspense>, document\.body\)/);
       expect(kt).toContain("hors du cadre (container-type");
     }
-    //  09.11.2026 · KOMM-11 (ordre de Wilfrid 08.11 23:52Z + audit de parité d'A) — DEUX PORTAILS DE PLUS, qui ne visent PAS le corps :
+    //  09.11.2026 · KOMM-11 (ordre de Proprietaire 08.11 23:52Z + audit de parité d'A) — DEUX PORTAILS DE PLUS, qui ne visent PAS le corps :
     //  · `legacy/App.jsx` rend l'ancienne vue « Mitteilungen » (file des Anfragen, Baustellen-Chat, Posteingang, MsgsView) DANS la colonne
     //    du milieu de Team › Anfragen (`.km-postfach-inhalt`, cible donnée par KommTeam) : les props (msgs, topics, antraege, lnState…)
     //    ne vivent que dans App ; c'est une PLACE dans la vue, pas un voile — aucun `position: fixed` n'y est posé.
@@ -400,9 +400,95 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(bz).toMatch(/document\.body,\s*\);/);
       expect(bz).toContain("la fenêtre vit dans");
     }
+    //  17.11.2026 · LE PORTAIL DE LA CLOCHE (hotfix cloche, clé glocke:panel_v2, AUS ; fiche docs/schalter/glocke-panel-v2.md).
+    //  `modules/notifications/components/NotificationBell.jsx` : sous la clé EIN seulement, le panneau des notifications
+    //  part sur `document.body`, au-dessus de tout. Rendu dans `HEADER.mainbar` (sticky + backdrop-filter, z 15-20), son
+    //  `position: fixed` se cadrait sur la barre, et la barre d'action de l'écran derrière passait par-dessus : le défaut
+    //  de ce n°301 et de la cloche du 12.09. Clé AUS : le panneau reste à sa place d'avant, AUCUN portail n'est monté.
+    //  Vérifié ici : un seul appel, la cible est le corps, monté seulement sous la clé, la raison écrite.
+    {
+      const nb = readFileSync(join(RACINE, "modules", "notifications", "components", "NotificationBell.jsx"), "utf8");
+      expect((nb.match(/createPortal\(/g) || []).length, "NotificationBell.jsx : un seul appel").toBe(1);
+      expect(nb, "NotificationBell.jsx : le corps, seulement sous glocke:panel_v2").toMatch(/const panelNeu = schalterAn\(GLOCKE_PANEL_SCHALTER\);[\s\S]{0,200}?panelNeu && typeof document !== "undefined" && document\.body \? createPortal\(x, document\.body\) : x/);
+      expect(nb, "NotificationBell.jsx : et il dit pourquoi").toContain("EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant");
+    }
+    //  17.11.2026 · HF22 — L'OUTIL « LEISTUNGSNACHWEIS DREHEN » (clé ln:drehen, AUS ; fiche docs/schalter/ln-drehen.md).
+    //  `modules/ln/components/LnDrehAnsicht.jsx` est la fenêtre de DateiVorschau avec les boutons de rotation : même voile
+    //  (.datei-vorschau-bg), même raison (la cloche et les barres filtrées), donc le même portail sur le corps. Un seul appel.
+    {
+      const ld = readFileSync(join(RACINE, "modules", "ln", "components", "LnDrehAnsicht.jsx"), "utf8");
+      expect((ld.match(/createPortal\(/g) || []).length, "LnDrehAnsicht.jsx : un seul appel").toBe(1);
+      expect(ld, "LnDrehAnsicht.jsx : le portail vise le corps").toMatch(/createPortal\(voile, document\.body\)/);
+    }
+    //  20.11.2026 · HOTFIX PLANUNG NACH VERTRAG (clé planung:vertrag_kontingent_durchgehend_1120, AUS ;
+    //  fiche docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md). `KontingentMarke.jsx` : sous la clé AN, un
+    //  clic sur la pastille du quota ouvre KontingentPanel sur le corps, au-dessus de tout (même raison que la cloche :
+    //  la cellule du plan est sous un en-tête collant). Clé AUS : aucun bouton, aucun portail. Un seul appel.
+    {
+      const km = readFileSync(join(RACINE, "modules", "einsatzsteuerung", "components", "KontingentMarke.jsx"), "utf8");
+      expect((km.match(/createPortal\(/g) || []).length, "KontingentMarke.jsx : un seul appel").toBe(1);
+      expect(km, "KontingentMarke.jsx : le portail vise le corps, après un clic").toMatch(/\{auf && typeof document !== "undefined" && createPortal\(<KontingentPanel [^>]*\/>, document\.body\)\}/);
+      expect(km, "KontingentMarke.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+    }
+    //  26.11.2026 · TAGESBERICHT DESIGN TB.2 n° 15 / n° 16 (M9, c7fdc48f4f ; clé tagesbericht:design ; R2a du k97p final) —
+    //  UN PORTAIL QUI N'EST PAS UN VOILE : `modules/tagesbericht/components/TagEditor.jsx` (imFach) rend la carte du soir
+    //  « Josan · Dein Tag » et le bloc « Seit deinem letzten Bericht » / « Aus dem Cockpit » dans les CASES de la colonne de
+    //  contexte que « Mein Tagesbericht » pose dans sa grille (.tb-zwei, nœuds passés par kontextFach.js) : ces blocs vivent
+    //  de l'état de saisie du TagEditor, mais leur place est dans la colonne. Aucun `position: fixed`, jamais le corps.
+    //  Clé AUS (ou lecture d'un autre, autres vues) : la case est null, AUCUN portail n'est monté, tout reste à sa place
+    //  d'hier. Vérifié ici : un seul appel, la cible est la case, jamais le corps, et seulement quand la case existe.
+    {
+      const te = readFileSync(join(RACINE, "modules", "tagesbericht", "components", "TagEditor.jsx"), "utf8");
+      expect((te.match(/createPortal\(/g) || []).length, "TagEditor.jsx : un seul appel").toBe(1);
+      expect(te, "TagEditor.jsx : la cible est la case de contexte, seulement si elle existe")
+        .toContain("const imFach = (fach, inhalt) => (fach && inhalt ? createPortal(inhalt, fach) : inhalt);");
+      expect(te, "TagEditor.jsx : jamais le corps").not.toMatch(/document\.body/);
+      const kf = readFileSync(join(RACINE, "modules", "tagesbericht", "kontextFach.js"), "utf8");
+      expect(kf, "kontextFach.js : la case vient de la grille de Mein Tagesbericht, null hors clé").toContain("Hors de ce contexte (clé AUS, lecture d'un autre, autres vues) : null");
+    }
+    //  30.11.2026 · MOBIL-B (P2-5) — `components/Hinweis.jsx` : la bulle d'un `title` au tap et au focus. Elle se pose
+    //  sur le CORPS, en `position: fixed`, pour la même raison que la cloche : une puce vit dans une cellule, une carte,
+    //  une ligne de tableau (`overflow`, en-tête collant) qui la couperait. Un seul appel, monté seulement quand la bulle
+    //  est ouverte ; fermée au tap extérieur, à Échap, au défilement.
+    {
+      const hw = readFileSync(join(RACINE, "components", "Hinweis.jsx"), "utf8");
+      expect((hw.match(/createPortal\(/g) || []).length, "Hinweis.jsx : un seul appel").toBe(1);
+      expect(hw, "Hinweis.jsx : le portail vise le corps").toContain("document.body);");
+    }
+    //  08.12.2026 · M3 HOTFIX TANKBELEG ZUSCHNEIDEN (9970261ab6 ; clé kraftstoff:beleg_zuschneiden_1208, le parent ne monte rien
+    //  sous AUS) — `modules/kraftstoff/components/BelegZuschnitt.jsx` : la boîte de rognage d'une pièce de Tankbeleg (.modal)
+    //  est ouverte DEPUIS une ligne « Lexoffice: » (.hint) ou une carte ; même raison que BildZuschnitt : sur place elle
+    //  hériterait la police et le contexte d'empilement de la ligne (coupée par son cadre). Elle va au corps, une seule fois,
+    //  et elle le dit ; sans DOM (rendu serveur des bancs), en place. Rangé ici le 10.12 (rot-b).
+    {
+      const bz = readFileSync(join(RACINE, "modules", "kraftstoff", "components", "BelegZuschnitt.jsx"), "utf8");
+      expect((bz.match(/createPortal\(/g) || []).length, "BelegZuschnitt.jsx : un seul appel").toBe(1);
+      expect(bz, "BelegZuschnitt.jsx : le portail vise le corps").toContain("createPortal(el, document.body) : el;");
+      expect(bz, "BelegZuschnitt.jsx : et il dit pourquoi").toContain("au corps du document : monté sous une ligne");
+    }
+    //  13.12.2026 · Z1 ÉTAPE 1 (clé zwilling:katalog_verteilung_1213 ; AUS : jamais monté) —
+    //  `modules/zwillingRegler/components/VerteilungRegler.jsx` : le panneau plein écran « Verteilung nach Katalog » s'ouvre
+    //  depuis « Mein digitaler Zwilling », dont le cadre porte `container-type` (bloc conteneur des `position:fixed`) : sur
+    //  place, le voile se recadrerait sur la carte. Il va au corps, après un clic, une seule fois, et il le dit.
+    {
+      const vr = readFileSync(join(RACINE, "modules", "zwillingRegler", "components", "VerteilungRegler.jsx"), "utf8");
+      expect((vr.match(/createPortal\(/g) || []).length, "VerteilungRegler.jsx : un seul appel").toBe(1);
+      expect(vr, "VerteilungRegler.jsx : le portail vise le corps, après un clic").toMatch(/\{offen && typeof document !== "undefined"\s*\? createPortal\(<VerteilungPanel [^\n]*?\/>, document\.body\) : null\}/);
+      expect(vr, "VerteilungRegler.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+    }
+    //  13.12.2026 · Z1 ÉTAPE 7 (clé zwilling:regler_1213 ; AUS : jamais monté) — `modules/zwillingRegler/etape7/ReglerSeite.jsx` :
+    //  le panneau « Regler & Simulation » s'ouvre depuis la même carte de « Mein digitaler Zwilling » (cadre à
+    //  `container-type`) : même raison, même geste — au corps, après un clic, une seule fois. La page du menu « Regler »
+    //  (ReglerAnsicht) n'a PAS de portail : posée dans la vue, sans voile.
+    {
+      const rg = readFileSync(join(RACINE, "modules", "zwillingRegler", "etape7", "ReglerSeite.jsx"), "utf8");
+      expect((rg.match(/createPortal\(/g) || []).length, "ReglerSeite.jsx : un seul appel").toBe(1);
+      expect(rg, "ReglerSeite.jsx : le portail vise le corps, après un clic").toMatch(/\{offen && typeof document !== "undefined" \? createPortal\(<ReglerPanel [^\n]*?\/>, document\.body\) : null\}/);
+      expect(rg, "ReglerSeite.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+    } { /* 14.12.2026 · AUTO-GELD HOTFIX (clé hotfix:lexoffice_vorschau_1214 ; AUS : jamais monté) — la feuille « Vor dem Senden prüfen » s'ouvre depuis une ligne « Lexoffice: » (.hint) : même raison que BelegZuschnitt ; au corps, une seule fois, et elle le dit. */ const lv = readFileSync(join(RACINE, "modules", "kraftstoff", "components", "LexofficeVorschauBlatt.jsx"), "utf8"); expect((lv.match(/createPortal\(/g) || []).length, "LexofficeVorschauBlatt.jsx : un seul appel").toBe(1); expect(lv, "LexofficeVorschauBlatt.jsx : le portail vise le corps").toContain("createPortal(el, document.body) : el;"); expect(lv, "LexofficeVorschauBlatt.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301) : au corps du document : monté sous une ligne"); }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

@@ -11,6 +11,7 @@
 //   ③ la porte ne change pas : definer, STABLE, anon refusé, rejouable.
 //  Les chiffres sont dans les en-têtes des migrations. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { r32Base } from "../w4/_r32.js";
@@ -110,7 +111,7 @@ describe("LOT H — lectures lentes, même résultat", () => {
       expect((await q("select has_function_privilege('anon', $1, 'execute') d", [sig]))[0].d, sig).toBe(false);
       expect((await q("select has_function_privilege('authenticated', $1, 'execute') d", [sig]))[0].d, sig).toBe(true);
       expect((await q("select provolatile v, prosecdef s from pg_proc where oid = $1::regprocedure", [sig]))[0], sig).toEqual({ v: "s", s: true });
-      await db.exec(readFileSync(`supabase/migrations/${datei}`, "utf8"));
+      await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${datei}`, "utf8")));
     }
     expect((await q("select count(*)::int n from pg_proc where proname in ('stammdaten_fichen_lesen', 'verlauf_richtigstellungen')"))[0].n).toBe(2);
   });

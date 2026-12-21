@@ -2,7 +2,7 @@
 //  DÉFAUT n°462 — L'ÉCRAN D'ENVOI N'ÉCRIVAIT QU'À CEUX QUI AVAIENT
 //  DÉJÀ RÉPONDU, ET LEUR ENVOYAIT UN PLAN AMPUTÉ.
 //
-//  Wortlaut 389 (07.10.2026, Wilfrid) : « il ya un probleme avec ces onglet
+//  Wortlaut 389 (07.10.2026, Proprietaire) : « il ya un probleme avec ces onglet
 //  whassap .. dabord il ya repetion dans ces 2 onglet et deplus .. le message
 //  qui doit etre envoyer sur whassap n est pas complet. dans le module whassap
 //  tout les mitarbeiter ne sont pas localiser ... c est comme ci il ne recoit
@@ -192,14 +192,19 @@ describe("n°462 · un homme, un message", () => {
   });
 
 // ============================================================
-//  LA FRONTIÈRE DES DEUX ÉCRANS — ce que Wilfrid appelle « la répétition ».
+//  LA FRONTIÈRE DES DEUX ÉCRANS — ce que Proprietaire appelle « la répétition ».
 //  Chacun portait sa relance et sa saisie de confirmation ; celle de l'écran
 //  d'envoi n'inscrivait aucune Erinnerung (le cran d'escalade ne montait
 //  jamais) et posait la clé v1 sans motif, sans canal, sans procuration.
 // ============================================================
 describe("n°462 · un geste, un seul écran", () => {
   it("⑧  l'écran d'envoi lit l'autorité du plan, plus `wirk.zaehlt`", () => {
-    expect(APP).toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);");
+    // P18 (d56bfef1cc, vague 3 App.jsx ; ordre M4 16:54Z) : la ligne passe sous mae:client. Le repli AUS reste
+    // l'ancienne lecture MOT POUR MOT (avant : const eins=useMemo(()=>ALT,[week]); ).
+    const ALT = "weekEinsaetze(week).filter(geplanteSchicht)";
+    expect(APP, "P18 : forme nouvelle, sous mae:client")
+      .toContain(`const eins=useMemo(()=>mae?personenKanon(${ALT},data.stammdaten).eins:${ALT},[mae,week,data.stammdaten]);`);
+    expect(APP, "repli AUS = l'ancienne lecture du plan, mot pour mot").toContain(`.eins:${ALT},[mae,week,data.stammdaten]);`);
     expect(APP, "le filtre fautif a disparu de cet écran")
       .not.toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);");
   });

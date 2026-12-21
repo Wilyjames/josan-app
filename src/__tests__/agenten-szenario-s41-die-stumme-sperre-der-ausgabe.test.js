@@ -170,7 +170,14 @@ describe("S41 ORDRE — le motif et la serrure, terme pour terme", () => {
       (KNOPF.match(/disabled=\{busy \|\|([^}]*)\}/) || ["", ""])[1]);
     expect(sperre, "l'expression de la serrure").not.toBe("");
     const causes = sperre.split("||").map((c) => c.replace(/^!!/, "")).filter(Boolean);
-    expect(causes.length, "six causes désarment ce bouton").toBe(6);
+    // 11.11.2026 · revue c-material §17.22 — UNE SEPTIÈME CAUSE, et c'est ce
+    // banc qui l'a exigée. P004-01 (« une pièce est entière ») est devenue une
+    // règle des QUATRE portes du magasin ; la porte de l'Ausgabe refuse donc
+    // maintenant 0,5 pièce. Sans cette cause dans la serrure ET dans le motif,
+    // l'écran laissait partir un clic que la porte refuse — le silence même
+    // que S41 a fermé. Elle est posée à sa PLACE : juste après « une Menge
+    // > 0 », avant le plafond du Lager, comme dans la porte.
+    expect(causes.length, "sept causes désarment ce bouton (§17.22 : la pièce entière)").toBe(7);
 
     const n = ohneLeer(MOTIV);
     let vorher = -1;

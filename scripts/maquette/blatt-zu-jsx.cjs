@@ -12,9 +12,10 @@
 //
 // Usage : node scripts/maquette/blatt-zu-jsx.cjs <maquette.html> <onglet> <feuille> "<préparation JS>" <Composant> <sortie.jsx>
 //   ex.  node scripts/maquette/blatt-zu-jsx.cjs /tmp/ma.html tank tkDet "W.tkId='KA-118'" TankDetailBrut src/modules/maB3/brut/TankDetailBrut.jsx
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const fs = require("fs");
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 
 const [, , quelle, tab, feuille, vorbereitung, name, ziel] = process.argv;
 const moment = "vor";

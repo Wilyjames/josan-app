@@ -104,7 +104,7 @@ function Spalte({ seite, wort, teil, zeile, einheit, unter, leer }) {
     <section className="lnp-gruppe" data-ordnung={seite} aria-label={`${tt(wort)} (${teil.anzahl})`} style={SPALTE(FARBE[seite])}>
       <div style={KOPF}>
         <h4 style={TITEL} data-ordnung={`${seite}-titel`}>{`${tt(wort)} (${zahlDe(teil.anzahl)})`}</h4>
-        {seite === "ausgabe" && teil.offen ? <span className="wchip amber">{`${zahlDe(teil.offen)} ${tt("noch nicht zurück")}`}</span> : null}
+        {seite === "ausgabe" && teil.offen ? <span className="wchip amber">{`${zahlDe(teil.offen)} ${tt("noch nicht zurück")}`}</span> : null}{seite === "ausgabe" && teil.offenAndereKw > 0 ? <span className="wchip amber" data-anker="ar-offen-andere-kw">{`${zahlDe(teil.offenAndereKw)} ${tt("aus anderen Wochen noch nicht zurück")}`}</span> : null}   {/* FAUTE-A2-partiels-17 */}
       </div>
       {unter ? <p className="lnp-hinweis" style={{ marginTop: "calc(-1 * var(--sp-2))" }}>{tt(unter)}</p> : null}
       {teil.gruppen.length

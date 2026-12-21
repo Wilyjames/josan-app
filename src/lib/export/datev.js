@@ -15,6 +15,7 @@
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
 import { csvMitBom } from "./brand.js";
+import { dateiAusgeben } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 const two = (n) => String(n).padStart(2, "0");
 
@@ -41,7 +42,7 @@ const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
 const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 // ============================================================
-//  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UN JOUR NU
+//  16.10.2026 · BUGS-947 (constat L14, tranché par Proprietaire) — UN JOUR NU
 //  ENTRAIT COMME MINUIT UTC ET ÉTAIT RELU AVEC DES ACCESSEURS LOCAUX.
 //
 //  LA MESURE QUI L'A SORTI. En jouant le banc F08 sous quatre fuseaux :
@@ -196,7 +197,7 @@ export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", 
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
   f[5] = datevDatum8(jetzt) + two(jetzt.getHours()) + two(jetzt.getMinutes())
     + two(jetzt.getSeconds()) + String(jetzt.getMilliseconds()).padStart(3, "0"); // Erzeugt-am AAAAMMJJHHMMSSFFF
-  // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
+  // Q51 (02.09.2026, agents ; tranché par Proprietaire : « bug franc, réparer comme
   // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
   // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre
   // officiel EXTF v700, le 13e champ (index 12) est le WJ-Beginn en AAAAMMJJ
@@ -223,7 +224,7 @@ const BUCHUNG_KOPF = [
 export function datevBuchungenCsv(saetze, meta = {}) {
   // Convention DATEV : nombres/dates/comptes bruts ; champs texte entre guillemets.
   const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true, formelSchutz: false });
-  // Q50 (02.09.2026, agents ; tranché par Wilfrid : « un montant négatif sort
+  // Q50 (02.09.2026, agents ; tranché par Proprietaire : « un montant négatif sort
   // au DATEV en H avec sa valeur absolue ») — UNE GUTSCHRIFT SORTAIT COMME UN
   // DÉBIT DU MÊME MONTANT : le signe était effacé deux fois. `Math.abs` prenait
   // la valeur, et le sens était posé en dur à « S » par `rechnungenZuBuchungen`
@@ -377,9 +378,5 @@ export function buchungsstapelSaetze({ regRows = [], manuelle = [], usedNr = nul
 export function csvDownload(text, dateiname) {
   if (typeof document === "undefined") return;
   const blob = new Blob([csvMitBom(dateiname, text)], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = dateiname;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  dateiAusgeben({ blob, name: dateiname }).catch(() => {});   // MOBIL-B : au bureau, le lien `download` d'hier, synchrone
 }

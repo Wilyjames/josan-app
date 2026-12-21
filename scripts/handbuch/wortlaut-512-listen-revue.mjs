@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 512 (08.10.2026, 16 h 25) : « regarde les erreur c est a
-//  corriger....il ya bcp d erreur comme ca dans l application » (Wilfrid,
+//  corriger....il ya bcp d erreur comme ca dans l application » (Proprietaire,
 //  CEO, avec une capture du Wochenplan en production : la liste des semaines
 //  ouverte, ses lignes rendues dans une colonne de quelques pixels, les
 //  caracteres empiles). Deuxieme capture a 16 h 35 : la modale
@@ -36,6 +36,7 @@ import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { nimmWennFrei, gib } from "../v10/moteur/schleuse.mjs";
+import { privatDir } from "../privat/namen.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -47,7 +48,11 @@ const MIT_MA = process.argv.includes("--mit-ma");
 const FENSTER = arg("--fenster", "1280x900,390x844").split(",").map((s) => s.split("x").map(Number));
 const CHROME = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const OUT = resolve(ICI, "../../docs/AUTOPILOT/LISTEN-512");
+//  16.11.2026 · NOMS-3f : les relevés bruts (revue-avant/apres.json) portent des noms de
+//  personnes ; ils vivent hors dépôt, dans privat/archiv/LISTEN-512 (non suivi).
+const ROH = join(privatDir(), "archiv", "LISTEN-512");
 mkdirSync(OUT, { recursive: true });
+mkdirSync(ROH, { recursive: true });
 mkdirSync(join(OUT, PHASE), { recursive: true });
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const LADEN = /Wird geladen|Chargement|Loading/;
@@ -204,7 +209,7 @@ async function vue(page, id) {
 
 /** Les listes qui ne vivent que dans une MODALE : la recette qui l ouvre. */
 const MODALE = [
-  { name: "soll-bogen", titel: "Wochenplan, modale Sollbesetzung, « Funktion hinzufügen » (capture 2 de Wilfrid)",
+  { name: "soll-bogen", titel: "Wochenplan, modale Sollbesetzung, « Funktion hinzufügen » (capture 2 de Proprietaire)",
     hin: async (page) => {
       await tuilen(page);
       await tuile(page, /Administrator/);
@@ -330,6 +335,6 @@ try {
     unsichtbar: ergebnis.listen.filter((z) => z.verdict === "UNSICHTBAR").length,
     horsFenetre: ergebnis.listen.filter((z) => z.verdict === "HORS_FENETRE").length,
     erreur: ergebnis.listen.filter((z) => z.verdict === "ERREUR").length };
-  writeFileSync(join(OUT, `revue-${PHASE}.json`), JSON.stringify(ergebnis, null, 1) + "\n");
+  writeFileSync(join(ROH, `revue-${PHASE}.json`), JSON.stringify(ergebnis, null, 1) + "\n");
   console.log("\nSUMME", JSON.stringify(ergebnis.summe));
 }

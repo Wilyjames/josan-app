@@ -1,7 +1,7 @@
 // ============================================================
 //  R05 / R06 · REJEU DE DEUX « SAINS » DU VERROU DU MOIS DE PAIE
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Deux verdicts du
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). Deux verdicts du
 //  02-03.09 ont ete rendus en LISANT le code, l'un et l'autre appuyes sur un
 //  `grep` : « un verrou pose SANS photo est refuse » (R05, seizieme it.fails,
 //  assertion inversee faute de producteur) et « aucune source de l'app ne
@@ -22,7 +22,7 @@
 //     l'app fermerait ou leverait un mois de paie sans profil, ce banc rougit.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";

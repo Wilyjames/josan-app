@@ -24,7 +24,7 @@
 /* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
 .maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
-/* HOTFIX 11.11 (Wilfrid, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
+/* HOTFIX 11.11 (Proprietaire, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]:only-child{grid-column:1/-1;white-space:normal}
 /* FIX-TANK 08.11 : le pied de tkDet (« Nachrichten zum Tankbeleg » + « Beleg senden ») ne tient pas sur deux colonnes sous 1024 px
    (texte de 204 px dans 173 à 390, déborde de 320 à 480) : les deux boutons s'empilent, pleine largeur, l'action d'abord (comme .mx-sh-f.stk) */
@@ -56,7 +56,7 @@
 .maapp .mxb3-nk .hint{color:var(--tx-muted);font-size:var(--mx-fs-sm);background:none;border:0;padding:0}
 .maapp .mxb3-nk .kfs-opt,.maapp .mxb3-nk .kfs-opts button{border-radius:var(--sp-3);background:var(--flaeche);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
 .maapp .mxb3-nk .kfs-opt.on,.maapp .mxb3-nk .kfs-opts button.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
-.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}
+.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}.maapp .mxb3-nk .btn-prim:disabled{opacity:.6;cursor:not-allowed;box-shadow:none;transform:none}/* HOTFIX TANK 13.11 : « Weiter › » fermé sous le refus (B) doit en avoir l'air */
 .maapp .mxb3-nk .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--fw-text)}
 .maapp .mxb3-nk .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);background:none;border:0}
 .maapp .mxb3-nk .kfs-nav{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3);padding:0;background:none;border:0;position:static}
@@ -81,7 +81,7 @@
 /* FIX-TANK 08.11 (n°17) : MaterialMaBereich — l'icône au trait (secIkone) remplace 📦 / 📷 ; dans le sur-titre « Mein Material » elle reste en ligne */
 .maapp .ma-mat-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-1)}
 .maapp .ma-mat-eyebrow .sec-ic{display:inline-flex;width:auto;height:auto;background:none;box-shadow:none;margin:0}
-/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « où sont les finitions ? ») — « Neue Kraftstoff-Anfrage », étape ① :
+/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « où sont les finitions ? ») — « Neue Kraftstoff-Anfrage », étape ① :
    · le cadre d'aide « Keine anstehende Schicht gefunden … » : marge intérieure, rien de coupé (la liste rogne : overflow) ;
    · la carte « Schicht » : l'icône dans sa tuile à gauche, titre et ligne alignés à gauche, toute la largeur ;
    · les quatre motifs hors plan : une grille de deux colonnes égales, libellé centré. */
@@ -95,7 +95,7 @@
 .maapp .mxb3-nk .kfs-motive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .maapp .mxb3-nk .kfs-motive-t{grid-column:1 / -1}
 .maapp .mxb3-nk .kfs-motiv{width:100%;justify-content:center;text-align:center}
-/* 09.11 MA-DESIGN-2c (Wilfrid en prod) — Material, « Noch bei mir (0) » : un état vide soigné (tuile, phrase, geste). */
+/* 09.11 MA-DESIGN-2c (Proprietaire en prod) — Material, « Noch bei mir (0) » : un état vide soigné (tuile, phrase, geste). */
 .maapp .mxb3-leer{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) var(--sp-4) var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--sp-4);background:var(--grund);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie-weich)}
 .maapp .mxb3-leer .mx-tic{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
 .maapp .mxb3-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
@@ -104,3 +104,21 @@
 /* MOD-MAB3 11.11 : le même lien « Kraftstoff » au pied de la feuille Konto (.mx-nk-h) mesurait 63 × 16 — même zone invisible --mx-ziel que dans .mx-lead (M20), règle à part pour ne pas toucher celle-là */
 .maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
 .maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* NUIT 21.11 n°190 (kraftstoff:beleg_verlust_warnung_1121) : la case « Ich habe verstanden … » — cible du pouce --mx-ziel (44 px) portée par une classe, pas de px dans le JSX (banc responsive) */
+.maapp .mx-tk-verlust-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);cursor:pointer}
+/* AUDIT 08.12 (a, clé fuhrpark:audit_fix_1208) — Notfall-Tankung « Getankt am » : `.maapp .mx-fld input` repeignait
+   l'encre de l'input natif de DatumFeld (la règle de la maison la rend transparente sous le calque) : le gabarit du
+   navigateur et le calque « Datum wählen » se superposaient. Ici seulement : l'input redevient transparent, lisible au focus. */
+.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]{color:transparent;caret-color:transparent}
+.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]:focus{color:var(--tinte);caret-color:auto}
+
+/* 18.11.2026 · HOTFIX DESIGN (propriétaire, capture de l'écran Tank au téléphone) — « Ohne Anfrage getankt? »
+   (TankMa.jsx, `mx-btn line mx-hcta`, data-a="tkNotfall") n'est plus un 2e bloc BLANC dans le héros sombre .mx-tkh :
+   un bouton « ghost » du langage des tuiles .mx-hst (fond à peine clair, bord fin clair, texte clair) et une pompe
+   à gauche. Même hauteur que le bouton or (50, .mx-hcta), visiblement secondaire. Même bouton, même geste, même texte :
+   style seul, sans clé. Banc : src/__tests__/tank-notfall-ghost-1118/. */
+.maapp .mx-tkh .mx-btn.line.mx-hcta{background:color-mix(in srgb,var(--mx-auf-nacht) 7%,transparent);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--mx-auf-nacht) 18%,transparent);color:var(--mx-auf-nacht)}
+.maapp .mx-tkh .mx-btn.line.mx-hcta:hover{background:color-mix(in srgb,var(--mx-auf-nacht) 12%,transparent);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--ma-gold-hell) 45%,transparent)}
+.maapp .mx-tkh .mx-btn.line.mx-hcta:active{transform:scale(.98)}
+.maapp .mx-tkh .mx-btn.line.mx-hcta:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--mx-gold);outline-offset:calc(var(--sp-1) / 2)}
+.maapp .mx-tkh .mx-btn.line.mx-hcta::before{content:"";flex:none;width:calc(var(--sp-4) + var(--sp-1));height:calc(var(--sp-4) + var(--sp-1));background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18%27/%3E%3Cpath d=%27M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5%27/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18%27/%3E%3Cpath d=%27M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5%27/%3E%3C/svg%3E") center / contain no-repeat}

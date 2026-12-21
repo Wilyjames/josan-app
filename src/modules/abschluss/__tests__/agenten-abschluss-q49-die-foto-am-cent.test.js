@@ -2,7 +2,7 @@
 // ============================================================
 //  Q49 — LA PHOTO DE CLÔTURE PREND LE BRUT EXACT (renvoi n°10).
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme réponse ta
+//  03.09.2026 — PROPRIETAIRE TRANCHE : « toutes les questions ont comme réponse ta
 //  recommandation ». La recommandation, sur Q49, était UNE SEULE AUTORITÉ pour
 //  l'argent du mois : `summe.brutto`, au centime.
 //
@@ -108,7 +108,7 @@ describe("Q49 · la photo de clôture ne prend plus l'arrondi", () => {
       const i = csv.trim().split(/\r?\n/)[0].split(";").indexOf("MonatAbschlussBrutto");
       expect(z.split(";")[i], "chaque ligne dit le même mois clos").toBe("202,51");
     }
-    // Q49 tel que Wilfrid l'a tranché le 02.09 : Brutto au centime, l'arrondi
+    // Q49 tel que Proprietaire l'a tranché le 02.09 : Brutto au centime, l'arrondi
     // dans sa propre Lohnart 2001. La photo n'a pas le droit de contredire ce
     // fichier — c'est le même euro, écrit deux fois.
     const kopf = csv.trim().split(/\r?\n/)[0].split(";");

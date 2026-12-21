@@ -18,11 +18,15 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
+// PN-19 : interrupteur de la correction des périodes — AUS tant qu'il n'est pas allumé.
+import { schalterAn } from "../../data/backendFlag.js";
+export const PN19_SCHALTER = "projekte:ist_korrektur_perioden";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
-import { nachtragErloesCt } from "./nachtrag.js";
+import { nachtragErloesCt } from "./nachtrag.js"; import { sollLvGruppenAn, sollLvGruppen, sollKandidatenLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
+import { readFromKarte } from "../../lib/schalterKarte.js"; import { behinderungLabel } from "../bautagebuch/logic.js";   // N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213
 
 export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
@@ -31,7 +35,7 @@ export const KATALOG_KEY = "state:kundenkataloge";
 // §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
 // L'étape « pruefung » manquait — on soumettait au client ce que personne
 // n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
-export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"];   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"]; export const NACHTRAG_G24_SCHALTER = "projekte:nachtrag_g24_1122";   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur · G24 n°669 (M8, 22.11) : read_from[...] = "an" → « storniert » libère le candidat comme « abgelehnt », et une Menge < 0 est refusée comme le Betrag ; AUS = avant le lot. Fiche docs/schalter/projekte-nachtrag-g24-1122.md
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",
@@ -40,7 +44,11 @@ export const NACHTRAG_TYP = {
   ausfall: "Ausfallschicht (bezahlt)",
   budget: "Budget-Schwelle erreicht",
   frei: "Frei erfasst",
+  behinderung: "Behinderung (Bautagebuch)",   // N3 6.T7 (13.12) : seul un candidat clé n3:q2_reste_1213 AN porte ce typ
 };
+/** N3 6.T7 (13.12.2026) : une Behinderung du Bautagebuch devient un CANDIDAT de Nachtrag (clé n3:q2_reste_1213 ; AUS : rien lu). */
+export const BEHINDERUNG_NT_SCHALTER = "n3:q2_reste_1213";
+export const behinderungNachtragAn = () => { try { return readFromKarte()[BEHINDERUNG_NT_SCHALTER] === "an"; } catch { return false; } };
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
@@ -90,7 +98,7 @@ export function gehoertZuProjekt(projekt, e) {
  *  « 0 Schichten » proposait « Verlängerung 20 Tag(e) … bis 2026-11-26 ».
  *  Une seule appartenance, celle de `projektIst` (gehoertZuProjekt : PNR,
  *  A-Nr, Baustelle) et le même tri : storniert/gelöscht et Ausfall dehors. */
-export function projektIstRand({ weeks = [], projekt } = {}) {
+export function projektIstRand({ weeks = [], projekt, heute = null } = {}) {   // m1/ba-04 (revue F8) : `heute` (jour de Berlin, AAAA-MM-JJ) — une Schicht à venir ne mesure pas une Verlängerung ; absent = la règle d'avant
   if (!projekt) return { bisDatum: "", personen: 0 };
   const leute = new Set();
   let bis = "";
@@ -102,7 +110,7 @@ export function projektIstRand({ weeks = [], projekt } = {}) {
       if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
       if (e.name) leute.add(e.name);
       const d = dayDate(w.monday, e.tag);
-      const iso = d ? isoDay(d) : "";
+      const iso = d ? isoDay(d) : ""; if (heute && iso > heute) continue;
       if (iso && iso > bis) bis = iso;
     }
   }
@@ -154,7 +162,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
   // « classement KW par KW, par mois, par an » : on mémorise donc le premier
   // JOUR ISO rencontré de la période et on trie dessus.
   const periode = (map, key, label, ordnung = null) => {
-    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map() });
+    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map(), jeCode: new Map() });
     const p = map.get(key);
     if (ordnung && ordnung < p.ordnung) p.ordnung = ordnung;
     return p;
@@ -212,6 +220,9 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
       ]) {
         const p = periode(map, key, label, ordnung);
         p.schichten++; p.stunden = R2(p.stunden + h); p.verbraucht = R2(p.verbraucht + eur);
+        // PN-19 (14.11.2026) : la part de CHAQUE code dans la période, pour que
+        // `mitIstKorrektur` puisse y reporter une correction manuelle.
+        if (code) p.jeCode.set(code, R2((p.jeCode.get(code) || 0) + h));
         const bKey = `${w.tag}|${e.block}`;
         if (!p.baustellen.has(bKey))
           p.baustellen.set(bKey, { key: bKey, weekTag: w.tag, bi: e.block,
@@ -269,7 +280,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
   }
 
   const fertig = (map) => [...map.values()]
-    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
+    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()], jeCode: Object.fromEntries(p.jeCode) }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
   return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden, vorschau,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
@@ -280,7 +291,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
  *  projekt.istKorrektur = { code: h } : une valeur saisie REMPLACE celle
  *  du plan pour CE code ; champ vidé = retour à l'automatique. Le budget
  *  consommé et les candidats suivent la valeur corrigée. */
-export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
+export function mitIstKorrektur(ist, projekt, katalogKunde = {}, mitPerioden = schalterAn(PN19_SCHALTER)) {
   const korr = (projekt && projekt.istKorrektur) || {};
   const stunden = { ...((ist && ist.stunden) || {}) };
   let korrigiert = false;
@@ -311,7 +322,40 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
     verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
     if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
   }
-  return { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
+  const basis = { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
+  if (!korrigiert || !mitPerioden || !basis.perioden) return basis;
+  return { ...basis, perioden: periodenKorrigiert(ist, korr, projekt, katalogKunde) };
+}
+
+/** PN-19 · PJ-04 (14.11.2026) — LES TABLEAUX KW / MONAT / JAHR SUIVENT LA CORRECTION.
+ *  `mitIstKorrektur` corrigeait le total mais rendait `perioden` tel quel : l'en-tête
+ *  du projet disait une chose, le tableau par période une autre, et le PDF qui part au
+ *  client sortait les lignes NON corrigées.
+ *  La correction porte sur UN CODE et sur TOUT le projet ; elle n'a pas de date. On la
+ *  répartit donc sur les périodes AU PRORATA des heures que ce code y avait déjà
+ *  (part par code gardée par `projektIst`). Un code dont le plan ne porte aucune heure
+ *  ne peut être posé nulle part : sa correction ne touche aucune période, et seul le
+ *  total la montre. Les heures SANS code ne bougent pas — elles ne sont pas ce code.
+ *  Derrière l'interrupteur `projekte:ist_korrektur_perioden`, AUS par défaut. */
+export function periodenKorrigiert(ist, korr, projekt, katalogKunde = {}) {
+  const refaire = (zeilen) => (zeilen || []).map((z) => {
+    const jeCode = { ...((z && z.jeCode) || {}) };
+    let stunden = z.stunden, verbraucht = z.verbraucht;
+    for (const [code, v] of Object.entries(korr || {})) {
+      if (v === "" || v == null) continue;
+      const alt = R2(+(((ist && ist.stunden) || {})[code]) || 0);
+      const avant = R2(jeCode[code] || 0);
+      if (!(alt > 0)) continue;              // rien à répartir : aucune heure de ce code au plan
+      const apres = R2((R2(+v || 0) * avant) / alt);
+      const preis = preisVon(projekt, katalogKunde, code);
+      stunden = R2(stunden - avant + apres);
+      verbraucht = R2(verbraucht - avant * preis + apres * preis);
+      jeCode[code] = apres;
+    }
+    return { ...z, stunden, verbraucht, jeCode };
+  });
+  const p = (ist && ist.perioden) || {};
+  return { kw: refaire(p.kw), monat: refaire(p.monat), jahr: refaire(p.jahr) };
 }
 
 /** L'état du budget — global d'abord, le détail vit dans le Soll.
@@ -367,24 +411,35 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 
 /** LES CANDIDATS — la machine détecte, l'homme décide (règle n°34).
  *  `vorhandene` = les Nachträge déjà erfasst (leur ref bloque le doublon). */
-export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
+export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [], bautagebuch = null } = {}) {   // N3 6.T7 : `bautagebuch` = les entrées lues (bautagebuch_liste), lues seulement clé AN
   if (!projekt || !ist) return [];
-  const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt");
+  const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
   const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
   // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
   // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
   const altBetreffe = eigene.filter((n) => istAlteEinsatzRef(n.ref)).map((n) => String(n.ref).slice(0, 3) + String(n.betreff || "").split(" — ")[0]);
+  // GF-26 (14.11.2026) : l'ancienne ref porte le RANG de la ligne, qui n'appartient à personne.
+  // Elle ne doit bloquer QUE son propre homme : on garde, avec elle, l'objet du Nachtrag
+  // (début du Betreff : jour · chantier · nom). Sans objet, on bloque comme avant.
+  const altObjekt = new Map(eigene.filter((n) => istAlteEinsatzRef(n.ref))
+    .map((n) => [String(n.ref), String(n.betreff || "").split(" — ")[0]]));
   const out = [];
   const mach = (ref, typ, betreff, menge, einheit, betrag, detail, alt = null) => {
-    if (schon.has(ref) || (alt && schon.has(alt))) return;
+    if (schon.has(ref)) return;
+    if (alt && schon.has(alt)) {
+      const objekt = altObjekt.get(String(alt));
+      if (!objekt || objekt === String(betreff).split(" — ")[0]) return;   // le même homme, ou un Nachtrag sans objet
+    }
     if (alt && altBetreffe.includes(String(alt).slice(0, 3) + String(betreff).split(" — ")[0])) return;
     out.push({ ref, typ, typLabel: NACHTRAG_TYP[typ], betreff, menge: R2(menge), einheit,
       betrag: R2(betrag), detail: detail || "" });
   };
 
   // 1 · Heures au-delà du Soll, code par code — et fonctions HORS devis.
-  const soll = (projekt.sollStunden || {});
+  const sollLv = sollLvGruppenAn() ? sollLvGruppen(projekt) : null;   // projekte:soll_lv_gruppen_1212 (AUS / projet non visé : null, la boucle d'hier)
+  if (sollLv) for (const k of sollKandidatenLv(sollLv, ist, { preisVon: (c) => preisVon(projekt, katalogKunde, c), zahlDe })) mach(...k);
+  const soll = sollLv ? {} : (projekt.sollStunden || {});
   const sollDa = Object.values(soll).some((v) => v !== "" && v != null);
   for (const [code, h] of Object.entries(ist.stunden || {})) {
     const s = soll[code];
@@ -428,6 +483,26 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
       a.stunden, "h", a.betrag, a.datum, "af:" + a.id);
   // 5 · Le budget ? PAS ICI — voir `budgetHinweis` juste en dessous (n°116).
+  // 6 · N3 6.T7 (clé n3:q2_reste_1213 ; AUS : la liste d'hier) — chaque Behinderung du Bautagebuch d'une Baustelle du
+  //     projet (gehoertZuProjekt, par le nom de Baustelle) est un candidat « behinderung », ref `bh:<id>` : Menge = heures
+  //     touchées si saisies, sinon 1 Ereignis ; Betrag = heures × prix de la fonction si les deux sont connus, sinon 0.
+  //     Un Nachtrag de même ref (non abgelehnt) le retire. Rien n'est créé : l'homme décide.
+  if (behinderungNachtragAn() && Array.isArray(bautagebuch)) {
+    for (const e of bautagebuch) {
+      if (!e || e.archiviert_am || !gehoertZuProjekt(projekt, { baustelle: e.baustelle })) continue;
+      const tag = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(e.tag || ""));
+      const datum = tag ? `${tag[3]}.${tag[2]}.${tag[1]}` : "?";
+      for (const b of Array.isArray(e.behinderungen) ? e.behinderungen : []) {
+        if (!b || !clean(b.id)) continue;
+        const h = zahlAusDe(b.stunden);
+        const stunden = h != null && h > 0 ? h : null;
+        const fn = clean(b.funktion);
+        mach("bh:" + clean(b.id), "behinderung",
+          `${datum} · ${clean(e.baustelle)} — Behinderung: ${behinderungLabel(b.art)}${clean(b.text) ? ` (${clean(b.text)})` : ""}`,
+          stunden || 1, stunden ? "h" : "Ereignis", stunden && fn ? stunden * preisVon(projekt, katalogKunde, fn) : 0, tag ? tag[0] : "");
+      }
+    }
+  }
   return out.sort((x, y) => y.betrag - x.betrag);
 }
 
@@ -457,7 +532,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
  *    · un CANDIDAT = « on a fait plus que convenu », ça se facture ;
  *    · une ALERTE  = « le budget se remplit », ça se pilote.
  *
- *  DÉCISION DU 13.08 (Wilfrid, option 1) : « garder l'alerte, hors de la
+ *  DÉCISION DU 13.08 (Proprietaire, option 1) : « garder l'alerte, hors de la
  *  liste des candidats — elle informe, elle ne propose plus d'avenant ».
  *  L'information ne se perd pas ; c'est le bouton qui disparaît.
  *  ============================================================
@@ -566,7 +641,7 @@ export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {
   const bekanntAnr = new Set((projekte || []).flatMap((p) => p.anrs || []).map((a) => clean(a).toLowerCase()));
   const funde = new Map(); // pnr|anr -> {pnr, anr, kunde, baustelle}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    const pnr = clean(e.pnr), anr = clean(e.anr);
+    if (clean(e.status) === "Storniert") continue; const pnr = clean(e.pnr), anr = clean(e.anr);   // m1/ba-04 (revue F12) : même règle que le registre (n°116) — une Schicht stornée ne propose pas de projet
     if (pnr && !bekanntPnr.has(pnr.toLowerCase())) {
       if (!funde.has("p:" + pnr.toLowerCase()))
         funde.set("p:" + pnr.toLowerCase(), { pnr, anr, kunde: e.kunde || "", baustelle: e.baustelle });

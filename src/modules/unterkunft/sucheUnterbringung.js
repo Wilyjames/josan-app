@@ -38,6 +38,11 @@ export const schonUntergebrachtText = (konflikte = []) =>
  *  que `belegen`). Refus ou raison vide : rien n'est écrit. */
 export async function hausZuordnenAblauf({ suche, haus, haeuser = [], akteur, drole, ruf,
   fragen = frage, zuordnen = unterkunftZuordnen }) {
+  // AUDIT 1111 · aup-uk-06 (M1.ba-06) : chaque nuit déjà posée DANS la maison choisie — c'est
+  // le second clic après un succès (la ligne reste jusqu'à « gebucht ») : rien n'est réécrit,
+  // pas de second séjour identique (capacité comptée double, deux cloches).
+  if (sucheUnterbringung((haeuser || []).filter((u) => u && u.id === haus), suche.belegung).voll)
+    return { zugeordnet: false, schonImHaus: true, konflikte: [] };
   const konflikte = hausKonflikte(haeuser, suche.belegung, { ausserHaus: haus });
   let grund = "";
   if (konflikte.length) {

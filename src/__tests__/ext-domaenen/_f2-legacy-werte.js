@@ -32,8 +32,8 @@ export const F2_WERTE = Object.freeze({
   ],
   // state:brettack : { <brettId> : { <leserId> : iso } }
   brettack: [
-    { "b-demo": { "dorian-hellmann": T1 }, "b-2": {} },
-    { "b-demo": { "dorian-hellmann": T1, "jörg-müller": T2 } },
+    { "b-demo": { "enno-sandmark": T1 }, "b-2": {} },
+    { "b-demo": { "enno-sandmark": T1, "jörg-müller": T2 } },
     {},
   ],
   // state:durchfuehrung : { <Woche>_<Name> : { schichten : { b<block>:t<tag>:p<pi> : { st, … } } } }

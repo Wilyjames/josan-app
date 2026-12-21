@@ -15,9 +15,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";
 import { ansichtenVon } from "../lib/roles.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const APP = lies("../legacy/App.jsx");
+const APP = quelle();
 const LB = lies("../modules/lohn/components/LohnBereich.jsx");
 const KOND = LB.slice(LB.indexOf("function KonditionenTab("), LB.indexOf("export default function LohnBereich"));
 
@@ -114,7 +115,7 @@ describe("W3f (B) · la Pausenregel ne s'écrit que dans Konditionen", () => {
   });
   it("le lien vers un onglet traverse `oeffneZiel` après la garde de droits", () => {
     const i = APP.indexOf("const oeffneZiel=(z)=>{");
-    const garde = APP.indexOf("if(z.view&&!go(z.view))return;", i);
+    const garde = APP.indexOf("if(z.view&&!go(z.view))return", i);
     const tab = APP.indexOf("if(z.view&&z.tab)setTabZiel(tabZielFuer(z.view,z,allow));", i);
     expect(garde).toBeGreaterThan(i);
     expect(tab).toBeGreaterThan(garde);

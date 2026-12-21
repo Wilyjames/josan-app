@@ -205,6 +205,6 @@ describe("③ S24 · KETTE — aucune des quatre surfaces ne recopie plus la phr
   it("le bandeau du Lohn-Monat reste branché sur la même autorité (21 h)", () => {
     const t = src(LOHN);
     expect(t).toContain("lohnSperrGrundText");
-    expect(t).toContain("lohnSperren.get(maIdVon(name))");
+    expect(t).toContain("lohnSperren.get(maIdVon(name, A))");   // M3.w9 : + la ligne A (lohn:gruppe_maid_1122)
   });
 });

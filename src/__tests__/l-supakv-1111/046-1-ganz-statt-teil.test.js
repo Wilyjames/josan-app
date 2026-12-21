@@ -85,7 +85,7 @@ describe("P044-1 · eigenSchreiben — « unveraendert » se juge sur le CONTENU
   it("un changement non pris → erreur en allemand, drapeau nichtUebernommen ; session Mitarbeiter (streng: false) : comme avant", async () => {
     const merk = eigenGedaechtnis(); merk.merken(KONTO, KEY, { value: TEIL_TEXT, version: 1 });
     const neu = JSON.stringify({ dokumentTypen: [{ id: "t1" }], maDokumente: [], psaArtikel: [{ id: "p1" }] });
-    await expect(eigenSchreiben(server(), KEY, neu, { v: 1 }, { merk, konto: KONTO })).rejects.toMatchObject({ nichtUebernommen: true, message: expect.stringMatching(/^Nicht gespeichert: state:verwaltung/) });
+    await expect(eigenSchreiben(server(), KEY, neu, { v: 1 }, { merk, konto: KONTO })).rejects.toMatchObject({ nichtUebernommen: true, message: expect.stringMatching(/^Nicht gespeichert — der Server hat die Änderung nicht übernommen/), schluessel: KEY });   // n°203 : la clé quitte la phrase, elle reste sur l'erreur
     await expect(eigenSchreiben(server(), KEY, neu, { v: 1 }, { merk, konto: KONTO, streng: false })).resolves.toEqual({ version: 1 });
   });
 });

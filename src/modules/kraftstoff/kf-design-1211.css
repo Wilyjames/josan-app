@@ -1,0 +1,85 @@
+/* ============================================================
+   HOTFIX 11.12 — kraftstoff:design_1211 : les écrans Kraftstoff, resserrés.
+   Toutes les règles sont BORNÉES sous [data-kf-design="1211"], attribut que les
+   écrans ne posent que si la clé est AN (kfDesign1211.js) : sous AUS, aucune
+   règle ici ne s'applique. Aucune règle existante n'est modifiée.
+   `:not(#kfd)` donne à la portée le poids d'un id : elle passe devant les
+   couches de la refonte (.shell .rf-kraft …, .maapp.maapp…) sans !important.
+   Jetons : --fs-*, --sp-*, --r-*, --rfm-* (refonte Kraftstoff, clair ET sombre),
+   repli sur les jetons de la maison (--linie, --tinte, --tx-muted, --st-*).
+   ============================================================ */
+
+/* ---- Barre « Ordnen nach » ---- */
+[data-kf-design="1211"]:not(#kfd) .aufg-filter{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) 6px;margin:0 0 var(--sp-1)}
+[data-kf-design="1211"]:not(#kfd) .aufg-filter .lnp-hinweis{font-size:var(--fs-xs);color:var(--rfm-leise,var(--tx-muted));margin:0 var(--sp-1) 0 0}
+[data-kf-design="1211"]:not(#kfd) .aufg-filter .chip-pick{min-height:30px;padding:0 var(--sp-3);border-radius:var(--r-voll);border:1px solid var(--rfm-knopf,var(--linie));background:var(--rfm-karte,var(--flaeche));color:var(--rfm-tinte,var(--tinte));font-size:var(--fs-xs);font-weight:600;line-height:1.2;box-shadow:none}
+[data-kf-design="1211"]:not(#kfd) .aufg-filter .chip-pick.on{background:var(--rfm-warn-fl,var(--st-warn-fl));border-color:var(--rfm-gold,var(--st-warn));color:var(--rfm-tinte,var(--tinte))}
+
+/* ---- En-têtes de jour ---- */
+[data-kf-design="1211"]:not(#kfd) .lnp-g-kopf{align-items:baseline;padding-bottom:var(--sp-1);border-bottom:1px solid var(--rfm-weich,var(--linie))}
+[data-kf-design="1211"]:not(#kfd) .lnp-g-kopf>b{font-size:var(--fs-sm);font-weight:650;letter-spacing:.01em;color:var(--rfm-tinte,var(--tinte))}
+[data-kf-design="1211"]:not(#kfd) .lnp-g-kopf .lnp-zahl{font-size:var(--fs-xs);color:var(--rfm-leise,var(--tx-muted))}
+[data-kf-design="1211"]:not(#kfd) .lnp-g-kopf .lnp-zahl b{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- Une seule carte : bordure fine, pas de barre de couleur, pas d'ombre lourde ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-liste{gap:var(--sp-2)}
+[data-kf-design="1211"]:not(#kfd) .kf-item{background:var(--rfm-karte,var(--flaeche));border:1px solid var(--rfm-linie,var(--linie));border-radius:var(--r-m);padding:var(--sp-3) var(--sp-4);gap:6px;box-shadow:none;min-width:0}
+[data-kf-design="1211"]:not(#kfd) .kf-item:hover{border-color:var(--rfm-knopf,var(--linie));box-shadow:none}
+
+/* ---- Ligne de tête : nom · statut · horodatage ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-item-h{align-items:center;gap:var(--sp-1) var(--sp-2);flex-wrap:wrap;min-width:0}
+[data-kf-design="1211"]:not(#kfd) .kf-item-t{font-size:var(--fs-md);font-weight:650;line-height:1.3;color:var(--rfm-tinte,var(--tinte))}
+[data-kf-design="1211"]:not(#kfd) .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:0;word-spacing:0;text-transform:none;padding:1px var(--sp-2);line-height:1.5;border-radius:var(--r-voll);min-height:0}
+[data-kf-design="1211"]:not(#kfd) .kf-item-d{margin-left:auto;font-size:var(--fs-xs);color:var(--rfm-leise,var(--tx-muted));font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- Schicht / Besonderheit, véhicule, km ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-item-g{font-size:var(--fs-sm);font-style:normal;color:var(--rfm-leise,var(--tx-muted));line-height:1.45}
+[data-kf-design="1211"]:not(#kfd) .kf-item-z{font-size:var(--fs-sm);gap:2px var(--sp-3);align-items:center;color:var(--rfm-leise,var(--tx-muted))}
+
+/* ---- Itinéraire : serré, icônes alignées dans une colonne fixe ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-route,[data-kf-design="1211"]:not(#kfd) .kf-route.sm{gap:2px;margin:2px 0;padding:0;border-left:0}
+[data-kf-design="1211"]:not(#kfd) .kf-pt{display:grid;grid-template-columns:1rem minmax(0,1fr);column-gap:var(--sp-2);align-items:baseline;font-size:var(--fs-sm);line-height:1.45;color:var(--rfm-tinte,var(--tinte))}
+[data-kf-design="1211"]:not(#kfd) .kf-pt>i{width:1rem;min-width:0;text-align:center;font-size:var(--fs-3xs);line-height:1}
+[data-kf-design="1211"]:not(#kfd) .kf-pt>span{min-width:0;overflow-wrap:anywhere}
+/* le motif d'un point (Umweg, Start ≠ Wohnadresse) : une étiquette discrète */
+[data-kf-design="1211"]:not(#kfd) .kf-pt em{display:inline-block;max-width:100%;margin-left:var(--sp-2);padding:0 var(--sp-2);border-radius:var(--r-voll);background:var(--rfm-neu-fl,var(--grund));color:var(--rfm-leise,var(--tx-muted));font-size:var(--fs-3xs);font-style:normal;line-height:1.6;vertical-align:1px}
+[data-kf-design="1211"]:not(#kfd) .kf-pt.start em{background:var(--rfm-warn-fl,var(--st-warn-fl));color:var(--rfm-warn,var(--st-warn))}
+
+/* ---- Montants : une ligne compacte, libellé en petites capitales + chiffre ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-lt-betraege{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) 0;margin:2px 0 0;padding:var(--sp-2) 0 0;border:0;border-top:1px solid var(--rfm-weich,var(--linie));border-radius:0;background:none;box-shadow:none}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-betraege>.kf-lt-b,[data-kf-design="1211"]:not(#kfd) .kf-lt-b{flex:0 1 auto;display:inline-flex;flex-direction:row;align-items:center;gap:var(--sp-2);min-width:0;margin:0;padding:0 var(--sp-4) 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-betraege>.kf-lt-b+.kf-lt-b{padding-left:var(--sp-4);border-left:1px solid var(--rfm-weich,var(--linie))}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-b .kf-k{font-size:var(--fs-3xs);font-weight:600;font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--rfm-leise,var(--tx-muted))}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-b b{font-size:var(--fs-lg);font-weight:650;font-style:normal;letter-spacing:0;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--rfm-tinte,var(--tinte));white-space:nowrap}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-b .inp.kf-betrag{width:7.5em;min-height:34px;padding:0 var(--sp-2);text-align:right;font-size:var(--fs-md);font-weight:600;font-variant-numeric:tabular-nums;border-radius:var(--r-s)}
+
+/* téléphone : chaque montant garde son libellé AU-DESSUS du chiffre — les deux restent côte à côte, sans retour à la ligne */
+@media (max-width:520px){
+[data-kf-design="1211"]:not(#kfd) .kf-lt-betraege{flex-wrap:nowrap}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-betraege>.kf-lt-b{flex-direction:column;align-items:flex-start;gap:2px}
+}
+
+/* ---- Notes (« Betrag runden », révisions, pied de liste) : texte discret, plus de zone pointillée ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-item .hint{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:var(--fs-xs);line-height:1.45;color:var(--rfm-leise,var(--tx-muted))}
+[data-kf-design="1211"]:not(#kfd) .sec-b>.hint{margin:var(--sp-3) 0 0;padding:0;border:0;background:none;font-size:var(--fs-xs);line-height:1.45;color:var(--rfm-leise,var(--tx-muted))}
+
+/* ---- Actions : compactes, à droite (au téléphone, la cible tactile de la maison, --tap, reste) ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-lt-akt{justify-content:flex-end;gap:var(--sp-2)}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-akt :is(.btn-ghost,.bst-ok,.bst-nein){min-height:34px;padding:0 var(--sp-3);font-size:var(--fs-sm);font-weight:600;border-radius:var(--r-s);box-shadow:none}
+[data-kf-design="1211"]:not(#kfd) .kf-lt-form{border-top:1px solid var(--rfm-weich,var(--linie));padding-top:var(--sp-2)}
+
+/* ---- Prévision du mois (au-dessus de la file) ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-zahl b{font-size:var(--fs-lg);font-weight:650;letter-spacing:0;font-variant-numeric:tabular-nums}
+[data-kf-design="1211"]:not(#kfd) .kf-zahl>span{font-size:var(--fs-xs)}
+
+/* ---- Demande (assistant) : le récapitulatif ne crie plus son montant ---- */
+[data-kf-design="1211"]:not(#kfd) .kf-vorschlag .kf-vv{font-size:var(--fs-2xl);letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* ---- Côté MA (/ma/tank) : listes et feuilles plus fines ---- */
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-tkc .mx-l1{align-items:flex-start}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-tkc .mx-l1 b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-tkk b{font-size:var(--mx-fs-2xl,var(--fs-2xl))}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-sh-h b{font-size:var(--mx-fs-lg,var(--fs-lg));line-height:1.3}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-nk-sum b{font-size:var(--mx-fs-md,var(--fs-md));font-weight:500;line-height:1.4}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-nk-sum small{font-size:var(--mx-fs-3xs,var(--fs-3xs));font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.maapp [data-kf-design="1211"]:not(#kfd) .mx-nk-sum .mx-on b{font-size:var(--mx-fs-lg,var(--fs-lg));font-weight:650;font-variant-numeric:tabular-nums}

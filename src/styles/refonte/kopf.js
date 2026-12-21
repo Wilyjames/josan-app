@@ -30,13 +30,17 @@ export const REFONTE_KOPF_CSS = `
 /* ② le nom de l'écran : sans la barrette d'or, en gras tenu */
 .shell .main>.mainbar>.mainbar-t{font-weight:700;letter-spacing:-.01em;color:var(--tinte)}
 .shell .main>.mainbar>.mainbar-t::before{content:none}
-/* ③ la semaine en pastille : ‹ KW 45 · 02.11.-08.11.26 › sur l'ivoire, cadre fin */
-.shell .main>.mainbar>.wp{gap:2px;padding:3px;border:1px solid var(--linie);border-radius:10px;background:var(--grund);box-sizing:border-box}
-.shell .main>.mainbar>.wp>button{border:0;border-radius:8px;background:transparent;box-shadow:none;color:var(--tx-muted)}
-.shell .main>.mainbar>.wp>button:hover:not(:disabled){border:0;background:var(--flaeche-tief);box-shadow:none;color:var(--tinte)}
+/* ③ la semaine en pastille : ‹ KW 45 · 02.11.-08.11.26 › — 13.11 (hotfix, capture du propriétaire : « boîte beige
+   bordée, flèches minuscules ») : le rail des onglets segmentés de la maison (.seg, hautDeGamme : teinte à 5 %, rayon 14,
+   4 px), la semaine posée dessus comme l'onglet actif (papier, ombre --sh-1), les flèches en glyphes lisibles */
+.shell .main>.mainbar>.wp{gap:2px;padding:4px;border:0;border-radius:14px;background:color-mix(in srgb,var(--tinte) 5%,transparent);box-sizing:border-box;align-self:center}
+.shell .main>.mainbar>.wp>button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--tx-muted);line-height:1}
+.shell .main>.mainbar>.wp>button:hover:not(:disabled){border:0;background:color-mix(in srgb,var(--flaeche) 55%,transparent);box-shadow:none;color:var(--tinte)}
 .shell .main>.mainbar>.wp>button:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
-.shell .main>.mainbar>.wp .jw .jw-knopf{border:0;border-radius:8px;background:transparent;box-shadow:none;color:var(--tinte);font-weight:600;font-variant-numeric:tabular-nums}
-.shell .main>.mainbar>.wp .jw .jw-knopf:hover:not(:disabled){background:var(--flaeche-tief)}
+.shell .main>.mainbar>.wp .jw .jw-knopf{border:0;border-radius:10px;background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte);font-weight:600;font-variant-numeric:tabular-nums}
+.shell .main>.mainbar>.wp .jw .jw-knopf:hover:not(:disabled){background:var(--flaeche);box-shadow:var(--sh-1),0 0 0 1px color-mix(in srgb,var(--akzent) 35%,transparent)}
+.shell .main>.mainbar>.wp .jw .jw-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+[data-theme=dark] .shell .main>.mainbar>.wp .jw .jw-knopf{background:var(--flaeche-hoch);box-shadow:0 0 0 1px color-mix(in srgb,var(--akzent) 35%,transparent) inset}
 .shell .main>.mainbar>.wp .jw-pfeil{color:var(--tx-muted)}
 /* ④ les gestes de droite : carrés bordés, rayon 10 */
 /* 06.11 (inventaire coque B5) : 8 px entre les gestes au bureau seulement ; au téléphone la maison garde 4 px, le titre en a besoin */
@@ -53,9 +57,9 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar{min-height:56px;padding-top:var(--sp-2);padding-bottom:var(--sp-2);column-gap:14px;flex-wrap:wrap;row-gap:var(--sp-2)}
  .shell .main>.mainbar>.mainbar-t{flex:0 1 auto;min-width:0;font-size:18px}
  .shell .main>.mainbar>.wp{flex:0 0 auto}
- .shell .main>.mainbar>.wp>button{width:32px;min-width:32px;height:32px;font-size:var(--fs-lg)}
+ .shell .main>.mainbar>.wp>button{width:34px;min-width:34px;height:34px;font-size:20px;font-weight:500}
  .shell .main>.mainbar>.wp .jw{flex:0 0 auto;min-width:0}
- .shell .main>.mainbar>.wp .jw .jw-knopf{flex:0 0 auto;width:auto;height:32px;min-height:32px;padding:0 10px;font-size:13.5px}
+ .shell .main>.mainbar>.wp .jw .jw-knopf{flex:0 0 auto;width:auto;height:34px;min-height:34px;padding:0 12px;font-size:13.5px}
  .shell .main>.mainbar>.wp .jw .jw-wert{flex:0 0 auto;overflow:visible;text-overflow:clip;white-space:nowrap}
  .shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell{width:40px;height:40px;min-width:40px;min-height:40px}
  .shell .main>.mainbar .mainbar-tools .tut-anstoss{min-width:40px;min-height:40px}
@@ -82,10 +86,10 @@ export const REFONTE_KOPF_CSS = `
    débordait (105 px à 1440). */
 @media screen and (min-width:1300px){
  .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
- .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
+ .shell .main>:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){grid-column:1/-1;min-width:0}
  /* .content est centré par margin:auto : en grille, des marges auto la rétrécissent à son contenu
     (870 px au lieu de 1270 à 1550). width:100% rend la largeur du bloc d'origine, plafonnée par max-width. */
- .shell .main:has(>.mainbar+.nav-faden)>.content{width:100%}
+ .shell .main>.content:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){width:100%}
  .shell .main>.mainbar+.nav-faden{display:contents}
  .shell .main>.mainbar:has(+.nav-faden){grid-column:2;grid-row:1;padding-left:10px;padding-right:8px;border-bottom:1px solid var(--linie)}
  .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){grid-row:1;position:sticky;top:0;z-index:20;align-self:stretch;box-sizing:border-box;min-height:56px;margin:0;background:var(--flaeche);border-bottom:1px solid var(--linie)}
@@ -99,6 +103,11 @@ export const REFONTE_KOPF_CSS = `
  .shell .main>.mainbar+.nav-faden .nav-faden-teil{padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:14px;font-weight:400;white-space:nowrap}
  .shell .main>.mainbar+.nav-faden .nav-faden-teil:hover{color:var(--tinte)}
  .shell .main>.mainbar+.nav-faden .nav-faden-hier{display:none}
+ /* 13.11 (hotfix) : à trois niveaux le fil a SA ligne ; le dernier morceau (caché, le titre le dit) n'y laisse plus son « › » pendre au bout */
+ .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-liste>li:has(>.nav-faden-hier){display:none}
+ /* 13.11 (hotfix) : une Zentrale d'un seul écran (Leistungsnachweise) n'a pas de Ressort à nommer devant le titre, qui dit déjà l'écran ; la liste vide garde la gouttière (24/30/36/44) */
+ .shell .main>.mainbar+.nav-faden[data-ohne-ressort]>.nav-faden-liste>li{display:none}
+ .shell .main:has(>.mainbar+.nav-faden[data-ohne-ressort])>.mainbar{padding-left:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)){grid-template-columns:minmax(0,1fr) max-content max-content}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-liste{grid-column:1;grid-row:1;min-height:36px;border-bottom:0}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3))>.nav-faden>.nav-faden-stern{grid-column:2;grid-row:1;min-height:36px;border-bottom:0}
@@ -119,10 +128,10 @@ export const REFONTE_KOPF_CSS = `
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)){--rf-kopf-unten:calc(var(--tap) + var(--sp-3) + 37px + var(--rf-demo-h,0px))}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-tage-leiste{top:calc(var(--wm-kopf-oben,0px) + 36px + var(--rf-demo-h,0px))}
  .shell .main:has(>.mainbar+.nav-faden .nav-faden-liste>li:nth-child(3)) .wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:calc(var(--wm-kopf-oben,0px) + 36px + var(--rf-demo-h,0px))}
- .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter){top:var(--rf-kopf-unten)}
+ .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter,.wis-kopf){top:var(--rf-kopf-unten)}   /* 14.11 (ST-21, train 42) : .wis-kopf (Wirtschaft) collait a 0 et passait ENTIEREMENT sous la barre — 57 px mesures a 1500, 1440 et 1300, elementFromPoint rendait .mainbar. Meme defaut que ses quatre freres, meme remede. La ligne reste DANS cette @media : sous 1300 px --rf-kopf-unten n existe pas, top:var(...) devient invalide et top retombe a sa valeur initiale (auto) — l en-tete ne colle plus du tout (mesure a 1280 et 1024). */
  .shell .main:has(>.mainbar+.nav-faden)>.content .schirm-kopf{z-index:14}
  .shell .main:has(>.mainbar+.nav-faden)>.content .lnd>:is(.lnd-kopf,.lnd-filter){position:relative;top:auto}
- .shell .main:has(>.mainbar+.nav-faden)>.content .lnd-file{top:var(--rf-kopf-unten);max-height:calc(100vh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten))}
+ .shell .main:has(>.mainbar+.nav-faden)>.content .lnd-file{top:var(--rf-kopf-unten);max-height:calc(100vh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten));max-height:calc(100dvh - 8rem + var(--tap) + var(--sp-3) - var(--rf-kopf-unten))}
  .shell .main:has(>.mainbar+.nav-faden)>.content .lnp-vorschau{top:calc(var(--rf-kopf-unten) + var(--sp-2))}
  .shell .main:has(>.mainbar+.nav-faden)>.content .modal .lnp-vorschau{top:var(--sp-2)}
  .demoact:has(>.demo-bar){--rf-demo-h:52px}
@@ -137,7 +146,7 @@ export const REFONTE_KOPF_CSS = `
 /* 06.11 (inventaire coque B5) : au téléphone, le titre ne se coupe plus au milieu d'un mot (« Abweich|ungen ») ; césure allemande (html lang=de) */
 /* TÉLÉPHONE : le fil passe à la ligne plutôt que de pousser l'étoile et le lien hors de l'écran. */
 @media (max-width:620px){.shell .main>.mainbar+.nav-faden{flex-wrap:wrap;row-gap:2px;max-width:100%}.shell .main>.mainbar+.nav-faden .nav-faden-liste{flex:1 1 auto;min-width:0;flex-wrap:wrap}}
-/* 09.11.2026, Wilfrid (capture LN téléphone) : le fil tient sur UNE ligne — le lien ne descend plus seul à la ligne ; les étapes se raccourcissent (…), étoile et lien restent à droite. */
+/* 09.11.2026, Proprietaire (capture LN téléphone) : le fil tient sur UNE ligne — le lien ne descend plus seul à la ligne ; les étapes se raccourcissent (…), étoile et lien restent à droite. */
 /* 09.11.2026 — TABLETTE en portrait (621–1020, menu replié) : la barre du haut tient sur UNE ligne. Ce qui est déjà dans le menu
    (Tutorial, Hell/Dunkel, Passwort, Abmelden) quitte la barre, comme au téléphone. */
 @media (min-width:621px) and (max-width:1020px){.shell .main>.mainbar{flex-wrap:nowrap}.shell .main>.mainbar .mainbar-tools>:is(.tut-anstoss,.m-dup,.mbt:last-child){display:none}.shell .main>.mainbar>.mainbar-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

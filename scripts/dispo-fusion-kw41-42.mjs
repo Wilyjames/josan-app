@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 377 et 397 — LA FUSION DES KW 41 ET 42, À BLANC.
 //
-//  La règle choisie par Wilfrid, parmi quatre : « Excel fait foi, vécu
+//  La règle choisie par Proprietaire, parmi quatre : « Excel fait foi, vécu
 //  gardé ».
 //    · Un jour présent des deux côtés : l'Excel donne les heures, le client,
 //      l'A-Nummer, le contact, le Treffpunkt, les personnes et le matériel.
@@ -16,7 +16,7 @@
 //
 //  RIEN N'EST ÉCRIT DANS UNE BASE. L'outil rend les deux semaines en forme
 //  COMPACTE (packWeek, la forme que la base garde) et un rapport ; l'écriture
-//  est le geste de la fenêtre qui tient la sauvegarde, après que Wilfrid a vu
+//  est le geste de la fenêtre qui tient la sauvegarde, après que Proprietaire a vu
 //  la liste.
 //  Usage : node scripts/dispo-fusion-kw41-42.mjs <sauvegarde.json> <classeur.xlsx> <sortie-dossier>
 // ============================================================
@@ -58,8 +58,8 @@ const tokens = (s) => t(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""
   .split(/\s+/).filter(Boolean);
 const tokGleich = (x, y) => x === y || (Math.min(x.length, y.length) >= 5 && lev(x, y) <= 1);
 /** La même personne écrite autrement : les mots du nom le plus court se
- *  retrouvent tous dans le plus long (« Alain Nguemnang » / « Alain Pierre
- *  Nguemnang », « Bashar » / « Bashar Alsaleh », « Honore » / « Honnore »). */
+ *  retrouvent tous dans le plus long (« Mikep Vegula » / « Mikep Kabuza
+ *  Nguemnang », « Bashar » / « Fuzobop Nedavur », « Honore » / « Honnore »). */
 function gleichePerson(n1, n2) {
   const a = tokens(n1), b = tokens(n2);
   if (!a.length || !b.length) return false;
@@ -152,8 +152,17 @@ function tagFusionieren(A, d, X, xd, log) {
 
 const sich = JSON.parse(fs.readFileSync(sicherung, "utf8"));
 const excel = dispoLesen(XLSX.read(fs.readFileSync(datei), { type: "buffer" }), { von: "2026-10-05", bis: "2026-10-18" });
+//  16.11.2026 · NOMS-3f : le rapport et les semaines portent des noms de personnes réelles.
+//  Ils s'écrivent HORS du dépôt (privat/archiv/…, non suivi), jamais sous docs/.
+{
+  const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+  const ziel = path.resolve(ausDir || "");
+  if (!ausDir || (ziel.startsWith(racine + path.sep) && !ziel.startsWith(path.join(racine, "privat") + path.sep))) {
+    console.error(`REFUS : ausDir doit être hors du dépôt ou sous privat/ (NOMS-3f) : ${ausDir || "(vide)"}`); process.exit(2);
+  }
+}
 fs.mkdirSync(ausDir, { recursive: true });
-const bericht = { was: "Fusion KW 41/42 à blanc — Excel fait foi, vécu gardé (choix de Wilfrid, 07.10.2026)", wochen: [] };
+const bericht = { was: "Fusion KW 41/42 à blanc — Excel fait foi, vécu gardé (choix de Proprietaire, 07.10.2026)", wochen: [] };
 
 for (const sw of sich.wochen) {
   const app = unpackWeek(tief(sw.week));

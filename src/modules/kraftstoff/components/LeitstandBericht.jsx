@@ -9,14 +9,19 @@ import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
-import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx";
+import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx"; import { kfDesignAn } from "../kfDesign1211.js";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
 function Kpi({ l, v, sub, c }) {
   return (
-    <div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
+    <div className="kpi"><div className="ka" style={{ background: c || "var(--tinte)" }} />
+      {/* W9-CONTRASTE, famille 5 : plus de teinte en ligne sur le chiffre.
+          `c` vient de la palette CLAIRE et battait [data-theme=dark] :
+          mesure 2,29:1 sur la surface sombre. La feuille dit deja
+          `.kpi .kv{color:var(--tinte)}` ; le repere de couleur reste la
+          barre `.ka`, juste au-dessus. */}
+    <div className="kpi-row"><div className="kv">{v}</div></div>
       <div className="kl">{l}</div>
       {sub && <div className="kl" style={{ marginTop: 2 }}>{sub}</div>}
     </div>
@@ -57,7 +62,7 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
             {routenPunkte(a).map((p, i) => (
               <div key={i} className={"kf-pt " + p.art}>
                 <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
               </div>
             ))}
             {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}

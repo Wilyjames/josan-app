@@ -12,6 +12,7 @@
 //      santé y reste masquée ;
 //   ③ ROUGE sans la migration : l'appel direct rend les ids médicaux.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { setzen, U } from "../w4/_ma-schreiben.js";
@@ -105,7 +106,7 @@ describe("③ ROUGE sans la migration", () => {
 
 describe("rejouable", () => {
   it("rejouer la migration ne change rien", async () => {
-    await neu.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await neu.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     for (const fn of FN) expect((await neu.query(`select has_function_privilege('authenticated', 'public.${fn}(text)', 'execute') a`)).rows[0].a).toBe(false);
   });
 });

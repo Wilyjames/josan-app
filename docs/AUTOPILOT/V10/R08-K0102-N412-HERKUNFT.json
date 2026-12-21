@@ -34,8 +34,8 @@
     "question_de_k0201": "'origine_non_etablie : aucune entree K- du registre ne documente la creation de 14.08-20.08.28 / 11.08-17.08.36 / 10.08-16.08.76'. Le registre K- ne pouvait pas la documenter : elle est anterieure au registre.",
     "source_retrouvee": "docs/FINAL-ACCEPTANCE-REPORT.md l.559-566, table 'Horizons crees en production' du test d'acceptation de la v6 (exigence du Cahier 2 / Bloc 5.1 : la planification doit tenir 'theoriquement jusqu'a 100 ans')",
     "table_verbatim": {"+6 mois": "15.02-21.02.27", "+2 ans": "14.08-20.08.28", "+10 ans": "11.08-17.08.36", "+50 ans": "10.08-16.08.76", "+100 ans": "refuse (defaut n131, le tag porte l'annee sur deux chiffres)"},
-    "corroboration": "docs/TEST-ULTIME/PASS-REGISTRY.md l.264 et docs/AUTOPILOT/local/AJOUT-TEST-DATA.md l.12/l.21 : la semaine 10.08-16.08.76 y est nommee 'artefact de campagne vide', reutilisee le 20.08 pour le RETEST P1 precisement 'parce qu'aucune donnee de Wilfrid n'y vit'.",
-    "verdict": "Ces semaines ne sont PAS le produit d'un emballement de l'application. Ce sont des artefacts DELIBERES d'un test d'acceptation qui prouvait une exigence de Wilfrid. Ce que n412 ajoute, et c'est tout le defaut : une fois cree, l'artefact devient l'ANCRE PERMANENTE de toutes les propositions futures, pour tout le monde.",
+    "corroboration": "docs/TEST-ULTIME/PASS-REGISTRY.md l.264 et docs/AUTOPILOT/local/AJOUT-TEST-DATA.md l.12/l.21 : la semaine 10.08-16.08.76 y est nommee 'artefact de campagne vide', reutilisee le 20.08 pour le RETEST P1 precisement 'parce qu'aucune donnee de Proprietaire n'y vit'.",
+    "verdict": "Ces semaines ne sont PAS le produit d'un emballement de l'application. Ce sont des artefacts DELIBERES d'un test d'acceptation qui prouvait une exigence de Proprietaire. Ce que n412 ajoute, et c'est tout le defaut : une fois cree, l'artefact devient l'ANCRE PERMANENTE de toutes les propositions futures, pour tout le monde.",
     "la_chaine_ensuite": [
       "10.08-16.08.76 (v6, +50 ans, deliberee) devient l'ancre.",
       "26.07-01.08.77 et 02.08-08.08.77 : origine non documentee, mais mecaniquement coherentes avec l'ancre de 2076 poussee d'une cinquantaine de semaines par la liste 'weitere Wochen' (10.08.2076 + 350 jours = 26.07.2077).",
@@ -46,10 +46,10 @@
   },
 
   "ce_que_cela_change_pour_le_juge_de_n412": [
-    "Le sort des neuf semaines fautives : toutes sont des artefacts de campagne, vides, sans Mitarbeiter ni Baustelle reelle, quatre d'entre elles nees de ticks v10 dates et nommes. Les effacer ne touche aucune donnee de Wilfrid.",
-    "La correction ne peut pas consister a INTERDIRE les semaines lointaines : le Cahier 2 (Bloc 5.1) exige explicitement l'horizon de cent ans, et le test d'acceptation de la v6 l'a prouve en creant ces semaines-la. Restreindre addWeek autour d'aujourd'hui reprendrait a Wilfrid une exigence qu'il a posee.",
+    "Le sort des neuf semaines fautives : toutes sont des artefacts de campagne, vides, sans Mitarbeiter ni Baustelle reelle, quatre d'entre elles nees de ticks v10 dates et nommes. Les effacer ne touche aucune donnee de Proprietaire.",
+    "La correction ne peut pas consister a INTERDIRE les semaines lointaines : le Cahier 2 (Bloc 5.1) exige explicitement l'horizon de cent ans, et le test d'acceptation de la v6 l'a prouve en creant ces semaines-la. Restreindre addWeek autour d'aujourd'hui reprendrait a Proprietaire une exigence qu'il a posee.",
     "Le point unique a corriger est donc l'ANCRE : App.jsx l.4969-4970, basis = letzter || (lundi courant). Ce qu'il faut est un MAX, pas un OU : basis = le plus RECENT entre le lundi courant et... rien. Reformule : les semaines proposees doivent partir d'aujourd'hui, meme quand une semaine plus lointaine existe deja.",
-    "MAIS cette reformulation contredit la LETTRE de l'entree 62 du Wortlaut ('apres la derniere semaine existante'). La question est posee a Wilfrid : docs/AUTOPILOT/V10/FRAGEN/Q31.md."
+    "MAIS cette reformulation contredit la LETTRE de l'entree 62 du Wortlaut ('apres la derniere semaine existante'). La question est posee a Proprietaire : docs/AUTOPILOT/V10/FRAGEN/Q31.md."
   ],
 
   "code_relu_a_la_source_ce_tick": {

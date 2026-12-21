@@ -33,7 +33,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-27T13:00:24.488Z",
     "notiz": null
    },
@@ -48,7 +48,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-27T13:00:29.908Z",
     "notiz": null
    },
@@ -63,7 +63,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-27T13:00:35.172Z",
     "notiz": null
    },
@@ -78,7 +78,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-27T13:00:40.584Z",
     "notiz": null
    },
@@ -93,7 +93,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-27T13:01:49.273Z",
     "notiz": null
    },
@@ -108,7 +108,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-28T15:05:02.980Z",
     "notiz": null
    },
@@ -171,7 +171,7 @@
    "fname": null,
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-29T07:30:10.720Z",
     "notiz": null
    },

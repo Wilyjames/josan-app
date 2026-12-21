@@ -3,6 +3,10 @@
 //  (même manière que PW_STIL, App.jsx:3535), lue par design.klassen-existieren.
 // ============================================================
 export const PROFIL_STIL = `
+/* 14.11.2026 · P104 (ORDRES-LOT-17 l.115, preuves-ma-c1 T2/T3) — UNE PLAQUE NE SE COUPE PAS AU TRAIT D'UNION.
+   « BS-014 » et le Kennzeichen (« GG-JS … ») revenaient à la ligne après le tiret dans Mein Fahrzeug : la
+   valeur qui porte une plaque reçoit .mx-plak et reste d'un seul tenant. Affichage seul, aucune donnée lue. */
+.maapp .mx-kv b.mx-plak{white-space:nowrap}
 /* ============================================================
    PROFIL · les règles de mise en page que la palette n'a pas reprises.
    Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
@@ -20,6 +24,11 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
 .maapp .mx-prof-soc .mx-btn{min-width:0;padding:0 calc(var(--sp-1)*1.5);font-size:var(--fs-md)}
 .maapp .mx-prof-fr{display:grid;grid-template-columns:1fr auto;gap:var(--sp-2);align-items:end}
+/* T44.9 P64 + FZ-08 : le bloc « Meine Meldungen » (Fahrzeug et Fahrgemeinschaft), en lecture seule.
+   La zone morte d'App.jsx l'écrivait en style EN LIGNE (marginTop:10) ; cette feuille-ci ne porte aucun px
+   brut et aucun style en ligne n'est admis dans le JSX du Profil (banc design.px-brut-profil). La marge
+   passe donc par l'échelle de la maison. */
+.maapp .mx-prof-meld{margin-top:var(--sp-2)}
 .maapp .mx-prof-fr>*{min-width:0}
 .maapp .mx-prof-row{display:flex;align-items:center;justify-content:space-between;gap:var(--r-s);flex-wrap:wrap;font-size:var(--fs-lg)}
 .maapp .mx-prof-add{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--r-s);border-radius:var(--sp-3);background:var(--linie-weich)}
@@ -32,10 +41,10 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
-.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .maapp .mx-prof-foot{display:flex;flex-direction:column;gap:var(--r-s);align-items:center;padding:var(--sp-3) var(--sp-4) var(--sp-4);font-size:var(--fs-md);color:var(--tx-muted)}
 
-/* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
+/* Responsive (Proprietaire, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
    sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
 .maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
 /* Verfügbarkeit (C.rel-css M1, fyz4) : 7 colonnes qui peuvent rétrécir sous leur contenu (minmax(0,1fr)),
@@ -79,7 +88,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
-.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)} .maapp .mx-prof-page .mx-prof-dat{container-type:inline-size} @container (max-width:170px){.maapp .mx-prof-page .mx-prof-dat .datum-icon{display:none}.maapp.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{left:var(--sp-2);right:var(--sp-2);font-size:var(--fs-sm)}}
 .maapp .mx-prof-page .mx-prof-dat.leer .datum-anzeige{color:var(--tx-muted)}
 .maapp .mx-prof-page .mx-prof-fr .mx-prof-dat{flex:1;min-width:0}
 /* Ce que l'hôte rend après le Profil (« Meine Unterschriften ») : même colonne et même carte
@@ -134,12 +143,15 @@ export const PROFIL_STIL = `
   /* l'aide (« Diese drei Einstellungen… », « Mindestens 6 Zeichen… ») partage sa ligne avec son bouton au lieu d'en prendre une à elle */
   .maapp .mx-prof-page .mx-prof-row:has(>.mx-hint2){flex-wrap:nowrap}
   .maapp .mx-prof-page .mx-prof-row>.mx-hint2{flex:1 1 0;min-width:0;margin:0}
-  .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}
+  .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}@media (max-width:560px){.maapp .mx-prof-page #pf-nachw .mx-mat{flex-wrap:wrap}.maapp .mx-prof-page #pf-nachw .mx-mat .mx-tx{flex:1 1 100%}}/* M8 21.11 : au téléphone le nom d'un Nachweis prend sa ligne (deux pastilles + × l'écrasaient à 29 px) */
   @media (min-width:360px){
-  .maapp .mx-prof-page .mx-prof-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .maapp .mx-prof-page .mx-prof-add:not([data-anker="fuhrpark-schaden-blatt"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page .mx-prof-add>.mx-btn.full{height:100%;min-height:var(--mx-ziel)}
   .maapp .mx-prof-page #pf-pw .mx-pfs-b,.maapp .mx-prof-page #pf-notf .mx-pfs-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page :is(#pf-pw,#pf-notf) .mx-pfs-b>:not(label.mx-fld){grid-column:1 / -1}
   }
 }
+/* AUDIT 08.12 (c, clé fuhrpark:audit_fix_1208) — « Schaden / Panne / Unfall » : en sombre, le choix (.mx-btn.pri = --mx-nacht)
+   se fondait dans les autres. Même bascule que .mx-pres (ma-app.js) : le choix prend --mx-auf-nacht, son texte --mx-nacht. */
+[data-theme="dark"] .maapp .mx-fg-a.fp1208-art>.mx-btn.pri{background:var(--mx-auf-nacht);color:var(--mx-nacht)}
 `;

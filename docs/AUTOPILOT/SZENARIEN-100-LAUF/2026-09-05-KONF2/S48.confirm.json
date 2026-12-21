@@ -3,10 +3,10 @@
   "titre": "Der Fahrer verliert am Mittwoch seinen Schein",
   "mesureur": "Sonnet, KONF2 voie1, 2026-09-05/06",
   "source_fix": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/48.fix.json",
-  "ordre": "Ordre de Wilfrid (05.09, 19h30/19h50) : confirmation a l'ecran des seules lignes repariert[], scenario NON rejoue.",
+  "ordre": "Ordre de Proprietaire (05.09, 19h30/19h50) : confirmation a l'ecran des seules lignes repariert[], scenario NON rejoue.",
   "sonde": "scripts/v10/schirm/proben/s48-konf2-voie1.schirm.mjs (rejoue _s48-action-voie3.mjs + _s48-restore-voie3.mjs ; navigation corrigee vers FUHRPARK > Übergabe-Protokolle pour repariert[1])",
   "verdikt": "VERT",
-  "motif": "Les trois lignes repariert[] a surface d'ecran (0, 1, 2) sont VRAIES a l'ecran, lues mot pour mot dans le format attendu (jamais l'ISO brut). repariert[3] (fahrbereitAm/fgAktualitaet) est LU non modifie par le correcteur, sans surface d'ecran jouable sans reconstruire un equipage au 10.09 — ce que Wilfrid exclut pour ce passage : kein Bildschirm, ne compte ni pour ni contre. repariert[4] (Sonde korrigiert) est verifiee : la sonde isole desormais l'<option> du conducteur dans le DOM et lit son libelle exact, sans jamais retomber sur un ⛔ voisin.",
+  "motif": "Les trois lignes repariert[] a surface d'ecran (0, 1, 2) sont VRAIES a l'ecran, lues mot pour mot dans le format attendu (jamais l'ISO brut). repariert[3] (fahrbereitAm/fgAktualitaet) est LU non modifie par le correcteur, sans surface d'ecran jouable sans reconstruire un equipage au 10.09 — ce que Proprietaire exclut pour ce passage : kein Bildschirm, ne compte ni pour ni contre. repariert[4] (Sonde korrigiert) est verifiee : la sonde isole desormais l'<option> du conducteur dans le DOM et lit son libelle exact, sans jamais retomber sur un ⛔ voisin.",
   "akte": [
     {
       "akt": "repariert[0] — colonne « Gültig bis » du FuehrerscheinPanel rendue en clair (DD.MM.AAAA), jamais en ISO brut",
@@ -31,7 +31,7 @@
     },
     {
       "akt": "repariert[3] — fahrbereitAm/fgAktualitaet (§14) : la date jugee est celle du trajet, pas celle de la saisie — LU non modifie par le correcteur",
-      "bildschirm": "aucun (exigerait un equipage P-FG-* pose au 10.09, futur — construire cette situation reviendrait a rejouer le scenario, exclu par Wilfrid 19h50 pour ce passage)",
+      "bildschirm": "aucun (exigerait un equipage P-FG-* pose au 10.09, futur — construire cette situation reviendrait a rejouer le scenario, exclu par Proprietaire 19h50 pour ce passage)",
       "knopf": "—",
       "gelesen": "preuve donnee uniquement par le banc cite dans 48.fix.json (agenten-szenario-s48 etage 3, cellules 11-14) ; aucun code d'application n'a change de ce cote.",
       "verdikt": "kein Bildschirm"

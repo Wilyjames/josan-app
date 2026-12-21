@@ -1,7 +1,7 @@
 // ============================================================
 //  06.10.2026 · L ECRAN LARGE DU BUREAU (21:9, 2560 x 1080).
 //
-//  Wilfrid : « rends l application responsive pour cet ecran ci que l on
+//  Proprietaire : « rends l application responsive pour cet ecran ci que l on
 //  utilise au travail », photo de l etiquette a l appui — un LG 34WR50QK-B,
 //  34 pouces, 2560 x 1080.
 //

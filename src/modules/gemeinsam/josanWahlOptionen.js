@@ -31,7 +31,7 @@ export function optionenVon(children, aus = []) {
 
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  MESURE, au bureau, 1280 x 900, avec les deux semaines de production de la
 //  clause 377 : la section .sec de l ecran porte overflow:hidden (styles.js,
@@ -39,7 +39,7 @@ export function optionenVon(children, aus = []) {
 //  s y trouve coupee au bord bas : la section finissait a y = 804, la
 //  feuille allait de 620 a 1040. Les quatre premieres lignes se voyaient
 //  (le texte d attente et trois chantiers, exactement la capture de
-//  Wilfrid), les sept suivantes etaient dessinees nulle part ; un clic a
+//  Proprietaire), les sept suivantes etaient dessinees nulle part ; un clic a
 //  leur place tombait sur .content, que l ecouteur « clic a cote » lisait
 //  comme une fermeture. Le <select> natif n avait pas ce defaut : le
 //  systeme dessine sa liste PAR-DESSUS la page, hors de tout conteneur.
@@ -80,7 +80,7 @@ export function blattLage(knopf, fensterHoehe, telefon, fenster) {
 
 // ============================================================
 //  WORTLAUT 512 (08.10.2026, 16 h 25) : « regarde les erreur c est a
-//  corriger....il ya bcp d erreur comme ca dans l application » (Wilfrid,
+//  corriger....il ya bcp d erreur comme ca dans l application » (Proprietaire,
 //  CEO, avec deux captures : les semaines du Wochenplan en colonne de
 //  quelques pixels, les caracteres empiles ; puis la modale Sollbesetzung,
 //  « 175 · SA W » sur deux lignes, chaque ligne une carte de 60 px).

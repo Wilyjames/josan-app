@@ -33,7 +33,7 @@
 //  retombe sur la règle du concept (une répétition n'est pas une sortie),
 //  et la règle retenue est NOMMÉE dans le résultat.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { einheitFamilie } from "./materialName.js";
+import { clean } from "../../lib/format.js"; import { einheitFamilie, stueckGanzFehlerEinheit } from "./materialName.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 // BUGS-947 · S168-6 et S168-7 — l'autorite des JOURS DE BERLIN du depot
 // (`berlinTag`, etalon n°252). `lib/format.js`, deja importe ci-dessus, lit
@@ -522,7 +522,7 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
     }
     const g = gruppen.get(k);
     g.zeilen += 1;
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  16.10.2026, ordre de Proprietaire — « le einsatzleiter doit pouvoir dire que
     //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
     //  la ligne du Kasten porte sa regle. « taeglich » domine : il suffit
     //  qu'une ligne du groupe le dise pour que la semaine se COMPTE par jour.
@@ -969,12 +969,14 @@ export const VERBRAUCH_OHNE_RECHT =
 export const VERBRAUCH_UNBEKANNT =
   "Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst";
 
-export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {},
+export function verbrauchFehler({ artikelId, name, menge, schicht, akteur, einheit = null } = {},
   { ausgegeben = null } = {}) {
   if (!txt(artikelId) && !txt(name)) return VERBRAUCH_OHNE_ARTIKEL;
   const m = mengeZahl(menge);
   if (m == null) return VERBRAUCH_OHNE_MENGE;
   if (m < 0) return VERBRAUCH_MENGE_NEGATIV;
+  // §17.28 — LA CINQUIÈME PORTE DE P004-01. Les quatre du magasin la tiennent depuis le §17.22 ; un Verbrauch de 0,5 Stück en sortait libre. Jugé sur l'unité de LA LIGNE (`einheit`), pas sur celle de la fiche : la maison dit elle-même qu'elles diffèrent. Sans unité écrite, le catalogue dit « Stück ».
+  const ganz = stueckGanzFehlerEinheit(einheit, m); if (ganz) return ganz;
   if (!schichtSchluessel(schicht)) return VERBRAUCH_OHNE_SCHICHT;
   if (!txt(akteur)) return VERBRAUCH_OHNE_AKTEUR;
   // Le plafond ne s'applique QUE si l'appelant a mesuré ce qui est sorti.
@@ -1022,7 +1024,7 @@ export function stornoGrundFehler({ grund } = {}) {
 //  ATTEIGNABLE PAR UNE PORTE, pas seulement par le plan : `verbrauchBuchen`
 //  accepte une `einheit` de l'appelant (`repository.js:390`), donc un
 //  Verbrauch peut porter « Stück » pour un article dont la fiche dit « m » ;
-//  et le conflit naît aussi du PLAN contre le geste (ordre de Wilfrid du
+//  et le conflit naît aussi du PLAN contre le geste (ordre de Proprietaire du
 //  16.10 : « 60 Meter au plan s'abgleicht avec 60 + Meter »).
 //
 //  LA GARDE. `offen` vaut `null` quand la ligne porte deux unités. Les cinq

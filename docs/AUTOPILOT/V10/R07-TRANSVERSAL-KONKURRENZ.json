@@ -69,7 +69,7 @@
    "deletedAt": "2026-08-29T06:42:00.235Z",
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-29T06:41:59.759Z",
     "notiz": null
    }
@@ -84,7 +84,7 @@
    "deletedAt": "2026-08-29T06:42:00.235Z",
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-29T06:41:59.759Z",
     "notiz": null
    }
@@ -94,11 +94,11 @@
  "verlauf_pour_ce_document": [
   {
    "aktion": "dokument_erfasst",
-   "akteur": "wilfried_r@yahoo.fr"
+   "akteur": "ma-4@example.invalid"
   },
   {
    "aktion": "dokument_geprueft",
-   "akteur": "wilfried_r@yahoo.fr"
+   "akteur": "ma-4@example.invalid"
   },
   {
    "aktion": "dokument_geloescht",
@@ -119,7 +119,7 @@
    "deletedAt": "2026-08-29T06:42:00.235Z",
    "pruefung": {
     "status": "geprueft",
-    "wer": "wilfried_r@yahoo.fr",
+    "wer": "ma-4@example.invalid",
     "am": "2026-08-29T06:41:59.759Z",
     "notiz": null
    }

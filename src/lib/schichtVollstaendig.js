@@ -25,7 +25,7 @@
 //  que quelque chose manque.
 // ============================================================
 import { clean, isX, splitUhrzeit } from "./format.js";
-import { tagGeplant, markenVon } from "./tagMarken.js";
+import { tagGeplant, markenVon, tagNurMitPersonen } from "./tagMarken.js";
 import { sollAbgleich } from "./sollBesetzung.js";
 
 /** Les manques, dans l'ordre où l'œil les cherche dans le Kasten. Les
@@ -59,7 +59,8 @@ export function schichtLuecken(b, d) {
   const out = [];
   if (!b || !Array.isArray(b.days)) return out;
   const D = b.days[d];
-  if (!tagGeplant(D)) return out;
+  // HOTFIX 1119 : sous AN, le jour qui ne porte que des personnes est une Schicht montrée — donc incomplète (« Uhrzeit » manque…).
+  if (!tagGeplant(D) && !tagNurMitPersonen(b, d)) return out;
   const titel = clean((b.titles || [])[d]) || clean((b.titles || []).find(Boolean));
   if (!titel) out.push({ ...LUECKE.NAME });
   const uz = clean(D.uhrzeit);

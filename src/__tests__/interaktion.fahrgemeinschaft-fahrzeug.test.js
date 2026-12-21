@@ -25,6 +25,11 @@
 //  copies d'une même règle finissent toujours par diverger.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo } from "../lib/storage.js";
 import { fahrgemeinschaftRepository } from "../modules/fahrgemeinschaft/repository.js";
 import { fahrzeugEinsatzFehler } from "../modules/fahrgemeinschaft/logic.js";
@@ -45,7 +50,7 @@ const FLOTTE = [
 
 const fahrt = (extra = {}) => ({
   datum: "2026-08-10", baustelle: "Kaiserslautern Hbf", abfahrtOrt: "Lager",
-  abfahrtZeit: "05:30", fahrerId: "ma-1", fahrerName: "Dorian Hellmann",
+  abfahrtZeit: "05:30", fahrerId: "ma-1", fahrerName: "Enno Sandmark",
   plaetze: 3, fahrzeuge: FLOTTE, ...extra,
 });
 

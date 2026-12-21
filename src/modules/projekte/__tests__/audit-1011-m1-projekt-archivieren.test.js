@@ -1,5 +1,5 @@
 // ============================================================
-//  Audit métier 10.11.2026 · baustelle-ln m1 — décision de Wilfrid : un bouton « Archivieren » qui CACHE sans jamais
+//  Audit métier 10.11.2026 · baustelle-ln m1 — décision de Proprietaire : un bouton « Archivieren » qui CACHE sans jamais
 //  supprimer, et qu'on peut défaire. Le projet archivé sort de la liste (« Archiv anzeigen » le montre), son LV ne sonne
 //  plus (lvAlarme) et ne compte plus au cockpit ; « Aus dem Archiv holen » le rend. Aucune migration : un champ du
 //  projet, par la porte `aendern`. ROUGE sur b3166c1009, VERT après. (Baustelle : voir le rapport — Wochenplan.)
@@ -34,7 +34,7 @@ describe("audit 10.11 ln m1 — Archivieren cache, ne supprime pas, se défait",
     expect(src).toMatch(/data-anker="pm-projekt-archivieren" onClick=\{projektArchivieren\}/);
     expect(src).toMatch(/const projektArchivieren = async \(\) => \{[^\n]*projekteRepository\.aendern\(projekt\.id, zurueck \? \{ archiviert: false/);
     expect(src).not.toMatch(/projektArchivieren[^\n]*loeschen\(/);
-    expect(src).toMatch(/\{projekte\.filter\(\(p\) => zeigeArchiv \|\| !p\.archiviert\)\.map\(\(p\) => \{/);
+    expect(src).toMatch(/\{projekte\.filter\(\(p\) => \(zeigeArchiv \|\| !p\.archiviert\) && \(!pjKunde \|\| p\.kunde === pjKunde\)\)\.map\(\(p\) => \{/);   // 04.12 (M11, PROJEKT-FORMAT-1204) : la liste filtre aussi par Kunde (filtre de la VUE) — l'archive reste filtrée exactement comme avant
     expect(src).toMatch(/data-anker="projekte\.archiv-anzeigen"/);
     expect(src.split("\n")[785]).toMatch(/<LvLosePanel /);
     expect(src.split("\n")[35]).toMatch(/^import MachbarkeitPanel/);

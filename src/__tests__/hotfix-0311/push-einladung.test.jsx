@@ -31,7 +31,7 @@ describe("PushEinladung", () => {
   it("beim ersten Malen nichts (kein Flackern, bevor der Status gelesen ist)", () => {
     expect(renderToStaticMarkup(createElement(PushEinladung))).toBe("");
   });
-  it("hängt auf der Mitarbeiter-Startseite « Heute », NICHT mehr auf der Dispo-Lage (Wilfrid 06.11.2026)", () => {
+  it("hängt auf der Mitarbeiter-Startseite « Heute », NICHT mehr auf der Dispo-Lage (Proprietaire 06.11.2026)", () => {
     const lage = fs.readFileSync("src/modules/smart/components/Lage.jsx", "utf8");
     const ma = fs.readFileSync("src/modules/smart/components/LageMitarbeiter.jsx", "utf8");
     expect(lage).not.toMatch(/<PushEinladung \/>/);

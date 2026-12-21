@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026, ronde 7 — LE BOUTON DE RETOUR DE LA VERWALTUNG.
 //
-//  RÈGLE POSÉE PAR WILFRID LE 04.09 : « toute décision tranchée reste
+//  RÈGLE POSÉE PAR PROPRIETAIRE LE 04.09 : « toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après, la cloche au demandeur, et le verrou du mois clos qui
 //  refuse. » Quatre portes de retour naissent le même jour dans ce module
@@ -57,8 +57,8 @@ export default function RueckwegKnopf({
     if (!a || !a.ok) return;
     setBusy(true);
     try {
-      await onGrund((a.text || "").trim());
-      toast && toast(tt(erfolg));
+      const nachher = await onGrund((a.text || "").trim());   // 22.11.2026 · M8 : un appelant qui a des REMARQUES à faire (avis tombé, conflits) les rend en fonction ; il ne les crie plus AVANT le succès
+      toast && toast(tt(erfolg)); if (typeof nachher === "function") { try { nachher(); } catch (e) { console.warn("[rueckweg] Hinweis", e); } }   // le succès d'abord (le geste A EU LIEU), puis les remarques ; les autres portes rendent un objet ou rien : rien ne change pour elles
     } catch (e) {
       // Le message de la porte, mot pour mot : « Monat 2026-08 ist
       // abgeschlossen — erst den Monat wieder öffnen » nomme LE mois.

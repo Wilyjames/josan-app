@@ -15,7 +15,7 @@ const frageMit = (log) => async (o) => { log.push(o); return { ok: true, text: "
 describe("R33 — die Grund-Frage nennt den Fall", () => {
   it("Zweitwagen : « Zweites Fahrzeug », keine Gefahr-Box", async () => {
     const log = [];
-    const r = await periodeGrundKlaeren({ fehler: zweitesFahrzeugText("Timon Neuber", { kennzeichen: "GG-JS 88" }), frage: frageMit(log) });
+    const r = await periodeGrundKlaeren({ fehler: zweitesFahrzeugText("Linus Tannreich", { kennzeichen: "GG-JS 88" }), frage: frageMit(log) });
     expect(r).toEqual({ ok: true, grund: "Ersatz während Panne" });
     expect(log[0].titel).toBe("Zweites Fahrzeug");
     expect(log[0].gefahr).toBe(false);

@@ -17,7 +17,7 @@
 //  l'écran ne le disait. Le mécanisme ne dépend d'aucun monde — toute avance
 //  non entièrement dépensée creuse le même écart.
 //
-//  DÉCISION DE WILFRID (05.09, 22 h) : « quand un Beleg est contrôlé, c'est le
+//  DÉCISION DE PROPRIETAIRE (05.09, 22 h) : « quand un Beleg est contrôlé, c'est le
 //  montant CONTRÔLÉ (le Beleg accepté, plus ou moins la Belegdifferenz —
 //  décision 7) qui descend au chantier ; sans Beleg contrôlé, l'avance reste la
 //  valeur provisoire et le dit. »

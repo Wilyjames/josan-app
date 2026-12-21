@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { css } from "../styles.js";
 import { TABLET_CSS, TABLET_MEDIA, TABLET_SCHIRME } from "../styles/tablet.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";
+import { MOBIL_A_CSS } from "../styles/mobilA.js";   // rouges-1202
 
 // EXT-11 · 28.10.2026 : `__dirname` n existe pas en module ES (ESLint no-undef) ; le dossier vient de import.meta.url.
 const ICI = fileURLToPath(new URL(".", import.meta.url));
@@ -44,7 +45,7 @@ describe("R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix", () => {
   // (src/styles/qualitaet.js, K1-CSS-AUDIT) — sie müssen nach allem stehen, was
   // sie korrigieren. Der Tablet-Anhang bleibt unverändert und unmittelbar davor.
   it("① die Tablet-Regeln hängen am css der App", () => {
-    expect(css.endsWith(TABLET_CSS + QUALITAET_CSS)).toBe(true);
+    expect(css.endsWith(TABLET_CSS + QUALITAET_CSS + MOBIL_A_CSS)).toBe(true);   // rouges-1202 : MOBIL-A (30.11) ferme la feuille, après eux
     expect(TABLET_CSS.length).toBeGreaterThan(200);
   });
 
@@ -98,7 +99,10 @@ describe("R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix", () => {
   it("⑥ styles.js zeilenneutral angeschlossen, keine Backticks im Template", () => {
     const quelle = readFileSync(join(ICI, "..", "styles.js"), "utf8").split("\n");
     expect(quelle[5]).toMatch(/^import \{ C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA \} from "\.\/styles\/tokens\.js"; import \{ TABLET_CSS \} from "\.\/styles\/tablet\.js"; import \{ QUALITAET_CSS \} from "\.\/styles\/qualitaet\.js";$/);
-    expect(quelle.filter((z) => z.trim()).pop()).toBe("`+TABLET_CSS+QUALITAET_CSS;");
+    // rouges-1202 : MOBIL-A (30.11, f0c191eabd) ferme le gabarit après TABLET + QUALITAET, son import est la dernière ligne
+    const zeilenVoll = quelle.filter((z) => z.trim());
+    expect(zeilenVoll.at(-1)).toBe('import { MOBIL_A_CSS } from "./styles/mobilA.js";');
+    expect(zeilenVoll.at(-2).startsWith("`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;")).toBe(true);
     expect(TABLET_CSS).not.toContain("`");
     // der Qualitäts-Anhang wird genauso bewacht : kein Backtick, und er besteht aus
     // Regeln und Kommentarblöcken (kein JS, kein zweiter Anhang dahinter).

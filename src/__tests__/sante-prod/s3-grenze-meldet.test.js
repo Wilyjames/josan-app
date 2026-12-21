@@ -1,6 +1,6 @@
 // ============================================================
 //  APRÈS-A · 09.11.2026 (ordre de A) — LES PLANTAGES RATTRAPÉS PAR UNE BARRIÈRE D'ERREUR REMONTENT.
-//  Wilfrid : « rien ne fonctionne sur Team Mitarbeiter », et les comptes de prod ne voyaient AUCUNE
+//  Proprietaire : « rien ne fonctionne sur Team Mitarbeiter », et les comptes de prod ne voyaient AUCUNE
 //  erreur client. Cause : Grenze (faul(), FaulerBildschirm.jsx) et Rueckfall (maB3) rattrapaient le
 //  plantage sans appeler pushFehler, et React ne relance pas une erreur rattrapée vers window « error ».
 //  Elles appellent désormais grenzeMelden → pushFehler → anServer (client_fehler), avec :

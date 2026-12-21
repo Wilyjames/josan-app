@@ -1,0 +1,207 @@
+diff --git a/docs/schalter/concept-v2-ziel-haus-1219.md b/docs/schalter/concept-v2-ziel-haus-1219.md
+new file mode 100644
+index 0000000000..1aed8dcc8e
+--- /dev/null
++++ b/docs/schalter/concept-v2-ziel-haus-1219.md
+@@ -0,0 +1,43 @@
++# concept:v2_ziel_haus_1219 — V2 · Jumeau inversé mit den Regeln des Hauses (concept 8.1)
++
++**Profil** : jedes Büro-Profil, das die Zwilling-Steuerung › Szenarien sieht (Abwägung „Kosten vor Reserve“, Strategie 30/90 der Geschäftsführung, Inverse auf dem echten Plan); kein eigenes Recht, kein Mitarbeiter-Profil.
++
++**Livrée : AUS. Empfehlung: an** (après la pose, par la COORDINATION 1). Clé `read_from["concept:v2_ziel_haus_1219"] = "an"`, client seulement.
++Lue par `src/modules/v2/ansicht/haus/hausSchalter.js` (`zielHausAn`, `sucheFuer`). AUS, absente, illisible ou autre valeur :
++`sucheFuer()` rend `zielSuche` (ziel/varianten.js) LUI-MÊME → app identique à l'octet.
++
++## Ce que la clé couvre (pose m)
++
++Le banc croisé direct ↔ inversé (C2-FRISTEN-FRAGIL, `ziel/__tests__/kreuz-8-1-1219.test.js`, branche c2) a trouvé l'écart : sans
++`zustand.regeln`, le jumeau inversé prenait un repos de 0 min, le calcul direct (R-B, `personal/motor.js`) 11 Std. → 21
++variantes sur 400 mondes proposées par l'inversé et refusées par le direct. `ziel/hausregeln.js` (`zielSucheHaus`,
++`hausZustand`) en est la correction, reprise à l'octet de reprise/c2-ziel-haus-1219.
++
++- **Écran** (lit la clé) : sur la pose m, le seul écran du jumeau inversé est `ansicht/zwilling/zielUebung.js` `zielBild`
++  (« Ziel suchen », exercice du ch. 09). Clé AN : `zielSucheHaus`.
++- **Moteurs purs** (`ziel/strategie.js`, `ziel/gewinn.js`, `ziel/probe.js`) : inchangés sur la pose m ; ils reçoivent l'option
++  `suche` avec la fusion de la branche c2 (écrans choixWelt, strategieWelt, reelWelt).
++
++## Valeurs par défaut posées (sources)
++
++| Valeur | Défaut | Source |
++|---|---|---|
++| Ruhezeit du jumeau inversé, si l'état n'en porte pas | 660 Min. (11 Std.) | `personal/motor.js` `RUHE_STANDARD` = ARBZG_MINUTEN.ruhe |
++| Règle donnée par l'état (même 0) | gardée telle quelle | `ziel/hausregeln.js` `hausZustand` |
++
++**Signale** : aucun signal créé (calcul à la demande).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne lit ni n'automatise la paie, les projets, Aufträge, Nachträge
++ou Angebote. Aucun montant, aucun nom, aucun motif d'absence, aucune ville.
++
++## Rückweg
++
++Clé absente ou ≠ « an » → `sucheFuer()` = `zielSuche`, chaque appelant calcule comme avant (banc : JSON identique). Aucune
++donnée écrite, aucune migration. Retrait complet : supprimer `src/modules/v2/ansicht/haus/` et `src/modules/v2/ziel/hausregeln.js`, rendre à
++`zielUebung.js` son `zielSuche(` direct.
++
++## Preuves
++
++- `src/modules/v2/ansicht/haus/__tests__/ziel-haus-m-1219.test.js` (pose m : AUS = même sortie à l'octet sur 19 choix d'écran ;
++  AN = repos de la maison ; branchement de zielUebung.js).
++- Version complète (écrans c2) : `ziel-haus-1219.test.js` de reprise/c2-ziel-haus-1219.
+diff --git a/src/modules/v2/ansicht/haus/__tests__/ziel-haus-m-1219.test.js b/src/modules/v2/ansicht/haus/__tests__/ziel-haus-m-1219.test.js
+new file mode 100644
+index 0000000000..65edbffbd5
+--- /dev/null
++++ b/src/modules/v2/ansicht/haus/__tests__/ziel-haus-m-1219.test.js
+@@ -0,0 +1,73 @@
++// ============================================================
++//  V2 · ÉCRANS · haus/__tests__/ziel-haus-m-1219.test.js (C2-INDEX-TROUS, I69, 19.12.2026) — concept 8.1 sur la POSE M.
++//  Variante m de ziel-haus-1219 (reprise/c2-ziel-haus-1219) : la pose m n'a pas les écrans c2 (choixWelt, strategieWelt,
++//  reelWelt) ; son seul écran du jumeau inversé est ansicht/zwilling/zielUebung.js (compte 1, « Ziel suchen »).
++//  ① clé AUS : sucheFuer() rend zielSuche LUI-MÊME, zielBild identique à l'octet au calcul direct (19 choix d'écran) ;
++//  ② clé AN : zielSucheHaus — repos de la maison (660 Min.) quand l'état n'en porte pas, règle donnée gardée ;
++//  ③ branchement : aucun fichier de v2/ansicht n'appelle zielSuche( en direct (ROUGE avant le patch : zielUebung.js:61).
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import { zielSuche } from "../../../ziel/varianten.js";
++import { zielSucheHaus, hausZustand, HAUS_RUHE_MINUTEN } from "../../../ziel/hausregeln.js";
++import { RUHE_STANDARD } from "../../../personal/motor.js";
++import { sucheFuer, V2_ZIEL_HAUS, zielHausAn } from "../hausSchalter.js";
++import { zielBild, mandatAusWahl, uebungZustand, HEBEL_WAHL, OBERGRENZEN } from "../../zwilling/zielUebung.js";
++
++const WAHLEN = (() => {
++  const hebelSaetze = [HEBEL_WAHL.map((h) => h.id), ["verstaerkung"], ["miete", "bett_zukauf"], []];
++  const res = [];
++  for (const neu of [true, false]) for (const obergrenze of OBERGRENZEN) for (const hebel of hebelSaetze) res.push({ neu, obergrenze, hebel });
++  return res.slice(0, 19);
++})();
++
++describe("concept 8.1 · pose m · clé AUS = app d'avant", () => {
++  it("① la clé est livrée AUS et sucheFuer() rend zielSuche lui-même", () => {
++    expect(V2_ZIEL_HAUS).toBe("concept:v2_ziel_haus_1219");
++    expect(zielHausAn()).toBe(false);
++    expect(sucheFuer()).toBe(zielSuche);
++    expect(sucheFuer(false)).toBe(zielSuche);
++    expect(sucheFuer("an")).toBe(zielSuche);   // seul `true` allume
++  });
++
++  it("① zielBild sur 19 choix d'écran = le calcul direct par zielSuche, à l'octet", () => {
++    expect(WAHLEN).toHaveLength(19);
++    for (const w of WAHLEN) {
++      const direkt = zielSuche(mandatAusWahl(w), uebungZustand());
++      const bild = zielBild(w);
++      expect(bild.varianten.map((v) => v.key)).toEqual((direkt.varianten || []).map((v) => v.key));
++      expect(JSON.stringify(bild.varianten.map((v) => [v.key, v.zustand, v.stunden])))
++        .toBe(JSON.stringify((direkt.varianten || []).map((v) => [v.key, v.zustand, v.volumen ? v.volumen.text : "nicht gemessen"])));
++    }
++  });
++});
++
++describe("concept 8.1 · pose m · clé AN = règles de la maison", () => {
++  it("② sucheFuer(true) = zielSucheHaus ; repos de la maison = RUHE_STANDARD (11 Std.)", () => {
++    expect(sucheFuer(true)).toBe(zielSucheHaus);
++    expect(HAUS_RUHE_MINUTEN).toBe(RUHE_STANDARD);
++    expect(RUHE_STANDARD).toBe(660);
++  });
++
++  it("② hausZustand complète seulement une règle absente (une règle donnée, même 0, est gardée)", () => {
++    expect(hausZustand({}).regeln.ruheMinuten).toBe(660);
++    expect(hausZustand({ regeln: { ruheMinuten: 0 } }).regeln.ruheMinuten).toBe(0);
++    expect(hausZustand({ regeln: { ruheMinuten: 480, x: 1 } }).regeln).toEqual({ ruheMinuten: 480, x: 1 });
++    const z = uebungZustand();
++    expect(hausZustand(z)).not.toBe(z);
++    expect(z.regeln).toBeUndefined();   // l'état d'origine n'est pas modifié
++  });
++});
++
++describe("concept 8.1 · pose m · branchement", () => {
++  it("③ aucun écran de v2/ansicht n'appelle zielSuche( en direct", () => {
++    const wurzel = path.resolve(__dirname, "../../../../../..");
++    const ANSICHT = path.join(wurzel, "src/modules/v2/ansicht");
++    const alle = (d) => fs.readdirSync(d).flatMap((n) => { const p = path.join(d, n); return fs.statSync(p).isDirectory() ? (n === "__tests__" ? [] : alle(p)) : /\.(m?js|jsx)$/.test(n) ? [p] : []; });
++    const treffer = alle(ANSICHT).filter((f) => fs.readFileSync(f, "utf8").split("\n").some((l) => !/^\s*(\/\/|\*)/.test(l) && /\bzielSuche\(/.test(l)));
++    expect(treffer.map((f) => path.relative(ANSICHT, f))).toEqual([]);
++    const ue = fs.readFileSync(path.join(ANSICHT, "zwilling/zielUebung.js"), "utf8");
++    expect(ue).toMatch(/import \{ sucheFuer \} from "\.\.\/haus\/hausSchalter\.js";/);
++  });
++});
+diff --git a/src/modules/v2/ansicht/haus/hausSchalter.js b/src/modules/v2/ansicht/haus/hausSchalter.js
+new file mode 100644
+index 0000000000..25d96cc24a
+--- /dev/null
++++ b/src/modules/v2/ansicht/haus/hausSchalter.js
+@@ -0,0 +1,18 @@
++// ============================================================
++//  V2 · ÉCRANS · haus/hausSchalter.js (C2-ZIEL-HAUS, I17, 19.12.2026) — LES APPELANTS DU JUMEAU INVERSÉ PRENNENT LES RÈGLES
++//  DE LA MAISON (concept 8.1 : « les deux utilisent les mêmes règles et le même état de départ »).
++//  Clé concept:v2_ziel_haus_1219, livrée AUS (fiche docs/schalter/concept-v2-ziel-haus-1219.md, Empfehlung: an).
++//  AUS, carte illisible, valeur ≠ « an » : `sucheFuer()` rend `zielSuche` (ziel/varianten.js) LUI-MÊME → sortie identique
++//  à l'octet. AN : `zielSucheHaus` (ziel/hausregeln.js) — repos de 11 Std. (RUHE_STANDARD de R-B) quand l'état n'en porte pas.
++//  Les moteurs purs de ziel/ (strategie, gewinn, probe, rahmen) et versprechen/ ne lisent aucune clé : ils reçoivent la
++//  recherche en option `suche` (défaut zielSuche). Seuls les écrans (choixWelt, strategieWelt, reelWelt) lisent la clé ici.
++// ============================================================
++import { schalterAn } from "../../../../lib/schalterKarte.js";
++import { zielSuche } from "../../ziel/varianten.js";
++import { zielSucheHaus } from "../../ziel/hausregeln.js";
++
++export const V2_ZIEL_HAUS = "concept:v2_ziel_haus_1219";
++export const zielHausAn = () => { try { return schalterAn(V2_ZIEL_HAUS) === true; } catch { return false; } };
++
++/** La recherche du jumeau inversé selon la clé (argument pour les bancs ; défaut : la carte des clés). */
++export const sucheFuer = (an = zielHausAn()) => (an === true ? zielSucheHaus : zielSuche);
+diff --git a/src/modules/v2/ansicht/zwilling/zielUebung.js b/src/modules/v2/ansicht/zwilling/zielUebung.js
+index 8a0283e7d0..4c24accaeb 100644
+--- a/src/modules/v2/ansicht/zwilling/zielUebung.js
++++ b/src/modules/v2/ansicht/zwilling/zielUebung.js
+@@ -7,7 +7,7 @@
+ //  PUR : aucun réseau, aucune écriture ; `schreibt: false`.
+ // ============================================================
+ import { schichtSegment, nacht } from "../../kern/index.js";
+-import { zielSuche } from "../../ziel/varianten.js";
++import { sucheFuer } from "../haus/hausSchalter.js";   // C2-ZIEL-HAUS (concept 8.1) : clé concept:v2_ziel_haus_1219 AUS = zielSuche lui-même
+ import { uebungOptionen } from "../krise/uebung.js";
+ 
+ const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
+@@ -58,7 +58,7 @@ const STOERUNG_TEXT = Object.freeze({ "E-A-sagt-ab": "E-A sagt ab" });
+ 
+ /** Le jumeau inversé sur l'exercice → le modèle de l'écran : une ligne par variante (Referenz / Sparsam / Robust). */
+ export function zielBild(wahl = {}) {
+-  const r = zielSuche(mandatAusWahl(wahl), uebungZustand());
++  const r = sucheFuer()(mandatAusWahl(wahl), uebungZustand());
+   const varianten = (r.varianten || []).map((v) => ({
+     key: v.key, titel: v.titel, zustand: v.zustand, deckt: [...(v.abgedeckt || [])],
+     stunden: v.volumen ? v.volumen.text : "nicht gemessen", bedingung: v.volumen ? v.volumen.bedingung : "",
+diff --git a/src/modules/v2/ziel/hausregeln.js b/src/modules/v2/ziel/hausregeln.js
+new file mode 100644
+index 0000000000..3ef6a3eb39
+--- /dev/null
++++ b/src/modules/v2/ziel/hausregeln.js
+@@ -0,0 +1,27 @@
++// ============================================================
++//  V2 · ZIEL · hausregeln.js (C2-FRISTEN-FRAGIL, 19.12.2026) — MÊMES RÈGLES DANS LES DEUX SENS (concept 8.1 : « les deux
++//  utilisent les mêmes règles et le même état de départ »).
++//  Écart trouvé par le banc croisé direct ↔ inversé (ziel/__tests__/kreuz-8-1-1219.test.js) : sans `zustand.regeln`,
++//  `zielSuche` (varianten.js) prend un repos de 0 min, alors que le calcul direct (personal/motor.js, via szenario/gesamt.js)
++//  prend le repos de la maison, 11 Std. (RUHE_STANDARD = ARBZG_MINUTEN.ruhe). Sur 400 mondes tirés, 21 variantes proposées
++//  par le jumeau inversé étaient jugées « nicht möglich » par le calcul direct (même personne, deux services à 8 Std.).
++//  Le lecteur réel (ziel/lesen/realZustand.js) passe déjà la règle : seuls les états fournis sans `regeln` sont touchés.
++//  Correction SANS changer varianten.js (sortie identique clé AUS) : `hausZustand` complète `regeln.ruheMinuten` avec la
++//  règle de R-B quand elle manque ; `zielSucheHaus` = zielSuche sur cet état. Clé concept:v2_fristen_fragil_1219 (AUS) :
++//  aucun écran ni moteur ne l'importe tant qu'elle est éteinte ; les appelants fictifs à rebrancher sont listés dans la fiche.
++//  PUR : ziel + le moteur pur de R-B.
++// ============================================================
++import { RUHE_STANDARD } from "../personal/motor.js";
++import { zielSuche } from "./varianten.js";
++
++export const HAUS_RUHE_MINUTEN = RUHE_STANDARD;
++
++/** L'état avec la règle de repos de la maison si aucune n'est donnée (une règle donnée, même 0, est gardée telle quelle). */
++export function hausZustand(zustand = {}) {
++  const r = zustand.regeln || {};
++  if (Number.isFinite(r.ruheMinuten)) return zustand;
++  return { ...zustand, regeln: { ...r, ruheMinuten: HAUS_RUHE_MINUTEN } };
++}
++
++/** Le jumeau inversé avec les règles du calcul direct. */
++export const zielSucheHaus = (mandat, zustand, opt) => zielSuche(mandat, hausZustand(zustand), opt);

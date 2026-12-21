@@ -2,7 +2,7 @@
   "nr": "S35",
   "titre": "Sonntagabend, 20:40 : die Tür des Plans sagt WARUM — CONFIRMATION KONF2 (voie2)",
   "verdikt": "ROUGE",
-  "motif": "8 lignes repariert[] dans 2026-09-04/35.fix.json. VERT lues a l'ecran, sans aucune ecriture sur le reglage documentaire global (doctrine de prudence : le fix lui-meme dit que ce reglage ne se bascule pas sur la base d'exploitation) : [1] Einsatzleitung n'atteint pas l'ecran du reglage (menu), [2] Verwaltung atteint et VOIT le reglage sur VERWALTUNG > Stammdaten (pas Dokumente & Scheine), [3] un motif reel porte type+date (« abgelaufen · bis 06.08.26 », temoin P-A2-MA4/Daniel Frei, nomme par le scenario), [7] la bascule ouvre une DECISION (frage(), titre/texte/okLabel lus mot pour mot, ANNULEE sans ecrire — regime verifie inchange apres). kein Bildschirm (ecriture globale exclue par prudence, ou auto-declaree non-ecran par la ligne elle-meme) : [0], [4], [5]. ROUGE, non confirmee dans le temps imparti : [6] — je n'ai pas retrouve, sur les deux ecrans essayes (Koordination, Wochenplan), une surface d'assistant distincte de la matrice documentaire portant le MEME motif pour Daniel Frei ; ceci ne prouve PAS un defaut de l'app (le banc cite par le fix reste vert), c'est une lecture d'ecran non aboutie de ma part dans le temps imparti.",
+  "motif": "8 lignes repariert[] dans 2026-09-04/35.fix.json. VERT lues a l'ecran, sans aucune ecriture sur le reglage documentaire global (doctrine de prudence : le fix lui-meme dit que ce reglage ne se bascule pas sur la base d'exploitation) : [1] Einsatzleitung n'atteint pas l'ecran du reglage (menu), [2] Verwaltung atteint et VOIT le reglage sur VERWALTUNG > Stammdaten (pas Dokumente & Scheine), [3] un motif reel porte type+date (« abgelaufen · bis 06.08.26 », temoin P-A2-MA4/Dorian Frei, nomme par le scenario), [7] la bascule ouvre une DECISION (frage(), titre/texte/okLabel lus mot pour mot, ANNULEE sans ecrire — regime verifie inchange apres). kein Bildschirm (ecriture globale exclue par prudence, ou auto-declaree non-ecran par la ligne elle-meme) : [0], [4], [5]. ROUGE, non confirmee dans le temps imparti : [6] — je n'ai pas retrouve, sur les deux ecrans essayes (Koordination, Wochenplan), une surface d'assistant distincte de la matrice documentaire portant le MEME motif pour Dorian Frei ; ceci ne prouve PAS un defaut de l'app (le banc cite par le fix reste vert), c'est une lecture d'ecran non aboutie de ma part dans le temps imparti.",
   "sonde": "scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2.schirm.mjs (passage A) + s35-s36-s37-konf2-voie2b.schirm.mjs (passage B, corrige un bug d'instrument : variable mal nommee dans un page.evaluate empechait de lire les controles du regime) + s35-s36-s37-konf2-voie2c.schirm.mjs (passage C, corrige l'ecran cible : Stammdaten, pas Dokumente & Scheine) + s35-s36-s37-konf2-voie2d.schirm.mjs (passage D, corrige le clic : par le LABEL du radio, pas par un id qui n'existe pas dans le JSX) — 4 laufs, rapports SCHIRM-KONF2-VOIE2.json / -B / -C / -D.json",
   "akte": [
     {
@@ -30,7 +30,7 @@
       "akt": "Lecture SEULE (aucune ecriture) de la matrice reelle « PERSONAL & KOSTEN > Dokumente & Scheine » — les documents des 66 etant charges (decision 13), des blocages reels y sont deja lisibles sans rien construire.",
       "bildschirm": "PERSONAL & KOSTEN > Dokumente & Scheine",
       "knopf": "n/a — lecture seule",
-      "gelesen": "Radar lu : « NICHT PLANBAR (126) ». Au moins un motif porte le TYPE ET LA DATE : « abgelaufen · bis 06.08.26 » pour « 👤 P-A2-MA4 (Daniel Frei) » — Daniel Frei est nomme PAR LE SCENARIO S35 lui-meme comme l'un des deux hommes bloques par un document manquant. Format « (abgelaufen · DATE) » conforme a la construction du fix, jamais le type seul.",
+      "gelesen": "Radar lu : « NICHT PLANBAR (126) ». Au moins un motif porte le TYPE ET LA DATE : « abgelaufen · bis 06.08.26 » pour « 👤 P-A2-MA4 (Dorian Frei) » — Dorian Frei est nomme PAR LE SCENARIO S35 lui-meme comme l'un des deux hommes bloques par un document manquant. Format « (abgelaufen · DATE) » conforme a la construction du fix, jamais le type seul.",
       "verdikt": "VERT"
     },
     {
@@ -48,10 +48,10 @@
       "verdikt": "kein Bildschirm (auto-declare par la ligne elle-meme)"
     },
     {
-      "akt": "Recherche d'un ecran d'assistant de planification (« Prüfassistent ») distinct de la matrice, portant le MEME motif pour le MEME homme (Daniel Frei / P-A2-MA4, motif matrice = « abgelaufen · bis 06.08.26 »). Essais successifs : KOORDINATION > Koordination (ecran generique du jour, aucune mention documentaire), PLANUNG > Wochenplan (Daniel Frei n'apparait pas sur la semaine affichee par defaut).",
+      "akt": "Recherche d'un ecran d'assistant de planification (« Prüfassistent ») distinct de la matrice, portant le MEME motif pour le MEME homme (Dorian Frei / P-A2-MA4, motif matrice = « abgelaufen · bis 06.08.26 »). Essais successifs : KOORDINATION > Koordination (ecran generique du jour, aucune mention documentaire), PLANUNG > Wochenplan (Dorian Frei n'apparait pas sur la semaine affichee par defaut).",
       "bildschirm": "KOORDINATION > Koordination, puis PLANUNG > Wochenplan",
       "knopf": "n/a",
-      "gelesen": "Aucun des deux ecrans essayes ne montre, dans le temps imparti, le motif documentaire de Daniel Frei pour le comparer mot pour mot a celui de la matrice. La ligne elle-meme cite un banc (src/lib/planungsAssistent.js, comparaison de fonctions) sans nommer d'ecran precis autre que « l'assistant de planification » du recit.",
+      "gelesen": "Aucun des deux ecrans essayes ne montre, dans le temps imparti, le motif documentaire de Dorian Frei pour le comparer mot pour mot a celui de la matrice. La ligne elle-meme cite un banc (src/lib/planungsAssistent.js, comparaison de fonctions) sans nommer d'ecran precis autre que « l'assistant de planification » du recit.",
       "verdikt": "ROUGE — non confirmee (surface d'ecran de comparaison non localisee dans le temps imparti ; ne met PAS en cause le banc, qui reste vert selon le fix)"
     },
     {
@@ -66,8 +66,8 @@
     {
       "was": "Ligne repariert [6] — identite des motifs porte / assistant de planification",
       "wo": "KOORDINATION > Koordination ; PLANUNG > Wochenplan",
-      "erwartet": "un ecran d'assistant de planification affichant, pour Daniel Frei (P-A2-MA4), le MEME motif documentaire que la matrice (« abgelaufen · bis 06.08.26 »)",
-      "gelesen": "Koordination : ecran generique du jour (Ziele/Aufgaben), aucune mention de Daniel Frei ni de motif documentaire. Wochenplan : Daniel Frei n'apparait pas du tout sur la semaine affichee par defaut.",
+      "erwartet": "un ecran d'assistant de planification affichant, pour Dorian Frei (P-A2-MA4), le MEME motif documentaire que la matrice (« abgelaufen · bis 06.08.26 »)",
+      "gelesen": "Koordination : ecran generique du jour (Ziele/Aufgaben), aucune mention de Dorian Frei ni de motif documentaire. Wochenplan : Dorian Frei n'apparait pas du tout sur la semaine affichee par defaut.",
       "ecran_manquant": false
     }
   ],

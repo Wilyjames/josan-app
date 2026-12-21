@@ -16,7 +16,7 @@ import { anschlaegeRepository, LESUNGEN_KEY } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -29,7 +29,7 @@ async function gespielt(fn) {
 
 async function ersterAushang() {
   await anschlaegeRepository.erstellen({ titel: "Aushang", text: "Bitte lesen",
-    zielgruppe: "alle", von: "Wilfrid", vonRolle: "Administrator" });
+    zielgruppe: "alle", von: "Proprietaire", vonRolle: "Administrator" });
   const store = await anschlaegeRepository.list();
   return store.items[store.items.length - 1];
 }
@@ -37,7 +37,7 @@ async function ersterAushang() {
 describe("REJEU n°158 · anschlaege", () => {
   it("migriereVomLegacy : la bascule écrit sa ligne, avec son compte", async () => {
     await sSet("state:brett", [{ id: "alt-1", titel: "Altes Brett", text: "Hinweis",
-      von: "Wilfrid", ts: "2026-08-01T08:00:00.000Z" }]);
+      von: "Proprietaire", ts: "2026-08-01T08:00:00.000Z" }]);
     await sSet("state:brettack", { "alt-1": ["ma-1"] });
     const { res, neu } = await gespielt(() => anschlaegeRepository.migriereVomLegacy());
     expect(res.migriert, "rien n'a été migré — le banc ne mesure rien").toBeGreaterThan(0);
@@ -64,7 +64,7 @@ describe("REJEU n°158 · anschlaege", () => {
   it("retirer un Aushang, LUI, est une décision : elle s'écrit", async () => {
     const a = await ersterAushang();
     const { neu } = await gespielt(() => anschlaegeRepository.loeschen(
-      { id: a.id, von: "Wilfrid", vonRolle: "Administrator", grund: "Aushang ist veraltet" }));
+      { id: a.id, von: "Proprietaire", vonRolle: "Administrator", grund: "Aushang ist veraltet" }));
     expect(neu.length, "le retrait d'une annonce est passé en silence").toBeGreaterThan(0);
   });
 });

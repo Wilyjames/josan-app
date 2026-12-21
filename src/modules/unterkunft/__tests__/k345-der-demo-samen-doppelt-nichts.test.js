@@ -1,7 +1,7 @@
 // ============================================================
 //  02.10.2026 — WORTLAUT 345 ET 346 : LE SEMIS DE DÉMONSTRATION DU MODULE.
 //
-//  Wilfrid : « Il faut egalement update les données demo que ca soit adaptée
+//  Proprietaire : « Il faut egalement update les données demo que ca soit adaptée
 //  a tt les nouveaux updates du systeme » et « Tout les ecrans doivent etre
 //  bien expliquées par les données demo ».
 //

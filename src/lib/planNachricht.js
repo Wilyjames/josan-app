@@ -75,7 +75,7 @@ export const findetStatt = (e) => !!e && !niemandVorOrt(e.status);
 //  commande ; sinon rien ne change, on garde `tt`.
 // ============================================================
 const macheT = (sprache) => (sprache ? (s) => ttFor(sprache, s) : tt);
-/** 12.10.2026 — Wilfrid : « c'est Bitte kurz bestätigen.. Vielen Dank ». La
+/** 12.10.2026 — Proprietaire : « c'est Bitte kurz bestätigen.. Vielen Dank ». La
  *  dernière demande du plan, une seule phrase pour le texte, la relance,
  *  l'image et son texte d'accompagnement. */
 export const PLAN_BITTE = "Bitte kurz bestätigen. Vielen Dank.";
@@ -90,7 +90,7 @@ export function tagDatum(monday, d) {
 // ============================================================
 //  12.10.2026 — LE PLAN EST UN MODÈLE, ET LE TEXTE N'EN EST QU'UNE LECTURE.
 //
-//  Wilfrid : « retravailler le Inhalt du WhatsApp de telle sorte que ce soit
+//  Proprietaire : « retravailler le Inhalt du WhatsApp de telle sorte que ce soit
 //  le screenshot du Baustellenkasten avec toutes les infos qui sont dans le
 //  texte actuel ; qu'ils reçoivent plutôt une image avec tout, là ils ont
 //  rapidement l'info ». L'image et le texte disent la MÊME chose : deux
@@ -104,7 +104,7 @@ const telVon = (sd, n) => { const tm = maByName(sd, n); return (tm && tm.tel) ||
 // ============================================================
 //  21.10.2026 — LE MATÉRIEL DU JOUR DIT SON STATUT ET SON UNITÉ.
 //
-//  Wilfrid, mot pour mot : « le statut du materiel devrait egalement sortir
+//  Proprietaire, mot pour mot : « le statut du materiel devrait egalement sortir
 //  dans le planning des mitarbeiter.. si c est vorhalten usw...je pense que
 //  dans schchtdetail le einsatzleiter mets cet info...et le statut du
 //  material doit sortir sur le schicht info du mitarbeiter..et aussi le
@@ -156,7 +156,7 @@ export function materialStatusDesTages(blk, mm, datumIso, wochen = null) {
 // ============================================================
 //  21.10.2026 — WORTLAUT 552 : CE QUE LA SCHICHT DIT, ET À QUI.
 //
-//  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
+//  Proprietaire, mot pour mot : « dans l info du schicht que le mitarbeiter
 //  recoit dans son app ..tu dois ajouter le materiel planifier pour le
 //  baustelle. ce n est que le Sakra , le SAS , et le Büp qui recoit tout les
 //  infos avec les ansprechpartner et tout les autres infos. mais tout les
@@ -223,7 +223,7 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
     return { ...basis, voll, ausfall: (e.wirk && e.wirk.label) || e.status || "Ausfall" };
   const sak = sakraOf(week, e.block, e.tag, sd, eins);
   const nurVoll = (wert) => (voll ? wert : "");
-  // 12.10.2026 — Wilfrid : « notifie également la fonction de chaque
+  // 12.10.2026 — Proprietaire : « notifie également la fonction de chaque
   // Mitarbeiter qui accompagnera celui qui travaille à son chantier ». La
   // fonction est celle de SA cellule ce jour-là, la première vue par nom.
   // DEFAUT S077-3 — LE MEME HOMME DEUX FOIS DANS L'EQUIPE, ET LUI-MEME
@@ -265,7 +265,7 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
     ...basis, ausfall: null, voll,
     funktion: e.funktion, zweitfunktion: e.zweitfunktion || "", uhrzeit: e.uhrzeit || "",
     kunde: nurVoll(e.kunde || ""), anr: nurVoll(e.anr || ""),
-    // A4 (Wilfrid 23.10, 04 h 43 / CONSIGNES:276) : « sur la fiche d'info de
+    // A4 (Proprietaire 23.10, 04 h 43 / CONSIGNES:276) : « sur la fiche d'info de
     // CHAQUE mitarbeiter » — donc sans `nurVoll`, le Helfer les lit aussi.
     sap: e.sap || "", shareId: e.shareId || "",
     addr: nurVoll(blk.addr || ""),
@@ -287,7 +287,7 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
         ...(mm.artikelId ? { artikelId: mm.artikelId } : {}), ...(mm.boxen != null ? { boxen: mm.boxen } : {}),
         tagesStatus: materialStatusDesTages(blk, mm, tagIso, wochen), standort: mm.standort || "" })),
     kritisch: !!e.kritisch,
-    hinweis: nurVoll((hinweise && hinweise[`${wi}_${e.block}`]) || ""),
+    hinweis: nurVoll(hinweisFuer(hinweise, { tag: week && week.tag, wi, bi: e.block })),   // L-REFUS-7 · A#5/X5
     artDerArbeit: nurVoll(z.artDerArbeit || ""), betra: nurVoll(z.betra || ""), sipla: nurVoll(z.sipla || ""),
     unterlagen: nurVoll(z.unterlagen || ""),
     kontakte: !voll ? [] : (z.kontakte || []).map((k) => ({ art: KONTAKT_LABEL[k.art] || "Kontakt",
@@ -440,13 +440,13 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
 }
 
 /** 12.10.2026 — la légende de l'image, quand le téléphone la partage : le
- *  titre et la demande, rien d'autre. Wilfrid : « un texte lunaire qui n'a
+ *  titre et la demande, rien d'autre. Proprietaire : « un texte lunaire qui n'a
  *  rien à voir » — les routes en longues URL noyaient l'image ; l'image porte
  *  tout le plan, la légende ne fait que la nommer. */
 export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {}) {
   const T = macheT(opts.sprache);
   const P = planModell(name, week, eins, wi, hinweise, sd);
-  // « le titre c'est plutôt Josan-Cockpit » (Wilfrid, 12.10) : celui de l'image
+  // « le titre c'est plutôt Josan-Cockpit » (Proprietaire, 12.10) : celui de l'image
   return `*Josan-Cockpit · Einsatzplan KW ${P.kw}*\n${name}\n\n${T(PLAN_BITTE)}`;
 }
 
@@ -521,3 +521,4 @@ export function planNachrichtenAlle(week, eins, wi, hinweise, sd, wochen = null)
     .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n), wochen }))
     .join(PLAN_TRENNER);
 }
+import { hinweisFuer } from "./woche.js";   // L-REFUS-7 · A#5/X5 (import en fin de module : les lignes citées ne bougent pas)

@@ -74,7 +74,7 @@ const kollegen = (team) => {
   return n.length ? "Mit " + n.join(", ") : "Nur du auf dieser Baustelle.";
 };
 
-// FIX-TEAM 09.11 (ordre de Wilfrid : « chaque Abteilung a son émoticône ») : couleur + pictogramme blanc de LA table partagée
+// FIX-TEAM 09.11 (ordre de Proprietaire : « chaque Abteilung a son émoticône ») : couleur + pictogramme blanc de LA table partagée
 // (src/lib/abteilungIkonen.js, lue aussi par la Dispo) — plus d'initiales ni de teinte pâle. `farbe` reste la donnée --c de la ligne.
 const ikonFelder = (id, label) => { const ik = abteilungIkone(id); const k = ik.label ? ik : abteilungIkone(label); return { farbe: k.farbe, ikone: k.pfad, motiv: k.motiv }; };
 
@@ -84,7 +84,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   for (const b of baustellen || []) {
     if (!b || !b.id) continue;
     const l = letzte[b.id] || null;
-    team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
+    team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle") + (b.zeitraumLabel ? " · " + b.zeitraumLabel : ""),   // BA09-F1 (P6, ba-01) : un fil par Schicht/semaine se distingue par sa période
       vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert,
       team: (b.teamOhneMich || []).map((t) => t && t.name).filter(Boolean) });   // FIX-TEAM 09.11 (B1) : les collègues du fil, pour « Privat schreiben »
   }
@@ -100,8 +100,8 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!g || !g.id) continue;
     const unt = g.typ === "unterweisung";
     team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
-      vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
-      ungelesen: Number(g.offen) || 0, archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
+      /* AUDIT2-1113 A2-ma-05 : le serveur (team_gruppen_meine) nomme l'auteur dans `letzte.wer` et compte les non-lus dans `ungelesen` ; */ /* `offen` (confirmations dues) reste compté : la pastille prend le plus grand des deux. `von` / « Disposition » : repli d'avant. */ vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.wer || g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
+      ungelesen: Math.max(Number(g.ungelesen) || 0, Number(g.offen) || 0), archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
   }
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
@@ -110,7 +110,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
       ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : "Du", a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert,
-      // FIX-TEAM 09.11 (Wilfrid, prod) : un fil d'Abteilung sans message ni non-lu n'est pas une conversation — la liste le tait, la feuille « Neue Nachricht » le propose
+      // FIX-TEAM 09.11 (Proprietaire, prod) : un fil d'Abteilung sans message ni non-lu n'est pas une conversation — la liste le tait, la feuille « Neue Nachricht » le propose
       leer: !a.letzteTs && !(Number(a.ungelesen) > 0) });
   }
   if (dispo && Array.isArray(dispo.msgs)) {
@@ -129,7 +129,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     stellen.push({ id: "brett", art: "brett", schluessel: "brett", titel: "Schwarzes Brett", vorschau: l ? mitVon(l.von, "Aushang: " + String(l.titel || "")) : "",
       ts: l ? l.ts : null, ungelesen: Number(brett.ungelesen) || 0, archiviert: false });
   }
-  // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:12Z) : d'abord le CHAT DE SON CHANTIER (fils Baustelle, le plus récent en tête),
+  // FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:12Z) : d'abord le CHAT DE SON CHANTIER (fils Baustelle, le plus récent en tête),
   // puis SES autres conversations qui ont des messages (Dispo, Alle, Gruppen, Sakra, Brett, Abteilungen écrites), par dernier message ;
   // les fils sans message (`leer`) ne sont pas des conversations : l'annuaire « Abteilungen » (verzeichnisZeilen) les porte.
   const neu = (x, y) => zeit(y.ts) - zeit(x.ts);
@@ -139,10 +139,10 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
 }
 
 const rangVon = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i < 0 ? STELLEN_REIHE.length : i; };
-/** L'annuaire « Abteilungen » (ordre de Wilfrid) : la Disposition puis TOUTES les Abteilungen qu'il peut contacter, même sans message,
+/** L'annuaire « Abteilungen » (ordre de Proprietaire) : la Disposition puis TOUTES les Abteilungen qu'il peut contacter, même sans message,
  *  dans l'ordre des services (STELLEN_REIHE). Pur : une sélection des lignes de chatsZeilen. */
 export function verzeichnisZeilen(zeilen = []) {
-  const v = (zeilen || []).filter((z) => z && !z.archiviert && (z.art === "abt" || z.art === "dispo"));
+  const v = (zeilen || []).filter((z) => z && (z.art === "abt" || (z.art === "dispo" && !z.archiviert)));   // AUDIT2-1113 A2-ma-11 : une Abteilung reste joignable même si le bureau a classé le fil
   return v.sort((x, y) => (x.art === "dispo" ? -1 : y.art === "dispo" ? 1 : rangVon(x) - rangVon(y) || x.titel.localeCompare(y.titel)));
 }
 
@@ -153,13 +153,14 @@ export function chatsZahlen(zeilen) {
 }
 
 /** B1-r6 (M27) : le segment « Mitteilungen » — les cloches du MA (même source que la pastille : useNotifications) en lignes de la palette. */
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
+// FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
 // de la Stelle dont il parle (même table que les Abteilungen) ; le titre décide d'abord, le texte ensuite ; rien de reconnu → la cloche.
 const HINWEIS_STELLE = [
-  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|\bLN\b/i, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
+  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|(?:^|[^\p{L}])LN(?!\p{L})/iu, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
   [/material/i, "material"], [/fahrzeug|fuhrpark|kfz/i, "fuhrpark"], [/unterkunft|hotel/i, "unterkunft"], [/fahrgemeinschaft/i, "fahrgemeinschaft"],
   [/unterweisung|sicherheit|qualit/i, "qualitaet"], [/schicht|einsatz|wochenplan|disposition/i, "disposition"], [/urlaub|krank|antrag|verwaltung/i, "verwaltung"],
 ];
+// T7 (M2.audit-komm, ba-01) : « \b » ne connaît que l'ASCII — « Köln » contenait un « LN » isolé ; la borne est une lettre Unicode.
 export function hinweisStelle(n) {
   for (const feld of [n && n.titel, n && n.text]) {
     const t = String(feld || "");
@@ -176,7 +177,7 @@ export function hinweisStelle(n) {
 const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
   ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
 export function hinweisZiel(n) {
-  const st = hinweisStelle(n);
+/* AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js */ /* chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…). */ if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };   const st = hinweisStelle(n);
   if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
   const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
   if (tab === "antr") return { ansicht: "sent" };
@@ -187,7 +188,7 @@ export function mitteilungsZeilen(list = [], jetzt = new Date()) {
   return (list || []).filter(Boolean).map((n, i) => {
     const stelle = hinweisStelle(n);
     return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
-      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
+      zeit: zeitWort(n.erstellt_am || n.created_at || n.ts || null, jetzt), /* AUDIT2-1113 A2-ma-14 : les cloches de prod portent created_at */ ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
   });
 }
 

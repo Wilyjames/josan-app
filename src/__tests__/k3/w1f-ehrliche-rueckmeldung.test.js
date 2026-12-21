@@ -9,6 +9,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const file = { liste: [] };
 vi.mock("../../lib/storage.js", async (orig) => ({
@@ -21,7 +22,7 @@ const { letzteSchreibfolge } = await import("../../lib/letzteSchreibfolge.js");
 const { planAnAlleSenden } = await import("../../modules/einsatzsteuerung/planSenden.js");
 
 const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8");
-const APP = lies("legacy/App.jsx");
+const APP = quelle();
 const zwischen = (src, a, b) => { const i = src.indexOf(a); expect(i, a).toBeGreaterThan(-1); const j = src.indexOf(b, i + a.length); return src.slice(i, j < 0 ? undefined : j); };
 
 beforeEach(() => { file.liste = []; });
@@ -79,9 +80,20 @@ describe("03-H2 / 03-K5 — Ist-Meldung und Bestätigung", () => {
     const s = zwischen(APP, "const saveIst=async(", "const all=useMemo(");
     const w = s.indexOf("await rueckmeldung(setIst(");
     expect(w).toBeGreaterThan(-1);
-    expect(s).toMatch(/if\(r&&!r\.ok\)return;/);
-    expect(w).toBeLessThan(s.indexOf("logEreignis("));
-    expect(w).toBeLessThan(s.indexOf("ist_abweichung"));
+    expect(s).toMatch(/if\(r&&!r\.ok\)return false;/);   // AUDIT2-1113 PATCH-A2-ma-19 (OUI M1 08:29Z) : la porte refuse → saveIst le dit (false), rien d'autre ne part
+    // 08.12.2026 (audit Lohn, b5aedc6454) : un mois CLOS prend une autre voie, AVANT l'écriture — la Korrektur
+    // part à la Lohnabteilung (cloche + Verlauf `ist_korrektur_nach_abschluss`), l'Ist n'est PAS écrite, et la
+    // voie se ferme par `return;`. L'ordre « setIst d'abord » se mesure donc sur la voie qui écrit, après elle.
+    const zu = s.indexOf("if(zu){"), weiter = s.indexOf("// S04 — la porte pure décide");
+    expect(zu).toBeGreaterThan(-1);
+    expect(weiter).toBeGreaterThan(zu);
+    const zuZweig = s.slice(zu, weiter);
+    expect(zuZweig, "la voie du mois clos n'écrit pas l'Ist").not.toMatch(/setIst\(/);
+    expect(zuZweig.trimEnd()).toMatch(/return;\s*\}$/);
+    const schreibt = s.slice(weiter);
+    expect(w).toBeGreaterThan(weiter);
+    expect(w).toBeLessThan(weiter + schreibt.indexOf("logEreignis("));
+    expect(w).toBeLessThan(weiter + schreibt.indexOf("ist_abweichung"));
     expect(s).toMatch(/toast\(st==="ok"\?\(r&&r\.wartet\?tt\(WARTET_TEXT\)/);   // le mot lit toujours le verdict `st` (garde l16-a2)
     expect(s.match(/r&&r\.wartet\?tt\(WARTET_TEXT\)/g)).toHaveLength(2);
   });

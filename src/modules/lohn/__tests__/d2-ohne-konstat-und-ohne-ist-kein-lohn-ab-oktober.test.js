@@ -1,5 +1,5 @@
 // ============================================================
-//  D2 — 26.10.2026 · DÉCISION DE WILFRID : « forcer la résolution ».
+//  D2 — 26.10.2026 · DÉCISION DE PROPRIETAIRE : « forcer la résolution ».
 //  Une Schicht PASSÉE, confirmée, dont l'Einsatzleitung n'a pas constaté la
 //  Durchführung (constat « offen ») et sans pointage (Ist-Zeit), n'est PAS
 //  payée tant que ce n'est pas tranché. Un pointage suffit à la payer.

@@ -6,7 +6,7 @@
  "comptes": [
   "p-rolle-lohn"
  ],
- "comptes_ouverts_ailleurs": "p-rolle-einsatzleiter, le 25.10, UNE fois, sur ordre signé de Wilfrid (« Fait s028 tu as mon approbation.. U as ma signature »). Avis porté à S1 dans le dossier : le refresh token tourne à chaque chargement, une session S1 vivante aura dû se reconnecter",
+ "comptes_ouverts_ailleurs": "p-rolle-einsatzleiter, le 25.10, UNE fois, sur ordre signé de Proprietaire (« Fait s028 tu as mon approbation.. U as ma signature »). Avis porté à S1 dans le dossier : le refresh token tourne à chaque chargement, une session S1 vivante aura dû se reconnecter",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
  "build_servi": "index-Cj1OXjO1.js → index-Biw7pYda.js → index-BmqQyz9R.js → index-C6paDQ0l.js → index-CYE75cJk.js — CINQ builds en 36 h, le dernier déployé PENDANT mes passes (22 erreurs de chunk MIME le datent)",
  "ecarts_recus": 2,
@@ -33,7 +33,7 @@
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
-   "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+   "ordre": "Proprietaire, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
    "resultat": "NON REPRODUITE — 5 rungs sur 5 sans perte ; ma prémisse était fausse (React 18 vide sa file de rendu synchroniquement sur un événement discret)",
    "verdict": "piste-retiree-non-reproduite",
    "portee": "chemin Lohn seulement ; ABW-PLAN-CHAMPS-PERDUS-01 (Wochenplan, GeduldigesFeld#onCommit différé) n'est PAS blanchi",
@@ -44,7 +44,7 @@
   "journal des bascules de CONSIGNES-SIM5.md : QUATRE entrées de retard (Cj1OXjO1, Biw7pYda, BmqQyz9R, C6paDQ0l) — aucune ligne ne peut dater le code qu'elle mesure",
   "BLANC-LOHN-CATALOGUE-FUNKTION-01 à fermer dans RUN/BLANCS.jsonl (fichier partagé, pas écrit depuis un lot)",
   "S028 à poser pour débloquer les 8 lignes du scénario n°15, puis les 8 situations à semer sur UN MÊME Mitarbeiter (planification + Verwaltung pour l'Urlaub)",
-  "décision de Wilfrid attendue sur la ligne ③ du scénario n°15",
+  "décision de Proprietaire attendue sur la ligne ③ du scénario n°15",
   "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre",
   "le semis de S1-bureau est CONSOMMÉ : la note « vérifier si le train Lohn a consommé ist/semis-absences.json » peut être fermée, et son attendu ③ est à amender (voir BLANC-KORREKTUR-LOHN-SEMIS-KRANK-SANS-VOLLZEIT-01)",
   "un compte verwaltung est nécessaire pour l'Urlaubskonto (BLANC-KORREKTUR-LOHN-URLAUBSKONTO-HORS-ROLE-01) : hors de mon rôle par roles.js:354"
@@ -55,7 +55,7 @@
    "resultat": "2 écarts fermés, corrigé-donnée, re-mesurés sur deux builds"
   },
   {
-   "pas": "piste O3 (ordre de Wilfrid, 24.10)",
+   "pas": "piste O3 (ordre de Proprietaire, 24.10)",
    "resultat": "NON REPRODUITE, retirée ; prémisse fausse ; hypothèse qui survit nommée, non déclarée"
   },
   {
@@ -63,11 +63,11 @@
    "resultat": "module mesuré conforme sur ce qu'on peut mesurer ; 0 des 8 lignes a une instance ; 1 écart CANDIDAT ; 3 blancs nommés"
   },
   {
-   "pas": "« Lance tt » (ordre de Wilfrid via d2, 25.10 07h55)",
-   "resultat": "contre-épreuve jouée : écart ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 CONFIRMÉ (7 états) et déclaré pour le train, code non touché. S028 re-vérifiée : toujours vide (KW45 et KW46). Pose de S028 et semis des 8 situations NON FAITS : exigent einsatzleiter/master/verwaltung, hors de mon compte — remonté à Wilfrid"
+   "pas": "« Lance tt » (ordre de Proprietaire via d2, 25.10 07h55)",
+   "resultat": "contre-épreuve jouée : écart ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 CONFIRMÉ (7 états) et déclaré pour le train, code non touché. S028 re-vérifiée : toujours vide (KW45 et KW46). Pose de S028 et semis des 8 situations NON FAITS : exigent einsatzleiter/master/verwaltung, hors de mon compte — remonté à Proprietaire"
   },
   {
-   "pas": "ligne ③ tranchée par Wilfrid (25.10)",
+   "pas": "ligne ③ tranchée par Proprietaire (25.10)",
    "resultat": "blanc FERMÉ par la règle ; une erreur de ma part corrigée (la règle vit dans la Durchführung, pas dans statusWirkung) ; une question nouvelle posée sur la case ausfallBezahltZuschlaege"
   },
   {
@@ -96,17 +96,17 @@
    "BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01"
   ],
   "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
-  "decision_attendue_de_wilfrid": "TRANCHÉE le 25.10 : la ligne ③ n'est pas un quatrième état de paie, le paiement suit le STATUT. Une Schicht constatée non réalisée ne paie rien (NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07) ; storniert et Ausfall nicht bezahlt non plus ; Ausfall bezahlt paie le Grundlohn NU sans Zuschläge. Mon « elle serait payée plein » était FAUX : j'avais cherché la règle dans statusWirkung au lieu de la Durchführung, en amont. Erreur corrigée dans le RENDU"
+  "decision_attendue_de_proprietaire": "TRANCHÉE le 25.10 : la ligne ③ n'est pas un quatrième état de paie, le paiement suit le STATUT. Une Schicht constatée non réalisée ne paie rien (NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07) ; storniert et Ausfall nicht bezahlt non plus ; Ausfall bezahlt paie le Grundlohn NU sans Zuschläge. Mon « elle serait payée plein » était FAUX : j'avais cherché la règle dans statusWirkung au lieu de la Durchführung, en amont. Erreur corrigée dans le RENDU"
  },
  "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
- "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
- "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
+ "remonte_a_proprietaire": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
+ "question_ouverte_pour_proprietaire": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
  "ecarts_declares_pour_le_train": 0,
  "ecarts_declares": 1,
  "blancs": 8,
  "questions_ouvertes": 0,
  "bloc_1_semis_absences": {
-  "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
+  "ordre": "Proprietaire, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
   "ce_que_c_est": "le semis que S1-bureau a laissé le 22.10 (origin/sim5-remesure-s1, ist/semis-absences.json) explicitement « à vérifier par le train Lohn », et que personne n'avait consommé",
   "resultat": "6 attendus. ① TENU AU JOUR pour les deux sujets (le Stundenzettel nomme les journées : `als` = Urlaub/Krank, von/bis/Pause vides, ÜZ/NZ/SZ/FZ vides) ; ③ de Cem TENU et structurel ; ① et ② de Daria TENUS, cause mesurée (kein Vertrag → Wortlaut n°64) ; ② de Cem NON MESURABLE depuis mon rôle (Urlaubskonto vit dans `urlaubverw`) ; ③ de Daria NON TESTABLE sur ce semis → SOLL à amender",
   "ecritures_de_donnee": "AUCUNE — les trois passes sont en lecture seule",
@@ -126,7 +126,7 @@
  },
  "defaut_declare": {
   "id": "ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01",
-  "sur_decision_de": "Wilfrid, 25.10 — « B / Non a », réponse à ma seule question",
+  "sur_decision_de": "Proprietaire, 25.10 — « B / Non a », réponse à ma seule question",
   "path_line": "src/modules/lohn/components/LohnBereich.jsx:2247-2248, :1947, :1103 ; src/lib/lohn.js:135-136 et :141",
   "ce_que_le_train_doit_faire": "retirer le LEVIER (la case, le drapeau, le `||` de zuschlagPflicht) — pas réparer la cohérence, qui est déjà juste depuis le n°233. Branche séparée, banc rouge d'abord",
   "urgence": "BASSE (le staging est sur false, aucun euro faux aujourd'hui) ; PRINCIPE : haut"
@@ -160,9 +160,9 @@
    "27-bloc3d-reparation.json"
   ]
  },
- "ce_que_j_attends_de_wilfrid": "PLUS RIEN sur S028 : elle est faite, et la réponse est un refus juste. Ce qui reste n'est pas à moi : le défaut de persistance des documents (ABW-S013-S017-S019-S020) doit être corrigé par le train avant que S028, puis les huit situations, puis ma mesure, soient possibles",
+ "ce_que_j_attends_de_proprietaire": "PLUS RIEN sur S028 : elle est faite, et la réponse est un refus juste. Ce qui reste n'est pas à moi : le défaut de persistance des documents (ABW-S013-S017-S019-S020) doit être corrigé par le train avant que S028, puis les huit situations, puis ma mesure, soient possibles",
  "S028": {
-  "ordre": "Wilfrid, 25.10, confirmé une seconde fois via d2 : « Oui il doit faire le s028 au staging ». FAIT",
+  "ordre": "Proprietaire, 25.10, confirmé une seconde fois via d2 : « Oui il doit faire le s028 au staging ». FAIT",
   "resultat": "S028 est REFUSÉE par l'app, et le refus est JUSTE. L'affectation de Benoit Muster (100 SI) et de Cem Muster (150 SA) sur Musterstadt A, lundi 02.11, rend : « ⛔ <sujet> kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), … SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI ». Quinze pièces manquantes. Rien n'est écrit : après rechargement les champs sont vides",
   "JE_RETIRE": "ma phrase « S028 est posable, prouvé », poussée dans le bloc 3. J'avais conclu de l'absence du MOT « Prüfungsschein » à l'absence d'une PORTE. La porte ne parle qu'à la tentative (NamensWahl → pruefe → zellePruefen). Avoir le droit d'écrire n'est pas pouvoir écrire",
   "aucun_defaut": "un homme sans Prüfungsschein ne doit pas être planifié comme Sicherungsposten",
@@ -177,10 +177,10 @@
   ]
  },
  "ligne_3_phase_correction": {
-  "ordre": "d2 relayant Wilfrid : « Corrige tout et lance dans le train 23 ». Phase CORRECTION sur « l'écart statusWirkung contre la ligne ③ gravée », méthode : banc rouge d'abord, puis correction minimale",
+  "ordre": "d2 relayant Proprietaire : « Corrige tout et lance dans le train 23 ». Phase CORRECTION sur « l'écart statusWirkung contre la ligne ③ gravée », méthode : banc rouge d'abord, puis correction minimale",
   "resultat": "LE BANC EST VERT AU PREMIER COUP — 7 tests, 7 verts. Il n'y a PAS d'écart : `statusWirkung` (lohn.js:89-98) EST déjà la règle gravée, les trois cas et l'absence de quatrième. Et `zuschlagPflicht` rend false pour un Ausfall bezahlt au réglage par défaut (§2.7). AUCUNE ligne de lohn.js touchée",
   "banc": "src/lib/__tests__/sim5-ligne3-schicht-confirmee-non-realisee.test.js — verrouille la décision gravée ; suite voisine rejouée : 174 fichiers, 1902 tests, tous verts ; eslint propre",
-  "l_accusation_venait_de_MOI": "la section « Conséquences » du document gravé affirme que statusWirkung paie plein Zuschläge compris et que c'est un écart. Cette phrase vient d'une des miennes, écrite puis RETIRÉE le 25.10. La décision de Wilfrid est juste ; le code lui obéit déjà ; c'est le diagnostic gravé à côté d'elle qui portait mon erreur",
+  "l_accusation_venait_de_MOI": "la section « Conséquences » du document gravé affirme que statusWirkung paie plein Zuschläge compris et que c'est un écart. Cette phrase vient d'une des miennes, écrite puis RETIRÉE le 25.10. La décision de Proprietaire est juste ; le code lui obéit déjà ; c'est le diagnostic gravé à côté d'elle qui portait mon erreur",
   "ce_qu_obeir_a_la_lettre_aurait_casse": "toucher statusWirkung pour « ne plus payer plein » aurait cessé de payer les Schichten RÉALISÉES — la branche finale est celle de la Schicht normale. Le banc porte un témoin exprès sur ce point",
   "le_point_qui_survit": "une Schicht passée, confirmée, sans constat ni statut est payée comme réalisée (durchfuehrungStatus rend « offen », woche.js:53 ; woche.js:835-847). Ce n'est pas un défaut du moteur de paie : il manque le FAIT, pas la règle. Trou de PROCÉDÉ, poussé en BLOQUÉ avec le cas précis (BLANC-KORREKTUR-LOHN-RESOLUTION-NON-FORCEE-01)",
   "preuve_executable_de_mon_ecart_declare": "le banc contient aussi la preuve que le levier `ausfallBezahltZuschlaege` suffit à violer la règle en une ligne — matière du défaut ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01, à retirer par le train, pas ici"

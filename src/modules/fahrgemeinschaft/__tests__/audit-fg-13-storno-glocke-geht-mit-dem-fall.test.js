@@ -14,7 +14,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository, FG_STORNO_EMPFAENGER } from "../repository.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, FG_STORNO_EMPFAENGER, _fgGlockenRuhe } from "../repository.js";
 import { fgProblemGlockenIds } from "../glocken.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
@@ -34,11 +34,11 @@ describe("27.10.2026 · n°13 — la cloche du storno part avec son cas", () => 
   it("geklärt → plus de `fg-storno` chez les deux profils", async () => {
     const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
     await fahrgemeinschaftenRepository.stornoKaskade({ datum: TAG, baustelle: BS,
-      eintraege: [{ name: "Anton", baustelle: BS, status: "Storniert" }, { name: "Bruno", baustelle: BS }] }, "EL");
+      eintraege: [{ name: "Anton", baustelle: BS, status: "Storniert" }, { name: "Bruno", baustelle: BS }] }, "EL"); await _fgGlockenRuhe();
     for (const r of FG_STORNO_EMPFAENGER) expect((await storno(r)).length, r).toBe(1);
     const [p] = await fgProblemRepository.liste();
     expect(p.fgId).toBe(fg.id);
-    await fgProblemRepository.geklaert(p.id, "EL", "neu organisiert");
+    await fgProblemRepository.geklaert(p.id, "EL", "neu organisiert"); await _fgGlockenRuhe();
     for (const r of FG_STORNO_EMPFAENGER) expect(await storno(r), r).toEqual([]);
   });
 

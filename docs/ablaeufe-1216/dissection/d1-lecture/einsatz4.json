@@ -1,0 +1,349 @@
+{
+ "lot": "einsatz4",
+ "fichiers": {
+  "src/modules/einsatzsteuerung/namenKern.js": {
+   "lignes": 616,
+   "tranches": [
+    [
+     1,
+     209,
+     "En-tête W3 (clause 241) : noyau PUR de la saisie de noms, sans React/KV/réseau ni droit (la porte reste ctx.pruefe). Définit falten (pliage minuscules/accents + lettres spéciales ß/ł/ø/ı/đ), worte, zusatzVon (discriminant d'homonyme), ART/ART_RANG (7 types de correspondance), jedesWortTrifft (appariement par retour arrière), treffer (exakt>praefix>umgestellt>wort>initialen>enthalten>zusatz) et vergleichen (tri : passt!==false d'abord, puis rang, nom plié). Aucune écriture, aucun profil, aucun signal."
+    ],
+    [
+     210,
+     419,
+     "vorschlaegeAus (propositions classées, max 8), gewaehlt, aufloesenAus (leer/eindeutig/mehrdeutig/niemand : valeur exacte puis nom nu puis confort unique), eintragDerZelle + cache WeakMap gefalteteWerte (valeur pliée -> entrée, null si doublon ; invalidé seulement sur changement de longueur), fremdEingeplant (marque violette Wortlaut 552), WAHL_LEER/WIRKUNG, sichtbareVorschlaege (allesZeigen pour listes courtes), posen (appelle ctx.pruefe au moment de la pose, rend VERWEIGERT avec motif ou SETZEN), refusNeuBewerten (AUD-D04-G2-001). Aucune écriture directe : les effets sont rendus à l'appelant. Doute : le cache n'est invalidé que sur la longueur — une mutation en place de passt sur le même tableau resterait figée."
+    ],
+    [
+     420,
+     616,
+     "abschliessen (blur/Enter/Tab : repère gesehen anti-écrasement d'un collègue, LEEREN si la cellule portait quelqu'un, inchangé = KEINE, eindeutig -> posen, mehrdeutig -> liste ouverte, freieEingabe pour Kunde/Material, sinon UNBEKANNT sans toast), wahlSchritt (machine d'état tippen/oeffnen/waehlen/taste flèches-Escape-Enter-Tab/blur), puis géométrie de la liste : rahmenBricht, klemmt, lageArt (absolut/fest), SCHMAL=430, listenLage (pose au-dessus/dessous, pleine largeur sur téléphone). Pur, aucune écriture ni profil. Incohérence mineure : Enter/Tab avec un candidat marqué pose même si c'est la valeur déjà en cellule (le contrôle « inchangé » de R3.3 n'est appliqué que dans abschliessen)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/nichtGesendetSchalter.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Interrupteur T44/P38 « Plan noch nicht gesendet » : clé de carte plan:nicht_gesendet_hinweis lue via schalterAn (AUS par défaut, erreur = AUS), nichtGesendetHinweisAn() et nichtGesendetSetzen() pour le banc (variable de module forciert). Aucune écriture persistante, aucun droit ; gouverne l'ouverture auto du dépliant « Plan senden » et le signal PlanNichtGesendetHinweis."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/personen.js": {
+   "lignes": 304,
+   "tranches": [
+    [
+     1,
+     160,
+     "W1 clause 241 : la cloche de Schicht va à la personne EFFECTIVE (abgerechnet prime sur gemeldet). Définit effektivePerson (effektiveZelle + personDerZelle, maId seulement si résolution univoque), selbePerson (par id sinon par nom), empfaengerWechsel (neu/entfallen/wegen — changer gemeldet sous un abgerechnet posé n'émet rien) et la constante AKTION_EMPFAENGER_GEAENDERT. Pur, aucune écriture, aucun droit."
+    ],
+    [
+     161,
+     304,
+     "ENTZUG_GRUND/entzugGrund (motif du retrait, avec priorité au austragGrund de bestaetigteSchichtSchutz sous clé planung:bestaetigte_schicht_schutz_1119), empfaengerSpur : ÉCRITURE Verlauf logEreignis domaene plan / aktion schicht_empfaenger_geaendert (l.231, best-effort .catch), puis bestaetigteDerSchicht (bestätigt/geändert + informiert optionnel du lot E5) et zwillingNeuBestaetigen (Map maId -> block/tag des cellules changées, seulement le porteur actuel). Profil : appelant planificateur (garde dans App.jsx), aucune garde ici. Note : le motif « gemeldet » est volontairement neutre (texte précis non traduit, routé L02)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planSenden.js": {
+   "lignes": 1106,
+   "tranches": [
+    [
+     1,
+     199,
+     "En-tête : fabricant UNIQUE de « Plan an alle senden » (bouton PlanSendenKnopf + écran KOMMUNIKATION sendAll). Imports (frage, rueckmeldung, schalterKarte, planKopie, planStille, avisEinePlanWoche, aviseNurOffen, entferntWieder, notificationsRepository, sGet/sSet, maeClient, nachVersandStreng, kopieNurEigene), clé NICHT_GESENDET_PLAN_AM (plan:nicht_gesendet_plan_am). Définit planSendenEinsaetze, glockeFuerMaGesendet (cloche vers MA seulement si state:wa porte la semaine, par nom ou clé <tag>#<maId>, ou semaine entièrement passée), schichtFreigegeben (ordre 06.11 « aucune exception ») et zellUrteil (aktuell/kopie/unsichtbar selon la copie envoyée). Lecture pure, aucune écriture."
+    ],
+    [
+     200,
+     399,
+     "uebergangBestaetigt + cache statusAusTor (wochenStatus de bestaetigungsTorLesen), zelleSichtbar, zelleBestaetigbar (lecture seule si datée après l'envoi ; streng = schicht:nach_versand_streng), weltFuerMa (monde du Mitarbeiter : cases vidées si non envoyées, recopiées depuis la copie si changées, homonymes par maId écartés, ligne « ausKopie » reconstituée pour l'homme retiré, filtre kopieNurEigene sous P92, nurLesenIds), puis début de planSendenLage (alle/mitFiche/offen/veraltet ; sous mae:client personenKanon + ausser). Pur, aucune écriture ; profil lecteur Mitarbeiter (sitzungsMaId)."
+    ],
+    [
+     400,
+     599,
+     "Fin de planSendenLage (veraltet par copie envoyée ou, en transition, par planAm du jour > heure d'envoi ; CONF2-3 wiederNachEntzug sous entferntWieder), nichtGesendeteSchichten (Map id -> neu/geaendert/ohneAkte, règle HF5/HF6 sous plan:nicht_gesendet_plan_am), planAusschluss (absence accordée ou conf2 abgelehnt), personenKanon (un destinataire par maId, namenVon), zellNamenImText/waSchluesselImText, zelleHatEmpfaenger, waSchluesselSchreibbar (règles B1'/MJ1/m1), waSchluesselZuSchreiben. Pur. Incohérence : aktuell() de waSchluesselSchreibbar (l.576-577) compare D.stand.am brut par chaîne (am > t) sans planAm/amVergleich, alors que la Lage et la grille (HF5) excluent le tampon d'un MA et comparent par amVergleich."
+    ],
+    [
+     600,
+     779,
+     "personHatEmpfaenger, waPersonGesendet (écran WhatsApp), mécanique state:wa_ohne : WA_OHNE, waOhneSchluessel, cache module ohneStand + écouteurs, waSicht/sicht (vue mémoire), waOhneLaden (sGet lecture), waOhneSchreiben — ÉCRITURE sSet(state:wa_ohne) l.686 seulement après lecture fraîche (frischGelesen), rejouée une fois sur collision —, waOhneUmhaengen (renommage MA, écrit via waOhneSchreiben l.704), listeAufloesen (orphelines par position@maId, liste périmée si ambiguë), waVerwaist, waZelleGesendet, waEintraege, waOhneEintraege. Profil : planificateur (droit kv state:wa_ohne côté serveur, non gardé ici)."
+    ],
+    [
+     780,
+     949,
+     "waGesendet (geste wa.me individuel : ÉCRIT state:wa_ohne via setWaOhne l.787 puis state:wa via setWaState l.796, avec clés <tag>#<maId>), waSendeHinweis, zellSicht, ficheFuer, puis planAnAlleSenden : verrou LAUFEND par semaine, planNichtGespeichert (clé planung:senden_nur_gespeichert_1122), filtres absence/abgelehnt/nachweisSperre, boîte frage « Einsatzplan an alle Eingeplanten senden? » bouton « Senden », ÉCRITURES state:msgs (setMsgs + msgsOhneGleicheWiederholung l.896), state:wa (l.898 en AUS, l.917 sous mae:client après state:wa_ohne l.910), copie envoyée kopieSchreiben + entferntGlockenZurueckziehen (l.926), toasts, calcul des avis zuweisungAvise filtrés par aviseNurOffen, boucle melde injectable (l.948, bancs). Bugs : l.898 (chemin AUS) le refus de state:wa n'est pas lu, waOk reste vrai et l'écran dit « gesendet » ; l.882 le toast attribue l'exclusion à « Abwesenheit genehmigt oder Schicht abgelehnt » alors que nachweis.gesperrt exclut aussi."
+    ],
+    [
+     950,
+     1107,
+     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planSendenGespeichert.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "Hotfix 22.11 (7) sous clé planung:senden_nur_gespeichert_1122 (AUS) : planNichtGespeichert compare la semaine de l'écran à planBasis (base serveur de la page), attend jusqu'à 8×400 ms, puis relit une fois le serveur (planungRepository.readWeek l.52, lecture seule) ; clé de comparaison schluessel = id|nom|heure normalisée|Baustelle|fonction (Audit A1). Rend le motif « Der Plan ist noch nicht gespeichert — es wurde nichts gesendet. » ou \"\". N'écrit rien ; toute erreur = \"\" (envoi comme hier)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planStille.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Hotfix 24.10 : la planification est silencieuse. PLANUNG_IST_STILL, zuweisungStill (remplace melde dans six gestes d'écriture du plan, rend false sans rien envoyer), zuweisungAvise (un avis schichtZuweisungNotif par maId, premier jour/Kasten/ligne, ziel.schichten et texte « N Schichten, bitte bestätigen » si plusieurs), offeneEmpfaenger (noms sans clé state:wa). Aucune écriture ici : les avis sont envoyés par planAnAlleSenden. Incohérence : offeneEmpfaenger ne lit que les clés par nom, pas les clés <tag>#<maId> introduites par M9 B6bis."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planUnterkunft1214.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Concept n°312 sous clé concept:plan_unterkunft_1214 (AUS) : ohneUnterkunft liste les personnes planifiées loin sans lit (statut « offen » de ukBedarf, même moteur que l'écran Bedarf de l'Unterkunft) pour avertir sur la ligne « Plan senden » ; ohneUnterkunftTitel pour le survol. Pur, aucune écriture, aucun blocage, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx": {
+   "lignes": 202,
+   "tranches": [
+    [
+     1,
+     60,
+     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche."
+    ],
+    [
+     61,
+     202,
+     "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/wirkungRechnen.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     142,
+     "Logique pure de l'effet d'un geste du Wochenplan : betroffeneZellen (Map Kasten -> jours depuis les chemins de modification), stundenWirkung (weekAuslastung avant/après), arbzgWirkung (arbzgMap : neu/behoben), abdeckungWirkung (sollAbgleich des Kästen touchés, seulement avec soll), lvWirkung (heures par projet/fonction LV via gehoertZuProjekt/fnCode), wirkungRechnen, stundenText (« +1,5 h »). Aucune écriture, aucun montant, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/praesenzSchlag.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "QCM W1K.3 : praesenzSchlag sépare l'ÉCRITURE de présence repo.praesenzSetzen(tag, kasten) (l.59, best-effort, refusée aux lecteurs côté planung.js) de la lecture repo.praesenzLesen(tag) (pour tous les profils, y compris lecture seule), sans qu'un échec avale l'autre ; praesenzGemessen. Repository injecté, aucun import. Pas de signal."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/repository.js": {
+   "lignes": 454,
+   "tranches": [
+    [
+     1,
+     229,
+     "Repository Einsatzsteuerung. invalidiere (react-query einsatzsteuerung/plan/verwaltung). Barème (state:bareme) : lesen, wechseln — anti-doublon par clientRequestId puis même contenu dans la minute, ÉCRITURE sSet(state:bareme) l.115 + Verlauf barem_gewechselt l.116 ; baremRepository sérialisé, garde torWache(\"plan\") l.127 (domaine plan : chefin/einsatzleiter/teamleiter selon SCHREIB_BEREICHE). Fälle (state:steuerfaelle) : lesen, antworten — fil relu + anti-doublon sur tout le fil, ÉCRITURE sSet l.203 + Verlauf fall_beantwortet l.205 ; début d'antwortZuruecknehmen (motif obligatoire). Aucune cloche (réponse = note au dossier)."
+    ],
+    [
+     230,
+     454,
+     "Fin d'antwortZuruecknehmen : marque zurueckgezogen {von, am, grund}, ÉCRITURE sSet(state:steuerfaelle) l.239 + Verlauf fall_antwort_zurueckgenommen l.240 ; entfernenWo des fils (purge du semis, motif obligatoire) sSet l.265 + faelle_entfernt l.266 ; faelleRepository garde torWache(\"plan\") l.276. Matrice state:distanzmatrix : lesen, setzen (anti-réécriture identique, sSet l.315 + distanz_gesetzt avant/après l.316), setzenViele (compte les cases changées, sSet l.359 + distanzen_gesetzt l.360), adresseGeaendert (GS④ : la source va dans details.quelle, sSet l.415 + distanzen_veraltet l.416), entfernenWo (sSet l.442 + distanzen_entfernt l.443) ; distanzRepository garde torWache(\"plan\") l.453. Code mort mineur : l.233 et l.234 rendent la même chose (la branche schonZurueck est sans effet)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/saat.js": {
+   "lignes": 701,
+   "tranches": [
+    [
+     1,
+     239,
+     "Semis de vérification P- (additif, purge par préfixe, distances seulement entre adresses P-). Imports (storage sGet/sSet/sSeriell, sichereLesung H3, rechteSpeicher), P/istSaat, SAAT_BAUSTELLE(N), SAAT_ORTE, SAAT_LEUTE(_GROSS), saatName/saatId, stammdatenMitSaat (rend des Stammdaten enrichies — fiches P-, taux std comblés sans écraser, fahrzeugKostenTag gardé s'il existe avec marqueur saatFahrzeugKosten), stammdatenOhneSaat (retrait symétrique), début de saatBlock. Aucune écriture ici : l'appelant (SaatPanel) possède setStammdaten."
+    ],
+    [
+     240,
+     479,
+     "Fin de saatBlock (3 jours, un conducteur par jour, 4e ligne ouverte SI/SA alternée), saatBlockIndex/saatBlockIndizes (par titre), saatBloeckeGross (8 chantiers), saatDistanzen, saatAdressen, distanzenSaen — ÉCRITURE distanzRepository.setzenViele l.332 (akteur \"saat\") —, distanzenPurgieren — ÉCRITURE distanzRepository.entfernenWo l.360, motif « Prüfdaten (Saat) purgiert », comparaison par segments entiers (S130-7) —, saatIst (biais +20..45 min, clés state:ist par id d'Einsatz avec maId), istOhneSaat, SAAT_UNTERKUNFT/BEWOHNER/saatBelegung, saatRegister, SAAT_SCHEINE (ja/fehlt/abgelaufen). Incohérence : l'acteur Verlauf passé est le mot « saat » (même défaut que GS④ « stammdaten n'est pas quelqu'un »)."
+    ],
+    [
+     480,
+     701,
+     "saatQualis, qualisMitSaat/qualisOhneSaat (null si registre non lu), SAAT_FAHRER, saatFuehrerschein, SAAT_FAHRZEUGE, SAAT_FAHRZEUG_KOSTEN_TAG=24, semence Personalakte ancien format (Q-310) : personalakteSaen — file sSeriell(state:verwaltung) l.627, refus si lecture non sûre (H3), ÉCRITURE sSet(state:verwaltung) l.636 —, personalaktePurgieren — sSeriell l.645, ÉCRITURES sSet(state:verwaltung) l.650 et sSet(state:personalakte) l.658 —, saatSichtbar : garde rechtOderStandard(\"sonder.werksreset\", rolle, [\"master\"]) l.694 + paramètre ?saat=1. Profil : master. Doute : personalakteSaen lit state:personalakte (l.632) sans h3SicherGelesen — un repli vide laisserait semer alors que la part sensible y est déjà."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/sendenHinweisSchalter.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Interrupteur T44 P39 plan:senden_hinweis (AUS par défaut, carte illisible = AUS) : sendenHinweisAn() décide si la phrase « Planen ist still — senden ist dein Klick » s'affiche à côté du bouton d'envoi ; sendenHinweisSetzen pour le banc (variable de module). Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/sollZuTun.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     88,
+     "Lecture pure pour « Zu tun » du Planungsassistent : sollLueckenDerWoche (manques de Sollbesetzung via schichtLuecken code « soll », par jour/Kasten avec date et Baustelle) et, sous clé planung:zutun_abgelehnt (AUS, p44AbgelehntAn), abgelehnteDerWoche (Schichten conf2 « abgelehnt » via statusVon, en points ZU_TUN « tuer » avec motif « abgelehnt — „…“ » pour proposer un remplaçant). Aucune écriture ici (le remplacement « Ersetzen » écrit chez l'hôte)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/strecke-holen.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "holenMitQuelle : distance avec sa source (clause 341) — hors ligne => {fehler:\"netz\"} (S128-6, rien ne s'écrit), geocode Nominatim des deux adresses, APPEL RÉSEAU externe OSRM router.project-osrm.org (l.76, lecture) => quelle ROUTE, sinon repli vol d'oiseau ×1,3 marqué LUFTLINIE. N'écrit rien (la porte du dépôt écrit) ; aucun droit. Défaut routé connu : geocode rend null pour un 429 comme pour une adresse introuvable (verdict définitif possible en ligne)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/tapSperre.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "tapSperre(700 ms) : fabrique d'une garde anti double-tap au niveau du panneau (Planungsassistent « einplanen ») — vrai au premier geste, faux pendant la fenêtre. Pur, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/useTelefonHoch.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Hook useTelefonHoch : suit la media query TELEFON_HOCH (téléphone en portrait) via matchMedia change + resize, faux sans matchMedia. Aucune écriture, aucun droit ; sert la coque et PlanEdit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/useWaOhne.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Hook useWaOhne : sous mae:client, lecture react-query [einsatzsteuerung, waOhne] de state:wa_ohne (waOhneLaden, staleTime 30 s) et abonnement useSyncExternalStore à la dernière liste connue (waOhneHoeren/waOhneStand). Lecture seule pour l'affichage « à envoyer »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/vorschlagZeilen.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Audit planung 08.12 : vorschlagZeilen(pers, d, aenderungen) résout pour vorschlagAnwenden (App.jsx) la ligne de chaque écriture d'une proposition du Planungsassistent — ligne ouverte du jour d'abord, jamais une ligne déjà visée par la même proposition, nouvelles lignes indexées par le seul compte des lignes créées ; rend {schritte:[{pi,feld,wert}], neueZeilen}. Pur, aucune écriture ici (l'appelant écrit et refuse en Zwilling)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wmGriffSchalter.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Interrupteur T44 P37 plan:wochenplan_ohne_griff : wmOhneGriff() vrai seulement si la clé vaut « an » (alors la poignée .wm-resize du Kasten ouvert n'est plus rendue), AUS sinon ; wmGriffSetzen pour le banc. Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wocheKonflikt1215.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Composant d'affichage WocheKonflikt1215 (clé hotfix:machbarkeit_paar_1215, « Diese Woche prüfen ») : rend « zugeteilt N + M zu bestätigen », « schon eingeplant », et la liste « Dieselben Personen werden auch gebraucht für » (Baustelle · jour · heure · label). Aucun bouton, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wochePruefen.js": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zusatz.js": {
+   "lignes": 835,
+   "tranches": [
+    [
+     1,
+     220,
+     "Règle pure du Zusatz z (index 14 de la cellule de jour, mission B2) : en-tête des quatre règles (couche supérieure jamais déduite, roh conservé, inconnu = unbekannt jamais « josan », portée de copie explicite), ré-export de sakraSetzen/gemeldetSetzen/bemerkungLnwSetzen (lib/nachweis.js), vocabulaire KONTAKT_ART(EN), HINWEIS_KATEGORIE(N), EIGENTUM_WERT/FELDER, libellés allemands KONTAKT/KATEGORIE/EIGENTUM/EINWEISUNG_LABEL, EINWEISUNG_STATUS(_FOLGE), ZUSATZ_INDEX=14/SID_INDEX=13 (piège du push de packWeek), ZUSATZ_TEXTFELDER (artDerArbeit, betra, sipla, unterlagen), GELTUNG, QUELLE, KLASSIFIZIERUNG, IMPORT_ZIEL(E), TELEFON_BREITE/istTelefon, rohVon, eigentumWert, kategorieVon. Aucune écriture, aucun droit."
+    ],
+    [
+     221,
+     429,
+     "geltungVon, istLeererZusatz (porte de l'index 14 : listes, Betra, champs texte, lnw via lnwTagNormalisieren, Einweisung, eigentum tranché ou firme), zusatzNormalisieren, mitRoh, kontaktNormalisieren, hinweisNormalisieren, bemerkungNormalisieren, eigentumNormalisieren, einweisungNormalisieren, hinweiseSortiert (critique > catégorie > heure, tri stable), kontaktePaare (indice brut ri conservé, correctif R02), kontakteSortiert, BADGE_TON, début de zusatzBadges. Pur, aucune écriture."
+    ],
+    [
+     430,
+     639,
+     "Fin de zusatzBadges (einweisung, eigentum non-Josan, bemerkungen), zusatzZaehler, puis les gestes qui rendent un z neuf sans écrire (App.jsx écrit) : einweisungSetzen (personne + heure + quelle hand obligatoires), einweisungPflichtSetzen, eigentumSetzen (S130-8 : refuse une firme sur une Maßnahme Josan), kastenEigentumNormalisieren/Setzen (Wortlaut 254), klassifizierungBestaetigen (auteur + heure), hinweisSetzen, hinweisEntfernen (par id), kontaktSetzen, kontaktEntfernen (par indice brut), textFeldSetzen, bemerkungHinzufuegen, début de kopieZiele. Incohérence : eigentumSetzen(\"massnahme\",\"josan\") n'efface ni ne refuse une firme déjà posée — le contresens S130-8 reste atteignable par l'ordre inverse des gestes ; hinweisEntfernen avec un id vide retire toutes les consignes sans id."
+    ],
+    [
+     640,
+     835,
+     "Fin de kopieZiele (aucun défaut, refuse liste vide ou réduite au jour d'origine), kopiePlan (id neuf par jour), détection par mots-clés MOTS/KRITISCH_MOTS, hinweisVorschlagen (toujours vorgeschlagen, quelle import, roh), eigentumVorschlag (« nicht von Josan » -> vœu fremd), einweisungVorschlag (pflicht seulement), aperçu d'import : zellenSchluessel, zellText, istUnbekannt, unbekannteZellen, unbekannteOhneEntscheidung, darfBestaetigen (garde du bouton de confirmation de l'écran 2), vorschauZusammenfassung, duplikateZellen. Pur, aucune écriture. Doute : les mots-clés sont cherchés par sous-chaîne (« box », « psa ») et peuvent classer à tort — sans effet persistant puisque seulement « vorgeschlagen »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingBlase.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingWocheSchalter.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Interrupteur SMART CH9 smart.zwilling_woche lu sur readFromKarte (EIN seulement si « an », illisible = AUS) ; exporte ZWILLING_WOCHE_SCHALTER et zwillingWocheAn, isolé pour que les hôtes le lisent sans charger le Zwilling. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/wochenplan/RundDeckung1215.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Hotfix 15.12 hotfix:rund_um_die_uhr_1215 : CSS wrd- et composant RundDeckung — un <details> replié « n Hinweise zur 24-Std.-Abdeckung » (deckungZusammenfassung) qui, déplié, liste par jour les Lücke/Überlappung von–bis d'une Baustelle rund um die Uhr. Affichage seul, aucun bouton autre que le dépliant, aucune écriture, aucun droit. Incohérence i18n : la phrase l.44 (« … an N Tagen. Parallele Teams … zählen nicht als Überlappung. ») et les mots Lücke(n)/Überlappung(en) de teile ne passent pas par tt, contrairement au reste du composant."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/modules/einsatzsteuerung/planSenden.js:898 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client).",
+  "src/modules/einsatzsteuerung/planSenden.js:576 — waSchluesselSchreibbar.aktuell compare D.stand.am brut par chaîne (am > t) au lieu de planAm/amVergleich : le tampon d'une saisie MA ou un format différent fait juger « changée » une cellule à jour (incohérent avec HF5 l.451 et la Lage l.411-412).",
+  "src/modules/einsatzsteuerung/planSenden.js:882 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque.",
+  "src/modules/einsatzsteuerung/saat.js:331 — distanzenSaen/distanzenPurgieren (l.339) passent l'akteur \"saat\" (un mot, pas une personne) au Verlauf distanzen_gesetzt/distanzen_entfernt : défaut GS④ corrigé pour adresseGeaendert mais pas ici.",
+  "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser.",
+  "src/modules/wochenplan/RundDeckung1215.jsx:44 — sous-titre allemand en dur, non traduit (pas de tt) alors que titre, résumé et jours le sont : un Mitarbeiter/Disponent dans une autre langue lit un mélange."
+ ]
+}

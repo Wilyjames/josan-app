@@ -37,7 +37,7 @@ export const ANSICHT_LABEL = Object.freeze({
   fzliste: ["Fahrzeugliste", "Fuhrpark"], fzzuord: ["Auto ↔ Mitarbeiter", "Fuhrpark"], fzprotokoll: ["Übergabe-Protokolle", "Fuhrpark"],
   fzpostfach: ["Fahrzeugpostfach", "Fuhrpark"], fzfuehrerschein: ["Führerscheine", "Fuhrpark"], fzadac: ["ADAC", "Fuhrpark"],
   fzwartung: ["TÜV & Wartung", "Fuhrpark"], fzereignis: ["Ereignisse", "Fuhrpark"], fzfahrten: ["Fahrten je Fahrzeug", "Fuhrpark"],
-  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"],
+  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"], fzteam: ["Fahrzeuge meines Teams", "Fuhrpark"],   // fzteam (12.11.2026, PROPRIÉTAIRE, DECISIONS.md:47) : Teamleiter, LECTURE
   dokumente: ["Dokumente & Scheine", "Personal & Kosten"], schulungen: ["Schulungen", "Personal & Kosten"],
   urlaubverw: ["Urlaub", "Personal & Kosten"], bestaetigungen: ["Bestätigungen (Personal)", "Personal & Kosten"],
   kosten: ["Kosten", "Personal & Kosten"], psakleidung: ["PSA & Kleidung", "Personal & Kosten"],
@@ -88,9 +88,9 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
     standard: LOHN_JE_PERSON },
-  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
-    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
-    standard: ["mitarbeiter"] },
+  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
+    erklaerung: "Ohne Wirkung : kein Bildschirm liest dieses Recht. Der Mitarbeiter sieht keine eigenen €-Beträge.",
+    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung : texte neuf porté par la migration nommée dans TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs), bloc W4 byte-égal
   { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
     erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
     standard: MITARBEITER_WRITE_SERVER },
@@ -100,26 +100,30 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.dokumentregel", gruppe: "Personal & Kosten", label: "Sperrregel für Nachweise ändern",
     erklaerung: "Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.",
     standard: DOKUMENTREGEL_ROLLEN },
+  // 14.11.2026 · GF-11 (t41) : la part client de 20261113433297 (texte, standard, art sonder, groupe Fuhrpark) ; lecteur modules/fuhrpark/reparaturFreigabe.js
+  { recht: "sonder.reparatur_freigeben", gruppe: "Fuhrpark", label: "Reparatur freigeben",
+    erklaerung: "Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.",
+    standard: ["master", "chefin"] },
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
-    standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
-  // 07.11.2026 · Wilfrid (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
+    standard: ["master", "fuhrpark", "chefin"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000) · 14.11.2026 A8 (L-REFUS-10 H3 / F94) : + chefin, comme le serveur (20261111308000, DECISIONS-1111 n° 30) — « Standard wiederherstellen » rend le droit à la GF
+  // 07.11.2026 · Proprietaire (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
   // Standard = la liste du code d'aujourd'hui, mot pour mot (dispoteam/logic.js AUFGABE_GEBER) ;
   // le serveur le juge dans dispo_nachricht_senden (20261108210000). Le client de la Dispo garde
   // sa liste fixe tant que la Dispo est en pause (décision de B, 07.11).
   { recht: "sonder.aufgabe_geben", gruppe: "Kommunikation", label: "Aufgaben geben (Team-Chat der Disposition)",
     erklaerung: "Darf im Team-Chat der Disposition eine Nachricht der Art „Aufgabe“ senden. Ohne dieses Recht: Nachricht, Frage, Empfehlung — keine Aufgabe.",
-    standard: ["chefin", "teamleiter", "master"] },
+    standard: ["chefin", "teamleiter", "master"] }, { recht: "sonder.smart_radar", gruppe: "Smart", label: "Compliance-Radar in der Lage", erklaerung: "Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.", standard: ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"] },   // SMART CH6 (12.11.2026, M2.smart-f2, remarque A.mig) : le Radar de la Lage juge sur ce droit réglable (audit_probe_ablegen / audit_probe_lage, 20261112420200, derrière read_from["smart.radar_lage"])
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
-  ...[
+  ...[   ["sonder.josan_ki", "Smart", "Assistent KI ein-/ausschalten", "Schaltet im Josan-Assistenten die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.", ["master", "chefin"]],   // SMART · bouton Assistent KI (12.11.2026, train 36) : semé par 20261113432960 ; smart_ki_setzen refuse sans le droit
     ["sonder.josan_bilanz", "Smart", "Josan-Bilanz sehen und anlegen", "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.", ["master", "chefin", "teamleiter", "qm"]],
     ["sonder.datencenter_alles", "Planung", "Datencenter: alle Kategorien", "Sieht im Datencenter alle Kategorien, auch die vertraulichen anderer Abteilungen.", ["master", "chefin", "teamleiter"]],
     ["sonder.schicht_nachbearbeiten", "Kommunikation", "Abgeschlossene Schicht ändern", "Ändert eine bereits abgeschlossene Schicht (mit Pflicht-Grund).", ["einsatzleiter", "master", "chefin", "teamleiter"]],
     ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.verwaltung_rueckweg", "Personal & Kosten", "Verwaltung: Rückweg in die Akte", "Holt ein entferntes Stück in die Personalakte zurück.", ["master", "chefin", "verwaltung"]],
     ["sonder.zeit_abrechnen", "Lohn", "Zeiten abrechnen", "Rechnet erfasste Zeiten für den Lohn ab.", ["lohn", "chefin", "master"]],
-    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]],
+    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]], ["sonder.arbzg_regelung", "Planung", "Arbeitszeitregelung ein- und ausschalten", "Schaltet die Arbeitszeitregelung (ArbZG-Prüfung) im Wochenplan an oder aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Jede Änderung steht im Verlauf. Prüft der Server.", ["chefin", "master"]],   // HOTFIX 13.11 (20261113432680)
     ["sonder.ist_freigabe", "Lohn", "Ist-Zeiten freigeben (Zeiterfassung)", "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.", ["lohn", "chefin", "master", "lnb"]],
     ["sonder.korrektur_gesehen", "Lohn", "Zeitkorrektur als gesehen markieren", "Markiert eine Zeitkorrektur als gesehen.", ["chefin", "teamleiter", "master"]],
     ["sonder.chat_alle_abteilungen", "Kommunikation", "Post aller Abteilungen lesen", "Liest die Abteilungs-Postfächer aller Abteilungen.", ["master", "chefin"]],
@@ -127,6 +131,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.vorschlaege_alle", "Koordination", "Vorschläge aller Abteilungen sehen", "Sieht die Aufgaben-Vorschläge aller Abteilungen.", ["master", "chefin", "teamleiter"]],
     ["sonder.postfach_ln", "Leistungsnachweise", "Baustellen-Postfach: LN ablegen", "Legt Leistungsnachweise ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
     ["sonder.postfach_rechnung", "Leistungsnachweise", "Baustellen-Postfach: Rechnung ablegen", "Legt Rechnungen ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
+    ["ln.sakra_aendern", "Leistungsnachweise", "Sakra: Leistungsnachweis der eigenen Baustelle ändern", "Der Sakra ändert den digitalen Leistungsnachweis seiner Baustelle (Zeiten, Personen, Material, Bemerkungen), solange der Kunde nicht unterschrieben und der LN-Manager ihn nicht angenommen hat. Jede Änderung wird eine neue Fassung; die alte bleibt erhalten.", ["mitarbeiter"]],   // 14.11.2026 · P94 (C-LN) : texte et standard = 20261113433490 (A.mig, aucun semis de role_permissions) ; lecteur lib/dokument/sakraAendern.js
     ["sonder.postfach_tankbeleg", "Kraftstoff", "Baustellen-Postfach: Tankbeleg ablegen", "Legt Tankbelege ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "kraftstoff", "lnb"]],
     ["sonder.postfach_foto", "Planung", "Baustellen-Postfach: Foto hochladen", "Lädt Baustellenfotos ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.antraege_alle_sehen", "Kommunikation", "Alle Anträge sehen", "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.", ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"]],
@@ -139,8 +144,8 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.woche_abrechnen", "Planung", "Woche als abgerechnet markieren", "Markiert eine Woche als abgerechnet oder setzt sie zurück.", ["master", "chefin"]],
     ["sonder.ist_bestaetigen", "Planung", "Ist-Zeiten bestätigen (Monat)", "Bestätigt offene Ist-Zeiten im Monatsblock.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.gewinn_sehen", "Steuerung", "Gewinn je Woche sehen", "Sieht den Trend „Gewinn / Woche“ (Rechnungen − Lohn − Kraftstoff).", ["master", "chefin"]],
-    ["sonder.plan_mit_auto", "Planung", "Plan: Spalte „mit Auto“ bearbeiten", "Bearbeitet im Wochenplan die Spalte „mit Auto“.", ["kraftstoff", "master", "chefin", "einsatzleiter"]],   // HOTFIX-FLOTTE 11.11 (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles qui écrivent le plan (schreiben.plan)
-    ["sonder.plan_lohnschaetzung", "Planung", "Plan: Stunden und Lohnschätzung sehen", "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.", ["master", "chefin"]],   // G40 (Wilfrid 09.11) : l EL ne voit en aucun cas les salaires
+    ["sonder.plan_mit_auto", "Planung", "Plan: Spalte „mit Auto“ bearbeiten", "Bearbeitet im Wochenplan die Spalte „mit Auto“.", ["kraftstoff", "master", "chefin", "einsatzleiter"]],   // HOTFIX-FLOTTE 11.11 (Proprietaire : « quand le PLANIFICATEUR coche Auto ») : + les rôles qui écrivent le plan (schreiben.plan)
+    ["sonder.plan_lohnschaetzung", "Planung", "Plan: Stunden und Lohnschätzung sehen", "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.", ["master", "chefin"]],   // G40 (Proprietaire 09.11) : l EL ne voit en aucun cas les salaires
     ["sonder.wa_bestaetigen", "Kommunikation", "WhatsApp-Rückmeldungen als Bestätigung setzen", "Übernimmt WhatsApp-Rückmeldungen als Bestätigung.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.fehlendes_geld_buchen", "Kraftstoff", "Fehlendes Geld / Belegverlust buchen", "Bucht fehlendes Geld oder einen verlorenen Tankbeleg.", ["kraftstoff", "master"]],
     ["sonder.alle_postfaecher", "Kommunikation", "Alle Benachrichtigungs-Postfächer sehen", "Sieht die Benachrichtigungen aller Profile.", ["master"]],
@@ -158,6 +163,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
     ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
     ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
+    ["lohn.urlaubkuerzung_entscheiden", "Lohn", "Kürzung des Urlaubsanspruchs entscheiden", "Sieht im Lohn-Monat den Vorschlag „Urlaubsanspruch kürzen wegen unbezahlter Abwesenheit“ und entscheidet: Kürzung anwenden (Tage änderbar, Grund) oder nicht kürzen. Ohne dieses Recht: kein Vorschlag, keine Kürzung.", ["master", "lohn"]],   // P48 (train 42) : texte et standard = 20261113433310 (B5) ; la GF s'y ajoute sous l'interrupteur de B5 (433790), voir urlaubKuerzungGfAn en fin de fichier
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 
@@ -168,11 +174,13 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
-  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen",
+  "lohn.urlaubkuerzung_entscheiden",   // P48 : jugé par la garde de B5 (20261113433310)
+  "ln.sakra_aendern",   // P94 : jugé par ln_sakra_fassung_grund (20261113433490)
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
-  "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz)
-  "sonder.aufgabe_geben",   // 07.11.2026 (Wilfrid 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
+  "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz", "sonder.josan_ki",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit
+  "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
 ]);
 
@@ -184,12 +192,15 @@ export const SERVER_GEPRUEFT = Object.freeze([
 // rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung (Messung „scharf").
 //   e19 (20261031160500) : c15_e19_urteil → authorize('sonder.chat_alle_abteilungen')
 //   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
+//   e21_02 (train 37, 20261112418650 SICHT-02, eigene Tür — nicht e21) : verlauf_antraege_sicht →
+//       sonder.antraege_alle_sehen und die Entscheidungsrechte der Anträge (UND verlauf:antraege_wie_bildschirm = an)
 export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
-  e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
+  e18_01: Object.freeze(["sonder.koordination_ueber", "sonder.pruefung_aufheben"]), e19: Object.freeze(["sonder.chat_alle_abteilungen"]), e19_01: Object.freeze(["sonder.chat_alle_abteilungen"]),   // e18_01 : D3 (39) T1, 432920 ; e19_01 : e19b 17.11 (20261117110000), écriture du chat d'Abteilung
   // sonder.antrag_tausch : vérifié SANS porte depuis 20261108200000 (team_tausch_dispo_konto) — e21 ne l'ajoute plus ;
   // hors du catalogue client (20261031097000), il n'entre pas non plus dans SERVER_GEPRUEFT.
   e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
     "sonder.woche_abrechnen"]),
+  e21_02: Object.freeze(["sonder.antraege_alle_sehen", "sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub"]),
 });
 
 /** C15 · die Sonderrechte, die der Server bei diesen scharfen Türen prüft (ohne Tür: SERVER_GEPRUEFT). */
@@ -219,10 +230,46 @@ const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
 // La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
 const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 
+// HOTFIX 19.11.2026 · Planung nach Vertrag (hf-vertrag-planung-3) : un droit dont la fonction dort derrière un
+//  interrupteur AUS n'entre au catalogue du code que sous l'interrupteur AN (read_from["planung:vertrag_kontingent_1119"]
+//  = "an"). Il vit HORS de SONDERRECHTE (liste mesurée par les bancs c15 et w4). AUS : rechteKatalog() est celui d'hier,
+//  l'écran de réglage aussi (Stammdaten octet pour octet, t36/e2-stammdaten-gleiches-dom) ; son seul lecteur
+//  (kontingentZelle) rend FREI sans rien lire. La saat (20261119142000) le pose en base dans tous les cas ; RechteMatrix
+//  tait aussi la ligne lue du serveur sous AUS (rechtImSchirm).
+export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
+  ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119142000
+  ["sonder.gf_abteilung_steuerung", "Rechte", "Steuerung je Abteilung (Geschäftsführung)", "Sieht oben in jedem Menü einer Abteilung (außer Disposition und Kommunikation) deren Lage, Aufgaben, Ziele und Berichte. Nur lesen. Wirkt erst mit dem Schalter gf:abteilung_steuerung_1119.", ["chefin"], "gf:abteilung_steuerung_1119"],   // T45.5 (19.11.2026) : lecteur modules/koordination/gfAbteilungSteuerung.js (darfGfSteuerung, rechtOderStandard) ; saat 20261119191000 ; AUS = écran des droits d'hier
+  ["sonder.tagesbericht_stand", "Qualität", "Tagesbericht-Stand sehen und erinnern", "Sieht je Büro-Person, welche Tage im Tagesbericht offen sind (nur Daten, nie Text, Status oder Uhrzeit), und erinnert die Person über das Dispo-Team. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:erinnerung.", ["master", "chefin", "qm"], "tagesbericht:erinnerung"],   // Tagesbericht lot 5 (A12, ordre direct du propriétaire 24.11.2026) : lecteur modules/tagesbericht/schalter.js (darfTagesberichtStand, rechtOderStandard) ; saat 20261124230000 (geschaeftsfuehrung, qualitaetsmanagement, administrator — décision écrite du propriétaire 25.11 « gf qm admin », TB.2) ; AUS = écran des droits d'hier ; droit neuf soumis à M3
+  ["sonder.tagesbericht_lernen_entscheiden", "Qualität", "Tagesbericht-Lernvorschläge entscheiden", "Entscheidet über die Vorschläge des Tagesberichts (ein Text, der in einer Funktion wiederkehrt): als feste Aufgabe übernehmen oder mit Grund ablehnen. Nur zusammen mit dem Vollzugriff der Leitung. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:lernen.", ["master", "chefin"], "tagesbericht:lernen"],   // Tagesbericht G3 (Lernen, concept v7 §4 G) : jugé par le serveur seul (tagesbericht_lernen_konto, hat_recht_fuer ; le client suit darf_entscheiden) ; saat 20261125230000 (geschaeftsfuehrung, administrator) ; remplace le nom de rôle en dur (Rechte-Regel ③, M8 12:05Z §5) ; AUS = écran des droits d'hier
+  ["sonder.ln_mail_senden", "Leistungsnachweise", "LN per E-Mail versenden", "Versendet freigegebene Leistungsnachweise per E-Mail (Microsoft) und ordnet unterschriebene Rückläufer zu. Nur freigegebene LN gehen raus. Wirkt erst mit dem Schalter ln:mail_ms_1203.", ["lnb", "chefin", "master"], "ln:mail_ms_1203"],   // M12 (03.12) OF-2 : 20261203001200
+].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
+export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
+export function rechtImSchirm(recht) {
+  const k = RECHT_HINTER_SCHALTER[recht];
+  if (!k) return true;
+  try { return schalterAn(k) === true; } catch { return false; }
+}
+// 22.11.2026 · M8 n°998 (E2 de n°826 ; t41 VW-04 0e086a6f3a non repris) — un droit de LECTURE du serveur que le client lit
+//  (medizinSicht.liestGesundheit) sans l'avoir au catalogue du code : standardRollen() rendait null, rechteVorschau() et
+//  l'écran sans catalogue serveur l'oubliaient. Texte = 20261028030000 l.1268 (art lesen) ; standard = les porteurs du
+//  serveur (semis 040700 + 030100, baseline prod : administrator, geschaeftsfuehrung, verwaltung, teamleiter,
+//  einsatzleiter). Au catalogue SEULEMENT sous read_from["rechte:gesundheit_lesen_katalog_1122"] = "an" : AUS, le
+//  catalogue d'hier octet pour octet. HORS de RECHT_HINTER_SCHALTER : RechteMatrix montre déjà la ligne du serveur, AUS
+//  comme AN. Table lue : aucun droit effectif ne change. Table PAS lue (démarrage, échec) : sous AN, hatRecht retombe sur
+//  ce standard au lieu de GESUNDHEIT_REPLI (medizinSicht.js) — + teamleiter, einsatzleiter, comme le serveur. D'où la clé.
+//  Fiche : docs/schalter/rechte-gesundheit-lesen-katalog-1122.md.
+export const GESUNDHEIT_KATALOG_SCHALTER = "rechte:gesundheit_lesen_katalog_1122";
+export const LESERECHTE_HINTER_SCHALTER = Object.freeze([
+  Object.freeze({ recht: "personal.gesundheit_lesen", gruppe: "Personal & Kosten", label: "Gesundheitsunterlagen lesen",
+    erklaerung: "Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.",
+    standard: Object.freeze(["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"]), schalter: GESUNDHEIT_KATALOG_SCHALTER }),
+]);
+const leserechtAn = (s) => { try { return schalterAn(s.schalter) === true; } catch { return false; } };
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
-  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });
+  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: sonderStandard(s), unentziehbar: ["master"] });   // sonderStandard : fin de fichier (FAUTE-A2-droits-03)
+  for (const s of SONDERRECHTE_HINTER_SCHALTER) if (rechtImSchirm(s.recht)) k.push({ recht: s.recht, gruppe: s.gruppe, label: s.label, erklaerung: s.erklaerung, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });   // HOTFIX 19.11 (Planung nach Vertrag) : AUS = le catalogue d'hier
   for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
     k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
       erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
@@ -246,6 +293,7 @@ export function rechteKatalog() {
       erklaerung: `Liest und schreibt Mitteilungen zum Thema „${label}“.`,
       standard: ALLE_PROFILE.filter((p) => (ROLE_TOPICS[p] || []).includes(t)), unentziehbar: [] });
   }
+  for (const s of LESERECHTE_HINTER_SCHALTER) if (leserechtAn(s)) k.push({ recht: s.recht, art: "lesen", gruppe: s.gruppe, label: s.label, erklaerung: s.erklaerung, standard: [...s.standard], unentziehbar: [] });   // n°998 : AUS = le catalogue d'hier
   return k;
 }
 
@@ -260,4 +308,33 @@ export function standardMatrix() {
   const m = Object.fromEntries(DROLES_MIT_MA.map((d) => [d, new Set()]));
   for (const e of rechteKatalog()) for (const d of e.standard) if (m[d]) m[d].add(e.recht);
   return m;
+}
+
+// ============================================================
+//  FAUTE-A2-droits-03 · 13.11.2026 (M2.a2-droits, porté par M2.s-droits37, ordre M1)
+//  `sonder.verdienst_eigen` n'a AUCUN lecteur (aucun écran, aucune garde serveur) :
+//  son Haken ne fait rien. Le label et l'erklaerung le disent (partie 2, train 38) : texte neuf dans la table
+//  rechte_katalog par la migration de TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs) ; bloc W4 de 030000 byte-égal.
+//  Son STANDARD reste ["mitarbeiter"] (= la saat 20261028030000, parité Alt = Neu
+//  des bancs w4) tant que l'interrupteur est AUS. AN (read_from
+//  ["rechte:verdienst_eigen_leer"] = "an") : standard [] (= la décision ② de
+//  20261028030100, hors prod). Seul effet : le repli du code (rechte.js
+//  hatRecht/rollenMitRecht, droits pas encore lus) et la marque « Standard » de
+//  l'éditeur ne donnent plus ce droit au Mitarbeiter. Personne ne perd un écran.
+//  Fiche : docs/schalter/rechte-verdienst-eigen-leer.md.
+// ============================================================
+import { schalterAn } from "./schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
+export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
+function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
+// P48 · 14.11.2026 (train 42, M2.a2-droits) : lohn.urlaubkuerzung_entscheiden est AUSSI à la Geschäftsführung
+//  (433790, GF-05) — mais seulement interrupteur de B5 AN (read_from["lohn:urlaub_kuerzung_entscheidung"] = "an"),
+//  comme le serveur. AUS : standard [master, lohn] = 433310, octet pour octet. Rien n'est retiré à personne.
+export const URLAUB_KUERZUNG_RECHT = "lohn.urlaubkuerzung_entscheiden";
+export const URLAUB_KUERZUNG_SCHALTER = "lohn:urlaub_kuerzung_entscheidung";
+function urlaubKuerzungGfAn() { try { return schalterAn(URLAUB_KUERZUNG_SCHALTER) === true; } catch { return false; } }
+function sonderStandard(s) {
+  if (s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn()) return [];
+  if (s.recht === URLAUB_KUERZUNG_RECHT && urlaubKuerzungGfAn()) return [...new Set([...s.standard, "chefin"])];
+  return [...s.standard];
 }

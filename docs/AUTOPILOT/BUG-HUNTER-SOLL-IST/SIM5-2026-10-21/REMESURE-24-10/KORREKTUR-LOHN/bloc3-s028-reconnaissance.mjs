@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KORREKTUR-LOHN · BLOC 3 — S028, RECONNAISSANCE AVANT TOUT GESTE
 //
-//  MANDAT. Wilfrid, 25.10 : « Fait s028 tu as mon approbation.. u dois faire tt
+//  MANDAT. Proprietaire, 25.10 : « Fait s028 tu as mon approbation.. u dois faire tt
 //  ce que u as a faire / U as ma signature » et « u peux semer ds le staging
 //  pour faire tes test ». C'est la seule raison pour laquelle j'ouvre ici un
 //  compte qui n'est pas le mien : sans ce mot, mon cadre me l'interdit.
@@ -114,7 +114,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-bloc3-s028-reconnaissance-v1", ligne: "KORREKTUR-LOHN",
     konto_ouvert: COMPTE, konto_habituel: "p-rolle-lohn",
-    mandat: "Wilfrid, 25.10 : « Fait s028 tu as mon approbation.. u dois faire tt ce que u as a faire / U as ma signature ». Sans ce mot je n'ouvre aucun compte qui n'est pas le mien",
+    mandat: "Proprietaire, 25.10 : « Fait s028 tu as mon approbation.. u dois faire tt ce que u as a faire / U as ma signature ». Sans ce mot je n'ouvre aucun compte qui n'est pas le mien",
     avis_a_S1: `j'ai ouvert ${COMPTE} le 25.10 (voir t0). Le refresh token Supabase tourne à chaque chargement (porte-s3.mjs:63) : si une session S1 était vivante sur ce compte, elle devra se reconnecter. Ma session a été la plus courte possible et n'a RIEN écrit`,
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
     ce_que_cette_passe_fait: "une RECONNAISSANCE, sans aucune écriture : le droit d'écrire, les prises de la ligne de poste, et le mur des qualifications s'il se dit à l'affectation",

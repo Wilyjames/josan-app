@@ -1,0 +1,22 @@
+{
+ "master-voll": {
+  "laenge": 3215,
+  "sha": "3c8ff575e8b83dc9bb35053009f80b9a7dd01df59764e73193282a8587640695"
+ },
+ "master-leer": {
+  "laenge": 2966,
+  "sha": "2a1d8857e165292fc4d6c8a343d3013afd59f3750778aa5fc653da202a132ee7"
+ },
+ "lohn-voll": {
+  "laenge": 2545,
+  "sha": "042b16e621730835381e5f8454c0819b54956f12324d111bac903cd3744748ef"
+ },
+ "buero-voll": {
+  "laenge": 2545,
+  "sha": "042b16e621730835381e5f8454c0819b54956f12324d111bac903cd3744748ef"
+ },
+ "einsatzleiter-voll": {
+  "laenge": 2545,
+  "sha": "042b16e621730835381e5f8454c0819b54956f12324d111bac903cd3744748ef"
+ }
+}

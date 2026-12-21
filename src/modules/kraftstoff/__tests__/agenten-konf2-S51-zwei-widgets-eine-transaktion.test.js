@@ -32,7 +32,7 @@
 //     section KRAFTSTOFF & TANKBELEGE du Kasten est vide — quelle que soit la
 //     réparation.
 //
-//  ⑤ Et la DÉCISION n°7 de Wilfrid (05.09, ENTSCHEIDUNGEN-26 · A) — « garder
+//  ⑤ Et la DÉCISION n°7 de Proprietaire (05.09, ENTSCHEIDUNGEN-26 · A) — « garder
 //     le Kraftstoff-Konto, l'afficher AUSSI dans Rückzahlungen » — qui tranche
 //     le `offen` ① de 51.fix.json : l'écart de 12,57 € se lit désormais des
 //     deux côtés, sans devenir une seconde créance.

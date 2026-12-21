@@ -1,5 +1,5 @@
 // ============================================================
-//  WegToleranzEinstellung — ORDRE DE WILFRID (24.10.2026, Wortlaut) :
+//  WegToleranzEinstellung — ORDRE DE PROPRIETAIRE (24.10.2026, Wortlaut) :
 //  « quand on calcule le Verbrauch par rapport au kilomètre et au prix de
 //    l'essence, on peut par exemple ajouter 5% sur le trajet. Et ce n'est
 //    pas encore paramétrable alors que je t'ai demandé de le faire. »

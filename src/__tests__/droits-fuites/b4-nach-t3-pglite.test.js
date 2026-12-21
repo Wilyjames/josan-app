@@ -43,7 +43,9 @@ beforeAll(async () => {
   //  T4 (Ma-4) : comme le miroir, le type porte son id KV (source_key) et sa catégorie KV (daten) ; l'enum seul ne fait plus foi.
   await q(`insert into public.dokument_typen (id, name, kategorie, warnung_tage, source_key, daten) values ($1, 'G25 (DF4)', 'medizinisch', '{30}', 'df4-g25', '{"kategorie":"medizinisch"}'),
     ($2, 'Erste Hilfe (DF4)', 'sonstiges', '{30}', 'df4-eh', '{"kategorie":"sonstiges"}')`, [UUID.tmed, UUID.tfrei]);
-  await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $3, $4, current_date + 30), ($2, $3, $5, current_date + 30)",
+  //  JOUR DE BERLIN (bancs datés, A.q-waechter, 11.11.2026) : dokumente_ablauf_pruefen compte au jour de Berlin (301000) ;
+  //  `current_date` (session UTC) donnait J-29 entre 00:00 et 02:00 Berlin. Même assertion, échéance posée au jour de Berlin.
+  await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $3, $4, (now() at time zone 'Europe/Berlin')::date + 30), ($2, $3, $5, (now() at time zone 'Europe/Berlin')::date + 30)",
     [UUID.dmed, UUID.dfrei, UUID.bert, UUID.tmed, UUID.tfrei]);
   // les destinataires de benachrichtige_rolle (profiles.rolle)
   await q("update public.profiles set rolle = 'einsatzleiter' where id = $1", [sub("einsatzleiter")]);

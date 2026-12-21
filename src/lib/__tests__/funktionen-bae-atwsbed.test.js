@@ -1,5 +1,5 @@
 // ============================================================
-//  07.10.2026 — Wilfrid, mot pour mot : « BE ( Bahnerder ) doit etre BAE et
+//  07.10.2026 — Proprietaire, mot pour mot : « BE ( Bahnerder ) doit etre BAE et
 //  ATWS -B doit etre ATWS -BED ».
 //
 //  LE SIGLE CHANGE, LE CODE NON. 250 et 400 portent la paie, les taux, le

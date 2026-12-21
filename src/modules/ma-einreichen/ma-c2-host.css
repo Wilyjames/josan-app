@@ -71,7 +71,7 @@
 .maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date][aria-invalid="true"]{box-shadow:none}
-/* FIX-TEAM 09.11 (Wilfrid, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
+/* FIX-TEAM 09.11 (Proprietaire, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
    ① la feuille défile tout entière (contenu ≈ 1040 px pour ≈ 570 visibles) : l'en-tête « Anträge & Belege » + × reste COLLÉ en haut (sticky, comme .sh-h de la
    maquette), il ne part plus sous le bord ; ② les tuiles « Häufig » sont les cartes teintées de la maquette (dégradé de leur couleur, icône pleine 44, texte à gauche). */
 .maapp .ma-c2-hote .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;background:inherit;padding-top:var(--sp-1)}
@@ -99,3 +99,14 @@
 /* Audit 11.11 — Vorschuss : le champ Betrag prend toute la largeur, le « € » reste collé à sa droite (avant : champ étroit, « € » flottant à côté). */
 .maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag){display:flex;align-items:center;gap:var(--sp-2)}
 .maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag)>input{flex:1 1 auto;min-width:0}
+/* T40 (ajout M4) — « Änderung beantragen » dans la feuille Gesendet : le geste vient de
+   l'écran Anträge, où `.btn-ghost` a sa forme ; la palette MA ne connaît pas cette classe,
+   le bouton se lisait donc comme du texte nu collé au bord (capture nav37 p1-m5). Sa ligne
+   `.mx-sub` lui rend la marge de la carte ; ici il reprend la forme d'un bouton de la palette. */
+.maapp .ma-c2-hote .mx-sub-aenderung{flex-direction:column;gap:var(--sp-2)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost{align-self:flex-start;min-height:var(--mx-ziel);padding:0 var(--sp-4);border:calc(var(--sp-1)/4) solid var(--linie);border-radius:var(--sp-3);background:transparent;color:var(--tx-body)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost:disabled{opacity:.5}
+/* ma-audit-fix-1208 (capture 1280, Vorschuss) : un refus long dans le pied (#wferr) écrasait le bouton d'envoi
+   (« Vorschuss beantragen » coupé sur deux lignes hors du bouton) ; le bouton garde sa largeur, le texte se replie. */
+.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden]){flex:1 1 0;min-width:0}
+.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden])+.mx-btn{flex:none}

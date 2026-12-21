@@ -6,7 +6,7 @@
 //  « la promesse est REvisitee, pas visitee », « le Service Worker n'est jamais
 //  enregistre depuis index.html », « figer une URL hachee dans KERN serait une
 //  faute active car addAll est tout-ou-rien ». Trois raisons, aucune mesure.
-//  Wilfrid n'accepte plus un verdict rendu a la lecture : on ne relit donc
+//  Proprietaire n'accepte plus un verdict rendu a la lecture : on ne relit donc
 //  rien, on JOUE les deux demarrages hors ligne qui existent vraiment, avec le
 //  fichier `public/sw.js` LIVRE, execute tel quel dans une coquille feinte.
 //

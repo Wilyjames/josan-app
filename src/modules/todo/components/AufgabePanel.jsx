@@ -49,7 +49,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js"; import { TodoIc } from "../todoIkon.jsx";
 import {
   KOORD_ROLLEN, statusInfo, prioInfo, quelleInfo,
   istUeberfaellig, massgeblicheFrist, todosSortiert,
@@ -99,7 +99,7 @@ function Zeile({ t, gewaehlt, now, onWaehlen }) {
           <StatusChip status={t.status} />
         </span>
         <span className="aufg-z-meta">
-          <span title={tt("Quelle der Aufgabe")}>{q.ic} {clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</span>
+          <span title={tt("Quelle der Aufgabe")}><TodoIc e={q.ic} />{clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</span>
           <span className={`aufg-z-frist${spaet ? " spaet" : ""}`}>
             {spaet ? tt("überfällig") : ""} {fristText(t)}
           </span>
@@ -164,7 +164,7 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
         <div><dt>{tt("Frist")}</dt><dd className={istUeberfaellig(t, now) ? "spaet" : ""}>{fristText(t)}</dd></div>
         <div><dt>{tt("Priorität")}</dt><dd>{tt(prioInfo(t.prioritaet).label)}</dd></div>
         <div><dt>{tt("Verantwortlich")}</dt>
-          <dd>{DROLE_IC[t.besitzerRolle] || ""} {clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</dd></div>
+          <dd><TodoIc e={DROLE_IC[t.besitzerRolle] || ""} />{clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</dd></div>
         <div><dt>{tt("Gegeben von")}</dt><dd>{clean(t.gesetztVon) || clean(t.zugewiesenVon) || tt("niemand — selbst gesetzt")}</dd></div>
         <div><dt>{tt("Baustelle")}</dt><dd>{clean(t.baustelle) || tt("zu ergänzen")}</dd></div>
         <div><dt>{tt("Schicht")}</dt><dd>{clean(t.sid) || tt("zu ergänzen")}</dd></div>
@@ -608,12 +608,12 @@ export default function AufgabePanel({
                     onSchliessen={() => setGewaehlt("")}
                   />
                 )
-                : (
+                : sichtbar.length ? (
                   <div className="empty aufg-leer aufg-leer-detail">
                     <p>{tt("Keine Aufgabe gewählt.")}</p>
-                    <p className="empty-grund">{tt("Links eine Zeile wählen — sie öffnet sich hier in voller Breite.")}</p>
+                    <p className="empty-grund">{tt("Eine Zeile der Liste wählen — sie öffnet sich hier.")}</p>{/* BA-07 F1 : le detail est sous la liste au telephone, pas de links ; une liste vide n a rien a choisir */}
                   </div>
-                )}
+                ) : null}
             </div>
           </div>
         )}

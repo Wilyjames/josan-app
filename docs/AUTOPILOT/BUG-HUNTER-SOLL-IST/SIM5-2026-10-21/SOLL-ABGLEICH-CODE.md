@@ -1,6 +1,6 @@
 # SIM5-2026-10-21 · Rapprochement des règles — fixture ⇄ code Josan ⇄ Wortlaut
 
-> ⚠ **Document retiré du périmètre O2** par Wilfrid (`CONSIGNES-SIM5.md`,
+> ⚠ **Document retiré du périmètre O2** par Proprietaire (`CONSIGNES-SIM5.md`,
 > commit `8430e14ac`, 21.10.2026) : « Le rapprochement des règles reste porté
 > par la ligne de mesure S1, qui le joue à l'écran. Il n'appartient à aucun
 > correcteur. » Ce fichier a été écrit AVANT cet ordre, sous un brief depuis
@@ -213,13 +213,13 @@ lu (`ausbildung`, `psa_kleidung` dans `KAT_LABEL`,
 à l'octet : le commentaire du code (« une formation profite à tous les
 chantiers suivants ») est une décision de conception déjà écrite, mais
 aucune pièce autorisée (contrat, Wortlaut) ne dit que c'est la règle
-MÉTIER que Wilfrid veut pour CE cas (formation d'un salarié affecté à un
+MÉTIER que Proprietaire veut pour CE cas (formation d'un salarié affecté à un
 chantier précis, dans le cadre d'une mission datée et payée par ce
 chantier). **Ce n'est pas corrigé ici** — c'est un écart potentiel entre ce
 que la fixture suppose (coût direct) et ce que le code fait (coût général) :
 si la mesure d'écran (S123/S124/S125, Rentabilität de B) confirme que
 `kostenAusSchulungen`/`psaBestellungLiefern` posent bien `baustelle:null` en
-pratique, l'écart se classe `SOLL_TO_DECIDE`, pas `FAILED` — Wilfrid tranche
+pratique, l'écart se classe `SOLL_TO_DECIDE`, pas `FAILED` — Proprietaire tranche
 si la formation/le PSA d'un salarié doit porter directement sur SON chantier
 du jour, ou rester un coût socialisé.
 
@@ -309,4 +309,4 @@ puisque `checkinBuchen`/`saveIst` n'ont aucune garde de date — seulement
 
 Aucune valeur du Soll (`SOLL-RECALCUL.json`, `02-SOLL-144-ETAPES.json`) n'a
 été modifiée pour produire ce document. Les deux points `SOLL_TO_DECIDE`
-restent ouverts pour Wilfrid.
+restent ouverts pour Proprietaire.

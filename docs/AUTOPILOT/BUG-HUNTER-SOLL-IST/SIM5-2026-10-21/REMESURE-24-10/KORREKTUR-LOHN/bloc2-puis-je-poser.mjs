@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KORREKTUR-LOHN · BLOC 2 — AI-JE LE DROIT DE POSER, MOI ?
 //
-//  Wilfrid m'a signé l'autorisation de semer sur staging et de faire S028.
+//  Proprietaire m'a signé l'autorisation de semer sur staging et de faire S028.
 //  Avant d'ouvrir le compte d'une AUTRE ligne, je vérifie ce que le MIEN peut
 //  faire — parce que la porte des comptes ne refuse pas par formalisme :
 //  « le refresh token Supabase tourne à chaque chargement : deux sessions sur

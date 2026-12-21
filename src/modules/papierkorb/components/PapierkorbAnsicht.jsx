@@ -11,9 +11,9 @@ import { useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { berlinZeit } from "../../../lib/dates.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
-import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND, papierkorbBueroGesperrt, papierkorbBueroVerweigert, PAPIERKORB_BUERO_PROJEKT_SATZ, PAPIERKORB_HINWEIS, PAPIERKORB_ENDGUELTIG_DETAILS } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { papierkorbGanzZurueck } from "../ganz.js";
-import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
+import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigNachziehenWennNoetig, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
 
 // 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
 // logic.js (PAPIERKORB_GRUND) — un composant n'exporte que des composants
@@ -37,7 +37,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
   if (!darfLesen) return null;
 
   async function zurueck(z) {
-    if (!sperren(z.id)) return;
+    if (papierkorbBueroGesperrt((q.data || []).find((x) => x.id === z.id), drole)) { toast(tt(PAPIERKORB_BUERO_PROJEKT_SATZ), "err"); return; } if (!sperren(z.id)) return;   // M9 (03.12) OF-1 : un Büro-Projekt revient par la Leitung seule (garde trg_18d), refusé avant l'appel
     try {
       const r = await wiederherstellen(z.id);
       if (r && r.ok) {
@@ -49,7 +49,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
       if (r && r.ok) [DOKUMENTE_QK, ...papierkorbZielQk(((q.data || []).find((x) => x.id === z.id) || {}).domaene)].forEach((k) => qc.invalidateQueries({ queryKey: k }));   // la fiche revenue dans la liste des Ausgangsdokumente — REVUE R3 : et dans la liste de SON domaine (Projekte, LN, Akten …)
     } catch (e) {
-      toast(String((e && e.message) || e), "err");
+      toast(papierkorbBueroVerweigert(e) ? tt(PAPIERKORB_BUERO_PROJEKT_SATZ) : fehlerKlartext(e), "err");   // M9 (03.12) OF-1 : le refus de la garde trg_18d en clair ; tout autre refus tel quel
     } finally { frei(z.id); }
   }
 
@@ -72,7 +72,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       titel: tt("Endgültig löschen?"),
       gefahr: true,
       text: z.was,
-      details: tt("Dieser Eintrag verlässt den Papierkorb sofort und für immer. Er kommt nicht in die Sicherung der täglichen Purge — die gilt nur für Einträge, die 30 Tage alt geworden sind. Es gibt keinen Weg zurück."),
+      details: tt(PAPIERKORB_ENDGUELTIG_DETAILS),   // AUDIT-FIX modB 08.12 (B01) : la porte archive (20261111302000) — plus « keine Sicherung »
       wort: "LÖSCHEN",
       okLabel: tt("Endgültig löschen"),
     })).catch(() => false); if (!ja) frei(z.id);   // AUDIT 11.11 ② : die Zeile ist gesperrt, solange ihre Frage offen ist (zwei Drücke = zwei Fragen)
@@ -83,7 +83,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       const r = await endgueltig(z.id);
       if (r && r.ok) {
         toast(tt("Endgültig gelöscht") + `: ${z.was}`);
-        try { await papierkorbEndgueltigVerlaufNachziehen(roh, z.was); } catch { /* journal */ }
+        try { await papierkorbEndgueltigNachziehenWennNoetig(r, roh, z.was); } catch { /* journal */ }   // audit ba-16 MA-06 : la garde PK-12 — pas de 2e ligne si la porte neuve l'a écrite là où le poste lit
       } else {
         // `papierkorb_leeren` gibt `found` zurück: false heißt, die Zeile war
         // schon fort (ein zweiter Klick, ein anderer Posten, die Purge).
@@ -91,7 +91,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       }
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
     } catch (e) {
-      toast(String((e && e.message) || e), "err");
+      toast(fehlerKlartext(e), "err");   // Z1 audit-fix 13.12 : pas de message brut
     } finally { frei(z.id); }
   }
 
@@ -101,7 +101,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       {/* QCM K12.8b : der Satz sagt jetzt auch, dass die Frist-Purge täglich
           läuft und eine Sicherung schreibt — und dass der ausdrückliche Griff
           des Administrators das NICHT tut. Beides gehört zur Zusage. */}
-      <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — dieser Griff schreibt keine Sicherung.")}</p>
+      <p className="muted">{tt(PAPIERKORB_HINWEIS)}</p>
       {fehler && <div className="hint orange" role="alert" data-testid="papierkorb-fehler">{fehler} <button type="button" className="btn-ghost sm" data-testid="papierkorb-erneut" disabled={q.isFetching} title={q.isFetching ? tt("Lädt …") : ""} onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>}
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? (fehler ? null : <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>)

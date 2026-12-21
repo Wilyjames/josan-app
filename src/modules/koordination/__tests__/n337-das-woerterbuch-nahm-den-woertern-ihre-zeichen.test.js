@@ -61,7 +61,7 @@
 //  retest porte le chantier de leur relecture piece par piece.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 // 29.09.2026 · D4 — le Morgen-Digest rend la phrase de la REGLE, plus une
@@ -1016,7 +1016,7 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // emise par un composant, sans quoi la sous-chaine ne prouverait rien.
     const COUSUES = [
       "Die Löschung wird im Verlauf protokolliert.",
-      "Marge gesichert",
+      "Restbudget",   // PN-09 (QCM A2) : vorher « Marge gesichert »
       "Nachtrag/Nachträge",
       "zugeordnete Baustelle(n) bleiben bestehen",
       "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.",

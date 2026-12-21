@@ -34,4 +34,4 @@ Bancs CIBLÉS seulement (`npx vitest run <chemin>`), jamais la suite entière.
 Les concepts qui font foi sont les VERSIONS 1 (Wortlaut 274). Le concept smart est revenu à ses SEPT dimensions (Wortlaut 290). Les trente-sept décisions déléguées vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`, chacune avec sa raison et son prix de retour : une mission qui en pose une la cite par son numéro et ne la rediscute pas ; si la mesure lui donne tort, elle le DIT et montre la mesure au lieu d'obéir.
 
 ## Ton rapport final, dans cet ordre
-Branche et sha ; fichiers touchés ; bancs joués avec leurs comptes ; l'api que tu exposes ; ce qui lance chaque règle et qui reçoit son résultat ; les lignes d'hôte à poser (ancre par son texte, avant/après) ; `offen` (ce qui reste une décision de Wilfrid, chacune avec son prix) ; `resume` en prose.
+Branche et sha ; fichiers touchés ; bancs joués avec leurs comptes ; l'api que tu exposes ; ce qui lance chaque règle et qui reçoit son résultat ; les lignes d'hôte à poser (ancre par son texte, avant/après) ; `offen` (ce qui reste une décision de Proprietaire, chacune avec son prix) ; `resume` en prose.

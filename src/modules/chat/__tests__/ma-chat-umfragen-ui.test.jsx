@@ -75,7 +75,7 @@ describe("Umfragen MA · écran", () => {
     expect(baueChatNachricht({ text: "📊 Umfrage: Wann?", umfrageId: "umf-0001" }).umfrageId).toBe("umf-0001");
     expect("umfrageId" in baueChatNachricht({ text: "Hallo" })).toBe(false);
     const ma = lies("../components/MaChatSchichten.jsx");
-    expect(ma).toContain("<UmfrageKarte um={um.von(m.umfrageId)}");
+    expect(ma).toContain("<UmfrageKarte um={umVon(m.umfrageId)}");
     expect(ma).toContain("<UmfrageErstellen tt={tt} onErstellen={umfrageSenden}");
     expect(ma).toContain("&& !m.umfrageId");
     expect(ma).toContain('sendeSchluessel: "umfrage:" + id');

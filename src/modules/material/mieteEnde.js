@@ -17,6 +17,7 @@
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
 import { mieteEndeVon, mieteHinweise, mieteKennzahlen, mieteTag, tageZwischen, istArchiviert } from "./miete.js";
+import { projektEndeLeser } from "./mieteEndeProjekt.js";   // 14.11 · train 42 : la clôture du projet, 3e date (interrupteur AUS)
 
 export const MIETE_NICHT_IM_PLAN_TEXT = "Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären";
 
@@ -37,10 +38,13 @@ export function baustelleArchivTag(stammdaten, name) {
 }
 
 /** Le leser de fin : `ende(b)` (« JJJJ-MM-TT » ou "") et `imPlan(b)`
- *  (au moins un jour planifié), pour un jour `heute` donné. */
-export function mieteEndeLeser(weeks, stammdaten, heute) {
+ *  (au moins un jour planifié), pour un jour `heute` donné.
+ *  14.11 · train 42 : `projekte` est OPTIONNEL. Sans lui — ou l'interrupteur
+ *  de `mieteEndeProjekt.js` AUS — la réponse est celle du 11.11, au jour près. */
+export function mieteEndeLeser(weeks, stammdaten, heute, projekte = null) {
   const plan = mieteEndeVon(weeks);
   const tag = mieteTag(heute);
+  const projektTag = projektEndeLeser(projekte);   // 14.11 · train 42 : la clôture du projet, ou () => ""
   const memo = new Map();
   const ende = (b) => {
     const k = normName(b);
@@ -48,8 +52,10 @@ export function mieteEndeLeser(weeks, stammdaten, heute) {
     const p = plan(b);
     let e = p;
     if (!(p && tag && p >= tag)) {           // le plan porte un jour ≥ aujourd'hui : il l'emporte
-      const a = baustelleArchivTag(stammdaten, b);
-      if (a) e = p && p < a ? p : a;          // la plus ancienne des dates connues
+      // la plus ancienne des dates connues : dernier jour planifié, archive de
+      // la Baustelle, clôture du projet (14.11 · train 42, interrupteur AUS).
+      const bekannt = [p, baustelleArchivTag(stammdaten, b), projektTag(b)].filter(Boolean).sort();
+      e = bekannt.length ? bekannt[0] : "";
     }
     memo.set(k, e);
     return e;

@@ -1,0 +1,273 @@
+{
+ "_quelle": "B2 (17.12) — enchaînement D-LOHN prouvé par le code (schreibt : ligne qui écrit ; liest : ligne qui lit). duplikate : Abläufe de deux lots qui portent le même geste. extern : liens vers ou depuis D5 (lus dans le code).",
+ "duplikate": [
+  {
+   "behalten": "DL.lohn.azkKorrektur",
+   "fusionner_in": "DL.lohn.azkKorrigieren",
+   "grund_de": "même geste lohn.azkKorrigieren (azk.js:113) vu par le lot 1 côté dépôt et par le lot 3 côté écran"
+  },
+  {
+   "behalten": "DL.lohn.azkKorrektur",
+   "fusionner_in": "DL.lohn.azkVormonatHandsetzen",
+   "grund_de": "le Vormonat de l'AZK se pose dans le même écran NachweisTab (lohn.azkVormonatSetzen) ; le lot 2 n'en voit que la question du Grund"
+  },
+  {
+   "behalten": "DL.lohn.azkEinstellungenPflegen",
+   "fusionner_in": "DL.lohn.azkEinstellungSetzen",
+   "grund_de": "même écriture AZK_EINSTELLUNGEN_KEY (azkEinstellungen.js:92)"
+  },
+  {
+   "behalten": "DL.lohn.azkEinstellungenPflegen",
+   "fusionner_in": "DL.lohn.azkAuszahlungEinstellen",
+   "grund_de": "lohn.azkAuszahlungSetzen est déjà un pas de azkEinstellungenPflegen"
+  },
+  {
+   "behalten": "DL.lohn.klaerungFall",
+   "fusionner_in": "DL.lohn.klaerungsfall",
+   "grund_de": "même Klärungsfall (klaerung.js : anlegen, fragen, geklärt, freigeben) vu depuis l'écran KlaerungTab"
+  },
+  {
+   "behalten": "DL.lohn.klaerungFall",
+   "fusionner_in": "DL.lohn.klaerungsfallAnlegen",
+   "grund_de": "numéro et miroir serveur du même Klärungsfall (lohn_klaerung_nummer_vergeben, kvs_lohn)"
+  },
+  {
+   "behalten": "DL.lohn.freigabe",
+   "fusionner_in": "DL.lohn.lohnFreigeben",
+   "grund_de": "même lohn.freigeben (repository.js:627) vu depuis LohnBereich.jsx:813"
+  },
+  {
+   "behalten": "DL.lohn.konditionSetzen",
+   "fusionner_in": "DL.lohn.konditionGueltigAbSetzen",
+   "grund_de": "même LOHN_KONDITIONEN_KEY (repository.js:906) depuis KonditionenGueltigAb.jsx"
+  },
+  {
+   "behalten": "DL.lohn.konditionSetzen",
+   "fusionner_in": "DL.lohn.konditionZuruecknehmen",
+   "grund_de": "Rücknahme de la même Kondition datée (repository.js:956)"
+  },
+  {
+   "behalten": "DL.lohn.konditionenPflegen",
+   "fusionner_in": "DL.lohn.konfigSetzen",
+   "grund_de": "lohn.konfigSetzen est déjà un pas de konditionenPflegen (LohnBereich.jsx:2040)"
+  },
+  {
+   "behalten": "DL.lohn.konditionenPflegen",
+   "fusionner_in": "DL.lohn.vmaRegelSetzen",
+   "grund_de": "lohn.vmaRegelSetzen est déjà un pas de konditionenPflegen (LohnBereich.jsx:2225)"
+  },
+  {
+   "behalten": "DL.lohn.konditionenPflegen",
+   "fusionner_in": "DL.lohn.zuschlagSatzEintragen",
+   "grund_de": "lohn.zuschlagSatzEintragen est déjà un pas de konditionenPflegen (ZuschlagSaetze.jsx:51)"
+  },
+  {
+   "behalten": "DL.lohn.nachweisAusgeben",
+   "fusionner_in": "DL.lohn.nachweisErzeugt",
+   "grund_de": "la trace et la cloche nachweis_erzeugt (repository.js:1026) sont la fin du même geste PDF"
+  },
+  {
+   "behalten": "DL.lohn.pruefAnomalien",
+   "fusionner_in": "DL.lohn.pruefassistentMelden",
+   "grund_de": "même useLohnPruefMelden (PruefassistentPanel.jsx:101)"
+  },
+  {
+   "behalten": "DL.lohn.monatAbschluss",
+   "fusionner_in": "DL.lohn.monatsabschlussSchliessen",
+   "grund_de": "côté serveur (kvs_monatsabschluss, garde) du même abschluss.monatSchliessen (LohnBereich.jsx:1319)"
+  },
+  {
+   "behalten": "DL.lohn.vorschussAbziehen",
+   "fusionner_in": "DL.antraege.vorschussAbzug",
+   "grund_de": "même coupe du Vorschuss (mois visé lohnAuditFix1208.js:21, plafond abzugVerfuegbar, issue Folgemonat)"
+  },
+  {
+   "behalten": "DL.lohn.kraftstoffAbzugEntscheiden",
+   "fusionner_in": "DL.lohn.kraftstoffAbzugBestaetigen",
+   "grund_de": "garde serveur (lohndroits_d6, folgemonat_buchen) du même geste Kraftstoff-Lohnabzug"
+  },
+  {
+   "behalten": "DL.lohnsaetze.stundensaetzeSpeichern",
+   "fusionner_in": "DL.lohn.stundensatzAendern",
+   "grund_de": "côté serveur (lohnsatz_schreiben, kvs_lohnsaetze) des mêmes Stundensätze"
+  },
+  {
+   "behalten": "DL.lohnsaetze.stundensaetzeSpeichern",
+   "fusionner_in": "DL.lohn.zuschlagSaetzeAendern",
+   "grund_de": "Zuschläge et VMA du même bloc lohnsaetze (kvs_lohnsaetze_voll)"
+  },
+  {
+   "behalten": "DL.lohn.einstellungSetzen",
+   "fusionner_in": "DL.lohneinstellungen.versionAnlegen",
+   "grund_de": "même version datée (einstellungen/repository.js:39 et :53)"
+  },
+  {
+   "behalten": "DL.lohn.abwesenheitHinweise",
+   "fusionner_in": "DL.lohn.krankSiebteWocheWarnen",
+   "grund_de": "même Hinweis krankAbSiebterWoche (AbwesenheitHinweise.jsx:23)"
+  },
+  {
+   "behalten": "DL.lohn.lohnmonatAbrechnen",
+   "fusionner_in": "DL.lohn.abzuegeImLohnmonat",
+   "grund_de": "les Abzüge sont lus et appliqués dans le même calcul du mois (logic.js:746, :902)"
+  }
+ ],
+ "links": [
+  {
+   "von": "DL.lohn.klaerungFall",
+   "nach": "DL.lohn.freigabe",
+   "art": "code",
+   "schreibt": "src/modules/lohn/klaerung.js:510",
+   "liest": "src/modules/lohn/repository.js:602",
+   "signal": "Klärung offen → klaerungSperre bloque la Freigabe ; geklärt → la Freigabe passe"
+  },
+  {
+   "von": "DL.lohn.vorschussEntscheiden",
+   "nach": "DL.lohn.vorschussAbziehen",
+   "art": "code",
+   "schreibt": "src/modules/antraege/repository.js:655",
+   "liest": "src/modules/lohn/components/LohnabzuegeTab.jsx:252",
+   "signal": "glocke vorschuss_genehmigt an dispo:lohn (antraege/repository.js:657)"
+  },
+  {
+   "von": "DL.lohn.vorschussAbziehen",
+   "nach": "DL.lohn.lohnmonatAbrechnen",
+   "art": "code",
+   "schreibt": "src/modules/lohn/components/LohnabzuegeTab.jsx:367",
+   "liest": "src/modules/lohn/logic.js:826",
+   "signal": "abzuege[] du Vorschuss lus par abzuegeJeMitarbeiter"
+  },
+  {
+   "von": "DL.lohn.kraftstoffAbzugEntscheiden",
+   "nach": "DL.lohn.lohnmonatAbrechnen",
+   "art": "code",
+   "schreibt": "src/modules/lohn/components/LohnabzuegeTab.jsx:92",
+   "liest": "src/modules/lohn/logic.js:746",
+   "signal": "Kraftstoff-Abzug bestätigt lu par abzuegeJeMitarbeiter"
+  },
+  {
+   "von": "DL.lohn.fuhrparkAbzugEntscheiden",
+   "nach": "DL.lohn.lohnmonatAbrechnen",
+   "art": "code",
+   "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+   "liest": "src/modules/lohn/logic.js:746",
+   "signal": "décisions Fuhrpark confirmées lues par abzuegeJeMitarbeiter"
+  },
+  {
+   "von": "DL.lohn.freigabe",
+   "nach": "DL.lohn.lohnExport",
+   "art": "code",
+   "schreibt": "src/modules/lohn/repository.js:627",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:841",
+   "signal": "state:lohnfreigabe → istFreiFuerExport"
+  },
+  {
+   "von": "DL.lohn.sammelFreigabe",
+   "nach": "DL.lohn.lohnExport",
+   "art": "code",
+   "schreibt": "src/modules/lohn/sammelfreigabe.js:195",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:841",
+   "signal": "state:lohnfreigabe → istFreiFuerExport"
+  },
+  {
+   "von": "DL.lohn.freigabe",
+   "nach": "DL.lohn.nachweisAusgeben",
+   "art": "code",
+   "schreibt": "src/modules/lohn/repository.js:627",
+   "liest": "src/modules/lohn/components/NachweisSammelPdf.jsx:19",
+   "signal": "Sammel-PDF des seuls Löhne freigegeben"
+  },
+  {
+   "von": "DL.lohn.konditionSetzen",
+   "nach": "DL.lohn.konditionDatiertWirken",
+   "art": "code",
+   "schreibt": "src/modules/lohn/repository.js:906",
+   "liest": "src/modules/lohn/repository.js:908",
+   "signal": "konditionenAnwenden(neuListe) appelé après l'écriture"
+  },
+  {
+   "von": "DL.lohn.lohnExport",
+   "nach": "DL.dateien.lohnExportAblegen",
+   "art": "code",
+   "schreibt": "src/modules/lohn/components/LohnBereich.jsx:253",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:256",
+   "signal": "exportSpur → lohnExportAblegen (lohnexport.js:425)"
+  },
+  {
+   "von": "DL.lohn.monatAbschluss",
+   "nach": "DL.statistik.lohnkostenBeimAbschluss",
+   "art": "code",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "signal": "après la fermeture : lohnkostenBeimAbschluss"
+  },
+  {
+   "von": "DL.lohn.monatAbschluss",
+   "nach": "DL.lohn.ausgleichFolgemonat",
+   "art": "code",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+   "signal": "après la fermeture : lohnAusgleich du mois"
+  },
+  {
+   "von": "DL.lohn.monatsabschlussOeffnen",
+   "nach": "DL.lohn.ausgleichFolgemonat",
+   "art": "code",
+   "schreibt": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172",
+   "liest": "src/modules/lohn/lohnAusgleich.js:51",
+   "signal": "mois wiedergeoeffnet → Ausgleich au Folgemonat"
+  },
+  {
+   "von": "DL.lohn.bueroMonatSchliessen",
+   "nach": "DL.lohn.bueroDatevExport",
+   "art": "code",
+   "schreibt": "src/modules/lohn/buero.js:710",
+   "liest": "src/modules/lohn/components/BueroTab.jsx:524",
+   "signal": "Büro-Monat geschlossen lu avant l'export DATEV (bueroExportOffenBestaetigt)"
+  }
+ ],
+ "extern": [
+  {
+   "von": "DL.abwesenheit.auNachreichen",
+   "nach": "D5.abwesenheit.auFehlt",
+   "art": "code",
+   "schreibt": "src/modules/abwesenheit/logic.js:567",
+   "liest": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:50",
+   "signal": "auVorhanden=true : la relance serveur 3/7/14 jours se retire (fin de D5.abwesenheit.auFehlt)"
+  },
+  {
+   "von": "D5.durchfuehrung.gesammeltFeststellen",
+   "nach": "DL.lohn.lohnRechnen",
+   "art": "code",
+   "schreibt": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:71",
+   "liest": "src/lib/woche.js:46",
+   "signal": "setDurchfuehrung → einsatzWeltGeaendert(\"durchfuehrung\") : le Lohn se recalcule"
+  },
+  {
+   "von": "DL.lohn.pruefAnomalien",
+   "nach": "D5.zustand.sinneFaktenMelden",
+   "art": "code",
+   "schreibt": "src/modules/zwillingZustand/lohnPruefung.js:36",
+   "liest": "src/modules/zwillingZustand/assistenten.js:414",
+   "signal": "useSinnMelden(\"lohn_pruefung\") → assistentAbgleichen : Fakt dans la file du jumeau"
+  }
+ ],
+ "soll": [
+  {
+   "von": "D5.antraege.tauschPruefen",
+   "nach": "DL.lohn.vorschussEntscheiden",
+   "anschluss_de": "Der Befund zum Vorschussantrag (appZwilling.js:170) als Ereignis an die Entscheidung geben; heute nur Anzeige."
+  },
+  {
+   "von": "D5.zeitbefund.gesammeltFreigeben",
+   "nach": "DL.lohn.lohnRechnen",
+   "anschluss_de": "Freigegebene Ist-Zeit als Ereignis für die Neuberechnung melden (heute nur über das Neuladen der Welt)."
+  },
+  {
+   "von": "DL.lohnmonat.schreibversuchGeschlossen",
+   "nach": "DL.lohn.monatsabschlussOeffnen",
+   "anschluss_de": "Abgewiesener Schreibversuch als Glocke an Lohn: Monat öffnen oder Folgemonat (heute nur Fehlermeldung)."
+  }
+ ],
+ "anschluss": []
+}

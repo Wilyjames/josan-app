@@ -4,7 +4,7 @@
 //  passait sur la liste de Team. Le suivi d'un Antrag vit dans Team > Für dich > Gesendet : retirée des écrans MA.
 //   ① beifahrerMitarbeiterBand({ …, ohneAntrag: true }) écarte la phrase, garde les autres ; sans l'option, rien ne
 //      change ; la coque MA (App.jsx) passe ohneAntrag ;
-//   ② sonde (scripts/css-mobil/ma-antrag-pille.mjs, monde démo dorian-hellmann + milan-alder — un Antrag en attente
+//   ② sonde (scripts/css-mobil/ma-antrag-pille.mjs, monde démo enno-sandmark + sverre-morgental — un Antrag en attente
 //      chacun —, six onglets, 390/1440, clair/sombre) : 0 ;
 //   ③ mutants : option retirée → la phrase revient ; relevé du mutant (phrase remise dans la bande) rouge.
 // ============================================================

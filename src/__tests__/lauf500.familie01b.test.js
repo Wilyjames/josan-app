@@ -72,8 +72,8 @@ beforeEach(() => {
 describe("S002 · équipe mixte SAKRA/BÜP", () => {
   it("les deux fonctions coexistent dans la même Schicht, chacune reconnue", () => {
     const w = woche([baustelle({ team: [
-      ["300 SAS", "Timon Neuber"], ["300 SAS", "Milan Alder"],
-      ["325 BÜP", "Dorian Hellmann"], ["325 BÜP", "Fabian Nack"]] })]);
+      ["300 SAS", "Linus Tannreich"], ["300 SAS", "Sverre Morgental"],
+      ["325 BÜP", "Enno Sandmark"], ["325 BÜP", "Arvid Brachfeld"]] })]);
     expect([...new Set(eins(w).map((e) => e.funktion))].sort()).toEqual(["300 SAS", "325 BÜP"]);
   });
   // Wortlaut 04.08 : « pas de fonction sans code ». Une saisie hors catalogue
@@ -92,11 +92,11 @@ describe("S002 · équipe mixte SAKRA/BÜP", () => {
 describe("S003 · Baustelle de nuit avec qualifications différentes", () => {
   it("une Schicht qui franchit minuit compte ses heures, jamais un négatif", () => {
     const w = woche([baustelle({ uhrzeit: "22:00-06:00",
-      team: [["300 SAS", "Timon Neuber"], ["100 SI", "Anna Muster"]] })]);
+      team: [["300 SAS", "Linus Tannreich"], ["100 SI", "Anna Muster"]] })]);
     for (const e of eins(w)) expect(e.net).toBeGreaterThan(0);
   });
   it("l'horaire de nuit reste exploitable pour la Bereitschaft", () => {
-    expect(check(bereit(woche([baustelle({ uhrzeit: "22:00-06:00", team: [["300 SAS", "Timon Neuber"]] })])), "zeit").ok).toBe(true);
+    expect(check(bereit(woche([baustelle({ uhrzeit: "22:00-06:00", team: [["300 SAS", "Linus Tannreich"]] })])), "zeit").ok).toBe(true);
   });
 });
 
@@ -227,7 +227,7 @@ describe("S015 · Team vom Vortag repris puis modifié", () => {
 });
 
 describe("S016 · début avancé de 2 heures", () => {
-  it("l'horaire change → la Bestätigung TIENT (ordre de Wilfrid du 22.10, 15 h 12) ; la Baustelle, elle, redemande", async () => {
+  it("l'horaire change → la Bestätigung TIENT (ordre de Proprietaire du 22.10, 15 h 12) ; la Baustelle, elle, redemande", async () => {
     // Avant le 22.10, l'heure avancée repassait orange. L'ordre (famille
     // clause 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une
     // Bestätigung — rien à re-signer, le Mitarbeiter voit le nouvel horaire.

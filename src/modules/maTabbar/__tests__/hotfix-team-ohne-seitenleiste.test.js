@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · HOTFIX (Wilfrid, capture du bureau) — « la barre verticale de nav bleue doit se ausblenden quand on est dans Team ».
+//  09.11.2026 · HOTFIX (Proprietaire, capture du bureau) — « la barre verticale de nav bleue doit se ausblenden quand on est dans Team ».
 //  Au bureau, dans Team (.mx-team-dk), le menu de gauche glisse hors de l'écran (liseré de --sp-1), revient au survol ou au
 //  clavier (focus VISIBLE : le clic sur « Team » ne le retient pas) ; la colonne ne lui réserve plus 232 px. Ailleurs : inchangé.
 //  Mutant : avec :focus-within, le clic sur « Team » laisse le menu ouvert — le banc l'interdit.
@@ -13,7 +13,7 @@ const block = css.slice(css.indexOf("HOTFIX 09.11"));
 describe("HOTFIX 09.11 · Team au bureau sans le menu de gauche", () => {
   it("dans Team (≥ 1024 px) : le menu glisse hors de l'écran, la colonne ne garde que le liseré", () => {
     expect(block).toContain("@media (min-width:1024px){\n  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}");
-    // 09.11 (Wilfrid : « ausblenden n'est pas normal » — capture du menu à moitié sorti) : AUCUNE animation, jamais d'état intermédiaire
+    // 09.11 (Proprietaire : « ausblenden n'est pas normal » — capture du menu à moitié sorti) : AUCUNE animation, jamais d'état intermédiaire
     expect(block).not.toMatch(/transition/);
     expect(block).toContain(".maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}");
   });

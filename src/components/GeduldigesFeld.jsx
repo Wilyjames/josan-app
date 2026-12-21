@@ -1,7 +1,7 @@
 // ============================================================
 //  GeduldigesFeld — LE CHAMP QUI ATTEND LA FIN DU MOT.
 //
-//  Wortlaut 249 (29.09.2026, Wilfrid, capture du Wochenplan KW 40) : « quand
+//  Wortlaut 249 (29.09.2026, Proprietaire, capture du Wochenplan KW 40) : « quand
 //  on veut ecrire un nom au spalte abgerechnet als ca met directement l
 //  erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca
 //  propose le dit nom sur sa liste deroulante.. » — cinq refus pour cinq
@@ -16,7 +16,7 @@
 //
 //   2. IL PROPOSE PENDANT LA FRAPPE. Les valeurs connues passent dans un
 //      `<datalist>` filtré sur ce qui est tapé. C'est la moitié de la phrase
-//      de Wilfrid, et c'est elle qui fait du champ autre chose qu'un piège :
+//      de Proprietaire, et c'est elle qui fait du champ autre chose qu'un piège :
 //      le nom cherché arrive AVANT que la porte ait à dire non.
 //
 //   3. IL NE JUGE QU'UNE VALEUR COMPLÈTE. `pruefen` n'est jamais appelée
@@ -63,6 +63,7 @@ export default function GeduldigesFeld({
   refusAussen = "",
   ankerName = "",
   sichern = false,   // PERF 03.11 : envoi aussi au démontage, en arrière-plan et après une pause (hooks/useEntwurfSicherung.js)
+  sperrGrund = "",   // HOTFIX TREFFPUNKT (03.12, M9) : pourquoi le champ est fermé par un DROIT (clé de tt()) — dit sous le champ, en clair
   pauseMs = 0, entwurf = null,   // LOT K 2 (11.11.2026) : une saisie REFUSÉE par le magasin (collision) que l'hôte rend au champ — le texte reste, la valeur relue du serveur devient `extern`, et la sortie du champ ou Entrée la renvoie
   ...rest
 }) {
@@ -105,6 +106,10 @@ export default function GeduldigesFeld({
   // ce qu'on lui demande.
   const rohMotif = zustand.refus || (refusAussen ? String(refusAussen) : "");
   const motifSichtbar = rohMotif ? tt(rohMotif) : "";
+  // HOTFIX TREFFPUNKT (03.12, propriétaire : « quand on écrit ça ne donne pas ») : un champ fermé par un droit
+  // ne disait son motif que dans le `title` — invisible au téléphone : on tapait, rien ne venait, sans un mot.
+  // `sperrGrund` n'est dit que si le champ est VRAIMENT fermé (readOnly ou disabled) ; ouvert, rien ne change.
+  const sperrText = sperrGrund && (rest.readOnly || rest.disabled) ? tt(String(sperrGrund)) : "";
 
   const handlers = {
     value: zustand.text,
@@ -115,7 +120,7 @@ export default function GeduldigesFeld({
     // WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur (recette kunden-r3) : un champ FERMÉ
     // annonçait « Wird geprüft, wenn das Feld verlassen wird » et écrasait le motif que l'hôte lui
     // passait (« pourquoi tu n'écris pas ») : un refus sans sa raison. Fermé, il garde le title de l'hôte.
-    title: motifSichtbar || (rest.disabled && rest.title ? rest.title : tt("Wird geprüft, wenn das Feld verlassen wird")),
+    title: motifSichtbar || sperrText || (rest.disabled && rest.title ? rest.title : tt("Wird geprüft, wenn das Feld verlassen wird")),
     "data-anker": ankerName || undefined,
     onFocus: (e) => { hatFokus.current = true; if (onFocus) onFocus(e); },
     // r35 B3 : coller / autofill / valeur posée par programme = une valeur entière, jugée tout de suite.
@@ -143,6 +148,7 @@ export default function GeduldigesFeld({
         <datalist id={liste}>{vorschlaegeJetzt.map((v) => <option key={v} value={v} />)}</datalist>
       )}
       {motifSichtbar && <span className="gf-refus" role="alert">{motifSichtbar}</span>}
+      {!motifSichtbar && sperrText && <span className="gf-hinweis gf-gesperrt" role="note" data-anker={ankerName ? `${ankerName}-gesperrt` : undefined} style={{ display: "block", marginTop: 4, fontSize: "var(--fs-xs)", opacity: 0.8 }}>🔒 {sperrText}</span>}
       {!motifSichtbar && zustand.hinweis && <span className="gf-hinweis" role="status" style={{ display: "block", marginTop: 4, fontSize: "var(--fs-xs)", opacity: 0.8 }}>{tt(zustand.hinweis)}</span>}
     </span>
   );

@@ -35,6 +35,7 @@ import path from "node:path";
 import process from "node:process";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { sKey, wKey, wochenStatus } from "../../bestaetigung/logic.js";
+import { zellEintrag } from "../../bestaetigung/zellnameFiche.js";   // CONF2-2 n°138 (21.11)
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -58,7 +59,7 @@ const dupB = corps("const dupB=async(bi)=>{", "const delB=async(bi,{nurZeile=fal
 // ------------------------------------------------------------
 //  LA TRANSFORMATION, REJOUEE VERBATIM.
 //  02.09.2026, agents — le rejeu suit la source REPAREE (Q54 et Q55,
-//  tranchees par Wilfrid : « effacer aussi rechnr et shareId a la copie de
+//  tranchees par Proprietaire : « effacer aussi rechnr et shareId a la copie de
 //  semaine », « copier gemeldet seulement, vider abgerechnet »). App.jsx :
 //    const blocks=JSON.parse(JSON.stringify(src.blocks));
 //    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});
@@ -101,7 +102,7 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     expect(copyWeek).toContain("Zielwoche existiert bereits");
   });
 
-  // REPARE le 02.09.2026 — decision de Wilfrid, les 245 : « la copie de
+  // REPARE le 02.09.2026 — decision de Proprietaire, les 245 : « la copie de
   // semaine pose la question a la porte (darfEingeplantWerden / sperrText)
   // pour chaque personne copiee et vide ce que la porte refuse, avec trace ».
   // Cela renverse la lecture qui excusait le geste (« la copie est un
@@ -247,7 +248,17 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
   // clef muette. On ne la tranche pas ici.)
   it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
     const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
-    expect(LOGIC).toContain("const wk = conf2 && conf2[wKey(week.tag, e.name)]");
+    // CONF2-2 n°138 (21.11) : la lecture passe par zellEintrag(conf2, tag, NOM de la cellule, maId) — AUS = conf2[wKey(tag, cellule)], octet pour octet.
+    // HF 19.11 (homonym-lesen, recalé n°452) : sous A22 (ma:homonym_kein_namensrueckfall), wochenEintrag d'abord — toujours la PERSONNE, son nom ou sa maId.
+    // n°1059-F (0ca311966d, 23.11) : sous A22, l'entrée par maId se FUSIONNE avec l'entrée par nom (wochenEintragFusion), puis
+    //  mitFicheEintrag — toujours la PERSONNE (nom de la cellule et maId), jamais une position. Relevé du 29.11 (M9, rouges du train38).
+    expect(LOGIC).toContain("const wk = conf2 && (a22 ? mitFicheEintrag(wochenEintragFusion(conf2, week.tag, e.name, e.maId, a22), conf2, week.tag, e.name, e.maId) : zellEintrag(conf2, week.tag, e.name, e.maId));");
+    const ZF = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "zellnameFiche.js"), "utf8");
+    expect(ZF).toContain("const k = `${tag}_${namensSchluessel(zellName)}`;");   // la clé = jour + NOM, comme wKey
+    expect(ZF).not.toMatch(/sKey\(|\.block\b|\bbi\b/);                       // aucun index de position
+    const T = "2026-11-16", carte = { [wKey(T, "P-R08-MA-B")]: { ok: true } };
+    expect(zellEintrag(carte, T, "P-R08-MA-B", "m-b")).toBe(carte[wKey(T, "P-R08-MA-B")]);   // la PERSONNE trouve sa carte
+    expect(zellEintrag(carte, T, "P-R08-MA-A", "m-b")).toBeUndefined();                       // un voisin, même maId : rien n'hérite
     expect(LOGIC).toContain("proSchicht[sKey(e)]");
     // Et le sidecar qui, LUI, est purement positionnel (les fils de chat)
     // est bien deplace par la duplication.

@@ -47,7 +47,7 @@
 import { isoDay, dayDate } from "../../lib/dates.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { NICHT_DURCHGEFUEHRT } from "../../lib/woche.js";
-import { zeitbefundFuerEinsatz, istBrancheVon, antragFuerTag, eKey } from "./adapter.js";
+import { zeitbefundFuerEinsatz, istBrancheVon, antragFuerTag, eKey, istGehoertZu } from "./adapter.js";
 import { istMitAbrechnung } from "./abrechnung.js";
 
 /** Les cinq magasins que la carte sait lire. Nommés ici une fois, pour que
@@ -90,7 +90,7 @@ const schluesselVon = (e) => (e && e.id)
  *  ferait rendre le premier à la place du second, en silence. La journée ne
  *  varie pas pour une même case, mais elle entre aussi : une clé de cache qui
  *  ignore une partie de l'identité finit toujours par mentir. */
-const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}`;
+const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}|${(e && e.maId) || ""}|${(e && e.name) || ""}`;   // L25 : la personne fait partie de la clé (deux occupants d'une case ne partagent pas un relevé)
 
 /**
  *  LA CARTE.
@@ -155,7 +155,7 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
     const zb = fuerEinsatz(e);
     if (zb) return istMitAbrechnung(zb.ist, zb.abrechnung);
     const k = schluesselVon(e);
-    return k && ist && typeof ist === "object" ? istBrancheVon(ist[k]) : null;
+    return k && ist && typeof ist === "object" && istGehoertZu(ist[k], e) ? istBrancheVon(ist[k]) : null;   // L25 (AUS : toujours vrai)
   }
 
   /** La présence — toujours un objet pour un Einsatz connu, `offen` au pire.

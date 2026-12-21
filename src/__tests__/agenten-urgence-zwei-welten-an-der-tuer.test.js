@@ -1,5 +1,5 @@
 // ============================================================
-//  14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
+//  14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
 //
 //  « les comptes Mitarbeiter doivent être bien séparés des comptes
 //  Disposition, même à l'Anmeldung… il faut choisir obligatoirement
@@ -419,7 +419,7 @@ describe("C · l'application tient le monde de la session", () => {
   });
 
   it("⑤ la vue salarié n'offre aucun passage vers la Disposition ; Mein Konto ne compte plus la fiche comme un profil", () => {
-    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}[\s\S]{0,240}?onProfilwahl=\{null/);
+    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}(?:(?!\/>\})[\s\S]){0,600}?onProfilwahl=\{null/);   // 10.12 : 00452f902d (konto-fix 1208 G2) allonge `name=` (nom actuel de la fiche) — même montage (pas de `/>}` entre les deux), même fait
     expect(APP).toContain("const mehrProfile=mehrDispo;");
     expect(APP).toContain("abmelden und mit „Mitarbeiter“ anmelden.");
   });

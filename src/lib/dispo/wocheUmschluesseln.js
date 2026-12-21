@@ -481,7 +481,7 @@ export function seitenUmschluesseln({ tag, alt, neu, werte = {}, tage = [0, 1, 2
     const re = new RegExp(`^${wi}_(\\d+)$`);
     for (const [k, v] of Object.entries(werte[key])) {
       const m = wi >= 0 ? re.exec(k) : null;
-      if (!m) { neuWert[k] = v; continue; }
+      if (!m) { const mp = pipeRe.exec(k); const zp = mp && mp[2] == null && !mp[3] ? kastenOderSchicht(+mp[1], null) : null; if (!zp) { neuWert[k] = v; continue; } if (zp.bi == null) { f.beiseite.push({ von: k, wert: v, grund: zp.grund }); continue; } paare.push({ von: k, nach: `${M.tag}|${zp.bi}`, wert: v }); continue; }   // L-REFUS-7 · A#5/X5 : clé stable `tag|bi`
       const z = kastenOderSchicht(+m[1], null);
       if (z.bi == null) { f.beiseite.push({ von: k, wert: v, grund: z.grund }); continue; }
       paare.push({ von: k, nach: `${wi}_${z.bi}`, wert: v });
@@ -858,7 +858,7 @@ export function wocheZurueckspielen({ tag, key, jetzt, photo, wi = -1 }) {
   }
   const gehoert = EINSATZ_FAMILIEN.includes(key) || PERSONEN_FAMILIEN.includes(key) ? (k) => k.startsWith(M.unterstrich)
     : KASTEN_FAMILIEN.includes(key) ? (k) => k.startsWith(M.pipe)
-    : key === "state:hinweise" ? (k) => wi >= 0 && new RegExp(`^${wi}_\\d+$`).test(k)
+    : key === "state:hinweise" ? (k) => (wi >= 0 && new RegExp(`^${wi}_\\d+$`).test(k)) || /^\d+$/.test(k.startsWith(M.pipe) ? k.slice(M.pipe.length) : "")   // L-REFUS-7 · A#5/X5
     : null;
   if (!gehoert) throw new Error(`${key} n'est pas un magasin recalé : pas de retour partiel`);
   const neu = {};

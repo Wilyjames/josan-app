@@ -372,13 +372,14 @@ describe("S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan", () => {
   const iVerdikt = APP.indexOf("verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i]))");
   const iTor = APP.indexOf("const torFehler=tauschAntwortFehler(");
   // SIM5 T4 : depuis O1 0c3febb74 le plan s'ecrit par le TAG de la semaine (`updateWeek(r.weekTag,…)`) et non plus par sa place `i` ; meme ecriture, meme ordre. Les reperes suivent la source, sans s'elargir.
-  const iPlan = APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});");
+  // M3 dispo-verw-fix-1208 (08.12, constat 5 tranché par M3) : le plan s'écrit AVEC le 4e argument, d'abord ; le repère suit la source.
+  const iPlan = APP.indexOf("planEcht=tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});");
   const iMagasin = APP.indexOf("status:\"bestaetigt\", snap:verdikt.snap, quelle:\"tausch\"");
 
   it("les quatre repères existent, une seule fois chacun", () => {
     for (const [nom, ix] of [["verdikt", iVerdikt], ["porte", iTor], ["plan", iPlan], ["magasin", iMagasin]])
       expect(ix, `repère « ${nom} » introuvable`).toBeGreaterThan(0);
-    expect(APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});", iPlan + 1),
+    expect(APP.indexOf("planEcht=tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});", iPlan + 1),
       "le plan s'écrit à DEUX endroits — l'ordre ne veut plus rien dire").toBe(-1);
   });
 
@@ -407,13 +408,16 @@ describe("S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan", () => {
   //  coordination tranche l'inverse, le geste est d'une ligne dans App.jsx
   //  et d'une ligne ici. C'est ecrit dans docs/AUTOPILOT/BUGS-947/RAPPORT-L01.md.
   // ============================================================
-  it("l'ordre est : verdict (pur) → porte → plan, et le plan attend le magasin", () => {
+  // M3 dispo-verw-fix-1208 (08.12) : LA COORDINATION A TRANCHÉ L'INVERSE de S028-5 (constat 5 de l'audit) — le plan s'écrit
+  // d'abord, la file est ATTENDUE (planBestaetigungTuer.warten), un échec lève ; la confirmation ne s'écrit qu'ensuite, et si
+  // elle est refusée la case du plan reprend son état d'avant (planZurueck) : la fenêtre que S028-5 fermait reste fermée.
+  it("l'ordre est : verdict (pur) → porte → plan → plan confirmé → magasin (et un refus du magasin remet le plan)", () => {
     expect(iVerdikt).toBeLessThan(iTor);
     expect(iTor, "la porte juge encore APRÈS l'écriture du plan").toBeLessThan(iPlan);
-    expect(iMagasin, "le plan change de main AVANT que la confirmation soit écrite (S028-5)")
-      .toBeLessThan(iPlan);
-    // et il y est bien attaché, pas seulement place apres :
-    expect(APP).toMatch(/\}\);props\.updateWeek\(r\.weekTag,w=>\{tauschImPlan\(w,r,ma\.name\);\}\);/);
+    const iWarten = APP.indexOf("await planTuer.warten(r.weekTag,planSeit)");
+    expect(iWarten).toBeGreaterThan(iPlan);
+    expect(iMagasin, "la confirmation s'écrit AVANT que le plan soit confirmé").toBeGreaterThan(iWarten);
+    expect(APP).toMatch(/\}\)\.catch\(e=>\{planZurueck\(\);throw e;\}\);\};/);
   });
 
   it("le `throw` du refus est bien AVANT le plan (juger ne suffit pas, il faut sortir)", () => {

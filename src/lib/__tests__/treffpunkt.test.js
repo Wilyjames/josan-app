@@ -2,7 +2,7 @@
 //  Test final 11.08 · DÉFAUT n°64
 //  « Le lien de Treffpunkt débordait partout. »
 //
-//  Wilfrid : « le lien Google Maps pour le Treffpunkt étant très long, c'est
+//  Proprietaire : « le lien Google Maps pour le Treffpunkt étant très long, c'est
 //  disharmonieux même lorsqu'on veut donner le message sur WhatsApp, même sur
 //  le compte Mitarbeiter, même sur le Baustellenkasten — partout où ce lien se
 //  retrouve. »

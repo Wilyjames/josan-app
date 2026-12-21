@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s10-11-12-konf2-voie4.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/10.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[0] — LE DOUBLON REEL DU MESUREUR (double clic d'envoi du Vorschuss). Situation minimale construite : sous p-rolle-mitarbeiter (temoin P-R01-VOLLZEIT), Anträge > 💶 Vorschuss, Betrag=300 / Grund=motif unique horodate. Deux clics successifs sur Senden en DEUX allers-retours CDP separes (pas le meme tick JS) — le geste du terrain (19:40 puis 19:41).",

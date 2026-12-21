@@ -61,7 +61,7 @@ export function konditionFuerFeld(maId, feld) {
 
 /** 17-H1 — DIE ENTSCHEIDUNG, rein. `{ weg: "stammdaten" }` oder
  *  `{ weg: "kondition", gueltigAb }`. */
-export function stundenlohnWeg({ konditionen, geschlossen, maId, feld, heute }) {
+export function stundenlohnWeg(arg) { const { geschlossenGetroffen: _g, ...r } = stundenlohnWegMitGrund(arg); void _g; return r; } /* L13 : forme publique d'avant (bancs 17-H1) */ function stundenlohnWegMitGrund({ konditionen, geschlossen, maId, feld, heute }) {
   const tag = konditionTag(heute == null ? new Date() : heute);
   const schluessel = konditionSchluessel(konditionFuerFeld(maId, feld));
   const reihe = (Array.isArray(konditionen) ? konditionen : [])
@@ -76,7 +76,7 @@ export function stundenlohnWeg({ konditionen, geschlossen, maId, feld, heute }) 
   if (!getroffen && !heuteVersion) return { weg: "stammdaten" };
   const abOffen = zu.length ? ersterTagNach(zu[zu.length - 1]) : null;
   const kandidaten = [abOffen, heuteVersion].filter(Boolean).sort();
-  return { weg: "kondition", gueltigAb: kandidaten[kandidaten.length - 1] || `${monatVon(tag)}-01` };
+  return { weg: "kondition", gueltigAb: kandidaten[kandidaten.length - 1] || `${monatVon(tag)}-01`, geschlossenGetroffen: getroffen };   // L13 : le refus de « leeren » dit sa VRAIE raison
 }
 
 /** Die heute geltenden Stammdaten — was die Tabelle ANZEIGT. Ohne datierte
@@ -86,21 +86,21 @@ export function stammdatenHeute(sd) {
 }
 
 export const LEEREN_GESCHLOSSEN_TEXT =
-  "Dieser Satz gilt in einem geschlossenen Monat — leeren geht nicht rückwirkend. Unter „Konditionen mit Gültig-ab“ einen neuen Satz ab einem offenen Monat eintragen.";
+  "Dieser Satz gilt in einem geschlossenen Monat — leeren geht nicht rückwirkend. Unter „Konditionen mit Gültig-ab“ einen neuen Satz ab einem offenen Monat eintragen."; export const LEEREN_DATIERT_TEXT = "Dieser Satz ist eine datierte Kondition — leeren geht hier nicht. Unter „Konditionen mit Gültig-ab“ die Version zurücknehmen oder einen neuen Satz eintragen.";   // L13 (M1.ba-03b) : aucun mois clos touché
 
 /** 17-H1 — der Schreibweg der alten Tabelle. `basis()` ist das Schreiben wie
  *  bisher (Grundbestand) ; `lesen` und `konditionSetzen` sind die Porten
  *  (eingespritzt, damit der Banc ohne Netz spielt). */
 export async function stundenlohnSetzen({ maId, feld, wert, basis, lesen, konditionSetzen, drole, heute }) {
   const { konditionen, bau, buero } = await lesen();
-  const weg = stundenlohnWeg({ konditionen, geschlossen: geschlosseneMonate(bau, buero), maId, feld, heute });
+  const weg = stundenlohnWegMitGrund({ konditionen, geschlossen: geschlosseneMonate(bau, buero), maId, feld, heute });
   { const r0 = String(wert == null ? "" : wert).trim(); if (r0 !== "") { const z0 = Number(r0.replace(",", ".")); if (!Number.isFinite(z0)) throw new Error(tt("Kein gültiger Betrag")); if (z0 < 0) throw new Error(tt("Ein Stundensatz ist nie negativ")); } } if (weg.weg === "stammdaten") { await basis(); return weg; }
   const roh = String(wert == null ? "" : wert).trim();
-  if (roh === "") throw new Error(tt(LEEREN_GESCHLOSSEN_TEXT));
+  if (roh === "") throw new Error(tt(weg.geschlossenGetroffen === false ? LEEREN_DATIERT_TEXT : LEEREN_GESCHLOSSEN_TEXT));   // L13 (M1.ba-03b) : « geschlossener Monat » seulement quand un mois clos est touché
   const zahl = Number(roh.replace(",", "."));
   if (!Number.isFinite(zahl)) throw new Error(tt("Kein gültiger Betrag"));
   await konditionSetzen({ kondition: { ...konditionFuerFeld(maId, feld), wert: zahl, gueltigAb: weg.gueltigAb }, drole });
-  return weg;
+  { const { geschlossenGetroffen: _g2, ...wegOhne } = weg; void _g2; return wegOhne; }   // L13 : la forme rendue reste celle d avant
 }
 
 /** 17-M6 — schreibt beim Verlassen des Feldes, und nur bei einer Änderung.

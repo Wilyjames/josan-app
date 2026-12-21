@@ -86,19 +86,19 @@
 //     §2, avec sa date de fin ;
 //   · une formation dont le thème ne le nomme pas → elle est citée, et
 //     `funktionBekannt: false` dit que le lien formation → titre n'est pas une
-//     donnée saisie. C'est la question posée à Wilfrid dans le rapport.
+//     donnée saisie. C'est la question posée à Proprietaire dans le rapport.
 //
 //  ────────────────────────────────────────────────────────────────────
 //  AUCUNE ÉCRITURE. « Une simulation ne modifie pas le réel » (§8). Ce fichier
 //  est pur : pas de React, pas d'I/O, pas de `Date.now()` implicite.
 // ============================================================
-import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { isoDay, dayDate, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
+import { weekEinsaetze, geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
 import { clean, namensSchluessel } from "./format.js";
-import { funktionsCode, funktionsKuerzel } from "./funktionen.js";
+import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -119,7 +119,7 @@ export const AUSNAHME = Object.freeze({
 /** Le motif qui n'EXCLUT pas mais qui ne compte pas non plus : le §8. */
 export const UNSICHER = Object.freeze({
   VERFUEGBARKEIT_NICHT_ERKLAERT: "verfuegbarkeit_nicht_erklaert",
-  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen",
+  VERFUEGBARKEIT_NICHT_GELESEN: "verfuegbarkeit_nicht_gelesen", NACHWEIS_OFFEN: "nachweis_offen", SCHEIN_OFFEN: "schein_offen",
 });
 
 export const BEDARF_SPALTEN = Object.freeze([
@@ -173,50 +173,48 @@ function verfAmTag(verf, maId, iso) {
 //  s'accorde avec `isoWeek` (meme regle que `lib/dokument/suche.js`). Le champ
 //  `kw` rendu a l'ecran ne change pas : il porte toujours le numero nu.
 // ------------------------------------------------------------
-/** L'annee ISO d'un jour : celle de son jeudi. */
-function isoJahr(d) {
-  const t = new Date(d);
-  t.setHours(0, 0, 0, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-}
+//  T-01 (suite) · la copie privee est retiree : elle lisait l annee sur les
+//  champs LOCAUX quand `isoWeek`, juste a cote, lit le calendrier de Berlin.
+//  A l ouest de UTC la clef `2025-01` nommait la semaine de `2026-01`, et deux
+//  semaines distinctes se rangeaient sous la meme clef. C est la jumelle d
+//  `isoWeek` dans `dates.js` qui repond. Une regle, un fabricant.
 /** `2026-52` — l'ordre lexicographique y est l'ordre du calendrier. */
 const kwSchluessel = (d) => `${isoJahr(d)}-${String(isoWeek(d)).padStart(2, "0")}`;
 
 /** Les jours d'une KW qui tombent dans la fenêtre, et le besoin du plan. */
 function planLesen(weeks, { vonIso, bisIso }) {
   const kws = new Map();
+  const tagVon = (w, t) => { const d = dayDate(w.monday, t); const iso = d ? isoDay(d) : ""; // le jour d'une KW, créé à la 1re vacation lue ; `null` hors fenêtre
+    if (!iso || iso < vonIso || iso > bisIso) return null;
+    const schluessel = kwSchluessel(d); let z = kws.get(schluessel);
+    if (!z) { z = { kw: isoWeek(d), isoJahr: isoJahr(d), schluessel, tage: new Map(), weekTags: new Set() }; kws.set(schluessel, z); }
+    z.weekTags.add(text(w.tag)); let tag = z.tage.get(iso);
+    if (!tag) { tag = { iso, datum: d, bedarf: new Map(), belegt: new Map() }; z.tage.set(iso, tag); } return tag; };
   for (const w of weeks) {
     if (!w || typeof w !== "object") continue;
     for (const e of weekEinsaetze(w)) {
       if (!geplanteSchicht(e)) continue;
-      const d = dayDate(w.monday, e.tag);
-      const iso = d ? isoDay(d) : "";
-      if (!iso || iso < vonIso || iso > bisIso) continue;
       const code = funktionsCode(e.funktion) || clean(e.funktion);
-      if (!code) continue;
-      const kw = isoWeek(d);
-      const schluessel = kwSchluessel(d);
-      let z = kws.get(schluessel);
-      if (!z) { z = { kw, isoJahr: isoJahr(d), schluessel, tage: new Map(), weekTags: new Set() }; kws.set(schluessel, z); }
-      z.weekTags.add(text(w.tag));
-      let tag = z.tage.get(iso);
-      if (!tag) { tag = { iso, datum: d, bedarf: new Map(), belegt: new Map() }; z.tage.set(iso, tag); }
+      const tag = code ? tagVon(w, e.tag) : null;
+      if (!tag) continue;
       tag.bedarf.set(code, (tag.bedarf.get(code) || 0) + 1);
       // QUI est déjà sur cette fonction ce jour-là, et QUI est pris ailleurs.
       const nk = namensSchluessel(e.name);
       if (!nk) continue;
-      // S044-7 — DEUX HOMONYMES PARTAGEAIENT UN SEUL ETAT. `belegt` etait
-      // range sous le nom normalise alors que la Schicht PORTE son `maId` :
-      // deux salaries du meme nom se lisaient comme un seul, et l'un
-      // paraissait pris la ou l'autre travaillait. L'identifiant prime, le nom
-      // reste le repli pour une Schicht qui n'en porte pas.
+      // S044-7 — DEUX HOMONYMES PARTAGEAIENT UN SEUL ETAT. `belegt` etait range sous le nom normalise alors que la Schicht PORTE son `maId` : deux salaries du meme nom se lisaient comme un seul, et l'un paraissait pris la ou l'autre travaillait. L'identifiant prime, le nom reste le repli pour une Schicht qui n'en porte pas.
       const bk = text(e.maId) ? `id:${text(e.maId)}` : `name:${nk}`;
       let b = tag.belegt.get(bk);
       if (!b) { b = { name: clean(e.name), maId: text(e.maId), funktionen: new Set(), baustellen: new Set() }; tag.belegt.set(bk, b); }
       b.funktionen.add(code);
       if (e.baustelle) b.baustellen.add(text(e.baustelle));
     }
+    // A3-lib-02 — UNE LIGNE POSÉE SANS NOM EST UN BESOIN. `weekEinsaetze` saute les cellules sans nom : une semaine sous-pourvue affichait « Defizit 0 ». La ligne qui porte sa fonction et aucun nom (`zeileUnvollstaendig`, le « trou de fonction » de planungsVorschlaege) compte au `bedarf`, jamais à `belegt`, sous la même garde : jour planifié, statut du jour qui compte.
+    (w.blocks || []).forEach((bl) => { for (let t = 0; bl && t < 7; t++) { const D = (bl.days && bl.days[t]) || {};
+      if (!(tagGeplant(D) || (bl.titles && bl.titles[t])) || !statusWirkung(D.status).zaehlt) continue;
+      for (const p of (bl.pers || [])) { const pd = (p && p.perDay && p.perDay[t]) || null;
+        if (!pd || !zeileUnvollstaendig(pd)) continue;
+        const fn = normFunktion(pd.funktion); const code = funktionsCode(fn) || clean(fn); const tag = code ? tagVon(w, t) : null;
+        if (tag) tag.bedarf.set(code, (tag.bedarf.get(code) || 0) + 1); } } });
   }
   return kws;
 }
@@ -275,7 +273,7 @@ export function bedarfsprognose({
   if (!Array.isArray(antraege)) fehlendeQuellen.push("antraege");
   if (!Array.isArray(schulungen)) fehlendeQuellen.push("schulungen");
   if (!verf || typeof verf !== "object") fehlendeQuellen.push("verf");
-  if (!sd || !Array.isArray(sd.mitarbeiter)) fehlendeQuellen.push("stammdaten");
+  if (!sd || !Array.isArray(sd.mitarbeiter) || (hfAbdeckungAn() && !sd.mitarbeiter.some(Boolean))) fehlendeQuellen.push("stammdaten"); const hfAb = hfAbdeckungAn();   // hotfix:abdeckung_1214 : un effectif vide n'est pas « lu »
 
   const stand = {
     quelle: "bedarfsprognose",
@@ -330,10 +328,10 @@ export function bedarfsprognose({
   const planbarAm = (maId, code, datum, iso) => {
     const k = `${maId}|${code}|${iso}`;
     if (planbarCache.has(k)) return planbarCache.get(k);
-    const v = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }).planbar;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+    const r = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }); const v = r.planbar || (hfAb && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false);   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     planbarCache.set(k, v);
     return v;
-  };
+  }; const scheinCache = new Map(); const schein1214 = (ma, maId, nk, code, t) => { const k = `${maId || nk}|${code}|${t.iso}`; if (!scheinCache.has(k)) scheinCache.set(k, scheinLage(qualis, ma, maId, code, t.datum, t.iso, docsJePerson.get(maId) || [], dokumentTypen)); return scheinCache.get(k); };
 
   const zeilen = [];
   for (const z of [...kws.values()].sort((a, b) =>
@@ -343,7 +341,7 @@ export function bedarfsprognose({
     const codes = new Set();
     for (const t of tage) for (const c of t.bedarf.keys()) codes.add(c);
 
-    for (const code of [...codes].sort()) {
+    const kwAb1215 = zeilen.length; for (const code of [...codes].sort()) {
       let bedarf = 0, kapazitaet = 0, unsicher = 0;
       const ausgenommen = new Map();   // personne → { grund, tage[] }
       const unsicherListe = new Map();
@@ -382,7 +380,7 @@ export function bedarfsprognose({
             merken(ausgenommen, AUSNAHME.NACHWEIS); continue;
           }
           if (Array.isArray(qualis)) {
-            const schein = qualifikationFuer(qualis, ma.name, code, t.datum, maId);
+            const schein = hfAb ? schein1214(ma, maId, nk, code, t) : qualifikationFuer(qualis, ma.name, code, t.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » ne l'exclut pas
             if (schein === "abgelaufen") { merken(ausgenommen, AUSNAHME.SCHEIN_ABGELAUFEN); continue; }
             if (schein === "fehlt") { merken(ausgenommen, AUSNAHME.SCHEIN_FEHLT); continue; }
             // `unbekannt` = la fonction n'a pas d'exigence répertoriée. Ce n'est
@@ -405,7 +403,7 @@ export function bedarfsprognose({
               unsicher++; merken(unsicherListe, UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT); continue;
             }
           }
-          kapazitaet++;
+          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } if (hfAb && Array.isArray(qualis) && schein1214(ma, maId, nk, code, t) === "offen") { unsicher++; merken(unsicherListe, UNSICHER.SCHEIN_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
           const k = maId || `name:${nk}`;
           const m = mobil.get(k) || { name: clean(ma.name), maId: maId || null, tage: [] };
           m.tage.push(t.iso);
@@ -453,7 +451,7 @@ export function bedarfsprognose({
         // sur une source muette n'est pas un déficit mesuré.
         gemessen: fehlendeQuellen.length === 0,
       });
-    }
+    } if (paarAn()) tageGemeinsam(zeilen.slice(kwAb1215), tage, BEDARF_TEXT);   // hotfix:machbarkeit_paar_1215 : une personne une fois par jour, toutes fonctions confondues
   }
   // La prévision ne porte aucune trace du Datencenter aujourd'hui : il sert à
   // la Vorschau d'une échéance (la réception d'une pièce), pas au comptage

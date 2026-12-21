@@ -6,11 +6,11 @@
 //  G7 : en Unterweisung le MA lit et confirme ; la saisie est fermée et dit pourquoi.
 //  « Gruppe verlassen » : inactif avec son motif tant que la RPC n'est pas là, et en Unterweisung.
 // ============================================================
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { teamZitatVon } from "../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../chat/msgZitat.js";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 
 export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst."; const SCHREIBEN_VERWALTER = "In dieser Gruppe schreibt die Gruppenverwaltung. Du liest mit.";
 
@@ -18,6 +18,10 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
   verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null }) {
   const box = useRef(null); const eingabe = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
+  // 18.11 1129i (c) (M6) : la cloche ouvrait le groupe en HAUT (messages anciens). Comme le fil à deux (TeamFil.jsx), la
+  // liste défile d'elle-même jusqu'au dernier message — à l'ouverture et à chaque nouveau ; la liste seule, pas la page.
+  const anzahl = a ? a.nachrichten.length : 0; const gid = a ? a.id : null;
+  useEffect(() => { const e = box.current; if (e) e.scrollTop = e.scrollHeight; }, [anzahl, gid]);
   if (!a) return null;
   const kann = !!(onZitat && a.schreiben && onSenden && !nurLesen);
   return (

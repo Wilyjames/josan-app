@@ -17,7 +17,7 @@
 //  perdrait une panne RÉELLE. La forme (a) sépare le même envoi livré deux
 //  fois de deux signalements voulus.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026 :
+//  LA CORRECTION, forme (a) tranchée par Proprietaire le 14.10.2026 :
 //  `src/modules/fuhrpark/repository.js:1300`.
 //
 //  À blanc : MEM, mode démo, horloge réelle, aucun réseau, aucune base.

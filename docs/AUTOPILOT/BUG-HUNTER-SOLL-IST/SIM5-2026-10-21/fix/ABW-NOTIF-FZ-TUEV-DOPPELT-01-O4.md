@@ -164,7 +164,7 @@ rail, et le banc le dit dans son propre commentaire.
 
 `supabase/migrations/` (écrite, jamais appliquée) et `supabase/functions/`
 (code écrit, jamais déployé) : extension de périmètre **écrite** au §0 bis de
-`COORDINATION.md` (`d21ac68f5`, 22.10 à 22 h 02, par délégation de Wilfrid),
+`COORDINATION.md` (`d21ac68f5`, 22.10 à 22 h 02, par délégation de Proprietaire),
 pour les ordres A19 et sur `sim5/korrektur-o4`. Les trois réserves tenues :
 **rien d'appliqué, rien de déployé, aucun droit touché.**
 

@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 435 bis (07.10.2026, Wilfrid) : « on doit pouvoir löschen une
+//  WORTLAUT 435 bis (07.10.2026, Proprietaire) : « on doit pouvoir löschen une
 //  ligne.. » Seconde lecture : la LIGNE DE PERSONNE du Kasten ouvert.
 //  Le banc lit la source d App.jsx et garde : l ancre, le splice, la question
 //  avant l acte, meldeAenderung, la trace au Verlauf, l absence en nurLesen.

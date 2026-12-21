@@ -244,7 +244,7 @@ médicaux qui y sont attachés.
 
 **Je n'ai pas suivi ces liens** : télécharger une donnée médicale dépasse la
 mesure, et aucun document de la campagne ne m'y autorise. C'est une question de
-droit à trancher par Wilfrid, pas un défaut à poser.
+droit à trancher par Proprietaire, pas un défaut à poser.
 
 ### Défaut de commentaire, pas de produit (une ligne, pour mémoire)
 
@@ -408,7 +408,7 @@ nécessaire : **aucun acteur unique ne peut fermer A14.**
 3. **Corriger la cause de `DEP-qm-M01`** dans `ist/profils-80.json` : elle est
    fausse depuis le 25.10, et décider sur la proposition `PASS_PARTIEL` (§⑤).
 4. **Router le candidat** `ABW-CANDIDAT-QM-ANTR-ABWESENHEIT-ERFASSEN-01` (§⑥).
-5. **Porter à Wilfrid** la question `SOLL-TO-DECIDE-QM-AU-BESCHEINIGUNG-01`
+5. **Porter à Proprietaire** la question `SOLL-TO-DECIDE-QM-AU-BESCHEINIGUNG-01`
    (§⑥) : le profil QM doit-il pouvoir télécharger une AU-Bescheinigung ?
 6. **Décider si le périmètre doit être re-certifié sur `index-BpVJWF4F`**
    (le build du train 19) : les §③-⑥ valent sur `C6paDQ0l`, et les deux

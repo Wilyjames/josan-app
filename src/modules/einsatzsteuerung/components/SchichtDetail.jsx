@@ -46,7 +46,7 @@
 //  `eigentum`, `einweisung`, `arbeit`, `bemerkungen` ; le rapport de
 //  cette mission les liste avec la recette qui les joue.
 // ============================================================
-import { useState } from "react"; const zeitLesbar = (x) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(x || "")) ? berlinZeit(x) : x);   // D1 : le texte libre reste tel quel
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; const zeitLesbar = (x) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(x || "")) ? berlinZeit(x) : x);   // D1 : le texte libre reste tel quel
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
 // Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
@@ -68,8 +68,8 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // l'apercu montre la ligne que le moteur ecrira. Le panneau est un fichier a
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
-import NachweisPanel from "./NachweisPanel.jsx";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import NachweisPanel from "./NachweisPanel.jsx"; import SchichtProjektierung from "../../projektierung/components/SchichtProjektierung.jsx"; import { verlaufAkteur } from "../../../lib/verlauf.js";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -141,7 +141,7 @@ export default function SchichtDetail({
   // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
   // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
   planAp = "",
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
+  // 01.10.2026 · Proprietaire : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
@@ -240,7 +240,7 @@ export default function SchichtDetail({
     if (lesen || typeof onAendern !== "function") return false;
     setFehler("");
     try { onAendern(fn()); return true; }
-    catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); return false; }
+    catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); return false; }
   };
 
   const kopieStarten = (id) => { setFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
@@ -257,7 +257,7 @@ export default function SchichtDetail({
       const plan = kopiePlan(h, { vonTag: Number(tag), auswahl: kopie.auswahl });
       if (typeof onKopieren === "function") onKopieren(plan);
       setKopie(null); setFehler("");
-    } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   return (
@@ -486,7 +486,7 @@ export default function SchichtDetail({
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => hinweisSetzen(zed, {
-                  id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
+                  id: neueTechnischeId("h"), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
@@ -497,7 +497,7 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EIGENTUM DER MASSNAHME ----------------
-          01.10.2026 · Wilfrid : « quand on choisi eigentum der maßnahme ca ne
+          01.10.2026 · Proprietaire : « quand on choisi eigentum der maßnahme ca ne
           fnctionne pas » et « si le eigentum der maßnahme est josan...tout doit
           aller chez josan ( personal , material , leistung usw..) si c est une
           fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
@@ -575,7 +575,7 @@ export default function SchichtDetail({
               </button>
             ))}
           </div>
-        )}
+        )}{!lesen && <ImpaktVorschau geste="einweisung" daten={{ einweisung, schicht: { baustelle: baustelleKey, datum, von, bis } }} />}
       </div>
 
       {/* ---------------- ART DER ARBEIT · SIPLA · UNTERLAGEN ---------------- */}
@@ -599,7 +599,7 @@ export default function SchichtDetail({
             à une Schicht, la Checkliste les reprend pour tous les jours de la
             même A-Nummer, et la phrase le dit à qui saisit. La ligne porte la
             même ancre que ses trois voisines (liste de P1). */}
-        <div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
+        <SchichtProjektierung z={zed} baustelleKey={baustelleKey} tag={tag} drole={(verlaufAkteur() || {}).drole} datum={datum || null} von={von} bis={bis} personen={personen} planMaterial={planMaterial} titel={(kasten && kasten.name) || ""} adresse={planOrt} /><div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
         <div className="sd-zeile" data-anker="schicht-detail.arbeit.feld" data-feld="betra">
           <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
           {lesen
@@ -637,7 +637,7 @@ export default function SchichtDetail({
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => bemerkungHinzufuegen(zed, {
-                  id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
+                  id: neueTechnischeId("b"), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
                 if (ok) setNeueBemerkung("");

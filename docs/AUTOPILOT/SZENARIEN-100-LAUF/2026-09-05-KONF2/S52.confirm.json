@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s50-51-52-konf2-voie2.schirm.mjs (repariert[0]+[1]) + scripts/v10/schirm/proben/s52-rueckzahlung-lohnart2000-voie3.schirm.mjs, rejouee telle quelle sans modification (repariert[3])",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/52.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[3] — SONDE CORRIGEE, REJOUEE TELLE QUELLE (fichier d'une autre voie, non modifie) : « Sonde korrigiert — wieder gespielt ». La section (3) cherche desormais la porte Kraftstoff du Mitarbeiter LA OU ELLE VIT (Administrator > groupe « Mitarbeiter-Ansicht » > Mitarbeiter-Ansicht ouverte sur un homme > onglet Anträge du telephone > bouton ⛽ Kraftstoff), jamais dans la barre laterale d'un ROLE (« Mitarbeiter » n'est pas un profil de DISPO_ALLOW/istProfil).",

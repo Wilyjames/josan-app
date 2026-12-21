@@ -10,7 +10,7 @@
 //  (« Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) +
 //  Zuschläge. Brutto-Schätzung ohne Abzüge. »).
 //
-//  LA DÉCISION, prise par Wilfrid le 21.10 au soir et écrite au Soll
+//  LA DÉCISION, prise par Proprietaire le 21.10 au soir et écrite au Soll
 //  (CONSIGNES-SIM5 §0 bis) : « Tranche en heures écoulées : la nuit du
 //  25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence
 //  réelle), pour le repos et la paie. » Ce banc garde la phrase d'écran
@@ -45,6 +45,8 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+// La semaine du changement d'heure n'existe qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const APP = lies("src/legacy/App.jsx");

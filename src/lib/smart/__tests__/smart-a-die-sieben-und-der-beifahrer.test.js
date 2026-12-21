@@ -24,7 +24,7 @@ import {
   kompassAnsicht,
 } from "../beifahrer.js";
 import { spaeter, ablehnen, aufschuebeLesen, morgenFrueh, AUFSCHUB_KEY } from "../aufschub.js";
-import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
+import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN } from "../../entscheidungen.js";
 import { KOMPASS_HEIMAT } from "../../kompass.js";
 import { ansichtenVon } from "../../roles.js";
 
@@ -81,7 +81,9 @@ describe("① les sept dimensions, et une par règle", () => {
   });
 
   it("les règles nommées à part existent vraiment dans la file", () => {
-    const codes = new Set(ENTSCHEIDUNG_REGELN.map((r) => r.regel));
+    // 15.11.2026 (gel 41, M4 gfbh, M6 dyns, au 42) : nk_bewertung_offen est passée dans SCHALTER_REGELN (e6728f94a6, P84) ;
+    // la file connaît ce que regelVon résout, ENTSCHEIDUNG_REGELN ∪ SCHALTER_REGELN, comme s4-kompass (ac96065143).
+    const codes = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));
     for (const regel of Object.keys(REGEL_DIMENSION)) expect(codes.has(regel)).toBe(true);
   });
 

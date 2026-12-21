@@ -65,4 +65,16 @@ export const teamServer = {
   alleZitate: () => (kommWelt() ? Promise.resolve(null) : still("team_alle_zitate", { p_seit: null })),
   alleGelesen: (ids) => { const kw = kommWelt(); if (kw) { for (const n of kw.alle.nachrichten || []) if (ids.includes(n.id)) n.gelesen = true; return Promise.resolve(null); } return still("team_alle_gelesen_setzen", { p_ids: ids }); },   // KOMM-DESIGN-10 · E15 : monde « komm » (DEV)
   alleZurueckziehen: (id) => rpc("team_alle_zurueckziehen", { p_id: id }),   // rev-chat : LÈVE sur échec (true/false = fait / déjà fait) — l'échec se dit (Alle, KommTeam « Nicht gelöscht »)
+  /** P3 P101 part 1 (14.11.2026, migration 433745) : la DIRECTION retire un message abusif —
+   *  masquage marqué (état + auteur + heure, journal team.alle.entfernt), JAMAIS un DELETE.
+   *  Rend true (retiré maintenant) ou false (id inconnue, ou déjà retiré par la direction).
+   *  LÈVE en gardant le CODE du serveur : sans lui, 42501 (droit ou interrupteur) et 22023
+   *  (motif trop long) se confondraient avec une panne de réseau — voir
+   *  chat/alleEntfernen.js#entfernenFehlerText. */
+  alleEntfernen: async (id, grund = null) => {
+    const { supabase } = await import("../../supabase.js");
+    const { data, error } = await supabase.rpc("team_alle_entfernen", { p_id: id, p_grund: grund });
+    if (error) { const e = new Error(error.message || "Team nicht erreichbar"); e.code = error.code; throw e; }
+    return data === true;
+  },
 };

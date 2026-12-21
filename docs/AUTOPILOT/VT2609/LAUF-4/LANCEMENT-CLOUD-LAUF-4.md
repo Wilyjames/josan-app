@@ -1,7 +1,7 @@
 # LAUF 4 · LA SUITE DANS LE CLOUD, SUR UN AUTRE COMPTE — on CONTINUE, on ne recommence pas
 
 Écrit le 14.10.2026 au soir par la session de coordination
-(`session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de Wilfrid), sur son ordre :
+(`session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de Proprietaire), sur son ordre :
 « le test ne doit pas reprendre sondern continuer où tu t'es arrêté », « sans
 changer le fond », « tous les rouges doivent être corrigés », « le maxi
 d'agents cloud », « qu'il consomme le moins de tokens », « que les fenêtres
@@ -28,7 +28,7 @@ ordre (les vagues), et comment on économise les tokens et le temps.
     verts sur 5 909 joués (35,7 %). K2 rend les familles d'instruments (2/14 posées),
     puis UN rejeu unique. M4 a rangé les 649 cas DOUBLE CLICK et IDEMPOTENCE :
     326 corrigés dans l'app, 157 de bruit d'instrument, 81 + 30 bloqués sur la forme
-    (Wilfrid).
+    (Proprietaire).
   - **D, l'écran à blanc : OUVERTE.** La table du lecteur de K7 est complète (955 noms).
     Son extraction des trois lots (push 40, `ANKER-APP-A-POSER.md`) : 557 lignes à poser
     ramenées à **108 endroits réels dans 53 fichiers** (4 459 citations). Ce sont ces 108
@@ -59,7 +59,7 @@ ordre (les vagues), et comment on économise les tokens et le temps.
     l'id que l'écran a fabriqué, relu après le geste. L'IDEMPOTENCE « même dateiId »
     reste au banc, par dessein.
 
-## 2. LA RÈGLE NEUVE DE WILFRID : TOUS LES ROUGES SE CORRIGENT
+## 2. LA RÈGLE NEUVE DE PROPRIETAIRE : TOUS LES ROUGES SE CORRIGENT
 
 Aucun rouge ne reste « connu » au-delà du train suivant. Chaque rouge a UN propriétaire,
 écrit dans `LAUF-4/FILE-DES-ROUGES.md` (tenue par l'Assistante 2), et une correction.
@@ -88,10 +88,10 @@ de l'app, exécuteur, classement des écarts. **Sonnet 5 partout ailleurs.**
 
 | Agent | Modèle | Branche (la seule où il écrit) | Mission | Fini quand |
 |---|---|---|---|---|
-| **COORD**, la coordinatrice | Opus 5 | `v2-socle` (seule poseuse) | Le train (§5) dès qu'un RENDU est vérifié par A2. Elle écrit `FILE-DES-ETAPES.md` : l'étape suivante de chaque lot. Elle lance les vagues. Seule voix vers Wilfrid : une question à la fois, avec sa recommandation. Jamais la production. | Les critères du §11 du concept. |
+| **COORD**, la coordinatrice | Opus 5 | `v2-socle` (seule poseuse) | Le train (§5) dès qu'un RENDU est vérifié par A2. Elle écrit `FILE-DES-ETAPES.md` : l'étape suivante de chaque lot. Elle lance les vagues. Seule voix vers Proprietaire : une question à la fois, avec sa recommandation. Jamais la production. | Les critères du §11 du concept. |
 | **A1**, assistante répartition et veille | Sonnet 5 | `l4c-a1` (seulement `ETAT-CLOUD.md`) | Toutes les 30 min (`send_later`) : branches en avance, `list_sessions` (état et `context_usage`). Elle remet à chaque fenêtre au repos son étape de `FILE-DES-ETAPES.md`, recycle les fenêtres trop pleines (§4) et tient la jauge d'usage (§4). Une ligne par lot dans `ETAT-CLOUD.md`. | Elle ne fusionne rien et ne tranche rien sur le fond. |
 | **A2**, assistante contrôle d'avant-fonte | Opus 5 | `l4c-a2` (`FILE-DES-ROUGES.md`, `RAPPORTS/A2.md`) | Pour chaque RENDU : `merge-tree` sur le socle frais, bancs du lot, affirmations contre mesure. Elle rend « BON POUR TRAIN » ou « EXCLU + motif » à COORD. Suite complète aux jalons seulement (avant une demande de déploiement, à chaque porte de phase, tous les 5 trains). Elle classe chaque rouge (A, B, C, I, M) et lui donne un propriétaire. | Toujours active tant que des lots livrent. |
-| **K1**, les liens | Opus 5 | `l4c-k1` | La sentinelle 502/513 (§2), puis la porte B : chaque fonction sans amont ou sans aval reçoit son lien ou son geste, ou une ligne motivée dans `EXCLUSIONS-PHASE-B.md`, que Wilfrid signera. | `liens.mjs` à 0, la porte B à 0 ouvert. |
+| **K1**, les liens | Opus 5 | `l4c-k1` | La sentinelle 502/513 (§2), puis la porte B : chaque fonction sans amont ou sans aval reçoit son lien ou son geste, ou une ligne motivée dans `EXCLUSIONS-PHASE-B.md`, que Proprietaire signera. | `liens.mjs` à 0, la porte B à 0 ouvert. |
 | **K2**, le banc | Opus 5 | `l4c-k2` | Les familles 3 à 14 des 47 portes (la suivante : `fahrgemeinschaft/repository.js`), le bruit C (`checkinBuchen`), puis LE rejeu unique des 28 jours. Il annonce le départ et l'arrivée. | Banc à 100 % (porte C). |
 | **K3**, l'oracle | Opus 5 | `l4c-k3` | Fermer l'oracle chaque soir : 28 sur 28. | Oracle fermé 28/28. |
 | **K4**, les kontrollen | Sonnet 5 | `l4c-k4` | Après la pose de `7ae787d45` : son groupe II et la suite de sa page `TABLEAU/K4.md`. Seul écrivain de `kontrollen.mjs` et des `*.kontrolle.json`. | `kontrollen.mjs` 0 faute, sa file vide. |
@@ -100,7 +100,7 @@ de l'app, exécuteur, classement des écarts. **Sonnet 5 partout ailleurs.**
 | **D1**, défauts d'app : plan, Schicht, Kraftstoff, notifications | Opus 5 | `l4c-d1` | Corriger `FILE-DES-DEFAUTS.md` dans son domaine : banc rouge, puis vert. | Sa part de la file vide. |
 | **D2**, défauts d'app : Lohn, Finanzen, Büro, LN, i18n | Opus 5 | `l4c-d2` | Idem dans son domaine, plus la phrase orpheline. | Idem. |
 | **D3**, défauts d'app : Koordination, Verwaltung, Material, Fuhrpark, Unterkunft | Opus 5 | `l4c-d3` | Idem dans son domaine. | Idem. |
-| **D-IDEM**, le patron d'idempotence | Opus 5 | `l4c-didem` | Les 12 portes, dont 4 portent de l'argent (`kfzKostenSpeichern` 600 € au lieu de 300), et `bueroRepository.eintragen` (8 h au lieu de 4). APRÈS la décision de forme de Wilfrid (recommandation : (a), un `clientRequestId` par envoi, le second ignoré). Avant elle : seulement les bancs rouges. | 12 + 1 portes vertes. |
+| **D-IDEM**, le patron d'idempotence | Opus 5 | `l4c-didem` | Les 12 portes, dont 4 portent de l'argent (`kfzKostenSpeichern` 600 € au lieu de 300), et `bueroRepository.eintragen` (8 h au lieu de 4). APRÈS la décision de forme de Proprietaire (recommandation : (a), un `clientRequestId` par envoi, le second ignoré). Avant elle : seulement les bancs rouges. | 12 + 1 portes vertes. |
 | **ANC1, ANC2, ANC3**, les ancres d'app | Opus 5 | `l4c-anc1`, `l4c-anc2`, `l4c-anc3` | Poser l'extraction de K7, en lots de FICHIERS DISJOINTS que COORD attribue. ANC1 commence par le `data-id` des rangées de Berichte (décision ②). Forme K16. | 557 / 557 posées. |
 | **CET**, le catalogue des gabarits | Opus 5 | `l4c-cet` | Seule écrivaine du catalogue (`LOTS.md`). Elle attribue les portes sans gabarit par paquets disjoints à CET-S1 à S3 et relit leurs gabarits. | 359 portes : gabarit ou motif. |
 | **CET-S1, S2, S3**, producteurs de gabarits | Sonnet 5 | `l4c-cets1`, `l4c-cets2`, `l4c-cets3` | Les gabarits des paquets que CET leur donne. | Leur paquet rendu. |
@@ -118,7 +118,7 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
 - **Vague 1, tout de suite** : COORD, A1, A2, K1, K2, K3, K4, K7, M4, D1, CET, ANC1.
   Soit 12.
 - **Vague 2**, dès que l'usage le permet (§4) : D2, D3, CET-S1 à S3 (dès que CET a
-  attribué), ANC2 et ANC3 (dès l'extraction de K7), D-IDEM (dès la décision de Wilfrid).
+  attribué), ANC2 et ANC3 (dès l'extraction de K7), D-IDEM (dès la décision de Proprietaire).
 - **Vague 3**, quand la porte D est verte ET que le staging est joignable (§6) : E1, puis
   F-COND et F-CLASS. K9 reste.
 - **Vague 4**, la fin : K12, K13. Les lots finis s'arrêtent.
@@ -192,7 +192,7 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
 8. Push `HEAD:v2-socle` seulement si les deux portes ET le banc sont à 0. Le message porte
    le JOUBAR en triplet et la liste des rouges qui restent, avec leur propriétaire.
 
-## 6. CE QUI EST À LA MAIN DE WILFRID (COORD le lui demande une fois, avec recommandation)
+## 6. CE QUI EST À LA MAIN DE PROPRIETAIRE (COORD le lui demande une fois, avec recommandation)
 
 1. **La production** : le guichet, sur son ordre seul (`npm run deploy:beide` depuis son
    PC). COORD prépare une note de déploiement par lot d'app vert.
@@ -201,7 +201,7 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
 3. **Les phases E et F dans le cloud** (concept §12, décision 9). Le mot de passe de
    campagne est celui, partagé, des comptes de test du STAGING : les 14 comptes de rôle
    `p-rolle-*` et les 15 Mitarbeiter `p-vt2609-m01` à `m15`. Il est rangé sur le PC de
-   Wilfrid, dans le coffre DPAPI `%USERPROFILE%\JosanV10\rollen-konten.credential.xml`
+   Proprietaire, dans le coffre DPAPI `%USERPROFILE%\JosanV10\rollen-konten.credential.xml`
    (`scripts/v10/oeil/vt2609-profile.mjs`, `geheimnisLesen`). Si ce coffre manque, on
    pose un mot de passe neuf à ces comptes du staging, jamais à la production. Il faut :
    - dans l'environnement cloud, l'accès réseau Custom avec `cdn.sheetjs.com`,
@@ -222,10 +222,10 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
      **zéro ligne**. `SUPABASE_ACCESS_TOKEN` n'est lu que par
      `scripts/v10/balayage/sql-mondes.mjs` (hors LAUF 4), dont la cascade de
      trois (variable, `~/.supabase/access-token`, pont Credential Manager)
-     marche sans variable sur le PC de Wilfrid.
+     marche sans variable sur le PC de Proprietaire.
    **Donc il n'y a RIEN à poser pour le LAUF 4 de ce côté.** Les vraies
    conditions d'E et F sont : le mot de passe de campagne, le staging qui
-   répond, et la machine de Wilfrid — rien d'autre. Toute relance sur une
+   répond, et la machine de Proprietaire — rien d'autre. Toute relance sur une
    variable Supabase est sans objet, et se répond par ce paragraphe.
 4. Signer `EXCLUSIONS-PHASE-B.md`, et toute pose sur la liste de la porte 6.
 
@@ -263,5 +263,5 @@ Le prompt :
    depuis le §3.
 3. Lance la vague 1 (les briefs du §7), puis le premier train dès le premier « BON POUR
    TRAIN » d'A2. Le premier candidat : K4 `7ae787d45` avec la correction de K7 du §2.
-4. Une seule question à Wilfrid, s'il en faut une. Puis le battement toutes les 30 min
+4. Une seule question à Proprietaire, s'il en faut une. Puis le battement toutes les 30 min
    (`send_later`), et tu ne tournes que sur un évènement ou sur ce battement.

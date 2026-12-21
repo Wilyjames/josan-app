@@ -86,7 +86,7 @@ export function SchrittWiederholen({ code, laeuft = false, onWiederholen }) {
  *  dépend donc d'aucune autre lecture pour exister. */
 export function FehlgeschlageneSchritte({ kette = null, drole = null, laeuft = false, onWiederholen = null }) {
   if (typeof onWiederholen !== "function" || !darfKetteSteuern(drole) || !kette) return null;
-  const def = definitionVon(kette.kette);
+  const def = definitionVon(kette.kette, kette.kontext);   // CH10 : la définition du dossier, étapes de leçon comprises
   const codes = (Array.isArray(kette.schritte) ? kette.schritte : [])
     .map((s) => s && s.code).filter((c) => schrittWiederholbarAnzeige(kette, c));
   if (!codes.length) return null;

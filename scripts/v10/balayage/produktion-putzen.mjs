@@ -52,7 +52,7 @@
 //  champ réel et n'a pas rendu le sol (doctrine du semis, Wortlaut 174+175).
 //
 //  POURQUOI PERSONNE NE L'A EFFACÉ : c'est de la PAIE (`state:lohnsaetze`),
-//  et la doctrine de la maison réserve l'argent à Wilfrid. C'est aussi
+//  et la doctrine de la maison réserve l'argent à Proprietaire. C'est aussi
 //  pourquoi cet outil ne touche QUE des porteurs `P-*` (les semis de
 //  campagne, sol à rendre) et REFUSE tout nom qui n'en est pas un : aucun
 //  euro d'une personne réelle ne peut passer par ici, même sur une faute de

@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-11-07",
+  "erzeugt": "2026-12-19",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -4432,7 +4432,7 @@
         "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
         "spielbarAmBanc": true,
         "exporte": 2,
-        "vorkommen": 5,
+        "vorkommen": 6,
         "grund": "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
       }
     },
@@ -6189,7 +6189,7 @@
         ]
       },
       "ohneVerriegelung": {
-        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Proprietaire",
         "pforten": [
           "bestaetigung",
           "planung"
@@ -6306,7 +6306,7 @@
     ]
   },
   "monatsverriegelung": {
-    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Proprietaire : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
     "datum": "2026-12-16",
     "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
     "vorher": {

@@ -33,11 +33,11 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { statistikRepository, rollenWache, rollenWacheGeregelt } from "../repository.js";
 import KostenInventar from "../components/KostenInventar.jsx";
 
-// La surcharge que Wilfrid pose a 09:00 : le Statistiker sort du domaine.
+// La surcharge que Proprietaire pose a 09:00 : le Statistiker sort du domaine.
 // `master` reste — la matrice le remet de toute facon (schreibRollen), et
 // `unentziehbar("kosten")` protege la Geschaeftsfuehrung (Q9).
 const OHNE_STATISTIKER = { kosten: ["master", "chefin"] };
-// Ce que Wilfrid rend a 09:15 : la liste standard du domaine.
+// Ce que Proprietaire rend a 09:15 : la liste standard du domaine.
 const MIT_STATISTIKER = { kosten: ["master", "chefin", "statistiker"] };
 
 /** Ecrire la matrice reglee la ou la maison la range (Stammdaten). */
@@ -58,7 +58,7 @@ const ST = {
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ============================================================
@@ -163,7 +163,7 @@ describe("② S59, 09:00 — la porte lit la matrice reglee, pas seulement la li
     await expect(statistikRepository.kostenmodellSetzen({
       kategorie: "kfz", wirkung: "direkt", akteur: "Georg Winter", drole: "statistiker",
     })).rejects.toThrow(/Schreibrechte/);
-    // Wilfrid rend le droit — aucune reconnexion, la session de Winter vit.
+    // Proprietaire rend le droit — aucune reconnexion, la session de Winter vit.
     await rechteSetzen(MIT_STATISTIKER);
     const e = await statistikRepository.kostenmodellSetzen({
       kategorie: "kfz", wirkung: "direkt", akteur: "Georg Winter", drole: "statistiker" });

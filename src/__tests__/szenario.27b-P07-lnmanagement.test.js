@@ -7,6 +7,8 @@
 //   rétablissement), Sakra-Kanal (groupe + épingle + lu), fichiers
 //   (suppression tracée), Verlauf, synchro & volume n°85.)
 // ============================================================
+import "./_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie } from "./_kasten-ohne-paie/kasten.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -23,7 +25,7 @@ import { sammleDokumente, wendeOverlayAn } from "../modules/datencenter/logic.js
 const TAG = "03.08-09.08";
 const MONTAG = new Date("2026-08-03T00:00:00.000Z").toISOString();
 const LNB = "LN-Management";
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 const OMAR = { id: "ma-omar", name: "Omar Bilal" };
 const TEAM = { id: "ma-team", name: "Rest Team" };
 
@@ -68,7 +70,7 @@ beforeEach(() => {
 //  A · LISTE DE TRAVAIL & RÉCLAMATIONS AUX SAKRAS (8)
 // ============================================================
 describe("A · la liste ohne-LN & les réclamations", () => {
-  it("A1 · au départ, TOUT est à faire : 15 jours-chantiers sans LN", () => {
+  itMitPaie("A1 · au départ, TOUT est à faire : 15 jours-chantiers sans LN", () => {
     const liste = lnManagementListe(macheWoche(), {});
     expect(arbeitsliste(liste).filter((e) => e.needsLn)).toHaveLength(15);
   });
@@ -112,7 +114,7 @@ describe("A · la liste ohne-LN & les réclamations", () => {
     await lnAnfrageRepository.erledigen({ key: `${TAG}|0`, grund: "eingereicht" });
     expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(0);
   });
-  it("A7 · pour chaque chantier ohne LN : la ligne Ansprechpartner est disponible", () => {
+  itMitPaie("A7 · pour chaque chantier ohne LN : la ligne Ansprechpartner est disponible", () => {
     const week = macheWoche();
     const offen = arbeitsliste(lnManagementListe(week, {})).filter((e) => e.needsLn);
     expect(offen.length).toBeGreaterThan(0);
@@ -432,7 +434,7 @@ describe("F · synchro & volume (n°85)", () => {
     expect(["akzeptiert", "geprueft"]).toContain(neu[`${TAG}|0|0`].st);
     expect(["akzeptiert", "geprueft"]).toContain(neu[`${TAG}|0|1`].st);
   });
-  it("F3 · VOLUME : les 15 jours livrés et acceptés → plus RIEN d'ouvert", async () => {
+  itMitPaie("F3 · VOLUME : les 15 jours livrés et acceptés → plus RIEN d'ouvert", async () => {
     const week = macheWoche();
     for (let bi = 0; bi < 3; bi++)
       for (let d = 0; d < 5; d++) await lnRein(`${TAG}|${bi}|${d}`, `f-${bi}-${d}`);
@@ -453,7 +455,7 @@ describe("F · synchro & volume (n°85)", () => {
     ]);
     expect(await lnAnfrageRepository.list()).toHaveLength(2);
   });
-  it("F5 · la liste de travail DIMINUE avec le travail — elle ne grandit jamais", async () => {
+  itMitPaie("F5 · la liste de travail DIMINUE avec le travail — elle ne grandit jamais", async () => {
     const week = macheWoche();
     const avant = arbeitsliste(lnManagementListe(week, {})).filter((e) => e.needsLn).length;
     await lnRein(`${TAG}|0|0`, "f-1");

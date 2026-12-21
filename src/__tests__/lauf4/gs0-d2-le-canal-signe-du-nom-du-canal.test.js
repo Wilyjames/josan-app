@@ -58,6 +58,27 @@
 //
 //  CE QUE CE BANC NE DIT PAS : si d'autres portes signent d'un littéral de
 //  dernier recours. Je n'en joue qu'une.
+//
+//  ------------------------------------------------------------
+//  14.11.2026 · F4 (M4, train 42) — LE LITTÉRAL EST PARTI, ET ① ET ④ SONT
+//  RETOURNÉS. Rien de ce qui est écrit au-dessus n'est retiré : la mesure du
+//  16.12 tient, le chemin de la main (③) est posé et reste joué. Ce qui a
+//  changé, c'est la décision : l'AUDIT a mesuré le MÊME défaut à deux autres
+//  portes (`distanzRepository.adresseGeaendert`, où l'acteur était un ENDROIT
+//  — « stammdaten » ; `fuhrparkRepository.fahrzeugDokumentAnlegen`, où c'était
+//  un POSTE — « Fuhrpark-Manager »), et le partage du n°159 a donc été tranché
+//  aux trois portes ensemble (Gate Sweep ④) : la PERSONNE dans `akteur`, le
+//  RÔLE dans `rolle`, et plus de littéral de dernier recours dans la colonne
+//  de la personne. Ce n'était pas un nettoyage de code mort : ce banc avait
+//  nommé le risque — « tant que le littéral reste, une porte qui perdrait son
+//  `vonName` signerait « Kanal » au lieu de la personne connectée » — et le
+//  Drehbuch du 16.12 est exactement cette porte-là.
+//  CE QUE ① ET ④ MESURENT MAINTENANT : le même geste, le même journal, et
+//  l'autre réponse — la personne de session signe, et le littéral n'est plus
+//  dans le fichier. Aucune assertion n'est retirée : chacune est gardée dans
+//  l'autre sens, et ② ③ ne bougent pas. Le retrait du message
+//  (`zuruecknehmen`) porte la même correction, mesurée par le banc de F4
+//  (__tests__/m4-t42-verlauf/f4-der-akteur-ist-die-person.test.js).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -88,12 +109,13 @@ beforeEach(() => {
 });
 
 describe("LAUF 4 · GS-0 · D2 ③ le canal signe du nom du canal", () => {
-  it("① LE ROUGE, REPRODUIT : l'entrée du geste ne nomme personne, et le journal signe « Kanal »", async () => {
+  it("① LE DÉFAUT EST FERMÉ (F4) : l'entrée du geste ne nomme toujours personne, et le journal signe LA PERSONNE DE LA SESSION", async () => {
     const r = await kanalRepository.senden({ ...GESTE });
     expect(r.msg).toBeTruthy();
     const j = (await journal()).find((e) => e.aktion === "sakra_nachricht");
     expect(j).toBeTruthy();
-    expect(j.akteur).toBe("Kanal");                 // ni une personne, ni un rôle
+    expect(j.akteur).toBe("VT2609 LN-Management · Carla Ihde");   // le repli de `logEreignis` joue enfin : la main qui parle
+    expect(j.akteur).not.toBe("Kanal");             // ni une personne, ni un rôle : le nom du tuyau a quitté la colonne
     expect(j.domaene).toBe("ln");
   });
 
@@ -119,7 +141,7 @@ describe("LAUF 4 · GS-0 · D2 ③ le canal signe du nom du canal", () => {
     expect(tabelle.includes("vonRolle")).toBe(false);
   });
 
-  it("④ LE LITTÉRAL COUPE LE REPLI DE LA MAISON — et la porte voisine fait l'inverse", () => {
+  it("④ LE LITTÉRAL N'EST PLUS LÀ : le repli de la maison joue — et la porte voisine faisait déjà ainsi", () => {
     // le repli de `logEreignis` est juste : à défaut d'auteur, la session
     expect(readFileSync(VERLAUF, "utf8"))
       .toContain('akteur: autorAnzeige(akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",');   // AUD-E1 (05.11) : le même repli, passé par autorAnzeige (jamais une adresse)
@@ -127,7 +149,8 @@ describe("LAUF 4 · GS-0 · D2 ③ le canal signe du nom du canal", () => {
     expect(akteurPerson("Kanal")).toBe("Kanal");
     expect(akteurPerson("lnb")).toBe(null);          // un mot de rôle, lui, est écarté
     const k = readFileSync(KANAL, "utf8");
-    expect(k).toContain('akteur: vonName || vonRolle || "Kanal",');
+    expect(k).not.toContain('akteur: vonName || vonRolle || "Kanal",');   // F4 : le littéral a quitté la colonne de la personne
+    expect(k).toContain("akteur: vonName || null, rolle: vonRolle || null,");   // … et le rôle a sa propre colonne (n°159)
     // la voisine du même fichier ne signe pas : elle laisse la session signer
     const p = k.indexOf('aktion: on ? "nachricht_gepinnt"');
     expect(k.slice(p - 200, p + 300).includes("akteur:")).toBe(false);

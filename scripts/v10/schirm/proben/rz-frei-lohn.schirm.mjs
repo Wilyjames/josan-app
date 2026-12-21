@@ -557,7 +557,7 @@ export const probe = {
           //
           //  Le texte de ce geste annonce « Kraftstoff-Abzüge (110 €) », repris
           //  du cahier l.357 (« Differenzen 290 €, dont 180 € remboursés et
-          //  110 € proposés au Lohn »). Mais la DECISION n°7 de Wilfrid du
+          //  110 € proposés au Lohn »). Mais la DECISION n°7 de Proprietaire du
           //  05.09 (ENTSCHEIDUNGEN-26 A) a tranche l'inverse : une Rückzahlung
           //  ecrite n'existe que pour une Schicht storniert/Ausfall ou un homme
           //  retire du plan, et les trois cas deviennent des Lohnabzüge. Le

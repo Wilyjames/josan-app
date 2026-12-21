@@ -31,7 +31,7 @@ Rien n'y vérifie que le bouton ou la puce existe, qu'il est câblé
 (`kraftstoff.treffpunkt-uebernehmen`, `kraftstoff.doppelbeleg-signal`), ni que
 son libellé passe par `tt()`. **Le JSX des deux pièces pourrait être supprimé,
 les deux bancs resteraient verts** — et c'est précisément l'écran que l'ordre
-de Wilfrid demandait (« ça doit proposer », « ça doit signaler »).
+de Proprietaire demandait (« ça doit proposer », « ça doit signaler »).
 
 Ce n'est pas une exigence que j'invente : `0e2592a2d` (A4), dans le même train,
 **rend l'écran** et lit ses lignes par ancre (`zeile(html, "ma-schicht-sap")`),

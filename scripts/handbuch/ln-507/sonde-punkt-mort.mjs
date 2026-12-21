@@ -22,7 +22,7 @@ async function serie(nom) {
     console.log(`${nom} y=${y}: ${a}->${b}  ${el}`);
   }
 }
-await page.goto(BASE + "/?dev=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 120000 });
+await page.goto(BASE + "/?dev=ma&mid=enno-sandmark", { waitUntil: "domcontentloaded", timeout: 120000 });
 await page.waitForSelector('[data-anker="sakra-mappe-zu-oeffnen"]', { timeout: 90000 });
 await warte(1500);
 await serie("heute");

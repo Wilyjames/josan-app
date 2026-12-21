@@ -12,6 +12,7 @@
 //  drole, aktiv) der Dispo-Konten — nur für ein AKTIVES Dispo-Konto.
 //  Rot ohne die Migration (keine Spalte sichtbar_ab).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -73,7 +74,7 @@ beforeAll(async () => {
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   expect(dateien).toContain(DIESE);
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");
@@ -178,7 +179,7 @@ describe("Dispo-Team · Erinnerung : sichtbar_ab", () => {
   });
 
   it("⑤ die Migration zweimal : derselbe Zustand", async () => {
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, DIESE), "utf8"))));
     expect(Number((await un("select count(*) as c from pg_proc where proname in ('notification_upsert', 'notification_upsert_geplant')")).c)).toBe(2);
     expect(Number((await un("select count(*) as c from pg_trigger where tgname = 'trg_10_sichtbar_ab'")).c)).toBe(1);
   });
@@ -210,7 +211,7 @@ describe("Dispo-Team · dispo_team_konten (20261106140100)", () => {
     expect((await un("select has_function_privilege('anon', 'public.dispo_team_konten()', 'EXECUTE') as x")).x).toBe(false);
   });
 
-  // 06.11 (Regel Wilfrid, vorrangig) : kein Testkonto der Produktion (@josan-test.invalid).
+  // 06.11 (Regel Proprietaire, vorrangig) : kein Testkonto der Produktion (@josan-test.invalid).
   it("ein Testkonto wird nicht gelesen — und ein angemeldetes Testkonto liest niemanden", async () => {
     const TK = "00000000-0000-4000-8000-0000000000e4";
     await alsServer();

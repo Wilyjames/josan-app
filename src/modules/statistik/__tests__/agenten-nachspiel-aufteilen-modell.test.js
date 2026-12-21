@@ -5,7 +5,7 @@
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 le cas a été écarté à la LECTURE :
 //  « la forme exigée (une position portant `aufteilung` SANS
 //  `verteilungsregel: "aufteilen"`) n'est produite par AUCUN écrivain ».
-//  Wilfrid n'accepte plus un verdict rendu sans banc. On ne relit donc pas les
+//  Proprietaire n'accepte plus un verdict rendu sans banc. On ne relit donc pas les
 //  écrivains : on les FAIT ÉCRIRE, sur un magasin en mémoire, puis on relit le
 //  magasin et on passe le résultat au moteur de rentabilité.
 //
@@ -16,7 +16,7 @@
 //   · le CHAMP BRUT `kp.verteilungsregel` — c'est lui que lisent le moteur
 //     (`rentabilitaet`, logic.js l.537) ET l'écriture du repository
 //     (`eigeneKostenSpeichern`, l.167). Le champ brut est une DÉCISION de
-//     Wilfrid du 02.09 pour le moteur : ce banc ne la renverse pas.
+//     Proprietaire du 02.09 pour le moteur : ce banc ne la renverse pas.
 //
 //  L'ÉTAT DÉNONCÉ est donc tenté par sa seule porte plausible : régler la
 //  CATÉGORIE sur « aufteilen » dans le Kosten-Inventar, puis saisir une

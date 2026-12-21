@@ -41,7 +41,7 @@ const OUT = process.argv[2] || resolve(ICI, "../../docs/handbuch/bilder");
 // (`?dev=dispo`, plus bas) et non le sol de staging : l'ancien nom n'y existe
 // plus. C'est la MÊME personne, renommée ; la ligne 189 sort en rouge si elle
 // change encore.
-const PERSONNE = process.env.JOSAN_MA || "Dorian Hellmann";
+const PERSONNE = process.env.JOSAN_MA || "Enno Sandmark";
 
 const TEL = { width: 430, height: 900, deviceScaleFactor: 2.5 };
 const BUREAU = { width: 1600, height: 1000, deviceScaleFactor: 1.5 };

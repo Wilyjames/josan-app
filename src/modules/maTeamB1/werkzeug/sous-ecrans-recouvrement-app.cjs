@@ -15,7 +15,7 @@ const G = [[320, 568], [568, 320], [844, 390], [390, 844]], ZEILEN = ["gruppe:de
   for (const [w, h] of G) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
     try {
-      await p.goto(B + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 60000 });
+      await p.goto(B + "/?demo=ma&mid=enno-sandmark", { waitUntil: "domcontentloaded", timeout: 60000 });
       await p.waitForSelector(".maapp", { timeout: 60000 }); await p.waitForTimeout(2500);
       const k = p.locator('[data-anker="ma-tab-chat"]'); if (await k.count()) await k.first().click(); await p.waitForTimeout(1500);
       for (const z of ZEILEN) {

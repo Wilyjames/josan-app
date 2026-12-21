@@ -1,7 +1,7 @@
 // ============================================================
 //  L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION — le courrier des Mitarbeiter.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
+//  ORDRE DE PROPRIETAIRE (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
 //  modernisé et écrire à toutes les Abteilungen, et il doit avoir un écran de
 //  réception au niveau de la Disposition. »
 //
@@ -23,15 +23,15 @@
 //  (même motif que `PostfachWahl`, 24.10).
 //
 //  CE QU'IL NE FAIT PAS : ouvrir une adresse vers quelqu'un qui n'a pas de
-//  lien direct avec les hommes (correction de Wilfrid le même jour :
+//  lien direct avec les hommes (correction de Proprietaire le même jour :
 //  statistique, Teamleiter, Projektmanager n'y sont pas). La liste vit dans
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
 import { useState, useMemo, useEffect } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { useAbteilungPosteingang } from "../hooks.js";
+import { useAbteilungPosteingang } from "../hooks.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { useQueryClient } from "@tanstack/react-query";   // fix:dossier_audit_3_1219
 import { chatRepository } from "../repository.js";
-import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js";
+import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js"; import { abteilungGesteVerboten, abteilungGesteGrund } from "../abteilungGesten.js";   // e19b 17.11 (AUS)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DispoFaden } from "./DispoChatFaeden.jsx";
 
@@ -53,7 +53,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
   const [offen, setOffen] = useState(null);      // le fil ouvert
   const [marke, setMarke] = useState(0);         // relire après avoir fermé un fil
   const [zeigeArchiv, setZeigeArchiv] = useState(false);
-  const faeden = useAbteilungPosteingang(drole, michId, marke);
+  const faeden = useAbteilungPosteingang(drole, michId, marke); const qcAudit = useQueryClient(); const postGefallen = useLeseFehler(auditQuellen(["state:chatindex", "chat:konv:a_*"])) || (dossierAudit3An() && ((qcAudit.getQueryState(["chat-abt-buero", drole || "?", michId || "?", marke]) || {}).status === "error"));   // fix:dossier_audit_3_1219 : une lecture tombée n'est pas « keine Nachricht »
   // r363.8 (01.11.2026) — LE FIL OUVERT EST DIT À L'ÉCRAN VOISIN. `MsgsView`
   // (App.jsx) a sa propre zone d'écriture sous ce Posteingang ; elle visait
   // d'office le PREMIER homme du registre, pas celui du fil ouvert ici, et la
@@ -91,7 +91,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
         toast={toast}
         drole={drole}
         schreibRechte={schreibRechte}
-        nurLesen={nurLesen}
+        nurLesen={nurLesen || abteilungGesteVerboten(drole, offen.konvId)}   // e19b : le fil d'une autre Abteilung se lit sans quittance « lu »
         onZurueck={() => { setOffen(null); setMarke((m) => m + 1); }}
       />
     );
@@ -182,8 +182,8 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
       {sichtbar.length === 0 ? (
         <div className="hint">{zeigeArchiv
           ? tt("Keine archivierte Unterhaltung.")
-          : (maGewaehlt ? tt("Von diesem Mitarbeiter liegt hier nichts Offenes.")
-            : tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))}</div>
+          : (maGewaehlt ? tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Von diesem Mitarbeiter liegt hier nichts Offenes."))
+            : tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung.")))}</div>
       ) : (
         <div className="chat-schichtliste">
           {sichtbar.map((f) => (
@@ -203,9 +203,9 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
               <div className="fns" style={{ marginTop: 4 }}>{f.letzterText || tt("Datei")}</div>
             </button>
             {!nurLesen && (f.archiviert
-              ? <button className="btn-ghost sm" data-anker={"postfach.fil-reaktivieren." + f.konvId} title={tt("Wieder in den Posteingang holen")}
+              ? <button className="btn-ghost sm" data-anker={"postfach.fil-reaktivieren." + f.konvId} disabled={abteilungGesteVerboten(drole, f.konvId)} title={abteilungGesteVerboten(drole, f.konvId) ? tt(abteilungGesteGrund(f.konvId)) : tt("Wieder in den Posteingang holen")}
                   onClick={() => hole(f)}>↩ {tt("Wieder öffnen")}</button>
-              : <button className="btn-ghost sm" data-anker={"postfach.fil-archivieren." + f.konvId} title={tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
+              : <button className="btn-ghost sm" data-anker={"postfach.fil-archivieren." + f.konvId} disabled={abteilungGesteVerboten(drole, f.konvId)} title={abteilungGesteVerboten(drole, f.konvId) ? tt(abteilungGesteGrund(f.konvId)) : tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
                   onClick={() => archiviere(f)}>🗃 {tt("Archivieren")}</button>)}
             </div>
           ))}

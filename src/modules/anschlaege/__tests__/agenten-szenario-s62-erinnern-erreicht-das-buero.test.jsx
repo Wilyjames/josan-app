@@ -56,7 +56,7 @@ vi.mock("../hooks.js", async (importOriginal) => {
 //  SIX OUVRIERS ET DEUX PROFILS DE BUREAU — le compte du chantier.
 const MA = [
   { id: "p-s62-ayse", name: "Ayse Demir" },
-  { id: "p-s62-dorian", name: "Dorian Hellmann" },
+  { id: "p-s62-dorian", name: "Enno Sandmark" },
   { id: "p-s62-erika", name: "Erika Brandt" },
   { id: "p-s62-ionut", name: "Ionut Popa" },
   { id: "p-s62-kadir", name: "Kadir Yildiz" },

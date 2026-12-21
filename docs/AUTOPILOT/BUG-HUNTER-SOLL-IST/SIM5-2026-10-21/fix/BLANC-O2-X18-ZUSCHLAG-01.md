@@ -5,7 +5,7 @@
 
 ## La décision
 
-Wilfrid, 21.10.2026 vers 22 h 20, a délégué (« decide tt selon tn vorschlag »,
+Proprietaire, 21.10.2026 vers 22 h 20, a délégué (« decide tt selon tn vorschlag »,
 `CONSIGNES-SIM5.md` §0 bis). La recommandation posée, et donc tranchée :
 
 > la boucle du Wortlaut 455 se réécrit pour que les majorations de la nuit du

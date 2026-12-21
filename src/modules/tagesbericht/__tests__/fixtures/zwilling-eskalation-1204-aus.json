@@ -1,0 +1,39 @@
+{
+ "_zweck": "Empreintes md5 du rendu serveur (vrai React) prises sur la BASE prod 3ae450df14 (m3/train5-1204), avant le lot G2, avec src/modules/tagesbericht/__tests__/_eskalation-aus-render.js ; lots L et R allumés, clé G2 absente.",
+ "basis": "3ae450df14",
+ "szenen": {
+  "cockpit_leitung": {
+   "md5": "b077e2e98a9adf89ef90a2a93d2ea2bb",
+   "laenge": 26403
+  },
+  "cockpit_buero": {
+   "md5": "35359bf01bc7fdce3d5ffb01c1e9a87c",
+   "laenge": 19664
+  },
+  "lernKarte_leitung": {
+   "md5": "51bc672aa0c4af2a976023a9f8d72772",
+   "laenge": 6154
+  },
+  "lernKarte_buero": {
+   "md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "laenge": 0
+  },
+  "regelOffen": {
+   "md5": "03b70aab61f2cad91cb80d0cf41f9c4a",
+   "laenge": 2886
+  },
+  "regelKette": {
+   "md5": "e828bb5b0103212789bb53017b7dae45",
+   "laenge": 2996
+  },
+  "regelLohn": {
+   "md5": "2b487e9000b38a0ae27bddf21aed3aeb",
+   "laenge": 2933
+  },
+  "regelGlobal": {
+   "md5": "23c0730dd505a0be8049a7eb2983dd8e",
+   "laenge": 3696
+  }
+ },
+ "regelt_1213_q9": "13.12.2026 (t7, décision Z1) : regelé pour Q9 2c14212052 (« 57 tailles hors échelle sur --fs-* ») — dans NetzCockpit.jsx l'icône des lignes passe de font-size:1.5rem à var(--fs-3xl), rien d'autre. Preuve : cette seule ligne retirée (arbre jetable), le banc est vert sur l'ancienne empreinte. Scènes regelées (md5 avant → après) : cockpit_leitung 1ae2d162… → b077e2e9… ; cockpit_buero fbec0ef2… → 35359bf0…. Les autres scènes : inchangées."
+}

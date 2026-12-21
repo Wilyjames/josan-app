@@ -35,12 +35,13 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync("src/legacy/App.jsx", "utf8").split(/\r?\n/);
+const APP = quelle().split(/\r?\n/);
 
 /** Les bornes d'une fonction de haut niveau, retrouvees a la lecture. */
 function corpsDe(nom) {
-  const estEntete = (l) => /^\s*function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(l);
+  const estEntete = (l) => /^\s*(?:export\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(l);
   const debut = APP.findIndex((l) => {
     const m = estEntete(l);
     return m && m[1] === nom;

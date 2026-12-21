@@ -306,6 +306,16 @@ export function leererZeitbefund({ sid = "", tag = "", person = null, ort = null
     plan: null,          // règle ① : jamais réécrit
     versprechen: null,   // la Bestätigung — une PROMESSE, pas un constat
     praesenz: { status: "offen", grund: null, quelle: null },
+    // 14.10.2026 · LAUF 4 · D1 — L'ÉTAT DE TRAJET DU TÉLÉPHONE, À PART.
+    // `state:anwesen` porte, dans la MÊME case que la présence, l'état de
+    // déplacement (`FAHRT_STATUS`, einbindung.js) : `unterwegs`, `vorort`,
+    // `feierabend`. Ce n'est NI une présence NI une absence au sens de la
+    // clause 226 — « unterwegs » ne dit pas qu'un homme a travaillé, il dit
+    // qu'il roule. Le recopier dans `praesenz.status` faisait passer la
+    // journée pour renseignée devant la clôture du mois (constat ④ de M4).
+    // Il voyage donc sous son propre nom, et `null` veut dire « le magasin
+    // ne porte aucun état de trajet », jamais « il est rentré ».
+    fahrt: null,
     ist: null,           // règle ② : muet ≠ zéro heure
     durchfuehrung: { status: "offen", grundId: null, notiz: null, quelle: null },
     abwesenheit: null,
@@ -432,7 +442,7 @@ export const tagInDerZukunft = (tag, heute) => {
 };
 /** P092-2 — LE SEUIL DE VRAISEMBLANCE D'UNE IST-ZEIT, en minutes brutes
  *  (de « von » à « bis », nuit comprise). DÉCISION n° 2 (coordinateur, sur
- *  ordre de Wilfrid, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant
+ *  ordre de Proprietaire, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant
  *  d'accepter, elle ne bloque pas ; le MÊME seuil pour toutes les saisies
  *  (bureau, Sakra, Mitarbeiter). Les profils du bureau confirment par
  *  `langBestaetigt` ; la saisie du Sakra et du Mitarbeiter n'est jamais

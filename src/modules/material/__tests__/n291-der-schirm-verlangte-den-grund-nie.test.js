@@ -90,7 +90,11 @@ const CARTE = readFileSync(new URL("../components/MaterialMaBereich.jsx", import
 
 /** La phrase qui nomme l'obligation — elle existait, elle était traduite,
  *  elle n'était simplement pas montée sur la bonne branche. */
-const PFLICHT = 'Grund oben in „Zustand / Besonderheiten“ — Pflicht.';
+const PFLICHT_TEXT = 'Grund oben in „Zustand / Besonderheiten“ — Pflicht.';
+// BA-05 · DÉCISION M1 (12.11.2026, mitarbeiter-1, option B) : la phrase a UNE autorité
+// (`material/maWorte.js#MA_GRUND_PFLICHT`) ; la carte la LIT. Le banc juge donc la
+// lecture de l'autorité, et l'autorité porte toujours le même texte (cf. ⑨).
+const PFLICHT = "tt(MA_GRUND_PFLICHT)";
 
 /** Le motif joué en production le 20.08, corrélation P-K62. */
 const MOTIF = "P-K62-20260820-001 Falsche Ware geliefert — nicht bestellt";
@@ -212,7 +216,7 @@ describe("n291 ÉCRAN — la carte demande le motif AVANT le geste", () => {
     // vient de son autorité unique, `roles.js#MA_ANSICHT_SPERRWORT`. La
     // FORME change, l'ORDRE et la règle du n°291 ne changent pas : le mot
     // du verrou d'abord, l'obligation du motif ensuite, sur le même bouton.
-    expect(CARTE).toMatch(/title=\{nurLesen\?tt\(MA_ANSICHT_SPERRWORT\):clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\("Grund oben in/);
+    expect(CARTE).toMatch(/title=\{nurLesen\?tt\(MA_ANSICHT_SPERRWORT\):clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\(MA_GRUND_PFLICHT\)/);   // BA-05 · décision M1 12.11 : l'autorité, plus le littéral
   });
 
   it("⑧ AUCUN `disabled` NE VIENT DU MOTIF — le motif se dit, il ne grise pas", () => {
@@ -248,7 +252,15 @@ describe("n291 ÉCRAN — la carte demande le motif AVANT le geste", () => {
     expect(nurLesen, "vue du salarié → aucun verrou").toBe(false);
   });
 
-  
+  it("⑨ DÉCISION M1 (12.11.2026, option B) : la réception partielle aussi le dit AVANT l'envoi, d'une seule autorité", () => {
+    const W = readFileSync(new URL("../maWorte.js", import.meta.url), "utf8");
+    expect(W).toContain(`export const MA_GRUND_PFLICHT = "${PFLICHT_TEXT}"`);
+    expect(CARTE, "aucun littéral recopié dans la carte").not.toContain(PFLICHT_TEXT);
+    const i = CARTE.indexOf('data-wert="teilweise"');
+    const zweig = CARTE.slice(i, CARTE.indexOf("uebergabeBestaetigen", i));
+    expect(zweig).toMatch(/if\(!clean\(d\.notiz\)\)\{toast&&toast\(tt\(MA_GRUND_PFLICHT\),"err"\);return;\}/);
+  });
+
   it("⑩ le magasin garde son verrou — l'écran n'est qu'un porte-voix", () => {
     const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     expect(REPO).toContain('"Ablehnung: der Grund ist Pflicht"');

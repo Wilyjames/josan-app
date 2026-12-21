@@ -72,8 +72,8 @@ describe("n391 UNIT — la portée d'une suppression d'article d'inventaire", ()
 
   it("② elle compte les écritures qui partent avec l'article", () => {
     const r = artikelLoeschreichweite(KEGEL, {
-      bewegungen: [AUS("b1", 3, "T12-B", "Alex Nguefack", "2026-08-20T08:00:00Z"),
-        AUS("b2", 1, "T12-C", "Chris Tekoh", "2026-08-21T08:00:00Z"),
+      bewegungen: [AUS("b1", 3, "T12-B", "Pezun Kufof", "2026-08-20T08:00:00Z"),
+        AUS("b2", 1, "T12-C", "Fafones Sukava", "2026-08-21T08:00:00Z"),
         { id: "b-fremd", artikelId: "autre", typ: "ausgabe", menge: 9, baustelle: "T12-B" }],
       rueckgaben: [{ id: "r1", artikelId: A, status: "pruefung" },
         { id: "r2", artikelId: A, status: "angenommen" },
@@ -86,8 +86,8 @@ describe("n391 UNIT — la portée d'une suppression d'article d'inventaire", ()
 
   it("③ elle dit ce qui est encore DEHORS, et chez quel chantier", () => {
     const r = artikelLoeschreichweite(KEGEL, {
-      bewegungen: [AUS("b1", 3, "T12-B", "Alex Nguefack", "2026-08-20T08:00:00Z"),
-        AUS("b2", 1, "T12-C", "Chris Tekoh", "2026-08-21T08:00:00Z")],
+      bewegungen: [AUS("b1", 3, "T12-B", "Pezun Kufof", "2026-08-20T08:00:00Z"),
+        AUS("b2", 1, "T12-C", "Fafones Sukava", "2026-08-21T08:00:00Z")],
     });
     expect(r.draussen, "3 + 1 = ce qui n'est pas rentré").toBe(4);
     expect(r.baustellen.map((b) => b.baustelle)).toEqual(["T12-B", "T12-C"]);
@@ -127,10 +127,10 @@ describe("n391 KETTE — repository → annonce → repository", () => {
 
   const zweiAusgaben = async () => {
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe", baustelle: "T12-B",
-      menge: 3, wer: "Kampagne", empfaenger: "Alex Nguefack", empfaengerGeplant: false,
+      menge: 3, wer: "Kampagne", empfaenger: "Pezun Kufof", empfaengerGeplant: false,
       abweichungGrund: "P-N391 Kampagnenkontrolle", zustand: "einsatzbereit" });
     await materialRepository.bewegungBuchen({ artikelId: "a-voisin", typ: "ausgabe", baustelle: "T12-B",
-      menge: 1, wer: "Kampagne", empfaenger: "Chris Tekoh", empfaengerGeplant: false,
+      menge: 1, wer: "Kampagne", empfaenger: "Fafones Sukava", empfaengerGeplant: false,
       abweichungGrund: "P-N391 Kampagnenkontrolle", zustand: "einsatzbereit" });
     return materialRepository.uebersicht();
   };

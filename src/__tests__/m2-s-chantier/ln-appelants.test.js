@@ -27,9 +27,14 @@ describe("ln-11 · N+1 : la propagation d'un LN aux Baustellenboxen sœurs (hook
   const hochladen = ohneKommentar(stueck(repo, "  async lnHochladen(", /\n {2}\},\n/));
   const setRec = ohneKommentar(stueck(repo, "async function setRec(", /\n\}\n/));
 
-  it("CONSTAT : une boucle `for (const b of treffer)` attend `lnManagementRepository.lnHochladen` box par box", () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : constat RÉÉCRIT, déclaré (verdict M2 15:05Z, …lh3g). Mesure d'AVANT (prod @ed7fbec01e) :
+  // la boucle attendait `lnManagementRepository.lnHochladen` box par box. Le correctif : la boucle REMPLIT une liste,
+  // et UNE porte groupée (managementRepository.js, fin : lnHochladenMehrere) l'écrit après. L'assertion reste
+  // (ce qui suit la boucle attend le magasin), avec la valeur d'après : l'appel groupé, une fois.
+  it("CONSTAT : la boucle `for (const b of treffer)` remplit une liste, puis UN appel attend `lnManagementRepository.lnHochladenMehrere` (avant S-CHANTIER ln-11 : lnHochladen box par box)", () => {
     const schleife = koerper.slice(koerper.indexOf("for (const b of treffer)"));
-    expect(schleife).toMatch(/await lnManagementRepository\.lnHochladen\(/);
+    expect(schleife).toMatch(/await lnManagementRepository\.lnHochladenMehrere\(liste\)/);
+    expect((schleife.match(/await lnManagementRepository\./g) || []).length).toBe(1);
   });
   it("CONSTAT : chaque lnHochladen = 2 lectures + 1 écriture de state:ln EN ENTIER + 1 trace (25 boxes sœurs → 50 lectures, 25 écritures, 25 traces)", () => {
     const lesen = (hochladen.match(/await sGet\(LN_KEY/g) || []).length + (setRec.match(/await sGet\(LN_KEY/g) || []).length;
@@ -37,8 +42,13 @@ describe("ln-11 · N+1 : la propagation d'un LN aux Baustellenboxen sœurs (hook
     expect((hochladen.match(/await setRec\(/g) || []).length).toBe(1);
     expect([lesen, schreiben, (hochladen.match(/await logEreignis\(/g) || []).length]).toEqual([2, 1, 1]);
   });
-  it.fails("S-CHANTIER ln-11 : la propagation écrit state:ln UNE fois pour toutes les boxes (aucun appel au magasin dans la boucle)", () => {
-    const schleife = koerper.slice(koerper.indexOf("for (const b of treffer)"));
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — le correctif est là (même nom, même assertion). La découpe
+  // s'arrête à la FIN de la boucle (son « } » à l'indentation de son `for`) : l'ancienne allait jusqu'au bout de la
+  // fonction et voyait donc l'appel groupé posé APRÈS la boucle. Le coût mesuré : ln-11-propagation-une-ecriture.
+  it("S-CHANTIER ln-11 : la propagation écrit state:ln UNE fois pour toutes les boxes (aucun appel au magasin dans la boucle)", () => {
+    const ab = koerper.slice(koerper.indexOf("for (const b of treffer)"));
+    const schleife = ab.slice(0, ab.search(/\n {6}\}/) + 1);
+    expect(schleife).toMatch(/^for \(const b of treffer\) \{[\s\S]*liste\.push\(/);   // la découpe tient bien la boucle
     expect(schleife).not.toMatch(/await lnManagementRepository\./);
   });
 });

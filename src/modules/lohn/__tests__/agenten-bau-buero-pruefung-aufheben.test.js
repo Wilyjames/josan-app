@@ -61,8 +61,8 @@ describe("la porte — pruefungAufheben", () => {
 
   it("rien n'est effacé : la reprise NOMME qui, quand, pourquoi — et qui avait validé", async () => {
     const g = await gepruefeteZeile();
-    const z = await bueroRepository.pruefungAufheben(g.id, "Falsche Zeile", "Wilfrid", "master");
-    expect(z.gepruefetZurueck.von).toBe("Wilfrid");
+    const z = await bueroRepository.pruefungAufheben(g.id, "Falsche Zeile", "Proprietaire", "master");
+    expect(z.gepruefetZurueck.von).toBe("Proprietaire");
     expect(z.gepruefetZurueck.grund).toBe("Falsche Zeile");
     expect(z.gepruefetZurueck.warVon, "qui avait validé reste au dossier").toBe("Irina");
     expect(z.gepruefetZurueck.ts).toBeTruthy();

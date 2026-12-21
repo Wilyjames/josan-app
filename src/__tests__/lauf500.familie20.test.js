@@ -105,9 +105,19 @@ describe("S488 · RELOAD après action — l'écran dit ce qui est enregistré",
 
 describe("S476/S483/S499 · confirmation et notification ACTIONNABLES sur mobile", () => {
   it("une affectation se confirme ou se refuse SANS quitter la cloche", () => {
-    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig" });
+    //  RÉÉCRITURE DÉCLARÉE — 14.11.2026, couloir RAPPELS, GO de CTRL 17:54Z. Même motif
+    //  qu'en lauf500.familie12 : depuis l'exception du 14.11 (logic.js,
+    //  SCHICHT_OHNE_ZIEL), une Schicht sans cible n'offre plus « Bestätigen / Ablehnen »,
+    //  parce que l'hôte ne trouvait aucune Schicht et que la Bestätigung n'était jamais
+    //  écrite. Le décor porte sa cible ; le cas sans cible est mesuré en dessous.
+    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan" } });
     expect(a.map((x) => x.kind)).toEqual(expect.arrayContaining(["bestaetigen", "ablehnen"]));
     expect(a.some((x) => x.prim), "une action principale, pour un pouce").toBe(true);
+  });
+  it("sans cible, le pouce a encore UNE action principale — ouvrir le plan — et aucune Bestätigung", () => {
+    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig" });
+    expect(a.map((x) => x.kind)).toEqual(["nav", "snooze"]);
+    expect(a.some((x) => x.prim), "on n'enferme pas : il reste un geste principal").toBe(true);
   });
   it("chaque action porte un LIBELLÉ — pas une icône seule", () => {
     for (const typ of ["schicht_zuweisung", "ln_abgelehnt", "beleg_fehlt",

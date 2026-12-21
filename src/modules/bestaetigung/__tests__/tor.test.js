@@ -18,7 +18,7 @@ import {
   emptyBlock, weekEinsaetze, computeWeek, setBestaetigungsTor,
   BESTAETIGUNG_PFLICHT_AB, schnappschuss, fingerprint,
 } from "../../../lib/woche.js";
-import { wochenStatus, offeneVon, selbstAntwortErlaubt, schichtEnde, sKey } from "../logic.js";
+import { wochenStatus, offeneVon, selbstAntwortErlaubt, schichtEnde, sKey } from "../logic.js"; import { schalterLeserSetzen } from "../../../lib/schalterKarte.js"; import { berlinInstant } from "../../../lib/dates.js";   // M9 (01.12) F4 ; e2 : + berlinInstant (hier : sans)
 
 // Deux mondes : une semaine APRÈS le Stichtag (le régime s'applique), une
 // semaine AVANT (le passé payé reste payé — on ne réécrit pas des salaires).
@@ -100,7 +100,7 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
   it("confirmée PUIS déplacée : la règle verte reprend la main — à re-confirmer", () => {
     const w = mkWeek(MONTAG_NEU, "10.08-16.08");
     const conf2 = conf2Fuer(w, ohneTor(w));
-    // 22.10, ordre de Wilfrid (15 h 12) : l'Uhrzeit ne périme plus une
+    // 22.10, ordre de Proprietaire (15 h 12) : l'Uhrzeit ne périme plus une
     // confirmation — la garde se déplace donc ici par sa Baustelle.
     w.blocks[0].titles[0] = "Worms Hbf"; // l'Einsatzleiter déplace la garde
     setBestaetigungsTor({ conf: {}, conf2 });
@@ -120,7 +120,7 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
     const conf2 = conf2Fuer(w, e0);
     // le v1 arrive APRÈS la décision qu'il projette — c'est le cas normal
     const conf = { [wKey(w.tag, e0.name)]: "2026-08-05T08:00:00.500Z|app" };
-    // 22.10 : l'Uhrzeit ne périme plus (ordre de Wilfrid) — la Baustelle, si.
+    // 22.10 : l'Uhrzeit ne périme plus (ordre de Proprietaire) — la Baustelle, si.
     w.blocks[0].titles[0] = "Worms Hbf";
     setBestaetigungsTor({ conf, conf2 });
     const e = weekEinsaetze(w)[0];
@@ -201,8 +201,18 @@ describe("Après la fin de la Schicht, le MA ne se confirme plus lui-même", () 
     const tagsdrauf = new Date(ende.getTime() - 3600000); // 1 h avant la fin réelle
     expect(selbstAntwortErlaubt(nacht, w.monday, tagsdrauf)).toBe(true);
   });
-  it("sans horaire, on ne bloque personne", () => {
+  it("sans horaire, on ne bloque personne", () => {   // M9 (01.12) F4 : vrai sous AUS seulement (hier : sans condition)
     expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday)).toBe(true);
     expect(schichtEnde({ tag: 0, von: "", bis: "" }, null)).toBeNull();
+  });
+  it("F4 (décision du 30.11) : sous bestaetigung:schicht_ohne_ende_1201, sans horaire = fini le surlendemain à 00:00, comme le serveur", () => {
+    schalterLeserSetzen(() => ({ "bestaetigung:schicht_ohne_ende_1201": "an" }));
+    try {
+      const ende = berlinInstant(2026, 8, 12);   // M9 (01.12) e2 : lundi 10.08 (jour de Berlin) + 2, 00:00 BERLIN, comme le serveur (hier : setHours/setDate en heure locale — 2 h de trop sous UTC)
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday, new Date(ende.getTime() - 3600000))).toBe(true);
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday, new Date(ende.getTime() + 3600000))).toBe(false);
+      expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday)).toBe(false);   // des mois après : plus répondable
+      expect(schichtEnde({ tag: 0, von: "", bis: "" }, null)).toBeNull();                // schichtEnde lui-même ne change pas
+    } finally { schalterLeserSetzen(null); }
   });
 });

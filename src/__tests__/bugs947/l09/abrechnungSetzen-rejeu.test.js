@@ -36,7 +36,7 @@ import { zeitbefundRepository } from "../../../modules/zeitbefund/repository.js"
 import { ZEITBEFUND_KEY } from "../../../modules/zeitbefund/logic.js";
 
 const TAG = "2026-09-17";
-const PERSON = { id: "m-1", name: "Dorian Hellmann" };
+const PERSON = { id: "m-1", name: "Enno Sandmark" };
 const ORT = { weekTag: "14.09-20.09.26", bi: 0, d: 3, pi: 0 };
 const SID = "s-1";
 const LOHN = { akteur: "Sabine Krug", rolle: "lohn" };

@@ -1,0 +1,129 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "breite": 1440,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 148271,
+   "planAufRem": 46.78,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 84.4755859375,
+    "abdeckungRem": 24.037109375,
+    "ablaufRem": 29.2890625,
+    "abdeckung": "ZWILLING · ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können. KW 51 im Plan öffnen",
+    "ablauf": "ZWILLING · ABLAUF DER NÄCHSTEN WOCHE KW 52: 2 Schritte des Wochenplans offen Die Woche ab Mo 21.12. gegen ihr Modell: angelegt → jede Schicht mit Person → Plan gesendet (Zusage angefragt) → Zusage da. „Verspätet“ heißt: eine bestehende Frist ist vorbei; Schritte ohne eigene Frist heißen nur „fehlt“. KW 52 im Plan öffnen",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 37.6962890625,
+    "abdeckungRem": 3.7734375,
+    "ablaufRem": 3.7734375,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "sw": 1440,
+    "iw": 1440
+   }
+  },
+  {
+   "name": "plan-1440-sombre",
+   "breite": 1440,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 148271,
+   "planAufRem": 46.78,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 84.4755859375,
+    "abdeckungRem": 24.037109375,
+    "ablaufRem": 29.2890625,
+    "abdeckung": "ZWILLING · ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können. KW 51 im Plan öffnen",
+    "ablauf": "ZWILLING · ABLAUF DER NÄCHSTEN WOCHE KW 52: 2 Schritte des Wochenplans offen Die Woche ab Mo 21.12. gegen ihr Modell: angelegt → jede Schicht mit Person → Plan gesendet (Zusage angefragt) → Zusage da. „Verspätet“ heißt: eine bestehende Frist ist vorbei; Schritte ohne eigene Frist heißen nur „fehlt“. KW 52 im Plan öffnen",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 37.6962890625,
+    "abdeckungRem": 3.7734375,
+    "ablaufRem": 3.7734375,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "sw": 1440,
+    "iw": 1440
+   }
+  },
+  {
+   "name": "plan-390-clair",
+   "breite": 390,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 152296,
+   "planAufRem": 89.05,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 153.8359375,
+    "abdeckungRem": 54.287109375,
+    "ablaufRem": 44.984375,
+    "abdeckung": "ZWILLING · ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können. KW 51 im Plan öffnen",
+    "ablauf": "ZWILLING · ABLAUF DER NÄCHSTEN WOCHE KW 52: 2 Schritte des Wochenplans offen Die Woche ab Mo 21.12. gegen ihr Modell: angelegt → jede Schicht mit Person → Plan gesendet (Zusage angefragt) → Zusage da. „Verspätet“ heißt: eine bestehende Frist ist vorbei; Schritte ohne eigene Frist heißen nur „fehlt“. KW 52 im Plan öffnen",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 64.78515625,
+    "abdeckungRem": 4.998046875,
+    "ablaufRem": 6.22265625,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "sw": 390,
+    "iw": 390
+   }
+  },
+  {
+   "name": "plan-390-sombre",
+   "breite": 390,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 152296,
+   "planAufRem": 89.05,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 153.8359375,
+    "abdeckungRem": 54.287109375,
+    "ablaufRem": 44.984375,
+    "abdeckung": "ZWILLING · ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können. KW 51 im Plan öffnen",
+    "ablauf": "ZWILLING · ABLAUF DER NÄCHSTEN WOCHE KW 52: 2 Schritte des Wochenplans offen Die Woche ab Mo 21.12. gegen ihr Modell: angelegt → jede Schicht mit Person → Plan gesendet (Zusage angefragt) → Zusage da. „Verspätet“ heißt: eine bestehende Frist ist vorbei; Schritte ohne eigene Frist heißen nur „fehlt“. KW 52 im Plan öffnen",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 64.78515625,
+    "abdeckungRem": 4.998046875,
+    "ablaufRem": 6.22265625,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "sw": 390,
+    "iw": 390
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 //   src/modules/maTeamB1/DispoFaden.jsx (P007-4), src/modules/maTeamB1/chatsZeilen.js + useTeamMaChats.js (P007-5). Rapport : docs/PARCOURS-1111/007.md.
 // ============================================================
 //  PARCOURS 007 (11.11.2026) · Mitarbeiter · Team, Chat, Mitteilungen, cloche.
-//  L'app RÉELLE (vite, harnais `?dev=ma&mid=timon-neuber&welt=ma` : compte de recette, monde démo local),
+//  L'app RÉELLE (vite, harnais `?dev=ma&mid=linus-tannreich&welt=ma` : compte de recette, monde démo local),
 //  Chromium, AUCUN réseau hors 127.0.0.1 (toute autre requête est abandonnée). Téléphone 390×844.
 //  Chaque `it` rejoue le geste d'un utilisateur et juge ce qu'il VOIT (positions, adresse, texte affiché) :
 //   P007-1  Retour (geste Android / bouton du navigateur) dans un fil ouvert → on doit rester dans Team.
@@ -20,7 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const MA = "/?dev=ma&mid=timon-neuber&welt=ma";
+const MA = "/?dev=ma&mid=linus-tannreich&welt=ma";
 let server, browser, basis;
 const fremd = [];
 
@@ -119,7 +119,7 @@ describe("PARCOURS 007 · Team Mitarbeiter au téléphone", () => {
     const zeile = page.locator("text=/Der Crafter quietscht/").first();
     await zeile.waitFor({ timeout: 30000 });
     const vorschau = (await zeile.innerText()).trim();
-    // Obtenu avant correction : « Timon Neuber: Der Crafter quietscht … » — l'auteur est le Mitarbeiter lui-même ;
+    // Obtenu avant correction : « Linus Tannreich: Der Crafter quietscht … » — l'auteur est le Mitarbeiter lui-même ;
     // la recherche « Timon » trouve donc ce fil. Le fil Disposition, lui, montre son message SANS préfixe : deux règles.
     expect(vorschau, "aperçu de la ligne Fuhrpark").toMatch(/^Du: Der Crafter/);
     await ctx.close();

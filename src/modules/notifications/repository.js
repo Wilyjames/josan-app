@@ -22,20 +22,20 @@
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
-import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js";   // n°1061-a
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
-import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
+import { clean } from "../../lib/format.js"; import { schalterAn as schalterKarteAn } from "../../lib/schalterKarte.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { postfachBaustelleName } from "./postfachBaustelleName.js";   // n°156c : la cloche du Postfach nomme la Baustelle (clé AUS) — même ligne, fichier cité par numéro
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
-import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -44,12 +44,12 @@ export function glockenNachholen() {
   if (DEMO) return Promise.resolve(null);
   if (nachholenLaeuft) return nachholenLaeuft;
   nachholenLaeuft = (async () => {
-    if (!warteschlangeAnzahl()) return null;
+    await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) });
-    if (r.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
+    if (r.gesendet || rz.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
   return nachholenLaeuft;
@@ -80,7 +80,7 @@ function pushDienst(endpoint) {
  *  « Recht geändert » de l'une s'afficherait chez l'autre — exactement la
  *  diffusion que l'adresse `konto:<id>` existe pour éviter. Le suffixe
  *  n'apparaît QUE si `kontoId` est fourni : les clés d'aujourd'hui
- *  (`dispo:master`, `ma:dorian-hellmann`) ne changent pas d'un caractère. */
+ *  (`dispo:master`, `ma:enno-sandmark`) ne changent pas d'un caractère. */
 export const notifKey = (who) => {
   const basis = who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo:" + ((who && who.drole) || "master");
   return who && who.kontoId ? basis + "|konto:" + who.kontoId : basis;
@@ -107,31 +107,31 @@ export function demoSeed(now = new Date()) {
       ziel: { view: "plan" } },
     { id: "dn02", an: "dispo", typ: "bestaetigung_offen", prioritaet: "wichtig",
       titel: "3 Zuweisungen unbestätigt", created_at: vor(3), deadline: in_(6),
-      text: "Fabian Nack, Milan Alder & Bertil Bornemann haben ihre Woche noch nicht bestätigt.",
+      text: "Arvid Brachfeld, Sverre Morgental & Joris Fernbach haben ihre Woche noch nicht bestätigt.",
       ziel: { view: "unbest" } },
     { id: "dn03", an: "dispo", typ: "antrag_krank", prioritaet: "wichtig",
       titel: "Neue Krankmeldung", created_at: vor(2), deadline: in_(4),
-      text: "Milan Alder hat sich krankgemeldet — Ersatz für Speyer Bf prüfen.",
+      text: "Sverre Morgental hat sich krankgemeldet — Ersatz für Speyer Bf prüfen.",
       ziel: { view: "antr" } },
     { id: "dn04", an: "dispo:lnb", typ: "ln_eskalation", prioritaet: "kritisch",
       titel: "LN zum 2. Mal abgelehnt", created_at: vor(20), deadline: in_(24),
-      text: "Timon Neuber · Mannheim Rbf — Leistungsnachweis unleserlich, Eskalation an Teamleiter.",
+      text: "Linus Tannreich · Mannheim Rbf — Leistungsnachweis unleserlich, Eskalation an Teamleiter.",
       ziel: { view: "ln" } },
     { id: "dn05", an: "dispo:kraftstoff", typ: "tankbeleg_fehlt", prioritaet: "wichtig",
       titel: "Tankbeleg fehlt", created_at: vor(26), deadline: in_(48),
-      text: "Transaktion vom Montag (62,40 €) ohne Beleg — Dorian Hellmann erinnern.",
+      text: "Transaktion vom Montag (62,40 €) ohne Beleg — Enno Sandmark erinnern.",
       ziel: { view: "fuel" } },
     { id: "dn06", an: "dispo", typ: "whatsapp_rueckmeldung", prioritaet: "info",
       titel: "WhatsApp-Rückmeldung erfasst", created_at: vor(5),
-      text: "Timon Neuber hat per WhatsApp bestätigt — Validierung durch die Einsatzleitung offen.",
+      text: "Linus Tannreich hat per WhatsApp bestätigt — Validierung durch die Einsatzleitung offen.",
       ziel: { view: "unbest" } },
     { id: "dn07", an: "dispo", typ: "dokument_ablauf", prioritaet: "wichtig",
       titel: "Dokument läuft ab", created_at: vor(30), deadline: in_(30 * 24),
-      text: "Sehtest G25 von Dorian Hellmann läuft in 30 Tagen ab — Verlängerung anstoßen.",
+      text: "Sehtest G25 von Enno Sandmark läuft in 30 Tagen ab — Verlängerung anstoßen.",
       ziel: { view: "stamm" } },
     { id: "dn08", an: "dispo:lohn", typ: "nachricht", prioritaet: "info",
       titel: "Neue Mitteilung", created_at: vor(7),
-      text: "Fabian Nack: Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",
+      text: "Arvid Brachfeld: Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",
       ziel: { view: "msgs" } },
     { id: "dn09", an: "dispo", typ: "plan_import", prioritaet: "info",
       titel: "Einsatzplan importiert", created_at: vor(50), gelesen_am: vor(48),
@@ -147,7 +147,7 @@ export function demoSeed(now = new Date()) {
       ziel: { view: "material" } },
     { id: "dn12", an: "dispo:material", typ: "material_rueckgabe_faellig", prioritaet: "wichtig",
       titel: "Material-Rückgabe fällig", created_at: vor(3), deadline: in_(8),
-      text: "ATWS-Signalgeber · Karlsruhe Gbf · zuletzt bei Dorian Hellmann.",
+      text: "ATWS-Signalgeber · Karlsruhe Gbf · zuletzt bei Enno Sandmark.",
       ziel: { view: "material" } },
     // ---- Mitarbeiter (ma:* = tous, sinon ciblé) ----
     { id: "mn01", an: "ma:*", typ: "schicht_zuweisung", prioritaet: "wichtig",
@@ -163,22 +163,22 @@ export function demoSeed(now = new Date()) {
       text: "Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",
       ziel: { tab: "chat" } },
     // REFINEMENT #11 — 3 notifs MA ACTIONNABLES pour la recette (?dev=ma, Mitarbeiter
-    // par défaut = dorian-hellmann) : 1 Schicht à bestätigen (mn01/mn02, ma:*),
+    // par défaut = enno-sandmark) : 1 Schicht à bestätigen (mn01/mn02, ma:*),
     // 1 LN abgelehnt à corriger (mn04), 1 Beleg à uploader (mn11). Chaque notif
     // reste au SEUL profil concerné (Wortlaut l.50) : ciblage ma:<id>.
-    { id: "mn04", an: "ma:dorian-hellmann", typ: "ln_abgelehnt", prioritaet: "wichtig",
+    { id: "mn04", an: "ma:enno-sandmark", typ: "ln_abgelehnt", prioritaet: "wichtig",
       titel: "Leistungsnachweis abgelehnt", created_at: vor(21), deadline: in_(24),
       text: "Grund: unleserlich — bitte neu fotografieren und hochladen.",
       ziel: { tab: "antr", bereich: "ln" } },
-    { id: "mn05", an: "ma:dorian-hellmann", typ: "lohn_verfuegbar", prioritaet: "info",
+    { id: "mn05", an: "ma:enno-sandmark", typ: "lohn_verfuegbar", prioritaet: "info",
       titel: "Lohnabrechnung verfügbar", created_at: vor(70), gelesen_am: vor(60),
       text: "Deine Abrechnung für den Vormonat liegt im Profil bereit.",
       ziel: { tab: "profil" } },
-    { id: "mn11", an: "ma:dorian-hellmann", typ: "beleg_fehlt", prioritaet: "wichtig",
+    { id: "mn11", an: "ma:enno-sandmark", typ: "beleg_fehlt", prioritaet: "wichtig",
       titel: "Tankbeleg fehlt", created_at: vor(6), deadline: in_(36),
       text: "Transaktion Speyer Bf (62,40 €) — bitte Tankbeleg fotografieren und Betrag eintragen.",
       ziel: { tab: "antr", bereich: "kraftstoff" } },
-    { id: "mn12", an: "ma:dorian-hellmann", typ: "material_rueckgabe_faellig", prioritaet: "wichtig",
+    { id: "mn12", an: "ma:enno-sandmark", typ: "material_rueckgabe_faellig", prioritaet: "wichtig",
       titel: "Material-Rückgabe fällig", created_at: vor(3), deadline: in_(8),
       text: "ATWS-Signalgeber · 1 Stück · Karlsruhe Gbf — bitte ins Lager zurückbringen.",
       ziel: { tab: "material" } },
@@ -653,7 +653,9 @@ const kv = {
   //  d'une quittance, motivé et tracé, par celui qui l'a posée. Un accusé de
   //  réception donné à la mauvaise cloche n'était réparable par personne.
   async quittungZuruecknehmen(who, id, { grund } = {}) {
-    return this.statusKorrigieren(who, id, { b: null },
+    // AUDIT-1111 komm N3 : parité avec le mode tables (bestaetigt_am, abgelehnt_am, ablehnung_grund → null) :
+    // retirer l'accusé d'un refus efface aussi la marque du refus (`a`) et son motif (`ag`).
+    return this.statusKorrigieren(who, id, { b: null, a: null, ag: null },
       { grund, aktion: "notification_quittung_zurueckgenommen" });
   },
 
@@ -669,7 +671,7 @@ const kv = {
   // le journal EN DIRECT, hors des deux helpers. « Première fois » se mesure
   // sur une valeur posée (`!neu[k]`) et non sur la présence de la clef — le
   // `g: null` du snooze est donc bien re-datable par la relecture suivante.
-  // 03.09.2026 — WILFRID TRANCHE (Q8) : ce helper ne TRACE pas, et il rend
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q8) : ce helper ne TRACE pas, et il rend
   // désormais ce que ses appelants doivent savoir pour tracer JUSTE — `true`
   // quand il a réellement posé quelque chose, `false` quand tout était déjà
   // écrit. Sans ce retour, un double-clic sur « Zur Kenntnis genommen »
@@ -706,7 +708,7 @@ const kv = {
     return !!(eigen && eigen.gelesen_am);
   },
   // ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q8) : LA TRACE VIT ICI, PAS DANS LES
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q8) : LA TRACE VIT ICI, PAS DANS LES
   //  DEUX HELPERS.
   //
   //  La garde n158 nomme `_setStatus` et `_setStatusErstmals` dans la dette
@@ -976,7 +978,7 @@ const kv = {
       let aktuell = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
       const anfang = aktuell.length;
       const ergebnis = [];
-      const geschrieben = []; // ce qui a RÉELLEMENT été posé (banc SPUR A13)
+      const geschrieben = []; const ersetzt = []; // ce qui a RÉELLEMENT été posé (banc SPUR A13) ; n°88 (nuit 21.11) : `ersetzt` = les ids dont le CONTENU a changé — leur accusé de lecture ne vaut plus (parité avec sende, S-085)
       let geaendert = false;
       for (const n of liste) {
         const neu = {
@@ -988,14 +990,14 @@ const kv = {
         if (n && n.id) {
           const vorhanden = aktuell.find((x) => x && x.id === n.id);
           if (meldungUnveraendert(vorhanden, neu)) { FRISCH.delete(vorhanden); ergebnis.push(vorhanden); continue; }
-          aktuell = aktuell.filter((x) => x.id !== n.id);
+          if (vorhanden) ersetzt.push(String(n.id)); aktuell = aktuell.filter((x) => x.id !== n.id);
         }
         aktuell = [...aktuell, neu];
         ergebnis.push(neu);
         geschrieben.push(neu);
         geaendert = true;
       }
-      if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell));
+      if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell)); if (ersetzt.length) await statusVergessenAlle(ersetzt);   // n°88 : UN effacement pour le lot, après l'écriture (best-effort, comme sende)
       for (const x of geschrieben) FRISCH.add(x); // 24.09 : seuls les ecrits partent au miroir push
       // 03.09.2026 — banc SPUR (A13) : même règle qu'à l'émission unitaire,
       // UNE seule ligne pour le LOT (le lot existe pour n'écrire qu'une fois ;
@@ -1546,7 +1548,7 @@ const tables = {
    *  les lecteurs directs de `state:notifv2`. Un échec JETTE (doctrine B). */
   async tabelleSenden(liste) {
     const lot = (Array.isArray(liste) ? liste : []).filter((n) => n && n.an);
-    if (!lot.length) return { geschrieben: 0, empfaenger: 0 };
+    if (!lot.length) return { geschrieben: 0, empfaenger: 0 }; rueckzugVergessen(lot.map((n) => n && n.id));   // n°188 E : renvoyée, la cloche est plus neuve que son retrait gardé
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
     tabelleGeaendert();
@@ -1616,11 +1618,11 @@ const tables = {
     warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
     tabelleGeaendert();
-    if (error) throw new Error("glocke_zurueckziehen: " + error.message);
+    if (error) { if (rueckzugAn() && istVorlaeufig(error)) { try { rueckzugMerken(await eigeneId(), liste); } catch { /* sans session : rien à garder */ } } throw new Error("glocke_zurueckziehen: " + error.message); }   // n°188 E : hors réseau, le retrait est gardé (glockenNachholen le rejoue)
     return data || 0;
   },
   // ------------------------------------------------------------
-  //  24.09.2026 (chaine push, decision de Wilfrid) — L APPAREIL PASSE PAR UNE
+  //  24.09.2026 (chaine push, decision de Proprietaire) — L APPAREIL PASSE PAR UNE
   //  PORTE SERVEUR, jamais par un upsert sur la table. push_subscriptions ne
   //  laisse plus a un client que LIRE ses propres lignes (migration
   //  20260925090000) ; ecrire passe par deux fonctions security definer qui
@@ -1700,6 +1702,47 @@ export const _kvBackend = kv;
 // `tables` (l audit l.301 : le no-op muet). Meme convention que _kvBackend,
 // et meme raison : c est ce chemin-la qui tourne en mode equipe.
 export const _tablesBackend = tables;
+
+/** 15.10.2026 · LAUF 4 (commission COORD, arbitrage du boss) — UN OBJET QUI
+ *  N'EST PAS UN AVIS SE REFUSE, AVEC MOTIF NOMMÉ, AU LIEU DE S'ÉCRIRE.
+ *
+ *  `sende` étale `...n` sur un squelette qui FABRIQUE un id (`nx-<temps>-<hasard>`).
+ *  Un objet sans destinataire y entrait donc et SE RANGEAIT comme une cloche :
+ *  une entrée que personne ne reçoit, que personne ne peut lire, et que chaque
+ *  remise du monde réémet. Mesuré le 26.11 : 4 041 des 4 052 cris
+ *  « ohne Empfänger » venaient d'une seule entrée de cette sorte, réémise à
+ *  chaque bac à sable.
+ *
+ *  ET L'OBJET EST TOUJOURS LE MÊME : l'ENVELOPPE D'APPEL, avec le vrai avis
+ *  imbriqué sous `n` (`{ n: {…, an: "ma:m03"}, akteur, drole, rolle,
+ *  schreibRechte }`). Une porte POSITIONNELLE appelée en MODE OBJET reçoit
+ *  l'enveloppe entière dans son premier paramètre. Le motif le DIT, parce que
+ *  c'est le diagnostic qui fait gagner l'heure : sans lui on cherche un
+ *  destinataire manquant là où c'est l'appel qui est mal formé.
+ *
+ *  CE QU'ON REFUSE ET CE QU'ON NE REFUSE PAS — la frontière est la FORME :
+ *   · PAS D'OBJET DU TOUT, ou AUCUN destinataire → refus. Ce n'est pas un avis.
+ *   · UN DESTINATAIRE PRÉSENT MAIS FAUX (`dispo:Teamleiter`) → **on crie, on
+ *     ne refuse pas**. Un avis mal adressé EST un avis, et la maison a déjà
+ *     tranché cette question juste en dessous : « on ne corrige PAS l'adresse
+ *     automatiquement : deviner un destinataire serait pire que de le
+ *     signaler ». Refuser ici serait une seconde règle sur la même question.
+ *   · UN ÉMETTEUR QUI NE SE NOMME PAS → **passe**. CLAUSE 250 ⑥ : un appelant
+ *     muet passe. IDENTITÉ N'EST PAS FORME — refuser remplacerait un défaut de
+ *     droits par une panne. Banc `d1-24` ④ est ce garde-fou : si ce correctif
+ *     fait refuser un appelant muet, il est trop large et le banc rougit.
+ *
+ *  Banc : `src/__tests__/rappels-1114/p72-d1-24-un-non-avis-ne-s-ecrit-pas.test.js`. */
+export function nichtAvisMotif(n) {   /* 14.11.2026 : EXPORTÉE (le corps n'a pas changé d'un signe) pour que l'outil du banc ne RECOPIE pas la règle — une règle recopiée dérive. Voir sandkasten.mjs#avisAussortieren. */
+  if (!n || typeof n !== "object" || Array.isArray(n))
+    return "Das ist keine Meldung (ohne Empfänger): nichts wird geschrieben.";
+  if (clean(n.an)) return null;
+  const umschlag = n.n && typeof n.n === "object" && clean(n.n.an)
+    ? " Das Objekt trägt ein verschachteltes `n` mit Empfänger: der ganze"
+      + " Aufruf-Umschlag wurde statt der Meldung übergeben."
+    : "";
+  return "Meldung ohne Empfänger: nichts wird geschrieben." + umschlag;
+}
 
 /** AUDIT 24.07 — une notification adressée à un destinataire qui n'existe pas
  *  (« dispo:Teamleiter » au lieu de « dispo:teamleiter », un profil supprimé…)
@@ -1897,7 +1940,7 @@ function serverUnveraendert(srv) {
  *  (même forme d'id, même défauts), sans la copie. */
 function ohneKvMeldung(n) {
   return {
-    id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    id: (glockeErledigtRaeumtAn() && stabileGlockeId(n)) || "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),   // n°1061-a · glocke:erledigt_raeumt_1123 : sous AN, l'id naît de l'élément (gx:<typ>:<an>:<ref>) — retirable ; sans référence, ou sous AUS, l'id aléatoire d'aujourd'hui
     created_at: new Date().toISOString(),
     prioritaet: "info",
     ...n,
@@ -2076,6 +2119,7 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
    *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
+    { const motif = nichtAvisMotif(n); if (motif) throw new Error(motif); }   /* D1 15.10.2026 : ce qui n'est PAS un avis se refuse, avec motif, AVANT la règle E1 (qui juge un avis, lui) */
     pruefeEmpfaenger(n); /* E1 : und WER schickt, wird gefragt — der Entscheid des Inhabers vom 30.10.2026 (absender.js) */ { const e1 = zielFehler(n); if (e1) throw new Error(e1); } // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
     // d'équipe possible à tout instant), et en mode équipe chaque émission
@@ -2126,6 +2170,11 @@ const _notificationsRepositoryRoh = {
   async sendeAlle(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
+    // LE LOT SE JUGE AVANT D'ÉCRIRE LA PREMIÈRE ENTRÉE : un lot à moitié écrit
+    // laisse le monde à moitié vrai, et c'est la moitié muette qu'on
+    // retrouverait trois jours plus tard sans savoir d'où elle vient. Même
+    // règle que E1 juste en dessous : un refus dans le lot refuse le lot.
+    for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
     for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
@@ -2167,7 +2216,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-};
+}; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2244,7 +2293,7 @@ async function sammelGlockenPruefen(posee, gueltig, direkt) {
     if (!jetzt.some(({ z: g }) => liste.some((s) => gleicheSchicht(g, s)))) continue;
     const c = await conf2Lesen();
     if (!c) continue;
-    const woche = z.name ? (c[wKey(z.weekTag, z.name)] || {}) : {};
+    const woche = z.name ? (wochenEintrag(c, z.weekTag, z.name, String(n.an || "").startsWith("ma:") ? String(n.an).slice(3) : null) || {}) : {};   // HF 19.11 (homonym-lesen) : la clé A22 par maId se lit aussi ; AUS : c[wKey(tag, nom)]
     const proSchicht = (woche && woche.schichten) || {};
     const beantwortet = (s) => jetzt.some(({ z: g }) => gleicheSchicht(g, s))
       || [proSchicht[`b${s.block}:t${s.tag}:p${s.pi == null ? 0 : s.pi}`], proSchicht[`b${s.block}:t${s.tag}`]]
@@ -2265,7 +2314,7 @@ export async function schichtenGlockenErledigen(paare) {
   const gueltig = (Array.isArray(paare) ? paare : [])
     .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
     .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
-  if (!gueltig.length) return 0; { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
+  if (!gueltig.length) return 0; const ohneNetz = soldeOhneNetz(); if (ohneNetz) soldeMerken(gueltig); { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     const direkt = new Set(gueltig.flatMap(({ id, z }) =>
@@ -2277,7 +2326,7 @@ export async function schichtenGlockenErledigen(paare) {
     const r = await notificationsRepository.zurueckziehenAlle(ids);
     return (r && r.entfernt) || 0;
   } catch (e) {
-    console.warn("[notifications] Schicht-Glocke blieb stehen", e);
+    console.warn("[notifications] Schicht-Glocke blieb stehen", e); if (!ohneNetz && soldeOhneNetz(e)) soldeMerken(gueltig);   // n°199 : tombé faute de réseau → rejoué au retour (sous la clé, fin du fichier)
     return 0;
   }
 }
@@ -2304,7 +2353,16 @@ const faecherBasis = (n) => {
   const an = String((n && n.an) || ""), id = String((n && n.id) || "");   // parcours 097 (P097-4, tranché) : le profil peut aussi être AU MILIEU de l'id, ou l'id tiré au hasard par `sende`
   if (!an.startsWith("dispo:")) return null;
   const r = an.slice(6), suffix = ":" + r, mitte = ":" + r + ":";
-  if (id.endsWith(suffix)) return id.slice(0, -suffix.length); if (id.includes(mitte)) return id.replace(mitte, ":");
+  if (id.endsWith(suffix)) return id.slice(0, -suffix.length);
+  //  P71 (train 41) · reprise de l'écriture de M2 (m2/train33-candidat-1111 @5bef8e723a), absente du
+  //  candidat — portée ici le 14.11.2026 par RAPPELS. Le profil « au milieu » ne compte que JUSTE
+  //  après le préfixe (`<préfixe>:<profil>:<objet>` — uk-leerstand, uk-bedarf), là où il tient la
+  //  place du destinataire. `aufgabe:<id>:<rôle>:status` est un id PROPRE à l'Abteilung porteuse
+  //  (ereignisse.js l.1391/1413/1426, retiré par ce rôle en koordination/repository.js:931), pas une
+  //  copie éventaillée : replié au milieu sans regarder OÙ, deux Abteilungen porteuses d'une même
+  //  Aufgabe recevaient la même base et deux dettes se lisaient comme une seule.
+  const kopf = id.indexOf(":");
+  if (kopf > 0 && id.startsWith(mitte, kopf)) return id.slice(0, kopf) + id.slice(kopf + mitte.length - 1);
   return /^nx-\d+-[a-z0-9]+$/.test(id) ? "nx:" + String(n.created_at || "").slice(0, 16) : null;   // nx : seules les copies du MÊME envoi (même minute) se replient
 };
 
@@ -2362,7 +2420,7 @@ export function faecherZusammenfassen(liste) {
 
 export const POSTFACH_EINGANG_PRAEFIX = "postfach-eingang:";
 /** L'avis « une pièce est entrée au Postfach », ou `null` si rien à annoncer. */
-export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "" } = {}) {
+export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "", baustelle = "" } = {}) {
   const key = String(baustelleKey || "");
   const datei = String(fileId || "");
   if (!key || !datei) return null;
@@ -2375,7 +2433,7 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
     prioritaet: "info",
     id: POSTFACH_EINGANG_PRAEFIX + key + ":" + datei,
     titel: `${tt("Baustellen-Postfach")} — ${tt("Foto hinzugefügt")}`,
-    text: `${tt("Baustelle")} ${weekTag || key}${Number.isFinite(bi) ? ` · ${bi + 1}` : ""}${stueck ? ` · ${stueck}` : ""}`,
+    text: `${tt("Baustelle")} ${postfachBaustelleName(baustelle) || ((weekTag || key) + (Number.isFinite(bi) ? ` · ${bi + 1}` : ""))}${stueck ? ` · ${stueck}` : ""}`,
     ziel: { view: "postfach", weekTag: weekTag || null, ...(Number.isFinite(bi) ? { bi } : {}) },
   };
 }
@@ -2392,7 +2450,7 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
 // deux fois. La ligne exacte part dans `offen` (fonction Edge = hors propriété,
 // et une migration ne s'APPLIQUE jamais depuis un banc).
 // ============================================================
-//  24.09.2026 — LE MIROIR PUSH (decision de Wilfrid : « Construire la
+//  24.09.2026 — LE MIROIR PUSH (decision de Proprietaire : « Construire la
 //  chaine »). La table `notifications` n etait nourrie que sous le drapeau
 //  local `v2:write_to = tables` (coupe par defaut depuis le rollback du
 //  24.07) : production, 0 ligne ; staging, 67 lignes sporadiques. Or
@@ -2549,3 +2607,44 @@ function nachAlter(liste) {
   return liste.map((x, i) => [x, i]).sort((a, b) => (t(a[0]) - t(b[0])) || (a[1] - b[1])).map(([x]) => x);
 }
 export const _kuerzenFuerBank = (liste) => kuerzen(liste);
+
+// ============================================================
+//  21.11.2026 · M8.planung · lot n°199 — LE SOLDE « bitte bestätigen » TOMBÉ FAUTE DE RÉSEAU EST REJOUÉ.
+//  Mesure (monde PGlite, chemin TABLES) : une réponse donnée hors ligne (en file, ou gardée après une Kollision)
+//  ne soldait jamais la cloche qui la demandait — la lecture `glocke_meldungen` tombe dans le tunnel, et rien
+//  ne la rejouait au retour du réseau : la cloche restait ouverte chez le Mitarbeiter, boutons actifs, après
+//  une réponse déjà partie. Sous `bestaetigung:gehalten_glocke_erledigt_1121` (AUS = aujourd'hui, rien n'est
+//  retenu ni rejoué), le solde demandé hors ligne est retenu sur l'appareil (Schicht ciblée : maId, semaine,
+//  bloc, jour — aucun nom) et rejoué par `glockenNachholen` (montage de la cloche, événement « online »).
+//  LIMITE : le solde part au retour du réseau, pas après l'écriture de la réponse ; si la saisie est garée au
+//  rejeu, la cloche aura été soldée pour une réponse que le magasin ne porte pas encore (comme la cloche du n°96).
+// ============================================================
+const SOLDE_MERKER = "josan.schichtGlockeSoldeOffen"; const SOLDE_MERKER_MAX = 200;   // mémo local du solde (n°199) — borne nommée, pas le plafond des notifications
+const SOLDE_SCHALTER = "bestaetigung:gehalten_glocke_erledigt_1121";
+const soldeAn = () => { try { return schalterKarteAn(SOLDE_SCHALTER) === true; } catch { return false; } };
+function soldeOhneNetz(e) {
+  try { if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return true; } catch { /* pas de navigateur */ }
+  return !!e && /Failed to fetch|NetworkError|Load failed|Network request failed/i.test(String((e && e.message) || e));
+}
+function soldeLesen() {
+  try { const l = JSON.parse(globalThis.localStorage.getItem(SOLDE_MERKER) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+function soldeSchreiben(liste) {
+  try { if (liste.length) globalThis.localStorage.setItem(SOLDE_MERKER, JSON.stringify(liste.slice(-SOLDE_MERKER_MAX))); else globalThis.localStorage.removeItem(SOLDE_MERKER); } catch { /* stockage plein ou absent : le solde attend la réponse suivante, comme hier */ }
+}
+function soldeMerken(gueltig) {
+  if (!soldeAn()) return;
+  const liste = soldeLesen();
+  const schluessel = (p) => [p.maId, p.ziel && p.ziel.weekTag, p.ziel && p.ziel.block, p.ziel && p.ziel.tag].join("|");
+  const da = new Set(liste.map(schluessel));
+  for (const { id, z } of gueltig) { const p = { maId: id, ziel: { weekTag: z.weekTag, block: Number(z.block), tag: Number(z.tag) } }; if (!da.has(schluessel(p))) { da.add(schluessel(p)); liste.push(p); } }
+  soldeSchreiben(liste);
+}
+/** n°199 — rejoue les soldes retenus (en ligne seulement). Un solde qui retombe faute de réseau est retenu de nouveau. */
+export async function schichtSoldeNachholen() {
+  if (!soldeAn() || soldeOhneNetz()) return 0;
+  const paare = soldeLesen();
+  if (!paare.length) return 0;
+  soldeSchreiben([]);
+  return schichtenGlockenErledigen(paare);
+}

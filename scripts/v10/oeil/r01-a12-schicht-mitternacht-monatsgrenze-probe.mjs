@@ -67,7 +67,7 @@
 //      (`mois_sans_date_lisible`) — elle ne la juge pas : « un Einsatz
 //      dont la date est illisible doit-il rester INVISIBLE ou
 //      apparaitre dans Lohn ▸ Klaerung avec la mention Datum unlesbar ? »
-//      est une des 31 questions OUVERTES posees a Wilfrid
+//      est une des 31 questions OUVERTES posees a Proprietaire
 //      (zeit-datumsautoritaet). Le vieux test /NaN|undefined/ reste, en
 //      SENTINELLE de regression : s'il repond vrai, la garde de cette
 //      nuit a saute.
@@ -113,7 +113,7 @@
 //      30.09 des le 1er octobre — et alors l'Ampel du semis sera ROUGE sans
 //      Ist-Zeit. Ce serait la REGLE, pas un defaut. La sonde le dit
 //      (`istzeit_pflicht_am_jour_de_bord`) pour que le lecteur du rapport ne
-//      prenne pas la decision de Wilfrid pour une regression.
+//      prenne pas la decision de Proprietaire pour une regression.
 //
 //  Usage : node scripts/v10/oeil/r01-a12-schicht-mitternacht-monatsgrenze-probe.mjs [capture.jpeg]
 // ============================================================
@@ -161,7 +161,7 @@ const ERSTER_ZELLE = "01." + MONAT_B.slice(5, 7) + "."; // « 01.09. »
 // 03.09.2026 (point F) — Q27 : la date de bascule de l'Ist-Zeit, recopiee de
 // `ISTZEIT_PFLICHT_AB` (App.jsx, au-dessus de PlanEdit). Elle n'est pas
 // importee : ce fichier ne lit jamais le bundle de l'application, il mesure
-// l'ecran. Si Wilfrid deplace la bascule, cette ligne se corrige ici.
+// l'ecran. Si Proprietaire deplace la bascule, cette ligne se corrige ici.
 const ISTZEIT_PFLICHT_AB = "2026-09-01";
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const dit = (k, v) => console.log(k + " :: " + JSON.stringify(v));
@@ -320,7 +320,7 @@ async function verlauf(page) {
       dit("ligne_mitarbeiter_ouverte", ligneOuverte);
       if (!ligneOuverte) return { verdict: "BLOQUE", motif: "aucune ligne Mitarbeiter apres + Mitarbeiter" };
 
-      // 02.09.2026, Q25 (retenue par Wilfrid, K-1525..K-1542) : « + Mitarbeiter »
+      // 02.09.2026, Q25 (retenue par Proprietaire, K-1525..K-1542) : « + Mitarbeiter »
       // ne PRÉ-CHOISIT plus « 100 SI » — la ligne naît sur « — Funktion — » et
       // la carte affiche « (offen) ». Une valeur VIDE ici est donc la règle du
       // soir, pas un défaut : ce tick la mesure, il ne la juge pas.
@@ -566,7 +566,7 @@ async function verlauf(page) {
       },
       // Point F, Q27 : le jour du semis est-il DEJA soumis a l'obligation
       // d'Ist-Zeit ? Si oui, une Abschluss-Ampel rouge sur ce Kasten est la
-      // regle tranchee par Wilfrid ce matin, pas une regression.
+      // regle tranchee par Proprietaire ce matin, pas une regression.
       istzeit_pflicht_am_jour_de_bord: MONATSGRENZE >= ISTZEIT_PFLICHT_AB,
       istzeit_pflicht_ab: ISTZEIT_PFLICHT_AB,
       mois_du_semis_gesamt: aoutTableau && aoutTableau.gesamt,

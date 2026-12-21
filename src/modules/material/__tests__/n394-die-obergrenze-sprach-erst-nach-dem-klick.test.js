@@ -77,7 +77,23 @@ describe("n394 UNIT — le plafond du retour est une règle, pas un accident d'�
 
   it("③ la Menge possible passe — la garde ne ferme rien de légitime", () => {
     expect(rueckgabeFehler({ artikel: KEGEL, baustelle: "P-R11-BAU", menge: 1 }, EINS_DRAUSSEN)).toBe(null);
-    expect(rueckgabeFehler({ artikel: KEGEL, baustelle: "P-R11-BAU", menge: "0,5" }, EINS_DRAUSSEN)).toBe(null);
+    // 11.11.2026 · revue c-material §17.22 — LA DÉCIMALE SE MESURE SUR UNE
+    // UNITÉ QUI EN A LE DROIT. Ce cas disait « 0,5 passe » sur un KEGEL, un
+    // article qui se compte en PIÈCES (pas d'`einheit` écrite → « Stück », le
+    // défaut du catalogue). Or P004-01 (« une pièce se rend entière ») est une
+    // règle de la maison, et `rueckgabeEinreichen` la tenait DÉJÀ : ce juge-ci
+    // l'ignorait, donc l'écran nommait le plafond là où le magasin nommait la
+    // pièce — deux mots pour un seul refus, ce que n°394 a précisément fermé
+    // (son cas ⑭ compare les deux et le prouve). Le juge porte maintenant la
+    // règle, dans le même ORDRE que la porte.
+    // Ce que ce cas-ci veut dire reste intact — « le plafond ne ferme rien de
+    // légitime » — et se mesure sur une LONGUEUR, où 0,5 est légitime :
+    const KABEL = { id: "p-n394-kabel", bestand: 7, einheit: "Meter" };
+    const KABEL_DRAUSSEN = [{ artikelId: KABEL.id, typ: "ausgabe", baustelle: "P-R11-BAU", menge: 1, einheitNr: null }];
+    expect(rueckgabeFehler({ artikel: KABEL, baustelle: "P-R11-BAU", menge: "0,5" }, KABEL_DRAUSSEN)).toBe(null);
+    // et sur la PIÈCE, la demi-unité est refusée — par son nom, pas par le plafond
+    expect(rueckgabeFehler({ artikel: KEGEL, baustelle: "P-R11-BAU", menge: "0,5" }, EINS_DRAUSSEN))
+      .toBe("Stückzahl muss eine ganze Zahl sein");
   });
 
   it("④ le champ VIDE ne crie pas — l'avertissement naît de la saisie, pas de l'ouverture", () => {
@@ -144,7 +160,12 @@ describe("n394 ÉCRAN — le refus du retour se voit AVANT le clic, comme celui 
   it("⑫ le « max » du champ dit le VRAI plafond, réservations déduites", () => {
     expect(SHEET, "le placeholder lisait stand.jeBaustelle[baustelle] en accès direct")
       .not.toMatch(/placeholder=\{"max " \+ \(stand\.jeBaustelle\[baustelle\] \|\| 0\)\}/);
-    expect(SHEET).toMatch(/placeholder=\{"max " \+ rueckgabeMoeglich\}/);
+    // 11.11.2026 · revue c-material §17.27 — le « max » porte DÉSORMAIS son
+    // unité (« max 50 Meter ») : un plafond nu ne dit pas de quoi il est le
+    // plafond. Ce que ce témoin tient — que le nombre vient de
+    // `rueckgabeMoeglich` et non d'un accès direct à `jeBaustelle` — est
+    // intact ; l'ancre suit la forme neuve et reste ancrée sur ce nom-là.
+    expect(SHEET).toMatch(/placeholder=\{"max " \+ rueckgabeMoeglich \+ einheitZusatz\(artikel\)\}/);
   });
 });
 

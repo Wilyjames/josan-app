@@ -8,7 +8,7 @@
 //  VIDE. `lignes_a_l_ecran: []`, `offen_sur_la_carte: 0`. Il n'existe aucun
 //  champ ou taper un nom : on ne peut plus planifier personne.
 //
-//  CAUSE. Q25 (K-1429/K-1430, tranchee par Wilfrid le 02.09) a retire le
+//  CAUSE. Q25 (K-1429/K-1430, tranchee par Proprietaire le 02.09) a retire le
 //  pre-choix de la fonction : `addP` ne pose plus que `leereZelle()`, dont
 //  tous les champs sont vides. Or le corps de la table (App.jsx) filtre
 //  chaque ligne par
@@ -17,7 +17,7 @@
 //  Ce filtre est NECESSAIRE — `b.pers` est commun aux sept jours, sans lui
 //  chaque jour montrerait les lignes de tous les autres. Mais avant Q25 la
 //  fonction pre-choisie (« 100 SI ») rendait `has` vrai a la naissance ; en la
-//  retirant, la ligne neuve est devenue invisible. La decision de Wilfrid
+//  retirant, la ligne neuve est devenue invisible. La decision de Proprietaire
 //  reste juste (« le selecteur porte deja son "— Funktion —" vide ») : elle
 //  supposait la ligne VISIBLE. C'est son execution qui etait incomplete.
 //
@@ -67,7 +67,12 @@ describe("R08/A6 — le poste ouvert parait le jour ou on l'ouvre", () => {
   });
 
   it("⑤ « + Mitarbeiter » declare la ligne qu'il vient d'ouvrir — sinon elle naitrait invisible", () => {
-    const addP = APP.slice(APP.indexOf("const addP="), APP.indexOf("const addP=") + 420);
+    // Le corps entier de addP (jusqu'à sa fermeture « \n  };») : la garde AUDIT
+    // PLANUNG 08.12 (#30) posée en tête a poussé setFrischeZeilen au-delà des
+    // 420 premiers caractères — la règle protégée, elle, n'a pas bougé.
+    const debutAddP = APP.indexOf("const addP=");
+    const addP = APP.slice(debutAddP, APP.indexOf("\n  };", debutAddP));
+    expect(addP.length).toBeLessThan(1200);
     expect(addP).toMatch(/frischeZeilen|setFrischeZeilen/);
     // Q25 : toujours aucune fonction pre-choisie a la naissance.
     expect(addP).not.toMatch(/FUNKTIONEN\[0\]/);

@@ -2,7 +2,7 @@
 //  12.10.2026 — LA RÉPONSE INSCRITE PAR L'EINSATZLEITUNG SOLDE LA CLOCHE DU
 //  MITARBEITER (Wortlaut 477, « quel que soit le chemin »).
 //
-//  Vérifié en production : Antoine Kamdem, confirmé par l'Einsatzleitung
+//  Vérifié en production : Mitarbeiter X, confirmé par l'Einsatzleitung
 //  depuis « Bestätigungen », gardait « Bitte bestätigen » et ses boutons
 //  dans son app. La carte du plan, la cloche et « Ganze Woche » soldaient la
 //  cloche ; `rueckRepository.validieren` non.
@@ -27,8 +27,8 @@ function woche() {
     b.days[d] = { ...b.days[d], uhrzeit: "21:00-07:45", kunde: "InfraGo", status: "", tp: "" };
   }
   const row = mkPers();
-  row.perDay[1] = { funktion: "200 ARB", gemeldet: "Antoine Kamdem", abgerechnet: "", auto: "" };
-  row.perDay[2] = { funktion: "200 ARB", gemeldet: "Antoine Kamdem", abgerechnet: "", auto: "" };
+  row.perDay[1] = { funktion: "200 ARB", gemeldet: "Mitarbeiter X", abgerechnet: "", auto: "" };
+  row.perDay[2] = { funktion: "200 ARB", gemeldet: "Mitarbeiter X", abgerechnet: "", auto: "" };
   b.pers.push(row);
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
 }
@@ -39,7 +39,7 @@ const glocken = async () => (await notificationsRepository.list(MA))
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   _resetDemo();
 });
 
@@ -49,9 +49,9 @@ describe("la décision de l'Einsatzleitung solde « Bitte bestätigen »", () =>
     for (const tag of [1, 2])
       await notificationsRepository.sende(schichtZuweisungNotif("ma-ak", "Lohr Am Main", { wi: 0, weekTag: w.tag, block: 0, tag }));
     expect(await glocken()).toEqual([1, 2]);
-    const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Antoine Kamdem",
-      umfang: "woche", antwort: "bestaetigt", grund: "telefonisch", quelle: "telefon", erfasstVon: "Wilfrid" }), { week: w });
-    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Wilfrid", maId: "ma-ak" });
+    const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Mitarbeiter X",
+      umfang: "woche", antwort: "bestaetigt", grund: "telefonisch", quelle: "telefon", erfasstVon: "Proprietaire" }), { week: w });
+    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Proprietaire", maId: "ma-ak" });
     expect(await glocken()).toEqual([]);
   });
 
@@ -59,10 +59,10 @@ describe("la décision de l'Einsatzleitung solde « Bitte bestätigen »", () =>
     const w = woche();
     for (const tag of [1, 2])
       await notificationsRepository.sende(schichtZuweisungNotif("ma-ak", "Lohr Am Main", { wi: 0, weekTag: w.tag, block: 0, tag }));
-    const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Antoine Kamdem",
+    const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Mitarbeiter X",
       umfang: "schicht", schichtKey: "b0:t1:p0", antwort: "bestaetigt", grund: "telefonisch",
-      quelle: "telefon", erfasstVon: "Wilfrid" }), { week: w });
-    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Wilfrid", maId: "ma-ak" });
+      quelle: "telefon", erfasstVon: "Proprietaire" }), { week: w });
+    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Proprietaire", maId: "ma-ak" });
     expect(await glocken()).toEqual([2]);
   });
 

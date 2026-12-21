@@ -87,7 +87,7 @@ const mitte = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
       else if (!z || z.tab !== "antr") R.push({ art: "antraege-tap", was: wo + " · " + JSON.stringify(z) });
     };
     try {
-      await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 60000 });
+      await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "domcontentloaded", timeout: 60000 });
       await p.waitForSelector(".maapp", { timeout: 60000 });
       await p.evaluate((t) => { const r = document.documentElement; const halt = () => { if (r.dataset.theme !== t) r.dataset.theme = t; };
         halt(); new MutationObserver(halt).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); }, thema);

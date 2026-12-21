@@ -41,24 +41,48 @@
 //  ext11.ma-mobil-390.test.js).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import os from "node:os";
 import path from "node:path";
+import { FAUX_URL, FAUX_KEY, istFalscheAdresse } from "../../../scripts/lib/banc-ohne-prod.mjs";
+import crypto from "node:crypto";
 import http from "node:http";
 import process from "node:process";
 import { execSync } from "node:child_process";
+import { gardeP015, viteBin, bauUmgebung } from "./_garde-p015.mjs";   // 12.11 · garde p099 (M1.ba-02) : sous lanceur-sur.sh seulement, sans VITE_SUPABASE_*
 
 const ROOT = process.cwd();
-const DIST = path.join(os.tmpdir(), "parcours-015-antraege-dist");
+// zéro rouge (FAUTE A.u-app1 18:16Z) : le build en cache se lisait par son seul nom — celui d'un AUTRE arbre était rejoué.
+// Le dossier porte désormais l'empreinte de ce que vite construit (sources hors bancs, public, recette) : un arbre, un build.
+const empreinte = () => {
+  const h = crypto.createHash("sha256");
+  const lauf = (rel) => {
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) return;
+    if (fs.statSync(abs).isDirectory()) {
+      for (const n of fs.readdirSync(abs).sort()) if (n !== "__tests__" && !/\.test\.[cm]?[jt]sx?$/.test(n)) lauf(path.join(rel, n));
+      return;
+    }
+    h.update(rel + "\0"); h.update(fs.readFileSync(abs)); h.update("\0");
+  };
+  for (const r of ["src", "public", "index.html", "vite.config.js", "package.json", "package-lock.json"]) lauf(r);
+  return h.digest("hex").slice(0, 16);
+};
+const DIST = path.join(os.tmpdir(), "parcours-015-antraege-dist-" + empreinte());
 const FAKE = "https://bank.supabase.co";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+// 12.11.2026 (M1.ba-14, garde navigateur, modèle p047/p099) : plus de Chromium COMPLET (chemin de lancement explicite) — le headless-shell
+// par défaut de Playwright ; le build ne reçoit AUCUNE VITE_SUPABASE_* du conteneur (la prod et les anciennes aux adresses MORTES de banc-ohne-prod : sinon src/supabase.js garde la prod écrite en dur comme repli ; la staging au faux hôte), et un dist n'est
+// réutilisé que s'il porte la marque de ce build-là (un dist plus ancien, bâti avec les adresses du conteneur, est jeté).
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
 
 async function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html"))) return;
+  const MARKE = path.join(DIST, ".bank-ohne-container-env-prod-tot");
+  if (fs.existsSync(path.join(DIST, "index.html")) && fs.existsSync(MARKE)) return;
+  fs.rmSync(DIST, { recursive: true, force: true });
   // Même recette que la boot-bank (scripts/r33/boot-bank/bank.mjs) : un vite build hors du processus de banc.
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+  execSync(`${JSON.stringify(viteBin(ROOT))} build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, {   // train 36 : vite LOCAL (test -x), plus de lanceur de paquets cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
+    env: bauUmgebung({ ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, VITE_SUPABASE_URL: FAUX_URL, VITE_SUPABASE_KEY: FAUX_KEY, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" }) });   // train 36 : proxys d'outils retirés, piège gardé, NODE_USE_ENV_PROXY=1
+  fs.writeFileSync(MARKE, "bâti sans les VITE_SUPABASE_* du conteneur\n");
 }
 
 async function sitzung(drole, { uhr = null } = {}) {
@@ -96,7 +120,7 @@ async function sitzung(drole, { uhr = null } = {}) {
 const antraegeLesen = async () => JSON.parse((await db.query("select value from public.app_state where key = 'state:antraege'")).rows[0].value);
 
 beforeAll(async () => {
-  if (!CHROME) { grund = "kein Chromium im Container"; return; }
+  gardeP015();   // REFUS avant tout build et tout navigateur (le fichier rougit, la raison est nommée)
   await bauen();
   ({ KONTEN, PASSWORT } = await import("../../../scripts/r33/boot-bank/welt.mjs"));
   ({ PgRest } = await import("../../../scripts/r33/boot-bank/pgrest.mjs"));
@@ -105,8 +129,8 @@ beforeAll(async () => {
   // Un Mitarbeitergespräch déposé par un Mitarbeiter (comme le fait la MA-App, typ gespraech).
   const liste = await antraegeLesen();
   // F7 : un Urlaub accordé pour le SEUL 19.11.2026 (erfunden).
-  liste.push({ id: "p015-u1", typ: "urlaub", status: "genehmigt", name: "Fabian Nack", von: "2026-11-19", bis: "2026-11-19", erstellt: "2026-11-01T08:00:00.000Z", entschieden: "2026-11-02T08:00:00.000Z" });
-  liste.push({ id: "p015-g1", typ: "gespraech", status: "eingereicht", name: "Dorian Hellmann", von: "2026-11-12", bis: "2026-11-12", erstellt: new Date().toISOString() });
+  liste.push({ id: "p015-u1", typ: "urlaub", status: "genehmigt", name: "Arvid Brachfeld", von: "2026-11-19", bis: "2026-11-19", erstellt: "2026-11-01T08:00:00.000Z", entschieden: "2026-11-02T08:00:00.000Z" });
+  liste.push({ id: "p015-g1", typ: "gespraech", status: "eingereicht", name: "Enno Sandmark", von: "2026-11-12", bis: "2026-11-12", erstellt: new Date().toISOString() });
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:antraege'", [JSON.stringify(liste)]);
   const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm", ".webmanifest": "application/manifest+json" };
   server = http.createServer((req, res) => {
@@ -119,7 +143,7 @@ beforeAll(async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 }, 300000);
 
 afterAll(async () => { if (browser) await browser.close(); if (server) server.close(); if (db) await db.close().catch(() => {}); });
@@ -127,6 +151,16 @@ afterAll(async () => { if (browser) await browser.close(); if (server) server.cl
 const ohne = () => { if (!browser) { console.warn("[parcours-015] übersprungen: " + grund); return true; } return false; };
 
 describe("Parcours 015 · Teamleiter · écran Anträge (téléphone) — cas du domaine antraege", () => {
+  it("garde : le dist ne porte aucune valeur VITE_SUPABASE_* du conteneur", () => {
+    expect(fs.existsSync(path.join(DIST, ".bank-ohne-container-env-prod-tot")), "dist sans la marque de ce build").toBe(true);
+    const werte = Object.entries(process.env).filter(([k, v]) => /^VITE_SUPABASE_/.test(k) && v && v.length > 3 && v !== FAUX_KEY && !(/_URL/.test(k) && istFalscheAdresse(v))).map(([, v]) => v);   // les valeurs mortes (banc-ohne-prod) ne comptent pas
+    const dateien = []; const lauf = (d) => { for (const n of fs.readdirSync(d)) { const f = path.join(d, n); if (fs.statSync(f).isDirectory()) lauf(f); else if (/\.(js|html|json|webmanifest)$/.test(n)) dateien.push(f); } };
+    lauf(DIST);
+    expect(dateien.length, "dist vide").toBeGreaterThan(0);
+    const treffer = dateien.filter((f) => { const t = fs.readFileSync(f, "utf8"); return werte.some((v) => t.includes(v)); });
+    expect(treffer, "une valeur VITE_SUPABASE_* du conteneur est dans le dist").toEqual([]);
+  });
+
   it("F5 · ouvrir Anträge ne déclenche aucun refus serveur (403) chez le Teamleiter", async () => {
     if (ohne()) return;
     const { page, ctx, log } = await sitzung("teamleiter");
@@ -151,7 +185,7 @@ describe("Parcours 015 · Teamleiter · écran Anträge (téléphone) — cas du
     let antwort = "";
     if (verspricht) { await feld.first().fill("Hellmann"); await page.waitForTimeout(900); antwort = await page.locator(".msuche-pop").innerText().catch(() => ""); }
     await ctx.close();
-    expect(sichtbar).toContain("Dorian Hellmann");
+    expect(sichtbar).toContain("Enno Sandmark");
     // Soit le champ ne promet plus « Anträge », soit il trouve ce qu'on voit.
     expect(verspricht && /Keine Treffer/.test(antwort) ? "aveugle" : "ok", `champ « Anträge durchsuchen » : ${antwort}`).toBe("ok");
   }, 180000);

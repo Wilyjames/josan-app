@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — WOCHENPLAN UND PLANUNGSASSISTENT, OPTIMIERT (Wilfrid :
+//  27.10.2026 — WOCHENPLAN UND PLANUNGSASSISTENT, OPTIMIERT (Proprietaire :
 //  « tu vas également optimiser Wochenplan, Planungsassistent usw »).
 //
 //  Was die Bank hält :

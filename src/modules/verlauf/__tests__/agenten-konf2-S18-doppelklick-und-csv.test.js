@@ -37,7 +37,7 @@ import { verlaufRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { VERLAUF_CSV_KOPF, chronologisch, verlaufCsvText } from "../csv.js";
 
-const MASTER = { name: "Wilfrid", rolle: "master" };
+const MASTER = { name: "Proprietaire", rolle: "master" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

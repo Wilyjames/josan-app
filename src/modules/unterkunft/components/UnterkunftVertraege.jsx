@@ -8,7 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -25,7 +25,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
-import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
+import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_VERTRAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
@@ -146,7 +146,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     let fehler = null;
     let betrag;
     for (;;) {
-      const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
+      const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: datumDe(z.monat),
         details: fehler,
         eingabe: { label: tt("Betrag €"), pflicht: true,
           ...(letzte != null ? { vorgabe: letzte } : { vorgabe: String(zahlungVorgabe(z)) }) },
@@ -165,7 +165,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       try { await unterkunftZahlungRepository.erfassen(z.id, basis, akteur); }
       catch (e) {
         if (!e || e.code !== "bereits_bezahlt") throw e;
-        const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${z.monat || ""} · ${tt("Überzahlung")}`,
+        const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${datumDe(z.monat)} · ${tt("Überzahlung")}`,
           okLabel: tt("Trotzdem erfassen") });
         if (!b || !b.ok) return;
         await unterkunftZahlungRepository.erfassen(z.id, { ...basis, ueberzahlungBestaetigt: true }, akteur);
@@ -176,7 +176,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   const klaerung = async (z, an) => {
     let grund = null;
     if (an) {
-      const a = await frage({ titel: tt("Was ist zu klären? (Pflicht)"), text: z.monat || "",
+      const a = await frage({ titel: tt("Was ist zu klären? (Pflicht)"), text: datumDe(z.monat),
         eingabe: { label: tt("Klärungsgrund"), pflicht: true }, okLabel: tt("In Klärung setzen") });
       if (!a || !a.ok || !String(a.text).trim()) return;
       grund = a.text;
@@ -206,7 +206,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   // ============================================================
   const korrigieren = async (z) => {
     const a = await frage({ titel: tt("Gezahlten Betrag korrigieren"),
-      text: z.monat || "",
+      text: datumDe(z.monat),
       details: tt("Der Soll-Betrag kommt aus dem Vertrag und bleibt unberührt — korrigiert wird nur das, was tatsächlich gezahlt wurde."),
       eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
       okLabel: tt("Weiter") });
@@ -229,7 +229,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   };
   const zahlungLoeschen = async (z) => {
     const a = await frage({ titel: tt("Fälligkeit löschen — warum? (Pflicht)"),
-      text: `${z.monat || z.faelligAm} · ${euro(+z.betragSoll || 0)}`,
+      text: `${datumDe(z.monat || z.faelligAm)} · ${euro(+z.betragSoll || 0)}`,
       gefahr: true,
       details: tt("Die Forderung verschwindet aus dem Zahlungsstand. Der Verlauf behält Soll, Ist und den Grund."),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Löschen") });
@@ -304,15 +304,15 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <div className="uk-fakten">
                   <span>📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
                   {+v.nebenkosten > 0 && <span>💡 {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
-                  {+v.kaution > 0 && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
+                  {+v.kaution > 0 && !ukKautionSchluesselAn() && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
                   {v.notiz && <span>📝 {v.notiz}</span>}
-                </div>
+                </div>{ukKautionSchluesselAn() && <KautionSchluessel vertrag={v} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />}
 
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
                 {eigene.length > 0 &&
                   <div className="table-scroll" style={{ marginTop: 8 }}>
-                    {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                    {/* 05.09.2026, ronde PREMIUM (loi L2 de Proprietaire) — SIX
                         COLONNES DONT QUATRE GESTES D'ARGENT. Sous 620 px
                         l'echeance devient une carte par mois
                         (`.tbl-karten`), chaque montant nomme par son
@@ -388,9 +388,9 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               </div>);
           })}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!vertraege.length && <div className="empty uk-empty">
+          {!vertraege.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_VERTRAG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">📄</span>
-            {tt("Noch kein Vertrag hinterlegt.")}</div>}
+            {tt("Noch kein Vertrag hinterlegt.")}</div></LeerOderFehlerSchalter>}
 
           {/* ---- Neuer Vertrag ---- */}
           {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>

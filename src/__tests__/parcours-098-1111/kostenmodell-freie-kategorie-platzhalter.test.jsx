@@ -1,4 +1,4 @@
-// ROUGE VOULU : dans « Eigene Kosten erfassen », le champ « Freie Kategorie » affiche le texte d'aide
+// (repris de a/parcours-098-1111, vert depuis rev-statistik P098) dans « Eigene Kosten erfassen », le champ « Freie Kategorie » affiche le texte d'aide
 // « Bezeichnung » — alors que le champ suivant S'APPELLE « Bezeichnung ». On tape la désignation du coût
 // dans la catégorie ; formulaire vide → « Freie Kategorie: Bezeichnung ist Pflicht ». À verdir par la
 // correction dans src/modules/statistik/components/StatistikBereich.jsx l.1600 :

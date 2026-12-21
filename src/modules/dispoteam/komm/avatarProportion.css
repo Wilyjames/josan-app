@@ -1,0 +1,14 @@
+/* HOTFIX 19.11 · ui:chat_avatar_proportion_1119 (AUS) — les ronds de profil restent des CERCLES.
+   Ne s'applique que si la racine porte data-av-proportion (avatarProportion.js, clé « an ») : sous AUS, aucune règle ici.
+   Le rond de l'expéditeur dans une bulle est un bouton : les règles globales des cibles 44 (styles.js, min-height 44 ;
+   au toucher, .shell .main min-width 44) l'étiraient en 28 × 44 (souris) ou le grossissaient en 44 × 44 dans sa colonne
+   de 28 (toucher). Ici : largeur = hauteur = --s, rien ne rétrécit ni ne s'étire ; la photo couvre le cercle sans
+   se déformer ; la cible de 44 reste, par un ::after centré (même façon que kommZiele.css). */
+#komm-maquette#komm-maquette.teamapp[data-av-proportion] button.av{min-width:0;min-height:0;max-width:none;max-height:none;width:var(--s);height:var(--s);flex:0 0 auto;padding:0;border-radius:50%;box-sizing:border-box}
+#komm-maquette#komm-maquette.teamapp[data-av-proportion] button.av.km-sender-av{overflow:visible}
+#komm-maquette#komm-maquette.teamapp[data-av-proportion] button.av.km-sender-av::after{content:"";position:absolute;top:50%;left:50%;width:var(--tap,44px);height:var(--tap,44px);border-radius:50%;transform:translate(-50%,-50%)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-av-proportion] .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat}
+/* Même écran, même clé : la bande « N ungelesene Nachrichten » (.unreadbar, team.js : margin -8 %) dépassait la liste de
+   ~15 px à 835 (« Alle Mitarbeiter » : scrollWidth 476 pour 461) — la liste défilait de côté. La liste ne défile plus
+   qu'en hauteur ; la bande reste bord à bord (coupée au bord de la liste, plus au-delà). */
+#komm-maquette#komm-maquette.teamapp[data-av-proportion] #msgs{overflow-x:hidden}

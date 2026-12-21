@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — VOIE 2 · S50/S51/S52 · PASSAGE DE CONFIRMATION
-//  KONF2 (ordre de Wilfrid, 19h30/19h50) : « tous les correctifs faits
+//  KONF2 (ordre de Proprietaire, 19h30/19h50) : « tous les correctifs faits
 //  au cours de cette session concernant les 100 scenarios doivent etre
 //  INTEGRALEMENT retestes a l'ecran — meme les defauts qui ont ete
 //  corriges ». « je ne veux absolument pas que tu rejoues les tests —
@@ -172,7 +172,7 @@ async function versKfEntry(pageMa, motLabel) {
 export const probe = {
   nom: "s50-51-52-konf2-voie2",
   braucht: "sitzung",
-  origine: "PASSAGE DE CONFIRMATION KONF2 (Wilfrid, 05.09 19h30/19h50) — S50/S51/S52, repariert[] uniquement de 50/51/52.fix.json (2026-09-05)",
+  origine: "PASSAGE DE CONFIRMATION KONF2 (Proprietaire, 05.09 19h30/19h50) — S50/S51/S52, repariert[] uniquement de 50/51/52.fix.json (2026-09-05)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);

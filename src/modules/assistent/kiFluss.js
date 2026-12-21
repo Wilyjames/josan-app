@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Proprietaire : « Cloudflare
 //  Workers AI », « Répondre + proposer »), ET LES MANUELS ENFIN BRANCHÉS.
 //
 //  Quand le moteur local ne comprend pas une phrase :
@@ -16,6 +16,10 @@ import { ttFor } from "../../i18n.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js";
 import { kiBereit } from "./ki.js";
+import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
+import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
+import { spracheRaten } from "../../lib/assistent/grammatik.js";
+import { readFromKarte } from "../../data/backendFlag.js";
 
 const LEERE_WOERTER = new Set(["morgen", "heute", "gestern", "uebermorgen", "bitte", "einmal", "wieder", "demain", "aujourd", "tomorrow", "today", "yarin", "jutro", "maine", "zeigen", "machen", "welche", "welcher", "welches", "comment", "pourquoi"]);
 
@@ -27,8 +31,9 @@ export function kiVerstanden(f, satz, sprache) {
     quelle: "ki", quelleText: t("KI — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
 }
 
-export function handbuchAntwort(q, e, sprache) {
+export function handbuchAntwort(q, e, sprache, kontext = null) {
   if (e && e.erkannt) return null;
+  if (deutschZuerstAn() && deutschGefragt(q, sprache)) return handbuchAntwortDeutsch(q, sprache, kontext);   // SMART-JA02 (josan.deutsch_zuerst, AUS = la suite, inchangée)
   // La recherche des manuels compte aussi les petits mots (« einen »,
   // « morgen ») : on ne cite une section que si un mot PORTEUR de la question
   // s'y trouve — sinon « Mach mir einen Kaffee » citait « Fristen auf einen
@@ -74,10 +79,10 @@ export function handbuchAntwort(q, e, sprache) {
 export const BEFEHL_NUR_ZEIGEN = "oeffnen";
 
 /** La réponse des manuels à poser À CÔTÉ d'un ordre, ou `null`. */
-export function handbuchNebenBefehl(befehl, q, e, sprache) {
+export function handbuchNebenBefehl(befehl, q, e, sprache, kontext = null) {
   const auftrag = befehl && befehl.auftrag ? befehl.auftrag : null;
   if (!auftrag || auftrag.id !== BEFEHL_NUR_ZEIGEN) return null;
-  return handbuchAntwort(q, e, sprache);
+  return handbuchAntwort(q, e, sprache, kontext);
 }
 
 /**
@@ -104,11 +109,80 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");
   const r = await Promise.resolve()
-    .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: (jetzt || new Date()).toISOString().slice(0, 10) }))
+    .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: berlinTag(jetzt || new Date()) }))   // SM-11 / T-04 (audit transverse 11.11) : le jour de Berlin, pas le jour UTC — entre minuit et 1 h (hiver) ou 2 h (ete), l'IA recevait la veille.
     .catch(() => null);
   const dau = dauerId ? { dauerId } : {};   // audit 11.11 : le Dauerauftrag suit sa phrase jusqu'au oui
   if (r && r.satz) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
   const fH = handbuchStatt();
   if (fH) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, f: fH } : x))); return; }
   stellen(q, { ohneKi: true, ersetzt: id, ...dau });
+}
+
+// ============================================================
+//  SMART-JA02 · 12.11.2026 — DEUTSCH ZUERST (docs/PLAN-SMART-1112.md §5 JA2 ;
+//  interrupteur `josan.deutsch_zuerst`, fiche docs/schalter/josan-deutsch_zuerst.md).
+//
+//  CONSTAT (vérifié sur l'index) : 35 manuels, 784 sections ; 17 manuels sont
+//  en FRANÇAIS (« Notice d'utilisation », « Notice générale »), 18 en allemand
+//  (`mitarbeiter-de` et les 17 « Unterweisung … »). La recherche classe par
+//  mots et ne regarde pas la langue : « Wie weise ich ein Fahrzeug zu? »
+//  citait trois sections de la notice française du Fuhrpark alors que
+//  l'Unterweisung Fuhrpark répond en allemand.
+//
+//  CE QUI CHANGE SOUS EIN, et seulement pour une question allemande (ou un
+//  profil réglé en allemand) :
+//   ① on cherche dans TOUTES les sections (plus seulement les six premières),
+//     avec le même filtre des mots porteurs qu'avant ;
+//   ② s'il y a une section allemande : on ne cite QUE de l'allemand, dans cet
+//     ordre — l'Unterweisung du profil, puis `mitarbeiter-de`, puis les autres
+//     manuels allemands ; à rang égal, l'ordre de la recherche ;
+//   ③ sinon on cite le français, et on le DIT : « Nur auf Französisch
+//     verfügbar » — jamais du français servi sans prévenir.
+//  Les 546 sections françaises ne sont pas traduites ici (hors de portée) :
+//  l'assistant choisit, il ne réécrit pas.
+//
+//  AUS (défaut, prod) : `handbuchAntwort` rend exactement ce qu'elle rendait.
+//  Rien n'est écrit dans `src/lib` : l'index et la recherche sont lus tels quels.
+// ============================================================
+export const DEUTSCH_ZUERST_SCHALTER = "josan.deutsch_zuerst";
+/** EIN seulement si la carte `read_from` porte « ein » ; tout le reste = AUS. */
+export function deutschZuerstAn(karte) {
+  try { const k = karte === undefined ? readFromKarte() : karte; return !!k && k[DEUTSCH_ZUERST_SCHALTER] === "ein"; } catch { return false; }
+}
+/** La phrase qui prévient, en allemand (l'écran la traduit comme les autres). */
+export const NUR_FRANZOESISCH = "Nur auf Französisch verfügbar: zu dieser Frage hat kein deutsches Handbuch einen Abschnitt.";
+/** Un manuel est français quand son titre l'est (« Notice … ») — lu dans l'index, jamais deviné. */
+const franzoesischeHefte = () => new Set(HANDBUECHER_PROD.filter((h) => /^Notice\b/i.test(String(h.titel || ""))).map((h) => h.h));   // HF 22.11 : la LANGUE DU TEXTE se lit dans l'index de la prod (titres « Notice … ») — l'index aux titres allemands (assistent:handbuch_deutsch_titel_1121) ne traduit que les titres ; AUS : même liste qu'hier
+export const handbuchFranzoesisch = (stamm) => franzoesischeHefte().has(String(stamm || ""));
+/** Question allemande, ou profil réglé en allemand. */
+export const deutschGefragt = (q, sprache) => sprache === "de" || spracheRaten(String(q || ""), sprache || null) === "de";
+/** L'Unterweisung du profil (`unterweisung-<drole>`, le Mitarbeiter sans drole), si l'index la connaît. */
+export function eigeneUnterweisung(kontext) {
+  const k = kontext && typeof kontext === "object" ? kontext : null;
+  if (!k) return null;
+  const s = "unterweisung-" + (k.drole ? String(k.drole) : "mitarbeiter");
+  return handbuecher().some((h) => h.h === s) ? s : null;
+}
+const traegt = (x) => (x.woerter || []).some((w) => String(w).length >= 6 && !LEERE_WOERTER.has(w));
+
+function handbuchAntwortDeutsch(q, sprache, kontext) {
+  const gesehen = new Set();
+  const alle = handbuchSuche(q, { max: handbuecher().length * 1000 })
+    .filter(traegt)
+    .filter((x) => { const k = x.handbuch + "|" + x.titel; if (gesehen.has(k)) return false; gesehen.add(k); return true; });
+  if (!alle.length) return null;
+  const eigen = eigeneUnterweisung(kontext);
+  const rang = (x) => (x.handbuch === eigen ? 0 : x.handbuch === "mitarbeiter-de" ? 1 : 2);
+  const deutsch = alle.filter((x) => !handbuchFranzoesisch(x.handbuch))
+    .map((x, i) => ({ x, i })).sort((a, b) => (rang(a.x) - rang(b.x)) || (a.i - b.i)).map((a) => a.x);
+  const nurFranzoesisch = !deutsch.length;
+  const treffer = (nurFranzoesisch ? alle : deutsch).slice(0, 3);
+  const t = (x) => ttFor(sprache, x);
+  const saetze = handbuchSaetze(treffer, q).map((s) => ({ schluessel: s.text, werte: null, text: t(s.text),
+    quelle: "handbuch", quelleText: s.quelle || t("Handbuch"), grenze: !!s.grenze }));
+  if (nurFranzoesisch) {
+    saetze.splice(1, 0, { schluessel: NUR_FRANZOESISCH, werte: null, text: t(NUR_FRANZOESISCH),
+      quelle: "handbuch", quelleText: t("Handbuch"), grenze: true, nurFranzoesisch: true });
+  }
+  return { sprache, art: "antwort", gesten: [], deutschZuerst: true, nurFranzoesisch, saetze };
 }

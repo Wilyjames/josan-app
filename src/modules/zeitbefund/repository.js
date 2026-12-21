@@ -43,17 +43,17 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { clean, namensSchluessel } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle, istMaIdWahl } from "./istMaId.js"; import { zbMaIdFuellen } from "./zbMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
@@ -68,6 +68,9 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   // le dépôt existant — règles pures, prouvées sans magasin.
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
+import { istSchritteNachholen } from "./istSchritte.js"; import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
+import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
+import { maLohnGlockeSenden, korrekturGlocke, abrechnungGlocke, korrekturGlockeWeg, maLohnGlockeZurueckziehen } from "./maLohnSicht.js"; import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js"; import { durchfuehrungErwartetFehler } from "./durchfuehrungErwartet.js";   /* n°237 (a) : `erwartet` obligatoire sous clé AUS */   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -130,11 +133,14 @@ const invalidiere = () => {
   try {
     queryClient.invalidateQueries({ queryKey: ZEITBEFUND_QK });
     queryClient.invalidateQueries({ queryKey: ["durchfuehrung"] });
+    //  T44 · 42 PN-20 : un Ist validé réveille l'onglet Abschluss resté ouvert,
+    //  derrière `abschluss:monat_veraendert_hinweis`. AUS : aucune relecture de plus.
+    abschlussWecken(queryClient);
   } catch { /* hors React */ }
 };
 
 const jetztIso = () => new Date().toISOString();
-const monatVon = (tag) => String(tag || "").slice(0, 7);
+const monatVon = (tag) => String(tag || "").slice(0, 7);   const geraetOffline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };   // M1.ba-01 : l APPAREIL se dit hors ligne (pas une panne du serveur)
 
 // ------------------------------------------------------------
 //  LA GARDE DU MOIS CLOS, POUR TOUTES LES PORTES.
@@ -147,11 +153,11 @@ const monatVon = (tag) => String(tag || "").slice(0, 7);
 async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {}) {
   const t = String(tag || "").slice(0, 10);
   const monat = monatVon(t);
-  if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen, unlesbar = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+  if (!/^\d{4}-\d{2}$/.test(monat)) return null; const laufend = heuteIso().slice(0, 7); if (monat > laufend) return null;   // M1.ba-01 (11.11, BLOQUANT TERRAIN « pointer hors ligne ») : un mois FUTUR ne se ferme jamais (abschluss/repository.js Q15 `zukunftFehler`) — rien à lire
+  let geschlossen, unlesbar = false, gelesen = false;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
   catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
-  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !(gelesen && monat === laufend && geraetOffline()); if (!geschlossen && !unlesbar) return null;   // M1.ba-01 : le mois EN COURS, appareil HORS LIGNE, dernière valeur connue « pas clos » → la saisie part en file (le Mitarbeiter pointe dans le tunnel) ; mois passé, ou lecture tombée appareil EN LIGNE : H3 inchangé — banc __tests__/ba01-ist-offline-laufender-monat.test.js
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
   return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
@@ -214,7 +220,7 @@ async function zusatzSchreiben(id, mutation) {
   if (!id) return null;
   const S = await sGet(ZEITBEFUND_KEY, {});
   const alt = S[id] || null;
-  const neu = mutation(alt ? { ...alt } : null);
+  const neu = await zbMaIdFuellen(mutation(alt ? { ...alt } : null), { fremd: zbFremd(alt, { id, wer: akteurPerson(verlaufAkteur()), rolle: (verlaufAkteur() || {}).drole }) });   // ticket ma_id (lohn:zb_ma_id_1118, AUS) : le maId de la cellule s'il manque
   if (!neu) return alt;
   neu.ts = jetztIso();
   await sSet(ZEITBEFUND_KEY, { ...S, [id]: neu });
@@ -232,7 +238,7 @@ const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
   quellen: (alt && alt.quellen) || {},
   korrekturen: (alt && Array.isArray(alt.korrekturen)) ? alt.korrekturen : [],
   klaerungRef: (alt && alt.klaerungRef) || null,
-});
+}); export const ZB_FREMD_SCHREIBEN_SCHALTER = "lohn:zb_fremd_schreiben_1118"; export const zbFremd = (alt, { id = "", wer = "", rolle = "" } = {}) => !!alt && istMaRolle(rolle) && !!namensSchluessel(wer) && namensSchluessel(wer) !== namensSchluessel((alt.person && clean(alt.person.name)) || String(id).split("|p:")[1] || ""); export const zusatzBasis = (alt, { sid, tag, person, ort }, an = (() => { try { return schalterAn(ZB_FREMD_SCHREIBEN_SCHALTER); } catch { return false; } })(), kontext = {}) => leeresZusatz(alt, an && zbFremd(alt, kontext) ? { sid, tag } : { sid, tag, person, ort });   // 150400 (CTRL 8aah, M3 duez) : AN, l'entrée EXISTANTE d'un AUTRE (session MA, identité comme le serveur : nom replié, sinon la part |p: de la clé) garde SON nom, SON maId, SON ort ; sa propre entrée, le bureau, une entrée nouvelle et AUS = la ligne du plan, comme aujourd'hui
 
 // ------------------------------------------------------------
 //  LES MIROIRS. Chaque écriture repose UNE case, jamais l'objet entier :
@@ -241,13 +247,32 @@ const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
 // ------------------------------------------------------------
 async function spiegelEintrag(key, schluessel, wert) {
   if (!schluessel || !spiegelNoetig(key)) return null;
-  return sSeriell(key, async () => {
+  const neu = await sSeriell(key, async () => {
     const frisch = (await sGet(key, {})) || {};
-    const neu = { ...frisch };
-    if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
-    await sSet(key, neu, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
-    return neu;
+    const n = { ...frisch };
+    if (wert == null) delete n[schluessel]; else n[schluessel] = wert;
+    await sSet(key, n, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
+    return n;
   });
+  //  T44 · P1 P56 (ZF-06, verdict M6 yftv) : APRÈS l écriture, une case de
+  //  state:ist qui n a pas sa ligne dans ist_zeiten est un ROUGE nommé. On
+  //  DÉTECTE et on JOURNALISE ; on ne refuse RIEN — un miroir en retard ne
+  //  doit pas coûter ses heures à un homme. Clé AUS : pas même une lecture.
+  await zf06Wache(key, schluessel, neu);
+  return neu;
+}
+
+//  Hors de la file du magasin, après coup, et incapable de faire échouer
+//  l écriture : tout y est avalé. Clé éteinte, la fonction rend la main avant
+//  d importer quoi que ce soit.
+async function zf06Wache(key, schluessel, istWert) {
+  if (key !== "state:ist" || !zf06An()) return;
+  try {
+    const t = spiegelKeyTeile(schluessel);
+    if (!t) return;
+    const { istSpiegelZeilen, zf06Journal } = await import("./zf06Leser.js");
+    await zf06Nachpruefen({ woche: t.woche, istWert, leser: istSpiegelZeilen, journal: zf06Journal });
+  } catch { /* le guetteur ne refuse jamais, et ne casse jamais une écriture */ }
 }
 
 // ------------------------------------------------------------
@@ -361,7 +386,7 @@ const _roh = {
           name: clean(person && person.name) });
     }
     await zusatzSchreiben(id, (alt) => {
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort }, undefined, { id, wer: melder, rolle });   // 150400 (CTRL 8aah, M3 duez)
       z.quellen = { ...z.quellen, praesenz: quelle };
       return z;
     });
@@ -385,7 +410,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    invalidiere();
+    invalidiere(); if (st !== "abwesend") qualifiziertGlockeAus(notificationsRepository, id, vorher, vorher ? k : "");   // nuit 21.11 : le Sakra corrige — la cloche de l'absence tombe (clé AUS, tâche de fond)
     return { id, status: st, grund: behaltenerGrund || null, quelle };
   },
 
@@ -424,7 +449,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true }; if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
+      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -440,7 +465,7 @@ const _roh = {
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal } });
-    invalidiere();
+    invalidiere(); qualifiziertGlockeAus(notificationsRepository, id, vorher, k);   // nuit 21.11 : la cloche « bitte qualifizieren » suit le fait (clé AUS, tâche de fond)
     return { id, status: st, grund: g || null, quelle };
   },
 
@@ -469,11 +494,11 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
-    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
+    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
-      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId, ...(vorher && vorher.zugeordnet === true && clean(vorher.maId) === zMaId ? { zugeordnet: true } : {}) } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
       ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
@@ -486,12 +511,12 @@ const _roh = {
     if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
       && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
       && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
-      return { id, ist: vorher, quelle, schon: true };
+      { if (!ma && vorher) istAbweichungGlockeAus(notificationsRepository, k, vorher); return { id, ist: vorher, quelle, schon: true }; }   // n°140 : le même Ist validé reposé retire la cloche restée (clé AUS, tâche de fond)
     await spiegelEintrag("state:ist", k, wert);
     let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
       schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort }, undefined, { id, wer: akteur, rolle });   // 150400 (CTRL 8aah, M3 duez)
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
     });
@@ -505,13 +530,13 @@ const _roh = {
     // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
     // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
     // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
-    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de Wilfrid du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
+    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de Proprietaire du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
       try {
         await notificationsRepository.sende({
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
-          id: "ist-abweichung:" + k,
-          titel: `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`,
-          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}`,
+          ...istGlockeKopf({ k, tag, name: clean(person && person.name), akteur, I, wert, v, b }),   // M2 12.11 : id/titel/text — rétroactif regroupé derrière ISTGLOCKE_RUECKWIRKEND_SCHALTER (fin du fichier)
+          // (deux lignes gardées pour la numérotation citée)
+          //
           ziel: { view: "durchfuehrung" },
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
@@ -523,14 +548,14 @@ const _roh = {
       try {
         await notificationsRepository.sende({
           an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
-          id: "ist-nach-abrechnung:" + id,
+          id: "ist-nach-abrechnung:" + id, ...(auditFix1208An() && /^\d{4}-\d{2}/.test(String(tag || "")) ? { ziel: { view: "lohnauto", tab: "monat", monat: String(tag).slice(0, 7) } } : {}),   // M3 08.12 (audit Lohn n°32, lohn:audit_fix_1208) : la cloche mène au Lohn-Monat du jour corrigé (avant : aucun ziel, le clic ne menait nulle part)
           titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
           text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    invalidiere();
-    return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}) };
+    maLohnGlockeSenden(notificationsRepository, !ma && stempel ? korrekturGlocke({ k, maId: (wert && wert.maId) || zMaId || clean(person && person.maId), tag, vorher, wert, stempel }) : null);   /* 30.11 : la cloche au Mitarbeiter (Zeit korrigiert), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js) */ maLohnGlockeZurueckziehen(notificationsRepository, korrekturGlockeWeg({ k, vorher, wert, stempel }));   /* F4 vague 3 : la marque partie, la cloche part aussi (cloche ⇔ marque) */ let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere(); if (!ma) istAbweichungGlockeAus(notificationsRepository, k, wert);   /* n°140 : l'Ist validé ou effacé par le bureau retire « Abweichung Ist/Soll » (clé AUS, tâche de fond) */   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
+    return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}), ...(schritte ? { schritte } : {}) };
   },
 
   // ============================================================
@@ -562,7 +587,7 @@ const _roh = {
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
     await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 absences
     // `status: "genehmigt"` sur la MEME periode pour la meme personne — deux
     // conges accordes pour un seul demande.
@@ -635,7 +660,7 @@ const _roh = {
       person: { name }, ort,
       durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
     });
-    if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
+    { const ef = durchfuehrungErwartetFehler(erwartet); if (ef) throw new Error(tt(ef)); }   /* n°237 (a) : sous zeitbefund:durchfuehrung_erwartet_pflicht_1121, pas de constat sans le stand vu */ if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
@@ -679,7 +704,7 @@ const _roh = {
     if (kFehler) throw new Error(kFehler); kategorie = korrekturKategorieAus(kategorie);   // P062-2/P012-4 : on range l'identifiant, jamais le texte tapé
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 corrections identiques
     // sur le meme Zeitbefund, et la chefin voyait deux fois la meme remarque a
     // viser (`korrekturAlsGelesen` en demande une par ligne).
@@ -924,7 +949,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
-    invalidiere();
+    maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, rolle, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
     return eintrag;
   },
 
@@ -1018,7 +1043,7 @@ const _roh = {
     await abschlussWachePruefen(kontext);
     if (kontext && kontext.monatUnlesbar) throw new Error(`${MONAT_UNLESBAR} — ein Nachtrag gilt nur für einen sicher abgeschlossenen Monat.`); if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);   // H3 · tour 2 : illisible n'ouvre pas la porte du Nachtrag
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme
     // Zeitbefund — donc les MEMES minutes payees deux fois, au tarif
     // `satzCentProStunde`, dans un mois DEJA CLOS que personne ne relira.
@@ -1062,6 +1087,41 @@ const _roh = {
       version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE du relevé de K12 — `abweichung: ["<meldungen>",
+    //  "state:zeitbefunde"]`, DEUX magasins, et TROIS cloches de plus) —
+    //  LE MÊME NACHTRAG, REJOUÉ, NE S'ÉCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : un double clic ou un rejeu de file posait un SECOND
+    //  décompte sur le mois clos — même catégorie, même texte, mêmes minutes,
+    //  même motif — et renvoyait les TROIS cloches à ceux qui regardent un
+    //  mois que le Steuerberater a peut-être déjà reçu. Le dernier décompte
+    //  commande : le second, identique, ne changeait RIEN et faisait croire à
+    //  un second acte tardif.
+    //
+    //  POURQUOI LA PORTE NE POUVAIT PAS LE VOIR : elle FABRIQUE l'identité de
+    //  son ouvrage — `rid()` à chaque appel — et la `version` se dérive du
+    //  COMPTE des entrées. C'est le défaut du paquet 1 (`-E01` → `-E02`) sous
+    //  sa troisième forme. Une porte qui fabrique l'identité de son ouvrage ne
+    //  peut jamais reconnaître son ouvrage : elle doit le reconnaître à son
+    //  CONTENU.
+    //
+    //  ET CE QUE LA GARDE NE FERME PAS, parce que la maison l'a écrit juste
+    //  au-dessus : « LE CHEMIN DE RETOUR est un second Nachtrag : le dernier
+    //  décompte en vigueur commande (append-only, garde n°158), et le premier
+    //  reste lu ». Un second Nachtrag DÉLIBÉRÉ — d'autres minutes, un autre
+    //  motif — s'ajoute comme avant. Et un décompte REPRIS
+    //  (`zurueckgenommen`) ne compte plus : le reposer est un acte neuf. Le
+    //  banc épingle les trois cas.
+    const gleich = (x) => x && x.feld === "abrechnung" && !x.zurueckgenommen
+      && clean(x.kategorie) === clean(kategorie) && clean(x.text) === clean(text)
+      && x.minuten === abr && x.vorschlagMinuten === vor
+      && x.satzCentProStunde === satz
+      && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
+      && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
+      && (x.nachtrag && x.nachtrag.monat) === monat;
+    const schon = schichtFahrtNachtragAn() ? vorhanden.find(gleich) : null;   // T41 P1 P19 ② (zeit:schicht_fahrt_nachtrag) — AUS : comme aujourd'hui
+    if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.korrekturen = [...z.korrekturen, eintrag];
@@ -1370,13 +1430,13 @@ export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
   wache: torWache("zeitbefund"),
 });
 
-// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant ». La saisie
+// 27.10.2026 · ORDRE DE PROPRIETAIRE — « rien ne doit être redondant ». La saisie
 // téléphonique des Anträge (App.jsx, `telErfassen`) pose une absence DÉJÀ
 // accordée sans regarder le verrou du mois, que cette porte-ci applique. Le
 // même verrou, exposé tel quel : une règle, deux portes qui la demandent.
 export const abwesenheitMonatsWache = (args) => abschlussWacheZeitraum(args);
 
-// 27.10.2026 — Wilfrid : « rien ne doit être redondant ». La règle de l'heure
+// 27.10.2026 — Proprietaire : « rien ne doit être redondant ». La règle de l'heure
 // réelle (S119-4) ne vivait que dans la Präsenz-Kontrolle : la porte écrivait
 // « abc » pour tout autre appelant. Une heure vide reste « effacer ».
 function istUhrzeit(x) {
@@ -1414,7 +1474,7 @@ async function wocheLesen(weekTag) {
  *     sinon celui d'avant (on ne sait pas mieux), sinon "".
  *  `cache` : une lecture par semaine pour une boucle (kastenNachPlan).
  *  La fiche (app:stammdaten) n'est pas relue ici : voir le RENDU (mineur 4). */
-async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
+async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet = false) {   // D6 (14.11) : vorherZugeordnet = la case d'avant porte la marque « zugeordnet » (istMaIdWahl)
   const tag = clean(ort && ort.weekTag);
   let week = null;
   if (tag) {
@@ -1422,7 +1482,7 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
     week = cache.get(tag);
   }
   const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
-  if (istZelle(week, ort)) return istZellenMaId(week, ort) || (genannt && genannt !== vorher ? genannt : "");
+  if (istZelle(week, ort)) return istMaIdWahl({ zelleDa: true, zellenMaId: istZellenMaId(week, ort), genannt, vorher, vorherZugeordnet });
   return genannt || vorher || "";
 }
 
@@ -1431,7 +1491,7 @@ export { tageZwischen as _tageZwischen };
 /** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
  *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une
  *  plage invraisemblable non confirmée (P092-2 ; profils du bureau seulement,
- *  seuil provisoire — décision de Wilfrid ; une plage déjà enregistrée telle
+ *  seuil provisoire — décision de Proprietaire ; une plage déjà enregistrée telle
  *  quelle n'est pas redemandée). Effacer (deux bornes vides) reste permis. */
 function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
   if (v && b && v === b) throw new Error(tt(IST_DAUER_NULL));
@@ -1442,7 +1502,7 @@ function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
     throw new Error(tt(IST_UNPLAUSIBEL_LANG));
 }
 
-/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de Wilfrid) : un Urlaub
+/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de Proprietaire) : un Urlaub
  *  « genehmigt » doit se décompter du compte de congés ; le profil qui n'a
  *  pas le droit `urlaubkonto` (le Teamleiter) ne peut pas le décompter. Son
  *  Urlaub part donc « eingereicht » (une demande que Lohn/Verwaltung
@@ -1464,4 +1524,44 @@ async function vonLeitungQualifiziert(id, vorher) {
   const q = Z[id] && Z[id].quellen && Z[id].quellen.praesenz;
   const k = q && clean(q.kanal);
   return !!k && k !== "sakra";
+}
+
+// ============================================================
+//  12.11.2026 · M2 — FAUTE PROD 10:06Z : huit Ist « offen » rétroactives pour UN salarié = huit
+//  cloches « Abweichung Ist/Soll » (ZF-04, une par case) et huit push. Schalter ON
+//  (read_from["zeitbefund:ist_glocke_rueckwirkend_sammeln"] = "an") : une Schicht de plus de
+//  ISTGLOCKE_RUECKWIRKEND_TAGE jours (jour de Berlin) sonne sous UN id par AUTEUR de la saisie
+//  et par jour de saisie (décision M2 11:00Z) — glocke_senden met la ligne à jour, le push
+//  (tag "josan-"+id) remplace l'affichage. Le texte compte les cases ENCORE « offen » à plus de
+//  N jours dans state:ist après l'écriture ; chacune reste à trancher une par une dans
+//  Durchführung. Le jour d'une case se lit à sa clé (eKey : weekTag_bi_d_pi → lundi + d) ; une
+//  clé illisible n'est pas comptée (compte minimal sûr). OFF : exactement ZF-04.
+// ============================================================
+export const ISTGLOCKE_RUECKWIRKEND_SCHALTER = "zeitbefund:ist_glocke_rueckwirkend_sammeln";
+export const ISTGLOCKE_RUECKWIRKEND_TAGE = 7;
+/** La clé de regroupement : l'auteur de la saisie (clean(akteur)), puis le jour de saisie ISO. */
+export const ISTGLOCKE_RUECKWIRKEND_ID = "ist-abweichung-rueckwirkend";
+export const istGlockeRueckwirkendId = (akteur, heute) => `${ISTGLOCKE_RUECKWIRKEND_ID}:${clean(akteur) || "unbekannt"}:${heute}`;
+function istGlockeSammeln() { try { return schalterAn(ISTGLOCKE_RUECKWIRKEND_SCHALTER); } catch { return false; } }
+/** Le jour ISO d'une case de state:ist, lu à sa clé — "" si illisible. */
+function istCaseTag(key) {
+  const [wt, , d] = String(key || "").split("_");
+  const mo = montagVonWeekTag(wt), n = Number(d);
+  if (!mo || !Number.isInteger(n) || n < 0 || n > 6) return "";
+  const z = (x) => String(x).padStart(2, "0");
+  return berlinTagPlus(`${mo.getFullYear()}-${z(mo.getMonth() + 1)}-${z(mo.getDate())}`, n);
+}
+function istGlockeKopf({ k, tag, name, akteur, I, wert, v, b }) {
+  const titel = `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`;
+  if (istGlockeSammeln()) {
+    const t = String(tag || "").slice(0, 10), heute = heuteIso(), grenze = berlinTagPlus(heute, -ISTGLOCKE_RUECKWIRKEND_TAGE);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t) && t < grenze) {
+      const nach = { ...(I || {}), [k]: wert };
+      const n = Object.entries(nach).filter(([key, e]) => e && e.st === "offen"
+        && (key === k || ((x) => x && x < grenze)(istCaseTag(key)))).length;
+      return { id: istGlockeRueckwirkendId(akteur, heute), titel: `${titel} (${tt("rückwirkend")})`,
+        text: `${n} ${tt("rückwirkende Ist-Zeiten zu prüfen")} · ${tt("zuletzt")} ${name} ${tagDeutsch(tag)} ${v || "—"}–${b || "—"}` };
+    }
+  }
+  return { id: "ist-abweichung:" + k, titel, text: `${name} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}` };
 }

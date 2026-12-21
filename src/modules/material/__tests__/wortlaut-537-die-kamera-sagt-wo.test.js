@@ -96,7 +96,7 @@ describe("KETTE · chaque échec de la caméra arrive à une phrase traduite", (
     expect(play).toBeGreaterThan(aus);
     expect(SCAN).toContain("tt(KAMERA_TEXT[grund])");
     expect(SCAN).toMatch(/code: kameraCode\(e\)/);
-    expect(SCAN).toMatch(/<p className="hint" role="alert" data-anker="material\.kamera-fehler"/);
+    expect(SCAN).toMatch(/<p className="hint rot" role="alert" data-anker="material\.kamera-fehler"/);   // M9 (29.11) : l'échec est une ERREUR, .hint.rot (hier : .hint)
     expect(SCAN).toMatch(/data-anker="material\.kamera-code"> \(\{kameraFehler\.code\}\)/);
     // Rouvrir le scanner efface l'ancienne phrase.
     expect(SCAN).toMatch(/onClick=\{\(\) => \{ setKameraFehler\(null\); setKamera\(true\); \}\}/);

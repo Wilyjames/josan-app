@@ -1,4 +1,4 @@
-// 08.11.2026 · LAUF 4 · B1-r4 — ordre de Wilfrid (seed et contenu comme team.png) : la ligne « Alle Mitarbeiter ».
+// 08.11.2026 · LAUF 4 · B1-r4 — ordre de Proprietaire (seed et contenu comme team.png) : la ligne « Alle Mitarbeiter ».
 //  ① coche = MON dernier message (`mein` de team_alle_lesen) ; pas de coche sur le message d'un autre ;
 //  ② seed : une non lue (pastille rouge 1) et, en dernier, mon « Verstanden, gebe ich an meine Kolonne weiter. ».
 //  Contre-preuve : ①② ROUGES sur 747388b13b/d12f9bf528 (la coche n'était jamais calculée, seed sans `mein`).

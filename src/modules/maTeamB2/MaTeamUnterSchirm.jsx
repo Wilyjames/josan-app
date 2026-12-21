@@ -4,12 +4,12 @@
 //  | "brett" (Schwarzes Brett). Composants de la palette MA, jetons MA seuls (M1/M2 de C.rel-k4).
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
-import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react";
+// HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
-import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Wilfrid : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
+import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
@@ -66,7 +66,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     setLaeuft(nid);
     try {
       const r = await bestaetigen(nid);
-      setGrund(r.ok ? null : r.grund);
+      setGrund(r.ok ? (r.grund || null) : r.grund);   // FAUTE-A2-modules-10 : « Bestätigt — Ansicht nicht aktualisiert » quand la relecture manque
     } catch {
       setGrund("Bestätigung fehlgeschlagen. Bitte erneut versuchen.");
     } finally { setLaeuft(null); }
@@ -78,7 +78,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     const gesendet = txt;   // t-mateam PR-ma-c-07 : ce qui est tapé PENDANT l'envoi reste (règle de TeamFil)
     try {
       const r = await senden(entwurf.current, gesendet, zitat && zitat.id ? zitat.id : null);
-      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
+      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(r.grund || null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
@@ -96,10 +96,10 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   );
 }
 
-function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
+function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const name = (me && me.name) || ""; const meId = (me && me.id) || null;
-  const mich = useMemo(() => ({ name, id: meId, istSakra: true }), [name, meId]);
+  const drole = (buero && buero.drole) || ""; const name = (drole ? buero.name : me && me.name) || ""; const meId = drole ? "drole:" + drole : (me && me.id) || null;
+  const mich = useMemo(() => (drole ? { name, drole } : { name, id: meId, istSakra: true }), [name, meId, drole]);   // HOTFIX 13.11 : `buero` = { name, drole } — le Team du bureau (KommTeam) lit et écrit le canal comme LN-Management ; sans lui, le MA Sakra comme avant
   const k = useSakraKanal(null, mich);
   const ansicht = useMemo(() => maSakraAnsicht({ messages: k.nachrichten }, { michId: k.michId, michName: name, baustelle, jetzt: uhr }),
     [k.nachrichten, k.michId, name, baustelle, uhr]);
@@ -136,7 +136,7 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
   const [hinweis, setHinweis] = useState(null);
   const mitLauf = async (aid, f) => {
     setLaeuft(aid);
-    try { await f(); setHinweis(null); } catch (e) { setHinweis((e && e.message) || "Speichern fehlgeschlagen."); } finally { setLaeuft(null); }
+    try { await f(); setHinweis(null); } catch (e) { setHinweis(klartextBreit((e && e.message) || "Speichern fehlgeschlagen.")); } finally { setLaeuft(null); }
   };
   // n°302 : en viewAs aucun bouton ne se monte ; la garde est redoublée ici.
   const onBestaetigen = (aid) => (nurLesen ? undefined : mitLauf(aid, () => an.alsGelesen(aid)));
@@ -152,13 +152,13 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
     onBestaetigen={onBestaetigen} onZuruecknehmen={onZuruecknehmen} onZurueck={onZurueck} />;
 }
 
-export default function MaTeamUnterSchirm({ art, id, me = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
+export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
   // viewAs : le groupe ne s'ouvre pas (lecture sur auth.uid = le compte réel) ; le motif à la place.
   if (art === "gruppe" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} />;
   if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
   if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;
-  if (art === "sakra") return <SakraSchirm me={me} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
   return null;
 }

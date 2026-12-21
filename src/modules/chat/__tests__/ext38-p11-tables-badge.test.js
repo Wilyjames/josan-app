@@ -21,9 +21,9 @@ vi.mock("../../../supabase.js", () => {
     welt.z.from.push(tabelle);
     const f = [];
     const zeilen = () => (tabelle === "konversation_teilnehmer" ? welt.teilnehmer : tabelle === "nachrichten" ? welt.nachrichten : [])
-      .filter((r) => f.every(([op, c, v]) => (op === "eq" ? r[c] === v : op === "neq" ? r[c] != null && r[c] !== v : r[c] > v)));
+      .filter((r) => f.every(([op, c, v]) => (op === "eq" ? r[c] === v : op === "neq" ? r[c] != null && r[c] !== v : op === "nullOderNeq" ? r[c] == null || r[c] !== v : r[c] > v)));
     const b = {
-      select() { return b; }, eq(c, v) { f.push(["eq", c, v]); return b; }, neq(c, v) { f.push(["neq", c, v]); return b; }, gt(c, v) { f.push(["gt", c, v]); return b; },
+      select() { return b; }, eq(c, v) { f.push(["eq", c, v]); return b; }, neq(c, v) { f.push(["neq", c, v]); return b; }, gt(c, v) { f.push(["gt", c, v]); return b; }, or(x) { const m = String(x).match(/^(\w+)\.is\.null,\1\.neq\.(.+)$/); f.push(["nullOderNeq", m[1], m[2]]); return b; },   // S-KOMM-22 : « autor_id.is.null,autor_id.neq.X », comme PostgREST
       async maybeSingle() { return { data: zeilen()[0] || null, error: null }; },
       then(ok, nein) { return Promise.resolve({ count: zeilen().length, error: null }).then(ok, nein); },
     };
@@ -36,7 +36,8 @@ vi.mock("../../../supabase.js", () => {
     return { data: [...new Set(args.p_konv)].map((k) => {
       const t = welt.teilnehmer.find((r) => r.konversation_id === k && r.profil_id === welt.uid);
       const seit = t && t.letzte_lesung_am;
-      return { konversation_id: k, ungelesen: welt.nachrichten.filter((n) => n.konversation_id === k && n.autor_id != null && n.autor_id !== welt.uid && (!seit || n.created_at > seit)).length };
+      // S-KOMM-22 (11.11) : le serveur corrigé (migration 20261111423210 de M2.s-komm) compte aussi l'auteur NULL, comme le client
+      return { konversation_id: k, ungelesen: welt.nachrichten.filter((n) => n.konversation_id === k && (n.autor_id == null || n.autor_id !== welt.uid) && (!seit || n.created_at > seit)).length };
     }), error: null };
   }
   return { supabase: { from, rpc, auth: { async getSession() { return { data: { session: welt.uid ? { user: { id: welt.uid } } : null } }; } } } };
@@ -48,7 +49,7 @@ function decor(n = 5) {
   welt.teilnehmer = Array.from({ length: n }, (_, i) => ({ konversation_id: K(i), profil_id: "u-ich", letzte_lesung_am: i % 2 ? "2026-10-28T09:00Z" : null }));
   welt.nachrichten = [];
   for (let i = 0; i < n; i++) for (const [j, ts] of ["2026-10-28T08:00Z", "2026-10-28T09:00Z", "2026-10-28T10:00Z"].entries())
-    welt.nachrichten.push({ konversation_id: K(i), autor_id: [null, "u-ich", "u-du"][(i + j) % 3], created_at: ts });
+    welt.nachrichten.push({ konversation_id: K(i), autor_id: ["u-ich", null, "u-du"][(i + j) % 3], created_at: ts });   // S-KOMM-22 : NULL compte désormais ; le décor garde un fil à zéro (le mien en dernier)
 }
 const alterWindow = globalThis.window;
 afterEach(() => { schalter.an = false; if (alterWindow === undefined) delete globalThis.window; else globalThis.window = alterWindow; });

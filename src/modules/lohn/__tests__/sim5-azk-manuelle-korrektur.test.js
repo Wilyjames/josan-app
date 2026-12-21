@@ -1,6 +1,6 @@
 import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (23 h, ses mots) : « le lohnmanager peut
+//  22.10.2026 · ORDRE DE PROPRIETAIRE (23 h, ses mots) : « le lohnmanager peut
 //  pouvoir einstellen le Azk manuellement ». Répartition du coordinateur
 //  cloud (23 h 20) : chantier Istzeiten — « une ligne de correction motivée,
 //  visible, journalisée au Verlauf, jamais d'effacement de l'historique ;
@@ -107,7 +107,7 @@ describe("la porte du réglage manuel de l'AZK (ordre du 22.10, 23 h)", () => {
   });
 
   it("③ter double clic : le rejeu du MÊME contenu dans la minute ne pose pas deux lignes", async () => {
-    // La garde de contenu du train 4 (didem-19, forme tranchée par Wilfrid
+    // La garde de contenu du train 4 (didem-19, forme tranchée par Proprietaire
     // pour buero le 14-16.10) : égalité ENTIÈRE dans la minute → la porte
     // REND la ligne déjà écrite (wiederholung), rien ne s'empile. Deux
     // corrections voulues à plus d'une minute d'écart restent deux lignes.

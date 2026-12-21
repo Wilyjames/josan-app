@@ -5,7 +5,7 @@
 //  Le sélecteur « Zeitraum » du Verlauf offrait `heute / 7 Tage / 31 Tage /
 //  alles` : trois fenêtres ancrées sur l'instant d'ouverture de l'écran.
 //  Personne ne relit un journal ainsi. Le scénario S69 le dit mot pour mot —
-//  Jörg filtre le **jour** 30.09.2026, puis Wilfrid la **semaine KW40**, puis
+//  Jörg filtre le **jour** 30.09.2026, puis Proprietaire la **semaine KW40**, puis
 //  le **mois 09/2026**, et « KW40 ⊇ 30.09 ; 09/2026 ⊇ KW40, sans doublon ».
 //  Avec des fenêtres glissantes ces trois lectures n'existent pas : « 31
 //  Tage » lu le 04.11 ne contient plus le 30.09, et rien ne permet de
@@ -109,4 +109,18 @@ export function mitKorrekturenDerSpanne(liste, spaete = []) {
   const dazu = (Array.isArray(spaete) ? spaete : []).filter((e) => e && !ids.has(e.id));
   if (!dazu.length) return mitKorrekturen(eigen);
   return mitKorrekturen([...eigen, ...dazu]).slice(0, eigen.length);
+}
+
+// ============================================================
+//  AUDIT-FIX modB 08.12.2026 · B13 — LES CHAMPS DE PÉRIODE S'OUVRENT SUR LE JOUR DE BERLIN.
+//  Avant : `new Date()` et ses champs LOCAUX (VerlaufView) — à 00:30 à Berlin un poste en UTC ouvrait sur la veille,
+//  le 01.01 sur l'année d'avant. Le jour vient de `berlinTag` ; la Date LOCALE de ce jour (midi) sert ensuite
+//  aux formateurs locaux existants (isoWochenWert, mois, année), qui rendent alors le calendrier de Berlin.
+// ============================================================
+import { berlinTag } from "../../lib/dates.js";
+export function verlaufHeuteFelder(nun = Date.now()) {
+  const tag = berlinTag(new Date(nun));
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag || "");
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(nun);
+  return { tag: isoDay(d), woche: isoWochenWert(d), monat: isoDay(d).slice(0, 7), jahr: String(d.getFullYear()) };
 }

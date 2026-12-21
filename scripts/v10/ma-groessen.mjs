@@ -1,5 +1,5 @@
 // RESPONSIVE de l'app MA RÉELLE — condition d'acceptation de tout lot design
-// (ordre de Wilfrid, relayé par A). Lance `vite` en développement (le compte de
+// (ordre de Proprietaire, relayé par A). Lance `vite` en développement (le compte de
 // recette `?dev=ma` et les données démo locales n'existent qu'ici : aucune base,
 // aucun réseau), ouvre chacun des 7 onglets du Mitarbeiter à 15 tailles et mesure :
 //   1. aucun défilement horizontal de la page ;
@@ -14,7 +14,7 @@
 // 844×390 (couché), 600×960, 768×1024, 1024×768, 1180×820, 1280×800, 1440×900, 1920×1080.
 // Limite : ce sont les écrans de la démo locale ; un écran avec des données plus
 // longues reste à mesurer. Usage : node scripts/v10/ma-groessen.mjs (code 0 = 0 défaut)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -25,7 +25,7 @@ const GROESSEN = process.env.MA_GROESSE ? [process.env.MA_GROESSE.split("x").map
 const TABS = process.env.MA_TAB ? [process.env.MA_TAB] : ["Heute", "Plan", "Stunden", "Team", "Tank", "Material", "Profil"];
 
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
-const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "timon-neuber"}&welt=ma`;
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "gutar-mipavab"}&welt=ma`;
 for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const messen = ({ vw, vh, process_debug }) => {

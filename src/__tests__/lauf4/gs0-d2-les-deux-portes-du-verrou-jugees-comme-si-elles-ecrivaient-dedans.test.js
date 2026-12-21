@@ -134,7 +134,7 @@ describe("LAUF 4 · GS-0 · D2 ② les deux portes du verrou, jugées comme si e
     expect(ouvertOhne.err).toBe(MINDEST_OHNE_GRUND);
 
     const zu = await essaie(() => abschlussRepository.schliessen({
-      monat: "2026-11", schnappschuss: {}, akteur: "Wilfrid Nya", rolle: "master", notiz: "essai",
+      monat: "2026-11", schnappschuss: {}, akteur: "Proprietaire", rolle: "master", notiz: "essai",
     }));
     expect(zu.err).toBe(undefined);
     expect(zu.ok.status).toBe("geschlossen");

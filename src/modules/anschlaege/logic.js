@@ -11,7 +11,7 @@
 //  Testable sans React ni base.
 // ============================================================
 import { clean, slug, emLow } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { gesehenGueltig } from "./versionSigniert.js";   // n°94 : la signature-objet se juge par la version vue
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
@@ -68,7 +68,7 @@ export function sichtbarFuer(anschlag, tokens = []) {
  *  `mitarbeiter` : [{ id, name, funktion }]  ·  `droles` : ["master", …]
  *  `istSakra(m)` : reconnaît un Sakra (sa fonction), pour la Zielgruppe dédiée.
  */
-export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], istSakra = () => false } = {}) {
+export function anschlagEmpfaenger(anschlag, quellen = {}) { const { mitarbeiter = [], droles = [], istSakra = () => false } = quellen || {};
   const z = (anschlag && anschlag.zielgruppe) || ZIELGRUPPE_ALLE;
   const liste = Array.isArray(z) ? z : [z];
   const alle = liste.includes(ZIELGRUPPE_ALLE);
@@ -84,9 +84,9 @@ export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], is
   }
 
   // « dispo » vise tous les profils de bureau ; un rôle nommé ne vise que lui.
-  const willDispo = alle || liste.includes("dispo");
+  const willDispo = alle || liste.includes("dispo"); const besetzt = besetzteRollen(quellen);   // AUDIT2-1113 A2-gestes-10 (interrupteur AUS) : annuaire chargé → seuls les rôles qu'une personne porte
   for (const d of droles || []) {
-    if (!d) continue;
+    if (!d || (besetzt && !besetzt.has(d))) continue;
     if (willDispo || liste.includes(d)) out.add("dispo:" + d);
   }
   return [...out];
@@ -136,7 +136,7 @@ export function anschlagZiel(payload = {}, ergebnis = null) {
 // ------------------------------------------------------------
 /** Le JOUR (YYYY-MM-DD) d'un `gueltigBis`, ou `null` s'il est illisible. */
 export function gueltigBisTag(bis) {
-  if (bis instanceof Date) return isNaN(bis.getTime()) ? null : isoDay(bis);
+  if (bis instanceof Date) return isNaN(bis.getTime()) ? null : berlinTag(bis);   // audit modA 08.12 : le jour de Berlin, pas celui de l'appareil
   const s = clean(bis);
   if (!s) return null;
   const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);           // 2026-12-31[T…]
@@ -160,9 +160,11 @@ export function istGueltig(anschlag, now = new Date()) {
   if (!bis) return true;
   const tag = gueltigBisTag(bis);
   if (!tag) return true; // illisible → on ne retire RIEN de la vue en silence
-  const heute = new Date(now); heute.setHours(0, 0, 0, 0);
-  const d = new Date(tag + "T23:59:59");
-  return !isNaN(d.getTime()) && d.getTime() >= heute.getTime();
+  // audit modA 08.12 — LE JOUR DE BERLIN. « minuit local » et « 23:59:59 local » suivaient le fuseau de
+  // l'APPAREIL : un téléphone resté à l'heure d'ailleurs (ou un banc en UTC) gardait l'avis en vigueur une
+  // heure de trop, ou le retirait trop tôt. Deux jours ISO se comparent comme deux chaînes.
+  const heute = berlinTag(now);
+  return !heute || tag >= heute;
 }
 
 // ------------------------------------------------------------
@@ -178,6 +180,25 @@ export function alleAnschlaege(store) {
 /** Annonces visibles pour un lecteur (Zielgruppe ∩ tokens) et encore valides. */
 export function anschlaegeFuer(store, tokens = [], now = new Date()) {
   return alleAnschlaege(store).filter((a) => istGueltig(a, now) && sichtbarFuer(a, tokens));
+}
+
+/** M3 fix-gros2 (08.12.2026) · BLOQUANT 1 — LES AUSHÄNGE DU DOSSIER D'UN CHANTIER.
+ *  Le Baustellen-Postfach montrait les cinq derniers Aushänge de TOUTE la maison,
+ *  sans la Zielgruppe : un profil y lisait ce que le Brett lui cache. Ici, la même
+ *  règle que le Brett (`anschlaegeFuer`) et, quand l'Aushang nomme une Baustelle
+ *  (`baustelleKey`, sinon `baustelle` = titre), seulement CE chantier. Un Aushang
+ *  sans Baustelle vaut pour toute la maison : il reste, s'il est destiné au lecteur.
+ *  Fuite entre profils : corrigée SANS interrupteur. */
+export function anschlaegeFuerBaustelle(store, tokens = [], baustelle = null, now = new Date()) {
+  const key = clean(baustelle && baustelle.key);
+  const titel = clean(baustelle && baustelle.title).toLowerCase();
+  return anschlaegeFuer(store, tokens, now).filter((a) => {
+    const ak = clean(a.baustelleKey);
+    const at = clean(a.baustelle).toLowerCase();
+    if (ak) return !!key && ak === key;
+    if (at) return !!titel && at === titel;
+    return true;
+  });
 }
 
 // ------------------------------------------------------------
@@ -207,7 +228,7 @@ export const istDispoLesung = (k) => /^(d:|drole:)/.test(String(k || ""));
 //  "tout le monde a lu" un texte que personne n a lu) ».
 //
 //  DEUX DOCTRINES ECRITES SEMBLAIENT S OPPOSER — ELLES NE S OPPOSENT PAS.
-//  Le depot dit depuis le 02.09 (decision de Wilfrid, les 245) et le 04.09
+//  Le depot dit depuis le 02.09 (decision de Proprietaire, les 245) et le 04.09
 //  (R7, `aendern`) qu une signature DATE UN FAIT : Ayse a bien lu, le 24.09 a
 //  11 h 05, le texte d alors ; l effacer detruirait une preuve VRAIE, et
 //  `aendern` ne touche pas `state:anschlag_lesungen` d un octet.
@@ -233,7 +254,7 @@ export function inhaltStandVon(anschlag) {
 /** Cette signature porte-t-elle sur le texte ACTUEL ?
  *  Deux ISO se comparent comme deux chaînes (même règle que MaAnschlaege). */
 export function lesungGueltig(anschlag, wann) {
-  const stand = inhaltStandVon(anschlag);
+  const stand = inhaltStandVon(anschlag); if (wann && typeof wann === "object") return gesehenGueltig(stand, wann);   // n°94 (21.11) : signature { wann, stand } → la version, pas deux horloges
   if (!stand) return !!wann;
   if (!wann) return false;
   return String(wann) > String(stand);
@@ -652,7 +673,7 @@ export function kurzTitel(text) {
  *  la VEILLE. Illisible → les dix premiers signes, comme avant. */
 export function tagLokal(iso) {
   const s = String(iso || "");   // un jour nu reste ce jour ; rien ne devient « 1970 »
-  return (s.length > 10 && isoDay(new Date(s))) || s.slice(0, 10);
+  return (s.length > 10 && berlinTag(s)) || s.slice(0, 10);   // audit modA 08.12 : le jour de Berlin (lib/dates.js), pas celui de l'appareil
 }
 
 /** Combien de Mitarbeiter VISÉS ont valablement signé ? Le numérateur comptait
@@ -665,4 +686,20 @@ export function maGelesenAnzahl(anschlag, lesungen, quellen = {}) {
   return anschlagEmpfaenger(anschlag, quellen)
     .filter((a) => a.startsWith("ma:") && lesungGueltig(anschlag, gelesen[a.slice(3)]))
     .length;
+}
+
+// AUDIT2-1113 · A2-gestes-10 — LE BRETT NE COMPTE PAS DES RÔLES QUE PERSONNE N'OCCUPE.
+// Les appelants passent les 15 rôles (`["master", ...DROLE_ORDER]`) : avec un annuaire de 2 profils, tous deux
+// signés, le Brett disait « 2/15 Disposition » et « Erinnern » sonnait 13 adresses que personne ne lit.
+// Sous l'interrupteur `anschlaege:nur_besetzte_rollen` (AUS = la prod d'aujourd'hui) et SEULEMENT quand l'annuaire
+// est chargé et non vide : un rôle sans titulaire n'est plus visé. « master » reste toujours visé (le compte du
+// propriétaire n'est pas forcément dans l'annuaire). Fiche : docs/schalter/anschlaege-nur-besetzte-rollen.md.
+export const NUR_BESETZTE_ROLLEN_SCHALTER = "anschlaege:nur_besetzte_rollen";
+// L'interrupteur est lu par l'APPELANT (SchwarzesBrett.jsx) et voyage dans `quellen.nurBesetzteRollen` : ce module
+// reste pur (sans import de la carte des interrupteurs), comme le reste de logic.js.
+function besetzteRollen(quellen) {
+  if (!(quellen && quellen.nurBesetzteRollen === true)) return null;
+  const profile = dispoProfile(quellen || {});
+  if (!profile.length) return null;
+  return new Set(["master", ...profile.map((p) => p.drole)]);
 }

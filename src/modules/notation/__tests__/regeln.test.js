@@ -1,5 +1,5 @@
 // ============================================================
-//  LE BARÈME SE CONFIGURE — décision Wilfrid 08.08.2026 :
+//  LE BARÈME SE CONFIGURE — décision Proprietaire 08.08.2026 :
 //  « il doit avoir un systeme de notation qu on doit pouvoir configurer ».
 //
 //  Ce qu'un manquement coûte est une décision d'entreprise, pas une
@@ -91,7 +91,7 @@ describe("le barème, réglé par l'entreprise", () => {
 
   it("le check-in enregistré utilise le barème réglé", async () => {
     await notationRepository.regelnSpeichern({ puenktlichkeit: { starkDelta: -9 } });
-    // 05.09.2026, décision n°20 de Wilfrid (S65) : le check-in PROPOSE, il ne
+    // 05.09.2026, décision n°20 de Proprietaire (S65) : le check-in PROPOSE, il ne
     // book plus. Le barème réglé est lu AU CONSTAT — c'est ce que cette clause
     // garde — et le même chiffre arrive dans la note quand un homme l'accepte.
     const v = await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 40 });

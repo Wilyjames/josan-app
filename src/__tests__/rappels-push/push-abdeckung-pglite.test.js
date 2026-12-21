@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · rappels-push · P4 (06.11.2026, Wilfrid : « ok fait p3 et p4 »)
+//  LAUF 4 · rappels-push · P4 (06.11.2026, Proprietaire : « ok fait p3 et p4 »)
 //  20261106150350_rappels_push_abdeckung.sql sous un vrai Postgres (PGlite),
 //  toutes les migrations du dépôt posées avant.
 //   ① push_abdeckung : chacun lit SES appareils (nombre, téléphone oui/non) ;
@@ -17,6 +17,7 @@
 //      la migration deux fois : même état.
 //  ROUGE sans la migration (fonctions absentes).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -87,7 +88,7 @@ beforeAll(async () => {
   expect(dateien).toContain(DIESE);
   expect(dateien).toContain(AKTIV);
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");
@@ -255,8 +256,8 @@ describe("P4 ⑤⑥ interrupteur, droits, cron, rejouable", () => {
     expect(text).toMatch(/function public\.push_letzte_aktivitaet\(p_uid uuid\)\nreturns timestamptz\nlanguage plpgsql\nstable\nsecurity definer\nset search_path = public, pg_temp\nas \$\$/);
   });
   it("la migration deux fois (150350 puis 150351) : même état", async () => {
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, DIESE), "utf8")));
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, AKTIV), "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, DIESE), "utf8"))));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, AKTIV), "utf8"))));
     expect((await un("select count(*)::int as n from cron.job where jobname = 'push-abo-erinnerung'")).n).toBe(1);
     expect(await glocken(MARA)).toHaveLength(2);
   });
@@ -271,7 +272,7 @@ describe("P4 ⑦ retour en arrière complet (Relecture m4)", () => {
     const schonWeg = await q(`select id, zurueckgezogen_am::text as z from public.notifications
       where typ = 'push_fehlt' and zurueckgezogen_am is not null order by id`);
     expect(schonWeg.length).toBeGreaterThan(0);
-    await db.exec(fs.readFileSync(ROLLBACK, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(ROLLBACK, "utf8")));
     expect(await q(`select id, zurueckgezogen_am::text as z from public.notifications
       where id = any($1::uuid[]) order by id`, [schonWeg.map((g) => g.id)])).toEqual(schonWeg);
     const r = await un(`select count(*)::int as n, count(*) filter (where zurueckgezogen_am is null)::int as offen
@@ -281,7 +282,7 @@ describe("P4 ⑦ retour en arrière complet (Relecture m4)", () => {
     expect(await un(`select to_regprocedure('public.push_abo_erinnern(timestamptz)') is null as a, to_regprocedure('public.push_abdeckung()') is null as b,
       to_regprocedure('public.push_letzte_aktivitaet(uuid)') is null as c, to_regprocedure('public.push_abo_ist_handy(text)') is null as d`))
       .toEqual({ a: true, b: true, c: true, d: true });
-    await db.exec(fs.readFileSync(ROLLBACK, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(ROLLBACK, "utf8")));
     expect((await un("select count(*)::int as n from public.notifications where typ = 'push_fehlt'")).n).toBe(vorher);
   });
 });

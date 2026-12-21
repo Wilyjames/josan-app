@@ -48,7 +48,7 @@
 //  devenues des tests SAINS. Puis 42 agents, un par banc : 146 preuves
 //  reparees, 39 saines, 13 laissees, 31 questions. Puis, ce matin, 15
 //  agents d'IMPLEMENTATION posant les 31 regles tranchees en bloc par
-//  Wilfrid — territoires DISJOINTS, 111 points, et quatre migrations. Ce
+//  Proprietaire — territoires DISJOINTS, 111 points, et quatre migrations. Ce
 //  dernier geste est le PLUS DUR pour cette garde : quinze agents ecrivant
 //  en meme temps sous src/ pendant qu'une Porte lit, c'est le cas (1) du
 //  28.08 multiplie par quinze. Rien n'est desserre pour autant — la

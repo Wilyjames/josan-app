@@ -41,7 +41,7 @@ export function wochenFenster(idx, heute = today0(), { vorTage = 240, nachTage =
     if (e && (e.getTime() < von || e.getTime() > bis)) spaeter.push(tag);
     else sofort.push(tag);
   }
-  return { sofort, spaeter };
+  ladeOffenSetzen(spaeter); return { sofort, spaeter };   // L-REFUS-8 · G23 : ce qui reste à charger est SU (planLaedtNoch)
 }
 
 /** Vagues de chargement — assez petites pour ne jamais bloquer l'écran. */
@@ -60,11 +60,11 @@ export function ordneNachIndex(idx, weeks) {
   for (const w of weeks || []) {
     if (w && w.tag != null && !byTag.has(w.tag)) byTag.set(w.tag, w);
   }
-  return [...new Set(idx || [])].map((t) => byTag.get(t)).filter(Boolean);   // R4 : un tag en double dans l'index ne range pas deux fois la même semaine
+  const aus = [...new Set(idx || [])].map((t) => byTag.get(t)).filter(Boolean); ladeErledigt(aus); return aus;   // R4 : un tag en double dans l'index ne range pas deux fois la même semaine · L-REFUS-8 · G23 : les semaines rangées ne sont plus « en chargement »
 }
 
 // ============================================================
-//  05.09.2026 · DÉCISION 25 DE WILFRID — « Semaine courante absente du
+//  05.09.2026 · DÉCISION 25 DE PROPRIETAIRE — « Semaine courante absente du
 //  plan (S99/S100) : CRÉER LA SEMAINE COURANTE ET Y SAUTER. »
 //
 //  CE QUI ÉTAIT MESURÉ, et c'est un constat de code autant que d'écran. Le
@@ -289,3 +289,59 @@ export async function flaggeUndIndex({ flagge, setzen, index, weltJetzt }) {
   if (r.e) throw r.e;
   return r.v;
 }
+
+// ============================================================
+//  L-REFUS-8 · G23 reste (12.11.2026 ; docs/AUDIT-1111/unterkunft-projekte.md:130).
+//  Au boot, seule la fenêtre (−240 j / +420 j, `wochenFenster`) se charge ; le
+//  reste arrive par vagues. Pendant ce temps, un écran qui somme le plan (l'Ist
+//  d'un projet commencé il y a un an) rendait un chiffre TROP PETIT, sans un mot.
+//  Le chargement est maintenant SU ici, sans rien changer à l'hôte :
+//   · `wochenFenster` note les semaines laissées pour plus tard ;
+//   · `ordneNachIndex` (chaque vague y range ses semaines) les retire.
+//  `planLaedtNoch(von, bis)` dit si une semaine de cette période n'est pas encore
+//  là (sans période : s'il en reste une) ; `aufPlanLadestand` prévient un écran
+//  quand ça change. Une semaine illisible ou laissée « auf Abruf » reste
+//  « pas là » : c'est vrai, et l'écran doit le dire (PLAN_LAEDT_TEXT).
+// ============================================================
+export const PLAN_LAEDT_TEXT = "Plan wird noch geladen — ältere Wochen fehlen noch, die Summe kann zu klein sein.";
+const LADE_OFFEN = new Set();
+const LADE_HOERER = new Set();
+const ladeMelden = () => { const s = planLadestand(); for (const f of LADE_HOERER) { try { f(s); } catch { /* un écran ne casse pas le chargement */ } } };
+function ladeOffenSetzen(tags) {
+  LADE_OFFEN.clear();
+  for (const t of tags || []) if (t != null) LADE_OFFEN.add(t);
+  ladeMelden();
+}
+function ladeErledigt(weeks) {
+  if (!LADE_OFFEN.size) return;
+  let n = 0;
+  for (const w of weeks || []) if (w && LADE_OFFEN.delete(w.tag)) n++;
+  if (n) ladeMelden();
+}
+/** `{ laedt, offen }` : reste-t-il des semaines de l'index à charger, et lesquelles. */
+export function planLadestand() { return { laedt: LADE_OFFEN.size > 0, offen: [...LADE_OFFEN] }; }
+/** S'abonne aux changements ; rend la fonction qui désabonne. */
+export function aufPlanLadestand(f) { LADE_HOERER.add(f); return () => LADE_HOERER.delete(f); }
+const tagOderDatum = (x) => {
+  if (x == null || x === "") return null;
+  if (x instanceof Date) return isNaN(x) ? null : x;
+  const d = revDate(x) || new Date(x);
+  return d && !isNaN(d) ? d : null;
+};
+/** Une semaine de [von, bis] manque-t-elle encore ? `von`/`bis` : Date, ISO ou
+ *  « JJ.MM.AAAA » ; absents = ouverts. Un tag illisible compte comme manquant. */
+export function planLaedtNoch(von = null, bis = null) {
+  if (!LADE_OFFEN.size) return false;
+  const a = tagOderDatum(von), b = tagOderDatum(bis);
+  for (const tag of LADE_OFFEN) {
+    const ende = tagEnde(tag);
+    if (!ende) return true;
+    const start = new Date(ende.getTime() - 6 * 86400000);
+    if (a && ende.getTime() < a.getTime() - 86400000) continue;
+    if (b && start.getTime() > b.getTime() + 86400000) continue;
+    return true;
+  }
+  return false;
+}
+/** Pour les bancs : rien en cours. */
+export function _planLadestandLeeren() { LADE_OFFEN.clear(); }

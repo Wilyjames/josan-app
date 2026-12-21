@@ -229,7 +229,7 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
   //
   //  Il gardait : « le nom ne décide de rien », les CINQ possibilités, et
   //  l'interdit « aucun écran ne lit le nom pour en tirer un type ».
-  //  Wilfrid a tranché l'inverse (« Le nom du Kunde décide donc du gabarit »).
+  //  Proprietaire a tranché l'inverse (« Le nom du Kunde décide donc du gabarit »).
   //
   //  CE QUI RESTE GARDÉ, ET C'EST L'ESSENTIEL : la déduction ne vit PAS dans
   //  un écran. Les deux écrans continuent de n'avoir aucun `includes("FWD")`

@@ -13,8 +13,8 @@ import {
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
   offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
-import { anschlagNotif } from "../notifications/ereignisse.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
+import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js"; import { gesehenerStand } from "./versionSigniert.js"; import { aushangAnforderungSchliessen } from "./anforderungSchliessen.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
 
 // ------------------------------------------------------------
 //  05.09.2026 — S62 · LA RELANCE PART À L'ADRESSE DU PORTEUR, PAS À UNE
@@ -73,9 +73,9 @@ export function erinnerungNotifs(anschlag, offen = []) {
     id: "anschlag_erinnerung:" + id + ":" + p.an,
     prioritaet: "wichtig",
     titel: "Lesebestätigung fehlt",
-    text: (anschlag && anschlag.titel) || "",
+    text: (anschlag && anschlag.titel) || "", seit: new Date().toISOString(),   // NUIT 21.11 : l'instant de l'ACTE — sans lui, un 2e rappel réémet la même cloche (id et texte fixes), que `sende` et glocke_senden gardent LUE
   }));
-}
+} /** NUIT 21.11 — « Anschlag geändert » : UN fabricant, avec l'instant de l'acte (même raison que le rappel). */ export const geaendertNotif = (an, anschlag) => ({ ...anschlagNotif(an, anschlag), id: "anschlag_geaendert:" + anschlag.id + ":" + an, prioritaet: "wichtig", titel: "Anschlag geändert", text: anschlag.titel || "", seit: new Date().toISOString() });
 
 /**
  * @param leser   { istDispo, drole, istSakra, id, name } — descripteur du lecteur.
@@ -124,9 +124,13 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   // CHAQUE rendu. Une liste partielle rouvrirait le même trou au premier
   // champ ajouté — le lint le dit, et il avait raison.
   useEffect(() => {
-    ref.current = { leser, mId, mKeys, empfaengerQuellen };
+    ref.current = { leser, mId, mKeys, empfaengerQuellen, liste };   // n°94 : la liste AFFICHÉE, dont la signature porte la version
   });
 
+  // BA09-G7c (11.11) : le `ref` n'est posé qu'APRÈS le premier rendu (effet) — un écran ouvert sur des données déjà en
+  // cache ne se re-rend pas, et ses compteurs (« 0/5 gelesen ») partaient d'une liste de destinataires vide. On prend
+  // donc ceux du rendu courant tant que le `ref` ne les a pas.
+  const quellenJetzt = empfaengerQuellen;
   return useMemo(() => {
     const refetch = () => Promise.all([storeQ.refetch(), lesQ.refetch()]).then(() => {}, (e) => console.warn("[anschlaege] Auffrischung", e));
     return {
@@ -144,7 +148,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt,
         (liste || []).find((x) => x && x.id === id) || null),
       erstellen: async (payload) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         // S72 — la porte relit la MEME matrice que l'écran, surcharges des
         // Stammdaten comprises : elles voyagent avec le lecteur.
         const r = await anschlaegeRepository.erstellen({
@@ -162,13 +166,13 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           const cible = anschlagZiel(payload, r);   // rev-anschlaege 1111 : rien d'écrit (`leer`) → aucune cloche (elle partait sans id, vers toute la maison)
           const adressen = r && r.anschlag ? anschlagEmpfaenger(cible, Q || {}) : [];
           if (adressen.length) {
-            await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
+            glockeImHintergrund("[anschlaege] Benachrichtigung", () => notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible))));
           }
         } catch (e) { console.warn("[anschlaege] Benachrichtigung", e); }
         await refetch();
         return r;
       },
-      // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
+      // 02.09.2026 — décision de Proprietaire, les 245 : le retrait d'un Aushang
       // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
       // question pour laquelle il existe ; on lui passe donc la personne qui
       // a cliqué, comme `erstellen` le fait déjà pour l'auteur.
@@ -181,24 +185,24 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       // porte ne verrait jamais rien. Elle vient de l'ecran, qui l'a frappee
       // une fois.
       loeschen: async (id, grund, clientRequestId = null) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         await anschlaegeRepository.loeschen({ id, grund: grund || null,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
           schreibRechte: (L && L.schreibRechte) || null, clientRequestId });
         // B-1 : l'avis retiré ne laisse aucune de ses cloches, chez personne.
-        await glockenZurueckziehen(anschlagGlockenIds(id, alleAdressen(Q)));
+        const weg = anschlagGlockenIds(id, alleAdressen(Q)); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));
         await refetch();
       },
       alsGelesen: async (id) => {
         const { mId: id2, leser: L } = ref.current;
         if (!id2) return;
-        await anschlaegeRepository.alsGelesen({ id, leserId: id2 });
+        await anschlaegeRepository.alsGelesen({ id, leserId: id2, stand: gesehenerStand(ref.current.liste, id) });
         // B-1 : signé — « Neuer Aushang » et « Lesebestätigung fehlt » de SA
         // propre adresse tombent. HYPOTHÈSE notée : chez la Dispo, la cloche
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], ["anschlag", "anschlag_erinnerung"]));
+          const weg = anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg)); glockeImHintergrund("[anschlaege] Anforderung", () => aushangAnforderungSchliessen({ anschlagId: id }));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature   // L7 v2 (C48) : clé anschlaege:anforderung_schliessen_1130, AUS = rien
         }
         await refetch();
       },
@@ -211,7 +215,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  best-effort — un avis corrigé et écrit ne se dé-écrit pas parce
       //  qu'une notification est tombée.
       aendern: async (id, felder, grund) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         const r = await anschlaegeRepository.aendern({
           ...felder, id, grund,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
@@ -221,19 +225,19 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // perd ses cloches ; la cloche « geändert » ne part que vers qui le voit.
         const visiert = heuteVisiert(r && r.anschlag, Q);
         if (r && r.anschlag && r.anschlag.id) {
-          await glockenZurueckziehen(anschlagGlockenIds(r.anschlag.id,
-            alleAdressen(Q).filter((an) => !visiert.includes(an))));
+          const weg = anschlagGlockenIds(r.anschlag.id,
+            alleAdressen(Q).filter((an) => !visiert.includes(an))); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));
         }
         try {
           const adressen = visiert;
           if (adressen.length) {
-            await notificationsRepository.sendeAlle(adressen.map((an) => ({
-              ...anschlagNotif(an, r.anschlag),
+            glockeImHintergrund("[anschlaege] Änderungs-Benachrichtigung", () => notificationsRepository.sendeAlle(adressen.map((an) => ({
+              ...geaendertNotif(an, r.anschlag),   // NUIT 21.11 : porte `seit` ; les quatre champs ci-dessous restent écrits ici (mêmes valeurs, lignes citées par numéro)
               id: "anschlag_geaendert:" + r.anschlag.id + ":" + an,
               prioritaet: "wichtig",
               titel: "Anschlag geändert",
               text: r.anschlag.titel || "",
-            })));
+            }))));
           }
         } catch (e) { console.warn("[anschlaege] Änderungs-Benachrichtigung", e); }
         await refetch();
@@ -259,22 +263,22 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  toast (« N Erinnerung gesendet ») est donc enfin celui du
       //  dénominateur « N ohne Lesebestätigung », et non sa moitié.
       erinnern: async (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         if (!a) return { erinnert: 0 };
         const offen = offeneLeser(a, lesungen, Q || {});
         const notifs = erinnerungNotifs(a, offen);
         if (!notifs.length) return { erinnert: 0 };
-        await notificationsRepository.sendeAlle(notifs);
+        await notificationsRepository.sendeAlle(notifs); pontEnde("D2.anschlaege.erinnern", String(id));   // LOT 60 : le pont (clé AUS : rien)
         return { erinnert: notifs.length };
       },
       dispoGelesen: (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
-      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
+      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || quellenJetzt || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
       offeneLeser: (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? offeneLeser(a, lesungen, Q || {}) : [];
       },

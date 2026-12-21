@@ -14,3 +14,10 @@
 .geb-knopf[data-ok]{background:color-mix(in srgb,var(--st-ok,seagreen) 16%,var(--flaeche,white));color:var(--st-ok,seagreen);box-shadow:none;cursor:default}
 .geb-knopf:disabled:not([data-ok]){opacity:.6;cursor:progress}
 [data-theme=dark] .geb-karte{background:linear-gradient(135deg,color-mix(in srgb,var(--akzent,goldenrod) 22%,var(--flaeche,black)),color-mix(in srgb,hotpink 12%,var(--flaeche,black)) 55%,color-mix(in srgb,mediumpurple 16%,var(--flaeche,black)))}
+/* 19.11 HOTFIX (chat:glueckwunsch_selbst_1119) : les 3 puces « anderer Vorschlag » — remplacent le texte du champ, n'envoient rien. */
+.geb-vorschlaege{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center;margin-top:var(--sp-3)}
+.geb-vorschlaege-titel{flex-basis:100%;font-size:.85em;font-weight:600;opacity:.8}
+.geb-karte .geb-vorschlag{min-height:44px;max-width:100%;padding:var(--sp-1) var(--sp-3);border:1px solid color-mix(in srgb,var(--akzent,goldenrod) 45%,transparent);border-radius:999px;cursor:pointer;font:inherit;font-size:.9em;
+  background:var(--flaeche,white);color:var(--tinte,currentColor);text-align:center;overflow-wrap:anywhere}
+.geb-karte .geb-vorschlag:hover{background:color-mix(in srgb,var(--akzent,goldenrod) 12%,var(--flaeche,white))}
+.geb-karte .geb-vorschlag:focus-visible{outline:2px solid var(--akzent,goldenrod);outline-offset:2px}

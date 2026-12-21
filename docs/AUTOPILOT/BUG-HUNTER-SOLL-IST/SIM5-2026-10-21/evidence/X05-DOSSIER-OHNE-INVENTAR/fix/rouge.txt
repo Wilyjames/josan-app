@@ -1,7 +1,7 @@
 SIM5 · O4 · BLANC-O4-X05-04 — LE ROUGE
 ====================================================================
 Decision CONSIGNES §0 bis « 22.10 — BLANC-O4-X05-04 » (coordinateur
-cloud, delegation de Wilfrid, hors des trois reserves), sim5/kampagne
+cloud, delegation de Proprietaire, hors des trois reserves), sim5/kampagne
 12cf954ff. Deux sites : dokumentation/repository.js:1411 et :1468.
 
 LE ROUGE INJECTE LA PANNE A UNE FRONTIERE REELLE, et le banc dit pourquoi.

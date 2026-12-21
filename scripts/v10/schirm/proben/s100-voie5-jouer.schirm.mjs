@@ -407,7 +407,7 @@ export const probe = {
         "garde Werksreset (deux verrous cumules) testee puis annulee",
         "lecture reelle Material-QR / Postfach / Wochenplan / Verlauf",
       ],
-      sol_final_campagne: "ce scenario est la fin de la campagne (Auteur 5) : le retrait des semis P-* (Mitarbeiter, vehicules, maison, Lager, articles) n'a PAS ete effectue par ce lot — rendre le sol partage entre voies est interdit tant que d'autres voies mesurent encore (regle du mesureur) ; laisse a reset-september (geste de Wilfrid)",
+      sol_final_campagne: "ce scenario est la fin de la campagne (Auteur 5) : le retrait des semis P-* (Mitarbeiter, vehicules, maison, Lager, articles) n'a PAS ete effectue par ce lot — rendre le sol partage entre voies est interdit tant que d'autres voies mesurent encore (regle du mesureur) ; laisse a reset-september (geste de Proprietaire)",
     });
   },
 };

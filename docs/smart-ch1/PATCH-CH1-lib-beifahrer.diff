@@ -1,0 +1,13 @@
+--- a/src/lib/smart/beifahrer.js
++++ b/src/lib/smart/beifahrer.js
+@@ -213,8 +213,8 @@
+   const saetze = alle.slice(0, BEIFAHRER_MAX);
+   const grund = saetze.length ? null   // P095-F6 : l'écran montre lui-même `hierOffen` décisions ouvertes ⇒ la bande se tait (le compte « anderswo » reste)
+     : (Number(o.hierOffen) > 0 ? BEIFAHRER_GRUND.KOMPASS_HIER : anderswo > 0 ? BEIFAHRER_GRUND.ANDERSWO : BEIFAHRER_GRUND.NICHTS);
+-  return { gelesen: true, grund, saetze, weitere: alle.length - saetze.length,
+-    anderswo, dringend, stumm, kompassAnsicht: ziel };
++  const aus = { gelesen: true, grund, saetze, weitere: alle.length - saetze.length, anderswo, dringend, stumm, kompassAnsicht: ziel };
++  return typeof o.mischen === "function" ? o.mischen(aus) : aus;   // PLAN SMART 12.11 · CH1 : l'hôte peut y mêler les autres dimensions (modules/smart/bandSieben.js, AUS smart.band_sieben = pas de « mischen »)
+ }
+ 
+ /**

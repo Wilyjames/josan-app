@@ -68,7 +68,9 @@ describe("§E-1 · rechnungAufheben — même porte, même garde", () => {
     const i = HOOKS.indexOf("const rechnungAufheben = async (e) => {");
     expect(i).toBeGreaterThan(0);
     const boite = HOOKS.indexOf("await frage({", i);
-    const setz = HOOKS.indexOf('setRechnung(e, "", false);', i);
+    // M3 AUDIT C11 (08.12.2026) — motif : l'effacement des coches RE passe par l'écriture ATTENDUE rechnungImPlanSetzen ;
+    // la règle (la boîte avant les coches et avant le dépôt) reste entière.
+    const setz = HOOKS.indexOf('rechnungImPlanSetzen(e, "", false)', i);
     const porte = HOOKS.indexOf("rechnungRepository.aufheben({", i);
     expect(boite).toBeGreaterThan(0);
     expect(boite, "les coches RE partent AVANT le dépôt : la garde passe avant les deux")

@@ -6,8 +6,8 @@
 //  IDs déterministes → notificationsRepository.sende REMPLACE (pas de spam) ;
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
-import { clean } from "../../../lib/format.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
+import { clean } from "../../../lib/format.js"; import { materialWaechterAktiv } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219 (AUS : toujours vrai)
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
 import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
@@ -15,10 +15,11 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeUebernommenIds, uebernommenId,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import { useVorratRuhe, ruheMeldungen } from "../../tagesbericht/vorratRuhe.js";
+import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js"; import { materialBestandServerSchalterAn, materialBestandServerFuehrt } from "../bestandServer.js";   // M10 T4b (04.12) : le Mindestbestand au serveur sous sa clé (AUS : hier)   // vague 3 F2 (30.11, C14) : la passation au serveur
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
-  const mat = useMaterial();
+  const mat = useMaterial(); const ruhe = useVorratRuhe(); useSinnMelden("material_nachbestell_radar", (m) => materialKonstate(m.inventar.map((a) => ({ id: a.id, name: a.name, mindest: a.mindest, verfuegbar: artikelStand(a, m.bewegungen).imLager })), berlinHeuteSinn()), !mat.laedt && mat.inventar.length ? mat : null);   /* Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) */   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   // `null` et non `""` : une signature VIDE est un état légitime (« plus rien
   // n'est überfällig ») — c'est même celui du n°266. Partir de `""` faisait
   // taire le tout premier tour dans ce cas précis, donc le balayage de sortie
@@ -37,7 +38,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   // L'horloge devient un ETAT, et elle entre dans les dependances. Un quart
   // d'heure est largement sous la maille du radar (`RADAR_TAGE` jours) et ne
   // coute qu'un recalcul pur.
-  const [jetzt, setJetzt] = useState(() => new Date());
+  const [jetzt, setJetzt] = useState(() => new Date()); const darf = materialWaechterAktiv(useAkteurDrole(), schreibRechteAktuell());   // O1 : sans le droit `material`, regarder n'écrit rien (AUS : vrai)
   useEffect(() => {
     const id = setInterval(() => setJetzt(new Date()), 15 * 60 * 1000);
     return () => clearInterval(id);
@@ -55,7 +56,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // Le personnel en fait partie : il sert de repli d'identification pour les
     // remises anciennes sans `empfaengerId` — sans lui, ces porteurs-là
     // sortiraient du soll et leur relance serait retirée à tort.
-    if (mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
+    if (!darf || mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
     // n°265 — UN MESSAGE PAR PORTEUR, CHACUN AVEC SA QUANTITÉ.
     // Avant : `letzterEmpfaenger` → un seul nom, le dernier servi, à qui on
     // réclamait le total de la position. La répartition réelle est une règle du
@@ -73,7 +74,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
           && (mitarbeiter || []).find((x) => clean(x.name).toLowerCase() === clean(t.name).toLowerCase());
         return { id: ausId || (m && m.id) || null, name: t.name, menge: t.menge };
       });
-    const notifs = rueckgabeFaelligNotifikationen(offen, traegerVon);
+    const notifs = ruheMeldungen(rueckgabeFaelligNotifikationen(offen, traegerVon), ruhe);   // C4 : l'avis :dispo (dispo:material) se tait quand le titulaire actif a la Rückgabe dans sa réserve
     // n°268 — CE QUE LES AVIS DU GESTE DEVRAIENT ENCORE DIRE, AUJOURD'HUI.
     // `traegerVon` avec la menge PLEINE (sans retirer l'inPrüfung) : « Material
     // übernommen » s'adresse au MA, et l'écran du MA (`meinMaterial`, NOCH BEI
@@ -138,7 +139,10 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // UN SEUL LOT pour les deux familles (n°266 : une lecture, une écriture
       // au plus). Le garde du haut (`inventar` vide ⇒ on sort) vaut aussi pour
       // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
-      const lot = [...notifs, ...bestandNotifs];
+      // Vague 3 F2 (C14) : quand le serveur mène « Rückgabe fällig », la sentinelle n'émet ni ne retire CETTE
+      // famille (ni les cloches :ma ni :dispo) ; les trois autres restent ici. Clé AUS : la question n'est pas posée.
+      const server = materialRueckgabeServerSchalterAn() && materialRueckgabeServerFuehrt(await waechterUhrLesen()); const bestandServer = materialBestandServerSchalterAn() && materialBestandServerFuehrt(await waechterUhrLesen());   // M10 T4b : clé AUS → faux, aucune lecture
+      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0); if (bestandServer) lot.splice(lot.length - bestandNotifs.length, bestandNotifs.length);   // M10 T4b : le serveur mène → ni émission (AUS : la ligne d'hier, rien de retiré)
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
@@ -146,7 +150,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // chantier re-planifié, et l'ancien id global `…:ma` d'avant le n°265)
       // affirme un fait qui n'est plus vrai. Une seule autorité décide de
       // l'émission ET de la survie.
-      await notificationsRepository.raeumeAuf({ praefix: RUECKGABE_FAELLIG_PRAEFIX,
+      if (!server) await notificationsRepository.raeumeAuf({ praefix: RUECKGABE_FAELLIG_PRAEFIX,
         typen: ["material_rueckgabe_faellig"], sollIds: notifs.map((n) => n.id) });
       // n°268 — LA SORTIE DES AVIS ÉCRITS PAR LE GESTE, pas par une sentinelle.
       // Le n°266 avait donné la sortie aux sentinelles : elles repassent devant
@@ -160,7 +164,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       const posee = await notificationsRepository.meldungenVomTyp(["material_ausgegeben"]);
       const weg = hinfaelligeUebernommenIds(posee, uebernommenSoll, traegerMitBestand);
       if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
-      await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,
+      if (!bestandServer) await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,   // M10 T4b : … ni retrait (le serveur retire)
         typen: ["material_bestand_niedrig"], sollIds: bestandSoll });
       // n°269 — 3ᵉ occurrence du même motif, celle que le balayage du n°268
       // avait laissée : « Material geplant — bitte Status & Bestand pflegen »
@@ -213,8 +217,8 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // réveillait la sentinelle que par le rebond d'identité d'un autre champ —
     // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
     // garde de signature absorbe les tours superflus.
-  }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-    mat.vorschlagEntscheidungen, mitarbeiter, weeks]);
+  }, [offen, darf, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
+    mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
 
   return null;
 }

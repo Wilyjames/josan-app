@@ -1,7 +1,7 @@
 // ============================================================
 //  LE GARDE DE LA SESSION — il compte, il avertit, il déconnecte.
 //
-//  07.10.2026, Wilfrid : « il faut aussi que lorsque quelqu'un ouvre une
+//  07.10.2026, Proprietaire : « il faut aussi que lorsque quelqu'un ouvre une
 //  session et est inactif pendant 25 min, la session se déconnecte
 //  automatiquement ».
 //
@@ -32,7 +32,7 @@ import {
 } from "../lib/sitzungsablauf.js";
 import { praesenzGeste } from "./sitzungsPraesenz.js";
 import { abmeldeGrundSetzen } from "../lib/abmeldeGrund.js";   // E5 · G30 : le push reste au téléphone après une fermeture pour inactivité
-import { STEMPEL_TAKT_MS, startNachStempel, stempelLesen, stempelLoeschen, stempelSchreiben } from "../lib/sitzungsStempel.js";   // G31 Wilfrid 09.11
+import { STEMPEL_TAKT_MS, startNachStempel, stempelLesen, stempelLoeschen, stempelSchreiben } from "../lib/sitzungsStempel.js";   // G31 Proprietaire 09.11
 
 //  G31 : le magasin et le compte, lus sans importer `storage.js` (le banc monte ce
 //  composant sans DOM). `window.storage.kontoId()` est la source unique de l'identité.
@@ -127,7 +127,14 @@ export default function SitzungsWache({
     for (const e of AKTIVITAET_EREIGNISSE) window.addEventListener(e, merken, { passive: true });
 
     const schlagen = () => {
-      const l = sitzungsLage(letzte.current, jetztMs(), { fristMs, warnungMs });
+      //  M1.ba-10 (11.11.2026) · T-09 (M2.audit-transverse) : DEUX ONGLETS DU MÊME COMPTE. Le tampon partagé
+      //  n'était lu qu'au montage : B travaillait, A (sans geste) jugeait sa seule mémoire, se fermait à 25 min,
+      //  effaçait le tampon et la sortie (signOut local) fermait B en plein travail. Le battement relit donc le
+      //  tampon du compte et reprend un geste plus récent — jamais au-delà de « maintenant » (horloge d'un autre onglet).
+      const jetztDa = jetztMs();
+      const geteilt = stempelLesen(magazin, konto);
+      if (typeof geteilt === "number" && (letzte.current === null || geteilt > letzte.current)) letzte.current = Math.min(geteilt, jetztDa);
+      const l = sitzungsLage(letzte.current, jetztDa, { fristMs, warnungMs });
       setLage(l);
       //  LA DÉCONNEXION N'ARRIVE QU'UNE FOIS, et seulement si la porte existe.
       if (l.lesbar && l.abgelaufen) abmelden();

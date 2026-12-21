@@ -22,6 +22,7 @@
 import { KOLLISION_MELDUNG } from "./storage.js";
 import { rechteKatalog } from "./rechteKatalog.js";
 import { kollisionsMeldung } from "./kollisionsText.js";
+import { schalterAn } from "./schalterKarte.js";   // P101 (42) : lecteur pur, posé par backendFlag ; sans lecteur = AUS
 
 const NETZ = "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen.";
 const FRIST = "Der Server hat nicht rechtzeitig geantwortet — bitte erneut versuchen.";
@@ -223,13 +224,34 @@ const VORAB = [
   [/\bQuotaExceededError\b|exceeded the quota/i, GERAET_VOLL],
 ];
 const vorabSatz = (roh) => { for (const [muster, satz] of VORAB) if (muster.test(roh)) return satz; return null; };
+// A22 (42) · 14.11.2026 — 23505 n'est pas toujours un doublon. G38 (20261113433220) refuse un second
+// compte pour une même Personalakte : errcode 23505, hint « akte_hat_konto », message allemand exact.
+// Le hint (ou le message) passe AVANT le code : sinon « Diesen Eintrag gibt es schon », et la personne
+// ne sait pas qu'il faut d'abord lâcher ou supprimer l'autre compte.
+const AKTE_HAT_KONTO = "Diese Personalakte hat bereits ein aktives Konto — erst jenes Konto lösen oder löschen.";
+const HINT_SATZ = Object.freeze({ akte_hat_konto: AKTE_HAT_KONTO });
+VORAB.push([/\bakte_hat_konto\b|Personalakte hat bereits ein aktives Konto/i, AKTE_HAT_KONTO]);   VORAB.push([/^\s*Dieser Tankbeleg wurde bereits eingereicht\s*$/, "Dieser Tankbeleg wurde bereits eingereicht. Ist es ein zweiter, echter Beleg, gibt ihn der Kraftstoff-Manager mit Grund frei."]);   // N1 (13.12) : le 23514 du garde trg_11_tankbeleg_doppel — avant le code (sinon « Die Eingabe ist ungültig »)
+// P101 (42) · 14.11.2026 · M6.a2-droits — un 42501 de DÉBIT n'est pas un « pas le droit ». A21 (20261113433740,
+// trg_15_a21_teamchat_garde) refuse plus de N envois du chat d'équipe en 60 s avec errcode 42501 et le message
+// « Team-Chat : zu viele Nachrichten in einer Minute (höchstens N) ». Sans ceci, codeSatz dit la phrase de droit.
+// Sous la MÊME clé que le serveur (AUS = le texte d'aujourd'hui) ; la question pure d'abord, la carte ensuite.
+// Tout autre 42501 (id d'un autre, RLS) garde la phrase de droit. Banc : src/__tests__/p101-klartext-1114/.
+const DROSSEL_SCHALTER = "chat:teamchat_id_drossel";
+const DROSSEL_MUSTER = /Team-Chat : zu viele Nachrichten in einer Minute \(höchstens (\d{1,3})\)/;
+const drosselSatz = (roh) => {
+  const m = roh.match(DROSSEL_MUSTER);
+  if (!m || !schalterAn(DROSSEL_SCHALTER)) return null;
+  return `Zu viele Nachrichten in einer Minute (höchstens ${m[1]}) — bitte kurz warten und dann erneut senden.`;
+};
+/** Satz aus `e.hint` (Postgres HINT, vom Server gesetzt), sonst `null`. */
+const hintSatz = (e) => { const h = e && typeof e === "object" && typeof e.hint === "string" ? e.hint.trim() : ""; return h && Object.prototype.hasOwnProperty.call(HINT_SATZ, h) ? HINT_SATZ[h] : null; };
 
 // Französisch (RAISE-Texte) und Englisch, die keine Regel nennt.
 // 11.11. (mod-lib T5) : `\b` sieht einen Akzentbuchstaben nicht als Wortzeichen — « clé non admise », « écriture refusé » kamen französisch heraus.
 const FRANZOESISCH = /(?:^|[^\p{L}\p{N}_])(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)(?![\p{L}\p{N}_])/iu;
 // Französische Funktionswörter : zwei verschiedene, und kein deutsches Wort → französisch (Trigger-Texte wie « … n'est pas à moi »).
-const FRANZ_WORT = /(?<![\p{L}\p{N}_])(?:les?|une?|ne|pas|que|qui|pour|sans|avec|dans|hors|trop|aucune?|encore|doit|peut|ici|ainsi|rien|sur|ce|cette|il|elle|est|sont|par|et|ou|à|où|aux?|vide|absente?s?|illisible|obligatoire|moi|comme|valeur|préfixe|clefs?|jeton|bornes|bouge|conteneur|manquante?|attendue?|[ndlsc]['’](?=\p{L})|qu['’](?=\p{L}))(?![\p{L}\p{N}_])/giu;
-const FRANZ_ABSAGE = /refus|interdit|non autoris|n['’ ]est (?:pas|plus) à|(?<![\p{L}])ne (?:se |s['’ ]|reçoit|change|disparaît)|cesserait|hors des valeurs/iu;
+const FRANZ_WORT = /(?:^|[^\p{L}\p{N}_])((?:les?|une?|ne|pas|que|qui|pour|sans|avec|dans|hors|trop|aucune?|encore|doit|peut|ici|ainsi|rien|sur|ce|cette|il|elle|est|sont|par|et|ou|à|où|aux?|vide|absente?s?|illisible|obligatoire|moi|comme|valeur|préfixe|clefs?|jeton|bornes|bouge|conteneur|manquante?|attendue?|[ndlsc]['’](?=\p{L})|qu['’](?=\p{L}))(?![\p{L}\p{N}_]))/giu;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4) — le mot est le groupe 1 (matchAll), banc hf-ios
+const FRANZ_ABSAGE = /refus|interdit|non autoris|n['’ ]est (?:pas|plus) à|(?:^|[^\p{L}])ne (?:se |s['’ ]|reçoit|change|disparaît)|cesserait|hors des valeurs/iu;
 const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined|failure|requested|returned|for|this|that|after|only|can|please|has|have|been|are|with|while|before|occurred|no|rows|or|database|saving)\b/gi;
 const DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
 
@@ -257,7 +279,7 @@ function satzFuer(t) {
   if (/pas de session|session (expir|absente)/i.test(t)) return SITZUNG;
   if (istDeutsch(t)) return null;
   if (FRANZOESISCH.test(t)) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
-  const franz = new Set((t.match(FRANZ_WORT) || []).map((w) => w.toLowerCase()));
+  const franz = new Set([...t.matchAll(FRANZ_WORT)].map((m) => m[1].toLowerCase()));
   if (franz.size >= 2) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
   const englisch = (t.match(ENGLISCH_WORT) || []).length;
   if (englisch >= 2) return ALLGEMEIN;
@@ -284,7 +306,7 @@ export function fehlerKlartext(e) {
   if (typeof e !== "string" && roh === "[object Object]") return roh;
   const kopf = deutscherKopf(roh);
   const rest = ohnePraefix(kopf ? roh.slice(roh.indexOf(": ") + 2) : roh);
-  const satz = vorabSatz(roh) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
+  const satz = drosselSatz(roh) || vorabSatz(roh) || hintSatz(e) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
   if (!satz) {
     // Nur ein Funktionspräfix vor einem deutschen Satz : das Präfix fällt weg.
     if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, ohneSchluessel(rest));
@@ -300,14 +322,14 @@ export function fehlerKlartext(e) {
 // Schlüssel wird beim Namen des Hauses genannt (kollisionsText) ; ein
 // unbekannter Schlüssel bleibt stehen — ausser als Klammer am Ende einer Absage.
 // (`DEUTSCH` kennt keine Grossschreibung am Satzanfang : hier wird nicht danach gefragt.)
-const SCHLUESSEL = /(?<![\p{L}\p{N}_/.:])(?:state|app|plan):[a-z0-9_]+(?![\p{L}\p{N}_:/])/giu;
+const SCHLUESSEL = /(^|[^\p{L}\p{N}_/.:])((?:state|app|plan):[a-z0-9_]+(?![\p{L}\p{N}_:/]))/giu;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4) — le caractère d'avant (groupe 1) est rendu tel quel
 const KLAMMER_ENDE = /\s*\(([a-z][a-z0-9]*(?:[._:][a-z0-9_]+)+)\)\s*$/;
 function ohneSchluessel(s) {
   let t = s;
-  if (t.includes(":")) t = t.replace(SCHLUESSEL, (key) => {
+  if (t.includes(":")) t = t.replace(SCHLUESSEL, (_ganz, vor, key) => {
     let name = "";
     try { name = kollisionsMeldung(key, "", null); } catch { name = ""; }
-    return name || key;
+    return vor + (name || key);
   });
   if (/Keine Berechtigung|\bdarf\b|\bdürfen\b/.test(t)) t = t.replace(KLAMMER_ENDE, "");
   return t;

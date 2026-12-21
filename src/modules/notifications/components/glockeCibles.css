@@ -1,0 +1,32 @@
+/* ============================================================
+   M3.audit-dispo · 12.11.2026 — wagon W10-glocke (correction n° 2 du balayage CSS).
+
+   ⓪ MARQUEUR DE VÉRITÉ, posé d'abord et seul. Le banc le relit sur le panneau à
+      CHAQUE largeur avant de mesurer : si l'import saute, ou si la feuille ne part
+      pas dans le bundle, les règles qui suivent ne s'appliquent plus et le banc
+      mesurerait des cibles conformes par accident — un VERT vide, puisqu'il ne
+      mesure rien et ne trouve donc rien de trop petit. Aucun effet visuel.
+   ============================================================ */
+[data-anker="schale-glocke-panel"] { --w10-glocke: 1; }
+
+/* ① LE CORRECTIF DU WAGON — contraste de « Bestätigen » en thème sombre.
+
+   CE QUI CASSE, dans src/styles.js, lu et non modifié :
+     2546  .nc-akt-bestaetigen.prim{background:var(--hd-verlauf-prim);color:#221A08}   spécificité 0,2,0
+     2577  [data-theme=dark] .nc-akt{background:var(--hd-nacht-1);…}                    spécificité 0,2,0
+     2579  [data-theme=dark] .nc-akt-bestaetigen.prim{color:#221A08}
+   À spécificité égale, c'est la DERNIÈRE qui gagne : en sombre, 2577 reprend le fond
+   du bouton et lui donne --hd-nacht-1 (#1b222d), pendant que 2579 lui garde son texte
+   #221A08. Texte sombre sur fond sombre : 1,08:1 mesuré, contre 7,3:1 en clair.
+
+   CE QU'ON REPEINT : LE FOND, PAS LE TEXTE. Repeindre le texte en clair donnerait bien
+   un ratio, mais ferait de « Bestätigen » un bouton qui ne ressemble plus à lui-même
+   d'un thème à l'autre ; rendre son dégradé lui rend exactement les couleurs du clair.
+   --hd-verlauf-prim n'est défini QU'UNE FOIS, sur :root (styles.js:81), et n'est jamais
+   redéfini en sombre : le sombre retrouve donc le même dégradé, donc le même 7,3:1,
+   mesuré sur son ARRÊT LE PLUS DÉFAVORABLE.
+
+   POURQUOI ÇA PASSE SANS !important : 0,3,0 (un attribut + deux classes) contre les
+   0,2,0 de 2577. La spécificité suffit, l'ordre d'insertion n'entre pas en jeu.
+   Pas de :has, pas de !important, aucun chunk de plus. */
+[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }

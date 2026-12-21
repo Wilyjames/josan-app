@@ -306,7 +306,7 @@ export const probe = {
     // Nacht, Leerstand) — un ratio d'UNE maison (1600 / 5 = 320,00 €) n'y a
     // pas de place. L'app le rend sur la pastille bleue de la carte, avec la
     // regle du denominateur (« — » quand personne ne dort la, decision de
-    // Wilfrid du 02.09). C'est LA qu'on le lit.
+    // Proprietaire du 02.09). C'est LA qu'on le lit.
     await klickText(page, "Unterkünfte") || await klickText(page, "Häuser");
     await o.attendre(1200);
     const carteLinden = await texteCarte(page, "P-UK-HAUS-LINDEN");

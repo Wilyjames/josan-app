@@ -60,7 +60,7 @@ describe("R34 · B4 — le clic « Bestätigen » se voit tout de suite", () => 
     const a = src.slice(src.indexOf("const antworten = async"), src.indexOf("const wocheBestaetigen = async"));
     expect(a.indexOf("setQueryData(qk, optimistischeAntwort(")).toBeGreaterThan(-1);
     expect(a.indexOf("setQueryData(qk, optimistischeAntwort(")).toBeLessThan(a.indexOf("await schichtBestaetigen("));
-    expect(a).toMatch(/catch \(err\) \{\s*if \(vorher\) queryClient\.setQueryData\(qk, vorher\);\s*throw err;/);
+    expect(a).toMatch(/catch \(err\) \{\s*if \(vorher && !\(kollisionGehaltenAn\(\) && antwortGehalten\(err, week, e, status\)\)\) queryClient\.setQueryData\(qk, vorher\);[^\n]*\n\s*throw err;/);   // n°72 (21.11) : sous la clé bestaetigung:kollision_gehalten_1121 (AUS) la réponse GARDÉE reste affichée ; AUS = retirée sur tout refus (banc m8-nuit-1121/kollision-gehalten)
   });
 
   it("③ la Lage : 1 Schicht non confirmée = 1 offen", () => {

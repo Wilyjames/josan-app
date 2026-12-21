@@ -1,7 +1,7 @@
 // ============================================================
 //  n°442 — LE COURRIER QUI N'ARRIVAIT JAMAIS, ET QUE PERSONNE NE CHERCHAIT.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « il faut corriger ça », après le constat
+//  ORDRE DE PROPRIETAIRE (12.09.2026) : « il faut corriger ça », après le constat
 //  qu'une conversation posée dans le magasin se voit du côté de l'homme et
 //  reste invisible du côté de la Disposition.
 //
@@ -81,7 +81,7 @@ describe("n°442 ① — la boîte du bureau ne dépend plus d'un index tenu au 
   });
 
   it("②bis TRAIN 2 : la réparation est une écriture, et elle demande le droit du fil", async () => {
-    // LE CHEMIN QUI FAIT ROUGIR LA GARDE (17.10.2026, Wilfrid : « une porte
+    // LE CHEMIN QUI FAIT ROUGIR LA GARDE (17.10.2026, Proprietaire : « une porte
     // qui écrit demande un droit ») : l'appel par `abteilungIds` explicites
     // ouvre la LECTURE d'une Abteilung sans que `drole` y soit admis — c'est
     // le seul chemin de production où le lecteur n'est pas un ayant droit du

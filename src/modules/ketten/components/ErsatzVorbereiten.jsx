@@ -47,7 +47,7 @@ import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // préfixe changé d'un côté rougit l'autre.
 import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
-  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
+  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
   QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
@@ -100,10 +100,10 @@ export default function ErsatzVorbereiten({
         <div className="kf-item-h">
           <b className="kf-item-t">{tt(titel || SCHIRM_WORT.titel)}</b>
           {!!zaehler && (
-            <span className={"kf-chip " + (zaehler.fehlgeschlagen.anzahl ? "rot"
+            <span className={"kf-chip " + ((zaehler.fehlgeschlagen.anzahl || zaehler.stand === "abgebrochen") ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
-                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>
-              {tt(STAND_WORT[zaehler.stand] || zaehler.stand)}
+                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>{/* FAUTE-A2-partiels-18 (13.11) : une chaîne interrompue est ROUGE */}
+              {tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}{/* FAUTE-A2-partiels-18 : le mot de la chaîne, pas son code */}
             </span>)}
         </div>
         {!!ktx && (
@@ -292,7 +292,7 @@ export default function ErsatzVorbereiten({
           {vorschau.sammel.eigenesJa.map((code) => {
             const s = schritte.find((x) => x.code === code);
             return s ? (
-              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}</div>) : null;
+              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}{s.hand && s.hand.grund ? <span data-testid="kette-eine-hand" style={{ display: "block", marginTop: 3, fontStyle: "normal", fontSize: "var(--fs-xs, .78rem)", fontWeight: 400, lineHeight: 1.4, color: "var(--tx-muted)" }}>{tt(s.hand.grund)}{Number.isInteger(s.hand.stufe) ? ` · ${tt("Stufe")} ${s.hand.stufe}` : ""}</span> : null}</div>) : null;   /* Z1 fix 4 : pourquoi l'étape attend son oui (AUS : `hand` absent, la ligne d'hier) */
           })}
         </div>)}
 

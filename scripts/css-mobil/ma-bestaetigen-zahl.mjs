@@ -6,8 +6,9 @@
 //  App réelle du serveur de dev LOCAL (?dev=ma&welt=palette, MA-13, lun. 09.11 07:30) — jamais staging ni prod. 390.
 //  Usage : node scripts/css-mobil/ma-bestaetigen-zahl.mjs [url] [sortie.json]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-bestaetigen-zahl.json";
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, timezoneId: "Europe/Berlin" });

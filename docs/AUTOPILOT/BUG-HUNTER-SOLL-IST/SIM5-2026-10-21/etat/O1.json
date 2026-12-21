@@ -80,7 +80,7 @@
    "id": "ABW-X14-ACCOUNT-02 (les DEUX routages d'O2 vers O1)",
    "verdict": "CORRIGE",
    "commit": "be95d865f",
-   "quoi": "La decision (c) de Wilfrid branchee de bout en bout. O2 avait POSE l'autorite (geraete-konto.js) et l'avait prouvee SUR ELLE-MEME ; les deux seuls appelants vivent chez moi. ① App.jsx:5023/5024/5027 donne merkSpeicher() a merkLesen/merkSchreiben — on ne touche PAS a la purete de merkliste.js (il n'importe rien, le banc n4:88 le garde ainsi, il recoit deja son magasin en parametre). ② gruppen.js:60/77/98 aligne le repli du menu sur l'autorite unique. La relecture FRAICHE et la lecture isolee du parse (S187-2) ne sont pas perdues : elles vivent chez l'autorite, mot pour mot.",
+   "quoi": "La decision (c) de Proprietaire branchee de bout en bout. O2 avait POSE l'autorite (geraete-konto.js) et l'avait prouvee SUR ELLE-MEME ; les deux seuls appelants vivent chez moi. ① App.jsx:5023/5024/5027 donne merkSpeicher() a merkLesen/merkSchreiben — on ne touche PAS a la purete de merkliste.js (il n'importe rien, le banc n4:88 le garde ainsi, il recoit deja son magasin en parametre). ② gruppen.js:60/77/98 aligne le repli du menu sur l'autorite unique. La relecture FRAICHE et la lecture isolee du parse (S187-2) ne sont pas perdues : elles vivent chez l'autorite, mot pour mot.",
    "rouge": "4 rouges sur 7",
    "vert": "7/7 ; 82 verts sur les six bancs voisins ; 97 sur p3.coque + lauf4/liens ; 5 sur praefixliste",
    "lignes": "App.jsx 4 pour 4 et gruppen.js 25 pour 25 — 22161 et 145 lignes avant COMME APRES. ⚠ LAUF 4 cite gruppen.js:98 / gruppenSchreiben : la premiere ecriture ajoutait UNE ligne et faisait glisser la citation (la faute exacte du 21.10 au matin, cinq rouges). Commentaire de queue ramene de deux lignes a une, la l.98 porte toujours l'acte d'ecriture. Atteste par gate-sweep.test.js (38/38), pas par ma lecture.",
@@ -96,7 +96,7 @@
  ],
  "fait_avant_le_22_10": [
   "SOLL-X18-DST geste ② : la regle du changement d'heure enoncee sur /plan (commit d62166362, fix/ABW-X18-DST-01-o1.md)",
-  "ABW-X12-PERSIST-01 et ABW-X14-ACCOUNT-02 : rendus SOLL_TO_DECIDE, tranches depuis par Wilfrid en lecture (c)"
+  "ABW-X12-PERSIST-01 et ABW-X14-ACCOUNT-02 : rendus SOLL_TO_DECIDE, tranches depuis par Proprietaire en lecture (c)"
  ],
  "verdicts_qui_comptent_le_plus": [
   "« BUEP » et « HELFER » ne sont PAS des libelles : ce sont des CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »). Le masque du releve a change leur code en « # » et les a fait passer pour des phrases a nombre. Les traduire casserait l'empreinte des fonctions, ce que cette maison a deja paye le 21.10 (clause 553).",
@@ -148,7 +148,7 @@
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
  "prochaine_action_exacte": "GEL. Tete T4 rendue, je m arrete. A reprendre quand l usage revient : la moitie chantiers du geste d adresses (n annoncer que le confirme, dire le reste « en cours », phrase neuve en cinq langues). Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3), l ecart Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE (Istzeiten).",
- "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
+ "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Proprietaire a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
   "verdict": "CORRIGE A LA CAUSE, en HUIT gestes, chacun rouge d'abord puis vert, chacun pousse",
@@ -298,7 +298,7 @@
   "le_rouge": "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js, bloc ②, assertion « saveIst n'ecrit plus l'Ist ». Rouge sur ma branche et sur sim5/integration, pas sur la base. REPARE et pousse.",
   "deux_precisions_sur_la_lecture_du_banc": [
    "L'assertion n'est pas une absence : le banc exige iSchreiben > -1, c'est-a-dire que setIst( soit TROUVABLE dans sa fenetre, pour pouvoir verifier a la ligne suivante que la sortie du chemin ferme vient AVANT (iSortie < iSchreiben). Le fait garde est l'ORDRE, et il etait intact : Klaerung a 1310, la sortie a 1926, setIst( a 2262. J'avais casse la MESURE, pas le comportement.",
-   "Cause exacte confirmee : d101b7730, App.jsx:20673 — le ,datum:dd||e.date||null (necessaire, il porte la decision X18 de Wilfrid) PLUS un commentaire de fin de ligne d'environ 98 caracteres, qui portait la ligne a 211 caracteres et poussait setIst( de 62 au-dela de la fenetre de 2200."
+   "Cause exacte confirmee : d101b7730, App.jsx:20673 — le ,datum:dd||e.date||null (necessaire, il porte la decision X18 de Proprietaire) PLUS un commentaire de fin de ligne d'environ 98 caracteres, qui portait la ligne a 211 caracteres et poussait setIst( de 62 au-dela de la fenetre de 2200."
   ],
   "le_geste": "J'ai retire mon commentaire de fin de ligne, rien d'autre. Un seul remplacement 1:1 (l.20673), 22277 lignes avant comme apres, LE BANC N'EST PAS TOUCHE : aucune assertion retiree ni affaiblie, aucune fenetre haussee, aucune citation decalee. C'est moi qui avais pris la place, c'est a moi de la rendre. L'information n'est pas perdue (fix + banc X18 dedie), et aucune assertion ne citait ce texte — verifie.",
   "verts": "setIst( revient a 2164. Le banc signale + le banc X18 + tout src/modules/durchfuehrung = 37 fichiers / 480 verts / 0 rouge. Les cinq bancs X04 + les trois registres d'ancres du LAUF 4 + les bancs du Gate Sweep = 11 fichiers / 189 verts. Gate Sweep du moteur inchange (4206 verts, rot:0).",
@@ -315,8 +315,8 @@
   }
  },
  "chantier_doppelbelegung_22_10": {
-  "d_ou_il_vient": "Message du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), regle produit de Wilfrid du 22.10 17 h 35, marquee « a confirmer » par la coordination elle-meme. Ordre impose : MESURER d'abord, et S'ARRETER si le code ou l'ecran racontent un autre decoupage.",
-  "etat": "ARRETE AU POINT 2 DE L'ORDRE. Le constat est ecrit (fix/REGLE-DOPPELBELEGUNG.md), la question est posee (COORDINATION.md, « QUESTION A WILFRID — Doppelbelegung »). AUCUNE LIGNE DE CODE.",
+  "d_ou_il_vient": "Message du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), regle produit de Proprietaire du 22.10 17 h 35, marquee « a confirmer » par la coordination elle-meme. Ordre impose : MESURER d'abord, et S'ARRETER si le code ou l'ecran racontent un autre decoupage.",
+  "etat": "ARRETE AU POINT 2 DE L'ORDRE. Le constat est ecrit (fix/REGLE-DOPPELBELEGUNG.md), la question est posee (COORDINATION.md, « QUESTION A PROPRIETAIRE — Doppelbelegung »). AUCUNE LIGNE DE CODE.",
   "pourquoi_l_arret": "La regle relayee est PLUS FAIBLE que la regle deja en vigueur. Deux Schichten 06-14 et 14-22 le meme jour pour le meme homme sont AUJOURD'HUI un doublon (schonEingeplantAmTag, decision du 05.09 terrain S03, refuse au Tausch et a l'assistant, compte par la puce ambre). Avec « au meme moment » elles deviendraient PERMISES. Coder cela ne serait pas ajouter une garde : ce serait desserrer une regle decidee et contredire l'ecran — ce que le code s'est interdit PAR ECRIT (« une regle d'horaires inventee ici contredirait la puce »).",
   "la_regle_existe_deux_fois": {
    "maille_jour": "schonEingeplantAmTag, src/modules/antraege/logic.js:670 — meme personne, deux cases le meme jour, HORAIRES IGNORES PAR DECISION. Lue par tauschImPlan (l.732) et par l'assistant planTuer.js:191. Nom compare par gleicherName ; occupant lu comme partout : abgerechnet || gemeldet.",
@@ -331,7 +331,7 @@
   "des_la_reponse": "Rouge d'abord (le meme homme deux fois, avec ET sans chevauchement d'horaires -> la seconde ecriture refusee AVANT updateWeek, motif a l'ecran), puis le correctif PAR LA PORTE EXISTANTE (schonEingeplantAmTag et/ou ueberschneidung, jamais une seconde liste), sur TOUTES les portes d'ecriture du plan (setP, planTuer deja ferme, tauschImPlan deja ferme, Wochenkopie/dupB/dupAusfuehren), avec les phrases deja traduites dans les six langues.",
   "suite_18h30_le_§4_est_retracte": {
    "ce_que_le_coordinateur_a_demande": "« prends ton §4, il est dans ton perimetre et ne depend pas de la regle » — mesurer le filtre wirk, puis rouge d'abord, correctif par UNE autorite.",
-   "ce_que_la_mesure_a_rendu": "MON §4 ETAIT FAUX COMME ECART. La divergence gemeldet / abgerechnet||gemeldet est une DECISION de Wilfrid du 09.10.2026, citee en tete de src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js : « tout sauf la Doppelschicht se calcule avec abgerechnet als, il n'y a pas d'alternative ». Le banc wortlaut-435-436 porte ce titre, et L05-doppelte-schicht-kein-ueberlapp:185-198 avait DEJA documente les deux cas (A/B) en disant ce qu'il ne faisait pas, volontairement. Trois regex de bancs epinglent la concatenation. AUCUNE LIGNE ECRITE.",
+   "ce_que_la_mesure_a_rendu": "MON §4 ETAIT FAUX COMME ECART. La divergence gemeldet / abgerechnet||gemeldet est une DECISION de Proprietaire du 09.10.2026, citee en tete de src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js : « tout sauf la Doppelschicht se calcule avec abgerechnet als, il n'y a pas d'alternative ». Le banc wortlaut-435-436 porte ce titre, et L05-doppelte-schicht-kein-ueberlapp:185-198 avait DEJA documente les deux cas (A/B) en disant ce qu'il ne faisait pas, volontairement. Trois regex de bancs epinglent la concatenation. AUCUNE LIGNE ECRITE.",
    "deuxieme_fois": "C'est la DEUXIEME fois dans ce lot qu'un candidat que j'avais DEDUIT se revele decide (la premiere : la retractation LagerAbgleich au geste F). La lecon est a moi, pas a l'instrument.",
    "ce_qui_reste_et_ne_touche_pas_la_decision": {
     "1_clef_non_normalisee": "ECART REEL (n°321, et le n°393 a ferme le meme defaut pour arbzgMap) : la clef est posee clean(pd.gemeldet) par weekEinsaetze (woche.js:792) et relue BRUTE par App.jsx:10131, 10773, 10854 — seul 10183 la demande clean. « Adel  Mansour » se range sous une clef et se relit sous une autre : la puce se tait sur un doublon reel. Les trois cartes voisines de la MEME fonction (monthH, weekH, ruheJeTag) passent toutes par namensSchluessel. dayCount est le cinquieme lecteur, le seul reste brut. OBSTACLE : le correctif casse trois regex de bancs QUI NE SONT PAS LES MIENS ; je ne reecris pas l'assertion d'un autre lot pour faire passer mon correctif (meme precedent qu'agenten-bau7). Il faut un oui pour reformuler ces regex sur la PROPRIETE.",
@@ -340,7 +340,7 @@
    "verdict": "Trois questions, zero ligne de code. Deux d'entre elles ne demandent qu'un oui."
   },
   "suite_19h20_la_regle_est_codee": {
-   "regle": "Wilfrid 18 h 35, §0 bis : la MEME personne ne s'inscrit pas DEUX FOIS sur la MEME Schicht au meme horaire. Deux personnes differentes = equipe normale. La regle du JOUR ne bouge pas.",
+   "regle": "Proprietaire 18 h 35, §0 bis : la MEME personne ne s'inscrit pas DEUX FOIS sur la MEME Schicht au meme horaire. Deux personnes differentes = equipe normale. La regle du JOUR ne bouge pas.",
    "banc": "src/__tests__/sim5-doppelbelegung-eine-person-steht-nicht-zweimal-in-derselben-schicht.test.js — rouge 9/18, puis 27 verts",
    "precondition_levee_par_mesure": "days[d].uhrzeit est UNIQUE pour tout le Kasten-jour (« meme Schicht a la meme heure » ≡ « meme Kasten, meme jour »), et zweitfunktion est un CHAMP de la cellule, pas une seconde ligne. Rien a remonter.",
    "le_choix_nomme": "La personne jugee est l'EFFECTIVE, pas « les deux colonnes chacune pour soi » — lecture tranchee deux fois par la maison. Entre sous-refuser et sur-refuser on prend le moins destructeur. Epingle par la clause ③ du banc, et route (ABW-DOPPELBELEGUNG-COLONNES).",
@@ -508,7 +508,7 @@
     "l": "L46",
     "abw": "ABW-PLAN-CHAMPS-PERDUS-01 (volet App.jsx)",
     "verdict": "OUVERT — PRISE EN PREMIER",
-    "note": "LA SEULE des quatre ouvertes qui porte une PREUVE D'ECRAN de Wilfrid (« confirme sans erreur », vide apres rechargement) et dont la cause est deja fermee de l'autre cote : planungRepository rend desormais hinweise:[\"kv_kopie_misslungen\"] quand le KV et les tables ne sont pas rapproches, et PERSONNE NE LE MONTRE. L'ecran lit r.woche (W5 ①) et r.konflikte (W5 ②) et ignore r.hinweise. C'est MA famille exactement : une verite que l'ecran tait. Jouable au banc, sans navigateur."
+    "note": "LA SEULE des quatre ouvertes qui porte une PREUVE D'ECRAN de Proprietaire (« confirme sans erreur », vide apres rechargement) et dont la cause est deja fermee de l'autre cote : planungRepository rend desormais hinweise:[\"kv_kopie_misslungen\"] quand le KV et les tables ne sont pas rapproches, et PERSONNE NE LE MONTRE. L'ecran lit r.woche (W5 ①) et r.konflikte (W5 ②) et ignore r.hinweise. C'est MA famille exactement : une verite que l'ecran tait. Jouable au banc, sans navigateur."
    },
    {
     "l": "L47",
@@ -525,14 +525,14 @@
   ],
   "ce_que_le_balayage_apprend": "Sur 23 entrees : 8 deja CORRIGEES avec leur sha, 9 HORS PERIMETRE dont SEPT par la meme cause (src/styles.js, passe a O8 au matin — la famille X16-LANG responsive est un seul lot, et il n'est pas a moi), 6 OUVERTES dont 2 n'ont qu'un volet chez moi. Une seule des six porte une preuve d'ecran : L46.",
   "ordre_de_prise": "L46 (preuve d'ecran, cause deja fermee en face) ; puis L47+L48-Tastenblatt (App.jsx deja ouvert, meme geste) ; puis L30 volet App.jsx ; puis L45 ; L14 et L34 attendent la mesure de S1-bureau.",
-  "ce_que_je_ne_touche_pas": "La puce Doppel sur une Schicht annulee : indecise, Wilfrid. Dit par le coordinateur, et deja dans chantier_doppelbelegung_22_10.",
+  "ce_que_je_ne_touche_pas": "La puce Doppel sur une Schicht annulee : indecise, Proprietaire. Dit par le coordinateur, et deja dans chantier_doppelbelegung_22_10.",
   "mise_a_jour_21h55": "L34 reclasse HORS PERIMETRE au vu de la lecture de source faite pour repondre a L55 d'O4 (le gabarit de la matrice porte deja matrix-scroll, le mecanisme juste pour une grille a deux dimensions). Il ne reste que quatre OUVERTES : L14, L30 (volet App.jsx), L45, L47 (+ le volet Tastenblatt.jsx de L48)."
  },
  "plan_champs_perdus_22_10": {
   "abw": "ABW-PLAN-CHAMPS-PERDUS-01 (volet App.jsx)",
-  "d_ou_il_vient": "ROUTAGE.jsonl L46, route par O3. Premiere entree OUVERTE du balayage, prise parce qu'elle est LA SEULE des six a porter une preuve d'ecran de Wilfrid.",
+  "d_ou_il_vient": "ROUTAGE.jsonl L46, route par O3. Premiere entree OUVERTE du balayage, prise parce qu'elle est LA SEULE des six a porter une preuve d'ecran de Proprietaire.",
   "verdict": "VOLET D'ECRAN CORRIGE ET POUSSE. L'ecart N'EST PAS clos de bout en bout : voir le point suivant.",
-  "ecart": "Wilfrid : une semaine « confirmee sans erreur », VIDE apres rechargement. Pas une erreur, pas un conflit — un silence. evidence/S027-six-fix-final : sept cycles, un seul plan_woche_schreiben.",
+  "ecart": "Proprietaire : une semaine « confirmee sans erreur », VIDE apres rechargement. Pas une erreur, pas un conflit — un silence. evidence/S027-six-fix-final : sept cycles, un seul plan_woche_schreiben.",
   "cause": "src/legacy/App.jsx:2375-2388. La porte fusionnante du plan rend un compte rendu complet ({gespeichert, zusammengefuehrt, woche, uebernommen, konflikte, hinweise}). L'ecran lisait r.woche (clause W5 ①) et r.konflikte (W5 ②) et IGNORAIT r.hinweise — le champ par lequel la porte dit que le Schnellspeicher et les tables ne sont pas rapproches. Une semaine enregistree A MOITIE se lisait comme une semaine enregistree. C'est la famille de tout X04 : non pas un acte sans garde, mais une VERITE QUE L'ECRAN TAIT.",
   "geste": "App.jsx:2388 remplace 1 pour 1 (`      return r;},` -> `      planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},`), plus planHinweisSatz et planHinweiseMelden APRES la derniere ligne. git diff -U0 : deux hunks seulement, @@ -2388 +2388 @@ et @@ -22490,0 +22491,40 @@. AUCUNE ligne ajoutee dans un corps cite.",
   "quatre_decisions": [
@@ -655,19 +655,19 @@
  "file_d_attente": {
   "1_sap_share_A4": "ABW-MA-SAP-SHARE-01 — SAP-Nummer et Share-ID sur la carte de Schicht du MA, deux lignes nommees, vides si le plan ne les porte pas, lecture seule, 5 langues. Les champs sap_nr / share_id sont DEJA ecrits par plan_woche_schreiben (colonnes 11-12 du jour). ORDRE EXPLICITE : ne pas commencer avant la preuve d'ecran (S1-planung pose les valeurs au creneau 14, 00h50 ; S1-ma lit la carte au creneau 15, 01h00).",
   "2_recensement_x04": "App.jsx:12201 (PlanKonflikte.onWahl), 12254 (ErsatzKette.onWoche), 5233 (Dispo -> tauschImPlan), 17361 (reSync).",
-  "3_rien_d_autre": "Le chip Doppel sur une Schicht annulee reste a Wilfrid — ne pas y toucher."
+  "3_rien_d_autre": "Le chip Doppel sur une Schicht annulee reste a Proprietaire — ne pas y toucher."
  },
  "qm_tankanfragen_22_10": {
   "abw": "QM -> Tankanfragen (route par O6 a1b2988b9 ; blocage signale par le coordinateur)",
   "verdict": "CORRIGE A LA CAUSE. Sept remplacements dans App.jsx, zero ligne ajoutee.",
-  "l_ecart": "Wilfrid a donne au QM l'acces aux Tankanfragen et roles.js a ete fait au train 2 — la matrice porte bien « fuel » pour qm. Mais KraftstoffFuelView jugeait sur une LISTE DE PROFILS RECOPIEE ou le QM n'etait pas : le Leitstand n'etait meme pas CHARGE, et le retour anticipe renvoyait le QM a la v1.",
+  "l_ecart": "Proprietaire a donne au QM l'acces aux Tankanfragen et roles.js a ete fait au train 2 — la matrice porte bien « fuel » pour qm. Mais KraftstoffFuelView jugeait sur une LISTE DE PROFILS RECOPIEE ou le QM n'etait pas : le Leitstand n'etait meme pas CHARGE, et le retour anticipe renvoyait le QM a la v1.",
   "la_doctrine_etait_deja_ecrite": "roles.js:571-580 (Wortlaut 263 ⑥) : « Recopier leur liste ailleurs LA FERAIT DIVERGER AU PREMIER PROFIL AJOUTE OU RETIRE ; on la LIT donc a la matrice, et le jour ou la Geschaeftsfuehrung ouvre la vue a un quinzieme profil, la cloche part aussi chez lui, SANS QU UNE LIGNE CHANGE. » Le premier profil ajoute est arrive, et la liste a diverge.",
   "le_detail_qui_rendait_le_geste_delicat": "LA PORTE D ECRITURE NE VERIFIE AUCUN DROIT. lnManagementRepository.tankbelegZuordnen (managementRepository.js:1161) ecrit par sSet, sans rechte: ni controle de role : le droit vivait TOUT ENTIER dans le retour anticipe de la vue. Elargir ce retour ET RIEN D AUTRE aurait donne au QM LE POUVOIR D ECRIRE sur les attributions de Tankbelege — que la matrice ne lui donne pas (elle lui donne la VUE « fuel », pas le GESTE). C'est pour cela que j'ai lu la porte AVANT de toucher au garde.",
   "ce_qui_sauve_le_geste": "Le mode LECTURE SEULE existait deja dans l'enfant, et personne n'a eu a le demander : KraftstoffLeitstand.jsx:55 dit kannZuordnen = !!(onZuordnen && onAufheben), et ce drapeau CACHE l'onglet et le panneau d'attribution (:99, :118) au lieu d'en laisser des boutons morts — ce qui serait la famille du Wortlaut 249. Il suffit de ne pas passer les deux mains.",
   "le_geste": "15020 (+siehtLeitstand sur la MEME ligne), 15024 (charge), 15025 (volet par defaut), 15030 et 15036 (les deux LECTURES — un lecteur a besoin de ce qu'il lit), 15052 (retour anticipe), 15101 (les deux mains sous kann). Six hunks, tous des remplacements ; 22537 lignes avant et apres ; la borne de fin est toujours la 22161e.",
   "banc": "src/__tests__/sim5-tankanfragen-der-qm-sieht-die-schlange-ohne-sie-zu-bewegen.test.js — ROUGE 7 sur 14, puis 14/14.",
   "une_clause_de_mon_banc_s_est_mordu_la_queue": "Elle interdisait TOUTE liste de profils dans la vue, alors qu'une autre de ses clauses EXIGE que kann garde la sienne : le code avait raison contre elle. Reformulee sur la bonne propriete — ce qui est interdit, c'est qu'une liste recopiee decide de ce qu'on VOIT ; il n'en reste donc qu'une, liee au droit d'ECRIRE. Deuxieme fois de la campagne, et la note est dans le banc.",
-  "deux_choses_routees_plutot_que_corrigees_seul": "ABW-TANK-KANN-LISTE : (1) kann est encore une liste recopiee, qui divergera au premier profil a qui Wilfrid donnera le droit de TRAITER — et il n'existe pas, a ma lecture, d'autorite « qui peut traiter un Tankbeleg » comparable a DISPO_ALLOW ; la poser est une decision, et c'est src/lib. (2) La porte d'ecriture devrait porter son droit elle-meme (le motif befehlDefinieren avec rechte:, deja employe ailleurs) : c'est src/modules/ln. Un droit qui ne vit que dans l'ecran est a une negligence d'ecran de se perdre."
+  "deux_choses_routees_plutot_que_corrigees_seul": "ABW-TANK-KANN-LISTE : (1) kann est encore une liste recopiee, qui divergera au premier profil a qui Proprietaire donnera le droit de TRAITER — et il n'existe pas, a ma lecture, d'autorite « qui peut traiter un Tankbeleg » comparable a DISPO_ALLOW ; la poser est une decision, et c'est src/lib. (2) La porte d'ecriture devrait porter son droit elle-meme (le motif befehlDefinieren avec rechte:, deja employe ailleurs) : c'est src/modules/ln. Un droit qui ne vit que dans l'ecran est a une negligence d'ecran de se perdre."
  },
  "a16_22_10": {
   "commande_relayee": "« A16 panel des Mitarbeiter : bestätigt / pas encore par Schicht, compteur n/m, filtre non confirmées, source conf2 (pas de seconde liste), 5 langues. »",
@@ -694,7 +694,7 @@
   "decision": "Remises a leur etat commite (git checkout). Ce sont des mesures d'autres lots, regenerables ; les emporter dans mon commit y melangerait une derive qui n'est pas la mienne."
  },
  "a16_bureau_22_10": {
-  "perimetre": "Etendu PAR ECRIT (coordination principale, par delegation de Wilfrid) a bestaetigung/logic.js, UnbestaetigtBoard.jsx, verwaltung/components/BestaetigungenTab.jsx, verwaltung/bestaetigungenAkte.js. Je l'ai demande et attendu plutot que de construire chez un autre lot.",
+  "perimetre": "Etendu PAR ECRIT (coordination principale, par delegation de Proprietaire) a bestaetigung/logic.js, UnbestaetigtBoard.jsx, verwaltung/components/BestaetigungenTab.jsx, verwaltung/bestaetigungenAkte.js. Je l'ai demande et attendu plutot que de construire chez un autre lot.",
   "le_juge": "Pose APRES la derniere ligne de logic.js (fichier cite par ligne) : bestaetigteVon, unbestaetigteVon, zaehlungVon -> {n,m}, standProPerson -> un enregistrement par homme, STAND_WORT -> les mots des cinq etats la ou vivent deja leurs couleurs. standProPerson part de zaehlende(week) : la regle n'est pas reecrite une quatrieme fois, et elle SORT du board.",
   "le_defaut_que_j_ai_trouve_en_lisant": "UnbestaetigtBoard.stand reecrivait « e.wirk.zaehlt || e.unbestaetigt » dans un for a lui — la TROISIEME ecriture de la regle. Personne ne me l'avait signale ; je l'ai vu en ecrivant le banc.",
   "la_schicht_deplacee": "bestaetigungenVon(conf2,name,{weeks}) juge par wochenStatus/statusFuer, carte par semaine calculee a la demande. SANS le plan, la ligne DIT qu'elle n'est pas verifiee (geprueft:false, pastille « Version nicht geprüft », un mot en tete) — on ne pretend jamais ce qu'on n'a pas mesure. rohStand reste sur la ligne.",
@@ -773,7 +773,7 @@
  },
  "a14_ce_qui_m_est_du": {
   "source": "origin/sim5/korrektur-checkliste-a14, commit fa004d451, etat/LOT-C-A14-RENDUE.md. Lu, pas suppose.",
-  "l_autorisation": "Le lot C note que Wilfrid a parle DIRECTEMENT dans sa session : « oui, la personne qui a controle peut cocher elle-meme dans l app avec son nom et l heure ». La reserve est levee sur cette parole, pas sur le relais.",
+  "l_autorisation": "Le lot C note que Proprietaire a parle DIRECTEMENT dans sa session : « oui, la personne qui a controle peut cocher elle-meme dans l app avec son nom et l heure ». La reserve est levee sur cette parole, pas sur le relais.",
   "ce_qui_est_du_par_moi": "(1) LA PORTE (akte,nr,geprueft) : elle HORODATE elle-meme (geprueftAm), pose geprueftVon et rolle depuis la session, et sur un decochage ecrit zurueckVon/zurueckAm SANS EFFACER geprueftVon/geprueftAm. L'ecran n'horodate pas — son banc le lui interdit — donc SI LA PORTE NE LE FAIT PAS, L'HEURE N'EXISTE NULLE PART. (2) Le Verlauf de chaque coche et de chaque reprise, avec nom, heure, role. (3) App.jsx passe pruefungen et onPunktGeprueft.",
   "ce_qui_n_est_pas_a_moi": "Le papier : le PDF imprime toujours le carre vide et CHECKLISTE_KASTEN_HINWEIS (« Ein leeres Kästchen ist kein OK ») reste vrai mot pour mot. Le lot C dit lui-meme que c'est une DECISION de plus, non prise. Je ne la prends pas.",
   "la_difficulte_reelle": "Leur ecran (Checkliste.jsx avec OkKasten/pruefungen/onPunktGeprueft) vit sur LEUR branche, pas sur la mienne. Ma porte sera donc INERTE chez moi jusqu'a la fusion — exactement comme leur ecran est inerte sans ma porte. C'est symetrique et sans risque (ils le disent : darf est faux, la case reste l'image d'avant). Mon banc tiendra donc LA PORTE seule, qui est testable sans leur ecran.",
@@ -868,7 +868,7 @@
   "ma RECETTE remise a O5 (ROUTAGE l.126) portait « le domaine nachfassen n existe pas et ne doit pas etre cree » : faux, 51 domaines sur le train et nachfassen en fait partie. Suivre ma recette aurait fait ecrire une seconde autorite — la faute n°97 que je pretendais eviter. Correction ecrite et adressee a O5."
  ],
  "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
- "a4_sap_share": "question SAP CLOSE par le mot de Wilfrid (0ce925389) : le numero ne doit pas etre efface ; App.jsx:2695 ne l efface pas, AUCUNE ligne ne change. A4 reste suspendu a la preuve d ecran.",
+ "a4_sap_share": "question SAP CLOSE par le mot de Proprietaire (0ce925389) : le numero ne doit pas etre efface ; App.jsx:2695 ne l efface pas, AUCUNE ligne ne change. A4 reste suspendu a la preuve d ecran.",
  "rendu": "O1 : refus d adresse 42501 — App.jsx (aux deux bouts) ; la moitie 1:1 rendue, le succes qui n attend pas route avec sa recette",
  "verlauf_muets": {
   "codes_dans_AKTION_LABEL": 677,

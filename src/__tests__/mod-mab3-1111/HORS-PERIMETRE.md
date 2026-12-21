@@ -7,7 +7,7 @@
 | P004-03 (reste) | `src/modules/material/components/MaterialMaBereich.jsx:455-456` | l'ancien écran (encore ouvert par la fiche d'un article) dit toujours « mitgenommen » + « zurückgebracht » pour une Übergabe refusée ; maB3 est corrigé | lire `verlaufEtikett` / `gegenbuchungAblehnung` de `src/modules/maB3/verlaufFenster.js` (ou les descendre dans material/logic.js) |
 | P004-06 (reste) | `src/modules/material/components/MaterialMaBereich.jsx:100` | l'ancien écran compte « Noch bei mir » brut (4 · 11) quand maB3 retranche les remises en route (3 · 9) | un seul calcul dans material/logic.js, lu aux deux écrans (routé : Correctifs G3) |
 
-# POUR WILFRID (règle non changée)
+# POUR PROPRIETAIRE (règle non changée)
 
 | n° | fichier:ligne | cas | recommandation |
 |---|---|---|---|

@@ -24,7 +24,7 @@
 //
 //  n°130 — QUI. On passait `drole` : l'identifiant du PROFIL, pas la personne.
 //  Or plusieurs personnes partagent `master`. Le même journal portait, quarante
-//  minutes plus tôt, « wilfried_r@yahoo.fr · Administrator » pour un simple
+//  minutes plus tôt, « ma-4@example.invalid · Administrator » pour un simple
 //  changement de statut. L'ironie : supprimer TOUT le plan passait déjà
 //  `account?.email` — c'était le geste le plus FRÉQUENT qui était le moins
 //  traçable.

@@ -1,11 +1,11 @@
 // Wortlaut 459 : « Partt dans l app ou c est comme ca doit etre rapidement
-// corriger » (Wilfrid, CEO). Les listes de choix natives ne paraissent plus
+// corriger » (Proprietaire, CEO). Les listes de choix natives ne paraissent plus
 // dans l'app ; ce module en est la loi écrite.
 // ============================================================
 //  CLAUSE 459 — UNE LISTE DE CHOIX DE LA MAISON, À LA PLACE DE CELLE DU
 //  SYSTÈME.
 //
-//  CE QUE WILFRID A VU, deux fois, en photo : « C trop moche ca », puis
+//  CE QUE PROPRIETAIRE A VU, deux fois, en photo : « C trop moche ca », puis
 //  « Partt dans l app ou c est comme ca doit etre rapidement corriger ». Un
 //  `<select>` natif sur Android ouvre la liste du SYSTÈME : grand panneau
 //  gris, boutons radio d'Android, par-dessus l'écran, sans un seul trait de
@@ -38,7 +38,7 @@ import { optionenVon, blattLage, zeileZeigen } from "./josanWahlOptionen.js";
 
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  CE QUE LA MESURE A DIT (bureau, 1280 x 900, souris, les deux semaines de
 //  production de la clause 377 injectees dans le harnais) : le cablage, la
@@ -83,7 +83,7 @@ export default function JosanWahl({
   // bloc, ce qui ferme la famille entiere. Et `style` reste sur l ENVELOPPE,
   // comme elle l avait vu : un `style` pose sur un select visait sa boite,
   // pas son bouton interieur.
-  value, onChange, children, disabled = false, className = "", platzhalter, style, lesen = false, ...reste
+  value, onChange, children, disabled = false, className = "", platzhalter, style, lesen = false, ref: aussenRef, ...reste
 }) {
   // Audit 10.11.2026 (écrans M3) — `lesen` : un choix qui n'ÉCRIT rien (un filtre). Sous le garde de lecture seule
   // d'un écran (`<fieldset disabled>`, Fuhrpark), un <button> est gris quoi qu'on fasse ; le déclencheur devient alors
@@ -98,6 +98,14 @@ export default function JosanWahl({
   const [lage, setLage] = useState(null);
   const blattId = useId();
   const knopf = useRef(null);
+  // M13 (03.12, revue M3) : sous React 19 un `ref` posé par l'appelant arrive en prop ; dans `...reste` il ÉCRASAIT
+  // ref={knopf} (knopf restait null : clic à côté sans effet, feuille non mesurée, focus non rendu). Les deux sont servis ;
+  // sans ref de l'appelant, rien ne change.
+  const knopfRef = useCallback((el) => {
+    knopf.current = el;
+    if (typeof aussenRef === "function") aussenRef(el);
+    else if (aussenRef && typeof aussenRef === "object") aussenRef.current = el;
+  }, [aussenRef]);
   const blatt = useRef(null);
   const leinwand = useRef(null); const blattRef = useCallback((n) => { blatt.current = n; if (n) zeileZeigen(n, n.querySelector(".jw-zeiger")); }, []);   // audit 11.11 : à l ouverture, la ligne choisie est dans la vue
   const options = useMemo(() => optionenVon(children), [children]);
@@ -234,7 +242,7 @@ export default function JosanWahl({
 
   return (
     <div className={"jw" + (className ? " " + className : "")} style={style}>
-      <Ausloeser {...(lesen ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined } : { type: "button", disabled })} ref={knopf} className="jw-knopf"
+      <Ausloeser {...(lesen ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined } : { type: "button", disabled })} ref={knopfRef} className="jw-knopf"
         title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen} aria-controls={offen ? blattId : undefined}
         onClick={lesen && disabled ? undefined : basculer} onKeyDown={lesen && disabled ? undefined : taste}>

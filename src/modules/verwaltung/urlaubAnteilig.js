@@ -115,3 +115,13 @@ export function urlaubsAnspruchStandardAnteilig(ma, now = new Date()) {
   if (!ad4UrlaubAnteiligAn()) return std;
   return anspruchAnteilig(std, ma, jahrVon(now));
 }
+
+/** 21.12 (oubli, prod 46d67593ac) : le prorata posé sur le droit que la prod
+ *  calcule déjà (`urlaubAnspruchStandardFest`, année du COMPTE). AUS : `std`
+ *  tel quel, même objet, aucune lecture en plus. Un droit non chiffré
+ *  (`null`, « nicht erfasst ») passe tel quel. `jahr` absent = année courante. */
+export function ad4Anteil(std, ma, jahr = null) {
+  if (!ad4UrlaubAnteiligAn()) return std;
+  if (std == null || typeof std === "string" && std.trim() === "" || !Number.isFinite(+std)) return std;
+  return anspruchAnteilig(std, ma, Number.isFinite(+jahr) && jahr != null && +jahr > 0 ? +jahr : new Date().getFullYear());
+}

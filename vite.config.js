@@ -4,15 +4,26 @@ import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5
 import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.11 : les écrans faul du MA, précachés par le SW (branché sur PLAN.plugin, hors des lignes de LENTEUR)
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
+import process from 'node:process'   // T44.16 : process importé (eslint no-undef, ASM qq9v)
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
-import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { paieBouchonVite } from './scripts/paie-garde.vite.mjs'; import { paieStackFilter } from './scripts/paie-garde.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
+
+// 19.11.2026 (T44.16, M6) : les interrupteurs de BUILD vivent dans build-schalter.json (suivi), posés au seul
+// `vite build` (jamais sous vitest : les bancs gardent le défaut AUS). Une variable déjà dans l'environnement garde la main.
+if (!process.env.VITEST && process.argv.includes('build')) {
+  try {
+    const bs = JSON.parse(fs.readFileSync(new URL('./build-schalter.json', import.meta.url), 'utf8'))
+    for (const [k, v] of Object.entries(bs)) if (k.startsWith('VITE_') && process.env[k] === undefined) process.env[k] = String(v)
+  } catch { /* fichier absent ou illisible : aucun interrupteur de build, comme avant */ }
+}
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 
 // 28.10.2026 (EXT-34) : les bancs de coût (millisecondes mesurées) — voir `projects` plus bas.
 const ZEITBAENKE = [
-  'src/__tests__/**/*-perf-pglite.test.js',
+  'src/__tests__/**/*-perf-pglite.test.js', 'src/__tests__/audit.last-200.test.js', 'src/__tests__/w4/r34-ma-dokumente-linear-pglite.test.js', 'src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js', 'src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js', 'src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js',   // ZÉRO ROUGE 12.11 (train 34, A.chef-lib) : trois bancs CHRONOMÉTRÉS (audit.last-200 ⑤ et r34 ③ : seuils en ms ; lot-g2 : total_time des déclencheurs, pg_stat_xact_user_functions, comme son jumeau r332) jouent seuls, après le reste — aucune borne ni délai touchés · ZÉRO ROUGE 12.11 (train 35, A.zero35) : + r35-akte-anlegen-server-pglite et schreibmatrix-dispomsgs-pglite (balayages lourds de src, décision A 09:54Z) jouent seuls — aucune borne ni délai touchés
   'src/__tests__/ext19/dokumente-schrumpf-wache-pglite.test.js',
   'src/__tests__/ext17/dokumente-koepfe-ein-parse-pglite.test.js',
   'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',
@@ -21,21 +32,27 @@ const ZEITBAENKE = [
   'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
   'src/modules/dispoteam/__tests__/dispoteam-modern-browser.test.js',   // KOMM-9 08.11 (règle C) : « Commit < 16 ms » au navigateur — seul, après le reste
 ]
-const AUSSCHLUSS = [
+const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map((m) => m.trim()).filter(Boolean),   // n°164 (21.11) : les projects remplacent l'exclude de la CLI — BANK_AUSSCHLUSS="motif,motif" exclut des deux projects ; absente : la liste d'hier
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+      'scripts/couverture-1218/cles.test.mjs',   // K-PREEX-5 (20.12) : banc node:test (« node --test », 3/3 vert), pas un banc vitest — ramassé par erreur (« No test suite found »)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
 ]
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
 const PLAN = chunkPlan()
 PLAN.plugin = [].concat(PLAN.plugin, maVorrat(), ocrDevPlugin())   // audit 10.11 tank m11 : /ocr/ servi en dev (apply serve) · FAUL-HORS-LIGNE 06.11 : scripts/lib/ma-vorrat.mjs écrit la liste dans dist/sw.js
+PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline())   // 12.11.2026 PR-off-l-04 : au build, public/boot-wache.js part inline dans dist/index.html (le build s'arrête si son empreinte manque dans public/_headers)
 const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8'))
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),
+  plugins: [paieBouchonVite(), bancOhneProd(), react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel ; 05.11 : registerProjektionPlugin (build seulement) sert les registres Diagnose sans les champs que l'app ne lit pas
+  // HOTFIX chunk-geteilt-leger (20.12.2026) : react-router 7 n'exporte que dist/development (avertissements, contrôles de dev) ; au seul `vite build`, la copie dist/production du MÊME paquet (même API). Jamais sous vitest ni sous le serveur de dev.
+  ...(!process.env.VITEST && process.argv.includes('build') ? { resolve: { alias: [{ find: /^react-router$/, replacement: fileURLToPath(new URL('./node_modules/react-router/dist/production/index.mjs', import.meta.url)) }] } } : {}),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -73,6 +90,16 @@ export default defineConfig({
   //  Banc : src/__tests__/r35-chunk-gruppen.test.js
   // ----------------------------------------------------------------
   build: {
+    // HF-IOS 30.11.2026 — « l app doit corriger toutes les version de iphone et de safari ». Sans cible, Vite 8 compile
+    // pour 'baseline-widely-available' = safari16.4 / ios16.4 : les champs et méthodes privés (#x, Safari 15) partaient
+    // tels quels dans vendor-start (chargé au démarrage). Cible JS : iOS/Safari ≥ 14 (les aides de compilation vont dans
+    // vendor/vendor-start, scripts/lib/chunk-plan.mjs : 140 fichiers, comme avant). Le CSS garde l'ancienne cible : sa
+    // sortie reste octet pour octet celle d'hier. Les regex à lookbehind ne se compilent pas : elles sont réécrites dans
+    // src (banc src/__tests__/hf-ios/). pdf.worker (copie de pdfjs-dist) reste hors de cette cible.
+    // HF-1130-FIX (30.11, « toute l'app sur iPhone ET Android ») : plancher Android = Chrome / WebView 87 et Samsung Internet 14
+    // (Chromium 87). Seul effet mesuré : le chaînage optionnel `?.` est abaissé (V8 < 91, table oxc) ; même 140 fichiers, +0,1 %.
+    target: ['safari14', 'ios14', 'chrome87', 'edge88', 'firefox114', 'samsung14'],
+    cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -178,8 +205,9 @@ export default defineConfig({
     // mot pour mot ce que rendait la machine ou ces bancs paraissaient sains.
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
+    onStackTrace: paieStackFilter,   // C 1219d (COORD2 11:35Z) : aucun cadre d'erreur (ni ligne ni code) d'un fichier de paie n'est imprimé
     setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
-      "./src/__tests__/setup-netzsperre.mjs"],
+      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs", "./src/__tests__/setup-paie-wache.mjs"],
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.

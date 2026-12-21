@@ -1,7 +1,7 @@
 // ============================================================
 //  Q21 · LA PORTE DE LA TABLE APPRENAIT UNE ADRESSE DE MOINS QUE LA CLOCHE.
 //
-//  Décision de Wilfrid (03.09.2026, ENTSCHEIDUNGEN-31 · Q21) : « on crée une
+//  Décision de Proprietaire (03.09.2026, ENTSCHEIDUNGEN-31 · Q21) : « on crée une
 //  adresse par compte (konto:<id>) pour que la cloche puisse viser la
 //  personne ». Le matin même, le client l'a apprise — logic.js (KONTO_PRAEFIX,
 //  istKontoZiel, kontoAdresse, passtZuWho), ereignisse.js
@@ -170,9 +170,9 @@ describe("Q21 · ce que la porte refuse, et avec quel mot", () => {
 // ------------------------------------------------------------
 describe("Q21 · les quatre formes existantes ne bougent pas d'un caractère", () => {
   it("`ma:<idKV>` → mitarbeiter_id", () => {
-    const r = route("ma:dorian-hellmann");
+    const r = route("ma:enno-sandmark");
     expect(r.geroutet).toBe(true);
-    expect(eqs(r)).toEqual(["aktiv=true", "mitarbeiter_id=dorian-hellmann"]);
+    expect(eqs(r)).toEqual(["aktiv=true", "mitarbeiter_id=enno-sandmark"]);
   });
 
   it("`ma:*` → role=mitarbeiter", () => {
@@ -198,7 +198,7 @@ describe("Q21 · les quatre formes existantes ne bougent pas d'un caractère", (
 // ------------------------------------------------------------
 describe("Q21 KETTE — « Recht geändert » traverse maintenant les deux côtés", () => {
   it("l'adresse fabriquée par `rechtEntzogenNotif` est celle que la porte route", () => {
-    const n = rechtEntzogenNotif({ kontoId: KONTO, name: "Anna", drole: "lohn", wer: "Wilfrid" });
+    const n = rechtEntzogenNotif({ kontoId: KONTO, name: "Anna", drole: "lohn", wer: "Proprietaire" });
     expect(n.an).toBe(kontoAdresse(KONTO));
     expect(n.prioritaet).toBe("kritisch");
     const r = route(n.an);
@@ -230,7 +230,7 @@ describe("Q21 KETTE — « Recht geändert » traverse maintenant les deux côt�
   });
 
   it("les cinq formes que le client sait fabriquer sont les cinq que la porte sait lire", () => {
-    const formes = ["dispo", "dispo:lohn", "ma:*", "ma:dorian-hellmann", kontoAdresse(KONTO)];
+    const formes = ["dispo", "dispo:lohn", "ma:*", "ma:enno-sandmark", kontoAdresse(KONTO)];
     for (const an of formes) expect(route(an).geroutet, "an: " + an).toBe(true);
     // et `istKontoZiel` s'accorde avec la branche prise par le serveur.
     for (const an of formes)

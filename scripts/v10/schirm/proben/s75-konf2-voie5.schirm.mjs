@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (nuit) — S75 · CONFIRMATION KONF2 (voie5). Ordre de Wilfrid
+//  06.09.2026 (nuit) — S75 · CONFIRMATION KONF2 (voie5). Ordre de Proprietaire
 //  (05.09, 19h50) : confirmer les corrections a l'ecran, pas rejouer le
 //  scenario.
 //
@@ -37,7 +37,7 @@ const ZEUGE = "P-KETTE-S75-ZEUGE";
 //  lignes repariert de S75.fix.json) : `preambule` (fichier partage) juge
 //  « le role Administrator est actif » en cherchant le MOT ALLEMAND
 //  « PROTOKOLL » parmi les groupes du menu — mais L'IDENTITE REELLE DU
-//  COFFRE (le compte unique de Wilfrid, partage par les cinq couloirs
+//  COFFRE (le compte unique de Proprietaire, partage par les cinq couloirs
 //  concurrents de ce soir) porte une PREFERENCE DE LANGUE SERVEUR : une
 //  AUTRE voie, testant ses six langues sur ce meme compte au meme moment,
 //  peut la laisser sur "pl"/"tr"/etc. entre deux de mes propres rechargements
@@ -117,7 +117,7 @@ async function retirerTemoinsStammdaten(page, o, cle) {
 export const probe = {
   nom: "s75-konf2-voie5-confirmation",
   braucht: "sitzung",
-  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S75.fix.json — confirmation KONF2, ordre de Wilfrid 19h50",
+  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S75.fix.json — confirmation KONF2, ordre de Proprietaire 19h50",
   joue: async (page, o) => {
     const logged = await connexionRobusteMalgreLangue(page, o, "S75-KONF2-precheck");
     if (!logged) return;

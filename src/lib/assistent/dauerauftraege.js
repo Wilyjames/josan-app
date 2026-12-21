@@ -257,7 +257,7 @@ export function faellig(liste, jetzt = null) {
     //  `naechsterTermin`, qui pose l'heure murale ; ici on ne compte que des
     //  périodes écoulées.)
     const schritt = a.rhythmus && a.rhythmus.taeglich ? 86400000 : 7 * 86400000;
-    const verpasst = Math.max(0, Math.round((nun.getTime() - faelligAb) / schritt));
+    const verpasst = Math.max(0, Math.floor((nun.getTime() - faelligAb + 3600000) / schritt));   // T-05 : vers le bas, tolérance 1 h (note en fin de fichier)
     out.push({ auftrag: a, faelligSeit: new Date(faelligAb).toISOString(), verpasst });
   }
   return out;
@@ -271,3 +271,13 @@ export function dauerauftraegeLage(liste, { jetzt = null } = {}) {
   const dran = faellig(liste, jetzt) || [];
   return { jeStand: je, aktiv: liste.filter((a) => a && txt(a.stand) === DAUER_STAND.AKTIV), faellig: dran };
 }
+// ------------------------------------------------------------
+//  T-05 (audit transverse 11.11) — `faellig` : « verpasst » ne compte que des
+//  échéances RÉELLEMENT passées. Arrondir au plus proche comptait une échéance
+//  dès la moitié de la période : un ordre hebdomadaire dû le vendredi, lu le
+//  mardi suivant, affichait « verpasst 1 » alors qu'aucune autre échéance
+//  n'était passée (HeuteReiter montrait un retard qui n'existait pas). On
+//  compte donc VERS LE BAS, avec une tolérance d'UNE HEURE qui garde intact
+//  S034-2 : la nuit courte de 23 h rend bien 2 échéances, la nuit longue de
+//  25 h aussi. Écrit en fin de module : aucune ligne ne se décale.
+// ------------------------------------------------------------

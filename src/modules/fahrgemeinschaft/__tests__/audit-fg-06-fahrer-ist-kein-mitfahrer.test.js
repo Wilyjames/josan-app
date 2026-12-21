@@ -14,7 +14,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository } from "../repository.js";
+import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../repository.js";
 import { fgFehler } from "../logic.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
@@ -51,10 +51,10 @@ describe("27.10.2026 · n°6 — `fgFehler` : personne n'est deux fois dans la v
 
 describe("27.10.2026 · n°6 — `fahrerWechseln` vers un passager", () => {
   it("le nouveau conducteur quitte la banquette, l'ancien est prévenu", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
     const neu = await fahrgemeinschaftenRepository.fahrerWechseln(fg.id,
-      { fahrerId: "ma-b", fahrerName: "Bruno" }, "Anton muss früher weg", "EL");
+      { fahrerId: "ma-b", fahrerName: "Bruno" }, "Anton muss früher weg", "EL"); await _fgGlockenRuhe();
     expect(neu.fahrer).toEqual({ maId: "ma-b", name: "Bruno" });
     expect(neu.mitfahrer.map((m) => m.maId)).toEqual(["ma-c"]);
     expect((await anMa("ma-b")).length, "une seule cloche pour Bruno").toBe(1);

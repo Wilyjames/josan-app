@@ -1,6 +1,6 @@
 // 09.11 · APRÈS-A (ordre de A) — plan_wochen (planung.js · listWeeksTables) et schulungen (eigene-unterweisungen.js)
 // se taisent aussi en DEMO et dans le harnais DEV (?dev=ma sans welt=palette, ?dev=dispo…), pas seulement en palette.
-// Mesure du 08.11 (audit des états, f993b27f95) : sous ?dev=ma&mid=dorian-hellmann, Tank et Profil appelaient la PRODUCTION.
+// Mesure du 08.11 (audit des états, f993b27f95) : sous ?dev=ma&mid=enno-sandmark, Tank et Profil appelaient la PRODUCTION.
 // Espion : le client Supabase est remplacé, chaque `.from()` compte comme un appel réseau.
 // Témoin : sans harnais ni DEMO, l'espion DOIT voir l'appel (sinon le banc ne prouve rien).
 // Mutants : garde retirée → l'espion voit l'appel sous ?dev=ma ; harnais non reconnu → idem.
@@ -37,7 +37,7 @@ async function netzAppelle() {
 
 describe("DEMO / harnais · plan_wochen et schulungen ne partent pas", () => {
   it("harnais reconnu en DEV seulement, quel que soit le monde", () => {
-    expect(harnischOhneNetz(true, "?dev=ma&mid=dorian-hellmann")).toBe(true);
+    expect(harnischOhneNetz(true, "?dev=ma&mid=enno-sandmark")).toBe(true);
     expect(harnischOhneNetz(true, "?dev=dispo&welt=komm")).toBe(true);
     expect(harnischOhneNetz(true, "?demo=ma")).toBe(true);
     expect(harnischOhneNetz(true, "")).toBe(false);
@@ -49,11 +49,11 @@ describe("DEMO / harnais · plan_wochen et schulungen ne partent pas", () => {
     expect(await netzAppelle()).toEqual(["plan_wochen", "schulungen"]);
   });
   it("?dev=ma (monde démo, sans palette) : 0 appel", async () => {
-    suche("?dev=ma&mid=dorian-hellmann");
+    suche("?dev=ma&mid=enno-sandmark");
     expect(await netzAppelle()).toEqual([]);
   });
-  it("?dev=ma&mid=milan-alder (vide) et ?dev=dispo&welt=komm : 0 appel", async () => {
-    suche("?dev=ma&mid=milan-alder"); expect(await netzAppelle()).toEqual([]);
+  it("?dev=ma&mid=sverre-morgental (vide) et ?dev=dispo&welt=komm : 0 appel", async () => {
+    suche("?dev=ma&mid=sverre-morgental"); expect(await netzAppelle()).toEqual([]);
     suche("?dev=dispo&welt=komm"); expect(await netzAppelle()).toEqual([]);
   });
   it("DEMO (storage.js) sans harnais : 0 appel", async () => {
@@ -81,7 +81,7 @@ describe("Mutants", () => {
     vi.doMock("../../lib/demoWeltNetz.js", async (orig) => ({ ...(await orig()), demoOhneNetz: () => false }));
     const uw = await import("../../lib/eigene-unterweisungen.js");
     const pl = await import("../../data/repositories/planung.js");
-    suche("?dev=ma&mid=dorian-hellmann"); etat.appels.length = 0;
+    suche("?dev=ma&mid=enno-sandmark"); etat.appels.length = 0;
     await pl._listWeeksTablesBanc().catch(() => {}); await uw.eigeneUnterweisungen("ma-1").catch(() => {});
     expect(etat.appels).toEqual(["plan_wochen", "schulungen"]);
     vi.doUnmock("../../lib/demoWeltNetz.js");

@@ -7,7 +7,7 @@
 //  recoupe et redevient une cible <44 : le banc DOIT le voir, sinon il est rouge.
 //  Usage : node scripts/recette/tank-kraftstoff-banc.mjs [--port 5245]   → code 0 = tenu.
 // ============================================================
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

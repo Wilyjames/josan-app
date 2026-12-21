@@ -41,8 +41,9 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const PORTEE = APP.slice(APP.indexOf("function Stammdaten({data,setStammdaten,"));
 const schnitt = (von, bis) => {
   const i = PORTEE.indexOf(von);
@@ -61,10 +62,11 @@ async function stammGesten({ schreiben }) {
   let n = 0;
   const fn = await modul("../../lib/funktionen.js");   // Meldung 10 (30.10) : la fiche neuve naît Helfer — `standardFunktion` est un import de App.jsx
   const an = await modul("../../modules/verwaltung/mitarbeiterAnlegen.js");   // K1-M16-BAU (31.10) : die Anlage ist ein Import von App.jsx (`ficheMitSpurAnlegen`)
-  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion", "ficheMitSpurAnlegen",
+  const zs = await modul("../../modules/stammdaten/stammMaZeilenSchalter.js");   // n°453 (22.11, perf:stamm_ma_zeilen) : `stammMaZeileSofort` ist ein Import von StammdatenSchirm.jsx — der Körper von `add` ruft ihn
+  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion", "ficheMitSpurAnlegen", "stammMaZeileSofort",
     `${koerper};\nreturn { add };`);
   return fabrik(schreiben, () => {}, () => {}, (s) => s, (e) => String(e), () => {}, () => "neu" + (++n),
-    () => Promise.resolve(), sperre, fn.standardFunktion, an.neuerMitarbeiterMitSpur);
+    () => Promise.resolve(), sperre, fn.standardFunktion, an.neuerMitarbeiterMitSpur, zs.stammMaZeileSofort);
 }
 
 describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EINE Fiche an", () => {
@@ -119,13 +121,13 @@ async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
   const koerperInvite = schnitt("const inviteMA=async(m)=>{", "\n  // ====");
   const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "setKonten", "setKontenFehler",
     "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location",
-    "drole", "kontenMerken", "kontenCacheBinden", "kontenAusCache",   // 04.11.2026 · AUD-D01-G1-012 : la liste gardée 60 s
+    "drole", "kontenMerken", "kontenCacheBinden", "kontenAusCache", "klartextBreit",   // 04.11.2026 · AUD-D01-G1-012 : la liste gardée 60 s ; T44 I1 : klartextBreit (fehler:klartext_breit, AUS = le texte tel quel)
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
   const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
-    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, (f) => { stand.fehler = f; },
+    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = typeof k === "function" ? k(stand.konten) : k; /* 11.11.2026 (lot C, C1) : une relecture ratée garde la liste déjà lue ; jamais lue → [] */ }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
     () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" },
-    "master", (_k, l) => l, () => {}, () => null);
+    "master", (_k, l) => l, () => {}, () => null, (await modul("../../lib/klartextBreit.js")).klartextBreit);
   return { ...g, stand };
 }
 const MA = { id: "k1", name: "Kai Kettenprobe", email: "kai@k4p.test" };

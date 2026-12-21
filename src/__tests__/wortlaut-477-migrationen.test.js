@@ -3,7 +3,7 @@
 //
 //  « tu doisaussi untersuchen le systeme de notification...et les migration
 //  si tout es ok sinon tu les verbessern et les optimise » (08.10.2026,
-//  Wilfrid, CEO, à 4 h 34).
+//  Proprietaire, CEO, à 4 h 34).
 //
 //  Ce banc lit les FICHIERS, sans base et sans réseau. L'effet sur les deux
 //  mondes est mesuré ailleurs, en lecture seule, par
@@ -21,7 +21,7 @@
 //   ⑥ l'outil d'audit refuse toute requête qui écrit.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { nurLesen, vergleiche, karte, ohneSpur } from "../../scripts/v10/balayage/migrationen-477-audit.mjs";

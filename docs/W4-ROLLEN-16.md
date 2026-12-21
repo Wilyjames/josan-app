@@ -472,7 +472,7 @@ qm wie der Statistiker.
   - ② Lohnkosten qm `––M` ⇒ `L–M`.
 
 **DROITS-FUITES (06.11.2026).** B1 (20261106120000) : le Mitarbeiter lit `state:ist`, `conf`, `conf2`, `verf`, `wa`,
-`qualis` et `durchfuehrung` par sa part (« e »), plus la ligne entière. B2 (20261106120500, décision de Wilfrid) :
+`qualis` et `durchfuehrung` par sa part (« e »), plus la ligne entière. B2 (20261106120500, décision de Proprietaire) :
 `state:verwaltung` entière seulement avec `dokumente.medizinisch.select` (administrator, geschaeftsfuehrung,
 verwaltung) ; les autres profils Dispo lisent la part « dispo », sans aucune pièce médicale, et la
 planifiabilité médicale se demande au serveur (`planbar_medizinisch`).

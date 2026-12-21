@@ -15,12 +15,13 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
+import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-// 04.09.2026 (règle 1 de Wilfrid, 13 h 30 · audit A1-9 / A1-10) — la boîte de
+// 04.09.2026 (règle 1 de Proprietaire, 13 h 30 · audit A1-9 / A1-10) — la boîte de
 // la maison, jamais la fenêtre système : ce panneau déplace des milliers
 // d'euros d'un `onChange`, et ne demandait rien à personne.
 import { frage } from "../../../lib/frage.js";
@@ -32,7 +33,7 @@ import {
   periodenKey, periodenTitel,
 } from "../logic.js";
 
-// 06.09.2026 (ordre de Wilfrid, 03 h 35) — AUCUNE CLEF BRUTE À L'ÉCRAN. Le
+// 06.09.2026 (ordre de Proprietaire, 03 h 35) — AUCUNE CLEF BRUTE À L'ÉCRAN. Le
 // repli `|| k` rendait « psa_kleidung » tel quel. Le n°76 interdit ce trou aux
 // catégories CHOISISSABLES ; une position ancienne, elle, n'est choisie par
 // personne et arrive quand même par le magasin. À défaut de libellé on rend un
@@ -60,7 +61,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
   // contre la doctrine que la porte cite elle-même trois lignes plus haut.
   // Les deux champs voyagent maintenant avec le geste, plus le mois affiché,
   // qui laisse le verrou du Monatsabschluss refuser.
-  /* 04.09.2026, règle 1 de Wilfrid (13 h 30) · audit A1-9 — LE SEUL `<select>`
+  /* 04.09.2026, règle 1 de Proprietaire (13 h 30) · audit A1-9 — LE SEUL `<select>`
      DE L'APP QUI DÉPLACE DE L'ARGENT AU `onChange`, et il ne demandait rien.
      Un doigt qui glisse sur la liste rebasculait toute une catégorie de coûts
      d'une règle à l'autre : toutes les Baustellen du mois changeaient de
@@ -181,7 +182,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           <button data-anker="statistiker-kostenmodell-standard" className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={aufStandard}>↺ {tt("Standard")}</button>
-        )}
+        )}{z.istStandard && !(z.eigeneRegel > 0) && (<span className="wchip" data-anker="statistiker-kostenmodell-ist-standard">✓ {tt("Standard")}</span>)}{!z.istStandard && !darf && (<span className="wchip" title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}>{tt("angepasst")}</span>)}{/* BA-07 F4 (11.11.2026) : la cellule « Status » ne reste plus vide — au standard « ✓ Standard », réglée sans droit d écrire « angepasst » (posé sur une ligne existante) */}
         {/* Une position qui porte SA propre règle échappe au réglage de la
             catégorie. Le taire donnerait l'illusion d'avoir tout réglé. */}
         {z.eigeneRegel > 0 && (
@@ -221,7 +222,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   // troisième. Deux moitiés d'un même écran ne peuvent pas répondre deux
   // choses à la même question. Absente, la surcharge retombe sur le standard :
   // le comportement d'hier, mot pour mot.
-  schreibRechte = null }) {
+  schreibRechte = null }) { const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
   const darf = darfSchreiben("kosten", drole, schreibRechte);
   // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
   // refuse à la porte au lieu de rejouer une paie déjà versée.
@@ -272,7 +273,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             l'œil devait recoller pour lire une colonne. Un seul cadre, une
             seule ombre, des lignes séparées par un filet — l'en-tête tient
             au-dessus des mêmes gouttières. */}
-        <div className="ki-tabelle">
+        <div className="ki-tabelle" ref={kinvMarke}>
           {/* 06.09.2026 — CINQ EN-TÊTES COURTS. « Wirkung einstellen » faisait
               dix-huit capitales dans une colonne de 176 px : le verbe est dans
               le geste (la liste s'ouvre), le nom suffit à l'en-tête. Et la

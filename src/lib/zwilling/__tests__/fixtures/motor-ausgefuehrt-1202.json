@@ -1,0 +1,34 @@
+[
+ {
+  "aktion": "schliessen",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x36",
+  "vorschlag_id": "aa279742-8054-417d-9072-66b24782ab42",
+  "erledigt_am": "2026-12-02 19:00:00.109085+00"
+ },
+ {
+  "aktion": "schliessen",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x35",
+  "vorschlag_id": "4a5ec52f-1985-420b-9bfb-9857ffba0c40",
+  "erledigt_am": "2026-12-02 19:45:00.098289+00"
+ },
+ {
+  "aktion": "schliessen",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x34",
+  "vorschlag_id": "8ba9add1-f5da-4e27-a7e9-38edc36e0741",
+  "erledigt_am": "2026-12-02 19:45:00.098289+00"
+ },
+ {
+  "aktion": "schliessen",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x37",
+  "vorschlag_id": "13f3e109-69bb-4ea1-bb65-81cfc14354e6",
+  "erledigt_am": "2026-12-02 20:00:00.092189+00"
+ }
+]

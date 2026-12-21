@@ -33,12 +33,13 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { logEreignis, verlaufListe } from "../../../lib/verlauf.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const LB = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
 const KOND = LB.slice(LB.indexOf("function KonditionenTab("), LB.indexOf("export default function LohnBereich"));
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ZUS = APP.slice(APP.indexOf("function ZuschlagConfig("), APP.indexOf("function printEinsatzplan("));
-const STAMM = APP.slice(APP.indexOf("function Stammdaten("), APP.indexOf("function MaGrosseWarnung("));
+const STAMM = (() => { const a = APP.indexOf("function Stammdaten("), e = APP.indexOf("function MaGrosseWarnung(", a); return APP.slice(a, e > a ? e : undefined); })();   // T36 : Stammdaten vit dans son module (après App.jsx dans quelle()) : la fin se cherche APRÈS le début
 
 // ---------- UNIT — l'onglet Konditionen (module) a sa trace ----------
 describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", () => {

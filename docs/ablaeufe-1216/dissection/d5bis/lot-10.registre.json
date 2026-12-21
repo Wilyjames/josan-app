@@ -1,0 +1,514 @@
+{
+  "fichiers": {
+    "supabase/functions/ks-schaetz-waechter/serverQuellen.js": {
+      "lignes": 64,
+      "tranches": [
+        [
+          1,
+          64,
+          "Serverseitige 8 Quellen des Kraftstoff-Schätzwächters (weeks, mitarbeiter, preisEurL, anfragen, regeln, fahrzeuge, matrix, unterkuenfte); nur lesend über kvLesen/fahrzeugeZeilen, Modus aus read_from-Karte (planungModus Standard tables -> weeks wirft Fehler, Zeile 40: Quelle nicht angeschlossen). Importiert unpackWeek aus src/lib/woche.js und normSd aus src/lib/lohn.js (Lohn-Einstieg, D-LOHN). Kein Schreiben, kein Signal, keine Stufe; Profil system."
+        ]
+      ]
+    },
+    "supabase/functions/lexoffice-tankbeleg/index.ts": {
+      "lignes": 266,
+      "tranches": [
+        [
+          1,
+          104,
+          "Kopf + Hilfsfunktionen: gleich() konstante Zeitvergleich des service_role-Bearers; strengLesen liest app_config.read_from (Schalter kraftstoff:lexoffice_streng_1208); pruefen(): Browser-Aktion mit Nutzer-Token, prüft auth.getUser, Recht über RPC kraftstoff_lexoffice_streng_auftrag mit Nutzer-Token, schreibt via RPC kraftstoff_lexoffice_schon_da_melden (quelle abgleich). Lexoffice-Schlüssel aus Env oder RPC lexoffice_api_schluessel_lesen (Vault)."
+        ],
+        [
+          105,
+          203,
+          "Deno.serve: OPTIONS nur bei streng AN; sonst 401 ohne service_role-Bearer (Ausnahme aktion=pruefen). Liest read_from einmal für 4 Schalter (zuschneiden, schon_da, streng, vorschau; illisible = AUS). aktion=abgleichen -> RPC kraftstoff_lexoffice_abgleich_holen + abgleichLauf (nur Markierung, nie POST). ladenRoh lädt Beleg aus app_state file:<id> oder Bucket kv-dateien. Bei streng: vorab-Prüfung über RPC kraftstoff_lexoffice_vorab_holen."
+        ],
+        [
+          204,
+          266,
+          "Hauptlauf (Cron kraftstoff-lexoffice */5 via pg_net, Profil system): optional Kategorien lesen (kraftstoff_lexoffice_kategorien_alter/_melden), lauf() mit holen=RPC kraftstoff_lexoffice_holen (p_modus trocken/echt), vorschau_werte, schon_da_flags (Doch senden bei streng ignoriert); ergebnis schreibt RPC kraftstoff_lexoffice_ergebnis oder schon_da_melden (versand). Kein Zwilling-Autonomieniveau gelesen: Stufe nur über read_from-Schalter AN/AUS; Fehler -> 500 mit bereinigtem Code."
+        ]
+      ]
+    },
+    "supabase/functions/lexoffice-tankbeleg/kern.js": {
+      "lignes": 785,
+      "tranches": [
+        [
+          1,
+          100,
+          "Kern lexoffice-tankbeleg (pures JS): Konstanten (api.lexware.io, Kategorie Fahrtkosten MA, 19 % MwSt, 5 MB, 2 req/s, Zeitlimit 20 s, Budget 90 s); modus() trocken ohne Schlüssel oder LEXOFFICE_MODUS=trocken; schluesselAufloesen: Env zuerst, sonst App-Schlüssel per Lesefunktion, fehlende RPC = kein Schlüssel; kategorie(), inCent(), steuerCent(); Beginn voucherDaten."
+        ],
+        [
+          101,
+          200,
+          "voucherDaten baut purchaseinvoice-Payload (open, gross, Sammelkontakt, Vorschau-Überschreibungen Datum/MwSt/Steuer/Kategorie/Bemerkung, Validierung TB-Nummer und Steuer); vorschauLesen wirft bei ungültigen Werten; voucherJson schreibt Beträge mit 2 Dezimalen; voucherFuerProtokoll ersetzt Namen durch <name>; koepfe(), dataUrlBytes() dekodiert Data-URL."
+        ],
+        [
+          201,
+          300,
+          "dateiTyp (pdf/jpg/png), fehlerText bereinigt (Schlüssel maskiert, ≤80), fehlerKlasse (401/403 schluessel, 429/5xx voruebergehend, sonst dauerhaft), neuerTakt Metronom mit Budget, adoptionVergleich (Betrag/Name eines gefundenen Vouchers), Beginn verarbeiten: trocken -> nur Protokoll, Ergebnis trocken; Budget erschöpft -> voruebergehend."
+        ],
+        [
+          301,
+          410,
+          "verarbeiten: rufe() mit AbortController-Frist; alle Belegdateien vorab geprüft (fehlt/typ/zu gross -> kein POST); bei suchen/versuche>1 GET voucherlist nach Nummer und Adoption; schonDa-Prüfung vor POST (bereits_in_lexoffice); POST /v1/vouchers einmalig, dann Upload jeder Datei; lauf(): holt 1..50 Aufträge, verarbeitet sequentiell, meldet Ergebnis pro Zeile, zählt nur Zahlen."
+        ],
+        [
+          411,
+          530,
+          "Zuschnitt-Schalter kraftstoff:beleg_zuschneiden_1208 (zuschnittAn, mitZuschnitt: -zuschnitt Datei statt Original); Schon-da-Schalter kraftstoff:lexoffice_schon_da_1208, Konstanten (Fenster ±3 Tage, Toleranz ±1 Tag, 250/Seite, 8 Seiten); tagNummer/tagIso, centRund, nameForm/nameAehnlich, nummerSicher; schonDaTreffer filtert gleichen Betrag ±1 Tag, ohne voided und ohne fremde TB-Nummern."
+        ],
+        [
+          531,
+          660,
+          "schonDaTreffer Sortierung, schonDaMeldung (bester Treffer + Anzahl, nie Name), rufeLexware, neueSchonDaSuche mit Fenster-Cache und Paging (Fehler nie dauerhaft), abgleichLauf: Abgleich ohne POST, meldet je Zeile Treffer/null, bricht bei schluessel ab; Kommentar zum Streng-Modus."
+        ],
+        [
+          661,
+          785,
+          "strengAn (beide Schalter an), bearerToken, torStatus (42501->403, 55000->409, 22023->404); pruefenAnfrage: Token prüfen, Auftrag über Nutzer-RPC (Recht kraftstoff.bearbeiten/sonder.vollzugriff laut Kommentar, serverseitig), bereits/gesendet -> schon_da, vorab übersprungen, trocken -> nicht geprüft, Suche -> 502 bei Fehler (Client verweigert), melden. vorabLauf, Vorschau-Schalter hotfix:lexoffice_vorschau_1214, mitVorschau, kategorienLesen/kategorienLauf (GET posting-categories max 1x/Tag). Keine Zwilling-Stufe."
+        ]
+      ]
+    },
+    "supabase/functions/ln-mail/index.ts": {
+      "lignes": 491,
+      "tranches": [
+        [
+          1,
+          109,
+          "ln-mail Kopf, CORS-Liste, gleich() Bearer-Vergleich, kvLesen/schalterLesen (app_config.read_from), dateiLaden (app_state file:<id> oder Bucket kv-dateien); kontext liest state:projekte, ln_mail_einstellungen, ln_mail_absender, filtert Büro-Projekte (ln_modus infrago_buero); projektSicht/globalSicht; lnsDerPeriode: RPC ln_mail_lns (nur freigegebene erlaubt, Regel im SQL), Projektzuordnung, Versandstand aus ln_mail_versand_ln."
+        ],
+        [
+          110,
+          210,
+          "signiertLesen (RPC ln_mail_buero_signiert); versenden(): versandVorbereiten, bei ohne_nummer/ohne_signatur Glocke über RPC ln_mail_glocke (LN-Management) und kein Versand; RPC ln_mail_versand_beginnen (idempotent, Fehlercodes 22023/23505/55000), PDF-Anhänge laden, Graph-Token, versandAusfuehren mit ln_mail_freigabe_pruefen kurz vor sendMail; ln_mail_versand_ergebnis, Glocke zurück bei Erfolg, ln_mail_verlauf_eintragen (Schalter verlauf). idsNachholen setzt Graph-IDs nach."
+        ],
+        [
+          211,
+          311,
+          "faellig() (Cron-Tic, Profil system): ln_mail_haengende_aufraeumen -> Glocke unterbrochen; je aktivem Büro-Projekt Perioden (8 rückwärts), Reprise fehlgeschlagener Versände (≤6 Versuche, ersetzt-Prüfung bei mailRegeln), periodeEntscheiden -> ln_mail_termin_markieren, Nachholen-Glocke statt Versand bei verpasstem Termin, automatischer Versand bei Termin, Einstellungs-Glocke, Glocke fehlt für nicht freigegebene LN, Erinnerung Unterschrift Bauüberwacher nach N Werktagen. Autonomie fest: automatisch senden ohne Zwilling-Stufe."
+        ],
+        [
+          312,
+          381,
+          "eingangLesen: Graph-Token, je aktivem getestetem Absender Posteingang seit Cursor (ln_mail_eingang_seit), rueckmeldungPruefen, Anhänge filtern und Zuordnung vorschlagen, RPC ln_mail_eingang_ablegen (Absender unbekannt markiert), Cursor fortschreiben; Rattachement nur vorgeschlagen, Übernahme menschlich. MELDUNG-Tabelle der deutschen Fehlermeldungen."
+        ],
+        [
+          382,
+          491,
+          "Deno.serve: CORS, Dienst-Bearer oder Vault-Zufallsschlüssel (ln_mail_dienst_ok) nur für faellig; Nutzer: JWT + hat_recht_fuer sonder.ln_mail_senden; Schalter ln:mail_ms_1203 muss an sein, regeln1204; Aktionen faellig (Versand+IDs+Eingang), testmail (ln_mail_testmail_ergebnis), eingang, vorschau (voll unter ln:versand_vorschau_voll_1212), senden/erneut (Grund ≥3 Zeichen, ln_mail_termin_markieren nachgeholt, versenden manuell). Fehler -> 500 mit Code."
+        ]
+      ]
+    },
+    "supabase/functions/ln-mail/kern.js": {
+      "lignes": 329,
+      "tranches": [
+        [
+          1,
+          103,
+          "ln-mail Kern: Re-Export Graph-Helfer (_shared/graph.js) und reine Regeln aus src/modules/projekte/lnVersand (lnMailRegeln, lnMailRegeln1204, lnVersandAnhaenge); Goldregel nurFreigegeben/istFreigegeben, inhaltSchluessel (Idempotenz), absenderWaehlen (ich -> zuständig -> Vertretung, nur Testmail ok und nicht abwesend), empfaengerWaehlen, anhangTeile/teilMarke, graphGesendetFinden in Gesendete Elemente."
+        ],
+        [
+          104,
+          236,
+          "versandAusfuehren: bei Reprise zuerst Teile in Gesendete Elemente suchen, pruefen() unmittelbar vor sendMail, Teile senden, IDs 3x nachlesen; graphTestmail; adresseHash SHA-256; pdfAusDatei; nummernAusBetreff [LN X-JJJJ-NNNN], rueckmeldungPruefen, pdfAnhaengeAuswahl (PDF ≤10 MB, ≤5), anhangZuordnen (Dateiname/Betreff/einziger LN), graphPosteingang mit Paging, graphAnhaenge. Reine Funktionen, kein DB-Schreiben."
+        ],
+        [
+          237,
+          329,
+          "periodenListe (8 Perioden ab letztem Termin), periodeEntscheiden (Periode 0 gelaufen -> senden; gelaufen/nachgeholt -> Nachtrag bei terminLauf oder nachtrag=sofort; sonst verpasst + Nachholen-Glocke, kein Selbstversand), erinnerungFaellig (Werktage), lnGehoertZuProjekt (anr_mehrdeutig), versandVorbereiten (Nummer-/Signaturpflicht, Absender, Empfänger, Betreff/Text mit Variablen), ohneNummerMeldung deutscher Text. Keine Zwilling-Stufe."
+        ]
+      ]
+    },
+    "supabase/functions/netz-vorschlaege/index.ts": {
+      "lignes": 121,
+      "tranches": [
+        [
+          1,
+          41,
+          "netz-vorschlaege Kopf: Zweck (Lage lesen, Vorschläge mit reinem Kern src/lib/zwilling/netzLauf.js berechnen, über tagesbericht_netz_vorschlaege_schreiben schreiben; laut Kommentar stufe ≤ 1, nichts startet selbst), Imports aller Draht-Kataloge (QE, T2, T4b/T5, T15, T15bis, LnOffenbach, NkVerw, ResPsa unter zwilling:autopilot_1214 + autopilot:res_1214), netzKern.gen.json; gleich() Bearer-Vergleich."
+        ],
+        [
+          42,
+          121,
+          "Deno.serve (Cron netz-vorschlaege */15 über tagesbericht_netz_ticken, Profil system): 401 ohne service_role; RPC tagesbericht_netz_lage (aus -> Ende), je Gruppe RPC tagesbericht_netz_ereignisse_<gruppe>, Karte read_from einmal gelesen (Fehler = alle AUS), Zusatzgruppen material/fuehrerschein/psa, antrag_arten, T2-Gruppen; netzLauf mit verkettetem Katalog; schreibt RPC tagesbericht_netz_vorschlaege_schreiben (Zeilen + Zähler). Keine Ausführung von Vorschlägen hier; Stufe nur im Kern, kein Regler gelesen außer Schaltern."
+        ]
+      ]
+    },
+    "supabase/functions/notify/index.ts": {
+      "lignes": 608,
+      "tranches": [
+        [
+          1,
+          113,
+          "notify Kopf: Spiegel der Glocke in Tabelle notifications via notification_upsert (security definer); Adressformen ma:<id>, ma:*, dispo, dispo:<drole>, konto:<uuid>; Push-Kette (absender_id, ma:* nur Disposition, 300 Zeilen/10 min, aktion zurueckziehen). CORS-Block (App-Ursprünge), json(), clean, UPSERT_PARALLEL 10, PRIOS info/wichtig/kritisch, prioNorm hoch->wichtig, KONTO_PRAEFIX, UUID_RE."
+        ],
+        [
+          114,
+          236,
+          "s2:notifyRegeln: geschlossene Typenliste NOTIFY_TYPEN (u. a. lohn_abrechnung, lohn_freigabe, kraftstoff_lohnabzug als Typnamen, kein Lohnzugriff) + Präfixe, unbekannt -> nachricht; zielBegrenzt (≤2000 Zeichen); maAdresse/maDarf: Mitarbeiter darf nur dispo, sich selbst oder Gesprächspartner adressieren; maBrauchtTeilnehmer."
+        ],
+        [
+          237,
+          300,
+          "notifyOhneRechtBetroffen (Schalter notify.ohne_recht_nur_eigene: ma:* oder fremdes konto kritisch); T24 rejeuKennung (SHA-256 über Absender/Adresse/Typ/Prio/Titel/Text/Ziel/sichtbarAb/10-min-Fenster, Präfix notify-rejeu:); behandeln(): POST, JWT über auth.getUser, Profil aktiv aus profiles; Drosselbeginn: Zählung notifications des Absenders in 10 min."
+        ],
+        [
+          301,
+          410,
+          "Drossel 300 Zeilen/10 min (429), Nicht-Dispo zusätzlich RPC edge_drossel_zaehlen (200/600 s); ohneRechtMessen über rollen_von + role_permissions; aktion zurueckziehen: update notifications.zurueckgezogen_am für quelle_id (Nicht-Dispo oder Dispo ohne Recht auf eigene beschränkt); Pflicht an/titel; ma:* nur Disposition; Dispo ohne Recht bei Schalter ein -> 403 für Rundmitteilung/kritisch."
+        ],
+        [
+          411,
+          512,
+          "Mitarbeiter-Adressprüfung mit Gesprächspartnern (RPC notify_ma_teilnehmer, Rückfall chat_kv_nachrichten), Routing an -> aktive profiles (konto/ma/ma:*/dispo/dispo:<token> mit Token-Prüfung), sichtbarAb nur für Disposition; Schalter glocke_fremde_fest: fremde Glocken gleicher Kennung werden nicht überschrieben (Set fremde)."
+        ],
+        [
+          513,
+          608,
+          "Schreiben: typNorm/prio/text/ziel; bei Schalter notify:id_stabil deterministische quelle_id je Empfänger (aktuelles/vorheriges Fenster); RPC notification_upsert_gruppe (ein Aufruf), Rückfall in Wellen über notification_upsert bzw. notification_upsert_geplant; Zählung Fehlschläge, 500 wenn keine Zeile geschrieben. Profil: jeder aktive authentifizierte Nutzer (Einschränkungen oben). Ereignis-Senke der App, kein Zwilling-Niveau."
+        ]
+      ]
+    },
+    "supabase/functions/push-dispatch/index.ts": {
+      "lignes": 475,
+      "tranches": [
+        [
+          1,
+          140,
+          "push-dispatch Kopf: Uhr über pg_cron push_uhr_ticken (Minutentakt), Signaturprüfung durch DB (push_dispatch_tor, einmalig), Abholen push_faellige_beanspruchen, Rückmeldung push_ergebnis_melden, Puls push_uhr_melden; Konstanten BATCH 100, TTL 6 h, PARALLEL 6, Sendezeit 10 s, Budget 100 s; bauePushPayload (?notif=id), prioNorm, pushUrgency, endpointErlaubt (bekannte Push-Dienste), pushTopic, antwortKlasse (ok/tot/abgelehnt/spaeter)."
+        ],
+        [
+          141,
+          249,
+          "pushSammeln (ab 3 Avisen je Empfänger ein Sammelpush, kritisch/Sonde/nur_abo einzeln), sammelPayload; Nicht-stören-Logik nichtStoerenHalten (außerhalb der Schicht kein Push, Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen, Sonde, rest) — Avis bleibt in Glocke; berlinTag; bahnen() für parallele Rückmeldung; endpunktHost; Regex für Zeit/Signatur."
+        ],
+        [
+          250,
+          370,
+          "Deno.serve (Profil system, Cron): x-push-zeit/x-push-sig, RPC push_dispatch_tor, VAPID-Prüfung, Sonde probe -> nur Puls; push_faellige_beanspruchen (100), push_nicht_stoeren_lage, zurückgehaltene Avise mit Ergebnis nicht_stoeren gemeldet; push_subscriptions der Empfänger lesen."
+        ],
+        [
+          371,
+          475,
+          "Sendungen bauen (einzeln mit Deep-Link auf quelle_id, Gruppen als Sammelpush), Budget-Abbruch (Reservierung läuft ab), webpush.sendNotification je Gerät, Klassifizierung, push_ergebnis_melden je Zeile (gesendet/abgelehnt/ohne_abo/rest); tote Abos -> RPC push_abos_archivieren, sonst Markierung abgelehnt_am in push_subscriptions; Puls mit Zahlen. Keine Autonomiestufe: reine Zustellung."
+        ]
+      ]
+    },
+    "supabase/functions/tagesbericht-anhang-loeschen/index.ts": {
+      "lignes": 85,
+      "tranches": [
+        [
+          1,
+          85,
+          "tagesbericht-anhang-loeschen Edge: leert Löschwarteschlange tagesbericht_anhang_loeschauftraege (Purge Q5 und Art. 17-Rückzug); nur service_role-Bearer (einfacher Vergleich, nicht konstante Zeit), Menge 1..100; loeschLauf mit holen=RPC tagesbericht_anhang_loeschauftraege_holen, fehlschlag=RPC _loeschauftrag_fehlschlag, stand=RPC _stand, entfernen=Storage remove, austragen=DELETE aus der Warteschlange. Kein Schalter gelesen, nicht geplant laut Kopf; Profil system."
+        ]
+      ]
+    },
+    "supabase/functions/tagesbericht-anhang-loeschen/kern.js": {
+      "lignes": 137,
+      "tranches": [
+        [
+          1,
+          40,
+          "Kern Löschlauf Kopf: Ablauf ① begrenzt, ② vorsichtig (nur Bucket tagesbericht-anhang, Pfadform), ③ idempotent, ④ Journal ohne Namen, ⑤ nie blockiert (Fehlschläge zählen, nach 10 beiseite); kein Schalter. Konstanten BUCKET, STANDARD_MENGE 25, MAX_MENGE 100, VERSUCHE_MAX 10, PFAD_RE."
+        ],
+        [
+          41,
+          75,
+          "mengeNorm (1..100, sonst 25), auftragGueltig (Bucket + Pfadform), fehlerArt (nur Status und technischer Name), zahlOderNull, istNichtGefunden (404/not_found zählt als schon weg)."
+        ],
+        [
+          76,
+          137,
+          "loeschLauf: prüft Anschlüsse, holt Aufträge, ungültige zählen als Fehlschlag (Zeile bleibt), entfernt Objekt aus Storage, bei Fehler Fehlschlag zählen, sonst Zeile austragen; Zähler entfernt/schon_weg/ausgetragen/fehler/ungueltig/beiseite_neu/mehr, stand() offen/beiseite, Protokoll nur Zahlen. Kein Zwilling-Bezug, keine Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20260717000003_event_log.sql": {
+      "lignes": 261,
+      "tranches": [
+        [
+          1,
+          100,
+          "event_log: partitionierte Ereignistabelle (Outbox, processed_at soll von asynchroner Orchestration gesetzt werden – in diesem Lot kein Verbraucher), event_idempotenz für globale Eindeutigkeit; event_log_partition_anlegen (RLS + Policy verlauf.select je Partition), event_log_partitionen_vorbereiten; nur service_role darf ausführen."
+        ],
+        [
+          101,
+          183,
+          "log_event(): schreibt Ereignis in derselben Transaktion (akteur=auth.uid(), rolle=jwt_rolle()), Idempotenz über event_idempotenz (Duplikat -> null); nur service_role; audit_zeile(): generischer Trigger, Typ <tabelle>.<op>, Payload alt/neu."
+        ],
+        [
+          184,
+          261,
+          "trg_99_audit an Sockeltabellen (mitarbeiter, baustellen, ansprechpartner, schichten, zuweisungen, presence, urlaub_konto, planungs_faelle, checkins, material_*, app_config, role_permissions, plan_spalten_rechte) — jedes db_schreiben dort erzeugt event_log-Zeile (mögliche Ereignisquelle für den Zwilling, aber kein Abonnent); Partitionen 07/2026–06/2027 + Default; pg_cron event-log-partitionen monatlich."
+        ]
+      ]
+    },
+    "supabase/migrations/20260717100002_p2_notification_triggers.sql": {
+      "lignes": 379,
+      "tranches": [
+        [
+          1,
+          85,
+          "P2-Notification-Trigger Kopf; bestaetigung_erinnerung_setzen (upsert erinnerungen typ bestaetigung, Stufe 1, Eskalationsrolle teamleiter, nur service_role); zuweisung_deadline_reset BEFORE UPDATE zuweisungen: bei Schichtversion++ neue Frist aus app_config deadline_bestaetigung_h (Standard 24 h)."
+        ],
+        [
+          86,
+          185,
+          "zuweisung_benachrichtigen (AFTER INSERT/UPDATE/DELETE zuweisungen, db_schreiben): DELETE deaktiviert Erinnerung; neue/offene Zuweisung -> benachrichtige_mitarbeiter schicht_zuweisung + Erinnerung; Schicht geändert -> schicht_geaendert + Erinnerung; Antwort bestaetigt/abgelehnt/pendeln -> benachrichtige_rolle einsatzleiter und einsatzplaner, endgültige Antwort beendet Erinnerung. Feste Kette ohne Autonomiestufe (immer Stufe 1 Informieren)."
+        ],
+        [
+          186,
+          263,
+          "schicht_storno_benachrichtigen (AFTER UPDATE schichten, Status storniert/ausfall_*): Meldung Baustelle storniert an betroffene MA, Erinnerungen aus; whatsapp_eingang_benachrichtigen (AFTER INSERT whatsapp_rueckmeldungen) -> einsatzleiter Prüfauftrag."
+        ],
+        [
+          264,
+          379,
+          "erinnerungen_verarbeiten (Cron */5, auch authenticated ausführbar): Intervall aus app_config erinnerung_stufen_intervall_h (12 h); Stufe 1 fällig -> Erinnerung an Empfänger + einsatzplaner, Stufe 2; Stufe 2 fällig -> Eskalation kritisch an eskalation_rolle, Stufe 3, inaktiv, log_event erinnerung.eskaliert. Mehrstufige Eskalation als fester Ablauf, kein Autonomieregler. erzwinge_created_by setzt created_by=auth.uid() für JWT-Clients auf schichten/zuweisungen/material_bewegungen."
+        ]
+      ]
+    },
+    "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql": {
+      "lignes": 1006,
+      "tranches": [
+        [
+          1,
+          120,
+          "P5 Sockel Kopf; Enums dokument_kategorie, dokument_status, kosten_kategorie, kosten_verteilung, bewertung_quelle, stellungnahme_status, todo_status, todo_quelle (auto_vorschlag/zugewiesen/selbst), todo_organisation_status, sonstiger_antrag_typ (tausch/vorschuss); Tabelle dokument_typen (voraussetzung_fuer_funktionen, warnung_tage {30,7}, retention_tage)."
+        ],
+        [
+          121,
+          205,
+          "ma_dokumente (Status-Snapshot), dokument_status_wert (unbefristet/gueltig/laeuft_ab/abgelaufen), dokument_ist_medizinisch, Trigger trg_05_status setzt Status bei INSERT/UPDATE."
+        ],
+        [
+          206,
+          300,
+          "mitarbeiter_planbar_setzen: abgelaufenes Voraussetzungsdokument -> mitarbeiter.planbar=false SELBSTTÄTIG (fest Stufe 4 ohne Regler), Meldung kritisch an einsatzleiter, wichtig an verwaltung, todo auto_vorschlag kritisch für verwaltung, log_event mitarbeiter.planbar_gesperrt / _frei; Trigger trg_60_planbar auf ma_dokumente; Tabelle schulungen."
+        ],
+        [
+          301,
+          410,
+          "kosten_positionen (Verwaltung/Statistiker, erstellt_von/rolle per Trigger), ma_bewertung_ereignisse + zuverlaessigkeit_neu (Start app_config zuverlaessigkeit_start 100, Summe delta, 0..100) mit Trigger trg_50_recalc; Beginn stellungnahmen."
+        ],
+        [
+          411,
+          520,
+          "stellungnahmen + stellungnahme_verursacher; stellungnahme_aktiv_sync hält baustellen.stellungnahme_aktiv; Verursacher -> automatisch negatives Bewertungsereignis (app_config bewertung_delta_stellungnahme, -5) ohne Bestätigung; Tabelle todos (3 Quellen, besitzer_id oder besitzer_rolle); Beginn todo_rueckmeldung."
+        ],
+        [
+          521,
+          655,
+          "todo_rueckmeldung (Organisation vorgeschlagen / erledigt -> benachrichtige_profil an zugewiesen_von + log_event), todo_zuweisung_melden; sonstige_antraege (Tausch/Vorschuss); dokumente_ablauf_pruefen (Cron dokumente-ablauf täglich 06:00, Profil system): Status auffrischen, Warnungen J-30/J-7 idempotent über log_event-Schlüssel, erinnerungen dokument_ablauf (Eskalation teamleiter), Meldung verwaltung + einsatzleiter, planbar neu bewerten."
+        ],
+        [
+          656,
+          816,
+          "DSGVO: zuverlaessigkeit spaltenweise für authenticated entzogen, Sicht mitarbeiter_bewertung (bewertung.select), ma_dokumente_meta; dokument_medizinisch_oeffnen protokolliert Zugriff (log_event), dsgvo_export Art. 15 (dsgvo.export) mit Protokoll; Trigger updated_at und Audit trg_99 auf allen neuen Tabellen."
+        ],
+        [
+          817,
+          1006,
+          "RLS deny by default und Policies: dokument_typen/ma_dokumente (dokumente.write, medizinisch getrennt), schulungen, kosten_positionen (kosten.write), ma_bewertung (bewertung.write), stellungnahmen, todos (eigene/Rolle/todos.uebersicht/todos.zuweisen), sonstige_antraege (antraege.sonstige.*, MA eigene beantragt); GRANTs authenticated/service_role. Rechte-Zeilen für Schreibprofile."
+        ]
+      ]
+    },
+    "supabase/migrations/20260925090100_push_kette_die_uhr.sql": {
+      "lignes": 41,
+      "tranches": [
+        [
+          1,
+          41,
+          "Push-Uhr: installiert pg_cron und pg_net, entzieht net-Schema anon/authenticated, plant push-uhr jede Minute (push_uhr_ticken, rendert aus solange push_uhr.aktiv=false) und push-uhr-kehraus täglich (cron.job_run_details > 3 Tage löschen); plant bewusst NICHT die drei schlafenden Jobs vom 17./18.07 (Erinnerungen, Dokumente, Partitionen)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql": {
+      "lignes": 231,
+      "tranches": [
+        [
+          1,
+          101,
+          "Wächter-Uhr Kopf (QCM W1K.2: Glocken ohne offenen Browser); Tabelle waechter_uhr (Schalter aktiv Standard false, uebernommen ⊆ ks-beleg-mahnung/uk-bedarf/uk-leerstand/uk-freigabe, heute leer, Puls-Spalten), RLS, kein Zugriff für Clients, tabellen_klassen system."
+        ],
+        [
+          102,
+          182,
+          "waechter_uhr_ticken (Profil system): Tick stempeln, aus -> 'aus'; sonst nacheinander dokumente_ablauf_pruefen, erinnerungen_verarbeiten, event_log_partitionen_vorbereiten(3), jede in eigenem Block mit Fehlergrund; Puls schreiben. Die Spalte uebernommen wird vom Server-Lauf NICHT gelesen (keine der vier Familien serverseitig ausgeführt) – Übernahmeschalter ohne Serverwirkung."
+        ],
+        [
+          183,
+          231,
+          "waechter_uhr_stand liefert Schalter, Familien, Alter, Grund (authenticated); Cron waechter-uhr */5 (nur wenn pg_cron vorhanden)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql": {
+      "lignes": 161,
+      "tranches": [
+        [
+          1,
+          112,
+          "Papierkorb-Purge Kopf (Inhaber-Entscheid K12.8b: täglich nach 30 Tagen mit Sicherung); pg_cron; Tabelle papierkorb_verfallen (ganze Zeile als jsonb), Indizes, RLS lesen über papierkorb_darf_lesen, schreiben nur service_role, tabellen_klassen betrieb."
+        ],
+        [
+          113,
+          161,
+          "papierkorb_frist_leeren: in einer Anweisung DELETE aus papierkorb älter als papierkorb_frist() (30 Tage) und INSERT in papierkorb_verfallen; nur service_role; Cron papierkorb-frist täglich 02:41 (Profil system, frist_cron). Autonom ohne Regler, Frist fest in papierkorb_frist()."
+        ]
+      ]
+    },
+    "supabase/migrations/20261103171100_lotb_dokumente_blob_nachzug.sql": {
+      "lignes": 1356,
+      "tranches": [
+        [
+          1,
+          97,
+          "LOT B Dokumente-Nachzug Kopf: Befund WAL-Kosten von state:dokumente, Plan ①–⑥ hinter Schalter read_from[dokumente:blob]=nachzug (Standard AUS), Fehlercode PT409, Rollback-Anleitung; check_function_bodies off. Reine Speicher-Infrastruktur, kein Zwilling-Ablauf."
+        ],
+        [
+          98,
+          211,
+          "dokumente_nachzug_an (Schalter + schreib/lies_zeile_an + kv_spiegel_an), Tabelle dokumente_blob_stand (veraltet), UNLOGGED dokumente_wache_probe (RLS nur eigene Zeilen, authenticated darf schreiben), dokumente_probe_wachen_angleichen kopiert BEFORE-UPDATE-Trigger von app_state auf die Probe, dokumente_probe_paritaet vergleicht."
+        ],
+        [
+          212,
+          328,
+          "dokumente_direkt_bereit (Schalter, Leserecht, kein MA-Konto, Stände tragen Version), dokumente_blob_zusammensetzen (Liste aus kv_zeilen in Kopf-Reihenfolge), dokumente_form_fiche (inkrementeller Abdruck), dokumente_zeilen_alt."
+        ],
+        [
+          329,
+          489,
+          "dokumente_fiches_folgen (nur innerhalb der Tür: kv_zeilen upsert, Spiegel kvs_dokumente, Kopf, Form, Stände, blob_stand veraltet=true); dokumente_fiches_direkt (SECURITY INVOKER): CAS auf app_state, Wachen auf der Probe, version+1 ohne Text, Folger; Kollision -> ok=false."
+        ],
+        [
+          490,
+          648,
+          "Trigger app_state_dokumente_blob_nachzug (BEFORE UPDATE state:dokumente): mit Marke Text unverändert; bei veraltetem Text werden Änderungen alter Clients je Fiche per CAS in die Zeilenliste eingefügt, Kollision -> Fehler (Dienst) oder stilles Nichtschreiben (Client, return null); dokumente_blob_nachziehen_intern/-nachziehen setzt Text aus Zeilen neu (für pg_cron, service_role, Schreibberechtigte außer MA)."
+        ],
+        [
+          649,
+          830,
+          "dokumente_vor_ganzer_geste (erst nachziehen), dokumente_blob_paritaet (Prüfung); dokument_setzen neu: direkter Zweig über dokumente_fiches_direkt mit EXT-28-CAS, sonst bisheriger Weg (Liste als Text neu genäht, Session-Variablen für Spiegel/Wache, update app_state mit Versions-CAS)."
+        ],
+        [
+          831,
+          960,
+          "dokumente_zeilen_setzen (SECURITY INVOKER): Schalter schreib_zeile_an, 1–200 Änderungen prüfen, Liste aus Zeilen (direkt) oder app_state, CAS je Fiche, Vorbereitung Write-Skew-Regeln (Vorgänger, Kasten)."
+        ],
+        [
+          961,
+          1083,
+          "Regeln N1 (ein Nachfolger je Vorgänger), Kasten-Konflikt, A-N2 (MA-Konto darf unterschriebene Fiche nur durch Hinzufügen einer Unterschrift ändern), Schreiben über dokument_setzen / fiches_direkt / ein Update, gespeicherter Text je Fiche, kv_zeilen_buchen."
+        ],
+        [
+          1084,
+          1185,
+          "kv_zeilen_form_trg (Form-Abdruck inkrementell, direkte Tür überspringt, Fehler blockieren nie), dokument_ma_setzen (nur eingeschränkte MA-Sitzung, nur zugewiesene Wurzeln, im Nachzug-Betrieb Köpfe der Zeilen)."
+        ],
+        [
+          1186,
+          1356,
+          "dokumente_entfernen (erst nachziehen, EXT-28-CAS, Papierkorb-Grund, Schrumpfen erlaubt), dokument_version_archivieren (nur wenn dokumente_versionen existiert; dateien.write + Schreibrecht, vorversionen_plan, upsert dokumente_versionen lauf=automatisch, Fiche aus Liste entfernen); Probe-Wachen angleichen. Keine Ereignis-/Signalbildung für den Zwilling."
+        ]
+      ]
+    },
+    "supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql": {
+      "lignes": 55,
+      "tranches": [
+        [
+          1,
+          55,
+          "LOT B Schalter: setzt read_from[dokumente:blob]=nachzug nur wenn Vorgänger-Migration da, read_from vorhanden, Schlüssel noch nicht gesetzt, lies/schreib_zeile und kv_spiegel dokumente an und Probe-Parität stimmt; plant pg_cron dokumente-blob-nachzug jede Minute (dokumente_blob_nachziehen). Speicher-Infrastruktur, kein Zwilling-Bezug."
+        ]
+      ]
+    },
+    "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql": {
+      "lignes": 132,
+      "tranches": [
+        [
+          1,
+          58,
+          "S2 Kopf (Inhaber: Konto ausgetretener MA automatisch deaktivieren, Testkonten ausgenommen, Reaktivierung nur von Hand); s2_profil_ausgetreten: Fiche nicht gelöscht und aktiv=false oder austritt < heute (Berlin)."
+        ],
+        [
+          59,
+          132,
+          "s2_profile_austritt_abgleichen (service_role/Cron, Profil system): setzt profiles.aktiv=false für verknüpfte ausgetretene Fichen, schreibt event_log sicherheit.profile_ausgetreten (Spalten domaene/aktion/akteur_name/grund/demo/quelle_key – gehören nicht zum Schema der Migration 20260717000003, setzt spätere Erweiterung voraus); Trigger trg_62_profil_folgt_austritt AFTER INSERT/UPDATE OF aktiv, austritt auf mitarbeiter (db_schreiben); Cron s2-profil-austritt 01:07 UTC; einmaliger Lauf. Feste Selbstausführung (Stufe 4) ohne Regler."
+        ]
+      ]
+    },
+    "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql": {
+      "lignes": 172,
+      "tranches": [
+        [
+          1,
+          67,
+          "S2 Aufbewahrung Kopf (Inhaber: Purge nach 6 Monaten für event_log, notifications, interne Sicherungsschemata); Erwartungen zum ersten Lauf (löscht nichts), Rollback, Bank."
+        ],
+        [
+          68,
+          172,
+          "s2_aufbewahrung_purgen (nur Owner/Cron, Profil system, frist_cron): event_log-Partitionen mit oberer Grenze <= heute-6 Monate abhängen und löschen, DEFAULT-Zeilen älter löschen, notifications älter löschen, Sicherungstabellen mit Datum im Namen löschen (ohne Datum nur gemeldet); Trockenlauf mit p_anwenden=false; event_log-Zeile sicherheit.aufbewahrung; Cron s2-aufbewahrung monatlich am 2., 03:23 UTC; Autovacuum für eventlog_archiv_marken. Frist 6 Monate fest im Code, kein Regler. Folge: event_log als Ereignisgedächtnis des Zwillings verliert Einträge > 6 Monate."
+        ]
+      ]
+    },
+    "supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql": {
+      "lignes": 243,
+      "tranches": [
+        [
+          1,
+          107,
+          "Audit G6 Kopf (Befunde: Überschneidungen, Dubletten, verwaiste Verweise, fehlende Indizes, Statistik, Partitionen bis 2027-06); plan_ueberschneidungen (plan.select): Paare gleicher Person/Tag mit überlappenden Zeiten und Mehrfachzeilen — nur Warnliste zum Abruf, kein Trigger, kein Signal, keine Glocke."
+        ],
+        [
+          108,
+          195,
+          "stammdaten_warnliste (mitarbeiter.select): aktive Namens-Dubletten, inaktive Fiches ohne Austritt; verwaiste_verweise (sonder.vollzugriff): Profile/Konversationen/Nachrichten ohne Fiche, aktive Profile ausgetretener Fiches; FKs NOT VALID für unterkunft_kandidaten/-entscheidungen. Nur lesende Prüfungen, nicht in einen Ablauf eingebunden."
+        ],
+        [
+          196,
+          243,
+          "Gezielte Indizes, Autovacuum-Analyse für schichten/schicht_zeilen/plan_bloecke; audit_g6_event_log_pflege legt Partitionen der nächsten 7 Monate an und analysiert event_log; Cron g6-event-log-pflege täglich 04:37 UTC (Profil system) + einmaliger Lauf. Betriebspflege ohne Zwilling-Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql": {
+      "lignes": 372,
+      "tranches": [
+        [
+          1,
+          60,
+          "E3 Kopf (Inhaber: Unterkunft-Glocken Miete/Vertrag serverseitig täglich ohne Duplikat): Soll identisch zur Übersicht (Kennungen uk-zahlung:/uk-vertrag:, Empfänger dispo:unterkunft und dispo:verwaltung), Lauf wie glocke_senden mit Rückzug, Cron täglich 05:47 UTC, Notschalter read_from[unterkunft:fristen_server]=aus."
+        ],
+        [
+          61,
+          174,
+          "JS-Nachbildungen in SQL: uk_js_text, uk_js_wahr, uk_js_zahl, uk_js_tag (V8-Überlauf), uk_js_berlin_datum, uk_euro, uk_datum_de; für Clients gesperrt."
+        ],
+        [
+          175,
+          286,
+          "uk_fristen_soll: liest app_state state:unterkunft, _zahlungen, _vertraege, _regeln; Miete Überfällig/Fällig (unbezahlt, nicht In Klärung) -> Avis je Rolle (wichtig/info); Vertrag Ablauf und Kündigungsfrist im Fenster vertragWarnTage (Standard 60, aus state:unterkunft_regeln) -> Avis (≤14 Tage wichtig). Nur Soll-Berechnung."
+        ],
+        [
+          287,
+          372,
+          "uk_fristen_glocken (Cron, Profil system): Notschalter aus -> nichts; unlesbare Quelle -> nichts (kein Räumen); upsert notifications je Empfänger (glocke_empfaenger), Glocken von MA-Absendern bleiben, unverändert = 0 Zeilen; Rückzug nicht mehr fälliger Glocken der beiden Familien (zurueckgezogen_am); Zähler. Cron unterkunft-fristen-glocken 05:47 UTC. Nur Informieren (Stufe 1 fest), keine Folgeaktion (z. B. Mahnung, Kündigung) angeschlossen."
+        ]
+      ]
+    },
+    "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql": {
+      "lignes": 46,
+      "tranches": [
+        [
+          1,
+          46,
+          "E6 Takt: ma_fristen_glocken ruft dok_ablauf_ma_glocken, uw_faellig_glocken, ln_unterschrift_erinnern je in eigenem Block (Fehler im Ergebnis); Notschalter dokumente:fristen_server, unterweisung:fristen_server, ln:unterschrift_server werden laut Kommentar in den gerufenen Funktionen gelesen (hier nicht); Cron ma-fristen-glocken täglich 06:23 UTC (Profil system). Nur Glocken (Stufe 1)."
+        ]
+      ]
+    }
+  }
+}

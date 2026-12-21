@@ -70,7 +70,7 @@ function datumAnzeige(iso) {
   // plus : la porte des absences refuse la forme et le modal nomme la valeur
   // (abwesenheit/logic.js · abwesenheitDatumFehler). CE QUE LE CALQUE DOIT
   // MONTRER dans ce cas — l'invitation, la valeur brute, ou une marque —
-  // appartient à Wilfrid : le banc voisin exige aujourd'hui l'invitation en
+  // appartient à Proprietaire : le banc voisin exige aujourd'hui l'invitation en
   // toutes lettres (src/__tests__/agenten-datumfeld.test.jsx, « une valeur
   // illisible retombe sur l'invitation »), et on ne désarme pas un garde
   // pour une question de forme. Rendu en `offen` avec ses chiffres.

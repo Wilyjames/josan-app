@@ -1,12 +1,12 @@
 // ============================================================
 //  06.11.2026 · Fenêtre DESIGN — LE LOGO AU TRAIT (maquettes validées par
-//  Wilfrid : docs/DESIGN/logo-accueil/, artefact 5rdCAFH44wzBCsFYr8Pmnv).
+//  Proprietaire : docs/DESIGN/logo-accueil/, artefact 5rdCAFH44wzBCsFYr8Pmnv).
 //  Les seuls traits du train du logo Josan-Bahnbetrieb : nez, pare-brise,
 //  lignes de vitesse, rails — sans texte, qui s'effacent vers l'arrière.
 //  Un SVG EN LIGNE : aucune image, aucune requête au démarrage.
 //   · farbe "weiss"     : tout blanc ;
 //   · farbe "weissgold" : blanc, l'arc, le pare-brise et le rail du bas en or
-//                         (barre verticale, demande de Wilfrid) ;
+//                         (barre verticale, demande de Proprietaire) ;
 //   · farbe "gold"      : tout or (écran de chargement, porte d'accueil) ;
 //   · mini              : quatre traits épais, lisibles à 48 px ;
 //   · animiert          : le tracé se dessine une fois ; "schleife" : en boucle ;
@@ -30,7 +30,7 @@ const ZUEGE = [
 ];
 
 const WEISS = [[0, "#fff", .35], [.14, "#fff", 1], [.72, "#fff", 1], [1, "#fff", 0]];
-const WEISS_MATT = [[0, "#B8995E", .3], [.14, "#CDB585", .9], [.72, "#BFA36E", .9], [1, "#A88B55", 0]];   // 06.11.2026, Wilfrid : la barre, moins éclatante, plus dorée
+const WEISS_MATT = [[0, "#B8995E", .3], [.14, "#CDB585", .9], [.72, "#BFA36E", .9], [1, "#A88B55", 0]];   // 06.11.2026, Proprietaire : la barre, moins éclatante, plus dorée
 const GOLD = [[0, "#C29A4B", .4], [.14, "#F3E3B8", 1], [.42, "#D9B36A", 1], [.72, "#C29A4B", 1], [1, "#A9823D", 0]];
 
 const ZEICHNEN_CSS = (schleife) => `

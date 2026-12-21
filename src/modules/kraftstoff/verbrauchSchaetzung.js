@@ -6,7 +6,7 @@
 //  mitarbeiter par semaine et par jour en fonction du wochenplan [...] les
 //  decaissement fais par rapport a un schicht journalier doit defalquer sur
 //  l estimation de la semaine [...] si le motif est autre que son planning
-//  ( comme material abholung usw....) il est compté a part » (Wilfrid, CEO).
+//  ( comme material abholung usw....) il est compté a part » (Proprietaire, CEO).
 //
 //  Les cinq reponses (419) : ① trajets du plan fois vehicule attribue,
 //  sinon la moyenne de la flotte, et l estimation le dit ; ② la Schicht du
@@ -35,6 +35,7 @@ import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { ficheDesEinsatzes } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : la règle d'avant, id ou nom)
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar, betragVorschlag } from "./logic.js";
 
 /** D ou vient la consommation d une estimation. `keine` : rien ne la dit. */
@@ -158,7 +159,7 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
   const out = [];
   for (const e of weekEinsaetze(week)) {
     if (!e || !e.auto || !schichtWaehlbar(e)) continue;
-    const m = (mitarbeiter || []).find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
+    const m = ficheDesEinsatzes(mitarbeiter, e);
     const datum = dayDate(week.monday, e.tag);
     const datumIso = datum ? berlinTag(datum) : "";
     const b = (week.blocks || [])[e.block] || {};
@@ -178,7 +179,7 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
 /** Un trajet chiffre : km aller et retour, litres, euros. Ce qui manque
  *  reste `null` AVEC son motif.
  *
- *  ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+ *  ORDRE DE PROPRIETAIRE (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
  *  AUSSI à l'estimation — même fabricant (`betragVorschlag`), même règle lue
  *  (`verbrauchRegeln().wegToleranzProzent`, portée par l'appelant), jamais un
  *  second chiffre. Ainsi l'écart mesuré par l'alarme (ausgezahlt ↔ Schätzung)
@@ -263,7 +264,7 @@ export function wochenTage(week) {
 // ------------------------------------------------------------
 //  LE RESTE (decision Inhaber, lot kraftstoff-rest, 07.11.2026).
 //  « le reste c est l argent qu il a recu - l argent qu il a reellement
-//  depense pour la transaction dont il a fait l Anfrage » (Wilfrid).
+//  depense pour la transaction dont il a fait l Anfrage » (Proprietaire).
 //  Pour chaque Anfrage PAYEE (une transaction existe, montant non nul) :
 //   . avec Tankbeleg (statut autre que « fehlt », belegBetrag lisible) :
 //     ausgezahlt - belegBetrag entre dans la somme ; negatif si le plein a
@@ -329,7 +330,7 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
 
   // L argent : Schicht de CETTE semaine, ou hors planning date dans la semaine.
   const tagSet = new Set(tage);
-  // Ordre de Wilfrid, 22.10 : « ceux que le einsatzleiter n a pas cocher mit
+  // Ordre de Proprietaire, 22.10 : « ceux que le einsatzleiter n a pas cocher mit
   // auto est egalement a part ». L estimation ne compte que les Schichten
   // dont la case « Auto » du Baustellenkasten est cochee ; ce qui s en
   // defalque doit etre de la meme espece. Les ids portent la meme forme que

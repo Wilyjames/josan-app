@@ -35,7 +35,7 @@
 //  ─────────────────────────────────────────────────────────────
 //  02.09.2026 — CE QUE CE BANC EPINGLE DESORMAIS (vague 2, cluster lohn).
 //
-//  Wilfrid a tranche le 02.09 : « corrige les 245 ». Les deux defauts
+//  Proprietaire a tranche le 02.09 : « corrige les 245 ». Les deux defauts
 //  ci-dessus ont ete repris un a un : leur SCENARIO ne naît pas. La
 //  premisse est fausse chaque fois, par une garde EN AMONT de
 //  `abzuegeJeMitarbeiter`. Le code de `logic.js` n'est donc PAS touche ;

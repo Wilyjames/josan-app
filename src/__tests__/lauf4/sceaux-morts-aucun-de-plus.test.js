@@ -236,6 +236,68 @@ const CONNUS = new Map(Object.entries({
   "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
   "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
   "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle": "material (écran ; 0bf5b32bb : le Rückweg se joue dans le passage, vert au code par rueckgabeNeuEntscheiden, sans remplaçant)",
+  // 12.11.2026, poste ln (M1.ba-01) — MORT À DESSEIN, pas réparé. MOD-LN 1111 · 26 (92de469daa, train 32
+  // 787099f90e) : la borne KANAL_MAX ne jette plus une annonce épinglée (kanalRepository.js:97). Le
+  // « ohne-r2 » n'était qu'une LECTURE DE FORME : `[...((store && store.messages) || []), msg].slice(…)`
+  // cachait l'empilement à ⑪ (`anhaengen` ne lit pas `[...(` ; `anhaengenGeklammert` est réservé à ⑧).
+  // Le sceau lui-même le disait (« R2 selon le code, mais le fil est append-only »). Le code épinglé écrit
+  // `[...alle.filter(…)]` : ⑪ voit l'empilement, la cellule passe à rot/R1 (senden empile, aucune porte
+  // sœur ne retire un message) — lecture HONNÊTE ; la rétablir en R2 demanderait de recacher la pile.
+  // Sans remplaçant. Le rot/R1 reste ouvert au domaine ln. Banc et écran : une seule clef.
+  "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle": "ln (MOD-LN 26, 92de469daa/787099f90e : épinglés gardés, ⑪ voit l'empilement → rot/R1 honnête ; ohne-r2 était une lecture de forme, sans remplaçant)",
+  // 15.11.2026, gel 41 (M6.DIAG, demande M6 …ceuf) — LES 19 SCEAUX MORTS DU 41 (11 clefs, 11 côté banc et
+  // 8 côté écran), rouge ANCIEN : 17 déjà au gel 39 (fe28c08b14), +2 au 40 (antragBearbeiten). Cause commune :
+  // la porte a été couverte (ohne → gruen au registre), le geste « ohne-* » a quitté le Drehbuch, l'ancien
+  // sceau reste. Aucune ligne de preuve n'est effacée (R1).
+  // REJEU CÔTÉ BANC, sur le 41 @f6ce3dc4cb + DIAG (gate-sweep, fiche faktenGesehen) : banc-jourjeu, un jour
+  // par processus, depuis le SCHNAPPSCHUSS-BANC de la veille, sortie hors de l'arbre ; seule la ligne du
+  // remplaçant est ajoutée, mot pour mot, en fin de BEWEIS-BANC-<jour>.jsonl (comme 46a6636bea).
+  // CÔTÉ ÉCRAN, PAS REJOUÉ : le joueur de l'écran joue contre le staging, hors du droit de DIAG (précédent
+  // 4213d87faf, « écran 11-26 laissé à A »). Les huit lignes d'écran restent mortes, déclarées ici.
+  // LA MARQUE N'EST POSÉE QUE LÀ OÙ ⑤ PEUT LA TENIR. Une clef morte des DEUX côtés est relue par ⑤ sur sa
+  // ligne d'ÉCRAN (parId : l'écran vient après le banc), qui n'a pas de champ `verdict` ; une marque y
+  // échouerait même quand le banc rend le même verdict. Ces clefs disent donc leur rejeu en prose, avec
+  // la ligne qui le porte, sans marque.
+  //
+  // (a) MISSING REASON couvert (ohne-g0 → ohne-grund, même jour), banc et écran :
+  "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege (MISSING REASON couvert au 40 ; banc rejoué, remplaçant ohne-grund BEWEIS-BANC-2026-11-26.jsonl:964, FAIL comme avant, mais motif NEUF à instruire : « l'oracle attend refus, le banc obtient ok » ; écran non rejoué)",
+  "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.beenden#kontrolle": "unterkunft (MISSING REASON couvert ; banc rejoué, remplaçant ohne-grund BEWEIS-BANC-2026-11-28.jsonl:788, verdict CHANGÉ PASS → MONDE : la maison vt2609-uk-01 n'est pas au parc de l'instantané du 27.11, fait de monde à instruire ; écran non rejoué)",
+  "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle": "unterkunft (MISSING REASON couvert ; banc rejoué, remplaçant ohne-grund BEWEIS-BANC-2026-11-30.jsonl:697, PASS comme avant ; écran non rejoué)",
+  // (b) LIVE RIGHT REMOVED du domaine sakra : il se joue au jour le plus tardif de ses portes, il a quitté le
+  //     26.11 pour le 30.11 (même cause que urlaubkonto, QCM B7 b). Banc et écran :
+  "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle": "sakra (LRR déplacé au 30.11 ; banc rejoué, BEWEIS-BANC-2026-11-30.jsonl:692, PASS comme avant ; écran non rejoué)",
+  "2026-11-26|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle": "sakra (LRR déplacé au 30.11 ; banc rejoué, BEWEIS-BANC-2026-11-30.jsonl:693, PASS comme avant ; écran non rejoué)",
+  "2026-11-26|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle": "sakra (LRR déplacé au 30.11 ; banc rejoué, BEWEIS-BANC-2026-11-30.jsonl:694, PASS comme avant ; écran non rejoué)",
+  "2026-11-26|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle": "sakra (LRR déplacé au 30.11 ; banc rejoué, BEWEIS-BANC-2026-11-30.jsonl:695, PASS comme avant ; écran non rejoué)",
+  "2026-11-26|master|rechte-rueckgabe|sakra|teamleiter#kontrolle": "sakra (LRR déplacé au 30.11 ; banc rejoué, BEWEIS-BANC-2026-11-30.jsonl:696, PASS comme avant ; écran non rejoué)",
+  // (c) CLOSED MONTH couvert (ohne-m2 du 04.12 → monat-zu du 03.12), banc seul :
+  "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.validieren#kontrolle": "rueck (CLOSED MONTH couvert ; banc rejoué, remplaçant monat-zu BEWEIS-BANC-2026-12-03.jsonl:509, verdict CHANGÉ PASS → FAIL : « l'oracle attend refus, le banc obtient ok », la porte écrit dans le mois clos au banc alors que le registre dit gruen — à instruire, pas de marque)",
+  "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle": "lohn (CLOSED MONTH couvert ; banc rejoué, remplaçant monat-zu BEWEIS-BANC-2026-12-03.jsonl:510, verdict CHANGÉ PASS → FAIL : « l'oracle attend refus, le banc obtient ok », même constat — à instruire, pas de marque)",
+  "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle": "rueck (CLOSED MONTH couvert ; banc rejoué, FAIL comme avant) [rejeu: 2026-12-03|einsatzleiter|monat-zu|rueckRepository.zuruecknehmen#kontrolle]",
+  // 15.11.2026, gel 41 (M6.DIAG) — TROIS CLEFS DE PLUS, NÉES DE LA RÉGÉNÉRATION DES JOURS DU GEL (fca626dae5).
+  // Les jours committés étaient en retard sur le registre : la porte était déjà couverte au Sweep, son
+  // geste « ohne-* » ne sort qu'à la régénération. Banc et écran. Remplaçants au Drehbuch, PAS ENCORE
+  // REJOUÉS (le jour ne se rejoue qu'à la course) ; pas de marque.
+  "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle": "unterkunft (STALE VERSION/CAS gruen au registre ; remplaçant 2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden, non rejoué)",
+  "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle": "unterkunft (RÜCKWEG rot R1 au registre, jugé dans le passage ; remplaçant 2026-11-27|mitarbeiter|passage|unterkunft.problemMelden, non rejoué)",
+  "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle": "fahrgemeinschaft (bloc rueckweg tor = aussteigen, 28dda0a054 ; remplaçant 2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen, non rejoué)",
+  // 17.11.2026, hf/1127 (M6.DIAG, base 3f409186fe) — NEUF CLEFS NÉES DE LA RÉGÉNÉRATION DU GATE SWEEP DE LA CHAÎNE
+  // hf/1127 (3f409186fe). Banc ET écran (BEWEIS-BANC-2026-11-28:740 / BEWEIS-2026-11-28:830 ; BEWEIS-BANC-2026-11-29:493-500 /
+  // BEWEIS-2026-11-29:672-679). DÉCLARÉES sur décision de M6 (pose de ce soir), pas rejouées ; pas de marque.
+  // · 29.11, huit clefs : le LIVE RIGHT REMOVED du domaine durchfuehrung se joue désormais au 03.12 (jour le plus tardif
+  //   de ses portes, même règle que urlaubkonto au 30.10). Les huit remplaçants sont VIVANTS au Drehbuch du 03.12 ;
+  //   le REJEU du 03.12 (banc-jourjeu depuis SCHNAPPSCHUSS-BANC-2026-12-02, ~45 min) est une DETTE NOMMÉE pour hf/1128.
+  // · 28.11, chatSenden ohne-r2 : le RÜCKWEG de la porte est « rot R1 » au Gate Sweep régénéré ; le générateur ne fait
+  //   plus de geste R2, AUCUN remplaçant. L'ancien sceau ne scellait rien de vert (NICHT_SPIELBAR). Rien à rejouer.
+  "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle": "kraftstoff (RÜCKWEG rot R1 au Gate Sweep de 3f409186fe, plus de geste R2 ; AUCUN remplaçant ; ancien verdict NICHT_SPIELBAR, ne scellait rien)",
+  "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict NICHT_SPIELBAR)",
+  "2026-11-29|master|rechte-rueckgabe|durchfuehrung|einsatzleiter#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|master|rechte-rueckgabe|durchfuehrung|einsatzleiter#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit

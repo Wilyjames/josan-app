@@ -5,7 +5,7 @@
 //  ETAT DU DOSSIER R11 quand cet instrument a ete ecrit (29.08,
 //  RETEST-QUEUE.md relu ligne par ligne) : l.21, l.35, l.180, l.221
 //  CLOSED ; l.25, l.183, l.187 RESERVE (bloquees : aucun compte
-//  mitarbeiter actif) ; l.220 RESERVE (attend une phrase de Wilfrid) ;
+//  mitarbeiter actif) ; l.220 RESERVE (attend une phrase de Proprietaire) ;
 //  l.222 RESERVE (defaut n391 nomme, correctif au tick de JUGEMENT).
 //  Les rubriques A1,A2,A3,A5,A6,A13 portent deja leur K-.
 //
@@ -13,7 +13,7 @@
 //  faut savoir pour lire son rapport :
 //   · 32 agents de mesure ont rapporte 245 defauts (73 graves confirmes,
 //     registre K-1452..K-1524) ; le dossier des regles K-1525 est clos
-//     par K-1542 (Wilfrid a retenu toutes les recommandations) ; 45 agents
+//     par K-1542 (Proprietaire a retenu toutes les recommandations) ; 45 agents
 //     de reparation en ont repare la quasi-totalite
 //     (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
 //   · UN DEFAUT NE SE PROUVE PLUS ICI. Il se prouve par un

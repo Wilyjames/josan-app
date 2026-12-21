@@ -8,8 +8,9 @@
 //   ⑤ les boutons de la barre du bas sont chacun premiers sous le doigt.
 //  Usage : node scripts/css-mobil/t2a-team-fab.mjs [url] [sortie.json]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5199", AUS = process.argv[3] || "t2a-team-fab.json";
 const GROESSEN = [[320, 640], [375, 812], [414, 896], [768, 1024], [1024, 768], [1440, 900], [568, 320], [844, 390]];
 const messen = () => {
@@ -27,7 +28,7 @@ const messen = () => {
 const b = await chromium.launch(); const erg = []; let rot = 0;
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 }); const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1500);
   await p.evaluate(() => { for (const x of document.querySelectorAll(".toast .x, .toast button, [data-anker=toast-zu]")) x.click(); });
   const m = await p.evaluate(messen);

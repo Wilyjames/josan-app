@@ -52,8 +52,8 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt, ttFor } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // V-C2-3 (M10-C2, 04.12) : les gestes portent les icônes au trait de la maison, plus d emoji
+import { tt, ttFor } from "../../../i18n.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   // M3 fix-gros2 (08.12)
 // 08.10.2026 · Wortlaut 513 — la signature du Bauüberwacher, la plus simple
 // possible : la loi pure du geste (zone, état, nom proposé) et le pad du
 // Übergabeprotokoll, posé par-dessus la feuille dans le lecteur 475.
@@ -73,7 +73,7 @@ import { prepFile } from "../../../lib/files.js";
 import { UNTERSCHREITUNG_HINWEIS, zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
-  istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
+  istEingefroren, uebergangPruefen, DOKUMENT_REFUS, geltendeFassung, versionsOrdnung,
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
@@ -112,9 +112,9 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 // 08.10.2026 · Wortlaut 475 : la feuille en entier, en grand, avant de signer.
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
-import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
+import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn } from "../../ln/projektBuero.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */ import LnVersandBadge from "../../projekte/lnVersand/LnVersandBadge.jsx";   /* OF-2 (M12, 04.12, AUS) : état d'envoi du LN */
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
 import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
@@ -266,7 +266,7 @@ export default function DokumentAnsicht({
   //   onKorrigieren(id, aenderungen, { von }) → { refus } | { geaendert: n }
   // Sans ce fil, le mode « Bearbeiten » n'existe pas — un bouton sans porte
   // serait un geste mort (audit des gestes morts).
-  onKorrigieren,
+  onKorrigieren, sakraPruefen = null, // P94 (T42) : `sakraPruefen(d)` → null | refus — le Sakra modifie sans `darfSchreiben` (sakraAendern.js) ; absent = hier
   // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager :
   //   onZurueckAnManager(id, { von }) → { refus } | { dateiId, gemeldet }
   // C'est le geste EXPLICITE du receveur ; le retour automatique de la
@@ -304,7 +304,7 @@ export default function DokumentAnsicht({
   // ============================================================
   //  08.10.2026 · WORTLAUT 513 — LE GESTE DIRECT DU BAUÜBERWACHER.
   //  « la signature du bauüberwacher doit etre le plus simple possible »
-  //  (Wilfrid, 16 h 40). Mesuré avant : huit taps, six écrans, 4 728 px à
+  //  (Proprietaire, 16 h 40). Mesuré avant : huit taps, six écrans, 4 728 px à
   //  dérouler, deux saisies au clavier (le nom, le mot de passe de la
   //  Sakra). Attendu : un bouton en haut, le trait, « Fertig ».
   //  Quand l'hôte câble `kundenDirekt`, le bouton « Bauüberwacher
@@ -363,6 +363,7 @@ export default function DokumentAnsicht({
   // présélectionne personne — un nom choisi par défaut serait un nom que
   // personne n'a choisi, et le concept demande un CHOIX du manager.
   const [sammel, setSammel] = useState("");
+  const fix = fixGros2An();   // M3 fix-gros2 (08.12) : read_from["doku:fix_gros2_1208"] — AUS = l'écran d'avant
 
   // ------------------------------------------------------------
   //  16.10.2026 · BUGS-947 S101-1 — UN DOCUMENT HERITAIT DE L'ETAT D'ECRAN
@@ -445,7 +446,7 @@ export default function DokumentAnsicht({
   // ============================================================
   //  02.10.2026 · Wortlaut 339 ④ — L'APERÇU MONTRE LE FORMULAIRE ORIGINAL.
   //  « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire
-  //  original ? -formulaire original » (Wilfrid).
+  //  original ? -formulaire original » (Proprietaire).
   //
   //  Un document qui sort sur un original (Checkliste, Kontrolle, les trois
   //  Leistungsnachweise) OUVRE de lui-même la vue de sa pièce : les pages du
@@ -583,14 +584,14 @@ export default function DokumentAnsicht({
   // un « Bearbeiten » définitivement grisé qui répondrait « ce n'est pas un
   // Leistungsnachweis » serait du bruit, pas un motif.
   const istLnw = istLnwVorlage(G.id);
-  const korrekturNein = onKorrigieren && darfSchreiben && istLnw ? korrekturPruefen(G, d) : null;
-  const korrekturOffen = !!onKorrigieren && darfSchreiben && istLnw;
+  const korrekturNein = onKorrigieren && (darfSchreiben || sakraPruefen) && istLnw ? (sakraPruefen ? sakraPruefen(d) : korrekturPruefen(G, d)) : null;
+  const korrekturOffen = !!onKorrigieren && (darfSchreiben || typeof sakraPruefen === "function") && istLnw;
   const kannKorrigieren = korrekturOffen && !korrekturNein;
   // ------------------------------------------------------------
   //  Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU LEISTUNGSNACHWEIS-MANAGER.
   //
   //  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
-  //  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid,
+  //  egalement renvoyer par pdf au leistungsnachweis manager » (Proprietaire,
   //  30.09). Le retour part DÉJÀ tout seul quand la dernière zone signable
   //  est signée (`ablage.js#unterschreiben`). Ce bouton-ci est l'autre
   //  chemin, celui de la clause : le geste EXPLICITE de celui qui a reçu le
@@ -740,10 +741,11 @@ export default function DokumentAnsicht({
   //  téléphone est de retour chez la Sakra avec « vom Bauüberwacher
   //  unterschrieben »). Le ✕ du lecteur rend l'appareil sans signature.
   // ------------------------------------------------------------
-  const bauueberwacherLassen = () => mitLauf(async () => {
+  const bauueberwacherLassen = (_ev, zoneWahl = null) => mitLauf(async () => {   // M3 fix-gros2 n°19 : `zoneWahl` = la zone CLIQUÉE (bouton de zone, sous l'interrupteur)
     if (!kundenDirekt || typeof kundenDirekt.oeffnen !== "function") return;
-    if (bauueGrund) { setBauueRefus(bauueGrund); toast && toast(bauueGrund, "warn"); return; }
-    const r = await kundenDirekt.oeffnen(bauue.zone);
+    const eigene = fix && zoneWahl && zoneWahl.id && !(bauue.zone && bauue.zone.id === zoneWahl.id) ? zoneWahl : null;
+    if (bauueGrund && !eigene) { setBauueRefus(bauueGrund); toast && toast(bauueGrund, "warn"); return; }
+    const r = await kundenDirekt.oeffnen(eigene || bauue.zone);
     if (!r || r.refus) {
       const n = r && r.refus ? r.refus : null;
       const text = n ? tt(n.text) + (Array.isArray(n.personen) && n.personen.length ? ` (${n.personen.join(", ")})` : "") : tt("Aktion fehlgeschlagen");
@@ -751,7 +753,7 @@ export default function DokumentAnsicht({
     }
     setBauueRefus(""); setRefusText("");
     setKundePad({
-      zone: r.zone || bauue.zone, sitzung: r.sitzung, felder: Array.isArray(r.felder) ? r.felder : [],
+      zone: r.zone || eigene || bauue.zone, sitzung: r.sitzung, felder: Array.isArray(r.felder) ? r.felder : [],
       name: clean(kundenDirekt.ansprechpartner) || "", angaben: {}, bild: null, fehler: "", geste: null,
     });
   });
@@ -768,7 +770,7 @@ export default function DokumentAnsicht({
     });
     if (!r || r.refus) {
       // Le trait RESTE : rien n'est effacé, le motif se lit sous le pad.
-      setKundePad((alt) => (alt ? { ...alt, fehler: r && r.refus ? tt(r.refus.text) : DOKUMENT_REFUS.ohne_strich } : alt));
+      setKundePad((alt) => (alt ? { ...alt, fehler: r && r.refus ? tt(r.refus.text) : (fix ? ttKunde("Aktion fehlgeschlagen") : DOKUMENT_REFUS.ohne_strich) } : alt));   // M3 fix-gros2 n°16 : une porte muette n'est pas un trait absent
       return;
     }
     setKundePad(null);
@@ -911,11 +913,12 @@ export default function DokumentAnsicht({
     if (ev && ev.target) ev.target.value = "";
     if (!f) return;
     await mitLauf(async () => {
-      const datei = await prepFile(f);
+      const datei = await prepFile(f); const qrWarnung = lnProjektBueroAn() ? lnQrRueckgabeWarnung(lnQrLesen(await lnQrAusDatei(datei)), d) : null;   /* OF-1 (M3) : un QR d'un autre LN / d'une autre version → avertissement seul, rien de bloqué */
       const r = onRueckgabe && await onRueckgabe(d.id, {
         datei, woche: clean(d.zeitraum && d.zeitraum.woche), version: d.version, von: akteur,
       });
-      if (melde(r)) return;
+      if (qrWarnung && toast) toast(qrWarnung); if (melde(r)) return;
+      if (fix && r && r.hinweis) { toast && toast(`${tt("Rückgabe hinterlegt, Zustand unverändert:")} ${tt(r.hinweis.text || "")}`, "warn"); return; }   // M3 fix-gros2 n°3 : la porte a rangé SANS changer l'état — on le dit
       toast && toast(tt("Rückgabe hinterlegt — dem Dokument, der Woche und der Version zugeordnet."));
     });
   };
@@ -958,10 +961,10 @@ export default function DokumentAnsicht({
   // menaient, et AUCUN écran ne le posait. Le motif est obligatoire des deux
   // côtés : ici pour que la personne sache qu on le lui demandera, et dans la
   // porte parce qu une garde d écran seule se contourne.
-  const archivieren = () => mitLauf(async () => {   // G17 (Wilfrid 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
+  const archivieren = () => mitLauf(async () => {   // G17 (Proprietaire 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
     const a = await frage({
       gefahr: true,
-      titel: tt("Leistungsnachweis archivieren?"),
+      titel: istLnw ? tt("Leistungsnachweis archivieren?") : tt("Dokument archivieren?"),   // P80/G18 (21-F12) : le mot suit la Vorlage — un Dokument n'est pas un Leistungsnachweis
       text: tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Archivieren"),
@@ -969,7 +972,7 @@ export default function DokumentAnsicht({
     if (!a || !a.ok) return;
     const r = onArchivieren && await onArchivieren(d.id, { grund: clean(a.text), von: akteur });
     if (melde(r)) return;
-    toast && toast(tt("Leistungsnachweis archiviert."));
+    toast && toast(istLnw ? tt("Leistungsnachweis archiviert.") : tt("Dokument archiviert."));   // P80/G18 (21-F12)
   });
 
   const neueVersion = () => mitLauf(async () => {
@@ -987,7 +990,7 @@ export default function DokumentAnsicht({
 
   // ---- l'aperçu : le même texte que la feuille ----
   const kopfZellen = G.kopf || [];
-  const abschnitte = G.abschnitte || [];
+  const abschnitte = G.abschnitte || []; /* V-C2-3 (M10-C2, 04.12) : UN SEUL geste plein — l étape SUIVANTE du chemin (libérer → signer en app, puis par le Bauüberwacher → reconnaître la pièce signée → envoyer) : le premier là ET ouvrable, sinon le premier là ; les autres en contour */ const PLEIN = [["freigeben", freigabeOffen && !freigabe, !laeuft && kannFreigeben], ["unterschreiben", typeof onUnterschreiben === "function", !laeuft && !signSperre], ["bauue", !!kundenDirekt, !laeuft], ["anerkennen", darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN && (!fix || !uebergangPruefen(d.zustand, Z_UNTERSCHRIEBEN, d)), !laeuft], ["appSenden", !!(onAppSenden && darfSenden), !laeuft && !sperre && gewaehlt.length > 0]].filter(([, da]) => da); const plein = (PLEIN.find(([, , offen]) => offen) || PLEIN[0] || [])[0]; const knopf = (k) => (plein === k ? "btn-prim" : "btn-ghost"); const ik = (name) => <LinienIcon name={name} size={18} className="dka-ik" />;
 
   return (
     <div className="dka" data-testid="dokument-ansicht" data-anker="dokument.schirm">
@@ -1006,7 +1009,7 @@ export default function DokumentAnsicht({
           {freigabe &&
             <span className="wchip green" data-testid="dka-freigabe"
               title={`${tt("Freigegeben von")} ${clean(freigabe.von)} · ${berlinDatum(freigabe.am)}`}>
-              {tt(BEREIT_ZUR_UNTERSCHRIFT)}</span>}
+              {tt(BEREIT_ZUR_UNTERSCHRIFT)}</span>}<LnVersandBadge dok={d} freigegeben={!!freigabe} />
           {/* §3.3, §6.1 — une version PARTIE ne se réécrit plus : une correction
               fera la version suivante. Le dire ici évite au manager de
               découvrir la règle au moment où il corrige. */}
@@ -1036,10 +1039,10 @@ export default function DokumentAnsicht({
       {/* 08.10.2026 · Wortlaut 451 : la pièce déjà rangée de cette version a
           été tirée par l'app sur autre chose que l'original seul. Elle reste
           au magasin, hors de sa catégorie ; l'écran le dit, et ce qui sort
-          désormais est l'original de Wilfrid rempli. */}
+          désormais est l'original de Proprietaire rempli. */}
       {vomSystemErzeugt(d) &&
         <p className="dka-hinweis" role="note" data-testid="dka-system-erzeugt" data-anker="dokument.system-erzeugt">
-          ⚙️ {tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
+          {fix ? ik("einstellungen") : "⚙️ "}{tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
         </p>}
 
       {/* ---- Wortlaut 513 : LES DEUX GESTES DE SIGNATURE, EN TÊTE DE L'ÉCRAN,
@@ -1055,15 +1058,15 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className="btn-prim" disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+            <button className={knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
               title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
-              data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
+              data-anker="dokument.pdf-ansicht.unterschreiben">{ik("unterschrift")}{tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
-            <button className="btn-prim dka-bauue" disabled={laeuft} onClick={bauueberwacherLassen}
+            <button className={knopf("bauue") + " dka-bauue"} disabled={laeuft} onClick={bauueberwacherLassen}
               title={bauueGrund || tt("Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.")}
               data-anker="dokument.pdf-ansicht.bauueberwacher"
               data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
-              ✍ {tt(BAUUEBERWACHER_TEXT.geste)}</button>}
+              {ik("unterschrift")}{tt(BAUUEBERWACHER_TEXT.geste)}</button>}
           {meinRefus &&
             <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
           {kundenDirekt && (bauueRefus || bauueGrund) &&
@@ -1085,13 +1088,13 @@ export default function DokumentAnsicht({
               : bearbeiten ? tt("Die Bearbeitung schließen")
                 : tt("Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen")}
             onClick={() => { setRefusText(""); setBearbeiten((x) => !x); }}>
-            ✎ {bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
+            {ik("stift")}{bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
         {/* 01.10.2026 · §3.3 : « Zur Unterschrift freigeben ». Grisé AVEC son
             motif quand l'une des quatre vérifications manque (S38) ; absent
             quand la version est déjà libérée — il n'y a plus rien à libérer, et
             la pastille de l'en-tête le dit déjà. */}
         {freigabeOffen && !freigabe &&
-          <button className="btn-prim" disabled={laeuft || !kannFreigeben} onClick={freigeben}
+          <button className={knopf("freigeben")} disabled={laeuft || !kannFreigeben} onClick={freigeben}
             data-anker="dokument.freigeben" data-testid="dka-freigeben"
             title={freigabeGrund ? tt(freigabeGrund)
               : tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier.")}>
@@ -1101,44 +1104,45 @@ export default function DokumentAnsicht({
                 formulaire, et cet écran « ne coche aucune case ». Un cadenas
                 qui s'ouvre dit ce que le geste fait — il libère —, sans rien
                 attester. */}
-            🔓 {tt("Zur Unterschrift freigeben")}</button>}
+            {lnOrdreUnterschriftAn() ? <>{ik("send")}{tt(ZUR_UNTERSCHRIFT_SENDEN)}</> : <>{ik("schloss_offen")}{tt("Zur Unterschrift freigeben")}</>}</button>}   {/* LN-ORDRE W5 : sous AN, le verbe du LN-Postfach et d'ici est le même */}
         {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
             câble la porte, et sur un Leistungsnachweis seulement. */}
         {onKorrekturAnfordern && istLnw &&
           <button className="btn-ghost" disabled={laeuft} onClick={korrekturAnfordern}
             data-anker="dokument.korrektur-anfordern" data-testid="dka-korrektur-anfordern"
             title={tt("Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben.")}>
-            ⚑ {tt("Angaben stimmen nicht")}</button>}
+            {ik("alert")}{tt("Angaben stimmen nicht")}</button>}
         {/* Wortlaut 258 : on VOIT le PDF avant de le télécharger. */}
         {onAnsehen &&
           <button className="btn-ghost" disabled={laeuft} onClick={ansehen}
             title={tt("Das PDF so ansehen, wie es heruntergeladen oder gesendet wird")}
-            data-anker="dokument.pdf-ansehen" data-testid="dka-pdf-ansehen">👁 {tt("PDF ansehen")}</button>}
+            data-anker="dokument.pdf-ansehen" data-testid="dka-pdf-ansehen">{ik("auge")}{tt("PDF ansehen")}</button>}
         {/* Le PDF qui DESCEND quand l'hôte sait le faire ; sinon celui qu'on
             range (hôtes qui n'ont que `onExport`). Une seule prise. */}
         {onHerunterladen
           ? <button className="btn-ghost" disabled={laeuft} onClick={herunterladen}
-            data-anker="dokument.pdf" data-testid="dka-pdf">📥 {tt("PDF herunterladen")}</button>
+            data-anker="dokument.pdf" data-testid="dka-pdf">{ik("herunter")}{tt("PDF herunterladen")}</button>
           : onExport && <button className="btn-ghost" disabled={laeuft} onClick={exportieren}
-            data-anker="dokument.pdf" data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>}
+            data-anker="dokument.pdf" data-testid="dka-pdf">{ik("doc")}{tt("PDF erzeugen")}</button>}
         {onDrucken &&
           <button className="btn-ghost" disabled={laeuft} onClick={drucken}
-            data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
+            data-anker="dokument.drucken" data-testid="dka-drucken">{ik("drucker")}{tt("Drucken")}</button>}
         {onArchivieren && darfArchivieren && d.zustand !== "archiviert" &&
           <button className="btn-ghost" disabled={laeuft} onClick={archivieren}
             title={tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter.")}
-            data-anker="dokument.archivieren" data-testid="dka-archivieren">📦 {tt("Archivieren")}</button>}
+            data-anker="dokument.archivieren" data-testid="dka-archivieren">{ik("box")}{tt("Archivieren")}</button>}
         {onTeilen &&
           <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}
             title={sperre ? sperreText : tt("Über die Teilen-Funktion des Geräts, sonst als Link zu WhatsApp")}
-            data-anker="dokument.whatsapp" data-testid="dka-whatsapp">💬 {tt("Per WhatsApp")}</button>}
+            data-anker="dokument.whatsapp" data-testid="dka-whatsapp">{ik("chat")}{tt("Per WhatsApp")}</button>}
         {onAppSenden && darfSenden &&
-          <button className="btn-prim" disabled={laeuft || !!sperre || !gewaehlt.length} onClick={appSenden}
+          <button className={knopf("appSenden")} disabled={laeuft || !!sperre || !gewaehlt.length} onClick={appSenden}
             title={sperre ? sperreText
+              : fix && leute === null ? tt("Empfänger werden gelesen …")   /* M3 fix-gros2 n°17 */
               : !gewaehlt.length ? tt("Keine Person mit Zugang zur App ausgewählt.")
                 : tt("Das PDF geht mit einer Benachrichtigung an die ausgewählten Personen.")}
             data-anker="dokument.app-senden" data-testid="dka-app-senden">
-            📨 {tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
+            {ik("send")}{tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
         {/* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au
             Leistungsnachweis-Manager. Grisé tant que rien n'est signé, avec
             le motif de la porte (S38) — voir l'en-tête du calcul. */}
@@ -1147,23 +1151,23 @@ export default function DokumentAnsicht({
             data-anker="dokument.zurueck-an-manager" data-testid="dka-zurueck-manager"
             title={rueckwegGrund ? tt(rueckwegGrund)
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
-            ↩ {tt("An den LN-Manager zurück")}</button>}
+            {ik("zurueck")}{tt("An den LN-Manager zurück")}</button>}
         {darfSchreiben && !eingefroren && !uebergangPruefen(d.zustand, Z_GESENDET) && /* 09.11 Audit K4 G18 : seulement ce que le modèle permet (jamais depuis « abgelehnt » / « zurück ») */
           <button className="btn-ghost" disabled={laeuft || !!sperre} data-anker="dokument.versenden" data-testid="dka-senden"
             title={sperre ? sperreText : tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
-            ✉ {tt("Als gesendet markieren")}</button>}
-        {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
-          <button className="btn-prim" disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
+            {ik("mail")}{tt("Als gesendet markieren")}</button>}
+        {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN && (!fix || !uebergangPruefen(d.zustand, Z_UNTERSCHRIEBEN, d)) && /* M3 fix-gros2 n°2 : seulement si le modèle le permet (depuis « zurück erhalten ») */
+          <button className={knopf("anerkennen")} disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
             onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, tt("Rückgabe als unterschrieben anerkennen"))}>
-            ✓ {tt("Als unterschrieben anerkennen")}</button>}
-        {darfSchreiben && d.zustand === Z_GESENDET &&
+            {ik("check")}{tt("Als unterschrieben anerkennen")}</button>}
+        {darfSchreiben && (fix ? !uebergangPruefen(d.zustand, Z_ABGELEHNT, d) : d.zustand === Z_GESENDET) && /* M3 fix-gros2 n°18 : aussi depuis « zurück erhalten » (objekt.js) */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.abgelehnt" data-testid="dka-abgelehnt"
             onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
-            ✕ {tt("Ablehnung erfassen")}</button>}
+            {ik("kreuz")}{tt("Ablehnung erfassen")}</button>}
         {darfSchreiben && (eingefroren || d.zustand === Z_ABGELEHNT) && /* G18 : corriger un document refusé = une version neuve, reliée */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.neue-version" data-testid="dka-neue-version"
-            onClick={neueVersion}>＋ {tt("Neue Version anlegen")}</button>}
+            onClick={neueVersion}>{ik("plus")}{tt("Neue Version anlegen")}</button>}
       </div>
 
       {(eingefroren || d.zustand === Z_ABGELEHNT) &&
@@ -1332,7 +1336,7 @@ export default function DokumentAnsicht({
             <h4>{tt(original ? "Formular im Original" : "PDF-Ansicht")} · {ansicht.anzahl} {tt(ansicht.anzahl === 1 ? "Seite" : "Seiten")}</h4>
             {typeof ansicht.herunterladen === "function" &&
               <button className="btn-prim" disabled={laeuft} onClick={ansichtHerunterladen}
-                data-anker="dokument.pdf-ansicht.herunterladen">📥 {tt("Diese Datei herunterladen")}</button>}
+                data-anker="dokument.pdf-ansicht.herunterladen">{fix ? ik("herunter") : "📥 "}{tt("Diese Datei herunterladen")}</button>}
             {/* Wortlaut 475 — la feuille en pleine taille, pinçable, nette. */}
             {Array.isArray(ansicht.seiten) && ansicht.seiten.length > 0 &&
               <button className="btn-prim" disabled={laeuft}
@@ -1607,8 +1611,8 @@ export default function DokumentAnsicht({
                   {kannModus &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.kundenmodus-oeffnen"
                       title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}
-                      onClick={() => (kundenDirekt ? bauueberwacherLassen() : mitLauf(async () => { melde(await onKundenModus(z)); }))}>
-                      ✍ {tt(KUNDENMODUS_GESTE)}</button>}
+                      onClick={() => (kundenDirekt ? bauueberwacherLassen(null, fix ? z : null) : mitLauf(async () => { melde(await onKundenModus(z)); }))}>
+                      {fix ? ik("unterschrift") : "✍ "}{tt(KUNDENMODUS_GESTE)}</button>}
                   {/* Wortlaut 475 : lire la feuille entière en grand, puis signer
                       depuis le lecteur. Sans feuille chargée, le pad seul, comme avant. */}
                   {kann && !hier && seitenDa &&
@@ -1619,7 +1623,7 @@ export default function DokumentAnsicht({
                   {kann && !hier &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-oeffnen"
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
-                      ✍ {kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
+                      {fix ? ik("unterschrift") : "✍ "}{kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
                   {kann && hier &&
                     <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}><p className="dka-pad-dok" data-anker="dokument.unterschrift-titel"><b>{tt("Unterschrift")}</b><span>{tt(G.titel)} · {tt(z.label)}</span></p>{/* B-04 v2 : quer ist das Pad eine Vollbild-Ansicht, das ist ihr Kopf (styles/signatur-quer.js) ; hochkant unsichtbar */}
                       {seitenDa &&
@@ -1646,7 +1650,7 @@ export default function DokumentAnsicht({
                             {tt("Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.")}
                           </span>
                         </label>}
-                      {/* 06.10.2026 — Wilfrid : « un pad de signature aux endroits
+                      {/* 06.10.2026 — Proprietaire : « un pad de signature aux endroits
                           indiqués, comme pour le Übergabeprotokoll ». La feuille de
                           l'original, déjà chargée par cet écran (`ansicht`), porte la
                           case de CETTE zone mise en évidence, et le trait s'y pose.
@@ -1731,7 +1735,7 @@ export default function DokumentAnsicht({
           <>
             <button className="btn-ghost dka-upload" disabled={laeuft} data-anker="dokument.rueckgabe-waehlen" data-testid="dka-rueckgabe-waehlen"
               onClick={() => dateiRef.current && dateiRef.current.click()}>
-              📎 {tt("Unterschriebene Datei hinterlegen")}</button>
+              {fix ? ik("beleg") : "📎 "}{tt("Unterschriebene Datei hinterlegen")}</button>
             <input ref={dateiRef} type="file" className="dka-datei" onChange={dateiGewaehlt}
               accept="image/*,application/pdf" data-testid="dka-rueckgabe-datei" />
             <p className="dka-leer">
@@ -1743,14 +1747,14 @@ export default function DokumentAnsicht({
       <section className="dka-block" data-anker="dokument.versionen">
         <h4>{tt("Versionen")} <span className="dka-zahl">({(kette.length ? kette : [d]).length})</span></h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
-          {(kette.length ? kette : [d]).map((v) => (
+          {(kette.length ? kette : [d]).map((v, _i, alle) => (   /* P80/G18 (21-F7) : « gilt », Rettungsfassung, et le predecesseur par id */
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
-              <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)}
-                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version}>
-                <b>{tt("Version")} {v.version}</b>
+              <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)} disabled={fix && typeof onVersion !== "function" ? true : undefined} title={fix && typeof onVersion !== "function" ? tt("Andere Versionen lassen sich hier nicht öffnen") : undefined}
+                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version + (alle.filter((x) => x.version === v.version).length > 1 ? "-" + v.id : "")}>
+                <b>{tt("Version")} {v.version}</b>{alle.length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) === v && <span className="wchip green" data-testid="dka-version-gilt">{tt("gilt")}</span>}{alle.filter((x) => x.version === v.version).length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) !== v && <span className="dka-e-grund" data-testid="dka-version-rettung">{tt("Rettungsfassung")}</span>}
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>
                 {v.erstelltAm && <span className="dka-e-grund">{berlinDatum(v.erstelltAm)}</span>}
-                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {v.version - 1}</span>}
+                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {(alle.find((x) => x.id === v.vorgaenger) || { version: tt("nicht in dieser Kette") }).version}</span>}{/* P80/G18 : le predecesseur se LIT par son id — « version - 1 » mentait des qu'une Rettungsfassung portait le meme numero */}
               </button>
             </li>
           ))}

@@ -35,7 +35,7 @@
 //  recit et croirait le defaut encore la.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import process from "node:process";
@@ -73,7 +73,7 @@ afterEach(() => setGlobalDemo(false));
 //  A6 / A14 — LA REPETITION ET LES DEUX DRAPEAUX
 // ============================================================
 describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () => {
-  // 02.09.2026 — decision de Wilfrid, les 245 : ce fait-la a ete mesure, puis
+  // 02.09.2026 — decision de Proprietaire, les 245 : ce fait-la a ete mesure, puis
   // REFUTE, et la refutation tient. La divergence des deux drapeaux est reelle
   // (la garde de `werksReset` lit le drapeau SERVEUR, global.js:204-205, ses
   // ecritures suivent le drapeau LOCAL, storage.js:59), mais le scenario des
@@ -139,7 +139,7 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
     // lisait ELLE-MEME, donc le second clic EFFACAIT le monde parallele au lieu
     // de le refaire.
     //
-    // 03.09.2026 — WILFRID TRANCHE (Q2). Les deux lectures refermaient le
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q2). Les deux lectures refermaient le
     // defaut ; il a choisi la porte IDEMPOTENTE : tant que le drapeau DURABLE
     // dit « aktiv », le second clic ne fait RIEN. La demo en cours continue, ce
     // qui a ete saisi dedans survit, et une seule decision est tracee — parce
@@ -497,9 +497,18 @@ describe("R25 · ce qui tient (protection)", () => {
     };
     gehen(racine);
     const benutzt = new Set();
-    for (const f of dateien)
-      for (const m of readFileSync(f, "utf8").matchAll(/"(state:[a-zA-Z0-9_]+)"/g))
+    // M13, 04.12 (016386a208, diag:fehler_zaehler) : lib/fehlerZaehler.js porte KV_PRAEFIXE, le MIROIR des PRÉFIXES de clés
+    // que le serveur admet (client_fehler_ziel_pruefen, 20261130040000) — une liste de mots, pas des magasins. Ce bloc,
+    // et lui seul, est ôté avant la lecture ; un vrai magasin qu'il nomme est encore vu ailleurs dans le code.
+    const PRAEFIX_BLOCK = /export const KV_PRAEFIXE = Object\.freeze\(\[[\s\S]*?\]\);/;
+    let praefixBlockGesehen = false;
+    for (const f of dateien) {
+      let text = readFileSync(f, "utf8");
+      if (/[\\/]lib[\\/]fehlerZaehler\.js$/.test(f)) { praefixBlockGesehen = PRAEFIX_BLOCK.test(text); text = text.replace(PRAEFIX_BLOCK, ""); }
+      for (const m of text.matchAll(/"(state:[a-zA-Z0-9_]+)"/g))
         benutzt.add(m[1]);
+    }
+    expect(praefixBlockGesehen, "le bloc des préfixes ôté est bien celui de lib/fehlerZaehler.js").toBe(true);
     const b = readFileSync(BACKUP_JS, "utf8");
     const gesichert = new Set([...b.matchAll(/"(state:[a-zA-Z0-9_]+)"/g)].map((m) => m[1]));
     expect(benutzt.size, "des magasins state: ont bien ete trouves").toBeGreaterThan(40);

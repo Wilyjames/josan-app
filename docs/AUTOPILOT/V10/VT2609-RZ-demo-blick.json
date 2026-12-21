@@ -59,7 +59,7 @@
         "demo_lu": {
           "konditionen": {
             "saetze": 15,
-            "hebinger": true,
+            "hellmann": true,
             "auszug": "Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER "
           },
           "fahrgemeinschaft": {
@@ -87,7 +87,7 @@
           "lu": {
             "konditionen": {
               "saetze": 15,
-              "hebinger": true,
+              "hellmann": true,
               "auszug": "Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER "
             },
             "fahrgemeinschaft": {

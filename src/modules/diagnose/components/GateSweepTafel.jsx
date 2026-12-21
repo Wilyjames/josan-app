@@ -1,12 +1,12 @@
 // ============================================================
 //  GATE SWEEP ET SEITEN-ABDECKUNG — LES DEUX REGISTRES DU CAHIER, À L'ÉCRAN.
 //
-//  POURQUOI CET ÉCRAN EXISTE (ordre de Wilfrid, 11.09.2026). Le cahier V10
+//  POURQUOI CET ÉCRAN EXISTE (ordre de Proprietaire, 11.09.2026). Le cahier V10
 //  nomme deux registres au §16 : le Gate Sweep des portes de repository et
 //  leurs onze contrôles (bloc BF), et la couverture des 191 pages du PDF
 //  d'Abbildung (bloc BE). Tous deux n'existaient que dans une phrase du
 //  cahier : aucun banc ne les produisait, aucun écran ne les montrait, et la
-//  sonde du master rendait BLOCKED en le disant. Wilfrid a tranché : ils
+//  sonde du master rendait BLOCKED en le disant. Proprietaire a tranché : ils
 //  doivent EXISTER et se LIRE À L'ÉCRAN, dans l'app, par le Master.
 //
 //  WORTLAUT 541 (11.10.2026, LAUF 4) : « le test doit retester le gate sweep
@@ -31,7 +31,7 @@
 //
 //  DEUX DOSSIERS « diagnose », ET CE N'EST PAS UNE FAUTE DE FRAPPE : le
 //  MODULE de l'écran vit dans src/modules/diagnose/ ; les REGISTRES, eux,
-//  sont déposés dans src/diagnose/ — le chemin que l'ordre de Wilfrid nomme,
+//  sont déposés dans src/diagnose/ — le chemin que l'ordre de Proprietaire nomme,
 //  et celui que le banc écrit.
 //
 //  AUCUNE ÉCRITURE, AUCUN DROIT DE PLUS : comme <SystemLupe>, ces deux
@@ -51,7 +51,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // n°474 (12.10.2026, constat VT2609 n°81) — PAS `tsLabel` ICI. Il omet la
 // date quand le dépôt est du jour même, et « Erzeugt am 10:29 » se lit
-// comme un 29 octobre (Wilfrid l'a lu ainsi, relevé du 13.09 que la
+// comme un 29 octobre (Proprietaire l'a lu ainsi, relevé du 13.09 que la
 // Statistik avait déjà noté dans son coin). `berlinZeit` est l'autorité de
 // la maison pour un horodatage ENTIER : jour, mois, année, heure, fuseau de
 // Berlin, et « — » quand il n'y a rien à lire.
@@ -131,7 +131,26 @@ function gespieltText(c) {
     return [fremdText(b.statut), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
+  // 07.11.2026 (K12) — et le registre dit POURQUOI il n'est pas joué
+  // (`warum`, dérivé des preuves) : l'écran le montre, sans changer l'état.
+  if (r.z === "offen" && !r.unbekannt && c && c.warum) return warumText(c.warum);
   return zustandZusatz(r);
+}
+
+/** Le motif d'un « nicht gespielt », en une ligne (register-spalten.mjs, warumOffen). */
+function warumText(w) {
+  const tage = Array.isArray(w.tage) && w.tage.length ? ` (${w.tage.join(", ")})` : "";
+  if (w.art === "nicht spielbar") {
+    return [`${tt("nicht spielbar")}: ${fremdText(w.grund)}`, fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  }
+  if (w.art === "veraltet") return [tt("Beweis veraltet: die Geste hat sich seither geändert"), fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  if (w.art === "kein Geste") return tt("keine Geste des Drehbuchs trägt sie");
+  if (w.art === "wartet") return (w.phase === "F" ? tt("wartet auf Phase F") : tt("Tag noch nicht gespielt")) + tage;
+  if (w.art === "ohne Zeile") {
+    const bsp = Array.isArray(w.beispiele) && w.beispiele.length ? ` · ${w.beispiele.map((x) => fremdText(x)).join(", ")}` : "";
+    return `${w.gesten} ${tt("Gesten ohne Beweiszeile")}${tage}${bsp}`;
+  }
+  return tt("Stand unbekannt");
 }
 
 function Sec({ n, t, sub, children, kopf, anker }) {

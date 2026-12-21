@@ -67,28 +67,28 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
   });
 
   it("③ la même Absage ne sonne pas deux fois, et la pièce garde sa première main", async () => {
-    const { fahrgemeinschaftenRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
+    const { fahrgemeinschaftenRepository, _fgGlockenRuhe } = await import("../../modules/fahrgemeinschaft/repository.js");
     const fg = await fahrgemeinschaftenRepository.bestaetigen({
       datum: "2026-09-03", baustelle: "B01 Essai", fahrer: { maId: "m01", name: "Fahrer Eins" },
       mitfahrer: [{ maId: "m02", name: "Mitfahrer Zwei" }], fahrzeugId: "privat",
     }, "Témoin Lot D");
     const r1 = await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Témoin Lot D");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Témoin Lot D"); await _fgGlockenRuhe();
     expect(r1.status).toBe("Problem");
     const avant = GESENDET.length;
     const r2 = await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Seconde Main");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Seconde Main"); await _fgGlockenRuhe();
     expect(GESENDET.length, "le rejeu ne sonne personne").toBe(avant);
     expect(r2.absagen.m02.von, "la pièce garde la main qui a décidé").toBe("Témoin Lot D");
     // et un motif DIFFÉRENT reste un acte neuf : il écrit et il sonne
     await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Je suis malade", "Mitfahrer Zwei");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Je suis malade", "Mitfahrer Zwei"); await _fgGlockenRuhe();
     expect(GESENDET.length).toBeGreaterThan(avant);
   });
 
   it("④ l'effacement des protocoles rejoué avec sa clef rend l'acte déjà fait", async () => {
     const { adminProtokolleLoeschen, dashboardResetAudit } = await import("../../lib/backup.js");
-    const a = { wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-prot" };
+    const a = { wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-prot" };
     const r1 = await adminProtokolleLoeschen(a);
     expect(r1.geloescht).toBe(true);
     const n1 = (await dashboardResetAudit()).length;
@@ -96,13 +96,13 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
     expect(r2.unveraendert).toBe(true);
     expect((await dashboardResetAudit()).length, "une seule entrée d'audit par acte").toBe(n1);
     // sans clef, le comportement d'hier : l'acte repart (appelant inconnu)
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master" });
+    await adminProtokolleLoeschen({ wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master" });
     expect((await dashboardResetAudit()).length).toBe(n1 + 1);
   });
 
   it("⑤ le reset des dashboards pareil : même clef, même acte", async () => {
     const { dashboardsZuruecksetzen, dashboardResetAudit } = await import("../../lib/backup.js");
-    const a = { wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-dash" };
+    const a = { wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-dash" };
     const r1 = await dashboardsZuruecksetzen(a);
     expect(r1.aktion).toBe("dashboards_zurueckgesetzt");
     const n1 = (await dashboardResetAudit()).length;
@@ -136,12 +136,12 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
     const { globalDemoAktivieren, globalDemoDeaktivieren } = await import("../../modules/demo/global.js");
     await S.sSet("state:msgs", { fils: [] });
     const [a, b] = await Promise.all([
-      globalDemoAktivieren("Wilfrid", "master"),
-      globalDemoAktivieren("Wilfrid", "master"),
+      globalDemoAktivieren("Proprietaire", "master"),
+      globalDemoAktivieren("Proprietaire", "master"),
     ]);
     // la même promesse sert les deux : même réponse, une seule photographie
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
-    await globalDemoDeaktivieren("Wilfrid", "master").catch(() => {});
+    await globalDemoDeaktivieren("Proprietaire", "master").catch(() => {});
   });
 
   it("⑨ le même décalage de Kasten ne se rejoue pas : la clef du formulaire tranche", async () => {

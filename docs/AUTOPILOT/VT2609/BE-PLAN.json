@@ -1415,7 +1415,7 @@
     "src/lib/roles.js"
    ],
    "tore": [],
-   "quand": "Un Mitarbeiter a demandé une avance sur salaire (Vorschuss) ; le mot de Wilfrid (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche ».",
+   "quand": "Un Mitarbeiter a demandé une avance sur salaire (Vorschuss) ; le mot de Proprietaire (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche ».",
    "etappen": "Écran Anträge ( antr ) → onglet Vorschuss → décision « genehmigt » ou « abgelehnt » ( ANTRAG_STATUS , avec les états intermédiaires pruefung/rueckfrage possibles avant). Si genehmigt : l'échéance de retenue au salaire se calcule automatiquement — abzugFaelligkeit : jusqu'au 15 inclus (heure de Berlin) → coupé le 15 de ce mois ; après → le 15 du mois suivant."
   },
   {
@@ -1430,7 +1430,7 @@
     "src/lib/roles.js"
    ],
    "tore": [],
-   "quand": "Un Mitarbeiter a soumis une demande de carburant (Kraftstoff-Anfrage) — le cas concret que Wilfrid nomme dans l'ordre du 05.09. Depuis le 08.08, la GF entre elle-même dans le domaine kraftstoff (« elle ne pouvait pas répondre à une demande un jour où le Kraftstoff-Manager est absent »).",
+   "quand": "Un Mitarbeiter a soumis une demande de carburant (Kraftstoff-Anfrage) — le cas concret que Proprietaire nomme dans l'ordre du 05.09. Depuis le 08.08, la GF entre elle-même dans le domaine kraftstoff (« elle ne pouvait pas répondre à une demande un jour où le Kraftstoff-Manager est absent »).",
    "etappen": "Écran Kraftstoff ( fuel ) → carte de l'Anfrage → « ✓ Annehmen » (actif seulement après vérification du justificatif, dateiGeprueft ). frage({titel:\"Anfrage freigeben?\", …}) — saisie du montant freigegeben et d'une notice de traitement, OBLIGATOIRE. lt.annehmen({anfrageId, betragFreigegeben, notiz, bearbeiter, rolle:drole, schreibRechte}) vérifie le droit, le mois, exige le montant (un montant absent n'est PAS zéro — refusé explicitement). Une transaction naît, un Tankbeleg « fehlt » est créé (Mahnungen à venir), une Aufrechnung défalque un solde négatif si le compte du Mitarbeiter le permet. Cloche au Mitarbeiter : kraftstoff_anfrage_angenommen — montant envoyé, et l'ÉCART au montant proposé EXPLICITEMENT motivé s'il y en a un (n°108 : « le refus partiel s'explique »). Trace : anfrage_angenommen , avec betragBeantragt/betragFreigegeben/auszahlung/aufrechnung/notiz."
   },
   {
@@ -2287,7 +2287,7 @@
     "lohnKlaerungRepository.fragen",
     "lohnKlaerungRepository.antworten"
    ],
-   "quand": "Michaela a besoin d'un fait terrain que seule l'Einsatzleitung connaît (« Franck était-il vraiment là ? »).",
+   "quand": "Michaela a besoin d'un fait terrain que seule l'Einsatzleitung connaît (« Fabian était-il vraiment là ? »).",
    "etappen": "Dans le cas ouvert, champ question → bouton d'envoi. Porte lohnKlaerungRepository.fragen(id, frage, akteur) (klaerung.js:303-318) : statut → « Frage gesendet ». Trace lohnklaerung_gefragt avec la question en détail (klaerung.js:312). Cloche dispo:einsatzleiter , priorité wichtig , titre « Lohn-Klärung: <nom> · <Schicht> », cible {view:\"plan\"} (klaerung.js:313-315)."
   },
   {
@@ -2433,7 +2433,7 @@
    ],
    "tore": [],
    "quand": "Régler le pourcentage ÜZ (Überzeit) imprimé sur le Stundenzettel — seul taux qui ne dérive pas d'une règle de Zuschlag (l'AZK/Überzeit suit son propre régime).",
-   "etappen": "Section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ » (LohnBereich.jsx:1258-1274) : NZ/SZ/FZ écrivent DIRECTEMENT la règle de Zuschlag correspondante (une seule source, décision Wilfrid 07.08) ; ÜZ écrit à part dans sd.nachweisSaetze.uez . setNachweisSatz(k, v) (LohnBereich.jsx:1236-1249). Trace nachweis_satz_geaendert à la perte de focus."
+   "etappen": "Section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ » (LohnBereich.jsx:1258-1274) : NZ/SZ/FZ écrivent DIRECTEMENT la règle de Zuschlag correspondante (une seule source, décision Proprietaire 07.08) ; ÜZ écrit à part dans sd.nachweisSaetze.uez . setNachweisSatz(k, v) (LohnBereich.jsx:1236-1249). Trace nachweis_satz_geaendert à la perte de focus."
   },
   {
    "anker": "lohn-nachweis-pdf",
@@ -2618,7 +2618,7 @@
     "sonstigeAntraegeRepository.vorschussAbziehen"
    ],
    "quand": "Un Vorschuss (avance sur salaire) a été approuvé par la Geschäftsführung/le Teamleiter et attend d'être retenu à l'échéance du 15.",
-   "etappen": "Cloche déclenchante, à l'origine : antragBearbeiten (GF/Teamleiter décide « genehmigt ») → melde({an:\"dispo:lohn\", typ:\"vorschuss_genehmigt\", titel:\"Vorschuss genehmigt — vom Lohn abziehen\", ziel:{view:\"lohnauto\"}}) (antraege/repository.js:481-488). Onglet Abzüge , section « VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. » (LohnabzuegeTab.jsx:373-386) : liste des Vorschüsse approuvés, avec ce qui reste dû ( vorschussRest ). frage() — « Vom Lohn abziehen? », nomme le montant réel qui va partir (LohnabzuegeTab.jsx:295-320). Porte sonstigeAntraegeRepository.vorschussAbziehen({id, abgezogenVon, betrag, aenderungsGrund, rolle, schreibRechte, verfuegbar}) (antraege/repository.js:655-…) : refuse si le mois de paie visé est clos ; plafonne au disponible du mois (« refuse la coupe qui dépasse, reporte le reste » — décision Wilfrid 11.08) ; écrit une ligne dans abzuege (une coupure PARTIELLE ne solde pas l'engagement, §7). Trace vorschuss_abgezogen (aktionen.js:350)."
+   "etappen": "Cloche déclenchante, à l'origine : antragBearbeiten (GF/Teamleiter décide « genehmigt ») → melde({an:\"dispo:lohn\", typ:\"vorschuss_genehmigt\", titel:\"Vorschuss genehmigt — vom Lohn abziehen\", ziel:{view:\"lohnauto\"}}) (antraege/repository.js:481-488). Onglet Abzüge , section « VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. » (LohnabzuegeTab.jsx:373-386) : liste des Vorschüsse approuvés, avec ce qui reste dû ( vorschussRest ). frage() — « Vom Lohn abziehen? », nomme le montant réel qui va partir (LohnabzuegeTab.jsx:295-320). Porte sonstigeAntraegeRepository.vorschussAbziehen({id, abgezogenVon, betrag, aenderungsGrund, rolle, schreibRechte, verfuegbar}) (antraege/repository.js:655-…) : refuse si le mois de paie visé est clos ; plafonne au disponible du mois (« refuse la coupe qui dépasse, reporte le reste » — décision Proprietaire 11.08) ; écrit une ligne dans abzuege (une coupure PARTIELLE ne solde pas l'engagement, §7). Trace vorschuss_abgezogen (aktionen.js:350)."
   },
   {
    "anker": "lohn-abzuege-vorschuss-storno",
@@ -2938,7 +2938,7 @@
    ],
    "tore": [],
    "quand": "un Mitarbeiter (ou toute l'équipe) part en formation — une Schulung est une PÉRIODE (von–bis), pas une date unique, et pendant cette période l'homme n'est pas planifiable.",
-   "etappen": "« ＋ Schulung » → Thema*, Mitarbeiter (vide = « alle / Gruppenschulung »), Von*, Bis, Kosten (€), Bezahlt?, Notiz. « Speichern » → vw.schulungSpeichern({...form, kosten: zahl(form.kosten)}) → porte schulungSpeichern ( src/modules/verwaltung/repository.js:1007-1072 ). Trace schulung_angelegt ; puis cloche schulungAngekuendigtNotif(neu) ( src/modules/notifications/ereignisse.js:1636-1662 ) : « ma:<id> » nommé, ou « ma:* » (tout le monde) si aucun Mitarbeiter choisi — décision de Wilfrid, n°425 : « alle » veut dire tout le monde."
+   "etappen": "« ＋ Schulung » → Thema*, Mitarbeiter (vide = « alle / Gruppenschulung »), Von*, Bis, Kosten (€), Bezahlt?, Notiz. « Speichern » → vw.schulungSpeichern({...form, kosten: zahl(form.kosten)}) → porte schulungSpeichern ( src/modules/verwaltung/repository.js:1007-1072 ). Trace schulung_angelegt ; puis cloche schulungAngekuendigtNotif(neu) ( src/modules/notifications/ereignisse.js:1636-1662 ) : « ma:<id> » nommé, ou « ma:* » (tout le monde) si aucun Mitarbeiter choisi — décision de Proprietaire, n°425 : « alle » veut dire tout le monde."
   },
   {
    "anker": "verwaltung-schulung-bezahlt",
@@ -3605,7 +3605,7 @@
     "materialRepository.vorschlagEntscheiden"
    ],
    "quand": "Le radar ( materialVorschlaege ) propose de lui-même : une Rückgabe überfällig à réclamer, un réapprovisionnement sous le seuil, une sortie planifiée pas encore bookée en QR.",
-   "etappen": "Onglet « 🤖 Vorschläge » (badge = nombre ouvert) — chaque carte : titre, détail, priorité, porteurs actuels (pour rueckgabe_faellig), une action de contact directe par porteur. « Übernehmen »/« ✓ [type] » : pour rueckgabe_faellig ou ausgeben_geplant, ouvre directement le MaterialAktionSheet pré-rempli (Baustelle, Menge) — la Bewegung n'est bookée qu'au bout de la procédure QR complète, jamais en un clic aveugle. Pour nachbestellen, une simple confirmation trace la décision (aucun mouvement de stock — « la décision suffit »). « ✕ Ablehnen » exige un motif (« Warum? Was korrigierst du? ») → porte materialRepository.vorschlagEntscheiden({vorschlag,status:\"abgelehnt\",wer,notiz}) (repository.js:356). La décision est tracée AU JOURNAL UNIVERSEL (03.09.2026, corrigée par Wilfrid) : logEreignis({aktion:\"vorschlag_entschieden\",vorher:ancien statut,nachher:nouveau,grund}) ."
+   "etappen": "Onglet « 🤖 Vorschläge » (badge = nombre ouvert) — chaque carte : titre, détail, priorité, porteurs actuels (pour rueckgabe_faellig), une action de contact directe par porteur. « Übernehmen »/« ✓ [type] » : pour rueckgabe_faellig ou ausgeben_geplant, ouvre directement le MaterialAktionSheet pré-rempli (Baustelle, Menge) — la Bewegung n'est bookée qu'au bout de la procédure QR complète, jamais en un clic aveugle. Pour nachbestellen, une simple confirmation trace la décision (aucun mouvement de stock — « la décision suffit »). « ✕ Ablehnen » exige un motif (« Warum? Was korrigierst du? ») → porte materialRepository.vorschlagEntscheiden({vorschlag,status:\"abgelehnt\",wer,notiz}) (repository.js:356). La décision est tracée AU JOURNAL UNIVERSEL (03.09.2026, corrigée par Proprietaire) : logEreignis({aktion:\"vorschlag_entschieden\",vorher:ancien statut,nachher:nouveau,grund}) ."
   },
   {
    "anker": "material-nicht-angekommen",
@@ -4127,7 +4127,7 @@
     "notificationsRepository.sendeAlle",
     "notificationsRepository.raeumeAuf"
    ],
-   "quand": "en tâche de fond, sans clic — la sentinelle qui répond directement à la question de Wilfrid « un TÜV qui expire, ce qu'il bloque ».",
+   "quand": "en tâche de fond, sans clic — la sentinelle qui répond directement à la question de Proprietaire « un TÜV qui expire, ce qu'il bloque ».",
    "etappen": "FuhrparkWaechter (monté globalement, App.jsx:2544 ) parcourt les véhicules NON stillgelegt et calcule leurs paliers via tuevMeldungStufen ( logic.js:889 ) — trois seuils 60/30/7 jours, ids déterministes fz-tuev:<fzId>:<stufe> pour ne jamais spammer. Un TÜV déjà expiré n'ouvre pas les trois paliers à la fois — un seul, le plus urgent (correction Q59, 02.09). Envoi en lot ( notificationsRepository.sendeAlle ) à dispo:fuhrpark et dispo:chefin ; titre « TÜV ist ABGELAUFEN » (priorité kritisch ), « TÜV läuft JETZT ab » (≤7 j, kritisch ), ou « TÜV-Termin planen » ( hoch / normal ) — cible {view:\"fzwartung\"} . Sortie automatique : un TÜV renouvelé ou un véhicule mis stillgelegt retire ses propres relances ( notificationsRepository.raeumeAuf , n°266)."
   },
   {
@@ -4351,7 +4351,7 @@
    "tore": [
     "kraftstoffRepository.anfrageWiederOeffnen"
    ],
-   "quand": "Une Anfrage refusée s'avère justifiée après tout — Silke a mal lu la Schicht, le motif du MA arrive après coup dans le chat, une erreur de nom. Jusqu'au 04.09.2026, une décision tranchée était définitive (« ce n'est pas possible de WIEDER BEARBEITEN quelque chose de déjà tranché », Wilfrid 02h40) — cette porte répare ce défaut nommé.",
+   "quand": "Une Anfrage refusée s'avère justifiée après tout — Silke a mal lu la Schicht, le motif du MA arrive après coup dans le chat, une erreur de nom. Jusqu'au 04.09.2026, une décision tranchée était définitive (« ce n'est pas possible de WIEDER BEARBEITEN quelque chose de déjà tranché », Proprietaire 02h40) — cette porte répare ce défaut nommé.",
    "etappen": "Sur la carte tranchée (statut abgelehnt ) : bouton « ↩ Entscheidung zurücknehmen » (composant RevisionKnopf générique, sept fois réutilisé dans ce module — src/modules/kraftstoff/components/RevisionKnopf.jsx). Un champ « Grund (Pflicht) » s'ouvre ; « ↩ Wieder öffnen » reste désactivé sans motif. Porte kraftstoffRepository.anfrageWiederOeffnen({anfrageId,grund,rolle,schreibRechte}) (src/modules/kraftstoff/repository.js:1091-1125). Elle écrit status:\"eingereicht\" (retour exact au chemin de antraege : « abgelehnt → pruefung ») et ablehnungsgrund:null — mais n'efface RIEN : elle ajoute une entrée dans revisionen[] (aktion, vorher, nachher, grund, akteur, ts) qui reste lisible sous la carte pour toujours. Trace : Verlauf anfrage_wieder_geoeffnet , « Anfrage wieder geöffnet » (src/modules/verlauf/aktionen.js:395). Cloche ma:<maId> — id déterministe ks-anfrage-revision:<id> (remplace l'ancienne annonce, ne la double pas), « Deine Kraftstoff-Anfrage wird erneut geprüft »."
   },
   {
@@ -4827,7 +4827,7 @@
     "unterkunftRepository.belegen"
    ],
    "quand": "Un salarié (ou un nom libre) part sur un chantier lundi et doit dormir dans une maison de l'entreprise pour la semaine.",
-   "etappen": "Écran Unterkünfte, carte de la maison, + einquartieren — nom (libre, matché à un Mitarbeiter connu par gleicherName ), von/bis, lit (select parmi bettenListe(u) ). Commande unterkunftZuordnen ( befehle.metier.js:165-203 ) — rechte.fehler(\"unterkunft\", drole) , puis pruefen (unterkunftId, nom ou maId, von tous requis). Porte unterkunftRepository.belegen(id, {maId, name, von, bis, bett}, akteur) ( repository.js:214-313 ). Calcule bettKonflikte (même lit, mêmes nuits, dans CETTE maison) et hausKonflikte (même personne, mêmes nuits, dans une AUTRE maison — S53) — les deux sont des AVERTISSEMENTS, jamais un refus (règle 15 confirmée par Wilfrid le 04.09). Écrit la Belegung dans state:unterkunft . Trace aktion:\"belegt\" → « Belegt » ( aktionen.js:104 ) ; si conflit de lit, une deuxième ligne aktion:\"bett_doppelt_belegt\" → « Bett doppelt belegt (Hinweis) » ( aktionen.js:605 ) ; si conflit de maison, aktion:\"haus_doppelt_belegt\" (pas de libellé dédié — repli littéral « haus doppelt belegt »). Cloches : si maId connu, « Unterkunft zugewiesen » au Mitarbeiter ( typ:\"unterkunft_zugewiesen\" , priorité wichtig, avec l'adresse) ; sinon « Belegung ohne Mitarbeiter-Konto » à trois profils ( UNTERKUNFT_BELEGUNG_EMPFAENGER=[\"unterkunft\",\"verwaltung\",\"einsatzleiter\"] , repository.js:1353 ) ; en cas de conflit de lit, « Bett doppelt belegt: <maison> » (wichtig) au profil Unterkunft ; en cas de conflit de maison, « Zweimal Miete für denselben Kopf: <nom> » (wichtig) au profil Unterkunft (S53, repository.js:753-770 )."
+   "etappen": "Écran Unterkünfte, carte de la maison, + einquartieren — nom (libre, matché à un Mitarbeiter connu par gleicherName ), von/bis, lit (select parmi bettenListe(u) ). Commande unterkunftZuordnen ( befehle.metier.js:165-203 ) — rechte.fehler(\"unterkunft\", drole) , puis pruefen (unterkunftId, nom ou maId, von tous requis). Porte unterkunftRepository.belegen(id, {maId, name, von, bis, bett}, akteur) ( repository.js:214-313 ). Calcule bettKonflikte (même lit, mêmes nuits, dans CETTE maison) et hausKonflikte (même personne, mêmes nuits, dans une AUTRE maison — S53) — les deux sont des AVERTISSEMENTS, jamais un refus (règle 15 confirmée par Proprietaire le 04.09). Écrit la Belegung dans state:unterkunft . Trace aktion:\"belegt\" → « Belegt » ( aktionen.js:104 ) ; si conflit de lit, une deuxième ligne aktion:\"bett_doppelt_belegt\" → « Bett doppelt belegt (Hinweis) » ( aktionen.js:605 ) ; si conflit de maison, aktion:\"haus_doppelt_belegt\" (pas de libellé dédié — repli littéral « haus doppelt belegt »). Cloches : si maId connu, « Unterkunft zugewiesen » au Mitarbeiter ( typ:\"unterkunft_zugewiesen\" , priorité wichtig, avec l'adresse) ; sinon « Belegung ohne Mitarbeiter-Konto » à trois profils ( UNTERKUNFT_BELEGUNG_EMPFAENGER=[\"unterkunft\",\"verwaltung\",\"einsatzleiter\"] , repository.js:1353 ) ; en cas de conflit de lit, « Bett doppelt belegt: <maison> » (wichtig) au profil Unterkunft ; en cas de conflit de maison, « Zweimal Miete für denselben Kopf: <nom> » (wichtig) au profil Unterkunft (S53, repository.js:753-770 )."
   },
   {
    "anker": "unterkunft-belegung-datum",

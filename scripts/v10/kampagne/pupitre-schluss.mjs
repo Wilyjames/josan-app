@@ -113,7 +113,7 @@ function outil(fichier, args, env = {}, { direct = false } = {}) {
 
 /** 25.09.2026 — POURQUOI CE N EST PLUS `process.exit(3)`.
  *
- *  MESURÉ sur le poste de Wilfrid, au refus du sol : après le message utile,
+ *  MESURÉ sur le poste de Proprietaire, au refus du sol : après le message utile,
  *  la console rendait « Assertion failed: !(handle->flags & UV_HANDLE_CLOSING),
  *  file src\win\async.c, line 94 ». C est libuv qui abandonne quand on sort du
  *  processus pendant qu un de ses tuyaux se ferme encore — ceux de `spawnSync`,

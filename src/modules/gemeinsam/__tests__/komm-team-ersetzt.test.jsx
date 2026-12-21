@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM — Wilfrid : « tu remplaces Showroom et Mitteilungen par Team ; le reste
+// 08.11.2026 · KOMM — Proprietaire : « tu remplaces Showroom et Mitteilungen par Team ; le reste
 // (WhatsApp, Bestätigungen, Durchführung, Abwesenheiten) reste la version en ligne », puis
 // (00:42Z) « bon, Anträge peut rester également » : Anträge garde SA carte et son écran de prod.
 // Banc : la bande Kommunikation montre 6 cartes ; Mitteilungen s'ouvre comme onglet de Team ;
@@ -14,7 +14,7 @@ import { DISPO_ALLOW } from "../../../lib/roles.js";
 const NAV_PROD = [["KOMMUNIKATION", [["showroom", "Team"], ["wa", "WhatsApp"], ["unbest", "Bestätigungen"], ["durchfuehrung", "Durchführung"], ["msgs", "Mitteilungen"], ["antr", "Anträge"], ["abwesenheiten", "Abwesenheiten"]]]];
 const navFuer = (allow) => [["KOMMUNIKATION", NAV_PROD[0][1].filter(([v]) => allow.includes(v))]];
 
-// ORDRE DE WILFRID 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace ». Mitteilungen n'est plus ni carte, ni onglet de
+// ORDRE DE PROPRIETAIRE 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace ». Mitteilungen n'est plus ni carte, ni onglet de
 // Team, ni entrée du menu. Audit de parité (A, 09.11) : rien ne se perd — la file des Anfragen, le Baustellen-Chat, le Posteingang des
 // Abteilungen, les Nachrichten MA↔Dispo (MsgsView) et le Schwarzes Brett vivent dans Team (09.11 : rendus par Team lui-même, plus de portail d'App), et toute cible
 // {view:"msgs"} ouvre Team › Anfragen. Les bancs ci-dessous gardent ce qu'ils protégeaient : 6 cartes, Team en tête, Anträge à sa place.
@@ -26,7 +26,7 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
     expect(s.glieder.find((g) => g.view === "antr").label).toBe("Anträge");
     expect(s.team == null).toBe(true);
   });
-  it("sur showroom : carte Team active, plus d'onglets « Chats · Mitteilungen » (ordre de Wilfrid 08.11 23:52Z)", () => {
+  it("sur showroom : carte Team active, plus d'onglets « Chats · Mitteilungen » (ordre de Proprietaire 08.11 23:52Z)", () => {
     const s = zentraleSicht("showroom", NAV_PROD);
     expect(s.glieder.find((g) => g.view === TEAM_KOPF).an).toBe(true);
     expect(s.glieder.filter((g) => g.an)).toHaveLength(1);
@@ -46,7 +46,7 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
     expect(app).not.toContain('["msgs","Mitteilungen"');
     expect(app).toMatch(/if\(sitzung\.ansicht==="msgs"&&allow\.includes\("showroom"\)\)\{setView\("showroom"\);setAnfrAuf\(n=>n\+1\);\}/);
     const team = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    // 09.11 (Wilfrid : « dans Team tout l'ancien système doit disparaître… tout ce qui est communication ne doit plus utiliser l'ancien
+    // 09.11 (Proprietaire : « dans Team tout l'ancien système doit disparaître… tout ce qui est communication ne doit plus utiliser l'ancien
     //  système ») : Team › Anfragen n'accueille PLUS le portail de la MitteilungenZentrale ; la file est rendue par Team lui-même.
     expect(team).not.toMatch(/ref=\{anfr\}/);
     expect(team).toMatch(/panel === "anfr"\) links = <Suspense fallback=\{null\}><AnfragenRubrik /);
@@ -90,7 +90,7 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
 const kinder = (el) => { const c = el && el.props ? el.props.children : null; return (Array.isArray(c) ? c.flat(Infinity) : [c]).filter((x) => x && typeof x === "object"); };
 const finde = (el, test, aus = []) => { if (!el || typeof el !== "object") return aus; if (test(el)) aus.push(el); for (const k of kinder(el)) finde(k, test, aus); return aus; };
 
-describe("KOMM · ZentraleBand : plus d'onglets Team (ordre de Wilfrid 08.11 23:52Z)", () => {
+describe("KOMM · ZentraleBand : plus d'onglets Team (ordre de Proprietaire 08.11 23:52Z)", () => {
   it("sur Team : 6 cartes, Team active, ni « Chats · Mitteilungen » ni onglet msgs ; un clic de carte passe par go(view)", () => {
     const appels = [];
     const baum = ZentraleBand({ view: "showroom", nav: NAV_PROD, go: (v) => appels.push(v) });
@@ -120,7 +120,7 @@ describe("KOMM · K1 — rien au-dessus du chat Team", () => {
     expect(src).toContain("view === TEAM_KOPF) return null;");
   });
   it("TeamChat ne pose plus ni bandeau ni Gruppen au-dessus du chat : ils vont dans la liste", () => {
-    // KOMM-DESIGN (maquette de Wilfrid, 08.11) : TeamChat ne rend que l'écran de la maquette ; le bandeau
+    // KOMM-DESIGN (maquette de Proprietaire, 08.11) : TeamChat ne rend que l'écran de la maquette ; le bandeau
     // des notifications est le .banner de la colonne liste, les groupes sont des lignes de la liste.
     const src = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
     expect(src).toMatch(/return \(\s*<KommTeam /);

@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL INTÉGRÉ · LA VISITE D'UN ÉCRAN. (05.11.2026, phase 2 ; ordre de
-//  Wilfrid : « le système de tutorium doit être actualisé... ça ne doit pas
+//  Proprietaire : « le système de tutorium doit être actualisé... ça ne doit pas
 //  être un module séparé mais un tutoriel qui vit sur chaque écran et qui
 //  peut être activable sur chaque écran ».)
 //
@@ -275,7 +275,7 @@ export function gueltigerSchritt(schritte, ab, richtung = 1, sichtbar = () => tr
 //  une fois sur un écran pour un profil, il s'éteint ; la visite reste
 //  ouverte à tout moment par le bouton. Rien ne se lance de soi-même.
 // ------------------------------------------------------------
-export const ANGEBOTEN_SEITEN_KEY = "josan:tutorial:angeboten-seiten";
+import { ANGEBOTEN_SEITEN_KEY } from "./schluessel.js"; export { ANGEBOTEN_SEITEN_KEY };
 
 function angebotenLesen(speicher) {
   if (!speicher || typeof speicher.getItem !== "function") return null;

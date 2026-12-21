@@ -3,7 +3,7 @@
 //  Le programme local qui INSTRUIT : il compile le digest d'orientation
 //  (l'état du système en une page calculée, plus jamais dix minutes de
 //  relecture de registres) et l'inventaire de la PRÉ-PHASE CORRECTIONS
-//  (les lignes OPEN de la file v6 gelée : la décision a de Wilfrid, le
+//  (les lignes OPEN de la file v6 gelée : la décision a de Proprietaire, le
 //  28.08 : toutes les corrections finies avant la Campagne Zéro).
 //
 //  Zéro token, zéro jugement : le Greffier mesure et classe, le
@@ -110,7 +110,7 @@ const direJson = (obj) => {
       // journalisait « rien a juger, sommeil 5 min », exactement comme une
       // file momentanement vide. La campagne pouvait donc s'achever sans
       // que personne, jamais, ne l'apprenne — alors que c'est l'instant
-      // que Wilfrid attend pour decider du reset final.
+      // que Proprietaire attend pour decider du reset final.
       direJson({ typ: "nichts", beendet: true,
         grund: "plus aucun Revier a mesurer, et l'epreuve finale des migrations est SEC" });
       process.exit(0);
@@ -313,7 +313,7 @@ try {
 const stand = lireJson("docs/AUTOPILOT/V10/VORPHASE-STAND.json") || {};
 let v = `# V10 · LA PRÉ-PHASE CORRECTIONS (générée le ${jour})
 
-Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
+Décision de Proprietaire (28.08, verbatim) : « a) toutes les corection a
 faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
 Cet inventaire est MÉCANIQUE : les lignes OPEN de la file v6 gelée,
 dans l'ordre du danger. Chaque ligne se travaille sous la discipline
@@ -348,7 +348,7 @@ PRÉ-PHASE CORRECTIONS : ${ouvertes.length} lignes ouvertes héritées de la v6
 modifiés non commités dans l'arbre :
 ${adoption.map((f) => "  " + f).join("\n") || "  (arbre propre)"}
 
-FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
+FICHIERS DE PROPRIETAIRE, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
 
 L'ORDRE DU CHANTIER : ① le Greffier (cette page) · ② la pré-phase
@@ -360,7 +360,7 @@ mesure, 245 défauts rapportés dont 112 graves (73 CONFIRMÉS, registre
 K-1452..K-1524 ; 39 réfutés) ; le dossier des règles K-1525 est CLOS par
 K-1542 ; 45 agents en ont réparé 194 et refusé 37 faute de producteur
 (bancs devenus SAINS) ; puis 42 agents, un par banc : 146 preuves
-réparées, 39 saines, 13 laissées debout, 31 questions de règle. Wilfrid a
+réparées, 39 saines, 13 laissées debout, 31 questions de règle. Proprietaire a
 répondu EN BLOC et 15 agents ont posé les 31 règles le matin du 03.09
 (migrations 20260903031700 / 090000 / 091000 / 092000, garde à 57, empreinte
 des droits e1334423811b). Détail : AGENTEN-BILAN-2026-09-02.md,
@@ -398,7 +398,7 @@ VII/VIII du dossier AVANT de jouer une rubrique. Les 31 règles sont
 POSÉES — une sonde qui mesure encore la règle d'hier ne rapporte pas un
 défaut, elle rapporte son propre retard.
 
-LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
+LES CINQ DÉCISIONS DE DOCTRINE de Proprietaire (concept, ch. 15) restent
 ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la
 Beweisrunde, horizon de la Morgenlage, environnement d'essai jetable,
 approbation du référentiel de l'Œil (posée le 28.08, à confirmer).

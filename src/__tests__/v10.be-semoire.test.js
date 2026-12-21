@@ -43,7 +43,7 @@ import {
   letzterVerdikt, registerDa,
 } from "../../scripts/v10/kampagne/be-lauf.mjs";
 // 24.09.2026 — le contrat des semences Kraftstoff qui PORTENT un justificatif
-// (decision de Wilfrid, 14 h). Module sans effet a l import : des fonctions
+// (decision de Proprietaire, 14 h). Module sans effet a l import : des fonctions
 // pures, et deux fonctions qui ne s executent que DANS la page.
 import {
   KS_SAAT_KETTEN, KS_SAAT_ENTSCHEIDER, KS_SAAT_VERBRAUCHER, ksSaatMarke, ksKetteToken, ksBelegEtikett,
@@ -55,6 +55,8 @@ const RACINE = join(ICI, "..", "..");
 const PLAN = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "BE-PLAN.json"), "utf8"));
 const LOTS = join(RACINE, "scripts", "v10", "schirm", "proben", "be");
 const TABLE = semoireLesen();
+// n°66 (C3 NP-1220) : un NOM de paie (« lohn » n'importe où, toute casse, et les fichiers de paie nommés) — jamais ouvert.
+const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
 
 const profilVon = new Map(PLAN.zeilen.map((z) => [z.anker, z.profil]));
 const zeilenVon = (profil) => PLAN.zeilen.filter((z) => z.profil === profil).sort((a, b) => (a.pdf || 0) - (b.pdf || 0));
@@ -105,13 +107,16 @@ describe("① la table des semoirs nomme des ancres du plan", () => {
 
   it("chaque preuve cite un lot qui existe", () => {
     const fautes = [];
+    let paieAusgeschlossen = 0;   // n°66 (C3 NP-1220) : une preuve dont le CHEMIN est un nom de paie n'est jamais ouverte (exclue par le nom, comptée)
     const alle = [...TABLE.semoire.map((e) => [e.semoir, e.beweis]), ...TABLE.saat.map((s) => [`${s.profil}:${s.nom}`, s.beweis || []])];
     for (const [wer, beweise] of alle) for (const b of beweise) {
       const m = /^(scripts\/[^:]+\.mjs):\d+/.exec(b);
       if (!m) { fautes.push(`${wer} : preuve sans fichier:ligne — ${b}`); continue; }
+      if (PAIE_NOM.test(m[1])) { paieAusgeschlossen++; continue; }
       try { readFileSync(join(RACINE, m[1])); } catch { fautes.push(`${wer} : ${m[1]} n existe pas`); }
     }
     expect(fautes).toEqual([]);
+    expect(paieAusgeschlossen, "preuves de paie exclues par le nom (limite déclarée, n°66)").toBe(7);
   });
 });
 
@@ -231,20 +236,24 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
 
   it("chaque semoir SAAT est exporte par un lot de son profil, et ne porte pas le nom d une ancre", () => {
     const fautes = [];
+    const saatPaie = [];
     for (const s of TABLE.saat) {
       if (!PROFILE.includes(s.profil)) { fautes.push(`${s.profil}:${s.nom} : profil inconnu du plan`); continue; }
       if (profilVon.has(s.nom)) fautes.push(`${s.profil}:${s.nom} : c est le nom d une ANCRE du plan`);
-      const traeger = readdirSync(LOTS).filter((f) => f.startsWith(`${s.profil}-`) && f.endsWith(".mjs")).filter((f) => {
+      // n°66 (C3 NP-1220) : un lot dont le NOM est de la paie n'est jamais ouvert (exclu par le nom AVANT la lecture). Une semence
+      // dont le profil est un nom de paie ne peut avoir que des porteurs de paie : NON PROUVÉE (paie), comptée, jamais « verte ».
+      const traeger = PAIE_NOM.test(s.profil) ? (saatPaie.push(s.profil), null) : readdirSync(LOTS).filter((f) => !PAIE_NOM.test(f)).filter((f) => f.startsWith(`${s.profil}-`) && f.endsWith(".mjs")).filter((f) => {
         const t = readFileSync(join(LOTS, f), "utf8");
         const i = t.indexOf("export const SAAT");
         return i >= 0 && t.indexOf(`"${s.nom}"`, i) > i;
       });
-      if (!traeger.length) fautes.push(`${s.profil}:${s.nom} : aucun lot be/${s.profil}-*.mjs n exporte SAAT["${s.nom}"]`);
+      if (traeger && !traeger.length) fautes.push(`${s.profil}:${s.nom} : aucun lot be/${s.profil}-*.mjs n exporte SAAT["${s.nom}"]`);
       if (s.wann != null && !["nach-vorspiel", "ende", "umspieler"].includes(s.wann)) fautes.push(`${s.profil}:${s.nom} : wann « ${s.wann} » inconnu`);
       for (const p of s.fuer || []) if (!PROFILE.includes(p)) fautes.push(`${s.profil}:${s.nom} : fuer « ${p} » n est pas un profil du plan`);
       expect(String(s.warum || "").length, `${s.nom} : warum vide`).toBeGreaterThan(20);
     }
     expect(fautes).toEqual([]);
+    expect(saatPaie.length, "semences du profil de paie, NON PROUVÉES (paie) — limite déclarée, n°66").toBe(2);
   });
 
   it("l ordre du conducteur : menages, be-hub, lnb-boxen, material-stornokasten, ziel-el, aufgabe-gestern, kraftstoff-saat, material-uebergabe-saat, ma-uebergabe-saat, lohnabrechnung-m01 puis la Freigabe-Probe et la Klärung du moyeu apres le Vorspiel ; en fin de tour les retraits, lnb-boxen-abbau, les deux retraits material, puis be-hub-abbau en dernier ; les semoirs de rejeu a aucun des deux moments", () => {
@@ -689,7 +698,7 @@ describe("⑨ le consommateur d aufgabe-gestern lit la cloche DEPLIEE et ne touc
 // ============================================================
 //  ⑩ 24.09.2026, 14 h — LA SEMENCE KRAFTSTOFF PORTE SON JUSTIFICATIF.
 //
-//  DECISION DE WILFRID (reco n°⑨ de la fenetre Gate Sweep). Les semences du
+//  DECISION DE PROPRIETAIRE (reco n°⑨ de la fenetre Gate Sweep). Les semences du
 //  semoir `SAAT["kraftstoff-saat"]` partaient NUES. Sans piece jointe, la garde
 //  du Leitstand `dateiGeprueft` vaut `[].every(...)`, c est-a-dire VRAI : elle
 //  est levee D OFFICE, « ✓ Annehmen » et « ✕ Ablehnen » sont ouverts sans que
@@ -1223,7 +1232,9 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
     //  qu avant, pas moins — aucune mise a vide, aucun seuil relache.
     // ------------------------------------------------------------
     expect(ANFRAGE, "les pieces sont enregistrees AVANT l envoi de l Anfrage")
-      .toMatch(/await saveFile\([^)]*\);[\s\S]{0,300}await kraftstoff\.einreichen\(\{/);
+      // HOTFIX TANKBELEG 07.12 (H4) : les pieces passent par `dateienAblegen` (le motif de fotoAnhang :
+      // reseau faible → file hors ligne des fichiers) — toujours AVANT `einreichen`, sous les memes ids.
+      .toMatch(/await dateienAblegen\(dateiIds, dateien\);[\s\S]{0,600}await kraftstoff\.einreichen\(\{/);
     expect(ANFRAGE, "et leurs ids ne sont plus frappes a chaque tentative")
       .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
   });

@@ -35,6 +35,7 @@ import {
 } from "../modules/dokumentation/logic.js";
 import { SCHREIB_BEREICHE, DROLE_LABEL, STATS_BASE, DISPO_ALLOW, unentziehbar } from "../lib/roles.js";
 import { AKTION_LABEL } from "../modules/verlauf/aktionen.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 // 13.09.2026 — CE BANC NE PASSAIT QUE DANS UN SEUL MODE DE CHECKOUT.
@@ -54,7 +55,7 @@ const GLOCKE_KNOPF = src("../modules/notifications/components/NotificationBell.j
 const VORSCHAU = src("../components/DateiVorschau.jsx");
 const VERLAUF = src("../modules/verlauf/components/VerlaufView.jsx");
 const SUCHE = src("../lib/konsequenzen.js");
-const APP = src("../legacy/App.jsx");
+const APP = quelle();
 const BAUSTELLE = src("../modules/dateien/components/BaustellenPostfach.jsx");
 const FUHRPARK = src("../modules/fuhrpark/components/FuhrparkBereich.jsx");
 const PDF = src("../lib/export/pdf.js");
@@ -139,7 +140,7 @@ describe("② chaque libellé de document attendu par les recettes existe dans l
     // (repository.js) : le mot doit être dans l'un des deux, jamais inventé.
     const codeDerPiece = REGEL + "\n" + PORTE;
     // 12.09.2026 — « spalteAbgerechnet » SORT de cette liste : la pièce ne
-    // nomme plus la colonne (ordre de Wilfrid). Le mot vit toujours, mais sur
+    // nomme plus la colonne (ordre de Proprietaire). Le mot vit toujours, mais sur
     // l'ÉCRAN de saisie — c'est là qu'on remplit la case, et le banc le vérifie
     // plus bas, au ⑫.
     for (const k of ["abschnittEinsatz", "abschnittVerlauf", "kpiVorgaenge", "kpiArchiv",
@@ -160,7 +161,7 @@ describe("② chaque libellé de document attendu par les recettes existe dans l
   });
 
   it("LA COLONNE SE NOMME SUR L'ÉCRAN, JAMAIS DANS LA PIÈCE", () => {
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document
+    // 12.09.2026, ordre de Proprietaire : « ça ne doit pas sortir sur le document
     // PDF ou sur un commentaire que tu as pris le nom dans la colonne
     // "abgerechnet als" ». L'écran de saisie, lui, doit la nommer : c'est la
     // case qu'on remplit.
@@ -517,7 +518,7 @@ describe("⑨ la ligne « Dokumentation » de la matrice, telle que rz-dok-recht
     expect(WORTE.rechteStandardRollen).toHaveLength(15);
   });
 
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
   it("les profils inamovibles sont ceux que la porte protège", () => {
     expect(WORTE.rechteUnentziehbar)
       .toEqual(unentziehbar("dokumentation").map((r) => DROLE_LABEL[r]));
@@ -615,7 +616,7 @@ describe("⑪ chaque recette est de la forme du contrat (REZEPTE §4)", () => {
 //  11.09.2026 au soir — reprise. Le premier lauf n'avait pas d'aperçu parce
 //  que la campagne n'a JAMAIS rempli « Abgerechnet als » (420 cellules du
 //  plan, 162 gemeldet, 0 abgerechnet) et que le tableau du document ne liste
-//  que les Schichten qui la portent. DÉCISION DE WILFRID (17 h 40, deux fois) :
+//  que les Schichten qui la portent. DÉCISION DE PROPRIETAIRE (17 h 40, deux fois) :
 //  « la personne effective se lit sur la colonne abgerechnet als », aucun repli
 //  sur « gemeldet ». La recette POSE donc la colonne à l'écran avant de
 //  documenter. Ce banc verrouille les quatre sélecteurs de ce geste, et la
@@ -625,7 +626,7 @@ describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
   const EL = REZEPTE.einsatzleiter;
 
   it("le nom cité vient de « ab », le déclaré quand la case est vide, et le « gm » est jeté", () => {
-    // 12.09.2026, sur reprise de Wilfrid : la case vide vaut « wie gemeldet »
+    // 12.09.2026, sur reprise de Proprietaire : la case vide vaut « wie gemeldet »
     // (c'est le mot que l'écran y écrit). Plus aucune Schicht n'est écartée ;
     // seul le REMPLACÉ reste hors du document.
     expect(REGEL, "le nom retenu : la case, sinon le déclaré").toContain("const nameVon = (e) => clean(e.ab) || clean(e.gm);");

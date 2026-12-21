@@ -75,7 +75,7 @@ export function zielAnsicht(block, tag) {
  * @param {number} von    le jour source, 0..6
  * @param {number} nach   le jour cible, 0..6
  * @param {{modus?:string, teile?:{infos?:boolean,team?:boolean,material?:boolean}}} opts
- * @returns {{block:object, kopiert:{infos:boolean,personen:number,material:number}} | {refus:{code:string}}}
+ * @returns {{block:object, kopiert:{infos:boolean,personen:number,material:number}, entfernt:object[]} | {refus:{code:string}}}
  */
 export function tagDuplizieren(block, von, nach, opts = {}) {
   if (von === nach) return { refus: { code: "gleicher_tag" } };
@@ -106,6 +106,17 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
   const ueber = modus !== DUP_MODUS.ERGAENZEN;
   const Z = b.days[nach] || (b.days[nach] = {});
   const kopiert = { infos: false, personen: 0, material: 0 };
+  // FAUTE-A2-plan-06 (audit 13.11) : la personne que l'écrasement RETIRE de la case
+  // cible est rendue (`entfernt`, même forme que `aenderungUebertragen`) pour que
+  // l'écran la prévienne (`meldeEntfernt`), comme tout autre retrait du plan.
+  const entfernt = [];
+  const personVon = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
+  const idVon = (z) => clean(z && z.abgerechnet) ? clean(z && z.abMaId) : clean(z && z.maId);
+  const gleichePerson = (a, c) => { const ia = idVon(a), ic = idVon(c);
+    return ia && ic ? ia === ic : personVon(a).toLowerCase() === personVon(c).toLowerCase(); };
+  const merkeEntfernt = (pi, z) => { if (!personVon(z)) return;
+    entfernt.push({ pi, gemeldet: clean(z.gemeldet), abgerechnet: clean(z.abgerechnet),
+      maId: clean(z.maId), abMaId: clean(z.abMaId) }); };
 
   if (t.infos) {
     if (ueber || leer(b.titles[nach])) b.titles[nach] = qTitel;
@@ -159,12 +170,14 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
         // devient la même ligne vide (les quatre champs de base, sans
         // identifiant ni surcharge que personne n'a posés).
         if (ueber && zHat) {
+          merkeEntfernt(i, z);
           for (const f of PERSON_FELDER) delete z[f];
           Object.assign(z, { funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
         }
         continue;
       }
       if (!ueber && zHat) continue;
+      if (personVon(z) && !gleichePerson(z, q)) merkeEntfernt(i, z);
       for (const f of PERSON_FELDER) { if (q[f] !== undefined) z[f] = q[f]; else delete z[f]; }
       kopiert.personen += (clean(q.gemeldet) || clean(q.abgerechnet)) ? 1 : 0;
     }
@@ -172,16 +185,20 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
 
   if (t.material) {
     if (!Array.isArray(b.mat)) b.mat = [];
-    if (ueber) b.mat = b.mat.filter((m) => !(m && Number(m.tag) === Number(nach)));
+    // FAUTE-A2-plan-10 : écraser ne retire que le matériel PRÉVU du jour ; une
+    // ligne déjà sortie ou scannée (status non vide) est du vécu, elle reste,
+    // et la source ne la double pas.
+    if (ueber) b.mat = b.mat.filter((m) => !(m && Number(m.tag) === Number(nach) && !clean(m.status)));
+    // Après ce filtre, en écrasant, `da` ne garde que les noms vécus.
     const da = new Set(b.mat.filter((m) => m && Number(m.tag) === Number(nach)).map((m) => clean(m.name).toLowerCase()));
     for (const m of qMat) {
-      if (!ueber && da.has(clean(m.name).toLowerCase())) continue;
+      if (da.has(clean(m.name).toLowerCase())) continue;
       // L'état d'un matériel (sorti, scanné) est du vécu : il ne suit pas.
       b.mat.push({ ...m, tag: nach, status: "" });
       kopiert.material++;
     }
   }
-  return { block: b, kopiert };
+  return { block: b, kopiert, entfernt };
 }
 
 /**

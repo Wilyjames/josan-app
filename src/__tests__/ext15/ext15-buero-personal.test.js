@@ -38,6 +38,7 @@ import { kategorienJeMaBauer } from "../../modules/lohn/components/LohnBereich.j
 import { namenEintraege, namenAufloesen } from "../../modules/einsatzsteuerung/namen.js";
 import { ABSCHLUSS_KEY } from "../../modules/abschluss/repository.js";
 import { datevPnrPrueflisteBuero } from "../../lib/datevPersonalnr.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -147,7 +148,7 @@ describe("② Büro-Personal fehlt in den Baustellen-Abläufen — bestehende Ei
   });
 
   it("Schirme : jede Baustellen-Auswahl geht durch den Filter (Quelltext)", () => {
-    const app = src("../../legacy/App.jsx");
+    const app = quelle();
     expect(app).toContain("const maNames=baustellenPersonal(data.stammdaten.mitarbeiter)");
     expect(app).toContain("const ersatz=dd?baustellenPersonal(data.stammdaten.mitarbeiter||[])");
     // 04.11.2026 · AUD-D16-G5-012 : la carte des catégories de la sous-vue Lohn-Monat vient du module (une seule porte).
@@ -171,7 +172,7 @@ describe("② Büro-Personal fehlt in den Baustellen-Abläufen — bestehende Ei
   });
 
   it("Heute / LN / Kraftstoff : einsatzbasiert — ohne Einsatz erscheint der Büro-MA nicht (Regression)", () => {
-    const app = src("../../legacy/App.jsx");
+    const app = quelle();
     // « HEUTE IM EINSATZ » listet `heute` — die Einsätze des Tages, nie die Fichen.
     expect(app).toMatch(/heute\.length\?heute\.map\(\(e,i\)=>/);
     expect(src("../../modules/kraftstoff/components/KraftstoffLeitstand.jsx")).not.toMatch(/mitarbeiter\.map\(/);
@@ -206,7 +207,7 @@ describe("③ Umstellung Baustelle ↔ Büro : Verlauf, Sperre im geschlossenen 
     });
   }
 
-  it("lohn (ordre Wilfrid 28.10) stellt um ; ein Profil ohne Stammdaten- und Lohn-Recht nicht", async () => {
+  it("lohn (ordre Proprietaire 28.10) stellt um ; ein Profil ohne Stammdaten- und Lohn-Recht nicht", async () => {
     expect((await einsatzbereichSetzen({ sd, maId: "b1", ziel: "buero", ab: "2026-11-01", mutiere, drole: "lohn" })).ok).toBe(true);
     const r = await einsatzbereichSetzen({ sd, maId: "b1", ziel: "baustelle", ab: "2026-11-01", mutiere, drole: "statistiker" });
     expect(r.ok).toBe(false);
@@ -311,7 +312,7 @@ describe("⑥ Öffnen = 0 Schreibungen ; der Schirm nach Rolle", () => {
     expect(await html("statistiker")).toBe("");
   });
   it("Stammdaten-Fiche und Lohn › Büro tragen die Schirme (Quelltext, App.jsx zeilenneutral)", () => {
-    const app = src("../../legacy/App.jsx");
+    const app = quelle();
     expect(app).toContain("<EinsatzbereichFeld ma={m} sd={sd} drole={drole} mutiere={mitarbeiterSchreiben} toast={toast}/>");
     expect(app).toContain("<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben}");
     expect(app).toContain("mutiereStammdaten={props.mutiereStammdaten}");

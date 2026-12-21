@@ -7,13 +7,13 @@
 //  sans quitter la cloche (bestaetigen/ablehnen/snooze) ou ouvre l'écran
 //  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
-import { useState, useContext } from "react";
-import { tt } from "../../../i18n.js";
-import { istMaMeldung } from "../maMeldung.js";
+import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe } from "../glockeLinien.jsx"; import { GLOCKE_PANEL_SCHALTER } from "./glockePanelLage.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // HOTFIX CLOCHE 17.11 (glocke:panel_v2) : icônes au trait, commande « Erinnerung » groupée
+import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
+import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
-  schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
+  schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   import { buendelAn, buendelnAbschnitte, istBuendel } from "../tagesBuendel1213.js"; import BuendelZeile from "./glockeBuendel1213.jsx";   /* N3 Q2 (13.12) point 1 : une ligne par sujet et par jour (n3:q2_reste_1213) */ /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
@@ -23,9 +23,9 @@ import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 // morceau, chez le lecteur (n°163 ②). Les anciens, plats, passent par `tt`
 // comme avant : la cloche ne perd rien de ce qu'elle affichait déjà.
 import { textAusTeilen } from "../ereignisse.js";
-// 11.09.2026 · ORDRE DE WILFRID — l'aperçu de la maison, le même que le
+// 11.09.2026 · ORDRE DE PROPRIETAIRE — l'aperçu de la maison, le même que le
 // Postfach et le Datencenter : une pièce ne s'ouvre pas dans un onglet vide.
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   /* N1 (13.12) */
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -95,7 +95,7 @@ function Ruecknahme({ n, onKorrigieren }) {
           onClick={async (e) => { stop(e); if (await onKorrigieren(n, "ungelesen", grund) === false) return; /* audit 11.11 : échec → le motif saisi reste */ setOffen(false); setGrund(""); }}>
           ↩ {tt("Als ungelesen markieren")}</button>
       )}
-      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-19). Ce bouton DÉFAIT une
+      {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-19). Ce bouton DÉFAIT une
           Bestätigung ou une Ablehnung DÉJÀ TRANCHÉE — l'accusé de réception
           d'un kritisch, par exemple — et un simple champ de motif en ligne
           suffisait à l'emporter. Le motif reste là où il était (le bouton est
@@ -134,7 +134,7 @@ function Ruecknahme({ n, onKorrigieren }) {
 }
 
 // ============================================================
-//  11.09.2026 · ORDRE DE WILFRID — « la documentation doit pouvoir être
+//  11.09.2026 · ORDRE DE PROPRIETAIRE — « la documentation doit pouvoir être
 //  ENVOYÉE … » : donc REÇUE, donc ouverte.
 //
 //  Une cloche porte `dateien: ["<id>", …]` (et parfois le nom sous
@@ -219,11 +219,16 @@ function Anhaenge({ n }) {
   );
 }
 
-function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
+export function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   const [grund, setGrund] = useState("");
   const offen = istOffen(n);
+  // P047-F4 (11.11.2026) : une `info` n'est jamais « offen » (elle ne bloque
+  // rien), mais tant que personne ne l'a lue elle n'est pas « erledigt » non
+  // plus : le badge la compte, la ligne ne doit pas être estompée. Estompée =
+  // close (kritisch accusée, wichtig lue) ou info LUE.
+  const gedimmt = !offen && (prioKlasse(n.prioritaet) !== "info" || !!n.gelesen_am);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
-  const aktionen = aktionenFuer(n, { now });
+  const aktionen = aktionenFuer(n, { now }); const linien = schalterAn(GLOCKE_PANEL_SCHALTER);   // HOTFIX CLOCHE 17.11 : vrai seulement dans le panneau neuf (clé glocke:panel_v2)
   // n°191 : quand le geste tombe, l'écran DIT pourquoi. La phrase n'est pas
   // inventée ici — c'est mot pour mot celle que `relanceStufe` donne au
   // planificateur dès que `stundenBisStart < 0`, donc déjà traduite.
@@ -237,7 +242,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   // déjà (l.87-88) et celle que `PRIO_WORT` déclare (`hoch → wichtig`).
   return (
     <div
-      className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
+      className={"nc-item p-" + prioKlasse(n.prioritaet) + (gedimmt ? " erledigt" : "")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
       onKeyDown={(e) => { if (e.target !== e.currentTarget) return; /* EXT-04 : une touche d'un champ (motif) ou d'un bouton de la ligne n'ouvre pas l'avis */ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
@@ -258,7 +263,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
         </div>
         {/* ============================================================
-            11.09.2026 · ORDRE DE WILFRID — LA PIÈCE QUI VOYAGE AVEC LA CLOCHE.
+            11.09.2026 · ORDRE DE PROPRIETAIRE — LA PIÈCE QUI VOYAGE AVEC LA CLOCHE.
 
             La documentation d'une Abteilung « doit pouvoir être envoyée à la
             Chefin, au Teamleiter ou au Master ». La porte déposait bien le PDF
@@ -296,11 +301,11 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 value={grund} onClick={(e) => e.stopPropagation()}
                 onChange={(e) => setGrund(e.target.value)} />
             )}
-            {aktionen.map((a) => (
+            {aktionen.filter((a) => !linien || a.kind !== "snooze").map((a) => (
               <button key={a.key} data-anker={"glocke.aktion-" + a.kind} data-id={n.id} data-wert={a.stunden}
                 className={"nc-akt nc-akt-" + a.kind + (a.prim ? " prim" : "")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, a, { grund }); }}>
-                {AKT_ICON[a.kind] || ""}{tt(a.label)}
+                {linien ? <AktIcon kind={a.kind} /> : (AKT_ICON[a.kind] || "")}{tt(a.label)}
               </button>
             ))}
             {/* SZENARIEN S73 — « le snooze 24 h n'est atteignable par
@@ -308,7 +313,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 depuis toujours, et l'écran ne l'a jamais fourni, donc c'était
                 3 h ou rien. Une échéance qu'on repousse de trois heures dix
                 fois de suite est un réveil, pas un report. */}
-            {aktionen.filter((a) => a.kind === "snooze").map((a) => (
+            {aktionen.filter((a) => a.kind === "snooze").map((a) => linien ? <ErinnernGruppe key={a.key + ":g"} a={a} n={n} onAktion={onAktion} grund={grund} /> : (
               <button key={a.key + ":24"} className="nc-akt nc-akt-snooze nc-snooze-24" data-anker="glocke.aktion-snooze-24" data-id={n.id} data-wert={24}
                 title={tt("Auf morgen verschieben")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, { ...a, stunden: 24 }, { grund }); }}>
@@ -355,27 +360,27 @@ function Gruppe({ g, now, onOeffnen, onAktion, onKorrigieren }) {
  * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
  *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose,
+export default function NotificationCenter({ list, laedt, nichtGelesen = false, onErneut = null, onOeffnen, onAktion, onAlleGelesen, onClose,
   onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast, wochen = null }) {   /* parcours 087 F6 : les semaines nomment la Baustelle d'un Hinweis */
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
   const [infosZahl, setInfosZahl] = useState(INFOS_SEITE); const [archivOffen, setArchivOffen] = useState(false);   /* E3 ① : das Archiv ist zugeklappt, bis es jemand aufmacht */
   const now = new Date();
   // Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
-  // agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+  // agents ; Proprietaire tranche : bug franc, on répare). La fenêtre de période
   // reste celle qu'on a choisie, mais elle ne masque plus ce que la cloche
   // promet : `ergaenzeOffene` remet les non-lues (et les kritisch sans
   // accusé) que les sept jours glissants avaient laissées dehors. Le badge
   // et le panneau ne peuvent plus se contredire en silence.
   const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list).map((n) => hinweisMitBaustelle(n, wochen));   // F6 (parcours 087) : un Hinweis porte le nom de sa Baustelle
-  const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
+  const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   const B = buendelAn() ? buendelnAbschnitte({ zuErledigen, infos }) : null; const zeilenZE = B ? B.zuErledigen : zuErledigen, zeilenIn = B ? B.infos : infos; const zeile = (n) => (istBuendel(n) ? <BuendelZeile key={n.id} b={n} Zeile={Eintrag} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} /> : <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />);   /* N3 Q2 (13.12) point 1 : clé AN, un sujet par jour = une ligne ; AUS, les mêmes listes qu'hier */ /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
 
   // §11.1 — au-delà de six lignes, la liste ne se lit plus : on regroupe
   // par problème. En dessous, regrouper n'apporterait rien.
   const [modus, setModus] = useState("auto");
   const gruppiert = modus === "einzeln" ? false
-    : modus === "gruppen" ? true : zuErledigen.length >= GRUPPE_AB;
+    : modus === "gruppen" ? true : zeilenZE.length >= GRUPPE_AB;
   // (pas de useMemo ici : la liste tient dans une cloche, et le compilateur
   // React mémoïse mieux que nous ce qui ne dépend que du rendu.)
   // n°163 : le traducteur descend AVEC les données — le titre d'un groupe est
@@ -430,7 +435,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
           <button className="nc-alle" disabled={raeumt} title={tt("Geprüft werden") + ": "
             + PRUEFBARE.map((p) => tt(p.wort)).join(" · ")}
             onClick={async () => {
-              // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-18). Le commentaire
+              // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-18). Le commentaire
               // ci-dessus qualifie lui-même ce 🧹 de « geste le plus destructeur
               // du panneau » — et il partait SANS UNE QUESTION : `frage` n'était
               // même pas importé dans ce fichier. Le compte annoncé est celui
@@ -459,7 +464,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
                       + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
                     : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang.")));
                 onAufgeraeumt && onAufgeraeumt();
-              } catch (e) { toast && toast(e.message, "err"); }
+              } catch (e) { toast && toast(fehlerKlartext(e), "err"); }   // Z1 audit-fix 13.12 : pas de message brut
               setRaeumt(false);
             }}>🧹 {tt("Erledigte aufräumen")}</button>
         )}
@@ -492,8 +497,9 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             ))}
           </div>
         )}
-        {!laedt && !gefiltert.length && (
-          <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
+        {!laedt && !gefiltert.length && (nichtGelesen   /* N1 (13.12) : la liste n'a pas été lue — jamais « Keine Benachrichtigungen » */
+          ? <LeseFehlerHinweis fehler onErneut={onErneut} text={tt("Benachrichtigungen konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} className="nc-leer" />
+          : <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
         )}
         {naechste && (
           <button className="nc-naechste" onClick={() => {
@@ -508,8 +514,8 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
           </button>
         )}
         {zuErledigen.length > 0 && (
-          <div className="nc-sec">{tt("Zu erledigen")}<i>{zuErledigen.length}</i>
-            {zuErledigen.length >= GRUPPE_AB && (
+          <div className="nc-sec">{tt("Zu erledigen")}<i>{zeilenZE.length}</i>
+            {zeilenZE.length >= GRUPPE_AB && (
               <button className="nc-modus" onClick={() => setModus(gruppiert ? "einzeln" : "gruppen")}>
                 {gruppiert ? tt("einzeln zeigen") : tt("gruppieren")}
               </button>
@@ -521,25 +527,25 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))
-          : zuErledigen.map((n) => (
+          : B ? zeilenZE.map(zeile) : zuErledigen.map((n) => (
             <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))}
-        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{infos.length}</i></div>}
+        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{zeilenIn.length}</i></div>}
         {/* 08.10.2026 · Wortlaut 477 (clause 442, listes bornées) — la section
             « Infos » rendait TOUT l'historique sous « Alle » : des centaines de
             lignes montées d'un coup dans un panneau qui n'en montre que huit.
             Elle s'ouvre sur les plus récentes, et la suite vient par pages.
             « Zu erledigen » n'est jamais tronqué : ce qui reste à faire se voit
             en entier (et se regroupe au-delà de six). */}
-        {infos.slice(0, infosZahl).map((n) => (
+        {B ? zeilenIn.slice(0, infosZahl).map(zeile) : infos.slice(0, infosZahl).map((n) => (
           <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
             onKorrigieren={onKorrigieren} />
         ))}
-        {infos.length > infosZahl && (
+        {zeilenIn.length > infosZahl && (
           <button className="nc-modus nc-mehr" data-anker="glocke.infos-mehr"
             onClick={() => setInfosZahl((z) => z + INFOS_SEITE)}>
-            {tt("Weitere Infos zeigen")} ({infos.length - infosZahl})
+            {tt("Weitere Infos zeigen")} ({zeilenIn.length - infosZahl})
           </button>
         )}{archiv.length > 0 && (<div className="nc-sec">{tt("Archiv")}<i>{archiv.length}</i><button className="nc-modus" data-testid="glocke.archiv" onClick={() => setArchivOffen((o) => !o)}>{archivOffen ? tt("ausblenden") : tt("zeigen")}</button></div>)}{archivOffen && archiv.map((n) => (<Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />))}{/* E3 ① : archiviert heißt beiseite, nicht fort — der Eintrag steht hier, mit Datum, Lesemarke und Rückweg (QCM 30.10.2026) */}
       </div>

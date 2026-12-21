@@ -3,7 +3,7 @@
 //   ex. node scripts/suche-module/modul-schirm.mjs /tmp/x Unterkunft unterkunft milan
 // Code 0 = barre présente, une ligne (412/768/1194/1440), résultats, aucun défilement horizontal, clair + sombre,
 //          et le 1er résultat ouvre son écran, positionné sur une ligne de la même catégorie.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 const [OUT = ".", MENU, MODUL, FRAGE, PORT = "5311"] = process.argv.slice(2);
 const fehler = []; const b = await chromium.launch();
 for (const schema of ["light", "dark"]) {

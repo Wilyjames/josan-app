@@ -9,7 +9,7 @@
 //  laissait la fiche sans section, donc SOLL et personnel en « zu ergänzen ».
 //  L'annexe Personal se rangeait par nom.
 //
-//  CE QUE WILFRID A DIT. Wortlaut 254 : « la liste du materiel varie..elle n
+//  CE QUE PROPRIETAIRE A DIT. Wortlaut 254 : « la liste du materiel varie..elle n
 //  est pas fixe..il s agit du materiel qui a ete planifier pour le chantier »,
 //  « les sollwert sont les numero (nombre de materiel plannifier) », « le
 //  eigentum du maßnahme se lit egalement dans le panel du baustelle
@@ -209,7 +209,7 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(Z.kastenEigentumSetzen({ massnahme: "fremd" }, "massnahme", "unbekannt")).toBeNull();
   });
 
-  // 01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+  // 01.10.2026 · Proprietaire : « si le eigentum der maßnahme est josan...tout doit
   // aller chez josan ( personal , material , leistung usw..) si c est une
   // fremdfirma tout es pour la fremdfirma ». Le Kasten décide dès qu'il
   // tranche, et la Maßnahme entraîne les trois autres.
@@ -239,7 +239,7 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(b.tabellen.b4.map((z) => z.nr)).toEqual(["B.4.1", "B.4.2", "B.4.3", "B.4.4"]);
   });
 
-  // 01.10.2026 · Wilfrid : le menu Eigentum du Schicht-Detail « n a pas sa
+  // 01.10.2026 · Proprietaire : le menu Eigentum du Schicht-Detail « n a pas sa
   // place ». Le Kasten décide dès qu'il tranche ; un jour importé autrement ne
   // le contredit plus, et « gemischt » ne naît que des jours importés quand le
   // Kasten se tait.

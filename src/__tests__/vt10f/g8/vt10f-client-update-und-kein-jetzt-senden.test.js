@@ -1,5 +1,5 @@
 // ============================================================
-//  VT10F · DEUX MOTS DE WILFRID (10.09.2026, 02 h 30), FIGÉS EN BANC.
+//  VT10F · DEUX MOTS DE PROPRIETAIRE (10.09.2026, 02 h 30), FIGÉS EN BANC.
 //
 //  « l'application doit pouvoir s'actualiser sans demander l'avis d'un
 //    utilisateur » — cahier §11 CLIENT-UPDATE : la nouvelle version est
@@ -15,7 +15,7 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, existsSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 
 const RACINE = process.cwd();

@@ -5,7 +5,7 @@
 //  prévision contre réel, export CSV).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif · N4 (13.12, app-B BAS) : plus de type="month" natif (MonatFeld)
 import { heuteIso } from "../../../lib/dates.js";
 import { csvDownload } from "../../../lib/export/datev.js";
 import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, BUCHHALTUNG_ACHSEN, radiusSuchLink } from "../buchhaltung.js";
@@ -50,10 +50,10 @@ export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [
     <div className="kf-card" data-anker="unterkunft.buchhaltung">
       <h3>{tt("Buchhaltung Unterkunft")}</h3>
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-        <label>{tt("Monat")} <input type="month" value={monat} onChange={(e) => e.target.value && setMonat(e.target.value)} data-anker="unterkunft.buchhaltung.monat" /></label>
+        <label>{tt("Monat")} <MonatFeld className="inp" value={monat} onChange={(e) => e.target.value && setMonat(e.target.value)} data-anker="unterkunft.buchhaltung.monat" /></label>
         <label>{tt("Gruppiert nach")} <JosanWahl value={achse} aria-label={tt("Gruppiert nach")} onChange={(e) => setAchse(e.target.value)} data-anker="unterkunft.buchhaltung.achse">
           {Object.entries(BUCHHALTUNG_ACHSEN).map(([k, a]) => <option key={k} value={k}>{tt(a.titel)}</option>)}</JosanWahl></label>
-        <button className="ghost" data-anker="unterkunft.buchhaltung.csv" onClick={() => csvDownload(buchhaltungCsv(zeilen, achse), `unterkunft-buchhaltung-${monat}-${achse}.csv`)}>⬇ CSV</button>
+        <button className="btn ghost sm" data-anker="unterkunft.buchhaltung.csv" onClick={() => csvDownload(buchhaltungCsv(zeilen, achse), `unterkunft-buchhaltung-${monat}-${achse}.csv`)}>⬇ CSV</button>
       </div>
       <div className="hint">{tt("Soll")} {euro(sollSumme)} · {tt("Ist bezahlt")} {euro(istSumme)} · {tt("auf Nächte verteilt")} {euro(summe)} · {tt("Leerstand")} {euro(leer)}</div>
       <table className="tbl"><thead><tr><th>{tt(BUCHHALTUNG_ACHSEN[achse].titel)}</th><th>{tt("Nächte")}</th><th>{tt("Personen")}</th><th>{tt("Betten")}</th><th>{tt("Kosten")}</th><th>{tt("€ pro Nacht")}</th><th>{tt("€ pro Person")}</th></tr></thead>
@@ -62,7 +62,7 @@ export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [
       {r.leerstand.length > 0 && <div className="hint" data-anker="unterkunft.buchhaltung.leerstand">{tt("Leerstand")}: {r.leerstand.map((l) => `${l.haus} ${euro(l.kosten)}`).join(" · ")}</div>}
       <h4>{tt("Prognose (Wochenplan) gegen Ist")}</h4>
       <div className="hint">{tt("Preis pro Nacht")}: {euro(prog.preisProNacht)} ({tt(prog.preisQuelle)})
-        {" "}<button className="ghost" data-anker="unterkunft.buchhaltung.prognose-csv" onClick={() => csvDownload(prognoseCsv(prog), `unterkunft-prognose-${monat}.csv`)}>⬇ CSV</button></div>
+        {" "}<button className="btn ghost sm" data-anker="unterkunft.buchhaltung.prognose-csv" onClick={() => csvDownload(prognoseCsv(prog), `unterkunft-prognose-${monat}.csv`)}>⬇ CSV</button></div>
       <table className="tbl"><thead><tr><th>KW</th><th>{tt("Plan-Nächte")}</th><th>{tt("Prognose")}</th><th>{tt("Ist-Nächte")}</th><th>{tt("Ist")}</th><th>{tt("Abweichung")}</th></tr></thead>
         <tbody>{prog.wochen.map((w) => (
           <tr key={w.kw}><td>{w.label}</td><td>{w.planNaechte}</td><td>{euro(w.prognose)}</td><td>{w.istNaechte}</td><td>{euro(w.istKosten)}</td>

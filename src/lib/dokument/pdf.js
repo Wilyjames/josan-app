@@ -54,7 +54,7 @@ import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
 // 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
 // l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
-import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js"; import { winAnsiSchuetzen } from "../export/winansi.js";
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js"; import { winAnsiSchuetzen } from "../export/winansi.js"; import { dateiAusgeben, mobilGeraet } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -892,7 +892,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //
 //  LE FAIT. Les quatre sorties ci-dessous traçaient TOUJOURS la feuille que la
 //  maison dessine (`baueDokumentPdf`) : mêmes rubriques que le formulaire de
-//  Wilfrid, autre mise en page, autre papier. La Baustellen-Checkliste, la
+//  Proprietaire, autre mise en page, autre papier. La Baustellen-Checkliste, la
 //  Baustellenkontrolle et les trois Leistungsnachweise sortaient donc sur un
 //  document qui RESSEMBLAIT à l'original sans l'être.
 //
@@ -901,7 +901,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //  porter (la liste « Noch zu ergänzen », les annexes de la maison, un article
 //  sans ligne imprimée, un texte coupé faute de place) part sur une FEUILLE
 //  ANNEXE ajoutée après le formulaire et tracée par le moteur de la maison :
-//  rien n'est tu, et le formulaire reste celui de Wilfrid.
+//  rien n'est tu, et le formulaire reste celui de Proprietaire.
 //
 //  Un gabarit sans original sort comme avant. La MESURE (`messeDokumentPdf`)
 //  ne change pas : elle sert toujours l'aperçu et le jugement de l'écran.
@@ -1004,20 +1004,19 @@ export async function dokumentPdfDatenUrl(gabarit, dokument, opt = {}) {
 /** Le téléchargement (navigateur). */
 export async function dokumentPdfHerunterladen(gabarit, dokument, opt = {}) {
   const { bytes } = await dokumentPdfAusgabe(gabarit, dokument, opt);
-  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = dokumentDateiName(gabarit, dokument);
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  // MOBIL-B (30.11.2026) : par la porte de sortie commune — au téléphone le partage
+  // (ou le lecteur intégré), au bureau le même lien `download` qu'hier.
+  await dateiAusgeben({ bytes, type: "application/pdf", name: dokumentDateiName(gabarit, dokument) });
   return true;
 }
 
 /** L'impression : la même pièce, ouverte dans la fenêtre d'impression. */
 export async function dokumentPdfDrucken(gabarit, dokument, opt = {}) {
   const { bytes } = await dokumentPdfAusgabe(gabarit, dokument, { ...opt, drucken: true });
+  // MOBIL-B (30.11.2026) — AU TÉLÉPHONE, PAS D'ONGLET APRÈS L'ATTENTE : la PWA iOS refuse
+  // `window.open` une fois le geste consommé par la fabrication. La fenêtre de partage
+  // (qui propose « Drucken » sur iOS et Android), sinon le lecteur intégré.
+  if (mobilGeraet()) { await dateiAusgeben({ bytes, type: "application/pdf", name: dokumentDateiName(gabarit, dokument), ansehen: true }); return true; }
   const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
   //  BUGS-947/S055-3 — L'IMPRESSION DISAIT « OUI » SANS SAVOIR. La fonction
   //  rendait `true` meme sans `window.open`, et meme quand le navigateur

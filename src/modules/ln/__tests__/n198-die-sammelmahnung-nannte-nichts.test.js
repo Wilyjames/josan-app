@@ -8,8 +8,8 @@
 //  (Leistungsnachweise > Verlauf, KW 34) — c'est le différentiel, pas une
 //  lecture de code :
 //
-//      Sakra angeschrieben                     wilfried_r@yahoo.fr · 21:05:11
-//      Sakra angeschrieben · P-TEST17-STORNO   wilfried_r@yahoo.fr · 21:03:32
+//      Sakra angeschrieben                     ma-4@example.invalid · 21:05:11
+//      Sakra angeschrieben · P-TEST17-STORNO   ma-4@example.invalid · 21:03:32
 //
 //  Même acte, même auteur. La relance UNITAIRE nomme son chantier ; la relance
 //  GROUPÉE (`⏰ Fehlende anmahnen`) ne nomme **rien**. Un contrôleur lisant ce

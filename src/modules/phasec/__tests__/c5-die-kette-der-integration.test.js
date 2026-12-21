@@ -29,11 +29,12 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
 import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 
-const APP = lire("legacy/App.jsx");
+const APP = quelle();
 const TOR = lire("modules/phasec/PhaseCTor.jsx");
 const HOTE = lire("modules/phasec/PhaseCSchirme.jsx");
 const AKTE = lire("modules/projekte/components/AkteAnsicht.jsx");
@@ -287,7 +288,7 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     "ueberwachung", "cockpit", "monat", "finanzen", "rentab", "statzuord",
     "statkosten", "defizit", "plan", "quartal", "bilanz", "postfach",
     "datencenter", "fuel", "material", "matverfolgung", "ln", "notation", "wa",
-    "unbest", "durchfuehrung", /* "msgs" : retirée sur ordre de Wilfrid 08.11 23:52Z — Team (showroom) la remplace, son contenu est dans Team › Postfach */ "antr", "abwesenheiten", "todos",
+    "unbest", "durchfuehrung", /* "msgs" : retirée sur ordre de Proprietaire 08.11 23:52Z — Team (showroom) la remplace, son contenu est dans Team › Postfach */ "antr", "abwesenheiten", "todos",
     "unterkunft", "fahrgemeinschaft", "fzliste", "fzzuord", "fzprotokoll",
     "fzpostfach", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis",
     "fzfahrten", "fzversicherung", "fzkosten", "dokumente", "schulungen",
@@ -310,7 +311,7 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     const codes = entrees.map((e) => /\["([a-z0-9]+)"/.exec(e)[1]);
     const perdues = SOCLE.filter((c) => !codes.includes(c));
     expect(perdues, `entrée(s) du menu disparue(s) : ${perdues.join(", ")}`).toEqual([]);
-    expect(codes, "Mitteilungen ne revient pas au menu (ordre de Wilfrid 08.11 23:52Z)").not.toContain("msgs");
+    expect(codes, "Mitteilungen ne revient pas au menu (ordre de Proprietaire 08.11 23:52Z)").not.toContain("msgs");
     // Et les dernières arrivées, nommées une par une : la file unique de D5,
     // le registre des écarts de QM2, l Ubersicht du QM, et le Josan-Assistent
     // de la clause 325.

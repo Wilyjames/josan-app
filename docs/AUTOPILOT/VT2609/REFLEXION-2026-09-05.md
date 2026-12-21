@@ -1,7 +1,7 @@
 # VT2609-V10-360 — Réflexion avant de lancer (05.09.2026, soir)
 
 Cahier : `Josan_Vollunternehmenstest_V101.pdf` (28 pages ; texte extrait dans `CAHIER-V101-TEXTE.txt`).
-Ordres de Wilfrid : « ce test doit se faire sur l'app » — les actes et les lectures se font À L'ÉCRAN ; « le test doit se faire sur le staging, mais le staging doit être actualisé et avoir l'exacte version de ce qui est online — la dernière version ».
+Ordres de Proprietaire : « ce test doit se faire sur l'app » — les actes et les lectures se font À L'ÉCRAN ; « le test doit se faire sur le staging, mais le staging doit être actualisé et avoir l'exacte version de ce qui est online — la dernière version ».
 Ce document ne lance rien : il dit ce que le cahier exige, ce que le dépôt permet aujourd'hui, la méthode, et les décisions qui restent avant le premier acte.
 
 ## 1. Ce que le cahier exige, en une page
@@ -17,7 +17,7 @@ Ce document ne lance rien : il dit ce que le cahier exige, ce que le dépôt per
 
 | Fait | Mesuré le 05.09 | Conséquence |
 |---|---|---|
-| **Un staging existe** | `wrangler.staging.jsonc` → `josan-app-staging`, `.env.staging`, `.env.staging.users`, `deploy-guard staging` | Décision prise par Wilfrid : la campagne se joue **sur le staging**, avec **exactement le code en ligne** (le commit déployé en prod). Sur la base réelle, 15 MA fictifs auraient pollué DATEV/Statistik/Lohn du vrai septembre et sonné chez la vraie Chefin et la vraie GF. |
+| **Un staging existe** | `wrangler.staging.jsonc` → `josan-app-staging`, `.env.staging`, `.env.staging.users`, `deploy-guard staging` | Décision prise par Proprietaire : la campagne se joue **sur le staging**, avec **exactement le code en ligne** (le commit déployé en prod). Sur la base réelle, 15 MA fictifs auraient pollué DATEV/Statistik/Lohn du vrai septembre et sonné chez la vraie Chefin et la vraie GF. |
 | **Aucune horloge pilotable** | `today0 = new Date()` (`src/lib/dates.js:60`), rien de type Testzeit | En temps compressé, J+3/J+7/J+14, J-60/30/7, Frist, Monatswechsel, TÜV **ne peuvent pas être joués**. Soit 21 jours réels, soit une **Testuhr** gardée (master, build staging seulement, jamais en prod). |
 | **11 comptes de rôle** | `p-rolle-*@josan-test.invalid` (`scripts/v10/oeil/rollen-konten.mjs`) | Il en faut 14 Dispo + 15 MA (`vt2609-m01…m15`, 6 langues) + le lien fiche ↔ compte, sur le projet Supabase du staging. |
 | **L'oracle n'a pas de partition** | Le cahier donne les TOTAUX (91.500 € Lohn, matrice par Baustelle) mais pas les 210 Schichten qui les produisent | Il faut **écrire le Drehbuch** : le calendrier exact dont le moteur de l'app (berechneLohnMonat, arrondi n°230, Zuschläge lus dans la configuration) rend ces totaux. Sans lui, la campagne n'a rien à quoi se comparer. Le cahier le dit lui-même : « ne hardcode ni 100 % ni 125 % — lit la configuration active ». |
@@ -33,7 +33,7 @@ Deux choses à égaliser, pas une :
 
 ## 4. La méthode — cinq phases, Opus dessine, Sonnet joue
 
-**P0 · Décisions (Wilfrid)** — voir §6. Base : tranchée (staging).
+**P0 · Décisions (Proprietaire)** — voir §6. Base : tranchée (staging).
 
 **P1 · Drehbuch (Opus, à blanc, ≈1 jour)**
 - `DATENSATZ.json` : les 15 MA (adresse, langue, Vertragsart, Steuerklasse, 5 Funktionen, Lohnkonditionen, Dokumente, Urlaubskonto, Startpunkt, Führerschein), 7 Baustellen/Projekte avec Soll, 8 FZ, 4 Unterkünfte, 8 articles, sources de Kosten.

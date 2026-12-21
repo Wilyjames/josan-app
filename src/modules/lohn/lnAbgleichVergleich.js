@@ -21,13 +21,13 @@
 // ============================================================
 import { normSd } from "../../lib/lohn.js";
 import { unpackWeek } from "../../lib/woche.js";
-import { lohnEinsaetzeAus, lohnMonatKonfig } from "./lohnMonatQuelle.js";
+import { lohnEinsaetzeAus, lohnMonatKonfig } from "./lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "./istGilt.js";
 import { berechneLohnMonat, statusMapAlle, zaehltMit } from "./logic.js";
 import { kategorienAusDaten } from "./nachweis.js";
 import { azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
 import { bueroLohnMonat, bueroKategorienJeMa } from "./buero.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { lohnFicheSchluessel, lohnZeileSchluessel } from "./lohnGruppeMaId.js";   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel, à l'octet
 import { sdOhneAbgleich, bereitsAusgezahltAltMonate } from "../../lib/lnAbgleich.js";
 import { lohnAusgleich, altRegelAbschluss } from "./lohnAusgleich.js";
 import { bueroAusgleich, bueroMitAusgleich } from "./bueroAusgleich.js";   // 05.11.2026 : der Büro-Ausgleich (1014)
@@ -45,7 +45,7 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
   const data = { weeks, stammdaten: sd };
   const einsaetze = lohnEinsaetzeAus(data).map((e) => ({ ...e }));
   const konfig = lohnMonatKonfig(keys["state:lohnkonfig"] || {}, heute);
-  const statusMap = konfig.nurBestaetigt ? statusMapAlle(data, keys["state:conf"] || {}, keys["state:conf2"] || {}) : null;
+  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, keys["state:conf"] || {}, keys["state:conf2"] || {}), keys["state:ist"] || {}), keys["state:zeitbefunde"] || {}, data) : null;   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   const ist = keys["state:ist"] || {};
   const antraege = keys["state:antraege"] || [];
   const vw = keys["state:verwaltung"] || {};
@@ -68,8 +68,8 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
     if (katCache.has(m)) return katCache.get(m);
     const map = new Map();
     for (const ma of baustellenPersonal(sd.mitarbeiter || [])) {
-      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze: gezaehlt, sd });
-      if (k.length) map.set(namensSchluessel(ma.name), k);
+      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze: gezaehlt, sd, ist });
+      if (k.length) map.set(lohnFicheSchluessel(sd, ma), k);
     }
     katCache.set(m, map); return map;
   };
@@ -77,18 +77,18 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
   for (const monat of [...monate].sort()) {
     const azk = azkAuszahlungJeMa({ monat, sd, einsaetze: gezaehlt, kategorienJeMaFuer, ist, azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal(sd.mitarbeiter || []) });
     const vm = monatDavor(monat), stand = standFuer && resJe[vm] ? standFuer(vm) : null;
-    const aus = stand ? lohnAusgleich({ monat: vm, abschluss: stand, res: resJe[vm] }) : null;   // der Vormonat, als würde er wieder geöffnet
+    const aus = stand ? lohnAusgleich({ monat: vm, abschluss: stand, res: resJe[vm], sd }) : null;   // der Vormonat, als würde er wieder geöffnet
     if (aus) ausgleichJe[vm] = aus;
     const res = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), azkAuszahlungJeMa: azk, ...(aus ? { ausgleichJeMa: aus.jeMa } : {}) });
     resJe[monat] = res;
     const zeilen = {};
     for (const A of res.rows || []) {
-      zeilen["baustelle|" + namensSchluessel(A.name)] = { bereich: "baustelle", name: A.name, stunden: R2((A.netMin || 0) / 60),
+      zeilen["baustelle|" + lohnZeileSchluessel(sd, A)] = { bereich: "baustelle", name: A.name, stunden: R2((A.netMin || 0) / 60),
         grundlohn: R2(A.grund), zuschlaege: R2(A.zuschlagSum), abwesenheiten: R2(A.katBetrag), aufstockung: R2(A.mindest),
         azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma), ausgleichAusVormonat: R2(A.ausgleich), ausgleichOffen: R2(A.ausgleichOffen) };
     }
-    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt });
-    const bAus = bueroBezahlt && bueroBezahlt.length ? bueroAusgleich({ monat, bezahltAlt: bueroBezahlt, eintraege: buero, sd, konfig: bkonfig, antraege, schulungen, einsaetze: gezaehlt }) : null;   // derselbe Bauer wie der Büro-Schirm
+    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt, ist });
+    const bAus = bueroBezahlt && bueroBezahlt.length ? bueroAusgleich({ monat, bezahltAlt: bueroBezahlt, eintraege: buero, sd, konfig: bkonfig, antraege, schulungen, einsaetze: gezaehlt, ist }) : null;   // derselbe Bauer wie der Büro-Schirm
     const bl = bueroMitAusgleich(bueroLohnMonat(buero, sd, monat, bkonfig, bk), bAus, sd);
     for (const [maId, b] of Object.entries(bl || {})) {
       const ma = (sd.mitarbeiter || []).find((m) => m && m.id === maId);
@@ -101,7 +101,7 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
   // ausgezahlten Monats trägt ihr « bereits ausgezahlt » — vorher nur die mit einem Ausgleich ≠ 0 (`jeMa`) : wer sich
   // nicht bewegte, stand leer und zählte 0 in der Summe. Die Büro-Zeilen siehe lnAbgleichVergleich.
   for (const [vm, aus] of Object.entries(ausgleichJe)) for (const z of aus.alle || aus.jeMa.values()) {
-    const k = "baustelle|" + namensSchluessel(z.name);
+    const k = "baustelle|" + lohnZeileSchluessel(sd, z);
     const ziel = out[vm] && (out[vm][k] || (out[vm][k] = { bereich: "baustelle", name: z.name }));
     if (ziel) Object.assign(ziel, { bereitsAusgezahlt: z.bereitsAusgezahlt, ausgleichFolgemonat: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden });
   }

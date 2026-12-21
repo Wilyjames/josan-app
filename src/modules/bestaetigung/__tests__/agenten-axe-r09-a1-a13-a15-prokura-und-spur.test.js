@@ -48,7 +48,7 @@ import { schichtBestaetigen, wocheBestaetigen } from "../befehle.js";
 import { wochenStatus, wKey, sKey, alleSchichtenVon, neueSeitBestaetigung } from "../logic.js";
 import { unbestaetigteZeilen } from "../rueck.js";
 
-const MA = "Bertil Bornemann";
+const MA = "Joris Fernbach";
 const EL = "Frau Sandra Keller";           // l'Einsatzplanner, nommement (l.167)
 // ============================================================
 //  07.10.2026 — LA SEMAINE DU BANC ÉTAIT FIGÉE, ET ELLE A POURRI.
@@ -178,7 +178,7 @@ describe("R09 · A13 — la trace, et le nom qu'elle porte", () => {
       grund: "hat per WhatsApp zugesagt", quelle: "whatsapp" });
     const log = (await verlaufListe("bestaetigung")).filter((l) => l.aktion === "schicht_bestaetigt");
     expect(log).toHaveLength(1);
-    // AVANT la reparation : `akteur` valait « Bertil Bornemann » — la ligne se
+    // AVANT la reparation : `akteur` valait « Joris Fernbach » — la ligne se
     // lisait comme une confirmation donnee par l'homme lui-meme.
     expect(log[0].akteur).toBe(EL);
     // …et le salarie POUR QUI on a signe reste nomme, sinon on perd l'autre moitie.

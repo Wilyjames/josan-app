@@ -1,7 +1,7 @@
 # JOSAN COCKPIT — TEST FINAL ORIENTÉ USAGES RÉELS · PLAN
 
 Version testée : branche `v2-socle`, commit `71c2b70`, environnement **PRODUCTION**
-(www.josan-cockpit.de) — décision de Wilfrid du 09.08.2026 : *« fait le test sur
+(www.josan-cockpit.de) — décision de Proprietaire du 09.08.2026 : *« fait le test sur
 l'app normal pas sur le staging… après on fera le Zurücksetzung »*, confirmée par
 le §3 du cahier du 09.08 : *« Le test est réalisé dans l'application réellement
 utilisée. »*
@@ -100,7 +100,7 @@ l'application »* — donc l'archivage d'une Baustelle terminée, la désactivat
 d'un Mitarbeiter, la sortie d'un véhicule, chacun par son chemin normal. Si l'un
 de ces chemins n'existe pas ou laisse des orphelins, c'est un défaut du test
 final, pas une corvée d'après-test. Le Werksreset (`werksreset-portee`) reste un
-acte séparé, déclenché par Wilfrid, après.
+acte séparé, déclenché par Proprietaire, après.
 
 ---
 
@@ -199,7 +199,7 @@ Aucun scénario ne reste `UNKNOWN` ni `NOT TESTED`.
 
 ---
 
-## 8. Trois actes qui restent à Wilfrid
+## 8. Trois actes qui restent à Proprietaire
 
 Écrits pour ne bloquer rien d'autre :
 

@@ -26,7 +26,7 @@
 //  que le relevé promis est arrivé depuis.
 //
 //  CE FICHIER NE CHANGE NI LE CALCUL NI LA PORTE 514. La pièce GARDE ses
-//  Planzeiten — Wilfrid l'a voulu ainsi (« corrige ca blok bcp »). Il ajoute
+//  Planzeiten — Proprietaire l'a voulu ainsi (« corrige ca blok bcp »). Il ajoute
 //  UNE phrase, et elle ne juge rien : elle dit l'état, et ce qu'on peut faire.
 //
 //  POURQUOI UN FICHIER NEUF. `LnwVorbereitung.jsx` est cité 2731 fois par

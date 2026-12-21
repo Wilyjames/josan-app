@@ -1,6 +1,6 @@
 // ============================================================
 //  V10 · BLOC BE · L EXCEPTION AU §1.3 : « Profil › Passwort ändern »
-//  (decision de Wilfrid, 24.09.2026 : « corrige et fait selon ton vorschlag »).
+//  (decision de Proprietaire, 24.09.2026 : « corrige et fait selon ton vorschlag »).
 //
 //  CE QUE CE BANC TIENT, HORS LIGNE (faux coffre, faux ecran, faux DOM ;
 //  aucun navigateur, aucun staging, aucun coffre reel) :
@@ -223,7 +223,7 @@ describe("① la porte de l'exception", () => {
   it("seuls les quinze Mitarbeiter de la campagne", () => {
     expect(kontoPruefen(KARTE)).toEqual({ ok: true, konto: KONTO, kurz: "m01" });
     expect(kontoPruefen({ konto: "P-VT2609-M15@josan-test.invalid" })).toMatchObject({ ok: true, kurz: "m15" });
-    for (const konto of ["p-rolle-master@josan-test.invalid", "p-rolle-mitarbeiter@josan-test.invalid", "wilfrid@example.com",
+    for (const konto of ["p-rolle-master@josan-test.invalid", "p-rolle-mitarbeiter@josan-test.invalid", "proprietaire@example.com",
       "p-vt2609-m01@josan-test.invalid.evil", "p-vt2609-m1@josan-test.invalid"]) {
       expect(kontoPruefen({ konto }).ok, konto).toBe(false);
     }
@@ -791,6 +791,6 @@ describe("⑤ la recette et les sources", () => {
     expect(teil).toContain("passwort-probe-<kurz>");
     expect(teil).toContain("--zurueck <kurz>");
     expect(teil).toContain("reauthentication_needed");
-    expect(teil.includes("—"), "pas de tiret cadratin dans un document rendu a Wilfrid").toBe(false);
+    expect(teil.includes("—"), "pas de tiret cadratin dans un document rendu a Proprietaire").toBe(false);
   });
 });

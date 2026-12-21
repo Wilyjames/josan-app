@@ -70,7 +70,7 @@ Banc : `__tests__/m1-c-kraft-lot3-magasin.test.js` (9 tests ; 6 rouges avant).
 | n° | gravité | ligne (avant) | avant → après |
 |---|---|---|---|
 | M1 | MAJEUR | `:1509` `vorschussFehlend` | « déjà acté » jugé sur toute écriture `storno_vorschuss`, même contre-passée : fehlend → storno → fehlend rendait null sans écrire, l'écran soldait la Rückzahlung, l'avance était perdue → même prédicat que `vorschussAlsSchuld` |
-| M2 | MAJEUR | `:3311` `rueckzahlungsLohnzeile` | « mit Lohn aufgerechnet » posait la Lohnzeile dans le mois courant même FREIGEGEBEN pour cet homme, et prenait le mois UTC → `lohnabzugZielMonat` (décision de Wilfrid du 10.11, déjà câblée pour `lohnabzugBestaetigen` : par analogie, sans interrupteur — elle n'ajoute aucun calcul, elle empêche d'écrire sous le cadenas), `verschobenVon`, alerte « Lohnabzug verschoben » au Lohn, mois de Berlin |
+| M2 | MAJEUR | `:3311` `rueckzahlungsLohnzeile` | « mit Lohn aufgerechnet » posait la Lohnzeile dans le mois courant même FREIGEGEBEN pour cet homme, et prenait le mois UTC → `lohnabzugZielMonat` (décision de Proprietaire du 10.11, déjà câblée pour `lohnabzugBestaetigen` : par analogie, sans interrupteur — elle n'ajoute aucun calcul, elle empêche d'écrire sous le cadenas), `verschobenVon`, alerte « Lohnabzug verschoben » au Lohn, mois de Berlin |
 | M3 | mineur | `:2766` `rueckzahlungErledigen` | après « fehlendes Geld » (dette au compte), « mit Lohn verrechnen » ajoutait une Lohnzeile : 100 € pour 50 € → refus nommé ; la quittance sans paie (geste de l'écran) passe toujours |
 | M4 | mineur | `:1745`, `:1386` | `belegPruefen({ betragFinal: -5 })`, `belegErgaenzen({ belegBetrag: -5 })` passaient → « Betrag ist negativ » |
 | M5 | lenteur | `:422` `torPruefen` (= S-INDEX-12 de M2.s-index) | 1 `readWeek` par Schicht de la demande → 1 par semaine (`{ wochen }`). Mesure : demande de 5 Schichten d'une semaine, 5 lectures → 1 |
@@ -107,7 +107,7 @@ Rendu à A : lot 1 seulement (bus `20261111T035108Z-M1_c-kraft-A-vvqs`). Lots 2 
 Reprise : (1) RENDU lots 2+3 à A ; (2) répondre à M1.r25 (n° 15) et lire F22b, P063-F5 ; (3) rejuger les fichiers « tenus » avec `git log` par fichier, puis P053-2, P053-4, P033-F3/F4/F6, eslint `LeitstandBelege.jsx:239`, `belegFehlt`/Aufrechnung, `fehler` des hooks ; (4) lot 4 logique pure + lenteur (liste ci-dessus) ; (5) écrans dans les 3 tailles ; (6) FAUTE maB3/tankBeleg.js:8 à M1.c-ma1.
 
 ---
-# HOTFIX-FLOTTE · lot K-PROGNOSE (ordre de Wilfrid 11.11 12:05Z ; repris par M2)
+# HOTFIX-FLOTTE · lot K-PROGNOSE (ordre de Proprietaire 11.11 12:05Z ; repris par M2)
 Base : merge de `origin/coord/train-ecrans-5` @e7cd763130 (propre). Fichiers : `src/modules/kraftstoff` seulement.
 
 ## Livré (étapes 1 à 4)

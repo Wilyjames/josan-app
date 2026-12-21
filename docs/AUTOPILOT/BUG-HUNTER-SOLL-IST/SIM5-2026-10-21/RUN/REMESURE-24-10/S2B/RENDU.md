@@ -2,7 +2,7 @@
 
 Tête de ce rendu : `sim5-remesure-s2b`. Sous-ligne de S2 (repartage de d2 du
 24.10) : S2 garde `lohn`/`lnb`, **S2B ne tient que `p-rolle-qm`**. Ordre de
-Wilfrid du 24.10 : correctifs posés, RE-MESURER à l'écran et comparer IST
+Proprietaire du 24.10 : correctifs posés, RE-MESURER à l'écran et comparer IST
 contre SOLL. Staging déjà semé, rien re-semé. Niveau de preuve
 `BROWSER_STAGING` uniquement.
 

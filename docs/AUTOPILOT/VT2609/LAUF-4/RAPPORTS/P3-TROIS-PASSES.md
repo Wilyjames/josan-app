@@ -49,7 +49,7 @@ la forme que l'ancienne version du vérificateur comptait en échec.
 l'officiel refuse faute d'états de session, qui portent des jetons et ne
 voyagent pas — c'est sa propre phrase de refus qui renvoie au harnais. Pour les
 six écrans du portail, la route est écrite dans chaque ligne :
-`?dev=ma&mid=dorian-hellmann`, **qui n'est pas une vraie session de salarié**.
+`?dev=ma&mid=enno-sandmark`, **qui n'est pas une vraie session de salarié**.
 Le brief a raison de préférer une vraie session ; l'écart est écrit, il n'est
 pas comblé par un secret qui voyage.
 

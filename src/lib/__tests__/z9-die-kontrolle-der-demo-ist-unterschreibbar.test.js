@@ -1,14 +1,14 @@
 // ============================================================
 //  Z9 · 07.10.2026 — LA KONTROLLE DE LA DÉMO SE SIGNE.
 //
-//  Wilfrid : « de même pour les Checklisten et la Baustellenkontrolle… et
+//  Proprietaire : « de même pour les Checklisten et la Baustellenkontrolle… et
 //  rassure-toi que tous les écrans existent ». La démo ne portait aucune
 //  Kontrolle ; la première, semée avec les documents, naissait AVANT la
 //  QM-Freigabe de son modèle et sa zone SA restait en attente.
 //
 //  CE BANC TIENT :
 //   ① la Kontrolle est semée, après la QM-Freigabe, sans obligation ouverte ;
-//   ② Fabian Nack (150 SA ce jour-là) peut signer sa zone SA, maintenant ;
+//   ② Arvid Brachfeld (150 SA ce jour-là) peut signer sa zone SA, maintenant ;
 //   ③ TÉMOIN : sans l'étape « qualitaet », la même Kontrolle attend la
 //     QM-Freigabe ; sinon ① et ② ne prouveraient rien de l'ordre des étapes ;
 //   ④ l'étape « kontrolle » vient après « qualitaet » dans la démo.
@@ -29,7 +29,7 @@ const schritt = (name, pfad) => [name, () => import(pfad)];
 const KONTROLLE = schritt("kontrolle", "../demo/kontrolle.demodata.js");
 const QUALITAET = schritt("qualitaet", "../demo/qualitaet.demodata.js");
 const fuerFabian = (d, liste) => {
-  const fabian = d.stammdaten.mitarbeiter.find((m) => m.name === "Fabian Nack");
+  const fabian = d.stammdaten.mitarbeiter.find((m) => m.name === "Arvid Brachfeld");
   return dokumenteZurUnterschrift(d, liste, { name: fabian.name, maId: fabian.id }).liste
     .find((e) => e.vorlage === KONTROLLE_VORLAGE_ID);
 };

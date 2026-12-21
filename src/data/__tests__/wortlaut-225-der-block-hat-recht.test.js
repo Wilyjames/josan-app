@@ -2,7 +2,7 @@
 //  Wortlaut 225 (29.09.2026) — LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT
 //  FOI, LES DIX DE LA TABLE SONT SORTIS.
 //
-//  Wilfrid : « le bloc fait foi, les 10 de la table sont sortis ». Deux
+//  Proprietaire : « le bloc fait foi, les 10 de la table sont sortis ». Deux
 //  mécanismes portent cette décision, et ce banc les joue tous deux :
 //
 //   ① LA LECTURE (src/data/repositories/stammdatenTabellen.js,

@@ -1,0 +1,11747 @@
+{
+"stamm_funktionen_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 6494,
+"w": 1080,
+"h": 6019
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1028,
+"w": 1080,
+"h": 553,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 1028,
+"w": 1080,
+"h": 387
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 1092,
+"b": 5663,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 1124,
+"b": 1148,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1164,
+"b": 1180,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 1196,
+"b": 1240,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 1256,
+"b": 5631,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 5727,
+"b": 6494,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 5744,
+"b": 5801,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 5813,
+"b": 5857,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 5869,
+"b": 5885,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 5897,
+"b": 6477,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_aufgaben_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 6827,
+"w": 1080,
+"h": 6352
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1361,
+"w": 1080,
+"h": 886,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 1361,
+"w": 1080,
+"h": 720
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 1425,
+"b": 5995,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 1457,
+"b": 1481,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1497,
+"b": 1512,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 1528,
+"b": 1572,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 1588,
+"b": 5963,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 6059,
+"b": 6827,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 6076,
+"b": 6134,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 6146,
+"b": 6189,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 6201,
+"b": 6217,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 6229,
+"b": 6810,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_zuordnungen_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 7383,
+"w": 1080,
+"h": 6908
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1916,
+"w": 1080,
+"h": 1441,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 1916,
+"w": 1080,
+"h": 1276
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 1980,
+"b": 6551,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 2012,
+"b": 2036,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 2052,
+"b": 2068,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 2084,
+"b": 2128,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 2144,
+"b": 6519,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 6615,
+"b": 7383,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 6632,
+"b": 6690,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 6702,
+"b": 6745,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 6757,
+"b": 6773,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 6785,
+"b": 7366,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_uebergabe_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 6445,
+"w": 1080,
+"h": 5970
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 979,
+"w": 1080,
+"h": 504,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 979,
+"w": 1080,
+"h": 338
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 1043,
+"b": 5613,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 1075,
+"b": 1099,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1115,
+"b": 1130,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 1146,
+"b": 1190,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 1206,
+"b": 5581,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 5677,
+"b": 6445,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 5694,
+"b": 5752,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 5764,
+"b": 5807,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 5819,
+"b": 5835,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 5847,
+"b": 6428,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "\u00dcbergabe vorbereiten",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_personen_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 6636,
+"w": 1080,
+"h": 6161
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1170,
+"w": 1080,
+"h": 695,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 1170,
+"w": 1080,
+"h": 529
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 1234,
+"b": 5804,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 1266,
+"b": 1290,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1306,
+"b": 1321,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 1337,
+"b": 1381,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 1397,
+"b": 5772,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 5868,
+"b": 6636,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 5885,
+"b": 5943,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 5955,
+"b": 5998,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 6010,
+"b": 6026,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 6038,
+"b": 6619,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_einstellungen_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 6377,
+"w": 1080,
+"h": 5902
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 911,
+"w": 1080,
+"h": 436,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 549,
+"w": 1080,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1400,
+"t": 573,
+"b": 617,
+"w": 1080,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1400,
+"t": 641,
+"b": 911,
+"w": 1080,
+"h": 270
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1400,
+"t": 975,
+"b": 5545,
+"w": 1080,
+"h": 4571,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1368,
+"t": 1007,
+"b": 1031,
+"w": 1016,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1047,
+"b": 1062,
+"w": 1016,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1368,
+"t": 1078,
+"b": 1122,
+"w": 1016,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1368,
+"t": 1138,
+"b": 5513,
+"w": 1016,
+"h": 4375
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1400,
+"t": 5609,
+"b": 6377,
+"w": 1080,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1383,
+"t": 5626,
+"b": 5684,
+"w": 1043,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1383,
+"t": 5696,
+"b": 5739,
+"w": 1043,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1383,
+"t": 5751,
+"b": 5767,
+"w": 1043,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1383,
+"t": 5779,
+"b": 6360,
+"w": 1043,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stand_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1158,
+"w": 1080,
+"h": 683
+},
+"blocs": [
+{
+"n": "div.tb-modul.tb-stand[tagesbericht.stand]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1158,
+"w": 1080,
+"h": 683,
+"sub": [
+{
+"n": "p.tb-kopf-unter[tagesbericht.stand.titel]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 496,
+"w": 1080,
+"h": 21
+},
+{
+"n": "div.tb-werkzeug.tb-stand-filter",
+"l": 320,
+"r": 739,
+"t": 520,
+"b": 564,
+"w": 419,
+"h": 44
+},
+{
+"n": "p.tb-hinweis",
+"l": 320,
+"r": 1400,
+"t": 588,
+"b": 609,
+"w": 1080,
+"h": 21
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 320,
+"r": 1400,
+"t": 633,
+"b": 913,
+"w": 1080,
+"h": 280
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 320,
+"r": 1400,
+"t": 937,
+"b": 1158,
+"w": 1080,
+"h": 221
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Nicht auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+},
+{
+"t": "Auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Diese Woche",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"lernen_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1652,
+"w": 1080,
+"h": 1177
+},
+"blocs": [
+{
+"n": "section.tb-lernen[tagesbericht.lernen]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1652,
+"w": 1080,
+"h": 1177,
+"sub": [
+{
+"n": "header.tb-lernen-kopf",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 541,
+"w": 1080,
+"h": 66
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1400,
+"t": 597,
+"b": 1072,
+"w": 1080,
+"h": 476
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1400,
+"t": 1128,
+"b": 1374,
+"w": 1080,
+"h": 245
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1400,
+"t": 1430,
+"b": 1652,
+"w": 1080,
+"h": 223
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vorschl\u00e4ge f\u00fcr feste Aufgaben",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"vertretung_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1795,
+"w": 1080,
+"h": 1320
+},
+"blocs": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1795,
+"w": 1080,
+"h": 1320,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 353,
+"r": 1367,
+"t": 508,
+"b": 532,
+"w": 1014,
+"h": 24
+},
+{
+"n": "nav.tb-navi",
+"l": 353,
+"r": 1367,
+"t": 556,
+"b": 600,
+"w": 1014,
+"h": 44
+},
+{
+"n": "div.tb-kachel-reihe",
+"l": 353,
+"r": 1367,
+"t": 624,
+"b": 717,
+"w": 1014,
+"h": 93
+},
+{
+"n": "p.tb-hinweis",
+"l": 353,
+"r": 1367,
+"t": 741,
+"b": 762,
+"w": 1014,
+"h": 21
+},
+{
+"n": "div.tb-matrix",
+"l": 353,
+"r": 1367,
+"t": 786,
+"b": 994,
+"w": 1014,
+"h": 209
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 353,
+"r": 1367,
+"t": 1018,
+"b": 1036,
+"w": 1014,
+"h": 18
+},
+{
+"n": "div.tb-matrix",
+"l": 353,
+"r": 1367,
+"t": 1060,
+"b": 1325,
+"w": 1014,
+"h": 265
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 353,
+"r": 1367,
+"t": 1349,
+"b": 1366,
+"w": 1014,
+"h": 18
+},
+{
+"n": "ul.tb-vertr-liste",
+"l": 353,
+"r": 1367,
+"t": 1390,
+"b": 1454,
+"w": 1014,
+"h": 64
+},
+{
+"n": "form.tb-vertr-form",
+"l": 353,
+"r": 1367,
+"t": 1502,
+"b": 1762,
+"w": 1014,
+"h": 260
+}
+]
+}
+],
+"gaps": [],
+"tables": [
+{
+"layout": "fixed",
+"l": 353,
+"r": 1367,
+"t": 786,
+"b": 994,
+"w": 1014,
+"h": 209,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Funktion",
+"w": 183,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 373,
+"r": 435
+},
+"tdT": {
+"l": 373,
+"r": 454
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 547,
+"r": 608
+},
+"tdT": {
+"l": 562,
+"r": 592
+}
+},
+{
+"th": "Di 24.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 634,
+"r": 687
+},
+"tdT": {
+"l": 645,
+"r": 675
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 716,
+"r": 771
+},
+"tdT": {
+"l": 728,
+"r": 758
+}
+},
+{
+"th": "Do 26.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 797,
+"r": 856
+},
+"tdT": {
+"l": 812,
+"r": 842
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 882,
+"r": 938
+},
+"tdT": {
+"l": 895,
+"r": 925
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 962,
+"r": 1023
+},
+"tdT": {
+"l": 978,
+"r": 1008
+}
+},
+{
+"th": "Di 01.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1049,
+"r": 1102
+},
+"tdT": {
+"l": 1061,
+"r": 1091
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1132,
+"r": 1187
+},
+"tdT": {
+"l": 1143,
+"r": 1176
+}
+},
+{
+"th": "Do 03.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1213,
+"r": 1272
+},
+"tdT": {
+"l": 1227,
+"r": 1257
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1297,
+"r": 1353
+},
+"tdT": {
+"l": 1310,
+"r": 1340
+}
+}
+]
+},
+{
+"layout": "fixed",
+"l": 353,
+"r": 1367,
+"t": 1060,
+"b": 1325,
+"w": 1014,
+"h": 265,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Person",
+"w": 183,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 373,
+"r": 422
+},
+"tdT": {
+"l": 373,
+"r": 456
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 547,
+"r": 608
+},
+"tdT": {
+"l": 573,
+"r": 581
+}
+},
+{
+"th": "Di 24.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 634,
+"r": 687
+},
+"tdT": {
+"l": 656,
+"r": 664
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 716,
+"r": 771
+},
+"tdT": {
+"l": 739,
+"r": 747
+}
+},
+{
+"th": "Do 26.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 797,
+"r": 856
+},
+"tdT": {
+"l": 823,
+"r": 831
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 882,
+"r": 938
+},
+"tdT": {
+"l": 906,
+"r": 914
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 962,
+"r": 1023
+},
+"tdT": {
+"l": 989,
+"r": 997
+}
+},
+{
+"th": "Di 01.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1049,
+"r": 1102
+},
+"tdT": {
+"l": 1072,
+"r": 1080
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1132,
+"r": 1187
+},
+"tdT": {
+"l": 1155,
+"r": 1163
+}
+},
+{
+"th": "Do 03.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1213,
+"r": 1272
+},
+"tdT": {
+"l": 1238,
+"r": 1246
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 83,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1297,
+"r": 1353
+},
+"tdT": {
+"l": 1321,
+"r": 1329
+}
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"rad": "16px",
+"bl": "1px rgb(238, 234, 225)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vertretungsplan",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Heute vertreten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"auftraege_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1192,
+"w": 1080,
+"h": 717
+},
+"blocs": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1192,
+"w": 1080,
+"h": 717,
+"sub": [
+{
+"n": "header.tb-auftrag-kopf",
+"l": 352,
+"r": 1368,
+"t": 507,
+"b": 532,
+"w": 1016,
+"h": 25
+},
+{
+"n": "div.tb-auftrag-form",
+"l": 352,
+"r": 1000,
+"t": 556,
+"b": 1010,
+"w": 648,
+"h": 454
+},
+{
+"n": "header.tb-auftrag-kopf",
+"l": 352,
+"r": 1368,
+"t": 1058,
+"b": 1115,
+"w": 1016,
+"h": 58
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1368,
+"t": 1139,
+"b": 1160,
+"w": 1016,
+"h": 21
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Auftrag an Funktion",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Auftr\u00e4ge der letzten 60 Tage",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+86,
+44,
+44
+],
+"prim": [
+{
+"t": "Auftrag senden",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"ablaeufe_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 847,
+"w": 1080,
+"h": 372
+},
+"blocs": [
+{
+"n": "div.tb-stamm[tagesbericht.ablauf]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 847,
+"w": 1080,
+"h": 372,
+"sub": [
+{
+"n": "p.tb-fehler",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 510,
+"w": 1080,
+"h": 35
+},
+{
+"n": "section.tb-ablauf",
+"l": 320,
+"r": 1400,
+"t": 534,
+"b": 666,
+"w": 1080,
+"h": 132
+},
+{
+"n": "section.tb-ablauf",
+"l": 320,
+"r": 1400,
+"t": 690,
+"b": 847,
+"w": 1080,
+"h": 157
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Ablaufvorlagen",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Laufende Abl\u00e4ufe",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": []
+},
+"ziele_1440": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 2080,
+"w": 1080,
+"h": 1605
+},
+"blocs": [
+{
+"n": "div.tb-ziele[tagesbericht.ziele.team]",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 1881,
+"w": 1080,
+"h": 1406,
+"sub": [
+{
+"n": "nav.tb-navi",
+"l": 320,
+"r": 1400,
+"t": 475,
+"b": 519,
+"w": 1080,
+"h": 44
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 320,
+"r": 1400,
+"t": 531,
+"b": 549,
+"w": 1080,
+"h": 18
+},
+{
+"n": "section",
+"l": 320,
+"r": 1400,
+"t": 561,
+"b": 1424,
+"w": 1080,
+"h": 863
+},
+{
+"n": "section.tb-ziel-tafel-bereich",
+"l": 320,
+"r": 1400,
+"t": 1436,
+"b": 1660,
+"w": 1080,
+"h": 225
+},
+{
+"n": "section",
+"l": 320,
+"r": 1400,
+"t": 1672,
+"b": 1749,
+"w": 1080,
+"h": 77
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.neu]",
+"l": 320,
+"r": 1400,
+"t": 1761,
+"b": 1815,
+"w": 1080,
+"h": 54
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.entwicklung]",
+"l": 320,
+"r": 1400,
+"t": 1827,
+"b": 1881,
+"w": 1080,
+"h": 54
+}
+]
+},
+{
+"n": "section.tb-zg[tagesbericht.zielgespraeche-team]",
+"l": 320,
+"r": 1400,
+"t": 1945,
+"b": 2080,
+"w": 1080,
+"h": 135,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 320,
+"r": 1400,
+"t": 1945,
+"b": 1969,
+"w": 1080,
+"h": 24
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 320,
+"r": 1400,
+"t": 1993,
+"b": 2011,
+"w": 1080,
+"h": 18
+},
+{
+"n": "p.tb-hinweis",
+"l": 320,
+"r": 1400,
+"t": 2035,
+"b": 2056,
+"w": 1080,
+"h": 21
+}
+]
+}
+],
+"gaps": [
+64
+],
+"tables": [
+{
+"layout": "fixed",
+"l": 320,
+"r": 1400,
+"t": 1490,
+"b": 1660,
+"w": 1080,
+"h": 171,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Funktion",
+"w": 154,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 340,
+"r": 409
+},
+"tdT": {
+"l": 340,
+"r": 432
+}
+},
+{
+"th": "R\u00fcckmeldung fe",
+"w": 154,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 494,
+"r": 598
+},
+"tdT": {
+"l": 494,
+"r": 704
+}
+},
+{
+"th": "Information/Un",
+"w": 154,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 649,
+"r": 763
+},
+"tdT": null
+},
+{
+"th": "Technik/System",
+"w": 154,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 803,
+"r": 911
+},
+"tdT": null
+},
+{
+"th": "Kapazit\u00e4t/Zeit",
+"w": 154,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 957,
+"r": 1065
+},
+"tdT": null
+},
+{
+"th": "Extern (Kunde,",
+"w": 154,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 1111,
+"r": 1224
+},
+"tdT": null
+},
+{
+"th": "Sonstiges",
+"w": 154,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 1266,
+"r": 1341
+},
+"tdT": null
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Funktionsziele",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Hindernis-Tafel",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Entwicklungsziele",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Zielgespr\u00e4che",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+57,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+57,
+44,
+44,
+77
+],
+"prim": [
+{
+"t": "Messpunkt \u00fcbernehmen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Ziel anlegen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Festhalten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_funktionen_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 8380,
+"w": 920,
+"h": 7832
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1100,
+"w": 920,
+"h": 553,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 1100,
+"w": 920,
+"h": 387
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 1164,
+"b": 7548,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 1196,
+"b": 1220,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1236,
+"b": 1252,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 1268,
+"b": 1312,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 1328,
+"b": 7516,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 7612,
+"b": 8380,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 7629,
+"b": 7686,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 7698,
+"b": 7742,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 7754,
+"b": 7770,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 7782,
+"b": 8363,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_aufgaben_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 8712,
+"w": 920,
+"h": 8165
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1433,
+"w": 920,
+"h": 886,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 1433,
+"w": 920,
+"h": 720
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 1497,
+"b": 7881,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 1529,
+"b": 1553,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1569,
+"b": 1585,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 1601,
+"b": 1645,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 1661,
+"b": 7849,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 7945,
+"b": 8712,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 7962,
+"b": 8019,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 8031,
+"b": 8075,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 8087,
+"b": 8103,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 8115,
+"b": 8695,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_zuordnungen_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 9436,
+"w": 920,
+"h": 8889
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 2157,
+"w": 920,
+"h": 1609,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 2157,
+"w": 920,
+"h": 1444
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 2221,
+"b": 8604,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 2253,
+"b": 2277,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 2293,
+"b": 2309,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 2325,
+"b": 2369,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 2385,
+"b": 8572,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 8668,
+"b": 9436,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 8685,
+"b": 8743,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 8755,
+"b": 8798,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 8810,
+"b": 8826,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 8838,
+"b": 9419,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_uebergabe_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 8423,
+"w": 920,
+"h": 7875
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1143,
+"w": 920,
+"h": 596,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 1143,
+"w": 920,
+"h": 430
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 1207,
+"b": 7591,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 1239,
+"b": 1263,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1279,
+"b": 1295,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 1311,
+"b": 1355,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 1371,
+"b": 7559,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 7655,
+"b": 8423,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 7672,
+"b": 7729,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 7741,
+"b": 7785,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 7797,
+"b": 7813,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 7825,
+"b": 8406,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "\u00dcbergabe vorbereiten",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_personen_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 8801,
+"w": 920,
+"h": 8254
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1522,
+"w": 920,
+"h": 975,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 1522,
+"w": 920,
+"h": 809
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 1586,
+"b": 7970,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 1618,
+"b": 1642,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1658,
+"b": 1674,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 1690,
+"b": 1734,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 1750,
+"b": 7938,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 8034,
+"b": 8801,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 8051,
+"b": 8108,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 8120,
+"b": 8164,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 8176,
+"b": 8192,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 8204,
+"b": 8784,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_einstellungen_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 8262,
+"w": 920,
+"h": 7715
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 983,
+"w": 920,
+"h": 436,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 621,
+"w": 920,
+"h": 74
+},
+{
+"n": "div.tb-reiter",
+"l": 320,
+"r": 1240,
+"t": 645,
+"b": 689,
+"w": 920,
+"h": 44
+},
+{
+"n": "div.tb-stamm-form",
+"l": 320,
+"r": 1240,
+"t": 713,
+"b": 983,
+"w": 920,
+"h": 270
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 320,
+"r": 1240,
+"t": 1047,
+"b": 7431,
+"w": 920,
+"h": 6384,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 352,
+"r": 1208,
+"t": 1079,
+"b": 1103,
+"w": 856,
+"h": 24
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1119,
+"b": 1135,
+"w": 856,
+"h": 16
+},
+{
+"n": "div.tb-werkzeug",
+"l": 352,
+"r": 1208,
+"t": 1151,
+"b": 1195,
+"w": 856,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 352,
+"r": 1208,
+"t": 1211,
+"b": 7399,
+"w": 856,
+"h": 6188
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 320,
+"r": 1240,
+"t": 7495,
+"b": 8262,
+"w": 920,
+"h": 768,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 340,
+"r": 1223,
+"t": 7512,
+"b": 7569,
+"w": 883,
+"h": 57
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 340,
+"r": 1223,
+"t": 7581,
+"b": 7625,
+"w": 883,
+"h": 44
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 340,
+"r": 1223,
+"t": 7637,
+"b": 7653,
+"w": 883,
+"h": 16
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 340,
+"r": 1223,
+"t": 7665,
+"b": 8245,
+"w": 883,
+"h": 581
+}
+]
+}
+],
+"gaps": [
+64,
+64
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "13px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stand_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1230,
+"w": 920,
+"h": 683
+},
+"blocs": [
+{
+"n": "div.tb-modul.tb-stand[tagesbericht.stand]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1230,
+"w": 920,
+"h": 683,
+"sub": [
+{
+"n": "p.tb-kopf-unter[tagesbericht.stand.titel]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 568,
+"w": 920,
+"h": 21
+},
+{
+"n": "div.tb-werkzeug.tb-stand-filter",
+"l": 320,
+"r": 739,
+"t": 592,
+"b": 636,
+"w": 419,
+"h": 44
+},
+{
+"n": "p.tb-hinweis",
+"l": 320,
+"r": 1240,
+"t": 660,
+"b": 681,
+"w": 920,
+"h": 21
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 320,
+"r": 1240,
+"t": 705,
+"b": 985,
+"w": 920,
+"h": 280
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 320,
+"r": 1240,
+"t": 1009,
+"b": 1230,
+"w": 920,
+"h": 221
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Nicht auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+},
+{
+"t": "Auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Diese Woche",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"lernen_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1955,
+"w": 920,
+"h": 1408
+},
+"blocs": [
+{
+"n": "section.tb-lernen[tagesbericht.lernen]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1955,
+"w": 920,
+"h": 1408,
+"sub": [
+{
+"n": "header.tb-lernen-kopf",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 613,
+"w": 920,
+"h": 66
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1240,
+"t": 669,
+"b": 1249,
+"w": 920,
+"h": 580
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1240,
+"t": 1305,
+"b": 1602,
+"w": 920,
+"h": 297
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 320,
+"r": 1240,
+"t": 1658,
+"b": 1955,
+"w": 920,
+"h": 297
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vorschl\u00e4ge f\u00fcr feste Aufgaben",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"vertretung_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1877,
+"w": 920,
+"h": 1329
+},
+"blocs": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1877,
+"w": 920,
+"h": 1329,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 353,
+"r": 1207,
+"t": 580,
+"b": 604,
+"w": 854,
+"h": 24
+},
+{
+"n": "nav.tb-navi",
+"l": 353,
+"r": 1207,
+"t": 628,
+"b": 672,
+"w": 854,
+"h": 44
+},
+{
+"n": "div.tb-kachel-reihe",
+"l": 353,
+"r": 1207,
+"t": 696,
+"b": 789,
+"w": 854,
+"h": 93
+},
+{
+"n": "p.tb-hinweis",
+"l": 353,
+"r": 1207,
+"t": 813,
+"b": 834,
+"w": 854,
+"h": 21
+},
+{
+"n": "div.tb-matrix",
+"l": 353,
+"r": 1207,
+"t": 858,
+"b": 1076,
+"w": 854,
+"h": 218
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 353,
+"r": 1207,
+"t": 1100,
+"b": 1117,
+"w": 854,
+"h": 18
+},
+{
+"n": "div.tb-matrix",
+"l": 353,
+"r": 1207,
+"t": 1141,
+"b": 1406,
+"w": 854,
+"h": 265
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 353,
+"r": 1207,
+"t": 1430,
+"b": 1447,
+"w": 854,
+"h": 18
+},
+{
+"n": "ul.tb-vertr-liste",
+"l": 353,
+"r": 1207,
+"t": 1471,
+"b": 1535,
+"w": 854,
+"h": 64
+},
+{
+"n": "form.tb-vertr-form",
+"l": 353,
+"r": 1207,
+"t": 1583,
+"b": 1844,
+"w": 854,
+"h": 260
+}
+]
+}
+],
+"gaps": [],
+"tables": [
+{
+"layout": "fixed",
+"l": 353,
+"r": 1207,
+"t": 858,
+"b": 1076,
+"w": 854,
+"h": 218,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Funktion",
+"w": 154,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 373,
+"r": 435
+},
+"tdT": {
+"l": 373,
+"r": 454
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 511,
+"r": 572
+},
+"tdT": {
+"l": 527,
+"r": 557
+}
+},
+{
+"th": "Di 24.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 585,
+"r": 638
+},
+"tdT": {
+"l": 597,
+"r": 627
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 654,
+"r": 709
+},
+"tdT": {
+"l": 667,
+"r": 697
+}
+},
+{
+"th": "Do 26.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 722,
+"r": 781
+},
+"tdT": {
+"l": 737,
+"r": 767
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 794,
+"r": 850
+},
+"tdT": {
+"l": 807,
+"r": 837
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 861,
+"r": 922
+},
+"tdT": {
+"l": 877,
+"r": 907
+}
+},
+{
+"th": "Di 01.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 935,
+"r": 988
+},
+"tdT": {
+"l": 947,
+"r": 977
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1004,
+"r": 1059
+},
+"tdT": {
+"l": 1015,
+"r": 1048
+}
+},
+{
+"th": "Do 03.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1072,
+"r": 1131
+},
+"tdT": {
+"l": 1087,
+"r": 1117
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1144,
+"r": 1200
+},
+"tdT": {
+"l": 1157,
+"r": 1187
+}
+}
+]
+},
+{
+"layout": "fixed",
+"l": 353,
+"r": 1207,
+"t": 1141,
+"b": 1406,
+"w": 854,
+"h": 265,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Person",
+"w": 154,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 373,
+"r": 422
+},
+"tdT": {
+"l": 373,
+"r": 456
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 511,
+"r": 572
+},
+"tdT": {
+"l": 538,
+"r": 546
+}
+},
+{
+"th": "Di 24.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 585,
+"r": 638
+},
+"tdT": {
+"l": 608,
+"r": 616
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 654,
+"r": 709
+},
+"tdT": {
+"l": 678,
+"r": 686
+}
+},
+{
+"th": "Do 26.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 722,
+"r": 781
+},
+"tdT": {
+"l": 748,
+"r": 756
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 794,
+"r": 850
+},
+"tdT": {
+"l": 818,
+"r": 826
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 861,
+"r": 922
+},
+"tdT": {
+"l": 888,
+"r": 896
+}
+},
+{
+"th": "Di 01.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 935,
+"r": 988
+},
+"tdT": {
+"l": 958,
+"r": 966
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1004,
+"r": 1059
+},
+"tdT": {
+"l": 1028,
+"r": 1036
+}
+},
+{
+"th": "Do 03.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1072,
+"r": 1131
+},
+"tdT": {
+"l": 1098,
+"r": 1106
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 70,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 1144,
+"r": 1200
+},
+"tdT": {
+"l": 1168,
+"r": 1176
+}
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"rad": "16px",
+"bl": "1px rgb(238, 234, 225)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vertretungsplan",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Heute vertreten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"auftraege_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1265,
+"w": 920,
+"h": 717
+},
+"blocs": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 1265,
+"w": 920,
+"h": 717,
+"sub": [
+{
+"n": "header.tb-auftrag-kopf",
+"l": 352,
+"r": 1208,
+"t": 579,
+"b": 604,
+"w": 856,
+"h": 25
+},
+{
+"n": "div.tb-auftrag-form",
+"l": 352,
+"r": 1000,
+"t": 628,
+"b": 1082,
+"w": 648,
+"h": 454
+},
+{
+"n": "header.tb-auftrag-kopf",
+"l": 352,
+"r": 1208,
+"t": 1130,
+"b": 1188,
+"w": 856,
+"h": 58
+},
+{
+"n": "p.tb-hinweis",
+"l": 352,
+"r": 1208,
+"t": 1212,
+"b": 1233,
+"w": 856,
+"h": 21
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Auftrag an Funktion",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Auftr\u00e4ge der letzten 60 Tage",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+86,
+44,
+44
+],
+"prim": [
+{
+"t": "Auftrag senden",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"ablaeufe_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 919,
+"w": 920,
+"h": 372
+},
+"blocs": [
+{
+"n": "div.tb-stamm[tagesbericht.ablauf]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 919,
+"w": 920,
+"h": 372,
+"sub": [
+{
+"n": "p.tb-fehler",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 583,
+"w": 920,
+"h": 35
+},
+{
+"n": "section.tb-ablauf",
+"l": 320,
+"r": 1240,
+"t": 607,
+"b": 739,
+"w": 920,
+"h": 132
+},
+{
+"n": "section.tb-ablauf",
+"l": 320,
+"r": 1240,
+"t": 763,
+"b": 919,
+"w": 920,
+"h": 157
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Ablaufvorlagen",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Laufende Abl\u00e4ufe",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": []
+},
+"ziele_1280": {
+"panel": {
+"n": "div",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 2269,
+"w": 920,
+"h": 1722
+},
+"blocs": [
+{
+"n": "div.tb-ziele[tagesbericht.ziele.team]",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 2071,
+"w": 920,
+"h": 1523,
+"sub": [
+{
+"n": "nav.tb-navi",
+"l": 320,
+"r": 1240,
+"t": 547,
+"b": 591,
+"w": 920,
+"h": 44
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 320,
+"r": 1240,
+"t": 603,
+"b": 621,
+"w": 920,
+"h": 18
+},
+{
+"n": "section",
+"l": 320,
+"r": 1240,
+"t": 633,
+"b": 1594,
+"w": 920,
+"h": 961
+},
+{
+"n": "section.tb-ziel-tafel-bereich",
+"l": 320,
+"r": 1240,
+"t": 1606,
+"b": 1850,
+"w": 920,
+"h": 244
+},
+{
+"n": "section",
+"l": 320,
+"r": 1240,
+"t": 1862,
+"b": 1939,
+"w": 920,
+"h": 77
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.neu]",
+"l": 320,
+"r": 1240,
+"t": 1951,
+"b": 2005,
+"w": 920,
+"h": 54
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.entwicklung]",
+"l": 320,
+"r": 1240,
+"t": 2017,
+"b": 2071,
+"w": 920,
+"h": 54
+}
+]
+},
+{
+"n": "section.tb-zg[tagesbericht.zielgespraeche-team]",
+"l": 320,
+"r": 1240,
+"t": 2135,
+"b": 2269,
+"w": 920,
+"h": 135,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 320,
+"r": 1240,
+"t": 2135,
+"b": 2159,
+"w": 920,
+"h": 24
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 320,
+"r": 1240,
+"t": 2183,
+"b": 2201,
+"w": 920,
+"h": 18
+},
+{
+"n": "p.tb-hinweis",
+"l": 320,
+"r": 1240,
+"t": 2225,
+"b": 2245,
+"w": 920,
+"h": 21
+}
+]
+}
+],
+"gaps": [
+64
+],
+"tables": [
+{
+"layout": "fixed",
+"l": 320,
+"r": 1240,
+"t": 1660,
+"b": 1850,
+"w": 920,
+"h": 190,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Funktion",
+"w": 131,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 340,
+"r": 409
+},
+"tdT": {
+"l": 340,
+"r": 403
+}
+},
+{
+"th": "R\u00fcckmeldung fe",
+"w": 131,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 471,
+"r": 555
+},
+"tdT": {
+"l": 471,
+"r": 681
+}
+},
+{
+"th": "Information/Un",
+"w": 131,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 603,
+"r": 690
+},
+"tdT": null
+},
+{
+"th": "Technik/System",
+"w": 131,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 734,
+"r": 817
+},
+"tdT": null
+},
+{
+"th": "Kapazit\u00e4t/Zeit",
+"w": 131,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 866,
+"r": 954
+},
+"tdT": null
+},
+{
+"th": "Extern (Kunde,",
+"w": 131,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 997,
+"r": 1077
+},
+"tdT": null
+},
+{
+"th": "Sonstiges",
+"w": 131,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 1129,
+"r": 1204
+},
+"tdT": null
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Funktionsziele",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Hindernis-Tafel",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Entwicklungsziele",
+"fs": "17px",
+"fw": "650"
+},
+{
+"t": "Zielgespr\u00e4che",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+57,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+57,
+44,
+44,
+77
+],
+"prim": [
+{
+"t": "Messpunkt \u00fcbernehmen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Ziel anlegen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Festhalten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_funktionen_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 12873,
+"w": 358,
+"h": 12597
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1141,
+"w": 358,
+"h": 865,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 1141,
+"w": 358,
+"h": 592
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 1181,
+"b": 11921,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 1201,
+"b": 1267,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 1283,
+"b": 1318,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 1334,
+"b": 1378,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 1394,
+"b": 11901,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 11961,
+"b": 12873,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 11974,
+"b": 12106,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 12118,
+"b": 12219,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 12231,
+"b": 12249,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 12261,
+"b": 12860,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+45,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_aufgaben_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 13828,
+"w": 358,
+"h": 13551
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 2096,
+"w": 358,
+"h": 1819,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 2096,
+"w": 358,
+"h": 1547
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 2136,
+"b": 12875,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 2156,
+"b": 2222,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 2238,
+"b": 2272,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 2288,
+"b": 2332,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 2348,
+"b": 12855,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 12915,
+"b": 13828,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 12928,
+"b": 13061,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 13073,
+"b": 13174,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 13186,
+"b": 13203,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 13215,
+"b": 13815,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+45,
+47,
+45,
+47,
+45,
+47,
+45,
+47,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_zuordnungen_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 14882,
+"w": 358,
+"h": 14605
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 3150,
+"w": 358,
+"h": 2873,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 3150,
+"w": 358,
+"h": 2601
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 3190,
+"b": 13929,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 3210,
+"b": 3275,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 3291,
+"b": 3326,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 3342,
+"b": 3386,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 3402,
+"b": 13909,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 13969,
+"b": 14882,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 13982,
+"b": 14115,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 14127,
+"b": 14228,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 14240,
+"b": 14257,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 14269,
+"b": 14869,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+47,
+47,
+47,
+45,
+47,
+47,
+45,
+47,
+47,
+45,
+44,
+44,
+44,
+47,
+47,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_uebergabe_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 12916,
+"w": 358,
+"h": 12640
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1184,
+"w": 358,
+"h": 908,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 1184,
+"w": 358,
+"h": 635
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 1224,
+"b": 11964,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 1244,
+"b": 1310,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 1326,
+"b": 1361,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 1377,
+"b": 1421,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 1437,
+"b": 11944,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 12004,
+"b": 12916,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 12017,
+"b": 12149,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 12161,
+"b": 12262,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 12274,
+"b": 12292,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 12304,
+"b": 12903,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+47,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "\u00dcbergabe vorbereiten",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_personen_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 13848,
+"w": 358,
+"h": 13571
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 2116,
+"w": 358,
+"h": 1839,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 2116,
+"w": 358,
+"h": 1567
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 2156,
+"b": 12895,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 2176,
+"b": 2241,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 2257,
+"b": 2292,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 2308,
+"b": 2352,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 2368,
+"b": 12875,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 12935,
+"b": 13848,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 12948,
+"b": 13081,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 13093,
+"b": 13194,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 13206,
+"b": 13223,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 13235,
+"b": 13835,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stamm_einstellungen_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 12640,
+"w": 358,
+"h": 12363
+},
+"blocs": [
+{
+"n": "section.tb-modul.tb-stamm",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 908,
+"w": 358,
+"h": 631,
+"sub": [
+{
+"n": "header.tb-stamm-kopf[tagesbericht.stamm.kopf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 371,
+"w": 358,
+"h": 94
+},
+{
+"n": "div.tb-reiter",
+"l": 16,
+"r": 374,
+"t": 395,
+"b": 525,
+"w": 358,
+"h": 130
+},
+{
+"n": "div.tb-stamm-form",
+"l": 16,
+"r": 374,
+"t": 549,
+"b": 908,
+"w": 358,
+"h": 359
+}
+]
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"l": 16,
+"r": 374,
+"t": 948,
+"b": 11687,
+"w": 358,
+"h": 10739,
+"sub": [
+{
+"n": "header.tb-funktion-kopf",
+"l": 36,
+"r": 354,
+"t": 968,
+"b": 1034,
+"w": 318,
+"h": 66
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 1050,
+"b": 1084,
+"w": 318,
+"h": 35
+},
+{
+"n": "div.tb-werkzeug",
+"l": 36,
+"r": 354,
+"t": 1100,
+"b": 1144,
+"w": 318,
+"h": 44
+},
+{
+"n": "ul.tb-stamm-liste",
+"l": 36,
+"r": 354,
+"t": 1160,
+"b": 11667,
+"w": 318,
+"h": 10507
+}
+]
+},
+{
+"n": "section.tb-angaben[tagesbericht.angaben]",
+"l": 16,
+"r": 374,
+"t": 11727,
+"b": 12640,
+"w": 358,
+"h": 913,
+"sub": [
+{
+"n": "header.tb-angaben-kopf",
+"l": 32,
+"r": 361,
+"t": 11740,
+"b": 11873,
+"w": 329,
+"h": 133
+},
+{
+"n": "p.tb-angaben-stand.tb-angaben-stand--offen[tagesbericht.angaben.stand]",
+"l": 32,
+"r": 361,
+"t": 11885,
+"b": 11986,
+"w": 329,
+"h": 101
+},
+{
+"n": "p.tb-angaben-meta[tagesbericht.angaben.meta]",
+"l": 32,
+"r": 361,
+"t": 11998,
+"b": 12015,
+"w": 329,
+"h": 17
+},
+{
+"n": "form.tb-angaben-form[tagesbericht.angaben.form]",
+"l": 32,
+"r": 361,
+"t": 12027,
+"b": 12627,
+"w": 329,
+"h": 600
+}
+]
+}
+],
+"gaps": [
+40,
+40
+],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "div.tb-stamm-form",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-funktion[tagesbericht.signale]",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "button.tb-knopf.tb-knopf-prim",
+"rad": "12px",
+"bl": "1px rgb(201, 164, 76)",
+"nested": true
+}
+],
+"titel": [
+{
+"t": "Stammdaten Tagesbericht",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Signale",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Datenschutzhinweis \u00b7 Angaben d",
+"fs": "14px",
+"fw": "650"
+}
+],
+"felder": [
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Alle Vorschl\u00e4ge \u00fcbernehm",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "\u00dcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Speichern",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"stand_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1200,
+"w": 358,
+"h": 923
+},
+"blocs": [
+{
+"n": "div.tb-modul.tb-stand[tagesbericht.stand]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1200,
+"w": 358,
+"h": 923,
+"sub": [
+{
+"n": "p.tb-kopf-unter[tagesbericht.stand.titel]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 318,
+"w": 358,
+"h": 42
+},
+{
+"n": "div.tb-werkzeug.tb-stand-filter",
+"l": 16,
+"r": 374,
+"t": 342,
+"b": 426,
+"w": 358,
+"h": 84
+},
+{
+"n": "p.tb-hinweis",
+"l": 16,
+"r": 374,
+"t": 450,
+"b": 471,
+"w": 358,
+"h": 21
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 16,
+"r": 374,
+"t": 495,
+"b": 917,
+"w": 358,
+"h": 422
+},
+{
+"n": "section.tb-stand-gruppe",
+"l": 16,
+"r": 374,
+"t": 941,
+"b": 1200,
+"w": 358,
+"h": 259
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+},
+{
+"n": "section.tb-stand-gruppe",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Nicht auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+},
+{
+"t": "Auf dem Laufenden \u00b7 2",
+"fs": "12px",
+"fw": "700"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Diese Woche",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"lernen_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 2904,
+"w": 358,
+"h": 2627
+},
+"blocs": [
+{
+"n": "section.tb-lernen[tagesbericht.lernen]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 2904,
+"w": 358,
+"h": 2627,
+"sub": [
+{
+"n": "header.tb-lernen-kopf",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 380,
+"w": 358,
+"h": 103
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 16,
+"r": 374,
+"t": 436,
+"b": 1636,
+"w": 358,
+"h": 1200
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 16,
+"r": 374,
+"t": 1692,
+"b": 2281,
+"w": 358,
+"h": 589
+},
+{
+"n": "section.tb-lernen-gruppe",
+"l": 16,
+"r": 374,
+"t": 2337,
+"b": 2904,
+"w": 358,
+"h": 566
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "li.tb-lernen-vorschlag",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vorschl\u00e4ge f\u00fcr feste Aufgaben",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": [
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+},
+{
+"t": "Als Aufgabe \u00fcbernehmen",
+"bg": "rgb(255, 255, 255)"
+}
+]
+},
+"vertretung_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1949,
+"w": 358,
+"h": 1672
+},
+"blocs": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1949,
+"w": 358,
+"h": 1672,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 37,
+"r": 353,
+"t": 297,
+"b": 321,
+"w": 316,
+"h": 24
+},
+{
+"n": "nav.tb-navi",
+"l": 37,
+"r": 353,
+"t": 345,
+"b": 390,
+"w": 316,
+"h": 45
+},
+{
+"n": "div.tb-kachel-reihe",
+"l": 37,
+"r": 353,
+"t": 414,
+"b": 686,
+"w": 316,
+"h": 271
+},
+{
+"n": "p.tb-hinweis",
+"l": 37,
+"r": 353,
+"t": 710,
+"b": 730,
+"w": 316,
+"h": 21
+},
+{
+"n": "div.tb-matrix",
+"l": 37,
+"r": 353,
+"t": 754,
+"b": 963,
+"w": 316,
+"h": 209
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 37,
+"r": 353,
+"t": 987,
+"b": 1006,
+"w": 316,
+"h": 19
+},
+{
+"n": "div.tb-matrix",
+"l": 37,
+"r": 353,
+"t": 1030,
+"b": 1295,
+"w": 316,
+"h": 265
+},
+{
+"n": "p.tb-vertr-untertitel",
+"l": 37,
+"r": 353,
+"t": 1319,
+"b": 1338,
+"w": 316,
+"h": 19
+},
+{
+"n": "ul.tb-vertr-liste",
+"l": 37,
+"r": 353,
+"t": 1362,
+"b": 1429,
+"w": 316,
+"h": 67
+},
+{
+"n": "form.tb-vertr-form",
+"l": 37,
+"r": 353,
+"t": 1477,
+"b": 1928,
+"w": 316,
+"h": 451
+}
+]
+}
+],
+"gaps": [],
+"tables": [
+{
+"layout": "auto",
+"l": 37,
+"r": 960,
+"t": 754,
+"b": 963,
+"w": 923,
+"h": 209,
+"scroll": 0,
+"wrapScroll": 607,
+"spalten": [
+{
+"th": "Funktion",
+"w": 153,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 49,
+"r": 111
+},
+"tdT": {
+"l": 49,
+"r": 130
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 77,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 198,
+"r": 259
+},
+"tdT": {
+"l": 213,
+"r": 245
+}
+},
+{
+"th": "Di 24.11.",
+"w": 90,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 286,
+"r": 339
+},
+"tdT": {
+"l": 296,
+"r": 328
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 71,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 365,
+"r": 420
+},
+"tdT": {
+"l": 377,
+"r": 409
+}
+},
+{
+"th": "Do 26.11.",
+"w": 75,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 436,
+"r": 495
+},
+"tdT": {
+"l": 450,
+"r": 482
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 72,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 511,
+"r": 567
+},
+"tdT": {
+"l": 523,
+"r": 555
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 77,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 583,
+"r": 644
+},
+"tdT": {
+"l": 598,
+"r": 630
+}
+},
+{
+"th": "Di 01.12.",
+"w": 69,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 660,
+"r": 713
+},
+"tdT": {
+"l": 671,
+"r": 703
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 71,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 729,
+"r": 784
+},
+"tdT": {
+"l": 740,
+"r": 774
+}
+},
+{
+"th": "Do 03.12.",
+"w": 75,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 800,
+"r": 859
+},
+"tdT": {
+"l": 814,
+"r": 846
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 93,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 886,
+"r": 942
+},
+"tdT": {
+"l": 898,
+"r": 930
+}
+}
+]
+},
+{
+"layout": "auto",
+"l": 37,
+"r": 885,
+"t": 1030,
+"b": 1295,
+"w": 848,
+"h": 265,
+"scroll": 0,
+"wrapScroll": 532,
+"spalten": [
+{
+"th": "Person",
+"w": 120,
+"alTh": "left",
+"alTd": "left",
+"thT": {
+"l": 49,
+"r": 98
+},
+"tdT": {
+"l": 49,
+"r": 132
+}
+},
+{
+"th": "Mo 23.11.",
+"w": 77,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 165,
+"r": 226
+},
+"tdT": {
+"l": 192,
+"r": 200
+}
+},
+{
+"th": "Di 24.11.",
+"w": 69,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 242,
+"r": 295
+},
+"tdT": {
+"l": 265,
+"r": 273
+}
+},
+{
+"th": "Mi 25.11.",
+"w": 71,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 311,
+"r": 366
+},
+"tdT": {
+"l": 335,
+"r": 343
+}
+},
+{
+"th": "Do 26.11.",
+"w": 75,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 382,
+"r": 441
+},
+"tdT": {
+"l": 408,
+"r": 416
+}
+},
+{
+"th": "Fr 27.11.",
+"w": 72,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 457,
+"r": 513
+},
+"tdT": {
+"l": 481,
+"r": 489
+}
+},
+{
+"th": "Mo 30.11.",
+"w": 77,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 529,
+"r": 590
+},
+"tdT": {
+"l": 556,
+"r": 564
+}
+},
+{
+"th": "Di 01.12.",
+"w": 69,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 606,
+"r": 659
+},
+"tdT": {
+"l": 629,
+"r": 637
+}
+},
+{
+"th": "Mi 02.12.",
+"w": 71,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 675,
+"r": 730
+},
+"tdT": {
+"l": 699,
+"r": 707
+}
+},
+{
+"th": "Do 03.12.",
+"w": 75,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 746,
+"r": 805
+},
+"tdT": {
+"l": 772,
+"r": 780
+}
+},
+{
+"th": "Fr 04.12.",
+"w": 72,
+"alTh": "center",
+"alTd": "center",
+"thT": {
+"l": 821,
+"r": 877
+},
+"tdT": {
+"l": 845,
+"r": 853
+}
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-vertr-plan[tagesbericht.vertretungsplan]",
+"rad": "16px",
+"bl": "1px rgb(238, 234, 225)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Vertretungsplan",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+44
+],
+"prim": [
+{
+"t": "Heute vertreten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"auftraege_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1127,
+"w": 358,
+"h": 851
+},
+"blocs": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 1127,
+"w": 358,
+"h": 851,
+"sub": [
+{
+"n": "header.tb-auftrag-kopf",
+"l": 36,
+"r": 354,
+"t": 296,
+"b": 363,
+"w": 318,
+"h": 66
+},
+{
+"n": "div.tb-auftrag-form",
+"l": 36,
+"r": 354,
+"t": 387,
+"b": 934,
+"w": 318,
+"h": 547
+},
+{
+"n": "header.tb-auftrag-kopf",
+"l": 36,
+"r": 354,
+"t": 982,
+"b": 1062,
+"w": 318,
+"h": 80
+},
+{
+"n": "p.tb-hinweis",
+"l": 36,
+"r": 354,
+"t": 1086,
+"b": 1107,
+"w": 318,
+"h": 21
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-auftrag[tagesbericht.team.auftraege]",
+"rad": "16px",
+"bl": "0px rgb(69, 80, 95)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Auftrag an Funktion",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Auftr\u00e4ge der letzten 60 Tage",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+44,
+95,
+44,
+44
+],
+"prim": [
+{
+"t": "Auftrag senden",
+"bg": "rgb(201, 164, 76)"
+}
+]
+},
+"ablaeufe_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 634,
+"w": 358,
+"h": 358
+},
+"blocs": [
+{
+"n": "div.tb-stamm[tagesbericht.ablauf]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 634,
+"w": 358,
+"h": 358,
+"sub": [
+{
+"n": "p.tb-fehler",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 313,
+"w": 358,
+"h": 37
+},
+{
+"n": "section.tb-ablauf",
+"l": 16,
+"r": 374,
+"t": 337,
+"b": 477,
+"w": 358,
+"h": 140
+},
+{
+"n": "section.tb-ablauf",
+"l": 16,
+"r": 374,
+"t": 501,
+"b": 634,
+"w": 358,
+"h": 133
+}
+]
+}
+],
+"gaps": [],
+"tables": [],
+"doc": 0,
+"karten": [
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+},
+{
+"n": "section.tb-ablauf",
+"rad": "16px",
+"bl": "0px rgb(28, 32, 39)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Ablaufvorlagen",
+"fs": "20px",
+"fw": "600"
+},
+{
+"t": "Laufende Abl\u00e4ufe",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [],
+"prim": []
+},
+"ziele_390": {
+"panel": {
+"n": "div",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 3014,
+"w": 358,
+"h": 2737
+},
+"blocs": [
+{
+"n": "div.tb-ziele[tagesbericht.ziele.team]",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 2798,
+"w": 358,
+"h": 2522,
+"sub": [
+{
+"n": "nav.tb-navi",
+"l": 16,
+"r": 374,
+"t": 276,
+"b": 320,
+"w": 358,
+"h": 44
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 16,
+"r": 374,
+"t": 332,
+"b": 391,
+"w": 358,
+"h": 59
+},
+{
+"n": "section",
+"l": 16,
+"r": 374,
+"t": 403,
+"b": 1994,
+"w": 358,
+"h": 1591
+},
+{
+"n": "section.tb-ziel-tafel-bereich",
+"l": 16,
+"r": 374,
+"t": 2006,
+"b": 2521,
+"w": 358,
+"h": 515
+},
+{
+"n": "section",
+"l": 16,
+"r": 374,
+"t": 2533,
+"b": 2666,
+"w": 358,
+"h": 134
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.neu]",
+"l": 16,
+"r": 374,
+"t": 2678,
+"b": 2732,
+"w": 358,
+"h": 54
+},
+{
+"n": "details.tb-ziel-form[tagesbericht.ziele.entwicklung]",
+"l": 16,
+"r": 374,
+"t": 2744,
+"b": 2798,
+"w": 358,
+"h": 54
+}
+]
+},
+{
+"n": "section.tb-zg[tagesbericht.zielgespraeche-team]",
+"l": 16,
+"r": 374,
+"t": 2838,
+"b": 3014,
+"w": 358,
+"h": 175,
+"sub": [
+{
+"n": "h3.tb-vertr-titel",
+"l": 16,
+"r": 374,
+"t": 2838,
+"b": 2862,
+"w": 358,
+"h": 24
+},
+{
+"n": "p.tb-ziel-zweck",
+"l": 16,
+"r": 374,
+"t": 2886,
+"b": 2945,
+"w": 358,
+"h": 59
+},
+{
+"n": "p.tb-hinweis",
+"l": 16,
+"r": 374,
+"t": 2969,
+"b": 2990,
+"w": 358,
+"h": 21
+}
+]
+}
+],
+"gaps": [
+40
+],
+"tables": [
+{
+"layout": "fixed",
+"l": 16,
+"r": 374,
+"t": 2077,
+"b": 2521,
+"w": 358,
+"h": 444,
+"scroll": 0,
+"wrapScroll": 0,
+"spalten": [
+{
+"th": "Funktion",
+"w": 51,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 28,
+"r": 50
+},
+"tdT": {
+"l": 28,
+"r": 54
+}
+},
+{
+"th": "R\u00fcckmeldung fe",
+"w": 51,
+"alTh": "start",
+"alTd": "start",
+"thT": {
+"l": 79,
+"r": 104
+},
+"tdT": {
+"l": 79,
+"r": 307
+}
+},
+{
+"th": "Information/Un",
+"w": 51,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 130,
+"r": 156
+},
+"tdT": null
+},
+{
+"th": "Technik/System",
+"w": 51,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 181,
+"r": 208
+},
+"tdT": null
+},
+{
+"th": "Kapazit\u00e4t/Zeit",
+"w": 51,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 233,
+"r": 259
+},
+"tdT": null
+},
+{
+"th": "Extern (Kunde,",
+"w": 51,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 284,
+"r": 310
+},
+"tdT": null
+},
+{
+"th": "Sonstiges",
+"w": 51,
+"alTh": "start",
+"alTd": null,
+"thT": {
+"l": 335,
+"r": 361
+},
+"tdT": null
+}
+]
+}
+],
+"doc": 0,
+"karten": [
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+},
+{
+"n": "article.tb-ziel-karte",
+"rad": "14px",
+"bl": "4px rgb(201, 164, 76)",
+"nested": false
+}
+],
+"titel": [
+{
+"t": "Funktionsziele",
+"fs": "15px",
+"fw": "650"
+},
+{
+"t": "Hindernis-Tafel",
+"fs": "15px",
+"fw": "650"
+},
+{
+"t": "Entwicklungsziele",
+"fs": "15px",
+"fw": "650"
+},
+{
+"t": "Zielgespr\u00e4che",
+"fs": "20px",
+"fw": "600"
+}
+],
+"felder": [
+44,
+45,
+45,
+44,
+45,
+69,
+44,
+44,
+45,
+45,
+45,
+44,
+45,
+69,
+44,
+44,
+95
+],
+"prim": [
+{
+"t": "Messpunkt \u00fcbernehmen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Ziel anlegen",
+"bg": "rgb(201, 164, 76)"
+},
+{
+"t": "Festhalten",
+"bg": "rgb(201, 164, 76)"
+}
+]
+}
+}

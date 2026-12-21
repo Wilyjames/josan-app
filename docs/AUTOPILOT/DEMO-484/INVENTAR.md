@@ -1,6 +1,6 @@
 # Inventaire de la démo, clause 484 (08.10.2026)
 
-Ordre de Wilfrid, mot pour mot : « Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app ».
+Ordre de Proprietaire, mot pour mot : « Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app ».
 
 Ce document dit, écran par écran, ce que la démo montrait le 08.10 au matin, avant le semis de la chaîne 8, et ce qu'un cas vrai doit montrer pour que l'écran s'explique de lui même. Il a deux sources : la lecture du code (quelle clé chaque écran lit, quel semis l'écrit), puis une session de navigateur.
 

@@ -26,7 +26,8 @@ export function leererEntwurf(heute, baustelle = "") {
 /** Le brouillon d'une location existante (les nombres en texte allemand). */
 export function entwurfAus(m) {
   const z = (n) => (n == null || n === "" ? "" : String(n).replace(".", ","));
-  return { id: m.id, bezeichnung: m.bezeichnung || "", menge: z(m.menge ?? 1),
+  return { id: m.id, stand: m.geaendertAm || m.createdAt || null,   // MT-05 · P064-02 : l'état LU, que la porte rejuge à l'enregistrement
+    bezeichnung: m.bezeichnung || "", menge: z(m.menge ?? 1),
     vermieter: { name: (m.vermieter && m.vermieter.name) || "", kontakt: (m.vermieter && m.vermieter.kontakt) || "" },
     baustelle: m.baustelle || "", beginn: m.beginn || "", rueckgabeGeplant: m.rueckgabeGeplant || "",
     preisArt: m.preisArt || "tag", preis: z(m.preis),

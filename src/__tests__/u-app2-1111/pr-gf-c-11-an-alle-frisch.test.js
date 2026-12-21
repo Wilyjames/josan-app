@@ -22,10 +22,10 @@
 //  AVANT `laeute(...)`, `setTxt("")` et le toast (même chose dans `send`).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { frischerWert } from "../../lib/bugs947/frischerWert.js";
+import { appMitMsgsView } from "../t36/appMitMsgsView.js";
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 const corps = (nom) => { const a = APP.indexOf(`const ${nom}=`); return APP.slice(a, APP.indexOf("};", a) + 2); };
 
 describe("PR-gf-c-11 · « An ALLE » n'efface pas un message arrivé pendant la question", () => {

@@ -1,5 +1,5 @@
 //  Wortlaut 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  Cette sonde reproduit le geste au BUREAU (1280 x 900, souris), au clavier
 //  et au doigt (390 x 844) sur l'écran LNW · LEISTUNGSNACHWEIS VORBEREITEN,
@@ -22,7 +22,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const BASE = arg("--base", "http://127.0.0.1:5275");
 const PHASE = arg("--phase", "avant");
 // --welt prod : les deux semaines KW 41 et 42 de la PRODUCTION (sauvegarde de la
-// clause 377) remplacent la demo ; c est le monde que Wilfrid regardait.
+// clause 377) remplacent la demo ; c est le monde que Proprietaire regardait.
 const WELT = arg("--welt", "demo");
 const WELT_WOCHEN = WELT === "prod" ? JSON.parse(readFileSync(resolve(ICI, "../../docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-29-53-262Z.json"), "utf8")).wochen.map((w) => w.week) : null;
 const CHROME = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";

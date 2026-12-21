@@ -42,9 +42,9 @@ import process from "node:process";
 import {
   kontenStatus, kontenGelesen, kontenFehlerText, adminAntwortFehler,
 } from "../kontenFehler.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 /** La forme exacte que rend `supabase.functions.invoke` : un
  *  `FunctionsHttpError` qui porte la Response entière sous `context`. */

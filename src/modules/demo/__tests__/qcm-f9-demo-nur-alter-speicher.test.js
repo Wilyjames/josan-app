@@ -32,7 +32,7 @@ import {
 import { demoNeuerSpeicherPruefen, globalDemoAktivieren, globalDemoStatus, _demoSpeicherWacheFuerBank } from "../global.js";
 import { parameterNamen } from "../../../../scripts/v10/lauf4/banc/aufrufer.mjs";
 
-const MASTER = "Wilfrid";
+const MASTER = "Proprietaire";
 
 /** Eine Karte, die am Server gelesen würde. */
 const serverKarte = (k) => async () => k;

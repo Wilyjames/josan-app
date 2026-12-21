@@ -106,7 +106,7 @@ describe("Décision 10 · la cloche de la clôture du mois", () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Uwe Pfaff",
       rolle: "lohn", schnappschuss: FOTO });
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur eines Abzugs",
-      akteur: "Wilfrid", rolle: "master" });
+      akteur: "Proprietaire", rolle: "master" });
     gesendet.length = 0;
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Uwe Pfaff",
       rolle: "lohn", schnappschuss: FOTO });

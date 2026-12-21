@@ -129,6 +129,16 @@ describe("K1E-02 · die bezifferte Liste zählt nur die Kandidaten", () => {
     expect(l.testKonten.map((x) => x.konto)).toEqual([D.kuerzel("k-leer")]);
   });
 
+  it("⑭b direkt aufgerufen OHNE kontoBezug (Standard) — ungeprüft, keine Kandidaten", () => {
+    // Auflage R8 (#43 6540291579) : der Standard ist null, nicht « kein Bezug ».
+    // k-frei hat weder Bezug noch Akte, wäre aber nur mit GEPRÜFTEM Bezug Kandidat.
+    const l = D.bezifferteListe({ mitarbeiter: MA, profile: PROFILE, testMuster: [T] });
+    expect(l.zahlen.testKonten).toBe(0);
+    expect(l.zahlen.testKontenBleiben).toBe(6);
+    expect(l.testKontenBleiben.find((x) => x.konto === D.kuerzel("k-frei")).grund)
+      .toEqual(["Bezug nicht geprüft (kontoBezug fehlt)"]);
+  });
+
   it("⑭ `kontoBezug: null` (Export ohne Angabe) — keine Kandidaten", () => {
     const l = D.bezifferteListe({ mitarbeiter: MA, profile: PROFILE, testMuster: [T], kontoBezug: null });
     expect(l.zahlen.testKonten).toBe(0);

@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (03 h 15) · ORDRE DE WILFRID — « l onglet Praesenz doit
+//  06.09.2026 (03 h 15) · ORDRE DE PROPRIETAIRE — « l onglet Praesenz doit
 //  egalement etre mieux formate, et CE MODULE DOIT EGALEMENT ETRE VU ET
 //  BEARBEITET PAR LE LOHN ».
 //

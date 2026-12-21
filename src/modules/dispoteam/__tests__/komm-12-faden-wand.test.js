@@ -1,4 +1,4 @@
-// 09.11 · KOMM-12 — Wilfrid : « on doit pouvoir changer le Hintergrund de chaque conversation » … « ça doit être dans les
+// 09.11 · KOMM-12 — Proprietaire : « on doit pouvoir changer le Hintergrund de chaque conversation » … « ça doit être dans les
 // Einstellungen, ça ne doit pas surcharger quoi que ce soit » : rien dans le fil, tout dans Einstellungen.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

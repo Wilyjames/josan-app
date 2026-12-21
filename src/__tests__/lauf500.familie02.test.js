@@ -96,7 +96,7 @@ describe("S027 · un Fahrer retiré 3 heures avant le départ", () => {
 });
 
 describe("S028 · horaire avancé de 90 minutes", () => {
-  it("la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12) — l'heure avancée n'est plus à re-signer", async () => {
+  it("la confirmation TIENT (ordre de Proprietaire du 22.10, 15 h 12) — l'heure avancée n'est plus à re-signer", async () => {
     // Avant le 22.10, la promesse horaire tombait. L'ordre (famille clause
     // 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une Bestätigung.
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);
@@ -135,10 +135,10 @@ describe("S030 · Baustelle déplacée de 35 km", () => {
 
 describe("S031 · fonction d'un Mitarbeiter changée après confirmation", () => {
   it("changer la fonction change le travail : il faut re-confirmer", async () => {
-    const w = woche([baustelle({ team: [["300 SAS", "Timon Neuber"]] })]);
-    await bestaetigt(w, "Timon Neuber");
+    const w = woche([baustelle({ team: [["300 SAS", "Linus Tannreich"]] })]);
+    await bestaetigt(w, "Linus Tannreich");
     w.blocks[0].pers[0].perDay[0].funktion = "325 BÜP";
-    const st = await statusVon(w, "Timon Neuber");
+    const st = await statusVon(w, "Linus Tannreich");
     expect(st.st, "autre fonction = autre PSA, autre responsabilité").toBe("geaendert");
     expect(st.aenderungen.map((a) => a.feld)).toContain("Funktion");
   });
@@ -382,7 +382,7 @@ describe("S050 · modification faite depuis un profil NON AUTORISÉ", () => {
   // seulement masquée dans l'UI ». Un bouton caché n'est pas une règle.
   // DÉCISION DU 11.08 — la Lohnbuchhaltung ÉCRIT la Durchführung.
   //
-  // Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+  // Proprietaire : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
   // manager ». Ce test tenait `lohn` pour un profil non autorisé — c'était
   // vrai jusqu'à ce jour. Le raisonnement derrière le changement : le constat
   // de Durchführung COMMANDE la paie, et c'est la Lohnbuchhaltung qui bute

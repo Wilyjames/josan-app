@@ -9,7 +9,7 @@ Généré depuis les sorties des vagues d'agents et l'état de l'arbre au matin 
 | mesure (02.09, 20 h) | 32 | 245 défauts : 112 graves (73 confirmés, 39 réfutés), 133 moyens/bas |
 | réparation, trois vagues (02.09, soir) | 45 | 194 réparés, 37 refusés (scénario sans producteur → tests sains), 32 renvoyés |
 | la session, six derniers rouges | — | euro dans statistik, plancher TÜV, Q21 dans n194, G10, i18n, une preuve retournée |
-| un agent par banc (03.09, nuit) | 42 | 146 preuves réparées, 39 devenues saines, 13 laissées, 31 questions à Wilfrid |
+| un agent par banc (03.09, nuit) | 42 | 146 preuves réparées, 39 devenues saines, 13 laissées, 31 questions à Proprietaire |
 | les 31 décisions (03.09, matin) | 15 + session | toutes tranchées sur recommandation ; 111 points posés, 4 migrations appliquées (57), 82 remarques hors propriété |
 
 Suite complète au dernier passage : 790 fichiers verts, 10 990 tests, 7 preuves encore debout. Registre : 69 des 73 clefs de campagne fermées par relecture du banc, 4 ouvertes.
@@ -55,13 +55,13 @@ ESLint propre sur tout `scripts/v10` ; les 20 bancs qui gardent la V10 sont vert
 ### Ce que la vague finale a posé (extraits)
 
 - **moteur-serie** · scripts\v10\moteur\serie.ps1 — EN-TETE (l.20-54) porte a l'ETAT FINAL du 03.09 : « LA CAMPAGNE DES AGENTS EST FINIE » ; ENTSCHEIDUNGEN-31-2026-09-03.md ajoute a la liste des rapports ; la suite passe de 772 fichiers / 10 789 verts a 790 fichiers / ~10 975 verts (les deux etats d'avant garde
-- **moteur-serie** · scripts\v10\moteur\serie.ps1 — LE FAIT LE PLUS FAUX, corrige (fin de l'en-tete) : le script annoncait « 31 regles ATTENDENT LA DECISION de Wilfrid » et disait au tick de les nommer « en attente ». Elles sont TRANCHEES ET POSEES depuis ce matin (reponse en bloc de Wilfrid, 15 agents d'implem
+- **moteur-serie** · scripts\v10\moteur\serie.ps1 — LE FAIT LE PLUS FAUX, corrige (fin de l'en-tete) : le script annoncait « 31 regles ATTENDENT LA DECISION de Proprietaire » et disait au tick de les nommer « en attente ». Elles sont TRANCHEES ET POSEES depuis ce matin (reponse en bloc de Proprietaire, 15 agents d'implem
 - **moteur-serie** · scripts\v10\moteur\serie.ps1 — BORNE DE TEMPS DES 75 MIN (l.538 s.) : le tarage cite desormais 790 fichiers / ~10 975 verts (772 / 10 789 garde en parenthese). Les 75 min, les 2-3 min a vide et les 6-10 min sous charge sont INCHANGEES — le raisonnement (4 a 20 min de vitest dans un tick, ta
 - **moteur-serie** · scripts\v10\moteur\serie.ps1 — CE QUE LA SERIE LIT DANS UN BILAN VITEST (bloc des 60 dernieres lignes, l.612 s.) : 772/10 789 -> 790/~10 975, ONZE -> SEPT « expected fail », echelle completee (469 le 02.09, 98 dans la nuit, 11 plus tot ce matin, 7 maintenant). La garde de fond est reaffirme
 - **moteur-serie** · scripts\v10\moteur\serie.ps1 — MOTIF DE SESSION du BLOCKED (l.676 s.) : la justification du garde citait « ses 16 phrases traduites dans les SIX langues, les deux listes de dette vides » — faux depuis Q24. Reecrite sur l'app d'aujourd'hui (banc agenten-r23-anmeldeschirm-sechs-sprachen : 22 
 - **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — En-tete, seuils de la suite : « 772 fichiers, 10 789 verts, 11 expected fail » -> 790 fichiers, ~10 975 verts, SEPT expected fail (98 cette nuit, 469 le 02.09). Les 790 fichiers sont comptes moi-meme sur l'arbre (src/**/__tests__/*.test.js).
 - **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — En-tete, la base : « garde VERTE a 54 migrations » -> 57, les quatre neuves nommees (20260903031700 profils, 090000 Q13 permissions miroir, 091000 Q15 lohnsatz.select, 092000 kosten_zuordnung_manuell en texte) ; empreinte des droits 6e27776a48da -> e1334423811
-- **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — En-tete, LA CLASSIFICATION : le bloc disait « TRENTE ET UNE regles sont OUVERTES et attendent Wilfrid » et « les trois profils ont un role mais ZERO permission — c'est Q13 ». Les deux sont faux ce matin. Reecrit : les 31 sont TRANCHEES ET POSEES (reponse en bl
+- **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — En-tete, LA CLASSIFICATION : le bloc disait « TRENTE ET UNE regles sont OUVERTES et attendent Proprietaire » et « les trois profils ont un role mais ZERO permission — c'est Q13 ». Les deux sont faux ce matin. Reecrit : les 31 sont TRANCHEES ET POSEES (reponse en bl
 - **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — En-tete, bloc neuf « UNE CLEF FERMEE NE SE ROUVRE QUE SUR UN FAIT NEUF » : le registre refuse le re-constat d'une clef OUVERTE mais ACCEPTE celui d'une clef close (register.mjs l.197-205), donc rouvrir est un geste libre et c'est a la ronde de se l'interdire ;
 - **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — SEUIL CORRIGE (defaut reel, pas seulement une phrase) : MESS_WARTE_MAX_MIN valait 25 en dur et son commentaire se justifiait par « plus large que SCHLEUSE_MESS_MAX_MIN (15) ». Ce plafond vaut 45 depuis le 03.09 : l'attente etait donc devenue PLUS COURTE que ce
 - **moteur-ronde-logik** · scripts\v10\moteur\ronde.mjs — Commentaire de PORTE_FILET_MIN : la tare citait « 772 fichiers / 10 789 tests » -> 790 / ~10 975. La valeur (75 min) ne bouge pas : porte.mjs a toujours ZEITBUDGET_MIN = 20 par marche (verifie), et la duree de la suite est inchangee (2-3 min libre, 6-10 sous c
@@ -69,9 +69,9 @@ ESLint propre sur tout `scripts/v10` ; les 20 bancs qui gardent la V10 sont vert
 - **moteur-ronde-logik** · scripts\v10\moteur\logik.mjs — En-tete des 31 regles : ajout de la 57e migration (20260903092000, kosten_zuordnung_manuell en texte) et de l'etat final de la garde — 57, VERTE, empreinte e1334423811b.
 - **moteur-ronde-logik** · scripts\v10\moteur\logik.mjs — Commentaire de SCHLEUSE_MESS_MAX_MIN et bloc des motifs JETON/NETZ : « ~770 fichiers / ~10 700 tests » -> 790 / ~10 975 (deux endroits). Les valeurs (45 min, motifs ancres sur la parole du CLI) ne bougent pas.
 - **moteur-ronde-logik** · scripts\v10\moteur\logik.mjs — MAX_MARKEN : ajout de `abschluss`. Les decisions du matin ont mis de l'argent dans la cloture du mois (Q26/Q29 garde obligatoire des deux verrous, Q30 la trace nomme le profil reel, Q49 la photo prend summe.brutto), or un dossier qui dit « Monatsabschluss » sa
-- **porte** · scripts\v10\porte\porte.mjs — LE PLUS GRAVE — l'en-tete disait « 31 REGLES POSEES A WILFRID, encore sans reponse » et posait la regle « tant que Wilfrid n'a pas repondu, ces 31 points se nomment en attente de decision, jamais en rouge — ni ici, ni dans une sonde ». Cette phrase commandait 
+- **porte** · scripts\v10\porte\porte.mjs — LE PLUS GRAVE — l'en-tete disait « 31 REGLES POSEES A PROPRIETAIRE, encore sans reponse » et posait la regle « tant que Proprietaire n'a pas repondu, ces 31 points se nomment en attente de decision, jamais en rouge — ni ici, ni dans une sonde ». Cette phrase commandait 
 - **porte** · scripts\v10\porte\porte.mjs — Les 31 decisions listees nommement dans l'en-tete (Q1..Q31 + Q49), pour qu'aucune sonde n'accuse un ecran qui obeit : Datum unlesbar en Klaerung, demo deja allumee sans effet, Protokolle leeren sous motif+auteur, mention « Stunden gerundet angezeigt », avances
-- **porte** · scripts\v10\porte\porte.mjs — RETRAIT DE LA LIGNE « SUSPENDUE » : l'en-tete gardait une exception disant que les trois profils rendus par la migration ont un role et ZERO permission, « c'est la question Q13, posee a Wilfrid ». Q13 est posee (migration 20260903090000_q13_drei_profile_rechte
+- **porte** · scripts\v10\porte\porte.mjs — RETRAIT DE LA LIGNE « SUSPENDUE » : l'en-tete gardait une exception disant que les trois profils rendus par la migration ont un role et ZERO permission, « c'est la question Q13, posee a Proprietaire ». Q13 est posee (migration 20260903090000_q13_drei_profile_rechte
 - **porte** · scripts\v10\porte\porte.mjs — Seuils et chiffres de la suite remis a l'etat du 03.09 au matin, aux QUATRE endroits ou ils vivaient : 772 fichiers -> 790 ; 100 bancs d'agents -> 118 ; 10 789 verts -> ~10 975 ; 11 « expected fail » -> 7. Ajout de la maniere de relire le chiffre sans jouer la
 - **porte** · scripts\v10\porte\porte.mjs — La phrase IMPRIMEE a l'ecran sous le bilan de P2 disait « pas un rouge : 11 le 03.09, 98 la nuit meme, 469 le 02.09 » — elle nommait un chiffre mort. Devenue « 7 le 03.09 au matin, 11 apres la nuit, 98 a 00:46Z, 469 le 02.09 ». Les commentaires de vitestBilanz
 - **porte** · scripts\v10\porte\porte.mjs — GARDE DES MIGRATIONS : l'en-tete disait « passee a 53 le 02.09 puis a 54 le 03.09 » et donnait l'empreinte des droits 6e27776a48da. Mesure du jour (MIGRATIONS-WACHE-LETZTER-LAUF.json, 03.09 06:13Z ; 57 fichiers .sql comptes au depot) : 57 migrations depot ET b
@@ -97,11 +97,11 @@ ESLint propre sur tout `scripts/v10` ; les 20 bancs qui gardent la V10 sont vert
 
 ### Le quota de sortie, mesuré
 
-Supabase a coupé le projet le 03.09 au matin (402, exceed_egress_quota). Cause : le couloir A jouait 34 sondes toutes les 10 minutes, chacune chargeant l'app (~1,5 Mo de magasin) : ≈ 4 900 chargements et ≈ 7 Go par jour, pour un quota Free de 5 Go par mois. Nuit du 02 au 03 : 22 tours et 143 mesureurs. Plafonné dans 8d0b9aa3 ; Wilfrid a passé le projet sur Pro.
+Supabase a coupé le projet le 03.09 au matin (402, exceed_egress_quota). Cause : le couloir A jouait 34 sondes toutes les 10 minutes, chacune chargeant l'app (~1,5 Mo de magasin) : ≈ 4 900 chargements et ≈ 7 Go par jour, pour un quota Free de 5 Go par mois. Nuit du 02 au 03 : 22 tours et 143 mesureurs. Plafonné dans 8d0b9aa3 ; Proprietaire a passé le projet sur Pro.
 
 ## C. CE QUI SUIT
 
-1. La Porte avec `--deploy`, lancée par Wilfrid à 09 h 22 : production sur l'état du matin.
+1. La Porte avec `--deploy`, lancée par Proprietaire à 09 h 22 : production sur l'état du matin.
 2. Une dernière vague finit la liste A (sept preuves, neuf renvois), puis suite, commit, seconde Porte.
 3. STOP retiré : la série choisit son Revier, batterie des axes puis transversal, sous le plafond de sortie.
 ## D. CORRIGÉ À MIDI — LA LISTE A EST FERMÉE
@@ -114,5 +114,5 @@ hors de la fiche ; un compte désactivé ou supprimé prévient la personne ; le
 rapports WhatsApp passent par le traducteur ; la corbeille des Aufgaben demande
 confirmation ; la V10 aligne le temps d'attente de l'écluse et ne porte plus
 qu'une vérité pour le frein des 48. Suite : 813 fichiers, 11 258 tests, zéro
-preuve debout. Ce qui reste est le geste de Wilfrid : la seconde Porte et le
+preuve debout. Ce qui reste est le geste de Proprietaire : la seconde Porte et le
 déploiement des deux fonctions Edge.

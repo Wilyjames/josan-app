@@ -606,7 +606,7 @@ d'écrire un pas, sinon le gabarit clique un tiroir.
 porte.** Elle n'est appelée que par `antraegeRepository.checkinBuchen`
 (`antraege/repository.js:1475`, et le chemin de correction l.1560), en
 best-effort : *« cette cascade ne POSE plus le point de note, elle le PROPOSE »*
-(décision n°20 de Wilfrid, 05.09). Son ancre nommée, `mitarbeiter-checkin`
+(décision n°20 de Proprietaire, 05.09). Son ancre nommée, `mitarbeiter-checkin`
 (`MaSonstigeAntraege.jsx:56`), est donc JUSTE — mais c'est l'ancre du POINTAGE.
 Le gabarit à écrire est celui du pointage ; **aucun gabarit de `checkinBuchen`
 n'existe encore** dans les 167. Une seule écriture ferme les deux.

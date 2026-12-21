@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : la vraie barre du bas est `mobbarAnsichten` de lib/menue.js, rendue par App.jsx (nav.mobbar) ; la barre MA est modules/maTabbar/MaNav.jsx.
 //  P3 · LA COQUE — LA BARRE MOBILE : QUATRE ENTRÉES, PLUS « MEHR ».
 //  29.09.2026 — section 4A règle 5 du concept : « Sur téléphone : une barre
 //  de quatre entrées par profil, choisies par l'usage, plus "Mehr" qui

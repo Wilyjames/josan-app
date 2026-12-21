@@ -1,0 +1,19 @@
+/* ============================================================
+   17.11.2026 · M6.DIAG — « toute l'app n'est plus raffinée comme avant sur grand écran ».
+   Clé read_from["ui:responsive_gesamt_fein"] = "an", STANDARD AUS : sans l'attribut
+   data-r311-fein (posé par responsiveGesamtSchalter.js), aucune règle ne s'applique.
+
+   CAUSE MESURÉE (navigateur, clés de la prod) : la feuille R3.1.1 (ui:responsive_gesamt,
+   section (a)) multiplie TOUTES les tailles --fs-* et la largeur du menu par 1,1 dès
+   1600 px et par 1,2 dès 1920 px. À 1920 px, le texte courant passe de 12-13 px à
+   14-16 px, le menu s'élargit (contenu 1640 → 1584 px), les pages s'allongent.
+
+   ICI : seul le facteur bouge. Rien sous 1600 px (téléphone, tablette, portable : à
+   l'identique), les autres sections de R3.1.1 (Cockpit, tableaux, dialogues, MA au
+   téléphone) et ui:barrierefrei restent. Le facteur revient à 1 jusqu'à 2399 px ;
+   les très grands écrans (≥ 2400 px, la demande du 27.10 à 2 000 px et plus) gardent 1,1.
+   Le réglage de l'utilisateur (80-200 %) continue de multiplier.
+   Spécificité (0,2,1) > (0,1,1) de html[data-r311] : gagne sans !important.
+   ============================================================ */
+@media screen and (min-width:1600px){html[data-r311][data-r311-fein]{--gross-faktor:1;--tabellen-faktor:1}}
+@media screen and (min-width:2400px){html[data-r311][data-r311-fein]{--gross-faktor:1.1;--tabellen-faktor:1.05}}

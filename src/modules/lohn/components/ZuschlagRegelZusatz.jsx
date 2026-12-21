@@ -14,7 +14,7 @@
 //  Eigene Datei, damit App.jsx zeilenneutral bleibt und LohnBereich.jsx
 //  (K1-B1-DELTA, K1-QCM-R1B) unberührt.
 // ============================================================
-import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
@@ -72,7 +72,7 @@ export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null
     try {
       await uezUmwandelnEintragen({ sd, i, drole, gueltigAb: ab || vorschlag, geschlossen, schreiben: setStammdaten, journal });
       setOffen(false);
-    } catch (e) { setFehler(String((e && e.message) || e)); } finally { setLaeuft(false); }
+    } catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); } finally { setLaeuft(false); }
   };
   return (
     <div className="fns zr-uez" data-testid="uez-falsch">
@@ -82,7 +82,7 @@ export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null
         <DatumFeld className="inp cell" value={ab || vorschlag} aria-label={tt("gültig ab")} onChange={(e) => setAb(clean(e.target.value))} />{" "}
         <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln-ok" onClick={umwandeln} disabled={!!sperre} title={sperre ? tt(sperre) : ""}>{tt("Ab diesem Datum umwandeln")}</button>
       </span>}
-      {fehler && <div className="hint err" role="alert">{tt(fehler)}</div>}
+      {fehler && <div className="hint rot" role="alert">{tt(fehler)}</div>}{/* M9 (30.11) : hint rot, l'erreur de la maison (hier : hint err, sans règle) */}
     </div>
   );
 }

@@ -32,23 +32,23 @@ describe("PARCOURS 006 · F1 — « aucune Unterweisung » n'est pas « illisibl
   beforeEach(() => { ablage.wert = null; _leseFehlerVergessen(); });
 
   it("clé state:verwaltung absente, lecture réussie → « Noch keine Unterweisung » (ok, zéro ligne), pas « nicht lesbar »", async () => {
-    const r = await eigeneUnterweisungen("dorian-hellmann");
+    const r = await eigeneUnterweisungen("enno-sandmark");
     expect(r.grund, "la Verwaltung n'a rien écrit : ce n'est pas un appareil qui ne peut pas lire").not.toBe(UW_GRUND.ABLAGE_FEHLT);
     expect(r).toEqual({ ok: true, zeilen: [], grund: null });
   });
 
   it("garde-fou (déjà vert) : la lecture TOMBÉE reste « nicht lesbar »", async () => {
     leseFehlerMelden("state:verwaltung", Object.assign(new Error("Failed to fetch"), { status: 0 }));
-    const r = await eigeneUnterweisungen("dorian-hellmann");
+    const r = await eigeneUnterweisungen("enno-sandmark");
     expect(r.ok).toBe(false);
     expect(r.grund).toBe(UW_GRUND.ABLAGE_FEHLT);
   });
 
   it("garde-fou (déjà vert) : la Gruppenschulung et la sienne apparaissent, celle d'un autre non", async () => {
     ablage.wert = { schulungen: [{ id: "s1", thema: "Sicherheitsunterweisung", von: "2026-10-01" },
-      { id: "s2", thema: "Fremd", mitarbeiterId: "timon-neuber", von: "2026-10-02" },
-      { id: "s3", thema: "Erste Hilfe", mitarbeiterId: "dorian-hellmann", von: "2026-10-03" }] };
-    const r = await eigeneUnterweisungen("dorian-hellmann");
+      { id: "s2", thema: "Fremd", mitarbeiterId: "linus-tannreich", von: "2026-10-02" },
+      { id: "s3", thema: "Erste Hilfe", mitarbeiterId: "enno-sandmark", von: "2026-10-03" }] };
+    const r = await eigeneUnterweisungen("enno-sandmark");
     expect(r.ok).toBe(true);
     expect(r.zeilen.map((z) => z.id)).toEqual(["s3", "s1"]);
   });

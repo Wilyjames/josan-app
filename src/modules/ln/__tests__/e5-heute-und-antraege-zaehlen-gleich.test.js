@@ -7,7 +7,7 @@
 //  DONNÉES INVENTÉES (« Berta Muster »).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import { mitN148Delta, N148_QUELLE } from "../../../__tests__/_n148-quelle-delta.js";
 import { lnEintraege, lnBilanz, lnFehltFuerMa, lnOffenFuerMa } from "../logic.js";
 
 const MONTAG = new Date(2026, 10, 2);
@@ -41,7 +41,7 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
   }
 
   it("le cas mesuré : l'ancienne règle de Heute disait 1, Anträge 2 — désormais 2 et 2", () => {
-    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : à 12:00 le 04 n'est pas fini (07:00-15:30) :
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Proprietaire B w1zj) : à 12:00 le 04 n'est pas fini (07:00-15:30) :
     // les deux écrans disent 1, ensemble — la règle E5 (un seul compte) tient.
     expect(lnFehltFuerMa({ weeks: [week], name: NAME, heute: HEUTE, antraege: KRANK }).length).toBe(1);
     expect(heute({ weeks: [week] }, {}, KRANK)).toBe(1);
@@ -54,7 +54,7 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
   });
 
   it("les deux écrans branchent la même source (App.jsx, SakraLnBereich)", () => {
-    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    const app = mitN148Delta(readFileSync("src/legacy/App.jsx", "utf8"), N148_QUELLE.filter((d) => d.neu.includes("useMaLnOffen(")));   // alignement n°148 (M3 q9r8) : delta NOMMÉ, strict
     expect(app).not.toMatch(/lnFehltFuerMa\(/);
     expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
     expect(app).toContain("lnFehlt={maLnOffen}");

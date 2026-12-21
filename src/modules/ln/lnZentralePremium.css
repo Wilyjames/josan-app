@@ -1,0 +1,97 @@
+/* ============================================================
+   HF9 (16.11.2026, DIAG) — L'ÉCRAN LN-ZENTRALE « PREMIUM ». Voir lnZentralePremium.js.
+   RÈGLE DU FICHIER : chaque sélecteur porte [data-lnp] (posé par la clé
+   ui:ln_zentrale_premium) ; sans l'attribut (clé AUS), rien ne s'applique.
+   Préfixe : .sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] (la section), doublé de
+   .lnz.rf-ln-eingang[data-lnp] pour ce qui vit dans LnZentrale.
+   Jetons : ceux de HF6 (Team Dispo premium), bâtis sur ceux de la maison
+   (--tinte, --tx-muted, --linie, --flaeche, --akzent), qui basculent en sombre.
+   Grille : 8 px. Une seule couleur d'accent : --akzent.
+   ============================================================ */
+
+/* ---------- jetons ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp]{
+  --lnp-ink:var(--tinte);
+  --lnp-muted:var(--tx-muted);
+  --lnp-line:color-mix(in srgb,var(--linie) 70%,transparent);
+  --lnp-hover:color-mix(in srgb,var(--tinte) 4%,transparent);
+  --lnp-sel:color-mix(in srgb,var(--akzent) 10%,transparent);
+  --lnp-badge-bg:color-mix(in srgb,var(--akzent) 15%,var(--flaeche));
+  --lnp-badge-fg:var(--akzent);
+  --lnp-r:10px;
+  --lnp-fs-titel:17px;
+  --lnp-fs-text:13px;
+  --lnp-fs-klein:12px;
+  --lnp-fs-mini:11px;
+}
+[data-theme=dark] .sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp]{
+  --lnp-badge-bg:color-mix(in srgb,var(--akzent) 34%,var(--flaeche));
+  --lnp-badge-fg:color-mix(in srgb,var(--akzent) 70%,white);
+  --lnp-line:color-mix(in srgb,var(--linie) 90%,transparent);
+}
+
+/* ---------- le titre : sobre, en haut ; l'aide repliée derrière « Mehr » ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 0 8px;margin:0;border:0;background:transparent;box-shadow:none}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-n{width:auto;height:auto;min-width:0;padding:0;background:transparent;border:0;box-shadow:none;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-n svg{width:18px;height:18px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-ic{width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-t{flex:0 1 auto;font-size:var(--lnp-fs-titel);font-weight:600;letter-spacing:-.01em;color:var(--lnp-ink);text-transform:none}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .lnp-mehr{flex:none;margin:0 0 0 4px;padding:0;border:0;background:transparent;font:inherit;font-size:var(--lnp-fs-klein);font-weight:500;color:var(--lnp-muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lnp-line);cursor:pointer}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .lnp-mehr:hover{color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .lnp-mehr:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:4px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-sub{max-width:72ch;margin:0 0 16px;font-size:var(--lnp-fs-text);line-height:1.5;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-b{padding:0;border:0;background:transparent;box-shadow:none}
+
+/* ---------- la barre : recherche, chantier, KW ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-ordnung{gap:8px;margin:0 0 16px}
+
+/* ---------- les tuiles : plus fines, chiffre fort, libellé petit et gris ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis{gap:8px;margin:0 0 16px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi{padding:12px 16px;border:1px solid var(--lnp-line);border-radius:var(--lnp-r);box-shadow:none;background:var(--flaeche);min-height:0;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi:hover{background:var(--lnp-hover)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi .ka{display:none}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi .kv{font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi .kl{font-size:var(--lnp-fs-klein);font-weight:500;letter-spacing:0;text-transform:none;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi .kic{display:none}
+
+/* ---------- les 4 menus : bordures fines, marges sur 8 px, pastilles petites ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menues{gap:8px;margin:0 0 16px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue{padding:16px;border:1px solid var(--lnp-line);border-left-width:1px;border-radius:var(--lnp-r);box-shadow:none;background:var(--flaeche);gap:8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue[style*="border-left-color"]{border-color:color-mix(in srgb,var(--akzent) 55%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--akzent) 25%,transparent)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue-kopf{display:flex;align-items:center;gap:8px;padding:0;margin:0}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue-kopf .ln-card-tag{font-size:var(--lnp-fs-mini);font-weight:500;color:var(--lnp-muted);letter-spacing:.04em}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue-kopf .ln-card-t{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .sec-ic{display:inline-flex;align-items:center;width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .sec-ic svg{width:16px;height:16px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-menue > .fns{font-size:var(--lnp-fs-klein);line-height:1.45;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-teile{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-teile .chip-pick{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border:1px solid var(--lnp-line);border-radius:8px;background:transparent;box-shadow:none;font-size:var(--lnp-fs-text);font-weight:500;color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-teile .chip-pick:hover{background:var(--lnp-hover)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-teile .chip-pick.on{background:var(--lnp-sel);border-color:color-mix(in srgb,var(--akzent) 45%,transparent);color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-teile .chip-pick:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-zahl{min-width:20px;height:20px;padding:0 6px;border:0;border-radius:999px;background:var(--lnp-badge-bg);color:var(--lnp-badge-fg);font-size:var(--lnp-fs-mini);font-weight:600;line-height:20px;text-align:center;box-shadow:none}
+
+/* ---------- le chemin et la liste ---------- */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-pfad{display:flex;align-items:center;gap:8px;padding:8px 0;border:0;background:transparent}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-pfad .fns{display:inline-flex;align-items:center;gap:8px;color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-pfad > b{font-size:15px;font-weight:600;color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .lnz-pfad .wchip{min-width:20px;height:20px;padding:0 6px;border:0;border-radius:999px;background:var(--lnp-badge-bg);color:var(--lnp-badge-fg);font-size:var(--lnp-fs-mini);font-weight:600;line-height:20px;text-align:center}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile{padding:16px;margin:0 0 8px;border:1px solid var(--lnp-line);border-left-width:3px;border-radius:var(--lnp-r);box-shadow:none;background:var(--flaeche)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-h{gap:8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-t,
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-tag{display:inline-flex;align-items:center;gap:8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-t{font-size:15px;font-weight:600;color:var(--lnp-ink)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-g,
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .ln-card-tag{font-size:var(--lnp-fs-klein);color:var(--lnp-muted)}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .wchip{height:22px;padding:0 8px;border-radius:6px;font-size:var(--lnp-fs-mini);font-weight:500;line-height:22px;box-shadow:none}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .rf-ln-zeile .wchip.gold{background:transparent;border:1px solid var(--lnp-line);color:var(--lnp-muted)}
+
+/* ---------- téléphone : un en-tête d'une ligne, les tuiles par deux ---------- */
+@media (max-width:640px){
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h{display:block;padding:0 0 8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-n{display:inline-flex;vertical-align:-3px;margin-right:8px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .sec-t{display:inline;font-size:15px}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] > .sec-h .lnp-mehr{display:inline;margin-left:8px;min-height:0;height:auto}
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi{flex:1 1 calc(50% - 4px)}   /* la liste reste en flex (refonte LN) : une grille tomberait sous la règle d'une colonne de la maison (< 420 px, !important) */
+.sec.sec.rf-ln-ausgabe-rueckgabe.rf-ln-ausgabe-rueckgabe[data-lnp] .lnz.rf-ln-eingang[data-lnp] .kpis .kpi .kv{font-size:20px}
+}

@@ -26,7 +26,8 @@ async function bauen(mitFix) {
   await db.exec(DECOR);
   // 06.11.2026 · R1/ZF-06 (B.r1) : 20261107137500 redéfinit la MÊME garde (déplacement pur) et
   // rapporte donc aussi la règle G2-005 ; le monde « sans la migration » la saute aussi.
-  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && !String(f).includes("20261107137500_r1_ist_garde_reine_verschiebung"))) await spielen(db, f);
+  // 12.11.2026 · r1 (M1.ba-04) : 20261112418590 redéfinit kvs_ist, qui appelle kvs_ist_person (née ICI) ; même règle.
+  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && !String(f).includes("20261107137500_r1_ist_garde_reine_verschiebung") && !String(f).includes("20261112418590_itfails_c2_kvs_ist_occupant"))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

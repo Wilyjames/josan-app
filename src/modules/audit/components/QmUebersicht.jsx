@@ -1,7 +1,7 @@
 // ============================================================
 //  QM3 · 01.10.2026 — L'ÜBERSICHT DU QUALITÄTSMANAGEMENT.
 //
-//  CE QUE WILFRID A DEMANDÉ, ses mots : « Il manque un module dans ce profil
+//  CE QUE PROPRIETAIRE A DEMANDÉ, ses mots : « Il manque un module dans ce profil
 //  qui guide le Qualitätsmanager à avoir un Übersicht general de tt ce qu il a
 //  a faire… il doit avoir en quelque sorte un QM assistant qui le guide dans
 //  son analyse. »
@@ -30,10 +30,10 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
-import { qmLage } from "../qmLage.js";
+import { qmLage } from "../qmLage.js"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 //  SIM5 O1, 23.10.2026 — (9) et (12) du train 4, sous extension ecrite
 //  (8aff7d93a : ce fichier m est ouvert POUR LE SEUL bouton « Nachfassen »).
 //
@@ -50,7 +50,7 @@ import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag }
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
-import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
+import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js"; import AuditKennzahlenKarte from "./AuditKennzahlen.jsx"; import { auditParcoursAn } from "../parcours.js";   // P82 (M2) : les Kennzahlen du parcours guide, sous audit:parcours_gefuehrt
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -84,7 +84,7 @@ function Fakt({ e, onGehZu }) {
  *  exactement ces deux-la (« Nachfassen ohne Anfrage » sinon). Le bouton n a
  *  donc rien ou s accrocher avant que la file existe.
  *
- *  L INTERDIT DE WILFRID DU 22.10, 21 h 05, TENU ET ECRIT : « le QM pointe,
+ *  L INTERDIT DE PROPRIETAIRE DU 22.10, 21 h 05, TENU ET ECRIT : « le QM pointe,
  *  il ne decide rien. » Le seul geste offert est la relance. Le domaine
  *  lui-meme s appelle « Nachfassen (Erinnerung ohne Entscheidung) » dans
  *  `SCHREIB_BEREICHE` : la limite est dans le nom du droit, elle est aussi
@@ -156,7 +156,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
       //  est fabrique par interpolation (ecart
       //  TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01, route le 23.10) : `tt()`
       //  le rend tel quel plutot que de le taire.
-      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+      setMeldung({ ok: false, text: klartextBreit((e && e.message) || "Nachfassen fehlgeschlagen") });
     } finally { setLaeuft(""); }
   };
 
@@ -220,7 +220,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
 
 /*  TRAIN 5 · 23.10.2026 — LES URLAUB QUI TRAINENT, ET LE MEME BOUTON.
  *
- *  L ORDRE DE WILFRID : « le QM lit les Tankanfragen et les Urlaub et ne
+ *  L ORDRE DE PROPRIETAIRE : « le QM lit les Tankanfragen et les Urlaub et ne
  *  decide RIEN, il POINTE ce qui traine ». La section des Tank existait ;
  *  celle des Urlaub manquait. Elle suit le MEME patron, et ses trois
  *  autorites sont les memes :
@@ -274,7 +274,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
         ? "Schon nachgefasst — nichts Neues geschickt."
         : gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt." });
     } catch (e) {
-      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+      setMeldung({ ok: false, text: klartextBreit((e && e.message) || "Nachfassen fehlgeschlagen") });
     } finally { setLaeuft(""); }
   };
 
@@ -322,8 +322,8 @@ function NachfassUrlaub({ profil, antraege = null }) {
 }
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
-  anfragen = null, antraege = null }) {
-  const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  anfragen = null, antraege = null, parcours = null }) {
+  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -343,7 +343,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>
+      </header><QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
       {!lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
@@ -355,7 +355,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             {/* ============================================================
                 07.10.2026 · Q3 — LES TROIS PHASES DU CHANTIER, EN TÊTE.
 
-                ORDRE DE WILFRID : « son profil devrait etre orienté en trois
+                ORDRE DE PROPRIETAIRE : « son profil devrait etre orienté en trois
                 phase...preparation avant le baustelle ..le travail fait
                 pendant le baustelle et ce qui vient apres le baustelle » et
                 « le QM übersicht doit etre mieux optimiser ».
@@ -455,7 +455,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       /* NI UN ZÉRO NI UN INCONNU : UN ESPACE HORS DE PORTÉE.
                          Aucune règle de cet espace n'arrive sur une vue de ce
                          profil. Le dire est la seule forme honnête ; l'ouvrir
-                         serait une décision de droit, et elle est à Wilfrid. */
+                         serait une décision de droit, et elle est à Proprietaire. */
                       ? <p className="qmu-leer" data-anker="qm.raum.ohne-quelle">
                         {tt("Keine Quelle für dieses Profil: dieser Raum wird von keiner sichtbaren Regel gespeist.")}</p>
                       : r.eigeneStumme.length
@@ -518,6 +518,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
       <NachfassUrlaub profil={profil} antraege={antraege} />

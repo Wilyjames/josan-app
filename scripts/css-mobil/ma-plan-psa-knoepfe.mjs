@@ -8,8 +8,9 @@
 //  `--mutant` : remet la hauteur fixe d'origine de la coque (height:40px) — la sonde DOIT voir rouge.
 //  Usage : node scripts/css-mobil/ma-plan-psa-knoepfe.mjs [url] [sortie.json] [--mutant]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const pos = args.filter((a) => !a.startsWith("--"));
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-plan-psa-knoepfe.json";
 const G = [[1024, 768], [1280, 800], [1440, 900]];

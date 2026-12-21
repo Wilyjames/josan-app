@@ -1,0 +1,57 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 1b1ae78884..039602ab0e 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -25,7 +25,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
+ import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
+ // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
+ // absente y reste absente, et la file la rend « nicht gemessen ».
+-import { weltFuerKoordination } from "../modules/koordination/sichten.js";
++import { weltFuerKoordination } from "../modules/koordination/sichten.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+ import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
+ import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
+ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
+@@ -8313,8 +8313,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+       // suivante) repart s'il est encore le dernier : aucun index ne glisse.
+       updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
+         else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
+-      logEreignis({domaene:"plan",aktion:u.was==="ueb"?"aenderung_uebertragen_zurueck":"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
+-    setDupZurueck(null);toast(u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
++      logEreignis({domaene:"plan",aktion:u.was==="del"?"schicht_geloescht_zurueck":u.was==="ueb"?"aenderung_uebertragen_zurueck":"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
++    setDupZurueck(null);toast(u.was==="del"?tt("Löschung zurückgenommen"):u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
+   // Wortlaut 400 : « ＋ Früh », « ＋ Nacht », « Rund um die Uhr » ouvrent la
+   // MÊME feuille, avec la Schicht demandée déjà cochée ; rien ne s'écrit avant OK.
+   const spurenOeffnen=(bi,vorwahl)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+@@ -8416,9 +8416,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+     // vaut maintenant pour toutes. Le prédicat est celui du procès verbal
+     // ci-dessus, au caractère près : ce qui est compté est exactement ce qui
+     // est retiré (n°326 — la boîte ne ment ni en trop, ni en moins).
+-    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));
+-      z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));});
+-    setOpenBi(null);};
++    const leeren=z=>{Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));};   // T29 (12.11) : le vidage porte un NOM — il sert deux fois, à l'écran et sur la photo d'« après » ; `mut` est différé (setData), cette photo ne peut pas se relire
++      const vorher=JSON.parse(JSON.stringify(b));const nachher=JSON.parse(JSON.stringify(b));leeren(nachher);
++    mut(w=>{const z=w.blocks[bi];if(!z)return;leeren(z);});setOpenBi(null);return{wi,bi,vorher,nachher};};
+   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
+     // S99 — LE MOIS CLOS REFUSE LA SUPPRESSION. La question se pose ICI et
+     // pas dans `delSchichtAusfuehren` : le refus doit arriver AVANT la boîte
+@@ -12009,7 +12009,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+             <button type="button" className="btn-ghost" onClick={()=>setSpurBogen(null)}>{tt("Abbrechen")}</button>
+           </div></div></div>);})()}
+     {dupZurueck&&<div className="wm-dup-zurueck no-print" role="status" data-anker="wochenplan.duplizieren-zurueck">
+-      <span>{dupZurueck.was==="ueb"?"⇄ "+tt("Änderung übertragen."):"⧉ "+tt("Tag dupliziert.")}</span>
++      <span>{dupZurueck.was==="del"?`🗑 ${tt("Schicht gelöscht")}${dupZurueck.titel?" — "+dupZurueck.titel:""}`:dupZurueck.was==="ueb"?"⇄ "+tt("Änderung übertragen."):"⧉ "+tt("Tag dupliziert.")}</span>
+       <button type="button" className="btn-ghost" onClick={dupRueckgaengig}>{tt("Rückgängig")}</button></div>}
+     {uebBogen&&week.blocks[uebBogen.bi]&&(()=>{const bg=uebBogen;const b=week.blocks[bg.bi];
+       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+@@ -12156,8 +12156,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+       text={loeschFrage.text} details={loeschFrage.details}
+       okLabel={tt("OK, Schicht löschen")}
+       onAbbrechen={()=>setLoeschFrage(null)}
+-      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);if(delSchichtAusfuehren(f.bi,f.d)===false)return;
+-        toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
++      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);const r=delSchichtAusfuehren(f.bi,f.d);if(r===false)return;   /* T29 : AUS → exactement le toast d'hier */
++        if(r&&toastRueckgaengigAn())setDupZurueck({eintraege:[r],bis:Date.now()+RUECKGAENGIG_MS,was:"del",titel:f.titel});else toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
+     <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
+     {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
+         le planificateur ne pouvait pas designer laquelle, et la cellule retombait

@@ -1,0 +1,367 @@
+{
+ "_quelle": "Prüfung des Codes der App (Produktion 68cdb3a561, 15.12.2026): wer jedes der 46 Signale bekommt. Regel: die Zeile des Katalogs nennt den Empfänger (anker.js REGEL_ANKER → Katalog → Profile); die Lohn- und Abwesenheits-Regeln und Regeln ohne Katalogzeile gehen an jedes Profil, das den Zielschirm öffnet (Server: zwilling_fakten_lesen, Migration 20261213121300). Nicht mehr: Funktion → Abteilung.",
+ "signale": {
+  "schicht_problem": {
+   "name": "Schicht auf Problem-Status — Ursache klären",
+   "an": [
+    "einsatzleiter",
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:18) -> Katalogzeile 0dba20a081 \"Schicht auf Problem-Status — Ursache klären (schicht_problem)\" v=[\"einsatzleiter\",\"qm\"] (Vorschlag des Katalogs). Besitzer der Regel"
+  },
+  "ln_fehlt": {
+   "name": "LN fehlt",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:19) -> Katalogzeile e1653ac7cc \"LN fehlt (ln_fehlt)\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ansicht: ln. Zusaetzlich bedient die "
+  },
+  "ln_abgelehnt": {
+   "name": "LN abgelehnt — Eskalation (Sakra nachfassen)",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:20) -> Katalogzeile 7ed277c4b4 \"LN abgelehnt — Eskalation (Sakra nachfassen) (ln_abgelehnt)\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Zi"
+  },
+  "schicht_unbestaetigt": {
+   "name": "Schicht nicht bestätigt",
+   "an": [
+    "einsatzleiter"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:21) -> Katalogzeile c86873d2fb \"Schicht nicht bestätigt (schicht_unbestaetigt)\" v=[\"einsatzleiter\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: einsatzlei"
+  },
+  "kraftstoff_offen": {
+   "name": "Kraftstoff-Anfrage offen",
+   "an": [
+    "kraftstoff"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:22) -> Katalogzeile 4a1d1b18d8 \"Kraftstoff-Anfrage offen (kraftstoff_offen)\" v=[\"kraftstoff\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: kraftstoff; Ziel"
+  },
+  "beleg_fehlt": {
+   "name": "Tankbeleg fehlt",
+   "an": [
+    "kraftstoff"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:23) -> Katalogzeile 9899055b69 \"Tankbeleg fehlt (beleg_fehlt)\" v=[\"kraftstoff\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: kraftstoff; Ziel-Ansicht: fuel"
+  },
+  "ma_nicht_planbar": {
+   "name": "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+   "an": [
+    "chefin",
+    "einsatzleiter",
+    "verwaltung"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:24) -> Katalogzeile de31dc5d62 \"Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (ma_nicht_p\" v=[\"chefin\",\"einsatzleiter\",\"verwaltung\""
+  },
+  "aufgabe_ueberfaellig": {
+   "name": "Aufgabe überfällig",
+   "an": [
+    "teamleiter"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:25) -> Katalogzeile d7cfba763f \"Aufgabe überfällig\" v=[\"teamleiter\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: teamleiter; Ziel-Ansicht: todosall. Zusae"
+  },
+  "einweisung_fehlt": {
+   "name": "Einweisung fehlt vor Schicht",
+   "an": [
+    "einsatzleiter",
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:26) -> Katalogzeile e37c792ac2 \"Einweisung fehlt vor Schicht (einweisung_fehlt)\" v=[\"einsatzleiter\",\"qm\"] (WAHL DER INHABERIN, eig). Besitzer der Regel im Code: ein"
+  },
+  "kontrolle_offen": {
+   "name": "Kontrolle zu vervollständigen",
+   "an": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:27) -> Katalogzeile e7d22331bf \"Kontrolle zu vervollständigen\" v=[\"master\",\"chefin\",\"einsatzleiter\",\"qm\"] (WAHL DER INHABERIN, eig). Besitzer der Regel im Code: ver"
+  },
+  "abwesenheit_offen": {
+   "name": "Abwesenheit ungeklärt",
+   "an": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "regel": "GESCHUETZT (Lohn/Abwesenheit, ZWILLING_GESCHUETZT entscheidungen.js:1414): der Katalog oeffnet diesen Fakt nie; er geht nur an Profile, deren Menue die Ziel-Ansicht \"abwesenheiten\" oeffnet [Code-Standard der Rechtematrix (roles.js DISPO_ALLOW); die Live-Tabell"
+  },
+  "material_nicht_bereit": {
+   "name": "Material nicht bereit",
+   "an": [
+    "material"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:29) -> Katalogzeile 79427f6b08 \"Material nicht bereit / Material nicht erhalten (material_nicht_bereit)\" v=[\"material\"] (Vorschlag des Katalogs). Besitzer der Regel"
+  },
+  "unterkunft_fehlt": {
+   "name": "Unterkunft nicht gebucht",
+   "an": [
+    "unterkunft"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:30) -> Katalogzeile 1481e579d5 \"Unterkunft nicht gebucht\" v=[\"unterkunft\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: unterkunft; Ziel-Ansicht: unterkunf"
+  },
+  "lohn_ist_abweichung": {
+   "name": "Ist-Stunden weichen vom Plan ab",
+   "an": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lohn",
+    "qm"
+   ],
+   "regel": "GESCHUETZT (Lohn/Abwesenheit, ZWILLING_GESCHUETZT entscheidungen.js:1414): der Katalog oeffnet diesen Fakt nie; er geht nur an Profile, deren Menue die Ziel-Ansicht \"lohnmonat\" oeffnet [Code-Standard der Rechtematrix (roles.js DISPO_ALLOW); die Live-Tabelle ro"
+  },
+  "fahrt_nach_planaenderung": {
+   "name": "Fahrgemeinschaft nach Planänderung prüfen",
+   "an": [
+    "einsatzleiter",
+    "fahrgemeinschaft"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:32) -> Katalogzeile f9afe582d7 \"Fahrgemeinschaft nach Planänderung prüfen / ohne Fahrer (fahrt_nach_planaenderung)\" v=[\"einsatzleiter\",\"fahrgemeinschaft\"] (WAHL DER"
+  },
+  "bericht_kritisch": {
+   "name": "Kritischer Bericht",
+   "an": [
+    "chefin"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:33) -> Katalogzeile 27a269011e \"Kritischer Bericht\" v=[\"chefin\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: chefin; Ziel-Ansicht: berichte (je Profil: {\""
+  },
+  "aufgabe_blockiert": {
+   "name": "Aufgabe blockiert",
+   "an": [
+    "teamleiter"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:34) -> Katalogzeile b2111964c6 \"Aufgabe blockiert\" v=[\"teamleiter\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: teamleiter; Ziel-Ansicht: todosall. Zusaet"
+  },
+  "lohn_abrechnung_ungesehen": {
+   "name": "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
+   "an": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "regel": "GESCHUETZT (Lohn/Abwesenheit, ZWILLING_GESCHUETZT entscheidungen.js:1414): der Katalog oeffnet diesen Fakt nie; er geht nur an Profile, deren Menue die Ziel-Ansicht \"durchfuehrung\" oeffnet und die das Recht sonder.korrektur_gesehen tragen (nurFuer [\"chefin\",\"t"
+  },
+  "ln_scan_ohne_zuordnung": {
+   "name": "Leistungsnachweis ohne Zuordnung",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:36) -> Katalogzeile 421772a1a3 \"Leistungsnachweis ohne Zuordnung\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ansicht: ln. Zusaetzlich"
+  },
+  "ln_freigabe_ohne_empfaenger": {
+   "name": "Freigegebene Fassung ohne Empfänger",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:37) -> Katalogzeile 333c9f59bb \"Freigegebene Fassung ohne Empfänger\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ansicht: ln. Zusaetzl"
+  },
+  "ln_unterschrift_fehlt": {
+   "name": "Unterschrift oder Seite fehlt",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:38) -> Katalogzeile ea05a5b655 \"Unterschrift oder Seite fehlt\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ansicht: ln. Zusaetzlich be"
+  },
+  "ln_ruecklauf_zu_pruefen": {
+   "name": "Rücklauf liegt vor — Prüfung durch den Manager steht aus",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:39) -> Katalogzeile cca94a92ae \"Rücklauf liegt vor — Prüfung durch den Manager steht aus\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-"
+  },
+  "ln_zuordnung_abweichung": {
+   "name": "Abweichende Baustelle oder Fassung — Zuordnung prüfen",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:40) -> Katalogzeile 4dad2aaefd \"Abweichende Baustelle oder Fassung — Zuordnung prüfen\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ans"
+  },
+  "pflicht_vor_einsatz": {
+   "name": "Pflicht nicht gedeckt vor dem Einsatz",
+   "an": [
+    "verwaltung"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:41) -> Katalogzeile 2452583a25 \"Pflicht nicht gedeckt vor dem Einsatz\" v=[\"verwaltung\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: verwaltung; Ziel-Ansic"
+  },
+  "ln_korrektur_angefordert": {
+   "name": "Korrektur am Leistungsnachweis angefordert",
+   "an": [
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:42) -> Katalogzeile 5a4d53d80b \"Korrektur am Leistungsnachweis angefordert (ln_korrektur_angefordert)\" v=[\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Cod"
+  },
+  "nachweis_laeuft_ab": {
+   "name": "Nachweis läuft vor einer geplanten Schicht ab",
+   "an": [
+    "einsatzleiter",
+    "verwaltung"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:43) -> Katalogzeile 32071d350b \"Nachweis läuft vor einer geplanten Schicht ab (nachweis_laeuft_ab)\" v=[\"einsatzleiter\",\"verwaltung\"] (WAHL DER INHABERIN, eig). Besi"
+  },
+  "fahrzeug_tuev_laeuft_ab": {
+   "name": "TÜV eines Fahrzeugs läuft ab",
+   "an": [
+    "fuhrpark",
+    "material"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:44) -> Katalogzeile 088b69fe90 \"TÜV eines Fahrzeugs läuft ab\" v=[\"fuhrpark\",\"material\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: fuhrpark; Ziel-Ansicht"
+  },
+  "fuehrerschein_laeuft_ab": {
+   "name": "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+   "an": [
+    "fuhrpark",
+    "material"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:45) -> Katalogzeile 4c7447bbd6 \"Führerschein eines eingeplanten Fahrers ist nicht gültig\" v=[\"fuhrpark\",\"material\"] (Vorschlag des Katalogs). Besitzer der Regel im "
+  },
+  "material_rueckgabe_ueberfaellig": {
+   "name": "Material-Rückgabe ist überfällig",
+   "an": [
+    "material"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:46) -> Katalogzeile 89210278cb \"Material-Rückgabe ist überfällig\" v=[\"material\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: material; Ziel-Ansicht: matve"
+  },
+  "monat_nicht_abschliessbar": {
+   "name": "Monat lässt sich so nicht abschließen",
+   "an": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lohn",
+    "qm"
+   ],
+   "regel": "GESCHUETZT (Lohn/Abwesenheit, ZWILLING_GESCHUETZT entscheidungen.js:1414): der Katalog oeffnet diesen Fakt nie; er geht nur an Profile, deren Menue die Ziel-Ansicht \"lohnmonat\" oeffnet [Code-Standard der Rechtematrix (roles.js DISPO_ALLOW); die Live-Tabelle ro"
+  },
+  "nk_wirksamkeit_offen": {
+   "name": "Korrektur gemeldet — Wirksamkeit prüfen",
+   "an": [
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:48) -> Katalogzeile 38c7db424f \"Korrektur gemeldet — Wirksamkeit prüfen\" v=[\"qm\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: qm; Ziel-Ansicht: abweichung"
+  },
+  "nk_frist_ueberschritten": {
+   "name": "Maßnahme zu einem Mangel ist überfällig",
+   "an": [
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:49) -> Katalogzeile db73d7e2e7 \"Maßnahme zu einem Mangel ist überfällig\" v=[\"qm\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: qm; Ziel-Ansicht: abweichung"
+  },
+  "dokument_auffaelligkeit": {
+   "name": "Auffälligkeit in den Dokumenten des Datencenters",
+   "an": [
+    "master"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:50) -> Katalogzeile a41fe51345 \"Auffälligkeit in den Dokumenten des Datencenters\" v=[\"master\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: teamleiter; Zie"
+  },
+  "kette_schritt_wartet": {
+   "name": "Kette wartet auf dich",
+   "an": [
+    "master",
+    "einsatzleiter"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:62) -> Katalogzeile dbe1536584 \"Kette wartet auf dich / auf dein Ja / auf deine Antwort (kette_schritt_wartet)\" v=[\"master\",\"einsatzleiter\"] (Vorschlag des Katalogs"
+  },
+  "nk_bewertung_offen": {
+   "name": "Neue Abweichung — bewerten",
+   "an": [
+    "master",
+    "qm"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:63) -> Katalogzeile 3b3b572fe5 \"Neue Abweichung — bewerten (nk_bewertung_offen)\" v=[\"master\",\"qm\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: qm; Ziel-An"
+  },
+  "anforderung_ueberfaellig_bestaetigung": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:51) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "anforderung_ueberfaellig_ln": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:52) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "anforderung_ueberfaellig_kraftstoff": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:53) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "anforderung_ueberfaellig_verfuegbarkeit": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:54) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "anforderung_ueberfaellig_anschlaege": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:55) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "anforderung_ueberfaellig_checkliste": {
+   "name": "Anforderung überfällig",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:56) -> Katalogzeile 9f00b5cd46 \"Anforderung überfällig (anforderung_ueberfaellig_<fluss>, 6 Flüsse)\" v=[\"einsatzleiter\",\"lohn\"] (WAHL DER INHABERIN, eig). Besitzer "
+  },
+  "tausch_offen": {
+   "name": "Schichttausch wartet auf Entscheidung",
+   "an": [
+    "master",
+    "einsatzleiter"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:57) -> Katalogzeile 4b1e0f68cf \"Schichttausch wartet auf Entscheidung (tausch_offen)\" v=[\"master\",\"einsatzleiter\"] (Vorschlag des Katalogs). Besitzer der Regel im C"
+  },
+  "lv_alarm": {
+   "name": "LV-Budget fast ausgeschöpft — Nachtrag prüfen",
+   "an": [
+    "projektmanager"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:58) -> Katalogzeile fc586ddb5c \"LV-Budget fast ausgeschöpft — Nachtrag prüfen\" v=[\"projektmanager\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: projektman"
+  },
+  "bestand_niedrig": {
+   "name": "Bestand unter Mindestmenge — nachbestellen",
+   "an": [
+    "master",
+    "material"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:59) -> Katalogzeile 5bef0563d6 \"Bestand unter Mindestmenge — nachbestellen\" v=[\"master\",\"material\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: material; "
+  },
+  "fahrzeug_bedarf": {
+   "name": "Fahrzeug benötigt",
+   "an": [
+    "fuhrpark"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:60) -> Katalogzeile 0aa9c4414f \"Fahrzeug benötigt\" v=[\"fuhrpark\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: fuhrpark; Ziel-Ansicht: fzzuord. Zusaetzlich"
+  },
+  "rechnung_fehlt": {
+   "name": "Rechnung fehlt",
+   "an": [
+    "master",
+    "lnb"
+   ],
+   "regel": "KATALOG BENENNT DEN EMPFAENGER (Etappe 8, zwilling:alt_rueckbau_1213 an): REGEL_ANKER (anker.js:61) -> Katalogzeile 8e2257e6bd \"Rechnung fehlt (aktive Baustelle der Woche)\" v=[\"master\",\"lnb\"] (Vorschlag des Katalogs). Besitzer der Regel im Code: lnb; Ziel-Ansi"
+  }
+ }
+}

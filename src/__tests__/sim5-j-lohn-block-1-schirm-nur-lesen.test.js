@@ -80,7 +80,8 @@ describe("J-LOHN-BLOCK ① — l'écran demande la garde de la porte", () => {
       expect(i, s).toBeGreaterThan(0);
       expect(SCHIRM.slice(i + s.length, i + s.length + 22), s).toMatch(/^if\(lohnSperre\)return;/);
     }
-    expect(SCHIRM).toContain("const setMa=(id,patch)=>{if(lohnSperre)return;setStammdaten(");
+    // rot-g 10.12 (PIN) : bd391de374 (fix tranche3 08.12) rend la promesse de setStammdaten (« return setStammdaten(… ») — la garde reste en tête.
+    expect(SCHIRM).toContain("const setMa=(id,patch)=>{if(lohnSperre)return;return setStammdaten(");
   });
 
   it("⑤ le refus est MOTIVÉ et à demeure : la phrase de la garde, puis ce que l'écran fait", () => {

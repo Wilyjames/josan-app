@@ -21,12 +21,13 @@ import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
+import { spaeteLesungVerworfenAn } from "../spaeteLesung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
-import { sidVon } from "../../../lib/ketten/planErsatz.js";
-import { sGet } from "../../../lib/storage.js";
+import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
+import { sGet } from "../../../lib/storage.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
 import { gleicherName } from "../../../lib/format.js";
-import { FEHLER_WORT, fehlerText } from "../wortlaut.js";
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { ersatzZelleUebernehmen } from "../../../lib/ketten/planErsatz.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
 // 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
 //  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
@@ -34,7 +35,7 @@ import { FEHLER_WORT, fehlerText } from "../wortlaut.js";
 //  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
 const refusText = (r) => {
   if (r && r.refus) return r.refus.text || r.refus.code || "";
-  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt; if (r && Array.isArray(r.gegeben) && !r.gegeben.length && !(Array.isArray(r.schon) && r.schon.length) && ((Array.isArray(r.verweigert) && r.verweigert.length) || r.plan)) return (r.verweigert || []).some((v) => v && v.grund === "schon_erledigt") ? "Dieser Schritt ist schon erledigt." : "Nicht freigegeben — dieses Profil darf diesen Schritt nicht freigeben.";   // FAUTE-A2-partiels-12 (13.11) : « Ja geben » / « starten » sans droit — la porte rend `verweigert` sans `refus` : il se dit aussi
   return "";
 };
 
@@ -65,11 +66,13 @@ export default function ErsatzKetteHost({
   verfuegbarGelesen = false, meldung = null,
   // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
   maIdVon = null,
+  // SMART CH9 (12.11.2026) : les sources du Zwilling { weeks, sd, verf, antraege, qualis } ; absentes = pas de simulation.
+  zwilling = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [ketteRoh, setKette] = useState(null);
   const [dossierRoh, setDossier] = useState(null);
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [verrou] = useState(() => ({ an: false, gesten: 0 }));   // verrou des gestes (rev-ketten, plus bas) ; n°229a : déclaré ici pour l effet d ouverture
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
   // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
@@ -103,8 +106,8 @@ export default function ErsatzKetteHost({
   const dossierLesen = useCallback(async (id) => {
     if (!id) { setDossier(null); return; }
     const d = await kettenRepository.dossierStand({ ketteId: id });
-    setDossier(d && !d.refus ? d : null);
-  }, []);
+    if (d && d.refus) sag(d); setDossier(d && !d.refus ? d : null);   // FAUTE-A2-partiels-19 (13.11) : un refus de dossierStand se DIT (contrat l.16), il ne vide plus le dossier en silence
+  }, [sag]);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
   // dépend de sa forme (`kontextSchluessel`, plus haut), sinon il relirait la
@@ -158,13 +161,14 @@ export default function ErsatzKetteHost({
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
-    let lebt = true;
+    let lebt = true; const gesteVorher = verrou.gesten;   // n°229a : les gestes partis avant cette lecture
     (async () => {
-      const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
+      const v = await kettenRepository.vorschau({ kette: ketteCode, drole, kontext: JSON.parse(kontextSchluessel) });   // PLAN SMART 12.11 · CH10 : l'aperçu montre aussi l'étape qu'une leçon exige (lue dans le contexte)
       if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
+      if (spaeteLesungVerworfenAn() && verrou.gesten !== gesteVorher) return;   // n°229a (clé AUS) : un geste est parti pendant la lecture — sa chaîne est la plus neuve
       if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
       // ET SURTOUT : RIEN DANS LE CAS CONTRAIRE. J avais ajoute ici un oubli
       //  d etat PAR SYMETRIE avec la branche du dessus, et c etait la ligne
@@ -177,22 +181,22 @@ export default function ErsatzKetteHost({
       //  portee courante et y a ete mis expres. Une lecture vide ne prouve pas
       //  qu il faut l effacer — seulement que le pere nomme la cellule
       //  autrement depuis que la chaine l a modifiee.
-    })().catch((e) => console.warn("[kette] Hôte", e));
+    })().catch((e) => { console.warn("[kette] Hôte", e); if (lebt) setFehler("Die Kette konnte nicht gelesen werden — die Bewertung fehlt. Bitte neu laden."); });   // FAUTE-A2-partiels-19 : une lecture ratée ne s'affiche plus « Nicht bewertet » sans un mot
     return () => { lebt = false; };
-  }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
+  }, [kontextSchluessel, ketteCode, drole, dossierLesen, verrou]);
 
   // S139-3 (BUGS-947) : les gestes n avaient aucun verrou. Un double clic
   //  envoyait DEUX appels a la porte — le magasin en refuse ou en ignore le
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
+  const [laeuft, setLaeuft] = useState(false); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
     if (laeuft || verrou.an) return false;
-    verrou.an = true; setLaeuft(true);
+    verrou.an = true; verrou.gesten += 1; setLaeuft(true);   // n°229a : compteur lu seulement sous la clé ketten:spaete_lesung_verworfen_1121
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
-    catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
+    catch (e) { return sag({ refus: { code: "tor_fehler", text: fehlerKlartext(e) || FEHLER_WORT.unbekannt } }); }   // M3 audit-fix 08.12 (20) : le Klartext de la maison (réseau, droit, délai…), jamais l'exception brute
     finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
@@ -201,7 +205,14 @@ export default function ErsatzKetteHost({
   const nachGeste = async (r) => {
     if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
-    if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+    // M3 audit-fix 08.12 (6) : l'hôte reçoit, avec la semaine, de quoi poser SA case seulement ({block,tag,pi} du dossier,
+    // les champs `nachher` du geste) — jamais toute la semaine par-dessus une saisie locale pas encore partie.
+    if (r && r.woche && typeof onWoche === "function") {
+      const k = (r.kette && r.kette.kontext) || kontextVomAufrufer || {};
+      const ort = { block: k.block, tag: k.tag, pi: k.pi };
+      const nachher = (r.ergebnis && r.ergebnis.nachher) || null;
+      onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzZelleUebernehmen(w, r.woche, ort, nachher) });
+    }
     return true;
   };
 
@@ -217,7 +228,7 @@ export default function ErsatzKetteHost({
           <button type="button" className="btn-ghost sm" data-anker="kette.host-schliessen"
             aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onSchliessen}>✕</button>)}
       </div>
-      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}
+      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}<LehrenNebenan ort="kette" baustelle={(kontext && kontext.baustelle) || ""} kunde={(kontext && kontext.kunde) || ""} funktion={(kontext && kontext.funktion) || ""} wochen={woche} />
       {/* La fin de chantier s ouvre par un geste nommé : poser le dossier ne
           fait encore rien, chaque étape attend SON oui. */}
       {ende && !kette && (
@@ -233,6 +244,9 @@ export default function ErsatzKetteHost({
       <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
         onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
           kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
+      {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
+        && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
+        && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}{!ende && id ? <ErsatzAbgelehnt kette={kette} dossier={dossier} kandidaten={kandidaten} laeuft={laeuft} onWeiter={mitVerrou(async (n) => nachGeste(await ersatzAbgelehntWeiter({ ketteId: id, naechster: n.name, naechsterMaId: n.maId || await ersatzKennung(n.name, maIdVon), woche, von, drole })))} /> : null}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}

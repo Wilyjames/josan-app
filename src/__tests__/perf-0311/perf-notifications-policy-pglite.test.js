@@ -14,8 +14,12 @@
 //     ne le peut pas (au mieux tout l'index, puis « hashed SubPlan » par ligne ;
 //     en Prod : Seq Scan) ;
 //   ③ une seule policy SELECT, la fonction enveloppée ; rejouable.
+//  Monde : toutes les migrations SAUF 20261213210100 (Q7, 13.12.2026), qui redéfinit après coup la même policy
+//  (une copie adressée à un autre compte n'est plus lue par le canal) : ce banc mesure 120400 contre 235000 ;
+//  la policy de Q7, son plan et sa visibilité sont prouvés par q7-securite-1213/q7-glocke-eigene-kopie-pglite.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +28,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte, ohneSupabaseExtension } from "../bugs947/l15/_pglite-dekor.js";
 
 const DATEI = "20261103120400_perf_notifications_policy.sql";
+const NACHFOLGER = "20261213210100_q7_glocke_eigene_kopie.sql";   // redéfinit la policy après 120400 : hors du monde de ce banc
 const ALT = `create policy notifications_select on public.notifications for select to authenticated
   using (empfaenger_id = (select auth.uid()) or (an is not null and an in (select unnest(public.eigene_meldungs_kanaele()))))`;
 const U = (n) => `00000000-0000-4000-8000-00000311${String(n).padStart(4, "0")}`;
@@ -53,8 +58,8 @@ const alle = () => [...KONTEN.map((k) => k.id), OHNE_PROFIL];
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  for (const f of migrationsListe()) if (f !== NACHFOLGER) await spielen(db, f);
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const k of KONTEN) {
     await q("insert into auth.users (id, email) values ($1, $2)", [k.id, k.email]);

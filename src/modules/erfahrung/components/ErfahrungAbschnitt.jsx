@@ -43,8 +43,8 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useId, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.css";   // M9 (29.11) : « Gilt für » et « Quelle », une option par ligne aussi au téléphone
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { telHref } from "../../../lib/kontakt.js"; import { berlinTag } from "../../../lib/dates.js";   // mod-erfahrung 2 : der Tag der Firma (Berlin), nicht der UTC-Tag
@@ -223,7 +223,10 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const [abgewaehlt, setAbgewaehlt] = useState({});   // mod-erfahrung 5 : was der Mensch AUSGESCHLOSSEN hat, nach Identität der Quelle (nicht nach Rang — die Liste wird neu gelesen und verschiebt sich)
   const [refus, setRefus] = useState("");
   const [laeuft, setLaeuft] = useState(false), uid = useId();   // mod-erfahrung 3 : mehrere Karten auf EINEM Schirm (ein Fall je Person) — jede mit eigenen ids
+  const imFlug = useRef(false);   // audit modA 08.12 : la garde est SYNCHRONE — deux taps dans le même tour lisaient `laeuft` faux tous les deux ; le second recevait « Diese Lehre gibt es schon » juste après « Lehre festgehalten »
   const speichern = async () => {
+    if (imFlug.current) return;
+    imFlug.current = true;
     setLaeuft(true);
     try {
       const quelle = quelleAusAuswahl(kandidaten, abgewaehlt);
@@ -238,8 +241,8 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
-    } catch (e) { setRefus((e && e.message) || "Aktion fehlgeschlagen"); }
-    finally { setLaeuft(false); }
+    } catch (e) { setRefus(klartextBreit((e && e.message) || "Aktion fehlgeschlagen")); }
+    finally { imFlug.current = false; setLaeuft(false); }
   };
   // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen
   // (die kompakte Zeile der Karte klappt es schon auf).
@@ -253,7 +256,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       <span className="lbl">{tt("Gilt für")}</span>
       {dims.length
         ? dims.map((f) => (
-          <label key={f} className="kp-a-kopf">
+          <label key={f} className="kp-a-kopf erf-wahl">{/* M9 (29.11) : une option par ligne, le texte à côté de sa case (hier : au téléphone, inline-flex de la maison, côte à côte) */}
             <input type="checkbox" checked={!!geltung[f]} data-anker="erfahrung.festhalten-geltung"
               onChange={(e) => setGeltung((g) => ({ ...g, [f]: e.target.checked }))} />
             <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}</span>
@@ -268,7 +271,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (
-          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf">
+          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf erf-wahl">{/* M9 (29.11) : idem, une source par ligne (hier : côte à côte au téléphone) */}
             <input type="checkbox" checked={!abgewaehlt[quelleSchluessel(q, i)]} data-anker="erfahrung.festhalten-quelle" data-quelle={quelleSchluessel(q, i)}
               onChange={(e) => setAbgewaehlt((g) => ({ ...g, [quelleSchluessel(q, i)]: !e.target.checked }))} />
             <span className="sm-sub">
@@ -279,7 +282,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
         : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
-        <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
+        <button type="button" className="btn-prim" disabled={laeuft || !dims.length || !kandidaten.length /* FAUTE-A2-partiels-31 (13.11) : le formulaire dit lui-même qu'il manque le Geltungsbereich ou la Quelle — le bouton ne promet plus ce que la porte refuse (S38) */} title={!dims.length ? tt("Eine Lehre braucht einen Geltungsbereich.") : !kandidaten.length ? tt("Ohne Quelle wird keine Lehre festgehalten.") : undefined} data-anker="erfahrung.festhalten-speichern"
           onClick={speichern}>{tt("Lehre festhalten")}</button>
       </div>
     </Huelle>

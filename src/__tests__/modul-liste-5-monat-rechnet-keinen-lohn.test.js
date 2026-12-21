@@ -1,12 +1,12 @@
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°5 : « Monat & Statistik »
+//  27.10.2026 — LISTE DES MODULES DE PROPRIETAIRE, n°5 : « Monat & Statistik »
 //  refaisait la paie. Sa propre boucle `lohnVoll` par Einsatz donnait le KPI
 //  « Lohnsumme (brutto, geschätzt) », la colonne « Verdienst € », les euros
 //  par Funktion et par Baustelle — un TROISIÈME agrégateur du mois, sans la
 //  Mindestvergütung, sans les absences payées, sans le VMA, que le Lohn
 //  (`berechneLohnMonat`, l'agrégateur unique, lohn/einheit.js) connaît.
 //
-//  Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait
+//  Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait
 //  deja? ». Monat & Statistik garde ce qui est à lui — Einsätze, heures,
 //  statuts, fonctions, Top-Baustellen, l'état du mois — et l'argent se lit
 //  au Lohn : la tuile « Lohnsumme » y mène, au même mois.

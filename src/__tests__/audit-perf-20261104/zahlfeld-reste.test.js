@@ -11,8 +11,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
+import { quelle } from "../_quelle.js"; import { mitN148Delta } from "../_n148-quelle-delta.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(globalThis.process.env.AUD_APPJSX || new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = mitN148Delta(quelle());   // alignement n°148 (accord M3 q9r8) : delta NOMMÉ, strict (src/__tests__/_n148-quelle-delta.js)
 const zeile = (nadel) => APP.split("\n").find((l) => l.includes(nadel)) || "";
 
 describe("punktIstDezimal — « , » et « . » sont la décimale", () => {
@@ -43,7 +44,10 @@ describe("App.jsx — les champs décimaux restants passent par ZahlFeld", () =>
     ['tt("Szenario Kraftstoffpreis €/l")', '<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" style={{width:120}}'],
     ['feld:"ab Std."', '<ZahlFeld className="inp pause-in" punktIstDezimal min="0" value={r.h}'],
     ['aria-label={tt("€ pro Stunde")}', '<ZahlFeld className="inp cell lohn" punktIstDezimal min="0" aria-label={tt("€ pro Stunde")}'],
-    ['value={r.proz}', '<ZahlFeld className="inp cell lohn" punktIstDezimal value={r.proz}'],
+    // 08.12.2026 (bd391de374, app:fix_tranche3_1208) : le champ % garde ZahlFeld + punktIstDezimal ; sa valeur
+    // passe par une prop étalée (clé AN : defaultValue + key "zp3|…" ; clé AUS : `value:r.proz` comme avant).
+    ['key={ft3()?"zp3|"+r.proz', '<ZahlFeld className="inp cell lohn" punktIstDezimal key={ft3()?"zp3|"+r.proz:undefined} {...(ft3()?{defaultValue:r.proz,'],
+    ['key={ft3()?"zp3|"+r.proz', ':{value:r.proz,...spur(`zr|${r.id||i}|proz`'],
   ];
   for (const [nadel, soll] of faelle) it(nadel, () => {
     const l = zeile(nadel);
@@ -74,7 +78,7 @@ describe("restes du lot g3 (Kraftstoff-Liste)", () => {
 
 describe("AUD-D09-304 · le « ⏳ » d'un nouveau geste retire le message du geste d'avant", () => {
   it("toast : un message « ⏳ » remplace la pile", () => {
-    expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>[...t,{id,msg:toastText(msg),type}]);');
+    expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>toastHinzu(t,{id,msg:toastText(msg),type}));');   // M3 10.12 : toastHinzu (ui:toast_ohne_doppel_1210 ; AUS = [...t, neu])
   });
 });
 

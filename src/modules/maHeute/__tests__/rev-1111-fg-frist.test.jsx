@@ -5,11 +5,11 @@
 //  Après : voiture d'aujourd'hui ou de demain → inchangé (la palette : lundi, voiture du mardi,
 //  « bis heute Abend ») ; plus loin → « bis <veille> », hors du compte « mit Frist heute ».
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest"; vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => k === "heute:fg_abgefahren_weg" && !!globalThis.__fgAbgefahren }));   // AUDIT2-1113 : l'interrupteur, AUS par défaut
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useHeuteAufgaben } from "../aufgabenQuellen.js";
-import { fristHeuteZahl } from "../logic.js";
+import { fristHeuteZahl } from "../logic.js"; import { ohneAbgefahrene } from "../fgAbgefahren.js";
 
 const jetzt = new Date(2026, 10, 9, 9, 0);   // lundi 09.11
 const fahrt = (datum) => [{ id: "f-" + datum, datum, status: "Bestätigt", fahrer: { name: "Max Probe", maId: "ma-2" }, abfahrtZeit: "06:15", mitfahrer: [{ name: "Erika Muster", maId: "ma-1" }] }];
@@ -28,8 +28,8 @@ describe("rev-maheute 6 · la Frist de « Ich komme? » suit la date de la voitu
     expect(z).toMatchObject({ due: "bis heute Abend", heute: true });
     expect(fristHeuteZahl({ aufgaben: [z], fuerDich: [], jetzt })).toBe(1);
   });
-  it("voiture d'aujourd'hui : inchangé", () => {
-    expect(zeile("2026-11-09")).toMatchObject({ due: "bis heute Abend", heute: true });
+  it("voiture d'aujourd'hui partie (départ 06:15, vu à 09:00) : AUS inchangé ; EIN (heute:fg_abgefahren_weg) plus de « Ich komme? »", () => {   // AUDIT2-1113, OUI M1 08:10Z : épingle inversée sous EIN
+    globalThis.__fgAbgefahren = false; expect(zeile("2026-11-09")).toMatchObject({ due: "bis heute Abend", heute: true }); globalThis.__fgAbgefahren = true; try { expect(zeile("2026-11-09")).toBeUndefined(); expect(zeile("2026-11-10")).toMatchObject({ due: "bis heute Abend", heute: true }); const f = (ab) => ({ datum: "2026-11-09", abfahrtZeit: ab }); expect(ohneAbgefahrene([f("06:15"), f("10:00"), { datum: "2026-11-09" }], jetzt, true).map((x) => x.abfahrtZeit)).toEqual(["10:00", undefined]); expect(ohneAbgefahrene([f("06:15")], jetzt, false)).toHaveLength(1); } finally { globalThis.__fgAbgefahren = false; }
   });
   it("voiture de samedi 14.11 : « bis Fr., 13.11. », pas « mit Frist heute »", () => {
     const z = zeile("2026-11-14");

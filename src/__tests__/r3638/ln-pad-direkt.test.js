@@ -32,7 +32,7 @@ describe("r3638 · der obere Unterschrift-Knopf führt direkt auf das Pad", () =
     expect(DA).toContain('data-anker="dokument.unterschrift-lesen-im-pad"');
     expect(DA).toMatch(/onClick=\{\(\) => setLeser\(\{ zone: z\.id \}\)\}>\{tt\("Vor dem Unterschreiben ganz lesen"\)\}/);
   });
-  it("die Zeilen-Invariante von DokumentAnsicht bleibt (1824)", () => {
-    expect(DA.split("\n").length - (DA.endsWith("\n") ? 1 : 0)).toBe(1824);
+  it("die Zeilen-Invariante von DokumentAnsicht bleibt (1828)", () => {   // rot-j 10.12 : +4 lignes délibérées de M3 fix-gros2 (08.12, 9ad1e3aad1)
+    expect(DA.split("\n").length - (DA.endsWith("\n") ? 1 : 0)).toBe(1828);
   });
 });

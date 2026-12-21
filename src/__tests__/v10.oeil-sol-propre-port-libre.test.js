@@ -42,6 +42,7 @@ import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import process, { execPath } from "node:process";
+import { distPruefen } from "../../scripts/lib/banc-ohne-prod.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PORT_HABITUEL = 4173;
@@ -92,10 +93,22 @@ let BAU_FEHLER = null;
 beforeAll(() => {
   if (existsSync(join(repo, "dist", "index.html"))) return;
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
+  // 13.11.2026 (train 37, rouge d'environnement) : sous le lanceur-piège, les VITE_SUPABASE_* sont retirées et
+  // banc-ohne-prod refuse un build sans adresse. Le banc bâtit donc TOUJOURS avec les adresses FACTICES du hook
+  // de session (.claude/hooks/session-start.sh : http://127.0.0.1:9), jamais avec une adresse réelle.
+  // Comme h2bis-tour8-sw : NODE_ENV=production et sans les VITEST* (sous vitest, le build n'est pas un build de prod).
+  const env = Object.fromEntries(Object.entries({ ...process.env, NODE_ENV: "production" })
+    .filter(([k]) => !/^VITEST|^VITE_SUPABASE_(URL|KEY)$/.test(k)));
+  for (const z of ["PRODUKTION", "STAGING"]) {
+    env["VITE_SUPABASE_URL_" + z] = "http://127.0.0.1:9";
+    env["VITE_SUPABASE_KEY_" + z] = "sb_publishable_banc_ohne_prod";
+  }
+  const b = spawnSync(npm, ["run", "build"], { cwd: repo, env, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
   const fin = `${b.stdout || ""}\n${b.stderr || ""}`.slice(-1500);
   if (b.status !== 0) BAU_FEHLER = `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`;
   else if (!existsSync(join(repo, "dist", "index.html"))) BAU_FEHLER = `npm run build n'a pas produit dist/index.html :\n${fin}`;
+  // 13.11.2026 (OUI M2 03:40Z) : le dist/ bâti par le banc ne porte AUCUNE adresse Supabase réelle.
+  else if (distPruefen(join(repo, "dist")).length) BAU_FEHLER = `le dist/ bâti porte une adresse Supabase réelle : ${distPruefen(join(repo, "dist")).slice(0, 3).join(" | ")}`;
 }, 300000);
 const distDa = () => expect(BAU_FEHLER, BAU_FEHLER || "").toBe(null);
 

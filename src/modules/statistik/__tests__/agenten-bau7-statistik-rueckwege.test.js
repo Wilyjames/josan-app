@@ -15,7 +15,7 @@
 //      RPC et aucune pour défaire : sous `dualSchreiben`, le KV effaçait la
 //      décision, le serveur la gardait. La ronde 6 le DISAIT (`serverOffen`) ;
 //      la ronde 7 écrit la RPC jumelle et REPLIE explicitement dessus tant que
-//      la migration n'est pas appliquée — c'est Wilfrid qui l'applique (offen).
+//      la migration n'est pas appliquée — c'est Proprietaire qui l'applique (offen).
 //   ③ LE LEISTUNGSZEITRAUM MUET. Accepter/changer/défaire la période d'une
 //      facture redistribue son Erlös sur d'autres Baustellen (`lib/geld.js:216`)
 //      et ne posait AUCUN `logEreignis`, aucune garde de rôle, aucun verrou de
@@ -45,7 +45,7 @@ import { ZuordnungTab, RechnungZeitraumVorschlag } from "../components/Statistik
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Statistiker" });
 });
 
 /** La ligne d'un acte, telle que l'écran Verlauf la lit. */
@@ -62,10 +62,10 @@ async function monatSchliessen(monat) {
 
 /** Trois décisions posées, comme après un « ⚡ Alle Vorschläge annehmen ». */
 async function dreiEntscheidungen() {
-  await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Wilfrid" });
+  await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Proprietaire" });
   await statistikRepository.zuordnungSetzen({ kostenId: "kp-2", status: "manuell",
-    baustelle: "Karlsruhe Gbf", akteur: "Wilfrid" });
-  await statistikRepository.zuordnungSetzen({ kostenId: "kp-3", status: "abgelehnt", akteur: "Wilfrid" });
+    baustelle: "Karlsruhe Gbf", akteur: "Proprietaire" });
+  await statistikRepository.zuordnungSetzen({ kostenId: "kp-3", status: "abgelehnt", akteur: "Proprietaire" });
 }
 
 // ============================================================
@@ -75,7 +75,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
   it("les trois décisions retournent dans la file des Vorschläge", async () => {
     await dreiEntscheidungen();
     const r = await statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-1", "kp-2", "kp-3"], akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: ["kp-1", "kp-2", "kp-3"], akteur: "Proprietaire", drole: "statistiker",
       grund: "Falscher Monat importiert" });
     expect(r.zurueck.map((z) => z.kostenId).sort()).toEqual(["kp-1", "kp-2", "kp-3"]);
     const ue = await statistikRepository.uebersicht();
@@ -85,7 +85,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
   it("SANS MOTIF, rien ne bouge — défaire N imputations est une décision", async () => {
     await dreiEntscheidungen();
     await expect(statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-1"], akteur: "Wilfrid", drole: "statistiker", grund: "  " }))
+      kostenIds: ["kp-1"], akteur: "Proprietaire", drole: "statistiker", grund: "  " }))
       .rejects.toThrow(/Grund/i);
     const ue = await statistikRepository.uebersicht();
     expect(ue.zuordnungen["kp-1"].status).toBe("bestaetigt");
@@ -104,7 +104,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
     await dreiEntscheidungen();
     await monatSchliessen("2026-08");
     const r = await statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-1", "kp-2", "kp-3"], akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: ["kp-1", "kp-2", "kp-3"], akteur: "Proprietaire", drole: "statistiker",
       grund: "Neu zuordnen",
       daten: { "kp-1": "2026-08-14", "kp-2": "2026-09-02", "kp-3": null } });
     expect(r.gesperrt.map((g) => g.kostenId)).toEqual(["kp-1"]);
@@ -118,7 +118,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
   it("CHAQUE position garde sa ligne de Verlauf, plus celle du geste d'ensemble", async () => {
     await dreiEntscheidungen();
     await statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-1", "kp-2"], akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: ["kp-1", "kp-2"], akteur: "Proprietaire", drole: "statistiker",
       grund: "Doppelte Erfassung" });
     const einzeln = await zeile("kosten_zuordnung", "kp-2");
     expect(einzeln).toBeTruthy();
@@ -134,7 +134,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
   it("LA CLOCHE part au bureau qui tient la rentabilité", async () => {
     await dreiEntscheidungen();
     await statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-1"], akteur: "Wilfrid", drole: "statistiker", grund: "Falsche Baustelle" });
+      kostenIds: ["kp-1"], akteur: "Proprietaire", drole: "statistiker", grund: "Falsche Baustelle" });
     const ns = await notificationsRepository.list({ art: "dispo", drole: "statistiker" });
     // La boîte de démo vit hors de MEM : on lit la DERNIÈRE cloche de ce type.
     const n = ns.filter((x) => x.typ === "statistik_zuordnungen_zurueck").at(-1);
@@ -144,7 +144,7 @@ describe("① Zuordnungen — N décisions se défont comme elles se sont prises
 
   it("une position SANS décision n'invente pas de ligne de journal", async () => {
     const r = await statistikRepository.zuordnungenZuruecksetzen({
-      kostenIds: ["kp-9"], akteur: "Wilfrid", drole: "statistiker", grund: "Kontrolle" });
+      kostenIds: ["kp-9"], akteur: "Proprietaire", drole: "statistiker", grund: "Kontrolle" });
     expect(r.zurueck).toHaveLength(0);
     expect(r.ohneEntscheidung).toEqual(["kp-9"]);
     expect(await zeile("kosten_zuordnung", "kp-9")).toBeUndefined();
@@ -184,7 +184,7 @@ describe("③ Rechnungen — re-dater une facture laisse enfin une trace", () =>
   it("übernehmen écrit la période au Verlauf, avec l'état d'avant", async () => {
     const neu = await statistikRepository.rechnungZeitraumSetzen({
       nr: "RE-2026-114", von: "2026-09-01", bis: "2026-09-30",
-      akteur: "Wilfrid", drole: "statistiker" });
+      akteur: "Proprietaire", drole: "statistiker" });
     expect(neu).toEqual({ von: "2026-09-01", bis: "2026-09-30", akzeptiert: true });
     const z = await zeile("rechnung_zeitraum_gesetzt", "RE-2026-114");
     expect(z).toBeTruthy();
@@ -195,12 +195,12 @@ describe("③ Rechnungen — re-dater une facture laisse enfin une trace", () =>
   it("CHANGER une période déjà acceptée exige un motif", async () => {
     await expect(statistikRepository.rechnungZeitraumSetzen({
       nr: "RE-2026-114", von: "2026-09-10", bis: "2026-09-20",
-      akteur: "Wilfrid", drole: "statistiker",
+      akteur: "Proprietaire", drole: "statistiker",
       vorher: { von: "2026-09-01", bis: "2026-09-30", akzeptiert: true } }))
       .rejects.toThrow(/Grund/i);
     const mit = await statistikRepository.rechnungZeitraumSetzen({
       nr: "RE-2026-114", von: "2026-09-10", bis: "2026-09-20",
-      akteur: "Wilfrid", drole: "statistiker", grund: "Kunde hat korrigiert",
+      akteur: "Proprietaire", drole: "statistiker", grund: "Kunde hat korrigiert",
       vorher: { von: "2026-09-01", bis: "2026-09-30", akzeptiert: true } });
     expect(mit.von).toBe("2026-09-10");
     const z = await zeile("rechnung_zeitraum_gesetzt", "RE-2026-114");
@@ -212,11 +212,11 @@ describe("③ Rechnungen — re-dater une facture laisse enfin une trace", () =>
     await monatSchliessen("2026-08");
     await expect(statistikRepository.rechnungZeitraumSetzen({
       nr: "RE-2026-114", von: "2026-08-01", bis: "2026-08-31",
-      akteur: "Wilfrid", drole: "statistiker" })).rejects.toThrow(/abgeschlossen/i);
+      akteur: "Proprietaire", drole: "statistiker" })).rejects.toThrow(/abgeschlossen/i);
     // Et par l'autre bout : la borne de FIN compte aussi.
     await expect(statistikRepository.rechnungZeitraumSetzen({
       nr: "RE-2026-114", von: "2026-09-01", bis: "2026-08-31",
-      akteur: "Wilfrid", drole: "statistiker" })).rejects.toThrow(/abgeschlossen/i);
+      akteur: "Proprietaire", drole: "statistiker" })).rejects.toThrow(/abgeschlossen/i);
   });
 
   it("un profil SANS droit sur les Kosten ne re-date rien", async () => {
@@ -228,9 +228,9 @@ describe("③ Rechnungen — re-dater une facture laisse enfin une trace", () =>
 
   it("zurücksetzen exige un motif, trace le retour et sonne la cloche", async () => {
     await expect(statistikRepository.rechnungZeitraumZuruecksetzen({
-      nr: "RE-2026-114", akteur: "Wilfrid", drole: "statistiker" })).rejects.toThrow(/Grund/i);
+      nr: "RE-2026-114", akteur: "Proprietaire", drole: "statistiker" })).rejects.toThrow(/Grund/i);
     await statistikRepository.rechnungZeitraumZuruecksetzen({
-      nr: "RE-2026-114", akteur: "Wilfrid", drole: "statistiker", grund: "Falsche Rechnung",
+      nr: "RE-2026-114", akteur: "Proprietaire", drole: "statistiker", grund: "Falsche Rechnung",
       vorher: { von: "2026-09-01", bis: "2026-09-30", akzeptiert: true } });
     const z = await zeile("rechnung_zeitraum_zurueckgesetzt", "RE-2026-114");
     expect(z.vorher).toBe("2026-09-01 – 2026-09-30");
@@ -261,9 +261,9 @@ describe("③ Rechnungen — re-dater une facture laisse enfin une trace", () =>
 // ============================================================
 describe("④ Wirtschafts-Regeln — le retour au standard existe", () => {
   it("après un réglage, zurücksetzen rend EXACTEMENT le standard", async () => {
-    await wirtschaftRegelnRepository.setzen({ margeGruen: 35, margeOrange: 20 }, "Wilfrid");
+    await wirtschaftRegelnRepository.setzen({ margeGruen: 35, margeOrange: 20 }, "Proprietaire");
     expect((await wirtschaftRegelnRepository.lesen()).margeGruen).toBe(35);
-    const neu = await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Wilfrid",
+    const neu = await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Proprietaire",
       grund: "Schwelle war ein Versuch" });
     expect(neu.margeGruen).toBe(WIRTSCHAFT_REGELN_STANDARD.margeGruen);
     expect((await wirtschaftRegelnRepository.lesen()).margeOrange)
@@ -271,17 +271,17 @@ describe("④ Wirtschafts-Regeln — le retour au standard existe", () => {
   });
 
   it("SANS MOTIF, non — et sur des règles déjà standard, la porte le dit", async () => {
-    await wirtschaftRegelnRepository.setzen({ margeGruen: 35 }, "Wilfrid");
-    await expect(wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Wilfrid", grund: "" }))
+    await wirtschaftRegelnRepository.setzen({ margeGruen: 35 }, "Proprietaire");
+    await expect(wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Proprietaire", grund: "" }))
       .rejects.toThrow(/Grund/i);
-    await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Wilfrid", grund: "Zurück" });
-    await expect(wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Wilfrid", grund: "Nochmal" }))
+    await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Proprietaire", grund: "Zurück" });
+    await expect(wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Proprietaire", grund: "Nochmal" }))
       .rejects.toThrow(/Standard/i);
   });
 
   it("le Verlauf porte l'état d'avant ET d'après, et la cloche part aux deux lecteurs", async () => {
-    await wirtschaftRegelnRepository.setzen({ margeGruen: 35, margeOrange: 20 }, "Wilfrid");
-    await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Wilfrid", grund: "Test beendet" });
+    await wirtschaftRegelnRepository.setzen({ margeGruen: 35, margeOrange: 20 }, "Proprietaire");
+    await wirtschaftRegelnRepository.zuruecksetzen({ akteur: "Proprietaire", grund: "Test beendet" });
     const z = await zeile("wirtschaftregeln_zurueckgesetzt");
     expect(z).toBeTruthy();
     expect(z.vorher).toContain("35");
@@ -303,10 +303,10 @@ describe("⑤ Entscheidung — un Vorschlag se corrige TANT QU'il est un Vorschl
     potenzialKosten: 800 };
 
   it("la faute de frappe se corrige, avec motif, sans rien effacer", async () => {
-    const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");
+    const e = await entscheidungRepository.vorschlagen(daten, "Proprietaire");
     const neu = await entscheidungRepository.korrigieren({ id: e.id,
       felder: { massnahme: "Unterkunft wechseln", problem: "Unterkunft zu teuer" },
-      grund: "Tippfehler", akteur: "Wilfrid" });
+      grund: "Tippfehler", akteur: "Proprietaire" });
     expect(neu.massnahme).toBe("Unterkunft wechseln");
     // La DOCTRINE tient : rien n'a disparu, le statut n'a pas bougé, et le
     // chemin de la décision a GAGNÉ un pas au lieu d'en perdre un.
@@ -317,30 +317,30 @@ describe("⑤ Entscheidung — un Vorschlag se corrige TANT QU'il est un Vorschl
   });
 
   it("SANS MOTIF, non", async () => {
-    const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");
+    const e = await entscheidungRepository.vorschlagen(daten, "Proprietaire");
     await expect(entscheidungRepository.korrigieren({ id: e.id,
-      felder: { massnahme: "X" }, grund: "", akteur: "Wilfrid" })).rejects.toThrow(/Grund/i);
+      felder: { massnahme: "X" }, grund: "", akteur: "Proprietaire" })).rejects.toThrow(/Grund/i);
   });
 
   it("DÈS QU'UN HUMAIN A REGARDÉ, le texte ne bouge plus", async () => {
-    const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");
+    const e = await entscheidungRepository.vorschlagen(daten, "Proprietaire");
     await entscheidungRepository.statusSetzen(e.id, "In Prüfung", "Chefin");
     await expect(entscheidungRepository.korrigieren({ id: e.id,
-      felder: { massnahme: "Unterkunft wechseln" }, grund: "Tippfehler", akteur: "Wilfrid" }))
+      felder: { massnahme: "Unterkunft wechseln" }, grund: "Tippfehler", akteur: "Proprietaire" }))
       .rejects.toThrow(/korrigieren|In Prüfung/i);
   });
 
   it("la correction ne peut pas faire entrer ce que la saisie refuse", async () => {
-    const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");
+    const e = await entscheidungRepository.vorschlagen(daten, "Proprietaire");
     await expect(entscheidungRepository.korrigieren({ id: e.id,
-      felder: { verantwortlich: "  " }, grund: "Falsch", akteur: "Wilfrid" }))
+      felder: { verantwortlich: "  " }, grund: "Falsch", akteur: "Proprietaire" }))
       .rejects.toThrow();
   });
 
   it("le Verlauf porte l'avant et l'après, et le responsable est prévenu", async () => {
-    const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");
+    const e = await entscheidungRepository.vorschlagen(daten, "Proprietaire");
     await entscheidungRepository.korrigieren({ id: e.id,
-      felder: { massnahme: "Unterkunft wechseln" }, grund: "Tippfehler", akteur: "Wilfrid" });
+      felder: { massnahme: "Unterkunft wechseln" }, grund: "Tippfehler", akteur: "Proprietaire" });
     const z = await zeile("entscheidung_korrigiert", e.id);
     expect(z).toBeTruthy();
     expect(z.vorher).toContain("Untekunft wechseln");

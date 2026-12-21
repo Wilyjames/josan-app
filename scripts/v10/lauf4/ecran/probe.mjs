@@ -4,7 +4,7 @@
 //  DEMANDE DE LA PHASE F (12.10, mobilisation) : prouver que l'exécuteur
 //  traverse des JOURS ENTIERS à blanc, et rendre les BLOCKED et les SKIP par
 //  cause. Le jeu à blanc lui-même (`spielen.mjs --trocken`) demande trois
-//  choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie
+//  choses qui vivent sur le PC de Proprietaire et nulle part ailleurs : la copie
 //  figée servie en local, les trente états de session, et un Chrome. Cet
 //  outil-ci ne les remplace pas et ne prétend pas le faire.
 //

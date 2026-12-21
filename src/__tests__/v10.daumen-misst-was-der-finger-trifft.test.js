@@ -1,6 +1,6 @@
 // ============================================================
 //  Q22 — LA LOI DU POUCE SE MESURE SUR CE QUE LE DOIGT VISE.
-//  Décision de Wilfrid, 02.09.2026.
+//  Décision de Proprietaire, 02.09.2026.
 //
 //  CE QUI L'A FAIT NAÎTRE : le recensement du n°386 avait coupé les 1751
 //  cibles sous 44 px des Stammdaten en deux tas. Des cinq qui vivaient hors du

@@ -1,5 +1,5 @@
 // ============================================================
-//  11.09.2026, 23 h 15 — ORDRE DE WILFRID : « dans Mitteilungen, les chats qui
+//  11.09.2026, 23 h 15 — ORDRE DE PROPRIETAIRE : « dans Mitteilungen, les chats qui
 //  sont archiviert doivent être ganz unten : la plateforme de chat d'abord,
 //  ensuite tous les chats archiviert ». Les deux listes de l'écran (les fils
 //  de la Disposition, `wochenFaeden` ; les chantiers du Mitarbeiter,

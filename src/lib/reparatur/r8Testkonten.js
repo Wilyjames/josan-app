@@ -10,10 +10,10 @@
 //
 //  NE SONT JAMAIS DANS LE LOT :
 //   · un compte qui n'est pas en @josan-test.invalid (refus de tout l'outil) ;
-//   · les comptes COMMUNS master et chefin (drole ou droles) : geste de Wilfrid ;
+//   · les comptes COMMUNS master et chefin (drole ou droles) : geste de Proprietaire ;
 //   · un compte test LIÉ À UNE FICHE vivante (mitarbeiter) : la cloche
 //     « ma:<fiche> » le compte parmi ses destinataires ; le fermer change le
-//     routage de cette fiche. Il est nommé, la décision revient à Wilfrid ;
+//     routage de cette fiche. Il est nommé, la décision revient à Proprietaire ;
 //   · un compte déjà inactif (rien à faire).
 // ============================================================
 

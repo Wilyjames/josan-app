@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UNE PASTILLE EST EN CAPITALES, ET ON LA COMPARAIT EN MINUSCULES.
 //
-//  12.09.2026, ordre de Wilfrid : « repare deja toi meme ces erreur..rend les
+//  12.09.2026, ordre de Proprietaire : « repare deja toi meme ces erreur..rend les
 //  vert ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Le rejeu du 29.09 a rendu ce FAIL :
@@ -27,7 +27,7 @@
 //  attraper la ligne fautive d'origine, sinon il ne prouve rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 
 const PROBEN = fileURLToPath(new URL("../../scripts/v10/schirm/proben/", import.meta.url));

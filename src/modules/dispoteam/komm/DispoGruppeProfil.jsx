@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 — « Ganzes Team » (le groupe Dispo) : son NOM, sa DESCRIPTION
-//  et sa PHOTO DE PROFIL, depuis Team. Ordre de Wilfrid, relayé par A : « on doit pouvoir
+//  et sa PHOTO DE PROFIL, depuis Team. Ordre de Proprietaire, relayé par A : « on doit pouvoir
 //  mettre les photos de profil de groupe … changer le nom des groupes ».
 //
 //  Les groupes de Team ont déjà leur fenêtre (TeamGruppen.jsx · GruppeBearbeiten) : elle
@@ -56,7 +56,7 @@ export default function DispoGruppeProfil({ profil, onSpeichern, onZu, toast = n
 
         <span className="lbl">{tt("Gruppenbild")}</span>
         <div className="tg-bild-zeile">
-          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#fff" }} role="img" aria-label={tt("Gruppenbild")} />
+          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "var(--flaeche)" }} role="img" aria-label={tt("Gruppenbild")} />
             : <span className="av grp" aria-hidden="true" />}
           <label className="tg-knopf tg-datei">{tt("Gruppenbild wählen")}
             <input type="file" accept="image/png,image/jpeg,image/webp" data-anker="team.dispogruppe.bild"

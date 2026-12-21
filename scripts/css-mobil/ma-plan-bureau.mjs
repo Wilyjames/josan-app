@@ -7,10 +7,11 @@
 //   --mutant : remet le dessin d'avant (colonnes 1,25 : 1, rangée d'actions flexible, marges 22 de la colonne détail,
 //   « Route » bleu) par une feuille injectée → l'écart doit repasser au-dessus de 5 %.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, mkdtempSync } from "node:fs"; import { spawnSync } from "node:child_process";
 import os from "node:os"; import path from "node:path";
 import { UHR, bureauGeometrie } from "../maquette/portes-geometrie.mjs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const REF = pos[0]; const PORT = pos[1] || "5173"; const AUS = pos[2] || "ma-plan-bureau.json";
 if (!REF) { console.error("usage : node scripts/css-mobil/ma-plan-bureau.mjs <dk-plan.png> [port] [sortie.json] [--mutant]"); process.exit(2); }

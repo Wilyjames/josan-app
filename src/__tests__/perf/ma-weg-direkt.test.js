@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import process from "node:process";
+import process from "node:process"; import { istPaie } from "../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12) : la hülle ne suit pas la paie (jamais lue)
 
 const WURZEL = path.resolve("src/legacy/App.jsx");
 const IMPORT = /(?:^|[\n;])\s*(?:import\s[^"'`]*?from\s*|import\s*|export\s[^"'`;]*?from\s*)["']([^"']+)["']/g;
@@ -30,7 +30,7 @@ function huelle(start) {
   const seen = new Set(); const stapel = [start];
   while (stapel.length) {
     const f = stapel.pop();
-    if (seen.has(f)) continue;
+    if (seen.has(f) || istPaie(f)) continue;
     seen.add(f);
     if (!/\.jsx?$/.test(f)) continue;
     for (const m of ohneKommentar(fs.readFileSync(f, "utf8")).matchAll(IMPORT)) { const z = aufloesen(f, m[1]); if (z) stapel.push(z); }

@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — Wilfrid : « rien ne doit être redondant… corrige tous les
+//  27.10.2026 — Proprietaire : « rien ne doit être redondant… corrige tous les
 //  bugs ». L'Ist-Zeit se pose sur TROIS écrans — la Zeiterfassung, la
 //  Präsenz-Kontrolle (Durchführung, Lohn) et le Cockpit (bestätigen /
 //  ablehnen) — et ils passent tous par UNE porte, `istSetzen`. Mesuré : la
@@ -85,6 +85,8 @@ describe("l'Ist-Zeit : une porte, la règle des écrans", () => {
   it("Cockpit : sur un mois clos, bestätigen et ablehnen disent pourquoi au lieu de se taire", () => {
     const app = lies("src/legacy/App.jsx");
     expect(app).toMatch(/if\(mkB&&await abschlussRepository\.istGeschlossen\(mkB\)\)\{await frage\(\{titel:tt\("Monat abgeschlossen: keine Änderung mehr möglich\."\)/);
-    expect(app).toMatch(/<button className="linkbtn gefahr" onClick=\{async\(\)=>\{const dA=e\?dayDate\(e\.monday,e\.tag\):null;const mkA=dA\?monthKey\(dA\):null;if\(mkA&&await abschlussRepository\.istGeschlossen\(mkA\)\)\{await frage\(/);
+    //  audit planung 08.12 #9 (fb5a30d51f, AUS planung:audit_fix_1208) : « ablehnen » reçoit d'abord les gardes de
+    //  « bestätigen » (disabled + return sous auditFix1208An) ; la question du mois clos suit, inchangée.
+    expect(app).toMatch(/<button className="linkbtn gefahr" \{\.\.\.\(auditFix1208An\(\)\?\{disabled:!\(r\.von&&r\.bis\)\|\|\(!e&&\(kastenKarte\(\)\|\|\{\}\)\.ist_ohne_schicht_zu==="ein"\)\}:\{\}\)\} onClick=\{async\(\)=>\{if\(auditFix1208An\(\)&&\(!\(r\.von&&r\.bis\)\|\|\(!e&&\(kastenKarte\(\)\|\|\{\}\)\.ist_ohne_schicht_zu==="ein"\)\)\)return;\/\*[^*]*\*\/const dA=e\?dayDate\(e\.monday,e\.tag\):null;const mkA=dA\?monthKey\(dA\):null;if\(mkA&&await abschlussRepository\.istGeschlossen\(mkA\)\)\{await frage\(/);
   });
 });

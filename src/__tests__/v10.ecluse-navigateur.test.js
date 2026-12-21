@@ -1,14 +1,14 @@
 // ============================================================
 //  V10 · L'ECLUSE DU NAVIGATEUR — le garde qui empeche la regression.
 //
-//  Decision de Wilfrid du 29.08 : les six mesureurs restent, mais un seul
+//  Decision de Proprietaire du 29.08 : les six mesureurs restent, mais un seul
 //  Chrome vit a la fois. La machine a 7,2 Go ; quand le pool est plein il
 //  en reste 0,17 de libres, et le worker qui manque de memoire renonce a
 //  l'ecran pour lire le code. NEUF rubriques de R08 ont ainsi ete rendues
 //  « vertes » sans avoir jamais ete jouees.
 //
 //  POURQUOI UN BANC ET PAS UNE PHRASE. L'interdit de commiter les fichiers
-//  de Wilfrid n'a vecu que dans un texte pendant des semaines, et n'a donc
+//  de Proprietaire n'a vecu que dans un texte pendant des semaines, et n'a donc
 //  jamais rien empeche. Une regle qui vise le comportement d'un agent doit
 //  etre EXECUTEE quelque part, sinon c'est un souhait. Ici, le banc.
 //
@@ -19,7 +19,7 @@
 //  fichier NEUF : celui-la passe par l'ecluse, ou il ne passe pas.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 

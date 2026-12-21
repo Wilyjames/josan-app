@@ -15,7 +15,7 @@ import { euro, clean } from "../../../lib/format.js";
 // Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
 import { isoDay } from "../../../lib/dates.js";
 import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT, potenzialEingaben } from "../pruefscore.js";
-// 04.09.2026 — RÈGLE (2) DE WILFRID : la forme UNIQUE d'une tuile ouvrable de
+// 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE : la forme UNIQUE d'une tuile ouvrable de
 // la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
 // pour que le clavier ne soit jamais oublié dans un coin de l'app.
 import { klickbar } from "../../koordination/logic.js";
@@ -24,6 +24,7 @@ import { klickbar } from "../../koordination/logic.js";
 // boîte de LECTURE (`gefahr: false`, un seul bouton « Schließen ») qui montre
 // les chiffres qui composent l'estimation.
 import { frage } from "../../../lib/frage.js";
+import { LnZwillingPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx"; /* Z1 F5b (13.12) : LN vorbereitet, geprüft, Rücklauf (AUS : rien) */ import { useAssistentMelden, useEreignisseMelden, lnPruefscoreKonstate, lnAbgelehntEreignisse } from "../../zwillingZustand/assistenten.js";   // Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part)
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
   pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
@@ -70,9 +71,12 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
         unterschrift: (e.rec && e.rec.unterschrift) || "", dateiId: e.fileId },
       { baustelle: e.title, anr: e.anr, personen: e.team, stunden: e.stunden || 0 }) }))
     .filter((x) => x.s.unterschiede.length), [liste]);
+  // Z1 · étape 2b : le score part dans la file du Zwilling (une liste encore vide n'est pas une mesure) ; un LN abgelehnt est un événement.
+  useAssistentMelden("ln_pruefscore", lnPruefscoreKonstate, (liste || []).length ? scores : null);
+  useEreignisseMelden(lnAbgelehntEreignisse, liste);
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-4.
+  //  04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-4.
   //
   //  CE QUI ÉTAIT MESURÉ : « ≈ 3 480 € » sur une carte de Baustelle, et rien
   //  derrière. Le chiffre est une ESTIMATION composée (heures travaillées ×
@@ -110,10 +114,10 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
     okLabel: tt("Schließen"),
   });
 
-  if (!prioritaet.length && !potenzial.length && !scores.length) return null;
+  if (!prioritaet.length && !potenzial.length && !scores.length) return <LnZwillingPanel mgmt={{ liste, alleWochenListe: alleWochen }} />;   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 éteinte → null, comme hier */
 
   return (
-    <details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
+    <><LnZwillingPanel mgmt={{ liste, alleWochenListe: alleWochen }} /><details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
       <summary className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt("WOMIT ANFANGEN")}</span><span className="wchip amber ln-zuerst-zahl">{prioritaet.length + scores.length + potenzial.length}</span></summary>
       <div className="sec-b">
@@ -144,7 +148,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           <div className="lbl" style={{ marginTop: 12 }}>{tt("Eingereichte LN — nur die Unterschiede")}</div>
           <div className="kf-liste">
             {/* ============================================================
-                04.09.2026 — RÈGLE (2) DE WILFRID : « si c'est cliquable,
+                04.09.2026 — RÈGLE (2) DE PROPRIETAIRE : « si c'est cliquable,
                 ouvrable » (audit-kacheln C-3). Ces cartes résument un LN DÉPOSÉ
                 et ses différences, et n'avaient AUCUNE porte : il fallait
                 retrouver de mémoire la ligne correspondante dans le
@@ -201,6 +205,6 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           </div>
         </>}
       </div>
-    </details>
+    </details></>
   );
 }

@@ -187,7 +187,7 @@ const CHEMINS = [
   },
 
   // LES TROIS SECTIONS SŒURS, ajoutees le 22.10 apres-midi sur decision de
-  // Wilfrid (« etends la regle aux trois sections sœurs »), qui tranche
+  // Proprietaire (« etends la regle aux trois sections sœurs »), qui tranche
   // BLANC-O4-X05-01 : la regle vaut pour TOUT le domaine « verwaltung », pas
   // seulement pour les cinq gestes que le contrat mesure. Elles ne portent
   // aucune instance SIM5 — elles portent le MEME domaine, donc le MEME mur.

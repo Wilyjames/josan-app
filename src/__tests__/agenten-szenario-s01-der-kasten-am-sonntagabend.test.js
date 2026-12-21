@@ -78,7 +78,7 @@ describe("S01 — le champ du plan ne ment plus, et le Kasten laisse une trace",
     //  disparaître sans un mot est une faute. Le remède d'alors était un
     //  TOAST au blur (`nameEntgangen`), armé sur le seul préfixe pour ne
     //  jamais doubler le message de la porte.
-    //  Wilfrid (clause 241 ③) : « ça ne doit plus faire de fehler ». Un
+    //  Proprietaire (clause 241 ③) : « ça ne doit plus faire de fehler ». Un
     //  toast rouge pour un nom qu'on tapait, ou tapé dans l'ordre inverse,
     //  EST ce Fehler-là. `NamensWahl` (W3) le remplace par un refus qui
     //  s'affiche SOUS le champ, en gardant le texte pour qu'il se corrige —

@@ -131,7 +131,7 @@ describe("S030-1 — le Saldo ne compte plus des factures hors de la semaine", (
 describe("S030-5 — le tableau par Mitarbeiter montre le NOM, pas la clef", () => {
   it("l'agregat retient un nom d'affichage", () => {
     const l = ligneAvec(/^.*const A=perMA\[nK\]=perMA\[nK\].*$/m);
-    expect(l).toContain("{count:0,net:0,name:\"\"}");   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant
+    expect(l).toContain("{count:0,net:0,name:\"\"}");   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant
     expect(l).toContain("if(!A.name&&clean(e.name))A.name=e.name;");
   });
 
@@ -148,7 +148,7 @@ describe("S030-5 — le tableau par Mitarbeiter montre le NOM, pas la clef", () 
   });
 
   it("l'avertissement ne ment plus sur ce que le chiffre contient", () => {
-    const l = ligneAvec(/^.*Verdienst und Lohnsumme berechnet nur der Lohn.*$/m);   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant — la note dit où est l'argent
+    const l = ligneAvec(/^.*Verdienst und Lohnsumme berechnet nur der Lohn.*$/m);   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant — la note dit où est l'argent
     // La valeur vient de `lohnVoll(...).total`, qui INCLUT les Zuschlaege.
     expect(APP).not.toContain("const v=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).total;");
     expect(l).toContain("Stunden aus dem Plan");

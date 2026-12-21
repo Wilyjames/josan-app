@@ -16,7 +16,7 @@
 //     émet par LOT (sendeAlle ou alarmGlockenSenden), jamais avis par avis.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 
@@ -47,14 +47,14 @@ const SENDER = /notificationsRepository\.(sendeAlle|sende)\(|alarmGlockenSenden\
 const INVENTAR = {
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx": 1,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 1,
-  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1,
+  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1, "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx": 1,   // FZ-02 (09-K6) : par lot (sendeAlle), derrière waechterTor, et derrière fuhrpark:fz02_fristen_glocken
   "src/modules/fuhrpark/bedarfGlocke.js": 1,   // HOTFIX-FLOTTE F-BEDARF (11.11) : besoin véhicule du plan, par lot, derrière l'interrupteur AUS fuhrpark:bedarf_glocke
   "src/modules/koordination/components/KoordinationWaechter.jsx": 1,
   "src/modules/kraftstoff/components/KraftstoffWaechter.jsx": 1,
   "src/modules/kraftstoff/components/VerbrauchWoche.jsx": 1,
   "src/modules/material/components/MaterialWaechter.jsx": 1,
   // lv-lose L4 (09.11.2026) : la cloche LV — un effet, un lot (sendeAlle), raeumeAuf sur « lv-alarm: ».
-  "src/modules/projekte/components/LvWaechter.jsx": 1,
+  "src/modules/projekte/components/LvWaechter.jsx": 1, "src/modules/projektierung/components/SchichtProjektierung.jsx": 1,   // 16.11.2026 Projektierung : un effet, un lot (sendeAlle), raeumeAuf sur « projektierung: », derrière waechterTor et la clé AUS projektierung:modul
   // R3.5 : WirtschaftCockpit n'émet plus dans un effet — le lot est vormerkt, il part au geste (alarmGlockenGeste).
   "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 1,
   "src/modules/unterkunft/components/UnterkunftWaechter.jsx": 3,

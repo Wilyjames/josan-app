@@ -123,7 +123,7 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
   });
 
   // 05.09.2026 · S36, TROISIÈME OUVERTURE — CE BANC SE RESSERRE, IL NE SE
-  // DÉSARME PAS. Le bilan des cent (5.4, point 7) a rendu à Wilfrid ce que
+  // DÉSARME PAS. Le bilan des cent (5.4, point 7) a rendu à Proprietaire ce que
   // cette clause ⑧ ne pouvait pas voir : la garde qu'elle mesure lit l'état
   // REACT du poste qui saisit, et deux postes à trois secondes d'écart la
   // franchissent tous les deux. Décision de la session, sur mandat : la garde
@@ -162,7 +162,7 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
     const i = APP.indexOf("const telErfassen=async()=>{");
     const suite = APP.slice(i, APP.indexOf("const sees=(a)=>{", i));
     expect(suite, "la saisie bureau écrit PAR la porte, plus jamais à côté d'elle")
-      .toContain("const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});");
+      .toContain("let tor;try{tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});}catch(e){toast(tt(fehlerKlartext(e)),\"err\");return;}");   // LOT C 11.11 (P015-F2) : même appel, et son refus se dit
     expect(suite, "et un conflit né dans l'intervalle nomme sa période")
       .toContain("ueberschneidungZeitraum(tor.konflikt)");
     // n°119 : la trace et les effets attendent le verdict de l'écriture.

@@ -14,7 +14,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { notificationsRepository } from "../repository.js";
 import { glockeAbfrage, glockeGeteiltLesen, _glockeImFlug } from "../hooks.js";
 
-const WHO = { art: "ma", id: "milan-alder", kontoId: "k1" };
+const WHO = { art: "ma", id: "sverre-morgental", kontoId: "k1" };
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let lesungen = 0;
@@ -25,7 +25,7 @@ beforeEach(() => {
     lesungen++;
     const meinStand = stand;
     await warte(20);
-    return [{ id: "n" + meinStand, an: "ma:milan-alder", titel: "Stand " + meinStand,
+    return [{ id: "n" + meinStand, an: "ma:sverre-morgental", titel: "Stand " + meinStand,
       created_at: new Date().toISOString(), gelesen_am: null }];
   });
 });

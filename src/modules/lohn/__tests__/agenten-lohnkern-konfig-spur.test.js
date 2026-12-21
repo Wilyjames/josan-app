@@ -1,7 +1,7 @@
 // ============================================================
 //  AGENT LOHNKERN · 03.09.2026 — LA RÈGLE DE PAIE QUI CHANGEAIT SANS TÉMOIN.
 //
-//  DÉCISION DE WILFRID (« toutes les corrections », 03.09.2026) : la trace
+//  DÉCISION DE PROPRIETAIRE (« toutes les corrections », 03.09.2026) : la trace
 //  muette de `lohn.konfigSetzen` se pose — vorher / nachher.
 //
 //  ÉTAT MESURÉ CE MATIN : la trace EST posée, à la PORTE (repository.js,

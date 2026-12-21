@@ -1,7 +1,7 @@
 // ============================================================
 //  n°303 — LA VUE EMPRUNTÉE AGISSAIT AU NOM DU SALARIÉ.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 162 (21.08.2026,
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Wortlaut 162 (21.08.2026,
 //  réponse à Q7 : « corrige le 3 ») : « la vue empruntée est une vue de
 //  LECTURE. Aucun contrôle n'y écrit un fait au nom du salarié — pas de
 //  Bestätigung/Ablehnen, pas d'Anwesenheit, pas d'Ist-Zeiten, pas de
@@ -55,8 +55,9 @@ import { meinMaterial } from "../../modules/material/logic.js";
 import {
   MA_ANSICHT_SPERRWORT, maAnsichtLesequittung, maAnsichtSchreibrecht,
 } from "../roles.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const CHATS = readFileSync(
   new URL("../../modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
 const MATERIAL = readFileSync(
@@ -188,7 +189,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     //  24.10.2026 — CETTE LIGNE ÉPINGLAIT LA CHAÎNE EXACTE DES PROPS, et une
     //  garde VOISINE l'a fait rougir sans toucher à ce qu'elle protège : la
     //  Bestätigung porte désormais AUSSI `!wocheFreigegeben` (décision de
-    //  Wilfrid du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
+    //  Proprietaire du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
     //  mais il ne la confirme qu'une fois le plan envoyé). Ce que le n°303
     //  défend — la vue EMPRUNTÉE est inerte — est intact : `nurLesen` est
     //  toujours dans le `busy`, et la clause l'exige toujours. On mesure donc
@@ -221,7 +222,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     // desormais exactement cela, par les positions.
     {
       const dep = APP.slice(APP.indexOf("const submit=async(typ,payload)=>{"));
-      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis();");
+      // ma-audit-fix-1208 (revue, réserve 5) : la serrure rend maintenant un verdict (`sperrHinweis(),{ok:false}`) ; même place, même règle.
+      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis(),{ok:false};");
       const iTry = dep.indexOf("try{");
       expect(iSerrure, "la serrure du depot a disparu").toBeGreaterThan(0);
       expect(iSerrure, "la serrure passe APRES le try : le fichier, le journal et la cloche seraient deja partis")
@@ -297,7 +299,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP, "la vue empruntee ecrirait de nouveau a sa place")
       .toMatch(/const idb=\(bdNeu&&me&&!nurLesen\)\?bdId:null;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
-    expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
+    expect(APP).toMatch(/onLegacy:\(alleGruen(?:,zelle)?\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);   // D5 (39) : les deux formes (OUI M4, tour 20:30Z n°7) — zelle sous mae:client seulement
     // l'assistant de premier démarrage n'est plus consommé à sa place
     expect(APP).toMatch(/\{me&&!me\.setupOk&&!nurLesen&&<FirstLogin/);
   });
@@ -325,7 +327,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/const a=maAnsichtAustritt\(viewAs\);/);
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
     // ③ le Schwarzes Brett garde SA garde — une seule règle pour un seul fait
-    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{istSakra\(data,name\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);
+    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{\(sakraAushangMaIdAn\(\)\?istSakraRolle\(data,name,me&&me\.id\):istSakra\(data,name\)\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);   // n°1051 (A) : n°1038 (098c4583f2) juge le Sakra au maId sous ma:sakra_aushang_maid_1122 ; AUS = istSakra(data,name), la garde d'avant ; quittiert reste celui de la vue (maAnsichtLesequittung)
     // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas.
     //
     //  23.10.2026 — CE POINT ÉPINGLAIT UNE SIGNATURE, PAS LA RÈGLE. Il exigeait
@@ -351,7 +353,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑱ LE MONTAGE — seul le montage `viewAs` porte le drapeau", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
-    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(k).toBeGreaterThan(0);
     expect(bisElementende(APP, k)).not.toMatch(/\bviewAs\b/);
   });
@@ -377,7 +379,7 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const m = APP.match(/<MaStunden[^>]*?\/>/s);
     expect(m).toBeTruthy();
     expect(m[0]).not.toMatch(/nurLesen/);
-    // 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du chantier ISTZEITEN) :
+    // 22.10.2026, ORDRE DE PROPRIETAIRE (15 h 05, volet 3 du chantier ISTZEITEN) :
     // le miroir — l'onglet reçoit EN PLUS la carte des Befunds (`befund`),
     // pour que ses heures soient celles que la paie retient. L'INTENTION DE
     // LA CLAUSE NE BOUGE PAS : l'onglet reste en LECTURE SEULE. La carte est
@@ -446,18 +448,18 @@ describe("n303 KETTE aval — `lib/roles.js` → `bestaetigung/logic.js` + `mate
 
   // --- le fait n° 2 : ce qu'il détient (invariant MATERIAL) ---
   const inventar = [{ id: "kegel", name: "P-TEST40-Kegel", kategorie: "sicherung" }];
-  /** État mesuré le 21.08 au TEST 62 : 4 pièces chez Alex Nguefack sur T12-C. */
+  /** État mesuré le 21.08 au TEST 62 : 4 pièces chez Pezun Kufof sur T12-C. */
   const sol = () => ([{ id: "m1", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
-    empfaenger: "Alex Nguefack", menge: 4, ts: "2026-08-20T08:24:00.000Z" }]);
+    empfaenger: "Pezun Kufof", menge: 4, ts: "2026-08-20T08:24:00.000Z" }]);
 
   /** Le geste réel du scan QR : la garde d'abord, le mouvement ensuite. */
   const mitnehmen = (viewAs) => {
     const bew = sol();
     if (maAnsichtSchreibrecht(viewAs).darfSchreiben) {
       bew.push({ id: "m2", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
-        empfaenger: "Alex Nguefack", menge: 3, ts: "2026-08-21T10:00:00.000Z" });
+        empfaenger: "Pezun Kufof", menge: 3, ts: "2026-08-21T10:00:00.000Z" });
     }
-    return meinMaterial(inventar, bew, "Alex Nguefack");
+    return meinMaterial(inventar, bew, "Pezun Kufof");
   };
 
   it("㉔ MATERIAL — un scan sous des yeux étrangers ne charge PERSONNE : 4 restent 4", () => {

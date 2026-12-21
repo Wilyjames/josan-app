@@ -1,8 +1,9 @@
 // 08.11.2026 · B.css-mobile (LAUF 4) · banc navigateur de telefonZiel.js : les gestes de la couche refonte
 // font >= 44 px sur telephone. App reelle en dev local (?demo=dispo, Administrator), 360x640 et 844x390 tactiles.
 // Usage : node scripts/css-mobil/bureau-ziel-44.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const [BASIS, AUS] = process.argv.slice(2);
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS || "")) { console.error("dev local seulement"); process.exit(2); }
 const G = [[360, 640], [844, 390]];

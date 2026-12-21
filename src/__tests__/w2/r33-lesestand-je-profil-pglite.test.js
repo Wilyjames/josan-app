@@ -37,7 +37,10 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   // Der Stand VOR der Migration : gelesene Zeilen gibt es schon.
-  for (const f of migrationsListe().filter((x) => x !== MIGRATION)) await spielen(db, f);
+  // M9 (01.12) rouges-base-6 : la VRAIE histoire — les migrations d'AVANT, les lignes, r33, puis celles d'APRÈS
+  // (20261130010000 lit notification_gelesen, née en r33). Hier : tout le dépôt sauf r33, puis r33 en dernier.
+  const alle = migrationsListe();
+  for (const f of alle.filter((x) => x < MIGRATION)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await q(`insert into auth.users (id, email) values ($1, 'a133@beispiel.de'), ($2, 'f133@beispiel.de')`, [A, F]);
   await q(`insert into public.profiles (id, email, role, drole, droles, aktiv) values
@@ -48,6 +51,7 @@ beforeAll(async () => {
            ($1, 'info', 'Noch offen',    'r33-q2', 'dispo', null),
            ($2, 'info', 'Fremd',         'r33-q3', 'dispo', null)`, [A, F]);
   await spielen(db, MIGRATION);
+  for (const f of alle.filter((x) => x > MIGRATION)) await spielen(db, f);   // M9 (01.12) rouges-base-6 : la suite de l'histoire
   // Der schlimmste Fall : die Standard-Tischrechte von Supabase (alles für
   // authenticated). Dann richtet allein die RLS.
   await supabaseTischrechte(db);

@@ -119,6 +119,19 @@ describe("maVorratLaden — public/sw.js", () => {
     expect(w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0, uhr: () => t + 999999 })).toBeNull();   // fini
     expect(w.geloescht).toEqual([]);
   });
+  it("n-2 : le vorrat attend VORRAT_VERZUG_MS avant de partir — le démarrage de la page passe d'abord", async () => {
+    vi.useFakeTimers();
+    try {
+      const w = ladeVorrat({ fetchImpl: ok, vorrat: ["/assets/A.js"] });
+      const laden = vi.fn(async () => ({ geholt: 1, fehlt: [] }));
+      const p = w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, laden });
+      await vi.advanceTimersByTimeAsync(7900);
+      expect(laden).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(200);
+      expect(laden).toHaveBeenCalledTimes(1);
+      await p;
+    } finally { vi.useRealTimers(); }
+  });
   it("m-3 : install ne porte plus le vorrat (skipWaiting n'attend pas) ; fetch le déclenche ; aucun import()", () => {
     const inst = stueck(/addEventListener\("install"[\s\S]*?\n\}\);/, "install");
     expect(inst).not.toMatch(/maVorratLaden\(|vorratAnstossen\(/);
@@ -143,13 +156,16 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
   });
   it("un écran sans chunk est signalé (le build échoue)", () => {
     const r = maVorratListe([ch("assets/a.js", ["/r/src/a.jsx"])], MA_FAUL);
-    expect(r.ohne.length).toBe(14);
+    expect(r.ohne.length).toBe(20);
     // restes 2 B (10.11.2026) : la liste EXACTE — les 13 écrans du 06.11, plus l'onglet Team du MA (TeamMaB1), jamais précaché jusque-là.
     expect(MA_FAUL).toEqual(["src/modules/audit/components/MaNkErklaerungen.jsx", "src/modules/notation/components/MaStellungnahme.jsx",
       "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/ln/components/SakraLnBereich.jsx", "src/components/MaDokument.jsx",
       "src/components/SakraMappe.jsx", "src/modules/chat/components/MaChatSchichten.jsx", "src/modules/audit/components/MaAbweichungMelden.jsx",
       "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/ma/MeineUnterschriften.jsx", "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-      "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/modules/material/components/MaterialMaBereich.jsx", "src/modules/maTeamB1/TeamMaB1.jsx"]);
+      "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/modules/material/components/MaterialMaBereich.jsx", "src/modules/maTeamB1/TeamMaB1.jsx",
+      // M1.ba-10 (11.11.2026) : les six écrans faul que le MA rend depuis (onglets Tank et Material mesurés en panne hors ligne) — banc ba10-ma-vorrat-vollstaendig
+      "src/modules/maB3/KraftstoffEinstieg.jsx", "src/modules/maB3/MaterialMaEinstieg.jsx", "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+      "src/modules/chat/components/AlleMitarbeiterKanal.jsx", "src/modules/ma-profil/ProfilMaquette.jsx", "src/modules/smart/components/LageMitarbeiter.jsx"]);
     // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
     for (const q of MA_FAUL) {

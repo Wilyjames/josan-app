@@ -301,7 +301,10 @@ describe("r363.8 ARCHIV-LAZY · Durchführung", () => {
       "../../modules/durchfuehrung/hooks.js", "../../modules/zeitbefund/components/Zeiterfassung.jsx",
       "../../modules/abschluss/repository.js", "../../modules/ln/klaerung.js", "../../modules/lohn/klaerung.js",
     ];
-    for (const d of dateien) {
+    // n°66 (C3 NP-1220) : le fichier de paie n'est jamais ouvert (exclu par le nom AVANT la lecture, compté).
+    const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+    expect(dateien.filter((d) => PAIE_NOM.test(d)).length, "fichiers de paie exclus par le nom (limite déclarée, n°66)").toBe(1);
+    for (const d of dateien.filter((x) => !PAIE_NOM.test(x))) {
       const src = readFileSync(fileURLToPath(new URL(d, import.meta.url)), "utf8");
       expect(src, d).not.toMatch(/verlaufArchiv|richtigstellungsArchiv|richtigstellungenMitArchiv|archivScheiben|eventlog_archiv|praefix_lesen|sGetPraefix/);
     }

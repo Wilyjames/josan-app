@@ -675,7 +675,7 @@ const kondiEntfernenKlick = (page) => page.evaluate(new Function(`${BUERO_DOM}
  *  L HOMME passe sans peine : son option porte `value={m.name}` — la valeur et
  *  le libelle sont le MEME texte.
  *
- *  LE MOIS est le cas que Wilfrid a vu tomber le 08.10 (vt2609-buero-monat).
+ *  LE MOIS est le cas que Proprietaire a vu tomber le 08.10 (vt2609-buero-monat).
  *  Son option porte `value="2026-09"` et le libelle `monthLabel(m)`, calcule
  *  par `toLocaleDateString(activeLocale(), { month: "long", year: "numeric" })`
  *  (src/lib/dates.js l.199). La valeur n est plus dans le DOM, mais le libelle

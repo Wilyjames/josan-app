@@ -1,0 +1,16 @@
+/* T51 · F6 (M1.ba-14) — Lose im Vergleich et blocs par Los du Cockpit. Les classes trk-* de base viennent de tracker.css (ba-04). */
+.trk-titel { font-size: var(--fs-md); font-weight: var(--fw-stark); color: var(--tinte); margin: var(--sp-3) 0 var(--sp-1); }
+.trk-gruen { color: var(--st-ok); }
+.trk-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.trk-losblock { border-left: 4px solid var(--linie); padding-left: var(--sp-2); margin: var(--sp-3) 0; }
+.trk-losblock-unten { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-2); }
+@media (max-width: 720px) { .trk-losblock-unten { grid-template-columns: minmax(0, 1fr); } }
+.trk-st-info { background: var(--st-info-fl); color: var(--st-info); }
+.trk-hb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
+.trk-hb { border-left: 4px solid var(--linie); padding: 2px 0 2px var(--sp-1); }
+.trk-hb-alarm { border-left-color: var(--st-gefahr); }
+.trk-hb-achtung { border-left-color: var(--st-warn); }
+.trk-hb-info { border-left-color: var(--st-info); }
+.trk-hb-ok { border-left-color: var(--st-ok); }
+.trk-hb-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1); }
+.trk-hb-text { font-weight: var(--fw-stark); color: var(--tinte); }

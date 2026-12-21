@@ -1,6 +1,6 @@
 # Recette de la documentation « livre de bord » (Wortlaut 195, 197, 197 bis)
 
-> Rédigé le 12.09.2026, 0 h 55, par la fenêtre où Wilfrid a tranché. La
+> Rédigé le 12.09.2026, 0 h 55, par la fenêtre où Proprietaire a tranché. La
 > réalisation est portée par la fenêtre de campagne « Version de test 3
 > semaines » ; cette fenêtre-ci porte la vérification. Chaque ligne se mesure
 > deux fois : au banc (vitest, monde en mémoire ou monde VT2609) et à l'écran
@@ -130,10 +130,10 @@ dans la sonde avec sa raison, plafonnée, de sorte qu'un voile neuf rougira.
 
 ## 5. Troisième passage, build CGclL3Mh (12.09.2026)
 
-Ce build porte cinq ordres de Wilfrid de la nuit, inscrits au Wortlaut sous les
+Ce build porte cinq ordres de Proprietaire de la nuit, inscrits au Wortlaut sous les
 numéros 199 à 203 après avoir été réclamés mot pour mot. Le plus important est
 le n°200 : sur la question de savoir si une case vide de la colonne du salarié
-facturé signifie « pas facturé » ou « facturé comme déclaré », Wilfrid a
+facturé signifie « pas facturé » ou « facturé comme déclaré », Proprietaire a
 tranché par « corrige ». L'argument est du pupitre, la décision est de lui, et
 la clause le dit ainsi plutôt que de lui prêter un raisonnement.
 

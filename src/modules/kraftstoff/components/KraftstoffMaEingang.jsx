@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ② (Wilfrid 11.11 13:45Z) — « Neu von Mitarbeitern » :
+//  HOTFIX BUREAU ② (Proprietaire 11.11 13:45Z) — « Neu von Mitarbeitern » :
 //  « ici on doit pouvoir scrollen ». Le panneau commun (gemeinsam/MaAnfragen)
 //  rangeait par Baustelle en répétant la KW à chaque groupe, et poussait la
 //  page sans fin. Ici : Tag / KW / Monat (en-tête, compte), la Baustelle sur

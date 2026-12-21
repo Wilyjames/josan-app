@@ -10,7 +10,7 @@
 //
 //  Ce banc échoue dès qu'un module redéclare une police à la main.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
@@ -40,6 +40,11 @@ const ERLAUBT = [
   /^inherit$/, /^var\(--jf\)$/, /^var\(--jf-mono\)$/,
   /^\$\{FONT_STACK\}?$/, /^\$\{FONT_MONO\}?$/,
   /^"\s*\+\s*FONT_STACK\s*\+\s*"$/,
+  // 26.11.2026 · lot « Schrift » (demande de la propriétaire : « On doit pouvoir choisir la taille de la police et le
+  // style (par exemple Arial usw) ») : le texte des Tagesberichte suit la pile choisie par la personne, lue dans UNE
+  // variable (modules/tagesbericht/schrift.js : six piles SYSTÈME, rien de chargé de l'extérieur), sous la clé
+  // tagesbericht:design seulement. Toute autre pile écrite à la main reste rouge.
+  /^var\(--tb-schrift\)$/,
 ];
 
 describe("la police est uniforme dans toute l'app", () => {
@@ -137,11 +142,13 @@ const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
 //  · styles/mobilFein.js : 10, le badge de la cloche sur téléphone (`.nbell-badge`) : 10 px EXACTS, pas
 //    var(--fs-xxs) (qui y rendait 12 px, soit plus de 1 px d'écart — C.rel-cets).
 const PRO_DATEI = { "styles/mobilFein.js": [10], "AuthGate.jsx": [94] };
-// 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
+// 05.11.2026 · Proprietaire, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
 // refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
 // Le reste de l'app garde l'échelle FS_SKALA.
 const REFONTE_PX = new Set([8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 30, 32, 34, 40]);
+// T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) : la dispense héritée d'App.jsx (2 × `fontSize:13` de
+// StammdatenSchirm.jsx) est LEVÉE — les deux tailles suivent l'échelle (`var(--fs-md)`), le fichier est jugé comme les autres.
 const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (PRO_DATEI[rel] || []).includes(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
 
 describe("les tailles de texte suivent une échelle", () => {
@@ -181,8 +188,9 @@ describe("les tailles de texte suivent une échelle", () => {
       const src = ohneKommentare(fs.readFileSync(f, "utf8"));
       for (const m of src.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))
         if (!erlaubt(rel, +m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
-      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g))
+      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g)) {
         if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: fontSize:${m[1]}`);
+      }
     }
     expect(fautifs).toEqual([]);
   });

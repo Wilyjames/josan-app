@@ -1,7 +1,7 @@
 // ============================================================
 //  11.08 · DÉFAUT n°68 — LE BANDEAU « GEÄNDERT » IMPRIMAIT L'URL EN ENTIER.
 //
-//  Wilfrid, en regardant le compte Mitarbeiter sur téléphone : « le lien
+//  Proprietaire, en regardant le compte Mitarbeiter sur téléphone : « le lien
 //  google déborde sur la version téléphone :: ce n'est pas responsive
 //  mobile ».
 //
@@ -87,7 +87,7 @@ describe("n°68 · le bandeau se lit sur un téléphone", () => {
   //  CE QUE « anywhere » AJOUTAIT EN PLUS, ET QUI ÉTAIT LE DÉFAUT : il rend la
   //  largeur MINIMALE de la boîte égale à UN CARACTÈRE. La boîte pouvait donc
   //  être écrasée à une lettre par ligne même quand la place existait — c'est
-  //  ce qui a donné « GESPERR / T FÜR / BÜP » à l'écran de Wilfrid le 13.09,
+  //  ce qui a donné « GESPERR / T FÜR / BÜP » à l'écran de Proprietaire le 13.09,
   //  et « NI / CHT / IM / BEST / AN / D » avant lui. « break-word » garde la
   //  largeur du plus long mot : le cadre doit lui laisser cette place.
   //

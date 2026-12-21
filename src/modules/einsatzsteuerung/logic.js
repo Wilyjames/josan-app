@@ -22,7 +22,7 @@
 //     incertain qui se présente comme certain est pire que pas de
 //     rapprochement du tout.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant, tagNurMitPersonen } from "../../lib/tagMarken.js";
 // n°482 : `rund2` est l'arrondi de la maison, écrit une seule fois.
 import { clean, rund2 } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
@@ -43,13 +43,13 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
 // elle ne deplace pas un seul chiffre.
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
-import { NAEHE_BONUS } from "../../lib/geo.js";
+import { NAEHE_BONUS } from "../../lib/geoNaehe.js";
 import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
 // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
-import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
+import { schalterAn } from "../../lib/schalterKarte.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js"; import { isX } from "../../lib/format.js"; import { fahrzeugDesFahrersAm, tuevAbgelaufenAm } from "./fahrzeugTuevHinweis.js";   // audit L6 v2 (30.11) : le permis du Fahrer, couche B   // vague 3 F2 (30.11) : le TÜV du véhicule du Fahrer, couche B   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -115,7 +115,7 @@ export function idFuerName(sd, name) {
 //  Poser l'identifiant seulement quand le nom est univoque revient à
 //  l'écrire exactement quand il ne sert à rien, et jamais quand il sert.
 //  Le trou n'était pas dans la règle d'écriture : il était dans l'ÉCRAN.
-//  La liste `k2-manames` proposait « Dorian Hellmann » deux fois, à
+//  La liste `k2-manames` proposait « Mitarbeiter 115 » deux fois, à
 //  l'octet près — le planificateur n'avait aucun moyen de dire lequel.
 //
 //  Donc la liste distingue. Un nom porté par une seule personne reste
@@ -384,7 +384,7 @@ export function abwesenheitAm(quelle, ma, iso) {
   return ((antraege || []).find((a) => {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
-    const aid = clean(a.mitarbeiterId);
+    const aid = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : les Anträge portent `maId` (saisie bureau, krankAusDurchfuehrung, antragMitMaId) — même lecture que deckung.js
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
     // rapprocher par le nom : c'est le repli qui rendrait l'homonyme.
     return aid ? aid === ma.id : norm(a.name) === n;
@@ -399,7 +399,7 @@ export function schulungAm(quelle, ma, iso) {
   //  03.09.2026 — LA GRUPPENSCHULUNG VERROUILLAIT D'UN CÔTÉ ET LAISSAIT
   //  PASSER DE L'AUTRE (mesure R07, `agenten-axe-r07-t-quer-…`, dernier it()).
   //
-  //  Décision n°425 (Wilfrid, 02.09) : le formulaire offre « Mitarbeiter
+  //  Décision n°425 (Proprietaire, 02.09) : le formulaire offre « Mitarbeiter
   //  (leer = alle) / Gruppenschulung » — « alle » veut dire TOUT LE MONDE.
   //  La Verwaltung l'applique (`schulungsSperren` pose la clef `*|<jour>`,
   //  `inSchulung` la lit après la clef nominative). ICI, le filtre exigeait
@@ -457,7 +457,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   //  Ce qu'il y avait : `if (!ma) return {erlaubt:true, gruende:[],
   //  unbekannt:true}`. La porte SAVAIT, la porte le DISAIT — et aucun des six
   //  écrans qui écrivent une cellule ne lisait ce drapeau. Famille (ii), une
-  //  valeur que personne ne lit. Wilfrid, Q17 branche (c) : elle devient un
+  //  valeur que personne ne lit. Proprietaire, Q17 branche (c) : elle devient un
   //  REFUS.
   //
   //  LE NOM EST JUGÉ À CÔTÉ DE `ma`, PAS À SA PLACE. `personDerZelle` rend la
@@ -529,7 +529,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // porte l'APPELLE — la dupliquer ici recréerait exactement le problème
   // qu'elle est censée fermer.
   const docs = (k.maDokumente || []).filter((x) => x && x.mitarbeiterId === ma.id);
-  // 17.09.2026 (Zweitfunktion, décision de Wilfrid) : une personne qui tient
+  // 17.09.2026 (Zweitfunktion, décision de Proprietaire) : une personne qui tient
   // deux fonctions le même jour doit avoir les papiers des DEUX — qui travaille
   // aussi comme Bahnerder a besoin des pièces du Bahnerder. La porte juge donc
   // la paire ; la paie, elle, ne compte que la première.
@@ -814,7 +814,19 @@ export const HINWEIS = {
   // blockiert, aber sie steht im Befund (Banner und Schicht-Schublade),
   // nicht nur als Chip in der Zelle.
   DOPPELT: "doppelt_eingeplant",
+  // AUDIT L6 v2 (30.11.2026) · C37 — le Fahrer de la Schicht (case « auto ») dont le permis est
+  // expiré au jour de la Schicht : un AVERTISSEMENT (couche B), jamais un blocage, rien sur
+  // Plansperre ni sur l'envoi. Interrupteur read_from["planung:fahrer_fuehrerschein_warnung_1130"], AUS.
+  FUEHRERSCHEIN: "fahrer_fuehrerschein",
+  // VAGUE 3 F2 (30.11.2026) · C36 — le véhicule du Fahrer de la Schicht (case « auto ») dont le TÜV est
+  // échu au jour de la Schicht : un AVERTISSEMENT (couche B), jamais un blocage, rien sur Plansperre ni
+  // sur l'envoi. Interrupteur read_from["planung:fahrzeug_tuev_warnung_1130"], AUS.
+  FAHRZEUG_TUEV: "fahrzeug_tuev",
 };
+export const FAHRER_FS_WARNUNG_SCHALTER = "planung:fahrer_fuehrerschein_warnung_1130";
+const fahrerFsWarnungAn = () => { try { return schalterAn(FAHRER_FS_WARNUNG_SCHALTER) === true; } catch { return false; } };
+export const FAHRZEUG_TUEV_WARNUNG_SCHALTER = "planung:fahrzeug_tuev_warnung_1130";
+const fahrzeugTuevWarnungAn = () => { try { return schalterAn(FAHRZEUG_TUEV_WARNUNG_SCHALTER) === true; } catch { return false; } };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
  *  sinon la même situation recevrait deux conseils différents selon
@@ -838,6 +850,8 @@ export const REPARATUR = {
   // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
   [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
   [HINWEIS.DOPPELT]: "Prüfen, ob beide Einsätze gewollt sind",
+  [HINWEIS.FUEHRERSCHEIN]: "Anderen Fahrer einteilen oder neuen Führerschein eintragen",
+  [HINWEIS.FAHRZEUG_TUEV]: "Anderes Fahrzeug zuordnen oder neuen TÜV eintragen",
 };
 
 /** Der Schluessel der Person einer Zelle fuer die Doppelbuchung: die
@@ -856,7 +870,7 @@ export function doppelteAmTag(sd, woche, tag) {
     if (!b) continue;
     const D = (b.days && b.days[d]) || {};
     const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
-    if (!(tagGeplant(D) || titel)) continue;
+    if (!(tagGeplant(D) || titel || tagNurMitPersonen(b, d))) continue;   // HOTFIX 1119 : sous AN, le jour qui ne porte que des personnes compte aussi (AUS : inchangé)
     for (const p of (b.pers || [])) {
       const z = p && p.perDay && p.perDay[d];
       if (!z || !(clean(z.gemeldet) || clean(z.abgerechnet))) continue;
@@ -921,7 +935,7 @@ export function befund(kontext, entwurf) {
     // magasins ne l'ont pas ete — les re-cler par IDENTIFIANT reste un
     // chantier a part. Le n°393 n'a corrige que la CASSE de cette clé-ci
     // (`arbzgHinweise`, l'autorite du nom) : la lecture ci-dessous trouvait
-    // « Alain Pierre Nguemnang|5 » la ou le plan avait ecrit « alain pierre
+    // « Mitarbeiter 113|5 » la ou le plan avait ecrit « mitarbeiter 113
     // nguemnang|5 », et ne trouvait donc jamais rien. L'homonymie, elle, est
     // toujours tenue par le garde-fou ci-dessous.
     //
@@ -935,7 +949,7 @@ export function befund(kontext, entwurf) {
     // En attendant, on ne PRETE a personne ce qu'on ne sait pas lui
     // attribuer : quand le nom est porte par plusieurs personnes, ces deux
     // avertissements sont tus et la Datenlage dit pourquoi. Afficher
-    // « Dorian Hellmann a depasse 10 h » a celui qui en a fait six est une
+    // « Mitarbeiter 115 a depasse 10 h » a celui qui en a fait six est une
     // affirmation fausse sur une personne nommee.
     const namensDoppel = maSuchen(k.stammdaten, wer).length > 1;
     if (namensDoppel) {
@@ -976,6 +990,24 @@ export function befund(kontext, entwurf) {
       for (const z of expiredCerts(k.qualis, wer, e.datum, ma.id || "")) {
         b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
       }
+    }
+    // L6 v2 : le Fahrer au permis expiré (la carte du Fuhrpark, fuehrerscheineSicht : la pièce de la
+    // Verwaltung d'abord). Seulement un permis DATÉ et échu au jour de la Schicht ; « kein Führerschein
+    // erfasst » ne dit rien (le doute n'avertit pas). Personne non résolue : rien.
+    if (iso && ma.id && pers.eindeutig !== false && isX(p.zelle && p.zelle.auto) && fahrerFsWarnungAn()) {
+      const fs = fuehrerscheineSicht(k.fuehrerscheine || null, { maDokumente: k.maDokumente || [] })[ma.id];
+      const bis = fs && typeof fs.gueltigBis === "string" ? fs.gueltigBis : "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(bis) && bis < iso)
+        b.push(item(EBENE.B, HINWEIS.FUEHRERSCHEIN, wer, `Fahrer mit abgelaufenem Führerschein (seit ${bis.slice(8, 10)}.${bis.slice(5, 7)}.${bis.slice(0, 4)})`, { ablaufAm: bis }));
+    }
+    // Vague 3 F2 · C36 : le véhicule de ce Fahrer ce jour-là (période d'abord, sinon le conducteur courant,
+    // comme fuhrpark/planBedarf.js), au TÜV échu au jour de la Schicht. Sans flotte lue (`null`) : rien.
+    if (iso && ma.id && pers.eindeutig !== false && isX(p.zelle && p.zelle.auto) && Array.isArray(k.fahrzeuge) && fahrzeugTuevWarnungAn()) {
+      const fz = fahrzeugDesFahrersAm({ zuordnungen: k.fahrzeugZuordnungen || [], fahrzeuge: k.fahrzeuge, maId: ma.id, datum: iso });
+      const tb = tuevAbgelaufenAm(fz, iso);
+      if (tb) b.push(item(EBENE.B, HINWEIS.FAHRZEUG_TUEV, wer,
+        `Fahrzeug ${clean(fz.kennzeichen) || "—"} mit abgelaufenem TÜV (seit ${tb.slice(8, 10)}.${tb.slice(5, 7)}.${tb.slice(0, 4)})`,
+        { fahrzeugId: fz.id || null, tuevBis: tb }));
     }
     // Pas de lit : seulement quand la Baustelle en demande un. Signaler
     // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
@@ -1113,7 +1145,7 @@ export function planungsKontext(roh) {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
-    const id = clean(a.mitarbeiterId);
+    const id = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : `maId` aussi, comme le balayage
     if (id) { if (!abw.has(id)) abw.set(id, []); abw.get(id).push(a); }
     else { const n = norm(a.name); if (!abwName.has(n)) abwName.set(n, []); abwName.get(n).push(a); }
   }
@@ -1146,6 +1178,12 @@ export function planungsKontext(roh) {
     // pas cable les distances, le cockpit n'en parle pas ; `{}` = cable et
     // vide, donc il le DIT. Confondre les deux ferait taire un vrai trou.
     distanzMatrix: r.distanzMatrix || null,
+    // Vague 3 F2 (30.11) · C37 §5.8 : l'ancienne fiche Fuhrpark (state:fuhrpark.fuehrerscheine), repli de
+    // `fuehrerscheineSicht` quand la Verwaltung n'a pas de pièce — `befund` la lisait, personne ne la passait.
+    // · C36 : la flotte et ses périodes (state:fuhrpark), pour le TÜV du véhicule du Fahrer. `null` = pas lue.
+    fuehrerscheine: r.fuehrerscheine && typeof r.fuehrerscheine === "object" ? r.fuehrerscheine : null,
+    fahrzeuge: Array.isArray(r.fahrzeuge) ? r.fahrzeuge : null,
+    fahrzeugZuordnungen: Array.isArray(r.fahrzeugZuordnungen) ? r.fahrzeugZuordnungen : null,
     __index: Object.freeze({ abw, abwName, sch }),
   });
 }
@@ -1162,7 +1200,7 @@ export function wochenBefund(kontext, week) {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
-      if (!(tagGeplant(D) || titel)) continue;
+      if (!(tagGeplant(D) || titel || tagNurMitPersonen(b, d))) continue;   // HOTFIX 1119 : idem (AUS : inchangé)
       const posten = (b.pers || [])
         .map((p) => (p && p.perDay && p.perDay[d]) || null)
         .filter((z) => z && (clean(z.gemeldet) || clean(z.abgerechnet)))
@@ -1349,7 +1387,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // — d'anciennes fiches dont l'identifiant EST le slug, donc ça tombe juste
   // par accident. Les 5 autres ont un identifiant aleatoire (`6so0i53`,
   // `qj97n7h`…), le format des fiches recentes — dont DEUX vraies personnes,
-  // Michel Noute et Danel. Toute fiche creee desormais tombera du mauvais
+  // Mitarbeiter 13 et Danel. Toute fiche creee desormais tombera du mauvais
   // cote : le defaut s'aggrave avec le temps, il ne se resorbe pas.
   //
   // Ici on accepte les DEUX cles — l'identifiant d'abord, le slug ensuite
@@ -1381,8 +1419,8 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
     .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") && abwesenheitInKraft(a)
-      && (clean(a.mitarbeiterId)
-        ? clean(a.mitarbeiterId) === ma.id
+      && (clean(a.mitarbeiterId || a.maId)   // M10-B1 (04.12) : `maId` aussi
+        ? clean(a.mitarbeiterId || a.maId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
     .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 
@@ -3345,7 +3383,7 @@ export function fahrtKostenTeilen(kostenPosten, insassen = null) {
   // serait « une imputation nominative déguisée en arrondi », ce que le garde
   // juste au-dessus refuse pour la division par 1. Qui porte le reste est une
   // décision de la maison, pas d'un algorithme ; elle est posée au compte
-  // rendu K8 (§9.8) et attend Wilfrid.
+  // rendu K8 (§9.8) et attend Proprietaire.
   const teil = rund2(p.betrag / liste.length);
   return {
     jeKopf: teil,
@@ -3875,7 +3913,7 @@ export function zellenEntscheidung({
 
   // ------------------------------------------------------------
   //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
-  //  Décision de Wilfrid : « pour le Lohn, seule la première compte », et
+  //  Décision de Proprietaire : « pour le Lohn, seule la première compte », et
   //  l'écran montre les deux. Ce que la cellule garantit ici :
   //    · une seconde fonction sans première n'existe pas (vider la première
   //      vide la seconde) ;
@@ -3924,11 +3962,11 @@ export function zellenEntscheidung({
   }
 
   // U0.1 : l identifiant AVANT tout le reste. La liste peut rendre
-  // « Dorian Hellmann · Hamburg » — qui designe quelqu un sans ambiguite
+  // « Mitarbeiter 115 · Hamburg » — qui designe quelqu un sans ambiguite
   // mais n est PAS un nom. Les verrous en aval travaillent sur le nom nu.
   const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
   const nameNu = ID_FELD[f] ? patch[f] : wert;
-  // 09.10.2026 · Wilfrid : « c'est le nom abgerechnet als qui va tatsächlich au
+  // 09.10.2026 · Proprietaire : « c'est le nom abgerechnet als qui va tatsächlich au
   // chantier, c'est lui qui est payé… tout sauf la Doppelschicht se calcule avec
   // abgerechnet als, il n'y a pas d'alternative ». La colonne ne reste donc
   // jamais vide derrière un nom : écrire « Gemeldet als » y recopie le nom
@@ -3975,7 +4013,7 @@ export function zellenEntscheidung({
   // (A11 : la cellule posee est la MERE de la paie). Y taper un autre nom
   // changeait donc la main sans prevenir personne : l'appelant n'ecrit au
   // Verlauf et ne notifie QUE si `entfernt` ou `zugewiesen` est plein.
-  // REGLE RETENUE PAR WILFRID : « prevenir les deux (celui qui part, celui qui
+  // REGLE RETENUE PAR PROPRIETAIRE : « prevenir les deux (celui qui part, celui qui
   // arrive) et tracer au Verlauf, comme pour gemeldet ». Les DEUX champs de nom
   // passent donc ici.
   //
@@ -4081,7 +4119,7 @@ export const STRATEGIE = {
 // ------------------------------------------------------------
 //  01.10.2026 · clause 306 — CHAQUE CHOIX DIT CE QU'IL FAIT, EN MÉTIER.
 //
-//  Wilfrid, mot pour mot : « il faut juste simplifier les touches … que les
+//  Proprietaire, mot pour mot : « il faut juste simplifier les touches … que les
 //  commandes soient plus intuitives plus modernes et raffinées », et sur les
 //  anciens libellés : « Wenigste Änderungen ne se comprend pas »,
 //  « Benutzerdefiniert est trop compliqué ».

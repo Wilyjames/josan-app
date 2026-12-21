@@ -1,6 +1,6 @@
 // ============================================================
 //  AUCUNE SOURCE NE PORTE UN OCTET DE COMMANDE, ET CHACUNE FINIT SES LIGNES
-//  COMME WILFRID L'A DÉCIDÉ — deux dettes payées le 07.10.2026, six fois
+//  COMME PROPRIETAIRE L'A DÉCIDÉ — deux dettes payées le 07.10.2026, six fois
 //  entre elles dans la même nuit.
 //
 //  ① L'OCTET QU'ON NE VOIT PAS.
@@ -19,7 +19,7 @@
 //     plus cher qu'un rouge : le rouge se corrige, le vert se croit.
 //
 //  ② LA FIN DE LIGNE QUI EMPORTE UN FICHIER ENTIER.
-//  `.gitattributes` dit : « LF partout, décidé par Wilfrid. Un worktree
+//  `.gitattributes` dit : « LF partout, décidé par Proprietaire. Un worktree
 //  fraîchement créé sortait en CRLF (core.autocrlf) et six bancs cassaient
 //  ("Invalid or unexpected token") alors que l'index est LF à 100 %. »
 //  Un script qui réécrit un fichier sans dire sa fin de ligne le convertit
@@ -37,7 +37,7 @@
 //  AUCUNE ÉCRITURE, AUCUN RÉSEAU.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -118,7 +118,7 @@ describe("SOURCES · aucun octet de commande, écrit par accident", () => {
   });
 });
 
-describe("SOURCES · les fins de ligne, comme Wilfrid les a décidées", () => {
+describe("SOURCES · les fins de ligne, comme Proprietaire les a décidées", () => {
   it("④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF", () => {
     const sales = RAPPORT.filter((r) => r.crlf > 0 && !CRLF_TOLERE.has(r.nom))
       .map((r) => `${r.nom} — ${r.crlf} fin(s) de ligne en CRLF`);

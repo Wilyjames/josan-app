@@ -172,3 +172,17 @@ dans la source ») reste vert : il lit la source, pas l'écran. C'est pourquoi l
 | vw-nachweis-pruefen | verwaltung / dokumente | src/lib/tutorial/kapitel/verwaltung.js:73 | étape 1 « dokument » (lesen) → `verwaltung.dokument` | absente du DOM |
 | vw-nachweis-pruefen | verwaltung / dokumente | src/lib/tutorial/kapitel/verwaltung.js:75 | étape 2 « geprueft » (lesen) → `verwaltung.dokument-geprueft` | absente du DOM |
 | vw-nachweis-pruefen | verwaltung / dokumente | src/lib/tutorial/kapitel/verwaltung.js:77 | étape 3 « unklar » (lesen) → `verwaltung.dokument-unklar` | absente du DOM |
+
+## 4. Au téléphone (360 × 740) : ce qui diffère du relevé ci-dessus
+
+Même mesure, même jour : 57 chapitres sur 82 fautifs. Aucun chapitre n'échoue à cause de l'hôte (tous
+démarrent, sauf « ma-antraege », H5). Les écarts avec le grand écran sont des écarts de mise en page :
+
+| chapitre | grand écran | téléphone | lecture |
+|---|---|---|---|
+| lnb-postfach-lesen, lnb-vorbereiten-freigeben | 7/7 sans élément | tout est montré | à 360 px les volets du module LN sont tous visibles ; sur grand écran `ln-volet-postfach` est derrière un « Bereich » (H7) |
+| lnb-scan-zuordnen | 7/7 sans élément | étapes 3 à 7 sans élément (`ln-postfach.zeile`, `.zuordnen`, `.zu-baustelle`, `.zu-von`, `.zu-speichern`) | pas de ligne « nicht zugeordnet » dans la démonstration (H9) |
+| kf-belege, kf-salden | étapes 2 à la fin sans élément | tout est montré | `kraftstoff.reiter-belege` visible à 360 px, caché derrière un « Bereich » sur grand écran (H7) |
+| el-planungsassistent | tout est montré | étapes 2 à 4 sans élément (`planung.woche-vorschlagen`, `planung.vorschlag`) | `src/lib/tutorial/kapitel/einsatzleiter.js` : au téléphone le panneau du Planungsassistent ne montre pas ces éléments |
+| uk-wer-braucht-ein-bett | tout est montré | étape 7 sans élément (`unterkunft-entscheidung.fall.naechte`) | `src/lib/tutorial/kapitel/unterkunft.js` : élément absent de la carte du cas à 360 px |
+| fg-nach-planaenderung | 3/3 sans élément | étape 3 montrée (`fg.reiter-probleme`) | même cause que H7 |

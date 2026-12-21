@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — WORTLAUT 322 : LA PRÜFUNG SANS ÉCRAN.
 //
-//  WILFRID, mot pour mot : « le unterkunft entscheidung doit se faire
+//  PROPRIETAIRE, mot pour mot : « le unterkunft entscheidung doit se faire
 //  automatiquement...le prüfung doit se faire tout seul...pas
 //  manuellement..u dois trouver une solution de tel en sorte que le prüfung
 //  se fasse automatiquement..en hintergrund ».

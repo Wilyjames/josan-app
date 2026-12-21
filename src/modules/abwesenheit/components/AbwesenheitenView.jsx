@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -22,7 +22,7 @@ import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemei
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
-import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx";   // audit 10.11 Urlaub B1 (décision A)
+import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx"; import UrlaubAenderungen from "./UrlaubAenderungen.jsx";   // audit 10.11 Urlaub B1 (décision A) ; T06 (12.11) : les Änderungen d'Urlaub à trancher
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -38,7 +38,7 @@ function StatusPille({ status }) {
   return <span className={"abw-pille " + status}>{tt(status)}</span>;
 }
 
-function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
+function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null }) {   // P1 P40 · QCM ABW.1 : `rest` (Map nom → solde) seulement pour qui lit les comptes, interrupteur allumé
   const sichtbar = nurAktuelle ? zeilen.filter((z) => z.status !== "vorbei") : zeilen;
   return (
     <section className="sec">
@@ -55,15 +55,15 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
           <table className="tbl tbl-karten">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
               {mitQuelle ? <th className="abw-md">{tt("Quelle")}</th> : <th className="r">{tt("Tage")}</th>}
-              <th className="c">{tt("Status")}</th></tr></thead>
+              {rest && <th className="r" data-anker="abw-resturlaub-kopf">{tt("Resturlaub")}</th>}<th className="c">{tt("Status")}</th></tr></thead>
             <tbody>{sichtbar.map((z, i) => (
               <tr key={z.antragId || z.name + z.von + i} data-such-key={fam ? abwSchluessel(fam, z) : undefined}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
-                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}{mitQuelle && z.tageArt === "kalender" && <span className="abw-quelle"> · {tt("Kalendertage")}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
                   : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>}
-                <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
+                {rest && <td className="r tnum" data-lbl={tt("Resturlaub")}>{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}</td>}<td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
               </tr>))}</tbody>
           </table>
         </div>}
@@ -177,7 +177,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     setBusy(null);
   };
 
-  if (q.isError) return <div className="hint warn" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;
+  if (q.isError) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;   // M9 (30.11) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE (hier : hint warn, sans règle)
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
@@ -247,7 +247,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                 ⏳ {tt("Entscheidung: Einsatzleitung")}</div>
             )}
           </div>))}
-        {/* 03.09.2026 — WILFRID TRANCHE (renvoi n°14) : « HINFÄLLIG » N'EST
+        {/* 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi n°14) : « HINFÄLLIG » N'EST
             PAS « ABGELEHNT ». Cette ligne posait un ternaire à deux issues :
             tout ce qui n'était pas `freigegeben` sortait sous le mot
             `abgelehnt`, avec la croix du refus. Or la file porte un TROISIÈME
@@ -270,7 +270,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
-                {/* 04.09.2026 — WILFRID, 02 h 40 : « ce n'est pas possible de
+                {/* 04.09.2026 — PROPRIETAIRE, 02 h 40 : « ce n'est pas possible de
                     wieder bearbeiten quelque chose de déjà tranché ». Ici,
                     c'était vrai à la lettre : cette ligne était un TEXTE, la
                     porte du repository refusait (« Bereits entschieden ») et
@@ -421,7 +421,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
             {" · "}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt("ohne AU")}
             {f.stufe && !f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
-            {/* Q12 (02.09.2026, agents) — RÈGLE DE WILFRID : passé un mois
+            {/* Q12 (02.09.2026, agents) — RÈGLE DE PROPRIETAIRE : passé un mois
                 après la fin de l'arrêt, la relance est close et le dossier
                 porte son mot. La ligne RESTE (n°112 : un Vorgang ohne Beleg ne
                 disparaît pas), la porte du n°213 reste ouverte — on cesse
@@ -503,6 +503,16 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     [liste, filterName, filterMonat]);
   const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);   /* SUCHE-MODULE L5 : la recherche lit la liste ENTIÈRE ; arrivée, elle lève les filtres pour que la ligne existe. */ const suchQuellen = useMemo(() => abwesenheitSuchQuellen({ liste, oeffnen: (k) => zuSchirm("abwesenheiten", k, { aktuelleView: "abwesenheiten" }) }), [liste]); const suchKopf = <SucheKopf modulId="abwesenheiten" quellen={suchQuellen} views={["abwesenheiten"]} view="abwesenheiten" beimZiel={() => { setNurAktuelle(false); setFilterName(""); setFilterMonat(""); }} label={tt("Abwesenheiten durchsuchen")} platzhalter={tt("Mitarbeiter, Datum oder Quelle suchen")} kurz={tt("Abwesenheiten durchsuchen")} />;
   const nurAkt = nurAktuelle && !filterMonat;
+  // QCM ABW.1 : la colonne « Resturlaub » — seulement pour qui lit déjà les
+  // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
+  const darfRest = luAn(LU_SCHALTER.RESTURLAUB_SPALTE) && darfResturlaubLesen(drole);   // P1 P40 : sous abwesenheit:resturlaub_spalte ; AUS = rien lu, pas de colonne
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
+  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest });   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
+  const rest = useMemo(() => (darfRest && vwQ.data ? resturlaubJeName({
+    mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
+    urlaubKonto: vwQ.data.urlaubKonto || {}, antraege: antraege || [],
+    buero: Array.isArray(bueroQ.data) ? bueroQ.data : [], schulungen: vwQ.data.schulungen || [],
+    sd: (data && data.stammdaten) || null }) : null), [darfRest, vwQ.data, bueroQ.data, antraege, data]);
   const exportieren = () => {
     const name = `Abwesenheiten_${filterMonat || "alle"}.csv`;
     downloadText(name, csvMitBom(name, abwesenheitenCsv(gefiltert)), "text/csv;charset=utf-8");
@@ -551,8 +561,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
-      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} />
-      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
+      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} rest={rest} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
       {liste.abwesend.length > 0 && (

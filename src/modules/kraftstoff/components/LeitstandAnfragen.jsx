@@ -6,7 +6,8 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import TagAbsageGruende from "./TagAbsageGruende.jsx"; import { tagAbsageAn, abgesagteTage } from "../tagAbsage.js";   /* T45.2 : le motif de chaque jour non accordé (AUS kraftstoff:tag_absage_grund_1119) — ligne neuve après la l.9 (zones M3.lots e8dj) */
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -23,9 +24,9 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // « ✕ Ablehnen » fermait la demande, sans que personne ne demande rien.
 import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
-import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
+import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js"; import { useSinnMelden, plausibilitaetKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import DateiLink from "./DateiLink.jsx";
-import { fahrzeugGeplant } from "../verbrauchSchaetzung.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
+import { fahrzeugGeplant, motivInfo } from "../verbrauchSchaetzung.js"; import { datumKurz } from "../maNachtraeglich.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
 // WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
 // überweisen de l'argent aux gens à tort et à travers. » La carte où le
 // montant se libère est l'endroit où la Chefin veut que l'on regarde.
@@ -33,14 +34,14 @@ import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
 import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
-// TRAIN 5 (23.10.2026) — ordre de Wilfrid : le QM « lit les Tankanfragen et
+// TRAIN 5 (23.10.2026) — ordre de Proprietaire : le QM « lit les Tankanfragen et
 // ne decide RIEN, il POINTE ce qui traine ». Le pointage est un fait A LUI
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
-import { antwortLage } from "../../../lib/antwortzeit.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
+import { antwortLage } from "../../../lib/antwortzeit.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { kfDesignAn } from "../kfDesign1211.js"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -88,7 +89,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // on le DIT à la carte et dans le formulaire d'Annahme ; rien n'est bloqué (le plan peut être en retard sur la route).
   const ohneFahrzeug = offen && fahrzeugPlan && fahrzeugPlan.geplant === false ? fahrzeugPlan : null;
   const ohneFahrzeugText = ohneFahrzeug ? `${tt("Für diesen Tag ist im Wochenplan kein Fahrzeug eingeplant")} (${datumDeKurz(ohneFahrzeug.datumIso)}) — ${tt("Freigabe trotzdem möglich.")}` : "";
-  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
+  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Proprietaire,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
   // posé, ne pouvait plus être ni relu ni repris, et le champ « Freigegeben »
   // redevenait un <b> figé. La révision est offerte ici, à côté du motif du
@@ -113,7 +114,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const dateiGeprueft = alleDateien.every((id) => geoeffnet.has(id));
   // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
-  const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId))); const [fahrtWahl, setFahrtWahl] = useState(() => Object.fromEntries(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f.wege]))); // cs4n : défaut = tout ce qui est demandé
+  const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId))); const [fahrtWahl, setFahrtWahl] = useState(() => Object.fromEntries(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f.wege]))); const [absageGrund, setAbsageGrund] = useState({}); // T45.2 · cs4n : défaut = tout ce qui est demandé
   // WORTLAUT 269 — la réponse au contrôle Tankgeld ou Unterkunft. Vide tant
   // que personne n'a regardé ; la Freigabe attend qu'on ait regardé.
   const [ukErgebnis, setUkErgebnis] = useState("");
@@ -190,7 +191,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
-        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, geschrieben: fertig }));
+        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, fahrtenAbgesagt: tagAbsageAn() && a.fahrten && a.fahrten.length ? abgesagteTage(a, Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId]) => ({ schichtId }))).map((f) => ({ schichtId: f.schichtId, grund: absageGrund[f.schichtId] || "" })) : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
     if (quittiert) setModus(null); setBusy(false); } finally { laeuftRef.current = false; }
   };
@@ -317,6 +318,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt(p.grund)}</span>))}
         </div>}
       <div className="kf-item-g">
+        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + datumKurz(a.nachtraeglich.getanktAm) : ""}{motivInfo(a.motiv) ? " · " + tt(motivInfo(a.motiv).wort) : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
           : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}
@@ -325,17 +327,17 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         {routenPunkte(a).map((p, i) => (
           <div key={i} className={"kf-pt " + p.art}>
             <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-            <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+            <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
           </div>
         ))}
         {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
       </div>
       <div className="kf-item-z">
         <span>{fahrzeugLabel(a, fahrzeuge)}</span>
-        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}{ohneFahrzeug && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.kein-fahrzeug" title={ohneFahrzeugText}>⚠ {tt("Kein Fahrzeug im Plan")}</span>}
+        {a.korrektur && a.status === "eingereicht" && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-korrigiert" title={tt("Vom Mitarbeiter korrigiert — du siehst die neue Fassung; die Änderung steht im Verlauf")}>{tt("korrigiert")}{+a.korrektur.anzahl > 1 ? " ×" + a.korrektur.anzahl : ""}</span>}{/* HOTFIX TANK (C) 13.11 */}{tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}{ohneFahrzeug && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.kein-fahrzeug" title={ohneFahrzeugText}>⚠ {tt("Kein Fahrzeug im Plan")}</span>}
         {fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-lt-fahrten">{fahrtenText(fahrtenDerAnfrage(a))}</span>}{fahrtenFreigabeAbweichung(a) && <span className="kf-chip gruen" data-testid="kf-lt-fahrten-frei" data-anker="kraftstoff.fahrten-freigegeben">✓ {tt("freigegeben")}: {fahrtenFreigabeAbweichung(a)}</span>}{a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
-          : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
+          : a.nachtraeglich ? null : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
         {alleDateien.map((id, i) => (
           <DateiLink key={id} dateiId={id}
             name={(a.dateiNamen && a.dateiNamen[i]) || (i === 0 ? a.dateiName : null) || `${tt("Dokument")} ${i + 1}`}
@@ -457,8 +459,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
                 value={revBetrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setRevBetrag(e.target.value)} />
             </>}
-            <label className="lbl">{tt("Grund (Pflicht)")}</label>
-            <textarea className="inp ta" rows={2} value={revGrund}
+            <label className="lbl" {...bezug("kfl-1").lbl}>{tt("Grund (Pflicht)")}</label>
+            <textarea {...bezug("kfl-1").feld} className="inp ta" rows={2} value={revGrund}
               placeholder={tt("Begründung")}
               onChange={(e) => setRevGrund(e.target.value)} />
             <div className="kf-lt-akt">
@@ -517,13 +519,21 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       )}
       {offen && darfEntscheiden && hinweise.length > 0 && (
         <div className="kf-abl" role="alert" data-anker="kraftstoff.anfrage.fahrer-hinweis"
-          style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+          style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
           {hinweise.map((h) => <div key={h.code}>⚠ {tt(h.text)}</div>)}
         </div>
       )}
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
+            {/* T44 · HF3.b (demande du propriétaire 16:20Z) : le choix des jours est VISIBLE
+                AVANT « Annehmen », derrière `kraftstoff:tage_vor_annehmen`. AUS = la carte
+                d'aujourd'hui, octet pour octet. MÊME composant, MÊME état que le formulaire :
+                ce qui est coché ici est ce que « Annehmen » reprend — jamais deux choix qui
+                divergent — et la porte juge comme avant. */}
+            {tageVorAnnehmenAn() && <div data-anker="kraftstoff.anfrage.tage-vor-annehmen">
+              <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />
+            </div>}
             {/* S38 (11.09.2026) — ces deux boutons décident de l'ARGENT. Leur
                 refus reprend mot pour mot la phrase que la garde du clic
                 envoie déjà en toast (l.99 et l.132) : une seule source, et
@@ -536,8 +546,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               data-anker="kraftstoff.anfrage.ablehnen" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
-            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "#FFF6E9", color: "#8A4B00" }}>⚠ {ohneFahrzeugText}</div>}
-            <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{(a.baustellen && a.baustellen.length > 1) && <>
+            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>⚠ {ohneFahrzeugText}</div>}
+            <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{tagAbsageAn() && <TagAbsageGruende anfrage={a} wahl={fahrtWahl} gruende={absageGrund} onChange={setAbsageGrund} />}{(a.baustellen && a.baustellen.length > 1) && <>
               <label className="lbl">{tt("Kraftstoff freigeben für (Baustellen einschränken):")}</label>
               {a.baustellen.map((bb) => (
                 <label key={bb.schichtId} className="chk" style={{ display: "flex", gap: 6, alignItems: "center" }}>
@@ -552,18 +562,18 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               const vs = a.betragVorschlag;
               const diff = (b >= 0 && vs != null) ? Math.round((b - vs) * 100) / 100 : null;
               if (diff == null || Math.abs(diff) < 0.005) return null;
-              return <div className="kf-abl" style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+              return <div className="kf-abl" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
                 ⚠ {tt("Abweichung zum Vorschlag")}: {diff > 0 ? "+" : ""}{euro(diff)} — {tt("bitte unten begründen (für Teamleitung/GF/Administrator sichtbar).")}
               </div>;
             })()}
             {(() => {
               const b = parseFloat(String(betrag).replace(",", "."));
               const abweicht = b >= 0 && a.betragVorschlag != null && Math.abs(b - a.betragVorschlag) >= 0.005;
-              return <label className="lbl">{abweicht
+              return <label className="lbl" {...bezug("kfl-2").lbl}>{abweicht
                 ? tt("Begründung der Abweichung (Pflicht — warum weicht der gesendete Betrag vom Vorschlag ab?)")
                 : tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>;
             })()}
-            <textarea className="inp ta" rows={2} value={notiz}
+            <textarea {...bezug("kfl-2").feld} className="inp ta" rows={2} value={notiz}
               placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
               onChange={(e) => setNotiz(e.target.value)} />
             {/* WORTLAUT 269 — le contrôle AVANT l'Überweisung. Quatre réponses,
@@ -581,8 +591,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               </fieldset>
             )}
             {hinweise.length > 0 && <>
-              <label className="lbl">{tt("Trotz Hinweis freigeben — kurze Begründung (Pflicht)")}</label>
-              <input className="inp" value={hinweisGrund} data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"
+              <label className="lbl" {...bezug("kfl-3").lbl}>{tt("Trotz Hinweis freigeben — kurze Begründung (Pflicht)")}</label>
+              <input {...bezug("kfl-3").feld} className="inp" value={hinweisGrund} data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"
                 placeholder={tt("z. B. Beifahrer, Führerschein liegt vor")} onChange={(e) => setHinweisGrund(e.target.value)} />
             </>}
             <div className="kf-lt-akt">
@@ -595,8 +605,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             </div>
           </div>}
           {modus === "ablehnen" && <div className="kf-lt-form">
-            <label className="lbl">{tt("Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)")}</label>
-            <textarea className="inp ta" rows={2} value={grund}
+            <label className="lbl" {...bezug("kfl-4").lbl}>{tt("Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)")}</label>
+            <textarea {...bezug("kfl-4").feld} className="inp ta" rows={2} value={grund}
               placeholder={tt("z. B. Privatfahrten werden nicht erstattet …")}
               onChange={(e) => setGrund(e.target.value)} />
             <div className="kf-lt-akt">
@@ -626,7 +636,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // et laissait ici tous les boutons armés. La surcharge descend maintenant
   // depuis l'hôte (App → KraftstoffLeitstand → ici) et vaut pour la révision
   // ET pour les deux décisions d'argent.
-  const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
+  const rechte = schreibRechte || (lt && lt.schreibRechte) || null; useSinnMelden("kraftstoff_plausibilitaet", plausibilitaetKonstate, lt && Array.isArray(lt.anfragen) ? { anfragen: lt.anfragen, bewerte: (a) => plausibilitaet(a, { belegBetrag: a.belegBetrag ?? (a.beleg && a.beleg.belegBetrag), belegDatum: a.belegDatum ?? (a.beleg && a.beleg.createdAt), schichtDatum: (a.schichtInfo && a.schichtInfo.datum) || "", fahrzeugKraftstoff: ((fahrzeuge || []).find((f) => f.id === a.fahrzeugId) || {}).kraftstoff, ...plausiUmfeldAus(a, lt.anfragen, { schichtBestaetigt: a.schichtBestaetigt, fgFahrzeuge: a.fgFahrzeuge }) }) } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti ni envoyé) : le score du module → file du Zwilling
   // R3.4 · F1 — le permis et les périodes du parc, par la MÊME requête (et le
   // même cache) que l'écran Fuhrpark. Non lu ou refusé → `null` : la carte ne
   // dit rien plutôt que « kein Führerschein » pour tout le monde.
@@ -651,7 +661,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     setNachfassStand((n) => n + 1);
     return { ...r, gelaeutet };
   };
-  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Wilfrid 11.11) : Tag / KW / Monat, le jour de la Schicht
+  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Proprietaire 11.11) : Tag / KW / Monat, le jour de la Schicht
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
@@ -819,10 +829,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           <span className="kf-laden-t">{tt("Wird geladen …")}</span>
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {!lt.laedt && !sortiert.length && <div className="empty">
-          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
+        {!lt.laedt && !sortiert.length && <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
+          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div></LeerOderFehlerSchalter>}
         {!lt.laedt && sortiert.length > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.anfragen-ordnung" />}
-        {anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt).map((ab) => ab.gruppen.map((g) => (
+        {anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt, { heute: berlinHeute || null }).map((ab) => ab.gruppen.map((g) => (
         <div key={ab.abschnitt + ":" + g.schluessel} data-anker="kraftstoff.anfragen-gruppe" data-abschnitt={ab.abschnitt} data-gruppe={g.schluessel}>
         <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-3) 0 var(--sp-2)" }}>
           <b>{g.label}{ab.abschnitt === "offen" ? "" : ` · ${tt("entschieden")}`}</b>
@@ -850,7 +860,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           ))}
         </div>
         </div>)))}
-        <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
+        <div className="hint">{chronoAn() ? tt("Reihenfolge: heute zuerst, dann die kommenden Tage, danach die vergangenen; je Tag die offenen Anfragen zuerst.") + " " : null}{tt(chronoAn() ? "Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst." : "Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
       </div>
     </section>
   );
@@ -859,7 +869,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
 // RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
 // ligne — rien, avant cette ligne, ne change de numero.
 
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+/** ORDRE DE PROPRIETAIRE (23.10 05h05, §0 bis) : « dans la tolerance, liberee
  *  SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
  *  AUCUN geste de plus (comme avant ce correctif). Hors tolerance : la
  *  MEME question que tuAnnehmen/tuAblehnen demandent deja (frage()).

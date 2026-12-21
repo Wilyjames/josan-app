@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · hotfix Schicht — points b) (m2) et d) (m3) de la coordinatrice.
 //
-//  b) « après un update … ce n'est que l'update qu'on bestätigt » (Wilfrid,
+//  b) « après un update … ce n'est que l'update qu'on bestätigt » (Proprietaire,
 //     06.11, Wortlaut 558). Cas R7 du relecteur : une Schicht en « pendeln »
 //     (le MA a répondu « unsicher »), une autre « geändert ». Le clic
 //     emportait les deux. Une réponse donnée par le MA n'est jamais écrasée
@@ -58,7 +58,7 @@ describe("b) m2 · après un update, le clic ne confirme que l'update", () => {
   });
   it("le hook rend au bouton le MÊME juge que le clic (best.faellige = wochenplanListe)", () => {
     const src = lies("../hooks.js");
-    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*name,\s*statusMap,\s*\{\s*ausser(?:,\s*conf2:\s*daten\.conf2)?\s*\}\)\.faellige/);
+    expect(src).toMatch(/faellige:\s*name\s*\?\s*wochenplanListe\(week,\s*(?:name|wer),\s*statusMap,\s*\{\s*ausser(?:,\s*conf2:\s*daten\.conf2)?\s*\}\)\.faellige/);   // D5 (39) : épingle hotfix-0611 name|wer (OUI chef-37) — wer = name sous AUS
   });
 });
 

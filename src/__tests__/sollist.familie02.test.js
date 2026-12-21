@@ -74,7 +74,7 @@ const statusNach = (apres, conf2) => {
 //  promesse faite au Mitarbeiter, et laquelle ne la casse pas ?
 // ============================================================
 describe("S028/S029 · horaire avancé de 90 min · retardé de 2 h", () => {
-  it("SOLL ④ : l'horaire change → la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12)", () => {
+  it("SOLL ④ : l'horaire change → la confirmation TIENT (ordre de Proprietaire du 22.10, 15 h 12)", () => {
     // Avant le 22.10 la règle était l'inverse (« on ne fait pas venir
     // quelqu'un 90 min plus tôt sans le lui redemander »). L'ordre (famille
     // clause 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une
@@ -286,7 +286,7 @@ describe("S050 · modification depuis un profil NON AUTORISÉ", () => {
     for (const d of ["lohn", "material", "kraftstoff", "lnb", "verwaltung",
       "statistiker", "fuhrpark", "projektmanager"])
       expect(darfSchreiben("plan", d), d + " ne modifie pas le planning").toBe(false);
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
     expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master"]);
   });
   it("SOLL : le REPOSITORY refuse pour de vrai sur un mois clos", async () => {
@@ -401,7 +401,7 @@ describe("S026→S050 · ce qui doit rester vrai après n'importe quel changemen
     });
     it(`« ${nom} » : le constat reste possible sur le terrain`, async () => {
       const ist = await radiographie(w, { torAn: false });
-      // DÉCISION DE WILFRID, 08.08 : une journée ANNULÉE quitte la liste de
+      // DÉCISION DE PROPRIETAIRE, 08.08 : une journée ANNULÉE quitte la liste de
       // travail — elle n'a pas eu lieu, il n'y a rien à y constater. Tout le
       // reste doit y rester, y compris une Schicht simplement non confirmée :
       // le terrain ne dépend pas d'un clic.

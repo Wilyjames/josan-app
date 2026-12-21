@@ -62,7 +62,7 @@ Ce fichier porte ce que le lot n'a PAS corrigé lui-même : soit la correction �
     corrige la même boucle (ligne 212) — une seule main sur ces lignes ; et à EIN de `antraege_daten_nur_ansicht` le
     serveur ne livre déjà plus les motifs à ces profils.
 
-POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
+POUR PROPRIETAIRE : la bascule de chaque interrupteur et la pose des migrations.
 
 ## Vérifié sans faute (annoncé à tort comme faute dans le premier rapport)
 

@@ -37,7 +37,7 @@
   les tronquer FABRIQUERAIT une période). Le correctif réel (le drapeau
   `zeitraumNichtGelesen` enfin LU et nommé à l'import, cellule par cellule,
   cinq langues) est écrit, banc rouge d'abord. Les deux cellules fautives se
-  corrigent DANS LE CLASSEUR de Wilfrid, pas dans le code.
+  corrigent DANS LE CLASSEUR de Proprietaire, pas dans le code.
 
 ## #15 — Nachweis.pdf : vérification FINIE, question CLOSE
 
@@ -60,6 +60,6 @@ Ce qui restait à confirmer (prompt de reprise §5) :
    (`300 SAS → O` refusé côté FWD ET FSG) ; `lnw.js` n'écrit pas de sigle en
    dur.
 
-→ La « seule question qui restait à Wilfrid » (§5 du prompt de reprise) est
+→ La « seule question qui restait à Proprietaire » (§5 du prompt de reprise) est
 close côté code. La relecture humaine des traductions TR/PL/RO reste due
 (décision §0 bis), sans lien avec ce point.

@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-D · 04.09.2026 — « BIST DU SICHER ? » DEVANT L'ARGENT.
 //
-//  RÈGLE DE WILFRID (04.09.2026, 13 h 30), moitié 1 :
+//  RÈGLE DE PROPRIETAIRE (04.09.2026, 13 h 30), moitié 1 :
 //    « Avant d'effacer quelque chose, on doit pouvoir demander à la personne
 //      si elle est sûre ; avant un acte qui peut être très important, on doit
 //      demander si elle est sûre ET dire que c'est irréversible. »
@@ -90,7 +90,7 @@ describe("A1-1 · Lohn freigeben — l'argent d'un homme ne part pas au premier 
   });
 
   it("le montant réellement affiché est celui de la ligne (`A.auszahlung`)", () => {
-    expect(LOHN_BEREICH).toContain("onFreigeben={() => freigeben(A.name, A.auszahlung)}");
+    expect(LOHN_BEREICH).toContain("onFreigeben={() => freigeben(A.name, A.auszahlung, A)}");   // M3.w9 : + la ligne A (lohn:gruppe_maid_1122)
   });
 
   it("PAS de mot d'irréversibilité — la Freigabe se reprend, le dire serait faux", () => {

@@ -1,6 +1,6 @@
-// mod-statistik 31 (11.11.2026) — POUR WILFRID (H6) : la cloche d'un Befund part vers le PORTEUR (lnb, material,
+// mod-statistik 31 (11.11.2026) — POUR PROPRIETAIRE (H6) : la cloche d'un Befund part vers le PORTEUR (lnb, material,
 // teamleiter…) avec le MONTANT du chantier. Retirer ce montant, c'est cacher à un profil ce qu'il voit : la
-// décision reste chez Wilfrid. Livré derrière un interrupteur ÉTEINT (`v2:befund_glocke_ohne_betrag`) :
+// décision reste chez Proprietaire. Livré derrière un interrupteur ÉTEINT (`v2:befund_glocke_ohne_betrag`) :
 // éteint = la cloche d'aujourd'hui, au caractère près ; allumé = « Betrag im Befund » à la place du montant.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
@@ -34,7 +34,7 @@ describe("mod-statistik 31 · cloche du Befund", () => {
     const n = gesendet.find((x) => x.typ === "statistik_befund");
     expect(n.text).not.toMatch(/500/);
     expect(n.text).toContain("Betrag im Befund");
-    expect(n.text).toContain("Frist 2026-12-10");
+    expect(n.text).toContain("Frist 10.12.2026");
   });
   it("le Befund lui-même garde son montant dans les deux cas (aucune donnée perdue)", async () => {
     lager[BEFUND_GLOCKE_OHNE_BETRAG] = "1";

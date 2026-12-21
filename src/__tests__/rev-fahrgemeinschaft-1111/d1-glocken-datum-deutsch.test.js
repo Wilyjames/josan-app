@@ -3,7 +3,7 @@
 // texte d'un CAS (dédoublonné par son texte) garde sa forme.
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../modules/fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, _fgGlockenRuhe } from "../../modules/fahrgemeinschaft/repository.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 import { fgAbgelehntGlockenId } from "../../modules/fahrgemeinschaft/glocken.js";
 import { tagDe } from "../../modules/fahrgemeinschaft/fgTueren1111.js";
@@ -23,7 +23,7 @@ describe("D1 · la date des cloches en allemand", () => {
     expect(tagDe("10.08.2026")).toBe("10.08.2026");
   });
   it("le refus : texte « 10.08.2026 · Grund », même id de cloche", async () => {
-    await fahrgemeinschaftenRepository.ablehnen(V(), "Zu weit", "EL");
+    await fahrgemeinschaftenRepository.ablehnen(V(), "Zu weit", "EL"); await _fgGlockenRuhe();
     const n = (await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" }))
       .find((x) => x.typ === "fahrgemeinschaft_abgelehnt");
     expect(n.id).toBe(fgAbgelehntGlockenId("2026-08-10", "Frankfurt West", "einsatzleiter"));
@@ -31,7 +31,7 @@ describe("D1 · la date des cloches en allemand", () => {
     expect(n.text).not.toContain("2026-08-10");
   });
   it("la confirmation : le passager lit « am 10.08.2026 »", async () => {
-    await fahrgemeinschaftenRepository.bestaetigen(V(), "EL");
+    await fahrgemeinschaftenRepository.bestaetigen(V(), "EL"); await _fgGlockenRuhe();
     const n = (await notificationsRepository.list({ art: "ma", id: "ma-b" }))
       .find((x) => x && String(x.text || "").includes("Frankfurt West"));
     expect(n, "une cloche pour le passager").toBeTruthy();

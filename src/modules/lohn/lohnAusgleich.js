@@ -41,7 +41,7 @@
 //  Magazin noch Netz ; die Spur im Verlauf schreibt MonatsAbschluss.jsx beim Wieder-Schließen.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
-import { namensSchluessel } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
+import { namensSchluessel } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { lohnZeileSchluessel } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (T3) */
 import { bereitsAusgezahltAus } from "../abschluss/logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -113,7 +113,7 @@ function vorMonatsende(monat, erstelltAm) {
  *  `{ monat, stand: { erstelltAm, vorMonatsende }, jeMa: Map namensSchluessel → Zeile, summe }` ;
  *  Zeile = `{ name, maId, monat, bereitsAusgezahlt, neu, ausgleich, azkBereitsAusgezahltStunden,
  *  azkBereitsAusgezahltEuro, nachberechnung, unbekannt }` (Euro ; `ausgleich` = neu − bereits ausgezahlt). */
-export function lohnAusgleich({ monat, abschluss, res } = {}) {
+export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // lohn:gruppe_maid_1122 (T3) : `sd` — AN, la clé de la ligne suit la fiche (lohnZeileSchluessel) ; AUS ou sans sd, le nom
   if (!ausgleichNoetig(abschluss) || !res || !Array.isArray(res.rows)) return null;
   const stand = bereitsAusgezahltStand(abschluss);
   const jm = stand.jeMitarbeiter || [];
@@ -142,12 +142,12 @@ export function lohnAusgleich({ monat, abschluss, res } = {}) {
   for (const A of res.rows) {
     if (!A || !A.name) continue;
     const z = zeile(A.name, A.maId, A, findePhoto(A)); alle.push(z);
-    if (z.ausgleich || z.azkBereitsAusgezahltEuro || z.unbekannt) jeMa.set(namensSchluessel(A.name), z);
+    if (z.ausgleich || z.azkBereitsAusgezahltEuro || z.unbekannt) jeMa.set(lohnZeileSchluessel(sd, A), z);
   }
   jm.forEach((j, k) => {   // ausgezahlt, heute ohne Zeile (z. B. der Monat hat seine Schichten verloren) : alles zurück
     if (genutzt.has(k) || !j || !j.name) return;
     const z = zeile(j.name, j.maId, null, j); alle.push(z);
-    if (z.ausgleich || z.unbekannt) jeMa.set(namensSchluessel(j.name), z);
+    if (z.ausgleich || z.unbekannt) jeMa.set(lohnZeileSchluessel(sd, j), z);
   });
   const zs = [...jeMa.values()];
   const summe = { bereitsAusgezahlt: R2(zs.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(zs.reduce((s, z) => s + z.neu, 0)),
@@ -166,13 +166,13 @@ const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || ""));
  *  berechneLohnMonat des Schirms). `abschluesse` : state:monatsabschluss (alle Monate) ; `rechneAlt(m)` : derselbe
  *  Monat nach der ALTEN Regel ; `bezahltAlt` : die Monate « nach der alten Regel ausgezahlt » (lib/lnAbgleich.js).
  *  Rend `lohnAusgleich(...)` oder null. */
-export function ausgleichFuer({ monat, abschluesse = {}, rechne, rechneAlt = null, bezahltAlt = [], tiefe = 24 } = {}) {
+export function ausgleichFuer({ monat, abschluesse = {}, rechne, rechneAlt = null, bezahltAlt = [], tiefe = 24, sd = null } = {}) {
   const vm = monatDavor(monat);
   if (!vm || tiefe <= 0 || typeof rechne !== "function") return null;
   const ab = auszahlungsStand({ monat: vm, abschluesse, rechneAlt, bezahltAlt });
   if (!ab) return null;
-  const davor = ausgleichFuer({ monat: vm, abschluesse, rechne, rechneAlt, bezahltAlt, tiefe: tiefe - 1 });
-  return lohnAusgleich({ monat: vm, abschluss: ab, res: rechne(vm, davor ? davor.jeMa : null) });
+  const davor = ausgleichFuer({ monat: vm, abschluesse, rechne, rechneAlt, bezahltAlt, tiefe: tiefe - 1, sd });
+  return lohnAusgleich({ monat: vm, abschluss: ab, res: rechne(vm, davor ? davor.jeMa : null), sd });
 }
 
 export const naechsterMonat = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 12 ? `${+t[1] + 1}-01` : `${t[1]}-${String(+t[2] + 1).padStart(2, "0")}`; };

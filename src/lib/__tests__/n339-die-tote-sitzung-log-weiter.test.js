@@ -374,7 +374,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // le compte des collisions, fin du fichier) jette avec son statut : 21 → 22.
       // 29.10.2026, EXT Domänen E (K3-DOMAENEN, Punkt 2) : `set` des clés E par entrée
       // (RPC kv_eintraege_setzen, fin du fichier) jette avec son statut : 22 → 23 (K3-TRAIN r356, les deux portes réunies ; Koordinator #36 6494694112).
-      "chaque jet de window.storage doit porter son statut").toBe(27);   // 11.11.2026, l-supakv 10 (S-INDEX-16, 2c6713707a) : `schluesselPraefix` (RPC app_state_praefix_schluessel, les clés seules d'un préfixe, fin du fichier) jette avec son statut hors du repli « porte absente » : 26 → 27   // 03.11.2026, PERF lectures (préfixe RPC, lectures conditionnelles, CAS sans upsert aveugle) : trois portes de plus, chacune avec son statut : 23 → 26
+      // 30.11.2026, CLIENT-FEHLER-ZÄHLER (016386a208) : l'envoi du compteur anonyme des refus (RPC client_fehler_zaehlen,
+      // fin du fichier) jette avec son statut : 27 → 28 (M13, 03.12 : le compte n'avait pas suivi ; `throw error;` nu reste à 0).
+      "chaque jet de window.storage doit porter son statut").toBe(28);   // 11.11.2026, l-supakv 10 (S-INDEX-16, 2c6713707a) : `schluesselPraefix` (RPC app_state_praefix_schluessel, les clés seules d'un préfixe, fin du fichier) jette avec son statut hors du repli « porte absente » : 26 → 27   // 03.11.2026, PERF lectures (préfixe RPC, lectures conditionnelles, CAS sans upsert aveugle) : trois portes de plus, chacune avec son statut : 23 → 26
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
@@ -427,8 +429,16 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // 31.10.2026, FEHLER 125 : la porte des lignes du KERN (U1 c52, `zeilenTuerInDerSchlange`,
     // GRÜN R13 #43 6543001384) attrape l'erreur de `t.schreiben` et lit le fait, elle aussi :
     // un cinquième chemin, et il est tenu mot pour mot ci-dessous.
+    // 14.11.2026, I3 : `sGetPraefix` (lecture d'une FAMILLE de clefs, clause
+    // 480) attrape desormais sa lecture tombee pour la DIRE
+    // (`leseFehlerMelden`, clef « <prefixe>* ») — et il lit le fait d'abord,
+    // comme les cinq autres : une session morte n'est pas un Lesefehler.
+    // Sixieme chemin, et le compte reste EXACT : un septieme qui n'y lirait
+    // pas le fait ferait rougir ce banc.
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
-      "chacun des cinq chemins doit lire le fait").toBe(5);
+      "chacun des six chemins doit lire le fait").toBe(6);
+    expect(ST, "…et le sixieme est bien celui de sGetPraefix")
+      .toContain('catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}');
     expect(ST, "la porte des lignes lit le fait avant le refus")
       .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}\n    ausstandGrundSetzen(key,"verweigert");throw e;');
     expect(ST, "le rejeu lit le fait pour le règlement automatique")

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// B3 · classes md- (prototype retiré) → classes mx- de la palette de Wilfrid (coord/uebergabe : maquettes/palette/files/ma-app-komponenten.css).
+// B3 · classes md- (prototype retiré) → classes mx- de la palette de Proprietaire (coord/uebergabe : maquettes/palette/files/ma-app-komponenten.css).
 // Règle de la palette (INTEGRATION.md) : l'ÉLÉMENT porte le préfixe mx-, ses MODIFICATEURS gardent leur nom court
 // (.mx-btn.gold, .mx-due.u). Aucune autre retouche : seules les chaînes className changent ; `mad` (cadre du prototype) tombe ;
 // une classe sans règle dans la palette est RETIRÉE et signalée.

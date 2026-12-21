@@ -46,3 +46,12 @@ export async function grundNachAbschluss({ monatZu = null, rolle = "", text = ""
   const grund = clean(a && a.ok ? a.text : "");
   return grund ? { ok: true, grund } : { ok: false, grund: "" };
 }
+
+/** M1.ba-03b (étape 3, geste 2) — le refus d'un profil que §5.2 écarte, dit AVANT le clic : sur un mois
+ *  clos (`monatZu === true`), rend le refus nommé de la porte (sans « Grund ist Pflicht » : ce profil ne
+ *  peut pas en donner) ; sinon `""`. La porte reste le seul juge. */
+export function spaetGesperrt({ monatZu = null, rolle = "" } = {}) {
+  if (monatZu !== true) return "";
+  const p = korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: "x" });
+  return p.erlaubt ? "" : (p.fehler || []).join(" · ");
+}

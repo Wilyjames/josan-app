@@ -175,9 +175,24 @@ describe("S284 · clic notification vers ROUTE INTERDITE", () => {
 
 describe("S285 · confirmer · S286 · refuser · S287 · snooze puis réapparition", () => {
   it("une affectation de Schicht se confirme ou se refuse DEPUIS la cloche", () => {
-    const a = aktionenFuer(N({ typ: "schicht_zuweisung" }));
+    //  RÉÉCRITURE DÉCLARÉE — 14.11.2026, couloir RAPPELS, GO de CTRL 17:54Z. Le décor
+    //  n'avait pas de `ziel`. Depuis l'exception du 14.11 (logic.js, SCHICHT_OHNE_ZIEL),
+    //  une Schicht SANS cible de Schicht n'offre plus « Bestätigen / Ablehnen » : sans
+    //  `ziel.block`/`ziel.tag`, l'hôte ne trouve aucune Schicht et la Bestätigung
+    //  n'était JAMAIS écrite (K11.7, mesure du staging du 30.10) — on n'offre plus ce
+    //  qu'on ne sait pas tenir. Le Wortlaut que ce cas défend est inchangé : une
+    //  affectation se confirme DEPUIS la cloche. Son décor porte donc sa cible, comme
+    //  les 20 cloches de l'app. Le cas sans cible est mesuré juste en dessous, pour
+    //  qu'aucun contrôle ne soit perdu.
+    const a = aktionenFuer(N({ typ: "schicht_zuweisung", ziel: { tab: "plan" } }));
     expect(a.map((x) => x.kind)).toEqual(expect.arrayContaining(["bestaetigen", "ablehnen"]));
     expect(a.every((x) => AKTION_KINDS.includes(x.kind))).toBe(true);
+  });
+  it("sans cible de Schicht, la cloche n'offre que d'ouvrir le plan — et jamais une Bestätigung qu'elle ne sait pas écrire", () => {
+    const a = aktionenFuer(N({ typ: "schicht_zuweisung" })).map((x) => x.kind);
+    expect(a).not.toContain("bestaetigen");
+    expect(a).not.toContain("ablehnen");
+    expect(a, "l'ouverture du plan reste, et un rappel avec").toEqual(["nav", "snooze"]);
   });
   it("le snooze est proposé tant qu'il reste quelque chose à faire", () => {
     expect(aktionenFuer(N({ prioritaet: "wichtig" })).map((x) => x.kind))
@@ -235,7 +250,7 @@ describe("S289 · Todo créé depuis notification · S290 · depuis le Chat", ()
   it("un Todo sans titre n'existe pas", () => {
     expect(todoFehler({ besitzerRolle: "lohn" })).toBe("Titel ist Pflicht");
   });
-  // 04.09.2026 (20 h 00), WILFRID : « ça doit être pareil quand une Aufgabe est
+  // 04.09.2026 (20 h 00), PROPRIETAIRE : « ça doit être pareil quand une Aufgabe est
   // donnée : le même cycle de suivi ». La liste reste FERMÉE — c'est ce que ce
   // test garde — et elle compte un état de plus : `unzureichend`, la tâche
   // rendue à son porteur avec ce qui reste à faire, entre la Rückmeldung

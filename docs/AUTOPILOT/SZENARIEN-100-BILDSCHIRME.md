@@ -1,6 +1,6 @@
 # LES ÉCRANS DES 100 SCÉNARIOS — audit du 04.09.2026, 02 h 15 → 02 h 55
 
-La question de Wilfrid : « il faut surtout vérifier si tous les écrans sont disponibles dans l'application pour faire toutes les actions des scénarios ; il y a parfois des choses programmées dans le code mais il n'existe pas d'écran pour faire vivre la fonction. » Six auditeurs Opus, lecture seule du dépôt : cinq ont pris les 100 scénarios de terrain, acte par acte (vue, rôle, composant, bouton, porte du dépôt, fichier et ligne) ; le sixième est parti des fonctions du code pour chercher leur écran.
+La question de Proprietaire : « il faut surtout vérifier si tous les écrans sont disponibles dans l'application pour faire toutes les actions des scénarios ; il y a parfois des choses programmées dans le code mais il n'existe pas d'écran pour faire vivre la fonction. » Six auditeurs Opus, lecture seule du dépôt : cinq ont pris les 100 scénarios de terrain, acte par acte (vue, rôle, composant, bouton, porte du dépôt, fichier et ligne) ; le sixième est parti des fonctions du code pour chercher leur écran.
 
 | verdict | scénarios |
 |---|---|
@@ -23,7 +23,7 @@ Actes qui rendent un scénario non jouable : 42. Fonctions programmées sans éc
 - S15 — Export unter Beschuss : acte manquant = « 09:40, Irina se voit retirer le droit lohn.export ; sa session vivante doit perdre le bouton immédiatement et l'écran doit dire lequel ». Il n'existe aucun domaine `lohn.export` dans SCHREIB_BEREICHE (src/lib/roles.js:679-756) et les quatre boutons d'export (src/modules/lohn/components/LohnBereich.jsx:431-434) ne consultent aucun droit.
 - S16 — Eine Rechnung, eine Baustelle : acte manquant = « 10:15, Tobias établit RE-2026-0912 et l'enregistre dans rechnreg ». `state:rechnreg` n'est alimenté que par l'import du registre dans FinanzenView (src/legacy/App.jsx:8814) et le profil lnb n'a pas la vue `finanzen` (src/lib/roles.js:238) : aucun écran ne crée une facture.
 - S18 — Die Richtigstellung, die nichts loescht : acte manquant = « 10:20, Marek consulte le fil de sa Schicht du 10.09 et voit un marqueur discret korrigiert qu'il peut ouvrir ». Aucun écran Mitarbeiter (MaChatSchichten.jsx, MaPlan) ne lit state:eventlog ni richtigstellungenZu().
-- S19 — Das entzogene Recht mitten in der Lohnwoche : quatre actes manquants — (1) « Wilfrid retire à Irina le droit lohn.abzuege » : le domaine n'existe pas dans SCHREIB_BEREICHE (src/lib/roles.js:679-756) et l'écran des droits (src/legacy/App.jsx:10001-10018) règle des RÔLES, pas des personnes ; (2) « sa session vivante perd l'écriture, bouton Abziehen retiré, message qui nomme le droit » : LohnabzuegeTab.jsx ne contient aucun appel à darfSchreiben ; (3) « refus côté serveur aussi » : vorschussAbziehen ne reçoit ni rôle ni matrice ; (4) « Kevin Braun demande un Vorschuss POUR Hasan » : antragStellen n'a qu'un appelant, MaSonstigeAntraege.jsx:119, l'écran du salarié.
+- S19 — Das entzogene Recht mitten in der Lohnwoche : quatre actes manquants — (1) « Proprietaire retire à Irina le droit lohn.abzuege » : le domaine n'existe pas dans SCHREIB_BEREICHE (src/lib/roles.js:679-756) et l'écran des droits (src/legacy/App.jsx:10001-10018) règle des RÔLES, pas des personnes ; (2) « sa session vivante perd l'écriture, bouton Abziehen retiré, message qui nomme le droit » : LohnabzuegeTab.jsx ne contient aucun appel à darfSchreiben ; (3) « refus côté serveur aussi » : vorschussAbziehen ne reçoit ni rôle ni matrice ; (4) « Kevin Braun demande un Vorschuss POUR Hasan » : antragStellen n'a qu'un appelant, MaSonstigeAntraege.jsx:119, l'écran du salarié.
 - S20 — Die Schicht auf der Monatsgrenze : acte manquant = « 09:20, la correction de Marek arrivée sur un mois clos doit ouvrir une Klärung ou aller en octobre, jamais modifier septembre en silence ». saveIst (src/legacy/App.jsx:10593) écrit state:ist sans consulter abschlussRepository.istGeschlossen et sans aucun aiguillage vers lohnKlaerungRepository.
 - S24 — Der abgelaufene Schein sperrt die Lohn-Freigabe : l'acte « Freigeben » sur une ligne de paie n'a AUCUN bouton. Le cadenas s'affiche bien (src/modules/lohn/components/LohnBereich.jsx:468), mais rien ne l'ouvre : les champs freigegebenVon / freigabeTs (src/modules/lohn/repository.js:155,165,176) ne sont écrits que par la graine de démo, et lohnRepository (repository.js:131) n'expose aucune freigeben(). Donc ni le refus répété à 09 h 06, ni le montant 2 584,00 € à 11 h 52, ni la ligne DATEV née de la Freigabe ne peuvent être joués.
 - S33 — Der Austritt : trois actes de la cascade n'ont ni porte ni écran. (1) Le vidage des trois cases KW40 : mitarbeiterEntfernen (src/lib/stammdaten.js:88-102) ne touche que stammdaten.mitarbeiter et stammdaten.loehne, et del() (src/legacy/App.jsx:9838) n'appelle rien du plan. (2) L'ouverture de la Rückgabe du fourgon : le protocole existe (src/modules/fuhrpark/components/FuhrparkBereich.jsx:980) mais aucune cascade ne l'ouvre au départ de l'homme. (3) Le marquage « Fahrer fehlt » de FG-A2-01 : aucune porte ne retire le conducteur ni ne pose ce statut (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx).
@@ -123,7 +123,7 @@ Actes qui rendent un scénario non jouable : 42. Fonctions programmées sans éc
 - finanzen : import du Rechnungsausgangstabelle hors des vues du lnb — le seul écran d'import est FinanzenView, onglet « Daten » (src/legacy/App.jsx:9165, label « Rechnungsausgang (.xlsx) wählen »), vue `finanzen`, absente de DISPO_ALLOW.lnb (src/lib/roles.js:236). Ralf Kaiser, l'acteur de S66, n'a aucun bouton d'import.
 - abschluss.oeffnen / schliessen (src/modules/abschluss/components/MonatsAbschluss.jsx:79, :93) — l'écran n'est monté que dans LohnBereich.jsx:534, vue `lohnauto`, que le teamleiter n'a pas (src/lib/roles.js:239) ; et SCHREIB_BEREICHE.abschluss = master/chefin/lohn (roles.js:696). L'acte de S79 (« Jörg, teamleiter, rouvre le mois ») n'a ni vue ni droit.
 - verlauf : périodes calendaires absentes — VerlaufView.jsx:265-268 n'offre que heute / 7 Tage / 31 Tage / alles (fenêtres glissantes). Le filtre par semaine KW et par mois calendaire (`monat 09/2026`, `jahr`) exigé par S69 n'a aucun contrôle, pour aucun rôle.
-- i18n : pas d'écran de balayage des six langues — le seul contrôle est le sélecteur global de la barre du haut (src/legacy/App.jsx:2101) et celui de l'AuthGate (src/AuthGate.jsx:56). L'acte d'ouverture de S80 (« Wilfrid ouvre l'écran de balayage des langues ») n'a aucun écran, même pour le master.
+- i18n : pas d'écran de balayage des six langues — le seul contrôle est le sélecteur global de la barre du haut (src/legacy/App.jsx:2101) et celui de l'AuthGate (src/AuthGate.jsx:56). L'acte d'ouverture de S80 (« Proprietaire ouvre l'écran de balayage des langues ») n'a aucun écran, même pour le master.
 - lohn : export du Stundenzettel réservé à la Disposition — NachweisTab.jsx:259 (« ⬇ PDF (Vorlage) ») vit dans LohnBereich, vue `lohnauto` ; le mitarbeiter ne voit ses heures que par MaStunden (src/legacy/App.jsx:10314), sans bouton d'export. Tomasz et Ionuț ne peuvent pas demander leur propre export (S80).
 - roles : le teamleiter peut changer les droits d'écriture mais n'a pas l'écran — DARF_RECHTE_AENDERN inclut `teamleiter` (src/lib/roles.js:758) et l'éditeur vit dans Stammdaten (src/legacy/App.jsx:9755-9771, vue `stamm`), absente de DISPO_ALLOW.teamleiter (roles.js:161).
 - storage.ausstehendeFremdeKonten (src/lib/storage.js:533) — rend [{konto, anzahl}] : ce qui attend en file pour un AUTRE compte sur le même téléphone, garé dans ausstand:fremd — aucun écran, aucun bouton pour aucun rôle : aucun fichier .jsx du dépôt ne l'importe (OfflineLeiste.jsx:17 n'importe que ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen)
@@ -148,7 +148,7 @@ Actes qui rendent un scénario non jouable : 42. Fonctions programmées sans éc
 
 ## Auditeur n°6 — FONCTIONS SANS ÉCRAN (lecture seule de `C:/Users/wilfr/josan-app`)
 
-**Question de Wilfrid** : « il y a parfois des choses programmées dans le code mais il n'existe pas d'écran pour faire vivre la fonction. »
+**Question de Proprietaire** : « il y a parfois des choses programmées dans le code mais il n'existe pas d'écran pour faire vivre la fonction. »
 
 **Méthode exécutée** : extraction des 217 méthodes déclarées dans les 26 `src/modules/*/repository.js`, puis résolution *par nom d'export* (`<xxxRepository>.<méthode>`) de tout appelant dans les 82 composants `.jsx`, les 18 `hooks.js`, `App.jsx`, `AuthGate.jsx` et `src/lib/*` — pas un grep de nom nu (qui confond `liste()`, `setzen()`, `entfernen()` entre modules). Puis : vérification que chaque hook exporté est réellement monté dans un `.jsx` ; balayage des portes d'écriture de `src/lib/*` (backup, baustelleCascade, files, verlauf, roles, sentinelle, fileindex, befehle.metier) ; enfin comparaison `NAVG` (menu latéral, App.jsx:1495-1545) × `DISPO_ALLOW` (roles.js:136-243).
 
@@ -408,7 +408,7 @@ Réserves : la Klärung n'a pas de délai (le bord « überfällig » n'a pas de
 | Elle tente d'écrire une Ist-Zeit sur le 24.09 : refus | `durchfuehrung` | `DurchfuehrungBoard.jsx:486-495` : le mois clos exige un **motif** puis **laisse passer** (« ✓ Korrektur speichern ») ; côté MA (App.jsx:10593) aucune garde du tout | `durchfuehrungRepository` | **PARTIEL** |
 | Frau Josan passe le Nachtzuschlag 25 % → 30 % **à partir du 01.10.2026** | `Konditionen` | `LohnBereich.jsx:1352` → `KonditionenTab.jsx` (l.921), section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ » (l.1054) : les % existent, **aucune date d'effet** | `setStammdaten` (`sd.lohnKonfig`) | **PARTIEL** |
 | Septembre ne bouge pas d'un centime ; `abweichungZumSchnappschuss` = 0,00 € | `lohnauto` | `MonatsAbschluss.jsx:200-217` (« Der Monat hat sich seit dem Abschluss verändert » / « ✓ Unverändert seit dem Abschluss ») | `abweichungZumSchnappschuss()` | EXISTE |
-| Wilfrid (master) rouvre septembre, motif obligatoire, trace | `lohnauto` | `MonatsAbschluss.jsx:226` « Monat wieder öffnen », l.229 champ « Warum … », l.232 « Öffnen » | `abschlussRepository.oeffnen` (repository.js:162) | EXISTE |
+| Proprietaire (master) rouvre septembre, motif obligatoire, trace | `lohnauto` | `MonatsAbschluss.jsx:226` « Monat wieder öffnen », l.229 champ « Warum … », l.232 « Öffnen » | `abschlussRepository.oeffnen` (repository.js:162) | EXISTE |
 | La `chefin` ne doit PAS pouvoir rouvrir | — | `oeffnen` partage la garde de `schliessen` : domaine `abschluss` = master **+ chefin** + lohn (roles.js:695) | `rolleFehler` | **PARTIEL** |
 | Il referme ; le nouveau Schnappschuss se compare à l'ancien | idem | `MonatsAbschluss.jsx:156` + l.200-217 | `schnappschuss()` | EXISTE |
 
@@ -440,7 +440,7 @@ Réserves : les deux DATEV se téléchargent, ils n'atterrissent pas au Postfach
 | Irina compare l'ancien et le nouveau fichier, identiques au centime | — | deux téléchargements successifs | `csvDatev()` | EXISTE |
 | Nadine : Elena en **historique** dans le Wochenplan mais **plus planifiable** | `plan` | `PlanEdit` — la porte de planification exclut (App.jsx:4531 « Diese Mitarbeiter sind nicht frei ») ; l'historique reste dans la grille | `planungsTor` | **PARTIEL** |
 | **Irina se voit retirer `lohn.export` en pleine session ; le bouton disparaît sans F5 et l'écran DIT lequel** | — | **aucun domaine `lohn.export`** dans `SCHREIB_BEREICHE` (roles.js:679-756) ; les quatre boutons d'export (`LohnBereich.jsx:431-434`) ne consultent **aucun** droit | `darfSchreiben` jamais appelée ici | **MANQUE** |
-| Wilfrid bascule en **Demo-Modus** et refait l'export | `stamm` (roles.js:144) | App.jsx:9925 « 🎭 DEMO-MODUS », l.9929 « Demo-Modus starten? » / l.9928 « beenden » ; barre l.1326-1346 | `sessionStorage josan_demo` (App.jsx:447-448) | EXISTE |
+| Proprietaire bascule en **Demo-Modus** et refait l'export | `stamm` (roles.js:144) | App.jsx:9925 « 🎭 DEMO-MODUS », l.9929 « Demo-Modus starten? » / l.9928 « beenden » ; barre l.1326-1346 | `sessionStorage josan_demo` (App.jsx:447-448) | EXISTE |
 | Elena, session morte, message **dans SA langue** | écran de connexion | `AuthGate.jsx` + `ui.lang` (App.jsx:2101) | `supabase.auth` | **PARTIEL** — le message de session morte n'est pas rendu sur la langue du compte MA |
 
 ---
@@ -482,7 +482,7 @@ Réserves : une seule cloche pour deux vérités ; le lit se libère par périod
 | Kevin (teamleiter) relit le `Verlauf global` de septembre | `Verlauf (wer hat was getan)` (`verlauf`, roles.js:152) | `VerlaufView` (routé App.jsx:2203) | `logEreignis` / `state:eventlog` | EXISTE |
 | Il demande une **Richtigstellung** : la ligne fausse reste, une nouvelle dit avant/après avec auteur et motif | `verlauf` | `VerlaufView.jsx:363` « ✎ Diese Eintragung richtigstellen » ; toast l.192 « die ursprüngliche Zeile bleibt stehen » | `richtigstellungenZu()` / `richtigstellungsArchiv()` | EXISTE |
 | **Kevin tente de SUPPRIMER la ligne d'origine : refus** | `verlauf` | **aucun bouton de suppression, donc aucun refus nommé** — le journal est append-only par absence de porte, pas par un mot | — | **PARTIEL** |
-| **Wilfrid (master) tente aussi : refus également** | `verlauf` | idem | — | **PARTIEL** |
+| **Proprietaire (master) tente aussi : refus également** | `verlauf` | idem | — | **PARTIEL** |
 | Irina vérifie que rien n'a bougé (108,67 h, Brutto inchangé) | `lohnauto` | MonatTab (`LohnBereich.jsx:~505`) — `lohn` n'a pas la vue `verlauf` (roles.js:236), elle vérifie donc par le Lohn, ce qui suffit | `berechneLohnMonat()` | EXISTE |
 | Frau Josan exporte le `csvVerlauf` de septembre, les deux lignes dans l'ordre | `verlauf` | `VerlaufView.jsx:244` « ⬇ CSV » (journal global) ; second exemplaire dans `LohnBereich.jsx:732` (`csvVerlauf` du Mitarbeiter-Verlauf) | `csvVerlauf()` (lohn/logic.js:970) | EXISTE |
 | **Marek (`pl`) consulte le fil de sa Schicht du 10.09 et voit un marqueur `korrigiert` qu'il peut ouvrir** | vue MA | **aucun écran** : `MaChatSchichten.jsx` et `MaPlan` ne lisent ni `state:eventlog` ni les Richtigstellungen ; aucun marqueur `korrigiert` côté Mitarbeiter | `richtigstellungenZu()` sans lecteur MA | **MANQUE** |
@@ -494,13 +494,13 @@ Réserves : une seule cloche pour deux vérités ; le lit se libère par périod
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| **Wilfrid ouvre `Datencenter > Zugänge` et retire à Irina `lohn.abzuege`** | `Stammdaten` (pas Datencenter) | l'écran des droits existe : `Stammdaten` → « 🔑 SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (App.jsx:10001-10018, cases par rôle, bouton « Standard » l.10018) — mais **(a)** il vit dans `stamm`, pas au Datencenter ; **(b)** il règle des **RÔLES**, jamais une personne (« Irina ») ; **(c)** `lohn.abzuege` **n'est pas un domaine** de `SCHREIB_BEREICHE` (roles.js:679-756 : plan, material, fuhrpark, bestaetigung, durchfuehrung, nachtrag, nachtrag_entscheiden, abschluss, buero, kraftstoff, unterkunft, fahrgemeinschaft, dateien, kosten, entscheidung) | `rechteSetzen` (App.jsx:9752) | **MANQUE** |
+| **Proprietaire ouvre `Datencenter > Zugänge` et retire à Irina `lohn.abzuege`** | `Stammdaten` (pas Datencenter) | l'écran des droits existe : `Stammdaten` → « 🔑 SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (App.jsx:10001-10018, cases par rôle, bouton « Standard » l.10018) — mais **(a)** il vit dans `stamm`, pas au Datencenter ; **(b)** il règle des **RÔLES**, jamais une personne (« Irina ») ; **(c)** `lohn.abzuege` **n'est pas un domaine** de `SCHREIB_BEREICHE` (roles.js:679-756 : plan, material, fuhrpark, bestaetigung, durchfuehrung, nachtrag, nachtrag_entscheiden, abschluss, buero, kraftstoff, unterkunft, fahrgemeinschaft, dateien, kosten, entscheidung) | `rechteSetzen` (App.jsx:9752) | **MANQUE** |
 | **La session vivante d'Irina perd l'écriture : champs grisés, bouton `Abziehen` retiré, message qui NOMME le droit** | `lohnauto` | `LohnabzuegeTab.jsx` ne contient **aucun** appel à `darfSchreiben` (0 occurrence) ; les boutons l.251 et l.268 sont inconditionnels | — | **MANQUE** |
 | Elle tente quand même la coupe : refus **côté serveur aussi** | — | `sonstigeAntraegeRepository.vorschussAbziehen` (LohnabzuegeTab.jsx:179) ne reçoit ni rôle ni matrice de droits | `vorschussAbziehen` | **MANQUE** |
 | Elle garde la **lecture** : Lohn-Monat, Nachweise, exports restent visibles | `lohnauto`, `lohnmonat` | roles.js:236 | — | EXISTE |
 | Anja (verwaltung) n'a jamais eu ce droit : **son écran est identique à celui d'Irina** | — | `verwaltung` n'a ni `lohnauto` ni `lohnmonat` (roles.js:221) : elle ne voit **rien**, pas « la même chose » | — | **PARTIEL** |
 | **Kevin (teamleiter) demande un Vorschuss POUR Hasan, routé vers la direction** | — | **aucun écran** : `antragStellen` n'a **qu'un** appelant, `MaSonstigeAntraege.jsx:119` — l'écran du salarié. Aucun profil Dispo ne dépose une demande au nom d'un homme | `sonstigeAntraegeRepository.antragStellen` | **MANQUE** |
-| Wilfrid rend le droit ; la session d'Irina retrouve l'écriture sans déconnexion | `stamm` | même écran qu'à l'acte 1 — donc même manque | `rechteSetzen` | **MANQUE** |
+| Proprietaire rend le droit ; la session d'Irina retrouve l'écriture sans déconnexion | `stamm` | même écran qu'à l'acte 1 — donc même manque | `rechteSetzen` | **MANQUE** |
 | Hasan (`tr`) ne voit rien changer | vue MA | étanchéité par `ansichtenVon` (roles.js:256) | — | EXISTE |
 
 ---
@@ -593,7 +593,7 @@ Les **calculs** de la maison sont presque tous joignables ; ce qui manque, ce so
 | La cloche part à MA1..MA5, chacun dans sa langue | cloche | `NotificationBell` (`NotificationBell.jsx:88`) | `notificationsRepository.sende` (destinataire `*`) | EXISTE |
 | EL tente Wójcik le 21.09 : **refus « in Schulung 21.09–22.09 »** | `plan` | `PlanEdit` · `toast(zellenRefusText(...))` (`App.jsx:3898`) ; code `schulung` repris par l'assistant (`App.jsx:4525`) | `schulungsSperren()` / `inSchulung()` via `darfEingeplantWerden` | EXISTE |
 | … double-clic : deux refus, aucune Schicht fantôme | `plan` | même garde ; l'écriture ne part qu'après `e.erlaubt` (`App.jsx:3898`) | idem | EXISTE |
-| EL pose Daniel le 23.09 : accepté | `plan` | idem | idem | EXISTE |
+| EL pose Dorian le 23.09 : accepté | `plan` | idem | idem | EXISTE |
 | MAT constate 0 ATWS sur 21–22.09 | `material` — « Material » ; material ✓ | `MaterialView` (`App.jsx:2132`) | `useMaterial` | EXISTE |
 | FUHR constate aucune Übernahme du fourgon | `fzprotokoll` — « Übergabe-Protokolle » | `FuhrparkBereich` (`App.jsx:2210`) · tableau des protocoles (`FuhrparkBereich.jsx:776`) | `useFuhrpark` | EXISTE |
 | TL clôt / VW passe les Kosten à **bezahlt** le 25.09 | `schulungen` | bouton **`⏳ offen — bezahlt?`** (`VerwaltungBereich.jsx:603`–`605`) | `vw.schulungSpeichern({bezahlt})` | EXISTE |
@@ -609,7 +609,7 @@ Les **calculs** de la maison sont presque tous joignables ; ce qui manque, ce so
 | LOHN ouvre *Lohn-Monat 09/2026*, voit le cadenas 🔒 nommant **T2** | `lohnauto` › **Lohn-Monat** | `LohnBereich` · bandeau **`🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):`** + liste des types (`LohnBereich.jsx:468`–`475`) | `nichtPlanbar` + `verwaltungRepository` (`LohnBereich.jsx:34`–`35`) | EXISTE |
 | Elle clique **Freigeben** — refus, deuxième fois, 0 ligne DATEV | — | **aucun bouton « Freigeben » par ligne** dans tout le module Lohn ; `freigegebenVon`/`freigabeTs` (`src/modules/lohn/repository.js:155`,`165`,`176`) ne sont écrits que par la graine de démo | `lohnRepository` n'expose aucune `freigeben()` | **MANQUE** |
 | Elle envoie la ligne en **Klärung** avec motif ; cloche chez VW | `lohnauto` › **Klärung** | `KlaerungTab` (`LohnBereich.jsx:1373`) · onglet (`:1351`) | `lohnKlaerungRepository` | EXISTE |
-| Daniel dépose sa photo dans le *Baustellen-Postfach* de B-A2-01 | vue MA, onglet **plan/profil** puis `postfach` côté Dispo | `BaustellenPostfach` (`App.jsx:2190`) | `dateien` / `saveFile` | EXISTE |
+| Dorian dépose sa photo dans le *Baustellen-Postfach* de B-A2-01 | vue MA, onglet **plan/profil** puis `postfach` côté Dispo | `BaustellenPostfach` (`App.jsx:2190`) | `dateien` / `saveFile` | EXISTE |
 | VW rattache la photo au type **T2**, ablaufAm 14.09.2029 | `dokumente` | **`＋ Dokument hinzufügen`** (`VerwaltungBereich.jsx:432`) | `dokumentSetzen` | EXISTE |
 | … puis **geprüft** ; rien ne se contrôle tout seul après le 401 | `dokumente` | bouton **`✓ geprüft`** (`VerwaltungBereich.jsx:482`), avec `frage` de confirmation pour unklar/ungültig (`:397`) | `pruefen()` (`:395`) | EXISTE |
 | Le cadenas tombe ; **la Freigabe est donnée : 2 584,00 €** | — | le bandeau disparaît (`LohnBereich.jsx:468`) mais **l'acte de Freigabe n'a pas d'écran** | — | **MANQUE** |
@@ -679,9 +679,9 @@ Les **calculs** de la maison sont presque tous joignables ; ce qui manque, ce so
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Grzegorz ouvre *Anträge → Schichttausch* (pl), désigne sa Schicht et Daniel ; statut **`kollege`** | vue MA, onglet **antr** | `MaAntraege` · bouton **`🔄 Schicht-Tausch — Eigener Bereich`** (`App.jsx:11275`) → `MaSonstigeAntraege` (`App.jsx:11266`) | `sonstigeAntraegeRepository.antragStellen` (`repository.js:186`) | EXISTE |
+| Grzegorz ouvre *Anträge → Schichttausch* (pl), désigne sa Schicht et Dorian ; statut **`kollege`** | vue MA, onglet **antr** | `MaAntraege` · bouton **`🔄 Schicht-Tausch — Eigener Bereich`** (`App.jsx:11275`) → `MaSonstigeAntraege` (`App.jsx:11266`) | `sonstigeAntraegeRepository.antragStellen` (`repository.js:186`) | EXISTE |
 | Seconde soumission refusée : **« Für diese Schicht läuft schon ein Antrag »** | même écran | message exposé par `SCHICHT_HAT_SCHON_ANTRAG` (`repository.js:83`), levé par `antragStellen` et affiché en toast | `antragStellen` | EXISTE |
-| Daniel accepte depuis son téléphone → `pruefung` | vue MA `antr` | `MaSonstigeAntraege.jsx` (Zusage du collègue) ; l'attente est dite : **« Wartet auf die Zusage von … »** (`SonstigeAntraegeBereich.jsx:113`) | `tauschKollegeAntwort` (`repository.js:291`) | EXISTE |
+| Dorian accepte depuis son téléphone → `pruefung` | vue MA `antr` | `MaSonstigeAntraege.jsx` (Zusage du collègue) ; l'attente est dite : **« Wartet auf die Zusage von … »** (`SonstigeAntraegeBereich.jsx:113`) | `tauschKollegeAntwort` (`repository.js:291`) | EXISTE |
 | Badge Dispo **SCHICHT-TAUSCH (n offen)** | `antr` | `SonstigeAntraegeBereich` · titre **`SCHICHT-TAUSCH (n offen)`** (`:158`) | `antragOffen()` / `offeneAnzahl()` | EXISTE |
 | EL examine — la porte est consultée pour LES DEUX | `antr` | `AntragKarte` · **`👁 In Prüfung nehmen`** (`:94`), **`✓ Genehmigen`** (`:99`) | `antragBearbeiten` (`repository.js:330`) ; `maPlanbar` côté plan | EXISTE |
 | EL **genehmigt** puis **tauschUmsetzen** : les deux cases changent ensemble | `antr` + `plan` | bouton **`🔄 Tausch jetzt im Plan eintragen`** (`SonstigeAntraegeBereich.jsx:124`), avec la phrase « Erst dieser Klick ändert den Plan. » (`:125`) ; l'écriture de plan passe par `tauschAnwenden` (`App.jsx:2021`–`2029`) | `tauschUmsetzen` (`repository.js:456`) | EXISTE |
@@ -776,7 +776,7 @@ Les **calculs** de la maison sont presque tous joignables ; ce qui manque, ce so
 | MASTER clique **entfernen** sur la ligne de Grzegorz ; confirmation demandée | `stamm` | `Stammdaten` · bouton `×` de la ligne (`App.jsx:10032`) → `del(i)` (`App.jsx:9838`) avec `frage({titel:"Mitarbeiter entfernen?", wort:"LÖSCHEN"})` (`App.jsx:9839`–`9842`) | `mitarbeiterEntfernen(sd,i)` (`src/lib/stammdaten.js:88`) | EXISTE |
 | Son **taux part avec lui**, `verwaisteLohnsaetze()` rend `[]` | `stamm` / `loehne` | `mitarbeiterEntfernen` supprime `loehne[id]` (`src/lib/stammdaten.js:96`–`100`) ; `verwaisteLohnsaetze` importé (`App.jsx:58`) | `stammdaten` | EXISTE |
 | Personalakte archivée, documents listés | `dokumente` | `DokumenteTab` (`VerwaltungBereich.jsx:54`) | `verwaltungRepository.mitarbeiterEntfernt` (`App.jsx:9866` → `verwaltung/repository.js:425`) | EXISTE |
-| Le **Tausch** tombe en `entfallen` (« Der Mitarbeiter wurde entfernt … ») ; Daniel prévenu (« Kollege entfernt ») | `antr` | motif affiché (`SonstigeAntraegeBereich.jsx:72`) | `sonstigeAntraegeRepository.mitarbeiterEntfernt` appelée par la cascade (`verwaltung/repository.js:478`–`479`) | EXISTE |
+| Le **Tausch** tombe en `entfallen` (« Der Mitarbeiter wurde entfernt … ») ; Dorian prévenu (« Kollege entfernt ») | `antr` | motif affiché (`SonstigeAntraegeBereich.jsx:72`) | `sonstigeAntraegeRepository.mitarbeiterEntfernt` appelée par la cascade (`verwaltung/repository.js:478`–`479`) | EXISTE |
 | La Freigabe ouverte se clôt en `entfallen`, jamais `abgelehnt` | `abwesenheiten` | `EinsatzFreigaben` (`AbwesenheitenView.jsx:84`) | `freigaben` dans la cascade (`verwaltung/repository.js:483`) | EXISTE |
 | **Les trois cases KW40 se vident** | `plan` | **aucun mécanisme** : `mitarbeiterEntfernen` (`src/lib/stammdaten.js:88`–`102`) ne touche que `mitarbeiter` et `loehne` ; aucune porte de cascade vers `state:weeks` ; `del()` (`App.jsx:9838`) n'appelle rien du plan | — | **MANQUE** |
 | **FUHR reçoit le fourgon à reprendre** (Rückgabe ouverte) | `fzprotokoll` | l'écran de protocole existe (**`📝 Übergabe / Rückgabe-Protokoll (unterschreiben)`**, `FuhrparkBereich.jsx:980`) mais **rien ne l'ouvre au départ de l'homme** — aucune cascade vers `state:fuhrpark` | — | **MANQUE** |
@@ -903,7 +903,7 @@ Les **calculs** de la maison sont presque tous joignables ; ce qui manque, ce so
 | Le compteur *nicht planbar* : T4 n'est pas Voraussetzung pour 325 BÜP | `dokumente` | tuile (`VerwaltungBereich.jsx:83`) ; bouton **`⚠ Pflicht`** par type (`:316`–`317`) | `istVoraussetzung()` | EXISTE |
 | Aller-retour du **régime documentaire** (`auch_fehlend` puis retour) | `stamm` | section `📋` (`App.jsx:9984`) — **invisible pour `verwaltung`** (garde `darfRegelnAendern`, `App.jsx:9731`) | `dokumentRegel` | **MANQUE** pour ce rôle |
 | **CHEFIN lance un Backup puis une restauration de contrôle** | `diagnose` — « System-Health » | `DiagnoseView` · `backupSpeichern` (`DiagnoseView.jsx:376`), `backupLaden` avec `frage({wort:"WIEDERHERSTELLEN"})` (`:390`–`:395`) — **la vue `diagnose` n'existe que pour `master`** (`roles.js:139`, garde double `App.jsx:2200`) | `backupHerunterladen` / `backupWiederherstellen` (`src/lib/backup.js`) | **MANQUE** pour ce rôle |
-| Cloche `dokument_geloescht` vers Daniel | cloche | `NotificationBell` (`NotificationBell.jsx:88`) | `notificationsRepository` | EXISTE |
+| Cloche `dokument_geloescht` vers Dorian | cloche | `NotificationBell` (`NotificationBell.jsx:88`) | `notificationsRepository` | EXISTE |
 
 **Actes manquants :** la Lohnbuchhaltung ne dispose d'**aucun écran** où lire l'existence d'un document médical ; la Geschäftsführung n'a **aucun accès** au Backup/Wiederherstellung ; et la Verwaltung ne peut pas basculer le régime documentaire (même garde que S35).
 
@@ -1014,7 +1014,7 @@ Réserves : le refus TÜV au scan self-service manque ; le Fahrzeugpostfach n'es
 | Feld retente : refus **« abgelaufen seit 30.06.2026 »** avec sa date | `fzzuord` | `FuhrparkBereich.jsx:419` (`seit` = `akte.gueltigBis`) | `zuordnen` | EXISTE |
 | Marquardt refuse Leroy comme **conducteur**, l'accepte comme **passager** | `fahrgemeinschaft` → onglet Fahrten | `FahrgemeinschaftBereich.jsx:159-177` (`anlegen`, refus permis) ; passager par `einsteigen` l.133 | `fahrgemeinschaftRepository.anlegen` / `.einsteigen` | EXISTE |
 | Adam corrige, la Zuordnung passe, notification FR | `dokumente` / `fzzuord` | `FuhrparkBereich.jsx:589` puis l.520 | `fuehrerscheinSetzen`, `zuordnen` | EXISTE |
-| Wilfrid retire à Adam le droit d'écriture `fuhrpark` en session vivante | `stamm` (VERWALTUNG → Stammdaten), master (roles.js:136) | `Stammdaten` App.jsx:2206 → `rechtUmschalten` l.9761, garde `schreibRechteFehler` l.9757 | `stammdaten.schreibrechte` + `darfSchreiben` (roles.js:776) | EXISTE |
+| Proprietaire retire à Adam le droit d'écriture `fuhrpark` en session vivante | `stamm` (VERWALTUNG → Stammdaten), master (roles.js:136) | `Stammdaten` App.jsx:2206 → `rechtUmschalten` l.9761, garde `schreibRechteFehler` l.9757 | `stammdaten.schreibrechte` + `darfSchreiben` (roles.js:776) | EXISTE |
 | Adam voit le bouton disparaître sans reconnexion | `fzliste`/`fzzuord` | `FuhrparkBereich.jsx:1526` `nurLesen = !darfFuhrparkSchreiben(...)` → `<fieldset disabled>` l.1552 | `darfSchreiben("fuhrpark", …)` | EXISTE |
 
 ---
@@ -1027,7 +1027,7 @@ Réserves : le refus TÜV au scan self-service manque ; le Fahrzeugpostfach n'es
 | Photo du tableau de bord jointe à la panne | idem | `frage()` ne prend qu'un texte (App.jsx:10517-10521) — pas de champ photo | — | PARTIEL — la panne s'écrit, **la photo ne peut pas être jointe au geste** |
 | Feld saisit l'événement « Panne KW39 », coût 1 480,00 € | `fzereignis` (FUHRPARK → Ereignisse) | `FuhrparkBereich.jsx` `EreignisseTab`, `<select>` Fahrzeug l.1209, coûts | `fuhrparkRepository.ereignisSpeichern` | EXISTE |
 | Ritter constate l'échelle draußen au nom de Braun | `matverfolgung` | `MaterialVerfolgung.jsx` monté App.jsx:2134 | `materialRepository.uebersicht` | EXISTE |
-| Wilfrid supprime `-412` ; la boîte **nomme la cible** et annonce l'emport (1 protocole, 2 documents, 1 demande) | `fzliste` (FUHRPARK → Fahrzeugliste), master | `FuhrparkBereich.jsx:157` **« 🗑 Löschen »** → boîte l.238-241 : `text: f.kennzeichen`, `details:` « Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht », mot de sécurité `LÖSCHEN` | `fuhrparkRepository.loeschen(id, akteur)` (l.244) | PARTIEL — la boîte nomme la plaque mais **ne chiffre pas l'emport** et ne cite ni `protokolle`, ni `dokumente`, ni `fahrzeugAnfragen` |
+| Proprietaire supprime `-412` ; la boîte **nomme la cible** et annonce l'emport (1 protocole, 2 documents, 1 demande) | `fzliste` (FUHRPARK → Fahrzeugliste), master | `FuhrparkBereich.jsx:157` **« 🗑 Löschen »** → boîte l.238-241 : `text: f.kennzeichen`, `details:` « Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht », mot de sécurité `LÖSCHEN` | `fuhrparkRepository.loeschen(id, akteur)` (l.244) | PARTIEL — la boîte nomme la plaque mais **ne chiffre pas l'emport** et ne cite ni `protokolle`, ni `dokumente`, ni `fahrzeugAnfragen` |
 | L'équipage bascule `nicht aktuell` + proposition de report chiffrée | `fahrgemeinschaft` → Nicht optimiert puis Vorschläge | `FgNichtOptimiert.jsx:33`, `FgVorschlaege.jsx:164` | `aktualitaetPruefen`, `fgVorschlagRepository` | EXISTE |
 | Winter lit `statkosten` : 1 480,00 € restent au chantier | `statkosten` (STATISTIK → Kostenmodell), statistiker (roles.js:187) | `StatistikBereich.jsx:1199` `KostenTab` | `statistik` `kostenmodell` | EXISTE |
 
@@ -1184,7 +1184,7 @@ Réserves : l'export Unterkunft ne rend pas la ligne « recettes » (refacturati
 | La cloche se retire | cloche | `unterkunft/repository.js:476` `notificationsRepository.zurueckziehen("uk-belegt-namenlos:…")` | `zurueckziehen` | EXISTE |
 | Fin de séjour (`bis`) : la cloche **ne se tait pas** | `unterkunft` → Baustellen | `UnterkunftHaeuser.jsx:224` `belegungAendern` (ne touche pas la cloche) | `belegungAendern` | EXISTE |
 | Suppression de l'occupation : la cloche part pour **tous** les destinataires | `unterkunft` | `UnterkunftHaeuser.jsx:349` puis retrait l.476 du repository (boucle sur les rôles) | `unterkunftRepository.loeschen` | EXISTE |
-| Wilfrid supprime `P-UK-HAUS-ROSEN` ; la boîte **nomme la maison** | `unterkunft`, master (roles.js:136) | `UnterkunftHaeuser.jsx:412-413` : `titel: "Unterkunft wirklich löschen?"`, `text: u.name` | `unterkunftRepository.loeschen` | EXISTE |
+| Proprietaire supprime `P-UK-HAUS-ROSEN` ; la boîte **nomme la maison** | `unterkunft`, master (roles.js:136) | `UnterkunftHaeuser.jsx:412-413` : `titel: "Unterkunft wirklich löschen?"`, `text: u.name` | `unterkunftRepository.loeschen` | EXISTE |
 | Haas voit la tuile disparaître sans reconnexion | `cockpit` | `NotificationBell.jsx` / `NotificationCenter.jsx` (invalidation `["notifications"]`, kraftstoff/hooks.js:257) | `notificationsRepository` | EXISTE |
 
 ---
@@ -1245,10 +1245,10 @@ Réserves : aucun poste de coût n'est cliquable vers sa pièce d'origine ; le r
 | --- | --- | --- | --- | --- |
 | Winter ouvre `defizit`, déficit −1 280,20 € décomposé en 5 postes | `defizit` (STATISTIK → Defizit-Analyse) | `StatistikBereich.jsx:1200` `DefizitTab`, verdict l.1112, postes l.1054 | `statistik` `defizitAnalyse` | EXISTE |
 | Il propose une **re-Zuordnung** chiffrée, motif écrit, refusable | `statzuord` | `StatistikBereich.jsx:346/351/364` | `statistik/entscheidungen.js` | EXISTE |
-| Wilfrid retire à Winter le droit d'écriture sur `statzuord`, en pleine session | `stamm` → droits | `Stammdaten` App.jsx:2206 → `rechtUmschalten` l.9761 ; le domaine existe : `kosten: { label: "Kosten-Zuordnung", standard: ["master","chefin","statistiker"] }` (roles.js:755) | `stammdaten.schreibrechte` | EXISTE |
+| Proprietaire retire à Winter le droit d'écriture sur `statzuord`, en pleine session | `stamm` → droits | `Stammdaten` App.jsx:2206 → `rechtUmschalten` l.9761 ; le domaine existe : `kosten: { label: "Kosten-Zuordnung", standard: ["master","chefin","statistiker"] }` (roles.js:755) | `stammdaten.schreibrechte` | EXISTE |
 | Winter clique « vorschlagen » : **le bouton a disparu** et l'appel réseau refuse | — | `StatistikBereich.jsx` n'appelle **jamais** `darfSchreiben` (aucune occurrence) ; les boutons l.346-364 sont toujours armés. `statistik/repository.js` n'a **aucune garde de rôle** | `darfSchreiben("kosten", …)` (roles.js:776) | **MANQUE** |
 | Winter garde la **lecture** du déficit | `defizit` | `StatistikBereich.jsx:1200` (aucune garde → lecture disponible) | lecture | EXISTE (par défaut, non par règle) |
-| Wilfrid rend le droit, la Chefin accepte, deux acteurs au Verlauf | `stamm` / `statzuord` | App.jsx:9750 `logEreignis("schreibrechte_geaendert")` ; décideur `herkunftText(kp.decision)` l.326 | `entscheidungen` | EXISTE |
+| Proprietaire rend le droit, la Chefin accepte, deux acteurs au Verlauf | `stamm` / `statzuord` | App.jsx:9750 `logEreignis("schreibrechte_geaendert")` ; décideur `herkunftText(kp.decision)` l.326 | `entscheidungen` | EXISTE |
 | Réimputation d'un coût **Lohn** sur 09/2026 refusée mois clos + redirection | — | aucun écran ; `statistik/repository.js` n'interroge pas `abschlussRepository.istGeschlossen` | `istGeschlossen` (abschluss/repository.js:199) | **MANQUE** |
 | La re-Zuordnung **Kfz** passe (deux serrures distinctes) | `statzuord` | par absence de tout verrou côté statistik, elle passe — mais pas par une règle | — | PARTIEL |
 | Krug et Sommer vérifient l'immobilité du carburant et du logement | `fuel` → Bericht · `unterkunft` → Übersicht | `LeitstandBericht.jsx` · `UnterkunftUebersicht.jsx:77` | lecture | EXISTE |
@@ -1276,7 +1276,7 @@ Réserves : le cœur du scénario (droit retiré qui mord écran **et** réseau 
 | Jansen accepte le LN, Krug vérifie les Belege, Pfaff prépare 09/2026 | `ln` · `fuel` · `lohnmonat` | `LnManagementView.jsx:361` · `LeitstandBelege.jsx:40` · App.jsx:2161 | `ln`, `belegPruefen`, `lohn` | EXISTE |
 | Winter facture, la Chefin décide, Kroll voit son projet | `rentab`/`statzuord` · `projekte` | `StatistikBereich.jsx:346` · `ProjekteBereich.jsx:345` | `statistik`, `nachtrag` | EXISTE |
 | Le mois se ferme, puis **refuse** une écriture le 02.10 avec motif nommé | `lohnauto` → `MonatsAbschluss` | fermeture `MonatsAbschluss.jsx:156` ; le **refus** n'existe pour aucune écriture aval (kraftstoff/statistik n'appellent jamais `istGeschlossen`) | `abschlussRepository.schliessen` / `.istGeschlossen` | **MANQUE** (le refus) |
-| Wilfrid bascule en **Demo-Modus** et rejoue le lundi | `konto` (TEAM → Mein Konto) | App.jsx:9929 **« 🎭 Demo-Modus starten »** / l.9928 « beenden » ; bandeau l.1346 | `modules/demo/global.js` | EXISTE |
+| Proprietaire bascule en **Demo-Modus** et rejoue le lundi | `konto` (TEAM → Mein Konto) | App.jsx:9929 **« 🎭 Demo-Modus starten »** / l.9928 « beenden » ; bandeau l.1346 | `modules/demo/global.js` | EXISTE |
 
 Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « Woche bestätigen » côté Dispo.
 
@@ -1324,7 +1324,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Elle coche **Lesebestätigung Pflicht** | — | aucun contrôle : `baueAnschlag` ne porte pas de champ « pflicht » (`anschlaege/logic.js:214-229`) | — | **MANQUE** |
 | Cloche `wichtig` aux 6 Mitarbeiter + Dispo | cloche | `anschlaege/hooks.js:88-93` `sendeAlle` | `notificationsRepository.sendeAlle` | EXISTE |
 | Kadir (`tr`) ouvre Anschläge, ouvre le PDF, tape « gelesen & verstanden » | onglet **Chat** (le Brett y est encastré, `App.jsx:11190`) | `MaAnschlaege.jsx:43` (📎 PDF) et `:50` bouton `gelesen & verstanden ✓` | `anschlaegeRepository.alsGelesen` `repository.js:119` | EXISTE — mais l'écran est **dans l'onglet Chat**, il n'y a pas d'onglet « Anschläge » (`App.jsx:10295`) |
-| Meike lit la colonne **« Wer hat nicht gelesen »** (Ionuț, Daniel, Ayşe, Marek) | `msgs` | `SchwarzesBrett.jsx:179` n'affiche qu'un **compte** (`b.gelesen/gesamt`) ; aucune liste nominative | `lesungenBilanz` `logic.js:198` (rend des nombres) | **MANQUE** |
+| Meike lit la colonne **« Wer hat nicht gelesen »** (Ionuț, Dorian, Ayşe, Marek) | `msgs` | `SchwarzesBrett.jsx:179` n'affiche qu'un **compte** (`b.gelesen/gesamt`) ; aucune liste nominative | `lesungenBilanz` `logic.js:198` (rend des nombres) | **MANQUE** |
 | Elle clique **« Erinnern »**, relance aux 4 seuls | — | aucun bouton | aucune porte : le repository n'a que `list · lesungen · erstellen · alsGelesen · loeschen` (`repository.js:33,34,37,119,78`) | **MANQUE** |
 | Jörg planifie Ionuț ; bandeau « Unterweisung nicht bestätigt », sans blocage | `plan` | aucun bandeau d'Anschlag non lu dans le Kasten (`App.jsx:4023` ne porte que le bandeau **Stellungnahme**) | — | **MANQUE** |
 | L'Anschlag expire le 16.09 et quitte le Brett | — | `anschlaege/logic.js:146` `istGueltig`, appliqué `:167` | `anschlaegeRepository.list` | EXISTE |
@@ -1408,7 +1408,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Daniel photographie et dépose son LN depuis « l'onglet LN » | onglet **Anträge** → entrée « Leistungsnachweise » | `App.jsx:11273` `<button class="kf-entry">⭐ Leistungsnachweise` (conditionné `sakra=istLnPflichtig` `:11258`) → `<SakraLnBereich>` `:11266` | `lnRepository.einreichen` `ln/repository.js:66` | PARTIEL — l'onglet **LN** du récit n'existe pas ; c'est une entrée de l'onglet Anträge, et elle disparaît si l'homme n'est pas Sakra/LN-pflichtig |
+| Dorian photographie et dépose son LN depuis « l'onglet LN » | onglet **Anträge** → entrée « Leistungsnachweise » | `App.jsx:11273` `<button class="kf-entry">⭐ Leistungsnachweise` (conditionné `sakra=istLnPflichtig` `:11258`) → `<SakraLnBereich>` `:11266` | `lnRepository.einreichen` `ln/repository.js:66` | PARTIEL — l'onglet **LN** du récit n'existe pas ; c'est une entrée de l'onglet Anträge, et elle disparaît si l'homme n'est pas Sakra/LN-pflichtig |
 | Hors réseau : la pièce entre en file d'attente liée au compte | bandeau global | `App.jsx:1321` `<OfflineLeiste/>` — dit la coupure et **compte** la file | file d'attente `sSet` | EXISTE |
 | 14 h 31, le réseau revient, la pièce part **une seule fois** | idem | `App.jsx:1404` (commentaire de garde) | idem | EXISTE |
 | Cloche `info` vers `dispo:lnb`, cible = LN-Management | cloche → `ln` | `notifications/logic.js:277` (registre des cibles) | `notificationsRepository.sende` | EXISTE |
@@ -1448,7 +1448,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Jörg ouvre le **Verlauf global**, filtre `jour = 30.09`, domaine `lohn` | `verlauf` — « Verlauf (wer hat was getan) » | `App.jsx:2205` `<VerlaufView>` ; filtres `VerlaufView.jsx:259` (Bereich), `:262` (Person), `:265-268` (heute / 7 Tage / 31 Tage / alles), `:270` (recherche) | `lib/verlauf.js` | EXISTE |
 | Chaque ligne nomme qui / quoi / avant / après | `verlauf` | `VerlaufView.jsx:296` (👤 acteur + rôle), libellés par `AKTION_LABEL` → `tt()` | idem | EXISTE |
 | Il bascule en `pl`, `ro`, `tr` — les libellés suivent | barre du haut | `App.jsx:2101` sélecteur `<select className="mbt-lang">` (`LANGS`) | `i18n.tt` | EXISTE |
-| Wilfrid filtre par **semaine KW40** puis par **mois 09/2026** | `verlauf` | `VerlaufView.jsx:265-268` — seulement **fenêtres glissantes** (7 / 31 jours), pas de KW ni de mois calendaire, pas de `jahr` | idem | PARTIEL |
+| Proprietaire filtre par **semaine KW40** puis par **mois 09/2026** | `verlauf` | `VerlaufView.jsx:265-268` — seulement **fenêtres glissantes** (7 / 31 jours), pas de KW ni de mois calendaire, pas de `jahr` | idem | PARTIEL |
 | Il tente de corriger une ligne : impossible, seule une **Richtigstellung** | `verlauf` | `VerlaufView.jsx:192` toast « Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen. » ; marque `components/RichtigstellungMarke.jsx:116` | `korrekturEintrag` `lib/konsequenzen.js` | EXISTE |
 | Petra retire le Vorschuss (300 → 0) | `antr` / `lohnauto` | `LohnabzuegeTab.jsx:70` « Ablehnen » ; statut d'Antrag `App.jsx:2149` | `antraegeRepository.status` | EXISTE |
 
@@ -1483,7 +1483,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Ercan **fixe** 30,00 € ; les deux montants restent visibles | `fuel` — « Kraftstoff » | `KraftstoffLeitstand.jsx:67` onglet « Anfragen » → `LeitstandAnfragen.jsx:170` **« Vorschlag »** et `:174` **« Freigegeben »** (champ), `:225` « Annehmen & senden », notiz obligatoire `:71` | `kraftstoffRepository.annehmen` `:534` | EXISTE |
 | Fil de discussion demandeur ↔ Kraftstoff, temps réel | `fuel` / côté MA | `TransaktionsChat.jsx:54` « Chat zur Transaktion », `:72` champ, `:76` **Senden** | `kraftstoffRepository.chatSenden` `:1110` | EXISTE |
 | Ercan **porte le montant à 33,50 €** (modification d'une libération déjà faite) | `fuel` | `LeitstandAnfragen.jsx:210` prévient d'un écart au Vorschlag, mais le geste passe par le même `annehmen` — aucune porte `freigabeAendern` (`kraftstoff/repository.js:262-1156` : pas de fonction de ce nom) | — | PARTIEL |
-| Wilfrid (master) **retire à Ercan** le droit d'écriture `kraftstoff` | `stamm` — « Stammdaten » | `App.jsx:9762` `rechtUmschalten(bereich, rolle, an)` / `:9755` `rechteSetzen` / `:9765` « Standard » | `setStammdaten` → `stammdaten.schreibrechte` | EXISTE |
+| Proprietaire (master) **retire à Ercan** le droit d'écriture `kraftstoff` | `stamm` — « Stammdaten » | `App.jsx:9762` `rechtUmschalten(bereich, rolle, an)` / `:9755` `rechteSetzen` / `:9765` « Standard » | `setStammdaten` → `stammdaten.schreibrechte` | EXISTE |
 | Refus **sur la session vivante** à 06 h 21 | — | garde recalculée à chaque rendu (`App.jsx:1740` `schreibt:` recalculé depuis `SCHREIB_BEREICHE`), bandeau de perte de droit `App.jsx:9490-9497` | `darfSchreiben` `roles.js:776` | EXISTE |
 | Le fil devient `nurLesen` pour Ercan | `fuel` | `TransaktionsChat.jsx:69` branche `nurLesen` | `darfSenden` | EXISTE |
 | Ionuț dépose le **Tankbeleg** (Aral Hanau-Nord, 78,42 €), sans réclamation de la différence | onglet Anträge → Kraftstoff | `KraftstoffBereich` → `belegEinreichen` `kraftstoff/repository.js:345` (station, montant, fichiers) | idem | EXISTE |
@@ -1517,11 +1517,11 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
 | La sentinelle TÜV pose la 1ʳᵉ Meldung (id dérivé), sans re-sonner aux 6 recharges | montée en permanence | `App.jsx:2084` `<FuhrparkWaechter/>` (ids déterministes) | `notificationsRepository.sende` `repository.js:240,585` | EXISTE |
-| Daniel active le **push** | onglet **Profil** | `App.jsx:11477` `<PushOptIn toast={toast}/>` | `savePushSubscription` `:233,577` | EXISTE |
+| Dorian active le **push** | onglet **Profil** | `App.jsx:11477` `<PushOptIn toast={toast}/>` | `savePushSubscription` `:233,577` | EXISTE |
 | Bernd ouvre le protocole d'Übergabe, signature sur le téléphone | `fzprotokoll` — « Übergabe-Protokolle » | `FahrzeugProtokollSheet.jsx:73` Übernahme/Rückgabe, `:93` Kilometerstand, `:114` **Unterschrift** (obligatoire `:50`) | `fuhrparkRepository.protokoll` | EXISTE |
-| Daniel met la cloche en **snooze 24 h** (`stunden: 24`) | cloche | `notifications/logic.js:361` action `snooze` « Erinnerung » ; `NotificationBell.jsx:83` appelle `erinnern(n.id)` **sans heures** → défaut 3 h (`repository.js:208,508`) | `notificationsRepository.erinnern` | PARTIEL — le bouton existe, **le choix de 24 h n'a pas de champ** |
+| Dorian met la cloche en **snooze 24 h** (`stunden: 24`) | cloche | `notifications/logic.js:361` action `snooze` « Erinnerung » ; `NotificationBell.jsx:83` appelle `erinnern(n.id)` **sans heures** → défaut 3 h (`repository.js:208,508`) | `notificationsRepository.erinnern` | PARTIEL — le bouton existe, **le choix de 24 h n'a pas de champ** |
 | Elle revient à l'heure dite | cloche | `repository.js:508` | idem | EXISTE |
-| Tobias crée l'équipage `FG-4103-0918`, Daniel conducteur | `fahrgemeinschaft` | `App.jsx:2219` `<FahrgemeinschaftBereich>` ; `FgVorschlaege.jsx:316-322` | `fahrgemeinschaftenRepository` | EXISTE |
+| Tobias crée l'équipage `FG-4103-0918`, Dorian conducteur | `fahrgemeinschaft` | `App.jsx:2219` `<FahrgemeinschaftBereich>` ; `FgVorschlaege.jsx:316-322` | `fahrgemeinschaftenRepository` | EXISTE |
 | Ercan libère 28,00 € pour le même trajet, une cloche et pas deux | `fuel` | `LeitstandAnfragen.jsx:225` | `kraftstoffRepository.annehmen` | EXISTE |
 | Le TÜV fait est saisi ; la sentinelle **retire** sa cloche, snooze compris | `fzwartung` — « TÜV & Wartung » | `App.jsx:2213` `<FuhrparkBereich>` ; nettoyage `NotificationCenter.jsx:191` « 🧹 Erledigte aufräumen » | `raeumeAuf` / `zurueckziehenAlle` `repository.js:226,718` | EXISTE |
 | Miroir serveur : lu sur le téléphone = lu sur la tablette | — | `repository.js:394` `_setStatusErstmals` (miroir `state:notifstatus`) | `markGelesen` | EXISTE |
@@ -1612,12 +1612,12 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Kadir dépose une photo de terrain → Baustellen-Fotos | onglet Plan / Material | `dateienRepository.fotosList` | idem | EXISTE |
 | Ercan charge un Tankbeleg → Tankbelege | onglet Anträge → Kraftstoff | `kraftstoff/repository.js:345` | `belegEinreichen` | EXISTE |
 | Ralf charge un LN → Leistungsnachweise | `ln` | `LnManagementView.jsx` | `lnRepository.einreichen` | EXISTE |
-| Meike ne voit **que ses catégories** ; Wilfrid voit toute la maison | `datencenter` | `DatencenterView.jsx:126` **« 📥 Mein Bereich »** / `:128` **« 🗄 Ganzes Haus »** ; `:186` repli explicite | `kategorienFuer` / `nurMeineKategorien` | EXISTE |
+| Meike ne voit **que ses catégories** ; Proprietaire voit toute la maison | `datencenter` | `DatencenterView.jsx:126` **« 📥 Mein Bereich »** / `:128` **« 🗄 Ganzes Haus »** ; `:186` repli explicite | `kategorienFuer` / `nurMeineKategorien` | EXISTE |
 | Elle change l'ordre des catégories et le tri, **mémorisés** après reconnexion | `datencenter` | `DatencenterView.jsx:99` « ⇅ Kategorien ordnen » → `:152` « Reihenfolge der Kategorien » ; `:139` « Sortieren nach », `:146` sens | `datencenterRepository.einstellungen` | EXISTE |
 | Corbeille par erreur → Bernd **restaure** avec le statut d'avant | `datencenter` | `DatencenterView.jsx:101` « 🗑 Papierkorb », `:217` **« ↩ Wiederherstellen »** | `datencenterRepository` | EXISTE |
 | Le **statut de traitement** de chaque pièce (`bearbStatusVon`) est posé | `datencenter` | badges seulement (`:112-121`, `:199`) ; **aucun contrôle ne pose de statut** (cf. S68) | `statusSetzen` sans écran | **MANQUE** |
 | Cloche seulement pour les entrées qui appellent une lecture | cloche | `postfachEingangNotif` | `notificationsRepository.sende` | EXISTE |
-| Wilfrid bascule en **Demo-Modus**, le Datencenter de démo est vide, puis retour | menu / `stamm` | `App.jsx:2262` `setDemoMode` (prop de `Stammdaten`) ; `modules/demo` | `demoOn` | EXISTE |
+| Proprietaire bascule en **Demo-Modus**, le Datencenter de démo est vide, puis retour | menu / `stamm` | `App.jsx:2262` `setDemoMode` (prop de `Stammdaten`) ; `modules/demo` | `demoOn` | EXISTE |
 | Droit `verwaltung` retiré à 09 h 29, geste de 09 h 30 refusé | `stamm` | `App.jsx:9762` `rechtUmschalten` | `darfSchreiben` `roles.js:776` | EXISTE |
 
 **Réserves :** le badge de statut se lit mais ne se pose pas ; le dépôt MA n'atterrit pas dans la bonne catégorie de la Verwaltung.
@@ -1635,7 +1635,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Les lignes du 16.09 ne bougent pas : deux **Richtigstellungen** naissent le 08.10 | `verlauf` | `VerlaufView.jsx:192` ; renvoi croisé `components/RichtigstellungMarke.jsx:116` | `korrekturEintrag` `lib/konsequenzen.js` | EXISTE |
 | La Notation suit **par décision** de Jörg | `notation` | `StellungnahmeBereich.jsx:263-268` | `notationRepository.schuldEntscheiden` | EXISTE |
 | Petra rouvre le Lohn, ±115,63 €, total identique | `lohnauto` / `lohnmonat` | `App.jsx:2160,2159` | `lohnRepository.monat` | EXISTE |
-| Wilfrid clôt à nouveau le mois | `lohnauto` | `MonatsAbschluss.jsx:155` / `:157` « Trotzdem schließen » | `abschlussRepository.schliessen` | EXISTE |
+| Proprietaire clôt à nouveau le mois | `lohnauto` | `MonatsAbschluss.jsx:155` / `:157` « Trotzdem schließen » | `abschlussRepository.schliessen` | EXISTE |
 | Il lance un **Backup** et le restaure sur l'instance de test | `speicher` — « Speicher » | `App.jsx:2192` `<SpeicherView>` ; `lib/backup.js` | — | PARTIEL — l'export/import existe, une « instance de test » n'est pas un écran |
 | Le Verlauf revient entier | `verlauf` | `VerlaufView.jsx:275` « Archiv einblenden » | `verlaufArchiv` | EXISTE |
 
@@ -1647,7 +1647,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid ouvre l'**écran de balayage des langues** (6 langues × 6 écrans) | — | aucun écran de balayage ; le seul geste est le sélecteur global `App.jsx:2101` `<select className="mbt-lang">` (`LANGS`) | `i18n.setActiveLang` | PARTIEL — le balayage se fait à la main, écran par écran |
+| Proprietaire ouvre l'**écran de balayage des langues** (6 langues × 6 écrans) | — | aucun écran de balayage ; le seul geste est le sélecteur global `App.jsx:2101` `<select className="mbt-lang">` (`LANGS`) | `i18n.setActiveLang` | PARTIEL — le balayage se fait à la main, écran par écran |
 | Petra exporte le **Stundenzettel** de Kadir 09/2026 | `lohnauto`, onglet Nachweis | `NachweisTab.jsx:259` **« ⬇ PDF (Vorlage) »**, `:260` « 🖨 Drucken », sélection du Mitarbeiter `:266` | export PDF | EXISTE |
 | L'export en `tr` : en-têtes traduits, valeurs au format `tr-TR`, nom de fichier lisible | idem | en-têtes composés par `tt()` (`NachweisTab.jsx:249`) et `activeLocale()` ; la langue de l'export **suit la langue de l'écran**, elle ne se choisit pas dans le geste | idem | PARTIEL |
 | Le même export en `de`, comparaison au centime | idem | idem, après bascule du sélecteur global | idem | EXISTE |
@@ -1655,7 +1655,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Il bascule `tr → en` en plein écran de Nachweis ; `158,40` ne se reformate pas dans un champ | onglet **Stunden** | `App.jsx:10314` `<MaStunden>` ; garde de saisie `StabilesFeld` (`App.jsx:4013,4017`) | — | EXISTE |
 | Le total **AZK** reste `+12,40 h` | `lohnauto` / onglet Stunden | `NachweisTab.jsx:276` « AZK Vormonat (h) », journal AZK `:221` | `state:nachweis` | EXISTE |
 | Tomasz (`pl`) et Ionuț (`ro`) font le même geste sur **leurs propres** Nachweise | onglet Stunden | `App.jsx:10314` — l'écran MA montre les heures ; **l'export PDF du Stundenzettel n'existe que côté Dispo** (`NachweisTab.jsx:259`) | — | PARTIEL |
-| Wilfrid lit le Verlauf de ces exports, libellés traduits à la lecture | `verlauf` | `VerlaufView.jsx:296` ; `verlauf/aktionen.js` `AKTION_LABEL` → `tt()` | `lib/verlauf.js` | EXISTE |
+| Proprietaire lit le Verlauf de ces exports, libellés traduits à la lecture | `verlauf` | `VerlaufView.jsx:296` ; `verlauf/aktionen.js` `AKTION_LABEL` → `tt()` | `lib/verlauf.js` | EXISTE |
 | Session morte chez Ionuț : écran en `ro`, langue conservée au retour | écran de session | `AuthGate.jsx:21` `CLE_LANGUE` (choix persisté), `:109-110` appliqué avant rendu | — | EXISTE |
 | Les 6 exports rangés au Datencenter, catégorie « Lohn/Nachweise », statut `neu` | `datencenter` | `DatencenterView.jsx:192` — le classement existe, mais le statut ne se pose par aucun écran (cf. S68) | `sammleDokumente` | PARTIEL |
 
@@ -1696,7 +1696,7 @@ Réserves : le verrou du mois clos ne refuse rien à l'écran ; pas de geste « 
 | Ute (verwaltung) crée P-MA-01 / P-MA-04 en Personalakte | `stamm` (Stammdaten) — verwaltung l'a (`roles.js:158`) | `App.jsx:10036` « + Mitarbeiter » ; colonnes Name/Startpunkt/Telefon/Geburtstag/E-Mail/Urlaub (`App.jsx:10023-10030`) | `stammdatenSchreiben` (`App.jsx:1033`) | EXISTE |
 | Ute pose **Sprache = tr / fr** | — | aucun champ `sprache` dans la table MA (`App.jsx:10023-10034`) ; la langue MA n'est éditable que par le MA lui-même (`App.jsx:10201`, `11454`, `11515`) | `stammdaten.mitarbeiter[].sprache` | **PARTIEL** — la porte existe, le champ n'existe pour aucun profil Dispo |
 | Ute coche **maPlanbar** | — | aucune case : `maPlanbar` est DÉRIVÉE des documents (`verwaltung/logic.js:156`) | `verwaltung/logic.js:156` | **PARTIEL** — fonction sans commande |
-| Wilfrid (master) crée les deux Zugänge, sans mot de passe | `stamm`, colonne Konto (isAdmin) | `App.jsx:10032` bouton « Einladen » ; hint `App.jsx:10035` « die Person legt selbst ihr Passwort fest » | `inviteMA` → `callAdmin` (`App.jsx:9885`) | EXISTE (écran = Stammdaten, pas Datencenter) |
+| Proprietaire (master) crée les deux Zugänge, sans mot de passe | `stamm`, colonne Konto (isAdmin) | `App.jsx:10032` bouton « Einladen » ; hint `App.jsx:10035` « die Person legt selbst ihr Passwort fest » | `inviteMA` → `callAdmin` (`App.jsx:9885`) | EXISTE (écran = Stammdaten, pas Datencenter) |
 | Nadine (einsatzleiter) pose la Schicht 07.09 22:00–06:00 | `plan` (Einsatzplanung) | `PlanEdit` (`App.jsx:2600`) ; écriture réservée à `DISPO_PLAN_SCHREIBT` (`roles.js:527`) | `planungRepository.writeWeek` (`App.jsx:1032`) | EXISTE |
 | Osman choisit **Türkçe** avant de taper son mot de passe | AuthGate | `AuthGate.jsx:467` `<select className="jg-lang" aria-label="Sprache / Language">`, choix gardé en `josan_login_lang` (`AuthGate.jsx:21`) | `setActiveLang` (`i18n.js`) | EXISTE |
 | Menu / Wochenplan / Bestätigen / cloche en turc | app MA | `App.jsx:1291-1294` `setActiveLang(maByName(...).sprache)` | — | EXISTE |
@@ -1720,7 +1720,7 @@ Reserves : la langue et le planbar d'un Mitarbeiter ne se posent pas depuis la V
 | Petra relit ce qui est **en attente marquée « sitzung »**, compte = P-DP-LO | (Diagnose → Warteschlange) | **aucun écran** : `DiagnoseView.jsx` n'affiche pas la file ; `OfflineLeiste.jsx:89` ne rend qu'un compteur « N warten auf dein OK » | `ausstehendeSchreibungen()` (`storage.js:598`) rend key/ts/grund/konto — non rendus | **MANQUE** |
 | Petra confirme la reprise (geste humain) | bandeau bas | `OfflineLeiste.jsx:94` « Prüfen & senden » → `ausstandBestaetigen` par clé (`l.71`) | `storage.ausstandBestaetigen` (`storage.js:579`) | EXISTE |
 | Correction sur le **08/2026 déjà en Monatsabschluss : refusée avec motif** | `lohn` | aucune garde : `abschlussRepository.istGeschlossen` n'est appelée par aucun écran ni repository de Lohn (seul `durchfuehrung/repository.js:105`) | `abschluss/repository.js:199` sans consommateur côté Lohn | **MANQUE** |
-| Wilfrid et Sandra lisent la mort de session au Verlauf | `verlauf` | `VerlaufView.jsx:244` (liste + CSV) — mais `lib/sitzung-tot.js` n'appelle **jamais** `logEreignis` | `verlauf.logEreignis` (`lib/verlauf.js:113`) | **MANQUE** |
+| Proprietaire et Sandra lisent la mort de session au Verlauf | `verlauf` | `VerlaufView.jsx:244` (liste + CSV) — mais `lib/sitzung-tot.js` n'appelle **jamais** `logEreignis` | `verlauf.logEreignis` (`lib/verlauf.js:113`) | **MANQUE** |
 
 ---
 
@@ -1745,14 +1745,14 @@ Reserves : la langue et le planbar d'un Mitarbeiter ne se posent pas depuis la V
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid utilise « Profil wechseln » et prend **chefin** | tiroir latéral / `konto` | `App.jsx:2068` « 🔀 Profil wechseln » ; `App.jsx:9536` (Mein Konto) ; `zurProfilwahl` (`App.jsx:528`) | `sessionStorage josan_drole:<mail>` | EXISTE — **conditionné à `droleList.length>1`** (`App.jsx:1370`, `roles.js:504`) : le compte doit porter plusieurs `droles` |
+| Proprietaire utilise « Profil wechseln » et prend **chefin** | tiroir latéral / `konto` | `App.jsx:2068` « 🔀 Profil wechseln » ; `App.jsx:9536` (Mein Konto) ; `zurProfilwahl` (`App.jsx:528`) | `sessionStorage josan_drole:<mail>` | EXISTE — **conditionné à `droleList.length>1`** (`App.jsx:1370`, `roles.js:504`) : le compte doit porter plusieurs `droles` |
 | La Startseite est celle de la chefin (GfCockpit) | `gfcockpit` | `DROLE_START.chefin = "gfcockpit"` (`roles.js:293`), appliqué par `startAnsicht` (`roles.js:318`) | — | EXISTE |
 | Bascule vers **lohn** → LohnBereich 09/2026 | `lohnauto` puis `lohn` | `DROLE_START.lohn = "lohnauto"` (`roles.js:301`) ; `LohnBereich.jsx` | — | EXISTE |
 | Bascule vers **statistiker** → WirtschaftCockpit, Rentabilität | `rentab` | `DROLE_START.statistiker = "rentab"` (`roles.js:298`) ; `WirtschaftCockpit.jsx` | `statistikRepository` | EXISTE |
 | Il change la langue en **ro** en statistiker, puis rebascule : **chaque profil garde SA langue** | tiroir / barre | `App.jsx:2062` et `2101` : un seul `<select>` qui écrit `ui.lang` → `setUi` → `spiegelSchreiben("app:ui", …)` (`App.jsx:1026`), clé **partagée** | `sSet("app:ui")` | **MANQUE** — aucune langue par profil ; le choix suit la maison entière |
 | La bascule du master ne change rien chez Ravi | second navigateur | ne tient que si `app:ui` n'est pas touché ; le geste précédent le touche | — | **PARTIEL** (conséquence de la ligne au-dessus) |
 | Aucune Todo créée au nom de Petra | `todos` | `TodoEcke.jsx` — la bascule n'écrit rien | `koordinationRepository` | EXISTE (non-effet) |
-| Le Verlauf porte 4 lignes « Profil gewechselt », auteur = Wilfrid | `verlauf` | `chooseDrole` / `zurProfilwahl` (`App.jsx:526-529`) n'appellent **pas** `logEreignis` | `logEreignis` | **MANQUE** |
+| Le Verlauf porte 4 lignes « Profil gewechselt », auteur = Proprietaire | `verlauf` | `chooseDrole` / `zurProfilwahl` (`App.jsx:526-529`) n'appellent **pas** `logEreignis` | `logEreignis` | **MANQUE** |
 | La langue du master revient à **de** au retour | barre | même sélecteur partagé | — | PARTIEL |
 
 Reserves : le scénario est un scénario de non-effet, et c'est justement le sélecteur de langue qui produit un effet global. Aucune ligne de journal pour la bascule.
@@ -1820,7 +1820,7 @@ Reserves : la photo du protocole de véhicule et la trace du Fehlschlag n'ont pa
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid déploie ; le SW installe **sans prendre la main** tant qu'une saisie est en cours | — | `public/sw.js:96-98` : `install` → `self.skipWaiting()` ; `l.107` `clients.claim()` → prise de main **immédiate** | — | **MANQUE** |
+| Proprietaire déploie ; le SW installe **sans prendre la main** tant qu'une saisie est en cours | — | `public/sw.js:96-98` : `install` → `self.skipWaiting()` ; `l.107` `clients.claim()` → prise de main **immédiate** | — | **MANQUE** |
 | Andrei remplit `P-LN-HANAU-37` (3 champs sur 5) | `ln` (vue Sakra) | `SakraLnBereich.jsx:164` « hochladen » / `l.175` « neu hochladen » | `lnRepository` | EXISTE |
 | Le bandeau « Nouvelle version disponible » apparaît | — | rien n'écoute `registration.waiting` ; `main.jsx:63` enregistre et n'en fait rien. `FaulerBildschirm.jsx:65` porte cette phrase mais **seulement** dans une frontière d'erreur de chunk périmé | — | **MANQUE** |
 | Il envoie le LN **puis accepte la mise à jour** | — | aucun bouton d'acceptation ; `installiereChunkNeuladung` (`main.jsx:80`) recharge **tout seul** sur `vite:preloadError` | — | **MANQUE** |
@@ -1859,15 +1859,15 @@ Reserves : la photo du protocole de véhicule et la trace du Fehlschlag n'ont pa
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
 | Nadine est en train de poser la Schicht du 14.09 | `plan` | `PlanEdit` (`App.jsx:2600`) | `planungRepository` | EXISTE |
-| Wilfrid, **et lui seul**, allume la Globale Demo | `diagnose` (master seul, `roles.js:139` : `diagnose` absent de chefin) | `DiagnoseView.jsx:587` « Demo einschalten » + boîte `l.532` ; garde `nurMaster(rolle)` (`demo/global.js:49`) | `globalDemoAktivieren` (`demo/global.js:49`) → `sSet("app:demoglobal")` (`l.174`) | EXISTE |
+| Proprietaire, **et lui seul**, allume la Globale Demo | `diagnose` (master seul, `roles.js:139` : `diagnose` absent de chefin) | `DiagnoseView.jsx:587` « Demo einschalten » + boîte `l.532` ; garde `nurMaster(rolle)` (`demo/global.js:49`) | `globalDemoAktivieren` (`demo/global.js:49`) → `sSet("app:demoglobal")` (`l.174`) | EXISTE |
 | Le drapeau vit dans le RÉEL, hors préfixe démo | — | `GLOBAL_DEMO_KEY = "app:demoglobal"` (`demo/global.js:32`) ; `inDemoWelt` n'inclut pas `app:demoglobal` (`storage.js:122`) | — | EXISTE |
 | Le cycle temps réel fait **basculer les sessions ouvertes**, barre DEMO sur chaque écran | toutes | `App.jsx:875` relit `globalDemoStatus()` sur la clé `app:demoglobal` du cycle temps réel ; bandeau `App.jsx:1282-1285` « 🧪 GLOBALE DEMO … » | `globalDemoStatus` | EXISTE |
 | Chaque profil reste le sien, **chaque langue reste la sienne (pl pour Krzysztof)** | headers | pour un **Mitarbeiter** : oui (`App.jsx:1291`, langue en fiche) ; pour un profil Dispo : `app:ui` est partagé (`App.jsx:1026`) | — | EXISTE pour Krzysztof (MA) |
 | Nadine termine sa saisie et atterrit **dans la démo**, pas à moitié dans le réel | `plan` | aucune barrière d'écran : `echteKey` (`storage.js:124`) préfixe à l'**écriture**, la saisie commencée avant la bascule part donc en démo — mais rien à l'écran ne le dit ni ne l'arrête | `sSet` | **PARTIEL** — le comportement existe, aucun écran ne le nomme |
 | Krzysztof confirme une Schicht en démo ; Sandra modifie un Grundlohn à 99 €/h en démo | vue MA / `loehne` | `SchichtBestaetigung.jsx:79` ; `LohnBereich.jsx` (Stundenlöhne) | repositories, préfixés `demo:` | EXISTE |
-| Wilfrid **éteint** la démo, toutes les sessions rebasculent | `diagnose` | `DiagnoseView.jsx:588` « Demo AUSSCHALTEN » → `globalDemoDeaktivieren` (`demo/global.js:182`) | `sSet("app:demoglobal", {aktiv:false})` (`l.220`) | EXISTE |
+| Proprietaire **éteint** la démo, toutes les sessions rebasculent | `diagnose` | `DiagnoseView.jsx:588` « Demo AUSSCHALTEN » → `globalDemoDeaktivieren` (`demo/global.js:182`) | `sSet("app:demoglobal", {aktiv:false})` (`l.220`) | EXISTE |
 | Nadine tente de **rallumer** la démo : refusé (seul le master) | — | `diagnose` n'est pas dans `DISPO_ALLOW.einsatzleiter` (`roles.js:158`) : elle ne voit pas l'écran. `nurMaster` (`demo/global.js:49`) garde la porte | `nurMaster` | EXISTE (par absence de vue) |
-| Verlauf réel : 2 lignes, ON et OFF, auteur = Wilfrid | `verlauf` | `demo/global.js:172` `demo_global_an` et `l.222` `demo_global_aus`, `akteur` = `adminName()` (`DiagnoseView.jsx:526`) | `logEreignis` | EXISTE |
+| Verlauf réel : 2 lignes, ON et OFF, auteur = Proprietaire | `verlauf` | `demo/global.js:172` `demo_global_an` et `l.222` `demo_global_aus`, `akteur` = `adminName()` (`DiagnoseView.jsx:526`) | `logEreignis` | EXISTE |
 | La file du téléphone ne mélange pas les mondes | (Diagnose → Warteschlange) | aucun écran de file | `AUSSTAND_KEY` (non préfixé démo) | **PARTIEL** — non observable |
 
 Reserves : la saisie à cheval sur la bascule et l'étanchéité de la file ne sont visibles nulle part.
@@ -1907,7 +1907,7 @@ Reserves : le compteur réseau, preuve reine du scénario, n'a aucun écran ; le
 | Il change un **Kostenmodell** | `statkosten` | `KostenInventar.jsx:105` (table « Wirkung einstellen »), `l.73` « ↺ Standard » ; `WirtschaftCockpit.jsx:359` « Speichern » | `statistikRepository.regelnSetzen` | EXISTE |
 | Petra, dans le **monde réel** en parallèle, ne voit rien | `lohn` | isolement par préfixe `demo:` (`storage.js:122-124`) — mais l'isolement n'est **pas observable à l'écran** | — | EXISTE (par effet) |
 | Ibrahim perd le réseau 3 min ; au retour, la lecture n'est pas comptée deux fois | vue MA | idempotence côté repository ; file : une entrée par clé (`storage.js:552`) | `anschlaegeRepository` | EXISTE |
-| Wilfrid éteint la démo ; le Brett réel n'a aucun Anschlag du 12.09 | `diagnose` puis `msgs` | `DiagnoseView.jsx:588` ; `globalDemoDeaktivieren` (`demo/global.js:182`) | idem | EXISTE |
+| Proprietaire éteint la démo ; le Brett réel n'a aucun Anschlag du 12.09 | `diagnose` puis `msgs` | `DiagnoseView.jsx:588` ; `globalDemoDeaktivieren` (`demo/global.js:182`) | idem | EXISTE |
 | Verlauf démo ≥ 6 lignes, Verlauf réel 2 lignes | `verlauf` (deux mondes) | `VerlaufView.jsx:244` ; `state:eventlog` préfixé en démo | `logEreignis` | EXISTE |
 | Cloches démo chez Ravi et Ibrahim, **0 dans le réel chez Petra** | cloche | `NotificationBell.jsx:90` ; `state:notifications` préfixé | `notificationsRepository` | EXISTE |
 | Le compteur réseau (propagation < 5 s, 0 fuite) | — | aucun écran | — | **MANQUE** |
@@ -1920,7 +1920,7 @@ Reserves : seul le compteur réseau manque ; tout le récit joué se joue.
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid prend un **backup** pendant que la démo est allumée | `diagnose` | `DiagnoseView.jsx:764` « ⬇ Backup herunterladen » | `backupHerunterladen` (`backup.js:259`) | EXISTE |
+| Proprietaire prend un **backup** pendant que la démo est allumée | `diagnose` | `DiagnoseView.jsx:764` « ⬇ Backup herunterladen » | `backupHerunterladen` (`backup.js:259`) | EXISTE |
 | Le fichier **dit de quel monde il vient** | fichier sur disque | `backup.js:242` `welt: aktuelleWelt()` ; `aktuelleWelt` (`backup.js:135`) rend « demo » si `istGlobalDemo() \|\| DEMO` | `sammleBackup` (`backup.js:169`) | EXISTE |
 | Il éteint la démo puis tente de **restaurer la photo démo dans le réel : refus explicite** | `diagnose` | `DiagnoseView.jsx:766` « ♻ Aus Datei wiederherstellen » → `backupPruefen` (`l.390`), motif affiché en toast (`l.391`) | `backupPruefen` (`backup.js:566`) : « Diese Sicherung stammt aus der DEMO … » | EXISTE |
 | Il prend une **vraie** photo, le nom du fichier porte la date | `diagnose` | `DiagnoseView.jsx:764` ; `backupDateiname(erstelltAm)` (`backup.js:252`) | `backupHerunterladen` | EXISTE |
@@ -1939,7 +1939,7 @@ Reserves : les trois refus sont bien DITS à l'écran (toast), sauf celui de la 
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid prend la photo de référence (blobs + index) | `diagnose` | `DiagnoseView.jsx:764` ; `sammleBackup` emporte `file:`/`chat:konv:`/`foto:` (`backup.js:169`) | `sammleBackup` | EXISTE |
+| Proprietaire prend la photo de référence (blobs + index) | `diagnose` | `DiagnoseView.jsx:764` ; `sammleBackup` emporte `file:`/`chat:konv:`/`foto:` (`backup.js:169`) | `sammleBackup` | EXISTE |
 | Kemal accepte un 2e LN, Ute ajoute un document, Lena renomme, Andrei dépose une 4e photo | `ln`, `dokumente`, `projekte`, `postfach` | `LnManagementView.jsx:361` ; `VerwaltungBereich.jsx:432` ; `ProjekteBereich.jsx:504` (champs du projet) ; `BaustellenPostfach.jsx` | repositories respectifs | EXISTE |
 | On **restaure la photo de 08:05** ; ce qui est né après part | `diagnose` | `DiagnoseView.jsx:766` → boîte `l.392` qui nomme **la date** de la photo (`l.393`), mot « WIEDERHERSTELLEN » | `backupWiederherstellen` (`backup.js:594`) ; magasins vides remis à vide (`l.586`) | EXISTE |
 | Les **blobs s'écrivent avant leurs index** | — | `schreibOrdnung` (`backup.js:566`) : `file:`/`chat:konv:`/`foto:` = 0, index = 2, `plan:index` = 4 | idem | machine — ordre correct, hors écran |
@@ -1961,7 +1961,7 @@ Reserves : la clé technique reste affichée dans le Master-Schalter, le compte 
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid exécute la remise à zéro des tableaux | `diagnose` | `DiagnoseView.jsx:780` « Alle Dashboards zurücksetzen » | `dashboardsZuruecksetzen` (`backup.js:323`) | EXISTE |
+| Proprietaire exécute la remise à zéro des tableaux | `diagnose` | `DiagnoseView.jsx:780` « Alle Dashboards zurücksetzen » | `dashboardsZuruecksetzen` (`backup.js:323`) | EXISTE |
 | La porte exige un **motif obligatoire** ; vide → refus ; trois espaces → refus | `diagnose` | `DiagnoseView.jsx:414` `eingabe: { label: "Grund für die globale Zurücksetzung (Pflicht)", pflicht: true, mehrzeilig: true }` ; `backup.js:324-325` `String(grund).trim()` puis `throw "Grund ist Pflicht"` | `dashboardsZuruecksetzen` | EXISTE |
 | Avant d'effacer, la maison **prend sa sauvegarde**, et la photo du vide n'écrase pas la pleine | `diagnose` | `backup.js:329` `sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup())` ; règle du poids `backup.js:309-315` | `sicherungAblegen` | EXISTE |
 | Double clic sur le bouton de reset → une seule exécution | `diagnose` | `disabled={bkBusy}` (`DiagnoseView.jsx:780`) ; côté porte, `sicherungAblegen` garde la plus pleine | idem | EXISTE |
@@ -1982,7 +1982,7 @@ Reserves : le scénario dit en toutes lettres « ligne de reset **sur l'écran d
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid prend d'abord une **photo** et vérifie qu'elle est pleine | `diagnose` | `DiagnoseView.jsx:764` ; toast `l.378` « Backup erstellt (N Einträge) » | `backupHerunterladen` | EXISTE |
+| Proprietaire prend d'abord une **photo** et vérifie qu'elle est pleine | `diagnose` | `DiagnoseView.jsx:764` ; toast `l.378` « Backup erstellt (N Einträge) » | `backupHerunterladen` | EXISTE |
 | Il lance le **Werksreset avec motif** | `diagnose` | `DiagnoseView.jsx:593` bouton ; boîte `l.546-552` : titre, texte, détails, **mot « WERKSRESET »** — **aucun `eingabe`/champ motif** (comparer `l.414`) ; `werksReset(akteur, rolle)` (`demo/global.js:411`) n'a pas de paramètre `grund` | `werksReset` | **MANQUE** |
 | Le toast nomme la **date de la photo qui fait foi**, jamais la clé | `diagnose` | `DiagnoseView.jsx:566-568` : relit la photo puis `werksresetToastZeile(photo, seit)` (`lib/resetMeldung.js`) | `sGet(WERKSRESET_BACKUP_KEY)` | EXISTE |
 | Il **relance** un second Werksreset ; le second toast ne répète pas la même phrase | `diagnose` | même chemin ; `sicherungAblegen` garde la plus pleine (`demo/global.js:421`), `werksresetToastZeile` compare à `seit` | idem | EXISTE |
@@ -1992,7 +1992,7 @@ Reserves : le scénario dit en toutes lettres « ligne de reset **sur l'écran d
 | Les quatre profils métier vérifient leur territoire après F5 | `material`, `fzliste`, `unterkunft`, `lohn` | écrans ci-dessus | — | EXISTE |
 | Un Mitarbeiter se connecte : compte vivant, plan vide, **et l'écran le dit** | vue MA | pas de phrase dédiée à « plan vide après reset » ; les listes retombent sur `<Empty>` | — | **PARTIEL** |
 | Cloches vidées, **1 cloche de Werksreset** chez la chefin | cloche | `werksReset` (`demo/global.js:411-508`) n'appelle pas `notificationsRepository.melde` | — | **MANQUE** |
-| Verlauf : 2 lignes de Werksreset, auteur = Wilfrid | `verlauf` | `demo/global.js:503` `logEreignis({domaene:"system", aktion:"werksreset", akteur})`, `akteur = adminName()` (`DiagnoseView.jsx:565`) | `logEreignis` | EXISTE |
+| Verlauf : 2 lignes de Werksreset, auteur = Proprietaire | `verlauf` | `demo/global.js:503` `logEreignis({domaene:"system", aktion:"werksreset", akteur})`, `akteur = adminName()` (`DiagnoseView.jsx:565`) | `logEreignis` | EXISTE |
 
 ---
 
@@ -2009,7 +2009,7 @@ Reserves : le scénario dit en toutes lettres « ligne de reset **sur l'écran d
 | Krzysztof confirme sa Schicht en polonais | vue MA | `SchichtBestaetigung.jsx:79` ; langue en fiche (`App.jsx:1291`) | `bestaetigungRepository` | EXISTE |
 | Nadine double-clique « Storniert » : **une seule annulation, une seule cloche** | `plan` | statut de case dans `PlanEdit` ; cloche `meldeStorno` (`App.jsx:3543`), ids déterministes | `notificationsRepository.melde` | EXISTE |
 | Tobias tente de modifier une case du **31.08 (mois clos) : refusé avec motif** | `plan` | `PlanEdit` ne consulte pas `abschlussRepository.istGeschlossen` (seul `durchfuehrung/repository.js:105` le fait) | `abschluss/repository.js:199` sans consommateur côté plan | **MANQUE** |
-| Wilfrid relit le Verlauf : le conflit avec avant/après | `verlauf` | `VerlaufView.jsx:244` ; `storage.js` n'importe pas `logEreignis` → aucune collision journalisée | `logEreignis` | **MANQUE** |
+| Proprietaire relit le Verlauf : le conflit avec avant/après | `verlauf` | `VerlaufView.jsx:244` ; `storage.js` n'importe pas `logEreignis` → aucune collision journalisée | `logEreignis` | **MANQUE** |
 
 ---
 
@@ -2046,8 +2046,8 @@ Reserves : le scénario dit en toutes lettres « ligne de reset **sur l'écran d
 | ⑥ Osman hors ligne confirme une Schicht du 14.09 ; **au retour réseau elle est refusée, l'écran le dit en turc** | vue MA + bandeau | le rejeu marque `verweigert` (`istVerweigert`, `storage.js:13`) et retient ; **aucun écran ne rend le motif ni ne retire l'entrée avec une phrase** | `ausstehendeSchreibungen()` | **MANQUE** |
 | ⑦ Osman tente une Ist-Zeit corrective → même refus, même clarté | vue MA | garde côté `durchfuehrung/repository.js:105` ; côté écran MA, aucun motif rendu | idem | **PARTIEL** |
 | ⑧ Petra tente l'export DATEV **en lecture** du 09/2026 → **autorisé** | `lohnmonat` | `LohnBereich.jsx:434` bouton « DATEV » — aucune garde de mois : lire reste possible | `lohnRepository` | EXISTE |
-| ⑨ Wilfrid refait le geste ① **en démo** → autorisé, sans toucher au réel | `diagnose` + `lohn` | `DiagnoseView.jsx:587` puis préfixe `demo:` (`storage.js:122`) | `globalDemoAktivieren` | EXISTE |
-| ⑩ Wilfrid **rouvre le mois avec motif obligatoire**, Petra pose les 50 €, Wilfrid referme | `lohn` → Monatsabschluss | `MonatsAbschluss.jsx:225` « Monat wieder öffnen » → champ `l.227` « Warum wird der Monat wieder geöffnet? », `l.231` « Öffnen » (`disabled` sans motif) | `abschlussRepository.oeffnen` (`abschluss/repository.js:167`, journalisé `l.190`) | EXISTE |
+| ⑨ Proprietaire refait le geste ① **en démo** → autorisé, sans toucher au réel | `diagnose` + `lohn` | `DiagnoseView.jsx:587` puis préfixe `demo:` (`storage.js:122`) | `globalDemoAktivieren` | EXISTE |
+| ⑩ Proprietaire **rouvre le mois avec motif obligatoire**, Petra pose les 50 €, Proprietaire referme | `lohn` → Monatsabschluss | `MonatsAbschluss.jsx:225` « Monat wieder öffnen » → champ `l.227` « Warum wird der Monat wieder geöffnet? », `l.231` « Öffnen » (`disabled` sans motif) | `abschlussRepository.oeffnen` (`abschluss/repository.js:167`, journalisé `l.190`) | EXISTE |
 | 7 cloches ciblées, 1 par refus vers l'auteur | cloche | aucun refus n'est émis pour ①②③④⑥ → aucune cloche | `notificationsRepository` | **MANQUE** |
 | Verlauf : 9 refus + 2 lignes d'Abschluss | `verlauf` | seuls `abschluss/repository.js:147,190` journalisent ; aucun refus n'est journalisé | `logEreignis` | **MANQUE** |
 
@@ -2057,14 +2057,14 @@ Reserves : le scénario dit en toutes lettres « ligne de reset **sur l'écran d
 
 | acte (qui, quoi) | vue / menu | composant · bouton ou champ (fichier:ligne) | porte du repository | verdict |
 |---|---|---|---|---|
-| Wilfrid prend la **photo A**, estampillée monde réel, datée | `diagnose` | `DiagnoseView.jsx:764` ; `welt` (`backup.js:242`), nom daté (`backup.js:252`) | `backupHerunterladen` | EXISTE |
+| Proprietaire prend la **photo A**, estampillée monde réel, datée | `diagnose` | `DiagnoseView.jsx:764` ; `welt` (`backup.js:242`), nom daté (`backup.js:252`) | `backupHerunterladen` | EXISTE |
 | Panne 6 min pour tout le monde : Nadine écrivait une case, Osman confirmait, Dennis scannait une Rückgabe | `plan`, vue MA, `matverfolgung` | `PlanEdit` (`App.jsx:2600`) ; `SchichtBestaetigung.jsx:79` ; `MaterialMaBereich.jsx:155` | `ausstandMerken` | EXISTE |
 | **Trois files, trois comptes**, lues à l'écran | (Diagnose → Warteschlange) | aucun écran ; `ausstehendeFremdeKonten()` (`storage.js:533`) sans consommateur | idem | **MANQUE** |
 | Retour réseau : les trois files rejouent, une entrée chacune, dans l'ordre, blobs avant index | bandeau | `OfflineLeiste.jsx:97` « Jetzt senden » ; verrou `storage.js:620` | `ausstandSenden` | EXISTE |
 | **La session de Tobias meurt** pendant qu'il lit le TeamleiterBereich : écran de connexion immédiat, phrase claire | AuthGate | `AuthGate.jsx:214-217` `beiSitzungTot` → `setSession(null)` + `setInfo("Deine Sitzung ist abgelaufen …")` ; déclencheur au 1er 401 (`lib/sitzung-tot.js`) | `sitzungTotMelden` | EXISTE |
-| Wilfrid allume la **Globale Demo** ; trois personnes visitent 30 min | `diagnose` | `DiagnoseView.jsx:587` ; bandeau `App.jsx:1282` | `globalDemoAktivieren` | EXISTE |
+| Proprietaire allume la **Globale Demo** ; trois personnes visitent 30 min | `diagnose` | `DiagnoseView.jsx:587` ; bandeau `App.jsx:1282` | `globalDemoAktivieren` | EXISTE |
 | Extinction ; le **compteur réseau** montre zéro écriture réelle | — | aucun écran de compteur réseau (`lib/sentinelle.js` armé en `main.jsx:73`, non rendu) | `beobachteSchreiben` | **MANQUE** |
-| Wilfrid **restaure la photo A** ; ce qui est né après part ; le mois clos reste | `diagnose` | `DiagnoseView.jsx:766` ; date affichée `l.393` ; `backupWiederherstellen` (`backup.js:594`) remet les magasins vides à vide (`l.586`) | idem | EXISTE |
+| Proprietaire **restaure la photo A** ; ce qui est né après part ; le mois clos reste | `diagnose` | `DiagnoseView.jsx:766` ; date affichée `l.393` ; `backupWiederherstellen` (`backup.js:594`) remet les magasins vides à vide (`l.586`) | idem | EXISTE |
 | **Werksreset, motif « Ende Baustelle V10 »** | `diagnose` | `DiagnoseView.jsx:593` — boîte `l.546-552` **sans champ motif** ; `werksReset(akteur, rolle)` (`demo/global.js:411`) n'accepte pas de `grund` | `werksReset` | **MANQUE** |
 | Toast daté (jamais `backup:werksreset:latest`) | `diagnose` | `DiagnoseView.jsx:566-568` `werksresetToastZeile(photo, seit)` — mais la clé reste affichée en clair dans le Master-Schalter (`l.592`) | `lib/resetMeldung.js` | **PARTIEL** |
 | Restent barèmes, articles, véhicules, lits, Stammdaten ; partent plans, paies, LN, fichiers, mouvements, cloches, Abschlüsse | écrans métier | `demo/global.js:460-497` | `werksReset` | EXISTE |

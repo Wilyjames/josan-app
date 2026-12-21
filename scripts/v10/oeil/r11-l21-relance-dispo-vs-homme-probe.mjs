@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · SONDE l.21 (R11, Wortlaut 163) — la cloche DISPO nomme le motif
 //  exact « seit über 7 Tagen draußen (Einsatz läuft noch) », et la cloche
-//  PERSONNELLE d'Alex Nguefack (temoin T12-C, Einsatz encore ouvert) n'en
+//  PERSONNELLE d'le témoin (JOSAN_ZEUGE_R11) (temoin T12-C, Einsatz encore ouvert) n'en
 //  dit RIEN. Lecture seule, profil Administrator, aucun geste ecrit.
 //
 //  Le motif est celui de l'app, relu dans src cette nuit :
@@ -41,6 +41,9 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { ecran, klick, text, bild, stabil, schliessen, fehler } from "../fahrer.mjs";
+import { zeuge } from "../../privat/namen.mjs";
+//  16.11.2026 · NOMS-3f : le témoin vient de JOSAN_ZEUGE_R11, jamais du code.
+const ZEUGE = zeuge("JOSAN_ZEUGE_R11");
 
 // 03.09 — LES IMAGES S'ANCRENT AU DEPOT, JAMAIS A `process.cwd()`.
 // Lancee depuis C:/WINDOWS/system32 (le cas normal d'un tick), la sonde
@@ -113,10 +116,10 @@ try {
     await bild(join(TMP, "r11-l21-cloche-dispo.jpeg"), p);
   } finally { await fermerCloche(); }
 
-  // ---- 3. MITARBEITER-ANSICHT -> Alex Nguefack : sa cloche PERSONNELLE ----
+  // ---- 3. MITARBEITER-ANSICHT -> le témoin (JOSAN_ZEUGE_R11) : sa cloche PERSONNELLE ----
   R.clicMitarbeiterAnsicht = await klick("MITARBEITER-ANSICHT", { p });
   await stabil(p);
-  R.clicAlex = await klick("Alex Nguefack", { p });
+  R.clicAlex = await klick(ZEUGE, { p });
   await stabil(p);
   await bild(join(TMP, "r11-l21-alex-vue.jpeg"), p);
 

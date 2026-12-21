@@ -94,7 +94,7 @@ describe("K3 · « Beleg senden » ne se réarme pas sur un formulaire déjà pa
   });
   it("l'accusé d'écriture pose `gesendet`, et le bouton le lit", () => {
     expect(UPLOAD).toMatch(/quittiert = true;\s*setGesendet\(true\);/);
-    expect(UPLOAD).toMatch(/disabled=\{sendeKnopfGesperrt\(\{ busy, gesendet, fotos, betrag \}\)\}/);
+    expect(UPLOAD).toMatch(/disabled=\{sendeKnopfGesperrt\(\{ busy, gesendet, fotos, betrag \}\)( \|\| vorbereitung > 0)?\}/);   // HOTFIX TANKBELEG 07.12 : + l'attente de la préparation
   });
 });
 
@@ -117,7 +117,7 @@ describe("K5 · l'en-tête du Leitstand compte au singulier", () => {
     expect(leitstandKopfSatz({ offen: 0, belege: 0, zuordnung: 0, rueck: 0 }, tt)).toBe("Alles erledigt.");
   });
   it("KraftstoffLeitstand lit cette phrase", () => {
-    expect(LEIT).toMatch(/satz=\{leitstandKopfSatz\(/);
+    expect(LEIT).toMatch(/satz=\{(?:lt\.gelesen === false \? "—" : )?leitstandKopfSatz\(/);   // Z1 audit-fix 13.12 : non lu → « — »
     expect(LEIT).not.toContain('tt("Belege offen")}`');
   });
 });

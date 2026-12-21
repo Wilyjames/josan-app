@@ -451,3 +451,53 @@ describe("LAUF 4 · l'écran montre le quatrième état des colonnes (Wortlaut 5
   });
 
   });
+
+describe("LAUF 4 · l'écran dit POURQUOI une case n'est pas jouée (07.11.2026, K12)", () => {
+  // Le registre porte `warum` sur chaque « nicht gespielt » (register-spalten.mjs,
+  // warumOffen). L'écran le montre en infobulle et dans le détail ; il ne change
+  // ni la couleur ni le mot de l'état.
+  const WARTET = { stand: "nicht gespielt", warum: { art: "wartet", phase: "F", tage: ["2026-12-05"] } };
+  const SPIELBAR = { stand: "nicht gespielt", warum: { art: "nicht spielbar", grund: "non jouable à l'écran : porte x",
+    beweis: { geste: G1, datei: "BEWEIS-2026-11-26.jsonl", zeile: 7, statut: "SKIP" } } };
+  const OHNE_ZEILE = { stand: "nicht gespielt", warum: { art: "ohne Zeile", gesten: 4, beispiele: [G2], tage: ["2026-11-27"] } };
+  const KEIN = { stand: "nicht gespielt", warum: { art: "kein Geste" } };
+  const VERALTET = { stand: "nicht gespielt", warum: { art: "veraltet", beweis: { geste: G1, datei: "BEWEIS-2026-11-26.jsonl", zeile: 9 } } };
+  const abdeckung = () => {
+    const a = JSON.parse(JSON.stringify(BEISPIEL_ABDECKUNG));
+    a.zeilen[1].banc = OHNE_ZEILE;
+    a.zeilen[1].ecran = WARTET;
+    return a;
+  };
+
+  it("㉔ une fonction non jouée montre son motif, dans l'infobulle ET dans le détail, sans changer d'état", () => {
+    const h = html(createElement(SeitenAbdeckung, { abdeckung: abdeckung(), start: { detail: "lohn-alt" } }));
+    const alt = zeilenVon(h).find((z) => z.includes("Demo › Alt"));
+    expect(alt).toMatch(/data-spalte="ecran" data-stand="offen" title="[^"]*wartet auf Phase F[^"]*2026-12-05/);
+    expect(alt).toMatch(/data-spalte="banc" data-stand="offen" title="[^"]*4 Gesten ohne Beweiszeile[^"]*/);
+    const d = (h.match(/<div class="kf-item" data-funktion="lohn-alt">([\s\S]*?)<div class="tbl-wrap"/) || ["", ""])[1];
+    expect(d).toContain("wartet auf Phase F");
+    expect(d).toContain(G2);
+  });
+
+  it("㉕ les cinq motifs ont chacun leur phrase, et la phrase de la recette passe intacte", () => {
+    const gate = JSON.parse(JSON.stringify(BEISPIEL_GATE));
+    const c = gate.tore[2].kontrollen;
+    c["GOOD ACTOR"].ecran = SPIELBAR;
+    c["WRONG ACTOR"].ecran = KEIN;
+    c["CLOSED MONTH"].ecran = VERALTET;
+    c["MISSING REASON"].ecran = WARTET;
+    c["DOUBLE CLICK"].ecran = OHNE_ZEILE;
+    const h = html(createElement(GateSweep, { gate, start: { detail: C } }));
+    expect(h).toContain("nicht spielbar: non jouable à l&#x27;écran : porte x");
+    expect(h).toContain("BEWEIS-2026-11-26.jsonl:7");
+    expect(h).toContain("keine Geste des Drehbuchs");
+    expect(h).toContain("Beweis veraltet");
+    expect(h).toContain("wartet auf Phase F");
+    expect(h).toContain("4 Gesten ohne Beweiszeile");
+    // l'état ne bouge pas : toujours « nicht gespielt »
+    const z = zaehleTore(gate.tore, gate.kontrollen, "ecran");
+    expect(z.gruen + z.rot + z.blockiert).toBe(zaehleTore(BEISPIEL_GATE.tore, BEISPIEL_GATE.kontrollen, "ecran").gruen
+      + zaehleTore(BEISPIEL_GATE.tore, BEISPIEL_GATE.kontrollen, "ecran").rot
+      + zaehleTore(BEISPIEL_GATE.tore, BEISPIEL_GATE.kontrollen, "ecran").blockiert);
+  });
+});

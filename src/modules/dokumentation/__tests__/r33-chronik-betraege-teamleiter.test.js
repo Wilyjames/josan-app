@@ -83,15 +83,15 @@ describe("R33 · Mitarbeiter-Chronik : ce qui manque se nomme, le nom se lit", (
   const datum = isoDay(new Date());
   it("la chronique du Teamleiter nomme la personne et se dit complète — elle l'est", async () => {
     const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum,
-      drole: "teamleiter", akteur: "Tom", fokus: "Dorian Hellmann" });
+      drole: "teamleiter", akteur: "Tom", fokus: "Enno Sandmark" });
     const h = r.buch.hinweise.join(" ");
-    expect(h, "le nom de la personne").toContain("Mitarbeiter-Chronik — Dorian Hellmann:");
+    expect(h, "le nom de la personne").toContain("Mitarbeiter-Chronik — Enno Sandmark:");
     expect(h, "aucune Abteilung absente").not.toMatch(/Nicht enthalten:/);
   }, 240000);
 
   it("un livre qui tombe se nomme toujours (constructeur)", async () => {
     const { mitarbeiterChronik } = await import("../buecher/mitarbeiter.js");
-    const { buch } = mitarbeiterChronik({ name: "Dorian Hellmann", buecher: {}, labels: {},
+    const { buch } = mitarbeiterChronik({ name: "Enno Sandmark", buecher: {}, labels: {},
       fehlend: [{ id: "lohn", label: "Lohnbuchhaltung", grund: "x" }] }, { spanne: { von: datum, bis: datum } });
     const h = buch.hinweise.join(" ");
     expect(h).toMatch(/Nicht enthalten:.*Lohnbuchhaltung/);

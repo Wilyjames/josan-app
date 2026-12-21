@@ -4,8 +4,9 @@
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
 import { mailGleich, kontoDerAdresse } from "../../modules/verwaltung/einladung.js";
+import { kontoFixPerMail, lebendeIds } from "../../modules/stammdaten/kontoFix1208.js";   // M3 konto-fix 1208 : la ligne lit aussi les fiches vivantes (B2)
 
-const accOf = (konten) => ausfuehren(`${zeile("const accOf=(m)=>kontoDerAdresse(")}\nreturn accOf;`, { konten, mailGleich, kontoDerAdresse });
+const accOf = (konten) => ausfuehren(`${zeile("const accOf=(m)=>kontoDerAdresse(")}\nreturn accOf;`, { konten, mailGleich, kontoDerAdresse, kontoFixPerMail, lebendeIds, sd: { mitarbeiter: [] } });
 const KONTO = { id: "k-1", role: "mitarbeiter", mitarbeiter_id: null, email: "anna@probe.example" };
 
 describe("R29A-6 — accOf retrouve le compte invité malgré espace et casse", () => {

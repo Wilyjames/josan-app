@@ -30,6 +30,9 @@ describe("MA-App v19 · Hinweise unter « Zeiten erfassen »", () => {
     expect(satz).toContain("ab 5 Std. → 30 Min.");
     expect(maIstHinweise({}, "2026-11-20")[1]).not.toContain("ab 5 Std.");
   });
+  it("l'épingle du libellé (P104, ORDRES-LOT-16 l.194, preuves-k4 ma-v19-T3) : « mehr als 6 Std. → 30 Min. » pour une Schicht de novembre", () => {
+    expect(maIstHinweise({}, "2026-11-20")[1]).toContain("mehr als 6 Std. → 30 Min.");
+  });
   it("mutant « seuils bruts » : afficher PAUSENREGEL brut (ab 5/9/10) est attrapé", () => {
     const brut = "Pausen laut Pausenregel (Stammdaten, einstellbar): ab 5 Std. → 30 Min., ab 9 Std. → 45 Min., ab 10 Std. → 60 Min.";
     const faux = DAUER.map((h) => annonce(brut, h));

@@ -44,7 +44,7 @@
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import { spawnSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { createServer } from "node:http";
 import { execPath } from "node:process";
 import { join, dirname } from "node:path";
@@ -279,7 +279,7 @@ describe("le cablage de porte.mjs (lecture — porte.mjs ne s'importe pas)", () 
 // ============================================================
 import { createServer as tcpServer } from "node:net";
 import { spawn } from "node:child_process";
-import { readdirSync } from "node:fs";
+const { readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 
 const { portFrei, lebtNoch, solNehmen } = await import("../../scripts/v10/porte/baumbewegung.mjs");
 const schlaf = (ms) => new Promise((res) => setTimeout(res, ms));

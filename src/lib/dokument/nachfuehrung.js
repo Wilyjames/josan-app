@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · Wortlaut 452 : LA CHECKLISTE ET LA KONTROLLE SUIVENT LE PLAN.
 //  « c est le dernier etat de modification qui est reel et tout doit se
-//  recalculer » (Wilfrid, 08.10.2026, 0 h 34).
+//  recalculer » (Proprietaire, 08.10.2026, 0 h 34).
 //
 //  LE DERNIER ÉTAT DATÉ N'EST PAS DÉCIDÉ ICI. La fonction unique des trois
 //  documents est `dokumentLetzterStand` (lib/lnwStand.js, lot 410) ; ce

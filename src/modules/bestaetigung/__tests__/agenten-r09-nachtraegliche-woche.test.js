@@ -23,7 +23,7 @@
 //  Einsätze sortent de `weekEinsaetze`, et l'écriture est relue dans MEM.
 //
 //  ------------------------------------------------------------
-//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LE VERROU EST POSÉ.
+//  02.09.2026 — DÉCISION DE PROPRIETAIRE, LES 245 : LE VERROU EST POSÉ.
 //
 //  Il est posé À LA PORTE — `wocheBestaetigen.pruefen` (befehle.js) —, très
 //  exactement là où la porte UNITAIRE porte déjà le §3.4 (befehle.js
@@ -52,7 +52,7 @@ import { wocheBestaetigen as wocheBefehl } from "../befehle.js";
 import { sKey, wKey, schnappschuss, selbstAntwortErlaubt, schichtEnde, faelligeVon, wochenStatus,
   rueckwirkendeFaellige, schichtEndeAusSnap } from "../logic.js";
 
-const MA = "Bertil Bornemann";
+const MA = "Joris Fernbach";
 
 /** Semaine du lundi 03.08.26 : UNE Schicht le mercredi 07:00-15:00. */
 function KW32() {

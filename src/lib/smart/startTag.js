@@ -19,10 +19,10 @@
 //  NICHT GELESEN ⇒ KEINE ZAHL (null), nie eine erfundene « 0 ». Ohne React,
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../woche.js";
+import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
-import { istKeinName } from "../dispo/wocheErsetzenPlan.js";
+import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const hm = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); return m ? `${m[1].padStart(2, "0")}:${m[2]}` : ""; };
@@ -65,7 +65,7 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
     const [v, b] = splitUhrzeit(e.uhrzeit);
     const k = e.nacht ? `gestern:${e.block}` : `${e.block}`;
     const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
-      von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [] };
+      von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [], ...(e.nurPersonen ? { ohneUhrzeit: true } : {}) };   // HOTFIX 1119 : posé seulement sous AN
     g.leute += 1;
     if (e.unbestaetigt) g.unbestaetigt += 1;
     g.namen.push(txt(e.name));
@@ -88,7 +88,8 @@ const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDa
  *  Tages `tagIndex` der Woche, die stattfinden (nicht storniert, kein Ausfall) und eine Person tragen. */
 export function heuteEinsaetze(week, tagIndex) {
   if (!week) return [];
-  return weekEinsaetze(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
+  // HOTFIX 1119 : `weekEinsaetzeSichtbar` = `weekEinsaetze` sous AUS ; sous AN, aussi les personnes d'un jour sans heure (`nurPersonen`).
+  return weekEinsaetzeSichtbar(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
 }
 /** P071-2 — die Nachtschichten von GESTERN (Ende nach Mitternacht), die um `now` noch laufen, mit `nacht: true`. */
 function nachtVonGestern(weeks, now) {
@@ -160,7 +161,7 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
     verb: ms ? (tut("msgs") ? "Mitarbeiter-Nachrichten beantworten" : "Ungelesene Mitarbeiter-Nachrichten") : "Alle Mitarbeiter-Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
-  return out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r);
+  return ungelesenMarkieren(out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r), [[bestaetigung, "unbest"], [ln, "ln"], [an, "antr"], [ms, "msgs"]].filter(([v, t]) => v == null && darf(t)).map(([, t]) => t));
 }
 
 /** « in 1 Std 20 Min », « läuft seit 40 Min », « morgen », « in 3 Tagen » (Ortszeit). */

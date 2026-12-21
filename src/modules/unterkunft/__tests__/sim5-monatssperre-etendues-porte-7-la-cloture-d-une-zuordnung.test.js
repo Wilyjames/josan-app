@@ -113,14 +113,18 @@ describe("SIM5 O6 — étendues porte ⑦ : clôturer une Zuordnung demande le v
     expect(relu.beendetVorherBis, "et aucune reserve n'a ete posee").toBeUndefined();
   });
 
-  it("③ ALLONGER : un AOÛT clos refuse aussi — la clôture peut faire NAÎTRE des nuits", async () => {
+  it("③ ALLONGER n'existe plus (aup-uk-04) : la clôture d'une ligne expirée ne fait pas NAÎTRE des nuits", async () => {
     const u = await haus("Lindenweg");
     const zId = await affectation(u.id, "2026-06-01", "2026-07-10");
     await clore("2026-08");
     await ouverts("2026-06", "2026-07", "2026-09");
+    // AUDIT 1111 · aup-uk-04 (M1.ba-06, 11.11.2026) — DÉCISION : « beenden » ne PROLONGE plus une ligne
+    // déjà expirée (un mois de loyer naissait du bouton « beenden »). Rien ne naît en août : la clôture
+    // garde le terme du 10.07, le mois clos n'est donc pas touché et rien n'a à être refusé.
     const f = await refus(() => Z.beenden(zId, "2026-09-10", AKTEUR, "x"));
-    expect(f, "des nuits naissaient en aout : la cloture doit etre refusee").toBeTruthy();
-    expect(String(f && f.message)).toContain("2026-08");
+    expect(f, "rien ne naît : pas de refus").toBeFalsy();
+    const nach = (await Z.liste()).find((x) => x.id === zId);
+    expect(nach.bis, "le terme d'avant reste").toBe("2026-07-10");
   });
 
   it("④ LA FIN OUVERTE : les nuits perdues vont jusqu'à MAINTENANT, et un AOÛT clos refuse", async () => {

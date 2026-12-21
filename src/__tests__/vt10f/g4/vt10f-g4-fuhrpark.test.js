@@ -16,6 +16,7 @@
 //  dépendre d'un semis non garanti pour ce module). À corriger si l'API
 //  définitive diverge (étape 2 du contrat).
 // ============================================================
+import "../../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
@@ -181,7 +182,7 @@ describe("③ Fuhrpark · Übergabe — le protocole signé, aller puis retour",
     // (self-service, sans le Fuhrpark-Manager) et la voiture changeait de main
     // au dossier » : l'homme qui scanne n'a pas de profil Dispo, donc la garde
     // de domaine (lib/torwache.js, 17.09) se tait pour lui — et c'est bien la
-    // règle de Wilfrid, « seul le conducteur courant ou le rôle Fuhrpark »,
+    // règle de Proprietaire, « seul le conducteur courant ou le rôle Fuhrpark »,
     // qui doit l'arrêter.
     await expect(alsAkteur({ name: "VT10F-G4 Tiers", drole: "mitarbeiter" },
       () => fuhrparkRepository.protokollAnlegen({

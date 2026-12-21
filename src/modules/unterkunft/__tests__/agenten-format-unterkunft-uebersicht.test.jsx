@@ -1,6 +1,6 @@
 // ============================================================
 //  04.09.2026 · FORMATAGE — « UNTERKUNFT ▸ ÜBERSICHT : LES DASHBOARDS
-//  DOIVENT ÊTRE MIEUX FORMATÉS, AINSI QUE LES TEXTES » (Wilfrid, 17 h 20).
+//  DOIVENT ÊTRE MIEUX FORMATÉS, AINSI QUE LES TEXTES » (Proprietaire, 17 h 20).
 //
 //  Mesuré en production, capture du 04.09 à 17 h 20 :
 //

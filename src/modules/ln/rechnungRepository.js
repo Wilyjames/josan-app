@@ -23,6 +23,8 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
+import { rechnungLnPflichtPruefen, rechnungLnPflichtOhne, kastenLesbar, R9_TEXT } from "./rechnungLnPflicht.js"; import { lnAuditFixAn } from "./auditFix1208.js";   // M3 AUDIT C7/C10   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
+import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS, bezahltUebernehmen } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -169,6 +171,8 @@ function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: ["projekte", "lv-rechnungen"] }); queryClient.invalidateQueries({ queryKey: ["projekte", "lv-cockpit"] }); } catch { /* hors React */ }
 }
 
+/** M3 AUDIT C7 : les documents (LN numérique / Büro / papier) pour R9 — lus seulement sous db:pflichten (rechnungLnPflicht.js). */
+const dokLesenR9 = async () => (await import("../../lib/dokument/ablage.js")).dokumentAblage.liste();
 const _rechnungRepositoryRoh = {
   /** Map d'audit des Zuordnungen confirmées. */
   async list() { return sGet(RECHNUNG_ZUORDNUNG_KEY, {}); },
@@ -203,13 +207,14 @@ const _rechnungRepositoryRoh = {
     // les deux chemins répondent désormais la même chose.
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
-      && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
+      && String(altBest.betrag) === String(betrag) && (!(zrVon || zrBis) || (String(altBest.zr_von ?? "") === String(zrVon || "") && String(altBest.zr_bis ?? "") === String(zrBis || "")))) return { zuordnung: z, rec: altBest };   // M10-B2 (04.12) : une période passée et corrigée EST un changement (comme zeitraumZuordnen, MOD-LN 1111 · 14) ; sans période passée : comme hier
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
+    await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9);   // M3 AUDIT C7 : un LN de la Dokumentenablage accepté au Postfach couvre son Kasten   // T38 · R9 : interrupteur AUS = rien ne change
     const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
-      bestaetigt: true, manuell: !!manuell,
+      bestaetigt: true, manuell: !!manuell, ...bezahltUebernehmen((z || {})[key], nr),   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     if (zrVon || zrBis) { rec.zeitraum = true; rec.zr_von = zrVon || null; rec.zr_bis = zrBis || null; }
@@ -257,12 +262,19 @@ const _rechnungRepositoryRoh = {
     if (alleDa) return { zuordnung: z };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Les Kästen du lot sont ceux dont un jour tombe dans [von, bis] : ses mois suffisent.
+    let ohneLn = [];   // M3 AUDIT C10 (clé ln:audit_fix_1208) : AN, les Kästen couverts se facturent, les autres sont NOMMÉS (titre, semaine, Kasten) ; AUS : le lot entier, ou rien, comme hier
+    if (lnAuditFixAn()) {
+      ohneLn = await rechnungLnPflichtOhne(keys, async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9);
+      const namen = ohneLn.map((k) => kastenLesbar(k, baustellen[keys.indexOf(k)]));
+      if (ohneLn.length && ohneLn.length === keys.length) throw Object.assign(new Error(`${R9_TEXT}: ${namen.join(" · ")}`), { code: "R9_OHNE_LN", kaesten: ohneLn });
+      if (ohneLn.length) { const raus = new Set(ohneLn); baustellen = baustellen.filter((_, i) => !raus.has(keys[i])); keys = keys.filter((k) => !raus.has(k)); }
+    } else await rechnungLnPflichtPruefen(keys, async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9);   // T38 · R9 : le lot entier, ou rien
     const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
     for (const key of keys) {
-      neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
+      neu[key] = { ...bezahltUebernehmen((z || {})[key], nr), nr, betrag: betrag == null ? null : betrag, bestaetigt: true,   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
         ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts,
         ...(zuZeitraum.length ? { nach_abschluss: zuZeitraum } : {}) };
@@ -279,7 +291,7 @@ const _rechnungRepositoryRoh = {
     await meldeZuordnung({ key: perAnr ? `anr|${clean(anr)}` : `zeitraum|${nr}`,
       nr, betrag, baustelle: namen.join(" · "), akteur });
     invalidate();
-    return { zuordnung: neu };
+    return ohneLn.length ? { zuordnung: neu, ohneLn } : { zuordnung: neu };
   },
 
   /** Refus explicite d'un Vorschlag auto (Wortlaut : « le ln manager doit
@@ -370,10 +382,38 @@ const _rechnungRepositoryRoh = {
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_zuordnung_aufgehoben", akteur, ref: key,
-      grund: clean(grund), details: { baustelle, ...(clean(nr) || clean(alt.nr) ? { nr: clean(nr) || clean(alt.nr) } : {}), ...vermerk(zuAuf, "aufgehoben") } });
+      grund: clean(grund), details: { baustelle, ...(clean(nr) || clean(alt.nr) ? { nr: clean(nr) || clean(alt.nr) } : {}), ...vermerk(zuAuf, "aufgehoben"), ...(lnAuditFixAn() && clean(alt.bezahltAm) ? { bezahltAm: clean(alt.bezahltAm), bezahlt_entfernt: true } : {}) } });   // M3 AUDIT C23 (clé ln:audit_fix_1208) : le Zahlungseingang qui part avec la Zuordnung est NOMMÉ au Verlauf
+    invalidate();
+    return lnAuditFixAn() && clean(alt.bezahltAm) ? { zuordnung: neu, bezahltEntfernt: clean(alt.bezahltAm) } : { zuordnung: neu };
+  },
+
+  /** @rueckweg — 14.11.2026 · TRAIN 41 · P3 P40, part ln (F-PLAN-08, audit plan
+   *  11.11 ; reprise de m2/fix-plan-1111 d438e14fbe). Le retour arrière de
+   *  `rechnungZuordnenMitPlan` quand le plan refuse ré-`bestaetigen`ait : sans
+   *  Zeitraum (zeitraum / zr_von / zr_bis), signé de l'acteur courant, avec une
+   *  seconde cloche. Ici l'état d'AVANT revient tel quel (auteur, ts, Zeitraum,
+   *  nach_abschluss) ; le journal dit le retour, sous qui l'a fait ; aucune
+   *  cloche (rien de neuf n'est attribué). `vorher` absent : la clé part.
+   *  Appelé seulement sous l'interrupteur ln:rechnung_rueckweg (AUS par défaut). */
+  async zuruecksetzen({ key, vorher = null, akteur, baustelle, grund = "", tage = null }) {
+    // GATE SWEEP ⑤ « MISSING REASON » (14.11.2026, registre du 41) — LE MOTIF EST
+    // OBLIGATOIRE, comme chez `ablehnen` (l.298) et `aufheben` (l.364) du même
+    // magasin. Il manquait ici seul, et le Verlauf recevait alors `grund: ""` :
+    // un retour arrière muet, impossible à relire six mois plus tard. Le seul
+    // appelant vivant en donne déjà un (rechnungInsPlan.js : « Plan nicht
+    // gespeichert: … »), donc rien ne se ferme qui était ouvert.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 28.10.2026 · erlaubt, aber verfolgt : le mois clos du Kasten (et du Zeitraum d'avant) se note.
+    const zu = await geschlosseneMonate(...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage));
+    const neu = { ...(z || {}) };
+    if (vorher) neu[key] = vorher; else delete neu[key];
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_zuordnung_zurueckgesetzt", akteur, ref: key, grund: clean(grund),
+      details: { baustelle, ...(vorher && clean(vorher.nr) ? { nr: clean(vorher.nr) } : {}), ...vermerk(zu, "wiederhergestellt") } });
     invalidate();
     return { zuordnung: neu };
-  },
+  }, /** L3 v2 (C12) — le Zahlungseingang d'une Rechnung (toutes ses lignes confirmées) ; datum "" le retire. AUS : refusé. */ async bezahltSetzen({ nr, datum = "", akteur = "", baustelle = "" } = {}) { if (!rechnungBezahltAn()) throw new Error(BEZAHLT_AUS); const r = bezahltAnwenden(await sGet(RECHNUNG_ZUORDNUNG_KEY, {}), { nr, datum, akteur }); await sSet(RECHNUNG_ZUORDNUNG_KEY, r.zuordnung); try { await logEreignis({ aktion: r.datum ? "rechnung_bezahlt" : "rechnung_bezahlt_zurueck", akteur, ref: clean(nr), details: { nr: clean(nr), datum: r.datum || null, anzahl: r.anzahl, baustelle } }); } catch (e) { console.warn("[ln] Verlauf Zahlungseingang", e); } invalidate(); return r; },   /* M3 AUDIT C12 : le paiement est ÉCRIT — une trace qui échoue ne le fait plus passer pour un échec, et l'écran se rafraîchit */
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
@@ -405,3 +445,14 @@ function h3ZweifelVermerk(monate) {
   return u.length ? { monatUnlesbar: u, stand: MONAT_UNLESBAR } : {};
 }
 
+// 14.11.2026 · TRAIN 41 · P3 P40 (part ln) — INTERRUPTEUR AUS par défaut :
+// `read_from["ln:rechnung_rueckweg"] = "an"`. À AUS, le retour arrière d'hier
+// (ré-bestaetigen) ; à AN, `zuruecksetzen` rend l'état d'avant tel quel.
+export const LN_RECHNUNG_RUECKWEG_SCHALTER = "ln:rechnung_rueckweg";
+let RUECKWEG_ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnRechnungRueckwegSetzen(an) { RUECKWEG_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnRechnungRueckwegAn() {
+  if (RUECKWEG_ERZWUNGEN !== undefined) return RUECKWEG_ERZWUNGEN;
+  try { return schalterAn(LN_RECHNUNG_RUECKWEG_SCHALTER) === true; } catch { return false; }
+}

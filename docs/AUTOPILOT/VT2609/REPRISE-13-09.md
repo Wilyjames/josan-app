@@ -20,7 +20,7 @@ inchangé : aucune régression d'affichage.
 
 ## RIEN N'A ÉTÉ EFFACÉ, ET RIEN NE DOIT L'ÊTRE
 
-Ordre de Wilfrid du 13.09 : ne pas effacer les données de test. Aucune porte de
+Ordre de Proprietaire du 13.09 : ne pas effacer les données de test. Aucune porte de
 suppression n'a été actionnée de la journée. Les quatre écritures posées sont
 toutes réversibles et tracées :
 

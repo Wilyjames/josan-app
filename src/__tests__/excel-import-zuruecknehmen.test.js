@@ -4,7 +4,7 @@
 //
 //  UNIT : signature d'une semaine, plan du retrait, refus, photo, Verlauf.
 //  KETTE : le monde mesuré en production le 16.09 (forme réduite) traverse
-//  le plan de bout en bout — par DÉFAUT (l'ordre de Wilfrid) les deux
+//  le plan de bout en bout — par DÉFAUT (l'ordre de Proprietaire) les deux
 //  semaines sont vidées, l'entrée d'import retirée, les rappels et retours
 //  WhatsApp de ces semaines partis ; sous --wiederaufbau, 07.09 revient du
 //  classeur du 14.09, le témoin 31.08 est relu identique, et 07.09 garde ses
@@ -37,8 +37,8 @@ const MONDAY_1409 = "2026-09-13T22:00:00.000Z";
 const IMPORT_ALT = { name: "JOSAN_Einsatzplanung_DB_Import.xlsx", ts: "2026-09-14T07:42:56.564Z", n: 2 };
 const IMPORT_NEU = { name: IMPORT_NAME, ts: IMPORT_TS, n: 2 };
 
-const ZEUGE_BLOCKS = [kasten({ titel: "Neckargemünd", zeilen: [excelZeile("Yannick Ngomo Fongang")] }), kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Reza Ansari"), excelZeile("Timon Neuber")] })];
-const AUFBAU_0709 = wocheObj("07.09-13.09.26", MONDAY_0709_DATEI, [kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Dorian Hellmann")] }), kasten({ titel: "Koblenz", zeilen: [excelZeile("Emmanuel Waffo"), excelZeile("Reza Ansari")] })]);
+const ZEUGE_BLOCKS = [kasten({ titel: "Neckargemünd", zeilen: [excelZeile("Yannick Ngomo Fongang")] }), kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Reza Ansari"), excelZeile("Linus Tannreich")] })];
+const AUFBAU_0709 = wocheObj("07.09-13.09.26", MONDAY_0709_DATEI, [kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Enno Sandmark")] }), kasten({ titel: "Koblenz", zeilen: [excelZeile("Emmanuel Waffo"), excelZeile("Reza Ansari")] })]);
 
 function weltGemessen() {
   return {
@@ -46,7 +46,7 @@ function weltGemessen() {
     wochen: {
       "31.08-06.09.26": woche("31.08-06.09.26", MONDAY_3108, ZEUGE_BLOCKS),
       "07.09-13.09.26": woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), excelZeile("Ansari")] }), kasten({ titel: "Main KORIDOR", zeilen: [excelZeile("Behzad")] })]),
-      "14.09-20.09.26": woche("14.09-20.09.26", MONDAY_1409, [kasten({ titel: "Friedrichshafen", zeilen: [excelZeile("Timon Neuber")] })]),
+      "14.09-20.09.26": woche("14.09-20.09.26", MONDAY_1409, [kasten({ titel: "Friedrichshafen", zeilen: [excelZeile("Linus Tannreich")] })]),
     },
     stammdaten: { verbrauch: 8, preis: 2, mitarbeiter: [{ id: "reza-ansari", name: "Reza Ansari" }], imports: [IMPORT_ALT, IMPORT_NEU], kunden: ["InfraGo"] },
     sidecars: {
@@ -76,7 +76,7 @@ describe("ce qui est nommé d'avance", () => {
 
 describe("wochenSignatur — la semaine telle que le magasin la stocke", () => {
   it("compte Kasten, lignes, cellules nommées, et les identifiants posés par l'écran", () => {
-    const s = wochenSignatur(woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), schirmZeile("Timon Neuber", "timon-neuber")] })]));
+    const s = wochenSignatur(woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), schirmZeile("Linus Tannreich", "linus-tannreich")] })]));
     expect(s).toMatchObject({ lesbar: true, kaesten: 1, zeilen: 2, zellen: 2, mitId: 1, tag: "07.09-13.09.26", monday: MONDAY_0709_HEUTE });
   });
   it("une semaine vide se lit : zéro Kasten, lisible", () => {
@@ -94,7 +94,7 @@ describe("wochenSignatur — la semaine telle que le magasin la stocke", () => {
   });
 });
 
-describe("rueckbauPlan — KETTE par DÉFAUT : l'ordre de Wilfrid, les deux semaines vidées", () => {
+describe("rueckbauPlan — KETTE par DÉFAUT : l'ordre de Proprietaire, les deux semaines vidées", () => {
   const plan = rueckbauPlan(weltGemessen());
   it("ne refuse rien, et ne relit pas le témoin (rien n'est reconstruit)", () => {
     expect(plan.verweigert).toEqual([]);
@@ -218,7 +218,7 @@ describe("rueckbauPlan — les refus, et un seul suffit à ne rien écrire", () 
   });
   it("une cellule avec identifiant Mitarbeiter dans la base : quelqu'un a travaillé dans l'app depuis", () => {
     const w = weltGemessen();
-    w.wochen["14.09-20.09.26"] = woche("14.09-20.09.26", MONDAY_1409, [kasten({ zeilen: [schirmZeile("Timon Neuber", "timon-neuber")] })]);
+    w.wochen["14.09-20.09.26"] = woche("14.09-20.09.26", MONDAY_1409, [kasten({ zeilen: [schirmZeile("Linus Tannreich", "linus-tannreich")] })]);
     const plan = rueckbauPlan(w);
     expect(plan.verweigert.join(" ")).toMatch(/14\.09-20\.09\.26 : 1 cellule/);
     expect(plan.schreiben).toEqual({});
@@ -271,9 +271,9 @@ describe("la photo, le Verlauf, les drapeaux", () => {
       schluessel: { "plan:week:07.09-13.09.26": { value: "{…}", version: 24 }, "app:stammdaten": { value: "{}", version: 2092 } } });
     expect(() => photoBauen({ welt: "prod", grund: "t", schluessel: ["state:x"], gelesen })).toThrow(/state:x n'a pas été lue/);
   });
-  it("l'entrée du Verlauf a la forme de logEreignis, acteur Wilfrid, domaine plan", () => {
+  it("l'entrée du Verlauf a la forme de logEreignis, acteur Proprietaire, domaine plan", () => {
     const e = verlaufEintrag({ aktion: "excel_import_zurueckgenommen", ref: IMPORT_NAME, details: { tags: TAGS }, vorher: 58, nachher: 0, grund: "ordre", jetzt: new Date("2026-09-16T21:00:00Z"), id: "x" });
-    expect(e).toEqual({ id: "x", ts: "2026-09-16T21:00:00.000Z", domaene: "plan", aktion: "excel_import_zurueckgenommen", akteur: "Wilfrid",
+    expect(e).toEqual({ id: "x", ts: "2026-09-16T21:00:00.000Z", domaene: "plan", aktion: "excel_import_zurueckgenommen", akteur: "Proprietaire",
       rolle: "Werkzeug · excel-import-zuruecknehmen", vorher: 58, nachher: 0, grund: "ordre", ref: IMPORT_NAME, details: { tags: TAGS }, demo: false });
   });
   it("la fenêtre vive du journal garde les 500 dernières et rend le débordement", () => {

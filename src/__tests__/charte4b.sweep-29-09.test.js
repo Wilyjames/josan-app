@@ -39,7 +39,7 @@
 //  matche VRAIMENT l arborescence rendue. Une regle juste sur un selecteur
 //  que personne ne porte ne corrige rien.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
@@ -239,7 +239,7 @@ function jeton(nom, theme) {
 /** Les surfaces opaques de chaque theme. Chacune est VERIFIEE presente dans
  *  la feuille par le premier test : une liste qui derive ne garde rien. */
 const SURFACES = {
-  hell: ["#F6F4EE", "#FFFFFF", "#F8EFD8", "#EEEAE1", "#F7F1E3"], // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé »)
+  hell: ["#F6F4EE", "#FFFFFF", "#F8EFD8", "#EEEAE1", "#F7F1E3"], // palette canvas v32 validée par Proprietaire le 05.11.2026 (« uniquement ce que j'ai validé »)
   dunkel: ["#1B222D", "#151B24", "#141922", "#10151D", "#232C39", "#28323F"],
 };
 
@@ -348,7 +348,7 @@ describe("UNIT · ecart 2 — le contraste, et le mode sombre complet (222 ecran
       expect(contraste(or, fond), or + " sur " + fond).toBeGreaterThanOrEqual(4.5);
     }
     // Le logo, les liseres et les degrades gardent l or de la maison.
-    // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : l or de la marque est #C9A44C.
+    // palette canvas v32 validée par Proprietaire le 05.11.2026 (« uniquement ce que j'ai validé ») : l or de la marque est #C9A44C.
     expect(C.prim).toBe("#C9A44C");
     expect(css).toContain("#C9A44C");
   });
@@ -570,9 +570,25 @@ describe("UNIT · ce que la charte interdit par ailleurs", () => {
   });
 
   it("un jeton de texte ne sert jamais a peindre autre chose que du texte", () => {
+    // 30.11.2026 · TRIAGE — UN ALIAS N EST PAS UNE PEINTURE, SON USAGE L EST.
+    // La couche --tbd-* du Tagesbericht (design3, cle tagesbericht:design)
+    // nomme ses jetons (--tbd-muted:var(--tx-muted)) : la declaration d un
+    // alias ne peint rien, mais l alias PORTE le jeton de texte partout ou on
+    // l emploie. La regle suit donc les alias, de proche en proche (--tbm-c,
+    // --tb7-j…), et juge chaque PEINTURE : une propriete reelle autre que
+    // color qui lit le jeton, directement ou par un alias, est fautive. Avant,
+    // le banc ne voyait que la declaration de l alias et laissait passer les
+    // 18 bordures, fonds et marques peints au gris de texte par son biais.
+    const porteurs = new Set(["--tx-body", "--tx-muted", "--tx-gold"]);
+    const lit = (v) => [...porteurs].some((a) => v.includes("var(" + a + ")") || v.includes("var(" + a + ","));
+    for (let neu = true; neu;) {
+      neu = false;
+      racine.walkDecls((d) => { if (d.prop.startsWith("--") && !porteurs.has(d.prop) && lit(d.value)) { porteurs.add(d.prop); neu = true; } });
+    }
+    expect(porteurs.size).toBeGreaterThan(3);   // temoin : les alias de la couche --tbd-* sont bien vus
     const fautives = [];
     racine.walkDecls((d) => {
-      if (/var\(--tx-(body|muted|gold)\)/.test(d.value) && d.prop.toLowerCase() !== "color") {
+      if (!d.prop.startsWith("--") && lit(d.value) && d.prop.toLowerCase() !== "color") {
         fautives.push(d.prop + ":" + d.value + " dans " + d.parent.selector.slice(0, 50));
       }
     });

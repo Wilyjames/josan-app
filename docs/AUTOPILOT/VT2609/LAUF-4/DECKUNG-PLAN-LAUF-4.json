@@ -44,7 +44,7 @@
   "R3 Une lecture couvre la vue ou l'onglet nommé par son schirm, l'écran P5 et le composant qui portent son anker. Une fonction ne se couvre jamais par l'ancre d'une lecture : seulement par le deckt du geste qui la joue.",
   "R4 Un geste couvre une colonne quand ce côté n'est pas déclaré ou l'est par { spielbar: true } ; toute autre forme (false, spielbar en texte) ne la couvre pas et se nomme comme une faute.",
   "R5 Familles déduites : un module quand toutes ses portes non exclues sont couvertes ; un couple profil et menu quand ce profil y joue un geste « ok » (sa porte, une vue de son deckt, une vue qu'il lit lui-même) ou y lit, ou qu'un geste converti de ses renvois v3 le joue ; une tâche quand un geste de ce profil la nomme (aufgabe) ou vient de ses renvois v3 ; un refus relevé quand ce profil essaie la porte, attend « refus » et nomme WRONG ACTOR ; un compte quand il joue ; un jour quand ses gestes stoerung touchent au moins trois lieux de l'inventaire ou du Gate Sweep ; chaque jour ouvré et chaque profil quand ce profil y joue en acteur.",
-  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée par Wilfrid et datée."
+  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée par Proprietaire et datée."
  ],
  "familien": {
   "funktion": {"gesamt":767,"ausgeschlossen":187,"banc":569,"ecran":497,"beide":497,"trous":83},
@@ -6802,13 +6802,13 @@
   {
    "key": "klausel:210",
    "klasse": "prozedur",
-   "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
+   "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE PROPRIETAIRE. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
    "motif": "remet à zéro le sol de test du staging, avec sauvegarde relue et conditions du semis"
   },
   {
    "key": "klausel:210bis",
    "klasse": "prozedur",
-   "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
+   "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de Proprietaire (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
    "motif": "consigne une faute de procédure du semis et la leçon sur l'arrêt des processus"
   },
   {
@@ -6892,7 +6892,7 @@
   {
    "key": "klausel:288",
    "klasse": "prozedur",
-   "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
+   "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de Proprietaire était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
    "motif": "Fixe la nature du travail : réformes à mesurer, aucune déclaration. Aucun comportement précis de l'app."
   },
   {
@@ -6946,7 +6946,7 @@
   {
    "key": "klausel:301",
    "klasse": "prozedur",
-   "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
+   "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE PROPRIETAIRE ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
    "motif": "Délègue décisions et commandes PowerShell à la fenêtre 1, corrige le moyen des agents. Rien dans l'app."
   },
   {
@@ -7017,11 +7017,11 @@
    "titel": "CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT SE FAIT JUSQU'À LA FIN, RIEN N'ÉCRASE LE TRAVAIL D'UNE AUTRE, ET UNE FENÊTRE ACTIVE SANS TRAVAIL REÇOIT UNE PART DE CE QUI RESTE.",
    "motif": "règle la coordination des fenêtres, arbres, branches et chaîne unique. Rien dans l'app"
   },
-  {"key":"klausel:388","klasse":"prozedur","titel":"WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.","motif":"règle la conduite du travail pendant le sommeil de Wilfrid. Rien dans l'app"},
+  {"key":"klausel:388","klasse":"prozedur","titel":"PROPRIETAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.","motif":"règle la conduite du travail pendant le sommeil de Proprietaire. Rien dans l'app"},
   {
    "key": "klausel:394",
    "klasse": "prozedur",
-   "titel": "AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
+   "titel": "AUCUNE COMMANDE N'EST LAISSÉE À PROPRIETAIRE : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. PROPRIETAIRE EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
    "motif": "règle qui exécute commandes et déploiements. La migration du Wörterbuch relève de la clause 392"
   },
   {
@@ -7045,7 +7045,7 @@
   },
   {"key":"klausel:428","klasse":"prozedur","titel":"LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION.","motif":"règle le déploiement: le même build sur staging et production; ne décrit aucun comportement de l'app"},
   {"key":"klausel:429","klasse":"prozedur","titel":"LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %.","motif":"précise le déploiement: paquet identique sur les deux mondes, vérifié par sonde; aucun comportement de l'app"},
-  {"key":"klausel:431","klasse":"prozedur","titel":"CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER.","motif":"la fenêtre de coordination s'arrête et pose une question à Wilfrid; rien de l'app"},
+  {"key":"klausel:431","klasse":"prozedur","titel":"CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER.","motif":"la fenêtre de coordination s'arrête et pose une question à Proprietaire; rien de l'app"},
   {
    "key": "klausel:438",
    "klasse": "prozedur",
@@ -7108,7 +7108,7 @@
    "motif": "Fixe l'ordre de rendu des vidéos du film ; rien dans l'app."
   },
   {"key":"klausel:505","klasse":"ersetzt","titel":"LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1).","motif":"506 dit « 505 est levée » : le film repasse à un agent Fable 5.1 piloté.","durch":"506"},
-  {"key":"klausel:506","klasse":"prozedur","titel":"LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE.","motif":"Confie le film à un agent Fable 5.1 piloté par la coordination ; hors de l'app."},
+  {"key":"klausel:506","klasse":"prozedur","titel":"LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE PROPRIETAIRE ; 505 EST LEVÉE.","motif":"Confie le film à un agent Fable 5.1 piloté par la coordination ; hors de l'app."},
   {"key":"klausel:508","klasse":"prozedur","titel":"À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND.","motif":"Limite le rendu du film à l'allemand ; livrable hors de l'app."},
   {"key":"klausel:509","klasse":"prozedur","titel":"LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS.","motif":"Passe le film à un agent Opus et règle ses rendus ; hors de l'app."},
   {"key":"klausel:539","klasse":"prozedur","titel":"LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ.","motif":"Arrête le LAUF 3 et restructure le test d'entreprise ; conduite du test seulement."},
@@ -7133,561 +7133,561 @@
  ],
  "ausschluesse": {
   "angewendet": [
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-brett-publier","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider","motif":"porte fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:721) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-copier","motif":"porte planungRepository.writeIndex (src/data/repositories/planung.js:1033) : champ (tags) sans correspondance connue dans le contexte (champ tags)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-postfach-foto","motif":"porte dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:350) : champ (baustelleKey) sans correspondance connue dans le contexte (champ baustelleKey)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen","motif":"porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-brett-publier","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider","motif":"porte fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:721) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-copier","motif":"porte planungRepository.writeIndex (src/data/repositories/planung.js:1033) : champ (tags) sans correspondance connue dans le contexte (champ tags)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-postfach-foto","motif":"porte dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:350) : champ (baustelleKey) sans correspondance connue dans le contexte (champ baustelleKey)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen","motif":"porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt",
     "motif": "porte rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:661) : reference a un objet existant (id) non disponible depuis le contexte seul ; fallErledigt agit sur un objet deja cree (",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen","motif":"porte rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487) : champ (rueck) sans correspondance connue dans le contexte (champ rueck)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen","motif":"porte rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487) : champ (rueck) sans correspondance connue dans le contexte (champ rueck)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|einsatzleiter|einsatzleiter-unbest-valider",
     "motif": "porte rueckRepository.validieren (src/modules/bestaetigung/repository.js:575) : reference a un objet existant (id) non disponible depuis le contexte seul ; validieren agit sur un objet deja cree (cham",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|einsatzleiter|einsatzleiter-unbest-verwerfen",
     "motif": "porte rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:633) : reference a un objet existant (id) non disponible depuis le contexte seul ; verwerfen agit sur un objet deja cree (champ ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|fahrgemeinschaft|fg-ablehnen","motif":"porte fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:777) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|fahrgemeinschaft|fg-ablehnen","motif":"porte fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:777) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-ablehnung-aufheben",
     "motif": "porte fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:880) : reference a un objet existant (id) non disponible depuis le contexte seul ; ablehnungAufheben ag",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-aussteigen",
     "motif": "porte fahrgemeinschaftRepository.aussteigen (src/modules/fahrgemeinschaft/repository.js:299) : reference a un objet existant (id) non disponible depuis le contexte seul ; aussteigen agit sur un objet ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-bestaetigung-aufheben",
     "motif": "porte fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:850) : reference a un objet existant (id) non disponible depuis le contexte seul ; bestaetigungAufhe",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-durchgefuehrt",
     "motif": "porte fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1123) : reference a un objet existant (id) non disponible depuis le contexte seul ; durchgefuehrtSetz",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-fahrer-wechseln",
     "motif": "porte fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:915) : reference a un objet existant (id) non disponible depuis le contexte seul ; fahrerWechseln agit sur",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-fahrt-loeschen",
     "motif": "porte fahrgemeinschaftRepository.loeschen (src/modules/fahrgemeinschaft/repository.js:223) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege","motif":"porte fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447) : champ (fgId: fg.id) sans correspondance connue dans le contexte (champ fgId: fg.id)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege","motif":"porte fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447) : champ (fgId: fg.id) sans correspondance connue dans le contexte (champ fgId: fg.id)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-problem-wieder-oeffnen",
     "motif": "porte fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1494) : reference a un objet existant (id) non disponible depuis le contexte seul ; wiederOeffnen agit sur un objet ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|fahrgemeinschaft|fg-regeln","motif":"porte fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1386) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|fahrgemeinschaft|fg-regeln","motif":"porte fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1386) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|fahrgemeinschaft|fg-treffpunkt-aendern",
     "motif": "porte fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:808) : reference a un objet existant (id) non disponible depuis le contexte seul ; aendern agit sur un objet deja",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-anfrage-beantworten",
     "motif": "porte fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1491) : reference a un objet existant (id) non disponible depuis le contexte seul ; fahrzeugAnfrageErledigen agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-ereignis-loeschen",
     "motif": "porte fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1481) : reference a un objet existant (id) non disponible depuis le contexte seul ; ereignisLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-loeschen",
     "motif": "porte fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1448) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-periode-loeschen",
     "motif": "porte fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1466) : reference a un objet existant (id) non disponible depuis le contexte seul ; zuordnungPeriodeLoeschen agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-postfach-loeschen",
     "motif": "porte fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1492) : reference a un objet existant (id) non disponible depuis le contexte seul ; fahrzeugDokumentLoeschen agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|fuhrpark|fuhrpark-protokoll-papier-hochladen","motif":"porte fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1489) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|fuhrpark|fuhrpark-protokoll-papier-hochladen","motif":"porte fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1489) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-protokoll-widerrufen",
     "motif": "porte fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1495) : reference a un objet existant (id) non disponible depuis le contexte seul ; protokollWiderrufen agit sur un obj",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|fuhrpark|fuhrpark-qr-selfservice-ma","motif":"porte fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1493) : champ (p) sans correspondance connue dans le contexte (champ p)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|fuhrpark|fuhrpark-verbrauch-einstellungen","motif":"porte fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1468) : champ (verbrauchAuto) sans correspondance connue dans le contexte (champ verbrauchAuto)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|fuhrpark|fuhrpark-versicherung-anlegen","motif":"porte fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1484) : champ (gesellschaft) sans correspondance connue dans le contexte (champ gesellschaft)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|fuhrpark|fuhrpark-qr-selfservice-ma","motif":"porte fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1493) : champ (p) sans correspondance connue dans le contexte (champ p)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|fuhrpark|fuhrpark-verbrauch-einstellungen","motif":"porte fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1468) : champ (verbrauchAuto) sans correspondance connue dans le contexte (champ verbrauchAuto)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|fuhrpark|fuhrpark-versicherung-anlegen","motif":"porte fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1484) : champ (gesellschaft) sans correspondance connue dans le contexte (champ gesellschaft)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|fuhrpark|fuhrpark-versicherung-loeschen",
     "motif": "porte fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1485) : reference a un objet existant (id) non disponible depuis le contexte seul ; versicherungLoeschen agit sur un o",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|gf|chefin-aufgabe-pruefen",
     "motif": "porte koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoStatus agit sur un objet deja cr",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|gf|chefin-bericht-loeschen",
     "motif": "porte koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786) : reference a un objet existant (id) non disponible depuis le contexte seul ; berichtLoeschen agit sur un obj",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|gf|chefin-bestaetigung-stellvertretend","motif":"porte rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487) : champ (rueck) sans correspondance connue dans le contexte (champ rueck)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|gf|chefin-durchfuehrung","motif":"porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|gf|chefin-fuel-ablehnen","motif":"porte kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2521) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|gf|chefin-fuel-annehmen","motif":"porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-bestaetigung-stellvertretend","motif":"porte rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487) : champ (rueck) sans correspondance connue dans le contexte (champ rueck)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-durchfuehrung","motif":"porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-fuel-ablehnen","motif":"porte kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2521) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-fuel-annehmen","motif":"porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|gf|chefin-lohn-abzuege",
     "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|gf|chefin-material-admin",
     "motif": "porte materialRepository.ausgabeStornieren (src/modules/material/repository.js:2291) : reference a un objet existant (id) non disponible depuis le contexte seul ; ausgabeStornieren agit sur un objet d",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|gf|chefin-monat-schliessen","motif":"porte abschlussRepository.schliessen (src/modules/abschluss/repository.js:197) : champ (schnappschuss) sans correspondance connue dans le contexte (champ schnappschuss)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|gf|chefin-note-korrektur","motif":"porte notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1020) : champ (bewertungId) sans correspondance connue dans le contexte (champ bewertungId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-monat-schliessen","motif":"porte abschlussRepository.schliessen (src/modules/abschluss/repository.js:197) : champ (schnappschuss) sans correspondance connue dans le contexte (champ schnappschuss)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-note-korrektur","motif":"porte notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1020) : champ (bewertungId) sans correspondance connue dans le contexte (champ bewertungId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|gf|chefin-organisation-zuruecknehmen",
     "motif": "porte koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoOrganisationZ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|gf|chefin-pruefung-aufheben",
     "motif": "porte koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoPruefungAufheben agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|gf|chefin-ziel-pruefen",
     "motif": "porte koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755) : reference a un objet existant (id) non disponible depuis le contexte seul ; zielStatus agit sur un objet deja cr",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|gf|chefin-zuweisen","motif":"porte koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743) : champ (t) sans correspondance connue dans le contexte (champ t)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|kraftstoff|kraftstoff-aufrechnung","motif":"porte kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2523) : champ (an) sans correspondance connue dans le contexte (champ an)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|kraftstoff|kraftstoff-belegverlust","motif":"porte kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2385) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|gf|chefin-zuweisen","motif":"porte koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743) : champ (t) sans correspondance connue dans le contexte (champ t)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|kraftstoff|kraftstoff-aufrechnung","motif":"porte kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2523) : champ (an) sans correspondance connue dans le contexte (champ an)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|kraftstoff|kraftstoff-belegverlust","motif":"porte kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2385) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen",
     "motif": "porte kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2558) : champ (verlustId) sans correspondance connue dans le contexte (champ verlustId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen","motif":"porte kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2557) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen","motif":"porte kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2557) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-freigabe-korrigieren",
     "motif": "porte kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2552) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt","motif":"porte kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2388) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt","motif":"porte kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2388) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
     "motif": "porte kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2556) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern",
     "motif": "porte kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2412) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
     "motif": "porte kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2441) : reference a un objet existant (id) non disponible depuis le contexte seul ; rueckzahlungErledigen agit su",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen",
     "motif": "porte kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2559) : reference a un objet existant (id) non disponible depuis le contexte seul ; rueckzahlungWiederOeffnen",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-wieder-oeffnen",
     "motif": "porte kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2551) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
     "motif": "porte lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1000) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|kraftstoff|kraftstoff-zuordnung-manuell",
     "motif": "porte lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1000) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|lnb|lnb-ablehnen","motif":"porte lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:412) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-akzeptanz-zurueck","motif":"porte lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:297) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-als-erhalten","motif":"porte lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:779) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-box-manuell","motif":"porte lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:595) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-box-neu-zuordnen","motif":"porte lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:695) : champ (vonBoxKey) sans correspondance connue dans le contexte (champ vonBoxKey)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-box-zuordnung-aufheben","motif":"porte lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:661) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-datei-loeschen","motif":"porte lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:816) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lnb|lnb-postfach-dokument","motif":"porte lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:723) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-ablehnen","motif":"porte lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:412) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-akzeptanz-zurueck","motif":"porte lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:297) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-als-erhalten","motif":"porte lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:779) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-box-manuell","motif":"porte lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:595) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-box-neu-zuordnen","motif":"porte lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:695) : champ (vonBoxKey) sans correspondance connue dans le contexte (champ vonBoxKey)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-box-zuordnung-aufheben","motif":"porte lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:661) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-datei-loeschen","motif":"porte lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:816) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-postfach-dokument","motif":"porte lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:723) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
     "motif": "porte lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1000) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|lnb|lnb-zeitraum-multi","motif":"porte lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:619) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lohn|lohn-abschluss-erzwungen","motif":"porte abschlussRepository.schliessen (src/modules/abschluss/repository.js:197) : champ (schnappschuss) sans correspondance connue dans le contexte (champ schnappschuss)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|lnb|lnb-zeitraum-multi","motif":"porte lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:619) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-abschluss-erzwungen","motif":"porte abschlussRepository.schliessen (src/modules/abschluss/repository.js:197) : champ (schnappschuss) sans correspondance connue dans le contexte (champ schnappschuss)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|lohn|lohn-abzuege-kraftstoff-storno",
     "motif": "porte kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugStornieren agit sur un",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|lohn|lohn-abzuege-vorschuss-storno",
     "motif": "porte sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1615) : reference a un objet existant (id) non disponible depuis le contexte seul ; abzugStornieren agit sur un obj",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|lohn|lohn-buero-bearbeiten","motif":"porte bueroRepository.bearbeiten (src/modules/lohn/buero.js:311) : reference a un objet existant (id) non disponible depuis le contexte seul ; bearbeiten agit sur un objet deja cree (champ id)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lohn|lohn-buero-corbeille","motif":"porte bueroRepository.loeschen (src/modules/lohn/buero.js:244) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lohn|lohn-buero-konditionen","motif":"porte bueroRepository.konditionSetzen (src/modules/lohn/buero.js:522) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-buero-bearbeiten","motif":"porte bueroRepository.bearbeiten (src/modules/lohn/buero.js:311) : reference a un objet existant (id) non disponible depuis le contexte seul ; bearbeiten agit sur un objet deja cree (champ id)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-buero-corbeille","motif":"porte bueroRepository.loeschen (src/modules/lohn/buero.js:244) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-buero-konditionen","motif":"porte bueroRepository.konditionSetzen (src/modules/lohn/buero.js:522) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|lohn|lohn-buero-pruefung-aufheben",
     "motif": "porte bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:463) : reference a un objet existant (id) non disponible depuis le contexte seul ; pruefungAufheben agit sur un objet deja cree (champ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|lohn|lohn-export-excel","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lohn|lohn-export-pdf","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-export-excel","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-export-pdf","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|lohn|lohn-klaerung-freigabe-zurueck",
     "motif": "porte lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:597) : reference a un objet existant (id) non disponible depuis le contexte seul ; freigabeZuruecknehmen agit sur un ob",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|lohn|lohn-klaerung-verwerfen",
     "motif": "porte lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:655) : reference a un objet existant (id) non disponible depuis le contexte seul ; fallVerwerfen agit sur un objet deja cree (c",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|lohn|lohn-konfig-auto","motif":"porte lohnRepository.konfigSetzen (src/modules/lohn/repository.js:627) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|lohn|lohn-verlauf-exports","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-annahme-korrigieren","motif":"porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-konfig-auto","motif":"porte lohnRepository.konfigSetzen (src/modules/lohn/repository.js:627) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|lohn|lohn-verlauf-exports","motif":"porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-annahme-korrigieren","motif":"porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|material|material-artikel-supprimer",
     "motif": "porte materialRepository.inventarLoeschen (src/modules/material/repository.js:2265) : reference a un objet existant (id) non disponible depuis le contexte seul ; inventarLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|material|material-ausgeben-depot","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-ausgeben-direkt","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-aushang-publier","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-etiketten-qr-einzel","motif":"porte materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2295) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-ausgeben-depot","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-ausgeben-direkt","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-aushang-publier","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-etiketten-qr-einzel","motif":"porte materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2295) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|material|material-fehlschlag-aufheben",
     "motif": "porte materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2294) : reference a un objet existant (id) non disponible depuis le contexte seul ; fehlschlagAufheben agit sur un objet",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|material|material-journal-supprimer-ligne",
     "motif": "porte materialRepository.bewegungLoeschen (src/modules/material/repository.js:2285) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|material|material-ma-mitnehmen","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-ma-mitnehmen","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|material|material-ma-uebergabe-bestaetigen",
     "motif": "porte materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2288) : reference a un objet existant (id) non disponible depuis le contexte seul ; uebergabeBestaetigen agit sur un o",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|material|material-menge-korrigieren",
     "motif": "porte materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2316) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungMengeKorrigieren agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|material|material-rueckgabe-ablehnen",
     "motif": "porte materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2325) : reference a un objet existant (id) non disponible depuis le contexte seul ; rueckgabeEntscheiden agit sur un o",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|material|material-rueckgabe-decision-changer",
     "motif": "porte materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2307) : reference a un objet existant (id) non disponible depuis le contexte seul ; rueckgabeNeuEntscheiden agit su",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|material|material-sammel-rueckgabe","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-schaden-melden","motif":"porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-sammel-rueckgabe","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-schaden-melden","motif":"porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|material|material-storno-aufheben",
     "motif": "porte materialRepository.stornoAufheben (src/modules/material/repository.js:2318) : reference a un objet existant (id) non disponible depuis le contexte seul ; stornoAufheben agit sur un objet deja cr",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|material|material-storno-position",
     "motif": "porte materialRepository.ausgabeStornieren (src/modules/material/repository.js:2291) : reference a un objet existant (id) non disponible depuis le contexte seul ; ausgabeStornieren agit sur un objet d",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|material|material-transferieren","motif":"porte materialRepository.transferBuchen (src/modules/material/repository.js:2290) : champ (vonBaustelle) sans correspondance connue dans le contexte (champ vonBaustelle)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-verlust-melden","motif":"porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-vorschlaege-radar","motif":"porte materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2296) : champ (vorschlag) sans correspondance connue dans le contexte (champ vorschlag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|material|material-zuruecknehmen-direkt","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|mitarbeiter|mitarbeiter-gespraech","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|mitarbeiter|mitarbeiter-material-qr","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-transferieren","motif":"porte materialRepository.transferBuchen (src/modules/material/repository.js:2290) : champ (vonBaustelle) sans correspondance connue dans le contexte (champ vonBaustelle)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-verlust-melden","motif":"porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-vorschlaege-radar","motif":"porte materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2296) : champ (vorschlag) sans correspondance connue dans le contexte (champ vorschlag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|material|material-zuruecknehmen-direkt","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|mitarbeiter|mitarbeiter-gespraech","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|mitarbeiter|mitarbeiter-material-qr","motif":"porte materialRepository.bewegungBuchen (src/modules/material/repository.js:2266) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|mitarbeiter|mitarbeiter-material-uebergabe",
     "motif": "porte materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2288) : reference a un objet existant (id) non disponible depuis le contexte seul ; uebergabeBestaetigen agit sur un o",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|mitarbeiter|mitarbeiter-sonstige","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|mitarbeiter|mitarbeiter-tausch","motif":"porte sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1600) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|mitarbeiter|mitarbeiter-sonstige","motif":"porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|mitarbeiter|mitarbeiter-tausch","motif":"porte sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1600) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|mitarbeiter|mitarbeiter-tausch-antwort",
     "motif": "porte sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1631) : reference a un objet existant (id) non disponible depuis le contexte seul ; tauschKollegeAntwort agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|projektmanager|pm-aushang-suivi",
     "motif": "porte anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:144) : reference a un objet existant (id) non disponible depuis le contexte seul ; aendern agit sur un objet deja cree (champ i",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|projektmanager|pm-nachtrag-abrechnen",
     "motif": "porte projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485) : reference a un objet existant (id) non disponible depuis le contexte seul ; nachtragStatus agit sur un objet deja cre",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|projektmanager|pm-projekt-loeschen",
     "motif": "porte projekteRepository.loeschen (src/modules/projekte/repository.js:265) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|statistiker|statistiker-alle-annehmen","motif":"porte statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:794) : champ (kostenId) sans correspondance connue dans le contexte (champ kostenId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|statistiker|statistiker-alle-annehmen","motif":"porte statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:794) : champ (kostenId) sans correspondance connue dans le contexte (champ kostenId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
     "motif": "porte statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:863) : champ (kostenIds) sans correspondance connue dans le contexte (champ kostenIds)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|statistiker|statistiker-eigene-kosten-korrigieren",
     "motif": "porte statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:849) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|statistiker|statistiker-eigene-kosten-loeschen",
     "motif": "porte statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:897) : reference a un objet existant (id) non disponible depuis le contexte seul ; eigeneKostenLoeschen agit sur un ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|statistiker|statistiker-entscheidung-korrigieren",
     "motif": "porte entscheidungRepository.korrigieren (src/modules/statistik/entscheidungen.js:150) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|statistiker|statistiker-leistungszeitraum-reset","motif":"porte statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:895) : champ (nr) sans correspondance connue dans le contexte (champ nr)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|statistiker|statistiker-masse-ablehnen","motif":"porte statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:880) : champ (kostenIds) sans correspondance connue dans le contexte (champ kostenIds)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|statistiker|statistiker-leistungszeitraum-reset","motif":"porte statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:895) : champ (nr) sans correspondance connue dans le contexte (champ nr)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|statistiker|statistiker-masse-ablehnen","motif":"porte statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:880) : champ (kostenIds) sans correspondance connue dans le contexte (champ kostenIds)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|teamleiter|teamleiter-aufgabe-kommentare",
     "motif": "porte koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoNachricht agit sur un objet d",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|teamleiter|teamleiter-aufgabe-loeschen",
     "motif": "porte koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
     "motif": "porte koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoOrganisationZ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben",
     "motif": "porte koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoPruefungAufheben agit ",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|teamleiter|teamleiter-durchfuehrung-abschluss","motif":"porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige","motif":"porte notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1508) : champ (liste) sans correspondance connue dans le contexte (champ liste)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-ln-anfordern","motif":"porte lnAnfrageRepository.anfordern (src/modules/ln/anfrageRepository.js:57) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-nachtrag-einreichen","motif":"porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-plan-kasten","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-sakra-kanal","motif":"porte kanalRepository.senden (src/modules/ln/kanalRepository.js:34) : pas de nom d'expediteur (champ vonName)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|teamleiter|teamleiter-schwarzes-brett","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-durchfuehrung-abschluss","motif":"porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige","motif":"porte notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1508) : champ (liste) sans correspondance connue dans le contexte (champ liste)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-ln-anfordern","motif":"porte lnAnfrageRepository.anfordern (src/modules/ln/anfrageRepository.js:57) : champ (key) sans correspondance connue dans le contexte (champ key)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-nachtrag-einreichen","motif":"porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-plan-kasten","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-sakra-kanal","motif":"porte kanalRepository.senden (src/modules/ln/kanalRepository.js:34) : pas de nom d'expediteur (champ vonName)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|teamleiter|teamleiter-schwarzes-brett","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|teamleiter|teamleiter-ziel-loeschen",
     "motif": "porte koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1756) : reference a un objet existant (id) non disponible depuis le contexte seul ; zielLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|teamleiter|teamleiter-ziel-pruefung",
     "motif": "porte koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755) : reference a un objet existant (id) non disponible depuis le contexte seul ; zielStatus agit sur un objet deja cr",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|teamleiter|teamleiter-ziel-verdict-manuel",
     "motif": "porte koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755) : reference a un objet existant (id) non disponible depuis le contexte seul ; zielStatus agit sur un objet deja cr",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|unterkunft|unterkunft-aendern","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|unterkunft|unterkunft-anlegen","motif":"porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|unterkunft|unterkunft-aendern","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|unterkunft|unterkunft-anlegen","motif":"porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|unterkunft|unterkunft-faelligkeit-loeschen",
     "motif": "porte unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1486) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cre",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|unterkunft|unterkunft-regeln","motif":"porte unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1520) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|unterkunft|unterkunft-schwarzes-brett","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|unterkunft|unterkunft-vertrag-anlegen","motif":"porte unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|unterkunft|unterkunft-regeln","motif":"porte unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1520) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|unterkunft|unterkunft-schwarzes-brett","motif":"porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|unterkunft|unterkunft-vertrag-anlegen","motif":"porte unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|unterkunft|unterkunft-vertrag-wieder-oeffnen",
     "motif": "porte unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1262) : reference a un objet existant (id) non disponible depuis le contexte seul ; wiederOeffnen agit sur un obje",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen",
     "motif": "porte unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1155) : reference a un objet existant (id) non disponible depuis le contexte seul ; wiederOeffnen agit sur un ob",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-datencenter-anfordern","motif":"porte datencenterRepository.unterlageAnfordern (src/modules/datencenter/repository.js:315) : champ (dok) sans correspondance connue dans le contexte (champ dok)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|verwaltung|verwaltung-datencenter-pruefen","motif":"porte datencenterRepository.bearbStatusSetzen (src/modules/datencenter/repository.js:284) : champ (dokId) sans correspondance connue dans le contexte (champ dokId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-datencenter-anfordern","motif":"porte datencenterRepository.unterlageAnfordern (src/modules/datencenter/repository.js:315) : champ (dok) sans correspondance connue dans le contexte (champ dok)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-datencenter-pruefen","motif":"porte datencenterRepository.bearbStatusSetzen (src/modules/datencenter/repository.js:284) : champ (dokId) sans correspondance connue dans le contexte (champ dokId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|verwaltung|verwaltung-dokument-entfernen-retour",
     "motif": "porte verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3063) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentLoeschen agit sur un objet",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen","motif":"porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen","motif":"porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour",
     "motif": "porte verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3016) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypLoeschen agit sur un",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|verwaltung|verwaltung-dokumenttyp-pflicht",
     "motif": "porte verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3032) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypPflichtUmsc",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-dokumenttyp-warnung","motif":"porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|verwaltung|verwaltung-kosten-erfassen","motif":"porte verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3109) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-dokumenttyp-warnung","motif":"porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-kosten-erfassen","motif":"porte verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3109) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|verwaltung|verwaltung-kosten-loeschen-retour",
     "motif": "porte verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3119) : reference a un objet existant (id) non disponible depuis le contexte seul ; kostenLoeschen agit sur un objet dej",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|verwaltung|verwaltung-medizinisch-hochladen",
     "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3098) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|verwaltung|verwaltung-medizinisch-loeschen",
     "motif": "porte verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3063) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentLoeschen agit sur un objet",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:BE|verwaltung|verwaltung-medizinisch-oeffnen",
     "motif": "porte verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3117) : reference a un objet existant (dokumentId) non disponible depuis le contexte seul (champ dokumentId)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-psa-artikel","motif":"porte verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3126) : champ (groesse) sans correspondance connue dans le contexte (champ groesse)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|verwaltung|verwaltung-psa-bestellung-anlegen","motif":"porte verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3129) : champ (b) sans correspondance connue dans le contexte (champ b)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-psa-artikel","motif":"porte verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3126) : champ (groesse) sans correspondance connue dans le contexte (champ groesse)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-psa-bestellung-anlegen","motif":"porte verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3129) : champ (b) sans correspondance connue dans le contexte (champ b)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour",
     "motif": "porte verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3141) : reference a un objet existant (id) non disponible depuis le contexte seul ; psaBestellungLoeschen agit su",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-schulung-bezahlt","motif":"porte verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3119) : champ (s) sans correspondance connue dans le contexte (champ s)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-schulung-bezahlt","motif":"porte verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3119) : champ (s) sans correspondance connue dans le contexte (champ s)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:BE|verwaltung|verwaltung-schulung-loeschen-retour",
     "motif": "porte verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3082) : reference a un objet existant (id) non disponible depuis le contexte seul ; schulungLoeschen agit sur un objet",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:BE|verwaltung|verwaltung-unterkunft-vertrag","motif":"porte unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|verwaltung|verwaltung-urlaub-vorlage","motif":"porte verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3102) : champ (fileId) sans correspondance connue dans le contexte (champ fileId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:BE|verwaltung|verwaltung-verpflegung-baustelle","motif":"porte verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3109) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|assistent-befehl|befehl-r1","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|bericht-leser|bl-r3","motif":"porte koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743) : champ (t) sans correspondance connue dans le contexte (champ t)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-unterkunft-vertrag","motif":"porte unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-urlaub-vorlage","motif":"porte verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3102) : champ (fileId) sans correspondance connue dans le contexte (champ fileId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:BE|verwaltung|verwaltung-verpflegung-baustelle","motif":"porte verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3109) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|assistent-befehl|befehl-r1","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|bericht-leser|bl-r3","motif":"porte koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743) : champ (t) sans correspondance connue dans le contexte (champ t)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r12",
     "motif": "porte dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:932) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrekturAnfordern agit sur un objet deja cree (c",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r14",
     "motif": "porte dokumentAblage.versenden (src/lib/dokument/ablage.js:1608) : reference a un objet existant (id) non disponible depuis le contexte seul ; versenden agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r19",
     "motif": "porte dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : reference a un objet existant (id) non disponible depuis le contexte seul ; unterschreiben agit sur un objet deja cree (champ id",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r20",
     "motif": "porte dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120) : reference a un objet existant (id) non disponible depuis le contexte seul ; anManagerZurueck agit sur un objet deja cree (cham",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r21",
     "motif": "porte dokumentAblage.freigeben (src/lib/dokument/ablage.js:805) : reference a un objet existant (id) non disponible depuis le contexte seul ; freigeben agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r22",
     "motif": "porte dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r26",
     "motif": "porte dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:932) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrekturAnfordern agit sur un objet deja cree (c",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r8",
     "motif": "porte dokumentAblage.freigeben (src/lib/dokument/ablage.js:805) : reference a un objet existant (id) non disponible depuis le contexte seul ; freigeben agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
    {
     "id": "funktion:U|dokument-ansicht|dokument-ansicht-r9",
     "motif": "porte dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"funktion:U|ln-postfach|lnp-r4","motif":"porte dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1203) : reference a un objet existant (id) non disponible depuis le contexte seul ; zuordnen agit sur un objet deja cree (champ id)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|lnw-bearbeiten|lnwb-r1","motif":"porte dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|lnw-bearbeiten|lnwb-r3","motif":"porte dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : reference a un objet existant (id) non disponible depuis le contexte seul ; unterschreiben agit sur un objet deja cree (champ id","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|ma-dokument|mad-r1","motif":"porte dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : reference a un objet existant (id) non disponible depuis le contexte seul ; unterschreiben agit sur un objet deja cree (champ id","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|ma-dokument|mad-r3","motif":"porte dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120) : reference a un objet existant (id) non disponible depuis le contexte seul ; anManagerZurueck agit sur un objet deja cree (cham","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|schicht-detail|sd-r2","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-haeuser|uh-r2","motif":"porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-haeuser|uh-r3","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-haeuser|uh-r5","motif":"porte unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:478) : aucun montant reel dans le monde pour ce geste (champ betrag)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-haeuser|uh-r6","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-haeuser|uh-r7","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|unterkunft-uebersicht|uu-r4","motif":"porte unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:637) : champ (belegungId) sans correspondance connue dans le contexte (champ belegungId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"funktion:U|wirtschaft|wi-r2","motif":"porte befundRepository.befundAnlegen (src/modules/statistik/befunde.js:105) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"klausel:205","motif":"l'écran de connexion se rend en balisage, mais la bascule de profil et la langue sont des gestes du navigateur","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"klausel:395","motif":"temps réel hors de l'horloge de test, seule sur le pool : le banc n'est pas un navigateur","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:baustelleCascade.verwaisteBaustellendatenBereinigen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:bilanzRepository.wochenbildVormerken|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dokumentAblage.unterschreiben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.abgleichen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.anlegen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.aufschieben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.entscheiden|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.ketteVermerken|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.loesungBestaetigen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.weitergeben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:dossierRepository.wiederOeffnen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:global.globalDemoAktivieren|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:global.globalDemoDeaktivieren|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:woerterbuchRepository.ablehnen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:woerterbuchRepository.annehmen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
-   {"id":"kontrolle:woerterbuchRepository.vorschlagen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Wilfrid","am":"2026-10-12"}},
+   {"id":"funktion:U|ln-postfach|lnp-r4","motif":"porte dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1203) : reference a un objet existant (id) non disponible depuis le contexte seul ; zuordnen agit sur un objet deja cree (champ id)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|lnw-bearbeiten|lnwb-r1","motif":"porte dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|lnw-bearbeiten|lnwb-r3","motif":"porte dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : reference a un objet existant (id) non disponible depuis le contexte seul ; unterschreiben agit sur un objet deja cree (champ id","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|ma-dokument|mad-r1","motif":"porte dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : reference a un objet existant (id) non disponible depuis le contexte seul ; unterschreiben agit sur un objet deja cree (champ id","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|ma-dokument|mad-r3","motif":"porte dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120) : reference a un objet existant (id) non disponible depuis le contexte seul ; anManagerZurueck agit sur un objet deja cree (cham","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|schicht-detail|sd-r2","motif":"porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-haeuser|uh-r2","motif":"porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-haeuser|uh-r3","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-haeuser|uh-r5","motif":"porte unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:478) : aucun montant reel dans le monde pour ce geste (champ betrag)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-haeuser|uh-r6","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-haeuser|uh-r7","motif":"porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|unterkunft-uebersicht|uu-r4","motif":"porte unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:637) : champ (belegungId) sans correspondance connue dans le contexte (champ belegungId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"funktion:U|wirtschaft|wi-r2","motif":"porte befundRepository.befundAnlegen (src/modules/statistik/befunde.js:105) : champ (daten) sans correspondance connue dans le contexte (champ daten)","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"klausel:205","motif":"l'écran de connexion se rend en balisage, mais la bascule de profil et la langue sont des gestes du navigateur","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"klausel:395","motif":"temps réel hors de l'horloge de test, seule sur le pool : le banc n'est pas un navigateur","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:baustelleCascade.verwaisteBaustellendatenBereinigen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:bilanzRepository.wochenbildVormerken|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dokumentAblage.unterschreiben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.abgleichen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.anlegen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.aufschieben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.entscheiden|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.ketteVermerken|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.loesungBestaetigen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.weitergeben|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:dossierRepository.wiederOeffnen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:global.globalDemoAktivieren|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:global.globalDemoDeaktivieren|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:woerterbuchRepository.ablehnen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:woerterbuchRepository.annehmen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
+   {"id":"kontrolle:woerterbuchRepository.vorschlagen|LIVE RIGHT REMOVED","motif":"la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer","signiert":{"von":"Proprietaire","am":"2026-10-12"}},
    {
     "id": "tor:fahrgemeinschaftenRepository.fahrerWechseln",
     "motif": "porte fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:915) : reference a un objet existant (id) non disponible depuis le contexte seul ; fahrerWechseln agit sur",
-    "signiert": {"von":"Wilfrid","am":"2026-10-12"}
+    "signiert": {"von":"Proprietaire","am":"2026-10-12"}
    },
-   {"id":"tor:materialRepository.annahmeKorrigieren","motif":"porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Wilfrid","am":"2026-10-12"}}
+   {"id":"tor:materialRepository.annahmeKorrigieren","motif":"porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)","signiert":{"von":"Proprietaire","am":"2026-10-12"}}
   ],
   "nichtAngewendet": []
  },

@@ -1,6 +1,6 @@
 # A18 — les 27 périodes du Rechnungsausgang : rien ne manquait au lecteur
 
-**Point (14)** de la liste de construction de l'ordre de Wilfrid du 23.10,
+**Point (14)** de la liste de construction de l'ordre de Proprietaire du 23.10,
 04 h 43 (`CONSIGNES-SIM5.md:273`, `38267cb2f`) : « les 27 périodes du
 Rechnungsausgang ». Il m'était demandé de mesurer **lesquelles des 27
 manquent**, puis de les ajouter au lecteur unique.

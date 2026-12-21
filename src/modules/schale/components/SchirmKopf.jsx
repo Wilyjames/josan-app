@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : les en-têtes d'écran réels sont écrits dans App.jsx et dans chaque module ; ce composant n'en rend aucun.
 //  P3 · LA COQUE — L'EN-TÊTE D'ÉCRAN : UN TITRE, UN SOUS-TITRE, DES ACTIONS.
 //  29.09.2026 — clause 228, section 4C.1 du concept (« panneaux et modales
 //  avec en-tête, corps défilant, pied d'actions » ; « téléphone : une

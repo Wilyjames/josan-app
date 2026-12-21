@@ -4,6 +4,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { beifahrerPlan, PLAN_REGEL } from "../../lib/smart/beifahrerPlan.js";
+// Le jour passé aux phrases du plan est le jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 describe("S3 · les phrases du plan, entre minuit et l'heure UTC", () => {
   // Semaine du lundi 09.11.2026 ; un Kasten, lundi : une Schicht sans Kunde ni Auftrag (unvollständig).

@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT DU DOMAINE zeitbefund · 11.11.2026 — ① LE DÉCOMPTE LE JOUR DU
-//  CHANGEMENT D'HEURE (suite de SOLL-X18-DST, décision de Wilfrid : « la nuit
+//  CHANGEMENT D'HEURE (suite de SOLL-X18-DST, décision de Proprietaire : « la nuit
 //  du 25.10 compte le temps réellement écoulé, pour le repos et la paie »).
 //
 //  MESURÉ AVANT (rouge sur ee22ef58b5) : le 25.10.2026 dure 1500 minutes et
@@ -23,6 +23,8 @@ import { zeitbefundRepository } from "../repository.js";
 import { zeitbefundFuerEinsatz } from "../adapter.js";
 import { abweichungVon, doppelwert, minutenAmTag, minutenGrenzeText,
   ABRECHNUNG_MINUTEN_UNGUELTIG } from "../abrechnung.js";
+// Le jour du changement d'heure n'existe qu'à Berlin. Aucun calcul touché. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const TAG = "19.10-25.10.26";
 const SONNTAG = "2026-10-25";          // 25 h

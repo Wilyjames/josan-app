@@ -1,14 +1,14 @@
 {
   "global.globalDemoDeaktivieren": {
     "tag": "2026-11-26",
-    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Wilfrid Nya) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Proprietaire) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
     "akteur": "master",
     "ansicht": "diagnose",
     "objekt": "Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie.",
     "schirm": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
     "anker": "master-demo-globale-off",
     "funktion": ["BE|master|master-demo-globale-off"],
-    "eingabe": { "akteur": "Wilfrid Nya", "rolle": "master" },
+    "eingabe": { "akteur": "Proprietaire", "rolle": "master" },
     "recht": {
       "art": "eigen",
       "falsch": "gf",

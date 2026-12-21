@@ -55,14 +55,14 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const PORT = Number(arg("port", 5196));
 const BASIS = arg("basis", `http://127.0.0.1:${PORT}`).replace(/\/$/, "");
 const AUS = arg("aus", "");
 const UHR = new Date(arg("uhr", "2026-10-30T06:40:00+01:00"));
-const MID = arg("mid", "fabian-nack");
+const MID = arg("mid", "arvid-brachfeld");
 const NUR = (arg("nur", "") || "").split(",").filter(Boolean);   // z. B. --nur 390-hell,1440-dunkel
 const CHROME = [process.env.CHROME_PATH].find((p) => p && fs.existsSync(p));
 if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(BASIS)) { console.error("NUR localhost: " + BASIS); process.exit(2); }

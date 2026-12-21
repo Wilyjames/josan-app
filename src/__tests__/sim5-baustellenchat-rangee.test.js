@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · T10 — LA RANGÉE DU BAUSTELLEN-CHAT N'ÉTAIT PAS UNE RANGÉE.
 //
-//  CE QUE WILFRID A LU SUR L'ÉCRAN DE PRODUCTION, LE 24.10.2026, dans le
+//  CE QUE PROPRIETAIRE A LU SUR L'ÉCRAN DE PRODUCTION, LE 24.10.2026, dans le
 //  Baustellen-Chat (onglet « Schichten », chantier « Karlsruhe West », badge
 //  ARCHIVIERT) : sous l'en-tête du fil, chaque coéquipier est une pastille
 //  blanche (initiales + prénom + petite enveloppe) SUIVIE de boutons d'action
@@ -66,7 +66,7 @@ function regel(selecteur) {
 // ------------------------------------------------------------
 const EQUIPE = [
   { id: "bo-li", name: "Bo Li", tel: "+49 170 1111111", email: "bo.li@example.de" },
-  { id: "dorian-hellmann", name: "Dorian Hellmann", tel: "+49 170 2222222", email: "dorian.hellmann@example.de" },
+  { id: "enno-sandmark", name: "Enno Sandmark", tel: "+49 170 2222222", email: "enno.sandmark@example.de" },
   { id: "karl-heinz-wasserbauer", name: "Karl-Heinz Wasserbauer", tel: "+49 170 3333333", email: "karl.heinz@example.de" },
 ];
 const DATA = { weeks: [], stammdaten: { mitarbeiter: [{ id: "ma-ich", name: "Sven Richter" }, ...EQUIPE] } };

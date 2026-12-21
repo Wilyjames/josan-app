@@ -26,10 +26,11 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../lnNummerBruecke.js"; import { LNW_VARIANTE_INFRAGO_BUERO } from "../../../lib/lnwInfragoBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { zurUnterschriftSenden } from "../lnOrdre.js";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
@@ -49,6 +50,7 @@ import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
+import LnZeitraumEinstellung from "./LnZeitraumEinstellung.jsx"; import { lnZeitraumBaustelleAn } from "../../../lib/lnZeitraumSchalter.js"; /* P3 P74 (T41) : offert seulement sous ln:zeitraum_baustelle */ // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle, au préalable
 // 07.10.2026 · Wortlaut 410 ① : la date de chaque Schicht, lue telle quelle.
 // W2 · 26.10.2026 : elle se lit désormais dans lib/lnwPlanEingaben.js (`lnwPlanEingaben`).
 // 01.10.2026 — la commande du Nachweis se lit dans le plan du Kasten.
@@ -56,8 +58,8 @@ import { lnwPlanGrundlage, lnwPlanEingaben, lnwPersonalnummern } from "../../../
 // 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
 // concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
 // que la situation (client, Kasten, début) et les contacts du chantier.
-import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
-import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le LN (AUS smart.verbunden_alle)
+import { kontakteFuer } from "../../../lib/erfahrung/lesen.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** Le Kasten BRUT d'une entrée de la liste : l'entrée ne porte ni les
  *  personnes ni les titres réels (son titre de repli « Baustelle N » est
@@ -102,9 +104,9 @@ export default function LnwTab({
   // versionner. L'envoi dans l'app a son domaine à lui, ouvert aux quatorze
   // profils, et il se lit dans la matrice — d'où le rôle et les droits
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
-  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
+  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, mutiereStammdaten = null, /* HOTFIX LN-ZEITRAUM 11.11 : la porte des Stammdaten de l'hôte */ // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
-  // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
+  const bueroProjekte = useBueroProjekte(); /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
   // masque l'autre en silence.
   const kannSenden = darfBereich("dokument-senden", drole, schreibRechte);
@@ -147,7 +149,7 @@ export default function LnwTab({
 
   const gruppe = useMemo(
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
-    [weeks, gewaehlt]);
+    [weeks, gewaehlt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), weeks, ...(sd ? { stammdaten: sd } : {}) }), [weeks, sd]);   // PLAN SMART 12.11 · CH5 : le plan que l'onglet a lu ; la file des LN n'est pas lue ici (« nicht gelesen »)
 
   const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
     () => (grundlage ? grundlage.bund : null),
@@ -274,7 +276,7 @@ export default function LnwTab({
   // seule porte vers « Akte anlegen » était la Checkliste du module Projekte,
   // que ce profil n'a pas. Le geste passe par la MÊME porte du registre
   // (`aktenRepository.konsolidieren`, celle de PhaseCSchirme), sous le droit
-  // `akte` que Wilfrid a ouvert aux quatorze profils : un numéro tiré au
+  // `akte` que Proprietaire a ouvert aux quatorze profils : un numéro tiré au
   // compteur de la maison, jamais un second chemin.
   const ohnePersonal = useMemo(() => {
     const k = gewaehlt ? rohKasten(weeks, gewaehlt) : null;
@@ -328,7 +330,7 @@ export default function LnwTab({
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
     [weeks, gruppe]); /* K3-SCHALTER-D2 (#20 6500331232) : sous tables la liste porte des TÊTES ; la Vorbereitung lit le contenu (tabellen, Fassung) et la quittance range la fiche ENTIÈRE — les pièces de la grappe se rechargent complètes par dokument_lesen (listenLeser.js). Sous kv : la liste telle quelle ; `dokListe` garde une référence stable (le rechargement ne boucle pas). */ const derGruppe = useMemo(() => { const keys = new Set([gewaehlt && gewaehlt.key, grundlage && grundlage.baustelleKey, ...((grundlage && grundlage.baustellen) || []), ...kaestenDerGruppe].filter(Boolean)); return (d) => keys.has(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => keys.has(k))); }, [gewaehlt, grundlage, kaestenDerGruppe]); const dokListe = useMemo(() => (dokQ.data === undefined ? null : (dokQ.data || [])), [dokQ.data]); const dokumenteVoll = useVolleDokumente(dokListe, derGruppe);
   const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
-  const entwurfAnlegen = async (entwurf) => {
+  const entwurfAnlegen = async (entwurf, gab = null) => {
     if (anlegenLaeuft.current || !entwurf) return null;
     anlegenLaeuft.current = true;
     try {
@@ -336,7 +338,7 @@ export default function LnwTab({
         ...entwurf,
         akte: entwurf.akte || (akte && akte.nummer) || null,
         baustellen: kaestenDerGruppe, von: akteur,
-        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt",
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: (dok) => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(dok && dok.lnProjekt ? dok : entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
       });
       frisch();
       return r;
@@ -357,10 +359,11 @@ export default function LnwTab({
   // destinataires.
   const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
     const dok = await vollesDokument(id, dokQ.data);   // K3-SCHALTER-D2 (PRÜFER-20 ROT 1) : le gabarit lit le contenu — sous tables la fiche complète (dokument_lesen), jamais la tête
-    const gab = dok ? gabaritFuerDokument(dok) : null;
+    const gab = dok ? gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, bueroProjekte) }) : null;   // OF-1 : AUS = la variante nulle, le gabarit d'aujourd'hui
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
-    const r = await dokumentAblage.versenden(id, gab, { empfaenger: leute, von: von || akteur });
+    // W5 (b) : sous `ln:ordre_unterschrift`, libérer puis envoyer en un geste ; AUS : versenden seul, comme hier
+    const r = await zurUnterschriftSenden({ ablage: dokumentAblage, id, gabarit: gab, empfaenger: leute, von: von || akteur });
     frisch();
     return r;
   };
@@ -403,7 +406,7 @@ export default function LnwTab({
           <option value="">{tt("— Baustelle wählen —")}</option>
           {baustellen.map((b) => (
             <option key={b.key} value={b.key}>
-              {clean(b.title)}{b.kunde ? ` · ${clean(b.kunde)}` : ""}
+              {clean(b.title)}{b.kunde && clean(b.kunde) !== clean(b.title) ? ` · ${clean(b.kunde)}` : ""}
               {b.von ? ` · ${dateLabel(revDate(b.von))}` : ""}
             </option>
           ))}
@@ -426,7 +429,7 @@ export default function LnwTab({
       </ol>
 
       {!gewaehlt && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {baustellen.length
             ? tt("Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.")
             : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
@@ -435,11 +438,11 @@ export default function LnwTab({
               ? tt("Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.")
               : tt("Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && !gruppe && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {/* 07.10.2026 · Wortlaut 408 — LE MOT JUSTE. Le registre qui donne
               son groupe à une Baustelle se bâtit sur les personnes PLANIFIÉES :
               une Baustelle où personne n'est encore nommé n'en a pas. L'écran
@@ -453,7 +456,7 @@ export default function LnwTab({
               ? tt("Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.")
               : tt("Im Wochenplan den Namen oder die A-Nummer der Baustelle eintragen.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && gruppe && aktenRegister && !akte && (
@@ -468,8 +471,15 @@ export default function LnwTab({
         </div>
       )}
 
+      {gewaehlt && gruppe && lnZeitraumBaustelleAn() && (
+        <LnZeitraumEinstellung stammdaten={sd} baustelle={clean(gruppe.baustelle) || (kopf && kopf.baustelle) || ""}
+          tage={einsaetze.map((e) => e && e.datum)} darfSchreiben={darfSchreiben} mutiereStammdaten={mutiereStammdaten}
+          akteur={akteur} toast={toast} />
+      )}
+
       {gewaehlt && gruppe && (
         <LnwVorbereitung
+          lnZeitraum={grundlage ? grundlage.lnZeitraum : null} bueroProjekte={bueroProjekte}
           stammdaten={sd}
           kundeName={(grundlage && grundlage.kundeName) || clean(gewaehlt.kunde)}
           einsaetze={einsaetze}
@@ -511,7 +521,7 @@ export default function LnwTab({
           <ErfahrungAbschnitt bereich="ln" kontext={erfahrungKontext} weeks={weeks}
             stammdaten={sd} kontakte={erfahrungKontakte} toast={toast} />
         </div>
-      )}
+      )}{gewaehlt && <VerbundenKnopf objekt={{ art: "ln", baustelle: gewaehlt.title, weekTag: gewaehlt.weekTag }} welt={verbundenWelt} profil={drole} />}
     </section>
   );
 }

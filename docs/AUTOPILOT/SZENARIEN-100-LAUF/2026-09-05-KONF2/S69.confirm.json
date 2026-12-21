@@ -3,7 +3,7 @@
   "verdikt": "VERT",
   "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 2, ecran construit pour ces 3 lignes) + scripts/v10/schirm/proben/s69-supplement-konf2-voie4.schirm.mjs (repariert[2], protocole de mesure corrige apres un premier lauf lu a tort)",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S69.fix.json (datum interne : 2026-09-05)",
-  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[0] — le filtre ZEITRAUM du Verlauf global compte en CALENDRIER : Tag/Woche(KW)/Monat/Jahr/alles, plus de fenetres glissantes heute/7 Tage/31 Tage",

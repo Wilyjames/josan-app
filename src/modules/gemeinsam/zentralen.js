@@ -19,6 +19,8 @@
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
+import { navOrdnungAn, navOrdnen, ZENTRALE_TITEL_NEU } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 (AUS : rien ne bouge)
+
 export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : « tu ne peux pas mettre Fahrzeug et Kfz-Kosten dans
   // Kraftstoff, ce sont deux profils différents ». Le profil Kraftstoff ne
@@ -117,8 +119,8 @@ export const ZENTRALEN = Object.freeze([
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
     satz: "Team, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
-    // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom et Mitteilungen.
-    // Anträge RESTE une carte avec son écran de prod (Wilfrid, 00:42Z : « Anträge peut rester »).
+    // 08.11.2026 · KOMM (Proprietaire) : « Team » remplace Showroom et Mitteilungen.
+    // Anträge RESTE une carte avec son écran de prod (Proprietaire, 00:42Z : « Anträge peut rester »).
     // `msgs` reste un écran de la Zentrale (menu, droits, liens profonds inchangés) mais se range
     // SOUS Team (`team: true`) : la bande le montre comme onglet de Team (zentraleSicht → `team`).
     // WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten : la version en ligne, intacte.
@@ -126,7 +128,7 @@ export const ZENTRALEN = Object.freeze([
       // Ordre : Team, puis son écran, puis les autres dans l'ordre de prod — la tête du menu et le
       // clic de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
       { view: "showroom", unter: "Chats, Postfach und Anfragen der Mitarbeiter." },
-      // msgs (Mitteilungen) retiré : ordre de Wilfrid 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace » — son contenu est
+      // msgs (Mitteilungen) retiré : ordre de Proprietaire 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace » — son contenu est
       // dans Team › Postfach (App, portail) ; une cible {view:"msgs"} ouvre Team (App.jsx, sitzung.ansicht).
       { view: "wa", unter: "Der Wochenplan für WhatsApp." },
       { view: "unbest", unter: "Wer seinen Einsatz noch nicht bestätigt hat." },
@@ -205,14 +207,24 @@ const navSchluessel = (nav) => {
 const GEMERKT = new Map();   // "art|view|navSchluessel" → Antwort (eine Handvoll NAV je Sitzung)
 function gemerkt(art, view, nav, rechnen) {
   if (!nav) return rechnen();
-  const k = art + "|" + view + "|" + navSchluessel(nav);
+  const k = art + (navOrdnungAn() ? "+1214" : "") + "|" + view + "|" + navSchluessel(nav);   // hotfix 14.12 : le nom de la Zentrale suit la clé nav:ordnung_premium_1214 (AUS : la clé d'hier)
   if (!GEMERKT.has(k)) { if (GEMERKT.size > 2000) GEMERKT.clear(); GEMERKT.set(k, rechnen()); }
   return GEMERKT.get(k);
 }
 const kopie = (z) => (z && typeof z === "object" ? { ...z, ...(Array.isArray(z.glieder) ? { glieder: [...z.glieder] } : {}) } : z);
 
+/** HOTFIX 14.12 (clé nav:ordnung_premium_1214, lib/navOrdnungPremium1214.js) — AN : la Zentrale porte son nouveau nom
+ *  (« Assistenz » → « Cockpit ») partout où on la nomme (barre, bande, fil d'Ariane, loupe) ; id, vues, droits inchangés.
+ *  AUS : l'objet de ZENTRALEN, le même. */
+const UMBENANNT = new Map(ZENTRALEN.filter((z) => ZENTRALE_TITEL_NEU[z.id]).map((z) => [z.id, Object.freeze({ ...z, titel: ZENTRALE_TITEL_NEU[z.id] })]));
+const mitTitel = (z) => (z && UMBENANNT.has(z.id) && navOrdnungAn() ? UMBENANNT.get(z.id) : z);
+
 /** Die Zentrale eines Schirms, oder null. */
-export function zentraleVon(view, nav) { return gemerkt("von", view, nav, () => zentraleVonRoh(view, nav)); }
+export function zentraleVon(view, nav) { return mitTitel(gemerkt("von", view, nav, () => zentraleVonRoh(view, nav))); }
+
+/** HOTFIX 14.12 — le menu rangé par sections (lib/navOrdnungPremium1214.js), chaque entrée à la section de SA Zentrale.
+ *  Clé AUS : le tableau reçu, le même. */
+export function navPremium(nav) { return navOrdnen(nav, (v) => { const z = zentraleVon(v, nav); return z ? z.id : null; }); }
 function zentraleVonRoh(view, nav) {
   const kandidaten = ZENTRALEN.filter((z) => z.glieder.some((g) => g.view === view));
   if (kandidaten.length < 2 || !nav) return kandidaten.find((z) => !z.glieder.find((g) => g.view === view).ersatz) || kandidaten[0] || null;
@@ -241,7 +253,7 @@ export function menueIkonen(nav) {
 }
 
 /** KOMM 08.11 : la carte « Team » et les noms de ses onglets (Chats = le chat, ex-Showroom).
- *  Anträge n'en fait pas partie : sa propre carte (Wilfrid, 00:42Z). */
+ *  Anträge n'en fait pas partie : sa propre carte (Proprietaire, 00:42Z). */
 export const TEAM_KOPF = "showroom";
 export const TEAM_WORT = Object.freeze({ showroom: "Chats", msgs: "Mitteilungen" });
 

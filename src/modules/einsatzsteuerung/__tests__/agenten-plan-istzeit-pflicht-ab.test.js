@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q27) : L'IST-ZEIT DEVIENT OBLIGATOIRE POUR
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q27) : L'IST-ZEIT DEVIENT OBLIGATOIRE POUR
 //  L'ABSCHLUSS-AMPEL DU WOCHENPLAN, MAIS SEULEMENT A PARTIR DU 01.09.2026.
 //
 //  CE QUI L'A FAIT NAITRE. Q21 a tranche que LES HEURES DU PLAN NE COMPTENT
@@ -56,14 +56,16 @@ describe("Q27 · la date de bascule de l'Ist-Zeit est DECLAREE", () => {
       "l'ecran ne redeclare plus la date de son cote").toBe(false);
     // La decision se lit AU-DESSUS de la constante : un chiffre nu se change
     // sans que personne ne sache ce qu'il tenait.
-    expect(APP).toContain("WILFRID TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT");
+    expect(APP).toContain("PROPRIETAIRE TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT");
   });
 });
 
 describe("Q27 · le chip du Kasten applique la bascule", () => {
   it("② l'ancien controle de format survit, et il ne SUFFIT plus apres la bascule", () => {
     // L'ancienne regle, mot pour mot — elle reste le controle des jours anterieurs.
-    expect(APP).toContain('const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit||"");');
+    // audit planung 08.12 (fb5a30d51f, AUS planung:audit_fix_1208) : AN lit l'heure comme le champ (uhrzeitWieFeld) ;
+    // AUS garde l'ancienne regle mot pour mot, epinglee ci-dessous derriere le ternaire.
+    expect(APP).toContain("const formatOk=auditFix1208An()?(!!clean(D.uhrzeit)&&uhrzeitWieFeld(D.uhrzeit)):/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(String(D.uhrzeit||\"\").replace(/[\\s(,/]+(?:ohne\\s*pause|p(?:ause)?\\s*[:=]?\\s*0+\\s*(?:min\\.?|[\\'′])?)\\s*\\)?\\s*$/i,\"\"));");   // hotfix 13.11 lohn ohne Pause, décision M4 (b) …hzvj : épingle réécrite DÉCLARÉE (le juge lit l heure sans le marqueur « ohne Pause / P0 »)
     // La bascule elle-meme, par la date du jour de la Schicht.
     expect(APP).toContain("const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;");
     // Et la composition : avant, le format seul ; a partir de la bascule, les deux.

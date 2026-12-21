@@ -4,7 +4,7 @@
 // (state:sonstige_antraege) n'était compté nulle part. Contrat posé ici : openA = state:antraege au droit « voir »
 // (INCHANGÉ — tranché M1.chef-routeurs, bus …lo28 : la pastille du menu ne se réduit pas sans interrupteur) +
 // sonstige que ce profil décide et qui attendent un geste (antragOffen). La moitié « ne pas compter la Krank qu'on
-// ne décide pas » sur la Lage = P015-F3/P057-2 (Lot C, openAEnt). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Wilfrid
+// ne décide pas » sur la Lage = P015-F3/P057-2 (Lot C, openAEnt). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Proprietaire
 // « c'est une erreur ») — un Vorschuss genehmigt attend encore sa retenue, un Tausch genehmigt son inscription :
 // il compte (le contrat P055 disait antragWartetAufEntscheidung ; écart signalé à M1.c-antraege). Même ligne : P025-F4.
 // Ce banc EXÉCUTE la vraie ligne 4334 (sonstigeOffen + openA) et l'expression `antr:` de altZaehler (l.4624).

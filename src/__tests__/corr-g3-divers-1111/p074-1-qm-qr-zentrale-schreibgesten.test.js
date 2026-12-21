@@ -24,10 +24,10 @@ beforeEach(() => {
 
 const TAG = 86400000;
 const iso = (vorTagen) => new Date(Date.now() - vorTagen * TAG).toISOString();
-const MA = "Dorian Hellmann";   // personne inventée (demoData)
+const MA = "Enno Sandmark";   // personne inventée (demoData)
 const art = (id, name, kategorie, bestand) => ({ id, name, kategorie, einheit: "Stk", bestand, mindest: 1, preis: 10, standort: "Regal" });
 const aus = (id, artikelId, name, menge, baustelle, vorTagen, mehr = {}) => ({ id, typ: "ausgabe", artikelId, name, menge, einheit: "Stk",
-  baustelle, empfaenger: MA, empfaengerId: "dorian-hellmann", wer: "Lager", ts: iso(vorTagen), ...mehr });
+  baustelle, empfaenger: MA, empfaengerId: "enno-sandmark", wer: "Lager", ts: iso(vorTagen), ...mehr });
 const mat = () => ({
   inventar: [art("a-lampe", "Handlampe LED", "signalmittel", 20), art("a-horn", "Signalhorn", "signalmittel", 10),
     art("a-funk", "Funkgerät", "werkzeug", 8)],
@@ -36,7 +36,7 @@ const mat = () => ({
     aus("b3", "a-funk", "Funkgerät", 2, "Baustelle Nord", 1, { uebergabeArt: "depot", depotOrt: "Container 3", zustand: "einsatzbereit" })],
   rueckgaben: [], verbrauch: [], audit: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {},
 });
-const MITARBEITER = [{ id: "dorian-hellmann", name: MA }];
+const MITARBEITER = [{ id: "enno-sandmark", name: MA }];
 const verfolgung = (drole, startTab) => renderToStaticMarkup(createElement(MaterialVerfolgung, {
   mat: mat(), weeks: [], mitarbeiter: MITARBEITER, wer: "P-Rolle", toast: () => {}, drole, startTab,
   admin: false, darfStorno: drole === "material" }));

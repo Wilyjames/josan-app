@@ -2,7 +2,7 @@
 //  LAUF 4 · rappels-push · 06.11.2026 — LE RAPPEL À L'HEURE ET LE PUSH, APRÈS
 //  LA POSE DE TOUS LES LOTS, SOUS UN VRAI POSTGRES (PGlite).
 //
-//  Ordre de Wilfrid (14:52, « corrige ») : un rappel doit sonner à l'heure
+//  Ordre de Proprietaire (14:52, « corrige ») : un rappel doit sonner à l'heure
 //  exacte, envoyé PAR LE SERVEUR, et arriver sur le téléphone. La chaîne
 //  existe (pg_cron « push-uhr » chaque minute → push_uhr_ticken → push-dispatch) ;
 //  l'heure exacte vient de dispoteam-modern (20261106140000, sichtbar_ab) ;
@@ -27,8 +27,9 @@
 //  VERT sur la fusion locale ma-erreichbarkeit + dispoteam-modern +
 //  anrufen-glocke (jamais poussée).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
@@ -105,7 +106,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");

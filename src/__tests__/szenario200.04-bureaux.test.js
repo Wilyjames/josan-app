@@ -36,7 +36,7 @@ function wocheOhneLn() {
   b.titles[2] = "Kaiserslautern Hbf";
   b.days[2] = { ...b.days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", status: "" };
   b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 2
-    ? { gemeldet: "Dorian Hellmann", abgerechnet: "", funktion: "150 SA" }
+    ? { gemeldet: "Enno Sandmark", abgerechnet: "", funktion: "150 SA" }
     : { gemeldet: "", abgerechnet: "", funktion: "" })) }];
   return [{ tag: "KW32", monday: LUNDI, blocks: [b] }];
 }
@@ -111,11 +111,11 @@ describe("④ la Verwaltung — les dossiers qui autorisent le travail", () => {
   });
 
   it("104 · la liste des non-planifiables nomme les gens ET les raisons", () => {
-    const l = nichtPlanbar([{ id: "m1", name: "Milan Alder" }],
+    const l = nichtPlanbar([{ id: "m1", name: "Sverre Morgental" }],
       [{ id: "d1", typId: "t-buep", mitarbeiterId: "m1", ablaufAm: "2026-06-01", pruefung: { status: "geprueft" } }],
       [typPflicht], {}, AUJ);
     expect(l[0].planbar).toBe(false);
-    expect(l[0].name).toBe("Milan Alder");
+    expect(l[0].name).toBe("Sverre Morgental");
   });
 
   it("105 · ré-enregistrer un document ne réécrit PAS sa date de contrôle", async () => {
@@ -200,7 +200,7 @@ describe("④ la Verwaltung — les congés d'Anna", () => {
 // ============================================================
 describe("④ le LN-Management — la preuve de ce qui a été fait", () => {
   it("115 · une Schicht passée sans LN est signalée au Mitarbeiter concerné (n°110)", () => {
-    const l = lnFehltFuerMa({ weeks: wocheOhneLn(), name: "Dorian Hellmann", heute: AUJ });
+    const l = lnFehltFuerMa({ weeks: wocheOhneLn(), name: "Enno Sandmark", heute: AUJ });
     expect(l).toHaveLength(1);
     expect(l[0].datum).toBe(HIER);
   });
@@ -224,7 +224,7 @@ describe("④ le LN-Management — la preuve de ce qui a été fait", () => {
 
   it("119 · le porteur du LN est celui dont la fonction l'exige (SAKRA)", () => {
     const g = lnFehltGesamt({ weeks: wocheOhneLn(), heute: AUJ });
-    expect(g[0].verantwortlich).toContain("Dorian Hellmann");
+    expect(g[0].verantwortlich).toContain("Enno Sandmark");
   });
 });
 
@@ -232,21 +232,21 @@ describe("④ le LN-Management — la preuve de ce qui a été fait", () => {
 describe("④ le Kraftstoff — l'argent du carburant", () => {
   it("120 · Dorian demande du carburant pour son trajet", async () => {
     const a = await kraftstoffRepository.einreichen({
-      maId: "ma-dorian", maName: "Dorian Hellmann", datum: "2026-08-03",
+      maId: "ma-dorian", maName: "Enno Sandmark", datum: "2026-08-03",
       startAdresse: "Kaiserslautern", endAdresse: "Speyer Bf", km: 120, betrag: 42,
       fahrzeugTyp: "auto" });
     expect(a.status).toBe("eingereicht");
   });
 
   it("121 · le gestionnaire accepte — et DOIT écrire une note (documentation)", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     await expect(kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 42,
       bearbeiter: "Kraftstoff" })).rejects.toThrow(/Notiz ist Pflicht/);
   });
 
   it("122 · avec la note, l'acceptation passe et libère le montant", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     const r = await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 42,
       notiz: "Fahrt bestätigt", bearbeiter: "Kraftstoff" });
@@ -254,7 +254,7 @@ describe("④ le Kraftstoff — l'argent du carburant", () => {
   });
 
   it("123 · l'acceptation entre au Verlauf — qui a payé quoi, et quand", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 42,
       notiz: "OK", bearbeiter: "Kraftstoff" });
@@ -265,14 +265,14 @@ describe("④ le Kraftstoff — l'argent du carburant", () => {
   });
 
   it("124 · un refus SANS motif est impossible", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     await expect(kraftstoffRepository.ablehnen({ anfrageId: a.id, bearbeiter: "Kraftstoff" }))
       .rejects.toThrow(/Pflicht/);
   });
 
   it("125 · un refus motivé est tracé ET notifié au Mitarbeiter", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     await kraftstoffRepository.ablehnen({ anfrageId: a.id, grund: "Privatfahrt", bearbeiter: "Kraftstoff" });
     const ev = Array.isArray(MEM["state:eventlog"]) ? MEM["state:eventlog"] : [];
@@ -282,7 +282,7 @@ describe("④ le Kraftstoff — l'argent du carburant", () => {
   });
 
   it("126 · une demande déjà traitée ne se retraite pas", async () => {
-    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Dorian Hellmann",
+    const a = await kraftstoffRepository.einreichen({ maId: "ma-dorian", maName: "Enno Sandmark",
       datum: "2026-08-03", km: 120, betrag: 42, fahrzeugTyp: "auto" });
     await kraftstoffRepository.ablehnen({ anfrageId: a.id, grund: "Privatfahrt", bearbeiter: "K" });
     await expect(kraftstoffRepository.ablehnen({ anfrageId: a.id, grund: "encore", bearbeiter: "K" }))
@@ -312,7 +312,7 @@ describe("④ le Fuhrpark — le parc et ses échéances", () => {
   it("130 · un Mitarbeiter signale une panne — le Fuhrpark est prévenu", async () => {
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 88", typ: "bus" });
     const e = await fuhrparkRepository.panneMelden({ fahrzeugId: fz.id, maId: "ma-dorian",
-      maName: "Dorian Hellmann", beschreibung: "Getriebeschaden" });
+      maName: "Enno Sandmark", beschreibung: "Getriebeschaden" });
     expect(e.panneStatus).toBe("gemeldet");
     // Les cloches du Fuhrpark partent en « best effort » : l'appel métier ne
     // les attend pas, pour qu'un incident de notification ne fasse jamais

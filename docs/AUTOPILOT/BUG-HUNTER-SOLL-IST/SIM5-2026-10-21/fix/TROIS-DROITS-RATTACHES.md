@@ -4,20 +4,20 @@
 Pas demandé : rattacher `abwesenheiten × qm`, `antr × qm` et
 `stamm × einsatzleiter` à leur décision écrite, ou dire qu'il n'y en a pas.
 
-> **Les trois en ont une, et c'est le mot de Wilfrid, dans ses propres
+> **Les trois en ont une, et c'est le mot de Proprietaire, dans ses propres
 > commits.** Mieux : la décision est recopiée **sur la ligne de code
 > elle-même**, donc elle se lit sans quitter `roles.js`.
 
 ## 1. Les deux décisions
 
-| heure | décision, les mots de Wilfrid | commit | auteur |
+| heure | décision, les mots de Proprietaire | commit | auteur |
 |---|---|---|---|
-| 22.10, 23 h 20 | « le profil QM doit avoir accès au anfrage de tank et aux urlaub » | `c5135e23e` | **Wilfrid** |
-| 22.10, 23 h 25 | « le einsatzleiter doit pouvoir voir les stammdaten » | `c5804cc13` | **Wilfrid** |
+| 22.10, 23 h 20 | « le profil QM doit avoir accès au anfrage de tank et aux urlaub » | `c5135e23e` | **Proprietaire** |
+| 22.10, 23 h 25 | « le einsatzleiter doit pouvoir voir les stammdaten » | `c5804cc13` | **Proprietaire** |
 
 Toutes deux dans `CONSIGNES-SIM5.md` (branche `sim5-koord`, l. 352 et 354),
-sous l'en-tête **« DROIT donné par Wilfrid (ses mots) »**. Ce sont donc des
-commits **de Wilfrid lui-même**, pas des transcriptions : la provenance est
+sous l'en-tête **« DROIT donné par Proprietaire (ses mots) »**. Ce sont donc des
+commits **de Proprietaire lui-même**, pas des transcriptions : la provenance est
 la plus forte de la campagne.
 
 ## 2. Les trois paires, et où la décision est écrite
@@ -28,14 +28,14 @@ la plus forte de la campagne.
 | `abwesenheiten × qm` | 23 h 20 | idem |
 | `stamm × einsatzleiter` | 23 h 25 | commentaire de fin de la ligne `einsatzleiter` |
 
-Les deux commentaires citent le §0 bis, l'heure, le nom de Wilfrid et ses
+Les deux commentaires citent le §0 bis, l'heure, le nom de Proprietaire et ses
 mots — et ils ajoutent la portée : **« LECTURE seule »**, avec la liste des
 domaines qui restent fermés.
 
 ## 3. Le code, par la mesure
 
 Un seul commit pose les trois : **`09f59bc96`**, « Les trois droits de
-Wilfrid — QM lit Tank + Urlaub, l'Einsatzleiter lit Stammdaten », 22.10 à
+Proprietaire — QM lit Tank + Urlaub, l'Einsatzleiter lit Stammdaten », 22.10 à
 20 h 52 — **31 minutes** après les deux décisions de 20 h 21. Le titre
 annonce trois droits ; la mesure en trouve exactement trois. Rien de plus
 n'a été pris au passage.
@@ -68,6 +68,6 @@ Elles ne sont pas un écart : elles **manquent à `sim5/integration-batch-b`**,
 qui est simplement plus ancienne que le train 3. Le gel profil × écran les a
 vues du premier coup en comparant les deux bases — c'est exactement ce qu'on
 attend d'un gel, et le verdict est : trois droits réguliers, décidés par
-Wilfrid, portés en lecture seule.
+Proprietaire, portés en lecture seule.
 
 **lot B : 3 droits rattachés — 0 sans décision.**

@@ -1,7 +1,7 @@
 // ============================================================
 //  RevisionKnopf — 04.09.2026 (ronde 7).
 //
-//  RÈGLE POSÉE PAR WILFRID (04.09) : toute décision tranchée reste RÉVISABLE
+//  RÈGLE POSÉE PAR PROPRIETAIRE (04.09) : toute décision tranchée reste RÉVISABLE
 //  par un rôle habilité, avec un MOTIF obligatoire. Le module en compte
 //  désormais sept (Anfrage, Freigabe, Lohnabzug, Prüfung, Buchung,
 //  Belegverlust, Rückzahlung) et la ronde 6 en a fixé la forme :
@@ -14,7 +14,7 @@
 //  mois clos (leçon de S050 — « le bouton peut se cacher, le magasin doit
 //  refuser »). Le sortir en composant évite la sixième copie du même bloc.
 // ============================================================
-import { useState } from "react";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 
@@ -47,8 +47,8 @@ export default function RevisionKnopf({
 
   return (
     <div className="kf-lt-form kf-revision">
-      <label className="lbl">{tt("Grund (Pflicht)")}</label>
-      <textarea className="inp ta" rows={2} value={grund}
+      <label className="lbl" {...bezug("kfr-1").lbl}>{tt("Grund (Pflicht)")}</label>
+      <textarea {...bezug("kfr-1").feld} className="inp ta" rows={2} value={grund}
         placeholder={platzhalter ? tt(platzhalter) : tt("Begründung")}
         onChange={(e) => setGrund(e.target.value)} />
       <div className="kf-lt-akt">

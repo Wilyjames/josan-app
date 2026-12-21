@@ -25,3 +25,13 @@ export function vorlageDesKastens(nachweis, planKunde, kundeAkte) {
   return { kunde: name, vorlage: abgeleitet.typ || n.vorlage || "", abgeleitet, vonHand: n.vorlage || "" };
 }
 
+
+// 17.11.2026 (R9 staging, M6.DIAG) — « Sonstiges » NE S'OUVRAIT PAS quand le Kunde du plan porte déjà un type
+// (InfraGO, FWD, FSG) : le choix suivait le nom d'abord, et le clic (`sonstOffen`) était ignoré — impossible de saisir
+// un autre client. Sous `read_from["kasten:sonstiges_auch_mit_typ"] = "an"` (clé NEUVE, AUS) : le clic l'emporte, le
+// champ s'ouvre (vide ; rien n'est écrit avant le `onCommit`). AUS : comme avant. PUR, `an` passé par l'appelant.
+export const SONSTIGES_AUCH_MIT_TYP_SCHALTER = "kasten:sonstiges_auch_mit_typ";
+export function kundeWahlVon({ typAusName = null, kundenAnzahl = 0, sonstOffen = false, an = false, sonstiges = "sonstiges" } = {}) {
+  if (an === true && sonstOffen === true) return sonstiges;
+  return typAusName ? typAusName : ((kundenAnzahl || sonstOffen) ? sonstiges : "");
+}

@@ -1,5 +1,5 @@
 // ============================================================
-//  KRAFTSTOFF, 3e REGLE DE WILFRID — LE TREFFPUNKT DU CHANTIER, PROPOSE.
+//  KRAFTSTOFF, 3e REGLE DE PROPRIETAIRE — LE TREFFPUNKT DU CHANTIER, PROPOSE.
 //
 //  « les adresses des chantier sont pour la plus par les adresse donner dans
 //  le treffpunkt... dans le anfrage de carburant ca doit donner la possibilite
@@ -36,6 +36,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
 import { punktAusKartenUrl, punktAusText, istKurzLink, istKartenLink } from "../../lib/kartenpunkt.js";
 import { plzVon } from "../../lib/geo.js";
+import { adresseGenau } from "./logic.js";   // HOTFIX TANK 07.12 : la même règle que l'étape ② (Straße + Ort)
 
 /** Le motif du refus — ce que le banc relit, et ce que l'ecran peut dire au
  *  lieu de se taire. Un refus dit toujours pourquoi. */
@@ -79,7 +80,7 @@ export function treffpunktAdresse(tp) {
     grund: TREFFPUNKT_GRUND.ohneStrasse };
 }
 
-/** LA PROPOSITION A L'ECRAN DE L'ANFRAGE (ordre de Wilfrid, 23.10, §0 bis
+/** LA PROPOSITION A L'ECRAN DE L'ANFRAGE (ordre de Proprietaire, 23.10, §0 bis
  *  point 7, A3) : « ca doit proposer le treffpunkt qui est lier au
  *  chantier », et « ubernehmen » reste un GESTE du Mitarbeiter, jamais un
  *  remplissage automatique. AUCUNE AUTORITE NEUVE : ceci appelle
@@ -193,7 +194,15 @@ export function zielVorschlagDerSchicht(schicht) {
   const s = schicht || {};
   const ziel = treffpunktZiel(s.tp);
   if (ziel) return { zielAdresse: ziel, zielQuelle: ZIEL_QUELLE.treffpunkt };
-  return { zielAdresse: s.zielAdresse, zielQuelle: ZIEL_QUELLE.baustelle };
+  // HOTFIX TANK 07.12 (« l'adresse ne marche pas lorsqu'on met l'adresse du
+  // Baustelle ») : sans adresse au Kasten ni au carnet, `zielAdresseVon`
+  // (hooks.js) rend le NOM du chantier. Proposé comme « Adresse der
+  // Baustelle », il était refusé à l'étape ② (adresseGenau) — une impasse.
+  // On ne propose plus que ce que l'étape ② accepte ; sinon le champ reste
+  // vide et l'écran dit qu'aucune adresse complète n'est hinterlegt.
+  // Une adresse déjà complète passe à l'identique (aucun montant ne change).
+  const bau = clean(s.zielAdresse);
+  return { zielAdresse: bau && adresseGenau(bau) ? s.zielAdresse : "", zielQuelle: ZIEL_QUELLE.baustelle };
 }
 
 /** Folge-Delta B (01.11.) : die Eingabe des MA ist beim Schichtwechsel

@@ -24,7 +24,7 @@ describe("parcours 013 · F6 — chaque semaine du monde de banc commence un lun
       if (m.getDay() !== 1 || m.getHours() !== 0) faux.push(`${tag} → ${m.toString().slice(0, 21)}`);
     }
     await db.close();
-    expect(tags.length).toBe(25);
+    expect(tags.length).toBeGreaterThanOrEqual(25);   // M8 nuit 1121 : 25 d'origine, plus la fenêtre glissante après le 03.01.2027 (un « 25 » nu rougissait ce jour-là)
     expect(faux).toEqual([]);
   }, 180000);
 });

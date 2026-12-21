@@ -150,7 +150,7 @@
   "anmeldung_im_fenster": {
     "ja": true,
     "code": "ja",
-    "grund": "couloir « s100k2-voie5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "grund": "couloir « s100k2-voie5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Proprietaire n'est pas touche (K-1715 §2)",
     "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:12:32.973Z (session copiee : non)",
     "versucht": true,
     "geste": "angemeldet",

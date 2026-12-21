@@ -34,7 +34,7 @@
 //
 //   4. LES SEUILS SONT DES PROPOSITIONS TANT QUE JOSAN NE LES A PAS
 //      CONFIRMÉS (clause 224 du Wortlaut). 400 km, 3 h 00, deux jours,
-//      15 % : ce sont les valeurs que Wilfrid a corrigées le 29.09, et il a
+//      15 % : ce sont les valeurs que Proprietaire a corrigées le 29.09, et il a
 //      dit lui-même qu'elles entrent « comme réglages datés, marqués
 //      vorläufig jusqu'à confirmation explicite ». Chaque paramètre porte
 //      donc sa marque, et l'écran la montre.
@@ -49,7 +49,7 @@
 //  ET L'ADRESSE PRIVÉE NE SORT PAS. Le lien de recherche externe se
 //  construit avec la DESTINATION et les DATES, et `sucheVorlage` n'a même pas
 //  de paramètre pour le domicile : ce qui n'entre pas dans une fonction n'en
-//  sort jamais (Wilfrid, update 13 : « Ne pas exposer l'adresse privée du
+//  sort jamais (Proprietaire, update 13 : « Ne pas exposer l'adresse privée du
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
 import { clean, euro, anzahlText } from "../../lib/format.js";
@@ -105,7 +105,7 @@ export const ENTSCHEIDUNG_PARAMETER_STANDARD = Object.freeze({
   // La confirmation de JOSAN, quand elle vient : une date ISO et un nom.
   bestaetigtAm: "",
   bestaetigtVon: "",
-  // 07.10.2026 — LA SÉLECTION SE RÈGLE EN PROFONDEUR. Wilfrid : « on doit
+  // 07.10.2026 — LA SÉLECTION SE RÈGLE EN PROFONDEUR. Proprietaire : « on doit
   // pouvoir paramétrer en profondeur les paramètres qui sélectionnent les
   // candidats ». Les DÉFAUTS reproduisent exactement la sélection d'avant :
   // les régler est un choix de la maison, ne pas les toucher ne change rien.
@@ -481,7 +481,7 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
   // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
   // deux lignes produit le montant, et la formule dit laquelle.
   const nachKm = stand.regel === "km_satz";
-  // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+  // ORDRE DE PROPRIETAIRE (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
   // AUSSI à ce comparatif — la règle Kraftstoff, INJECTÉE à la lecture des
   // Regeln (unterkunft/repository.js#lesen), jamais stockée ici, jamais un
   // second chiffre. Absente (ancien appel, test d'hier) : 0, la formule
@@ -1209,7 +1209,7 @@ export function entscheidungFehler(d) {
   //  GEWAEHLTE Angebot ist Pflicht » — l'offre CHOISIE, exigee au pas ou rien
   //  n'est choisi.
   //
-  //  Or c'est exactement l'etat que Wilfrid demande (21 h 00) : le manager
+  //  Or c'est exactement l'etat que Proprietaire demande (21 h 00) : le manager
   //  « voit qu il doit chercher le logement ». Sans lui, ni sa tache ni l'avis
   //  au MA ne peuvent exister.
   //

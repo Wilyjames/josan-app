@@ -18,7 +18,7 @@
 //  changement déplace ce qui est compté dehors), la cellule DEMANDE le motif
 //  et relance la même porte : le refus nomme sa sortie, l'écran l'ouvre.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -82,7 +82,7 @@ export default function MaterialVerbrauchsart({ artikel, lesen = false, sperrGru
         await onSetzen(ziel, a.text);
       }
     } catch (e) {
-      setFehler((e && e.message) || "Aktion fehlgeschlagen");
+      setFehler(klartextBreit((e && e.message) || "Aktion fehlgeschlagen"));
     } finally {
       setLaeuft(false);
     }

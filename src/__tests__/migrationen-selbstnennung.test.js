@@ -1,5 +1,5 @@
 // ============================================================
-//  25.10.2026 — LA GARDE DE LA SELBSTNENNUNG (ordre de Wilfrid : « toi tu
+//  25.10.2026 — LA GARDE DE LA SELBSTNENNUNG (ordre de Proprietaire : « toi tu
 //  continues sur les migrations », après la pose du train 12).
 //
 //  LE DÉFAUT, MESURÉ TROIS FOIS LE 24.10 : une migration renumérotée garde,
@@ -26,7 +26,7 @@
 //  supprimé, jamais retouché) ne rougit rien ; une recrue neuve rougit.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 
 const DIR = join(process.cwd(), "supabase", "migrations");

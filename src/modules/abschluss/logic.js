@@ -13,13 +13,60 @@
 //  Le point 2 est le vrai sujet. Un drapeau « clôturé » sans photo ne protège
 //  rien : les chiffres continuent de bouger sous le drapeau.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q49) : le brut de la photo est le brut
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q49) : le brut de la photo est le brut
 //  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt, lnVorhanden } from "../ln/logic.js";
+import { lnBaustellenboxen } from "../ln/management.js";   // 12.11 abschluss-ln-box : la règle de l'écran 07, pas une copie
+import { kastenHatAngenommenesDokument } from "../ln/lnDokumentAngenommen.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js"; import { abgeleiteteSid } from "../../lib/schichtId.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";
+
+// ============================================================
+//  Z1 · LOT N3 (13.12.2026) — audit app-BUSINESS-1213, HAUT 8 : LA PORTE DE CLÔTURE VOIT LES LN-DOCUMENTS.
+//  Clé fix:abschluss_ln_dokumente_1213 (AUS par défaut). PORTE SEULEMENT : aucun calcul de paie, aucun chiffre du
+//  Schnappschuss ne bouge ; le point « Leistungsnachweise vollständig » ne compte plus « LN fehlt » pour une Schicht que
+//  l'écran LN tient pour couverte : LN Büro dérivé du plan (abgeleitet / unterschrieben) et LNW accepté au Postfach.
+//  Les documents : passés par l'hôte (`dokumente`), sinon lus par la source posée (le cache de la Dokumentenablage,
+//  abschluss/lnDokumente1213.js) — la fonction reste pure (aucun import du stockage ici).
+// ============================================================
+let dokumenteQuelle = null;
+/** Pose la source des documents (`() => liste | undefined`) ; `null` la retire. */
+export function abschlussDokumenteQuelleSetzen(fn) { dokumenteQuelle = typeof fn === "function" ? fn : null; }
+function abschlussDokumente(dokumente) {
+  if (dokumente !== undefined) return Array.isArray(dokumente) ? dokumente : null;
+  try { const d = dokumenteQuelle ? dokumenteQuelle() : null; return Array.isArray(d) ? d : null; } catch { return null; }
+}
+/** La clé de Schicht `tag|bi|d` est-elle couverte par un LN-document (LNW accepté au Postfach, ou LN dérivé du plan) ? */
+export function lnDokumentDeckt(key, dokumente, index = abgeleiteteLnIndex(dokumente)) {
+  const [tag, bi, d] = String(key || "").split("|");
+  if (!tag || bi === undefined || d === undefined || !Array.isArray(dokumente)) return false;
+  const kasten = `${tag}|${bi}`;
+  if (kastenHatAngenommenesDokument(dokumente, kasten)) return true;
+  if (abgeleiteterLn(index, abgeleiteteSid(tag, +bi, +d))) return true;   // cellule sans sid stocké (pont de migration)
+  // LN dérivé du plan (507) rangé sous ce Kasten : `sids` posé, ni archivé ni refusé — l'écran LN le tient pour « abgeleitet »
+  // ou « unterschrieben » (lnVorhanden). Sans les semaines, le Kasten fait foi (le document est rangé sous sa clé).
+  return dokumente.some((x) => x && /^LNW-/i.test(String(x.vorlage || "")) && Array.isArray(x.sids) && x.sids.length > 0
+    && x.zustand !== "archiviert" && x.zustand !== "abgelehnt"
+    && (String(x.baustelle || "").trim() === kasten || (Array.isArray(x.baustellen) && x.baustellen.some((b) => String(b || "").trim() === kasten))));
+}
+
+/** 12.11.2026 · abschluss-ln-box (M2, écart chef-lib-a) — les clés de Schicht que l'ÉCRAN 07 tient pour
+ *  « LN liegt vor » : la box entière quand SA ligne l'est (Zeitraum bestätigt, haken sur tous les jours,
+ *  pièce dérivée), sinon chaque jour dont la ligne l'est (rec propre, rec couvrant par sa période, haken).
+ *  Lu par la clôture SEULEMENT quand l'hôte passe `wochen` (interrupteur ln:vorbereitet_nur_auf_wunsch). */
+export function lnVorhandenLautBox(wochen, lnState = {}, nurTags = null, dokumente = null) {   // Z1 N3 (13.12) : `dokumente` — comme l'écran LN (ln/hooks.js:203) ; null = hier
+  const da = new Set();
+  for (const week of wochen || []) {
+    if (!week || (nurTags && !nurTags.has(week.tag))) continue;
+    for (const box of lnBaustellenboxen(week, lnState || {}, null, dokumente)) {
+      const ganz = lnVorhanden(box.lnStatus);
+      for (const t of box.tage || []) if (ganz || lnVorhanden(t.lnStatus)) da.add(t.key);
+    }
+  }
+  return da;
+}
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -83,7 +130,11 @@ export function abschlussPruefung({
   // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
-  offeneKlaerungen = 0,
+  offeneKlaerungen = 0, offeneKonstate = 0, konstatPflicht = false,   // FAUTE-A2-partiels-21 (13.11) : les constats de Durchführung ouverts du mois ; `konstatPflicht` = interrupteur (lu par l'appelant, la fonction reste pure)
+  // 12.11.2026 · abschluss-ln-box : les semaines du plan, passées par l'hôte SOUS ln:vorbereitet_nur_auf_wunsch
+  // seulement. Absent ou null : la clôture de c502, mot pour mot. Présent : le point LN AJOUTE ce que l'écran 07
+  // tient pour présent (lnVorhandenLautBox) — il n'enlève jamais une couverture d'hier.
+  wochen = null, dokumente = undefined,   // Z1 N3 HAUT 8 : les LN-documents (fix:abschluss_ln_dokumente_1213 ; AUS : ignorés)
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
   //
@@ -156,7 +207,10 @@ export function abschlussPruefung({
   // avait fait le n°262.
   const lnOffen = (rec) => !rec
     || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k])).length;
+  const n3Dok = n3An(N3_SCHALTER.abschlussLnDokumente) ? abschlussDokumente(dokumente) : null; const n3Index = n3Dok ? abgeleiteteLnIndex(n3Dok) : null;   // Z1 N3 HAUT 8 (AUS : null, la ligne d'hier)
+  const laut07 = Array.isArray(wochen) ? lnVorhandenLautBox(wochen, lnState, new Set(zaehlende.map((e) => e.weekTag).concat((nachweisTage || []).map((t) => t && String(t.key || "").split("|")[0]))), n3Dok) : null;   // 12.11 abschluss-ln-box
+  const dokDeckt = (k) => !!n3Dok && lnDokumentDeckt(k, n3Dok, n3Index);   // Z1 N3 HAUT 8
+  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(laut07 && laut07.has(k)) && !dokDeckt(k)).length;
   // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
   // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
   // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
@@ -172,7 +226,7 @@ export function abschlussPruefung({
     const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
-    if (rec && lnOffen(rec)) ohneSchicht.add(t.key);
+    if (rec && lnOffen(rec) && !(laut07 && laut07.has(t.key)) && !dokDeckt(t.key)) ohneSchicht.add(t.key);   // 12.11 abschluss-ln-box ; Z1 N3 HAUT 8
   });
   const ohneLnGesamt = ohneLn + ohneSchicht.size;
 
@@ -194,7 +248,7 @@ export function abschlussPruefung({
     // onglet. Le circuit du Bloc 13 se termine sur « für Lohn freigegeben » :
     // tant que ce mot n'est pas prononcé, la paie du point contesté attend.
     { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: anzahl(offeneKlaerungen),
-      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." },
+      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." }, ...(konstatPflicht ? [{ id: "konstat", label: "Durchführung festgestellt", offen: anzahl(offeneKonstate), hinweis: "Eine Schicht ohne Feststellung der Durchführung ist für den Lohn noch nicht entschieden." }] : []),   // FAUTE-A2-partiels-21 : sous EIN, un point ROUGE (durchfuehrung/abschluss.js l.8) ; sous AUS, la liste d'avant
   ];
   // « Un compte négatif efface les points ouverts et déclare le mois bereit »
   // (02.09.2026, agents). `offenGesamt` était une SOMME, et `bereit` la
@@ -255,7 +309,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       netMin: summe.netMin || 0,
       grund: r2(summe.grund),
       zuschlaege: r2(summe.zuschlagSum),
-      // 02.09.2026 — décision de Wilfrid, les 245 : UN BRUT ABSENT EST
+      // 02.09.2026 — décision de Proprietaire, les 245 : UN BRUT ABSENT EST
       // INCONNU, PAS ZÉRO. L'ancienne règle — celle que la note de `r2` pose
       // deux paragraphes plus bas, « un montant ABSENT garde le zéro qu'il a
       // toujours eu » — est remplacée ICI, pour le brut de la photo. Sur un
@@ -266,7 +320,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       // « MonatAbschlussBrutto 0.00 ». Même règle que `abzuege` et
       // `auszahlung` juste en dessous (n°240) : on distingue « rien » de
       // « on n'a pas regardé ».
-      // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
       // BRUT EXACT. `bruttoGerundet` est un chiffre d'AFFICHAGE des
       // Konditionen ; il ne décide plus d'un euro depuis que `mitAbzuegen`
       // fait descendre l'Auszahlung de `summe.brutto` (lohn/logic.js l.596) et
@@ -289,7 +343,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       abzuege: summe.abzuege != null ? r2(summe.abzuege) : null,
       auszahlung: summe.auszahlung != null ? r2(summe.auszahlung) : null,
       // ------------------------------------------------------------
-      //  03.09.2026 — WILFRID TRANCHE (Q15, la moitié qui restait) : LA PHOTO
+      //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15, la moitié qui restait) : LA PHOTO
       //  PORTE AUSSI LA LIGNE DE CHAQUE HOMME.
       //
       //  L'Einsatzleitung voit les montants STOCKÉS du suivi ; les montants
@@ -366,7 +420,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
  *  faut-il la voir. */
 export function abweichungZumSchnappschuss(snap, lohnRes) {
   if (!snap || !snap.lohn || !lohnRes || !lohnRes.summe) return null;
-  // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
   // CÔTÉS DE LA COMPARAISON. La photo prend `summe.brutto` (voir
   // `schnappschuss` ci-dessus) ; « aujourd'hui » le prenait arrondi. Deux
   // autorités pour un seul centime, c'est-à-dire un écart PERMANENT sur tout
@@ -570,3 +624,16 @@ export function abschliessbarAb(monat) {
   const j = +m[1] + (+m[2] === 12 ? 1 : 0); const mo = +m[2] === 12 ? 1 : +m[2] + 1;
   return `${j}-${String(mo).padStart(2, "0")}-01`;
 }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-21 — LE MOIS SE FERMAIT SUR DES
+//  CONSTATS OUVERTS. L'en-tête de l'Ampel (durchfuehrung/abschluss.js l.8)
+//  promet « un point ROUGE empêche la clôture » ; la clôture ne lisait pas
+//  les constats de Durchführung. Interrupteur
+//  read_from["abschluss.durchfuehrung_pflicht"] = "an"
+//  (docs/schalter/abschluss-durchfuehrung-pflicht.md), lu par l'appelant
+//  (LohnBereich) et passé en `konstatPflicht`. Absent = AUS : les points
+//  d'avant, mot pour mot. Le compte vient de `konstatOffenImMonat`, la même
+//  porte que le Prüfassistent.
+// ============================================================
+export const KONSTAT_PFLICHT_SCHALTER = "abschluss.durchfuehrung_pflicht";

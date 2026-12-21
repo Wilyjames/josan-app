@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Pastille } from "../components/TabBadges.jsx";
 import { fgDerSchicht } from "../logic.js";
+import { quelle, appAllein } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -39,9 +40,9 @@ describe("Schicht · Fahrgemeinschaft", () => {
 });
 
 describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L20914)", () => {
-  const app = lies("../../../legacy/App.jsx");
+  const app = quelle();
   it("un seul import, rien de plus ; 22520 lignes", () => {
-    expect(app.split("\n").length - 1).toBe(22520);
+    expect(appAllein().split("\n").length - 1).toBe(22520);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
     expect((app.match(/import \* as MaCab from "\.\.\/modules\/maHeute\/cablage\.js";/g) || []).length).toBe(1);
   });
   it("barre : maison pour Heute, pastilles Plan / Team / Tank ; en-tête ; FG dans la Schicht", () => {

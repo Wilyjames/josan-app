@@ -35,7 +35,7 @@ describe("Heute · Weitere Schichten der Mappe (parité a)", () => {
   });
   it("③ Heute monte la carte après « Alles zur Schicht », téléphone et bureau", () => {
     const src = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
-    expect(src).toContain("const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;");
+    expect(src).toContain("const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(q && q.mappe, ms), q && q.data, name, meId)} />;");
     // Fusion 2c (décision A 02:00Z) : la carte occupe la case `{weitere}` de 2c, juste après « Alles zur Schicht ».
     expect(src).toContain("{zu}{alles}{weitere}{woche}{neu}");
     expect(src).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}");   // HOTFIX 11.11 (propriétaire) : au téléphone, Alles zur Schicht + Diese Woche montent en 2e/3e ; weitere reste derrière alles

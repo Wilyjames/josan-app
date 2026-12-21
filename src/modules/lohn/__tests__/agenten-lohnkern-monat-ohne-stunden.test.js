@@ -4,7 +4,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //  AGENT LOHNKERN · 03.09.2026 — LE MOIS SANS HEURES N'AVAIT PAS DE LIGNE
 //  OÙ POSER CE QU'ON LUI COUPAIT.
 //
-//  WILFRID TRANCHE (Q11) : « quand un homme n'a AUCUNE heure dans le mois
+//  PROPRIETAIRE TRANCHE (Q11) : « quand un homme n'a AUCUNE heure dans le mois
 //  mais qu'une tranche de Vorschuss lui est coupée, le Lohn-Monat (écran,
 //  CSV, DATEV) OUVRE une ligne à Brutto 0,00 € et Auszahlung négative : le
 //  fichier comptable montre ce qui est coupé. La règle "la ligne 1000 à zéro

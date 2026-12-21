@@ -54,7 +54,7 @@ describe("Material · les trois issues d'une Übergabe en un clic, dans une feui
   });
   it("rendu « teil » : Menge, reste, Grund ; envoi inerte et qui dit pourquoi", () => {
     const h = html("teil");
-    expect(h).toMatch(/<label class="mx-fld">Angenommen \(Stück\)<input type="number"[^>]*max="4"/);
+    expect(h).toMatch(/<label class="mx-fld">Angenommen \(Stück\)<input type="text" inputMode="numeric"[^>]*max="4"/);   // HF-IOS 30.11 : champ texte + clavier chiffré (type=number avalait « 2,5 » sur iOS de-DE)
     expect(h).toMatch(/data-a="uebSenden" disabled="" title="Angenommene Menge zwischen 1 und 4 angeben">Teilannahme bestätigen</);
   });
   it("rendu « ab » : la destination (Lager, ou la Baustelle source d'un transfert), Grund Pflicht, bouton rouge", () => {

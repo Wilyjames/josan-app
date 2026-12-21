@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · MA-DESIGN — coque : SEULS les 2 dégradés de team.png.
-//  Ordre de Wilfrid 14:00Z : p0.design-premium, p2.phasec-premium et wortlaut-556 tiennent le plafond de la feuille
+//  Ordre de Proprietaire 14:00Z : p0.design-premium, p2.phasec-premium et wortlaut-556 tiennent le plafond de la feuille
 //  (178 / 180 dégradés) ; la coque en ajoutait 4 → 182. Le halo du héros (lueur floue en ::before) et le reflet de l'or
 //  (ombre intérieure) restent sans dégradé : ils ne coûtent rien à la porte Heute (3,77 / 4,42).
 //  A 14:38Z / 14:55Z (k4 ki34 : Team 390 à 5,86, rejeté) : le bloc du haut de Team (135°, held-a → held-b) et
@@ -11,7 +11,7 @@
 //  ④ halo et or toujours sans dégradé ; le halo centré par jetons, sans px brut.
 //  Mutants tués : un 3e dégradé dans la coque ou les jetons (① / ②) ; Team remise en aplat, ou la lueur de Heute
 //  laissée sur le héros de Team (③).
-//  MA-13 · 09.11.2026 — DEUX JETONS DE PLUS, ET LE PLAFOND DESCEND (Wilfrid : « quand on ouvre la messagerie
+//  MA-13 · 09.11.2026 — DEUX JETONS DE PLUS, ET LE PLAFOND DESCEND (Proprietaire : « quand on ouvre la messagerie
 //  ça doit être multicolore… mets bcp de dégradé », puis « ça doit être à 92 % transparent » ; décision de A :
 //  un jeton neuf pour la bulle MA, la borne ne monte pas). Le dessin des messages du Team Dispo (KOMM-12) est
 //  repris côté MA : la bulle du Mitarbeiter est une nuit dégradée (--mx-grad-team-bulle, 158°) ; le disque
@@ -44,14 +44,14 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect(tok).toContain("--mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));");
     expect(tok).toContain("--mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));");
     // le disque d'avatar est un APLAT de la teinte du fil : un jeton déclaré sur .maapp ne peut pas porter
-    // une couleur par élément (son var(--c) s'y résout à vide), et la référence de Wilfrid le montre uni.
+    // une couleur par élément (son var(--c) s'y résout à vide), et la référence de Proprietaire le montre uni.
     expect(tok).not.toContain("--mx-grad-team-scheibe");
     // MA-13 · la bulle du Mitarbeiter n'a PLUS de jeton de dégradé. Le train a ramené la feuille à 175
     // dégradés, le plafond exact de docs/DESIGN-PREMIUM.md : un jeton de plus l'aurait fait monter, et ce
     // lot ne remonte aucun plafond. Le relief du §10 (152°, nuit relevée de violet) est rendu par DEUX
     // lueurs intérieures depuis le coin haut-gauche sur une nuit pleine — même départ, même extinction.
     expect(tok).not.toContain("--mx-grad-team-bulle");
-    // Les voiles NE SONT PAS des dégradés, et ils ne couvrent plus la page (Wilfrid : « c'est quoi cette
+    // Les voiles NE SONT PAS des dégradés, et ils ne couvrent plus la page (Proprietaire : « c'est quoi cette
     // merde ? » devant une liste et un fond devenus verts, puis sa capture de référence) :
     //  · la rangée ne porte AUCUN voile — la couleur d'un fil vit dans son filet de gauche et sa pastille ;
     //  · l'en-tête du fil porte 8 % de la teinte du fil (« ça doit être à 92 % transparent ») ;
@@ -67,7 +67,7 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect(nu).toMatch(/\.maapp \.mx-team \.mx-einr\{background:var\(--mx-grad-team-aktion\);/);
     expect((nu.match(/var\(--mx-grad-team-held\)/g) || []).length).toBe(1);
     // « Einreichen » et la pilule active : DEUX lectures nommées, pas une de plus. Le bouton d'envoi d'un
-    // fil ne lit plus ce jeton : il porte la couleur de SON fil (Wilfrid : « multicolore j'ai dit »).
+    // fil ne lit plus ce jeton : il porte la couleur de SON fil (Proprietaire : « multicolore j'ai dit »).
     expect((nu.match(/var\(--mx-grad-team-aktion\)/g) || []).length).toBe(2);
     expect(nu).toMatch(/\.mx-team-sakra\) \.mx-sendb\{background:var\(--c,var\(--mx-team-aktion-a\)\)/);
     expect(nu).toMatch(/\.mx-tseg button\[aria-pressed="true"\]\{background:var\(--mx-grad-team-aktion\)/);

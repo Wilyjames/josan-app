@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 412, height: 915 } });
   const errs=[]; p.on('pageerror', e=>errs.push(e.message));
-  await p.goto('http://localhost:5173/?dev=ma&mid=milan-alder'); await p.waitForTimeout(2500);
+  await p.goto('http://localhost:5173/?dev=ma&mid=sverre-morgental'); await p.waitForTimeout(2500);
   await p.locator('nav >> text=Team').first().click(); await p.waitForTimeout(1500);
   await p.locator('.mx-trow:has-text("Disposition")').first().click(); await p.waitForTimeout(1500);
   const t='G1-Probe '+Date.now(); const inp=p.locator('.mx-team-dispo .mx-comp input'); await inp.fill(t); await p.locator('.mx-team-dispo .mx-sendb').click(); await p.waitForTimeout(1000);

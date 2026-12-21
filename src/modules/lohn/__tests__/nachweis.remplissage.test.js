@@ -80,7 +80,7 @@ describe("le mois de charge maximale remplit le gabarit sans contradiction", () 
     expect(n.lohnkosten.zuschlaege.sz.stunden).toBeGreaterThan(0);
     expect(n.lohnkosten.zuschlaege.fz.stunden).toBeGreaterThan(0);
     expect(n.lohnkosten.zuschlaege.sz.summe).toBe(R2(n.lohnkosten.zuschlaege.sz.stunden * 18 * 0.5));
-    // Décision Wilfrid 07.08 : le FZ suit la règle de la PAIE (z-fei, 125 %) —
+    // Décision Proprietaire 07.08 : le FZ suit la règle de la PAIE (z-fei, 125 %) —
     // une seule source pour les deux documents.
     expect(n.lohnkosten.zuschlaege.fz.summe).toBe(R2(n.lohnkosten.zuschlaege.fz.stunden * 18 * 1.25));
   });
@@ -107,7 +107,7 @@ describe("le mois de charge maximale remplit le gabarit sans contradiction", () 
 });
 
 // ============================================================
-//  Décision de Wilfrid, 09.08 (test final) — BÜRO FIGURE AU PANNEAU
+//  Décision de Proprietaire, 09.08 (test final) — BÜRO FIGURE AU PANNEAU
 //  LOHNKOSTEN DU PDF. La Vorlage n'a pas de ligne Büro (n°98), le PDF
 //  l'excluait donc, et le document officiel ne montrait pas ce que l'écran
 //  montrait. C'est son document : la ligne y entre.

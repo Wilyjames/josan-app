@@ -19,7 +19,7 @@ Jede Anfrage nach `*.supabase.co`, `*.workers.dev`, `josan-cockpit.de` wird im B
 
 `node scripts/ext11/ma-mobil-sonde.mjs <phase>` (vorher und nachher gleich). Das LN-Pad
 (Sakra-Mappe → Leistungsnachweis → „In der App unterschreiben“ → „Hier unterschreiben“,
-als Bertil Bornemann) ist 306×180 px groß, `touch-action:none`, ein Fingerstrich zeichnet
+als Joris Fernbach) ist 306×180 px groß, `touch-action:none`, ein Fingerstrich zeichnet
 (5 804 Pixel Tinte), die Seite scrollt beim Strich nicht, „Löschen“ ist 44 px hoch.
 
 ## Befunde und Korrekturen

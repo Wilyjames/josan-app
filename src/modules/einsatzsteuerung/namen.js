@@ -25,11 +25,11 @@ import { aufloesenAus, vorschlaegeAus, zusatzVon } from "./namenKern.js";
 import { normFunktion, funktionenTeilen, funktionsCode, STANDARD_FUNKTION_CODE } from "../../lib/funktionen.js";
 // La priorité des deux magasins (Zuordnung de la Verwaltung, puis fiche)
 // n'est écrite qu'à UN endroit dans la maison, et c'est celui-là.
-import { funktionenVon } from "../verwaltung/logic.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // EXT-15
+import { funktionenWirksam as funktionenVon } from "../verwaltung/logic.js";   /* Sipo⇒425 (12.11) : la liste AFFICHÉE (425 dérivé de Sipo, interrupteur funktion.sipo_425) */ import { istBuero } from "../../lib/einsatzbereich.js";   // EXT-15
 
 // ============================================================
 //  W7 · LA CELLULE PROPOSE D'ABORD CEUX QUI TIENNENT LA FONCTION
-//  (Wortlaut 372, et la réponse de Wilfrid du 30.09 — Wortlaut 259)
+//  (Wortlaut 372, et la réponse de Proprietaire du 30.09 — Wortlaut 259)
 //
 //  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent etre
 //  ceux qui match avec la fonction voulu..par exemple dans la planification ».

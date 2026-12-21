@@ -1,7 +1,7 @@
 // l-revue-b (11.11.2026) : banc repris de a/parcours-098-1111 (P098-2, part lib) — verdi par le 3e argument { erlaubt } de prepFile (src/lib/files.js). L appelant App.jsx:13857 est a A.u-app2.
 //
 // Parcours 098 (Administrator · Lohn & Gehalt › Lohnabrechnungen), au navigateur : MITARBEITER
-// Bertil Bornemann, fichier « x.exe » → « Hochladen » → liste « Abgelegte Abrechnungen (1) … x.exe
+// Joris Fernbach, fichier « x.exe » → « Hochladen » → liste « Abgelegte Abrechnungen (1) … x.exe
 // 👁 ansehen · Herunterladen ». Le sous-titre de la carte promet « PDF oder Foto » ; seul l'attribut
 // `accept` du champ le dit — il ne lie pas (sélecteur « Alle Dateien », glisser-déposer).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";

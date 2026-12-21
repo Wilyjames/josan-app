@@ -14,7 +14,7 @@
 //  PUR.
 // ============================================================
 import { lnBaustellenboxen } from "./management.js";
-import { quelleMeta } from "./logic.js";
+import { quelleMeta } from "./logic.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   // M3 08.12
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -41,6 +41,7 @@ export function lnEinreichungen(box, lnState) {
     if (!rec || typeof rec !== "object") continue;
     const fileId = txt(rec.fileId);
     if (!fileId && !["hochgeladen", "digital", "geprueft", "abgelehnt"].includes(txt(rec.st))) continue;
+    if (lnRecZaehltNicht(rec)) continue;   // M3 08.12 : « digital » sans document n'est pas une remise
     const id = fileId || t.key;
     if (gesehen.has(id)) continue;
     gesehen.add(id);

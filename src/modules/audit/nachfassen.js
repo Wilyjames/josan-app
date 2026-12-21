@@ -2,7 +2,7 @@
 //  LE NACHFASSEN DU QM — pointer, sans ordonner.
 //
 //  LA LOI. Wortlaut 287 fixe la limite du profil : « il propose, il
-//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), Wilfrid,
+//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), Proprietaire,
 //  réponse à la question (1) d'O6 : « nn il ne decident rien mais il dois
 //  lire pour pouvoir voir ce qui n a pas ete vite repondu et pointer cela
 //  pour que ca soit rapidemnt fait ». Le Nachfassen EST cette limite rendue
@@ -94,7 +94,7 @@ export function nachfassMeldung(eingabe) {
     id,
     typ: "qm_nachfass",
     rollen,
-    prioritaet: (stufe && stufe.prioritaet) || "normal",
+    prioritaet: (stufe && stufe.prioritaet) || "info",
     // Le TITRE prend celui de l'étage quand un étage est franchi : l'étage est
     // un palier, pas un compte — il ne change pas chaque matin.
     titel: (stufe && stufe.titel) || "Nachfassen: Anfrage wartet auf Antwort",
@@ -148,7 +148,7 @@ export function nachfassGlocken(meldung) {
     id: `${m.id}${nr}:${rolle}`,
     an: "dispo:" + rolle,
     typ: m.typ || "qm_nachfass",
-    prioritaet: m.prioritaet || "normal",
+    prioritaet: m.prioritaet || "info",
     titel: m.titel,
     text: m.text,
     ziel: { view },

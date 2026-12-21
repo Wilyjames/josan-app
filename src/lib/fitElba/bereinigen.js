@@ -1,5 +1,5 @@
 // ============================================================
-//  09.10.2026 · DEUX ORDRES DE WILFRID APRÈS L'IMPORT FIT_ELBA (clause 529).
+//  09.10.2026 · DEUX ORDRES DE PROPRIETAIRE APRÈS L'IMPORT FIT_ELBA (clause 529).
 //
 //  ① « on doit rester à 98, comme à 14 h » puis « enlève tout ce qui concerne
 //     les 20 fiches dans toute l'app », et « enlève Max Mustermann ». Les 21
@@ -21,10 +21,10 @@
 export const FIT_JAHRESENDE = "2026-12-31";
 
 /** Une pièce posée par l'import FIT_ELBA (529) ou son Nachtrag (530) : signée
- *  « Wilfrid » par l'outil le 09.10 entre 13 h et 14 h UTC. */
+ *  « Proprietaire » par l'outil le 09.10 entre 13 h et 14 h UTC. */
 export function vomFitImport(d) {
   const p = d && d.pruefung;
-  return !!p && p.wer === "Wilfrid" && /^2026-10-09T13:/.test(String(p.am || ""));
+  return !!p && p.wer === "Proprietaire" && /^2026-10-09T13:/.test(String(p.am || ""));
 }
 
 /** Un type médical n'est pas une FIT : il garde sa date. */
@@ -106,8 +106,8 @@ export function fitAufJahresende(verwaltung, ziel = FIT_JAHRESENDE) {
   return { verwaltung: { ...verwaltung, maDokumente }, geaendert };
 }
 
-/** ③ Le doublon : deux fiches pour une personne (09.10, « Callicles Merlo
- *  Nietcho » de l'import et « Nietcho Callicles Merlo » plus ancienne). On
+/** ③ Le doublon : deux fiches pour une personne (09.10, « Mitarbeiter 107
+ *  Nietcho » de l'import et « Mitarbeiter 25 » plus ancienne). On
  *  garde `behalten`, on y reporte les champs qu'elle n'a pas, on retire
  *  `weg`. Rien n'est écrasé : un champ déjà rempli garde sa valeur. */
 export function dubletteZusammenfuehren(stammdaten, behaltenId, wegId, felder = ["pin", "sprache", "vertrag", "notfallName", "notfallTel"]) {

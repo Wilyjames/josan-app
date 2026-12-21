@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — le DÉPÔT d'une Anfrage multi-jours, par la
+// cs4n (09.11.2026, Proprietaire) — le DÉPÔT d'une Anfrage multi-jours, par la
 // vraie porte `einreichen` (magasin MEM/DEMO). Décisions nommées :
 //   · `fahrten` = jours de la MÊME Schicht, le jour choisi inclus ;
 //   · le MA n'écrit jamais `fahrtenFreigegeben` (l'accord est au Manager) ;

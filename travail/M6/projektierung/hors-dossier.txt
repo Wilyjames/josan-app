@@ -1,0 +1,22 @@
+PROJEKTIERUNG — lignes touchées hors de src/modules/projektierung/ (branche m6/projektierung-conception)
+Toutes en remplacement 1:1 (wc -l inchangé), sauf la carte temps réel, régénérée par son script.
+
+src/legacy/App.jsx                         l.716, 3794, 3800, 4037, 4040, 4635, 6018   (22520 lignes avant et après)
+src/lib/backup.js                          l.355, 826, 1633, 1824
+src/lib/storage.js                         l.246  (mur de la démo : préfixe projektierung:)
+src/modules/demo/global.js                 l.194, 467, 480, 560, 717  (copie : global-5-lignes.txt)
+src/modules/einsatzsteuerung/components/SchichtDetail.jsx   l.71, 602
+src/modules/verlauf/aktionen.js            l.795
+src/lib/echtzeitKarte.js                   régénérée (node scripts/echtzeit-karte.mjs) : state:projektierung_index, state:projektierung_regelwerk
+src/__tests__/audit-schirm-rendu.test.js   l.785  (composants du module nommés)
+src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx   l.1603
+src/modules/notifications/__tests__/r34-glocken-ohne-geste-inventar.test.js   l.57
+supabase/migrations/20261116100000_projektierung_kv_rechte.sql   (copie : mig-kv-rechte.sql) — NON exécutée
+docs/KONZEPT-PROJEKTIERUNG-2026-11-16.md, docs/projektierung/
+
+Clé : projektierung:modul reste ABSENTE (module éteint). Rien n'a été appliqué sur Supabase, le staging ou la prod.
+
+Bancs de la maison rouges qui ne viennent PAS de cette branche (rouges aussi sur la base 8b2c35a640) :
+  src/__tests__/wortlaut-459-keine-nativen-listen.test.js   (modules/zeitbefund/components/IstOhnePerson.jsx)
+  src/modules/antraege/__tests__/ba09-e1-storno-gleicher-monat.test.js
+  src/__tests__/audit-gesten-und-gardes ③   (lohn/stundenzettelRegel.js, tutorial/hostGesten.js)

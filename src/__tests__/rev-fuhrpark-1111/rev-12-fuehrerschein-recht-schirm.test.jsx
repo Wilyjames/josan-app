@@ -1,7 +1,7 @@
 // ============================================================
 //  REV-FUHRPARK 12 (P069-02, volet écran) — un profil sans « Führerscheine
 //  pflegen » (Geschäftsführung) voit toujours ✎ (rien n'est caché : décision
-//  réservée à Wilfrid), mais le tap DIT « Führerscheine pflegt der Fuhrpark »
+//  réservée à Proprietaire), mais le tap DIT « Führerscheine pflegt der Fuhrpark »
 //  au lieu d'ouvrir un formulaire que le serveur refusera. « Speichern » ne
 //  part qu'une fois au double tap. Harnais de rev-6. DONNÉES INVENTÉES.
 // ============================================================

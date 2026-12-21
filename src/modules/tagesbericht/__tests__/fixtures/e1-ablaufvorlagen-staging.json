@@ -1,0 +1,1732 @@
+{
+ "quelle": "staging 28.11.2026 (lecture seule), tagesbericht_ablaeufe + tagesbericht_funktionen — aucun nom de personne",
+ "funktionen": [
+  {
+   "id": "buchhaltung",
+   "name": "Buchhaltung & Digitalisierung",
+   "position": 1
+  },
+  {
+   "id": "ln_ausgang",
+   "name": "LN & Ausgangsrechnung",
+   "position": 2
+  },
+  {
+   "id": "einsatzleitung",
+   "name": "Einsatzleitung",
+   "position": 3
+  },
+  {
+   "id": "personal_lohn",
+   "name": "Personal & Lohn",
+   "position": 4
+  },
+  {
+   "id": "verwaltung",
+   "name": "Verwaltung & Versicherungen",
+   "position": 5
+  },
+  {
+   "id": "steuer",
+   "name": "Steuer & Rechnungsprüfung",
+   "position": 6
+  },
+  {
+   "id": "lager_fuhrpark",
+   "name": "Lager & Fuhrpark",
+   "position": 7
+  },
+  {
+   "id": "rechnung_unterkunft",
+   "name": "Rechnung & Unterkunft",
+   "position": 8
+  },
+  {
+   "id": "qm",
+   "name": "QM & Nachhaltigkeit",
+   "position": 9
+  },
+  {
+   "id": "rechnungswesen",
+   "name": "Rechnungswesen",
+   "position": 10
+  },
+  {
+   "id": "sicherung",
+   "name": "Sicherung & Baustellenkoordination",
+   "position": 11
+  },
+  {
+   "id": "tank_ln",
+   "name": "Tank & Leistungsnachweise",
+   "position": 12
+  },
+  {
+   "id": "bilanz_eingang",
+   "name": "Bilanz & Eingangsrechnungen",
+   "position": 13
+  },
+  {
+   "id": "material_logistik",
+   "name": "Materialvorbereitung & Baustellenlogistik",
+   "position": 14
+  },
+  {
+   "id": "fuhrpark_uebergabe",
+   "name": "Fuhrpark: Fahrzeugübergabe & Schäden",
+   "position": 15
+  }
+ ],
+ "modelle": [
+  {
+   "id": "nachweis_ablauf",
+   "name": "Ablauf eines Nachweises: Erneuerung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Betroffene Schichten bis zur Erneuerung absichern",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "verwaltung",
+     "titel": "Eingereichtes Dokument prüfen und freigeben",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "qm",
+     "titel": "Nachweis für Audit und Ecota ablegen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "arbeitsunfall",
+   "name": "Arbeitsunfall eines Mitarbeiters",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "sicherung",
+     "titel": "Baustelle koordinieren: Unfallort prüfen und Sicherung anpassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "verwaltung",
+     "titel": "Arbeitsunfall: Verbandbuch prüfen und Unfallanzeige an die BG senden",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "qm",
+     "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "personal_lohn",
+     "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "audit_probe",
+   "name": "Audit-Probe und Nachweis-Paket (Ergänzung zur Kette)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "ln_ausgang",
+     "titel": "Fehlende LN zur Audit-Probe nachreichen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "auslagen",
+   "name": "Auslagenerstattung eines Mitarbeiters",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Auslage dem Einsatz zuordnen und bestätigen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "personal_lohn",
+     "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Beleg in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "austritt",
+   "name": "Austritt eines Mitarbeiters",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "personal_lohn",
+     "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "material_logistik",
+     "titel": "Material und PSA zurücknehmen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Auszug aus der Unterkunft abwickeln",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 6,
+     "funktion_id": "tank_ln",
+     "titel": "Offene Tankbelege und Rückzahlungen klären",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 7,
+     "funktion_id": "verwaltung",
+     "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 8,
+     "funktion_id": "personal_lohn",
+     "titel": "Austritt: Endabrechnung und Arbeitspapiere",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_auszug",
+   "name": "Auszug aus einer Unterkunft und Kündigung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Auszug, Schlüssel und Schäden abwickeln",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 4,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Schlussrechnung der Unterkunft in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "baustellenende",
+   "name": "Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Baustellenende in der Einsatztabelle eintragen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Schlussrechnung der Baustelle vorbereiten und schreiben",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "qm",
+     "titel": "Baustellendokumentation prüfen und archivieren",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "eingangsrechnung",
+   "name": "Eingangsrechnung bis Zahlung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "steuer",
+     "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_einzug",
+   "name": "Einzug eines Mitarbeiters in eine Unterkunft",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft_ausfall",
+   "name": "Fahrer einer Fahrgemeinschaft fällt aus",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Tankfreigabe auf den neuen Fahrer umstellen",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_nehmen",
+   "name": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrzeug in der Einsatzplanung vermerken",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "tank_ln",
+     "titel": "Tankkarte und Tankfreigabe für Fahrer und Fahrzeug einrichten",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_rueckgabe",
+   "name": "Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugrückgabe prüfen (Protokoll, km, Schäden, Fotos)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "tank_ln",
+     "titel": "Tankstand und Tankverlauf bei der Rückgabe abgleichen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrzeug in der Einsatzplanung wieder freigeben",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug",
+   "name": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 2,
+     "funktion_id": "verwaltung",
+     "titel": "Autoversicherung prüfen und aktualisieren",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Kfz-Kosten des Fahrzeugs erfassen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 6,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "name": "Führerschein: Kontrolle und Erneuerung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "verwaltung",
+     "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrer für die betroffenen Schichten absichern",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "jahresabschluss",
+   "name": "Jahresabschluss und Bilanz",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "material_logistik",
+     "titel": "Inventur: Lagerbestand erfassen",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 2,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 3,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
+     "frist_werktage": 10
+    },
+    {
+     "nr": 4,
+     "funktion_id": "buchhaltung",
+     "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
+     "frist_werktage": 10
+    },
+    {
+     "nr": 5,
+     "funktion_id": "steuer",
+     "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
+     "frist_werktage": 15
+    }
+   ]
+  },
+  {
+   "id": "abwesenheit_ersatz",
+   "name": "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "verwaltung",
+     "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Kunden über den Personalwechsel informieren",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "personal_lohn",
+     "titel": "Abwesenheit für die Stundenprüfung vermerken",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "ln_anforderung",
+   "name": "Leistungsnachweis: Anforderung bis Eingang",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "ln_ausgang",
+     "titel": "LN-Anforderungen an die Baustelle senden (Sakra, Mitarbeiter)",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "ln_ausgang",
+     "titel": "LN anmahnen und Unterschrift des Kunden einholen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "einsatzleitung",
+     "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "tank_ln",
+     "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "material_verlust",
+   "name": "Material nicht erhalten, verloren oder defekt",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "material_logistik",
+     "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Ersatzmaterial für die Baustelle sicherstellen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "material_logistik",
+     "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "qm",
+     "titel": "Materialbestellung für den Ersatz auslösen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "material_qr",
+   "name": "Material per QR-Code nehmen und zurückgeben",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "material_logistik",
+     "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "material_logistik",
+     "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Lagerbestand verfolgen und Nachbestellung melden",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "materialbestellung",
+   "name": "Material- und PSA-Bestellung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "material_logistik",
+     "titel": "Lagerbestand prüfen und Bedarf melden",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "qm",
+     "titel": "Materialbestellung auslösen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Lieferantenrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "steuer",
+     "titel": "Rechnungsprüfung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 6,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "mietmaterial",
+   "name": "Mietmaterial: Anmietung bis Rückgabe",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "material_logistik",
+     "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 4,
+     "funktion_id": "material_logistik",
+     "titel": "Mietmaterial: Rückgabe bestätigen und Kosten verfolgen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Mietrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 6,
+     "funktion_id": "buchhaltung",
+     "titel": "Kosten der Baustelle zuordnen und Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "mitarbeitergespraech",
+   "name": "Mitarbeitergespräch oder sonstiger Antrag",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Termin mit dem Einsatz abstimmen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "verwaltung",
+     "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "tank_kontrolle",
+   "name": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "tank_ln",
+     "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Kilometerstände der Übergabeprotokolle abgleichen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Tankgeld oder Unterkunft: Fahrtkosten mit der Einsatzleitung abwägen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "einsatzleitung",
+     "titel": "Einsatzplanung nach den Fahrtkosten anpassen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Statistik: Tankkosten je Baustelle prüfen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "ust_bwa",
+   "name": "Monatliche Umsatzsteuer und BWA",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "tank_ln",
+     "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "buchhaltung",
+     "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "steuer",
+     "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "monatsabschluss_lohn",
+   "name": "Monatsabschluss Stunden und Lohn",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Einsatztabelle des Monats abschließen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "ln_ausgang",
+     "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "personal_lohn",
+     "titel": "Stundenprüfung mit den Mitarbeitern",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabrechnung mit Niquelle erstellen und Monatsabschluss schließen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 6,
+     "funktion_id": "buchhaltung",
+     "titel": "Kontoführung: Lohnzahlungen anweisen und abgleichen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 7,
+     "funktion_id": "steuer",
+     "titel": "Steuerberater: Lohnjournal übermitteln",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "nachtrag",
+   "name": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "rechnungswesen",
+     "titel": "Nachträge erfassen und prüfen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "ln_ausgang",
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnungswesen",
+     "titel": "Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "rechnungswesen",
+     "titel": "Verfolgung Nachträge: Entscheidung nachhalten und abrechnen",
+     "frist_werktage": 10
+    },
+    {
+     "nr": 6,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Ausgangsrechnungs-Tabelle pflegen",
+     "frist_werktage": 10
+    },
+    {
+     "nr": 7,
+     "funktion_id": "buchhaltung",
+     "titel": "Nachtragsrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "neueinstellung",
+   "name": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "personal_lohn",
+     "titel": "Personalwesen: Vertrag erstellen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "verwaltung",
+     "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "personal_lohn",
+     "titel": "PSA & Materialbestellung: PSA bestellen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "material_logistik",
+     "titel": "PSA und Arbeitsmaterial ausgeben",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Unterkunft organisieren, falls nötig",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "neue_baustelle",
+   "name": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnungswesen",
+     "titel": "Angebot erstellen, Machbarkeit prüfen und Auftrag bestätigen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "sicherung",
+     "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugbedarf der neuen Baustelle decken",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Unterkunftsbedarf der neuen Baustelle prüfen und Unterkünfte buchen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "qm",
+     "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 6,
+     "funktion_id": "einsatzleitung",
+     "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "nichtkonformitaet",
+   "name": "Nichtkonformität: Bewertung bis Abschluss",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "qm",
+     "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Maßnahme auf der Baustelle umsetzen und melden",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "sicherung",
+     "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "qm",
+     "titel": "Nichtkonformität zum Abschluss vorlegen und dokumentieren",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "rechnung_verfolgung",
+   "name": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "buchhaltung",
+     "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "rechnungswesen",
+     "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "ln_ausgang",
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_schaden",
+   "name": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 3,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 6,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 7,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "problem_baustelle",
+   "name": "Problem auf der Baustelle (Meldung eines Mitarbeiters)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "sicherung",
+     "titel": "Baustelle koordinieren: vor Ort klären und Sicherung anpassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Lösung umsetzen und dem Mitarbeiter antworten",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_problem",
+   "name": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "verwaltung",
+     "titel": "Schaden oder Mangel dokumentieren",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Problem erledigen und dem Mitarbeiter antworten",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "projekt_controlling",
+   "name": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnungswesen",
+     "titel": "Projekt-Budget und Soll/Ist pflegen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "buchhaltung",
+     "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnungswesen",
+     "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "prozess_verbesserung",
+   "name": "Prozess verbessern (App, Tabellen, Vorlagen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "qm",
+     "titel": "Prozessautomatisierung: Verbesserung beschreiben",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "funktion_id": "buchhaltung",
+     "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 3,
+     "funktion_id": "qm",
+     "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "qualitaet_baustelle",
+   "name": "Qualitätsprüfung und Ecota-Nachweis",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "qm",
+     "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "sicherung",
+     "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Mängel aus dem Baustellencheck beheben",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "verwaltung",
+     "titel": "Schulungsnachweise der Mitarbeiter prüfen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "qm",
+     "titel": "Ergebnis dokumentieren und Ecota-Zertifikat pflegen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "schicht_tausch",
+   "name": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "ln_ausgang",
+     "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "sicherungsplan",
+   "name": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "sicherung",
+     "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "sicherung",
+     "titel": "Betra-Antrag stellen und verfolgen",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 4,
+     "funktion_id": "einsatzleitung",
+     "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "funktion_id": "qm",
+     "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "storno_ausgangsrechnung",
+   "name": "Storno einer Ausgangsrechnung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "rechnungswesen",
+     "titel": "Storno prüfen und erstellen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "ln_ausgang",
+     "titel": "LN und Einsatztabelle anpassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Storno in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 6,
+     "funktion_id": "steuer",
+     "titel": "Steuerberater informieren",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "strafzettel",
+   "name": "Strafzettel bearbeiten",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Strafzettelbrief scannen und erfassen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "verwaltung",
+     "titel": "Anhörungsbogen beantworten",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 6,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "tankbeleg",
+   "name": "Tankanfrage eines Mitarbeiters bis zur Buchung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "tank_ln",
+     "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "funktion_id": "tank_ln",
+     "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Tankrechnung in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "buchhaltung",
+     "titel": "Kontoführung: Zahlung abgleichen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "tank_beleg_fehlt",
+   "name": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "tank_ln",
+     "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Fahrten und Einsatz am Tanktag bestätigen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "personal_lohn",
+     "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "buchhaltung",
+     "titel": "Rückzahlung oder Abzug in der Kontoführung abgleichen",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "unterkunft",
+   "name": "Unterkunft für eine Baustelle",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "tank_ln",
+     "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Unterkünfte suchen und buchen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Mietverträge, Kaution und Unterlagen ablegen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 6,
+     "funktion_id": "einsatzleitung",
+     "titel": "Mitarbeitern die Unterkunft mitteilen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 7,
+     "funktion_id": "bilanz_eingang",
+     "titel": "Rechnung der Unterkunft in Lexoffice zuordnen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 8,
+     "funktion_id": "buchhaltung",
+     "titel": "Zahlung erfassen",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "unterweisung_schulung",
+   "name": "Unterweisung und Schulung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "qm",
+     "titel": "Schulungsbedarf feststellen (Ecota, Nachhaltigkeit)",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "funktion_id": "verwaltung",
+     "titel": "Unterweisungen und Schulungen planen und ankündigen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "funktion_id": "einsatzleitung",
+     "titel": "Teilnehmer in der Einsatzplanung freistellen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "verwaltung",
+     "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "funktion_id": "qm",
+     "titel": "Wirksamkeit dokumentieren und Ecota-Nachweis pflegen",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "urlaub_antrag",
+   "name": "Urlaubsantrag eines Mitarbeiters",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "verwaltung",
+     "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "einsatzleitung",
+     "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "verwaltung",
+     "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "personal_lohn",
+     "titel": "Urlaub für die Lohnabrechnung vermerken",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "einsatz_zur_rechnung",
+   "name": "Vom Einsatz zur Rechnung",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "ln_ausgang",
+     "titel": "Schichtverfolgung abschließen und LN pflegen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "tank_ln",
+     "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "funktion_id": "rechnungswesen",
+     "titel": "Rechnung vorbereiten und schreiben",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Ausgangsrechnungs-Tabelle pflegen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 6,
+     "funktion_id": "ln_ausgang",
+     "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 7,
+     "funktion_id": "buchhaltung",
+     "titel": "Ausgangsrechnung in Lexoffice zuordnen (DB, Raten) und Zahlung verfolgen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 8,
+     "funktion_id": "steuer",
+     "titel": "Steuerberater: Rechnungen übermitteln",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "vorschuss",
+   "name": "Vorschussantrag eines Mitarbeiters",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "personal_lohn",
+     "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "buchhaltung",
+     "titel": "Kontoführung: Vorschuss auszahlen und erfassen",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "funktion_id": "personal_lohn",
+     "titel": "Vorschuss in der Lohnabrechnung verrechnen",
+     "frist_werktage": 10
+    }
+   ]
+  },
+  {
+   "id": "wochenplan_bestaetigung",
+   "name": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "schritte": [
+    {
+     "nr": 1,
+     "funktion_id": "einsatzleitung",
+     "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "funktion_id": "fuhrpark_uebergabe",
+     "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "funktion_id": "rechnung_unterkunft",
+     "titel": "Unterkunftsbedarf aus dem Wochenplan prüfen und Mitarbeiter zuweisen",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "funktion_id": "lager_fuhrpark",
+     "titel": "Materialvorbereitung der Woche je Baustelle",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "funktion_id": "ln_ausgang",
+     "titel": "Schichtverfolgung: jeden Morgen Anruf und Ankunft prüfen",
+     "frist_werktage": 0
+    }
+   ]
+  }
+ ]
+}

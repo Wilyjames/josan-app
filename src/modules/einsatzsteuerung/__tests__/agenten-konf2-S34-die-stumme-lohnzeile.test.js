@@ -46,9 +46,10 @@ import { austrittSchichten, austrittOffeneZusagen, stummeLohnzeilen, leereZeile 
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { mitarbeiterEntfernen, austrittsDatum } from "../../../lib/stammdaten.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const APP = readFileSync(join(ICI, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 const TEMOIN = "P-KETTE-KONF2-V1-S33";
 const ID = "p-kette-konf2-v1-s33";

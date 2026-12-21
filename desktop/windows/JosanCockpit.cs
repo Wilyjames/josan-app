@@ -43,7 +43,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Josan Cockpit für Windows")]
 [assembly: AssemblyCompany("Josan GmbH")]
 [assembly: AssemblyProduct("Josan Cockpit")]
-[assembly: AssemblyCopyright("© 2026 · Entwickelt von Romuald Wilfrid Nya")]
+[assembly: AssemblyCopyright("© 2026 · Entwickelt von Romuald Proprietaire")]
 [assembly: AssemblyVersion(JosanCockpit.Programm.VERSION + ".0")]
 [assembly: AssemblyFileVersion(JosanCockpit.Programm.VERSION + ".0")]
 [assembly: AssemblyInformationalVersion(JosanCockpit.Programm.VERSION)]
@@ -55,7 +55,7 @@ namespace JosanCockpit
     {
         // La SEULE source du numéro de version : bauen.ps1 la relit pour écrire
         // versionen.json, et les attributs d'assemblage ci-dessus en dérivent.
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.0.1";
 
         const string NAME = "Josan Cockpit";
         const string EXE = "JosanCockpit.exe";

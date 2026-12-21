@@ -34,11 +34,11 @@
 //  start.ma.countdown, start.ma.tun, start.ma.woche, start.ma.tag, start.ma.mehr.
 // ============================================================
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
-import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
+import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js"; import { isoDay, dayDate } from "../../../lib/dates.js";   // AUDIT2-1113 A2-outils-11 (posé sur une ligne existante)
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
 import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
-import StartIcon from "./StartIcon.jsx";
+import StartIcon from "./StartIcon.jsx"; import { lesbarAn, maLageGelesen } from "../../../lib/lesbarErledigt1215.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // 07.11.2026 · LAUF 4 · fenêtre MA (maquette v22) : héros du jour + check-in, liste groupée, semaine Mo–So,
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
@@ -46,9 +46,9 @@ import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
 import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
-import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo } from "../../maHeute/logic.js";
+import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, ohneHomonymSchichten } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
-import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
+import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx"; import MeinZwillingPlatz from "../../maHeute/components/MeinZwillingPlatz.jsx";   // K2 05.12 : Mein digitaler Zwilling au repli « ma.heute=alt » (zwilling:mein_zwilling_ma_1205 ; AUS : null), posé sur une ligne existante
 
 const MAX_PUNKTE = 3;
 
@@ -129,7 +129,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const tun = [];
   if (roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", ic: "haken", ton: "gelb", verb: "Schicht bestätigen",
     sub: [roh.baustelle, n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
-  const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
+  const rohInWoche = !!(roh && hWoche && (!roh.monday || roh.tag == null || !hWoche.von || isoDay(dayDate(roh.monday, roh.tag)) >= hWoche.von)); const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt && rohInWoche ? 1 : 0) : 0;
   if (weitere > 0) tun.push({ id: "weitere", ic: "kalender", ton: "gelb", verb: weitere === 1 ? "Weitere Schicht bestätigen" : "Weitere Schichten bestätigen",
     zahl: weitere, sub: tt("Nächste 7 Tage"), tuer: onPlan });
   // Was die Mappe schon gelesen hat : Dokumente, die ER jetzt unterschreiben
@@ -161,9 +161,12 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
-    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
-  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
-  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
+    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) && (!lesbarAn() || maLageGelesen(lage)) } : null;
+  // 14.11.2026 · P104 (ORDRES-LOT-16 l.184, preuves-k4 ma-cablage-T2:48) : sans Schicht, Heute montrait DEUX
+  // titres « Für dich » — celui de cette carte et celui de MaFuerDich (FuerDichPlatz, plus bas). « Für dich »
+  // reste le seul titre de MaFuerDich ; la liste à faire garde le mot qu'elle porte déjà avec une Schicht.
+  const tunTitel = q ? (s0 && vor ? "Vor deiner Schicht" : "Noch offen") : "Jetzt zu tun";
+  const tunLeer = (!lesbarAn() || maLageGelesen(lage)) && zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">
@@ -209,14 +212,14 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
             : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
           {q ? <HeuteAufgabenQuellen titel={tunTitel} leerText={tunLeer} {...quellen} />
-            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
+            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} {...(lesbarAn() ? { gelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) && maLageGelesen(lage) } : {})} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
-      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
-      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}{q ? <MeinZwillingPlatz nurLesen={q.nurLesen} /> : null}
+      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit, (q.me && q.me.id) || "")} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
-      {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]
-        ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
+      {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]
+        ? <AllesZurSchicht ms={ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
       {q ? <NeuInTeamQuellen data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
       {!q && woche ? (
         <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
@@ -309,3 +312,9 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
     </section></details></>
   );
 }
+
+// AUDIT2-1113 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// A2-outils-07 : « alle Nachweise da » seulement si les pièces sont LUES (la ligne « Nachweise erneuern »
+//  n'existe que sous `hMonat.nachweise.gelesen`).
+// A2-outils-11 : « Weitere Schichten » ne retire la prochaine Schicht que si la semaine la COMPTE — la
+//  Nachtschicht d'hier encore en cours n'y est pas (t >= heute) ; en retirer une autre faisait taire la ligne.

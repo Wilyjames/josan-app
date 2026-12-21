@@ -10,6 +10,7 @@ import { gruppenServer, gruppenText } from "../chat/gruppen.js";
 import { zitateEinmischen } from "../chat/teamZitate.js";
 import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
+import { funktionFehlt } from "../chat/bilderSchlank.js";
 
 export const NUR_LESEN_GRUND = "Nur lesen: Diese Ansicht bestätigt nichts.";
 
@@ -21,8 +22,11 @@ export async function bestaetigenGeste({ server = gruppenServer, gruppe, nachric
   const n = gruppe && (gruppe.nachrichten || []).find((x) => x.id === nachrichtId);
   if (!wartetAufMich(n)) return { ok: false, grund: "Keine Bestätigung offen." };
   await server.bestaetigen(nachrichtId);
-  return { ok: true, gruppe: await server.lesen(gruppe.id) };
+  // FAUTE-A2-modules-10 (13.11) : la confirmation est POSÉE ; une relecture en panne ne la fait pas passer pour un échec.
+  try { return { ok: true, gruppe: await server.lesen(gruppe.id) }; }
+  catch { return { ok: true, gruppe: null, grund: BESTAETIGT_OHNE_ANSICHT }; }
 }
+export const BESTAETIGT_OHNE_ANSICHT = "Bestätigt — Ansicht nicht aktualisiert. Bitte später neu laden.";
 
 /** « Gruppe verlassen » (260200 team_gruppe_verlassen, acceptée, pas encore posée) : le geste ne part
  *  que si le client porte `verlassen` (test de présence), jamais en viewAs, jamais en Unterweisung (G7). */
@@ -31,8 +35,11 @@ export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen 
   if (palette) return { ok: false, grund: PALETTE_GRUND };
   if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: VERLASSEN_UNTERWEISUNG };
   if (!verlassenVerfuegbar(server)) return { ok: false, grund: VERLASSEN_FEHLT };
-  try { await server.verlassen(gruppe.id); return { ok: true }; } catch { return { ok: false, grund: VERLASSEN_FEHLT }; }
+  // FAUTE-A2-modules-09 (13.11) : seule une fonction ABSENTE du serveur dit « noch nicht freigeschaltet » ; un refus dit son motif, une panne dit l'échec.
+  try { await server.verlassen(gruppe.id); return { ok: true }; }
+  catch (e) { return { ok: false, grund: funktionFehlt(e) ? VERLASSEN_FEHLT : e && e.code === "22023" && e.message ? String(e.message) : VERLASSEN_FEHLGESCHLAGEN }; }
 }
+export const VERLASSEN_FEHLGESCHLAGEN = "Gruppe verlassen hat nicht geklappt (keine Verbindung oder Fehler). Bitte erneut versuchen.";
 
 /** viewAs (remarque 1 de C.aud-droits) : team_gruppe_lesen juge sur auth.uid et rendrait le groupe du
  *  compte RÉEL. En Nur-Ansicht on ne lit donc rien : aucun appel, l'écran dit pourquoi. */
@@ -48,8 +55,11 @@ export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, t
   if (!t || !entwurfId) return { ok: false, grund: null };
   // 09.11 KOMM-12 · lot ② : une réponse citée — seul l'id du cité part (team_gruppe_zitat_senden) ; sans citation, l'appel d'avant
   if (zitat) await server.senden(gruppe.id, entwurfId, t, false, zitat); else await server.senden(gruppe.id, entwurfId, t, false);
-  return { ok: true, gruppe: await server.lesen(gruppe.id) };
+  // nuit 1121 (M8.ma) : le message est PARTI ; une relecture en panne ne le fait pas passer pour un échec (règle de FAUTE-A2-modules-10).
+  try { return { ok: true, gruppe: await server.lesen(gruppe.id) }; }
+  catch { return { ok: true, gruppe: null, grund: GESENDET_OHNE_ANSICHT }; }
 }
+export const GESENDET_OHNE_ANSICHT = "Gesendet — Ansicht nicht aktualisiert. Bitte später neu laden.";
 
 export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
 export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false, palette = paletteAktiv() }) {
@@ -83,13 +93,13 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
   const roh = useMemo(() => (roh0 && karte.id === gruppeId && karte.k ? { ...roh0, nachrichten: zitateEinmischen(roh0.nachrichten, karte.k) } : roh0), [roh0, karte, gruppeId]);
   const bestaetigen = useCallback(async (nachrichtId) => {
     const r = await bestaetigenGeste({ server, gruppe: roh, nachrichtId, nurLesen });
-    if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
+    if (r.ok && r.gruppe) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });   // FAUTE-A2-modules-10 : sans relecture, on garde la vue d avant
     return r;
   }, [server, roh, nurLesen, gruppeId]);
   const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
   const senden = useCallback(async (entwurfId, text, zitat = null) => {
     const r = await sendenGeste({ server, gruppe: roh, entwurfId, text, nurLesen, zitat });
-    if (r.ok) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
+    if (r.ok && r.gruppe) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
     return r;
   }, [server, roh, nurLesen, gruppeId, zitateLaden]);
   return { verlassen, senden, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };

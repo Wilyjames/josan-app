@@ -10,6 +10,7 @@ import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
+import { demoSonstigeAntraege } from "./demoSonstige.js";   // P067-6 : une seule source pour la démo
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
@@ -32,6 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -40,7 +42,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
-import { notationRepository } from "../notation/repository.js";
+import { tauschPruefungAn } from "./tauschPruefung1213.js"; import { tauschZusageSperre, tauschGenehmigenSperre } from "./tauschPruefungLesen1213.js"; /* N3 Q2 (13.12) : le Tausch vérifié, clé n3:q2_reste_1213 — posé sur une ligne existante (bancs qui citent ce fichier par numéro de ligne) */ import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
@@ -339,11 +341,11 @@ const kv = {
       if (schonVor) return schonVor;
     }
     // ------------------------------------------------------------
-    //  05.09.2026 — DÉCISION 9 DE WILFRID, ENFIN À LA PORTE : « UN PAR JOUR ».
+    //  05.09.2026 — DÉCISION 9 DE PROPRIETAIRE, ENFIN À LA PORTE : « UN PAR JOUR ».
     //
     //  Le bilan des 100 l'a mesuré (§ 5, point 6) : la fenêtre de 24 h posée
     //  au matin ne juge que les appelants SANS `id`, et l'écran du
-    //  Mitarbeiter en porte un depuis S10. La décision de Wilfrid vivait donc
+    //  Mitarbeiter en porte un depuis S10. La décision de Proprietaire vivait donc
     //  dans une constante que la seule porte d'entrée réelle ne consultait
     //  jamais — un second Vorschuss identique déposé deux heures plus tard
     //  passait encore, avec ses deux accords et ses deux coupes possibles.
@@ -365,7 +367,7 @@ const kv = {
     //  Mesuré le 03.09 (R18/A5) : elles coexistaient jusqu'au bout, les deux
     //  allaient jusqu'à l'accord, et les deux s'écrivaient au plan l'une sur
     //  l'autre — la case revenait au DERNIER qui cliquait. Le dossier nommait
-    //  le bord sans donner la règle ; Wilfrid a tranché sur recommandation.
+    //  le bord sans donner la règle ; Proprietaire a tranché sur recommandation.
     //
     //  LA RÈGLE : une Schicht ne porte qu'UN échange en cours. Au dépôt, la
     //  seconde demande est REFUSÉE avec son motif — c'est le moment le moins
@@ -452,7 +454,7 @@ const kv = {
 
   /** 11.08 — LA RÉPONSE DU COLLÈGUE, AVANT TOUTE DÉCISION.
    *
-   *  Wilfrid a tranché : « il doit accepter d'abord ». Ce n'est pas une
+   *  Proprietaire a tranché : « il doit accepter d'abord ». Ce n'est pas une
    *  politesse — c'est SA Schicht qui change. Un refus ferme l'Antrag avec
    *  son motif (décision du 09.08 : un refus exige son motif) ; un accord le
    *  remet à l'Einsatzleitung, qui reste seule à décider.
@@ -470,7 +472,7 @@ const kv = {
     if (!["ja", "nein"].includes(antwort)) throw new Error("Unbekannte Antwort");
     if (antwort === "nein" && !clean(grund))
       throw new Error("Eine Absage braucht einen Grund — sonst weiss niemand, was zu suchen ist");
-    const jetztIso = jetzt();
+    if (antwort === "ja" && tauschPruefungAn()) { const q2 = await tauschZusageSperre(a); if (q2) throw new Error(q2); } const jetztIso = jetzt();   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : pas de Zusage d'un collègue sans la fonction de la case ou au Nachweis échu ce jour-là (AUS : rien lu)
     const neu = { ...a, kollegeAntwort: antwort, kollegeAm: jetztIso,
       kollegeGrund: clean(grund) || null, updatedAt: jetztIso,
       status: antwort === "ja" ? "beantragt" : "abgelehnt" };
@@ -498,7 +500,7 @@ const kv = {
   },
 
   /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
-  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true }) {
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -511,7 +513,7 @@ const kv = {
     // une décision reste possible — mais par le chemin nommé
     // (`abgelehnt → pruefung`), pas en re-signant la même.
     if ((status === "genehmigt" || status === "abgelehnt") && a.status === status)
-      return a;
+      { if (a.typ === "tausch" && status === "genehmigt" && schichtSchluessel(a.schichtRef)) await antraegeEntfallenLassen({ trifft: (x) => x.typ === "tausch" && gleicheTauschCase(x.schichtRef, a.schichtRef), grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: a.bearbeitetVon || null, ausser: id }); return a; }   // PR-gf-c-16 (11.11.2026) : rejouée après collision, la décision est déjà là — le balayage « entfallen » (idempotent, ouvertes seules) repart quand même
     // ============================================================
     //  06.09.2026 · S30 — ⑫ LA TROISIÈME FOIS QUE LE RETOUR EST MIEUX GARDÉ
     //  QUE L'ALLER, SUR LE MÊME ARGENT.
@@ -553,7 +555,7 @@ const kv = {
     const rolleGenannt = genannteRolle(bearbeitetVon);
     if ((status === "genehmigt" || status === "abgelehnt")
       && rolleGenannt && !kannBearbeiten(rolleGenannt, a.typ))
-      throw new Error(nichtZustaendigText(a.typ));
+      throw new Error(nichtZustaendigText(a.typ)); const selbstFehler = eigenerVorschussFehler(a, status); if (selbstFehler) throw new Error(selbstFehler);   // zéro S2 client : sous read_from["antraege.vorschuss_nicht_selbst"] = "ein", pas de décision sur son propre Vorschuss (même refus que le serveur, 20261111429100) ; AUS : rien
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
@@ -562,9 +564,9 @@ const kv = {
     // 11.08 — on n'accorde pas un échange que le collègue n'a pas accepté.
     // Le bouton peut se cacher, le magasin doit refuser (leçon de S050).
     const kollegeFehler = tauschKollegeFehler(a, status);
-    if (kollegeFehler) throw new Error(kollegeFehler);
+    if (kollegeFehler) throw new Error(kollegeFehler); const q2Einweisung = a.typ === "tausch" && status === "genehmigt" && tauschPruefungAn() ? (einweisungBestaetigt === true ? { von: bearbeitetVon || null } : (a.einweisungBestaetigt || null)) : undefined; if (q2Einweisung !== undefined) { const q2 = await tauschGenehmigenSperre(a, { bestaetigt: q2Einweisung }); if (q2) throw new Error(q2); }   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : le Tausch vérifié (fonction, Nachweis, Einweisung confirmée) — AUS : rien lu, rien écrit
     if (status === "rueckfrage" && !clean(notiz))
-      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
+      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"); if (a.status === "abgelehnt" && status === "pruefung" && !clean(notiz)) throw new Error("Grund ist Pflicht");   // PR-gf-c-10 (11.11.2026) : un refus motivé ne se défait pas d'un clic sans motif (écran périmé) — seul « Entscheidung zurücknehmen », motivé, rouvre
     // n°221 : la même règle, un cran plus haut — décision du 09.08, déjà
     // portée par n214 (Anträge) et n220 (Tausch-Absage) : un refus exige son
     // motif. Mesuré en production : un Vorschuss refusé en un clic, notiz
@@ -573,7 +575,7 @@ const kv = {
       throw new Error("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen");
     const jetztIso = jetzt();
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
-      bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };
+      bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso }; if (q2Einweisung !== undefined && einweisungBestaetigt === true && !a.einweisungBestaetigt) neu.einweisungBestaetigt = { von: bearbeitetVon || null, am: jetztIso };   // N3 Q2 : la confirmation de l'Einweisung reste sur l'Antrag (qui, quand)
     // n°115 : un Vorschuss accordé porte AUSSITÔT sa date de coupe — le 15
     // de ce mois s'il est accordé jusqu'au 15, sinon le 15 du mois suivant.
     // « Le second accord déplace l'échéance de la coupe du Vorschuss » —
@@ -663,7 +665,7 @@ const kv = {
 
   /** 11.08 — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
    *
-   *  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord ne touche
+   *  Proprietaire a tranché : « Vorschlag puis confirmation ». L'accord ne touche
    *  pas le plan ; c'est CE geste-ci qui l'écrit, et il est tracé.
    *
    *  `anwenden` est fourni par l'appelant — lui seul tient la semaine et son
@@ -827,7 +829,7 @@ const kv = {
   //  de S19 : « un message générique qui ne nomme pas le droit »).
   // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null, ausweg = false }) {   // M3 08.12 (n°2) : `ausweg` = le mois vient de « Auf <Folgemonat> buchen? »
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -838,10 +840,10 @@ const kv = {
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
-    const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
+    const lohnMonat = await vorschussZielMonat(String(monat || faellig || jetztIso).slice(0, 7), a.mitarbeiterId, { ausweg: !!(ausweg && monat) });   // M3 08.12 (n°2 hors clé : mois du Ausweg ; n°16 sous lohn:audit_fix_1208) : un mois « freigegeben » pour cet homme est sauté ; AUS hors Ausweg : tel quel
     // ⑥ le mois de paie ARRÊTÉ ne reçoit plus d'argent retiré.
     if (/^\d{4}-\d{2}$/.test(lohnMonat)) {
-      let zu;
+      let zu; await vorschussSperrstandPruefen(lohnMonat, abschlussRepository);   // M3 08.12 (n°27, clé + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », jamais « abgeschlossen »
       try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
       if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
@@ -863,7 +865,7 @@ const kv = {
     //  11.08 — LE PLAFOND DU MOIS.
     //
     //  Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €,
-    //  et un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe
+    //  et un versement de −116,84 €. Décision de Proprietaire : « refuse la coupe
     //  qui dépasse, reporte le reste au mois suivant ».
     //
     //  On ne renonce à rien : la dette reste entière, elle s'étale. Et si le
@@ -895,13 +897,13 @@ const kv = {
       // Sans ce deplacement il resterait « ueberfaellig » pour toujours, et
       // l ecran reclamerait chaque jour une coupe que le mois ne peut pas
       // porter.
-      abzugFaellig: (kappe.gekappt && !nachher.vollstaendig)
+      abzugFaellig: !nachher.vollstaendig   // M3 08.12 (audit Lohn n°1) : aussi la coupe PARTIELLE voulue — sinon la tranche suivante, sans mois nommé, butait sur « bereits im Lohn … abgezogen »
         ? naechsteFaelligkeit(lohnMonat) : faellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
     // n°73 — LES MONTANTS DE PAIE NE SONT PAS DANS CE JOURNAL.
     //
-    // Wilfrid : « enlève ça du protokol global … ça doit être dans Lohn ».
+    // Proprietaire : « enlève ça du protokol global … ça doit être dans Lohn ».
     // J'avais écrit ici « Lohn ohne Abzüge X €, mit Abzügen Y € ». C'était le
     // mauvais endroit : le Protokoll dit QUI a fait QUOI, pas ce que quelqu'un
     // touche. Les deux montants vivent dans le Mitarbeiter-Verlauf du module
@@ -940,7 +942,7 @@ const kv = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE DÉCISION SE ROUVRE.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE DÉCISION SE ROUVRE.
   //
   //  Le module écrit déjà la doctrine, en toutes lettres (timeline.js) :
   //  `abgelehnt: ["pruefung"]` — « une décision se rouvre, elle ne s'efface
@@ -1010,7 +1012,7 @@ const kv = {
   },
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (« fais tout pour avoir 100 % de
   //  Seitenabdeckung ») : LE DEMANDEUR NE POUVAIT PAS RETIRER SA PROPRE
   //  DEMANDE.
   //
@@ -1197,7 +1199,10 @@ const kv = {
       status: a.status === "abgezogen" ? "genehmigt" : a.status,
       abzugBetrag: rest.length ? rest[rest.length - 1].betrag : null,
       abzugMonat: rest.length ? rest[rest.length - 1].monat : null,
-      abzugFaellig: naechsteFaelligkeit(monat) || a.abzugFaellig,
+      // E1 (MAJEURE, M2.audit-lohn ; repris par M1.ba-09 11.11) : la reprise repoussait l'échéance au mois SUIVANT —
+      // la coupe corrigée du même mois était refusée (« fällig erst im Lohn … »). Règle de paie : derrière l'interrupteur
+      // AUS `antraege:vorschuss_storno_gleicher_monat` ; AN, l'échéance redevient le mois de la coupe reprise.
+      abzugFaellig: (stornoGleicherMonat() && /^\d{4}-\d{2}$/.test(monat) ? `${monat}-15` : naechsteFaelligkeit(monat)) || a.abzugFaellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
     await spure({ aktion: "vorschuss_abzug_storniert", akteur: akteur || null,
@@ -1250,7 +1255,7 @@ const kv = {
     // partout ») ; l'aller le taisait, et le décideur qui voyait disparaître
     // une demande de Vorschuss pendant son examen ne savait pas pourquoi.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const jetztIso = jetzt();
+    const jetztIso = jetzt(); loeschSperre(abzuegeVon(alt));   // M3 08.12 (n°22, lohn:audit_fix_1208) : AN, un Vorschuss déjà coupé ne part pas à la corbeille
     await sSet(SONSTIGE_KEY, { ...S,
       antraege: S.antraege.map((x) => (x.id === id && !x.geloescht
         ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso, loeschGrund: clean(grund) }
@@ -1261,7 +1266,7 @@ const kv = {
       grund: clean(grund), ref: { antragId: id, typ: alt.typ, name: alt.name } });
     // ------------------------------------------------------------
     //  Q33 · « L'Antrag supprimé laisse ses cloches sonner, et personne n'est
-    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Wilfrid : bug franc, on
+    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Proprietaire : bug franc, on
     //  répare comme recommandé.
     //
     //  La ligne partait, ses cloches restaient : le collègue nommé continuait
@@ -1606,7 +1611,7 @@ const kv = {
       rolle: "mitarbeiter", nachher: neu.stufe,
       ref: { checkinId: neu.id, zuweisungRef: neu.zuweisungRef, baustelle: neu.baustelle },
       details: { am: neu.am, startIso: neu.startIso, minuten: neu.minuten } });
-    // 05.09.2026 — DÉCISION n°20 DE WILFRID : cette cascade ne POSE plus le
+    // 05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE : cette cascade ne POSE plus le
     // point de note, elle le PROPOSE (`notation#puenktlichkeitBuchen` écrit
     // désormais un `notenVorschlag`, la note ne bouge qu'après un OK humain).
     // Rien ne change ici sauf DEUX CHAMPS : le chantier et le jour voyagent
@@ -1763,7 +1768,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragWiederherstellen(a) { return kv.antragWiederherstellen(a); },
   async papierkorb() { return kv.papierkorb(); },
   async tauschKollegeAntwortZuruecknehmen(a) { return kv.tauschKollegeAntwortZuruecknehmen(a); },
-  // 04.09.2026 — les deux portes de retour (Wilfrid : « une décision tranchée
+  // 04.09.2026 — les deux portes de retour (Proprietaire : « une décision tranchée
   // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
   // décision simultanées ne se chevauchent pas.
   async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },
@@ -1824,40 +1829,8 @@ export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _son
 //  ont déjà alimenté la note (voir seedeDemoNotation pour la Pünktlichkeit).
 // ============================================================
 export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
-  const j = jetzt();
-  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
-  const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const fabian = id(2) || "fabian-nack";
-  const bertil = id(4) || "bertil-bornemann";
-  const timon = id(1) || "timon-neuber";
-
-  const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
-      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
-      grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
-      typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
-      grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
-  ];
-
-  // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
-  // dans les événements de note seedés par seedeDemoNotation.
-  // 08.10.2026 · Lot H4 (473, 517) : le champ `baustelle` d'un check-in porte un NOM de chantier
-  // (checkinBuchen). Le semis y écrivait le code de fonction (« 100 SI », « 300 SAS ») ; le
-  // ramassage des chantiers orphelins les lisait comme deux chantiers sans plan, et le nettoyage
-  // ne pouvait jamais les faire taire. Les noms viennent maintenant du plan de la semaine.
-  const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
-    .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
-  const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
-      am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
-    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
-      am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },
-  ];
-
+  // P067-6 (11.11.2026) : le contenu vit dans demoSonstige.js, que demoData lit aussi (monde de banc).
+  const { antraege, checkins } = demoSonstigeAntraege(mitarbeiter, week, jetzt());
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
 }

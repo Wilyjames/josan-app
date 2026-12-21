@@ -28,7 +28,7 @@ const vor = (h) => new Date(JETZT.getTime() - h * 3600000).toISOString();
 
 // Der zweite Tankbeleg kommt in der Demo aus dem LN-Seed
 // (`seedTankbelegDemoEinmal`, ln/managementRepository.js) : dieselbe Form.
-const A7 = { id: "kfa-demo-ln7", maId: "fabian-nack", name: "Fabian Nack", schichtId: null, schichtInfo: null, besonderheit: true,
+const A7 = { id: "kfa-demo-ln7", maId: "arvid-brachfeld", name: "Arvid Brachfeld", schichtId: null, schichtInfo: null, besonderheit: true,
   zielAdresse: "Kaiserslautern Hbf", hinRueck: true, umwege: [], kmEinfach: 44.2, kmBerechnet: 88.4, betragVorschlag: 26.5, betragFreigegeben: 27,
   status: "beleg_erhalten", createdAt: vor(20),
   transaktion: { id: "kft-demo-ln7", anfrageId: "kfa-demo-ln7", betrag: 27, gesendetAm: vor(19) },

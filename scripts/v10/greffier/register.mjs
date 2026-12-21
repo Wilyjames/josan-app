@@ -314,7 +314,7 @@ export function schreibeEintrag(nom, eintrag = {}) {
 // ============================================================
 //  LA MISE DE COTE (Wortlaut 186, 28.08) — LE MOTEUR NE BLOQUE PLUS.
 //
-//  Decision de Wilfrid, verbatim : « le moteur ne doit plus bloquer. s
+//  Decision de Proprietaire, verbatim : « le moteur ne doit plus bloquer. s
 //  il ya un probleme il doit trancher de telle en sorte qe les test
 //  puisses continuer de se faire ». Un fait qu'un tick n'a PAS pu
 //  mener au bout ne reste plus en tete de file a se faire rejouer sans
@@ -322,9 +322,9 @@ export function schreibeEintrag(nom, eintrag = {}) {
 //  la serie prend le travail suivant dans la seconde.
 //
 //  Mis de cote n'est pas clos : le fait reste vrai, il reste visible
-//  (`zurueckgestellteEintraege`), il remonte a Wilfrid, et il REVIENT
+//  (`zurueckgestellteEintraege`), il remonte a Proprietaire, et il REVIENT
 //  dans la file des qu'une entree `wiederaufnahme` le reprend — quand
-//  sa cause a disparu, ou quand Wilfrid a repondu. Le registre reste
+//  sa cause a disparu, ou quand Proprietaire a repondu. Le registre reste
 //  append only : on n'efface pas, on ecrit la suite.
 // ============================================================
 // ============================================================
@@ -425,7 +425,7 @@ export function offeneEintraege(nom) {
 }
 
 /** Les faits MIS DE COTE et pas encore repris : ni clos, ni dans la
- *  file. Le digest les montre, Wilfrid les voit, et rien ne les oublie. */
+ *  file. Le digest les montre, Proprietaire les voit, et rien ne les oublie. */
 /** Les PREUVES du registre : ce que les mesureurs ont depose de VERT.
  *  Elles ne sont pas du travail, elles sont de la memoire — le digest
  *  les montre, le deja-vu les retrouve, le correcteur ne les ouvre pas. */

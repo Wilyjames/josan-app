@@ -27,7 +27,7 @@ Corrections préalables, comptées par nature (une même correction sert parfois
 | Nature | Nombre de corrections | Fichiers |
 |---|---|---|
 | Recette ou conducteur | 12 chantiers (étape 1 de l'ordre de jeu) | les trois fichiers d'onglets ci-dessus ; `be/master-1.mjs` ; `be/master-2.mjs` ; `be/master-3.mjs` (trois endroits) ; `be/master-4.mjs` ; `scripts/v10/kampagne/be-schluss.mjs` (deux endroits) ; `be/gf-4.mjs` ; `be/mitarbeiter-1.mjs` ; `be/lnb-3.mjs` ; `be/einsatzleiter-2.mjs` (semoirs be-hub et lnb-boxen, cause à établir) ; table `BE-SEMOIRE.json` |
-| Application | 2 (3 si Wilfrid choisit l'invitation sans courriel) | `src/modules/diagnose/components/DiagnoseView.jsx` (backfill en phases), `src/lib/baustelleCascade.js` (orphelins), option `supabase/functions/admin-accounts/index.ts` |
+| Application | 2 (3 si Proprietaire choisit l'invitation sans courriel) | `src/modules/diagnose/components/DiagnoseView.jsx` (backfill en phases), `src/lib/baustelleCascade.js` (orphelins), option `supabase/functions/admin-accounts/index.ts` |
 
 Réponses aux questions sur le master (lecture de `master-1.mjs` à `master-4.mjs` et `_master-gemeinsam.mjs`).
 
@@ -51,7 +51,7 @@ Réponses aux questions sur le master (lecture de `master-1.mjs` à `master-4.mj
 1. Raison actuelle (01.10) : « la section « 🔔 BENACHRICHTIGUNGEN » n'est pas rendue. Elle est masquée sous vue empruntée … Sections lues : ✍ ». Raison d'avant (25.09) : « État mesuré : kein_schluessel : le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY ».
 2. Famille : D. Préalable A (même défaut d'onglet : `MA_TAB_PROFIL = 5` vise maintenant « Anträge », d'où « Sections lues : ✍ »).
 3. Geste exact. A : la correction d'onglet de la fiche 1. D : la paire VAPID. `.env.staging` ne porte toujours pas `VITE_VAPID_PUBLIC_KEY` (lu le 01.10). Geste écrit dans le motif du 25.09 : `node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden`, puis rebâtir et déployer le staging.
-4. Dépendances : décision n°31 de la liste du 24.09 (« mitarbeiter-push : geste de Wilfrid (paire VAPID, VITE_VAPID_PUBLIC_KEY dans .env.staging, secrets Supabase, push-dispatch) ») et la « CHAINE PUSH » 2e03a28d (migrations A et B, fonctions notify, push-dispatch, backfill) restée « à faire au créneau ».
+4. Dépendances : décision n°31 de la liste du 24.09 (« mitarbeiter-push : geste de Proprietaire (paire VAPID, VITE_VAPID_PUBLIC_KEY dans .env.staging, secrets Supabase, push-dispatch) ») et la « CHAINE PUSH » 2e03a28d (migrations A et B, fonctions notify, push-dispatch, backfill) restée « à faire au créneau ».
 5. Risque : le mot « beide » pose les clés en production aussi. C'est la raison pour laquelle c'est une décision.
 
 #### 3. mitarbeiter-erstlogin, page 22
@@ -252,7 +252,7 @@ Réponses aux questions sur le master (lecture de `master-1.mjs` à `master-4.mj
 5. Risque : efface Fuhrpark, Material, Kosten, Kraftstoff, Dateien des chantiers listés ; rendu par la photo A.
 
 #### 30. master-einladen, page 186
-1. Raison actuelle (25.09) : « inviter fait sortir un e-mail de la maison vers une adresse reelle, cree un compte permanent … Le geste complet est ecrit et s arme par JOSAN_BE_EINLADEN=1 avec JOSAN_BE_EINLADEN_EMAIL ». Fenêtre du 26.09 : « variable(s) du pupitre absente(s) : JOSAN_BE_EINLADEN_EMAIL (decision de Wilfrid) : etape non jouee ».
+1. Raison actuelle (25.09) : « inviter fait sortir un e-mail de la maison vers une adresse reelle, cree un compte permanent … Le geste complet est ecrit et s arme par JOSAN_BE_EINLADEN=1 avec JOSAN_BE_EINLADEN_EMAIL ». Fenêtre du 26.09 : « variable(s) du pupitre absente(s) : JOSAN_BE_EINLADEN_EMAIL (decision de Proprietaire) : etape non jouee ».
 2. Famille : E (invitation hors de la maison).
 3. Geste exact : selon la réponse à la question 1 de l'ordre de jeu.
 4. Dépendances : décision.
@@ -354,7 +354,7 @@ Dans les fenêtres, six étapes le 25.09 et sept le 26.09 ont rendu « la recett
 2. `baustelleCascade.js` : orphelins sans les magasins de traces, comparaison normalisée.
 3. Selon le diagnostic de la fiche 7 : `PraesenzKontrolle.jsx`, écriture de l'Ist sans `ist` périmé.
 
-Étape 5. Les décisions de Wilfrid, chacune avec ma proposition et son prix.
+Étape 5. Les décisions de Proprietaire, chacune avec ma proposition et son prix.
 1. Invitations (fiches 30 à 35, six fonctions). Question : « Pour les invitations du staging, préfères-tu (a) une vraie boîte aux lettres que tu choisis (un courriel part réellement, un compte reste dans l'Auth du staging même après la restauration), ou (b) que la fonction `admin-accounts` crée sur le STAGING SEUL, pour les adresses `@josan-test.invalid`, le compte sans envoyer de courriel (lien d'invitation généré et non envoyé) ? » Proposition : (b). Prix : une branche dans une fonction serveur, gardée par une variable posée sur le staging seulement, son banc, un déploiement de fonction staging ; aucun courriel ne sort, et les cinq de `master-3.mjs` deviennent jouables en tour ordinaire puisqu'elles retirent leur propre accès. master-einladen garde sa place de fenêtre avec une adresse `@josan-test.invalid`. Avant de choisir : lire Supabase › Logs › Auth du staging pour la cause exacte.
 2. Push (fiche 2). Question : « Je lance `push-schluessel-setzen.mjs beide --anwenden` et la chaîne push 2e03a28d au prochain créneau, en sachant que les clés VAPID vont aussi en production ? » Proposition : oui. Prix : un créneau de bascule, des secrets Supabase dans les deux mondes, un build staging.
 3. Mois prêt (fiche 9). Question : « Pour prouver « Monat schließen » sur un mois prêt, préfères-tu (a) dans la fenêtre finale, un mois futur (novembre 2026) qui ne porte qu'UN Kasten d'essai entièrement traité (heures confirmées, LN déposé, aucune anomalie, aucune Klärung), fermé pour de vrai puis rendu par la photo A, ou (b) un monde séparé (projet Supabase d'essai), ou (c) accepter que cette fonction reste prouvée par « Trotzdem schließen » ? » Proposition : (a). Prix : une chaîne de cinq ou six gestes sur quatre profils dans la fenêtre (Einsatzleitung, Mitarbeiter, LN-Management, Lohn), un numéro de registre et des livres « endgueltig » consommés pendant la fenêtre et rendus par la photo A ; à vérifier avant que `state:dokumentationen` et les PDF du livre sont bien dans la photo.
@@ -374,5 +374,5 @@ Ce qui exige quoi, en résumé.
 1. Jouable aujourd'hui sans décision, après corrections de recette : 8 (étapes 2 et 3).
 2. Exige une correction de recette ou de conducteur avant la fenêtre : 23 des 31 de la famille E (fiches 4, 5, 6, 7, 8, 10, 11, 12, 13, 17 à 23, 24, 26, 27, 28, 36, 40, 41).
 3. Exige une correction d'application : 2 sûres (fiches 25, 29), 1 probable (fiche 7), 1 possible (fiches 36 et 39 si la lecture SQL dit B).
-4. Exige une décision de Wilfrid : 9 (six invitations, push, mois prêt, Personalakte).
+4. Exige une décision de Proprietaire : 9 (six invitations, push, mois prêt, Personalakte).
 5. Contrôle : 8 + 23 + 2 (application, fiches 25 et 29) + 6 (invitations) + 3 (push, mois prêt, Personalakte) = 42.

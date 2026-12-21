@@ -116,7 +116,7 @@ describe("UNITÉ · le statut se lit, il ne se pose pas", () => {
 
   it("le domaine existe dans la matrice, réglable par la Geschäftsführung", () => {
     expect(SCHREIB_BEREICHE.nichtkonformitaet).toBeTruthy();
-    // 01.10.2026 · DECISIONS Q13 ET Q14, deleguees par Wilfrid. L objet du
+    // 01.10.2026 · DECISIONS Q13 ET Q14, deleguees par Proprietaire. L objet du
     // registre se partage en TROIS domaines, parce que trois actes n engagent
     // pas la meme chose : SIGNALER est ouvert a tous les profils, parce que la
     // lettre nomme le signalement d un collaborateur et la reclamation d un
@@ -459,7 +459,7 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
   //  version d'avant ne faisait que pour un seul mot, choisi d'avance.
   it("chaque destinataire de la cloche est un profil que la matrice connaît", () => {
     // 07.10.2026 · lot Q4 — L EINSATZLEITUNG ENTRE, et c est l ordre de
-    // Wilfrid du jour : « Les abweichungen doivent etre egalement envoyer au
+    // Proprietaire du jour : « Les abweichungen doivent etre egalement envoyer au
     // Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. » Elle est desormais celle qui TRAITE, par le domaine
     // nichtkonformitaet_massnahme : une cloche qui ne l atteindrait pas lui

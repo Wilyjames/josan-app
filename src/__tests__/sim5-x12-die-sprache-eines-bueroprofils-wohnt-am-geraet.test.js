@@ -12,7 +12,7 @@
 //
 //  CE BANC NE CORRIGE RIEN : il REPRODUIT le fait et il NOMME la règle qui
 //  le produit, parce que les deux écarts sont rendus en SOLL_TO_DECIDE —
-//  leur Soll contredit une décision de Wilfrid encore debout.
+//  leur Soll contredit une décision de Proprietaire encore debout.
 //
 //  LES TROIS ÉTAGES, et ce qu'ils disent (`lib/ui-schrift.js`) :
 //    ① les valeurs de la maison (allemand) ;
@@ -25,7 +25,7 @@
 //       magasin partagé, pour que le choix d'un poste ne descende pas chez
 //       les autres (Wortlaut 207).
 //
-//  LA DÉCISION QUI TIENT CE FAIT. Wortlaut 208, Wilfrid, 12.09.2026 :
+//  LA DÉCISION QUI TIENT CE FAIT. Wortlaut 208, Proprietaire, 12.09.2026 :
 //  « la langue se change aussi localement. » Et dans le code, en toutes
 //  lettres : « CE QUI NE CHANGE PAS : la langue d'un SALARIÉ reste celle de
 //  son dossier (`stammdaten.sprache`), qui l'emporte sur ce réglage dans
@@ -35,7 +35,7 @@
 //  autres lisent l'appareil. Un profil de bureau n'a donc PAS de dossier où
 //  ranger sa langue — ce n'est pas un oubli, c'est la règle.
 //
-//  CE QUE CE BANC EST DEVENU. Wilfrid a tranché le 21.10.2026 au soir,
+//  CE QUE CE BANC EST DEVENU. Proprietaire a tranché le 21.10.2026 au soir,
 //  lecture (c) : « `josan:anzeige` se cloisonne PAR COMPTE, SUR L'APPAREIL.
 //  Chacun retrouve SON choix sur CE poste ; le compte suivant n'hérite plus
 //  de rien. » `josan:navigation` (récents, favoris) suit la même règle.
@@ -140,7 +140,7 @@ describe("X12 · l'aiguillage qui donne un dossier au salarié et pas au bureau"
 });
 
 // ============================================================
-//  LA DÉCISION DE WILFRID DU 21.10.2026, LECTURE (c) — PAR COMPTE, SUR
+//  LA DÉCISION DE PROPRIETAIRE DU 21.10.2026, LECTURE (c) — PAR COMPTE, SUR
 //  L'APPAREIL. « Chacun retrouve SON choix sur CE poste ; le compte suivant
 //  n'hérite plus de rien. »
 //

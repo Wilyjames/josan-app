@@ -41,7 +41,7 @@ export const MA_PLAN_FEIN_CSS = `
 .maapp .macontent .mday>.mcard{margin:0}
 @media (min-width:1100px){
  .maapp .macontent:has(>.mpl-seite){max-width:1320px;display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);column-gap:var(--sp-6);align-items:start}
- .maapp .macontent:has(>.mpl-seite)>*{grid-column:1/-1;min-width:0}
+ .maapp .macontent>:is(.mpl-seite,.mpl-seite~*,:has(~.mpl-seite)){grid-column:1/-1;min-width:0}
  .maapp .macontent>.mpl-seite{grid-column:1;display:flex;flex-direction:column;gap:var(--sp-3)}
  .maapp .macontent>.mpl-seite>*{margin:0}
  .maapp .macontent>.mpl-seite .ma-erinnerungen .wecker-row{margin:0}
@@ -230,7 +230,7 @@ export const MA_PLAN_FEIN_CSS = `
 .maapp .mpl-haupt .notfall .btn-wa{min-width:72px;font-size:var(--t-text);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .maapp .mpl-haupt .notfall .btn-ghost{border:1px solid var(--mpl-rand);background:var(--flaeche);color:var(--tinte)}
 .maapp .mpl-haupt .notfall .btn-ghost .ma-ic{vertical-align:0}
-@media (max-width:520px){.maapp .mpl-haupt .notfall>b{flex:1 1 100%}}
+@media (max-width:520px){.maapp .mpl-haupt .notfall>b{flex:1 1 100%}.maapp .mx-sc-f .mx-sc-tp{display:block}.maapp .mx-sc-f .mx-sc-tp svg{vertical-align:-2px;margin-right:4px}}/* M8 21.11 : au téléphone, un Treffpunkt trop long finit par « … » (la boîte flex de la coque coupait net) */
 
 /* eingeklappt (« Details ») bleibt eingeklappt : Kopf, Funktion, offene Antwort — sonst nichts
    (die Anzeige-Regeln oben sind spezifischer als die Klapp-Regel von ma-start.js) */

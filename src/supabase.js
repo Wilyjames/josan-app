@@ -1,13 +1,13 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js";   // EXT-33 S03 · 29.10 Kollisions-Spur
-import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js"; import { fehlerZaehlerFetch, fehlerZaehlerSenderSetzen, fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js"; import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);   /* N1 (13.12) : la liste blanche des messages de refus (sans elle, aucun message) */   // EXT-33 S03 · 29.10 Kollisions-Spur
+import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
@@ -34,15 +34,15 @@ import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVie
 //  Variables (.env, cuites au `npm run build`) : VITE_SUPABASE_URL_PRODUKTION,
 //  VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL_STAGING,
 //  VITE_SUPABASE_KEY_STAGING. Les anciennes VITE_SUPABASE_URL / _KEY restent
-//  lues comme repli du monde de production ; le repli codé en dur ci-dessous
-//  est la clé publiable de production, comme depuis le premier jour.
+//  lues comme repli du monde de production. 12.11.2026 (train 34) : PLUS AUCUN
+//  repli codé en dur ; sans adresse, le build échoue (scripts/lib/banc-ohne-prod.mjs).
 // ------------------------------------------------------------
 const WELTEN = {
   produktion: {
     url: import.meta.env.VITE_SUPABASE_URL_PRODUKTION || import.meta.env.VITE_SUPABASE_URL
-      || "https://uvtruhrykxkvjutbzkup.supabase.co",
+      || "",
     key: import.meta.env.VITE_SUPABASE_KEY_PRODUKTION || import.meta.env.VITE_SUPABASE_KEY
-      || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte",
+      || "",
   },
   staging: {
     url: import.meta.env.VITE_SUPABASE_URL_STAGING || "",
@@ -50,14 +50,14 @@ const WELTEN = {
   },
 };
 export const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "",
-  { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG });
+  { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG }); keinRueckfallAufProduktion(UMGEBUNG, WELTEN, typeof location !== "undefined" ? location.hostname : "", typeof window !== "undefined" ? window.Capacitor : null);   /* M1.ba-14 12.11 (M2) : hors de l'hôte de production, AUCUN repli vers la prod — l'app refuse de démarrer et le dit (fonction en fin de fichier : aucune ligne citée ne bouge) */
 export const IST_STAGING = UMGEBUNG !== "produktion";
-const welt = WELTEN[UMGEBUNG] || WELTEN.produktion;
+const welt = WELTEN[UMGEBUNG] || WELTEN.produktion; if (!IST_STAGING && (!welt.url || !welt.key)) throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall im Quelltext (Zug 34).`);
 if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key, { global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) } }); try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = ohneReprisesHorsLigne(supabase.rest.fetch); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); return typeof navigator !== "undefined" && navigator.onLine === false && p && typeof p.catch === "function" ? p.catch((e) => { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } throw e; }) : p; }; } import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: fehlerZaehlerFetch(frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)))) }, auth: { storage: sitzungsSpeicher((() => { try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; } })()) } }); /* C5 (14.11) : le magasin de session d'auth-js passe par l'adaptateur — magasin plein, la session tient (interrupteur anmeldung:speicher_voll_raeumen, AUS) */ try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = einmalReprise(ohneReprisesHorsLigne(supabase.rest.fetch)); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); const vorher = typeof navigator !== "undefined" && navigator.onLine === false; return p && typeof p.then === "function" ? p.then((r) => { netzAntwort(); return r; }, (e) => { if (istNetzRejet(e)) netzTotMelden(); if (vorher || netzTotJetzt()) { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } } throw e; }) : p; }; } import { netzTotMelden, netzAntwort, netzTotJetzt, istNetzRejet } from "./data/netzTot.js"; import { einmalReprise } from "./data/leseReprise.js";   /* PR-off-l-03 suite (12.11, M2.fautes-app) : réseau mort, onLine vrai — interrupteur start_wache_netz_tot (AUS : comme avant) */ import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
@@ -207,11 +207,11 @@ async function sitzungsKonto() {
   try { const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; }
   catch { return null; }
 }
-async function eigenTeil(key, sig) {
+async function eigenTeil(key, sig, vor) {   // M3.perf-double (12.11.2026) : `vor` = la part déjà lue AVEC la ligne (lib/eigenVorab.js) — mêmes contrôles, mêmes marques
   if (!eigenSchluessel(key)) return null;
-  const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto });   // LOT C : gleiche Part, gleiches Konto, schon unterwegs → dieselbe Antwort
+  const t = vor !== undefined ? vor : await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto });   // LOT C : gleiche Part, gleiches Konto, schon unterwegs → dieselbe Antwort
   if (t && aktuellesKonto && !eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const g = (await ganzStattTeil(supabase, { [key]: t }, { abbruch: (q) => mitAbbruch(q, sig), merk: eigenGelesen, konto: aktuellesKonto, mitarbeiter: eigenVorabAn() }))[key]; if (g) { eigenGelesen.vergessen(aktuellesKonto, key); return g; } }   // 046-1 · P096-04 (11.11.2026) : ligne née entre la lecture de la ligne et celle de la part → lecture NORMALE, jamais marquée (lib/kvEigen.js#ganzStattTeil)
-  if (t) eigenGelesen.merken(aktuellesKonto, key, t); else eigenGelesen.vergessen(aktuellesKonto, key);
+  if (t) eigenGelesen.merken(aktuellesKonto, key, t); else { eigenGelesen.vergessen(aktuellesKonto, key); eigenGelesen.leerMerken(aktuellesKonto, key); }   // M3.perf-double : part VIDE retenue — la prochaine lecture la fait partir AVEC la ligne
   return t;
 }
 const SUPABASE_SPEICHER = {
@@ -225,13 +225,13 @@ const SUPABASE_SPEICHER = {
   // Lire une clé -> { value, version, da } ou null
   async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
     if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
-    if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { abbruch: (q) => mitAbbruch(q, sig) });   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
+    if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { abbruch: (q) => mitAbbruch(q, sig) }); const leerTeil = !eigenVorabAn() && eigenGelesen.leer(aktuellesKonto, key) ? eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto }).catch(() => undefined) : null;   // M3.perf-double (12.11.2026) : part constatée VIDE pour ce compte → elle part AVEC la ligne (même RPC que eigenTeil, partagée en vol), prise seulement si la ligne revient absente ; échec → eigenTeil comme avant   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("value,version,updated_at").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
         if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, am: data.updated_at || null, da: true }; }   // EGRESS-WEITERE : `am` sert à `sGet` (lib/storage.js) — version ET heure égales, la valeur n'est pas relue
-        { const vt = maTeil.angestossen ? await maTeil.nehmen([key]) : null; if (vt) { const z = vt[key] || null; if (z) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); return z; } }   // PR-ma-l-02 : la part anticipée, mêmes marques que eigenTeil ; échec ou non lancée → eigenTeil
+        { if (leerTeil) { const t = await leerTeil; if (t !== undefined) return eigenTeil(key, sig, t); } const vt = maTeil.angestossen ? await maTeil.nehmen([key]) : null; if (vt) { const z = vt[key] || null; if (z) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); return z; } }   // PR-ma-l-02 : la part anticipée, mêmes marques que eigenTeil ; échec ou non lancée → eigenTeil
         return eigenTeil(key, sig);   // W4 : ligne cachée → la part, pour les clés partagées seulement
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
@@ -279,15 +279,15 @@ const SUPABASE_SPEICHER = {
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
     const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k, z); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
-    if (versionSpalteDa !== false) { const maVorab = eigenVorabAn(); const vorab = eigenVorab(supabase, maVorab ? liste : liste.filter((k) => eigenGelesen.hat(aktuellesKonto, k)), { an: maVorab || liste.some((k) => eigenGelesen.hat(aktuellesKonto, k)), abbruch: (q) => mitAbbruch(q, sig), mitStatus });   /* PR-dispo-l-02 (11.11.2026) : tout profil — une clé déjà lue EN PART par ce compte (eigenGelesen) fait partir sa part AVEC les lignes (une vague au lieu de deux), même règle de prise (ligne absente seulement), même repli */   // AUD-D20-G5-003 (04.11.2026) : profil Mitarbeiter → la part démarre AVEC les lignes, prise seulement pour les lignes absentes (lib/eigenVorab.js)
+    if (versionSpalteDa !== false) { const maVorab = eigenVorabAn(); const schon = (k) => eigenGelesen.hat(aktuellesKonto, k) || eigenGelesen.leer(aktuellesKonto, k); const part = maVorab || liste.some(schon); const mit = (k) => schon(k) || (eigenSchluessel(k) && !eigenGelesen.sichtbar(aktuellesKonto, k)); const vorab = eigenVorab(supabase, maVorab ? liste : liste.filter(mit), { an: part, abbruch: (q) => mitAbbruch(q, sig), mitStatus });   /* Q11 (13.12.2026) : QUAND la part anticipée part de toute façon (`part` : règle d'hier), elle emmène aussi les clés partagées dont la ligne n'a JAMAIS été vue lisible par ce compte (eigenGelesen.sichtbar) — un appel au lieu de deux (part anticipée + reste) ; sans part anticipée, rien ne part en plus (ligne lisible : jamais de part) ; prise inchangée (ligne absente seulement) */ /* PR-dispo-l-02 (11.11.2026) : tout profil — une clé déjà lue EN PART par ce compte (eigenGelesen) fait partir sa part AVEC les lignes (une vague au lieu de deux), même règle de prise (ligne absente seulement), même repli */   // AUD-D20-G5-003 (04.11.2026) : profil Mitarbeiter → la part démarre AVEC les lignes, prise seulement pour les lignes absentes (lib/eigenVorab.js)
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("key,value,version,updated_at").in("key", liste), sig);
       if (!error) {
         versionSpalteDa = true;
         for (const z of Array.isArray(data) ? data : []) {
-          if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
+          if (z && typeof z.key === "string" && eigenGelesen.leer(aktuellesKonto, z.key)) eigenGelesen.vergessen(aktuellesKonto, z.key); if (z && typeof z.key === "string" && eigenSchluessel(z.key)) eigenGelesen.sichtbarMerken(aktuellesKonto, z.key);   /* Q11 : ligne lisible → plus de part anticipée pour elle */   /* M3.perf-double : ligne revenue lisible → plus de part anticipée pour elle */ if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
         }
-        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); const ganz = !aktuellesKonto || !offen.some((k) => teile[k] && !eigenGelesen.hat(aktuellesKonto, k)) || await sitzungsKonto() !== aktuellesKonto ? {} : await ganzStattTeil(supabase, Object.fromEntries(offen.filter((k) => teile[k] && !eigenGelesen.hat(aktuellesKonto, k)).map((k) => [k, teile[k]])), { abbruch: (q) => mitAbbruch(q, sig), merk: eigenGelesen, konto: aktuellesKonto, mitarbeiter: eigenVorabAn() }); for (const k of offen) { const t = teile[k]; if (ganz[k]) { eigenGelesen.vergessen(aktuellesKonto, k); aus[k] = ganz[k]; } else if (t) { eigenGelesen.merken(aktuellesKonto, k, t); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
+        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); const ganz = !aktuellesKonto || !offen.some((k) => teile[k] && !eigenGelesen.hat(aktuellesKonto, k)) || await sitzungsKonto() !== aktuellesKonto ? {} : await ganzStattTeil(supabase, Object.fromEntries(offen.filter((k) => teile[k] && !eigenGelesen.hat(aktuellesKonto, k)).map((k) => [k, teile[k]])), { abbruch: (q) => mitAbbruch(q, sig), merk: eigenGelesen, konto: aktuellesKonto, mitarbeiter: eigenVorabAn() }); for (const k of offen) { const t = teile[k]; if (ganz[k]) { eigenGelesen.vergessen(aktuellesKonto, k); aus[k] = ganz[k]; } else if (t) { eigenGelesen.merken(aktuellesKonto, k, t); aus[k] = t; } else { eigenGelesen.vergessen(aktuellesKonto, k); eigenGelesen.leerMerken(aktuellesKonto, k); } } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
@@ -370,7 +370,7 @@ const SUPABASE_SPEICHER = {
     //  L'AUTEUR N'Y EST PAS, et ce n'est pas un oubli : `app_state` porte
     //  key/value/version/updated_at et AUCUNE colonne d'auteur (baseline
     //  20260717000000, l.97). Le nommer demanderait une migration — un geste
-    //  de Wilfrid. On ne le devine pas.
+    //  de Proprietaire. On ne le devine pas.
     // ----------------------------------------------------------
     const serverStand = async (k) => {
       try {
@@ -387,7 +387,7 @@ const SUPABASE_SPEICHER = {
     const kollisionsFehler = async (k) => {
       const f = new Error("Kollision: " + k);
       f.kollision = true;
-      const stand = await serverStand(k); if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);   // T6-S (23.10, décision de Wilfrid) : zéro ligne touchée ET la version relue = l'attendue → personne n'a écrit, la RLS a filtré la ligne : un REFUS, pas une collision. Version autre (a) ou ligne illisible (c) : collision, comme avant. Voir lib/nullZeilenRefus.js.
+      const stand = await serverStand(k); if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);   // T6-S (23.10, décision de Proprietaire) : zéro ligne touchée ET la version relue = l'attendue → personne n'a écrit, la RLS a filtré la ligne : un REFUS, pas une collision. Version autre (a) ou ligne illisible (c) : collision, comme avant. Voir lib/nullZeilenRefus.js.
       if (stand) f.serverStand = stand;
       return f;
     };
@@ -418,7 +418,7 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
-    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
+    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && (!eigenSchluessel(key) || blindRefus(key))) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung, eigenSchluessel(key)); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw mitStatus(error, status); return { version: null };
@@ -456,7 +456,7 @@ const SUPABASE_SPEICHER = {
   //  `SIGNED_OUT`. C'est le déclencheur qui manquait — la règle de ce que
   //  l'écran doit alors dire reste celle du n°338, inchangée.
   async sitzungBeenden() {
-    // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+    // 14.10.2026, Proprietaire : « quand on fait un update pendant que quelqu'un
     // travaille, ça le déconnecte ». Un 401 arrive aussi quand le jeton d'accès
     // est périmé et que son renouvellement n'a pas encore eu lieu (auth-js
     // rend alors `session: null`, la requête part en `anon`). Avant de fermer
@@ -578,7 +578,7 @@ const SUPABASE_SPEICHER = {
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
  *  le vrai aller-retour, un appelant qui compare les deux magasins). */
-export const supabaseSpeicher = SUPABASE_SPEICHER;
+export const supabaseSpeicher = SUPABASE_SPEICHER; import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") }); import("./modules/v2/anschluss/vertretungSicht1219.js").catch(() => null);   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
 // La garde du n°99 : la place est prise, on n'y touche pas.
 if (!window.storage) window.storage = SUPABASE_SPEICHER;
 else if (window.storage !== SUPABASE_SPEICHER) {
@@ -610,7 +610,7 @@ try {
 //  SIM5 · OPT-01 (23.10.2026, O4) — LA LECTURE BORNÉE D'UNE FAMILLE DE
 //  TRANCHES.
 //
-//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  Ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
 //  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
 //  corrige ». La principale a relevé la seule qui dépasse :
 //  `select key, value from app_state where key like $1` — 213 appels, 274 ms
@@ -970,8 +970,8 @@ SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
 // INVOKER). Un groupe qui contient une part propre (kvEigen) ou une clé lue par une table est dit `unsicher` : la
 // RPC ne voit que app_state, le client le relit comme avant. Lève si la RPC manque (PGRST202).
 SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
-  const unsicher = gruppen.map((g, i) => (g.some((k) => eigenSchluessel(k) || parTuer(k)) ? i : null)).filter((i) => i != null);
   const { data, error, status } = await supabase.rpc("chat_faden_bilanz", { p_gruppen: gruppen, p_mich: mich ?? null, p_dedup: dedup !== false });
+  const unsicher = error ? [] : bilanzUnsicher(gruppen, data, { eigen: eigenSchluessel, tabelle: parTuer, zeile: (k) => !!(liesZeileModul && liesZeileModul.liesZeileFuer(k)) });   // HOTFIX 15.11 (lenteur, chaîne du chat) : lib/chatBilanzUnsicher.js — un fil lu par la porte des lignes que le serveur ne trouve pas est absent, plus « unsicher » (≈ 940 fils candidats inexistants n'étaient relus que pour rien, 16 lots de 60)
   if (error) throw mitStatus(error, status);
   return { zeilen: Array.isArray(data) ? data : [], unsicher };
 };
@@ -1011,7 +1011,7 @@ SUPABASE_SPEICHER.kollisionZaehlen = async function kollisionZaehlen(keys) {
 // ============================================================
 let kvEintraegeModul = null; let casJeEintragFn = null; let eintragTuerFehlt = false;
 import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch((e) => console.warn("[e-eintrag] lib/kvEintraege.js nicht ladbar — die Schlüssel E schreiben ganz, wie heute", e));
-import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
+import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; readFromKarteFn = m.readFromKarte; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
 const eintragBasis = new Map();
 const eintragSpecFuer = (key) => (kvEintraegeModul ? kvEintraegeModul.eintragSpec(key) : null);
 const eintragBasisMerken = (key, r) => {
@@ -1058,7 +1058,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
   try { return await teilRueckfallSet.call(this, key, value, erwartung); }
   catch (e) {
     const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
-    if (!teilRueckfall(key, e, erwartung)) throw e;
+    if (!teilRueckfall(key, e, erwartung) || /\bnicht_planbar\b/.test(String((e && e.message) || ""))) throw e;   // 12.11 · M2 (Plansperre, 20261111429950 ③) : un refus JUGÉ (42501 nicht_planbar) n est pas la SELECT-Policy — la part répondait « n a pas de part » et le motif se perdait
     const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
     eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
     return r;
@@ -1103,10 +1103,10 @@ SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false;
 //     version relue = refus de la RLS (lib/nullZeilenRefus.js), comme le CAS.
 //  Rend null quand la base n'a pas la colonne : l'upsert d'avant.
 // ============================================================
-async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung) {
+async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung, eigen) {
   const { data: zeile, error: le, status: ls } = await sb.from("app_state").select("version").eq("key", key).maybeSingle();
   if (le) { if (OHNE_SPALTE(le)) { versionSpalteDa = false; return null; } throw mitStatus(le, ls); }
-  versionSpalteDa = true;
+  versionSpalteDa = true; if (!zeile && eigen) return null;   // LOT G 2 (11.11.2026) : clé « à part » dont la ligne n'est pas visible (absente, ou cachée au Mitarbeiter) — l'upsert d'avant, dont le 403 mène à la part
   // H2 · supabase.js:1104 (06.11.2026) — FERMÉ EN CAS DE DOUTE. (b) Une attente DONNÉE (la version sur laquelle la
   // valeur a été composée — p. ex. celle qui date le miroir) vaut contre la ligne, même quand la colonne n'était pas
   // encore connue de la page (`kannCas` faux) : on ne la remplace jamais par la version relue. (a) Sans attente, une
@@ -1116,7 +1116,7 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
   const erwV = erw && erw.da && erw.v != null && Number.isFinite(Number(erw.v)) ? Number(erw.v) : null;
   if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);
   if (!zeile && erwV != null) throw await kollisionsFehler(key);
-  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file
+  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (zeile && erwV == null && !gelesenSitzung.has(key) && blindRefus(key)) { const kol = await kollisionsFehler(key); if (kol && kol.serverStand && kol.serverStand.value === value) return { version: kol.serverStand.version == null ? null : kol.serverStand.version }; throw Object.assign(kol, { ohneLesen: true }); }   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file · LOT G 2 (11.11.2026, inventaire B1/B2) : une clé JAMAIS lue par cette session ne s'écrit plus par-dessus une ligne existante — collision portant l'état du serveur (storage.js relit et rejoue, ou garde en file) ; même valeur déjà au serveur : rien à écrire. Interrupteur read_from["schreib_ohne_lesen"] = "refus", AUS par défaut (fin du fichier)
   if (!zeile) {
     const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
     if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };
@@ -1136,10 +1136,10 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
 }
 // H2 · supabase.js:1104 (06.11.2026) — les clés dont la DERNIÈRE lecture (get / getViele) de cette session est tombée ;
 // levée par la lecture réussie suivante. Lu par `ohneErwartungSchreiben` et `set` (clé « à part »).
-const leseGefallen = new Set();
+const leseGefallen = new Set(); const gelesenSitzung = new Set();   // LOT G 2 : les clés lues AVEC SUCCÈS (get / getViele) par cette session
 { const getRoh = SUPABASE_SPEICHER.get, vieleRoh = SUPABASE_SPEICHER.getViele;
-  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
-  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) leseGefallen.delete(k); return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }
+  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); gelesenSitzung.add(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
+  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) { leseGefallen.delete(k); gelesenSitzung.add(k); } return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }
 // ============================================================
 //  S-INDEX-16 (11.11.2026, A.l-supakv) — LES CLÉS D'UNE FAMILLE, SANS LEURS VALEURS.
 //  `storage.js#sSchluesselPraefix` appelle `window.storage.schluesselPraefix(praefix)` si elle existe. Avant :
@@ -1167,3 +1167,70 @@ SUPABASE_SPEICHER.schluesselPraefix = async function schluesselPraefix(praefix) 
   const r = await SUPABASE_SPEICHER.getPraefix(praefix);
   return { schluessel: (r && Array.isArray(r.zeilen) ? r.zeilen : []).map((z) => z.key), abgeschnitten: !!(r && r.abgeschnitten) };
 };
+// ============================================================
+//  11.11.2026 · LOT G 2 — L'ÉCRITURE SANS LECTURE PRÉALABLE (inventaire du 10.11, B1 et B2).
+//  B1 : `ohneErwartungSchreiben` relisait la seule VERSION d'une clé que ce navigateur n'avait jamais lue, puis
+//       écrivait dessus — la valeur n'avait pas été composée sur l'état du serveur.
+//  B2 : une clé « à part » (EIGEN_SCHLUESSEL) sans version connue partait en `upsert` nu, dernier-écrit-gagne,
+//       même pour un compte qui voit la ligne entière.
+//  Derrière `app_config.read_from["schreib_ohne_lesen"] = "refus"` (absent ou autre valeur : AUS, le chemin
+//  d'aujourd'hui à l'octet) : sans attente donnée, une clé jamais lue avec succès par cette session et dont la
+//  ligne EXISTE est refusée par une collision qui porte l'état du serveur — sauf si le serveur porte déjà
+//  exactement la valeur. Les clés « une entité = une clé » (file:, foto:, geo:, geoadr:, route:, backup:) restent
+//  hors de la garde : les remplacer est leur usage. Limite dite : une base sans colonne `version` garde l'upsert.
+//  Runbook : docs/schalter/schreib-ohne-lesen.md · Banc : src/__tests__/lot-g-1111/schreib-ohne-lesen.test.js
+// ============================================================
+let readFromKarteFn = null;
+const BLIND_FREI = /^(demo:)?(file|foto|geo|geoadr|route|backup):/;
+function blindRefus(key) {
+  try { return !!readFromKarteFn && readFromKarteFn().schreib_ohne_lesen === "refus" && !BLIND_FREI.test(String(key || "")); } catch { return false; }
+}
+/** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
+SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { const nein = (text) => { startSchirmSagt(text); throw new Error(text); }; if (!welten[umgebung]) nein(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; if (!String(welten.produktion.url || "").trim()) nein(`[${umgebung}] Adresse fehlt im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall auf die Produktion.`); /* 13.11 (s-rouges37) : adresse ABSENTE : refus qui NOMME la variable (avant : « ohne Host ») */ let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; nein(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); } /* le throw au chargement laisse l'écran de démarrage (#boot0, index.html) seul : il dit POURQUOI, sous l'ancre de public/boot-wache.js (qui n'ajoute alors pas son « Server nicht erreichbar ») */ function startSchirmSagt(text) { try { const d = typeof document !== "undefined" ? document : null; const b = d && d.getElementById ? d.getElementById("boot0") : null; if (!b || b.querySelector("[data-anker='boot.wache']")) return; const box = d.createElement("div"); box.setAttribute("role", "alert"); box.setAttribute("data-anker", "boot.wache"); box.setAttribute("data-grund", "umgebung"); box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 var(--fs-lg,15px)/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px"); const t = d.createElement("div"); t.setAttribute("style", "font-weight:800;font-size:var(--fs-xl);margin-bottom:6px"); t.textContent = "Die App startet hier nicht"; const u = d.createElement("div"); u.setAttribute("style", "color:#9AA6B5"); u.textContent = text; box.appendChild(t); box.appendChild(u); (b.querySelector(".b0c") || b).appendChild(box); } catch { /* écran muet : l'erreur part quand même */ } }
+// L-REFUS-9 · ba04-7 (12.11.2026, fin de fichier : liens LAUF 4) — LE 403 ATTENDU NE PART PLUS, DERRIÈRE UN INTERRUPTEUR.
+// La première écriture d'une clé « à part » dont la ligne manque (lue absente, `erwartung.da === false`, pas lue en part)
+// part par REST (`insert … select("version")`) ; quand la session ne peut pas LIRE la ligne, le RETURNING tombe sur la
+// SELECT-Policy (et `app_state_einfuegen_nur_lesbar`) : 403 en console, puis K08.3b la rejoue par app_state_eigen_schreiben.
+// C'est CONNU d'avance : le serveur le dit (`app_state_lesbar(p_key)`, exec authenticated). Réponse `false` → la part
+// d'emblée, avec les mêmes marques que K08.3b. Réponse `true`, erreur, ou part refusée → le chemin d'avant.
+// INTERRUPTEUR `app_config.read_from["ecrire:direkt_part"] = "ein"` (docs/schalter/ecrire-direkt-part.md), AUS par
+// défaut : AUS, `set` rend la promesse MÊME de l'écriture d'avant (fonction non async, aucun appel de plus) — mot pour mot.
+const vorDirektPart = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = function setDirektPart(key, value, erwartung) {
+  if (!direktPartAn()) return vorDirektPart.call(this, key, value, erwartung);
+  return direktPartSet.call(this, key, value, erwartung);
+};
+function direktPartAn() {
+  try { return !!readFromKarteFn && (readFromKarteFn() || {})["ecrire:direkt_part"] === "ein"; } catch { return false; }
+}
+async function direktPartSet(key, value, erwartung) {
+  if (await direktUeberPart(key, erwartung)) {
+    try {
+      const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+      eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
+      return r;
+    } catch (e) { if (e && e.kollision) throw e; /* part refusée, réseau : le chemin d'avant juge */ }
+  }
+  return vorDirektPart.call(this, key, value, erwartung);
+}
+async function direktUeberPart(key, erwartung) {
+  try {
+    if (!eigenSchluessel(key) || !erwartung || erwartung.da !== false || eigenGelesen.hat(aktuellesKonto, key)) return false;
+    const { data, error } = await supabase.rpc("app_state_lesbar", { p_key: key });
+    return !error && data === false;
+  } catch { return false; }
+}
+
+// ============================================================
+//  30.11.2026 · CLIENT-FEHLER-ZÄHLER (M3) — l'envoi du compteur anonyme des refus
+//  (lib/fehlerZaehler.js, branché sur le fetch du client ci-dessus) : rpc
+//  client_fehler_zaehlen (20261130040000). Appelé au plus une fois par minute,
+//  derrière read_from["diag:fehler_zaehler"] (AUS par défaut). Une erreur remonte
+//  au module, qui l'avale ; cette requête-ci n'est jamais comptée.
+//  Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne).
+// ============================================================
+fehlerZaehlerSenderSetzen(async (eintraege) => {
+  const { data, error, status } = await supabase.rpc("client_fehler_zaehlen", { p_eintraege: eintraege });
+  if (error) throw mitStatus(error, status);
+  return data;
+});

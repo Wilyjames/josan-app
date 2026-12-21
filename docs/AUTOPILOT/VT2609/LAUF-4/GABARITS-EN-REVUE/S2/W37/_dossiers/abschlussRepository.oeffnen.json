@@ -33,7 +33,7 @@
   "eingabe": {
    "monat": "2026-10",
    "grund": "LAUF 4, essai : réouverture d'octobre, refermé le soir même",
-   "akteur": "Wilfrid Nya",
+   "akteur": "Proprietaire",
    "rolle": "master"
   },
   "erwartet": {
@@ -49,7 +49,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : le Monatsabschluss d'un mois clos (octobre, clos au J0) (abschlussRepository.oeffnen), passage du geste"
+  "text": "Proprietaire : le Monatsabschluss d'un mois clos (octobre, clos au J0) (abschlussRepository.oeffnen), passage du geste"
  },
  "varianten": [
   {

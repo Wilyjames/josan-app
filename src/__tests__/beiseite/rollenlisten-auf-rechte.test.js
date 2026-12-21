@@ -32,7 +32,11 @@ describe("① Tankbeleg zuordnen / aufheben (App.jsx, KraftstoffFuelView `kann`)
   const kann = (d) => darfSchreiben("tankbeleg_zuordnung", d, null) && darfSchreiben("dateien", d, null);
   it("keine feste Liste ; beide Rechte über darfSchreiben (Standard = Schreibmatrix = Katalog)", () => {
     expect(APP).not.toContain('const kann=["master","chefin","kraftstoff"].includes(drole||"");');
-    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+    // ft3 (fix_tranche3) : la 3e place de darfSchreiben reçoit la Schreibmatrix
+    // des Stammdaten quand le drapeau est AN ; AUS → null, exactement comme avant.
+    // La propriété (aucune liste figée, les deux droits via darfSchreiben) est intacte.
+    const SR = 'ft3()?((props.data.stammdaten||{}).schreibrechte||null):null';
+    expect(APP).toContain(`const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",${SR})&&darfSchreiben("dateien",drole||"",${SR});`);
   });
   it("ohne Tabelle : der Standard der Schreibmatrix — master, chefin, kraftstoff UND lnb (wie in Prod)", () => {
     for (const [d, soll] of [["master", true], ["chefin", true], ["kraftstoff", true], ["lnb", true], ["qm", false], ["fuhrpark", false], ["verwaltung", false]])
@@ -96,7 +100,10 @@ describe("⑤ Nachtrag genehmigen / ablehnen (befehle.metier.js, Befehl nachtrag
   const BM = lies("../../lib/befehle.metier.js");
   it("beide Stellen (prüfen, schreiben) fragen das Recht der RLS (nachtrag.entscheiden), Standard master, chefin", () => {
     expect(BM).not.toContain('istGf: ["master", "chefin"].includes(drole)');
-    expect(BM.split('istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"])').length - 1).toBe(2);
+    // Datiert nachgezogen, 04.12.2026 (M10-B3, Entscheidung der Inhaberin) : beide Stellen fragen die Zeile der Rechte-Matrix
+    // « Nachträge entscheiden » (schreiben.nachtrag_entscheiden) — dieselbe wie der Schirm, der Schritt « rechte » und der Server
+    // (trg_18) ; vorher die alte RLS-Permission nachtrag.entscheiden. Standard ohne Tabelle unverändert : master, chefin.
+    expect(BM.split('istGf: darfSchreiben("nachtrag_entscheiden", drole)').length - 1).toBe(2);
   });
   it("die Tabelle entscheidet", () => {
     nur("nachtrag.entscheiden", ["administrator", "projektmanager"]);
@@ -111,7 +118,7 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     expect(APP).not.toContain('if(drole==="lohn")return a.typ==="urlaub"||a.typ==="krank";');
     expect(APP).not.toContain('return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;');
     expect(APP).toContain("const limited=nurUrlaubKrank(drole);");
-    expect(APP.split("return siehtAltAntrag(drole,a.typ);").length - 1).toBe(2);
+    expect(APP.split("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);").length - 1).toBe(2);   // 15.11.2026 (ASM-41-42, décision M4 yp5y) : T05 (d9c0e7cda9) enveloppe l'appel aux 2 mêmes endroits (Liste et Zähler) — siehtAltAntrag reste LA fonction pour les Anträge ordinaires, la Zeit-Meldung passe par darfZeitMeldungEntscheiden
   });
   it("Standard wie vorher : einsatzleiter und lohn sehen nur Urlaub/Krank, die anderen alles (ohne Tausch/Vorschuss)", () => {
     for (const d of ["einsatzleiter", "lohn"]) {

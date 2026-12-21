@@ -1,6 +1,6 @@
 import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
-//  DÉCISION 39 DE WILFRID — 06.09.2026, 02 h 30
+//  DÉCISION 39 DE PROPRIETAIRE — 06.09.2026, 02 h 30
 //  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md)
 //
 //      « 39 · Nachweis — mois à cheval sur deux versions de Zuschlag :
@@ -223,7 +223,7 @@ describe("décision 39 · le gabarit imprime les deux lignes", () => {
     expect(E2(gedruckt.reduce((s, z) => s + z.summe, 0)),
       "ce que le lecteur additionne à la main").toBe(fz.summe);
     expect(fz.summe, "…EST la ligne de Lohnart du mois").toBe(geldLinie(paie.eur));
-    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le versé porte AUSSI le
+    // 22.10.2026, ordre de Proprietaire : depuis le Stichtag le versé porte AUSSI le
     // plancher de 8 h (Lohnart 1006) — le document le nomme à part, et imprimé
     // + plancher reste l'euro versé, au centime.
     expect(E2(W.nZwei.lohnkosten.stdUndZulagen + (W.nZwei.lohnkosten.mindest || 0)),

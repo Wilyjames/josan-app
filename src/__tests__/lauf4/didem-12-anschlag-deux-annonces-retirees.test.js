@@ -27,7 +27,7 @@
 //  (forme (c)) ne le fermerait PAS : les deux retraits sont légitimes, chacun
 //  pris seul.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  C'était LE CAS QUI TRANCHAIT entre les trois formes, et la correction le
 //  montre : la clef porte sur l'ENVOI, donc le second envoi est ignoré quelle
@@ -38,7 +38,7 @@
 //  RETIRE un enregistrement — il n'y a rien sur quoi la poser. La clef vit donc
 //  sur le Brett, dans un anneau borné à la même rétention que les annonces
 //  elles-mêmes (`MAX`, l.26). Ce n'est PAS une fenêtre de temps (ce serait la
-//  forme (b), que Wilfrid n'a pas retenue) : c'est une liste de clefs
+//  forme (b), que Proprietaire n'a pas retenue) : c'est une liste de clefs
 //  explicites, et seule une clef DÉJÀ VUE est ignorée.
 //
 //  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par

@@ -2,7 +2,7 @@
 //  CLAUSES 416 ET 419 . LES PORTES ET LES ECRANS.
 //  ③ « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ;
 //  ④ « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent
-//  (Recommandé) » (Wilfrid, CEO, 07.10.2026). La porte du magasin redit ce
+//  (Recommandé) » (Proprietaire, CEO, 07.10.2026). La porte du magasin redit ce
 //  que l ecran dit ; les ecrans sont montes par leurs hotes.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";

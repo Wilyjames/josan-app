@@ -151,7 +151,15 @@ describe("LAUF 4 · GS-0 · D1 : dix cellules, et non dix entrées", () => {
       "kettenRepository.starten#NOTIFICATION": "fiche : glocke conditionnelle (bedingung), NS attendu à la course 11",
       "kettenRepository.freigeben#NOTIFICATION": "fiche : glocke conditionnelle (bedingung), NS attendu à la course 11",
     };
-    for (const c of duRegistre) expect([...duLot, ...Object.keys(NEU_COURSE8), ...Object.keys(NEU_COURSE10)], c).toContain(c);
+    // 12.11.2026 · TRAIN 34 · LA 12e CELLULE (décision A 06:55Z ⑤, bus …5ek8) : le rejeu du
+    // 26.11 rend `einreichen#MISSING REASON` FAIL (« sans grund, l'écriture passe »). C'est
+    // VOULU : une DEMANDE neuve sans motif reste acceptée, seul le REFUS exige un motif. On
+    // ne change pas l'app. Instruite par son banc, qui doit exister ; nommée, pas comptée dans les onze.
+    const NEU_34 = {
+      "kraftstoffRepository.einreichen#MISSING REASON": "gs0-d1-la-demande-sans-motif-passe-seul-le-refus-en-exige-un.test.js",
+    };
+    for (const f of Object.values(NEU_34)) expect(existsSync(BANCS + f), f).toBe(true);
+    for (const c of duRegistre) expect([...duLot, ...Object.keys(NEU_COURSE8), ...Object.keys(NEU_COURSE10), ...Object.keys(NEU_34)], c).toContain(c);
     expect(new Set(duLot).size).toBe(11);          // onze cellules distinctes (31.10 : +praesenzSetzen AUDIT)
   });
 

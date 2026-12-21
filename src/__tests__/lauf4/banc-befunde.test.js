@@ -23,6 +23,7 @@
 //
 //  À blanc : MEM, mode démo, horloge pilotée, aucun réseau, aucune base.
 // ============================================================
+import { tzZurueck } from "./_tz-berlin.js";   // rouge-t3 (13.12) : EN PREMIER, comme banc-spielen (Z1-HF4) et banc-last (d445754095) — le joueur exige Europe/Berlin (spieler.mjs zeitzonePruefen) ; sous TZ=UTC le banc tombait sur ce refus
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { istStorno } from "../../modules/ln/rechnung.js";
 import { unterkunftRepository } from "../../modules/unterkunft/repository.js";
@@ -45,7 +46,7 @@ beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
   J0 = await weltJ0();
 }, 300000);
-afterAll(() => vi.useRealTimers());
+afterAll(() => { vi.useRealTimers(); tzZurueck(); });   // rouge-t3 (13.12) : le fuseau d’avant le banc
 
 // ------------------------------------------------------------
 //  ① L'Auszug et le mois clos
@@ -96,7 +97,7 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
   });
 
   it("② MESURE : novembre clos, la porte de sortie REFUSE la date de novembre — le constat est mort par réparation", () => {
-    // 18.10.2026 · train 4, ordre de Wilfrid (« répare les 5 verrous du mois
+    // 18.10.2026 · train 4, ordre de Proprietaire (« répare les 5 verrous du mois
     // troués ») : `freigeben` garde désormais le mois de la nouvelle fin ET
     // celui de l'ancienne. Ce banc bascule de constat du trou en témoin du
     // verrou ; befunde-01 porte les clauses détaillées.

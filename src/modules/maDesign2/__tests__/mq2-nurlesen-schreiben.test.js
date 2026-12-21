@@ -22,10 +22,17 @@ import { Stunden, TagBlatt, zeile } from "../stunden/Stunden.jsx";
 import { Plan } from "../plan/Plan.jsx";
 import { stundenPalette } from "../seedPalette.stunden.js";
 import { PALETTE_ICH } from "../seedPalette.plan.js";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+import { quelle, zeilenIndex } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
+//  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
+//  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const STUNDEN = readFileSync(new URL("../stunden/Stunden.jsx", import.meta.url), "utf8");
 const PLAN = readFileSync(new URL("../plan/Plan.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+const APP = quelle().split("\n");
 
 const welt = stundenPalette(); const kw = welt.weeks[welt.weeks.length - 1];
 const e = { ...weekEinsaetze(kw).find((x) => x.name === PALETTE_ICH), weekTag: kw.tag };
@@ -62,9 +69,10 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(lesen[2]).toBe("");                       // aucun libellé d'action
     expect(STUNDEN).toContain(KACHEL);
     // App.jsx L20011 (jeton A 11:21Z) : Stunden reçoit nurLesen
-    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>');
+    // d9c0e7cda9 (T05) a allongé la ligne : la feuille reçoit aussi onMeldung, gardé par nurLesen lui aussi.
+    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>');
   });
-  it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", () => {
+  it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", async () => {
     expect(PLAN).toContain('value={von} readOnly={nurLesen}'); expect(PLAN).toContain('value={bis} readOnly={nurLesen}');
     expect(PLAN).toMatch(SPEICHERN);
     expect(PLAN).toContain('<button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>');
@@ -72,18 +80,18 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     const geste = /onClick=\{(\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)[\s\S]*?setIstAuf\(false\); \})\}/.exec(PLAN)[1];
     // revue ma-design 11.11 (P002-8) : le geste lit aussi `istHM` (lib/bugs947/zeit.js, la règle de saveIst) — fourni
     // ici ; en plus : une heure illisible n'est jamais fermée par le geste (la porte refuse, la saisie reste).
-    for (const nurLesen of [true, false]) {
+    for (const nurLesen of [true, false]) for (const an of [false, true]) for (const antwort of [undefined, false]) {   // AUDIT2-1113 A2-ma-19 (OUI M1 08:10Z) : interrupteur zeiten:ist_offen_bis_antwort ; antwort = ce que saveIst rend (false = refus)
       for (const [von, bis, zu] of [["07:00", "15:30", true], ["", "15:30", false]]) {
         const gerufen = [], auf = [];
-        new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", "istHM", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); }, {}, "2026-11-05", von, bis, (v) => auf.push(v), console, istHM);
+        new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", "istHM", "istBisAntwort", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); return antwort; }, {}, "2026-11-05", von, bis, (v) => auf.push(v), console, istHM, () => an);
         expect(gerufen.length).toBe(nurLesen ? 0 : 1);
-        expect(auf).toEqual(nurLesen || !zu ? [] : [false]);
+        expect(auf).toEqual(nurLesen || !zu || an ? [] : [false]);   /* au tap : AUS ferme (avant → après : inchangé) ; EIN attend la réponse */ await new Promise((r) => setTimeout(r, 0)); expect(auf).toEqual(nurLesen || !zu || (an && antwort === false) ? [] : [false]);   /* après la réponse : EIN ferme sauf refus ; AUS ne rouvre ni ne ferme une 2e fois */
       }
     }
-    expect(APP[20581]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP[zeilenIndex(20582)]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
   });
   it("② Stunden ne voit que le MA regardé", () => {
-    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false })");
+    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null, lesungAnfang = null })");   // Z1 audit-fix 13.12 : lesungAnfang (bancs seuls, rendu SSR sans effet)
     expect(STUNDEN).not.toMatch(/useAuth|currentUser|getSession|session|whoami|\bme\b\s*[,})]/);
     expect(STUNDEN).toContain("const ma = maByName(sd, name);");
     expect(APP[20010]).toContain("<Stunden data={data} name={name}");
@@ -107,7 +115,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(STUNDEN).toContain(FUSS);
     expect(STUNDEN.replace(FUSS, "const fuss = false ? null")).not.toContain(FUSS);
     expect(STUNDEN.replace(KACHEL, '<span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>')).not.toContain(KACHEL);
-    expect(APP[20010].replace(" nurLesen={nurLesen}/>", "/>")).not.toContain("nurLesen={nurLesen}/>");
+    expect(APP[20010].replace(" nurLesen={nurLesen} onMeldung=", " onMeldung=")).not.toContain("nurLesen={nurLesen} onMeldung=");   // suit d9c0e7cda9 (sinon le mutant ne mord plus)
     expect(PLAN.replace("disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; ", "onClick={() => { ")).not.toMatch(SPEICHERN);
     expect(PLAN.replace("value={von} readOnly={nurLesen}", "value={von}")).not.toContain("value={von} readOnly={nurLesen}");
     expect(STUNDEN.replace("const ma = maByName(sd, name);", 'const ma = maByName(sd, "MA-2");')).not.toContain("const ma = maByName(sd, name);");

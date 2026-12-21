@@ -2,7 +2,7 @@
 //  n°309 — DEUX LISTES PORTAIENT LE MÊME NOM ; LE NOM RETOURNE
 //  À CELLE QUI L'A MÉRITÉ.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q9
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q9
 //  le 21.08.2026, verbatim : « q9 et q8 choisi ce qui est optimal ».
 //  La réponse est transcrite au Wortlaut 164 :
 //   « ① le nom “Rückgabe-Radar” appartient au SEUL calcul défini par
@@ -74,7 +74,7 @@ const LOGIC = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
 const KOORD = readFileSync(new URL("../../koordination/logic.js", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
-// Wortlaut 164 ② — le libellé que Wilfrid propose lui-même.
+// Wortlaut 164 ② — le libellé que Proprietaire propose lui-même.
 const NEUER_NAME = "Plan: draußen aus Vorwochen";
 // Wortlaut 164 ① — le nom qui appartient au SEUL calcul de l'entrée 160.
 const ALTER_NAME = "Rückgabe-Radar";
@@ -118,7 +118,7 @@ const weeks = [
 const ARTIKEL = { id: "a-n309-kegel", name: "P-N309-Kegel", bestand: 10, kategorie: "sonstiges" };
 const BEWEGUNGEN = [{
   id: "b-n309-1", artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "T12-C", menge: 4,
-  ts: vorTagen(8), empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+  ts: vorTagen(8), empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
 }];
 
 const planListe = () => MAT.planDraussenVorwochen(materialBestand(materialVerlauf(weeks)), NOW);

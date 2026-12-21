@@ -14,7 +14,8 @@ import { clean, euro, anzahlText } from "../../lib/format.js";
 // Q26 (02.09.2026, agents) — l'autorité du montant engagé vit dans `logic.js`
 // et elle tient le ZÉRO accordé ; ce fichier la LIT, il n'en écrit pas une
 // deuxième (doctrine : jamais deux autorités pour un même centime).
-import { betragDerAnfrage } from "./logic.js";
+import { betragDerAnfrage } from "./logic.js"; import { anzeigeTag } from "../../lib/dates.js";   // n°211
+import { berlinTag } from "../../lib/dates.js";   // BA-05 / K-04
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -47,7 +48,7 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   const add = (schwere, grund) => punkte.push({ schwere, grund });
 
   // Q26 : `||` faisait retomber un ZÉRO accordé sur le Vorschlag — un soupçon
-  // naissait alors d'un argent que personne n'a versé. Wilfrid : bug franc.
+  // naissait alors d'un argent que personne n'a versé. Proprietaire : bug franc.
   const betrag = betragDerAnfrage(a);
   const km = +a.kmBerechnet || 0;
 
@@ -199,7 +200,7 @@ export function gruppierbar(anfragen = [], { nach = "auto" } = {}) {
     .map((g) => ({ ...g, anzahl: g.anfragen.length,
       // Q26 : la somme du groupe est celle de l'argent ACCORDÉ (zéro compris).
       summe: R2(g.anfragen.reduce((s, a) => s + betragDerAnfrage(a), 0)),
-      text: `${wort[g.art]} ${g.schluessel || "—"} · ${g.datum}: ${g.anfragen.length} Anfragen` }))
+      text: `${wort[g.art]} ${g.schluessel || "—"} · ${anzeigeTag(g.datum)}: ${g.anfragen.length} Anfragen` }))
     .sort((a, b) => b.anzahl - a.anzahl);
 }
 
@@ -313,6 +314,9 @@ export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
 // ------------------------------------------------------------
 function tagIso(d) {
   const s = String(d || "").trim();
+  // BA-05 / K-04 (M2.audit-flotte) : un INSTANT (« 2026-10-08T22:30:00Z ») se lit au jour de Berlin,
+  // pas coupé en UTC — un Beleg déposé à 00:30 appartient au jour qui commence.
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}.*(Z|[+-]\d{2}:?\d{2})$/.test(s)) return berlinTag(s) || s.slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
   const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
   if (!m || !(+m[2] >= 1 && +m[2] <= 12) || !(+m[1] >= 1 && +m[1] <= 31)) return "";

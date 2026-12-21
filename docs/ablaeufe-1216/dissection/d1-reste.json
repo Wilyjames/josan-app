@@ -1,0 +1,12 @@
+{
+ "_titel": "RESTE D1 (connu depuis 16.12, non lu) — CECI N’EST PAS UNE PREUVE DE LECTURE COMPLÈTE DE D1.",
+ "_regel": "Liste FIGÉE des manques de la dissection D1 relevés le 18.12 (V2, ordre COORD) : identiques depuis B3 (af80c068cc), D1.json figé (base des migrations posées). Le banc tests/ablaeufe-1216/d1-dissection.test.js est vert seulement si les manques sont EXACTEMENT ceux-ci : un manque nouveau, ou un manque comblé sans mise à jour de cette liste, le rend rouge. Lecture complémentaire de D1 : lot à part au RESTE du plan (82 fichiers, App.jsx 3050-3131 et 6746-14248) ; gestes (leserBreiteMerken) et Ablauf (istZeit, paie) : à reprendre par B. D1.json n’est pas touché.",
+ "gestes": [
+  "koordination.leserBreiteMerken champ manquant",
+  "koordination.leserBreiteMerken droit aucun (préférence d'appareil)"
+ ],
+ "ablaeufe": [
+  "D1.ma.istZeit : ma.istKorrekturNachAbschluss"
+ ],
+ "registre": []
+}

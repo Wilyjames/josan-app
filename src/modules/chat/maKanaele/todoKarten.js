@@ -16,7 +16,7 @@
 //  Le Mitarbeiter ne lit jamais « Aufgabe » (v23).
 // ============================================================
 import { ANFORDERUNG_TYP } from "../../anforderungen/index.js";
-import { FLUSS_ZIEL } from "../../anforderungen/fuerDichAnsicht.js";
+import { FLUSS_ZIEL, antwortVorOrtAn } from "../../anforderungen/fuerDichAnsicht.js";   // FAUTE-A2-partiels-09 : antwortVorOrtAn
 
 const s = (x) => (typeof x === "string" ? x.trim() : "");
 
@@ -28,7 +28,7 @@ export const KARTEN_TEXT = Object.freeze({
   checklisteTeil: (n, m) => `Senden (${n} von ${m} erledigt)`,
   beleg: "Beleg jetzt senden",
   ln: "LN jetzt senden",
-  gelesen: "Gelesen & verstanden",
+  gelesen: "Gelesen & verstanden", aushangOeffnen: "Aushang öffnen", gesehen: "Gesehen",   // FAUTE-A2-partiels-09 ; wochenplan_senden
   erklaerung: "Erklärung senden",
   erklaerungTitel: "Deine Erklärung ist gefragt",
   zurueck: "Jetzt zurückbringen",
@@ -66,8 +66,8 @@ export function anforderungKarte(a) {
   if (a.typ === "schicht_bestaetigen") knoepfe = [antwort(KARTEN_TEXT.bestaetigen, { ja: true }, true), antwort(KARTEN_TEXT.ablehnen, { ja: false }, false)];
   else if (a.typ === "tankbeleg_anfordern") knoepfe = [ziel(KARTEN_TEXT.beleg, "tank")];
   else if (a.typ === "ln_anfordern") knoepfe = [ziel(KARTEN_TEXT.ln, "plan")];
-  else if (a.typ === "aushang_lesebestaetigung") knoepfe = [ziel(KARTEN_TEXT.gelesen, "chat")];
-  else if (a.typ === "wochenplan_senden") knoepfe = [ziel(KARTEN_TEXT.plan, "plan")];
+  else if (a.typ === "aushang_lesebestaetigung") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gelesen, { ja: true }, true), ziel(KARTEN_TEXT.aushangOeffnen, "chat")] : [ziel(KARTEN_TEXT.gelesen, "chat")];   // FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, « Gelesen & verstanden » répond sur place ; le lien reste à côté
+  else if (a.typ === "wochenplan_senden") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gesehen, { ja: true }, true), ziel(KARTEN_TEXT.plan, "plan")] : [ziel(KARTEN_TEXT.plan, "plan")];   // OUI M1 …4q8n : sous EIN, « Gesehen » répond sur place ; le lien Plan reste
   else if (a.typ !== "checkliste" && tab) knoepfe = [ziel(t.ma, tab)];
   return {
     id: a.id, quelle: "anforderung", art: a.typ,

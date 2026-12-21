@@ -96,7 +96,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "torOrt": "src/modules/lohn/repository.js:788",
       "eingabe": {
-        "mitarbeiter": "M08 Léa Martin",
+        "mitarbeiter": "M08 Mitarbeiter 8",
         "art": "grundlohn",
         "wert": "44,40",
         "gueltigAb": "2026-12-01",
@@ -190,7 +190,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "torOrt": "src/modules/lohn/repository.js:788",
       "eingabe": {
-        "mitarbeiter": "M03 Camille Perrin",
+        "mitarbeiter": "M03 Mitarbeiter 3",
         "art": "grundlohn",
         "wert": "48,00",
         "gueltigAb": "2026-10-01"
@@ -262,7 +262,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "torOrt": "src/modules/lohn/repository.js:788",
       "eingabe": {
-        "mitarbeiter": "M08 Léa Martin",
+        "mitarbeiter": "M08 Mitarbeiter 8",
         "art": "grundlohn",
         "wert": "44,40",
         "gueltigAb": "2026-11-26",
@@ -425,7 +425,7 @@
           "profil": "einsatzleiter",
           "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-zeile",
-          "wert": "Léa Martin · 01.12 · 11 h"
+          "wert": "Mitarbeiter 8 · 01.12 · 11 h"
         },
         {
           "profil": "lohn",
@@ -474,7 +474,7 @@
       "modul": "assistent",
       "tor": null,
       "eingabe": {
-        "frage": "Welcher Grundlohn gilt heute für Camille Perrin und Léa Martin?"
+        "frage": "Welcher Grundlohn gilt heute für Mitarbeiter 3 und Mitarbeiter 8?"
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -563,7 +563,7 @@
           "profil": "teamleiter",
           "schirm": "lohnauto",
           "anker": "einsatzleiter-lohn-suivi-lecture",
-          "wert": "Léa Martin"
+          "wert": "Mitarbeiter 8"
         }
       ],
       "kontrollen": [],

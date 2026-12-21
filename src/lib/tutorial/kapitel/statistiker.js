@@ -59,8 +59,8 @@ export const KAPITEL_STATISTIKER = Object.freeze([
         satz: "Die Lücke ist der Teil des Abstands, den noch niemand erklärt hat." },
       { id: "beitraege", anker: "wirtschaft.beitraege", geste: "lesen",
         satz: "Darunter stehen die Beiträge: benannte Ursachen mit ihrem Betrag." },
-      { id: "ungedeckt", anker: "wirtschaft.beitraege.ungedeckt", geste: "lesen",
-        satz: "Was keine Ursache hat, bleibt sichtbar. Eine Lücke verschwindet nicht, weil man sie nicht benennt." },
+      { id: "ungedeckt", anker: null, geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : la ligne n'est rendue que s'il reste une part non expliquée.
+        satz: "Was keine Ursache hat, bleibt sichtbar: es steht unter den Beiträgen. Eine Lücke verschwindet nicht, weil man sie nicht benennt." },
       { id: "vorschlagen", anker: "wirtschaft.beitrag.vorschlagen", geste: "lesen",
         satz: "Du schlägst eine Ursache vor; eintragen tut sie erst ein Mensch, der zustimmt." },
     ],
@@ -82,15 +82,15 @@ export const KAPITEL_STATISTIKER = Object.freeze([
       { id: "nenner", anker: "wirtschaft.vergleich.nenner-wahl", geste: "tippen",
         satz: "Wähle, worauf du beziehst — zwei Baustellen verschiedener Größe vergleichen sich nicht roh.",
         beweis: { art: "anker_da", anker: "wirtschaft.vergleich.ergebnis" } },
-      { id: "kein", anker: "wirtschaft.vergleich.kein", geste: "lesen",
-        satz: "Fehlt einer Seite ihre Zahl, sagt der Schirm es, statt eine Null zu vergleichen." },
+      { id: "kein", anker: null, geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : ce message n'est rendu que si la comparaison est impossible.
+        satz: "Fehlt einer Seite ihre Zahl, sagt der Schirm es an dieser Stelle, statt eine Null zu vergleichen." },
       { id: "achse", anker: "wirtschaft.reihen.achse-wahl", geste: "tippen",
         satz: "In der Reihe wählst du die Achse: Woche, Monat oder Jahr.",
         beweis: { art: "anker_da", anker: "wirtschaft.reihen.tabelle" } },
       { id: "tabelle", anker: "wirtschaft.reihen.tabelle", geste: "lesen",
         satz: "Die Tabelle zeigt jeden Punkt der Reihe mit seinem Wert." },
-      { id: "ohne-datum", anker: "wirtschaft.reihen.ohne-datum", geste: "lesen",
-        satz: "Was kein Datum trägt, steht gesondert: Es gehört zu keiner Periode und wird in keine gerechnet." },
+      { id: "ohne-datum", anker: null, geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : la ligne n'est rendue que s'il existe un mouvement sans date.
+        satz: "Was kein Datum trägt, steht gesondert unter der Tabelle: Es gehört zu keiner Periode und wird in keine gerechnet." },
     ],
     merke: [
       "Ein Ausreißer ist erst einer, wenn die Reihe lang genug ist, um ihn zu erkennen.",

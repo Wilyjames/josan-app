@@ -4,7 +4,7 @@
 //
 //  CE QUE LE CONCEPT DEMANDE, mot pour mot : « Taux historisés par date
 //  d'effet ; une modification aujourd'hui ne réécrit pas un mois clos, qui
-//  refuse le recalcul. » Et Wilfrid (update 10) : « Les taux sont historisés
+//  refuse le recalcul. » Et Proprietaire (update 10) : « Les taux sont historisés
 //  par dates d'effet ; une modification aujourd'hui ne réécrit pas un mois
 //  clos. »
 //

@@ -1,7 +1,7 @@
 // ============================================================
 //  La Fern-Unterweisung du 10.09.2026 et ceux qui l'ont suivie.
 //
-//  Wilfrid, 11.09.2026 : « ils ont eu une Fern-Unterweisung, ici les
+//  Proprietaire, 11.09.2026 : « ils ont eu une Fern-Unterweisung, ici les
 //  Mitarbeiter ne peuvent pas signer, il y a juste une Bestätigung comme
 //  quoi ils ont suivi la Fern-Unterweisung. » La derniere page des hefts
 //  concernes ne porte donc pas douze lignes vides, mais les noms de ceux
@@ -14,53 +14,25 @@
 //
 //  L'orthographe est celle qu'il a dictee, accents et apostrophes compris.
 //  Format : Vorname, Nachname.
+//
+//  16.11.2026 · NOMS-3e (M4 rr69/mtyf/ixs4) : la liste n'est PLUS dans le
+//  depot. Elle vit dans privat/noms/fern-teilnehmer.json (non suivi, voir
+//  scripts/privat/namen.mjs). Sans ce fichier, la liste est FICTIVE
+//  (« Mitarbeiter 01 » … « Mitarbeiter 44 », meme nombre) : les bancs
+//  tournent, et scripts/handbuch/unterweisung.mjs refuse d'imprimer un
+//  vrai heft sur une liste fictive (sauf HANDBUCH_FIKTIV=1).
 // ============================================================
+
+import { privatDa, privatLesen, fiktiveNamen } from "../../../privat/namen.mjs";
 
 export const FERN_DATUM = "10.09.2026";
 
-export const FERN_TEILNEHMER = [
-  "Abdel Rahman, Karche",
-  "Alain Pierre, Nguemnang",
-  "Alex Bolzano, Nguefack",
-  "Alparslan, Kolbasar",
-  "Amer, Bervary",
-  "Annie Flore, Begue Kouam",
-  "Antoine, Tchatchueng Kamdem",
-  "Artem, Zuentin",
-  "Aziz, Daoudi",
-  "Bashar, Alsaleh",
-  "Behzad, Khairi",
-  "Besjan, Berisha",
-  "Brice, Tchouami Yaho",
-  "Callicles Merlo, Nietcho",
-  "Dino, Islamovic",
-  "Emmanuel Brice, Wafo Fotso",
-  "Epraim, Okbai",
-  "Fahad, Ahmad",
-  "Flaubert, Ngogang Patio",
-  "Franck-Victor, Nami Tatchou",
-  "Garcia Lontsi",
-  "Georgios, Karavasileiadis",
-  "Hayreddin, Öztürk Diyarbakis",
-  "Hodr, Khodr",
-  "Honore, Kaptchumen Nzoupet",
-  "Kamal, Soulimani",
-  "Lili Nidelle, Diffo Eya´ane",
-  "Lutrin, Keitchoum Nzouabet",
-  "Maslah, Yusuf",
-  "Medard, Keitchoum Nyanda",
-  "Mike Wilhelm",
-  "Mohamed, Yusuf",
-  "Mustafa Ahmed Zaki, Al-Baroodi",
-  "Nasri Mohamed, Obsiye",
-  "Roman, Sayeedi",
-  "Romuald Wilfrid, Nya",
-  "Rudolf Danton, Sihombing",
-  "Saad, Mohammed",
-  "Thierry, Kaka Yaffo",
-  "Tobie Franck, Manga Ndi",
-  "Yannick, Fongang Ngomo",
-  "Yasser, Bervary",
-  "Yvan Teddy, Noumsi Kamgne",
-  "Yves Mendoza, Nganwoua Nanwa",
-];
+export const FERN_ANZAHL = 44;
+
+export const FERN_TEILNEHMER_FIKTIV = !privatDa("fern-teilnehmer");
+
+export const FERN_TEILNEHMER = Object.freeze(privatLesen("fern-teilnehmer", { fiktiv: fiktiveNamen(FERN_ANZAHL) }));
+
+if (FERN_TEILNEHMER.length !== FERN_ANZAHL) {
+  throw new Error(`privat/noms/fern-teilnehmer.json : ${FERN_TEILNEHMER.length} noms, ${FERN_ANZAHL} attendus.`);
+}

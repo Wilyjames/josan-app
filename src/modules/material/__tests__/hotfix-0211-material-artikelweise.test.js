@@ -147,6 +147,6 @@ describe("⑥ die Bilanz einer Baustelle : zu geben, zurück, fehlt, defekt, Pro
     const SRC = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
     expect(SRC).toMatch(/data-anker="material-baustelle-bilanz-chips"/);
     expect(SRC).toMatch(/data-anker="material-baustelle-bilanz"/);
-    expect(SRC).toMatch(/offeneMeldungen\(mat && mat\.nichtErhalten, bewegungen, \{ inventar \}\)/);
+    expect(SRC).toMatch(/offeneMeldungen\(mat && mat\.nichtErhalten, bewegungen, \{ inventar, now: jetzt \}\)/);   // NUIT 21.11 : le juge reçoit aussi l instant (sortie planifiée)
   });
 });

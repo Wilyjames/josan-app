@@ -12,8 +12,6 @@
 //  Klassen : nur bestehende (kpi, ka, kpi-row, kv, kl, kpi-sub, kic).
 // ============================================================
 import { tt } from "../i18n.js";
-import { C } from "../styles.js";
-import { lesbar, lesbarTinte } from "../lib/farbeLesbar.js";
 
 /** Die Zusatz-Eigenschaften einer öffnenden Kachel ; {} ohne Ziel. */
 function kpiKlick(onOpen, titel = "Öffnen") {
@@ -28,9 +26,22 @@ export default function KpiKachel({ l, v, c, ic = null, sub = null, onOpen = nul
   const auf = kpiKlick(onOpen, titel);
   return (
     <div className={onOpen ? "kpi klickbar" : "kpi"} data-anker={anker} {...auf}>
-      <div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: c ? lesbar(c) : lesbarTinte(C.ink) }}>{v}</div>
-        {ic ? <span className="kic" style={{ color: lesbar(c || C.slate) }}>{ic}</span> : null}</div>
+      {/* ============================================================
+          12.11.2026 · W9-CONTRASTE, famille 5 (160 cas, 5 audits).
+          Le CHIFFRE ne prend plus la teinte de `c`. `c` est une couleur de la
+          palette CLAIRE (src/styles/tokens.js), et `lesbar()` la rend lisible
+          SUR DU CLAIR : posée en ligne, elle battait [data-theme=dark] et le
+          chiffre tombait à 2,36:1 sur la surface sombre (mesuré, 56 nœuds).
+          La feuille de la refonte dit déjà ce que doit être ce chiffre —
+          `.kpi .kv{color:var(--tinte)}` (styles/refonte/dispo.js) — et c'est le
+          style en ligne qui l'empêchait de s'appliquer. On le retire : le
+          chiffre se lit à l'encre du thème, dans les deux thèmes.
+          LA TEINTE N'EST PAS PERDUE : elle reste sur la barre `.ka`, à côté,
+          qui est précisément le repère de couleur de la tuile.
+          ============================================================ */}
+      <div className="ka" style={{ background: c || "var(--tinte)" }} />
+      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")}>{v}</div>
+        {ic ? <span className="kic" style={{ color: "var(--tx-muted)" }}>{ic}</span> : null}</div>
       <div className="kl">{tt(l)}</div>
       {sub ? <span className="kpi-sub">{tt(sub)}</span> : null}
     </div>

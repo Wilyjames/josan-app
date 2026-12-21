@@ -1,6 +1,6 @@
 # Porte 5 de la phase F : les trois décisions écrites, 12.10.2026 au soir
 
-Wilfrid a tranché lui-même le geste d'argent de K7, en connaissance de cause
+Proprietaire a tranché lui-même le geste d'argent de K7, en connaissance de cause
 (« 1- je confirme le geste de K7 », puis après l'explication complète :
 « je confirme tu peux appliquer »). Le reste, il l'a délégué au mot : « le
 reste tu decides selon ton vorschlag ». Les trois décisions ci-dessous sont
@@ -16,7 +16,7 @@ contredit pas le sol : il le joue (WOCHE3.auftrag.planung : 14.12, B08
 travaillé en 2027). L'oracle est re-dérivé par son propre outil
 (`ORAKEL_ABLEITEN=orakel`), personne ne touche au geste, le banc de garde
 reverdit ; la garde elle-même reste en place et sonnera au prochain geste
-d'argent nouveau. Décision de Wilfrid en toutes lettres, pas une mesure.
+d'argent nouveau. Décision de Proprietaire en toutes lettres, pas une mesure.
 
 ## 2. Les Grundlöhne du staging (classe M de K3, défaut 1) : POSÉS PAR LA PORTE DE L'APP, AVANT LE J0
 
@@ -32,11 +32,11 @@ l'écran ferme sur le cahier.
 
 ## 3. Les Lohnkosten de la Statistik (relevé M5) : LA VALEUR TROUVÉE AU J0 FAIT FOI, CLASSE M
 
-La session de Wilfrid a réécrit les Lohnkosten le 10.10. Décision : aucune
+La session de Proprietaire a réécrit les Lohnkosten le 10.10. Décision : aucune
 remise de « la valeur d'avant » ; la valeur que l'instantané de référence du
 J0 relève est inscrite comme fait de monde (classe M, le modèle de
 J0-WELT.json : « ce que l'écran a le droit d'afficher »), avec sa source
-nommée (réécriture du 10.10 par la session de Wilfrid). L'oracle juge sur ce
+nommée (réécriture du 10.10 par la session de Proprietaire). L'oracle juge sur ce
 fait, pas sur une valeur reconstruite. Exécutant : la coordination au J0
 (inscription), K3 (lecture dans l'oracle du jour 1).
 
@@ -52,7 +52,7 @@ exigeait pour les Wintertage. Les trois demandes d'une ligne (K9, K13, K11)
 restent ouvertes et ne bloquent pas le jeu.
 
 — Coordination du LAUF 4, 12.10.2026 au soir. Délégation et confirmation de
-Wilfrid citées mot pour mot ci-dessus ; le geste K7 est le seul tranché par
+Proprietaire citées mot pour mot ci-dessus ; le geste K7 est le seul tranché par
 lui directement.
 
 ## 5. Les 95 fiches FIT sans pièce (question K3 du 12.10 au soir) : OPTION 3, LE RELEVÉ DE LA FENÊTRE
@@ -61,7 +61,7 @@ Mesuré par K3 : 120 fiches au staging, 102 FIT, sept échéances seulement dans
 le monde du test (J0-WELT.json#echeances_fiches_etrangeres, anonymisées) ; les
 95 autres fiches FIT ne portent aucune pièce dans le monde, l'app ne lève
 aucun avis pour une fiche sans pièce, l'oracle n'attend que dix avis. Décision
-(coordination, sur la délégation de Wilfrid du 12.10 « le reste tu decides
+(coordination, sur la délégation de Proprietaire du 12.10 « le reste tu decides
 selon ton vorschlag », conforme à la recommandation de K3) : OPTION 3 — au J0,
 relever au staging, anonymisées à la source comme les sept le sont déjà, les
 SEULES pièces de ces fiches qui expirent dans la fenêtre élargie du 26.11 au
@@ -69,4 +69,4 @@ SEULES pièces de ces fiches qui expirent dans la fenêtre élargie du 26.11 au
 le monde tel quel (la porte des documents rougirait sans faute de personne si
 le staging porte des pièces), ni le relevé complet des 102 (un coût que le
 test ne regarde pas). Exécutant : la coordination au J0 (relevé, lecture
-seule), K3 (dérivation). Wilfrid peut casser cette décision d'un mot.
+seule), K3 (dérivation). Proprietaire peut casser cette décision d'un mot.

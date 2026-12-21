@@ -11,7 +11,7 @@ import { chatsZeilen } from "../chatsZeilen.js";
 import { chatRepository } from "../../chat/repository.js";
 
 const liste = chatsZeilen({ baustellen: [{ id: "b_09-11-15-11-26_b0", baustelle: "Kaiserslautern Hbf" }, { id: "b_x", baustelle: "Alt", archiviert: true }],
-  unread: {}, letzte: { "b_09-11-15-11-26_b0": { von: "Fabian Nack", text: "Wetter soll passen.", ts: "2026-11-08T10:00:00Z" } } });
+  unread: {}, letzte: { "b_09-11-15-11-26_b0": { von: "Arvid Brachfeld", text: "Wetter soll passen.", ts: "2026-11-08T10:00:00Z" } } });
 
 describe("Team MA · ouvrir un fil Baustelle", () => {
   it("① depuis la ligne : le fil de l'aperçu", async () => {

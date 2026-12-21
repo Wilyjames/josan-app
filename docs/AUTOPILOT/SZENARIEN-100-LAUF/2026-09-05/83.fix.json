@@ -3,7 +3,7 @@
   "titre": "Ein Recht, das mitten in der Sitzung fällt",
   "rolle": "correcteur",
   "datum": "2026-09-05",
-  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/83.json (ROUGE, 1 rouge) — et docs/AUTOPILOT/SZENARIEN-100-BILANZ-FINAL-2026-09-05.md, section 5.3 : « le seul ROUGE des cent sans correctif […] a trancher par Wilfrid : ecrire le correctif, ou declarer le rouge perime ».",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/83.json (ROUGE, 1 rouge) — et docs/AUTOPILOT/SZENARIEN-100-BILANZ-FINAL-2026-09-05.md, section 5.3 : « le seul ROUGE des cent sans correctif […] a trancher par Proprietaire : ecrire le correctif, ou declarer le rouge perime ».",
   "verdikt": "ROUGE PERIME — la premisse du rouge est tranchee autrement par la decision n° 17 du 05.09. Aucune ligne d'app touchee : un banc NOMINATIF est ecrit, le cahier est corrige.",
   "repariert": [
     {
@@ -26,7 +26,7 @@
     {
       "was": "« Ecriture sur le Lager (Ausgabe/Rückgabe) apres le retrait du droit ‹ Material › a Materialwirtschaft » — le seul rouge du rendu du 04.09.",
       "verdikt": "ROUGE PERIME par la decision n° 17 du 05.09. L'app n'est pas touchee.",
-      "wo": "Le rouge ne portait pas sur un comportement mesure faux : il portait sur une PREMISSE du recit — l'existence d'un droit « colonne Material du plan » DISTINCT du droit Lager, dont le retrait serait « borne au plan ». Cette premisse est fausse dans la maison : `DISPO_PLAN_SCHREIBT` ne contient pas `material`, donc Silke n'a JAMAIS eu le domaine `plan` ; sa seule ecriture au plan est la colonne Material, ouverte par le domaine `material` — le meme qui garde le magasin (`materialRechtFehler` → `darfSchreiben(\"material\", …)`, src/modules/material/repository.js:103-105 ; `kannMaterial=darfSchreiben(\"material\",drole,schreibRechte)`, src/legacy/App.jsx:3652). « Retirer a material le droit d'ecriture sur le Wochenplan » ne peut donc designer qu'UNE case du tableau, et cette case ferme les deux surfaces. Le mesureur avait lui-meme nomme cette lecture (a) dans son motif, sans trancher — Wilfrid a tranche : c'est la bonne. Le banc nominatif RESSERRE au lieu de desarmer : la ou le rendu attendait « le Lager reste ouvert », il exige le refus, avec motif, en citant la decision."
+      "wo": "Le rouge ne portait pas sur un comportement mesure faux : il portait sur une PREMISSE du recit — l'existence d'un droit « colonne Material du plan » DISTINCT du droit Lager, dont le retrait serait « borne au plan ». Cette premisse est fausse dans la maison : `DISPO_PLAN_SCHREIBT` ne contient pas `material`, donc Silke n'a JAMAIS eu le domaine `plan` ; sa seule ecriture au plan est la colonne Material, ouverte par le domaine `material` — le meme qui garde le magasin (`materialRechtFehler` → `darfSchreiben(\"material\", …)`, src/modules/material/repository.js:103-105 ; `kannMaterial=darfSchreiben(\"material\",drole,schreibRechte)`, src/legacy/App.jsx:3652). « Retirer a material le droit d'ecriture sur le Wochenplan » ne peut donc designer qu'UNE case du tableau, et cette case ferme les deux surfaces. Le mesureur avait lui-meme nomme cette lecture (a) dans son motif, sans trancher — Proprietaire a tranche : c'est la bonne. Le banc nominatif RESSERRE au lieu de desarmer : la ou le rendu attendait « le Lager reste ouvert », il exige le refus, avec motif, en citant la decision."
     },
     {
       "was": "« Onglet B, 08:13 SANS RECHARGER […] le texte de l'ecran contient ‹ nur lesen › » — donne comme la preuve centrale du scenario.",

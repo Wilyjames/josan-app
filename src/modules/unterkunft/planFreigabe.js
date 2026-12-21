@@ -1,7 +1,7 @@
 // ============================================================
 //  A15 — LA DECISION DE LOGEMENT PRISE DEPUIS LE PLAN, ET SES DEUX BOUTS.
 //
-//  Wilfrid, 22.10 a 21 h 00 : « et quand c est fait le unterkunft manager
+//  Proprietaire, 22.10 a 21 h 00 : « et quand c est fait le unterkunft manager
 //  voit qu il doit chercher le logement,, et la personne concerner voit sur
 //  ces info q un unterkunft a ete freigegeben ».
 //
@@ -19,7 +19,7 @@
 //  testing-library, et une copie qui derive rend un PASS qui commente le
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { datumDe } from "./logic.js";
 import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen, suchLinks, suchFiche, aufenthaltDaten } from "./entscheidung.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
@@ -55,6 +55,7 @@ export const UK_FREIGABE_RETRAIT = Object.freeze({
 // neuf, et on aurait bati une cloche qu'on apprend a ne plus lire.
 export const ukSucheId = (ref) => `${UK_SUCHE_PRAEFIX}${clean(ref)}`;
 export const ukFreigabeId = (ref) => `${UK_FREIGABE_PRAEFIX}${clean(ref)}`;
+import { planKreisAn } from "./planKreisSchalter.js"; import { heuteIso } from "../../lib/dates.js";   // 08.12 · D5 (unterkunft:plan_kreis_1208)
 
 const iVon = (s) => UNTERKUNFT_SCHRITTE.indexOf(clean(s));
 const I_GEBUCHT = UNTERKUNFT_SCHRITTE.indexOf("gebucht");
@@ -88,8 +89,8 @@ export function anreiseVorabendNoetig(e) {
 }
 
 const zeitraum = (e) => {
-  const von = clean(e && e.von).slice(0, 10);
-  const bis = clean(e && e.bis).slice(0, 10);
+  const von = datumDe(clean(e && e.von).slice(0, 10));   // NUIT-1121 : « 23.11.2026 », comme les autres avis (P027-2)
+  const bis = datumDe(clean(e && e.bis).slice(0, 10));
   return bis ? `${von} – ${bis}` : von;
 };
 
@@ -103,7 +104,7 @@ export function gewaehlteUnterkunft(e) {
 
 /** LA RECHERCHE EST-ELLE ENCORE A FAIRE ?
  *
- *  « qui ne disparait que quand le logement est reserve » (Wilfrid, 21 h 00).
+ *  « qui ne disparait que quand le logement est reserve » (Proprietaire, 21 h 00).
  *  Donc : `gebucht === true`, ou le pas a atteint `gebucht` — et RIEN
  *  D'AUTRE. `gebucht === null` veut dire « non dit », pas « refuse »
  *  (repository.js le dit en propres termes) : la tache RESTE. `false` aussi.
@@ -118,7 +119,7 @@ export function sucheOffen(eintrag) {
   return true;
 }
 
-/** LA TACHE NOMMEE : qui, quelles nuits, quel chantier. Wilfrid demande
+/** LA TACHE NOMMEE : qui, quelles nuits, quel chantier. Proprietaire demande
  *  qu'elle soit NOMMEE — un compte par chantier (« 2 ohne Unterkunft »,
  *  `bedarfGlocken`) ne dit ni qui ni quelles nuits, et le manager devrait
  *  aller le chercher ailleurs. */
@@ -232,13 +233,13 @@ function maIdDesDossiers(e, mitarbeiter) {
 
 /** @returns {{ lot, sollIds, ohneKonto }} — `ohneKonto` : les `ref` des
  *  dossiers dont la personne n'a pu etre nommee par un identifiant. */
-export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x } = {}) {
+export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x, kreis = planKreisAn(), heute = heuteIso() } = {}) {
   const lot = [], sollIds = [], ohneKonto = [];
   for (const e of entscheidungen || []) {
     const h = freigabeHinweis(e, { tt });
     if (!h) continue;
     const maId = maIdDesDossiers(e, mitarbeiter);
-    if (!maId) { ohneKonto.push(h.ref); continue; }
+    if (!maId) { ohneKonto.push(h.ref); if (kreis === true && ohneKontoNochAktuell(e, heute)) { const o = ohneKontoHinweis(e, h, { tt }); if (!sollIds.includes(o.id)) { lot.push(o); sollIds.push(o.id); } } continue; }   // 08.12 · D5 (clé unterkunft:plan_kreis_1208, AUS) : le silence devient un avis à qui place — fin du fichier
     if (sollIds.includes(h.id)) continue;
     lot.push({ ...h, an: "ma:" + maId });
     sollIds.push(h.id);
@@ -311,4 +312,41 @@ export function sucheStart(eintrag, { ort = "", personen = 1 } = {}) {
     belegung: anreise ? { maId: clean(e.mitarbeiterId) || null, name: clean(e.mitarbeiterName),
       von: anreise, bis: abreise } : null,
   };
+}
+
+// ============================================================
+//  08.12.2026 · M3 · D5 — « UNTERKUNFT FREIGEGEBEN » SANS IDENTIFIANT.
+//  Clé `unterkunft:plan_kreis_1208` (AUS = la base : le dossier sans
+//  identifiant résolu n'allait qu'à `console.warn`, l'homme n'apprenait rien
+//  et personne ne le savait). Revérifié dans la base : le veilleur n'émet
+//  PAS à `ma:<Nom>` (`freigabeGlocken` résout le nom par un seul homonyme,
+//  sinon rien) — l'avis au MA ne part donc qu'avec un identifiant, et c'est
+//  bien. Ce qui manquait : que QUELQU'UN l'apprenne. Sous la clé, qui place
+//  (`dispo:unterkunft`, le lecteur de la tâche) reçoit « Mitarbeiter-ID
+//  fehlt », sous le préfixe de la famille : le balayage existant
+//  (`raeumeAuf`, UK_FREIGABE_PRAEFIX) le retire dès que l'identifiant est là
+//  ou que la décision est reprise.
+// ============================================================
+export const ukFreigabeOhneIdId = (ref) => `${UK_FREIGABE_PRAEFIX}ohne-id:${clean(ref)}`;
+
+function ohneKontoHinweis(e, h, { tt = (x) => x } = {}) {
+  const wer = clean(e && e.mitarbeiterName) || "?";
+  return {
+    id: ukFreigabeOhneIdId(h.ref), ref: h.ref,
+    an: "dispo:" + UK_SUCHE_LESER[0],
+    typ: UK_FREIGABE_TYP, prioritaet: "warnung",
+    titel: tt("Unterkunft freigegeben — Mitarbeiter-ID fehlt"),
+    text: `${wer} · ${clean(e && e.baustelle)} · ${h.text} — `
+      + tt("die Person erhält keine Nachricht, bis sie in den Stammdaten eindeutig zugeordnet ist"),
+    ziel: { view: "unterkunft" },
+  };
+}
+
+/** Revue (2) : seul un dossier encore vivant dans le temps — son dernier jour
+ *  (`bis`, sinon `von`) est aujourd'hui ou après (Berlin) — sonne chez qui
+ *  place ; un dossier historique ne donne pas une cloche permanente. */
+export function ohneKontoNochAktuell(e, heute) {
+  const ende = clean(e && e.bis).slice(0, 10) || clean(e && e.von).slice(0, 10);
+  const h = clean(heute).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(ende) && !!h && ende >= h;
 }

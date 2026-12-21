@@ -28,13 +28,13 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { allEinsaetze } from "../../lib/woche.js";
+import { allEinsaetze } from "../../lib/woche.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
 import { dayDate, heuteIso } from "../../lib/dates.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst, abrechnungGiltAn, statusMapMitAbrechnung } from "./istGilt.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
-import { kategorienAusDaten } from "./nachweis.js";
+import { kategorienAusDaten } from "./nachweis.js"; import { lohnFicheSchluessel } from "./lohnGruppeMaId.js";
 import { normLohnKonfig, statusMapAlle, berechneLohnMonat, zaehltMit } from "./logic.js";
 import { ausgleichFuer as ausgleichKette, naechsterMonat } from "./lohnAusgleich.js";
 import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
@@ -50,9 +50,9 @@ import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
  *  l. 66-86). AUD-D16-G5-013 : elle sortait au Lohn-Monat comme un homme
  *  « 1× NICHT BESTÄTIGT · 7:30 ». */
 export function lohnEinsaetzeAus(data) {
-  return allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
+  return allEinsaetzeLohn(data).map((e) => ({ ...e, ...(e && e.wirk && typeof e.wirk === "object" ? { wirk: { ...e.wirk } } : {}), date: dayDate(e.monday, e.tag) }))   // PR-lohn-l-01 : liste du cache, copie par Einsatz (wirk compris)
     .filter((e) => e.date && !istKeinName(e.name));
-} /** AUDIT 10.11.2026 · LOHN M1 — le Nachweis et l'AZK comptaient les Schichten que le Lohn-Monat ne paie pas (non confirmées, à venir). Même porte (`zaehltMit`) : l'Einsatz refusé reste dans la liste (Feiertag, Urlaubsentgelt le lisent) mais porte `lohnZaehltNicht` — le Nachweis ne l'imprime pas, l'AZK ne le compte pas, ce n'est pas un jour travaillé (`arbeitsTageVon`). Une ligne : les registres LAUF 4 citent les lignes de ce fichier. */ export function lohnZaehltMarkiert(einsaetze = [], konfig = null, statusMap = null) { if (!konfig) return einsaetze; return (einsaetze || []).map((e) => (e && !zaehltMit(e, konfig, statusMap) ? { ...e, lohnZaehltNicht: true } : e)); }
+} /** AUDIT 10.11.2026 · LOHN M1 — le Nachweis et l'AZK comptaient les Schichten que le Lohn-Monat ne paie pas (non confirmées, à venir). Même porte (`zaehltMit`) : l'Einsatz refusé reste dans la liste (Feiertag, Urlaubsentgelt le lisent) mais porte `lohnZaehltNicht` — le Nachweis ne l'imprime pas, l'AZK ne le compte pas, ce n'est pas un jour travaillé (`arbeitsTageVon`). Une ligne : les registres LAUF 4 citent les lignes de ce fichier. */ export function lohnZaehltMarkiert(einsaetze = [], konfig = null, statusMap = null) { if (!konfig) return einsaetze; const doppel = doppelzeilenVon(einsaetze, (e) => zaehltMit(e, konfig, statusMap)); /* C2 (17.11) : unter lohn:doppelzeile_einmal_1117 ; AUS = leer */ return (einsaetze || []).map((e) => (e && doppel.has(e.id) ? { ...e, lohnZaehltNicht: true, lohnDoppelzeile: true } : e && !zaehltMit(e, konfig, statusMap) ? { ...e, lohnZaehltNicht: true } : e)); }
 
 /** La Konfig du calcul : la Konfig de la maison, normalisée, bornée au jour de
  *  Berlin (AUD-D16-G5-010). `heute` = AAAA-MM-JJ ; `null` = pas de borne. */
@@ -65,7 +65,7 @@ export function lohnMonatKonfig(konfigRoh, heute = heuteIso(), jetztMs = heute &
 // sous-vue de l'App la lit désormais aussi, et l'App ne charge pas LohnBereich.)
 // n°321 : la carte est posée sous le nom des STAMMDATEN et demandée sous le
 // nom de la ligne de paie — `namensSchluessel` des deux côtés.
-export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze }) {
+export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze, ist = null, befund = null }) {   // B1 (17.11) : ist/befund — lus seulement sous lohn:urlaub_arbeit_mit_ist_1117
   const jeMonat = new Map();
   return (monat) => {
     if (jeMonat.has(monat)) return jeMonat.get(monat);
@@ -73,8 +73,8 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
     const schulungen = (verwaltung && verwaltung.schulungen) || [];
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
-      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
-      if (kats.length) map.set(namensSchluessel(ma.name), kats);
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd, ist, befund });
+      if (kats.length) map.set(lohnFicheSchluessel(sd, ma), kats);   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel(ma.name) ; AN, « #id » pour un homonyme
     }
     jeMonat.set(monat, map);
     return map;
@@ -117,7 +117,7 @@ export function lohnMonatAltRechner({ einsaetze = [], sd, quellen = {}, ...argum
     if (jeMonat.has(monat)) return jeMonat.get(monat);
     if (!eAlt) eAlt = einsaetzeAlteRegel(einsaetze, sdAlt);
     const res = mitPausenregelAb(sdAlt, () => {
-      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt });
+      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt, ist: argumente.ist || null, befund: argumente.befund || null });
       const azk = azkAuszahlungBauer({ sd: sdAlt, einsaetze: eAlt, kategorienJeMaFuer: kat, ist: argumente.ist || {}, befund: argumente.befund || null,
         azkEinstellungen: quellen.azkEinstellungen || [], merk: quellen.merk || {}, azkKorrekturen: quellen.azkKorrekturen || [] });
       return berechneLohnMonat(lohnMonatArgumente({ ...argumente, einsaetze: eAlt, sd: sdAlt, monat, kategorienJeMaFuer: kat, azkAuszahlungFuer: azk, ausgleichFuer: null }));
@@ -139,7 +139,7 @@ export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined,
   const rechneAlt = liste.length && altQuellen ? lohnMonatAltRechner({ ...argumente, quellen: altQuellen }) : null;
   const fuer = (monat) => {
     if (!monat || !abschluesse) return null;   // die Abschlüsse noch nicht gelesen : keine Ausgleich-Zahl, die eine Photo gleich widerlegen könnte
-    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse, rechneAlt, bezahltAlt: liste,
+    if (!jeMonat.has(monat)) jeMonat.set(monat, ausgleichKette({ monat, abschluesse, rechneAlt, bezahltAlt: liste, sd: argumente.sd,
       rechne: (m, ausgleichJeMa) => berechneLohnMonat({ ...lohnMonatArgumente({ ...argumente, monat: m }), ...(ausgleichJeMa ? { ausgleichJeMa } : {}) }) }));
     return jeMonat.get(monat);
   };
@@ -148,7 +148,7 @@ export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined,
   return fuer;
 }
 
-export const LOHN_CONFMAP_QK = ["lohn", "confmap"];
+export const LOHN_CONFMAP_QK = ["lohn", "confmap"]; export const LOHN_IST_GILT_QK = ["lohn", "ist-gilt"]; export const LOHN_ABR_GILT_QK = ["lohn", "abrechnung-gilt"];
 export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"];
 export const LOHN_VERWALTUNG_QK = ["verwaltung", "uebersicht"];   // W2 P12 : la clé canonique de useVerwaltung
 
@@ -160,12 +160,12 @@ export function useLohnStatusMap(data, kfg) {
     queryKey: LOHN_CONFMAP_QK,
     queryFn: async () => { const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]); return { conf, conf2 }; },   // R3.4 : ensemble, plus l'une après l'autre
     enabled: !!(kfg && kfg.nurBestaetigt),
-  });
+  }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && istGiltAn() }); const abrGiltQ = useQuery({ queryKey: LOHN_ABR_GILT_QK, queryFn: () => sGet("state:zeitbefunde", {}), enabled: !!(kfg && kfg.nurBestaetigt) && abrechnungGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 / lohn:abrechnung_gilt_bestaetigt_1117 ; AUS = keine Lesung
   const statusMap = useMemo(
     () => (kfg && kfg.nurBestaetigt
-      ? statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {})
+      ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data, data)
       : null),
-    [kfg, confQ.data, data]);
+    [kfg, confQ.data, data, istGiltQ.data, abrGiltQ.data]);
   return { statusMap, confQ };
 }
 
@@ -191,8 +191,8 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   const { statusMap } = useLohnStatusMap(data, konfig); const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, konfig, statusMap)), [einsaetzeRoh, kf.laedt, konfig, statusMap]);   // audit 10.11 Lohn M1
   const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
-  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
-    [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund }),
+    [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]);
   const { fuer: azkAuszahlungFuer } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });
   return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
 }

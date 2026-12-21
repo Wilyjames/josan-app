@@ -2,7 +2,7 @@
 //  VT2609 · rz-master-tabellen-bereitschaft — LA BASCULE VERS LES TABLES,
 //  MESURÉE DANS L'APP AVANT D'ÊTRE FAITE.
 //
-//  12.09.2026, ordre de Wilfrid : « il faut que chaque processus ait sa propre
+//  12.09.2026, ordre de Proprietaire : « il faut que chaque processus ait sa propre
 //  table, il ne doit plus y avoir de problème de collision », puis « commence
 //  la vérification dans l'app et sur la console des tables », puis « et ensuite
 //  corriger ».

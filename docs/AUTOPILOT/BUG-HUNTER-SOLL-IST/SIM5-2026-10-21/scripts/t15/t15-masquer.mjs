@@ -12,6 +12,9 @@
 // ============================================================
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { privatLesen } from "../../../../../../scripts/privat/namen.mjs";
+
+const T15_PRIVAT = privatLesen("t15-tiers");
 
 const RUN = join(import.meta.dirname, "..", "..");
 const CINQ = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
@@ -38,7 +41,9 @@ tiers.sort();
 const table = new Map(tiers.map((n, i) => [n, `TIERS-${String(i + 1).padStart(3, "0")}`]));
 
 // Tiers vus dans les preuves mais absents du menu (orthographes de l'app).
-for (const [n, p] of [["Honnore Nzoupet Kaptuemen", "TIERS-900"], ["Dylan Rühl", "TIERS-901"], ["Wilfried R", "TIERS-902"]]) table.set(n, p);
+// 16.11.2026 · NOMS-3f : ces noms et l'adresse ne sont plus dans le dépôt :
+// privat/noms/t15-tiers.json ({ tiers, mails }, non suivi). Absent : arrêt clair.
+for (const [n, p] of T15_PRIVAT.tiers) table.set(n, p);
 
 const fichiers = [];
 (function marcher(d) {
@@ -56,7 +61,7 @@ for (const f of fichiers) {
   if (!f.includes(`${join("evidence", "t15-")}`.slice(0, -1)) && !f.includes("TRANSVERSAUX-ORACLES")) continue;
   let s = readFileSync(f, "utf8");
   const avant = s;
-  // les noms les plus longs d'abord : « Yves Fabrice X » avant « Yves X »
+  // les noms les plus longs d'abord : « Prénom Nom X » avant « Nom X »
   for (const n of [...table.keys()].sort((a, b) => b.length - a.length)) {
     if (!s.includes(n)) continue;
     const n2 = s.split(n).length - 1;
@@ -64,7 +69,7 @@ for (const f of fichiers) {
     totalRemp += n2;
   }
   // l'adresse personnelle lue dans le Verlauf
-  s = s.replace(/wilfried_r@yahoo\.fr/g, "tiers-902@masque.invalid");
+  for (const [a, r] of T15_PRIVAT.mails) s = s.split(a).join(r);
   if (s !== avant) { writeFileSync(f, s); touches++; }
 }
 console.log(`tiers connus du menu : ${tiers.length} (+3 orthographes de l'app)`);

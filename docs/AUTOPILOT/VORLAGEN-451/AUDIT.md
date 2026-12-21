@@ -1,12 +1,12 @@
 # Wortlaut 451 : Checkliste et Baustellenkontrolle, audit par la source
 
-Ordre de Wilfrid, 08.10.2026, 0 h 30 : « Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app ».
+Ordre de Proprietaire, 08.10.2026, 0 h 30 : « Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app ».
 
 Lot de cette branche (w451-checkliste-kontrolle) : la Checkliste et la Baustellenkontrolle. Le Leistungsnachweis est tenu par un autre lot (clauses 449 et 450) et n'est pas touché ici.
 
 Les numéros de ligne sont ceux de la branche après le travail, sauf mention « avant ».
 
-## 1. Où l'original de Wilfrid est rempli
+## 1. Où l'original de Proprietaire est rempli
 
 1. La table des originaux : `src/lib/dokument/original/tabelle.js` lignes 16 à 18 (« Baustellen-Checkliste » donne `baustellen-checkliste`, « JOS-QM-FB-IBK-001 » donne `interne-baustellenkontrolle`).
 2. Les fichiers vierges : `src/lib/dokument/original/laden.js` lignes 18 et 19 (`src/assets/vorlagen/baustellen-checkliste.pdf`, `interne-baustellenkontrolle.pdf`). Un original qui ne se charge pas lève, il ne retombe pas sur la feuille de la maison.
@@ -39,7 +39,7 @@ Les numéros de ligne sont ceux de la branche après le travail, sauf mention «
 5. L'écran du document : `DokumentAnsicht.jsx` ligne 700, une version dont la pièce rangée est engendrée par le système le dit (« Vom System erzeugt »).
 6. Wortlaut 452, suivi du plan en temps réel : `src/lib/dokument/nachfuehrung.js` appelle la fonction commune `dokumentLetzterStand` (`src/lib/lnwStand.js`, lot 410) avec les dates des Schichten de la grappe ; `PhaseCSchirme.jsx` ligne 407 et suivantes (Checkliste) et `KontrolleVorbereiten.jsx` ligne 136 et suivantes (Kontrolle) relient la version neuve par la porte `nachfuehren`, au nom de celui qui a fait le dernier changement du plan, avec trace au Verlauf. Une version signée reste telle quelle ; la suivante se relie après elle.
 
-## 5. Ce qui reste à Wilfrid
+## 5. Ce qui reste à Proprietaire
 
 1. Les clients : la Checkliste et la Kontrolle n'ont qu'un original chacune, le même pour tous les clients ; aucun client n'en manque. Si un client doit avoir sa propre Checkliste ou sa propre Kontrolle, son vierge est à remettre.
 2. La version de l'original de la Kontrolle : le fichier relevé imprime « Version 2.0, Stand 01.06.2026 » ; le conflit avec la V3.1 que l'app nommait ne s'imprime plus, il reste à l'écran.

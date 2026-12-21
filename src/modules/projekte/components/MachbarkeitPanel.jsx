@@ -15,7 +15,7 @@
 //  « faisable ». Les lectures lourdes (dossiers, matériel, logements) ne
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { PjPlus } from "../projektDetailStil.js";   /* M12 hotfix 04.12 : icône au trait */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -27,9 +27,9 @@ import {
   machbarkeit, anfrageSchnappschuss, MACHBARKEIT_TEXT, AUSNAHME_TEXT, QUELLEN,
   varianteFehler, annahmeFehler, varianteText,
 } from "../../../lib/zwilling/machbarkeit.js";
-import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js";
+import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { simulierenQ6, simKopie } from "../../zwillingRegler/leitstand/simulator.js"; import { q6An } from "../../zwillingRegler/q6/schalter.js";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien) · Q6 l.136 : le simulateur commun
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { useMaterial } from "../../material/hooks.js";
+import { useMaterial } from "../../material/hooks.js"; import { paarAn } from "../../../lib/zwilling/paar1215.js"; import { MaterialDoppelt1215, UkNaechte1215 } from "../machbarkeitPaar1215.jsx";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
 import { projekteRepository } from "../repository.js"; import { sollMaterialAusText, sollMaterialText } from "../eingabe.js";   // audit 11.11
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -136,7 +136,7 @@ export default function MachbarkeitPanel({
             <DatumFeld className="inp" value={form.von} onChange={(e) => set({ von: e.target.value })} /></label>
           <label>{tt("bis")}
             <DatumFeld className="inp" value={form.bis} onChange={(e) => set({ bis: e.target.value })} /></label>
-          {form.funktionen.map((x, i) => (
+          <div className="mbk-funktionen">{/* M12 hotfix 04.12 : une grille ; « + Funktion » sur la ligne des champs */}{form.funktionen.map((x, i) => (
             <label key={"f" + i} className="mbk-funktion">{tt("Funktion je Schicht")}
               <span className="kf-lt-akt">
                 <JosanWahl className="inp" data-anker={`machbarkeit.funktion-${i}`} value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
@@ -146,14 +146,14 @@ export default function MachbarkeitPanel({
                 <input className="inp w-kurz" type="number" min="1" value={x.anzahl} title={tt("Anzahl")}
                   onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, anzahl: e.target.value } : y) })} />
               </span></label>))}
-          <div className="fakt mbk-plus">
-            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}>➕ {tt("Funktion")}</button>
-          </div>
+          <div className="fakt mbk-plus" style={{ "--mbk-zeile": form.funktionen.length || 1 }}>
+            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}><PjPlus />{tt("Funktion")}</button>
+          </div></div>
           <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
-            <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)}
+            <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)} key={paarAn() ? sollMaterialText(form.material) : undefined}
               /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) ; la Menge reste un texte, vide = non dite */
               onBlur={(e) => set({ material: sollMaterialAusText(e.target.value)
-                .map((m) => ({ name: m.name, menge: m.menge == null ? "" : String(m.menge) })) })} /></label>
+                .map((m) => ({ name: m.name, menge: m.menge == null ? "" : String(m.menge) })) })} /></label>{paarAn() ? <MaterialDoppelt1215 material={form.material} onZusammen={(material) => set({ material })} /> : null}
           {codes.map((c) => (
             <label key={"fp" + c}>{tt("Fremdleistung €/Schicht")} · {c}
               <ZahlFeld className="inp" geld value={form.fremdPreise[c] ?? ""} placeholder={tt("Preis fehlt")}
@@ -167,7 +167,7 @@ export default function MachbarkeitPanel({
               onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
           <div className="fakt mbk-tat">
             <button className={lauf ? "btn-ghost mbk-pruefen" : "btn-prim mbk-pruefen"} data-anker="machbarkeit.pruefen" onClick={pruefen}>
-              🧭 {lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
+              {secIkone("🧭")}{lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
   const mat = useMaterial();
   const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
   const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"], queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
-  const ergebnis = useMemo(() => machbarkeit({
+  const ergebnis = useMemo(() => (q6An() ? (q) => simulierenQ6("machbarkeit", { auftrag: q.auftrag }, simKopie(q)).roh : machbarkeit)({   // Z1 Q6 l.136 : le simulateur commun
     auftrag: lauf.auftrag,
     weeks: Array.isArray(weeks) ? weeks : null,
     sd: sd && Array.isArray(sd.mitarbeiter) ? sd : null,
@@ -237,7 +237,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
         {st.fehlendeQuellen.map((q) => <span key={q} className="kf-chip orange">{tt("Nicht gelesen")}: {tt(QUELLEN[q] || q)}</span>)}
         {st.unlesbareNaechte.length > 0 && <span className="kf-chip rot">{tt("Unlesbare Daten")}: {st.unlesbareNaechte.join(", ")}</span>}
       </div>
-      {st.grenzen.length > 0 && <ul className="mbk-grenzen">{st.grenzen.map((g) => <li key={g} className="fns">{tt(g)}</li>)}</ul>}
+      {st.grenzen.length > 0 && <ul className="mbk-grenzen">{st.grenzen.map((g) => <li key={g} className="fns">{tt(g)}</li>)}</ul>}<LehrenNebenan ort="machbarkeit" baustelle={lauf.auftrag.baustelle} kunde={lauf.auftrag.kunde} funktion={(lauf.auftrag.funktionen || []).map((f) => f.code)} wochen={weeks} />
 
       {ergebnis.zeilen === null
         ? <div className="hint">{tt("Kein Ergebnis: Zeitraum, Funktionen, Wochenplan oder Stammdaten fehlen — ohne sie lässt sich nichts gegenüberstellen.")}</div>
@@ -304,15 +304,15 @@ function ZeileDetail({ z }) {
   if (z.art === "material") return (
     <div className="kf-liste">
       {z.positionen.map((p) => (
-        <div key={p.name} className="fns"><b>{p.name}</b>{p.menge != null ? ` × ${p.menge}` : ""}
+        <div key={p.name} className="fns"><b>{p.name}</b>{p.menge != null ? ` × ${p.menge}` : ""}{p.zusammengefasst ? <> · {tt("aus")} {p.zusammengefasst} {tt("Zeilen zusammengefasst")}</> : null}
           {p.text ? <> · {tt(p.text)}</> : null}
-          {p.naechte.filter((n) => !n.reicht).map((n) => <div key={n.iso}>{nachtKurz(n.iso)}: {tt("frei")} {n.frei}
+          {p.naechte.filter((n) => !n.reicht).map((n) => <div key={n.iso}>{nachtKurz(n.iso)}: {tt("frei")} {n.frei}{n.fehlt != null ? <> · {tt("fehlen")} {n.fehlt}</> : null}
             {n.anderswo.length ? " · " + n.anderswo.map((a) => a.baustelle).join(", ") : ""}</div>)}
         </div>))}
     </div>);
   if (z.art === "unterkunft") return z.angebot
     ? <div className="fns"><b>{z.angebot.name}</b>{z.angebot.preisProNacht != null ? ` · ${euro(z.angebot.preisProNacht)} / ${tt("Nacht")}` : ""}
-      {" · "}{z.angebot.gebucht ? tt("gebucht") : tt("nicht gebucht")}</div>
+      {" · "}{z.angebot.gebucht ? tt("gebucht") : tt("nicht gebucht")}{z.naechte1215 ? <UkNaechte1215 z={z} /> : null}</div>
     : null;
   if (z.art === "wirtschaft" && z.fehlt.length) return <div className="fns">{tt("Es fehlt")}: {z.fehlt.map((f) => tt(FELD_WORT[f] || f)).join(", ")}</div>;
   return null;

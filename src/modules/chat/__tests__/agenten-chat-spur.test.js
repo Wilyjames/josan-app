@@ -15,7 +15,7 @@
 //     longueur ; le contenu reste dans le fil, son seul endroit.
 //   · `bloeckeVerschieben` se dit — c'est la seule ecriture du module qui
 //     puisse faire croire qu'un message a ete dit sur un AUTRE chantier.
-//   · `alsGelesen` ne se trace PAS : Q8, tranchee par Wilfrid. Prouve ici,
+//   · `alsGelesen` ne se trace PAS : Q8, tranchee par Proprietaire. Prouve ici,
 //     pas declare.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -26,7 +26,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                    // DEMO ⇒ backend kv en memoire
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -41,14 +41,14 @@ describe("SPUR chat · senden laisse une trace", () => {
   it("un envoi s'inscrit au Verlauf avec son fil, son auteur et son id de message", async () => {
     const r = await chatRepository.senden(FADEN, {
       text: "Treffpunkt morgen 06:00 an der Schranke.",
-      vonName: "Dorian Hellmann", vonId: "ma-dorian" });
+      vonName: "Enno Sandmark", vonId: "ma-dorian" });
     expect(r.msg, "le message n'a pas ete pose").toBeTruthy();
 
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
     expect(e, "l'envoi est passe en silence").toBeTruthy();
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     // n°159 : l'AUTEUR du message est une personne, pas un role ni le systeme.
-    expect(e.akteur).toBe("Dorian Hellmann");
+    expect(e.akteur).toBe("Enno Sandmark");
     expect(e.ref, "sans reference de fil").toBe(FADEN);
     expect(e.nachher).toBe(r.msg.id);
     expect(e.details.konvId).toBe(FADEN);
@@ -60,7 +60,7 @@ describe("SPUR chat · senden laisse une trace", () => {
 
   it("LE TEXTE NE VA PAS AU JOURNAL — un fil prive reste prive", async () => {
     const geheim = "Kannst du mir 200 Euro leihen bis Freitag?";
-    await chatRepository.senden(FADEN, { text: geheim, vonName: "Dorian Hellmann", vonId: "ma-dorian" });
+    await chatRepository.senden(FADEN, { text: geheim, vonName: "Enno Sandmark", vonId: "ma-dorian" });
     const journal = JSON.stringify(await verlaufListe("chat"));
     expect(journal, "le message a ete recopie dans le journal universel").not.toContain(geheim);
     expect(journal, "…meme un fragment").not.toContain("200 Euro");
@@ -70,13 +70,13 @@ describe("SPUR chat · senden laisse une trace", () => {
   });
 
   it("un message VIDE n'est pas pose, donc n'ecrit aucune ligne (A5)", async () => {
-    const r = await chatRepository.senden(FADEN, { text: "   ", vonName: "Dorian Hellmann" });
+    const r = await chatRepository.senden(FADEN, { text: "   ", vonName: "Enno Sandmark" });
     expect(r.leer).toBe(true);
     expect(await verlaufListe("chat")).toEqual([]);
   });
 
   it("Q31 · un rejeu sous la MEME cle d'envoi ne pose ni second message ni seconde ligne", async () => {
-    const msg = { text: "Absperrung ist gestellt.", vonName: "Dorian Hellmann",
+    const msg = { text: "Absperrung ist gestellt.", vonName: "Enno Sandmark",
       vonId: "ma-dorian", sendeSchluessel: "envoi-42" };
     const a = await chatRepository.senden(FADEN, msg);
     const b = await chatRepository.senden(FADEN, msg);
@@ -89,13 +89,13 @@ describe("SPUR chat · senden laisse une trace", () => {
   it("n°159 · un envoi SANS auteur nomme retombe sur l'acteur de session, jamais sur « — »", async () => {
     await chatRepository.senden(FADEN, { text: "Anonymer Zuruf" });
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
-    expect(e.akteur, "un tiret s'est inscrit dans la colonne « qui »").toBe("Wilfrid");
+    expect(e.akteur, "un tiret s'est inscrit dans la colonne « qui »").toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
   });
 
   it("une piece jointe se voit dans la trace (sans son contenu)", async () => {
     await chatRepository.senden(FADEN, { text: "", dateiName: "Lieferschein.pdf",
-      dateiId: "d-1", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
+      dateiId: "d-1", vonName: "Enno Sandmark", vonId: "ma-dorian" });
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
     expect(e, "un envoi de fichier est passe en silence").toBeTruthy();
     expect(e.details.datei).toBe(true);
@@ -118,7 +118,7 @@ describe("SPUR chat · bloeckeVerschieben laisse une trace", () => {
 
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "faeden_verschoben");
     expect(e, "le deplacement des fils est passe en silence").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.ref).toBe(WOCHE);
     expect(e.details.abBi).toBe(1);

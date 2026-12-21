@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 273 — quatre décisions tranchées selon la proposition.
-//  « tu tranches selon ton vorschlag » (Wilfrid, 30.09 au soir).
+//  « tu tranches selon ton vorschlag » (Proprietaire, 30.09 au soir).
 //   ① les seuils 150 €, 2 jours, 400 €, 5 jours confirmés ;
 //   ② la règle de trajet = Tankgeld, valeurs de Kraftstoff, une seule source ;
 //   ③ la publication du planning n'est pas bloquée (rien à programmer : le

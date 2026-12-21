@@ -68,20 +68,15 @@ describe("S52 ① · folgeMonat — le mois suivant, jamais devine", () => {
 });
 
 describe("S52 ② · le refus du mois clos nomme LES DEUX sorties", () => {
-  it("la retenue proposee sur un mois arrete est refusee, et le refus dit le mois suivant", async () => {
+  // AUDIT 08.12.2026 (G1) : la retenue proposée sur un mois arrêté n'est plus refusée — elle part DIRECTEMENT sur
+  // le mois suivant ouvert (la « seconde sortie » que S52 nommait, prise sans détour).
+  it("la retenue proposee sur un mois arrete part directement sur le mois suivant (G1, 08.12)", async () => {
     await mitSchuld();
     await zu();
-    let message = null;
-    try {
-      await kraftstoffRepository.lohnabzugVorschlagen({
-        maId: MA.id, maName: MA.name, monat: MONAT,
-        bearbeiter: "Sabine Krug", grund: "Rückzahlung Kraftstoff KW37" });
-    } catch (e) { message = e.message; }
-    expect(message, "un mois clos n'accepte pas d'ecriture").toBeTruthy();
-    expect(message).toContain(MONAT);
-    expect(message).toContain("abgeschlossen");
-    expect(message, "la sortie historique reste").toContain("wieder öffnen");
-    expect(message, "S52 : la seconde sortie est nommee").toContain(NAECHSTER);
+    const abzug = await kraftstoffRepository.lohnabzugVorschlagen({
+      maId: MA.id, maName: MA.name, monat: MONAT,
+      bearbeiter: "Sabine Krug", grund: "Rückzahlung Kraftstoff KW37" });
+    expect(abzug.monat, "jamais sur le mois arrete").toBe(NAECHSTER);
   });
 
   it("③ portee sur le mois SUIVANT, la meme retenue passe — et naît sur ce mois-la", async () => {

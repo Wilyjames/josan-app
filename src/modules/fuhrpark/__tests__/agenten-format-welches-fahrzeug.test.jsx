@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMAT — « WELCHES FAHRZEUG » ET SON « SCHLIESSEN » (04.09.2026)
 //
-//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Wilfrid, 04.09.2026, 17 h 20 :
+//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Proprietaire, 04.09.2026, 17 h 20 :
 //  « WELCHES FAHRZEUG … Schließen doit être mieux formaté. »
 //
 //  CE QUI ÉTAIT MESURÉ AVANT LE GESTE, dans ce seul panneau
@@ -86,7 +86,7 @@ describe("① l'outil garde son en-tête de section, ouvert comme fermé", () =>
     // et le Schließen ne se trouve NULLE PART ailleurs dans le territoire
     expect(TERRITOIRE.match(/tt\("Schließen"\)/g)).toHaveLength(1);
     // l'en-tête ouvert porte le jeton du véhicule choisi
-    expect(TERRITOIRE).toContain('className="kf-chip gruen">★ {best.kennzeichen}');
+    expect(TERRITOIRE).toContain('className="kf-chip gruen">{fz4I("★")}{best.kennzeichen}');   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
   });
 });
 

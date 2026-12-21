@@ -196,7 +196,7 @@ function material(s, D, tabelle, seite, pruefungen = null) {
     if (!p && sorte !== MAT_SORTE.WEITERES) {
       p = plaetze.find((q) => q.sorte === MAT_SORTE.WEITERES && !q.belegt);
     }
-    if (!p) { rest.push({ material: r.material, soll: r.soll, ist: r.ist }); continue; }
+    if (!p) { rest.push({ material: r.material, soll: r.soll, ist: r.ist, ok: okVermerk(pruefungen, r.schluessel || r.nr) }); continue; }   // L-REFUS-6 · F-PLAN-03 : le visa suit l'article à l'annexe
     p.belegt = true;
     if (p.nameX != null && norm(r.material) !== norm(p.gedruckt)) {
       s.zelle(`${tabelle}.${p.gedruckt}.name`, r.material, { x: p.nameX, y: p.y, max: p.nameMax, size: 6.5, min: 5, zeilenMax: 2 });
@@ -319,7 +319,7 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll, pru
     abschnitte.push({ art: "tabelle", titel: "Geplantes Material ohne eigene Zeile im Formular", tabelle: "material_ohne_zeile",
       spalten: [{ feld: "material", label: "Material", gewicht: 5 },
         { feld: "soll", label: "SOLL", gewicht: 1.6, ausrichtung: "right", hervorheben: true },
-        { feld: "ist", label: "IST", gewicht: 1.6, ausrichtung: "right" }] });
+        { feld: "ist", label: "IST", gewicht: 1.6, ausrichtung: "right" }].concat(restMaterial.some((z) => z && z.ok) ? [{ feld: "ok", label: "OK", gewicht: 3 }] : []) });   // L-REFUS-6 · F-PLAN-03 : la colonne du visa, seulement si un article de l'annexe est coché
   }
   if (restDetails.length) {
     tabellen.einsatzdetails_fortsetzung = restDetails;
@@ -328,4 +328,22 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll, pru
         { feld: "datum", label: "Datum", gewicht: 1.6 }] });
   }
   return { abschnitte, tabellen };
+}
+
+// ============================================================
+//  L-REFUS-6 · F-PLAN-03 (11.11.2026) — LE VISA SUIT L'ARTICLE SUR LA FEUILLE ANNEXE.
+//  Un article coché (case OK, nom du contrôleur) qui ne trouve plus de ligne imprimée partait à l'annexe
+//  `material_ohne_zeile` avec { material, soll, ist } seulement : le PDF perdait le visa que l'écran montre.
+//  Le vermerk reprend ce que `okKasten` imprime dans la case : « OK · Name · Rolle · Zeit », ou
+//  « zurückgen. · Name · Zeit ». Pas de prüfung : rien (colonne absente si aucun article de l'annexe n'est coché).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+function okVermerk(pruefungen, schluessel) {
+  const p = pruefungen && schluessel ? pruefungen[schluessel] : null;
+  if (!p || typeof p !== "object") return "";
+  const rolle = p.rolle ? DROLE_LABEL[p.rolle] || p.rolle : "";
+  const zeit = (z) => (z ? zeitBerlin(z) : "");
+  if (p.geprueft) return ["OK", p.geprueftVon, rolle, zeit(p.geprueftAm)].filter(Boolean).join(" · ");
+  if (p.zurueckVon) return ["zurückgen.", p.zurueckVon, zeit(p.zurueckAm)].filter(Boolean).join(" · ");
+  return "";
 }

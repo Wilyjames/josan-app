@@ -1,5 +1,5 @@
 // ============================================================
-//  01.10.2026 · Wilfrid — « le maxi de details doivent etre deja sur le
+//  01.10.2026 · Proprietaire — « le maxi de details doivent etre deja sur le
 //  baustelle kaste...et ce n est que les informations complementaire qui
 //  doivent figurer dans le schichtdetail ».
 //
@@ -85,7 +85,7 @@ describe("la liste imprimée : le plan d'abord, l'ancienne saisie ensuite", () =
     expect(vorschauStatusAmTag(l[0], "2026-09-08")).toBe("Abbau");
     expect(nachweisNormalisieren(planStatusSetzen(nw, "sh2", "2026-09-08", "")), "retiré, rien ne reste").toBeNull();
     expect(() => planStatusSetzen(null, "sh2", "kein-datum", "Abbau")).toThrow();
-    // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir
+    // 01.10.2026, Proprietaire : « dans le schicht detail nous devons pouvoir
     // ajouter nous meme les statuts que nous voulons..pas seulement choisir
     // parmis une liste predefinie ». « Irgendwas » n est donc plus refuse :
     // c est un statut que la maison ecrit, et il se pose.

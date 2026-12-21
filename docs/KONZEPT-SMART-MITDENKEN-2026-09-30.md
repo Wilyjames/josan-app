@@ -14,7 +14,7 @@ Le Planungsassistent avec son « Warum dieser Vorschlag ? », la file unique de 
 4. L'humain décide, l'app se souvient : acceptée, refusée ou reportée avec son motif, tracée ; l'app apprend les habitudes de la maison et ne répète pas un refus sans raison neuve.
 5. Rien n'est inventé : ce qui n'est pas mesuré se dit « nicht gemessen » ; une prévision porte son horizon et son incertitude ; aucune règle de droit ou d'argent ne se déduit d'une corrélation ; aucune décision sur une personne n'est prise par l'app seule.
 
-## 3. Les sept premières dimensions (gardées par Wilfrid le 30.09 : « c est bien c est trop top je garde les 7 »)
+## 3. Les sept premières dimensions (gardées par Proprietaire le 30.09 : « c est bien c est trop top je garde les 7 »)
 
 ### Dimension 1 · Le jumeau numérique de Josan (« Zwilling »)
 
@@ -26,7 +26,7 @@ Une vue par horizon, pour chaque profil : aujourd'hui (Tagesbild : ce qui se pas
 
 ### Dimension 3 · L'assistant qui parle (« Josan-Assistent »)
 
-L'usager pose sa question dans sa langue, à l'écrit ou à la voix sur le téléphone, et l'app répond depuis ses faits, avec l'explication et le geste : « Wer kann morgen in Kandel die SA machen ? », « Warum ist die Marge auf A-9001 so schlecht ? », « Was fehlt für die DB-Erklärung ? », « Bereite den LN der KW 40 für Musterbahn vor », « Erkläre mir diese Kontrolle ». Trois étages : le Faktenraum (l'app calcule les faits, les candidats, les montants, avec ses portes et ses droits : c'est elle qui sait, et elle seule) ; le formulateur (un modèle de langage, celui que la maison utilise déjà pour construire l'app, reçoit les FAITS déjà calculés et anonymisés, formule la réponse dans les cinq langues, pose la question qui manque, propose le geste ; il n'invente aucun fait et ne voit aucune donnée brute qui ne soit nécessaire) ; le geste (une réponse acceptée appelle la porte du domaine, avec sa garde et sa trace). La frontière des données est une décision de Wilfrid : modèle externe avec faits anonymisés et contrat de traitement, ou modèle hébergé par la maison ; sans décision, l'assistant répond sans modèle externe, avec les formulations de la maison, ce qui est déjà une autre dimension pour la Sakra sur la voie (la voix, mains libres, dans sa langue).
+L'usager pose sa question dans sa langue, à l'écrit ou à la voix sur le téléphone, et l'app répond depuis ses faits, avec l'explication et le geste : « Wer kann morgen in Kandel die SA machen ? », « Warum ist die Marge auf A-9001 so schlecht ? », « Was fehlt für die DB-Erklärung ? », « Bereite den LN der KW 40 für Musterbahn vor », « Erkläre mir diese Kontrolle ». Trois étages : le Faktenraum (l'app calcule les faits, les candidats, les montants, avec ses portes et ses droits : c'est elle qui sait, et elle seule) ; le formulateur (un modèle de langage, celui que la maison utilise déjà pour construire l'app, reçoit les FAITS déjà calculés et anonymisés, formule la réponse dans les cinq langues, pose la question qui manque, propose le geste ; il n'invente aucun fait et ne voit aucune donnée brute qui ne soit nécessaire) ; le geste (une réponse acceptée appelle la porte du domaine, avec sa garde et sa trace). La frontière des données est une décision de Proprietaire : modèle externe avec faits anonymisés et contrat de traitement, ou modèle hébergé par la maison ; sans décision, l'assistant répond sans modèle externe, avec les formulations de la maison, ce qui est déjà une autre dimension pour la Sakra sur la voie (la voix, mains libres, dans sa langue).
 
 ### Dimension 4 · La mémoire d'expérience (« Erfahrungsgedächtnis »)
 
@@ -89,7 +89,7 @@ Le client DB évalue la durabilité de ses fournisseurs (le contrat de Nachhalti
 ## 4. L'architecture qui porte les dix-sept dimensions
 
 1. Les faits (le monde) : ce que la file unique lit déjà, étendu à toute la maison, en un modèle unique (dimension 1) ; une clé absente est « nicht gemessen ».
-2. Le catalogue des règles « Mitdenken » : prévision, proposition, chaîne, chacune pure, testée sur des mondes inventés, avec sa source, son horizon, sa cible, son explication, ses issues, son propriétaire, son Wortlaut ; listé et lisible par Wilfrid.
+2. Le catalogue des règles « Mitdenken » : prévision, proposition, chaîne, chacune pure, testée sur des mondes inventés, avec sa source, son horizon, sa cible, son explication, ses issues, son propriétaire, son Wortlaut ; listé et lisible par Proprietaire.
 3. L'objet proposition unique `{ regel, was, warum, horizont, loesungen, kette, sicherheit, herkunft }` rendu au poste de pilotage et dans l'écran du geste par une seule composante « Vorschlag », sans seconde vérité.
 4. Le Faktenraum de l'assistant : une couche qui répond aux questions par les fonctions pures de la maison, avec les droits du profil ; le formulateur (modèle de langage) ne voit que ce que le Faktenraum lui donne.
 5. La mémoire : décisions tracées avec motif (Verlauf, codes d'action), leçons apprises, statistiques de la maison ; la boucle fermée mesure et nourrit le catalogue.
@@ -103,6 +103,6 @@ La transparence (rien ne se décide dans l'ombre : chaque proposition, chaque ch
 
 Vague 1 (le socle) : le catalogue des règles et la composante « Vorschlag », planification et personnes, la mémoire des décisions, la boucle fermée (mesure). Vague 2 : les horizons et la Frühwarnung, la Bedarfsprognose, le compas de chaque rôle. Vague 3 : les chaînes (absence, nouveau chantier, fin de chantier, onboarding, audit). Vague 4 : le jumeau et ses simulations « Was wäre, wenn ». Vague 5 : l'assistant qui parle (Faktenraum d'abord, puis le formulateur selon ta décision sur la frontière des données, puis la voix). Vague 6 : la mémoire d'expérience et le Compliance-Radar complet. Vague 7 : la situation en temps réel et la résilience (le plan hors ligne d'abord, puis « Ich bin da », l'escalade et le Notfall). Vague 8 : le savoir sur le téléphone, le pont des langues, le soin des personnes. Vague 9 : le radar des clients et des Aufträge et le compas de l'argent. Vague 10 : l'hygiène des données, la maison connectée (la banque et le courrier scanné d'abord), la durabilité et son rapport. Chaque vague : bancs à deux étages, Gate Sweep, chaîne, staging, captures, et la mesure de ce que l'intelligence a évité.
 
-## 7. Ce que Wilfrid décide
+## 7. Ce que Proprietaire décide
 
 L'ordre des dimensions ; la frontière des données de l'assistant (modèle externe avec faits anonymisés, modèle hébergé, ou pas de modèle) ; la voix sur le téléphone ; l'horizon par défaut (trente jours ?) ; si une proposition refusée trois fois se tait ; le mot à l'écran (Vorschlag, Hinweis, Mitdenken) ; et quelles chaînes ont droit à un seul « oui » ; pour les dix dimensions de plus : le consentement et la durée de la position en temps réel, l'ordre des connexions externes (banque, CAYA, portails clients), si le rapport de durabilité part au client, et si le contrôle de compréhension d'un rappel vaut comme trace d'Unterweisung.

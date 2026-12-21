@@ -1,7 +1,7 @@
 // ============================================================
 //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
 //
-//  Décision de Wilfrid (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
+//  Décision de Proprietaire (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
 //  an der Planzeile. Wochenplan und Nachweis zeigen dann „300 SAS / 250 BAE".
 //  Für den Lohn zählt nur die erste » ; et, du 16.09 : « c'est 1 personne
 //  qui a 2 fonctions en même temps ». La Dispo écrivait « SAS/BAE ».
@@ -40,6 +40,7 @@ import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEn
 import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 
@@ -321,7 +322,7 @@ describe("⑩ Sakra et PSA regardent les deux fonctions", () => {
 });
 
 describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte", () => {
-  const APP = lire("src/legacy/App.jsx");
+  const APP = quelle();
   const STYLES = lire("src/styles.js");
   const AKTIONEN = lire("src/modules/verlauf/aktionen.js");
   it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {
@@ -344,12 +345,14 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
     //  La FIN de la balise ne se cherche pas par le premier « > » : la flèche
     //  d'une fonction (`e=>`) en porte un. On lit donc une tranche depuis le
     //  début de la balise, et on vérifie qu'aucun AUTRE menu n'y entre.
-    const debut = APP.lastIndexOf("<select", iSel);
-    const balise = APP.slice(debut, APP.indexOf("</select>", debut) + 9);
-    expect(balise.indexOf("<select", 1), "la tranche lue couvre un second menu").toBe(-1);
+    // Z1 audit-fix 13.12 (audit C) : le menu est une JosanWahl (clause 459, plus de <select> natif) ; JosanWahl ne
+    // connaît pas <optgroup> : les paires suivent une ligne d'en-tête désactivée « — Doppelfunktionen — ».
+    const debut = APP.lastIndexOf("<JosanWahl", iSel);
+    const balise = APP.slice(debut, APP.indexOf("</JosanWahl>", debut) + 12);
+    expect(balise.indexOf("<JosanWahl", 1), "la tranche lue couvre un second menu").toBe(-1);
     expect(balise).toContain("value={funktionAnzeige(pd.funktion,pd.zweitfunktion)}");
     expect(balise).toContain('onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}');
-    expect(APP).toContain('<optgroup label={tt("Doppelfunktionen")}>');
+    expect(balise).toContain('<option key="__doppel" value="__doppelfunktionen" disabled>{tt("— Doppelfunktionen —")}</option>');
     // ============================================================
     //  29.09.2026, MISSION B4 — CETTE LIGNE EST RÉÉCRITE, ET VOICI POURQUOI.
     //

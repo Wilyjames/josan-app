@@ -16,21 +16,21 @@ describe("K10 · cloche du MA", () => {
   it("seul le début bouge : la cloche (une seule) porte la nouvelle date", async () => {
     const { u, b } = await setup();
     await U.belegungAendern(u.id, b.id, { von: "2026-12-08" }, "Dispo");
-    expect(await glocken()).toEqual(["Unterkunft geändert | Haus K10 — 2026-12-08 → 2026-12-11."]);
+    expect(await glocken()).toEqual(["Unterkunft geändert | Haus K10 — 08.12.2026 → 11.12.2026."]);
   });
   it("un patch qui ne touche aucune date ne sonne pas", async () => {
     const { u, b } = await setup();
     await U.belegungAendern(u.id, b.id, { bett: "B2" }, "Dispo");
-    expect(await glocken()).toEqual(["Unterkunft zugewiesen | Haus K10 — 2026-12-07 → 2026-12-11."]);
+    expect(await glocken()).toEqual(["Unterkunft zugewiesen | Haus K10 — 07.12.2026 → 11.12.2026."]);
   });
   it("K10b : la maison quittée borne la cloche d'avant à la veille", async () => {
     const { b } = await setup();
     const beta = await U.anlegen({ name: "Haus Beta", ort: "Speyer", plaetze: 4 }, "Dispo");
     await U.tagSetzen({ maId: "ma-k10", name: "K10 Fahrer", datum: "2026-12-09", unterkunftId: beta.id }, "Dispo");
     const g = await glocken();
-    expect(g).toContain("Unterkunft geändert | Haus K10 — 2026-12-07 → 2026-12-08.");
+    expect(g).toContain("Unterkunft geändert | Haus K10 — 07.12.2026 → 08.12.2026.");
     expect(g.filter((t) => t.includes("Haus K10"))).toHaveLength(1);
-    expect(g.some((t) => t.startsWith("Unterkunft zugewiesen | Haus Beta — 2026-12-09"))).toBe(true);
+    expect(g.some((t) => t.startsWith("Unterkunft zugewiesen | Haus Beta — 09.12.2026"))).toBe(true);
     expect(b.id).toBeTruthy();
   });
 });

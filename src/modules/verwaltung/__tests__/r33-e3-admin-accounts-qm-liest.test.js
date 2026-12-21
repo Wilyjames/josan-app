@@ -71,7 +71,7 @@ describe("Mein Konto : QM sieht die Liste, aber keine Schreibknöpfe", () => {
   it("die Liste lädt für den Lesenden und hat eine eigene Sektion", () => {
     expect(APP).toContain("const kontenLesen=!isAdmin&&darfZugaengeLesen(drole);");
     // 04.11.2026 · AUD-D01-G1-012 : la même porte, la liste gardée 60 s (lib/kontenCache.js).
-    expect(APP).toContain("const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
+    expect(APP).toContain("kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
     expect(APP).toContain(LESE);
   });
   it("die lesende Sektion trägt keinen Knopf und keinen Klick — nur E-Mail, Rolle, Status", () => {

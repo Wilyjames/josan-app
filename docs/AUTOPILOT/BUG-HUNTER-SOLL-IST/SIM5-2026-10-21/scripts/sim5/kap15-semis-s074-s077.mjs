@@ -1,5 +1,5 @@
 // Train Kraftstoff — SEMIS pour S074 a S077 (chapitre 15), pretes a derouler
-// DES QUE S073/S028 tombent (ordre de Wilfrid, 22.10 : prepare sans jouer si
+// DES QUE S073/S028 tombent (ordre de Proprietaire, 22.10 : prepare sans jouer si
 // le prerequis manque). NE PAS EXECUTER tant que le Leitstand Kraftstoff ne
 // montre aucune des 5 identites du jeu dans l'onglet Anfragen -- verifier
 // d'abord avec kap15-balayage-ecrans.mjs ou _kap15-preuve.mjs.

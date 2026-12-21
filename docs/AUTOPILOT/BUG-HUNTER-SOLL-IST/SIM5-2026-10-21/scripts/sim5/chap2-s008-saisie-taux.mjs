@@ -2,7 +2,7 @@
 //  SIM5-2026-10-21 · S008 (chapitre 2) — SAISIE DES TAUX GELÉS.
 //  TRAIN LOHN, compte p-rolle-lohn.
 //
-//  « Tout doit être simulé » (Wilfrid, 21.10 soir) : le Grundlohn de chaque
+//  « Tout doit être simulé » (Proprietaire, 21.10 soir) : le Grundlohn de chaque
 //  salarié est une donnée à SAISIR dans l'app, pas un tableau de référence à
 //  comparer de loin. Mesuré au préalable (_diag-s008-row-html.mjs) : les cinq
 //  lignes de Stundenlöhne sont VIERGES (value="" sur tous les champs), y

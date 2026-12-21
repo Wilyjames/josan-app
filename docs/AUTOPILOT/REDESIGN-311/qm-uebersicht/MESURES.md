@@ -2,7 +2,7 @@
 
 Écran : `src/modules/audit/components/QmUebersicht.jsx`, rangé par `src/modules/audit/qmLage.js`, habillé par le bloc `QM3-QMU` de `src/styles.js`, atteint par le menu QUALITÄT, vue `qmcockpit`. Mesuré au navigateur le 01.10.2026, page rechargée à chaque largeur, serveur de développement de cette fenêtre.
 
-## Ce que Wilfrid a demandé
+## Ce que Proprietaire a demandé
 
 Le 01.10.2026 : « Il manque un module dans ce profil qui guide le Qualitatsmanager a avoir un übersicht general de tt ce qu il a a faire…il doit avoir en quelque sorte un Qm assistant ..qui le guide dans son analyse ».
 
@@ -45,8 +45,8 @@ C'est le choix déjà fait pour le Teamleiter et l'Einsatzleitung sur la prévis
 
 ## Son écran d'atterrissage reste le Baustellen-Postfach
 
-J'avais mis l'Übersicht comme écran d'entrée du profil. C'était passer par dessus une décision écrite. La clause 287 tranche en toutes lettres que l'atterrissage est `postfach`, et la clause 286 donne au concept force de loi. Wilfrid a demandé un module qui le guide, il n'a pas demandé à changer la porte par laquelle il entre. L'Übersicht est donc en tête de son groupe de menu, à un clic, et l'atterrissage est revenu où la clause le met.
+J'avais mis l'Übersicht comme écran d'entrée du profil. C'était passer par dessus une décision écrite. La clause 287 tranche en toutes lettres que l'atterrissage est `postfach`, et la clause 286 donne au concept force de loi. Proprietaire a demandé un module qui le guide, il n'a pas demandé à changer la porte par laquelle il entre. L'Übersicht est donc en tête de son groupe de menu, à un clic, et l'atterrissage est revenu où la clause le met.
 
 ## Ce que ces mesures ne prouvent pas
 
-Elles ne disent pas si l'écran guide vraiment un homme dans son analyse, ni si l'ordre des six espaces est celui dans lequel il travaille. Elles disent ce qui a été mesuré. Le jugement revient à Wilfrid.
+Elles ne disent pas si l'écran guide vraiment un homme dans son analyse, ni si l'ordre des six espaces est celui dans lequel il travaille. Elles disent ce qui a été mesuré. Le jugement revient à Proprietaire.

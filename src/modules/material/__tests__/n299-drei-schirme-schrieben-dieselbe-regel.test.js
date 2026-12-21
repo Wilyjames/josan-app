@@ -41,7 +41,7 @@
 //  qui l'affirmerait ici bénirait le défaut au lieu de le nommer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 // La porte publique du module — pas le fichier interne.
 import { matEinheitCode, matArtikelCode } from "../index.js";

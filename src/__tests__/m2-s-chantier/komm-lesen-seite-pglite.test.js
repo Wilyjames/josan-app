@@ -10,10 +10,11 @@
 //  Mesure : ancienne lecture contre une page de 200 (rapport, sans borne en ms).
 //  DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { basisAufbauen, als, KONTEN, DROLES } from "../droits-fuites/_basis.js";
 
 const MIG = "20261111423410_s_chantier_komm_lesen_seite.sql";
+const ARCHIV = "20261130230300_team_tausch_archiviert.sql";   // VAGUE 3 · F3 (C22) : la voie Tausch archivée (RPC client révoquées) — ce banc mesure la parité d'AVANT
 const ALLE = [...DROLES, "ma"];
 const GRUPPE = "00000000-0000-4000-8000-00001111a301";
 let alt, neu;
@@ -74,11 +75,19 @@ const FAELLE = [
 const N = 60;
 const ohneZeit = (o) => (o && typeof o === "object" && "jetzt" in o ? { ...o, jetzt: 0 } : o);
 
+// 22.11.2026 · M3 (constat n°976) — horloge FIGÉE pour tout le banc. team_faelligkeit (rest_minuten, etikett, gruppe)
+// lit now() de PGlite, qui suit Date.now() du processus : sans gel, ③ dépendait de l'heure d'exécution (minute qui
+// tourne pendant une ronde). Date seule est simulée (les minuteurs de vitest restent réels). Heure choisie le jour du
+// décor : les fristen (08:00 + g/3 h) couvrent alors « Überfällig », « in n Std. », « heute », « morgen ».
+const JETZT = new Date("2026-10-01T09:30:00Z");
+
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG] }); await decor(alt, N);
-  neu = await basisAufbauen(); await decor(neu, N);
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(JETZT);
+  alt = await basisAufbauen({ ohne: [MIG, ARCHIV] }); await decor(alt, N);
+  neu = await basisAufbauen({ ohne: [ARCHIV] }); await decor(neu, N);
 }, 300000);
-afterAll(async () => { await alt?.close(); await neu?.close(); });
+afterAll(async () => { await alt?.close(); await neu?.close(); vi.useRealTimers(); });
 
 describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
   it("④ les anciennes RPC rendent la même chose avec et sans 423410 (16 rôles + MA)", async () => {
@@ -104,25 +113,36 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
     console.log("[S-KOMM-30] portier / longueur (ancienne = page 500) :", JSON.stringify(tab));
   });
   it("③ pages de 7 mises bout à bout = l'ancienne liste (sans doublon ni trou), pour chaque rôle qui lit", async () => {
+    // 22.11.2026 · M8 (n°443, M6 49xr) — team_anforderungen porte faelligkeit.rest_minuten / etikett / gruppe, calculés
+    // par now() du serveur : si la minute tourne entre la lecture entière et les pages, les deux listes diffèrent d'1 sur
+    // rest_minuten (rouge vu en T2 de v8h). L'égalité reste ENTIÈRE : la lecture entière est refaite APRÈS les pages ;
+    // si elle a changé (l'horloge a tourné pendant la ronde), la ronde est rejouée (3 fois au plus), sinon on compare.
+    // 22.11.2026 · M3 (n°976) : l'horloge est désormais figée (JETZT, plus haut) ; la relecture reste comme garde.
     for (const [nom, sql, seite, liste, p] of FAELLE) for (const w of ALLE) {
-      const a = await ruf(neu, w, sql, p);
-      if (a === null || a?.fehler) continue;
-      let c = null, alle = [], verm = [], reak = [], runden = 0;
+      let a, alle, verm, reak, versuch = 0;
       for (;;) {
-        const [s2, p2] = seite(c, 7);
-        const b = await ruf(neu, w, s2, p2);
-        expect(b[liste].length, `${nom} ${w}`).toBeLessThanOrEqual(7);
-        alle = [...b[liste], ...alle]; verm.push(...(b.vermerke || [])); reak.push(...(b.reaktionen || []));
-        if (!b.seite.mehr) break;
-        c = b.seite; if (++runden > 50) throw new Error("boucle");
+        a = await ruf(neu, w, sql, p);
+        if (a === null || a?.fehler) break;
+        let c = null, runden = 0; alle = []; verm = []; reak = [];
+        for (;;) {
+          const [s2, p2] = seite(c, 7);
+          const b = await ruf(neu, w, s2, p2);
+          expect(b[liste].length, `${nom} ${w}`).toBeLessThanOrEqual(7);
+          alle = [...b[liste], ...alle]; verm.push(...(b.vermerke || [])); reak.push(...(b.reaktionen || []));
+          if (!b.seite.mehr) break;
+          c = b.seite; if (++runden > 50) throw new Error("boucle");
+        }
+        if (JSON.stringify(ohneZeit(await ruf(neu, w, sql, p))) === JSON.stringify(ohneZeit(a))) break;   // horloge stable sur la ronde
+        if (++versuch >= 3) throw new Error(`${nom} ${w} : l'horloge a tourné pendant 3 rondes de suite`);
       }
+      if (a === null || a?.fehler) continue;
       expect(new Set(alle.map((x) => x.id)).size, `${nom} ${w} doublons`).toBe(alle.length);
       expect(nachId(alle), `${nom} ${w}`).toEqual(nachId(a[liste]));
       if (a.vermerke) { expect(nachId(verm)).toEqual(nachId(a.vermerke)); expect(nachId(reak)).toEqual(nachId(a.reaktionen)); }
     }
   });
   it("mesure (3 000 entrées, master/ma) : ancienne lecture contre une page de 200 — rapport, sans borne en ms", async () => {
-    const db = await basisAufbauen(); await decor(db, 3000);
+    const db = await basisAufbauen({ ohne: [ARCHIV] }); await decor(db, 3000);
     const zeit = async (w, sql, p) => als(db, w, async () => { await db.query(sql, p); const t = performance.now(); await db.query(sql, p); return performance.now() - t; });
     const mes = {};
     try {

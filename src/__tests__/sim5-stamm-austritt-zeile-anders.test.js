@@ -1,6 +1,6 @@
 // ============================================================
 //  STAMM-AUSTRITT-ZEILE-ANDERS — 25.10.2026, hotfix de production
-//  (Wilfrid : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
+//  (Proprietaire : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
 //
 //  LE MEME DEFAUT QUE STAMM-NEUE-FICHE-ZEILE-DA, SUR LA BOUCLE DES DEPARTS.
 //  Elle refusait le geste entier des que la LIGNE ne disait plus ce que le

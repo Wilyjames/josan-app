@@ -7,16 +7,17 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js";
+import { useState, useRef, useEffect } from "react"; import { createPortal } from "react-dom"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { GLOCKE_PANEL_SCHALTER, usePanelLage } from "./glockePanelLage.js";   /* HOTFIX CLOCHE 17.11 (glocke:panel_v2, AUS) */ import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js"; import { useRueckTaste } from "../../maB3/rueckTaste.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen as zaehleRoh, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js"; import { buendelAn, zaehleBuendel } from "../tagesBuendel1213.js"; const zaehleUngelesen = (l) => (buendelAn() ? zaehleBuendel(l) : zaehleRoh(l));   /* N3 Q2 (13.12) point 1 — la pastille (l.65, ligne gardée au caractère près) : clé n3:q2_reste_1213 AN = une par sujet et par jour (kritisch : une par glocke) ; AUS = zaehleUngelesen de logic.js, le compte d'hier */ import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+import { relaisBeantworten } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11) : la réponse ferme aussi la ligne de la Lage (AUS : aucun appel)
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
@@ -56,10 +57,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  A10 (2e moitié) : la liste lue, la barre du téléphone suit la cloche —
   //  une fois par identité de liste, jamais dans la vue empruntée.
   const aufgeraeumtFuer = useRef(null);
-  const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
+  const wrapRef = useRef(null); const panelNeu = schalterAn(GLOCKE_PANEL_SCHALTER); const panelRef = usePanelLage(open && panelNeu, wrapRef); const huelle = (x) => (panelNeu && typeof document !== "undefined" && document.body ? createPortal(x, document.body) : x);   /* HOTFIX CLOCHE : EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant */const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
-    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    ablehnungGrundKorrigieren, lesemarkierungOffen, fehler: leseFehler } =
     useNotifications(who, { userId, lesemarkierung: open && quittiert }); const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
   const anzahl = zaehleUngelesen(list);
 
@@ -78,7 +79,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  effect) : la liste est mémorisée par le hook, son identité ne change
   //  qu'avec les données.
   // ------------------------------------------------------------
-  const [vorListe, setVorListe] = useState(null);
+  const [vorListe, setVorListe] = useState(null); const panelZu = useRueckTaste(open, () => setOpen(false));   // PR-ma-f-03 : le Retour ferme le panneau (même ligne : les fiches citent ce fichier à la ligne)
   const [gemerkt, setGemerkt] = useState(null); const glKey = notifKey(who); const gesehen = gemerkt && gemerkt.schluessel === glKey ? gemerkt.gesehen : null; const setGesehen = (g) => setGemerkt({ schluessel: glKey, gesehen: g });   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — après un changement de profil, la première liste lue n'est pas une arrivée (comme au chargement)
   const [ruf, setRuf] = useState(null); if (ruf && gemerkt && gemerkt.schluessel !== glKey) setRuf(null);   // … et la carte du profil d'avant s'en va
   if (bereit && list !== vorListe) {
@@ -112,7 +113,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   useEffect(() => {
     if (!open) return;
     const aufKlick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target) && !(panelRef.current && panelRef.current.contains(e.target))) setOpen(false);   // HOTFIX CLOCHE : le panneau du portail n'est plus sous wrapRef
     };
     const aufTaste = (e) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("pointerdown", aufKlick, true);
@@ -121,7 +122,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       document.removeEventListener("pointerdown", aufKlick, true);
       document.removeEventListener("keydown", aufTaste);
     };
-  }, [open]);
+  }, [open, panelRef]);
 
   // ============================================================
   //  24.09.2026 — LE LIEN DU PUSH ARRIVAIT NULLE PART (chaîne push).
@@ -176,7 +177,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     if (aktion.kind === "nav") {
       if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
-      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
+      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: navZiel(n.ziel, aktion.ziel) } : n);   // M10-B1 (04.12) : le weekTag de la cloche « Unbestätigt » survit au bouton (navZiel.js)
       return;
     }if (!quittiert) return; return einmal(n.id, () => schreibe(n, aktion, opt)); }; const schreibe = async (n, aktion, opt) => { // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
     // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la
@@ -222,6 +223,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       try {
         await notificationsRepository.sende(antwort);
         await notificationsRepository.zurueckziehen(n.id);
+        relaisBeantworten(n, a.text);   // SMART CH4 (12.11) : la question se ferme aussi dans la Lage (smart.staffelstab_lage ; AUS : aucun appel)
         refresh();
         if (toast) toast(tt("Antwort gesendet ✓"));
       } catch (e) {
@@ -297,7 +299,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
             onClick={() => setRuf(null)}>✕</button>
         </div>
       )}
-      {open && (
+      {open && huelle(
         <>
           {/* 12.09.2026 — LE RATTRAPE-CLIC EST PARTI, ET C'EST LUI QUI MENTAIT.
               `.nbell-ov` était un voile `position:fixed; inset:0` censé
@@ -311,17 +313,17 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
+          <div className="nbell-panel" data-gl2={panelNeu ? "" : undefined} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
-              list={pf.liste || list} laedt={laedt || pf.laedt}
+              list={pf.liste || list} laedt={laedt || pf.laedt} nichtGelesen={!bereit && !!leseFehler && !pf.liste} onErneut={refresh}   /* N1 (13.12) : premier chargement en panne = « nicht gelesen », jamais « Keine Benachrichtigungen » */
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
               onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast} wochen={wochen}
-              onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
+              onClose={panelZu} /></AnrufStammdaten.Provider>
           </div>
         </>
       )}

@@ -251,7 +251,7 @@ describe("n277 KETTE — amont : le pont de données livre deux natures, la sér
     expect(chantier.zaehler.kategorien.feiertag, "le chantier ne reçoit aucun férié").toBe(0);
     expect(bureau.zaehler.kategorien.feiertag).toBe(8);
     // …et l'argent du férié n'est payé qu'une fois, sur le seul document Büro.
-    // 22.10, ordre de Wilfrid (15 h 05) : une journée de 7,5 h après le
+    // 22.10, ordre de Proprietaire (15 h 05) : une journée de 7,5 h après le
     // Stichtag se paie 8 h — le chantier porte 11,00 € d'Aufstockung
     // (0,5 h × 22,00). Le Büro, lui, n'entre pas au plancher.
     expect(chantier.lohnkosten.gesamt).toBe(176);      // 7,5 h × (15,00 + 7,00) + 11,00

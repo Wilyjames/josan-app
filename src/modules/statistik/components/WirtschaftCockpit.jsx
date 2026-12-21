@@ -7,14 +7,16 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
+import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
+import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
@@ -27,7 +29,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
   einsatzKennzahlenJeBaustelle,
-} from "../wirtschaft.js";
+} from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -66,7 +68,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx }) {
+export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -77,7 +79,7 @@ export default function WirtschaftCockpit({ ctx }) {
 
   const qE = useQuery({ queryKey: ["statistik", "entscheidungen"], queryFn: () => entscheidungRepository.liste() });
   const qR = useQuery({ queryKey: ["statistik", "wirtschaftregeln"], queryFn: () => wirtschaftRegelnRepository.lesen() });
-  const entscheidungen = useMemo(() => qE.data || [], [qE.data]);
+  const entscheidungen = useMemo(() => qE.data || [], [qE.data]); useSinnMelden("statistik_entscheidungen", (l) => statistikKonstate(l, sinnHeute()), qE.isSuccess && Array.isArray(qE.data) ? qE.data : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
   const regeln = qR.data || WIRTSCHAFT_REGELN_STANDARD;
 
   // §F — les Erlöse encore OUVERTS : les Forderungen (fakturiert, nicht
@@ -146,8 +148,8 @@ export default function WirtschaftCockpit({ ctx }) {
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
-    [geld.all, ctx.periode, ctx.anker]);
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, netBy: geld.netBy, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
+    [geld, ctx.periode, ctx.anker]);
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
 
@@ -169,7 +171,7 @@ export default function WirtschaftCockpit({ ctx }) {
       // §B.1 : des heures pas encore bestätigt = un Lohn encore PROVISOIRE.
       if (unbestBy[k] > 0)
         f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
-          gewicht: Math.min(6, unbestBy[k]) });
+          gewicht: Math.min(6, unbestBy[k]), lohnVorlaeufig: true, anzahl: unbestBy[k] });   // ba-07 F7 : jamais Grün sur un Lohn vorläufig
       // §B.2 : le carburant estimé n'est pas un coût prouvé.
       //
       // 03.09.2026 · K-1677 (vague de rejeu, R19) — CE COCKPIT ÉTAIT LE
@@ -312,7 +314,7 @@ export default function WirtschaftCockpit({ ctx }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  /* 04.09.2026, règle 2 de Wilfrid (13 h 30) · audit C-19 — UNE ALERTE QUI
+  /* 04.09.2026, règle 2 de Proprietaire (13 h 30) · audit C-19 — UNE ALERTE QUI
      NOMME UNE BAUSTELLE S'OUVRE SUR ELLE. Les lignes de WIRTSCHAFTS-ALARME
      désignaient un chantier en rouge et laissaient le lecteur le chercher à
      la main dans le tableau juste en dessous ; le geste d'ouverture existait
@@ -326,7 +328,7 @@ export default function WirtschaftCockpit({ ctx }) {
     const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
     return r ? r.baustelle : null;
   };
-  /* 04.09.2026 (16 h 45), Wilfrid : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
+  /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
   const [springe, setSpringe] = useState(null);
@@ -406,8 +408,8 @@ export default function WirtschaftCockpit({ ctx }) {
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
-              {pilot.rows.map((r) => (
-                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
+              {pilot.rows.map((r, i) => (
+                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
@@ -415,12 +417,12 @@ export default function WirtschaftCockpit({ ctx }) {
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
                   <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
-                    {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
-                  <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
+                    {r.prognose ? euro(r.prognose.ergebnis) : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
+                  <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
-                    {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</span></td>
+                    {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</Hinweis></td>
                   <td className="r tnum" data-lbl={tt("Potenzial")}>{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
                   <td data-lbl={tt("Entscheidung")}>{r.entscheidungenOffen
                     ? <span className="wchip blue">{r.entscheidungenOffen} {tt("offen")}</span>
@@ -696,7 +698,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
             <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
             <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
-            {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
+            {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}{!row.prognose && row.prognoseVerlauf ? <span data-verlauf-ehrlich="zu_wenig">🔮 {tt("Prognose")}: {tt(row.prognoseVerlauf.text)}</span> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
           </div>
         </div>
       </section>
@@ -750,7 +752,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <div className="uk-fakten">
                 <span>❗ {e.problem}</span>
                 <span>👤 {e.verantwortlich}</span>
-                {e.frist && <span>📅 {e.frist}</span>}
+                {e.frist && <span>📅 {anzeigeTag(e.frist)}</span>}
                 <span>🧩 {tt(wortAus(BEREICH_WORT, e.bereich))}</span>
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
@@ -760,7 +762,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <div className="uk-fakten" style={{ marginTop: 4 }}>
                   {(e.verlauf || []).map((v, vi) => (
                     <span key={vi} className="fns">{vi > 0 ? "→ " : ""}{tt(v.status)}
-                      {" "}{String(v.ts || "").slice(0, 10)}{v.von ? " · " + v.von : ""}</span>))}
+                      {" "}{c3oxPaieTag(v.ts)}{v.von ? " · " + v.von : ""}</span>))}{/* M9 c3ox-paie (30.11) : le JOUR DE BERLIN de l'étape (`ts`, un instant : entscheidungen.js l.103, 163) (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
                 </div>}
               {/* 04.09.2026 — LA SORTIE DES TROIS ÉTATS TERMINAUX.
                   `folge` est strictement croissant et cette barre se vidait dès
@@ -807,7 +809,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <label>{tt("Verantwortlich (Pflicht)")}
                     <input className="inp" value={korrForm.verantwortlich}
                       onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
-                  <label>{tt("Frist")}
+                  <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                     <DatumFeld className="inp" value={korrForm.frist || ""}
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
@@ -851,7 +853,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <option value="mittel">{tt("mittel")}</option>
                   <option value="niedrig">{tt("niedrig")}</option>
                 </JosanWahl></label>
-              <label>{tt("Frist")}
+              <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                 <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">
@@ -971,3 +973,5 @@ export async function wirkungGeste({ e, korrektur = false, rufe = {}, akteur, to
     toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
   } catch (err) { toast && toast(err.message, "err"); }
 }
+// M9 c3ox-paie (30.11) : le JOUR DE BERLIN d'un instant (`v.ts` du Verlauf d'une Entscheidung, l.764), modèle `instantTag` (kraftstoff/belegStellvertretend.js). Une Date → son jour de Berlin ; un jour seul (« 2026-11-20 ») reste ce jour ; un instant SANS fuseau se lit en UTC (on ajoute « Z ») ; un instant que le moteur ne sait pas lire garde ses dix premiers caractères (la lecture d'hier) ; un illisible : "".
+export function c3oxPaieTag(x) { if (x instanceof Date) return Number.isNaN(x.getTime()) ? "" : (berlinTag(x) || ""); const s = String(x == null ? "" : x).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}.*)$/.exec(s); if (!m) return ""; const iso = m[1] + "T" + m[2]; return berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(iso) ? iso : iso + "Z") || m[1]; }

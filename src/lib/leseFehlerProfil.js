@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX 10.11.2026 (Wilfrid, Prod, Telefon) — DAS BAND « QUELLE FEHLT »
+//  HOTFIX 10.11.2026 (Proprietaire, Prod, Telefon) — DAS BAND « QUELLE FEHLT »
 //  URTEILT ERST MIT EINEM PROFIL.
 //
 //  Gemessen an der Aufnahme (10.11, ~13:12, Prod a75f260c66) : auf « Profil

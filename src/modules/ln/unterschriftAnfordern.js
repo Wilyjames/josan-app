@@ -16,13 +16,14 @@
 // ============================================================
 import { dokumentEmpfaenger } from "../../lib/dokument/teilen.js";
 import { einsaetzeDesDokuments } from "../../lib/sakra-mappe.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { lnAuditFixAn } from "./auditFix1208.js";   // M3 AUDIT C24
 
 const txt = (v) => String(v == null ? "" : v).trim();
 export const KEIN_EMPFAENGER = "Für diese Fassung ist kein Empfänger mit Personalakte bekannt — bitte den Text kopieren und über den Kanal senden.";
 
 /** Les cloches, pures : une par destinataire qui a une adresse. */
-export function unterschriftGlocken({ empfaenger = [], dossier, text }) {
+export function unterschriftGlocken({ empfaenger = [], dossier, text, dokument = null }) {
+  const dokId = txt(dokument && dokument.id) || txt(dossier && dossier.dokumentId);   // M3 AUDIT C24
   const wurzel = txt(dossier && (dossier.wurzel || dossier.id));
   const version = dossier && dossier.version != null ? dossier.version : "";
   const mit = (Array.isArray(empfaenger) ? empfaenger : []).filter((p) => p && txt(p.an));
@@ -31,7 +32,7 @@ export function unterschriftGlocken({ empfaenger = [], dossier, text }) {
     an: txt(p.an), typ: "ln_unterschrift_angefordert", prioritaet: "wichtig",
     titel: "Leistungsnachweis: Unterschrift fehlt",
     text: txt(text),
-    ziel: { tab: "heute" },
+    ziel: lnAuditFixAn() && dokId ? { tab: "heute", dokumentId: dokId, wurzel: txt(dokument && (dokument.wurzel || dokument.id)) || wurzel } : { tab: "heute" },   // M3 AUDIT C24 (clé ln:audit_fix_1208) : la cloche nomme LE document ; l'ouverture directe attend App.jsx (onOpen MA : z.dokumentId → setMaDokId), hors de ce lot
   }));
 }
 
@@ -43,7 +44,7 @@ export async function unterschriftAnfordern({ dossier, dokument, data, text }, {
   if (!dossier || !dokument) return { refus: { code: "kein_dokument", text: "Dieser Eintrag hat noch kein Dokument." } };
   if (!txt(text)) return { refus: { code: "ohne_text", text: "Ohne Text wird nichts gesendet." } };
   const empfaenger = empfaengerVon(data, dokument) || [];
-  const glocken = unterschriftGlocken({ empfaenger, dossier, text });
+  const glocken = unterschriftGlocken({ empfaenger, dossier, text, dokument });
   const ohneAdresse = empfaenger.filter((p) => p && !txt(p.an)).map((p) => txt(p.name)).filter(Boolean);
   // Nachtrag ② (K3-PRÜFER-B) : les personnes connues sans adresse de cloche sont NOMMÉES dans le refus.
   if (!glocken.length) return { refus: { code: "kein_empfaenger", text: KEIN_EMPFAENGER + (ohneAdresse.length ? ` Ohne Personalakte: ${ohneAdresse.join(", ")}` : "") }, ohneAdresse };

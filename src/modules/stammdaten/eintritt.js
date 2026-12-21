@@ -12,7 +12,7 @@
 //  `geburtstag`. Règle : pas au-delà d'un an après aujourd'hui (une entrée
 //  prévue se pose, une faute de frappe sur l'année non). L'import ne change pas.
 // ============================================================
-import { berlinTagPlus } from "../../lib/dates.js";
+import { berlinTagPlus } from "../../lib/dates.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // hotfix 11.12 : stammdaten:eintritt_fix_1211
 
 export const EINTRITT_ZUKUNFT_TAGE = 366;
 export const EINTRITT_ZU_SPAET = "Eintritt liegt mehr als ein Jahr in der Zukunft — bitte das Datum prüfen.";
@@ -36,4 +36,33 @@ export function eintrittFehler(wert, heute) {
   const max = eintrittMax(heute);
   if (max && v > max) return EINTRITT_ZU_SPAET;
   return null;
+}
+
+// ============================================================
+//  11.12.2026 · HOTFIX (ordre de la propriétaire) — « EINTRITT » NE SE SAISIT PAS.
+//  Mesuré au navigateur (Chromium de-DE, ?dev=dispo) : la date tapée au clavier ne tient pas. Le champ
+//  est contrôlé par la valeur RANGÉE (`value={m.eintritt||""}`) et la garde de frappe ci-dessus rend la
+//  main sans rien ranger : au premier chiffre de l'année (« 0002-03-15 »), React remet l'input à la
+//  valeur rangée — vide — et efface jour, mois et année. Chaque chiffre repart de zéro ; « 15032025 »
+//  finit sur un champ vide. Le Geburtstag voisin, sans garde, tient (mais écrit 4 fois).
+//  Derrière read_from["stammdaten:eintritt_fix_1211"] = "an" (AUS = l'écran d'avant, octet pour octet) :
+//  le champ garde un BROUILLON local de ce que la personne tape. La garde reste : une année en frappe,
+//  une date refusée (+1 an, toast) ou un champ vidé en route n'écrivent rien ; la date entière et
+//  permise s'écrit une fois, par `upd`, comme avant. À la sortie du champ, le brouillon tombe : un
+//  champ vidé s'écrit vide (effacer reste permis), le reste revient à la valeur rangée.
+// ============================================================
+export const EINTRITT_FIX_1211 = "stammdaten:eintritt_fix_1211";
+export const eintrittFixAn = () => { try { return schalterAn(EINTRITT_FIX_1211) === true; } catch { return false; } };
+
+/** AN : un `onChange` du champ → { entwurf (ce que l'input montre), schreiben (null = rien), fehler (null = rien à dire) }. */
+export function eintrittSchritt(wert, heute) {
+  const v = String(wert == null ? "" : wert);
+  if (!v || eintrittInFrappe(v)) return { entwurf: v, schreiben: null, fehler: null };
+  const fehler = eintrittFehler(v, heute);
+  return fehler ? { entwurf: v, schreiben: null, fehler } : { entwurf: v, schreiben: v, fehler: null };
+}
+
+/** AN : à la sortie du champ — "" si le champ a été vidé et qu'une date était rangée (on efface), sinon null. */
+export function eintrittBeimVerlassen(entwurf, gespeichert) {
+  return entwurf === "" && String(gespeichert || "") !== "" ? "" : null;
 }

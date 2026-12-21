@@ -42,8 +42,8 @@ const DECKUNG = gestenAus(datei(/^\d{4}-\d{2}-\d{2}\.deckung\.json$/));
 const KONTROLLE_1128 = gestenAus(["2026-11-28.kontrolle.json"]);
 
 /** Der Bereich einer Schreibtür, im Quelltext an ihrer torWache gelesen (Text, nicht Zeilennummer). */
-const QUELLEN = {};
-function bereichVon(porte) {
+const QUELLEN = {}; const BEREICHE = new Map();   // 12.11.2026 (M1.ba-14) : le Bereich ne dépend que de la porte (fichier, ligne, méthode) — calculé UNE fois par porte (299), et non par geste (1676 × 2 blanchiments du fichier = 21 s > 20 s, le rouge de ②)
+function bereichVon(porte) { if (BEREICHE.has(porte)) return BEREICHE.get(porte); const r = bereichRoh(porte); BEREICHE.set(porte, r); return r; } function bereichRoh(porte) {
   const t = TORE.get(porte);
   if (!t || !t.schreibend) return null;
   const wa = t.kontrollen["WRONG ACTOR"] || {};

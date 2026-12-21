@@ -4,7 +4,7 @@
 // Logique : celle de MaSearch, à l'identique (maSuchTreffer, mêmes props,
 // mêmes gestes : ↑/↓ + Enter, Escape ferme, onNavigate(tab, ziel) puis onClose).
 // Aucune lecture d'identité ; le matériel vient du même hook que MaSearch.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useRueckTaste } from "../maB3/rueckTaste.js";
 import { tt } from "../../i18n.js";
 import { useMaterial } from "../material/hooks.js";
 import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt, zeigen } from "./auswahl.js";
@@ -57,11 +57,11 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
   );
 }
 
-export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClose }) {
+export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClose, meId = null }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 });
-  const inputRef = useRef();
+  const inputRef = useRef(); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme Suchen (✕, fond, Échap consomment la même entrée)
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // rev-suche 3 : Échap déjà pris par une question au-dessus (même règle que MaSearch, rev-components 4)
@@ -71,8 +71,8 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   const query = String(q || "").toLowerCase().trim();
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const results = useMemo(
-    () => maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
-    [q, weeks, name, antraege, material.inventar, material.bewegungen]);
+    () => maSuchTreffer({ q, weeks, name, antraege, meId, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
+    [q, weeks, name, antraege, meId, material.inventar, material.bewegungen]);
   const aktiv = sel.q === query ? aktivIndex(sel.i, results.length) : 0;
   useEffect(() => { if (results.length && typeof document !== "undefined") zeigen(document, aktiv); }, [aktiv, results.length]);   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };
@@ -84,7 +84,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   return (
     <div className="ma-c2-hote ma-c2-fix" data-anker="ma-suche">
       <C2SucheBlatt q={q} onQ={setQ} results={results} aktiv={aktiv} onAktiv={setAktiv} onWahl={waehle}
-        onClose={onClose} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt} />
+        onClose={zu} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt} />
     </div>
   );
 }

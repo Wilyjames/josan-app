@@ -29,7 +29,7 @@ const minuten = (hhmm) => {
 //  — or c'est CE chiffre-là qui déclenche `Ist akzeptiert`, part au Lohn et
 //  justifie le Nachtzuschlag. Le calcul se fait sur les plages BRUTES.
 //
-//  21.10.2026 · SOLL-X18-DST — DÉCISION DE WILFRID : « la nuit du 25.10
+//  21.10.2026 · SOLL-X18-DST — DÉCISION DE PROPRIETAIRE : « la nuit du 25.10
 //  compte le temps réellement écoulé, pour le repos et la paie ». Le tour
 //  d'horloge de 1440 minutes ne portait AUCUNE Date, donc le changement
 //  d'heure ne pouvait pas y entrer : 22:00 → 06:00 valait 480 minutes la
@@ -281,7 +281,7 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
 //  n°193 — CE QU'ON A CONSTATÉ, ET CE QU'ON N'A PAS ENCORE REGARDÉ.
 //
 //  Mesuré au TEST 28 : après avoir marqué UNE personne « nicht durchgeführt »,
-//  la section « WAS ANDERS WAR » affirmait aussi « Dorian Hellmann war nicht
+//  la section « WAS ANDERS WAR » affirmait aussi « Mitarbeiter 115 war nicht
 //  dabei » — alors que sa ligne était encore « ○ NOCH NICHT BESTÄTIGT » et que
 //  la Präsenz-Kontrolle du même écran affichait « abwesend: 0 ». Deux lecteurs
 //  du même fait, un seul servi.

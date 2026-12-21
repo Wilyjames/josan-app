@@ -58,7 +58,7 @@ describe("uk-03 · miroir unterkunft_kv_eintraege : app_state_lesbar(quelle) év
     const su = await ms(() => q("select count(*)::int n from public.unterkunft_kv_eintraege where quelle = 'state:unterkunft_zahlungen'"), 3);
     console.log(`[uk-03] miroir ${N_ZAHLUNGEN} lignes : profil unterkunft ${dispo.toFixed(0)} ms · propriétaire ${su.toFixed(2)} ms · rapport ×${(dispo / su).toFixed(0)}`);
     expect(dispo / su).toBeGreaterThan(20);
-  });
+  }, 120000);   // 6 lectures à ≈ 3 s pièce dans le monde SANS 421100 : c'est la faute elle-même qui prend ce temps
 
   it("après (correction proposée, jouée dans une transaction puis annulée) : mêmes lignes pour les 16 rôles, la fonction n'est plus appelée par ligne, au moins ×20 plus vite", async () => {
     const vorher = {};

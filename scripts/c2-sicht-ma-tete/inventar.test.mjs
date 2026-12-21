@@ -1,0 +1,84 @@
+// ============================================================
+//  C2-SICHT-MA-TETE (lot I152) — QUELS ÉCRANS V2 UN COMPTE MITARBEITER ATTEINT-IL ? (banc pur, arbre de travail)
+//  Fermeture des imports (scripts/c2-sicht-ma/pruefen.mjs : importsDe/aufloesen/erreichbar ; App.jsx jamais traversé, la paie
+//  jamais lue ni suivie) depuis les racines de l'app MA : MA_WURZELN de pruefen.mjs + les modules que le composant `MA`
+//  d'App.jsx (l. ~19530, `screen==="ma"`) monte (relevé à la main, ci-dessous). Le banc fige l'inventaire : un nouvel écran
+//  V2 atteint par l'app MA le fait passer au rouge — il faut alors l'ajouter au banc Chromium (sicht-ma-tete.chromium.test.mjs).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect } from "vitest";
+import { erreichbar, estPaie, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
+
+const WURZEL = process.cwd();
+const leser = {
+  existe: (rel) => fs.existsSync(path.join(WURZEL, rel)) && fs.statSync(path.join(WURZEL, rel)).isFile(),
+  lire: (rel) => { if (estPaie(rel)) throw new Error(`paie : ${rel} n'est jamais lu`); try { return fs.readFileSync(path.join(WURZEL, rel), "utf8"); } catch { return null; } },
+};
+
+// modules montés par le composant MA d'App.jsx (imports statiques et `faul(() => import(…))` de ces noms)
+export const MA_APP = Object.freeze([
+  "src/modules/ma-design/MaHeuteTor.jsx", "src/modules/zwillingRegler/raccord7/MaZwilling.jsx", "src/modules/ma-suche/MaC2SucheTor.jsx",
+  "src/modules/ma-einreichen/MaC2Antrag.jsx", "src/modules/chat/components/MaChatSchichten.jsx", "src/modules/assistent/components/AssistentFrage.jsx",
+  "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/components/SakraMappe.jsx", "src/modules/material/components/MaterialMaBereich.jsx",
+  "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/smart/components/JosanBand.jsx", "src/components/MaDokument.jsx",
+  "src/modules/notation/components/MaStellungnahme.jsx", "src/modules/maDesign2/stunden/Stunden.jsx", "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+  "src/modules/maTabbar/MaNav.jsx", "src/modules/smart/components/JosanKnopf.jsx", "src/modules/notifications/components/NotificationBell.jsx",
+]);
+
+// les écrans V2 (.jsx) que l'app MA atteint, et par où ils s'affichent
+export const MA_V2_SCHIRME = Object.freeze({
+  "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx": "Heute (v2TerrainHeld) — banc Chromium ①②",
+  "src/modules/v2/ansicht/maoptionen/MaOptionen.jsx": "sous la carte terrain — banc Chromium ① ; c2-sicht-ma/sicht-ma-c2.test.jsx",
+  "src/modules/v2/ansicht/ArbeitsstandMarke.jsx": "dans la carte terrain — banc Chromium ① ; sicht-ma-c2.test.jsx",
+  "src/modules/v2/ansicht/Teile.jsx": "dans la carte terrain (V2Stil, NeuMarke, KopieBand) — banc Chromium ①",
+  "src/modules/v2/quellen/montage.jsx": "tampon « Stand … » de la carte terrain — banc Chromium ①",
+  "src/modules/v2/quellen/QuellStempel.jsx": "idem",
+  "src/modules/v2/anschluss/QuellenBand.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre) — banc Chromium ①",
+  "src/modules/v2/anschluss/QuellenZeitVoll.jsx": "K-R3 : importé par QuellenBand.jsx, rendu seulement avec le droit plan (Mitarbeiter : refus avant) et la clé concept:v2_quellen_zeit_voll_1219 — non rendu",
+  // K-R5 (19.12, décision COORD3 (A)) : les lignes par domaine du Büro. Ne peut PAS s'afficher pour un MA : importé par QuellenBand.jsx
+  // seulement, que la carte terrain MA ne rend pas (aucune ancre — banc Chromium ①) ; clé concept:v2_domaenen_alle_1219 AUS → jamais monté ;
+  // AN, chaque ligne passe le filtre des droits du Verlauf : sans droit, « nicht freigegeben » (ni chiffre ni V1). Couper l'import demandait
+  // un fichier épinglé (f5bAppHosts.js, banc ecrans-echt-1218 ⑤) : refusé.
+  "src/modules/v2/anschluss/DomaenenZeilen1219.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit « nicht freigegeben » — banc Chromium ①",
+  // 257dcc3c461 (train 6, V2-MESSWERT, clé fix:v2_messwert_luecken_1220 AUS) : importé par QuellenBand.jsx seulement, monté
+  // seulement avec L.darf.plan (Mitarbeiter : non) + la clé + v2QuellenZeitAn ; la carte terrain MA ne rend pas QuellenBand.
+  "src/modules/v2/anschluss/MesswertBand1220.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit plan rien n'est monté — banc Chromium ①",
+  "src/modules/v2/ansicht/warum/Warum.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre v2.warum) — banc Chromium ①",
+  "src/modules/v2/ansicht/libellen/LibellZeile.jsx": "importé par KraftstoffZwilling.jsx ; l'app MA (KraftstoffAnfrage) n'en rend que KraftstoffPlanHinweis — non rendu",
+});
+
+// hôtes et écrans V2 du Büro : jamais atteints par l'app MA
+const BUERO = ["ansicht/pilot/pilotHost.jsx", "ansicht/tafel/tafelHost.jsx", "ansicht/stammqualitaet/stammHost.jsx", "ansicht/ressourcen/nachweisHost.jsx",
+  "ansicht/fristen/fristenHost.jsx", "ansicht/ergebnis/ergebnisHost.jsx", "ansicht/stadt/stadtHost.jsx", "ansicht/planHost.jsx", "ansicht/mz/host.jsx",
+  "ansicht/V2LageKopf.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Dossier.jsx", "ansicht/V2Vergleich.jsx", "ansicht/V2Selbst.jsx", "ansicht/V2WochenplanBand.jsx",
+  "ansicht/zwilling/V2Zwilling.jsx", "ansicht/terrain/V2TerrainLeitung.jsx", "kern/appFaul.js"].map((f) => `src/modules/v2/${f}`);
+
+describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", () => {
+  const racines = [...MA_WURZELN, ...MA_APP];
+  const p = erreichbar(racines, leser);
+
+  it("toutes les racines existent", () => {
+    expect(racines.filter((r) => !leser.existe(r))).toEqual([]);
+  });
+
+  it("les écrans V2 (.jsx) atteints sont exactement ceux de MA_V2_SCHIRME", () => {
+    const v2 = [...p.keys()].filter((f) => /^src\/modules\/v2\/.*\.jsx$/.test(f)).sort();
+    expect(v2).toEqual(Object.keys(MA_V2_SCHIRME).sort());
+  });
+
+  it("aucun hôte ni écran V2 du Büro, ni la porte des écrans à la demande (appFaul), n'est atteint", () => {
+    const da = BUERO.filter((f) => p.has(f)).map((f) => kette(p, f).join(" > "));
+    expect(da).toEqual([]);
+  });
+
+  it("le composant MA d'App.jsx ne monte aucun relais V2 d'App (ZwVh / f5bAppHosts)", () => {
+    const app = fs.readFileSync(path.join(WURZEL, "src/legacy/App.jsx"), "utf8").split("\n");
+    const von = app.findIndex((l) => /^function MA\(\{/.test(l));
+    expect(von).toBeGreaterThan(0);
+    const bis = app.findIndex((l, i) => i > von && /^function (?!Ma)[A-Z]/.test(l));
+    const teil = app.slice(von, bis < 0 ? app.length : bis).join("\n");
+    expect(teil).not.toMatch(/\bZwVh\./);
+    expect(teil).not.toMatch(/modules\/v2\//);
+  });
+});

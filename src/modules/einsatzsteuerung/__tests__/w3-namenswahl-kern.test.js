@@ -3,7 +3,7 @@
 //
 //  CE QUE CE BANC MESURE, ET POURQUOI IL EXISTE.
 //
-//  Wilfrid, clause 241 : « Quand on choisit le nom dans la liste
+//  Proprietaire, clause 241 : « Quand on choisit le nom dans la liste
 //  deroulante en tapant le nom ca ne doit plus faire de fehler.. en
 //  ecrivant ca doit proposer le nom correspondant dans la liste
 //  deroulante. »

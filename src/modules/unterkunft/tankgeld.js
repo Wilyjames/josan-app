@@ -1,6 +1,6 @@
 // ============================================================
 //  TANKGELD ODER UNTERKUNFT — le lien entre le carburant et le logement.
-//  Wortlaut 269 : le message de la Chefin, transmis par Wilfrid le 30.09.
+//  Wortlaut 269 : le message de la Chefin, transmis par Proprietaire le 30.09.
 //
 //  CE QU'ELLE DEMANDE, dans ses mots :
 //   « Si vous voyez qu'on a planifié quelqu'un et qu'il vous demande déjà
@@ -97,11 +97,11 @@ export function tankParameter(regeln) {
   return out;
 }
 
-/** Chaque seuil avec sa marque (clause 273 : tranchés par Wilfrid ; une
+/** Chaque seuil avec sa marque (clause 273 : tranchés par Proprietaire ; une
  *  confirmation de JOSAN par les paramètres se dit par-dessus). */
 export function tankParameterMarken(regeln) {
   const P = tankParameter(regeln);
-  // WORTLAUT 273 : Wilfrid a tranché ces quatre seuils le 30.09 (« tu
+  // WORTLAUT 273 : Proprietaire a tranché ces quatre seuils le 30.09 (« tu
   // tranches selon ton Vorschlag »). Ils ne sont plus une proposition ; une
   // confirmation de JOSAN plus récente, posée par les paramètres, se dit
   // par-dessus. La marque « Vorschlag » reste celle des seuils de la clause
@@ -120,7 +120,7 @@ export function tankParameterMarken(regeln) {
   }));
 }
 
-export const TANK_SCHWELLEN_ENTSCHIEDEN = Object.freeze({ am: "30.09.2026", von: "Wilfrid", klausel: 273 });
+export const TANK_SCHWELLEN_ENTSCHIEDEN = Object.freeze({ am: "30.09.2026", von: "Proprietaire", klausel: 273 });
 
 // ------------------------------------------------------------
 //  ① LES FAITS : le jour d'une demande, la Baustelle, l'homme.
@@ -419,7 +419,7 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   //
   // LA QUESTION QUE CE COMMENTAIRE LAISSAIT OUVERTE EST TRANCHÉE. J'avais
   // écrit ici « que ce signal doive se déclencher du tout pour un passager
-  // est une question de conception, posée à Wilfrid, pas tranchée ici ».
+  // est une question de conception, posée à Proprietaire, pas tranchée ici ».
   // Elle l'est : décision 47, « il se déclenche, à un seuil plus élevé que
   // pour un conducteur, et sa phrase dit qu'il est passager ». Un commentaire
   // qui dit « ouvert » quand c'est décidé est une fausse affirmation dans le

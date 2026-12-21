@@ -18,7 +18,7 @@ const LISTE = [
 ];
 const RAW = {
   "dispo:lnb": { tronc: { g: T }, eigen: { g: T } },
-  "ma:dorian-hellmann": { rund: { g: T } },
+  "ma:enno-sandmark": { rund: { g: T } },
 };
 
 describe("R33 · statusJeBesitzer mit Box", () => {
@@ -28,8 +28,8 @@ describe("R33 · statusJeBesitzer mit Box", () => {
     expect(l.find((n) => n.id === "eigen").gelesen_am).toBe(T);
   });
 
-  it("Box ma:dorian-hellmann: die Rundmeldung ma:* trägt Dorians Lesestatus", () => {
-    const l = statusJeBesitzer(LISTE, RAW, { box: "ma:dorian-hellmann" });
+  it("Box ma:enno-sandmark: die Rundmeldung ma:* trägt Dorians Lesestatus", () => {
+    const l = statusJeBesitzer(LISTE, RAW, { box: "ma:enno-sandmark" });
     expect(l.find((n) => n.id === "rund").gelesen_am, "Dorian hat die Rundmeldung gelesen").toBe(T);
   });
 

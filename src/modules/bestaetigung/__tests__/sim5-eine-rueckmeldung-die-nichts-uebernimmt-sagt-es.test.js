@@ -1,6 +1,6 @@
 // ============================================================
 //  22.10.2026 · SIM5 — « LA BESTÄTIGUNG PAR L'EINSATZLEITER NE FONCTIONNE
-//  PAS » (Wilfrid, production, 17 h 15) : LE GESTE QUI NE PORTE PAS SE TAIT.
+//  PAS » (Proprietaire, production, 17 h 15) : LE GESTE QUI NE PORTE PAS SE TAIT.
 //
 //  D'OÙ VIENT CE BANC. Le diagnostic du coordinateur cloud, repondéré par O4
 //  (sim5/korrektur-o4 0a3bddd5b, ROUTAGE vers O3, ligne inactive) : le défaut
@@ -59,7 +59,7 @@ beforeEach(() => {
 describe("SIM5 · KETTE — le cas qui rend null est atteignable", () => {
   it("① valider un retour qu'un autre a déjà écarté rend null (rien n'est appliqué)", async () => {
     const r = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: "2026-11-02", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-11-02", name: "Pezun Kufof", umfang: "woche",
       antwort: "bestaetigt", quelle: "telefon", erfasstVon: "Disposition" }));
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung (zweites Gerät)" });
     const res = await rueckRepository.validieren({ id: r.id, week: { tag: "2026-11-02", monday: "2026-11-02", blocks: [] },
@@ -69,7 +69,7 @@ describe("SIM5 · KETTE — le cas qui rend null est atteignable", () => {
 
   it("② reprendre une décision qui n'est plus « validiert » rend null", async () => {
     const r = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: "2026-11-02", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-11-02", name: "Pezun Kufof", umfang: "woche",
       antwort: "bestaetigt", quelle: "telefon", erfasstVon: "Disposition" }));
     const res = await rueckRepository.zuruecknehmen({ id: r.id, week: { tag: "2026-11-02", monday: "2026-11-02", blocks: [] },
       entschiedenVon: "Einsatzleitung", grund: "Irrtum" });
@@ -80,12 +80,12 @@ describe("SIM5 · KETTE — le cas qui rend null est atteignable", () => {
 describe("SIM5 · KETTE — le rejeu d'un geste qui A porté (revue O4 ①, 36df90e8e)", () => {
   it("⑤ la même clef d'envoi rend le retour DÉJÀ validé, et validieren rend null — « rien repris » serait faux", async () => {
     const r = await rueckRepository.erfassen({ ...neueRueckmeldung({
-      tag: "2026-11-02", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-11-02", name: "Pezun Kufof", umfang: "woche",
       antwort: "bestaetigt", quelle: "telefon", erfasstVon: "Disposition" }), clientRequestId: "r-rejeu-1" });
     const week = { tag: "2026-11-02", monday: "2026-11-02", blocks: [] };
     await rueckRepository.validieren({ id: r.id, week, entschiedenVon: "Einsatzleitung" });
     const wieder = await rueckRepository.erfassen({ ...neueRueckmeldung({
-      tag: "2026-11-02", name: "Alex Nguefack", umfang: "woche",
+      tag: "2026-11-02", name: "Pezun Kufof", umfang: "woche",
       antwort: "bestaetigt", quelle: "telefon", erfasstVon: "Disposition" }), clientRequestId: "r-rejeu-1" });
     expect(wieder.st).toBe("validiert");
     expect(await rueckRepository.validieren({ id: wieder.id, week, entschiedenVon: "Einsatzleitung" })).toBe(null);

@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S03.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "mandat": "ordre Proprietaire 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
   "sol": "Meme Kasten que S01/S02 (P-KETTE-KONF2-S01, temoin P-R01-VOLLZEIT). L'Uhrzeit du Montag a ete changee a l'ecran (geste reellement joue, 4 lauf) ; aucune seconde identite Mitarbeiter disponible dans ce roster pour la ligne du doublon Schichttausch.",
   "akte": [
     {

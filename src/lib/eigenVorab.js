@@ -39,7 +39,7 @@ export function eigenVorab(client, keys, { an = eigenVorabAn(), abbruch = (q) =>
     ? Promise.resolve().then(() => eigenVieleRoh(client, liste, { abbruch })).catch(() => null)
     : null;
   return {
-    angestossen: !!spek,
+    angestossen: !!spek, deckt: (k) => !!spek && liste.includes(k),   // M3.perf-double : la clé est-elle dans la part anticipée ?
     async nehmen(offen) {
       if (!spek) return null;
       const o = Array.isArray(offen) ? offen : [];

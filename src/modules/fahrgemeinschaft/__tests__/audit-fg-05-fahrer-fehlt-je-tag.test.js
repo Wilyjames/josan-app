@@ -14,7 +14,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository } from "../repository.js";
+import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const FG = (datum, baustelle) => ({
@@ -36,10 +36,10 @@ describe("27.10.2026 · n°5 — une cloche « Fahrer fehlt » par homme ET par 
     await fahrgemeinschaftenRepository.bestaetigen(FG("2026-08-10", "Frankfurt West"), "EL");
     await fahrgemeinschaftenRepository.bestaetigen(FG("2026-08-11", "Mainz"), "EL");
     await fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", "2026-08-10", { grund: "nicht gekommen" });
-    await fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", "2026-08-11", { grund: "nicht gekommen" });
+    await fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", "2026-08-11", { grund: "nicht gekommen" }); await _fgGlockenRuhe();
     expect((await fehlt()).map((n) => n.id).sort())
       .toEqual(["fg-fahrer-fehlt:ma-a:2026-08-10", "fg-fahrer-fehlt:ma-a:2026-08-11"]);
-    await fahrgemeinschaftenRepository.fahrerZurueck("ma-a", "2026-08-10", {});
+    await fahrgemeinschaftenRepository.fahrerZurueck("ma-a", "2026-08-10", {}); await _fgGlockenRuhe();
     const rest = await fehlt();
     expect(rest.map((n) => n.id)).toEqual(["fg-fahrer-fehlt:ma-a:2026-08-11"]);
     expect(rest[0].text).toContain("Mainz");
@@ -47,7 +47,7 @@ describe("27.10.2026 · n°5 — une cloche « Fahrer fehlt » par homme ET par 
 
   it("le même jour, « Mitarbeiter entfernt » et le constat partagent la cloche (S63, bord 3)", async () => {
     await fahrgemeinschaftenRepository.bestaetigen(FG("2026-08-10", "Frankfurt West"), "EL");
-    await fahrgemeinschaftenRepository.mitarbeiterEntfernt("ma-a", "Verwaltung");
+    await fahrgemeinschaftenRepository.mitarbeiterEntfernt("ma-a", "Verwaltung"); await _fgGlockenRuhe();
     const ids = (await fehlt()).map((n) => n.id);
     expect(ids).toEqual(["fg-fahrer-fehlt:ma-a:2026-08-10"]);
   });
@@ -55,7 +55,7 @@ describe("27.10.2026 · n°5 — une cloche « Fahrer fehlt » par homme ET par 
   it("« Mitarbeiter entfernt » sur deux jours sonne une cloche par jour", async () => {
     await fahrgemeinschaftenRepository.bestaetigen(FG("2026-08-10", "Frankfurt West"), "EL");
     await fahrgemeinschaftenRepository.bestaetigen(FG("2026-08-11", "Mainz"), "EL");
-    await fahrgemeinschaftenRepository.mitarbeiterEntfernt("ma-a", "Verwaltung");
+    await fahrgemeinschaftenRepository.mitarbeiterEntfernt("ma-a", "Verwaltung"); await _fgGlockenRuhe();
     expect((await fehlt()).map((n) => n.id).sort())
       .toEqual(["fg-fahrer-fehlt:ma-a:2026-08-10", "fg-fahrer-fehlt:ma-a:2026-08-11"]);
   });

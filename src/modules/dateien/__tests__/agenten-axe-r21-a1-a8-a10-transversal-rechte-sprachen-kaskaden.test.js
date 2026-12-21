@@ -73,7 +73,7 @@ describe("A1 · les droits du lieu", () => {
     }
     // Reglable comme les quatorze autres, et Q9 protege les trois qui reglent.
     expect(darfSchreiben("dateien", "material", { dateien: ["material"] })).toBe(true);
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. Le Teamleiter GARDE son ecriture sur `dateien` (la cloture de sa reclamation LN en depend, roles.js l.1190-1196) — ce n est que sa case qui se decoche.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. Le Teamleiter GARDE son ecriture sur `dateien` (la cloture de sa reclamation LN en depend, roles.js l.1190-1196) — ce n est que sa case qui se decoche.
     expect(unentziehbar("dateien")).toEqual(["master", "chefin"]);
     expect(darfSchreiben("dateien", "teamleiter"), "il ecrit toujours").toBe(true);
     expect(schreibRechteFehler("dateien", ["master", "chefin", "teamleiter", "lnb"])).toBe(null);
@@ -85,7 +85,7 @@ describe("A1 · les droits du lieu", () => {
     // consultent le domaine QUAND l'appelant NOMME son profil. Le refus est
     // silencieux et n'ecrit rien — comme les deux refus voisins (n°250 ⑥).
     const key = `${TAG}|0`;
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f9", name: "Bild", von: "Dorian Hellmann" }, "einsatzleiter");
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f9", name: "Bild", von: "Enno Sandmark" }, "einsatzleiter");
     expect(((await dateienRepository.fotosList())[key] || []).length, "celui qui a le droit depose").toBe(1);
     await dateienRepository.fotoLoeschen(key, "foto-f9", "Sarah Kim", "statistiker");
     expect(((await dateienRepository.fotosList())[key] || []).length, "celui qui ne l'a pas ne retire rien").toBe(1);
@@ -102,7 +102,7 @@ describe("A1 · les droits du lieu", () => {
     const key = `${TAG}|0`;
     // Un profil qui n'existe meme pas passe : la porte ne regarde pas QUI.
     expect(istProfil("nicht-existierendes-profil")).toBe(false);
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f1", name: "Bild", von: "Enno Sandmark" });
     await dateienRepository.fotoLoeschen(key, "foto-f1", "nicht-existierendes-profil", "", "Falsches Foto");
     expect((await dateienRepository.fotosList())[key], "la photo d'autrui est partie sans un refus").toEqual([]);
     // CE QUI EXISTE, et qui tient : le retrait est NOMME (A13, n°158).
@@ -162,7 +162,7 @@ describe("A9 · ce que l'ecran tient deja, mesure sur sa source (le reste va a l
     // vérifiée nommément juste en dessous.
     //
     // 04.09.2026, RONDE DES AUDITS — TROISIÈME FORME, MÊME GARANTIE, ET ELLE
-    // EST PLUS FORTE. Règle de Wilfrid du 04.09 (13 h 30) : « avant un acte
+    // EST PLUS FORTE. Règle de Proprietaire du 04.09 (13 h 30) : « avant un acte
     // irréversible ou très important, la boîte demande "Bist du sicher ?" ET
     // DIT que c'est irréversible ». Les trois retraits qui n'avaient que leur
     // titre (audit A2-11, A2-12, A2-13) ont reçu texte, détail et okLabel — la
@@ -248,7 +248,7 @@ describe("A10 · orphelins et cascades", () => {
     // est trace.
     //
     // 05.09.2026 — CE BANC SE RESSERRE, IL NE SE DESARME PAS. La decision de
-    // Wilfrid du 05.09 (16 h) sur S77 (« Wenn eine Baustelle verschwindet »)
+    // Proprietaire du 05.09 (16 h) sur S77 (« Wenn eine Baustelle verschwindet »)
     // tranche la question que ce banc-ci ne posait pas : « les pieces d'un
     // chantier supprime passent `archiviert` au Datencenter ». Le tableau
     // d'impact du scenario l'ecrit deux fois — « 8 pieces lisibles, NON
@@ -327,8 +327,8 @@ describe("TRANSVERSAL · concurrence", () => {
   it("deux depots SIMULTANES dans le meme dossier : les deux survivent", async () => {
     const key = `${TAG}|0`;
     await Promise.all([
-      dateienRepository.fotoHinzufuegen(key, { fileId: "p1", name: "Gleis vorher", von: "Dorian Hellmann" }),
-      dateienRepository.fotoHinzufuegen(key, { fileId: "p2", name: "Gleis nachher", von: "Timon Neuber" }),
+      dateienRepository.fotoHinzufuegen(key, { fileId: "p1", name: "Gleis vorher", von: "Enno Sandmark" }),
+      dateienRepository.fotoHinzufuegen(key, { fileId: "p2", name: "Gleis nachher", von: "Linus Tannreich" }),
     ]);
     const liste = (await dateienRepository.fotosList())[key];
     expect(liste.map((f) => f.fileId).sort(), "aucun des deux n'ecrase l'autre").toEqual(["p1", "p2"]);

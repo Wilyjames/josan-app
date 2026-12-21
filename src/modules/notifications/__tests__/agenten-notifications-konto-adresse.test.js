@@ -1,12 +1,12 @@
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE. Trois décisions, un banc.
+//  03.09.2026 — PROPRIETAIRE TRANCHE. Trois décisions, un banc.
 //
 //  Q21 · LA CLOCHE SAIT VISER UN COMPTE. Le banc R06/A12 (preuve ③) l'a
 //  chiffré le 03.09 au matin : « les quatre seules formes d'adresse de
 //  `an:` sont 'dispo', 'dispo:<drole>', 'ma:*' et 'ma:<id>' […] un compte
 //  Dispo n'a pas d'adresse à lui : prévenir l'intéressé par `dispo:lohn`
 //  préviendrait TOUS les porteurs du profil `lohn` plus l'Administrator
-//  (SIEHT_ALLE_DISPO) ». Wilfrid tranche : une CINQUIÈME forme,
+//  (SIEHT_ALLE_DISPO) ». Proprietaire tranche : une CINQUIÈME forme,
 //  `konto:<id>`, et une notification « Recht geändert » qui l'emprunte.
 //
 //  Q8 · LA TRACE DE L'ACCUSÉ. La garde n158 déclare `_setStatus` et
@@ -47,7 +47,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);                     // le chemin KV : celui de la production
   _resetDemo && _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -66,7 +66,7 @@ describe("Q21 · UNIT — `konto:<id>`, la cinquième forme d'adresse", () => {
     expect(istKontoZiel("dispo")).toBe(false);
     expect(istKontoZiel("dispo:lohn")).toBe(false);
     expect(istKontoZiel("ma:*")).toBe(false);
-    expect(istKontoZiel("ma:dorian-hellmann")).toBe(false);
+    expect(istKontoZiel("ma:enno-sandmark")).toBe(false);
   });
 
   it("elle n'atteint QUE le compte nommé — ni ses collègues de profil, ni l'Administrator", () => {
@@ -85,8 +85,8 @@ describe("Q21 · UNIT — `konto:<id>`, la cinquième forme d'adresse", () => {
       expect(passtZuWho(n, { art: "dispo", drole }), drole).toBe(false);
     // Elle marche aussi pour un compte de Mitarbeiter — l'adresse vise le
     // COMPTE, pas le côté de la maison où il travaille.
-    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann", kontoId: KONTO })).toBe(true);
-    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann" })).toBe(false);
+    expect(passtZuWho(n, { art: "ma", id: "enno-sandmark", kontoId: KONTO })).toBe(true);
+    expect(passtZuWho(n, { art: "ma", id: "enno-sandmark" })).toBe(false);
   });
 
   it("aucune cloche d'aujourd'hui ne bouge : les quatre formes existantes répondent comme hier", () => {
@@ -146,7 +146,7 @@ describe("Q21 · UNIT — la livraison stricte reconnaît le ciblage par compte"
 describe("Q21 · UNIT — `rechtEntzogenNotif`, l'avis qui va à l'intéressé", () => {
   it("adresse, type, cible et rang : la personne ne peut pas ne pas le voir", () => {
     const n = rechtEntzogenNotif({ kontoId: KONTO, name: "Anna Weber",
-      drole: "lohn", bereich: "abschluss", wer: "Wilfrid" });
+      drole: "lohn", bereich: "abschluss", wer: "Proprietaire" });
     expect(n.an).toBe("konto:" + KONTO);
     expect(n.typ).toBe("recht_geaendert");
     expect(n.titel).toBe("Recht geändert");
@@ -164,11 +164,11 @@ describe("Q21 · UNIT — `rechtEntzogenNotif`, l'avis qui va à l'intéressé",
 
   it("le texte nomme ce qui a bougé, l'auteur, et renvoie à la page du compte", () => {
     const n = rechtEntzogenNotif({ kontoId: KONTO, name: "Anna Weber",
-      drole: "lohn", bereich: "abschluss", wer: "Wilfrid" });
+      drole: "lohn", bereich: "abschluss", wer: "Proprietaire" });
     expect(n.text).toContain("Anna Weber");
     expect(n.text).toContain("lohn");
     expect(n.text).toContain("abschluss");
-    expect(n.text).toContain("Wilfrid");
+    expect(n.text).toContain("Proprietaire");
     expect(n.text).toContain("Mein Konto");
   });
 
@@ -202,7 +202,7 @@ describe("Q21 · UNIT — `rechtEntzogenNotif`, l'avis qui va à l'intéressé",
 describe("Q21 · KETTE — le sidecar KV livre l'avis au seul compte visé", () => {
   it("l'intéressée l'a dans sa cloche ; son collègue de profil ne l'a pas", async () => {
     await _kvBackend.sende(rechtEntzogenNotif({ kontoId: KONTO, name: "Anna Weber",
-      drole: "lohn", bereich: "abschluss", wer: "Wilfrid" }));
+      drole: "lohn", bereich: "abschluss", wer: "Proprietaire" }));
     expect((MEM[KV_NOTIF_V2_KEY] || []).length, "l'avis est bien posé").toBe(1);
 
     const anna = await _kvBackend.list({ art: "dispo", drole: "lohn", kontoId: KONTO });
@@ -222,7 +222,7 @@ describe("Q21 · KETTE — le sidecar KV livre l'avis au seul compte visé", () 
       .not.toBe(notifKey({ art: "dispo", drole: "lohn", kontoId: ANDERES }));
     // …et les clés d'aujourd'hui ne changent pas d'un caractère.
     expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo:master");
-    expect(notifKey({ art: "ma", id: "dorian-hellmann" })).toBe("ma:dorian-hellmann");
+    expect(notifKey({ art: "ma", id: "enno-sandmark" })).toBe("ma:enno-sandmark");
   });
 });
 
@@ -230,7 +230,7 @@ describe("Q21 · KETTE — le sidecar KV livre l'avis au seul compte visé", () 
 //  Q8 — l'accusé et le refus laissent leur ligne au Verlauf.
 // ------------------------------------------------------------
 describe("Q8 · KETTE — la trace vit chez `bestaetigen` et `ablehnen`", () => {
-  const WHO = { art: "ma", id: "dorian-hellmann" };
+  const WHO = { art: "ma", id: "enno-sandmark" };
 
   it("« Zur Kenntnis genommen » s'écrit au Verlauf, avec son auteur et son rôle", async () => {
     await _kvBackend.bestaetigen(WHO, "nx-probe-1");
@@ -239,12 +239,12 @@ describe("Q8 · KETTE — la trace vit chez `bestaetigen` et `ablehnen`", () => 
     expect(e, "l'accusé §5 ne laissait aucune trace").toBeTruthy();
     expect(e.domaene).toBe("notifications");
     expect(e.ref).toBe("nx-probe-1");
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(e.nachher, "la date de l'accusé").toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(e.details.empfaenger, "le cahier §1 veut savoir QUI a répondu")
-      .toBe("ma:dorian-hellmann");
+      .toBe("ma:enno-sandmark");
   });
 
   it("un refus s'écrit aussi, et il emporte son motif", async () => {
@@ -297,7 +297,7 @@ describe("Renvoi #13 · UNIT — la suppression prévient enfin le `zugewiesenVo
     expect(n.text).toContain("Kegel nachbestellen");
     expect(n.text).toContain("material");
     expect(n.text).toContain("Anna Weber");
-    expect(n.text).toContain("2026-09-10");
+    expect(n.text).toContain("10.09.2026");   // AUDIT A3 (30.11) : la Frist à l'allemande
   });
 
   it("on n'invente ni auteur ni Frist quand l'appelant n'en donne pas", () => {
@@ -313,7 +313,7 @@ describe("Renvoi #13 · UNIT — la suppression prévient enfin le `zugewiesenVo
     expect(wirdGeliefert(n, { art: "dispo", drole: "teamleiter" })).toBe(true);
     expect(wirdGeliefert(n, { art: "dispo", drole: "material" }),
       "le porteur vient de la supprimer : on ne la lui annonce pas").toBe(false);
-    expect(wirdGeliefert(n, { art: "ma", id: "dorian-hellmann" })).toBe(false);
+    expect(wirdGeliefert(n, { art: "ma", id: "enno-sandmark" })).toBe(false);
     // `ueberwachung` est bien SA vue : le clic n'est pas mort.
     expect(zielErreichbar(n, { art: "dispo", drole: "teamleiter" })).toBe(true);
     expect(sicheresZiel(n, { art: "dispo", drole: "teamleiter" }))

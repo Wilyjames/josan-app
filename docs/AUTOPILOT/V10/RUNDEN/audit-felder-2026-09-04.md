@@ -199,7 +199,7 @@ dans le JSX**, la règle CSS de la partie A s'en charge.
 75 e-mails, 150 listes) est déjà recensé par le commentaire styles.js:3784-3806
 (n°386) et renvoyé en FRAGEN (Q21 : « que montre-t-on d'un tableau de 75
 lignes sur un téléphone »). **Ne pas y toucher avant la réponse de
-Wilfrid.** `Urlaub/J.` (10607, `width:62`) en fait partie.
+Proprietaire.** `Urlaub/J.` (10607, `width:62`) en fait partie.
 
 ### Territoire 2 — kraftstoff, antraege, lohn, ln, abschluss
 
@@ -399,7 +399,7 @@ Wilfrid.** `Urlaub/J.` (10607, `width:62`) en fait partie.
   DiagnoseView (un seul `input file` caché).
 - `src/modules/demo/components` n'existe pas dans le dépôt.
 
-### Deux questions pour Wilfrid (aucune main avant réponse)
+### Deux questions pour Proprietaire (aucune main avant réponse)
 
 - **Q21 (déjà ouverte, n°386, styles.js:3784-3806) :** le grand tableau
   MITARBEITER (App.jsx:10598-10608) — que montre-t-on de 75 lignes ×

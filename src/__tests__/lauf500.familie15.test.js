@@ -287,7 +287,7 @@ describe("S368 · Nachtrag GENEHMIGT · S369 · ABGELEHNT", () => {
     expect(f.margeSicherCt).toBe(200000);
     expect(f.margeMoeglichCt).toBe(500000);
     expect(f.text, "on lit la marge acquise ET ce qui pourrait s'y ajouter")
-      .toMatch(/Marge gesichert/);
+      .toMatch(/Restbudget/);   // PN-09 : vorher « Marge gesichert »
     expect(f.hinweis).toMatch(/noch nicht genehmigt/);
   });
   it("un dépassement de budget se dit avec son montant", () => {

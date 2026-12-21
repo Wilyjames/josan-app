@@ -20,7 +20,7 @@
 //  L'ecran Verlauf ne lit ni l'un ni l'autre : son titre annonce « Jede
 //  Entscheidung der App steht hier », et ces trois-la n'y etaient pas.
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les corrections ». Les trois
+//  03.09.2026 — PROPRIETAIRE TRANCHE : « toutes les corrections ». Les trois
 //  ecrivent desormais au journal UNIVERSEL, ancien -> nouveau, sans rien
 //  perdre de leur journal local : les deux histoires coexistent.
 //
@@ -36,7 +36,7 @@ import { materialRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const artikel = () => materialRepository.inventarSpeichern({ rolle: "material",
@@ -88,12 +88,12 @@ describe("MATERIAL · A13 — la decision sur un Vorschlag du radar", () => {
     const v = { key: "nach:" + a.id, titel: "Nachbestellen",
       aktion: { typ: "nachbestellen", artikelId: a.id } };
     await materialRepository.vorschlagEntscheiden({ vorschlag: v, status: "abgelehnt", wer: "Anna" });
-    await materialRepository.vorschlagEntscheiden({ vorschlag: v, status: "akzeptiert", wer: "Wilfrid" });
+    await materialRepository.vorschlagEntscheiden({ vorschlag: v, status: "akzeptiert", wer: "Proprietaire" });
     const alle = (await eintraege("vorschlag_entschieden")).filter((e) => e.ref === v.key);
     expect(alle.length, "la seconde decision a ecrase la premiere au lieu de s'ajouter").toBe(2);
     const zweite = alle.find((e) => e.nachher === "akzeptiert");
     expect(zweite.vorher, "on ne voit pas ce que la nouvelle decision remplace").toBe("abgelehnt");
-    expect(zweite.akteur).toBe("Wilfrid");
+    expect(zweite.akteur).toBe("Proprietaire");
   });
 });
 

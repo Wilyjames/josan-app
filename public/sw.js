@@ -35,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
+const MAX_ASSETS = 400; // 17.12.2026 : relevée à 400 sur ordre de la Chefin (écrans V2) ; avant : 140. 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 const BUILD_ASSETS = [] /*__BUILD_ASSETS__*/;   // audit2 perf P3 (10.11.2026) : les fichiers /assets/ de CE build, écrits au build (scripts/lib/ma-vorrat.mjs) — le ménage ne les retire qu'en dernier. Sans liste (dev, banc) : la règle d'avant, les plus anciens d'abord.
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max, behalten) {
@@ -109,6 +109,32 @@ async function sauber(res) {
   } catch { return res; }
 }
 
+// 11.11.2026 · PR-off-f-04 — UNE NOUVELLE COQUILLE N'ENTRE QU'AVEC LES FICHIERS QU'ELLE NOMME.
+// À l'installation d'une NOUVELLE version, `kernVorladen` remplaçait « / » et « /index.html » du cache commun par
+// la coquille neuve, qui nomme /assets/index-<neu>.js, /assets/index-<neu>.css … encore absents du cache : le réseau
+// tombé avant le rechargement, l'app rouverte disait « Die App startet nicht » alors que l'ancienne version,
+// complète, était sur l'appareil. Désormais, quand une coquille est déjà en cache, la neuve n'y entre qu'après que
+// chacun de ses /assets/ y est (téléchargé ici) ; sinon l'ancienne reste, et la page en ligne la remplacera
+// (`ablegen`). Première installation (aucune coquille) : inchangé.
+const SCHALE_URLS = new Set(["/", "/index.html"]);
+async function schaleDateienDa(c, res) {
+  try {
+    if (!res || typeof res.clone !== "function") return false;
+    const kopie = res.clone();
+    if (!kopie || typeof kopie.text !== "function") return false;   // corps illisible : on ne parie pas, l'ancienne reste
+    const html = await kopie.text();
+    const namen = [...new Set([...String(html).matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]))];
+    for (const f of namen) {
+      if (await c.match(f)) continue;
+      const r = await fetch(f);
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (!r || !r.ok || r.status === 206 || (/\.(js|mjs|css)$/i.test(f) && /text\/html/i.test(typ))) return false;
+      await c.put(f, await sauber(r));
+    }
+    return true;
+  } catch { return false; }
+}
+
 async function kernVorladen() {
   const fehlt = [];
   try {
@@ -116,7 +142,8 @@ async function kernVorladen() {
     for (const u of KERN) {
       try {
         const res = await fetch(u);
-        if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
+        if (res && res.ok && SCHALE_URLS.has(u) && await c.match(u) && !(await schaleDateienDa(c, res))) fehlt.push(u + " (alte Schale bleibt)");   // 11.11.2026 PR-off-f-04
+        else if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
     }
@@ -141,13 +168,23 @@ const VORRAT_FRIST_MS = 15000;   // échéance d'UN fichier
 // les fichiers restants sont nommés, rien n'est retiré, le prochain passage reprend où l'on s'est arrêté.
 const VORRAT_BUDGET_MS = 60000;
 // m-3 (relecture T1) : le vorrat ne retarde plus `install` ni donc `skipWaiting` — une mise à jour reste
-// immédiate (décision du 06.09 et Wilfrid le 14.10 : « quand on fait un update pendant que quelqu'un
+// immédiate (décision du 06.09 et Proprietaire le 14.10 : « quand on fait un update pendant que quelqu'un
 // travaille, ça le déconnecte », voir `activate`). Il part au premier `fetch` de la page servi par ce worker (FetchEvent.waitUntil le garde en
 // vie), après VORRAT_VERZUG_MS : le démarrage de la page passe d'abord, et les fichiers qu'elle a déjà
 // mis au cache ne sont pas retéléchargés. Pas dans `activate` : tant qu'il n'est pas résolu, les `fetch`
 // de la page attendent. Un passage incomplet est repris au plus tôt VORRAT_PAUSE_MS plus tard.
 const VORRAT_VERZUG_MS = 8000;
 const VORRAT_PAUSE_MS = 60000;
+// n-1 (G6, train 42) : REPLI si aucun GET de même origine n'arrive après l'activation.
+// Le vorrat part normalement au premier `fetch` de la page (vorratAnstossen). Une fenêtre déjà
+// chargée — sa page vient du cache HTTP, ses appels suivants vont à Supabase — peut ne plus
+// jamais demander de GET de même origine à CE worker : le vorrat ne partirait jamais. Passé
+// VORRAT_REPLI_MS sans un tel GET, `activate` le pousse lui-même.
+// Pourquoi hors du waitUntil d'`activate` : tant qu'il n'est pas résolu, les fetch de la page
+// attendent (même raison que m-3). Le repli est donc AU MIEUX — si le navigateur arrête le
+// worker avant l'échéance, rien n'est perdu : le prochain `fetch` reprend le travail.
+const VORRAT_REPLI_MS = 20000;
+let sahGleicheHerkunft = false;   // un GET de même origine a-t-il été servi depuis l'activation ?
 
 /** Décision pure — le vorrat peut-il partir ? */
 function vorratErlaubt(nav) {
@@ -195,6 +232,13 @@ function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzu
   return vorratLauf;
 }
 
+/** n-1 — pousse le vorrat si la page n'a demandé aucun GET de même origine. */
+function vorratRepliPlanen({ repliMs = VORRAT_REPLI_MS, anstossen = vorratAnstossen, sah = () => sahGleicheHerkunft } = {}) {
+  return new Promise((r) => setTimeout(r, repliMs))
+    .then(() => (sah() ? null : anstossen({ waitUntil() {} })))   // pas d'événement à prolonger : repli au mieux
+    .catch(() => null);   // m-1 : un repli qui lève ne fait jamais tomber le worker
+}
+
 // Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
 // Le marqueur distingue une vraie mise à jour de la toute première
 // installation, afin de ne recharger automatiquement que les fenêtres qui
@@ -229,8 +273,10 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await beschneideCache();
   seitLetztemSchnitt = 0;
   await self.clients.claim();
+  sahGleicheHerkunft = false;
+  try { vorratRepliPlanen(); } catch { /* n-1 : jamais au prix de l'activation */ }   // NON attendu : un waitUntil non résolu ferait attendre les fetch de la page
 
-  // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+  // 14.10.2026, Proprietaire : « quand on fait un update pendant que quelqu'un
   // travaille, ça le déconnecte ». `client.navigate` rechargeait CHAQUE fenêtre
   // à l'instant même, saisie en cours ou pas, renouvellement de jeton en vol ou
   // pas. Le worker ne recharge plus rien : il ANNONCE la nouvelle version, et
@@ -244,6 +290,13 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
     }
   }
 })()));
+
+// 11.11.2026 · PR-off-f-01 — LES VRAIES PAGES DE public/ NE SONT PAS LA COQUILLE.
+// `ablegen` range toute page fraîche AUSSI sous « /index.html » (la copie unique, 03.11). Or « Datenschutz »,
+// « Impressum » et « App installieren » (liens du pied de l'écran de connexion, même onglet) sont des fichiers
+// HTML à eux : copiés là, ils remplaçaient l'app hors ligne jusqu'au retour du réseau. Liste = les .html de
+// public/ (banc src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js : elle suit le dossier).
+const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html"]);
 
 // Savoir de quel build vient le Service Worker actif — utile le jour où un
 // poste se comporte autrement que les autres. `postMessage("build?")`.
@@ -284,7 +337,7 @@ self.addEventListener("push", (e) => {
   const opts = {
     body: d.text || "",
     icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    badge: "/badge-96.png",
     tag: d.tag || (d.id ? "josan-" + d.id : undefined),
     data: { url: d.url || "/" },
     // kritisch (§5 : accusé obligatoire) reste affiché jusqu'à interaction.
@@ -391,6 +444,7 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
+  sahGleicheHerkunft = true;   // n-1 : la page parle à ce worker, le repli d'`activate` n'a plus à pousser
   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
   // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était
   // tombé DANS le commentaire de la ligne précédente et ne tournait pas.
@@ -403,7 +457,7 @@ self.addEventListener("fetch", (e) => {
   // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
   const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
   try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
-  // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
+  // 02.09.2026 — décision de Proprietaire, les 245 : la garde `fehlgeleitet`
   // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
   // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
   // qui était demandé n'a rien à faire dans le cache » — et le repli hors
@@ -456,7 +510,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         // 03.11.2026 (Inhaber, Safari) : jede frische Seite wird AUCH die eine Kopie /index.html, aus der
         // ausCache Seiten liefert — nie mehr die alte Seite einer Adresse (/ma/plan …) nach einem Deploy.
-        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html") { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }
+        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html" && !EIGENE_SEITEN.has(url.pathname)) { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }   // 11.11.2026 PR-off-f-01 : une vraie page de public/ (Datenschutz…) n'est pas la coquille
         // Le cache reste borné même sans nouvelle activation (un onglet
         // resté ouvert des semaines télécharge, lui aussi, sans fin).
         if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }

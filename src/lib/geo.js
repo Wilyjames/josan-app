@@ -282,7 +282,7 @@ export async function geoCacheVorladen(adressen){
   return n;}
 
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
+//  SIM5 · 23.10.2026 — ORDRE DE PROPRIETAIRE (ses mots) : « si on ecrit par exemple
 //  darmstadt hbf (le systeme doit connaitre l adresse en cherchant sur le
 //  net).. si on ecrit fulda hbf.. le systeme cherche l adresse tout seule..
 //  bref le systeme doit etre capable de tirer l adresse de ce qui est ecrit ».
@@ -408,29 +408,29 @@ export async function distanceKm(start,ziel){
   const B=await geocode(ziel);if(!B)return null;
   return routeKm(A,B);}
 
-// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
-// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
-// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
-// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
-export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
-export function ortVon(s){
-  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
-  let c=parts.length?parts[parts.length-1]:clean(s);
-  c=c.replace(/\b\d{5}\b/g,"").trim();
-  return c.toLowerCase();
-}
-export function naehe(maAddr,bAddr){
-  const p1=plzVon(maAddr),p2=plzVon(bAddr);
-  if(p1&&p2){
-    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
-    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
-    return{stufe:"fern",grund:""};
-  }
-  const o1=ortVon(maAddr),o2=ortVon(bAddr);
-  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
-  return{stufe:null,grund:""};
-}
-export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
+// ---- Proximité SYNCHRONE (sans réseau) : DÉPLACÉE mot pour mot dans geoNaehe.js (T40 voie B :
+// la règle l'importe sans tirer le magasin ni le réseau). Réexportée ici : les importeurs de geo.js
+// ne changent pas. ----
+export { plzVon, ortVon, naehe, NAEHE_BONUS } from "./geoNaehe.js";
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 // ---- Vérification d'adresse RÉELLE (Wortlaut 47.3, cahier §7) ----
 // « adresses allemandes réelles vérifiées » : l'adresse se contrôle contre
@@ -456,3 +456,31 @@ export async function adressePruefen(adresse){
 // declaree inconnue (`grund === null`, ou une source a REPONDU : delta C, n°140 — Nominatim muet et Photon
 // « FR » ne rouvre pas la frontière). Seul le silence de TOUTES les sources continue comme hors ligne.
 export const adresseBlockiert=(r)=>!r||r.status==="leer"||(r.status!=="geprueft"&&(!r.grund||!!r.beantwortet));
+
+// ============================================================
+//  15.11.2026 · HOTFIX LENTEUR (Kraftstoff › Verbrauch / Bericht) — LES
+//  DISTANCES D'UNE LISTE DE TRAJETS SE PRÉPARENT EN DEUX LECTURES GROUPÉES.
+//  `distanceKm(von, nach)` lit, à la file : le cache de l'adresse de départ,
+//  celui de l'arrivée, puis celui de la route — trois allers-retours par
+//  trajet, N trajets = 3 N allers-retours l'un derrière l'autre.
+//  `distanzenVorladen(paare)` lit d'abord TOUTES les adresses en une fois
+//  (`geoCacheVorladen`), puis TOUTES les routes dont les deux bouts sont
+//  connus en une fois : `distanceKm` répond ensuite depuis la mémoire.
+//  Rien d'autre ne change : ce qui manque au cache suit le chemin d'avant
+//  (lecture, puis sources externes), et un échec ici se tait.
+//  Rend le nombre de routes trouvées au cache.
+// ============================================================
+export async function distanzenVorladen(paare){
+  const liste=(paare||[]).filter((p)=>Array.isArray(p)&&clean(p[0])&&clean(p[1]));
+  if(!liste.length)return 0;
+  try{await geoCacheVorladen(liste.flat());}catch{/* le chemin d'avant */}
+  const keys=[];
+  for(const [von,nach] of liste){
+    const a=GEO[await cacheSchluessel("geo:",slug(clean(von)))],b=GEO[await cacheSchluessel("geo:",slug(clean(nach)))];
+    if(!a||!b||typeof a.lat!=="number"||typeof a.lon!=="number"||typeof b.lat!=="number"||typeof b.lon!=="number")continue;
+    const k=await cacheSchluessel("route:",`${a.lat.toFixed(4)},${a.lon.toFixed(4)}_${b.lat.toFixed(4)},${b.lon.toFixed(4)}`);
+    if(GEO[k]===undefined&&!keys.includes(k))keys.push(k);}
+  if(!keys.length)return 0;
+  let werte;try{werte=(await sGetViele(keys,undefined))||{};}catch{return 0;}
+  let n=0;for(const k of keys){const v=werte[k];if(v!==undefined&&v!==null){GEO[k]=v;n++;}}
+  return n;}

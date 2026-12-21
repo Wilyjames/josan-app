@@ -29,7 +29,7 @@ fait pas une.
 
 La ligne `Co-Authored-By` d'un commit nomme le modèle qui a écrit ce commit.
 C'est une **trace**, pas une déclaration d'intention : elle dit ce qui a
-tourné, jamais ce que Wilfrid croyait lancer. La seconde moitié de la clause
+tourné, jamais ce que Proprietaire croyait lancer. La seconde moitié de la clause
 548 (« je sais ce que je lance avec chacun ») n'est donc pas prouvée ici, et
 ce dossier ne prétend pas le contraire : il rend la trace, qui est justement
 ce qu'il faut pour le savoir après coup.
@@ -74,12 +74,12 @@ Opus 5.5 sont postérieurs à l'entrée de la clause, tous du 12.10, de 12 h 18 
 
 Ils appartiennent tous à une seule et même fenêtre, celle du guichet de
 production (Bestaetigungen de l'Einsatzleitung, plan de la semaine en image,
-WhatsApp), qui travaille sous l'ordre direct de Wilfrid et hors du LAUF 4.
+WhatsApp), qui travaille sous l'ordre direct de Proprietaire et hors du LAUF 4.
 **Aucun lot du LAUF 4 n'a écrit en 5.5 après la clause.** Les 112 autres
 commits en 5.5 sont antérieurs au seuil et ne sont pas en cause ; une partie
 est de ma propre main, avant que la clause existe.
 
-Ce n'est pas à moi de trancher : la clause est de Wilfrid, la fenêtre du
+Ce n'est pas à moi de trancher : la clause est de Proprietaire, la fenêtre du
 guichet est à lui, et je ne sais pas sur quel modèle il l'a lancée ni s'il
 l'entendait couverte par 548. Le fait est posé ici pour qu'il le voie.
 
@@ -87,7 +87,7 @@ l'entendait couverte par 548. Le fait est posé ici pour qu'il le voie.
 les trains du soir de la fenêtre de coordination. La clause 548 interdit
 nommément « 5.5 » et nomme Sonnet 5 et Opus 5 ; elle ne dit rien de Fable 5.
 L'outil le range donc à part, par son nom, sans le traiter comme une
-infraction. À Wilfrid de dire si la liste de 548 est fermée.
+infraction. À Proprietaire de dire si la liste de 548 est fermée.
 
 ## À refaire
 

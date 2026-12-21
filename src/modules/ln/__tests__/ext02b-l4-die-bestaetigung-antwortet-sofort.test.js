@@ -16,12 +16,9 @@
 //  mesure lit la source, comme S158-4 pour les gestes du même hook.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
+import { lmvQuelle } from "./_ln-struktur-a.js";
 
-const SRC = fs.readFileSync(path.resolve(process.cwd(),
-  "src/modules/ln/components/LnManagementView.jsx"), "utf8");
+const SRC = lmvQuelle();   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 function knopf(anker) {
   const i = SRC.indexOf(`data-anker="${anker}"`);

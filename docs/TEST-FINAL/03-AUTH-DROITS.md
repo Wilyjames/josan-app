@@ -7,9 +7,9 @@ joue donc sur trois plans : le menu, l'URL, la requête.
 
 ---
 
-## B.1 — Authentification (§17) — exécutés par Wilfrid
+## B.1 — Authentification (§17) — exécutés par Proprietaire
 
-Je ne crée pas de compte et je ne saisis pas de mot de passe. Wilfrid exécute,
+Je ne crée pas de compte et je ne saisis pas de mot de passe. Proprietaire exécute,
 je mesure et je juge.
 
 ### TF-099 — Connexion valide
@@ -166,7 +166,7 @@ est lu par tous les profils qui ont `plan` en lecture — ce n'est pas une fuite
 **SOLL** — relever : `rls_aktiv`, le nombre de policies, le résultat d'une sonde
 anonyme externe, et l'état de `anon_darf_lesen` / `anon_darf_schreiben`. Le
 diagnostic du 07.08 disait : RLS active, 1 policy, sonde anonyme `Content-Range: */0`,
-mais les droits de table `anon` encore à `true`. **Décision attendue de Wilfrid** :
+mais les droits de table `anon` encore à `true`. **Décision attendue de Proprietaire** :
 appliquer la ligne `revoke`, ou l'assumer par écrit.
 
 ### TF-146 — Le compte désactivé et l'API

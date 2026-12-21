@@ -8,7 +8,7 @@
 //  les clés d'interface (`josan:navigation`, miroirs `spiegel:*`) sont admises.
 //  Sortie 1 si une vue écrit.
 // ============================================================
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 
 const arg = process.argv.slice(2);
 const url = arg.includes("--url") ? arg[arg.indexOf("--url") + 1] : "http://localhost:5199";

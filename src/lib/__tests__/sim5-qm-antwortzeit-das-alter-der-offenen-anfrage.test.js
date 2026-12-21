@@ -3,7 +3,7 @@
 //
 //  LE SOLL, vérifié au texte primaire : `CONSIGNES-SIM5.md:278`, branche
 //  `origin/sim5/kampagne`, 22.10 à 21 h 05 (heure réelle) — réponse de
-//  Wilfrid à la question (1) d'O6, ses mots :
+//  Proprietaire à la question (1) d'O6, ses mots :
 //    « nn il ne decident rien mais il dois lire pour pouvoir voir ce qui
 //      n a pas ete vite repondu et pointer cela pour que ca soit
 //      rapidemnt fait »

@@ -27,7 +27,7 @@ import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -48,7 +48,7 @@ function ligneGeprueft(neu, name) {
 }
 
 // Un permis largement valable : sans lui, la moitié des portes du module
-// refuse avant même d'écrire (décision Wilfrid 07.08, JOSAN-P1-033).
+// refuse avant même d'écrire (décision Proprietaire 07.08, JOSAN-P1-033).
 const SCHEIN = { klasse: "B", nummer: "PB-FS-9", gueltigBis: "2032-12-31" };
 
 describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'avait pas joués", () => {
@@ -58,7 +58,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
 
     const pose = await gespielt(() => fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: f.id, mitarbeiterId: "ma-9", mitarbeiterName: "Anna",
-      von: "2026-09-01", bis: "2026-09-30", akteur: "Wilfrid" }));
+      von: "2026-09-01", bis: "2026-09-30", akteur: "Proprietaire" }));
     ligneGeprueft(pose.neu, "zuordnungPeriodeSpeichern");
     // la porte rend { fahrzeugId, mitarbeiterId } : l'id de la période se lit
     // dans le magasin, là où l'écran la lit lui aussi.
@@ -114,7 +114,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
     const f = await fuhrparkRepository.speichern({ kennzeichen: "PB-RE-5", typ: "auto" });
     const d = await fuhrparkRepository.fahrzeugDokumentAnlegen(
       { fahrzeugId: f.id, art: "schein", titel: "Fahrzeugschein",
-        dateiId: "d-9", dateiName: "schein.pdf", wer: "Wilfrid" });
+        dateiId: "d-9", dateiName: "schein.pdf", wer: "Proprietaire" });
     const id = d && (d.id || (d.dokument || {}).id);
     const weg = await gespielt(() => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: id, grund: "Banc: geprüfte Löschung" }));
     ligneGeprueft(weg.neu, "fahrzeugDokumentLoeschen");
@@ -144,13 +144,13 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
     await fuhrparkRepository.fuehrerscheinSetzen("ma-9", SCHEIN);
     await fuhrparkRepository.fuehrerscheinSetzen("ma-8", SCHEIN);
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-9",
-      mitarbeiterName: "Anna", von: "2026-10-01", bis: "2026-10-31", akteur: "Wilfrid" });
+      mitarbeiterName: "Anna", von: "2026-10-01", bis: "2026-10-31", akteur: "Proprietaire" });
     const vor = (await verlaufListe()).length;
     // même voiture, même créneau, un AUTRE conducteur, SANS motif : le dossier
     // R12 §IV exige le refus (« UNE gagne avec motif pour l'autre »).
     await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id,
       mitarbeiterId: "ma-8", mitarbeiterName: "Boris", von: "2026-10-05", bis: "2026-10-20",
-      akteur: "Wilfrid" })).rejects.toThrow();
+      akteur: "Proprietaire" })).rejects.toThrow();
     expect((await verlaufListe()).length, "un refus a laissé une ligne").toBe(vor);
   });
 });

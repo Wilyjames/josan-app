@@ -3,7 +3,7 @@
 //  SURVIVRE À CE QU'IL CONSIGNE.
 //
 //  LE FAIT, MESURÉ EN PRODUCTION PAR LES UTILISATEURS. Le 22.10.2026 entre
-//  14:42 et 14:47 UTC, cinq suppressions de Baustelle ont échoué — Wilfrid
+//  14:42 et 14:47 UTC, cinq suppressions de Baustelle ont échoué — Proprietaire
 //  quatre fois, t.yaffo une fois — avec le même motif :
 //    insert or update on table "baustellen_loeschungen" violates foreign key
 //    constraint "baustellen_loeschungen_baustelle_id_fkey"
@@ -39,8 +39,9 @@
 //  Données inventées : « P-FK-PROD-… ». Joué seul, --maxWorkers=1.
 //
 //  Écrit par O4 — périmètre étendu par écrit au §0 bis le 22.10 à 22 h 02
-//  (délégation de Wilfrid, pour ce seul ordre, sur sim5/korrektur-o4).
+//  (délégation de Proprietaire, pour ce seul ordre, sur sim5/korrektur-o4).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -110,7 +111,7 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");

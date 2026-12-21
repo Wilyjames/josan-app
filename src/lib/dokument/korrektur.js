@@ -1,7 +1,7 @@
 // ============================================================
 //  LA CORRECTION À LA MAIN DU LEISTUNGSNACHWEIS — 30.09.2026 · Wortlaut 263 ②.
 //
-//  CE QUE WILFRID A DIT : « apres le leistungsnachweis soit vorbeireiten dans
+//  CE QUE PROPRIETAIRE A DIT : « apres le leistungsnachweis soit vorbeireiten dans
 //  l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a
 //  qui de droit ) peut le modifier manuellement ou l ajuster selon la realite
 //  sur le terrain », puis « une fois que le leistungsnachweis a ete vorbereitet
@@ -47,7 +47,7 @@ import { istLnwVorlage } from "../lnwVordruck.js";
 import { normGabarit } from "./pdf.js";
 import {
   normDokument, dokumentFeld, dokumentZelle, refus,
-  istEingefroren, inhaltGesperrt, F2_SCHICHTEN,
+  istEingefroren, inhaltGesperrt, F2_SCHICHTEN, zeilenIndex,
 } from "./objekt.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -235,7 +235,7 @@ export function korrekturPruefenAlle(gabarit, dokument, aenderungen) {
     const f = txt(a.feld);
     const k = darfZelleAendern(gabarit, t, f);
     if (k) return { refus: k };
-    const i = Number(a.zeile);
+    const i = zeilenIndex(a.zeile); if (i === null) return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: a.zeile === undefined ? null : a.zeile }) }; // n°48, fin de fichier
     const z = dokumentZelle(d, t, i, f);
     if (z.leer) return { refus: refus("leerzeile_bleibt_leer", { tabelle: t, zeile: i }) };
     const alt = z.bekannt ? String(z.wert) : (z.frei ? "" : null);
@@ -256,3 +256,23 @@ export const korrekturHerkunft = Object.freeze({
 /** Témoin : la couche employée ici est bien l'une des trois de F2. Un jour où
  *  `F2_SCHICHTEN` changerait, ce fichier le dirait au premier banc. */
 export const KORREKTUR_SCHICHT_GUELTIG = F2_SCHICHTEN.includes(KORREKTUR_SCHICHT);
+
+// korrekturPruefenAlle — note du n°48 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°48 — LA LIGNE D'UN ORDRE DE CORRECTION.
+//
+//  Ceci lisait `Number(a.zeile)`. Or `Number("")`, `Number(null)`,
+//  `Number(false)` et `Number([])` valent **0** : un ordre qui ne nommait PAS
+//  sa ligne corrigeait la PREMIÈRE ligne de la feuille, sans un mot. Et c'est
+//  une forme que ce module invite lui-même, puisque `art` est déduit de la
+//  présence de `tabelle` : `{ tabelle, feld, wert }` est un ordre complet à ses
+//  yeux. Mesuré sur un vrai FWD : « von = 07:30 » sans ligne écrivait les
+//  heures de la ligne 0 — un salarié nommé, sur une feuille qui part chez le
+//  donneur d'ordre. §6.1 (« un PDF déjà transmis reste retrouvable tel qu'il
+//  est parti ») ne protège rien si la version suivante tire la mauvaise ligne.
+//
+//  Le juge est `zeilenIndex` (`objekt.js`) : UN SEUL corps pour les deux
+//  lectures de la maison — celle qui prépare le lot (ici) et celle qui écrit
+//  (`zelleSetzen`). Le refus porte le code que la maison a déjà : pas de texte
+//  neuf, pas d'interrupteur AUS — un ordre sans ligne n'a jamais été un droit.
+// ------------------------------------------------------------

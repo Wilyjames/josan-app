@@ -1,0 +1,18 @@
+/* ============================================================
+   M9 (29.11.2026) — LES LISTES « Gilt für » ET « Quelle » DU FORMULAIRE « Lehre festhalten » (ErfahrungAbschnitt.jsx).
+   PORTÉE : les `label.kp-a-kopf.erf-wahl` de ces deux listes (une par option). `erf-wahl` n'est posée que là :
+   le `.kp-a-kopf` du Kompass (un <div>) et les autres écrans ne bougent pas, et styles.js n'est pas touché.
+   POURQUOI : trois règles de la maison posent `display:inline-flex` sur toute <label> qui porte un rond ou une case :
+     · styles.js, sous 820 px (à la souris aussi) ou au pouce en paysage : `label:has(> input[type=checkbox|radio])`, 0,1,2 ;
+     · styles/bueroEcrans.js:57, au pouce (pointer:coarse) : `.shell label:has(>input[type=checkbox|radio])`, 0,2,2 ;
+     · styles/tablet.js:48, tablette : `:is(<écrans>) label:has(> input[type=…])`, 0,2,2.
+   Elles battaient `.kp-a-kopf{display:flex;flex-wrap:wrap}` (0,1,0) : au téléphone, deux options côte à côte, et le
+   libellé long partait sous la case, à gauche. Le sélecteur d'ici, `label.kp-a-kopf.erf-wahl:has(> input[type])`,
+   vaut 0,3,2 et les bat toutes, au pouce comme à la souris (même méthode que kraftstoff/components/belegWahl.css) :
+   ① UNE option par ligne (grille en bloc, pleine largeur ; le parent .kp-vertagt-box reste tel quel) ;
+   ② la case à côté de son texte, qui passe à la ligne DANS sa colonne (minmax(0,1fr)), la case au milieu du bloc ;
+   ③ 44 px de haut au moins, la loi du pouce.
+   ============================================================ */
+label.kp-a-kopf.erf-wahl:has(> input[type]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--sp-2,8px);min-height:44px;margin:0;width:100%;box-sizing:border-box;cursor:pointer}
+label.kp-a-kopf.erf-wahl:has(> input[type]) > input{margin:0}
+label.kp-a-kopf.erf-wahl:has(> input[type]) > span{min-width:0;overflow-wrap:anywhere}

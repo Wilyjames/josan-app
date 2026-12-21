@@ -120,7 +120,7 @@ describe("(d) les cloisonnements décidés tiennent", () => {
 
   // DÉCISION DU 11.08 — la Lohnbuchhaltung rejoint la liste.
   //
-  // Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+  // Proprietaire : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
   // manager ». Le titre du test disait « ceux qui planifient ou surveillent » ;
   // la Lohnbuchhaltung ne fait ni l'un ni l'autre — elle PAIE, et le constat
   // de Durchführung commande la paie. C'est une quatrième raison d'être là,

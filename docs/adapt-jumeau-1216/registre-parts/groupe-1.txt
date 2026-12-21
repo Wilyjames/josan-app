@@ -1,0 +1,10 @@
+src/lib/ketten/repository.js
+src/lib/zwilling/ablaufNetz.js
+src/lib/zwilling/katalog.js
+src/lib/zwilling/reglerSimulation.js
+src/modules/planspiel1215/host/quellen.js
+src/modules/planspiel1215/host/quellenLeser.js
+src/modules/planspiel1215/lesen/ablaeufe.js
+src/modules/planspiel1215/lesen/geschichten.js
+src/modules/planspiel1215/lesen/laeuft.js
+src/modules/signale1216/anbindung.js

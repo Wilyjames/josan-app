@@ -23,7 +23,7 @@
  *  exige l'égalité. */
 export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung",
   // 27.10.2026 — sans montants par personne pour qui n'a pas lohn.betraege_lesen (20261027040400)
-  "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
+  "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss", "state:lohnfreigabe",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)  + L-D7 v2 13.11.2026 : Freigabe sans Brutto sans lohn.freigabe_brutto_lesen (20261113433000)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
   // notation-brett 07.11.2026 — Schwarzes Brett : sa Zielgruppe, sa signature (20261107132600)
@@ -35,7 +35,7 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180600)
   "state:msgs", "state:material", "state:anwesen", "state:ln", "state:psaq", "state:fahrgemeinschaften", "plan:week:*",
   // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
-  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // 12.11.2026 — Unterkunft : le MA ne lit que ses signalements (20261113432590)
   // Hotfix 03.11.2026 — Tankbeleg-Zuordnung : die Dispo liest die Zeile, der MA nur seine Belege (20261103160000)
   "state:tankbelegzuordnung",
   // LAUF 4 ln-l123 L-2 — Kanal SAKRA, LN-Klärung, LN-Anfragen : le MA lit ce qui le regarde (20261107192600)
@@ -48,10 +48,10 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung",
   // doku-mineurs D-3 07.11.2026 — l'archive de la Dokumentation sans les entrées avec montants (20261107115200)
   "state:dokumentationen"]);
-import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js"; import { eigenEintragRuf, eigenEintragRefus } from "./kvEigenEintrag.js";   // SANS COLLISION 1 (10.11.2026) · LOT B (11.11.2026)
+import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js"; import { buerotageAnzeigeAn, BUERO_KEY } from "./buerotageAnzeige.js"; import { eigenEintragRuf, eigenEintragRefus } from "./kvEigenEintrag.js";   // SANS COLLISION 1 (10.11.2026) · LOT B (11.11.2026)
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);
-  return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
+  return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)) || (g === BUERO_KEY && buerotageAnzeigeAn()); };   // T45.3 P60 (b) : state:buero (part « ma », 20261119100100) lu en part SEULEMENT sous ma:buerotage_anzeige AN ; AUS = la lecture d'aujourd'hui
 
 const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
 /** Das Bündel war dem Server zu schwer (statement timeout, 5xx) : stückeln statt aufgeben. */
@@ -59,13 +59,13 @@ const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500,
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
-  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map();   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
+  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map(); const leer = new Set(); const sichtbar = new Set();   // Q11 (13.12.2026) : + « ligne vue LISIBLE » — sans elle, une clé encore inconnue part avec la part anticipée   // M3.perf-double (12.11.2026) : + « part constatée VIDE » — la prochaine lecture fait partir la part AVEC la ligne (prise seulement si la ligne revient absente)   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
   const k = (konto, key) => String(konto || "") + "|" + key;
   return {
-    merken: (konto, key, teil) => { gelesen.add(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
+    merken: (konto, key, teil) => { gelesen.add(k(konto, key)); leer.delete(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
     hat: (konto, key) => gelesen.has(k(konto, key)), basis: (konto, key, v) => basisNehmen(basis, k(konto, key), v), geschrieben: (konto, key, json, v) => basisGeschrieben(basis, k(konto, key), json, v),
-    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); },
-    verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); },
+    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); leer.delete(k(konto, key)); }, leer: (konto, key) => leer.has(k(konto, key)), leerMerken: (konto, key) => { if (leer.size > 500) leer.clear(); leer.add(k(konto, key)); },   // M3.perf-double : ne change rien de ce qui est lu, seulement QUAND la part part
+    verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); }, sichtbar: (konto, key) => sichtbar.has(k(konto, key)), sichtbarMerken: (konto, key) => { if (sichtbar.size > 500) sichtbar.clear(); sichtbar.add(k(konto, key)); },
   };
 }
 
@@ -109,10 +109,10 @@ function teilAusAntwort(key, data) {
 export const EIGEN_VIELE_MAX = 64;
 let vieleFehlt = false;
 export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitStatus = (e) => e, einzeln = (k) => eigenLesen(client, k, { abbruch, mitStatus }), vorab = null } = {}) {
-  const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
+  let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
   const aus = {};
   if (!liste.length || !client || typeof client.rpc !== "function") return aus;
-  if (vorab) { const v = await vorab.nehmen(liste); if (v) return v; }   // AUD-D20-G5-003 : la part lue AVEC les lignes (lib/eigenVorab.js) ; non couverte ou en échec → ci-dessous, comme avant
+  if (vorab) { const gedeckt = typeof vorab.deckt === "function" ? liste.filter((k) => vorab.deckt(k)) : liste; const v = gedeckt.length ? await vorab.nehmen(gedeckt) : null; if (v) { Object.assign(aus, v); liste = liste.filter((k) => !gedeckt.includes(k)); if (!liste.length) return aus; } }   // M3.perf-double (12.11.2026) : la part anticipée est prise pour les clés qu'elle couvre ; seules les AUTRES sont lues ici (avant : tout le lot relu dès qu'une clé manquait)   // AUD-D20-G5-003 : la part lue AVEC les lignes (lib/eigenVorab.js) ; non couverte ou en échec → ci-dessous, comme avant
   const alleEinzeln = async (l) => { await Promise.all(l.map(async (k) => { aus[k] = await einzeln(k); })); return aus; };
   if (vieleFehlt) return alleEinzeln(liste);
   const teile = [];
@@ -167,7 +167,7 @@ export async function eigenSchreiben(client, key, json, erwartung, { mitStatus =
     throw mitStatus(error, status);
   }
   if (streng && merk && data && data.unveraendert === true) { const b = merk.basis(konto, key, v);   // P044-1 (11.11.2026) : « unveraendert » sur une valeur qui N'EST PAS la part lue = rien n'a été écrit — jamais un succès, et la mémoire ne retient pas l'envoi
-    if (b != null && !gleicherWert(b, json)) { const f = new Error("Nicht gespeichert: " + key + " — der Server hat die Änderung nicht übernommen. Bitte erneut speichern."); f.nichtUebernommen = true; throw f; } }
+    if (b != null && !gleicherWert(b, json)) { const f = new Error("Nicht gespeichert — der Server hat die Änderung nicht übernommen. Bitte erneut speichern."); f.nichtUebernommen = true; f.schluessel = key; try { console.warn("[nicht uebernommen]", key); } catch { /* console absente */ } throw f; } }   // n°203 (21.11) : la clé reste sur l'erreur et à la console, plus à l'écran
   return fertig({ version: data && data.eintrag === true ? v : data && data.version != null ? Number(data.version) : null });   // LOT B : « eintrag » = écrit dans la part de MAINTENANT (autre chose que l'envoi) → l'écran reste daté de SA version lue : le geste suivant repasse par la fusion par ligne, et une ancienne porte le refuserait (PT409) au lieu de prendre un envoi périmé
 }
 

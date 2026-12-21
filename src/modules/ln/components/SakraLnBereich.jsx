@@ -9,15 +9,15 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
 // Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
 // la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// 23.10.2026 · Wortlaut de Proprietaire — « uniquement et exclusivement en pdf ».
 // L'autorite du format est unique ; cet ecran ne recopie pas la regle.
-import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js";   /* P75 · QCM D9 (ln:foto_pdf) */
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -26,14 +26,14 @@ import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
-import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
-import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
+import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An, suiviZeitraum } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
-export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
+export default function SakraLnBereich({ data, name, toast, onSync, onZurueck, nurLesen = false, antraege = null }) {
   const { laedt, eintraege, nichtMoeglich = [], bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync, antraege });   // E5 4b : les Anträge du salarié, comme « Heute »
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
@@ -79,8 +79,8 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       // glisser-deposer et un sélecteur de téléphone passent à côté de lui.
       // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
       // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
-      await nurPdfPruefen(fs);
-      const ein = await einreichen(ziel, fs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
+      const pdfs = await lnFotosAlsPdf(fs); await nurPdfPruefen(pdfs);   // P75 · QCM D9 : sous AN ln:foto_pdf, une photo devient PDF avant ; AUS : fs tel quel
+      const ein = await einreichen(ziel, pdfs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
       toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
         : tt("Leistungsnachweis hochgeladen — danke!"));
@@ -127,7 +127,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         eintrag.baustelle || tt("Schicht"),
         namen.length ? namen.join(" · ") : (eintrag.fname || tt("Datei")),
         zeit && zeit.von
-          ? `${tt("Zeitraum")}: ${zeit.von} → ${zeit.bis || zeit.von}`
+          ? `${tt("Zeitraum")}: ${suiviZeitraum(zeit)}`
           : (eintrag.dd ? `${tt(DAYS_S[eintrag.d])} ${dateLabel(eintrag.dd)}` : ""),
       ].filter(Boolean).join(" · "),
       details: tt("Dieser Schritt ist unwiderruflich."),
@@ -145,7 +145,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     else toast && toast(tt("Upload entfernt"));
   };
 
-  return (
+  return lnSuiviV2An() ? <SakraLnSuivi laedt={laedt} eintraege={eintraege} nichtMoeglich={nichtMoeglich} busy={busy} nurLesen={nurLesen} zr={zr} setZr={setZr} zeitraumVon={zeitraumVon} hochladen={hochladen} zuruecknehmen={zuruecknehmen} oeffnen={oeffnen} onZurueck={onZurueck} regel={LN_EINHEIT_REGEL} hinweis={lnFotoPdfAn() ? tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei oder als Foto hoch — ein Foto wird auf dem Gerät in ein PDF umgewandelt; das LN-Management prüft und hakt den LN auf der Baustelle ab.") : tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")} leer={<LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div></LeerOderFehlerSchalter>} datei={<input ref={fileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} multiple style={{ display: "none" }} onChange={dateiWaehlen} />} vorschau={ansicht.datei && <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />} /> : (   /* HF21 (17.11.2026) : le suivi v2 sous ui:ma_ln_suivi_v2 — mêmes données, mêmes gestes ; éteinte, l'écran ci-dessous, mot pour mot */
     <div className="kf-bereich">
       <div className="kf-head no-print">
         {onZurueck && <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück zu den Anträgen")}</button>}
@@ -170,7 +170,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       <div className="kf-liste">
         {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
         {!laedt && !eintraege.length &&
-          <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
+          <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div></LeerOderFehlerSchalter>}
 
         {sakraLnGruppen(eintraege).map((g) => <section key={g.key} className="kf-gruppe" data-anker="ln-sakra.periode"><div className="kf-gruppe-h fns"><b>🛠 {g.baustelle || tt("Schicht")}</b> · {sakraLnGruppenTitel(g)} · {g.eintraege.length} {tt(g.eintraege.length === 1 ? "Schicht" : "Schichten")}{g.offen ? ` · ${g.offen} ${tt("offen")}` : ""}</div>{g.eintraege.map((e) => {   // AUD-D08-418 (05.11.2026) : un Nachweis je Baustelle und Zeitraum — le groupe dit la période, chaque carte garde son geste
           const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
@@ -212,13 +212,13 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: sakraZeitraum(e, { ...(s2[e.key] || {}), bis: ev.target.value }) || {} }))}/>
-                  {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
+                  {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {suiviZeitraum(e.rec.zeitraum)})</span>}
                 </div>}
 
               {/* n°207 : une journée éteinte SANS qu'il y ait touché doit dire
                   par quoi. Sinon il croit à un oubli de l'app — ou redépose. */}
               {e.gedecktVon && e.rec && e.rec.zeitraum &&
-                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</div>}
+                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({suiviZeitraum(e.rec.zeitraum)})</div>}
 
               {/* Actions selon statut */}
               <div className="kf-item-z no-print">
@@ -246,14 +246,14 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         })}</section>)}
       </div>
 
-      {/* 07.11 « ln-nur-bestaetigt » (Wilfrid, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
+      {/* 07.11 « ln-nur-bestaetigt » (Proprietaire, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
           ET bestätigt. Les autres se DISENT, avec leur raison — jamais un bouton qui échoue. */}
       {!laedt && nichtMoeglich.length > 0 &&
         <section className="kf-gruppe" data-anker="ln-sakra.nicht-moeglich">
           <div className="kf-gruppe-h fns"><b>⛔ {tt("Nicht möglich")}</b> · {nichtMoeglich.length} {tt(nichtMoeglich.length === 1 ? "Schicht" : "Schichten")}</div>
           {nichtMoeglich.map((n) => (
             <div key={n.key} className="kf-item grau" data-anker={"ln-sakra.nicht-moeglich." + n.grund}>
-              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{n.datum}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
+              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{anzeigeTag(n.datum)}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
               <div className="fns">{tt(n.text)}</div>
             </div>
           ))}
@@ -263,16 +263,16 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
           23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en
           pdf ». L'`accept` vient de l'autorité du format, il ne se réécrit
           pas ici ; il ne garde rien non plus (`dateiWaehlen` garde). */}
-      <input ref={fileRef} type="file" accept={PDF_ACCEPT} multiple
+      <input ref={fileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} multiple
         style={{ display: "none" }} onChange={dateiWaehlen} />
 
       <div className="hint">
-        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
+        {lnFotoPdfAn() ? tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei oder als Foto hoch — ein Foto wird auf dem Gerät in ein PDF umgewandelt; das LN-Management prüft und hakt den LN auf der Baustelle ab.") : tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
       </div>
 
-      {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et
-          tous les Sakras de l'entreprise (Wortlaut §14). */}
-      <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
+      {/* 18.11.2026 (propriétaire) : « l'ancien Sakra-Kanal ici doit être complètement effacé — celui qui
+          doit être fonctionnel, c'est celui de Team ». Le canal vit dans Team › Chats ; aucune donnée touchée. */}
+
 
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}

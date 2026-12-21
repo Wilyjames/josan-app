@@ -162,10 +162,29 @@ describe("KONF2 · S06 ① la cause mesurée : le jour existe, l'équipe non", (
 describe("KONF2 · S06 ② l'écran qui rendait 0 ligne", () => {
   const APP = sansCommentaires(join("legacy", "App.jsx"));
   const debut = APP.indexOf("function LNView(");
-  const LNVIEW = APP.slice(debut, APP.indexOf("function SpeicherView(", debut));
+  // TRAIN 41, 14.11.2026 — POURQUOI CETTE FENÊTRE A CHANGÉ DE BORNE DROITE.
+  // Elle finissait sur `indexOf("function SpeicherView(")`. Le commit bf3d9a1ad9 (« t41 5C-R1 ·
+  // VERLAUF », bloc App.jsx l.14839–14976) a SORTI SpeicherView d'App.jsx : la l.14839 est
+  // maintenant `import { SpeicherView } from "../modules/dateien/SpeicherView.jsx"`, et la chaîne
+  // `function SpeicherView(` n'existe plus nulle part dans le fichier. `indexOf` rendait donc -1,
+  // et `slice(debut, -1)` étendait la fenêtre de LNView JUSQU'À LA FIN DU FICHIER : 343 076
+  // caractères au lieu de 20 627, seize fois trop. Le rouge visible était `repariert③` (deux
+  // occurrences de `r.baustelle` / `r.datum` ramassées aux l.15194 et 15581, loin de LNView) ;
+  // le vrai danger était muet — les assertions POSITIVES de ce banc balayaient tout App.jsx
+  // après LNView et pouvaient être vertes sur du code étranger.
+  // La borne droite est donc retrouvée PAR LA FORME — la première fonction de premier niveau
+  // après LNView, aujourd'hui LnDossierMontage — et non plus par un nom qui peut déménager.
+  // Les trois gardes du premier cas interdisent désormais à cette fenêtre de s'élargir en silence.
+  const fin = APP.indexOf("\nfunction ", debut + 10);
+  const LNVIEW = APP.slice(debut, fin);
 
   it("le morceau lu est bien celui que le mesureur a lu (select.ln-st, table.tbl)", () => {
     expect(debut, "LNView a disparu — l'ancrage de ce banc est faux").toBeGreaterThan(0);
+    expect(fin, "ancre de fin perdue : sans elle la fenêtre irait jusqu'à la fin du fichier")
+      .toBeGreaterThan(debut);
+    expect(APP.slice(fin + 1, fin + 60), "la fonction qui suit LNView a changé de nom — à relire")
+      .toContain("function LnDossierMontage(");
+    expect(LNVIEW.includes("\nfunction "), "la fenêtre déborde sur la fonction suivante").toBe(false);
     expect(LNVIEW).toContain('className="inp cell ln-st"');
   });
 

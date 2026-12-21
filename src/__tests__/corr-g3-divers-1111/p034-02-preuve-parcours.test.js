@@ -21,7 +21,7 @@ import { artikelStand } from "../../modules/material/logic.js";
 
 const BAU = "P034-Baustelle Nord";
 const BAU2 = "P034-Baustelle Süd";
-const MA = "Dorian Hellmann";
+const MA = "Enno Sandmark";
 const lampe = { id: "p034-lampe", name: "P034 Handlampe LED", kategorie: "signalmittel", einheit: "Stk", bestand: 20, mindest: 1, preis: 10, qrAnzahl: 0 };
 const kabel = { id: "p034-kabel", name: "P034 Erdungskabel", kategorie: "werkzeug", einheit: "Meter", bestand: 100, mindest: 1, preis: 2, qrAnzahl: 0 };
 
@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 const S = () => MEM[MATERIAL_KEY];
 const ausgabe = (artikelId, menge, baustelle = BAU) => materialRepository.bewegungBuchen({ artikelId, typ: "ausgabe", baustelle, menge,
-  wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "dorian-hellmann", gueltigeBaustellen: [BAU, BAU2] });
+  wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "enno-sandmark", gueltigeBaustellen: [BAU, BAU2] });
 
 describe("P034-02 · une unité comptée à la pièce ne se coupe pas", () => {
   it("Ausgabe de 5,5 Stück : refusée, rien n'est écrit", async () => {
@@ -52,7 +52,7 @@ describe("P034-02 · une unité comptée à la pièce ne se coupe pas", () => {
   it("Transfer de 1,5 Stück : refusé", async () => {
     await ausgabe(lampe.id, 2);
     await expect(materialRepository.transferBuchen({ artikelId: lampe.id, vonBaustelle: BAU, nachBaustelle: BAU2, menge: "1,5",
-      wer: "Einsatzleitung", grund: "Bedarf Süd", empfaenger: MA, empfaengerId: "dorian-hellmann", zustand: "einsatzbereit",
+      wer: "Einsatzleitung", grund: "Bedarf Süd", empfaenger: MA, empfaengerId: "enno-sandmark", zustand: "einsatzbereit",
       gueltigeBaustellen: [BAU, BAU2] })).rejects.toThrow(/ganz/i);
   });
 

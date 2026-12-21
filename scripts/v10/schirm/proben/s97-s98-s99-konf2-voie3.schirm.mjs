@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 — voie3 · CONFIRMATION KONF2 des correctifs S97/S98/S99.
-//  MANDAT (Wilfrid, 19h50 puis 19h30) : confirmer a l'ecran UNIQUEMENT
+//  MANDAT (Proprietaire, 19h50 puis 19h30) : confirmer a l'ecran UNIQUEMENT
 //  les lignes repariert[] des fix.json du 05.09 — jamais rejouer le
 //  scenario entier, jamais lire le tableau d'impact complet.
 //
@@ -73,7 +73,7 @@ async function connexionIsolee(navigateur, o, mail, pw, ongletIndex) {
 export const probe = {
   nom: "s97-s98-s99-konf2-voie3",
   braucht: "sitzung",
-  origine: "CONFIRMATION KONF2 voie3 — lot S97/S98/S99 (mandat Wilfrid 19h50/19h30 : lignes repariert[] uniquement)",
+  origine: "CONFIRMATION KONF2 voie3 — lot S97/S98/S99 (mandat Proprietaire 19h50/19h30 : lignes repariert[] uniquement)",
   joue: async (page, o) => {
     const AKTE97 = [], AKTE98 = [], AKTE99 = [];
     const R = { PW: null };

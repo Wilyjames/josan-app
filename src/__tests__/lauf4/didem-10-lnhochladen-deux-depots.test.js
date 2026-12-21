@@ -21,7 +21,7 @@
 //  le premier. Ce qui double, c'est la TRACE (deux arrivées pour un dépôt) et
 //  ce qui s'invente, c'est l'`ersetzt`. Le témoin contraire est dans ce banc.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  **SA SIGNATURE PREND DÉSORMAIS LA CLEF** (`:723`) et la relit à côté de la
 //  garde du `fileId` (`:751`) : la clef de l'envoi ferme ce cas-là SANS

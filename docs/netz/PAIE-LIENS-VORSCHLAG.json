@@ -1,0 +1,32 @@
+{
+  "_quelle": "M9 P4 (30.11.2026) — Inventar der Lohn-Verbindungen, siehe docs/netz/PAIE-LIENS-INVENTAR.md ; M9 P6 (30.11.2026) — Inhaberin 30.11 « alles an », Recadrage der Koordination : S47 und R38 allein auf Stufe 1 ; M9 (30.11.2026, ~07:45Z) — Inhaberin direkt in der Sitzung M9 : « 1 oui les 7 » (S05, S08, S09, F01, F02, R37, B05)",
+  "_status": "ENTSCHEIDUNG ZU SCHREIBEN — NICHT IN DER BASIS. Kein Code und keine Datenbank liest diese Datei. Die Koordination schreibt sie über tagesbericht_draht_entscheiden(p_draht_id, 'ja', p_stufe, p_version) (p_version = die gelesene Version der D1-Zeile).",
+  "_regel": "id → Stufe (0 = aus, 1 = vorschlagen). Nie über 1 (STUFE_FREIGEGEBEN): eine Zeile ist ein Vorschlag, nie ein Start. Kein Betrag, kein Name: nur die Tatsache. Ohne Schutz « paie » im Code (drahtVorschlaege.js, 619cd38d36): S47 und R38 (P6) sowie S05, S08, S09, F01, F02, R37 und B05 (Inhaberin 30.11 « oui les 7 »); S09 behält « geld » (höchstens 1). Ihre Stufe 1 wirkt, sobald die Entscheidung eingetragen ist und die Edge netz-vorschlaege mit diesem Code läuft. S06 und F19 behalten den Schutz « paie » (Kern: immer 0) und bleiben auf 0. Am Server (G1, serverPruefbar: false) bleiben S05, S08 und S09 stumm, solange die Lage die Antragsart nicht trägt.",
+  "quelle": "Inhaberin 30.11, direkt in der Sitzung M9 : « oui les 7 »",
+  "vorschlag": {
+    "S05": 1,
+    "S06": 0,
+    "S08": 1,
+    "S09": 1,
+    "S47": 1,
+    "F01": 1,
+    "F02": 1,
+    "F19": 0,
+    "R37": 1,
+    "R38": 1,
+    "B05": 1
+  },
+  "grund": {
+    "S05": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, Stufe 1. Quelle (L5b): antrag_neu mit Antragsart « krank ». Am Server stumm (G1, serverPruefbar: false): die Lage trägt die Antragsart nicht; nur die App, die die Art kennt, kann den Vorschlag machen. Gesundheitsbezug: die Zeile trägt nur die Antrags-Id, nie Diagnose oder Namen. S03 startet denselben Ablauf schon (ein Ablauf je Objekt).",
+    "S06": "Bleibt 0, Schutz « paie » bleibt: die Objekt-Id der Glocke krank_aus_durchfuehrung kann den NAMEN tragen (Rückfall « <Name>:<Tag> »), und derselbe Typ meldet auch die Rücknahme (das Gegenteil). Erst nach Korrektur des Emittenten.",
+    "S08": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, Stufe 1. Am Server nicht prüfbar (G1, serverPruefbar: false): antrag_neu sagt am Server nicht, welche Antragsart; dort entsteht keine Zeile. Ein Signal « Urlaubsantrag offen seit N Tagen » wäre eine neue Verbindung (Migration), nicht gemacht.",
+    "S09": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, « geld » bleibt (höchstens 1). Quelle (L5b): antrag_neu mit Antragsart « vorschuss », Objekt « antrag:<Id> » ohne Betrag. Am Server stumm (G1, serverPruefbar: false), solange die Lage die Antragsart nicht trägt.",
+    "S47": "Liest nichts: nur der Kalender (1. Werktag des Monats) und die Feiertage. Kein Betrag, keine Person.",
+    "F01": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, Stufe 1. Die Bedingung « arbeitsunfähig » prüft der Server nicht: jeder abgeschlossene Arbeitsunfall schlägt Ersatz vor; die Bedingung wird nur der GF im Vorschlag gezeigt, sie entscheidet. Kein Gesundheitsdatum in der Zeile.",
+    "F02": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, Stufe 1. Die Bedingung « genehmigt und Schichten geplant » prüft der Server nicht; sie wird nur der GF im Vorschlag gezeigt, sie entscheidet. Schritt 2 von urlaub_antrag plant den Ersatz schon.",
+    "F19": "Bleibt 0, Schutz « paie » bleibt: datenseitig sicher (Ende eines Dossiers, kein Betrag), aber Doppelstart: S48 startet ust_bwa schon jeden Monat (Regel 1: ein Fakt = ein Auslöser).",
+    "R37": "Inhaberin 30.11 « oui les 7 » und « oui » zur Sichtbarkeit: die eingegangene AU (nur die Tatsache) ist für Leitung und Büro als Vorschlag sichtbar. Objekt « au-eingegangen:<Antrags-Id> »: kein Name, keine Diagnose, kein Betrag. Die Zeile transportiert nur die Tatsache.",
+    "R38": "Objekt « einsatz-freigabe:<Antrags-Id> »: kein Betrag, kein Name; die Tatsache (Freigabe angefordert) passt zu urlaub_antrag Schritt 2.",
+    "B05": "Inhaberin 30.11 « oui les 7 »: Schutz « paie » entfernt, Stufe 1. Quelle (L5b): urlaub_storniert, Objekt « urlaub-storno:<Antrags-Id> ». Schließt fast nichts: « beenden » verlangt ein laufendes Urlaubsantrag-Dossier mit derselben Kennung, aber der Start (S08, App) läuft unter « antrag:<Id> »; nur ein Dossier mit Kennung « urlaub_storno_<Id> » wird geschlossen. Die Verknüpfung über die Antrags-Id wäre eine neue Kernregel, nicht gemacht."
+  }
+}

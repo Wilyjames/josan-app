@@ -169,7 +169,7 @@ Schichten **sans aucune ligne au journal**, et une Schicht porte des heures,
 donc de l'argent.
 
 **Ce n'est pas mon lot de le trancher** : c'est une question d'architecture, pas
-un cas de cette famille, et la décision appartient à Wilfrid. Je la remonte
+un cas de cette famille, et la décision appartient à Proprietaire. Je la remonte
 telle quelle, avec sa mesure : **145 gestes de pose, zéro ligne de journal
 depuis la porte.**
 

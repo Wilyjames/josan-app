@@ -30,16 +30,16 @@
 .maapp{--mx-tabbar-h:60px}
 .maapp:has(> .mx-tabbar) .jd-knopf{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-3))}
 .maapp:has(> .mx-tabbar) .macontent .chat-fab.chat-fab{bottom:calc(var(--mx-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-3) + var(--sp-7) + var(--sp-3))}
-/* HOTFIX 09.11 (Wilfrid, capture du bureau : « la barre verticale de nav bleue doit se ausblenden quand on est dans Team »).
+/* HOTFIX 09.11 (Proprietaire, capture du bureau : « la barre verticale de nav bleue doit se ausblenden quand on est dans Team »).
    Au bureau, dans Team (.mx-team-dk, la liste + le fil), le menu de gauche se RETIRE : il se RETIRE d'un coup hors de l'écran (sans animation : jamais à moitié sortie) et ne laisse
    qu'un liseré de --sp-1 ; il revient PAR-DESSUS le contenu au survol de ce liseré, ou au clavier (focus visible ; le clic sur « Team » ne le retient pas) — on change
    d'onglet sans lui réserver 232 px. La colonne ne lui garde que le liseré. Le Vollbild (data-ma-team-voll) reste tel quel. */
 @media (min-width:1024px){
-  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}   /* 09.11 (Wilfrid : « pas normal ») : plus d'animation — jamais à moitié sortie */
+  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}   /* 09.11 (Proprietaire : « pas normal ») : plus d'animation — jamais à moitié sortie */
   .maapp:has(.mx-team-dk) > .mx-side:not([data-ruhig]):is(:hover,:has(:focus-visible)){transform:none;box-shadow:var(--sp-2) 0 var(--sp-6) color-mix(in srgb,var(--mx-nacht) 35%,transparent)}
   .maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}
 }
-/* HOTFIX-ECRANS-MA 11.11 (Wilfrid : « vérifie que l'application s'adapte bien à tous les écrans… notamment les tablettes et les iPad »).
+/* HOTFIX-ECRANS-MA 11.11 (Proprietaire : « vérifie que l'application s'adapte bien à tous les écrans… notamment les tablettes et les iPad »).
    Sur un écran TACTILE de 1024 px et plus (iPad et tablette Android en paysage, iPad Pro 12,9" en portrait), le menu retiré de Team
    ne revenait qu'au SURVOL de son liseré de --sp-1 : au doigt, il n'y a pas de survol, et le Mitarbeiter restait enfermé dans Team
    (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs, nav.sichtbarBreit = 4 px sur l'écran chat). Sans survol, le menu reste posé et la
@@ -54,3 +54,15 @@
 @media (max-width:1023px){
   html:has(.maapp > .mx-tabbar){scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom, 0px) + var(--sp-2))}
 }
+
+/* T44 · P58 (b), 17.11.2026 — LA CIBLE TACTILE DES SEPT BOUTONS, sous `ma:nav_grossziel` (ÉTEINTE).
+   Mesuré au navigateur (banc src/__tests__/t44-p58/p58-48px.nav.test.jsx) : la barre du bas tient déjà
+   les 48 px ; le menu de gauche n'en fait que 40. La règle de la maison est 48 (celle du .jd-knopf).
+   Sans l'attribut — donc clé éteinte — aucune de ces deux règles ne s'applique : la barre d'aujourd'hui, à l'octet.
+   Ni le nombre ni l'ordre des boutons ne changent (décision M3 du 17.11) ; seule la hauteur minimale est posée.
+   Aucune couleur, aucune taille de police, aucune declaration forcee — la palette reste seule juge du dessin.
+   (Le mot « forcee » plutot que le mot-cle CSS : le banc hotfix-team-ohne-seitenleiste interdit ce mot-cle
+    partout apres la marque « HOTFIX 09.11 », commentaires compris, et il a raison de le faire.) */
+.maapp .mx-side[data-grossziel] nav button,
+.maapp .mx-side[data-grossziel] .mx-me{min-height:48px}
+.maapp .mx-tabbar[data-grossziel] button{min-height:48px}

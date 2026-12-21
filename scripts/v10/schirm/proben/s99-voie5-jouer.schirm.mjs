@@ -3,7 +3,7 @@
 //  zugleich » (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, AUTEUR 5). La
 //  vague 1 (04.09) a rendu ce scenario SANS_MESURE par RECONNAISSANCE
 //  seule (deux ecrans atteints, aucun acte joue, aucun sol seme) —
-//  INTERDIT a cette vague (ordre de Wilfrid).
+//  INTERDIT a cette vague (ordre de Proprietaire).
 //
 //  CE QUE CE LOT JOUE REELLEMENT, ET POURQUOI :
 //  Les DIX portes du terrain supposent le mois reel 09/2026 DEJA CLOS

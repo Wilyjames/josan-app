@@ -22,7 +22,7 @@
 //  DPAPI est celui du proprietaire de la maison ; SI son `droles` en
 //  base ne porte pas "verwaltung", la tuile est absente et la sonde le
 //  DIT — ce n'est pas un defaut de l'app, c'est un manque de donnees de
-//  campagne (`entscheidung_wilfrid` : un compte de test verwaltung).
+//  campagne (`entscheidung_proprietaire` : un compte de test verwaltung).
 // ============================================================
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 import { klickText, wartenAuf } from "../../gemeinsam.mjs";

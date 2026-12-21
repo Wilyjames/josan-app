@@ -30,7 +30,7 @@
      "profil": "kraftstoff",
      "schirm": "fuel",
      "anker": "kraftstoff.beleg",
-     "wert": "nr 22 · Kamil Nowak · 250,00 €",
+     "wert": "nr 22 · Mitarbeiter 7 · 250,00 €",
      "zustand": "fehlt"
     },
     {
@@ -79,7 +79,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2561",
    "eingabe": {
     "anfrage": "nr 22",
-    "mitarbeiter": "M07 Kamil Nowak",
+    "mitarbeiter": "M07 Mitarbeiter 7",
     "betrag": "250,00 €",
     "baustelle": "VT2609-B06 Nürnberg"
    },
@@ -102,7 +102,7 @@
      "schirm": "fuel",
      "anker": "kraftstoff.beleg-erinnern",
      "wert": "1× erinnert",
-     "ort": "Leitstand › Belege › la carte de Kamil Nowak"
+     "ort": "Leitstand › Belege › la carte de Mitarbeiter 7"
     },
     {
      "profil": "mitarbeiter",
@@ -164,7 +164,7 @@
     ],
     "quelle": "ancres relevees dans les composants : src/legacy/App.jsx:14711 (kraftstoff.leitstand), src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:97 (kraftstoff.reiter-belege ; le Leitstand s ouvre sur « anfragen », KraftstoffLeitstand.jsx:41), LeitstandBelege.jsx:239 (la carte kraftstoff.beleg), :241 (son titre b.kf-item-t porte le nom de l homme), :313 (kraftstoff.beleg-erinnern, repete sur chaque carte au statut freigegeben). LE DERNIER PAS N EST PAS ECRIT, il reste une proposition : compte mesure dans le semis (src/__tests__/vt2609/welt/generieren.mjs:936 et :937), M07 porte DEUX Anfragen sur B06 au 03.12, nr 22 et nr 23, toutes deux a 250 euros et au meme jour : la carte ne les distingue ni par le montant ni par le jour (LeitstandBelege.jsx:247) : la selection n est pas deterministe.",
     "ankerVorschlag": [
-     "[data-anker=\"kraftstoff.beleg\"]:has(b.kf-item-t:text-is(\"Kamil Nowak\")) [data-anker=\"kraftstoff.beleg-erinnern\"]"
+     "[data-anker=\"kraftstoff.beleg\"]:has(b.kf-item-t:text-is(\"Mitarbeiter 7\")) [data-anker=\"kraftstoff.beleg-erinnern\"]"
     ]
    }
   },
@@ -183,7 +183,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2561",
    "eingabe": {
     "anfrage": "nr 7",
-    "mitarbeiter": "M06 Andrei Popescu",
+    "mitarbeiter": "M06 Mitarbeiter 6",
     "betrag": "350,00 €"
    },
    "erwartet": {

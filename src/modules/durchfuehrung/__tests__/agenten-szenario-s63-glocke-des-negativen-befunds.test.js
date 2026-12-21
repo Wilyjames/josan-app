@@ -33,7 +33,7 @@ import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { durchfuehrungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { aktionenFuer, zaehleUngelesen } from "../../notifications/logic.js";
-import { FAHRG_KEY, FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
+import { FAHRG_KEY, FAHRGN_KEY, _fgGlockenRuhe } from "../../fahrgemeinschaft/repository.js";
 import { setActiveLang } from "../../../i18n.js";
 
 const TAG = "14.09-20.09.26";
@@ -159,7 +159,7 @@ describe("S63 · l'équipage qui perd son conducteur", () => {
 
   it("⑧ UNE cloche `wichtig`, chez le profil Fahrgemeinschaft et chez personne d'autre", async () => {
     await saeeFahrgemeinschaft();
-    await durchfuehrungRepository.setzen(negativ);
+    await durchfuehrungRepository.setzen(negativ); await _fgGlockenRuhe();
     const chezTobias = (await beiFg()).filter((x) => x.typ === "fahrgemeinschaft_fahrer_fehlt");
     expect(chezTobias, "S63 : 1 cloche `wichtig` vers Tobias").toHaveLength(1);
     expect(chezTobias[0].prioritaet).toBe("wichtig");
@@ -169,8 +169,8 @@ describe("S63 · l'équipage qui perd son conducteur", () => {
 
   it("⑨ bord (3) — rejouer le fait ne fait pas sonner deux fois", async () => {
     await saeeFahrgemeinschaft();
-    await durchfuehrungRepository.setzen(negativ);
-    await durchfuehrungRepository.setzen({ ...negativ, notiz: "korrigiert" });
+    await durchfuehrungRepository.setzen(negativ); await _fgGlockenRuhe();
+    await durchfuehrungRepository.setzen({ ...negativ, notiz: "korrigiert" }); await _fgGlockenRuhe();
     expect((await beiFg()).filter((x) => x.typ === "fahrgemeinschaft_fahrer_fehlt"),
       "id déterministe : la seconde REMPLACE la première").toHaveLength(1);
   });

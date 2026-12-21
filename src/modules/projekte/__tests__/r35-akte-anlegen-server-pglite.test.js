@@ -12,11 +12,15 @@
 //  (lib/akte.js), in der Reihenfolge von aktenRegisterSchreiben (erst der
 //  Zähler, dann die Einträge).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs"; import process from "node:process";
 import { baseAufbauen, setzen, lesen, aendern, U } from "../../../__tests__/w4/_ma-schreiben.js";
 import { aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren } from "../../../lib/akte.js";
 import { matrixAusDemCode } from "../../../__tests__/bugs947/l15/_matrix-aus-dem-code.js";
+// 12.11.2026 · charge (A.u-app3) : la dérivation coûte ~10 s (balayage de src/) ; calculée à la collecte du fichier,
+// comme schreibmatrix-dispomsgs et n-extracteur, et non dans le cas (20 s) où elle débordait sous charge.
+const PAARE = matrixAusDemCode(process.cwd()).paare.map(([k, b]) => `${k}|${b}`);
 
 const MIG = "20261029170100_r35_akte_server_bindung.sql";
 const PROFILE = ["lnb", "teamleiter", "einsatzleiter", "qm", "projektmanager", "lohn"];
@@ -137,12 +141,12 @@ describe("r35 · Akte anlegen auf dem Server (schreiben.akte)", () => {
     const zahl = async () => (await db.query(`select (select count(*) from public.app_state_teilrecht)::int t,
       (select count(*) from public.app_state_schreibmatrix)::int m, (select count(*) from public.app_state_bereich_standard)::int s`)).rows[0];
     const vorher = await zahl();
-    await db.exec(fs.readFileSync(`supabase/migrations/${MIG}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIG}`, "utf8")));
     expect(await zahl()).toEqual(vorher);
   });
 
   it("Matrix = Code : die Pforte juge akte, die Ableitung trägt die beiden Paare", () => {
-    const paare = matrixAusDemCode(process.cwd()).paare.map(([k, b]) => `${k}|${b}`);
+    const paare = PAARE;
     expect(paare).toEqual(expect.arrayContaining(["state:akten|akte", "state:dokumentationen|akte"]));
   });
 });

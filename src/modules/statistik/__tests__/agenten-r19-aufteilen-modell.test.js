@@ -63,7 +63,7 @@ describe("R19 · le mode « aufteilen » réglé par catégorie", () => {
 
   // ---------- le défaut ----------
   // ---------- ① et ② : la mesure visait un ÉTAT QUI N'EXISTE PAS ----------
-  //  02.09.2026 — décision de Wilfrid, les 245. Reprise de ces deux mesures :
+  //  02.09.2026 — décision de Proprietaire, les 245. Reprise de ces deux mesures :
   //  elles fabriquaient à la main une position portant `aufteilung: […]` SANS
   //  `verteilungsregel: "aufteilen"`. Aucun écrivain de l'app ne produit cette
   //  forme, et trois portes le verrouillent :

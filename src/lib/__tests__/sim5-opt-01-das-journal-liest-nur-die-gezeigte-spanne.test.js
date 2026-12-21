@@ -3,7 +3,7 @@
 //  UN MOIS.
 //
 //  LE POINT DE DEPART EST ECRIT ET IL EST MESURE AILLEURS QUE CHEZ MOI :
-//  ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) — « tout
+//  ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) — « tout
 //  s optimise [...] toute requete > 100 ms vue dans pg_stat_statements du
 //  staging se nomme et se corrige ». La principale a lu, en lecture seule :
 //
@@ -47,6 +47,8 @@
 //  274 ms sont la consequence ; elles se relevent la ou elles ont ete vues.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+// Le jour LOCAL d'une entrée (④) est celui de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const EVENTLOG_KEY = "state:eventlog";
 const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";

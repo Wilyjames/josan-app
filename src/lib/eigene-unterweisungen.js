@@ -1,7 +1,7 @@
 // ============================================================
 //  CHACUN LIT SES PROPRES UNTERWEISUNGEN — ET RIEN DE PLUS.
 //
-//  13.09.2026, décision de Wilfrid (« tranche selon tes recommandations »).
+//  13.09.2026, décision de Proprietaire (« tranche selon tes recommandations »).
 //
 //  CE QUI MANQUAIT. Un Mitarbeiter ne voyait NULLE PART la Sicherheits-
 //  unterweisung qu'il a reçue : l'écran Anträge n'ouvre pas cette porte,
@@ -44,7 +44,7 @@ export { unterweisungStand };
  *  Rend `{ ok, zeilen, grund }` : `ok: false` veut dire « je n'ai pas pu
  *  regarder » et `grund` nomme la source et la cause, jamais « il n'y en a
  *  pas ». */
-export async function eigeneUnterweisungen(maId) {
+async function unterweisungenLesen(maId) {   // H7 · 04-12 : la lecture nue ; `eigeneUnterweisungen` (fin du fichier) la garde 5 min quand la clé est AN
   let ablage;
   try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); if (ablage == null && !leseFehlerFuer(UNTERWEISUNG_QUELLE)) ablage = {}; }   // revue 11.11 (P006-F1) : clé ABSENTE (la Verwaltung n'a rien écrit) ≠ lecture TOMBÉE (inscrite par storage.js)
   catch { ablage = null; }
@@ -53,13 +53,40 @@ export async function eigeneUnterweisungen(maId) {
   // Complement : les lignes que la politique schulungen_eigene_select rend a
   // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {
-    const { data, error } = await supabase
+    const nurEigene = nurEigeneAn(); if (nurEigene && !UUID_FORM.test(String(maId || ""))) return r;   // HOTFIX 18.11 : un id Stammdaten (base36, ex. 7 car.) n'est pas un uuid → le serveur répondait 400 et l'on rendait `r` ; on le rend sans la requête
+    const q = supabase   // A3-lib-03 : interrupteur `unterweisung:nur_eigene` (docs/schalter/unterweisung-nur-eigene.md) — AUS = la requête d'avant, au bit près
       .from("schulungen")
-      .select("id,source_key,thema,datum,ablauf_am,notiz")
+      .select("id,source_key,thema,datum,ablauf_am,notiz" + (nurEigene ? ",mitarbeiter_id,deleted_at" : ""))
       .order("datum", { ascending: false })
       .limit(100);
-    if (error) return r;
-    return tabellenZeilenErgaenzen(r, data || []);
+    const { data, error } = await (nurEigene ? q.eq("mitarbeiter_id", maId).is("deleted_at", null) : q); if (error) return r;
+    return tabellenZeilenErgaenzen(r, data || [], new Date(), { maId, nurEigene });
   } catch { return r; }
 }
-import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
+const UUID_FORM = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;   // HOTFIX 18.11 : schulungen.mitarbeiter_id est uuid
+import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js"; import { nurEigeneAn } from "./unterweisungSchalter.js"; export { UW_NUR_EIGENE_SCHALTER } from "./unterweisungSchalter.js";   // A3-lib-03 (13.11) : l interrupteur AUS de la table ; 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
+
+// ============================================================
+//  H7 (train 42) · K3 audit 04-12 — LE PROFIL RELISAIT SES UNTERWEISUNGEN À
+//  CHAQUE PASSAGE. Elles n'étaient gardées NULLE PART.
+//
+//  Elles passent maintenant par `geteiltLesen` (LOT M, 11.11, data/leseGeteilt.js),
+//  le mécanisme de la maison, et PAS par une mémoire écrite ici : lui seul oublie
+//  tout au changement de compte et quand la cloche reçoit du neuf
+//  (data/queryClient.js branche les deux). Une `Map` de notre cru montrerait les
+//  listes du salarié d'avant sur un téléphone qui change de main.
+//
+//  AUS (défaut) : la lecture d'avant, au bit près — le nom public ne change pas,
+//  donc aucun appelant n'est touché (App.jsx, ProfilMaquette.jsx).
+//  Interrupteur : perf:profil_merken_5min (docs/schalter/perf-profil-merken-5min.md)
+// ============================================================
+export async function eigeneUnterweisungen(maId) {
+  if (!perfSchalterAn(PERF_PROFIL_MERKEN_SCHALTER)) return unterweisungenLesen(maId);   // AUS : mot pour mot comme avant
+  const schluessel = ["unterweisung", "meine", String(maId || "")];
+  const r = await geteiltLesen(schluessel, () => unterweisungenLesen(maId), { frischMs: PERF_PROFIL_MERKEN_MS });
+  // « Je n'ai pas pu regarder » (`ok:false`) ne se garde pas : sinon l'app tiendrait
+  // son ignorance pour une réponse pendant cinq minutes.
+  if (!r || !r.ok) geteiltVergessen(schluessel);
+  return r;
+}
+import { geteiltLesen, geteiltVergessen } from "../data/leseGeteilt.js"; import { perfSchalterAn, PERF_PROFIL_MERKEN_SCHALTER, PERF_PROFIL_MERKEN_MS } from "./imLeerlauf.js";   // imports en bas, hissés — comme la ligne de `unterweisungSchalter` au-dessus

@@ -8,7 +8,7 @@ vi.mock("../../material/components/MaterialMaBereich.jsx", () => ({ default: () 
 
 import MaterialMa from "../MaterialMa.jsx";
 
-const MANN = "Dorian Hellmann";
+const MANN = "Enno Sandmark";
 const ts = new Date(Date.now() - 3 * 864e5).toISOString();
 const lampe = { id: "a1", name: "Handlampe", kategorie: "beleuchtung", einheit: "Stück", bestand: 10 };
 const html = () => renderToStaticMarkup(<MaterialMa maName={MANN} maId="ma1" weeks={[]} toast={() => {}} />);

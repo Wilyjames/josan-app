@@ -2,7 +2,7 @@
 //  09.11 · MA-DESIGN-2c (finitions, A 02:35Z) — Heute « Alles zur Schicht » › Kontakte : des initiales en LETTRES
 //  (« FM », « FN ») se recouvraient — la seconde pastille cachait la seconde lettre de la première.
 //   ① MaHeute marque les initiales de deux lettres (data-buchst) ; MQ2_CSS desserre la pile qui en porte ;
-//   ② sonde navigateur (scripts/css-mobil/ma-heute-kontakte-av.mjs, dorian-hellmann, 412/1440, clair/sombre) : 0 ;
+//   ② sonde navigateur (scripts/css-mobil/ma-heute-kontakte-av.mjs, enno-sandmark, 412/1440, clair/sombre) : 0 ;
 //   ③ mutants : règle retirée → rouge ; relevé du mutant (chevauchement rétabli) rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";

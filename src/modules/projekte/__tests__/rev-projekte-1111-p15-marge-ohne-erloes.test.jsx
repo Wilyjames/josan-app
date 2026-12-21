@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE PROJEKTE — P-15 (décision de l'audit, TRANCHÉE selon la
-//  recommandation la plus prudente, délégation de Wilfrid du 10.11).
+//  recommandation la plus prudente, délégation de Proprietaire du 10.11).
 //  Aucun écran ne saisit `projekt.erloes`. Un Nachtrag de 500 € accordé et
 //  10 000 € consommés : « Marge gesichert: −9.500,00 € » en rouge — un chiffre
 //  faux présenté comme un fait. Tant que l'Erlös du projet n'est pas saisi :
@@ -49,14 +49,14 @@ describe("P-15 — pas de « Marge gesichert » sans Erlös saisi", () => {
     _readFromFuerBank({ [P15_SCHALTER]: "an" });
     const { nichtMessbar, texte } = schirm();
     expect(nichtMessbar).toBe(1);
-    expect(texte).not.toContain("Marge gesichert");
+    expect(texte).not.toContain("Restbudget");   // PN-09 : le libellé « Marge gesichert » s'appelle « Restbudget »
     expect(texte).not.toContain("möglich bis");
   });
   it("interrupteur AUS (défaut) — l'écran d'avant, inchangé", () => {
     _readFromFuerBank({});
     const { nichtMessbar, texte } = schirm();
     expect(nichtMessbar).toBe(0);
-    expect(texte).toContain("Marge gesichert");
+    expect(texte).toContain("Restbudget");   // PN-09 : vorher « Marge gesichert »
     expect(projektForecast({ projekt: { id: "p15" }, stand, nachtraege }).erloesFehlt).toBe(false);
   });
 });

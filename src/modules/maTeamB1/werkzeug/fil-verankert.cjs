@@ -1,5 +1,5 @@
 // 09.11.2026 · FIX-TEAM (prod, données réelles) — sonde : un fil Baustelle ouvert de Team (monde démo, PAS la palette,
-// ?dev=ma&mid=dorian-hellmann, localStorage ma.team=neu) ; le bas de la saisie (.mx-comp) = le haut de la barre d'onglets
+// ?dev=ma&mid=enno-sandmark, localStorage ma.team=neu) ; le bas de la saisie (.mx-comp) = le haut de la barre d'onglets
 // (± 1 px), aucune bande Josan visible, et des messages dans le fil (le fil ouvert est celui de la ligne).
 // node fil-verankert.cjs [port=5173] — sortie 0 si toutes les tailles passent, 1 sinon.
 const { chromium } = require("playwright");
@@ -10,7 +10,7 @@ const TAILLES = [[360, 640], [390, 844], [414, 896], [844, 390]];
   for (const [w, h] of TAILLES) {
     const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin" });
     await p.addInitScript(() => { try { localStorage.setItem("ma.team", "neu"); } catch { /* */ } });
-    await p.goto(`http://localhost:${port}/?dev=ma&mid=dorian-hellmann`);
+    await p.goto(`http://localhost:${port}/?dev=ma&mid=enno-sandmark`);
     await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2500);
     await p.locator(".maapp nav button").filter({ hasText: "Team" }).first().click(); await p.waitForTimeout(2000);
     await p.locator(".mx-trow[data-a=w-open]").first().click(); await p.waitForTimeout(2000);

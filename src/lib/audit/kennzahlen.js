@@ -32,7 +32,7 @@
 //  objet. L'hôte lit les magasins.
 // ============================================================
 
-import { berlinTageDiff } from "../dates.js";
+import { berlinTageDiff, berlinTag } from "../dates.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : null);
@@ -61,7 +61,7 @@ export function tageZwischen(von, bis) {
 }
 
 /** Une mesure, telle que le concept l'exige : jamais un nombre nu. */
-function mass({ schluessel, bezeichnung, einheit, werte = [], ohneDatum = 0, population, zeitraum, hinweis = null }) {
+function mass({ schluessel, bezeichnung, einheit, werte = [], ohneDatum = 0, population, zeitraum, hinweis = null, schlechtestesEnde = "max" }) {   // JA7 12.11.2026 : « min » quand le pire cas est le plus PETIT (vorlauf)
   const n = werte.length;
   const sortiert = werte.slice().sort((x, y) => x - y);
   return {
@@ -80,7 +80,7 @@ function mass({ schluessel, bezeichnung, einheit, werte = [], ohneDatum = 0, pop
     //  est précisément le chiffre qu'un auditeur vient vérifier.
     median: n ? (n % 2 ? sortiert[(n - 1) / 2]
       : Math.round(((sortiert[n / 2 - 1] + sortiert[n / 2]) / 2) * 10) / 10) : null,
-    schlechtester: n ? sortiert[n - 1] : null,
+    schlechtester: n ? (schlechtestesEnde === "min" ? sortiert[0] : sortiert[n - 1]) : null,
     // Le concept l'exige, et le champ est là pour qu'on ne l'oublie pas.
     kausalitaet: "nicht_bewertet",
   };
@@ -156,7 +156,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
   const rs = lesen("rueckstaende");
   if (!rs) messungen.push(nichtGemessen("rueckstaende", "Rückgaben, Pflichten und Kontrollen in Verzug", "rueckstaende"));
   else {
-    const heute = jetztIso.slice(0, 10);
+    const heute = berlinTag(c3oxUtc(jetztIso));   // M3 c3ox (29.11) : le JOUR DE BERLIN de `jetzt` ; illisible : "", rien n'est compté en Verzug (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     const spaet = rs.filter((r) => r && !r.erledigtAm && txt(r.faellig) && txt(r.faellig) < heute);
     const aufteilung = {};
     for (const r of spaet) aufteilung[txt(r.art) || "unbekannt"] = (aufteilung[txt(r.art) || "unbekannt"] || 0) + 1;
@@ -180,7 +180,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
       werte.push(t);
     }
     messungen.push(mass({
-      schluessel: "vorlauf", bezeichnung: "Nutzbare Tage zwischen Erkennen eines Risikos und seiner Frist",
+      schluessel: "vorlauf", schlechtestesEnde: "min", bezeichnung: "Nutzbare Tage zwischen Erkennen eines Risikos und seiner Frist",
       einheit: "tage", werte, ohneDatum, population: ri.length, zeitraum,
       hinweis: "Startpunkt: der Tag, an dem das Risiko erkannt wurde. Ein negativer Wert heißt: zu spät erkannt.",
     }));
@@ -295,3 +295,6 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     },
   };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

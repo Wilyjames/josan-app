@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · KOMM-DESIGN-2 — LE MONDE « komm » : la démo de l'écran Team
-//  d'après la PALETTE TEAM de Wilfrid (coord/uebergabe, maquettes/palette-team/img).
+//  d'après la PALETTE TEAM de Proprietaire (coord/uebergabe, maquettes/palette-team/img).
 //
 //  DEV SEULEMENT, et seulement sous `?dev=…&welt=komm` : `kommWelt()` rend `null`
 //  partout ailleurs (build de prod : `import.meta.env.DEV` vaut false, le corps

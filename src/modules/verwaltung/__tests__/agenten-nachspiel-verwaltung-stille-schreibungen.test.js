@@ -29,7 +29,7 @@ import { verwaltungRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -51,7 +51,7 @@ describe("REJEU n°158 · verwaltung — la SAISINE de l'Einsatzleitung se dit",
     expect(e.domaene).toBe("verwaltung");
     expect(e.aktion).toBe("einsatz_freigabe_angefordert");
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(e.akteur, "sans personne").toBe("Wilfrid");
+    expect(e.akteur, "sans personne").toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.vorher, "un avant inventé").toBeNull();
     expect(e.nachher).toBe("offen");
@@ -93,7 +93,7 @@ describe("REJEU n°158 · verwaltung — les autres noms de la dette, mesurés",
     // liste part au miroir SQL, qui ne sait comparer que des codes). Le sujet
     // de ce cas ne change pas d'un pouce : une écriture de la Zuordnung laisse
     // une ligne au Verlauf. Elle se mesure donc sur une vraie fonction.
-    const f = await gespielt(() => verwaltungRepository.funktionenSetzen("ma-1", ["150 SA"], "Wilfrid"));
+    const f = await gespielt(() => verwaltungRepository.funktionenSetzen("ma-1", ["150 SA"], "Proprietaire"));
     expect(f.neu.length, "verwaltung.funktionenSetzen a écrit sans rien dire").toBeGreaterThan(0);
 
     const b = await verwaltungRepository.psaBestellungSpeichern(

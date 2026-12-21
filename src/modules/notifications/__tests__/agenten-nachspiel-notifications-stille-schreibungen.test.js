@@ -17,13 +17,13 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { notificationsRepository, _resetDemo } from "../repository.js";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const AN = "ma:dorian-hellmann";
+const WHO = { art: "ma", id: "enno-sandmark" };
+const AN = "ma:enno-sandmark";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);                       // chemin KV : celui de la production
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   if (_resetDemo) _resetDemo();
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });

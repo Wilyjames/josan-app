@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMATAGE — FAHRGEMEINSCHAFT (04.09.2026, 17 h 20)
 //
-//  CE QU'A DIT WILFRID : « Même Fahrgemeinschaft est grossier — ça doit être
+//  CE QU'A DIT PROPRIETAIRE : « Même Fahrgemeinschaft est grossier — ça doit être
 //  mieux formaté. »
 //
 //  CE QUI ÉTAIT MESURÉ AVANT LE GESTE, écran par écran :

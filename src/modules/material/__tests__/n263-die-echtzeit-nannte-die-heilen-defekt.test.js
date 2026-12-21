@@ -50,7 +50,7 @@ import { _resetDemo as resetNotifications } from "../../notifications/repository
 const A = "a-kegel";
 const ART = { id: A, name: "P-TEST40-Kegel", bestand: 10, mindest: 3, standort: "Lager", kategorie: "sonstiges" };
 const BAU = "T12-C";
-const MANN = "Alex Nguefack";
+const MANN = "Pezun Kufof";
 
 /** Les mouvements réellement joués à l'écran, mêmes quantités, même ordre. */
 const AUSGABE = { id: "b-aus", artikelId: A, typ: "ausgabe", menge: 6, baustelle: BAU,

@@ -2,7 +2,7 @@
 //  SEPTEMBRE VIDÉ (06.11.2026) — UNE SEMAINE DU PLAN, OU CERTAINS DE SES
 //  JOURS, VIDÉE PAR LE CHEMIN NORMAL. Outil frère de woche-ersetzen.mjs.
 //
-//  Ordre de Wilfrid, relayé par le coordinateur : « vider septembre dans
+//  Ordre de Proprietaire, relayé par le coordinateur : « vider septembre dans
 //  l'app », PAS le ramener au classeur. Jours : 01.09 → 30.09 (28-30.09
 //  compris) ; octobre et novembre ne bougent pas. SEULEMENT LE PLAN : les
 //  Kästen et les Schichten disparaissent de plan:week:<tag> ET des tables
@@ -57,7 +57,7 @@ export const LEEREN_FREIGEGEBEN = false;
 const WERKZEUG = "woche-leeren";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
 const REF_NAME = { prod: "production", staging: "staging" };
-const GRUND = "ordre de Wilfrid du 06.11.2026 : vider septembre dans l'app (le plan seulement)";
+const GRUND = "ordre de Proprietaire du 06.11.2026 : vider septembre dans l'app (le plan seulement)";
 /** Ce qui reste tel quel : relu pour le dire, jamais écrit. */
 export const ABHAENGIG = Object.freeze([...new Set([...EINSATZ_FAMILIEN, ...PERSONEN_FAMILIEN, "state:warueck", ...KASTEN_FAMILIEN, ...WERT_FAMILIEN])]);
 const TAGNAME = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];

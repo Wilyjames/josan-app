@@ -18,7 +18,7 @@
 //  `einheitNr` (couvertes par le n°293) et 23 un lien explicite (couvertes par
 //  le n°157) ; sur les 14 restantes, **13 déchargent un porteur qui n'est ni
 //  le `wer` ni l'`empfaenger` de l'écriture** — donc muettes chez lui. Deux
-//  hommes concernés aujourd'hui : `T4-MA-STORNO` et `Alex Nguefack`. Le
+//  hommes concernés aujourd'hui : `T4-MA-STORNO` et `Pezun Kufof`. Le
 //  sibling `materialDokumentVerlauf` est INDEMNE : il n'a aucun filtre par
 //  personne (`verlaufFiltern` filtre période / texte / statut), il rend chaque
 //  mouvement à tout le monde.
@@ -71,12 +71,12 @@ import { notificationsRepository, _resetDemo as resetNotifications } from "../..
 const A = "a-kegel";
 const ART = { id: A, name: "P-TEST40-Kegel", bestand: 10, mindest: 2, standort: "Lager", kategorie: "absperrung" };
 const BAU = "T12-C";
-const ALEX = "Alex Nguefack";
-const ID_ALEX = "alex-nguefack";
+const ALEX = "Pezun Kufof";
+const ID_ALEX = "pezun-kufof";
 const STORNO = "T4-MA-STORNO";
 const ID_STORNO = "74mhuf0";
 /** L'opérateur du comptoir : il tient le stylo, il n'a jamais rien porté. */
-const LAGER = "wilfried_r@yahoo.fr";
+const LAGER = "ma-4@example.invalid";
 
 const WEEKS = [{ tag: "10.08-16.08", monday: "2026-08-10", blocks: [{ titles: [BAU], days: [
   { uhrzeit: "07:00-15:00" }, {}, {}, {}, {}, {}, { uhrzeit: "07:00-15:00" }] }] }];

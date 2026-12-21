@@ -43,7 +43,7 @@ const strich = async () => {
   return true;
 };
 const oeffnen = async () => {
-  await page.goto(BASE + "/?dev=ma&mid=fabian-nack", { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.goto(BASE + "/?dev=ma&mid=arvid-brachfeld", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe-zu-dokument"]', { timeout: 90000 });
   await warte(10000);
   await page.waitForSelector('[data-anker="sakra-mappe-zu-dokument"]', { timeout: 90000 });

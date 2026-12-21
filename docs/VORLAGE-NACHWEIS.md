@@ -1,7 +1,7 @@
 # Le Vorlage-Nachweis, décodé cellule par cellule
 
 > Source : `docs/vorlagen/Vorlage_Nachweis_leer.pdf` — le template VIDE remis par
-> Wilfrid le 04.08.2026. « voici le template leer que l applicaton doit pouvoir
+> Proprietaire le 04.08.2026. « voici le template leer que l applicaton doit pouvoir
 > calculer et remplir pour chaque mitarbeiter..donc le system doit comprendre en
 > profondeur comment remplir le template ».
 >

@@ -5,16 +5,16 @@
 //  verfügbar/Beendet) et type. La 🏠 de l'Einsatztabelle et le
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
-import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, vertragsfelderAusVertrag, vertragsPeriodeFehler } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungGegenBasis, vertragsfelderAusVertrag, vertragsPeriodeFehler } from "../anlegenMitVertrag.js"; import { KOLLISION_MELDUNG } from "../../../lib/storage.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -37,7 +37,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // ============================================================
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ============================================================
 //  BUGS-947 · LA MOITIE ECRAN DE L'IDIOME D'IDEMPOTENCE, POUR LE LOYER.
@@ -63,7 +63,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12); const neuerBelegRuf = () => "r-uk-beleg-" + Math.random().toString(36).slice(2, 12);   // 26.10 : la même garde pour « Einquartieren »
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
-  unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
+  unterkunftStatus, UNTERKUNFT_STATUS, kapazitaetsBilanz,   // UK-06 : UNTERKUNFT_TYPEN n'est plus lu ici
   belegungsAnzeige, monatsKostenAm, mieteAnzeige, mitVorlaeufigenBelegungen, offeneVorlaeufige, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
   bettenNamen,
@@ -117,11 +117,9 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
     <>
       <label>{tt("Name")}
         <input className="inp" value={werte.name} onChange={f("name")} /></label>
-      <label>{tt("Typ")}
-        <JosanWahl className="inp" value={werte.typ} onChange={f("typ")}>
-          <option value="">{tt("—")}</option>
-          {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
-        </JosanWahl></label>
+      {/* UK-06 (ordre du propriétaire du 24.10.2026) : le menu « Typ » quitte la fiche maison.
+          `typ` reste dans le magasin et dans UNTERKUNFT_TYPEN (logic.js l.1134) : les maisons déjà
+          renseignées gardent leur valeur, plus personne ne la saisit ni ne la lit à l'écran. */}
       <label className="f2">{tt("Adresse")}
         <input className="inp" value={werte.adresse} onChange={f("adresse")} /></label>
       <label>{tt("Baustelle")}
@@ -145,7 +143,7 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
         <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
       <label>{tt("Eigentümer")}
         <input className="inp" value={werte.eigentuemer} onChange={f("eigentuemer")} /></label>
-      {/* 04.09.2026, règle (3) de Wilfrid · audit des champs, territoire 3 :
+      {/* 04.09.2026, règle (3) de Proprietaire · audit des champs, territoire 3 :
           le `f2` annonce la DOUBLE largeur d'un champ où l'on écrit une
           remarque — il lui manquait la hauteur. Une remarque de logement
           (« Schlüssel beim Nachbarn, Heizung defekt ») n'est pas un mot. */}
@@ -178,7 +176,7 @@ const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber"
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   zahlungen = [], vertraege = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
-  akteur = "Verwaltung", drole = "verwaltung",
+  akteur = "Verwaltung", drole = "verwaltung", schreibRechte = null,   /* UK-07 (08-B7) : la surcharge des Stammdaten, AUS unterkunft:schreibrechte */
   // 04.09.2026, audit C-10 — la maison qu'une alerte de l'Übersicht a
   // désignée. C'est un FOCUS, pas un filtre de recherche : il s'annonce en
   // toutes lettres et se lève d'un clic, sinon on croit la liste vidée.
@@ -210,7 +208,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  elle dit non. LA LECTURE NE CHANGE PAS — la maison, ses occupants et
   //  son etat de paiement restent lisibles pour qui a le menu.
   // ============================================================
-  const darfIchSchreiben = darfSchreiben("unterkunft", drole);
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
   // ============================================================
@@ -250,7 +248,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
   //  aucun geste en vol.
   const [vorlaeufige, setVorlaeufige] = useState([]);   // R34 : séjours posés, pas encore relus
-  const zahlungRufRef = useRef(""); const zahlungTeileRef = useRef({ ruf: "", teile: [] }); const aendernLaeuftRef = useRef({}); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
+  const zahlungRufRef = useRef(""); const zahlungTeileRef = useRef({ ruf: "", teile: [] }); const aendernLaeuftRef = useRef({}); const [gzU, setGzU] = useState(null); const [gzUNochmal, setGzUNochmal] = useState(0); useEffect(() => { if (gzUNochmal) aenderungSpeichern(); }, [gzUNochmal]); const gzUWahl = (feld, wahl) => { const k = (gzU || []).find((x) => x.feld === feld); if (!k) return; if (wahl === "server") setAendern((a) => (a ? { ...a, [feld]: typeof k.server === "number" ? String(k.server) : (k.server ?? "") } : a)); else setAendern((a) => (a ? { ...a, gzBehalten: [...(a.gzBehalten || []), feld] } : a)); const rest = gzU.filter((x) => x.feld !== feld); setGzU(rest.length ? rest : null); if (!rest.length) setGzUNochmal((n) => n + 1); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */ const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
 
   const anlegen = async () => {
     try {
@@ -281,7 +279,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       setVorlaeufige((l) => [...l.filter((v) => v.belegung.clientRequestId !== ruf), { unterkunftId: beleg.unterkunftId,
         belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "", bett: beleg.bett || "",
           clientRequestId: ruf } }]);
-      const { auswirkungen } = await unterkunftZuordnen({
+      const { auswirkungen, ergebnis } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
         // C1 : le lit voyage avec le séjour. `unterkunftZuordnen` (befehle.metier)
         // transmet la Belegung telle quelle — rien à changer côté lib.
@@ -299,7 +297,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       //  le 04.09 (décision C1) : c'est l'ÉCRAN qui avalait le fait. Un
       //  avertissement que l'auteur du geste ne voit pas ne l'avertit pas.
       //
-      //  Règle 15 (Wilfrid, 04.09) tenue : ALERTE, JAMAIS BLOCAGE. Le séjour
+      //  Règle 15 (Proprietaire, 04.09) tenue : ALERTE, JAMAIS BLOCAGE. Le séjour
       //  est écrit, il n'est pas refusé — on le DIT, en `warn`, pour que les
       //  deux gestes cessent de se ressembler.
       // ============================================================
@@ -318,6 +316,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // ============================================================
       const hdbl = auswirkungen.find((a) => a.was === "haus_doppelt");
       if (hdbl) toast && toast(hausKonfliktSatz(hdbl.konflikte), "warn");
+      else if (ergebnis && (ergebnis.selbstWarnung || ergebnis.platzWarnung)) toast && toast(tt(ergebnis.selbstWarnung || ergebnis.platzWarnung), "warn");   // PR-dispo-c-09 : le même homme deux fois, la maison pleine — dits au geste (règle 15)
       else if (dbl) toast && toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn");
       else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }
@@ -350,16 +349,19 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     const u = unterkuenfte.find((x) => x.id === aendern.id);
     if (!u) { setAendern(null); return; }
     const alt = felderVon(u);
-    const patch = hausAenderungPatch(alt, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
+    // PR-dispo-c-10 (r28) : contre la PHOTO D'OUVERTURE (`aendern.basis`), pas contre la maison fraîche ; collision nommée
+    const frisch = { ...alt, ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) };
+    const { patch, kollision } = hausAenderungGegenBasis(aendern.basis || frisch, frisch, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
+    if (kollision.length) { toast && toast(tt(KOLLISION_MELDUNG), "err"); setAendern({ id: u.id, ...frisch, basis: frisch }); return; }
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; } const periodeFehler = vertragsPeriodeFehler(alt, patch); if (periodeFehler) { toast && toast(tt(periodeFehler), "err"); return; }   // P069-03 · porte « Ändern » : refus avant écriture, saisie gardée
     try {
-      await unterkunftRepository.aendern(aendern.id, patch, akteur);
+      await unterkunftRepository.aendern(aendern.id, patch, akteur, ...(gleichzeitigAn() ? [{ basis: aendern.basis || frisch, behalten: aendern.gzBehalten || [] }] : [])); if (gleichzeitigAn()) setGzU(null);
       // R34 · U4′ : la fiche corrigée qui décrit un bail le pose, une fois.
       const vertrag = await vertragZurFiche(u, aendern, akteur, vertraege);
       setAendern(null);
       toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)")
         + (vertrag && !vertraege.some((x) => x && x.id === vertrag.id) ? " · " + tt("Vertrag angelegt ✓") : ""));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { if (gleichzeitigAn() && istGleichzeitig(e)) setGzU(e.gleichzeitig); toast && toast(e.message, "err"); }
   });
   // ============================================================
   //  05.09.2026 · S54 — LA CARTE ENCAISSAIT DANS UN COMPTEUR QUE
@@ -449,7 +451,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           return (
             <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
-                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
+                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}</b>{/* UK-06 : plus de « · Typ » sur la carte */}
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
                 {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
@@ -466,7 +468,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     plus aucun écran ne peut renseigner après la création. Une
                     maison à 3 000 €/Monat par contrat n'affichait donc AUCUN
                     montant ici, pendant que le KPI en annonçait 3 000. */}
-                {/* 02.09.2026 — décision de Wilfrid, les 245 : sans tête, la
+                {/* 02.09.2026 — décision de Proprietaire, les 245 : sans tête, la
                     carte n'affiche PAS « je Kopf ». Elle imprimait « 800,00
                     €/Monat · 800,00 € je Kopf » sur une maison où personne ne
                     dort — sa SEULE garde était `miete > 0`, rien ne regardait
@@ -514,7 +516,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     conflit dure cinq nuits. Il se lit donc ICI, après F5,
                     pour qui rouvre la carte trois jours plus tard.
                     ============================================================ */}
-                {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — CINQ
+                {/* 05.09.2026, ronde PREMIUM (loi L2 de Proprietaire) — CINQ
                     COLONNES DONT DEUX CHAMPS DE DATE DANS UNE CARTE DE
                     350 px. Le sejour devient une carte par occupant sous
                     620 px (`.tbl-karten`), chaque cellule nommee par son
@@ -584,12 +586,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
                       <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
-                        ? <button className="linkbtn" onClick={async () => {
+                        ? <button className="linkbtn" onClick={() => einmal(aendernLaeuftRef, "freigeben:" + b.id, async () => {   // PR-dispo-c-11 : un geste, une fois
                           try {
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
                             toast && toast(tt("Freigegeben ✓"));
                           } catch (e) { toast && toast(e.message, "err"); }
-                        }}>↩ {tt("auszieht heute")}</button>
+                        })}>↩ {tt("auszieht heute")}</button>
                         /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
                         : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
@@ -664,7 +666,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.aendern"
                   title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
-                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u), ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) })}>
+                  onClick={() => { const f = { ...felderVon(u), ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) }; setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...f, basis: f }); }}>
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
                   onClick={() => { belegRufRef.current = ""; setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" }); }}>
@@ -726,7 +728,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     // Verträge le dit lui-même : « Ein Vertrag wird nie
                     // gelöscht ». Un dialogue qui promet une destruction qui
                     // n'a pas lieu est aussi faux que l'inverse.
-                    // 04.09.2026, règle (1) de Wilfrid · audit A2-18 : la
+                    // 04.09.2026, règle (1) de Proprietaire · audit A2-18 : la
                     // boîte nommait ce qui part, jamais le fait qu'on ne
                     // peut pas revenir. `unterkunftRepository.loeschen`
                     // n'a AUCUN Papierkorb (audit §0.3) — la maison, ses
@@ -754,7 +756,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
                     kmBerechnen={kmBerechnen} toast={toast} id={u.id} vertragGesperrt={!!lebenderVertrag(u.id, vertraege)} zuVertraegen={zuVertraegen} />
-                  <div className="fakt">
+                  {gzU ? <div style={{ gridColumn: "1 / -1" }}><GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /></div> : null}<div className="fakt">
                     {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
                         .fp-einst-btn` porte width:auto ET le plancher de
@@ -762,7 +764,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.aendern.speichern"
                       onClick={aenderungSpeichern}>
                       {tt("Speichern")}</button>
-                    <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
+                    <button className="btn-ghost sm" onClick={() => { setAendern(null); setGzU(null); }}>{tt("Abbrechen")}</button>
                   </div>
                 </div>}
               {beleg && beleg.unterkunftId === u.id &&
@@ -820,7 +822,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         AUTRE versement : la clef se relache. Un geste repris a
                         l'identique garde la sienne.
                         ============================================================ */}
-                    <input className="inp" type="month" value={zahlung.monat}
+                    <MonatFeld className="inp" value={zahlung.monat}
                       onChange={(e) => { zahlungRufRef.current = "";
                         setZahlung({ ...zahlung, monat: e.target.value,
                           betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) }); }} /></label>
@@ -840,9 +842,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
             n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le
             dit. Les mots ne changent pas. */}
-        {!unterkuenfte.length && <div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
+        {!unterkuenfte.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_KEY}><div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
-          {tt("Noch keine Unterkunft angelegt.")}</div>}
+          {tt("Noch keine Unterkunft angelegt.")}</div></LeerOderFehlerSchalter>}
 
         {/* ---------- Neue Unterkunft : la grille étiquetée ----------
              A1 (03.09.2026) : creer une maison est une ECRITURE. */}

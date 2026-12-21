@@ -60,7 +60,7 @@ describe("① les absences de la seconde forme sont lues, et montrées", () => {
     ]);
   });
   it("la lecture pure de la ligne reste une fonction sans contexte", () => {
-    expect(dispoAbsenzLesen("Franck Manga   06.10.2026   Bahnarzt")).toMatchObject({ name: "Franck Manga", von: "2026-10-06", grund: "Bahnarzt" });
+    expect(dispoAbsenzLesen("Fabian Manga   06.10.2026   Bahnarzt")).toMatchObject({ name: "Fabian Manga", von: "2026-10-06", grund: "Bahnarzt" });
     expect(dispoAbsenzLesen("SIPO")).toBeNull();
   });
   it("l'aperçu dit qu'un absent est planifié le même jour", () => {

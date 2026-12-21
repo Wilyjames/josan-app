@@ -68,7 +68,7 @@ describe("n°403, part restante — la porte d'écriture de state:verwaltung", (
   //  07.10.2026 — TENIR L'ÉCRAN ET Y ÉCRIRE SONT DEUX CHOSES.
   //
   //  Le lot Q1 ouvre `dokumente`, `schulungen` et `psakleidung` au
-  //  Qualitätsmanagement, EN LECTURE : ordre de Wilfrid, « il doit avoir
+  //  Qualitätsmanagement, EN LECTURE : ordre de Proprietaire, « il doit avoir
   //  l acces egalement a document & scheine ». Il n'a pas le domaine
   //  `verwaltung`, donc pas la permission serveur `verwaltung.write`, et
   //  c'est exactement ce qu'il faut : il lit la validité des pièces, il ne
@@ -117,7 +117,7 @@ describe("n°403, part restante — la porte d'écriture de state:verwaltung", (
     expect(zuviel).toEqual([]);
   });
 
-  it("⑦ la serrure de la paie n'est pas touchée — Q23 attend Wilfrid, pas cette migration", () => {
+  it("⑦ la serrure de la paie n'est pas touchée — Q23 attend Proprietaire, pas cette migration", () => {
     expect(SQL).not.toMatch(/lohn\.select/);
     expect(SQL).not.toMatch(/app_state_ist_lohn/);
   });

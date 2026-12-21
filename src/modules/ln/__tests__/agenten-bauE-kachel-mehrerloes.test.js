@@ -17,7 +17,7 @@
 //  `okLabel: tt("Schließen")`) : les raisons, les heures, le produit
 //  heures × taux, et la phrase qui rappelle que ce n'est qu'une estimation.
 //
-//  Ce banc mesure les deux moitiés de la règle (2) de Wilfrid :
+//  Ce banc mesure les deux moitiés de la règle (2) de Proprietaire :
 //   ① CE QUI EST RENDU — role="button", tabIndex, classe `klickbar` (rendu
 //      serveur : c'est ce que la personne reçoit vraiment) ;
 //   ② CE QUI EST ÉCRIT — Enter/Espace (par `klickbar()`), le `stopPropagation`

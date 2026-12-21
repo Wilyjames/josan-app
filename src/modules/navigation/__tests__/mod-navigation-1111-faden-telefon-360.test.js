@@ -52,8 +52,8 @@ describe("N5 — la rangée du téléphone rétrécit, le parent direct en derni
   it("le mot entier reste dans le rendu (un lecteur d'écran ne lit pas « … »)", () => {
     const html = rendu({ view: "ln", sache: { art: "ln", text: "LN 4711" } });
     const r = rangee(html);
-    expect(r).toHaveLength(2);
-    expect(r[1].html).toContain(">Leistungsnachweise</span>");
+    expect(r).toHaveLength(1);   // 13.11 (hotfix LN-CSS, OUI M4 …4t59) : le Ressort qui répétait l'écran est sorti du fil — un seul bouton
+    expect(r[0].html).toContain(">Leistungsnachweise</span>");
   });
   it("le chevron « ‹ » ne se dit toujours qu'une fois, et le séparateur des aïeux reste", () => {
     const r = rangee(rendu({ view: "plan", woche: "KW 43", sache: { art: "ma", text: "A" } }));

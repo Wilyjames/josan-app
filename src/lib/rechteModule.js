@@ -19,6 +19,17 @@ import { rechteTabelle } from "./rechteSpeicher.js";
 import { rollenMitRecht, katalogZusammen } from "./rechte.js";
 
 export const MODI = Object.freeze(["kein", "lesen", "schreiben", "beides"]);
+
+// FAUTE-A2-droits-06 (13.11.2026) — « KEIN » POUR TOUS LES MODULES D'UN DOMAINE PARTAGÉ.
+// Un domaine d'écriture partagé (koordination ×4, fuhrpark ×11 …) ne partait jamais : chaque module
+// voyait l'autre encore en écriture, même quand l'Administrator les passait TOUS à « Kein » / « Lesen »
+// dans la même Vorschau. C'est un RETRAIT de droit → interrupteur AUS (règle permanente) :
+//   app_config.read_from["rechte:modul_kein_gemeinsam"] = "an" → EIN : un module choisi sans
+//   écriture dans la même Vorschau ne « partage » plus le domaine ; le dernier le retire.
+//   absent / autre valeur → AUS (Standard, Prod) : comme avant, mot pour mot.
+// Le lecteur de la carte est l'écran (ModuleJeProfil.jsx) ; ce module n'importe pas backendFlag.
+// Fiche : docs/schalter/rechte-modul-kein-gemeinsam.md. Banc : src/__tests__/m2-a2-droits/a2-droits-06-kein-gemeinsam.test.js.
+export const MODUL_KEIN_GEMEINSAM_SCHALTER = "rechte:modul_kein_gemeinsam";
 export const MODUS_LABEL = Object.freeze({ kein: "Kein Zugriff", lesen: "Lesen", schreiben: "Schreiben", beides: "Lesen + Schreiben" });
 
 const gruppeVon = (v) => (ANSICHT_LABEL[v] && ANSICHT_LABEL[v][1]) || "Weitere";
@@ -75,7 +86,7 @@ export function modusVon(ansicht, hat) {
 /** Les lignes que pose le passage d'un module à `ziel`, pour ce profil.
  *  `hat` : Set des permissions actuelles du rôle (il n'est pas modifié).
  *  Rend { aenderungen: [{drole, recht, an}], hinweise: [texte], danach: Set }. */
-export function modulAenderungen(drole, ansicht, ziel, hat) {
+export function modulAenderungen(drole, ansicht, ziel, hat, ohneSchreiben = null) {   // A2-droits-06 : `ohneSchreiben` (Set de vues, EIN seulement) = modules choisis sans écriture dans la même Vorschau
   if (drole === "master") throw new Error("Der Administrator hat jedes Modul — nicht abwählbar.");
   const alle = modulListe();
   const m = alle.find((x) => x.ansicht === ansicht);
@@ -111,7 +122,7 @@ export function modulAenderungen(drole, ansicht, ziel, hat) {
   }
   else {
     for (const b of m.schreibt) {
-      const teilen = andere.filter((x) => x.schreibt.includes(b) && schreibModus(x, hat));
+      const teilen = andere.filter((x) => x.schreibt.includes(b) && schreibModus(x, hat) && !(ohneSchreiben && ohneSchreiben.has(x.ansicht)));
       if (!teilen.length) ab(b);
       else if (neu.has(b)) hinweise.push(`${b} bleibt — auch Schreiben in ${teilen.map((x) => x.label).join(", ")}`);
     }
@@ -137,11 +148,12 @@ export function rechteVonRolle(drole) {
 }
 
 /** La Vorschau : les choix en attente appliqués l'un après l'autre. */
-export function vorschauBerechnen(drole, wahl, hat) {
+export function vorschauBerechnen(drole, wahl, hat, { keinGemeinsam = false } = {}) {   // A2-droits-06 : `keinGemeinsam` = l'interrupteur, lu par l'écran (AUS par défaut)
   let stand = new Set(hat); const aenderungen = [], hinweise = [];
+  const ohneSchreiben = keinGemeinsam === true ? new Set(Object.entries(wahl || {}).filter(([, z]) => z === "kein" || z === "lesen").map(([v]) => v)) : null;
   for (const [ansicht, ziel] of Object.entries(wahl)) {
     if (modusVon(ansicht, stand) === ziel) continue;
-    const r = modulAenderungen(drole, ansicht, ziel, stand);
+    const r = modulAenderungen(drole, ansicht, ziel, stand, ohneSchreiben);
     aenderungen.push(...r.aenderungen); hinweise.push(...r.hinweise); stand = r.danach;
   }
   const vorher = new Set(hat), netto = [...new Map(aenderungen.map((a) => [a.recht, a])).values()].filter((a) => a.an !== vorher.has(a.recht)); return { aenderungen: netto, hinweise, danach: stand };   // audit 11.11 (L2) : un droit qui finit comme avant n'apparaît pas (jamais « weg » ET « dazu »)

@@ -5,20 +5,20 @@
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js";
+import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-// 05.09.2026 — DÉCISION n°7 DE WILFRID : l'écart d'un Beleg reste au
+// 05.09.2026 — DÉCISION n°7 DE PROPRIETAIRE : l'écart d'un Beleg reste au
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
 import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
-import RevisionKnopf from "./RevisionKnopf.jsx";
+import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   durchfuehrungNicht, wer = "", schreibRechte = null }) {
@@ -26,7 +26,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   // ouverte pour la meme Anfrage, mais sa lecture et son ecriture ne sont pas
   // atomiques : deux clics VRAIMENT simultanes passent tous les deux. L ecran
   // ferme le seul chemin qu il controle — le sien.
-  const [busy, setBusy] = useState(null);
+  const [busy, setBusy] = useState(null);   const durchUngelesen = keinFalschesGruenAn() && ((st) => !!st && !(st.status === "success" && !leseFehlerFuer(DURCH_KEY)) && (st.status === "error" || st.status === "success"))(queryClient.getQueryState(DURCH_QK));   // fix:kein_falsches_gruen_1219 : la lecture du Leitstand (même cache, aucun hook) ; AUS : rien n'est lu, rien ne change
   // ------------------------------------------------------------
   //  BUGS-947 S147-8, SECOND TOUR (16.10.2026) — LA LECON DU LOT L02 APPLIQUEE
   //  A MON PROPRE VERROU.
@@ -148,7 +148,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           <span className="sec-t">{tt("ERKANNTE FÄLLE — GELD MUSS ZURÜCK")} ({faelle.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant.")}</div>
-          {!faelle.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein offener Fall — alles sauber.")}</span></div>}
+          {durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen" style={{ marginTop: 8 }}>{tt("Durchführung nicht gelesen — offene Fälle nicht geprüft.")}</div>}{!durchUngelesen && !faelle.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein offener Fall — alles sauber.")}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
             {faelle.map((f) => (
               <div key={f.anfrage.id} className="kf-item rot">
@@ -162,7 +162,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
-                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />
                 </div>
               </div>
             ))}
@@ -171,7 +171,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       {/* ============================================================
-          DÉCISION n°7 DE WILFRID (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
+          DÉCISION n°7 DE PROPRIETAIRE (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
           AUSSI. Il reste porté au Kraftstoff-Konto (c'est là que l'argent
           vit, et la retenue de salaire s'y sert) ; cette section le MONTRE,
           elle ne le réclame pas une seconde fois. D'où l'absence volontaire
@@ -249,7 +249,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   {darfFehlendesGeldBuchen(drole, schreibRechte) &&
                     <button className="btn-ghost sm" data-anker="kraftstoff-nicht-zurueckgezahlt" data-id={r.id} disabled={!!busy}
                       title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
-                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
+                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={r.id} anfrageId={r.anfrageId} maName={r.maName || r.maId} betrag={r.betrag} forderungGrund={r.grund} />
                 </div>
               </div>
             ))}
@@ -289,7 +289,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
             </div>
           ))}
         </div></div>
-      </section>}
+      </section>}<AusnahmeRegister lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} />
     </div>
   );
 }

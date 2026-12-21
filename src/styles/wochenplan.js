@@ -124,7 +124,7 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-crew{gap:6px;margin:var(--sp-1,4px) 0 var(--sp-1,4px);padding-bottom:var(--sp-1,4px)}
  .wm ${T} .wm-crow{align-items:baseline;gap:10px;min-height:24px}
  .wm ${T} .wm-crow .wm-fn{flex:0 0 64px;font-size:var(--fs-xxs);overflow:hidden;text-overflow:ellipsis}
- .wm ${T} .wm-crow b{flex:1 1 auto;min-width:0;font-size:var(--fs-md);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
+ .wm ${T} .wm-crow b{flex:1 1 auto;min-width:0;font-size:var(--fs-md);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3}/* HOTFIX 17.11.2026 · ici le nom peut revenir à la ligne : dans une colonne minmax(0,1fr) sans plancher, un voisin large (la marque « nicht gesendet ») le cassait lettre par lettre. La colonne du nom reçoit un plancher, et la marque reste sous le nom. Banc : src/__tests__/hotfix-1117-wochenplan-name-neben-nicht-gesendet.test.js */.wm ${T} .wm-crow{grid-template-columns:minmax(18px,max-content) minmax(min(12ch,60%),1fr) auto}.wm ${T} .wm-crow:has(>[data-nicht-gesendet]){grid-template-columns:minmax(18px,max-content) minmax(min(12ch,60%),1fr) auto auto}.wm ${T} .wm-crow>[data-nicht-gesendet]{margin:0;padding:0 3px;font-size:var(--fs-sm)}
  .wm ${T} .wm-mat{gap:6px 12px;font-size:var(--fs-xs)}
  .wm ${T} .wm-leer{min-height:56px;border-radius:12px}
  .wm ${T} .wm-leer .wm-tag-plus{width:100%;min-height:var(--tap,44px);opacity:1}
@@ -207,7 +207,7 @@ export const WOCHENPLAN_CSS = `
  [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:var(--linie);color:var(--tinte)}
  /* r363.6 · FEHLER 123 : die zwei dunklen Knöpfe (Tag im Fokus, « ＋ Schicht ») bleiben im Dunkelmodus dunkel — mit Jetons statt C.ink */
  [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus,[data-theme=dark] .wm .wm-band-tun .wm-schicht-tuer>.wm-tuer-kopf{background:var(--flaeche-hoch);border-color:var(--linie-stark);color:var(--tinte)}
- [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus :is(b,span,i){color:var(--tinte)}
+ [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus :is(b,span,i){color:var(--tinte)} [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf:not(.wm-fokus) .wm-tag-zahl{color:var(--tx-muted)}   /* M9 04.12 (V-C2-5, équipe C de M10) : le compteur du jour gardait le C.slate du clair (2,4–2,8:1 sur le nuit) ; jeton muted du thème */
 }
 
 /* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----

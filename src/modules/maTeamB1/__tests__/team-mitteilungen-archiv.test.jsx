@@ -19,7 +19,7 @@ describe("Team MA · Mitteilungen et Archiviert", () => {
     expect(m[1].zeit).toBe("02.11.");   // TRANCHÉ rev-mateam D2 : 7 jours avant le lundi 09.11 → la date, plus « Montag »
     expect(mitteilungsZeilen(undefined, JETZT)).toEqual([]);
   });
-  // FIX-TEAM 09.11 (ordre de Wilfrid 23:52Z, relayé par A : « Mitteilungen löschen partout… Team le remplace ») : la pilule disparaît,
+  // FIX-TEAM 09.11 (ordre de Proprietaire 23:52Z, relayé par A : « Mitteilungen löschen partout… Team le remplace ») : la pilule disparaît,
   //  ses lignes vivent dans Für dich › Hinweise (rien de perdu). MUTANT : la pilule remise → ROUGE.
   it("M27 vue (09.11) : plus de pilule Mitteilungen ; les lignes sont dans Für dich › Hinweise", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={Z} zahlen={{ mitteilungen: 20 }} />);

@@ -7,7 +7,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useState } from "react"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, DISPO_ALLOW } from "../../../lib/roles.js";
+import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, ansichtenVon } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { DEMO } from "../../../lib/storage.js";
 import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from "../modern.js";
@@ -16,7 +16,7 @@ import { kommServer } from "../kommServer.js";
 import { Ic, Av, AbtAv, PersonAv } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css"; import "./kommZiele.css";
-import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
+import { AVC, avatarFarbe, WALLS, zeileZeit, initialen } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
@@ -85,11 +85,11 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
-    {/* 09.11 KOMM-12 (Wilfrid : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
+    {/* 09.11 KOMM-12 (Proprietaire : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
     <p className="rq-lead">{tt("Post der Mitarbeiter an die Abteilungen.")} <button type="button" className="km-post-erkl" aria-expanded={erklAuf} onClick={() => setErklAuf((x) => !x)} data-anker="team.post.erklaerung">{tt(erklAuf ? "Weniger" : "Wer liest mit?")}</button>
       {erklAuf && <span className="rq-hint km-block">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</span>}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
-      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
+      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? (/^MA-/.test(g.wer) ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : initialen(g.wer)) : "?"}{/* rev P057-5 : Vor- und Nachname (DH), wie Anträge und Anfragen */}</span>
         <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
         {!nurLesen && g.id && <button type="button" className="pf-akte" onClick={() => setAkte(g)} data-anker={"team.post.aktionen." + g.id}><Ic n="dots" />{tt("Aktionen")}</button>}</div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
@@ -102,7 +102,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   </>;
 }
 
-export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null }) {
+export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null, nurAnsicht = false }) {   // 17.11 komm:alle_sehen : `nurAnsicht` = ce profil lit, ne décide ni n'ouvre (onOeffnen ignoré)
   const [f, setF] = useState("todo");
   // `rechte` : la matrice du monde komm (DEV, kommWelt.antragRechte) ; sinon les droits réels de l'écran Rechte.
   const R = useMemo(() => (rechte ? { entscheidet: (d, k) => (rechte[k] || []).includes(d), entscheider: (k) => rechte[k] || [], label: (d) => DROLE_LABEL[d] || d }
@@ -111,15 +111,15 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   // K1 (C.rel-css) : dans la boîte fluide (téléphone court, paysage bas), les règles se replient derrière « Wer entscheidet was? ».
   const [regelnAuf, setRegelnAuf] = useState(false);
   const alle = Array.isArray(antraege) ? antraege.filter((a) => a && a.id && !a.geloescht) : [];
-  const gruppen = antraegeNachDienst(alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))), drole, R).map((g) => ({ ...g, zeilen: g.antraege.map((a) => antragZeile(a, jetzt)) })); const liste = gruppen.flatMap((g) => g.zeilen);
+  const gruppen = antraegeNachDienst(alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))), drole, R).map((g) => ({ ...g, zeilen: g.antraege.map((a) => antragZeile(a, jetzt, { drole, rechte }))   /* B17 : le masque « Abwesenheit » suit le DROIT du lecteur (komm:abwesenheit_maske) */ })); const liste = gruppen.flatMap((g) => g.zeilen);
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
-    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
+    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}{nurAnsicht && <span className="rq-hint km-block" data-anker="team.antr.nur-ansicht">{tt("Nur Ansicht — entscheiden können nur die unten genannten Profile. Urlaub zeigt hier nur den Zeitraum.")}</span>}
       {regeln.regeln.length > 0 && <span className="rq-hint km-block km-regeln" data-auf={regelnAuf ? "ja" : undefined}>{regeln.regeln.join(" · ")}</span>}
       {regeln.regeln.length > 0 && <button type="button" className="km-regeln-btn" aria-expanded={regelnAuf} onClick={() => setRegelnAuf((x) => !x)} data-anker="team.antr.regeln">{tt(regelnAuf ? "Weniger" : "Wer entscheidet was?")}</button>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
     <div className="list km-rubrik">{gruppen.map((g) => <Fragment key={g.id}>{gruppen.length > 1 && <div className="km-antr-dienst" style={{ "--c": g.ik.farbe }} data-anker={"team.antr.dienst." + g.id}><AbtAv ik={g.ik} cls="xs" /><b>{tt(g.label)}</b><small>{g.zeilen.length}</small></div>}{g.zeilen.map((z) => (
-      <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
+      <button key={z.id} className="row an-row" onClick={onOeffnen && !nurAnsicht ? () => onOeffnen(z) : undefined} aria-disabled={nurAnsicht ? "true" : undefined} title={nurAnsicht ? tt("Nur Ansicht") : undefined} data-anker={"team.antr." + z.id}>
         <span className="an-av"><span className="av" style={{ "--ab": avatarFarbe(z.name) }}>{z.ini}</span><span className="an-t" style={{ "--c": z.typ.c }}><Ic n={z.typ.i} /></span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
           <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>))}</Fragment>)}
@@ -191,7 +191,7 @@ function MarkiertListe({ nurLesen = true, onZurueck, toast = null }) {
 
 export function EinstellungenPanel({ foto = null, name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
   const [markiert, setMarkiert] = useState(false);
-  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Wilfrid) : le fond d'UNE conversation se choisit ICI, pas dans le fil
+  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Proprietaire) : le fond d'UNE conversation se choisit ICI, pas dans le fil
   if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
@@ -274,12 +274,12 @@ export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dis
   const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"]))   // le repli = le standard du catalogue (banc W4 : littéral, comparé au catalogue)
     .sort((a, b) => (std.indexOf(a) < 0 ? 99 : std.indexOf(a)) - (std.indexOf(b) < 0 ? 99 : std.indexOf(b)));
   // KOMM-DESIGN-6 : « 📢 An ALLE » = tous les sujets (ROLE_TOPICS, l'ancien allTopics) ; Anheften = schreiben.chat_anheften
-  // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall (DISPO_ALLOW).
+  // (migration 20261108240000, standard master/chefin/teamleiter) ; Aufgaben zuweisen = todosall de la matrice EN DIRECT (ansichtenVon, comme le menu — N4 13.12, app-A BAS ; avant : la liste du code DISPO_ALLOW).
   const nT = Object.keys(TOPICS).length;
   const gesten = profilRechteSatz([
     ["„📢 An ALLE“", ALLE_PROFILE.filter((d) => (ROLE_TOPICS[d] || []).length === nT)],
     ["Anheften", ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.chat_anheften", d, ["master", "chefin", "teamleiter"]))],
-    ["Aufgaben zuweisen", ALLE_PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("todosall"))],
+    ["Aufgaben zuweisen", ALLE_PROFILE.filter((d) => ansichtenVon(d).includes("todosall"))],
   ], (d) => tt(DROLE_LABEL[d] || d));
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>

@@ -3,7 +3,7 @@
 // src/modules/unterkunft/entscheidung.js (entscheidungKern, `const folge = tageInFolge(tage);`) : ne garder que les blocs
 // qui finissent aujourd'hui ou plus tard.
 //
-// Mesuré au navigateur (parcours 079, compte QM, 11.11.2026) : « Timon Neuber · BÜ Wiesloch » (planifié KW 46–49) →
+// Mesuré au navigateur (parcours 079, compte QM, 11.11.2026) : « Linus Tannreich · BÜ Wiesloch » (planifié KW 46–49) →
 // « Tage in Folge: 1 (18.07.2026 → 18.07.2026) · DRINGLICHKEIT niedrig · Einsatz läuft seit 116 Tag(en) ·
 // Entscheiden bis: 15.07.2026 ». Cause : `tageInFolge` rend le PLUS LONG bloc ; à égalité (des jours isolés, une
 // Schicht par semaine) c'est le premier, donc le plus ancien — et la fenêtre de plan chargée porte des semaines passées.

@@ -2,7 +2,7 @@
 //  BANC W7 · L'ÉCRAN DE LA CLASSIFICATION — RENDU ET FORME
 //  (Wortlaut 259 · clause 228 · clause 249 · clause 232)
 //
-//  LE WORTLAUT (259, Wilfrid, 30.09.2026) : « oui mais les noms ne sont pas
+//  LE WORTLAUT (259, Proprietaire, 30.09.2026) : « oui mais les noms ne sont pas
 //  encore classé..il va falloir une liste de tout les mitarbeiter classée
 //  avec leur fonction..c est pas encore le cas ». Wortlaut 372 : « les nom
 //  des mitarbeiter qui sont proposer doivent etre ceux qui match avec la
@@ -451,7 +451,7 @@ describe("W7 · clause 393 — classer à la main celui dont le système ne sait
     expect(h).toContain('data-testid="fnl-wahl-MA-1-100 SI"');
   });
   it("clause 521 — on en coche PLUSIEURS et on pose UNE fois", () => {
-    // La règle que Wilfrid a demandée deux fois : « On doit pouvoir zuordnen
+    // La règle que Proprietaire a demandée deux fois : « On doit pouvoir zuordnen
     // plusieurs fonctions a un meme mitarbeiter ». Une case par fonction
     // offerte, donc une poignée se coche ; et UN seul bouton les pose, donc
     // UNE écriture, UNE ligne de Verlauf, UNE cloche.

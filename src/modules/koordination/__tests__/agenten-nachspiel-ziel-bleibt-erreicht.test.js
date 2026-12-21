@@ -4,7 +4,7 @@
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 le cas a été écarté à la LECTURE :
 //  « `grep zielSpeichern` ne donne qu'un seul appelant produit, et son `form`
-//  ne porte pas d'id ». Wilfrid n'accepte plus un verdict rendu à la lecture.
+//  ne porte pas d'id ». Proprietaire n'accepte plus un verdict rendu à la lecture.
 //  On ne compte donc pas les appelants : on ESSAIE de faire reculer le taux
 //  d'atteinte, par toutes les portes que le produit offre au Teamleiter, sur un
 //  magasin en mémoire — puis on relit `uebersicht`, la même porte que l'écran.

@@ -14,7 +14,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/0",
    "prosa": "Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 08:00-15:10 · Ausgleich dérivé, 400 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M01 (Jonas Weber) sur VT2609-B05 Darmstadt, fonction 100 SI, de 08:00 à 15:10 (Ausgleich dérivé, 400 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M01 (Mitarbeiter 1) sur VT2609-B05 Darmstadt, fonction 100 SI, de 08:00 à 15:10 (Ausgleich dérivé, 400 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -27,7 +27,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 400 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B05 Darmstadt",
-    "maName": "Jonas Weber"
+    "maName": "Mitarbeiter 1"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -92,7 +92,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/1",
    "prosa": "Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 08:00-15:20 · Ausgleich dérivé, 410 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2609-B05 Darmstadt, fonction 100 SI, de 08:00 à 15:20 (Ausgleich dérivé, 410 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M02 (Mitarbeiter 2) sur VT2609-B05 Darmstadt, fonction 100 SI, de 08:00 à 15:20 (Ausgleich dérivé, 410 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -105,7 +105,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 410 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B05 Darmstadt",
-    "maName": "Emre Kaya"
+    "maName": "Mitarbeiter 2"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -170,7 +170,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/2",
    "prosa": "Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 08:00-15:09 · Ausgleich dérivé, 399 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M03 (Camille Perrin) sur VT2609-B01 Frankfurt, fonction 150 SA, de 08:00 à 15:09 (Ausgleich dérivé, 399 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M03 (Mitarbeiter 3) sur VT2609-B01 Frankfurt, fonction 150 SA, de 08:00 à 15:09 (Ausgleich dérivé, 399 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -183,7 +183,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Camille Perrin"
+    "maName": "Mitarbeiter 3"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -248,7 +248,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/3",
    "prosa": "Schicht M04 · VT2609-B01 Frankfurt · 175 SA W · 08:00-12:54 · Ausgleich dérivé, 294 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M04 (Oliver Grant) sur VT2609-B01 Frankfurt, fonction 175 SA W, de 08:00 à 12:54 (Ausgleich dérivé, 294 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M04 (Mitarbeiter 4) sur VT2609-B01 Frankfurt, fonction 175 SA W, de 08:00 à 12:54 (Ausgleich dérivé, 294 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -261,7 +261,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 294 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Oliver Grant"
+    "maName": "Mitarbeiter 4"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -326,7 +326,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/4",
    "prosa": "Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 08:00-15:09 · Ausgleich dérivé, 399 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M05 (Lukas Brandt) sur VT2609-B01 Frankfurt, fonction 100 SI, de 08:00 à 15:09 (Ausgleich dérivé, 399 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M05 (Mitarbeiter 5) sur VT2609-B01 Frankfurt, fonction 100 SI, de 08:00 à 15:09 (Ausgleich dérivé, 399 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -339,7 +339,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 399 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Lukas Brandt"
+    "maName": "Mitarbeiter 5"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -404,7 +404,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/5",
    "prosa": "Schicht M06 · VT2609-B02 Mannheim · 200 HELFER · 08:00-16:02 · Ausgleich dérivé, 452 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 200 HELFER, de 08:00 à 16:02 (Ausgleich dérivé, 452 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M06 (Mitarbeiter 6) sur VT2609-B02 Mannheim, fonction 200 HELFER, de 08:00 à 16:02 (Ausgleich dérivé, 452 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -417,7 +417,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 452 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Andrei Popescu"
+    "maName": "Mitarbeiter 6"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -482,7 +482,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/6",
    "prosa": "Schicht M07 · VT2609-B06 Nürnberg · 100 SI · 08:00-14:14 · Ausgleich dérivé, 344 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M07 (Kamil Nowak) sur VT2609-B06 Nürnberg, fonction 100 SI, de 08:00 à 14:14 (Ausgleich dérivé, 344 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M07 (Mitarbeiter 7) sur VT2609-B06 Nürnberg, fonction 100 SI, de 08:00 à 14:14 (Ausgleich dérivé, 344 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -495,7 +495,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 344 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B06 Nürnberg",
-    "maName": "Kamil Nowak"
+    "maName": "Mitarbeiter 7"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -560,7 +560,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/7",
    "prosa": "Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 08:00-15:40 · Ausgleich dérivé, 430 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M08 (Léa Martin) sur VT2609-B03 Karlsruhe, fonction 150 SA, de 08:00 à 15:40 (Ausgleich dérivé, 430 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M08 (Mitarbeiter 8) sur VT2609-B03 Karlsruhe, fonction 150 SA, de 08:00 à 15:40 (Ausgleich dérivé, 430 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -573,7 +573,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 430 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B03 Karlsruhe",
-    "maName": "Léa Martin"
+    "maName": "Mitarbeiter 8"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -638,7 +638,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/8",
    "prosa": "Schicht M09 · VT2609-B02 Mannheim · 175 SA W · 08:00-14:40 · Ausgleich dérivé, 370 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M09 (Mehmet Yıldız) sur VT2609-B02 Mannheim, fonction 175 SA W, de 08:00 à 14:40 (Ausgleich dérivé, 370 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M09 (Mitarbeiter 9) sur VT2609-B02 Mannheim, fonction 175 SA W, de 08:00 à 14:40 (Ausgleich dérivé, 370 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -651,7 +651,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Mehmet Yıldız"
+    "maName": "Mitarbeiter 9"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -716,7 +716,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/9",
    "prosa": "Schicht M10 · VT2609-B02 Mannheim · 100 SI · 08:00-09:07 · Ausgleich dérivé, 67 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M10 (Tobias Reim) sur VT2609-B02 Mannheim, fonction 100 SI, de 08:00 à 09:07 (Ausgleich dérivé, 67 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M10 (Mitarbeiter 10) sur VT2609-B02 Mannheim, fonction 100 SI, de 08:00 à 09:07 (Ausgleich dérivé, 67 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -729,7 +729,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 67 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Tobias Reim"
+    "maName": "Mitarbeiter 10"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -794,7 +794,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/10",
    "prosa": "Schicht M11 · VT2609-B03 Karlsruhe · 175 SA W · 08:00-14:40 · Ausgleich dérivé, 370 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M11 (Sarah Collins) sur VT2609-B03 Karlsruhe, fonction 175 SA W, de 08:00 à 14:40 (Ausgleich dérivé, 370 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M11 (Mitarbeiter 11) sur VT2609-B03 Karlsruhe, fonction 175 SA W, de 08:00 à 14:40 (Ausgleich dérivé, 370 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -807,7 +807,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 370 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B03 Karlsruhe",
-    "maName": "Sarah Collins"
+    "maName": "Mitarbeiter 11"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -872,7 +872,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/11",
    "prosa": "Schicht M12 · VT2609-B04 Saarbrücken · 100 SI · 08:00-16:00 · Ausgleich dérivé, 450 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M12 (Ioana Dumitru) sur VT2609-B04 Saarbrücken, fonction 100 SI, de 08:00 à 16:00 (Ausgleich dérivé, 450 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M12 (Mitarbeiter 12) sur VT2609-B04 Saarbrücken, fonction 100 SI, de 08:00 à 16:00 (Ausgleich dérivé, 450 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -885,7 +885,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 450 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B04 Saarbrücken",
-    "maName": "Ioana Dumitru"
+    "maName": "Mitarbeiter 12"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -950,7 +950,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/12",
    "prosa": "Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 08:00-14:37 · Ausgleich dérivé, 367 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M13 (Piotr Zieliński) sur VT2609-B04 Saarbrücken, fonction 150 SA, de 08:00 à 14:37 (Ausgleich dérivé, 367 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M13 (Mitarbeiter 13) sur VT2609-B04 Saarbrücken, fonction 150 SA, de 08:00 à 14:37 (Ausgleich dérivé, 367 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -963,7 +963,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 367 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B04 Saarbrücken",
-    "maName": "Piotr Zieliński"
+    "maName": "Mitarbeiter 13"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1126,7 +1126,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/13",
    "prosa": "Schicht M14 · VT2609-B06 Nürnberg · 100 SI · 08:00-14:03 · Ausgleich dérivé, 333 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M14 (Stefan Huber) sur VT2609-B06 Nürnberg, fonction 100 SI, de 08:00 à 14:03 (Ausgleich dérivé, 333 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M14 (Mitarbeiter 14) sur VT2609-B06 Nürnberg, fonction 100 SI, de 08:00 à 14:03 (Ausgleich dérivé, 333 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1139,7 +1139,7 @@
     "datum": "2026-12-09",
     "fall": "Ausgleich dérivé, 333 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B06 Nürnberg",
-    "maName": "Stefan Huber"
+    "maName": "Mitarbeiter 14"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5299,7 +5299,7 @@
       "nav": true
      },
      {
-      "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+      "klick": "tr:has-text(\"Mitarbeiter 1\"):has-text(\"300,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
      },
      {
       "bestaetige": true
@@ -5383,7 +5383,7 @@
       "nav": true
      },
      {
-      "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+      "klick": "tr:has-text(\"Mitarbeiter 4\"):has-text(\"200,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
      },
      {
       "bestaetige": true
@@ -5549,7 +5549,7 @@
       "nav": true
      },
      {
-      "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+      "klick": "tr:has-text(\"Mitarbeiter 7\"):has-text(\"250,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
      },
      {
       "bestaetige": true
@@ -5633,7 +5633,7 @@
       "nav": true
      },
      {
-      "klick": "tr:has-text(\"Ioana Dumitru\"):has-text(\"150,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+      "klick": "tr:has-text(\"Mitarbeiter 12\"):has-text(\"150,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
      },
      {
       "bestaetige": true
@@ -5717,7 +5717,7 @@
       "nav": true
      },
      {
-      "klick": "tr:has-text(\"Stefan Huber\"):has-text(\"400,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+      "klick": "tr:has-text(\"Mitarbeiter 14\"):has-text(\"400,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
      },
      {
       "bestaetige": true

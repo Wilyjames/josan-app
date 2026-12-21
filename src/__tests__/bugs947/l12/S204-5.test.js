@@ -47,7 +47,7 @@ const seed = async () => {
  *  cloture (elle a le sien), il eprouve ce qu'elle INTERDIT. */
 const monatSchliessen = async (monat) => {
   await sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: new Date().toISOString() } });
+    von: "Proprietaire", ts: new Date().toISOString() } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 };
 

@@ -2,7 +2,7 @@
 //  04.09.2026, 17 h 30 — BANC DE FORMATAGE · TERRITOIRE « KOSTEN »
 //  (VerwaltungBereich.jsx, section 4).
 //
-//  CE QUE WILFRID A MESURÉ À L'ŒIL : « KOSTEN (7) doit être mieux formaté,
+//  CE QUE PROPRIETAIRE A MESURÉ À L'ŒIL : « KOSTEN (7) doit être mieux formaté,
 //  c'est grossier. »
 //
 //  CE QUE LA LECTURE DU CODE A MESURÉ, avant :
@@ -155,7 +155,7 @@ describe("(c) les classes de la maison — aucune invention là où une famille 
     // 05.09.2026, ronde premium (territoire « verwaltung & documents ») — la
     // règle de FORME que ce banc porte est INCHANGÉE : le cadre à défilement
     // existe toujours, la table porte toujours `.tbl`. S'y ajoute ce que
-    // Wilfrid a demandé le 05.09 pour TOUT tableau de l'app — la forme CARTE
+    // Proprietaire a demandé le 05.09 pour TOUT tableau de l'app — la forme CARTE
     // sous 620 px (`ts-karten` + `tbl-karten`, une étiquette `data-lbl` par
     // cellule) : six colonnes dont deux montants ne tenaient pas dans 360 px.
     // Le banc exige donc les trois classes ensemble, plutôt que de laisser
@@ -250,7 +250,7 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
   });
 
   // ------------------------------------------------------------
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten, les
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 35) — « le tableau des Kosten, les
   //  textes sont trop grossiers ». Deux mesures de plus sur CE tableau, qui
   //  ne relâchent rien de ce qui précède.
   // ------------------------------------------------------------

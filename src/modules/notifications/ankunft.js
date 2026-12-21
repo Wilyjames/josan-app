@@ -2,7 +2,7 @@
 //  10.10.2026 · Wortlaut 531 — « arrange la cloche interne, la
 //  synchronisation, notification dans l app ».
 //
-//  Ce que Wilfrid avait dit la veille (526 ②) : « la notification es bewegung
+//  Ce que Proprietaire avait dit la veille (526 ②) : « la notification es bewegung
 //  dans l app lorsque je suis dans mon profil ». Une cloche qui arrivait
 //  pendant qu'on travaillait changeait le chiffre de la pastille, et rien
 //  d'autre : pas un mouvement, pas une ligne. Il fallait regarder la pastille
@@ -32,7 +32,7 @@ export function neueAnkuenfte(gesehen, liste) {
   const neu = [];
   for (const n of alle) {
     const s = ankunftSchluessel(n);
-    if (naechste.has(s)) continue;
+    const schonDa = naechste.has(s); for (const k of (n.signalEinmal && Array.isArray(n.signalEinmal.schluessel) ? n.signalEinmal.schluessel : [])) naechste.add(String(k)); if (schonDa) continue;   // lot T3-bis (décision M10 n° 75) : les sœurs d'une ligne repliée (clé T3 AN seulement) sont vues avec elle — celle qui reprend la place n'est pas une arrivée ; sans `signalEinmal` (AUS) : la ligne d'hier
     naechste.add(s);
     if (gesehen && !n.gelesen_am) neu.push(n);
   }

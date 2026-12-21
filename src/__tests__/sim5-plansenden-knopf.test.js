@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · LA LIGNE « PLAN SENDEN » — RE-VISÉE DU 24.10.2026.
 //
-//  CE BANC ÉPINGLAIT UN ÉCRAN QUE WILFRID A DEPUIS DÉCIDÉ AUTREMENT, et il
+//  CE BANC ÉPINGLAIT UN ÉCRAN QUE PROPRIETAIRE A DEPUIS DÉCIDÉ AUTREMENT, et il
 //  faut le dire avant tout le reste. Sa première forme mesurait un BOUTON
 //  monté dans la `header.mainbar`, à côté du `<WeekPicker/>`, dont seul le
 //  GABARIT était en cause : « mettre le bouton là là-bas est tout sauf
@@ -21,7 +21,7 @@
 //
 //  Le premier mot disait « corrige le gabarit », le second dit « l'endroit
 //  est faux ». On ne pouvait pas garder les deux : un banc qui asserte le
-//  montage dans la barre rend FAUX un écran que Wilfrid a demandé ailleurs.
+//  montage dans la barre rend FAUX un écran que Proprietaire a demandé ailleurs.
 //  La version déménagée est de surcroît celle qui SERT EN PRODUCTION
 //  (lignée `hotfix-uk-jeton-manuell`), et elle porte plus que l'emplacement —
 //  elle corrige aussi le sens du compteur et le renvoi inutile.
@@ -41,7 +41,7 @@
 //  DEUX clauses sont RETOURNÉES, mot pour mot sur le même objet : « il porte
 //  la classe de la barre » devient « il ne la porte plus », et « App.jsx
 //  n'est pas touché, le montage reste à côté du WeekPicker » devient « le
-//  montage vit après Zwilling ». C'est l'ordre de Wilfrid qui les retourne,
+//  montage vit après Zwilling ». C'est l'ordre de Proprietaire qui les retourne,
 //  pas une commodité de mesure.
 //
 //  CE QUI N'A PAS BOUGÉ, et que ce banc continue de tenir mot pour mot : le
@@ -144,7 +144,7 @@ describe("Plan senden ④ — le comportement : un seul fabricant, et pas de ren
     //  MAINTENANT `lage.alle.length`. Ce n'est pas un relâchement : c'est
     //  l'URGENCE KW44 (`bee692b87`, en ligne) — la ligne doit PARAÎntRE quand des
     //  eingeplante n'ont pas de fiche, justement pour le DIRE ; se taire alors
-    //  aurait caché le cas que Wilfrid voulait voir. L'intention de la clause,
+    //  aurait caché le cas que Proprietaire voulait voir. L'intention de la clause,
     //  écrite dans son titre, ne bouge pas d'un mot : la ligne se tait sans
     //  droit, sans semaine, ou quand PERSONNE n'est planifié — et `alle` dit
     //  « personne » plus justement que `mitFiche`, qui disait « personne avec

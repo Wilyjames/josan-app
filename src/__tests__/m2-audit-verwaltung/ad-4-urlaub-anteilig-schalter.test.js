@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
 import { urlaubAnspruchAnzeige, urlaubRestAnzeige } from "../../modules/verwaltung/logic.js";
-import { AD4_SCHALTER, urlaubsAnspruchStandardAnteilig, volleMonate, anteilRunden }
+import { urlaubAnspruchStandardFest } from "../../modules/verwaltung/urlaubSaisieFest.js";
+import { AD4_SCHALTER, urlaubsAnspruchStandardAnteilig, volleMonate, anteilRunden, ad4Anteil }
   from "../../modules/verwaltung/urlaubAnteilig.js";
 
 const NOW = new Date("2026-11-11T10:00:00Z");
@@ -97,11 +98,25 @@ describe("AD-4 — Urlaub au prorata, interrupteur verwaltung:ad4_urlaub_anteili
     expect(urlaubsAnspruchStandardAnteilig(voll({ eintritt: "2026-03-15" }), NOW)).toBe(24);
   });
 
+  // 21.12 (oubli, prod 46d67593ac) : la prod a remplacé les appels du 11.11 par
+  // urlaubAnspruchStandardFest(m, k.jahr) (année du COMPTE, P1 P54). Le prorata
+  // est posé DANS ce point unique : les mêmes écrans (et ceux venus depuis)
+  // passent par lui. Le câblage est vérifié au point unique ET à chaque écran.
   it("les écrans du solde passent par le prorata (Verwaltung, MA-Stunden, aperçu d'approbation)", () => {
     const src = (p) => readFileSync(p, "utf8");
+    expect(src("src/modules/verwaltung/urlaubSaisieFest.js")).toMatch(/return ad4Anteil\(festOhneAnteil\(ma, jahr\), ma, jahr\);/);
     const v = src("src/modules/verwaltung/components/VerwaltungBereich.jsx");
-    expect(v.match(/urlaubsAnspruchStandardAnteilig\(m, now\)/g) || []).toHaveLength(2);
-    expect(src("src/modules/maDesign2/stunden/Stunden.jsx")).toMatch(/urlaubsAnspruchStandardAnteilig\(ma \|\| \{\}, now\)/);
-    expect(src("src/modules/abwesenheit/useUrlaubVorschau.js")).toMatch(/urlaubsAnspruchStandardAnteilig\(m\)/);
+    expect((v.match(/urlaubAnspruchStandardFest\(m, k\.jahr\)/g) || []).length).toBeGreaterThanOrEqual(2);
+    expect(src("src/modules/maDesign2/stunden/Stunden.jsx")).toMatch(/urlaubAnspruchStandardFest\(ma \|\| \{\}, kontoRoh\.jahr\)/);
+    expect(src("src/modules/abwesenheit/useUrlaubVorschau.js")).toMatch(/urlaubAnspruchStandardFest\(m, konto && konto\.jahr\)/);
+  });
+
+  it("EIN · le point unique (urlaubAnspruchStandardFest) rend le prorata ; AUS : la valeur de la prod", () => {
+    const ma = voll({ eintritt: "2026-03-15" });
+    expect(urlaubAnspruchStandardFest(ma, 2026)).toBe(urlaubsAnspruchStandard(ma, 2026));
+    _readFromFuerBank({ [AD4_SCHALTER]: "ein" });
+    expect(urlaubAnspruchStandardFest(ma, 2026)).toBe(18);
+    expect(urlaubAnspruchStandardFest(ma, 2027)).toBe(24);
+    expect(ad4Anteil(null, ma, 2026)).toBe(null);
   });
 });

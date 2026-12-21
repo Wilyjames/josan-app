@@ -91,10 +91,10 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
     const lese = Number((await db.query("select count(*) n from public.kv_lese_quellen where domaene = 'bestaetigungen' and zeilen = 'kv4'")).rows[0].n);
     const j = await lesenAls(db, RO);
     await db.close();
-    expect(n1).toBe(121);
+    expect(n1).toBe(122);   // ACTE 15.11 (A.mig, B9, OUI M6 22hq / M4 xjbn) : 121 → 122, le domaine azkeinstellungen (20261113433305, P26, train 41 : miroir de state:azkeinstellungen dans lohn_kv_eintraege) ; nommé ci-dessous
     expect(lese).toBe(1);
     expect(Object.keys(j).length).toBe(n1 + 1);
-    expect(Object.keys(j)).toEqual(expect.arrayContaining(["bestaetigungen", "bestaetigungen_spiegel", "lohnsaetze"]));
+    expect(Object.keys(j)).toEqual(expect.arrayContaining(["bestaetigungen", "bestaetigungen_spiegel", "lohnsaetze", "azkeinstellungen"]));   // ACTE 15.11 : + azkeinstellungen (433305), nommé et pas seulement compté
     expect(Object.keys(j)).not.toContain("bestaetigungen_v1");
   });
 
@@ -227,7 +227,7 @@ describe("20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la v
       ]),
     ];
     const LETZTE = V1 ? SQL1 : SQL2;   // la définition qui fait foi
-    const N = V1 ? 121 : 122;   // v2 : 121 domaines du registre + bestaetigungen_spiegel
+    const N = V1 ? 122 : 123;   // v2 : 122 domaines du registre + bestaetigungen_spiegel (ACTE 15.11 : 121/122 → 122/123, azkeinstellungen 433305 ; sans lui, le mutant « spiegel oublié » tombait sur l'ancien N et survivait)
     const ueberlebt = [];
     for (const [name, von, nach] of MUT) {
       expect([name, LETZTE.includes(von)]).toEqual([name, true]);

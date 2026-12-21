@@ -1,0 +1,28 @@
+// Banc du PATCH CH10 « Akte » pour A.chef-lib (le garde s6-kette-erfahrung lui appartient) — à poser en
+// src/modules/erfahrung/__tests__/erfahrung-verbunden-akte.test.js avec docs/smart-f4/PATCH-CH10-akte.diff
+// ET docs/smart-f4/PATCH-CH10-garde-s6.diff (sinon le garde rougit, voulu : c'est sa décision).
+// ROUGE avant le patch Akte (2 tests), VERT après.
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+const ROOT = resolve(__dirname, "../../../..");
+const quelle = (p) => readFileSync(resolve(ROOT, p), "utf8");
+
+describe("l'Akte pose les étapes de leçon dans la fin de chantier (EIN seulement)", () => {
+  it("contexte de la chaîne", () => {
+    const akte = quelle("src/modules/projekte/components/AkteAnsicht.jsx");
+    expect(akte).toMatch(/kontext=\{endeKontext\}/);
+    expect(akte).toMatch(/if \(!erfahrungAn\) return k;/);
+    expect(akte).toMatch(/lektionSchritteFuerKontext\(/);
+  });
+});
+
+describe("le Teamleiter écrit la leçon depuis l'Akte de son chantier", () => {
+  it("la section Erfahrung de l'Akte, sous AUS, sous le client du chantier, trois domaines", () => {
+    const akte = quelle("src/modules/projekte/components/AkteAnsicht.jsx");
+    expect(akte).toMatch(/\{erfahrungAn && kasten && \(/);
+    expect(akte).toMatch(/data-anker="akte\.erfahrung-schirm"/);
+    expect(akte).toMatch(/<ErfahrungAbschnitt key=\{b\} bereich=\{b\} kontext=\{\{ kunde: kundeHier \}\}/);
+  });
+});
+

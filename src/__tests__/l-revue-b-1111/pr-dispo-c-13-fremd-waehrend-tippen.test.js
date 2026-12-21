@@ -84,7 +84,13 @@ describe("PR-dispo-c-13 · un collègue change le MÊME champ pendant la frappe"
   });
 
   it("choisir dans la liste déroulante pendant la collision retient aussi le premier coup", () => {
-    const opt = { vorschlaege: ["Anna", "Annabel"] };
+    //  l-revue-b (11.11.2026) · n°53 — la liste de ce cas était
+    //  `["Anna", "Annabel"]`, et « Annabel » CONTINUE « Anna » : depuis n°53,
+    //  taper « Anna » devant une proposition qui la continue n'est plus un
+    //  choix dans la liste (la frappe peut ne pas être finie). Ce cas-ci parle
+    //  du CHOIX pendant une collision : sa liste doit donc en être un, sans
+    //  ambiguïté. L'attente du cas, elle, n'a pas bougé d'une virgule.
+    const opt = { vorschlaege: ["Anna", "Bertha"] };
     let z = feldStart("Bert");
     z = feldSchritt(z, { art: "tippen", text: "Ann" }, opt);
     z = feldSchritt(z, { art: "aussen", wert: "Carla", hatFokus: true }, opt);

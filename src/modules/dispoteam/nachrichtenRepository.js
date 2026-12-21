@@ -21,7 +21,7 @@ import { DEMO, sGet, sSet, seriellesRepository, kontoAktuell } from "../../lib/s
 import { rpcAusDiff } from "./dispomsgsGarde.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { koordinationRepository } from "../koordination/repository.js";
-import { praesenzJetzt } from "./praesenzSpeicher.js";
+import { praesenzJetzt } from "./praesenzSpeicher.js"; import { glockeHintergrundAn, imHintergrund } from "./glockeHintergrund.js";   // n°106 : la cloche en tâche de fond (clé AUS)
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import {
   NACHRICHTEN_KEY, kontoIdVon, nachrichtBauen, gelesenSetzen, nachrichtenZusammenfuehren,
@@ -31,7 +31,7 @@ import {
 import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke, reaktionGlockeId, meineReaktionen, meinSchluessel } from "./modern.js";
 
 /** 06.11 · Teil 4.4 — die Glocke einer Reaktion (« Reaktion von <Name>: 👍 »).
- *  Entscheidung Wilfrid (06.11) : AN, und sie geht wie jede Glocke auch als Push
+ *  Entscheidung Proprietaire (06.11) : AN, und sie geht wie jede Glocke auch als Push
  *  (die bestehende Kette ; ohne Push ginge es nur mit einer Änderung am Server).
  *  EINE Zeile je (Nachricht, Reagierender) ; nur an den Autor ; nie an mich selbst ;
  *  zurückgenommen, wenn ich keine Reaktion mehr auf der Nachricht habe. */
@@ -97,7 +97,7 @@ const _nachrichtenRoh = {
       // findet den Empfänger auch, wenn er gerade nicht verbunden ist.
       // 06.11 · Teil C : eine GEPLANTE Erinnerung geht JETZT an den Server, mit
       // `sichtbarAb` — Glocke und Push erst zur Zeit (Spalte sichtbar_ab, push-uhr).
-      glocke = await glocken(m, konten(m));
+      if (glockeHintergrundAn()) { glocke = "hintergrund"; imHintergrund(() => glocken(m, konten(m)), "[dispoteam] Glocke"); } else glocke = await glocken(m, konten(m));   // n°106 : AUS = la prod
     } catch (e) { console.warn("[dispoteam] Glocke", e); }   // die Glocke ist best-effort : die Nachricht steht
     await spure({ aktion: "dispo_nachricht_gesendet", ref: m.id, details: { art: m.art || "nachricht", dringend: !!m.dringend } });
     // 06.11 (relecture P2C, MJ2) : die Aufgabe entsteht EINMAL, HIER, beim Senden, durch den Geber
@@ -167,7 +167,7 @@ const _nachrichtenRoh = {
     const zus = await schreiben(alt, neu, ich);
     const vorher = ((alt.find((x) => x && x.id === id) || {}).reaktionen || {})[emoji] || [];
     const dazu = ((m.reaktionen || {})[emoji] || []).length > vorher.length;
-    if (REAKTION_GLOCKE && !istVon(m, ich)) {
+    if (REAKTION_GLOCKE && !istVon(m, ich)) { const laeute = async () => {   // n°106 : le corps de la cloche, attendu (AUS) ou en tâche de fond (AN)
       try {
         const autor = m.fromId || kontoIdVon(praesenzJetzt(), m.from);
         const von = meinSchluessel(ich);
@@ -182,7 +182,7 @@ const _nachrichtenRoh = {
           if (n) await notificationsRepository.sende(n);
         }
       } catch (e) { console.warn("[dispoteam] Glocke Reaktion", e); }
-    }
+    }; if (glockeHintergrundAn()) imHintergrund(laeute, "[dispoteam] Glocke Reaktion"); else await laeute(); }
     await spure({ aktion: "dispo_reaktion", ref: id, details: { art: "reaktion" } });
     return { gesetzt: true, liste: zus };
   },
@@ -205,7 +205,7 @@ const _nachrichtenRoh = {
     const alt = await lies();
     // 06.11 (relecture P2C, mn10) : nur der Empfänger oder der Geber hakt ab.
     const m = alt.find((x) => x && x.id === id);
-    if (!m || !wer || !(istVon(m, wer) || [...(m.toIds || []), ...(m.to || [])].map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
+    if (!m || !wer || !(istVon(m, wer) || [m.toIds || [], m.to || []].flat().map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
       return { gesetzt: false, liste: alt };
     }
     const zus = await schreiben(alt, aufgabeErledigtSetzen(alt, id), wer);
@@ -245,7 +245,7 @@ const _nachrichtenRoh = {
 // dispo_nachricht_* (Absender = auth.uid(), Vermerke nur für sich) schreiben. Kein
 // neues Recht : lesen und schreiben bleiben bei schreiben.nachrichten (die Disposition).
 // Die frühere Regel « ne change aucun droit d'accès » ist hier aufgehoben — Entscheid der
-// Koordination (06.11, von Wilfrid übertragen) : das direkte Schreiben zurückzunehmen ist
+// Koordination (06.11, von Proprietaire übertragen) : das direkte Schreiben zurückzunehmen ist
 // eine Sicherheitskorrektur ; das MA-Lesen war in der Prod (S1 EIN) schon zu, 150400 macht
 // es nur strukturell.
 // Die File (sSeriell) bleibt : eine Geste nach der anderen.

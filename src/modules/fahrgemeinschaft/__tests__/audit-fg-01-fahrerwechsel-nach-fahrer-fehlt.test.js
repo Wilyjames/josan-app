@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository, FAHRGN_KEY } from "../repository.js";
+import { fahrgemeinschaftenRepository, FAHRGN_KEY, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const TAG = "2026-08-10";
@@ -38,10 +38,10 @@ beforeEach(() => {
 describe("27.10.2026 · n°1 — le Fahrerwechsel efface la panne de l'ancien", () => {
   it("après « Fahrer fehlt », le nouveau conducteur est propre et la cloche part", async () => {
     const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL");
-    await fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", TAG, { grund: "nicht gekommen" });
+    await fahrgemeinschaftenRepository.fahrerAusgefallen("ma-a", TAG, { grund: "nicht gekommen" }); await _fgGlockenRuhe();
     expect((await fehltGlocken()).length).toBe(1);
     const neu = await fahrgemeinschaftenRepository.fahrerWechseln(fg.id,
-      { fahrerId: "ma-c", fahrerName: "Carlo" }, "Anton fehlt", "EL");
+      { fahrerId: "ma-c", fahrerName: "Carlo" }, "Anton fehlt", "EL"); await _fgGlockenRuhe();
     expect(neu.fahrer).toEqual({ maId: "ma-c", name: "Carlo" });
     expect(neu.fahrerFehlt).toBe(false);
     expect("fahrerAusgefallenId" in neu).toBe(false);

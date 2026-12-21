@@ -14,11 +14,12 @@
 //  la clé du chantier, les Pflichtangaben que la dérivation ajoute, et le
 //  brouillon lui-même (`lnwPlanFassung`). Fonctions pures.
 //
-//  Les heures sont celles du WOCHENPLAN (Wilfrid, 26.10.2026 : « le
+//  Les heures sont celles du WOCHENPLAN (Proprietaire, 26.10.2026 : « le
 //  Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln
 //  manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir
 //  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
 // ============================================================
+import { lnZeitraumEinstellung } from "./lnZeitraum.js"; import { lnZeitraumBaustelleAn } from "./lnZeitraumSchalter.js"; // HOTFIX LN-ZEITRAUM 11.11 · P3 P74 (T41) : sous ln:zeitraum_baustelle
 import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
 import { lnwVorbereiten, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
@@ -159,7 +160,7 @@ const LEER = Object.freeze({ material: null, sakraProTag: null, gemeldetProTag: 
  */
 export function lnwPlanEingaben(weeks, gruppe) {
   if (!gruppe) return { ...LEER };
-  // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
+  // 01.10.2026 · Proprietaire : le matériel se planifie UNE fois, au Kasten. Les
   // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
   // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
   // que le plan ne porte pas (`nachweisMaterial`), avec son statut posé.
@@ -297,7 +298,7 @@ export function lnwPlanGrundlage(data, gruppe) {
     offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
   }
   return {
-    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, abwesende, eingaben,
+    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, abwesende, eingaben, lnZeitraum: lnZeitraumBaustelleAn() ? lnZeitraumEinstellung(sd, txt(gruppe.baustelle) || kopf.baustelle) : null, // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle, le même pour l'écran et le planFolger
     personalnummern: lnwPersonalnummern(sd), kopf, offen, sd, // LN-ZUSCHLAG : les règles de Zuschlag de l'App, jusqu'à la ligne
   };
 }
@@ -317,6 +318,7 @@ export function lnwPlanVorbereitenArgs(g, kunde) {
     material: g.eingaben.material, sakraProTag: g.eingaben.sakraProTag,
     gemeldetProTag: g.eingaben.gemeldetProTag, bemerkungProTag: g.eingaben.bemerkungProTag,
     baustelleKey: g.baustelleKey, kopf: g.kopf, sd: g.sd || null,
+    lnZeitraum: g.lnZeitraum || null, // HOTFIX LN-ZEITRAUM 11.11
   };
 }
 
@@ -330,12 +332,14 @@ export function lnwPlanFassung(data, gruppe) {
   const g = lnwPlanGrundlage(data, gruppe);
   if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
   if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
-  const r = lnwVorbereiten(lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const bp = data && Array.isArray(data.bueroProjekte) ? data.bueroProjekte : null;   // OF-1 (ln:projekt_buero_1203) : posée par le planFolger sous AN seulement
+  const bpId = bp && String((data && data.bueroProjektId) || "").trim();   // M3 AUDIT C25 : le choix du LN-Manager (le projet posé sur un LN de la grappe), transmis par le planFolger ; absent = la règle déterministe
+  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)
     .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen), zeilen: Array.isArray(v.zeilen) ? v.zeilen : [] })); // R35 : les zeilen, pour le comparatif de la signature (fassungStand.js)
-  return { grundlage: g, vorbereitungen, uebersprungen };
+  return r && r.buero ? { grundlage: g, vorbereitungen, uebersprungen, buero: r.buero } : { grundlage: g, vorbereitungen, uebersprungen };
 }
 
 // ------------------------------------------------------------

@@ -226,7 +226,7 @@ export const probe = {
       // ecrite de la maison (R01/A12) range une Schicht de nuit ENTIERE dans
       // le mois de sa date : tant qu'aucun Einsatz ne porte une date
       // d'octobre, la barre n'offre pas octobre — ce n'est pas une panne,
-      // c'est la regle, et le rendu la porte a Wilfrid (offen).
+      // c'est la regle, et le rendu la porte a Proprietaire (offen).
       const droite = barre && barre.pfeile.find((p) => /›|>/.test(p.pfeil));
       if (droite && !droite.gesperrt) {
         await page.evaluate((idx) => {

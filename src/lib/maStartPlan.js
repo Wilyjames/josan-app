@@ -121,3 +121,30 @@ export function maStartPlan(role, { win = typeof window !== "undefined" ? window
 
 /** Für die Bänke. */
 export function _maStartPlanVergessen() { if (wache) wache.aus(); wache = null; }
+
+// ============================================================
+//  H6 · W2-k 01-B1 c (Audit 30.10.2026) — CE QUI NE SERT QU'À « HEUTE » ATTEND QUE LE SALARIÉ SOIT LÀ.
+//  Depuis le point 21, le démarrage du salarié EST le plan ; il n'a pas besoin
+//  d'écran paresseux (MaPlan se rend sans faul()). Les quatre chunks et les têtes
+//  de catalogue de la vue « Heute » (lib/maStartVorladen.js) partaient pourtant au
+//  milieu du démarrage et lui prenaient la ligne, les connexions et le CPU.
+//  `wennMaSteht(fn)` appelle `fn` une fois, dès que les onglets du salarié sont
+//  debout et qu'aucun écran de démarrage ne reste (au plus tard après 30 s) :
+//  après quoi le tap sur « Heute » est aussi rapide qu'avant.
+//  Règle PURE : aucun interrupteur ici, aucun réseau, aucun React. C'est son
+//  APPELANT (lib/maStartVorladen.js) qui décide, derrière `perf:ma_heute_wartet`.
+//  Banc : src/__tests__/perf-h6-1114/h6-ma-heute-wartet.test.js
+// ============================================================
+export const MA_HEUTE_SCHALTER = "perf:ma_heute_wartet";
+export function wennMaSteht(fn, { win = typeof window !== "undefined" ? window : null, spaetestens = 30000 } = {}) {
+  const doc = win && win.document;
+  if (!doc || typeof win.MutationObserver !== "function") { fn(); return false; }
+  const steht = () => maSteht(doc) && !(doc.querySelector && doc.querySelector(".boot"));
+  if (steht()) { fn(); return false; }
+  let fertig = false; let uhr = null;
+  const beob = new win.MutationObserver(() => { if (steht()) los(); });
+  const los = () => { if (fertig) return; fertig = true; beob.disconnect(); clearTimeout(uhr); setTimeout(fn, 0); };
+  beob.observe(doc.body || doc.documentElement, { childList: true, subtree: true });
+  uhr = setTimeout(los, spaetestens);
+  return true;
+}

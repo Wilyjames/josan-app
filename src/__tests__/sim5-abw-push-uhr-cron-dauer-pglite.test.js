@@ -1,7 +1,7 @@
 // ============================================================
 //  ABW-PUSH-UHR-CRON-DAUER-01 — LE TIC DU PUSH NE S'EMPILE PLUS SUR LUI-MÊME.
 //
-//  ORDRE DE WILFRID, 22.10.2026 21 h 52 : « les notificATIONs n arrivent
+//  ORDRE DE PROPRIETAIRE, 22.10.2026 21 h 52 : « les notificATIONs n arrivent
 //  parfois pas..ca doit etre corriger.. ». Famille A19. Périmètre d'O4 étendu
 //  par écrit au §0 bis le 22.10 à 22 h 02 (`d21ac68f5`).
 //
@@ -49,6 +49,7 @@
 //
 //  Décor et chargement des migrations : le modèle de la maison. Joué seul.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -103,7 +104,7 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");

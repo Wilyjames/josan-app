@@ -338,7 +338,7 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
 //  avec l'équipe entière (personne n'est « moi »).
 // ------------------------------------------------------------
 // ============================================================
-//  11.09.2026, 23 h 15 — ORDRE DE WILFRID : « dans Mitteilungen, les chats qui
+//  11.09.2026, 23 h 15 — ORDRE DE PROPRIETAIRE : « dans Mitteilungen, les chats qui
 //  sont archiviert doivent être ganz unten : la plateforme de chat d'abord,
 //  ensuite tous les chats archiviert ». Les deux listes (les fils de la
 //  Disposition, les chantiers du Mitarbeiter) passent par ici en dernier :
@@ -402,7 +402,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
 // ------------------------------------------------------------
 //  QUI ÉCRIT DEPUIS LA DISPOSITION — ET D'OÙ VIENT CE DROIT.
 //
-//  Wilfrid a nommé trois profils : einsatzleiter, material, teamleiter. Aucun
+//  Proprietaire a nommé trois profils : einsatzleiter, material, teamleiter. Aucun
 //  domaine `chat` n'existe dans SCHREIB_BEREICHE, et en inventer un ICI serait
 //  la faute que la maison paie depuis le n°319 : une seconde autorité sur la
 //  même question, invisible au tableau des droits.
@@ -484,7 +484,7 @@ export function dispoKanal(drole) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 05) — WILFRID : « LES PROFILS NE REÇOIVENT PAS DE
+//  04.09.2026 (20 h 05) — PROPRIETAIRE : « LES PROFILS NE REÇOIVENT PAS DE
 //  NOTIFICATIONS CENTRALES QUAND ILS REÇOIVENT LES MESSAGES. »
 //
 //  LE FAIT MESURÉ. `dispoSenden` prévient l'équipe planifiée (typ
@@ -529,7 +529,7 @@ export function istBaustellenFaden(konvId) {
 // ------------------------------------------------------------
 //  12.09.2026 — LE MITARBEITER ÉCRIT À TOUTES LES ABTEILUNGEN.
 //
-//  ORDRE DE WILFRID : « le chat des Mitarbeiter doit pouvoir être modernisé et
+//  ORDRE DE PROPRIETAIRE : « le chat des Mitarbeiter doit pouvoir être modernisé et
 //  écrire à toutes les Abteilungen, et il doit avoir un écran de réception au
 //  niveau de la Disposition. »
 //
@@ -544,7 +544,7 @@ export function istBaustellenFaden(konvId) {
 //  La Geschäftsführung et l'Administrator lisent tout : ils portent déjà tous
 //  les droits, et un homme qui écrit « à la direction » doit être lu.
 // ------------------------------------------------------------
-//  QUI FIGURE DANS CETTE LISTE, ET QUI N'Y FIGURE PAS (correction de Wilfrid,
+//  QUI FIGURE DANS CETTE LISTE, ET QUI N'Y FIGURE PAS (correction de Proprietaire,
 //  12.09.2026) : « attention, ce n'est pas tous les profils que les
 //  Mitarbeiter doivent pouvoir écrire ; statistique, Teamleiter,
 //  Projektmanager n'ont par exemple pas de lien direct avec les Mitarbeiter. »
@@ -669,7 +669,7 @@ export function chatAbteilungenFuer(drole) {
 
 /** SIM5 (24.10.2026) — LE SECOND AXE DE LA BOÎTE : PAR MITARBEITER.
  *
- *  ORDRE DE WILFRID : « le Postfach général doit devenir des sous-Postfächer
+ *  ORDRE DE PROPRIETAIRE : « le Postfach général doit devenir des sous-Postfächer
  *  PAR PROFIL et PAR MITARBEITER ». L'axe par profil était posé des deux
  *  côtés — la cloche a ses sous-Postfächer (`notifications/postfach.js`) et
  *  cette boîte-ci est bornée au profil du lecteur depuis le n°440
@@ -717,7 +717,7 @@ export function posteingangNachMitarbeiter(faeden) {
 }
 
 /** CE profil peut-il écrire sur le fil de CETTE Abteilung ? « Vice versa »
- *  (Wilfrid, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
+ *  (Proprietaire, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
  *  répondre et lui écrire le premier — et personne d'autre. La matrice des
  *  droits ne tranche pas cela : elle dit qui documente et qui planifie, pas
  *  qui a un lien direct avec les hommes. */
@@ -753,7 +753,7 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
-  // d'envoi stable et un rejeu posait un DEUXIÈME message. Wilfrid a tranché :
+  // d'envoi stable et un rejeu posait un DEUXIÈME message. Proprietaire a tranché :
   // bug franc. L'appelant peut désormais nommer son envoi ; l'id en découle,
   // si bien que le rejeu retombe sur le MÊME id au lieu d'en inventer un autre.
   const schluessel = clean(sendeSchluessel) || null;
@@ -806,7 +806,7 @@ export function chatBilanz(store, michId = null) {
 /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
  *  l'écran », 02.09.2026, agents) : la garde de `senden` de MaChatSchichten.jsx
  *  — `if (nurLesen || (!t && !anhang) || archiviert || busy) return;` — était le
- *  SEUL endroit de la maison où ces deux règles vivaient. Wilfrid a tranché :
+ *  SEUL endroit de la maison où ces deux règles vivaient. Proprietaire a tranché :
  *  bug franc. La règle descend ici, en PUR, et le repository l'applique : A1
  *  exige « écran ET réseau ».
  *  Rend { ok, grund } ; `grund` est le motif ('nurLesen' | 'archiviert'). */
@@ -855,7 +855,7 @@ export function nachrichtLeer(msg) {
 // ------------------------------------------------------------
 /** ① LA CLÉ D'ENVOI ÉTAIT UNE GARDE MORTE.
  *
- *  Q31 (02.09.2026, tranchée par Wilfrid : bug franc) a donné au chat une
+ *  Q31 (02.09.2026, tranchée par Proprietaire : bug franc) a donné au chat une
  *  mémoire du rejeu : `sendeSchluessel` → `schonGesendet` (repository.js
  *  l.49-53, l.70, l.243). Mais AUCUN appelant de la maison n'en fabriquait :
  *  `grep sendeSchluessel src/` ne trouvait que le module lui-même. L'unique
@@ -965,7 +965,7 @@ export function todayMitternacht() {
 //  le repository ne portait AUCUN `.update()` / `.delete()` sur les messages,
 //  ni en kv ni en tables. Verdict de l'audit : IRRÉVERSIBLE.
 //
-//  WILFRID A TRANCHÉ (recommandation de la ronde 6) : on TIENT la promesse,
+//  PROPRIETAIRE A TRANCHÉ (recommandation de la ronde 6) : on TIENT la promesse,
 //  on ne retire pas la phrase. Un homme qui écrit « Treffpunkt 05:30 » au
 //  lieu de « 06:30 » doit pouvoir se corriger — sinon l'équipe entière suit
 //  une consigne fausse, et la seule issue est un second message que personne
@@ -1010,4 +1010,13 @@ export function darfBearbeiten(msg, { michId = null, jetzt = Date.now(),
   if (alter == null || alter > BEARBEITEN_FENSTER_MIN)
     return { ok: false, grund: "fensterAbgelaufen" };
   return { ok: true, grund: null };
+}
+
+/** BA09-F2 (Wortlaut 203, tranché par M1 le 11.11.2026) — « statistique, teamleiter, projektmanager n'ont par exemple
+ *  pas de lien direct avec les mitarbeiter » : ces profils ne lisent pas le fil Disposition d'un Mitarbeiter
+ *  (`state:msgs`). Cela RÉDUIT ce qu'un profil voit : derrière l'interrupteur `read_from["komm:tl_ohne_dispo_faden"]`
+ *  (AUS par défaut, docs/schalter/komm-tl-ohne-dispo-faden.md, lu dans chat/schalter.js). `an` = valeur de l'interrupteur, passée par l'écran. */
+export const OHNE_MA_DIREKT = Object.freeze(["teamleiter", "statistiker", "projektmanager"]);
+export function maFadenSichtbar(drole, an = false) {
+  return !(an && OHNE_MA_DIREKT.includes(clean(drole)));
 }

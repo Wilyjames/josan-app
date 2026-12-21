@@ -12,7 +12,7 @@
 // racines (modèle side.js). Le clair vient de Main/Assistent/Entscheidungen.dc.html, le sombre de
 // LageDunkel.dc.html (planche 04, LA référence du sombre de la Lage) ; la seule teinte que la
 // planche sombre ne donne pas (pastille « info ») reprend les jetons sombres de la maison.
-// Tailles de texte : les px EXACTS des planches (décision de Wilfrid, « px exacts partout ») ; un
+// Tailles de texte : les px EXACTS des planches (décision de Proprietaire, « px exacts partout ») ; un
 // jeton --fs-* ne reste que sur un élément propre à l'app, sans pendant dans la planche ; rayons,
 // marges et hauteurs : les px de la planche. Pas de !important, rien de fixe ni de collant neuf.
 
@@ -80,6 +80,11 @@ ${LAGE} .sx-raster{gap:20px}
 ${unter(LAGE, ".sx-karte,.sx-ziele,.sx-mehr")}{${KARTE};padding:0}
 ${unter(LAGE, ".sx-heute,.sx-held")}{box-shadow:var(--rfa-schatten)}
 ${LAGE} .sx-karte-kopf{gap:10px;min-height:0;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
+/* 12.11.2026 · cran 160 : à 1280 px .content n'a que 832 px (menu à 448) ; la carte « Jetzt erledigen » de la colonne
+   étroite ne tenait plus son titre ET sa pastille « Alles erledigt » (162 px) : /lage coupée de 24 px (unterkunft).
+   La tête se replie : le titre, puis la pastille dessous ; quand ils tiennent, rien ne bouge. */
+${LAGE} .sx-karte-kopf{flex-wrap:wrap;row-gap:8px}
+${LAGE} .sx-karte-kopf>.sx-pille{white-space:nowrap}
 ${unter(LAGE, ".sx-h,.sx-ziele>.lage-h")}{gap:10px;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
 ${LAGE} .sx-ziele>.lage-h{display:flex;align-items:center;min-height:0;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
 /* l'icône du titre dans son carré de 40 px (.sq) */
@@ -120,11 +125,19 @@ ${LAGE} .sx-pille-gelb>i{width:6px;height:6px;background:currentColor}
 ${LAGE} .sx-pille-ok{background:var(--rfa-ok-fl);color:var(--rfa-ok)}
 ${LAGE} .sx-pille-ok .sx-ic{color:var(--rfa-ok)}
 ${LAGE} .sx-mehr-zeile{margin:0;padding:10px 20px;border-top:1px solid var(--rfa-weich);font-size:var(--fs-sm);color:var(--rfa-leise)}
+/* HOTFIX 13.11.2026 (propriétaire) : le bilan du soir de « Heute zuerst » (lage.abend) était nu dans la carte à padding 0 :
+   titre et phrases collés au bord gauche. Même dessin que les autres lignes de la carte : filet, 20 px, chiffre à droite. */
+${LAGE} [data-anker="lage.abend"]{border-top:1px solid var(--rfa-weich)}
+${LAGE} [data-anker="lage.abend"]>.sx-h{display:flex;align-items:center;margin:0;padding:14px 20px 4px;font-size:14px;font-weight:650;line-height:1.3;color:var(--rfa-tinte)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:10px 20px;font-size:13.5px;line-height:1.4;color:var(--rfa-leise)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li>b{font-size:15px;font-weight:700;color:var(--rfa-tinte);font-variant-numeric:tabular-nums}
 @media (min-width:760px){
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
 @media (max-width:759px){
 ${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} [data-anker="lage.abend"]>.sx-h{padding:12px 16px 4px}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{padding:10px 16px}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 ${LAGE} .sx-karte-kopf,${LAGE} .sx-ziele>.lage-h{padding:14px 16px}
 ${LAGE} .sx-stats{padding:14px 16px}
@@ -169,6 +182,50 @@ ${LAGE} .sx-mehr-t{font-size:var(--fs-lg);font-weight:650;color:var(--rfa-tinte)
 ${LAGE} .sx-mehr-wer{font-size:var(--fs-md);color:var(--rfa-leise)}
 ${LAGE} .sx-mehr-inhalt{padding:0 20px 20px}
 
+/* HOTFIX 13.11.2026 (Prod, Telefon, Inhaber) — les cartes SMART allumées ce matin (Ketten CH7, Fristen-Ketten CH8,
+   Radar CH6, Staffelstab CH4) : la carte porte padding:0 (ci-dessus) et chaque enfant son propre polster ; leurs
+   enfants (bouton nu, ligne sans .sx-tun-zeile, .kf-item, .lage-h, .jd-*) n'en avaient pas → collés au bord, bouton
+   gris natif. Même polster que les autres cartes (20 px, 16 px au téléphone), aspect seulement, aucun texte. */
+${LAGE} .lage-ketten>button.sx-alle-knopf{${GHOST};min-height:44px;margin:4px 20px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+${LAGE} .lage-ketten>button.sx-alle-knopf:hover{background:var(--rfa-papier)}
+${LAGE} .lage-ketten>button.sx-alle-knopf:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+${LAGE} .lage-fristketten .sx-tun-li{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+${LAGE} .lage-fristketten .kf-item{box-shadow:none;border-color:var(--rfa-weich);background:var(--rfa-papier);color:var(--rfa-tinte)}
+${LAGE} .lage-fristketten .kf-item-g{font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.lage-h,.lage-relais>.lage-h")}{display:flex;align-items:center;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich);font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>p,.lage-relais>p")}{margin:0;padding:16px 20px;font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding:12px 20px;font-size:14px;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>.jd-liste>li+li,.lage-relais>.jd-liste>li+li")}{border-top:1px solid var(--rfa-weich)}
+@media (max-width:759px){
+${LAGE} .lage-ketten>button.sx-alle-knopf{margin:4px 16px 14px}
+${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.lage-h,.lage-radar>p,.lage-relais>p,.lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding-left:16px;padding-right:16px}
+}
+
+/* HOTFIX 13.11.2026 (Prod, Telefon, Inhaber) — « Josan warnt vor » : la carte vit HORS de .sx.start-seite (sœur de la
+   Lage, data-anker lage.tor), donc sans aucun polster de la Lage. Une carte, un groupe par nature, lignes courtes. */
+.shell .josan-vorwarnung{${KARTE};margin:0 0 16px;padding:0;overflow:hidden}
+.shell .josan-vorwarnung .jv-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-kopf .sx-h{margin:0;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .sx-zaehler{${CHIP};min-width:0;background:var(--rfa-bad-fl);color:var(--rfa-bad)}
+.shell .josan-vorwarnung .jv-gruppe{padding:14px 20px}
+.shell .josan-vorwarnung .jv-gruppe+.jv-gruppe{border-top:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-gruppe-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.shell .josan-vorwarnung .jv-text{font-size:15px;font-weight:650;line-height:1.35;color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-liste{list-style:none;margin:8px 0 0;padding:0}
+.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:break-word}
+.shell .josan-vorwarnung .jv-zeile+.jv-zeile{border-top:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-n{color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:break-word}
+.shell .josan-vorwarnung .jv-mehr>summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--rfa-tinte);cursor:pointer}
+.shell .josan-vorwarnung .jv-mehr>summary:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+.shell .josan-vorwarnung .jv-aktionen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.shell .josan-vorwarnung .jv-oeffnen{${GHOST};min-height:44px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.shell .josan-vorwarnung .jv-oeffnen:hover{background:var(--rfa-papier)}
+.shell .josan-vorwarnung .jv-oeffnen:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+@media (max-width:759px){
+.shell .josan-vorwarnung .jv-kopf,.shell .josan-vorwarnung .jv-gruppe{padding-left:16px;padding-right:16px}
+}
+
 /* ==== 02 · JOSAN-ASSISTENT : le fil sur papier, la question en bulle de nuit, la réponse en carte ==== */
 ${ASSI}{${KARTE};max-width:none;gap:14px;padding:0 24px;background:var(--rfa-papier)}
 ${ASSI} .ja-buehne{gap:10px;margin:0 -24px;padding:16px 20px;background:var(--rfa-karte)}
@@ -195,7 +252,7 @@ ${ASSI} .ja-btn{${GHOST};min-height:34px}
 ${ASSI} .ja-btn:hover:not(:disabled){background:var(--rfa-papier)}
 ${ASSI} .ja-btn-stark{${PRIM}}
 ${ASSI} .ja-btn-stark:hover:not(:disabled){background:var(--rfa-gold-hoch)}
-${ASSI} .ja-eingabe{gap:10px;margin:0 -24px;padding:14px 20px;border-top:1px solid var(--rfa-weich);background:var(--rfa-karte)}
+${ASSI} .ja-eingabe{gap:10px;margin:0 -24px;padding:14px calc(56px + var(--sp-4)) 14px 20px;border-top:1px solid var(--rfa-weich);background:var(--rfa-karte)} /* M8 21.11 : la réserve du bouton flottant Josan (GF-15, styles.js l. 19229) était annulée ici — « Fragen » passait dessous ; sous 620 px la règle du bas reprend la main */
 ${ASSI} .ja-inp{min-height:44px;padding:0 16px;border:1px solid var(--rfa-feld);border-radius:12px;background:var(--rfa-papier);color:var(--rfa-tinte);font-size:14px}
 ${ASSI} .ja-inp:hover:not(:disabled):not(:focus){border-color:var(--rfa-leise)}
 ${ASSI} .ja-eingabe .ja-btn{min-height:44px;font-size:14px}
@@ -290,5 +347,28 @@ ${EF} .ef-btn{min-height:44px}
 @media (min-width:1024px) and (max-width:1279px){
 ${LAGE} .sx-raster:not(.sx-raster-eins){grid-template-columns:minmax(0,1fr)}
 }
+/* HOTFIX 13.11.2026 (propriétaire, contrôle visuel nav37 @ac4659d5b8) — trois défauts de la Lage :
+   ① le bouton J (.jd-knopf, fixe, 56 px à 16 px du bas et de la droite) couvrait la colonne de droite (chevron de
+     « Leistungsnachweise einholen ») et la fin de la page : la Lage garde à droite et en bas la place du bouton,
+     dès qu'il flotte sur la page (au téléphone, ≤ 430 px, il loge dans la barre du bas : rien à réserver) ;
+   ② ≥ 1280 px : « Heute im Einsatz » s'étirait à la hauteur de « Jetzt erledigen » (~110 px vides) : chaque carte
+     de la grille garde sa propre hauteur ;
+   ③ ≤ 759 px : la règle du téléphone des lignes (16 px) était posée AVANT la règle de base (20 px) et perdait ;
+     les lignes de « Heute zuerst » sortaient à 20 px, son en-tête et son bilan du soir à 16 px. Reposée après. */
+@media (min-width:431px){
+${LAGE}{padding-right:calc(56px + var(--sp-2));padding-bottom:calc(56px + var(--sp-4) + var(--sp-2))}
+}
+${LAGE} .sx-raster>*{align-self:start}
+@media (max-width:759px){
+${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
+}
 /* ---- fin ANKER-css-seite-lage ---- */
+/* A7 (défaut ancien, train 39 ; passe écran nav37 visuel-38) — le bloc « Entwurf » de la carte de commande
+   (AuftragKarte) rend une liste libellé · valeur (<dl>) qu'aucune règle ne visait : retrait du navigateur
+   (40 px sur dd), libellé et valeur sur deux lignes. Une ligne par paire, libellé à gauche, valeur à droite,
+   sans retrait ; la valeur peut aller à la ligne. Rien d'autre de la carte ne change. */
+.jab dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.jab dl>div{display:grid;grid-template-columns:minmax(5.5em,max-content) minmax(0,1fr);column-gap:12px}
+.jab dt{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+.jab dd{margin:0;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
 `;

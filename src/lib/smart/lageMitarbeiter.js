@@ -33,8 +33,8 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts, bestaetigungsTorLesen } from "../woche.js";
-import { wochenStatus } from "../../modules/bestaetigung/logic.js";
+import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
+import { wochenStatus } from "../../modules/bestaetigung/logic.js"; import { lesbarAn } from "../lesbarErledigt1215.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
 import { auftraegeLage } from "../assistent/auftraege.js";
@@ -120,7 +120,7 @@ export function geaenderteSchichten(data, schichten, tor = bestaetigungsTorLesen
 
 export function lageMitarbeiter({
   data = null, person = null, jetzt = null, welt = null,
-  vorschau = null, auftraege = null, dossiers = undefined,
+  vorschau = null, auftraege = null, dossiers = undefined, zaehlt = null,   /* AUDIT2-1113 A2-ma-16 : (e) → bool, ce que le Plan laisse confirmer ; absent = comportement d'avant */
 } = {}) {
   const name = txt(person && person.name);
   const maId = txt(person && person.maId);
@@ -136,7 +136,7 @@ export function lageMitarbeiter({
   const auftragLage = auftraegeLage(auftraege, { jetzt: now.toISOString() });
 
   const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name;
-  const schichten = planGelesen ? nextShifts(data, name, now) : [];
+  const schichten = planGelesen ? naechsteSchichtenVon(data, name, maId, now) : [];   // n°139 : AUS = nextShifts(data, name, now) tel quel
 
   const horizonte = LAGE_HORIZONTE.map((h) => {
     const bis = plusTage(heute, h.tage - 1);
@@ -158,7 +158,7 @@ export function lageMitarbeiter({
     const unbestaetigt = drin.filter((e) => e.unbestaetigt).length;
     return {
       id: h.id, wort: h.wort, von: heute, bis,
-      stand: etwas ? LAGE_STAND.OFFEN : LAGE_STAND.LEER,
+      stand: etwas ? LAGE_STAND.OFFEN : lesbarAn() && !(kompass.gelesen && nachweise.gelesen) ? LAGE_STAND.NICHT_GELESEN : LAGE_STAND.LEER,
       schichten: drin.length, unbestaetigt,
       geaendert: geaenderteSchichten(data, drin),
       offen: kompass.punkte.length + unbestaetigt,
@@ -189,14 +189,14 @@ export function lageMitarbeiter({
 
   return {
     stand: planGelesen
-      ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : LAGE_STAND.LEER)
+      ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : lesbarAn() && horizonte.some((h) => h.stand === LAGE_STAND.NICHT_GELESEN) ? LAGE_STAND.NICHT_GELESEN : LAGE_STAND.LEER)
       : LAGE_STAND.NICHT_GELESEN,
     heute, horizonte, dimensionen,
     // 08.11 MA-DESIGN-2c (A, DÉCIDÉ (c)) — « Schichten bestätigen » de Heute compte TOUT ce qui attend la réponse du
     // MA : les Schichten non confirmées de toutes les semaines publiées à venir (semaine en cours + suivantes), pas
     // seulement les 7 jours. Les horizons ne changent pas (le bandeau du Plan compte la semaine affichée). Sans plan : null.
     bestaetigen: planGelesen
-      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt).length,
+      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt && (typeof zaehlt !== "function" || zaehlt(e))).length,
         geaendert: geaenderteSchichten(data, schichten.filter((e) => schichtTag(e) >= heute)) }
       : null,
     // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`

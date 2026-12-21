@@ -1,4 +1,4 @@
-# Schalter `bestaetigung:woche_ablehnung_kommend` (Revue bestaetigung, 11.11.2026 — POUR WILFRID)
+# Schalter `bestaetigung:woche_ablehnung_kommend` (Revue bestaetigung, 11.11.2026 — POUR PROPRIETAIRE)
 
 ## Worum es geht
 Eine WhatsApp-/Telefon-Rückmeldung „Ganze Woche abgelehnt“, die die Dispo im Board „Wer hat nicht bestätigt“ übernimmt (`rueckRepository.validieren`), schrieb `abgelehnt` auf **alle** Schichten der Woche — auch auf Schichten, die zum Zeitpunkt der Aussage schon gearbeitet waren. Eine abgelehnte Schicht zählt nicht (Bestätigungstor) → die Stunden dieser Tage fielen aus Stunden und Lohn.
@@ -17,6 +17,6 @@ Unverändert: „Ganze Woche bestätigt“, Rückmeldungen für EINE Schicht, di
 - Aus: Wert entfernen. Der Cache liest alle 5 Minuten neu, kein Redeploy.
 - Bereits übernommene Rückmeldungen werden NICHT nachträglich geändert (keine Zahl wird umgeschrieben).
 
-## Entscheidung (Wilfrid)
+## Entscheidung (Proprietaire)
 Betrifft Lohnstunden → Entscheidung des Inhabers. Empfehlung: AN.
 Bank: `src/__tests__/rev-bestaetigung-1111/r6-ganze-woche-abgelehnt-schont-die-gearbeiteten.test.js`.

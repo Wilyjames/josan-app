@@ -16,7 +16,7 @@ nulle part dans les consignes ; et `src/data/repositories/planung.js` n'était
 dans aucun de mes périmètres écrits.
 
 Il l'est maintenant : **`CONSIGNES-SIM5.md` §0 bis, `32711a067`**, 23.10 à
-00 h 46, par délégation de Wilfrid — vérifié à la source, diff lu. Périmètre
+00 h 46, par délégation de Proprietaire — vérifié à la source, diff lu. Périmètre
 ajouté à O4 et à lui seul : `planung.js`, fonctions `readWeek`,
 `tabellenLesen`, `tabellenAbgleichen`, `istRechtRefus` et leurs bancs, **pour
 KASTEN-01 uniquement**. C'est cette ligne qui manquait, et rien d'autre.

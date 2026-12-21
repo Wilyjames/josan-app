@@ -15,8 +15,9 @@ import { anzeigeTag } from "../../lib/dates.js";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { kontenAusCache, kontenMerken, kontenVergessen, kontenCacheBinden, KONTEN_CACHE_MS } from "../../lib/kontenCache.js";
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
+import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(globalThis.process.env.AUD_APPJSX || new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const zeilen = APP.split("\n");
 
 describe("AUD-D20-G5-006 · Meine Angaben parle en TT.MM.JJJJ", () => {
@@ -102,7 +103,7 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
   });
   it("les deux écrans lisent le cache au montage et le remplissent à chaque lecture", () => {
     expect(APP.split('setKonten(kontenMerken(kontenSchl,d.profiles||[]))').length - 1).toBe(2);
-    expect(APP).toContain("const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
+    expect(APP).toContain("kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
     expect(APP).toContain("useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);");
     expect(APP).not.toContain("useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);");
   });
@@ -110,6 +111,6 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
 
 describe("invariants de lignes", () => {
   it("App.jsx garde 22520 lignes", () => {
-    expect(zeilen.length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    expect(appAllein().split("\n").length - (appAllein().endsWith("\n") ? 1 : 0)).toBe(22520);   // T36 : le wc mesure App.jsx seul
   });
 });

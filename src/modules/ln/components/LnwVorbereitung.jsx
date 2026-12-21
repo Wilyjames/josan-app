@@ -34,8 +34,8 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
-import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { lnAuditFixAn } from "../auditFix1208.js"; import { MEHRERE_BUERO_CODE } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
@@ -97,10 +97,10 @@ export default function LnwVorbereitung({
   planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
-  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
+  lnZeitraum = null, bueroProjekte = null, onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
 }) {
   const [laeuft, setLaeuft] = useState(false);
-  const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
+  const [bueroWahl, setBueroWahl] = useState(null); /* OF-1 : le projet Büro choisi par le LN-Manager quand plusieurs répondent */ const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
 
   const entscheidung = useMemo(
     () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
@@ -113,10 +113,10 @@ export default function LnwVorbereitung({
     const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
-      akte, baustelleKey, kopf, sd: stammdaten || null, // LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App
+      akte, baustelleKey, kopf, sd: stammdaten || null, lnZeitraum, ...(Array.isArray(bueroProjekte) ? { projekte: bueroProjekte, bueroProjektId: bueroWahl } : {}), // OF-1 (AUS : rien de passé) · LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App · HOTFIX LN-ZEITRAUM 11.11 : la découpe du réglage de la Baustelle, la même que le planFolger
     }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
   }, [kunde, einsaetze, ist, befund, personalnummern, material,
-    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten]);
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten, lnZeitraum, bueroProjekte, bueroWahl]);
 
   // ============================================================
   //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.
@@ -130,7 +130,7 @@ export default function LnwVorbereitung({
     const m = {};
     if (!lage || lage.refus) return m;
     for (const v of lage.vorbereitungen) {
-      // 26.10.2026 — WORTLAUT 449 LEVÉ PAR WILFRID : « on doit tjrs pouvoir
+      // 26.10.2026 — WORTLAUT 449 LEVÉ PAR PROPRIETAIRE : « on doit tjrs pouvoir
       // alles vorbereiten dans tout les cas ». L'original qui manque est une
       // INFORMATION, et non plus une barrière : la pièce est déjà composée sur
       // un Muster connu, seul le papier manque. Il se dit dans la carte.
@@ -177,7 +177,7 @@ export default function LnwVorbereitung({
     // ON NE FILTRE PAS UNE SECONDE FOIS. `dokumentEmpfaenger` a DÉJÀ appliqué
     // la règle Schicht par Schicht : ne garder ici que les `grund: "sakra"`
     // ferait tomber l'équipe entière d'une Schicht qui n'a pas de Sakra —
-    // exactement la moitié de la règle que Wilfrid a nommée. Mesuré au banc
+    // exactement la moitié de la règle que Proprietaire a nommée. Mesuré au banc
     // (« deux Schichten, une seule avec Sakra ») avant d'être écrit ainsi.
     const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA).length;
     return {
@@ -225,7 +225,7 @@ export default function LnwVorbereitung({
 
   /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
   const senden = (dok, v = null) => mitLauf(async () => {
-    if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
+    if (lnAuditFixAn() && v) setRefusBei(v.periode.von); if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }   // M3 AUDIT C18 (clé ln:audit_fix_1208) : AN, le refus « kein Empfänger » se dit dans la carte de CETTE période — il restait sur celle d'un refus précédent, ou nulle part
     const offen = offenePflicht(dok); if (v) setRefusBei(v.periode.von);
     if (offen.length) {
       setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
@@ -337,7 +337,7 @@ export default function LnwVorbereitung({
 
       {/* ---- les périodes ---- */}
       {lage && lage.refus &&
-        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}</div>}
+        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}{lage.refus.code === MEHRERE_BUERO_CODE && Array.isArray(lage.refus.projekte) && <div data-testid="lnwv-buero-wahl">{lage.refus.projekte.map((p) => (   /* OF-1 : jamais de choix automatique — le LN-Manager rattache */ <button key={p.id} type="button" className="btn-ghost" data-testid={`lnwv-buero-wahl-${p.id}`} onClick={() => setBueroWahl(p.id)}>{p.name}</button>))}</div>}</div>}
 
       {lage && !lage.refus &&
         <>
@@ -376,10 +376,10 @@ export default function LnwVorbereitung({
               // pas la première trouvée (`abgelegteVorbereitung`).
               const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
               const schon = st.schon; const sperre = schon ? pflichtVereinigt(offenePflicht(schon), pflicht) : pflicht; // W2 : ce qui ferme l'ENVOI est ce que la pièce DÉPOSÉE porte encore (`senden` le rejuge)
-              // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE WILFRID.
+              // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE PROPRIETAIRE.
               // Ici se tenait une carte « blockiert » qui n'offrait AUCUN geste :
               // sans formulaire original, le Leistungsnachweis préparé par le
-              // système était une impasse définitive, et c'est elle que Wilfrid
+              // système était une impasse définitive, et c'est elle que Proprietaire
               // a nommée. Ce qu'elle disait de vrai — l'original manque — se dit
               // désormais dans la carte normale, en ambre, et le dépôt reste
               // offert. Ces dix lignes tiennent la place des treize qu'occupait
@@ -473,7 +473,7 @@ export default function LnwVorbereitung({
                     );
                   })()}
 
-                  {/* W2 · 26.10.2026 — « il doit plus avoir de blocage » (Wilfrid). La liste
+                  {/* W2 · 26.10.2026 — « il doit plus avoir de blocage » (Proprietaire). La liste
                       ne ferme plus rien : chaque point dit où il se lève (« So beheben Sie
                       das: … »), et ce que la source a déjà levé se reprend d'un geste.
                       Seul l'envoi au Sakra attend qu'elle soit vide. */}
@@ -510,7 +510,7 @@ export default function LnwVorbereitung({
                       <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon, v)}
                         data-testid={"lnwv-senden-" + v.periode.von}
                         data-planzeiten={v.zumKunden.betroffen || 0}>
-                        {tt("An den Sakra senden")}
+                        {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : tt("An den Sakra senden")}
                         {/* 514 ① : le bouton reste actif et porte le compte. */}
                         {v.zumKunden.warnung && <> · {planzeitenHinweis(v.zumKunden.betroffen, tt).knopf}</>}
                       </button>}

@@ -5,7 +5,7 @@
 //  qui les prenait pour des arrivées. Correction : la cloche de l'en-tête attend la fin de ce semis (demoSaatKette).
 //   ① App.jsx inscrit la chaîne du semis démo ; MaKopfTor monte la cloche sur useGlockeSaatBereit ;
 //   ② l'attente : prête d'emblée hors DEV démo, pas prête tant que la chaîne court, prête quand elle se règle ;
-//   ③ sonde (scripts/css-mobil/ma-heute-glocke.mjs, milan-alder + dorian-hellmann, 390/1440) : 14 s sans bannière,
+//   ③ sonde (scripts/css-mobil/ma-heute-glocke.mjs, sverre-morgental + enno-sandmark, 390/1440) : 14 s sans bannière,
 //      cloche montée : 0 ; mutant (module servi sans l'attente) : la bannière revient → rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";

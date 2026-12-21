@@ -9,8 +9,9 @@
 //  `--mutant` : remet « 112 » en flex:1 (écrasé) et ôte la zone de la croix — la sonde DOIT voir rouge.
 //  Usage : node scripts/css-mobil/ma-plan-notfall-112.mjs [url] [sortie.json] [--mutant]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const pos = args.filter((a) => !a.startsWith("--"));
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-plan-notfall-112.json";
 const G = [[320, 568, true], [390, 844, true], [1440, 900, false]];

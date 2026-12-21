@@ -3,7 +3,7 @@
 //  DÉCLARER, NI SE VOIR.
 //
 //  MESURÉ EN PRODUCTION, TEST 47. Terrain : 2 P-TEST40-Kegel déposés sur
-//  T12-C au nom d'Alex Nguefack (uebergabeArt "depot"), jamais confirmés —
+//  T12-C au nom d'Pezun Kufof (uebergabeArt "depot"), jamais confirmés —
 //  état serveur v52 : empfangBestaetigt —, annahme —, fehlgeschlagen —.
 //  C'est exactement « eine Materialausgabe die nie an der Baustelle
 //  ankommt ». Puis, balayage des QUATRE surfaces du module Material :
@@ -46,7 +46,7 @@
 //  si l'écran dit CE QUE la ligne est devenue.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 
@@ -190,7 +190,7 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
 
 describe("n°148 · face ② — un échec se voit", () => {
   it("⑦ l'Ausgabe échouée porte son marqueur, avec motif et auteur", () => {
-    // 06.09.2026 (Wilfrid : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
+    // 06.09.2026 (Proprietaire : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
     // Dokumentation pour la colonne AKTION et porte son nom (`mv-storno` rouge plein, `mv-fehl`
     // ambre) ; le chip existe toujours — RESSERRE ici, jamais desarme.
     expect(VERF).toMatch(/\{b\.fehlgeschlagen && <span className="wchip amber mv-fehl"[\s\S]{0,160}tt\("fehlgeschlagen"\)/);

@@ -360,7 +360,7 @@ cela se vérifie sans rejouer.
   Propriétaire **M4/K12**.
 - **NOTIFICATION** (12-03:33) : la preuve dit `erwartet: "refus"`, `erhalten: "ok"` — **la porte n'a
   pas refusé**, et l'avis mesuré est l'avis normal d'une demande acceptée. Le refus attendu est
-  nommé par la fiche (« SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 », décision n°11 de Wilfrid) et
+  nommé par la fiche (« SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 », décision n°11 de Proprietaire) et
   `tuevTor` interroge `tuevSperreVon(anfrage.fahrzeugId)`, qui sort sur `if (!fzId) return null`.
   Le geste nomme la voiture par sa **plaque**, jamais par son identifiant. Joué dans les deux sens :
   avec `fahrzeugId` la porte refuse avec le mot exact de la fiche ; avec la seule plaque elle
@@ -656,6 +656,30 @@ correctif**, et je ne l'élargis pas au lot.
 `sitzung: { vonName: "name", vonRolle: "drole" }`. **Aucune ligne de produit ne change.**
 **Note pour la coordination, hors de ce lot** : tant que le littéral reste, une porte qui perdrait son
 `vonName` signerait « Kanal » au lieu de la personne connectée — un auteur qui n'est personne.
+
+### FERMÉ PAR F4 (VERLAUF), 14.11.2026 — et le remède n'est pas venu d'où je l'attendais.
+
+`m4/t42-f4-1114@a28635926c` — « le Verlauf nomme la personne : un poste et un lieu quittent la
+colonne de l'acteur ». Lu dans le commit, pas rapporté : `ln/kanalRepository.js:119` passe de
+`akteur: vonName || vonRolle || "Kanal"` à `akteur: vonName || null, rolle: vonRolle || null`, et
+`:147` (`zuruecknehmen`) perd le même littéral, avec en plus une garde que F4 dit avoir mesurée en
+écrivant son banc : le repli sur le nom PORTÉ PAR LE MESSAGE ne suffit pas, parce que `baueNachricht`
+y pose le tiret de remplissage (`kanal.js:127`) et que le Verlauf inscrivait alors « — ».
+
+**Ce que cela corrige de ma lecture.** J'avais écrit « Propriétaire du remède : K2, `banc/aufrufer.mjs`
+… aucune ligne de produit ne change ». C'est le contraire qui a eu lieu, et c'est mieux : la porte a
+CESSÉ DE DICTER `akteur`, donc le repli de la maison (`akteurPerson(akteur) || AKTEUR.name ||
+"System"`, verlauf.js) joue enfin, et le littéral — du code mort côté maison, je l'avais mesuré — a
+quitté le fichier. Ma « note pour la coordination » ci-dessus est donc SANS OBJET : le littéral ne
+peut plus signer à la place de personne.
+
+**Ce qui N'EST PAS fermé, et F4 le dit lui-même** (« ③, le chemin de la main, ne bouge pas ») :
+`SITZUNGSFELD` ne connaît toujours ni `vonName` ni `vonRolle`, donc au banc la main qui parle n'a
+toujours aucun chemin jusqu'à cette porte. Ce n'est plus un défaut de la colonne de l'AUDIT (la
+session signe maintenant), c'est le point de K2, et il reste ouvert à part.
+
+**Pas encore dans cet arbre** : au gel 39, `:119` et `:147` portent encore le littéral — F4 est au
+train 42. Mesuré ici le 14.11 à 13:5xZ.
 
 **État D2 : 7 des 10 cellules ont un verdict.**
 

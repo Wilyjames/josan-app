@@ -29,6 +29,7 @@ export function useMeineTodos(wer = {}) {
     const alle = daten.todos || [];
     return {
       laedt: q.isLoading,
+      leseFehler: !!(q.isError || daten.leseFehler),   // M3 audit-fix 08.12 (11) : les tâches NON lues (repli vide) ≠ aucune tâche
       alleTodos: alle,
       meine: meineTodos(alle, wer),
       refresh, frischeTodos: async () => ((await todoRepository.uebersicht()) || LEER).todos || [],   // MOD-TODO 10 : la lecture FRAÎCHE du magasin, hors cache
@@ -40,5 +41,5 @@ export function useMeineTodos(wer = {}) {
       vorschlagUebernehmen: aktion((a) => todoRepository.vorschlagUebernehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, wer.rolle, wer.id]);
+  }, [q.data, q.isLoading, q.isError, wer.rolle, wer.id]);
 }

@@ -14,9 +14,9 @@ import { describe, it, expect } from "vitest";
 import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 import { wochenIndex } from "../../../modules/schale/wochenziel.js"; // SIM5 T4 : la regle sortie d App.jsx par 0c3febb74
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ligneAvec = (motif) => (APP.match(motif) || [""])[0];
 
 describe("S022-3 — l'ecriture se designe par le TAG, pas par un indice perime", () => {

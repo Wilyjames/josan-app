@@ -5,7 +5,7 @@
 //  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
-import { useEffect, useMemo } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
+import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
@@ -35,7 +35,7 @@ export function useMaterial() {
       return r;
     };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, gelesen: q.data !== undefined, fehler: !!q.isError && q.data === undefined,   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
       inventar: daten.inventar || [],
       bewegungen: daten.bewegungen || [],
       rueckgaben: daten.rueckgaben || [],
@@ -54,7 +54,7 @@ export function useMaterial() {
       audit: daten.audit || [], miete: daten.miete || [],   // 10.11.2026 · Mietmaterial : le tiroir des locations (miete.js) — ligne neutre (hooks.js est cité par numéro)
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
-      inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
+      inventarFeld: aktion((id, feld, wert, opt) => materialRepository.inventarFeld(id, feld, wert, opt)),   // BA-05 : { rolle, schreibRechte } pour l'interrupteur material_inventarfeld_recht
       inventarLoeschen: aktion((id, grund, wer) => materialRepository.inventarLoeschen(id, grund, wer)),
       bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
       // F1 (update 12) — le fait confirmé, et son chemin de retour. Les deux
@@ -105,7 +105,7 @@ export function useMaterial() {
       mieteSpeichern: aktion((a) => materialRepository.mieteSpeichern(a)), mieteRueckgabeBestaetigen: aktion((a) => materialRepository.mieteRueckgabeBestaetigen(a)), mieteRueckgabeZuruecknehmen: aktion((a) => materialRepository.mieteRueckgabeZuruecknehmen(a)), mieteArchivieren: aktion((a) => materialRepository.mieteArchivieren(a)), mieteWiederherstellen: aktion((a) => materialRepository.mieteWiederherstellen(a)), mieteKautionSetzen: aktion((a) => materialRepository.mieteKautionSetzen(a)),   /* 10.11.2026 · Mietmaterial : les cinq portes (repository.js, fin de fichier) */ verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError]);
 }
 
 /**
@@ -119,6 +119,7 @@ export function useMaterial() {
  *  pastille et l'alerte de l'écran comptent la même population.
  */
 export function useMaterialMenueQuellen(weeks) {
+  const jetzt = useBerlinJetzt();   // NUIT 21.11 : l'heure est une dépendance (tic minute), plus un `new Date()` gelé dans le memo
   const q = useQuery({
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
@@ -130,10 +131,10 @@ export function useMaterialMenueQuellen(weeks) {
     // l'est pas n'a pas été lu, et la fonction pure rend alors `null`.
     const quelle = materialNichtBereitQuelle({
       inventar: d.inventar, bewegungen: d.bewegungen, nichtErhalten: d.nichtErhalten,
-      weeks, now: new Date(),
+      weeks, now: jetzt,
     });
     return { materialNichtBereit: quelle === null ? undefined : quelle };
-  }, [q.data, weeks]);
+  }, [q.data, weeks, jetzt]);
 }
 
 // ============================================================
@@ -147,12 +148,50 @@ export function useMaterialVorschauQuellen(weeks) {
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });
+  const jetzt = useBerlinJetzt();
   return useMemo(() => {
     const d = q.data;
     if (d === undefined || d === null || typeof d !== "object") return { materialRueckgabeUeberfaellig: undefined };
     const quelle = materialRueckgabeQuelle({
-      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt: new Date(),
+      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt,
     });
     return { materialRueckgabeUeberfaellig: quelle === null ? undefined : quelle };
-  }, [q.data, weeks]);
+  }, [q.data, weeks, jetzt]);
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material — L'HEURE QUI PASSE DOIT ÊTRE UNE DÉPENDANCE.
+//
+//  BUGS-947 · S174-7 l'a tranché pour le Wächter : « `new Date()` était lu DANS
+//  le useMemo, dont les dépendances ne nomment que les données ; le memo ne se
+//  recalculait donc jamais par le seul effet du temps — dans une session restée
+//  ouverte (le poste du Lager, typiquement) un retour qui devient überfällig à
+//  14 h n'était pas vu. » La REVUE 1111 · D4 a tranché la même chose côté
+//  Abwesenheit (`useBerlinTag`). Les ÉCRANS du module, eux, étaient restés dans
+//  l'ancien état : `MaterialVerfolgung` (les positions ouvertes ET les quatre
+//  Kacheln), `MaterialBaustellen` (überfällig, « seit X Tage »),
+//  `MaterialAusgabeRueckgabe` et la source de la Vorschau ci-dessus.
+//
+//  CORRIGÉ LE MÊME JOUR (c-material-fix, train 33, n°419) : « tout est
+//  calendaire » était FAUX. `aelterAlsTage` ajoute 7 jours de Berlin à l'HEURE
+//  de la sortie (`berlinPlusTage` garde heure, minute, seconde) : une Ausgabe
+//  du 04.11 à 15 h devient überfällig le 11.11 à 15 h, pas à minuit. Une date
+//  qui ne bouge qu'au changement de jour laissait l'écran QR à 0 pendant que
+//  le radar de Bestand & Radar (App.jsx, `new Date()` battu à la minute par
+//  `uhrTick`) disait 1 — exactement le différentiel de n°419. UNE horloge :
+//  l'instant réel, battu à la minute, comme le radar.
+// ============================================================
+/** La date suivante à retenir : l'ANCIENNE tant que la MINUTE n'a pas changé
+ *  (même référence → aucun rendu), l'instant neuf sinon — la cadence du radar
+ *  d'App.jsx (`uhrTick`, 60 s). La règle est pure, le crochet ne fait que la
+ *  battre. */
+export const jetztNachTick = (alt, jetzt = new Date()) => (Math.floor(jetzt.getTime() / 60000) !== Math.floor(alt.getTime() / 60000) ? jetzt : alt);
+
+export function useBerlinJetzt(intervallMs = 60000) {
+  const [jetzt, setJetzt] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setJetzt((alt) => jetztNachTick(alt)), intervallMs);
+    return () => clearInterval(id);
+  }, [intervallMs]);
+  return jetzt;
 }

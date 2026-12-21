@@ -33,7 +33,7 @@
 // ------------------------------------------------------------
 //  ① S189 — POURQUOI CETTE FONCTION NE SE JOUE PAS D OFFICE SUR SEPTEMBRE.
 // ------------------------------------------------------------
-//  L ordre de Wilfrid du 13.09 est litteral : une recette n a pas le droit de
+//  L ordre de Proprietaire du 13.09 est litteral : une recette n a pas le droit de
 //  « supprimer, annuler, defaire, ecraser ou ROUVRIR un objet TROUVE dans le
 //  monde ». Or le seul mois clos du staging est SEPTEMBRE 2026 : la campagne
 //  l a ferme le 04.10 (registre BEWEIS-2026-10-04, « 🔒 September 2026
@@ -761,7 +761,7 @@ async function akteSaatPosieren(page, o) {
   // Refus de saat.js, motifs non traduits : la piece deja a l ANCIEN format
   // (un tour d avant l a semee et personne n a ouvert l ecran Verwaltung)
   // se mesure ; une piece deja MIGREE non purgee ne se mesure pas.
-  if (/deja dans state:verwaltung/.test(r.zeile)) return { ok: true, wie: "deja semee a l ancien format (tour precedent, non encore migree)", bericht: r.bericht };
+  if (/schon in state:verwaltung/.test(r.zeile)) return { ok: true, wie: "deja semee a l ancien format (tour precedent, non encore migree)", bericht: r.bericht };
   return { ok: false, statut: "BLOCKED", bericht: r.bericht,
     grund: `la semence Personalakte refuse : « ${r.zeile} ». Si la piece a deja ete migree sans etre purgee, la purger au panneau ?saat=1 (« Personalakte purgieren (P-) ») puis rejouer` };
 }

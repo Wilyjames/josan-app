@@ -4,7 +4,7 @@
 //    JOSAN_URL=http://localhost:5235 node scripts/handbuch/dossier-454-messen.mjs
 //
 //  Une seule session de Chrome sans tête, démo locale (?dev=dispo), tuile
-//  Administrator. Le chemin de Wilfrid : la Lage, « Dossier öffnen », le
+//  Administrator. Le chemin de Proprietaire : la Lage, « Dossier öffnen », le
 //  dossier, ses gestes (chacun avec son oui), puis la liste des dossiers et
 //  ses trois piles. À 375 x 812 et 1280 x 900, clair et sombre.
 //

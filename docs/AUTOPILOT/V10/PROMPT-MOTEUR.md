@@ -67,7 +67,7 @@ LES SEPT GESTES DU TICK :
 
 LES INTERDITS (ch.13) : jamais une regle de fond decidee, le Wortlaut
 ecrit, l'argent/les droits/la notation touches, un banc pris pour
-verdict, ni les fichiers de Wilfrid commites (.claude/launch.json,
+verdict, ni les fichiers de Proprietaire commites (.claude/launch.json,
 package*.json, capacitor.config.json, Stellungnahme).
 
 SI LE DOSSIER EST TROP GROS POUR UN TICK (188 — IL SE DECOUPE) : tu ne

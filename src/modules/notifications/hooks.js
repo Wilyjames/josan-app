@@ -3,7 +3,7 @@
 //  (PLAN-V2 §4.1 : invalidations par broadcast debouncé, jamais
 //  de polling). En démo/local le broadcast est un no-op propre.
 // ============================================================
-import { alsGelesenVorStichtag } from "./stichtag.js";
+import { glockeSelect } from "./glockeNoetig.js";   /* 08.12 : le select de la cloche (glocke:noetig_1208) — AUS rend alsGelesenVorStichtag (stichtag.js) lui-même */ import { glockeFrischAn, GLOCKE_FRISCH_RUHIG_MS } from "../../lib/glockeFrisch.js";
 import { useEffect, useMemo } from "react";
 import { useQuery, replaceEqualDeep } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
@@ -29,8 +29,8 @@ import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js"; import { erinn
 //      plus que le temps réel, le quota de sortie n'en paie pas le prix.
 // ------------------------------------------------------------
 export const GLOCKE_NETZ_MS = 20_000;
-export function glockeNetzIntervall({ kanal = kanalZustand("app_state_rt"), versteckt = typeof document !== "undefined" && document.hidden } = {}) {
-  if (versteckt) return false;
+export function glockeNetzIntervall({ kanal = kanalZustand("app_state_rt"), versteckt = typeof document !== "undefined" && document.hidden, frisch = glockeFrischAn } = {}) {
+  if (versteckt) return false; let an = false; try { an = !!frisch(); } catch { an = false; } if (an) return kanal && kanal.status === "SUBSCRIBED" ? GLOCKE_FRISCH_RUHIG_MS : GLOCKE_NETZ_MS;   // Lot 1061-b (glocke:frisch_1123) : visible = relue — 60 s canal vivant, 20 s sinon (charge 1061)
   return kanal && kanal.status === "SUBSCRIBED" ? false : GLOCKE_NETZ_MS;
 }
 
@@ -141,7 +141,7 @@ export function glockeAbfrage(who) {
   return {
     queryKey: ["notifications", key],
     queryFn: () => glockeGeteiltLesen(key, () => notificationsRepository.list(who)),
-    select: alsGelesenVorStichtag,   // 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
+    select: glockeSelect(who),   // 08.12.2026 · glocke:noetig_1208 (glockeNoetig.js) : AUS = alsGelesenVorStichtag lui-même ; 03.11.2026 : compté à partir du 01.11.2026 (stichtag.js) — une règle pour badge, panneau, « Zu erledigen »
     // 06.11.2026 · anrufen-glocke : M1 (tour 2) puis n1 (tour 3) — le partage
     // structurel qui garde la clé du Melder (voir `glockeTeilen`).
     structuralSharing: glockeTeilen,

@@ -68,14 +68,28 @@ describe("A2 · Speicher freigeben (Woche) efface la pièce d'un LN d'une autre 
     expect(lnFreigabeDateien({ a: null, b: { fileId: null } }, ["a", "b", "c"])).toEqual({ entfernen: [], behalten: [] });
     expect(lnDateiVerweise({ fileId: "f", dateiPapierkorb: { fileId: "g" } })).toEqual(["f", "g"]);
   });
-  // JETON App.jsx : freigebenWoche et freigebenAlle passent par la garde (rouge tant que le jeton n'est pas posé).
-  it("App.jsx : freigebenWoche et freigebenAlle n'effacent que lnFreigabeDateien(…).entfernen", () => {
-    const src = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+  // TRAIN 41, 14.11.2026 — CE CAS LISAIT UN FICHIER OÙ LE CODE N'EST PLUS. Il cherchait
+  // `const freigebenWoche=async` dans App.jsx ; le commit bf3d9a1ad9 (« t41 5C-R1 · VERLAUF »,
+  // bloc App.jsx l.14839–14976) a sorti SpeicherView — et avec elle freigebenWoche, freigebenAlle
+  // et lnFreigabeDateien — vers src/modules/dateien/SpeicherView.jsx. `corps()` rendait donc la
+  // CHAÎNE VIDE, et c'est pire qu'un rouge franc : le toContain tombait, mais le not.toMatch de la
+  // ligne suivante passait TOUJOURS, puisque rien ne correspond jamais dans une chaîne vide. Un vert
+  // gratuit. L'ancre suit maintenant le code là où il vit, et une garde refuse le corps vide.
+  // Ce n'est plus une affaire de jeton : le code n'est plus dans App.jsx.
+  it("SpeicherView : freigebenWoche et freigebenAlle n'effacent que lnFreigabeDateien(…).entfernen", () => {
+    const src = fs.readFileSync(new URL("../../modules/dateien/SpeicherView.jsx", import.meta.url), "utf8");
     const corps = (nom) => { const i = src.indexOf(`const ${nom}=async`); return i < 0 ? "" : src.slice(i, src.indexOf("\n  const ", i + 10)); };
     for (const nom of ["freigebenWoche", "freigebenAlle"]) {
       const c = corps(nom);
+      expect(c.length, `${nom} introuvable dans SpeicherView.jsx — l'ancre de ce banc a glissé (la fonction a-t-elle encore déménagé ?)`)
+        .toBeGreaterThan(0);
       expect(c, nom).toContain("lnFreigabeDateien(");
       expect(c, nom).not.toMatch(/dateiEntfernen\(x\.rec\.fileId\)/);
     }
+    // et le geste ne revient pas en double dans App.jsx, où il ne vit plus.
+    const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    for (const nom of ["freigebenWoche", "freigebenAlle"])
+      expect(app, `${nom} est revenu dans App.jsx — deux gestes pour un seul effacement`)
+        .not.toContain(`const ${nom}=async`);
   });
 });

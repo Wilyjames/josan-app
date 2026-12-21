@@ -33,7 +33,7 @@ import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
 import { DISPO_ALLOW } from "../roles.js";
 import {
   entscheidungen, entscheidungenFuer, ENTSCHEIDUNG_REGELN, uebernahmeAufgabe,
-  NICHT_GEMESSEN,
+  NICHT_GEMESSEN, SCHALTER_REGELN,
 } from "../entscheidungen.js";
 import { weltFuerKoordination, unbekannteQuellen } from "../../modules/koordination/sichten.js";
 import {
@@ -248,7 +248,7 @@ describe("S4 · unité — le Kompass du §9", () => {
   });
 
   it("aucun ordre de priorité ne nomme une règle inconnue", () => {
-    const bekannt = new Set(ENTSCHEIDUNG_REGELN.map((r) => r.regel));
+    const bekannt = new Set([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => r.regel));   // = ce que regelVon résout (entscheidungen.js:874) : nk_bewertung_offen est une règle à interrupteur
     for (const [profil, liste] of Object.entries(KOMPASS_SCHWERPUNKT)) {
       expect(liste.filter((r) => !bekannt.has(r)), profil).toEqual([]);
     }

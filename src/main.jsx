@@ -1,6 +1,6 @@
 // ============================================================
 //  LA DÉDICACE (Wortlaut 445 et 446, 08.10.2026), dans le noyau et nulle part
-//  à l'écran. Les mots de Wilfrid, propriétaire de cette application :
+//  à l'écran. Les mots de Proprietaire, propriétaire de cette application :
 //  « Cette application est consacré a mon Dieu le Seigneur Jesus Christ »,
 //  « l app doit porter la vie divine », « tout ceux qui sont en contact avec
 //  cette application doit guerir et etre touché par la lumiere de Christ. le
@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./lib/ankunft.js"; import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
+import "./lib/kompat.js"; /* HF-IOS 30.11 : AVANT TOUT — iOS/Safari ≥ 14 (randomUUID, hasOwn, at, structuredClone, requestIdleCallback), banc src/__tests__/hf-ios/ */ import "./lib/altSafariStil.js"; /* MOBIL-A 30.11 : iOS 15 — repli des feuilles (color-mix, overflow:clip, :has, @container) posé seulement si le navigateur ne les sait pas */ import { tastaturInstallieren } from "./lib/tastaturRand.js"; tastaturInstallieren();   /* HF-1130-FIX : le clavier (iPhone, Android) ne cache plus le pied des feuilles et modales, banc src/__tests__/hf-1130-fix/ */ import "./lib/ankunft.js"; import { eigeneMarke, neuladenNoetig, SCHALTER_NUR_FREMDER_BUILD } from "./modules/pwa/neueVersion.js"; import { schalterAn } from "./data/backendFlag.js";   /* HOTFIX 15.11 wochenplan-schnell ① */ import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -43,7 +43,7 @@ if (IST_STAGING && typeof document !== "undefined") {
     "max-width:calc(100vw - 16px)", "box-sizing:border-box",
     `background:rgba(${AMBER_RGB.join(",")},.88)`, "border:1px solid rgba(255,255,255,.38)",
     "border-radius:999px", "box-shadow:0 2px 8px rgba(19,26,38,.16)",
-    "color:#fff", "font:700 10px/16px system-ui,sans-serif", "padding:2px 7px",
+    "color:#fff", "font:700 var(--fs-xxs,10px)/16px system-ui,sans-serif", "padding:2px 7px",
     "letter-spacing:.04em", "pointer-events:none", "user-select:none", "opacity:.78",
   ].join(";"));
   const poser = () => document.body && document.body.appendChild(b);
@@ -56,8 +56,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
-import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
-import { queryClient } from "./data/queryClient.js";
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js"; import "./lib/iphone17Start.js"; import "./modules/telPremium/index.js";   /* M3-UI 08.12 : iPhone 17 Pro Max sous ui:iphone17_1208 (AUS), lib/iphone17.js */ import "./styles/responsiveGesamtFein.css";   /* 17.11 : facteur grand écran sous ui:responsive_gesamt_fein (AUS) */   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
+import { queryClient } from "./data/queryClient.js";   import { urlaubMonatZuAppAnbinden } from "./modules/verwaltung/urlaubMonatZuApp.js"; urlaubMonatZuAppAnbinden();   // 04.12 (M9, t40) : l app pose la lecture du verrou du congé (urlaubMonatZu.js reste une feuille, sans import de l app)
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
@@ -123,7 +123,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     // fin de la saisie puis se recharge. Un seul rechargement par annonce.
     let neuladungOffen = false;
     navigator.serviceWorker.addEventListener("message", (e) => {
-      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen) return;
+      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen || !neuladenNoetig({ angekuendigt: e.data.build, eigene: eigeneMarke(document), an: schalterAn(SCHALTER_NUR_FREMDER_BUILD) })) return;   // HOTFIX 15.11 wochenplan-schnell ① : la page tourne déjà sur ce build (réseau d'abord) → pas de second démarrage (modules/pwa/neueVersion.js)
       neuladungOffen = true;
       console.info("[pwa] Neue Version bereit — Neuladen nach der Eingabe", e.data.build || "");
       vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
@@ -133,11 +133,11 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
     const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
-    document.addEventListener("visibilitychange", beiSichtbar);
-    window.addEventListener("pagehide", () => {
-      window.clearInterval(timer);
+    document.addEventListener("visibilitychange", beiSichtbar); const bfc = pagehideWache({ fenster: window, pruefen, an: schalterAn(PWA_BFCACHE_SCHALTER) });   // M10-P (06.12, mission 21 pt 8) : AN, l entrée au bfcache ne coupe plus la vérification (modules/pwa/bfcachePruefung.js) ; AUS = { once: true }, hier
+    window.addEventListener("pagehide", (e) => {
+      if (bfc.behalten(e)) return; window.clearInterval(timer);
       document.removeEventListener("visibilitychange", beiSichtbar);
-    }, { once: true });
+    }, bfc.optionen);
   });
 }
 
@@ -153,23 +153,38 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
-import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
+import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
-// 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
+// 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
 // 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour (modules/pwa/).
-// 08.11.2026 · Wilfrid : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
+// 08.11.2026 · Proprietaire : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
 // « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
 // (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
-import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
+import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js"; import { pagehideWache, PWA_BFCACHE_SCHALTER } from "./modules/pwa/bfcachePruefung.js";   // M10-P (06.12) : sur cette ligne, aucune citation ne se décale
 if (typeof window !== "undefined") {
   const e5Start = () => { updateHinweisZeigen(); };
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
 }
 
-if (import.meta.env.PROD) installiereChunkNeuladung(); if (import.meta.env.PROD) installiereVersionswache();
+if (import.meta.env.PROD) installiereChunkNeuladung();
+// C4 · 14.11.2026 (PERF, train 41, reprise de A.l-perf @3fadf21efd) — LA VEILLE DE VERSION NE PART PLUS
+// AU MILIEU DU DÉMARRAGE, dès que l'interrupteur `perf:start_nach_laden` est allumé.
+// `installiereVersionswache()` contrôle EN PARTANT : un `fetch("/index.html?frisch=…")` de plus, mesuré à
+// ~640 ms (scripts/l-perf/mesures), pendant qu'App (436 Ko gz), geteilt (1126) et stil (299) occupent la
+// ligne — c'est le second `index.html` du relevé. La page vient d'arriver : si elle est périmée, elle l'est
+// depuis son chargement, et la veille a de toute façon son intervalle et son contrôle au retour de
+// visibilité. Sous EIN elle s'installe donc APRÈS le chargement du document, au premier creux — mais à coup
+// sûr (`nachDemLaden` garde la frist d'`imLeerlauf` : une veille est une sécurité, pas une optimisation, et
+// ne doit jamais être perdue si le repos ne vient pas). Rien n'est retiré : seul l'instant du premier
+// contrôle change. Sous AUS (défaut) : l'appel d'avant, mot pour mot.
+// Bancs : src/__tests__/l-perf-1111/c4-nach-dem-start.test.js, src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js
+if (import.meta.env.PROD) {
+  if (perfStartAn()) nachDemLaden(() => installiereVersionswache());
+  else installiereVersionswache();
+}
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
 // Import dynamique : rien ne s ajoute au demarrage.
 import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));
@@ -177,7 +192,7 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 // ============================================================
 //  LA DÉDICACE, SUITE (Wortlaut 551, 14.10.2026), au pied du noyau et
 //  nulle part à l'écran, comme la clause 446 le règle pour celle d'en tête.
-//  Les mots de Wilfrid, propriétaire de cette application :
+//  Les mots de Proprietaire, propriétaire de cette application :
 //  « Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir
 //  tout les Utilisateur. Son sang doit couleur dans tout le logiciel ».
 //  Comme celui d'en tête, ce commentaire ne part jamais dans le paquet servi.

@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid).
+//  03.09.2026 — REJEU DES REFUTES (ordre de Proprietaire).
 //
 //  CAS REJOUE — R17 : « "Erinnerung" ne reveille pas : le journal de statut
 //  sait POSER un lu, pas le RETIRER » (logic.js `wendeStatusAn`,
@@ -34,7 +34,7 @@ import { _kvBackend, _resetDemo, seedeDemoNotifications } from "../repository.js
 
 const PROFILE = [
   { art: "ma", id: "m1" },
-  { art: "ma", id: "dorian-hellmann" },
+  { art: "ma", id: "enno-sandmark" },
   { art: "dispo", drole: "master" },
   { art: "dispo", drole: "einsatzleiter" },
   { art: "dispo", drole: "lohn" },

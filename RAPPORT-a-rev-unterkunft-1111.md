@@ -1,6 +1,13 @@
 # RAPPORT — revue 46 « unterkunft » (branche a/rev-unterkunft-1111)
 
-## HOTFIX-FLOTTE Unterkunft + Buchhaltung (ordre d'A 12:23Z, Wilfrid 12:15Z) — POINT D'ARRÊT : écrans de base RENDUS @3627e72d7a
+## Reprise 13:23Z (A : « ne pousse rien sans le dire sur le bus ») — POINT D'ARRÊT : PR-dispo-c-09/10/11 RENDUS @6cbd1a2355 (code)
+- **PR-dispo-c-09** (6f1af09529, 6cbd1a2355) : `belegen` rend `platzWarnung` (« Haus voll: n/p Plätze in diesem Zeitraum », `platzBelegung` = maximum de séjours déjà là une même nuit, horizon 62 nuits sans `bis`) et `selbstWarnung` (« Wohnt in diesem Zeitraum schon hier. ») ; l'écran les dit en toast warn via `ergebnis` du befehl (src/lib intouché). TRANCHÉ : ALERTE, pas refus — règle 15 (« alerte, jamais blocage ») et S53 ⑥b ; le refus essayé faisait rougir S53 ③b/⑥b, PAIRE ×2, s98 ②. Banc 4/4 (avant : 3 rouges).
+- **PR-dispo-c-10** : `hausAenderungGegenBasis(basis, frisch, neu)` (anlegenMitVertrag.js) ; « Ändern » prend la photo à l'ouverture (`aendern.basis`) ; champ changé des deux côtés vers deux valeurs → KOLLISION_MELDUNG + formulaire rechargé. Banc 5/5 (le cas U4 montre l'ancien calcul : 2 champs, Plätze remis à 4).
+- **PR-dispo-c-11** : « auszieht heute » sous `einmal` ; `freigeben` rend `true` sans écrire si la fin est déjà posée à la même date. Banc 3/3 (avant : 1 rouge).
+- Banc module + voisins + audit-kosten + einsatzsteuerung : 390 fichiers / 4556 tests, seuls rouges befunde-01 ×3 (gate-sweep.json périmé sur la branche). Train d'essai (e7cd763130 + revert du revert + 6cbd1a2355 ; étape 3 : repository.js 126/127, logic.js 1/1, aufenthaltEntfernen.js 1/1 ; étape 4 point fixe 2 passages) : liens 0/0/0, refus-motif-leer 0, kontrollen + kontrollen-motif + liens + befunde-01 + gate-sweep 78/78 EXIT 0.
+- Reste : S-CHANTIER-16/17, F22b, P039-1 ; cloche avec KW + noms (migration) ; bascule baustellenOrt.
+
+## HOTFIX-FLOTTE Unterkunft + Buchhaltung (ordre d'A 12:23Z, Proprietaire 12:15Z) — POINT D'ARRÊT : écrans de base RENDUS @3627e72d7a
 Lecture seule, aucune écriture neuve, aucun droit touché, aucune migration neuve, aucune donnée réelle dans les bancs.
 - `src/modules/unterkunft/buchhaltung.js` (pur) : `unterkunftNaechte` (une nuit par personne et par jour de séjour ; le Soll du mois — `sollKostenMonat` — est réparti sur les nuits-personnes du mois ; un mois sans nuit = Leerstand nommé ; Soll au prorata de la période ; Ist = échéances + legacy), `gruppieren` (woche/monat/baustelle/haus/person : nuits, personnes, lits = maximum par nuit, coût, €/nuit, €/personne), `prognoseGegenIst` (nuits du plan avec besoin × prix moyen mesuré, sinon `regeln.prognosePreisNacht` « geschätzt »), `wochenBedarf` (semaine + suivante par Baustelle : personnes, nuits, lits, gedeckt/offen, adresse), `unterkunftSuche` (sur `haeuserInDerNaehe` : km injectés ou `entfernungKm`, minutes estimées à 50 km/h, places libres sur la période, prix mois / nuit-lit, route, dans le rayon), `radiusSuchLink`, `buchhaltungCsv`, `prognoseCsv`.
 - Écrans : `UnterkunftBuchhaltung.jsx` sous l'onglet « Verträge & Zahlungen » (mois, axe, tableau, Leerstand, prévision contre réel, deux exports CSV) ; `WochenBedarfTafel` en tête de l'onglet « Bedarf » (deux semaines, recherche par rayon pour chaque Baustelle non couverte). Aucun onglet neuf (les registres d'écran fabriqués ne bougent pas).
@@ -109,7 +116,7 @@ Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `cla
 ## État
 - **FINI.** Rien d'inachevé, aucun WIP : tout est committé et poussé.
 - **Reste à faire, au train :** refabriquer les artefacts LAUF 4 pour que liens ⑧ passe au vert (voir « Bancs »).
-- **Reste à faire, côté Wilfrid :** poser la migration 20261111305000 (staging d'abord) et trancher les deux points de la section « Décisions ».
+- **Reste à faire, côté Proprietaire :** poser la migration 20261111305000 (staging d'abord) et trancher les deux points de la section « Décisions ».
 
 ## Corrections (commit par faute)
 | id | gravité | ce qui change | hash |
@@ -123,7 +130,7 @@ Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `cla
 | P069-03 | majeure | Un Vertrag « bis avant von » est refusé avant d'écrire la maison, saisie gardée | 3c3f086475 |
 | P069-10 | mineure | La carte écrit « 5,5 km » | c71c8242f1 |
 | P069 (Startadresse) | mineure | Neue Anfragen dit « Startadresse ergänzen » quand c'est l'adresse de départ qui manque | 9264f14364 |
-| P069-03, porte « Ändern » | mineure | TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) : « Ändern » refuse une période de Vertrag inversée avant d'écrire, saisie gardée | f1cda8e2f2 |
+| P069-03, porte « Ändern » | mineure | TRANCHÉ selon la recommandation (délégation de Proprietaire du 10.11) : « Ändern » refuse une période de Vertrag inversée avant d'écrire, saisie gardée | f1cda8e2f2 |
 | Audit, commit 12 | moyenne (argent) | Un versement corrigé après un échec (900 → 950) n'encaisse plus l'ancien montant sur un mois à deux baux | e82408c214 |
 | Fusion | bloquante | Import `datumDe` en double (l'écran des Zuordnungen ne se compilait plus) ; banc mod1111 ① aligné sur P019-F4 | 29cb3c9065 |
 | Migration | — | Renommée 20261111246000 → 20261111305000 | a83de9ef6f |
@@ -149,7 +156,7 @@ Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `cla
   - le texte dit « 1 Person » au singulier.
 - **Comparée à sa dernière définition (20261108250800) :** signature, `stable`, `security definer`, `search_path = ''` et le `revoke` sont identiques. Aucune table ni donnée n'est touchée, et le fichier est neuf (aucune migration posée n'est réécrite).
 - **Manifeste :** inscrite sous `ausstehend`. `node scripts/db-manifest.mjs vergleich` → 0 écart.
-- **NON POSÉE.** Le code reste correct avant comme après la pose. La pose est un geste de Wilfrid, staging d'abord.
+- **NON POSÉE.** Le code reste correct avant comme après la pose. La pose est un geste de Proprietaire, staging d'abord.
 
 ## Bancs (`--maxWorkers=4`)
 - **Passage complet** (`src/modules/unterkunft` + `src/__tests__/mod-unterkunft-1111` + les bancs hors module qui lisent `modules/unterkunft` + `src/modules/statistik` + m02 + buecher + liens) : **EXIT=1**. 355 fichiers, 4104 tests, 4103 verts, 1 rouge : liens ⑧.
@@ -164,7 +171,7 @@ Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `cla
 - `git diff --numstat` sur `src/legacy/App.jsx`, `src/styles.js` et `src/lib/roles.js` : vide.
 
 ## Décisions tranchées
-- **Porte « Ändern », période de Vertrag inversée :** TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11). Elle est refusée avant d'écrire ; une correction qui ne touche pas les dates passe toujours ; aucune donnée réécrite (f1cda8e2f2, ddcb0478e3).
+- **Porte « Ändern », période de Vertrag inversée :** TRANCHÉ selon la recommandation (délégation de Proprietaire du 10.11). Elle est refusée avant d'écrire ; une correction qui ne touche pas les dates passe toujours ; aucune donnée réécrite (f1cda8e2f2, ddcb0478e3).
 - **P029-2 :** variante prudente. Un paiement enregistré avant le bail garde son mois visible.
 
 ## Fautes hors périmètre (à router)
@@ -173,7 +180,7 @@ Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `cla
   - `src/lib/audit/nichtkonformitaeten.js:736` : `m.frist` en ISO → TT.MM.JJJJ (même source).
 - **P049-F2 :** `src/legacy/App.jsx:18973`, à router au Lot C.
 
-## POUR WILFRID
+## POUR PROPRIETAIRE
 - **Poser `20261111305000`**, staging d'abord.
 - **« + Neue Zuordnung » :** il reste caché en lecture seule (P019-F4 / P079-04), alors que l'audit voulait le garder pour tout profil. À confirmer.
 - **« ⏰ Noch aktuell » :** il reste visible pour tous (état de la base). Le cacher en lecture seule est à décider.

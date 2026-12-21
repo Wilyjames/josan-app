@@ -1354,10 +1354,10 @@
      "id": "dokument-ansicht-r8",
      "titel": "Avec une Pflichtangabe ouverte",
      "gesten": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ],
      "lesen": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ]
     },
     {
@@ -1484,10 +1484,10 @@
      "id": "dokument-ansicht-r21",
      "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé",
      "gesten": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ],
      "lesen": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ]
     },
     {
@@ -2129,7 +2129,7 @@
     {
      "weg": "VERWALTUNG > Stammdaten > section « KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT »",
      "sicht": "stamm",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/stammdaten/StammdatenSchirm.jsx",
      "anker": [
       "stammdaten.kunden"
      ]
@@ -4176,7 +4176,7 @@
    "geboren": "2026-09-30",
    "klausel": "219 (update 1), 223, 228 (le rendu), 232",
    "phase": "P · P1 (la mesure), P5 (la colonne num et les ancres)",
-   "datei": "src/legacy/App.jsx",
+   "datei": "src/modules/stammdaten/StammdatenSchirm.jsx",
    "profile": [
     "verwaltung",
     "chefin",
@@ -4186,7 +4186,7 @@
     {
      "weg": "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
      "sicht": "stamm",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/stammdaten/StammdatenSchirm.jsx",
      "anker": [
       "stammdaten.kombinationen"
      ]
@@ -5072,7 +5072,7 @@
    ],
    "tueren": [
     {
-     "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+     "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Proprietaire n'a pas tranché)",
      "sicht": "unterkunft",
      "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
      "anker": [
@@ -5086,7 +5086,7 @@
     "unterkunft-entscheidung.fall",
     "unterkunft-entscheidung.fall.aktion",
     "unterkunft-entscheidung.fall.angebot.fix",
-    "unterkunft-entscheidung.fall.angebot.geprueft",
+    "unterkunft-entscheidung.fall.angebot.geprueft", "unterkunft-entscheidung.fall.anreise-vorabend", "unterkunft-entscheidung.fall.abreise-folgetag", "unterkunft-entscheidung.fall.als-unterkunft",
     "unterkunft-entscheidung.fall.angebot.gesamt",
     "unterkunft-entscheidung.fall.angebot.haus",
     "unterkunft-entscheidung.fall.angebot.kapazitaet",
@@ -5677,7 +5677,7 @@
     {
      "weg": "Mitarbeiter > Plan (Sakra-Mappe du jour)",
      "sicht": "sakra",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/ma/MaPlan.jsx",
      "anker": [
       "ma-sakra-zeit"
      ]

@@ -1,7 +1,7 @@
 // ============================================================
 //  REV-PHASEC 2 (11.11.2026) — ÉCHAP FERME LE PANNEAU DE LA PHASE C.
 //
-//  TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) : Échap
+//  TRANCHÉ selon la recommandation (délégation de Proprietaire du 10.11) : Échap
 //  ferme le panneau comme « Schließen » (donc par `vorDemSchliessen` : une
 //  saisie non enregistrée demande avant de fermer) — mais le PAD DE SIGNATURE
 //  GARDE LA PRIORITÉ. Alternative écartée : Échap ferme tout, pad compris.

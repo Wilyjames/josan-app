@@ -1,5 +1,5 @@
 // ============================================================
-//  10.11.2026 · KOMM-12 · HOTFIX (Wilfrid, captures du matin) :
+//  10.11.2026 · KOMM-12 · HOTFIX (Proprietaire, captures du matin) :
 //   ① « les écritures sont trop grossières » — Inter affinée dans Team (graisses, interlettrage, axe wght), une seule police ;
 //   ② « dans un groupe, si on clique sur le nom, on doit être redirigé vers son profil » ;
 //   ③ « la photo / le nom ne se sont pas actualisés » (autre appareil) — relus au retour sur l'onglet et toutes les 60 s ;

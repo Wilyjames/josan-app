@@ -17,7 +17,7 @@
    "tor": "abwesenheitTor.erfassen",
    "torOrt": "src/modules/abwesenheit/repository.js:97",
    "eingabe": {
-    "mitarbeiter": "M02 Emre Kaya",
+    "mitarbeiter": "M02 Mitarbeiter 2",
     "art": "Krank",
     "von": "2026-12-14",
     "bis": "2026-12-15",
@@ -34,7 +34,7 @@
      },
      {
       "was": "Cloche de l'Einsatzleitung",
-      "wert": "Krankmeldung Emre Kaya 14.12 – 15.12"
+      "wert": "Krankmeldung Mitarbeiter 2 14.12 – 15.12"
      },
      {
       "was": "Schichten touchées",
@@ -47,14 +47,14 @@
      "profil": "einsatzleiter",
      "schirm": "antr",
      "anker": "einsatzleiter-antr-krank-decider",
-     "wert": "Emre Kaya · 15.12",
+     "wert": "Mitarbeiter 2 · 15.12",
      "zustand": "beantragt"
     },
     {
      "profil": "verwaltung",
      "schirm": "abwesenheiten",
      "anker": "verwaltung-abwesenheit-telefonisch",
-     "wert": "Emre Kaya · Krank"
+     "wert": "Mitarbeiter 2 · Krank"
     }
    ],
    "kontrollen": [
@@ -123,7 +123,7 @@
     "werte": [
      {
       "was": "Cloche de l'Einsatzleitung",
-      "wert": "Krankmeldung · Emre Kaya · 14.12.2026 – 15.12.2026"
+      "wert": "Krankmeldung · Mitarbeiter 2 · 14.12.2026 – 15.12.2026"
      }
     ]
    },
@@ -132,7 +132,7 @@
      "profil": "einsatzleiter",
      "schirm": "antr",
      "anker": "schale-glocke-panel",
-     "wert": "Krankmeldung Emre Kaya",
+     "wert": "Krankmeldung Mitarbeiter 2",
      "zustand": "wichtig"
     }
    ],
@@ -178,7 +178,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "mitarbeiter": "M02 Emre Kaya",
+    "mitarbeiter": "M02 Mitarbeiter 2",
     "art": "Krank",
     "von": "2026-12-14",
     "bis": "2026-12-15",
@@ -208,7 +208,7 @@
      "profil": "lohn",
      "schirm": "abwesenheiten",
      "anker": "abw-volet-uebersicht",
-     "wert": "Emre Kaya · Krank 15.12"
+     "wert": "Mitarbeiter 2 · Krank 15.12"
     }
    ],
    "kontrollen": [
@@ -273,7 +273,7 @@
    "torOrt": null,
    "eingabe": {
     "ansicht": "Anträge › Abwesenheiten",
-    "mitarbeiter": "M02 Emre Kaya",
+    "mitarbeiter": "M02 Mitarbeiter 2",
     "zeitraum": "14.12 bis 15.12.2026"
    },
    "erwartet": {
@@ -447,13 +447,13 @@
      "profil": "kraftstoff",
      "schirm": "fuel",
      "anker": "kraftstoff.anfrage",
-     "wert": "Emre Kaya · 14.12 · B08"
+     "wert": "Mitarbeiter 2 · 14.12 · B08"
     },
     {
      "profil": "lohn",
      "schirm": "fuel",
      "anker": "kraftstoff.reiter-anfragen",
-     "wert": "Emre Kaya"
+     "wert": "Mitarbeiter 2"
     }
    ],
    "kontrollen": [],
@@ -502,7 +502,7 @@
     "werte": [
      {
       "was": "Abwesenheiten › AU fehlt",
-      "wert": "Emre Kaya · 14.12.2026 – 15.12.2026 · AU fehlt"
+      "wert": "Mitarbeiter 2 · 14.12.2026 – 15.12.2026 · AU fehlt"
      },
      {
       "was": "Radar",
@@ -515,13 +515,13 @@
      "profil": "verwaltung",
      "schirm": "abwesenheiten",
      "anker": "abw-volet-uebersicht",
-     "wert": "AU fehlt · Emre Kaya"
+     "wert": "AU fehlt · Mitarbeiter 2"
     },
     {
      "profil": "gf",
      "schirm": "abwesenheiten",
      "anker": "abw-volet-uebersicht",
-     "wert": "Emre Kaya"
+     "wert": "Mitarbeiter 2"
     }
    ],
    "kontrollen": [],
@@ -653,7 +653,7 @@
      "profil": "lohn",
      "schirm": "lohn",
      "anker": "lohn-pruef-ursachen",
-     "wert": "AU fehlt · Emre Kaya",
+     "wert": "AU fehlt · Mitarbeiter 2",
      "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
     }
    ],

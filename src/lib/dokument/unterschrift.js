@@ -38,14 +38,15 @@
 //    Le papier reste un chemin entier : la feuille, vierge ou à moitié
 //    signée, s'imprime, se signe à la main, et la pièce de retour se dépose.
 // ============================================================
-import { gleicherName } from "../format.js";
+import { gleicherName } from "../format.js"; import { gastgeberGleich, kontoStempel } from "./signaturKonto.js";   // T41 (12.11) : le signataire par son compte, read_from["ln:signatur_konto"], STANDARD AUS
 import { kombiAusText } from "../funktionen.js";
 import {
   normDokument, offenePflicht, refus, letzteFreigabe,
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 import { istLnwVorlage } from "../lnwVordruck.js";
-import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
+import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../lnwInfragoBuero.js";   // OF-1 (03.12) : la variante se fige à la signature bureau
+import { istStorniert } from "../istStorniert.js"; import { dokUnterschriftNachFreigabeAn } from "./lnL2Schalter.js";   /* P76 · QCM K10.6b */   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -55,7 +56,7 @@ export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil",
 //  08.10.2026 · Wortlaut 510 — LA LIGNE DU MITARBEITER EST UNE ZONE.
 //
 //  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
-//  possible. Il ya pas d ecran » (Wilfrid, CEO, 14 h 56, capture d'un vrai
+//  possible. Il ya pas d ecran » (Proprietaire, CEO, 14 h 56, capture d'un vrai
 //  compte Mitarbeiter en production, sur un Tagesnachweis FSG).
 //
 //  LA CAUSE MESURÉE (banc wortlaut-510, l'état de la capture reproduit sur le
@@ -302,7 +303,7 @@ export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, 
   if (!istKunde || zid !== txt(sitzung.zone)) {
     return refus("kundenmodus_nur_kundenzone", { zone: zid || null, kundenzone: txt(sitzung.zone) || null });
   }
-  if (!gleicherName(txt(person && person.name), txt(sitzung.gastgeber))) {
+  if (!gastgeberGleich(person, sitzung)) {   // T41 : AUS = gleicherName du nom, comme hier ; AN = l'id du compte (signaturKonto.js)
     return refus("kundenmodus_anderer_gastgeber", { gastgeber: txt(sitzung.gastgeber) || null });
   }
   return null;
@@ -349,7 +350,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
       empfangAm: schon.empfangAm || null, name: schon.name || null,
     });
   }
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE PROPRIETAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ». Une obligation encore ouverte bloque donc la
   // signature TANT QUE la version n'est pas libérée ; libérée, c'est le
@@ -357,7 +358,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // La libération est celle de CETTE version : un brouillon modifié après
   // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
-  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (dokUnterschriftNachFreigabeAn() && istLnwVorlage(d.vorlage) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone && zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // P76 · QCM K10.6b (AN dokument:unterschrift_nach_freigabe ; retire un geste, donc AUS) : le MITARBEITER (zone ligne, zone Sakra) signe un LN seulement après la Freigabe du LN-Management ; Kunde et zones Büro comme hier
   // 04.11.2026 · AUD-D08-401 (Business-Audit) — UN ENTWURF SE SIGNAIT. Mesuré
   // sur Staging : deux LNW « Entwurf », jamais libérés ni envoyés, portaient la
   // signature de la Sakra (anomalie « LNW — versions » de la simulation). Le
@@ -370,7 +371,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // (`LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN`), à trancher par le propriétaire.
   // Allumée, un Leistungsnachweis ne se signe que libéré (`letzteFreigabe`) ou
   // parti (`gesendet`, `zurück erhalten`) ; Checkliste et Kontrolle jamais.
-  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {
+  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && zone.id !== BUERO_ZONE_ID && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {   // OF-1 : le bureau signe AVANT la Freigabe (préparer → corriger → signer → Freigabe) ; zone absente hors variante
     return refus("nicht_freigegeben", { zustand: d.zustand });
   }
   const name = txt(person && person.name);
@@ -602,7 +603,7 @@ export function unterschreiben(dokument, zonen, {
   const eintrag = {
     zone: z.id,
     name: kunde ? txt(kundenName) : txt(person.name),
-    maId: kunde ? null : (txt(person.maId) || null),
+    maId: kunde ? null : (txt(person.maId) || null), ...kontoStempel(person),   // T41 : AN = `konto` (auth.uid), contrôlé par le serveur (20261112402150) ; AUS = aucune clé de plus
     zeit: txt(zeit), bild: txt(bild),
     geraet: kunde ? `${GERAET_DES_SAKRA} ${txt(person.name)}` : null,
     von: kunde ? txt(person.name) : null,
@@ -622,7 +623,10 @@ export function unterschreiben(dokument, zonen, {
     // `modus` passé à la main ne vaut rien sans la session que la porte a jugée.
     modus: kunde && kundenModus ? UNTERSCHRIFT_MODUS_KUNDE : null,
   };
-  const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
+  // OF-1 (03.12) : la signature de la zone bureau FIGE la variante sur le document — un LN signé ne change
+  // plus d'aspect si le réglage du projet change ensuite. Toute autre zone : rien de plus (AUS à l'octet).
+  const fige = z.id === BUERO_ZONE_ID ? { variante: LNW_VARIANTE_INFRAGO_BUERO } : {};
+  const neu = normDokument({ ...d, ...fige, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });
   if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
   // ------------------------------------------------------------

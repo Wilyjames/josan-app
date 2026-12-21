@@ -1,7 +1,7 @@
 // ============================================================
 //  P0 · LE LANGAGE DE DESIGN DE LA MAISON — clause 228, section 4C.
 //
-//  D OU VIENT CE BANC. Wilfrid, 29.09.2026 : il n est pas satisfait du
+//  D OU VIENT CE BANC. Proprietaire, 29.09.2026 : il n est pas satisfait du
 //  design ni du rendu ; tout ce qui a ete livre en phases A, B et C et
 //  tout ce qui viendra doit etre mobile responsive, raffine, beau,
 //  premium, au telephone comme sur ordinateur. La charte 4B corrigeait
@@ -31,7 +31,7 @@
 //  FIXTURES. Les feuilles d essai de la section « temoins » sont
 //  INVENTEES pour ce banc et ne decrivent aucun ecran de la maison.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
@@ -337,7 +337,7 @@ describe("UNIT · les contrastes, calcules sur les valeurs LUES dans la feuille"
     // creme de la maison rend 2,73:1 — le chiffre meme que le sweep a
     // releve a l ecran. --akzent peint donc des liseres et des fonds ;
     // --akzent-tx porte du texte, et lui tient le seuil.
-    // palette canvas v32 validée par Wilfrid le 05.11.2026 (« uniquement ce que j'ai validé ») : or #C9A44C sur #F8EFD8 = 2,06:1, la doctrine tient (l or de marque ne porte pas de texte).
+    // palette canvas v32 validée par Proprietaire le 05.11.2026 (« uniquement ce que j'ai validé ») : or #C9A44C sur #F8EFD8 = 2,06:1, la doctrine tient (l or de marque ne porte pas de texte).
     expect(kontrast(R.jeton("--akzent", "hell"), R.jeton("--akzent-weich", "hell")).toFixed(2)).toBe("2.06");
     expect(kontrast("#6F5926", R.jeton("--akzent-weich", "hell"))).toBeGreaterThanOrEqual(4.5);
     expect(kontrast(R.jeton("--akzent-tx", "dunkel"), R.jeton("--akzent-weich", "dunkel"))).toBeGreaterThanOrEqual(4.5);

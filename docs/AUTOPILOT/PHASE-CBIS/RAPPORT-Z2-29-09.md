@@ -159,7 +159,7 @@ LES RECETTES (les gestes, puis ce qui doit se LIRE)
 
 3. LE FIL DE KLAERUNG EST LU, PAS ECRIT. L ecran MONTRE les questions et les reponses dans la case (section Klaerung du panneau, avec le statut tel que modules/ln/klaerung.js l ecrit) et remet la reference a son hote par onKlaerung. Poser une question ou y repondre reste chez son module : une seconde porte d ecriture en ferait une seconde verite.
 
-4. LA DURCHFUEHRUNG N A PAS DE CHEMIN DE RETOUR DANS Z1, et l ecran le dit au lieu de le contourner : son constat n est donc pas dans la pile d annulation de la session. L ajouter demanderait une porte soeur chez Z1 ou chez la Durchfuehrung — decision de conception, pas de correction ; je la laisse a Wilfrid.
+4. LA DURCHFUEHRUNG N A PAS DE CHEMIN DE RETOUR DANS Z1, et l ecran le dit au lieu de le contourner : son constat n est donc pas dans la pile d annulation de la session. L ajouter demanderait une porte soeur chez Z1 ou chez la Durchfuehrung — decision de conception, pas de correction ; je la laisse a Proprietaire.
 
 5. LA SAISIE D UNE ABSENCE SUR UNE PERIODE passe par une seule ligne « Name; Art; von; bis », parce que frage() ne porte qu un champ. Ce qui manque est nomme avant la porte (« Es fehlt: Art, bis »), et la porte refuse de son cote. Un vrai formulaire demanderait une modale propre — a faire quand la maison en aura une pour ce cas.
 
@@ -167,7 +167,7 @@ LES RECETTES (les gestes, puis ce qui doit se LIRE)
 
 7. CLAUSES 233 A 241, les manuels du Leistungsnachweis : lus sur ma tete (commit 3fd8085b). Rien de ce lot ne les concerne — la Zeiterfassung ne fabrique pas de Nachweis, elle remet ses journees par fuerNachweis et fuerLnwVorbereitung, et elle NOMME ce qui manque au lieu de le combler.
 
-8. LE CUMUL DES FILTRES EST UN « ET », pas un « ou » : deux marques actives resserrent. C est dit dans le code, dans le banc et dans la recette ; si Wilfrid veut un « ou », c est une ligne dans MARKE_PRUEFUNG.
+8. LE CUMUL DES FILTRES EST UN « ET », pas un « ou » : deux marques actives resserrent. C est dit dans le code, dans le banc et dans la recette ; si Proprietaire veut un « ou », c est une ligne dans MARKE_PRUEFUNG.
 
 9. RIEN N A ETE POUSSE. Aucune migration SQL n a ete ecrite ni appliquee (l update 17 a deja la sienne, celle de Z1, que je n ai pas touchee). Le worktree est propre, trois commits au-dessus de 3fd8085b.
 

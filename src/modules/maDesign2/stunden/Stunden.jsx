@@ -11,28 +11,31 @@
 //  Was die Maquette zeigt und der Server nicht liefert, oder was einen neuen
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import { gleicherName, fmtH } from "../../../lib/format.js";
+import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit } from "./gemeldet.js";
-import { sGet } from "../../../lib/storage.js";
-import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
+import { sGet, sGetStand } from "../../../lib/storage.js";   // Z1 audit-fix 13.12 : sGetStand dit si la lecture est tombée (« Nicht gelesen » au lieu d'une fausse valeur)
+import { PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";   // n°38 : maByName passe par stundenFiche (aide locale du composant)
 import { funktionKurz } from "../../../lib/funktionen.js";
-import { urlaubsAnspruchStandardAnteilig } from "../../verwaltung/urlaubAnteilig.js";   // AD-4 (11.11)
+import { urlaubAnspruchStandardFest, urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11, verwaltung:urlaub_saisie_fest) : AUS = urlaubsAnspruchStandard (prod)
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
-import { istGeprueft } from "../../zeitbefund/maRecht.js";
+import { istGeprueft } from "../../zeitbefund/maRecht.js"; import { geprueftNichtFrei, maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js";
+import { urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js"; import { urlaubMaKonto } from "../../verwaltung/urlaubMaAnzeige.js";   // T41 VW-18
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
-import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
+import { stundenkontoSoll, vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // vertragsWochenstunden : M9 (02.12) Stundenkonto erklärt (hier : le Soll semaine par semaine, même règle)
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import { buerotageAnzeigeAn } from "../../../lib/buerotageAnzeige.js"; import { eigeneBueroTage } from "../../verwaltung/bueroTageEigene.js";   /* T45.3 P60 (b) : ses Bürotage confirmés, sous ma:buerotage_anzeige AUS */ import { zeitMeldungAn, fremdFuerZeile } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
+import { kontoErklaerungAn, kontoWochen, vertragGruppen, kontoLuecken } from "./kontoErklaerung.js";   // M9 (02.12) Stundenkonto erklärt (hier : stunden:konto_erklaerung_1202, affichage seul)
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
@@ -49,7 +52,7 @@ const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
 const baustelleKurz = (s) => String(s || "").split(" · ").slice(0, 2).join(" · ");
 const trenne = (s) => String(s).replace("Stundenkonto", "Stunden\u00ADkonto").replace("Resturlaub", "Rest\u00ADurlaub");
 // SRC der Maquette : Pastille je Quelle
-const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"] };
+const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"], konstat: ["zählt erst nach Prüfung", "o"] };   // konstat : M1.ba-01 (12.11), la paie la retient (D2)
 const CHEV = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
 const UHR = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></svg>;
 const KAL = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></svg>;
@@ -74,23 +77,39 @@ export function urlaubVerplant(belegt, heuteIso, jahr) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function wirdGeprueft(befund, e) {
   const roh = befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null;
-  return !!(roh && typeof roh === "object" && roh.meldung && !istGeprueft(roh));
+  return !!(roh && typeof roh === "object" && ((roh.meldung && !istGeprueft(roh)) || geprueftNichtFrei(roh)));   // 30.11 : geprüft par le Lohn, pas encore « ok » → « wird geprüft » (plus « Ist fehlt »)
+}
+
+/** 12.11.2026 · M1.ba-01 (faute trouvée par M1.ba-03b) — la Schicht que la PAIE retient (D2, 26.10 : passée, sans constat de
+ *  Durchführung ni pointage — `lib/lohn.js konstatOffen`, la même question que le Lohn-Monat). Le MA la voyait comptée
+ *  (18:57 h contre 10:57 h au Lohn) : elle se dit « zählt erst nach Prüfung » et sort des sommes. Affichage seul. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function konstatWartet(befund, e) {
+  const roh = befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null;
+  try { return !!konstatOffen(e, roh && typeof roh === "object" ? roh : null, e && e.date); } catch { return false; }
+}
+/** Le Netto du mois sans les heures en attente de constat ; celles-ci à part (« wartet »). */
+// eslint-disable-next-line react-refresh/only-export-components
+export function stundenSumme(rows) {
+  let net = 0, wartet = 0;
+  for (const r of rows || []) { if (!r) continue; if (r.src === "konstat") wartet += r.net || 0; else net += (r.net || 0) + (r.boden || 0); }
+  return { net, wartet };
 }
 
 /** Eine Zeile des Verlaufs : die Quelle, wie die Lohnabrechnung sie nimmt. */
 // eslint-disable-next-line react-refresh/only-export-components
 export function zeile(e, heute) {
   const sp = e.sp || {};
-  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
+  const src = e.geplant ? "geplant" : sp.konstat ? "konstat" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
   const d = e.date;
   return {
     id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
     d: WT[d.getDay()], n: p2(d.getDate()), m: p2(d.getMonth() + 1), j: d.getFullYear(),
     site: e.baustelle || "—", fn: funktionKurz(e.funktion, e.zweitfunktion) || "",
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
-    ist: src === "ist" || src === "korr" || src === "pruef" ? (!sp.istZeit && sp.gemeldet ? spanne(sp.gemeldet.von, sp.gemeldet.bis) : spanne(sp.von, sp.bis)) : null,
+    lohnKorr: (sp.lohn && sp.lohn.korrektur) || null, gesperrt: !!(sp.lohn && sp.lohn.geprueft), lesen: (sp.lohn && sp.lohn.lesen) || null, ist: src === "ist" || src === "korr" || src === "pruef" ? (!sp.istZeit && sp.lohn && sp.lohn.offen ? spanne(sp.lohn.von, sp.lohn.bis) : !sp.istZeit && sp.gemeldet ? spanne(sp.gemeldet.von, sp.gemeldet.bis) : spanne(sp.von, sp.bis)) : null,   // 30.11 : lohnKorr = « von der Lohnbuchhaltung / Geschäftsführung / vom Büro korrigiert », gesperrt = case geprüft, lecture seule pour le MA (maRecht.maZeitFehler) · ist : geprüft pas encore « ok » → l'heure CORRIGÉE, pas la Meldung ni le plan
     korr: sp.abrechnung || null, night: !!(e.von && e.bis && e.bis <= e.von),
-    net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
+/* AUDIT2-1113 A2-ma-01 : une Schicht retenue par la paie (« konstat ») SANS aucune Ist (ni déclarée, ni posée) reste « Ist fehlt » */ /* pour le MA — un pointage suffit à la débloquer (lib/lohn.js konstatOffen) ; la tuile et la feuille le disent et offrent la saisie. */ istFehlt: src === "plan" || (src === "konstat" && !sp.istZeit && !sp.pruef && !sp.gemeldet),     net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
   };
 }
 
@@ -100,7 +119,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}</small></span>
+      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.lohnKorr ? ` · ${tt(r.lohnKorr.label)}` : ""}{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
       <b className="mx-hh" data-testid={r.boden ? "ma-stunden-tag-boden" : undefined}>{fmtH(r.net + (r.boden || 0))}</b>
     </button>
@@ -130,46 +149,57 @@ function WeekChart({ ws, sollMin }) {
   </>);
 }
 
-export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false }) {
+export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null, lesungAnfang = null }) {   // lesungAnfang : bancs (rendu SSR sans effet) — { antraege: true } = lecture tombée
   mq2StilEinsetzen();
   const breit = useBreit();
-  const sd = data.stammdaten || {};
+  const sd = data.stammdaten || {}; const maId = useMemo(() => stundenSitzungMaId(name), [name]); const maByName = (s, n) => stundenFiche(s, n, maId);   // n°38 : la fiche de l'identifiant sous ma:stunden_nach_fiche_1121 ; AUS = maByName de lib/lohn.js, mot pour mot
   const vwMa = useVerwaltung();
   const [antraegeU, setAntraegeU] = useState([]);
-  const [bueroU, setBueroU] = useState([]);
+  const [bueroU, setBueroU] = useState([]); const [uFehlt, setUFehlt] = useState(() => ({ ...lesungAnfang }));   // Z1 audit-fix 13.12 : lecture tombée → « Nicht gelesen » (affichage seul, aucun calcul changé)
   useEffect(() => {
     let ok = true;
-    sGet("state:antraege", []).then((l) => { if (ok) setAntraegeU(Array.isArray(l) ? l : []); }).catch(() => {});
-    sGet("state:buero", []).then((l) => { if (ok) setBueroU(Array.isArray(l) ? l : []); }).catch(() => {});
+    sGetStand("state:antraege", []).then((r) => { if (ok) { setAntraegeU(Array.isArray(r.wert) ? r.wert : []); setUFehlt((f) => ({ ...f, antraege: !!r.gefallen })); } }).catch(() => { if (ok) setUFehlt((f) => ({ ...f, antraege: true })); });
+    sGetStand("state:buero", []).then((r) => { if (ok) { setBueroU(Array.isArray(r.wert) ? r.wert : []); setUFehlt((f) => ({ ...f, buero: !!r.gefallen })); } }).catch(() => { if (ok) setUFehlt((f) => ({ ...f, buero: true })); });
     return () => { ok = false; };
   }, [vwMa.urlaubKonto]);
   const [seg, setSeg] = useState("tag");
   const [tagId, setTagId] = useState(null);
+  // T05 : sans la porte d'Antrag (`onMeldung`, App.jsx submit), sous la vue empruntée ou Schalter AUS → rien de neuf, aucune lecture de plus.
+  const [meldungAn] = useState(() => !!onMeldung && !nurLesen && zeitMeldungAn());
+  const [erklAn] = useState(() => kontoErklaerungAn());   // M9 (02.12) Stundenkonto erklärt (hier : AUS = rien de neuf, octet pour octet)
+  const [wochenOffen, setWochenOffen] = useState(false);
+  const [meldung, setMeldung] = useState(null);   // { typ: "nachmelden" } | { typ: "reklamieren", r }
+  const [meineA, setMeineA] = useState([]); const [meineN, setMeineN] = useState(0);
+  useEffect(() => {
+    if (!meldungAn) return undefined; let ok = true;
+    sGet("state:antraege", []).then((l) => { if (ok) setMeineA(Array.isArray(l) ? l : []); }).catch(() => {});
+    return () => { ok = false; };
+  }, [meldungAn, meineN]);
 
   const [jetztMin] = useState(() => Math.floor(Date.now() / 60000));
   // Geleistet / Konto : nur was zählt (BestaetigungsTor). Geplant : die geplante Schicht der Prod (`geplanteSchicht` :
   // zählt ODER wartet auf Antwort) — wie der Plan (« 5 Einsätze · 40:00 h ») ; eine vergangene unbestätigte zählt nie.
-  const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
+  const all = useMemo(() => allEinsaetze(data).filter((e) => stundenSchichtGehoert(e, name, maId))   /* n°38 : AUS = gleicherName(e.name, name), mot pour mot */
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e) } })), [data, name, befund, jetztMin]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), konstat: konstatWartet(befund, e), lohn: maIstLage(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null, { name }) } })), [data, name, befund, jetztMin, maId]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
   const mkNow = monthKey(new Date(jetztMin * 60000));
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
-  const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Wilfrid 09.11) : précédent ET suivant, toujours (stunden/monate.js)
+  const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Proprietaire 09.11) : précédent ET suivant, toujours (stunden/monate.js)
   const [mon, setMon] = useState(mkNow);
   const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
-  const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
+  const boden = maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
   const planned = rows.filter((r) => r.geplant && monthKey(r.e.date) === mon);
-  const mBoden = done.reduce((s, r) => s + r.boden, 0); const mNet = done.reduce((s, r) => s + r.net + r.boden, 0), mPlan = planned.reduce((s, r) => s + r.net, 0);
-  const qNet = teil.imZeitraum.reduce((s, e) => s + e.sp.echt, 0);
-  const miss = rows.filter((r) => r.src === "plan" && r.e.date.getTime() >= zr.von.getTime() && !zu[monthKey(r.e.date)]);
+  const mBoden = done.reduce((s, r) => s + r.boden, 0); const { net: mNet, wartet: mWartet } = stundenSumme(done), mPlan = planned.reduce((s, r) => s + r.net, 0);
+  const qNet = teil.imZeitraum.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : l'attente de constat ne compte pas encore
+  const miss = rows.filter((r) => r.istFehlt && r.e.date.getTime() >= zr.von.getTime() && !zu[monthKey(r.e.date)]);
 
   const proWoche = useMemo(() => {
     const je = {}, pl = {};
@@ -196,24 +226,38 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const ma = maByName(sd, name);
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
-  const anzJ = urlaubKontoAnzeige(kontoRoh, now); const konto = anzJ.konto;
-  const std = urlaubsAnspruchStandardAnteilig(ma || {}, now);   // AD-4 : au prorata sous `verwaltung:ad4_urlaub_anteilig` (AUS : inchangé)
+  const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */ const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all, befund });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+  const { konto, yr } = urlaubMaKonto(kontoRoh, now, { standard: std, belegt: belegtU });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
   const anz = urlaubAnspruchAnzeige(konto, std);
-  const yr = anzJ.uebernommen ? now.getFullYear() : (kontoRoh.jahr || now.getFullYear());
+  // VW-18 : `yr` vient de urlaubMaKonto (l.226) — AUS : « uebernommen ? année courante : année écrite », comme avant.
   const total = anz.wert == null ? 0 : anz.wert;
-  const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, konto), einsaetze: all });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris
+  // VW-18 : `belegtU` est calculé l.225, avant l'affichage du compte.
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
   const uebertrag = uebertragWirksam(konto, now, belegtU); const uebOffen = !(+konto.uebertrag > 0) || uebertragGueltig(konto, now);   // audit2 restes R5 : après le 31.03, la part du report prise avant le 01.04 reste acquise — la ligne montre ce qui compte au Rest
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
-  const kontoNet = teil.konto.reduce((s, e) => s + e.sp.echt, 0);
+  const kontoNet = teil.konto.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : idem pour le Stundenkonto
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
-  const saldoTx = `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;
+  const nichtGelesen = !!(uFehlt.antraege || uFehlt.buero); const NG = tt("Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
+  // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, saldo ; aucun calcul de paie)
+  const vz = (m) => `${m >= 0 ? "+" : "−"}${fmtH(Math.abs(m))} h`;
+  // M9 (02.12) r2 (hier : semaines du Konto regroupées — Soll par la règle de stundenkontoSoll, Gutschrift = gs.tage rangés par lundi)
+  const kontoWo = erklAn ? kontoWochen(teil.konto, (iso) => vertragsWochenstunden(sd, ma, iso, ziel).stunden, gs.tage) : [];
+  const luecken = erklAn ? kontoLuecken(teil.konto, (e) => zeile(e, heute).istFehlt) : { wartet: 0, ohneIst: 0 };   // r2 : seulement le Konto (avant kontoBis), un jour une fois
+  const NB = "\u00A0", stdTx = (h) => String(h).replace(".", ",");
+  const gruppen = vertragGruppen(kontoWo);
+  const sollTx = gruppen.length > 1 ? gruppen.map((g) => `${g.n}${NB}×${NB}${stdTx(g.stunden)}${NB}h`).join(" + ")
+    : `${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")}${NB}×${NB}${gruppen.length ? stdTx(gruppen[0].stunden) : vertrag.replace(/ h\/Woche$/, "")}${NB}h`;
+  const erklaerung = erklAn ? [
+    `${tt("Berechnet")}: ${sollTx} = Soll ${fmtH(sk.sollMin)}${NB}h · ${tt("geleistet")} ${fmtH(kontoNet)}${NB}h · ${tt("Gutschrift")} ${fmtH(gs.minuten)}${NB}h → ${tt("Stundenkonto")} ${saldoTx.replace(" h", NB + "h")}.`,
+    luecken.wartet > 0 || luecken.ohneIst ? [luecken.wartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(luecken.wartet)}${NB}h (${tt("wartet auf Prüfung")})` : "",
+      luecken.ohneIst ? `${luecken.ohneIst} ${tt(luecken.ohneIst === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
+  ].filter(Boolean).join(" ") : "";
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
@@ -242,13 +286,13 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
-          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
+          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
         </section>
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
+          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{!nichtGelesen && gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{nichtGelesen ? `${tt("davon verplant")}: —` : verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
           <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b>{nurLesen && miss.length ? null : <span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}</button>
         </div>
   );
@@ -278,22 +322,29 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <small>{tt("Sobald du eingeplant bist, stehen hier deine Stunden je Woche und jeder Einsatz — so, wie die Lohnabrechnung sie zählt.")}</small></span>
         </section>
   );
+  const bueroAn = buerotageAnzeigeAn(); const bueroTage = bueroAn ? eigeneBueroTage({ buero: bueroU, maId: ma && ma.id }) : [];   /* T45.3 P60 (b) : AN seulement — date seule, ses jours confirmés (QCM W1I.3) */
+  const buerotage = bueroAn ? <div className="mx-q-buero" data-anker="ma-stunden-buerotage"><div className="mx-sec-h"><h3>{tt("Bestätigte Bürotage")}</h3></div><div className="mx-ul">{bueroTage.length ? bueroTage.map((t) => <div key={t} className="mx-ur"><span>{t.slice(8, 10)}.{t.slice(5, 7)}.{t.slice(0, 4)}</span><b>{tt("Büro")}</b></div>) : <p className="mx-hint2">{tt("Noch keine bestätigten Bürotage.")}</p>}<p className="mx-hint2">{tt("Nur deine eigenen, nur das Datum. Ein bestätigter Bürotag zählt im Urlaubskonto wie bei der Verwaltung.")}</p></div></div> : null;
   const urlaub = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
-            <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
+            <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "—") : `${total} ${tt("Tage")}`}</b></div>
             <div className="mx-ur"><span>{tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
-            <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
-            <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
+            <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{nichtGelesen ? NG : <>{usedThis} {tt("Tage")}</>}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
+            <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
+            {erklAn && <p className="mx-hint2" data-testid="urlaub-stand-hinweis">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}{/* M9 (02.12) Stundenkonto erklärt (hier : la phrase ne parle que du congé — sous sa barre, avant le Stundenkonto) */}
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
-            <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{fmtH(gs.minuten)} h</b></div>
+            <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{nichtGelesen ? NG : `${fmtH(gs.minuten)} h`}</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
-            <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>
+            {erklAn ? <><p className="mx-hint2" data-testid="stundenkonto-erklaerung">{erklaerung}</p>
+              <button className="mx-lnk" data-anker="ma-stunden-konto-wochen" onClick={() => setWochenOffen(true)}>{tt("Welche Wochen?")}</button></>
+              : <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}
             {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
+            {meldungAn && <button className="mx-btn line full" data-anker="ma-stunden-nachmelden-knopf" onClick={() => setMeldung({ typ: "nachmelden" })}>{KAL}{tt("Tag nachmelden")}</button>}
           </div>
+          {meldungAn && <MeineMeldungen antraege={meineA} name={name} />}{buerotage}
         </section>
   );
   return (
@@ -310,32 +361,56 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
         {offen && <TagBlatt r={offen} zu={!!zu[monthKey(offen.e.date)]} nurLesen={nurLesen} onClose={() => setTagId(null)}
-          onPlan={onZuSchicht ? (abschnitt) => { setTagId(null); /* P002-9 : « Zeiten erfassen » vise la saisie d'Ist */ onZuSchicht(abschnitt === "ist" ? { ...offen.ziel, abschnitt } : offen.ziel); } : null} />}
+          onPlan={onZuSchicht ? (abschnitt) => { setTagId(null); /* P002-9 : « Zeiten erfassen » vise la saisie d'Ist */ onZuSchicht(abschnitt === "ist" ? { ...offen.ziel, abschnitt } : offen.ziel); } : null}
+          fremd={meldungAn ? fremdFuerZeile(offen, befund, name) : null} onReklamieren={meldungAn ? () => { setTagId(null); setMeldung({ typ: "reklamieren", r: offen, fremd: fremdFuerZeile(offen, befund, name) }); } : null} />}
       </Blatt>
+      {erklAn && <Blatt offen={wochenOffen} onClose={() => setWochenOffen(false)} label={tt("Welche Wochen?")}>{/* M9 (02.12) Stundenkonto erklärt (hier : les semaines de teil.konto, aucune requête) */}
+        {wochenOffen && <BlattKopf icon={UHR} c="gold" t={<span className="mx-q-ohne-trennung">{tt("Stundenkonto")} · {tt("Welche Wochen?")}</span>} s={`${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")} · ${zr.label}`} onClose={() => setWochenOffen(false)} />}
+        {wochenOffen && <div className="mx-sh-b" data-anker="ma-stunden-konto-wochenliste">
+          {kontoWo.length ? kontoWo.map((w) => (
+            <div key={w.weekTag} className="mx-srow st" data-testid="stundenkonto-woche"><span className="mx-tx"><b>{tt("Mo.")} {w.montag ? `${p2(w.montag.getDate())}.${p2(w.montag.getMonth() + 1)}.${w.montag.getFullYear()}` : w.weekTag}</b>
+              <small className="mx-q-umbruch">Soll {fmtH(w.soll)}{"\u00A0"}h · Ist {fmtH(w.ist)}{"\u00A0"}h · {tt("Gutschrift")} {fmtH(w.gutschrift)}{"\u00A0"}h</small>
+              {w.wartet > 0 && <small className="mx-q-umbruch">{tt("wartet auf Prüfung")} {fmtH(w.wartet)}{"\u00A0"}h</small>}</span><b className="mx-hh">{vz(w.diff)}</b></div>
+          )) : leer("Noch keine Einsätze.")}
+          <div className="mx-ul">
+            <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b>{nichtGelesen ? NG : `+${fmtH(gs.minuten)} h`}</b></div>
+            <div className="mx-ur"><span>{tt("Summe der Wochen (nach Gutschrift)")}</span><b data-testid="stundenkonto-wochen-summe">{vz(kontoWo.reduce((s, w) => s + w.diff, 0))}</b></div>
+            <div className="mx-ur sep"><span>{tt("Stundenkonto")} · {zr.label}</span><b className={saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
+          </div>
+        </div>}
+      </Blatt>}
+      {meldungAn && <Blatt offen={!!meldung} onClose={() => setMeldung(null)} label={tt(meldung && meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}>
+        {meldung && <BlattKopf icon={meldung.typ === "reklamieren" ? WARN : KAL} c="gold" t={tt(meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}
+          s={meldung.r ? `${meldung.r.d}., ${meldung.r.n}.${meldung.r.m}.${meldung.r.j} · ${meldung.r.site}` : tt("Ein Arbeitstag, der nicht im Plan steht")} onClose={() => setMeldung(null)} />}
+        {meldung && meldung.typ === "nachmelden" && <NachmeldenForm heuteIso={heute} monatZu={(iso) => !!zu[String(iso || "").slice(0, 7)]} onMeldung={onMeldung} onFertig={() => { setMeldung(null); setMeineN((n) => n + 1); }} />}
+        {meldung && meldung.typ === "reklamieren" && <ReklamierenForm r={meldung.r} datumIso={isoDay(meldung.r.e.date)} monatZu={!!zu[monthKey(meldung.r.e.date)]} fremd={meldung.fremd || null} sakraMaId={meldung.fremd ? ((maByName(sd, meldung.fremd.wer) || {}).id || null) : null} onMeldung={onMeldung} onFertig={() => { setMeldung(null); setMeineN((n) => n + 1); }} />}
+      </Blatt>}
     </div>
   );
 }
 
 /** stdDaySheet(id) der Maquette */
-export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan }) {
+export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamieren = null, fremd = null }) {   // R10 : fremd = l'auteur d'une Ist saisie par un autre, seulement sous zeit:ist_bestreiten_1121
   const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : r.src === "pruef" ? [["Ist (wird geprüft)", r.ist, r.net]] : []),
     ...(r.korr ? [["Abgerechnet", r.korr.text || r.korr.label || "", r.net]] : [])];
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
   // Sous la vue empruntée (nurLesen) : aucune invitation à saisir — seulement voir la Schicht dans le Plan (lecture).
   const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)
-    : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen")}</button>
-    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
-      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{UHR}{tt("Zeiten erfassen")}</button> : null;
+    : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen")}</button>    : r.gesperrt ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-geprueft" onClick={() => onPlan()}>{KAL}{tt("Im Plan öffnen")}</button> : null)   /* 30.11 : case geprüft — aucune saisie que la porte refuserait */
+    : !r.istFehlt && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
+      : r.istFehlt && !zu ? <button className="mx-btn pri" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{UHR}{tt("Zeiten erfassen")}</button> : null;
   return (<>
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
     <div className="mx-sh-b">
       <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
-      {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
-      {r.src === "plan" && <div className="mx-sd-warn sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
+      {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}{r.lohnKorr && <div className="mx-info mx-q-klein" data-testid="ma-stunden-lohn-korrigiert"><b>{tt(r.lohnKorr.label)}</b><br />{tt(r.lohnKorr.text)}</div>}{r.gesperrt && !r.geplant && <div className="mx-info mx-q-klein" data-testid="ma-stunden-geprueft">{tt(r.lesen || MA_IST_GEPRUEFT_LESEN)}</div>}{fremd && <div className="mx-info mx-q-klein" data-testid="ma-stunden-fremd">{tt("Erfasst von")} {fremd.wer}{fremd.kanal === "sakra" ? " (Sakra)" : ""}</div>}
+      {r.istFehlt && <div className="mx-sd-warn sm">{WARN}<span>{r.src === "konstat" ? `${tt("Ist-Zeit fehlt")} · ${tt("zählt erst nach Prüfung")}` : tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
       {r.geplant && <div className="mx-info mx-q-klein">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
       {zu && <div className="mx-info mx-q-klein">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
       <div className="mx-info mx-q-klein mx-q-leise">{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
     </div>
-    {fuss && <div className="mx-sh-f">{fuss}</div>}
+    {/* T05 : « Reklamieren » sur une ligne d'un mois clos ou corrigée par le Lohn — seulement Schalter EIN (onReklamieren) */}
+    {onReklamieren && !nurLesen && !r.geplant && (zu || r.korr || fremd) ? <div className="mx-sh-f">{fuss}<button className="mx-btn line" data-anker="ma-stunden-reklamieren-knopf" onClick={onReklamieren}>{WARN}{tt(fremd && !zu && !r.korr ? "Zeiten bestreiten" : "Reklamieren")}</button></div>
+      : fuss && <div className="mx-sh-f">{fuss}</div>}
   </>);
 }

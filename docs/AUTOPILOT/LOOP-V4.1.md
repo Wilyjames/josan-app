@@ -2,7 +2,7 @@
 
 Ce fichier est la COPIE DE SURVIE du payload /loop v4.1. Si la fenetre
 meurt, coller le bloc ci-dessous dans une fenetre fraiche relance le
-programme au tick exact. Changements v4.0 -> v4.1 (demande Wilfrid du
+programme au tick exact. Changements v4.0 -> v4.1 (demande Proprietaire du
 17.08, « 100% autopilot, il ne s arrete plus ») :
 
 1. LE PROGRAMME NE S ARRETE JAMAIS DE LUI-MEME. La seule fin est HALT.H3
@@ -15,7 +15,7 @@ programme au tick exact. Changements v4.0 -> v4.1 (demande Wilfrid du
    notification se repete au plus une fois par heure ; l attente n est
    jamais habillee en resultat.
 4. Le commit est PAR CHEMINS (git commit <paths>) — jamais add -A, jamais
-   commit sans chemins : l index peut porter le travail de Wilfrid.
+   commit sans chemins : l index peut porter le travail de Proprietaire.
 5. Les evaluations navigateur restent COURTES (une poignee de gestes) —
    les evaluations longues meurent a 30 s.
 

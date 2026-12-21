@@ -2,7 +2,7 @@
 
 Wortlaut 266 (30.09.2026, entre 19h25 et 19h45), mot pour mot : « les lnachweissignerdigitalement ou sur papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app par kalenderwoche...donc il faut creer une sorte de leistungsnachweis postfach » ; « qui sera naturellement lier au baustelle postfach » ; « non pas seulement par kalenderwoche..le sortierung pourra se faire pro tag , pro woche , pro monat ou pro jahr » ; « et cadoit etre completemnt lier au baustellepostfach...si le zuordnung est fait ds l un des 2 module..le sortierung se fait automatiquement dans lautre » ; « donc sort un concept pour ce nouveau module ».
 
-Version de concept du 30.09.2026, enrichie à la demande de Wilfrid. Les capacités nouvelles ci-dessous sont des propositions de conception ; leur disponibilité n'est pas établie par ce document.
+Version de concept du 30.09.2026, enrichie à la demande de Proprietaire. Les capacités nouvelles ci-dessous sont des propositions de conception ; leur disponibilité n'est pas établie par ce document.
 
 **Le Leistungsnachweis-Postfach devient le poste de pilotage de la couverture documentaire des prestations : pour chaque chantier et période, le manager voit les LN attendus, reçus, incomplets et acceptés, avec la personne attendue et la prochaine action.**
 

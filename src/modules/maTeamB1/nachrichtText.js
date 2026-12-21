@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-13 · 09.11.2026 — LE RENDU DES MESSAGES « STYLE WHATSAPP » DE TEAM MA (ordre de Wilfrid :
+//  MA-13 · 09.11.2026 — LE RENDU DES MESSAGES « STYLE WHATSAPP » DE TEAM MA (ordre de Proprietaire :
 //  « ça a l'air vraiment très très touffu »). La Disposition envoie son plan de semaine en TEXTE BRUT,
 //  comme sur un téléphone : *gras*, _italique_, ~barré~, des liens Google Maps entiers, quarante lignes
 //  d'un bloc. L'écran le montrait tel quel : astérisques visibles, URL de 140 signes, pavé sans air.
@@ -49,7 +49,7 @@ export const normalisieren = (text) => String(text == null ? "" : text)
 
 /** Un texte sans marques ni URL, pour mesurer et pour l'aperçu replié. */
 export const nurText = (text) => normalisieren(text).replace(URL_RE, (u) => linkWort(u).wort)
-  .replace(/(?:\*|_|~|`)(?=\S)([^*_~`\n]+)(?<=\S)(?:\*|_|~|`)/g, "$1");
+  .replace(/(?:\*|_|~|`)(?=\S)([^*_~`\n]*[^*_~`\n\s])(?:\*|_|~|`)/g, "$1");   // HF-IOS 30.11 : le lookbehind positif « \S » (iOS 16.4) devient « dernier caractère non blanc » — même texte rendu, banc hf-ios
 
 /**
  * Faut-il replier ce message ? (Seuls les longs : le plan de semaine de la Dispo, pas un « ok ».)

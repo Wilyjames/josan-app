@@ -9,7 +9,7 @@
 //
 //  CETTE SONDE NE SOUMET RIEN. Une tentative de connexion à chaque
 //  ronde userait le quota d'authentification du vrai domaine et pourrait
-//  fermer la porte à Wilfrid lui-même. Elle prouve autrement, et sans un
+//  fermer la porte à Proprietaire lui-même. Elle prouve autrement, et sans un
 //  seul appel réseau : une valeur POSÉE comme un collage (insertText,
 //  aucun keydown par caractère) SURVIT à un re-rendu de React. Un input
 //  contrôlé dont l'état serait resté vide se reviderait au re-rendu ;
@@ -24,7 +24,7 @@
 //  un mot allemand : elle compte des elements et lit des RANGS.
 // ------------------------------------------------------------
 //  03.09.2026, MATIN (Q24) — LES CINQ SELECTEURS ONT TENU, LEURS LIGNES
-//  NON. Wilfrid a tranche Q24 dans la nuit : les TROIS phrases d'erreur
+//  NON. Proprietaire a tranche Q24 dans la nuit : les TROIS phrases d'erreur
 //  de `anmeldeFehlerText` (429, compte non active, service coupe a 402)
 //  sont entrees dans `tt()`. Le bloc a grossi d'une trentaine de lignes
 //  et tout le JSX a glisse d'autant. Relu a la source ce matin :

@@ -145,8 +145,20 @@ describe("③ l'écran du Mitarbeiter lit par la porte étroite", () => {
     expect(APP).toContain("meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);})");
     // Le crochet vit AVANT le retour anticipé « Profil nicht gefunden » :
     // un crochet conditionnel casse l'ordre des rendus (react-hooks).
-    expect(APP.indexOf("const[vomServer,setVomServer]=useState(null);"))
-      .toBeLessThan(APP.indexOf('if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;'));
+    //
+    //  ANCRAGE RECALÉ (repose C10 `a0f15e83b0`) : C10 a mis ce retour dans un
+    //  bloc — `if(!me){kontoOhneAkteMelden(…);return<Empty>…}` — et le texte
+    //  d'un seul tenant n'existe plus. On s'ancre sur la part qui n'a PAS
+    //  bougé, et on NE RELÂCHE PAS l'ordre : on le renforce, en vérifiant en
+    //  plus que ce retour est bien ANTICIPÉ, c'est-à-dire le corps d'un
+    //  `if(!me)` sur la même ligne. Sans cela, l'ordre ne voudrait rien dire.
+    const iRetour = APP.indexOf('return<Empty>{tt("Profil nicht gefunden.")}</Empty>;');
+    expect(iRetour, "le retour anticipé « Profil nicht gefunden » est toujours là").toBeGreaterThan(-1);
+    const avant = APP.slice(0, iRetour);
+    const iGarde = avant.lastIndexOf("if(!me)");
+    expect(iGarde, "ce retour est gardé par `if(!me)`").toBeGreaterThan(-1);
+    expect(avant.slice(iGarde), "la garde et le retour sont sur la même ligne — c'est un retour anticipé").not.toContain("\n");
+    expect(APP.indexOf("const[vomServer,setVomServer]=useState(null);")).toBeLessThan(iRetour);
   });
   it("le message d'absence n'a pas changé — il ne devient vrai que par la migration", () => {
     expect(APP).toContain("Noch keine Lohnabrechnungen abgelegt");

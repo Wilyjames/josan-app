@@ -3,7 +3,7 @@
 //     seul un import() à la demande, derrière la démo, peut le charger ;
 //  ② la porte d'entrée `?dev=ma` est fermée hors développement (import.meta.env.DEV = false).
 import { describe, it, expect, vi } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { harnischKonto } from "../../dev-harnisch.js";
@@ -35,9 +35,9 @@ describe("B1 · maquetteB1.demodata.js n'entre pas dans l'app", () => {
     expect(statischeImporteVon('const m = await import("../lib/demo/maquetteB1.demodata.js");', "maquetteB1.demodata")).toHaveLength(0);
   });
   it("?dev=ma est fermé hors développement", () => {
-    expect(harnischKonto("?dev=ma&mid=dorian-hellmann", false)).toBeNull();
-    expect(harnischKonto("?demo=ma&mid=dorian-hellmann", false)).toBeNull();
-    expect(harnischKonto("?dev=ma&mid=dorian-hellmann", true)).toMatchObject({ role: "mitarbeiter", __devDemo: true });
+    expect(harnischKonto("?dev=ma&mid=enno-sandmark", false)).toBeNull();
+    expect(harnischKonto("?demo=ma&mid=enno-sandmark", false)).toBeNull();
+    expect(harnischKonto("?dev=ma&mid=enno-sandmark", true)).toMatchObject({ role: "mitarbeiter", __devDemo: true });
   });
   it("le fichier ne porte que des données figées", () => {
     for (const [k, v] of Object.entries(daten)) {

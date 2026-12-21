@@ -31,6 +31,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import zlib from "node:zlib";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "./welt.mjs";
 import { PgRest } from "./pgrest.mjs";
@@ -53,16 +54,39 @@ const ROLLEN = String(arg("rollen", WAECHTER ? Object.values(ROLLE_ZU_DROLE).joi
 const ROOT = process.cwd();
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bank-dist")));
 const FAKE = "https://bank.supabase.co";
+const GZ = new Map();   // M3.perf (11.11) : taille gzip d'un fichier de dist (mise en cache)
+function gzGroesse(p) { if (GZ.has(p)) return GZ.get(p); let n = 0; try { const f = path.join(DIST, p); if (f.startsWith(DIST) && fs.statSync(f).isFile()) n = zlib.gzipSync(fs.readFileSync(f), { level: 9 }).length; } catch { n = 0; } GZ.set(p, n); return n; }
 
-if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
+// M3 (12.11, règle durcie A …dw0m / M3) : « local seulement (vite) ; on ne sert jamais un build ».
+// --vite-dev : AUCUN build, AUCUN dist servi — un serveur vite de DÉVELOPPEMENT (vite.config.js, plugin bancOhneProd)
+// sur 127.0.0.1, adresses Supabase bidon posées AVANT son démarrage. Chiffres RELATIFS (modules non groupés), pas absolus.
+const VITE_DEV = flag("vite-dev");
+if (!VITE_DEV && (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html")))) {
   console.error("vite build → " + DIST);
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
-    env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$/.test(k))), NODE_ENV: "production",   // 12.11 : sous vitest (lanceur sondes-garde), le build ne doit pas hériter de NODE_ENV=test (280 assets > MAX_ASSETS, constat M2 p021) — la borne ne bouge pas
+      VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+      // M3 (12.11, règle …8eg9) : la machine porte les vraies clés PROD dans son environnement — jamais dans le build du banc.
+      VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });
 }
 
+// M3 (12.11) : garde — aucun hôte Supabase réel dans le build servi (sinon on s'arrête, sans afficher l'hôte).
+if (!VITE_DEV) { const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
+  if (echt) { console.error("bank : le build porte un hôte Supabase réel — refait avec --neu-bauen (clés bidon) ; arrêt."); process.exit(2); } }
 // --- statischer Server (SPA) ---
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
-const server = http.createServer((req, res) => {
+let server, PORT;
+if (VITE_DEV) {
+  Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+    VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" });
+  const { createServer } = await import("vite");
+  server = await createServer({ root: process.cwd(), configFile: path.join(process.cwd(), "vite.config.js"), logLevel: "error",
+    server: { host: "127.0.0.1", port: 0, hmr: false, allowedHosts: ["bank.staging.localhost"] } });
+  await server.listen();
+  PORT = server.httpServer.address().port;
+  console.error("bank : vite DEV sur 127.0.0.1:" + PORT + " (aucun build servi ; chiffres relatifs)");
+} else {
+  server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
@@ -70,7 +94,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const PORT = server.address().port;
+  PORT = server.address().port;
+}
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
@@ -111,6 +136,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   // P5 : longues tâches (> 50 ms) par vue — mesurées seulement avec --cpu N (ralenti comme Staging ×4).
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ } });
   const netz = new Netz();
+  const statik = [];
   const reqs = []; const fremd = []; const schreib = []; const geblockt = []; const ausnahmen = [];
   let ladungsZaehler = new Map();   // Wächter: Obergrenzen der benannten Ausnahmen gelten je Seitenladung
   let t0 = 0; let aktion = "boot";
@@ -127,7 +153,11 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   await ctx.route("**/*", async (route) => {
     const r = route.request();
     const url = r.url();
-    if (url.startsWith(APP) || url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
+    if (url.startsWith(APP) || url.startsWith(`http://bank.staging.localhost:${PORT}`)) {   // M3.perf (11.11) : Ko gz des fichiers statiques, par vue
+      // Playwright coupe le cache HTTP dès qu'une route existe : on compte chaque fichier UNE fois (= cache immutable de la prod).
+      const sp = new URL(url).pathname; const erst = !statik.some((x) => x.p === sp);
+      statik.push({ p: sp, gz: erst ? gzGroesse(sp) : 0, erst, s: t0 ? Math.round(performance.now() - t0) : -1, aktion });
+      return route.continue(); }
     // R3.5 : `--geo` — Nominatim/Photon/OSRM répondent (point fixe, 12,3 km) : le géocodage aboutit et le cache geo:/route: veut s'écrire.
     if (GEO_FALSCH && /nominatim\.openstreetmap\.org|photon\.komoot\.io|router\.project-osrm\.org/.test(url)) { geoFragen++;
       const body = /nominatim/.test(url) ? [{ lat: "49.01", lon: "8.40" }] : /photon/.test(url) ? { features: [{ geometry: { coordinates: [8.40, 49.01] }, properties: { countrycode: "DE", name: "Bank", city: "Karlsruhe", postcode: "76131", street: "Bankstraße", housenumber: "1" } }] } : { routes: [{ distance: 12300 }] };
@@ -172,6 +202,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     if (schreibt && blockiert) geblockt.push(e);
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
+  page.__statik = statik;
   const konsole = [];
   page.on("console", (c) => { if (process.env.BANK_DEBUG) console.error("[konsole]", c.type(), c.text().slice(0, 300)); if (c.type() === "error") konsole.push(c.text().slice(0, 160)); });
   await page.goto(APP, { waitUntil: "domcontentloaded" });
@@ -207,7 +238,8 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   // doit naître au plus UNE fois — pas de cercle relire → réécrire.
   let griff = null;
   if (process.argv.includes("--griff")) {
-    const r0 = reqs.length; aktion = "griff";
+    const r0 = reqs.length;
+    aktion = "griff";
     const klick = (sel, t) => page.evaluate(({ sel, t }) => { const el = [...document.querySelectorAll(sel)].find((x) => (x.innerText || "").includes(t)); if (el) el.click(); return !!el; }, { sel, t }).catch(() => false);
     const chat = await klick("nav.tabbar button, .ma-nav button", "Chat"); await page.waitForTimeout(500);
     const dispo = await klick(".maapp button", "Disposition");
@@ -225,7 +257,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const aus = {
     rolle: drole, ev,
     menue_ms: ev.menue ?? null,
-    req_bis_menue: bisMenue.length, kb_bis_menue: Math.round(sum(bisMenue, (x) => x.b) / 1024),
+    req_bis_menue: bisMenue.length, kb_bis_menue: Math.round(sum(bisMenue, (x) => x.b) / 1024), statik_kb_gz_bis_menue: Math.round(statik.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).reduce((a, x) => a + x.gz, 0) / 1024), statik_n_bis_menue: statik.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).length,
     req_bis_ruhe: reqs.filter((x) => x.s >= 0).length, kb_bis_ruhe: Math.round(sum(reqs.filter((x) => x.s >= 0), (x) => x.b) / 1024),
     db_ms: Math.round(sum(reqs, (x) => x.db)),
     schreib_ohne_aktion: schreib.length,
@@ -243,6 +275,36 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const RUHE_MAX = Number(arg("ruhe-max", WAECHTER ? 3500 : 8000)), RUHE_STILL = Number(arg("ruhe-still", WAECHTER ? 800 : 1200));
   const ruhig = async () => { const bis = performance.now() + RUHE_MAX; let n = -1; let seit = performance.now();
     while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > RUHE_STILL) return; await new Promise((r) => setTimeout(r, 100)); } };
+  // M3.perf (11.11) : `--pfad "TEAM>Team"` — UN écran, ouvert à froid après le menu (clics par texte de menu).
+  // Mesure : ms du premier clic au dernier octet (statique ou Supabase), Ko gz statiques depuis la connexion
+  // (« avant écran utilisable »), requêtes de l'écran, nœuds DOM, tâches longues (avec --cpu).
+  if (arg("pfad")) {
+    if (arg("vor-klick-ms")) await page.waitForTimeout(Number(arg("vor-klick-ms")));   // laisser passer la queue du démarrage (préchargement au repos)
+    const st0 = statik.length, r0 = reqs.length;
+    await page.evaluate(() => { window.__lt = []; }).catch(() => {});
+    const tKlick = Math.round(performance.now() - t0);
+    const treffer = [];
+    for (const seg of String(arg("pfad")).split(">")) {
+      const ok = await page.evaluate(({ sel, seg }) => { const norm = (x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0].replace(/[›»]/g, "").trim().toLowerCase();
+        const z = seg.trim().toLowerCase();
+        const m = /^(view|anker):(.+)$/.exec(seg.trim());   // view:<clé> = [data-view], anker:<x> = [data-anker]
+        if (m) { const el = document.querySelector(m[1] === "view" ? `[data-view="${m[2]}"]` : `[data-anker="${m[2]}"]`); if (el) { el.click(); return true; } return false; }
+        const alle = [...document.querySelectorAll(sel)];
+        const el = alle.find((x) => norm(x) === z) || [...document.querySelectorAll("button, a, [role=tab]")].find((x) => norm(x) === z);
+        if (el) { el.click(); return true; } return false; }, { sel: NAV, seg }).catch(() => false);
+      if (!ok) treffer.push(seg + " (introuvable ; menu : " + (await navPunkte(page)).map((x) => x.t).join(" | ") + ")"); else treffer.push(seg);
+      await page.waitForTimeout(300); await ruhig();
+    }
+    const neuR = reqs.slice(r0), neuS = statik.slice(st0);
+    const ende = Math.max(tKlick, ...neuR.map((x) => x.e), ...neuS.map((x) => x.s));
+    const dom = await page.evaluate(() => ({ lt: window.__lt || [], knoten: document.getElementsByTagName("*").length, h1: (document.querySelector("main h1, main h2, h1, h2") || {}).innerText || "" })).catch(() => ({ lt: [] }));
+    const dup = {}; for (const x of neuR) { const k = x.m + " " + x.k; dup[k] = (dup[k] || 0) + 1; }
+    aus.pfad = { pfad: treffer, ms_klick_bis_letztes: ende - tKlick, statik_kb_gz_gesamt: Math.round(statik.reduce((a, x) => a + x.gz, 0) / 1024),
+      statik_kb_gz_schirm: Math.round(neuS.reduce((a, x) => a + x.gz, 0) / 1024), statik_schirm: neuS.filter((x) => x.erst && /\.(js|css)$/.test(x.p)).map((x) => x.p.replace(/^\/assets\//, "") + " " + Math.round(x.gz / 1024)),
+      req_schirm: neuR.length, kb_schirm: Math.round(neuR.reduce((a, x) => a + x.b, 0) / 1024), doppelt: Object.entries(dup).filter(([, n]) => n > 1).map(([k, n]) => k + " ×" + n),
+      req_liste: neuR.map((x) => `${x.m === "GET" ? "" : x.m + " "}${x.k} ${Math.round(x.b / 1024)}KB`).slice(0, 30),
+      knoten: dom.knoten, titel: String(dom.h1).slice(0, 60), lt_n: dom.lt.length, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0) };
+  }
   if (RUNDGANG) {
     const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
@@ -284,6 +346,7 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
   for (const p of punkte) {
     const n0 = zaehler();
     const r0 = reqs.length;
+    const st0 = (page.__statik || []).length;
     if (arg("ansichten") && !new RegExp(arg("ansichten"), "i").test(p.t)) continue;
     setzeAktion("ansicht:" + p.t);
     await page.evaluate(() => { window.__lt = []; }).catch(() => {});
@@ -300,7 +363,7 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
     if (arg("profil") && page.__cdp) { const { profile } = await page.__cdp.send("Profiler.stop");
       fs.mkdirSync(arg("profil"), { recursive: true }); fs.writeFileSync(path.join(arg("profil"), p.t.replace(/[^\wäöüÄÖÜß-]+/g, "_") + "-" + Date.now() + ".cpuprofile"), JSON.stringify(profile)); }
     const dom = await page.evaluate(() => ({ lt: window.__lt || [], knoten: document.getElementsByTagName("*").length, felder: document.querySelectorAll("input,select,textarea").length })).catch(() => ({ lt: [] }));
-    lesen.push({ ansicht: p.t, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0), lt_n: dom.lt.length, knoten: dom.knoten, felder: dom.felder, req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
+    lesen.push({ ansicht: p.t, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0), lt_n: dom.lt.length, knoten: dom.knoten, felder: dom.felder, statik_n: (page.__statik || []).slice(st0).filter((x) => /\.(js|mjs|css)$/.test(x.p)).length, statik_kb_gz: Math.round((page.__statik || []).slice(st0).reduce((a, x) => a + x.gz, 0) / 1024), statik_neu: (page.__statik || []).slice(st0).filter((x) => /\.(js|mjs|css)$/.test(x.p)).map((x) => x.p.replace(/^\/assets\//, "") + " " + Math.round(x.gz / 1024)), req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
       top: Object.entries(proKey).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, b]) => k + " " + Math.round(b / 1024) + "KB") });
     if (n1 > n0) je.push({ ansicht: p.t, schreib: schreib.slice(n0, n1).map((x) => `${x.m} ${x.k}`) });
   }

@@ -2,7 +2,7 @@
 //  LE BANC DE L'OUTIL DU RESET DE SEPTEMBRE (04.09.2026).
 //
 //  `scripts/v10/balayage/reset-september.mjs` est le SECOND TEMPS du reset :
-//  le Werksreset (premier temps, cliqué par Wilfrid) efface les saisies et
+//  le Werksreset (premier temps, cliqué par Proprietaire) efface les saisies et
 //  GARDE les références ; l'outil retire ensuite, des références survivantes,
 //  les témoins de campagne — par LISTE NOMMÉE, jamais par ressemblance.
 //
@@ -25,7 +25,7 @@
 //      (`zuschlaege`, `funktionsZusaetze`) ne bougent JAMAIS — c'est l'argent
 //      des 67.
 //
-//   ④ LES COMPTES DE WILFRID SONT UNE CONDITION. 67/8/44/24/6/0. Un seul
+//   ④ LES COMPTES DE PROPRIETAIRE SONT UNE CONDITION. 67/8/44/24/6/0. Un seul
 //      écart et le geste est refusé, sans rien toucher.
 //
 //   ⑤ `--pruefen` N'ÉCRIT RIEN. Éprouvé deux fois : la serrure `schreibSperre`
@@ -69,7 +69,7 @@ const welt = () => ({
     // pour prouver qu'ils ressortent INTACTS de l'autre côté.
     funktionen: ["150 SA", "Bahnerder"], pausenregel: { ab6h: 30 }, zielStunden: 40,
     mitarbeiter: [
-      { id: MA_ECHT, name: "Alain Pierre Nguemnang" },
+      { id: MA_ECHT, name: "Mikep Kabuza Vegula" },
       // 05.09 : « P-R01-VOLLZEIT » est devenu un TÉMOIN DE MESURE (MESSZEUGEN,
       // gardé par l'outil réel). Le banc le garde comme témoin de campagne de
       // SON monde miniature : il passe sa propre liste nommée (ZEUGEN_BANC),
@@ -82,7 +82,7 @@ const welt = () => ({
   },
   // L'index des accès Disposition : un compte RÉEL, un accès de campagne.
   dispoprofiles: {
-    "wilfried_r@yahoo.fr": { drole: "master" },
+    "ma-4@example.invalid": { drole: "master" },
     "p-rolle-lohn@josan-test.invalid": { drole: "lohn" },
   },
   lohnsaetze: {
@@ -133,7 +133,7 @@ describe("① la marque est un PRÉFIXE — « Contest GmbH » n'est le témoin 
     for (const n of ["P-R01-VOLLZEIT", "P-TEST40-Kegel", "T14-MA-B", "T4-MA-STORNO",
       "TEST-IRGENDWAS", "p-r12-flotte"])
       expect(istZeuge(n), n).toBe(true);
-    for (const n of ["Contest GmbH", "Protest AG", "Attestation Nord", "Alain Pierre Nguemnang",
+    for (const n of ["Contest GmbH", "Protest AG", "Attestation Nord", "Mikep Kabuza Vegula",
       "InfraGo", "Spitzke", "Bahnarzt-Untersuchung", "TP-Bau", "", null, undefined])
       expect(istZeuge(n), String(n)).toBe(false);
   });
@@ -153,7 +153,7 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
   it("le Mitarbeiter nommé part, la personne réelle reste", () => {
     const p = plane();
     expect(p.familien.mitarbeiter.entfernt.map((m) => m.name)).toEqual(["P-R01-VOLLZEIT"]);
-    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula"]);
   });
 
   it("le véhicule, l'article et l'Unterkunft nommés partent", () => {
@@ -191,16 +191,16 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
 
   it("un nom de la liste qui NE PORTE PAS la marque n'est jamais retiré, et le geste s'arrête", () => {
     const w = welt();
-    const p = bereinige(w, { zeugen: { ...ZEUGEN, mitarbeiter: ["Alain Pierre Nguemnang"] },
+    const p = bereinige(w, { zeugen: { ...ZEUGEN, mitarbeiter: ["Mikep Kabuza Vegula"] },
       erwartet: ERW_BANC });
     expect(p.familien.mitarbeiter.entfernt).toEqual([]);
-    expect(p.familien.mitarbeiter.verweigert.map((v) => v.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(p.familien.mitarbeiter.verweigert.map((v) => v.name)).toEqual(["Mikep Kabuza Vegula"]);
     expect(p.abweichungen.join(" ")).toMatch(/ne porte PAS la marque/);
   });
 
   it("un nom de la liste ABSENT de la base est dit « non trouvé », pas inventé", () => {
     const w = welt();
-    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Alain Pierre Nguemnang" }];
+    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Mikep Kabuza Vegula" }];
     const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.familien.mitarbeiter.entfernt).toEqual([]);
     expect(p.familien.mitarbeiter.fehlend).toContain("P-R01-VOLLZEIT");
@@ -215,7 +215,7 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
 });
 
 // ============================================================
-//  04.09.2026, 23 h 05 — WILFRID TRANCHE LES DEUX SIGNALEMENTS DU PREMIER RUN :
+//  04.09.2026, 23 h 05 — PROPRIETAIRE TRANCHE LES DEUX SIGNALEMENTS DU PREMIER RUN :
 //  « oui, les deux doivent partir ». Deux familles NOUVELLES, et toutes deux
 //  sont des CARNETS : ce n'est pas l'objet qui porte le nom, c'est la CLEF.
 // ============================================================
@@ -229,11 +229,11 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
     expect(Object.keys(p.neu)).not.toContain("app:stammdaten.baustellenAdr");
   });
 
-  it("l'accès de campagne part, le compte RÉEL de Wilfrid reste", () => {
+  it("l'accès de campagne part, le compte RÉEL de Proprietaire reste", () => {
     const p = plane();
     expect(p.familien.dispoprofiles.entfernt).toEqual(["p-rolle-lohn@josan-test.invalid"]);
-    expect(p.familien.dispoprofiles.behalten).toEqual(["wilfried_r@yahoo.fr"]);
-    expect(p.neu[DISPOPROFILES_KEY]).toEqual({ "wilfried_r@yahoo.fr": { drole: "master" } });
+    expect(p.familien.dispoprofiles.behalten).toEqual(["ma-4@example.invalid"]);
+    expect(p.neu[DISPOPROFILES_KEY]).toEqual({ "ma-4@example.invalid": { drole: "master" } });
   });
 
   it("la marque d'un ACCÈS est le domaine `.invalid`, pas un préfixe de nom", () => {
@@ -244,7 +244,7 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
     // cette famille-là.
     expect(istZeuge("p-dupont@josan-gmbh.de")).toBe(true);
     expect(istZugangZeuge("p-dupont@josan-gmbh.de")).toBe(false);
-    expect(istZugangZeuge("wilfried_r@yahoo.fr")).toBe(false);
+    expect(istZugangZeuge("ma-4@example.invalid")).toBe(false);
     // …et une adresse qui NOMME josan-test sans être du domaine reste aussi.
     expect(istZugangZeuge("kontakt@josan-test.invalid.de")).toBe(false);
     expect(markeVon("dispoprofiles")).toBe(istZugangZeuge);
@@ -253,10 +253,10 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
 
   it("un e-mail RÉEL nommé par erreur dans la liste est REFUSÉ, et le geste s'arrête", () => {
     const w = welt();
-    const p = bereinige(w, { zeugen: { ...ZEUGEN, dispoprofiles: ["wilfried_r@yahoo.fr"] },
+    const p = bereinige(w, { zeugen: { ...ZEUGEN, dispoprofiles: ["ma-4@example.invalid"] },
       erwartet: ERW_BANC });
     expect(p.familien.dispoprofiles.entfernt).toEqual([]);
-    expect(p.familien.dispoprofiles.verweigert.map((v) => v.name)).toEqual(["wilfried_r@yahoo.fr"]);
+    expect(p.familien.dispoprofiles.verweigert.map((v) => v.name)).toEqual(["ma-4@example.invalid"]);
     expect(p.abweichungen.join(" ")).toMatch(/ne porte PAS la marque/);
     expect(p.neu[DISPOPROFILES_KEY]).toBeUndefined();
   });
@@ -335,7 +335,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
 
   it("sans aucun témoin, RIEN n'est réécrit", () => {
     const w = welt();
-    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Alain Pierre Nguemnang" }];
+    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Mikep Kabuza Vegula" }];
     w.fuhrpark.fahrzeuge = [{ id: FZ_ECHT, name: "Sprinter Nord", kennzeichen: "LU-JO-101" }];
     w.fuhrpark.versicherungen = [{ id: "v2", fahrzeugId: FZ_ECHT }];
     w.fuhrpark.zuordnungen = [];
@@ -351,7 +351,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     w.personalakte.medizinischZugriffe = [{ maId: MA_ECHT }];
     w.qualis = [{ id: "q2", maId: MA_ECHT }];
     w.stammdaten.baustellenAdr = { "Ludwigshafen Hbf": "Bahnhofstr. 1" };
-    w.dispoprofiles = { "wilfried_r@yahoo.fr": { drole: "master" } };
+    w.dispoprofiles = { "ma-4@example.invalid": { drole: "master" } };
     const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.neu).toEqual({});
     expect(p.waisen).toEqual({});
@@ -368,11 +368,11 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
 });
 
 // ============================================================
-describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
+describe("④ les comptes de Proprietaire sont une CONDITION d'écriture", () => {
   it("la liste nommée et les nombres attendus sont ceux du 04.09.2026", () => {
-    // 04.09 23 h : 67 → 66 (deux fiches « Neuer Mitarbeiter » vides supprimees a la main par Wilfrid, 77 → 75, moins 9 temoins)
+    // 04.09 23 h : 67 → 66 (deux fiches « Neuer Mitarbeiter » vides supprimees a la main par Proprietaire, 77 → 75, moins 9 temoins)
     // 04.09 23 h 05 : les deux carnets entrent dans la liste nommée (« oui, les deux doivent partir »).
-    // 05.09 : les 9 témoins de mesure RESTENT (décision de Wilfrid) — 66 + 9 = 75,
+    // 05.09 : les 9 témoins de mesure RESTENT (décision de Proprietaire) — 66 + 9 = 75,
     // ZEUGEN.mitarbeiter est vide, MESSZEUGEN les nomme, et chacun porte la marque.
     expect(ERWARTET).toEqual({ mitarbeiter: 75, kunden: 8, fahrzeuge: 44, material: 24,
       dokumenttypen: 6, unterkuenfte: 0, baustellenAdr: 0, dispoprofiles: 8 });
@@ -463,9 +463,9 @@ describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloq
     ] });
     expect(sweep.offen).toEqual([]);
 
-    // LA MAISON — chaque chiffre de Wilfrid, à sa place.
+    // LA MAISON — chaque chiffre de Proprietaire, à sa place.
     const sd = sweep.neu[STAMMDATEN_KEY];
-    expect(sd.mitarbeiter.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(sd.mitarbeiter.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula"]);
     expect(sd.funktionen).toEqual(["150 SA", "Bahnerder"]);
     expect(sd.pausenregel).toEqual({ ab6h: 30 });
     expect(sd.zielStunden).toBe(40);
@@ -505,7 +505,7 @@ describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloq
     w.stammdaten.mitarbeiter.push({ id: MZ, name: "P-R01-GERING36" });   // un MESSZEUGE, hors ZEUGEN_BANC
     w.lohnsaetze.loehne[MZ] = { std: "16,50" };
     const p = plane(w, { erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
-    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang", "P-R01-GERING36"]);
+    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula", "P-R01-GERING36"]);
     const sweep = allesPlan({ plan: p, zustand: w, schluessel: [
       zeile(STAMMDATEN_KEY, w.stammdaten), zeile(LOHNSAETZE_KEY, w.lohnsaetze),
       zeile("state:msgs", [{ id: "m1", an: MZ, text: "témoin" }, { id: "m2", an: MA_ECHT, text: "réel" }]),

@@ -10,8 +10,8 @@ const client = async () => (await import("../../supabase.js")).supabase;
 export const PAPIERKORB_LIMIT = 200;
 export const PAPIERKORB_QK = ["papierkorb"];
 
-// `daten` peut peser (tabellen) : seuls les deux mots de « was » montent.
-const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, betreff:daten->>betreff, nr:daten->>nr, pnr:daten->>pnr, projektId:daten->>projektId, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
+// `daten` peut peser (tabellen) : seuls les deux mots de « was » montent. M9 (03.12) OF-1 : + les deux réglages LN d'un projet (null ailleurs), pour le refus clair avant l'appel.
+const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, betreff:daten->>betreff, nr:daten->>nr, pnr:daten->>pnr, projektId:daten->>projektId, lnModus:daten->>ln_modus, lnUnterschrift:daten->>unterschrift_vor_freigabe, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
 
 export async function papierkorbLesen(grenze = PAPIERKORB_LIMIT) {
   const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)   // AUDIT 11.11 : la profondeur demandée par l'écran (« Ältere Einträge laden »), bornée ; l'id départage deux lignes de la même seconde (ordre stable d'une lecture à l'autre)

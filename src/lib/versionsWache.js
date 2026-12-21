@@ -54,9 +54,20 @@ export function installiereVersionswache({ fenster = window } = {}) {
   const laufend = laufendesBuendel(fenster.document);
   if (!laufend) return () => {};
   const lager = (() => { try { return fenster.sessionStorage; } catch { return null; } })();
-  let unterwegs = false, wartet = false, wartenStopp = null;   // revue 11.11 (l-revue-d VW1) : l'attente « après la saisie » s'arrête avec la garde
-  const pruefen = async () => {
-    if (unterwegs || wartet) return;
+  let unterwegs = false, wartet = false, wartenStopp = null, bekannt = null;   // revue 11.11 (l-revue-d VW1) : l'attente « après la saisie » s'arrête avec la garde
+  // 13.11.2026 · MAJ-OUVERTURE (Inhaber : « un update doit directement toucher l'app ») — im AUGENBLICK
+  // des Starts / der Rückkehr (sichtbar, pageshow aus dem bfcache) lädt eine veraltete Seite SOFORT neu,
+  // wenn keine echte Arbeit liegt (saisieOhneHandLaeuft : Feld mit Fokus, Entwurf, Kamera) — die Hand allein
+  // hält hier nicht. Sonst wie bisher : nach der Eingabe. Schleifenschutz (sollNeuLaden) unverändert.
+  const jetztNeuLaden = (server) => {
+    if (wartenStopp) { wartenStopp(); wartenStopp = null; }
+    try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* gesperrt */ }
+    vorNeuladenMerken(server, lager); hartNeuLaden({ fenster });
+  };
+  const sofortErlaubt = () => { if (fenster.navigator && fenster.navigator.onLine === false) return false; let b; try { b = !!saisieLaeuftIrgendwo(fenster.document, { ohneHand: true }); } catch { b = true; } return !b; };   // hors ligne : jamais
+  const pruefen = async (frisch = false) => {
+    if (wartet) { if (frisch && bekannt && sofortErlaubt()) { wartet = false; jetztNeuLaden(bekannt); } return; }   // MAJ-OUVERTURE : schon als veraltet erkannt → bei der Rückkehr sofort
+    if (unterwegs) return;
     unterwegs = true;
     try {
       const res = await fenster.fetch("/index.html?frisch=" + Date.now(), { cache: "no-store", credentials: "same-origin" });
@@ -66,6 +77,8 @@ export function installiereVersionswache({ fenster = window } = {}) {
       let letzte = 0;
       try { letzte = lager ? +lager.getItem(MARKE) || 0 : 0; } catch { /* gesperrt */ }
       if (!sollNeuLaden(letzte, Date.now())) return;
+      bekannt = server;
+      if (frisch && sofortErlaubt()) { console.info("[pwa] Veraltete Seite beim Öffnen", laufend, "→", server, "— sofort neu laden"); jetztNeuLaden(server); return; }   // MAJ-OUVERTURE
       wartet = true;
       console.info("[pwa] Veraltete Seite", laufend, "→", server, "— hart neu laden nach der Eingabe");
       wartenStopp = nachDerEingabe(() => saisieLaeuftIrgendwo(), () => {
@@ -74,9 +87,11 @@ export function installiereVersionswache({ fenster = window } = {}) {
       });
     } catch { /* offline : nichts zu tun */ } finally { unterwegs = false; }
   };
-  pruefen();
-  const timer = fenster.setInterval(pruefen, WACHE_TAKT_MS);
-  const beiSichtbar = () => { if (fenster.document.visibilityState === "visible") pruefen(); };
+  pruefen(true);   // MAJ-OUVERTURE : der Start ist ein frischer Augenblick
+  const timer = fenster.setInterval(() => pruefen(false), WACHE_TAKT_MS);
+  const beiSichtbar = () => { if (fenster.document.visibilityState === "visible") pruefen(true); };
+  const beiPageshow = (e) => { if (e && e.persisted) pruefen(true); };   // MAJ-OUVERTURE : Rückkehr aus dem bfcache
   fenster.document.addEventListener("visibilitychange", beiSichtbar);
-  return () => { fenster.clearInterval(timer); fenster.document.removeEventListener("visibilitychange", beiSichtbar); if (wartenStopp) wartenStopp(); };
+  if (typeof fenster.addEventListener === "function") fenster.addEventListener("pageshow", beiPageshow);
+  return () => { fenster.clearInterval(timer); fenster.document.removeEventListener("visibilitychange", beiSichtbar); if (typeof fenster.removeEventListener === "function") fenster.removeEventListener("pageshow", beiPageshow); if (wartenStopp) wartenStopp(); };
 }

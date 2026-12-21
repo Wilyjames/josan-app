@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · rappels-push · P3 et P4 côté client (06.11.2026, Wilfrid :
+//  LAUF 4 · rappels-push · P3 et P4 côté client (06.11.2026, Proprietaire :
 //  « ok fait p3 et p4 »).
 //   ① « téléphone » : Android, iPhone, iPad (aussi déguisé en Mac tactile),
 //      userAgentData.mobile ; un PC Windows ou Mac n'en est pas un ;
@@ -106,7 +106,7 @@ describe("⑥ branchements", () => {
   const LAGE = lies("src/modules/smart/components/Lage.jsx");
   const OPT = lies("src/modules/notifications/components/PushOptIn.jsx");
   const MOD = lies("src/modules/notifications/pushAbdeckung.js");
-  it("la Lage ne monte plus ni l'invite ni la carte (hotfix Wilfrid 06.11.2026)", () => {
+  it("la Lage ne monte plus ni l'invite ni la carte (hotfix Proprietaire 06.11.2026)", () => {
     expect(LAGE).not.toMatch(/<PushEinladung \/>|<PushAufsHandy \/>/);
   });
   it("PushOptIn montre la ligne de l'admin sous la carte, pour tous les états", () => {

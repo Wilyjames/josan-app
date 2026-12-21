@@ -36,7 +36,7 @@ describe("R33 — QM liest den Fuhrpark, schreibt ihn nicht", () => {
     for (const v of FZ) expect(DISPO_ALLOW.qm, v).toContain(v);
     expect(DISPO_ALLOW.qm).toContain("fzpostfach");   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : das Postfach kommt mit (offene Frage von R33 entschieden)
     expect(darfSchreiben("fuhrpark", "qm")).toBe(false);
-    expect(DISPO_ALLOW.teamleiter.filter((v) => v.startsWith("fz"))).toEqual([]);
+    expect(DISPO_ALLOW.teamleiter.filter((v) => v.startsWith("fz"))).toEqual(["fzteam"]);   // 12.11.2026 · PROPRIÉTAIRE 14:18Z (DECISIONS.md:47) : le Teamleiter reçoit « Fahrzeuge meines Teams » en LECTURE, et rien d autre du Fuhrpark (aucun fzliste…, aucun schreiben.fuhrpark)
   });
 
   it("Katalog-Standard und Tabelle sagen dasselbe", async () => {

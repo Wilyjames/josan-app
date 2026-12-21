@@ -29,8 +29,11 @@ describe("ZF-04 · MonatTab avec une Ist-Zeit du mois (train 24)", () => {
     expect(zeile).toBeTruthy();
     expect(zeile.slice(0, zeile.indexOf('import { istUnentschieden }'))).not.toContain("//");
   });
-  it("le fichier garde 2807 lignes (verrou b13)", () => {
+  // Le verrou date du correctif 1e5dfb9b13 (l'import sorti du commentaire SANS ajouter de ligne : 2807).
+  // 08.12.2026, gros-1 (1304bed6b9, read_from["stamm:fix_gros1_1208"]) : +33 lignes délibérées dans
+  // MonatTab/VerlaufTab/KonditionenTab (constats Lohn n°3-18, AUS = rendu de la base). Le verrou suit : 2840.
+  it("le fichier garde 2840 lignes (verrou b13, +33 de gros-1 1304bed6b9)", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
-    expect(src.split("\n").length - 1).toBe(2807);
+    expect(src.split("\n").length - 1).toBe(2840);
   });
 });

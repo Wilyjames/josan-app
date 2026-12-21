@@ -31,7 +31,7 @@ try {
   // Un premier chargement chauffe Vite (optimisation des dépendances, puis un
   // rechargement de page qui tuerait le magasin en mémoire) ; le vrai parcours
   // part du second.
-  await page.goto(BASE + "/?dev=ma&mid=fabian-nack", { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.goto(BASE + "/?dev=ma&mid=arvid-brachfeld", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe-zu-dokument"], [data-anker="sakra-mappe-zur-unterschrift"]', { timeout: 90000 });
   // le temps du rechargement que Vite s'accorde après l'optimisation des
   // dépendances : la précondition s'écrit APRÈS, dans le magasin qui reste.

@@ -16,7 +16,7 @@
 //
 //   ③ LES QUATRE VUES RETIRÉES RESTENT DEHORS, chacune avec sa raison. Une
 //      proposition n'étend pas un cloisonnement décidé, et si quelqu'un les
-//      rouvre un jour, ce sera par une parole de Wilfrid et non par mégarde.
+//      rouvre un jour, ce sera par une parole de Proprietaire et non par mégarde.
 //
 //   ④ IL LIT LA PAIE ET IL NE L'ÉCRIT PAS. C'est l'ordre du 01.10 (« nn il
 //      doit lire ca..pour pouvoir signaler quand linfo est manquante ») et
@@ -44,7 +44,7 @@
 //      permissions de lecture de la paie.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import {
   DISPO_ALLOW, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_ORDER, DROLE_START,
   ROLE_TOPICS, SCHREIB_BEREICHE, ALLE_PROFILE, startAnsicht, metierAnsicht, LAGE_ANSICHT, darfSchreiben,
@@ -59,7 +59,7 @@ const sql = (f) => readFileSync(new URL("../../../supabase/migrations/" + f, imp
 
 /** Les vues du Qualitätsmanagement, nommées une par une, dans leur ordre. */
 const VUES = [
-  // 01.10.2026 · QM3 — SON UBERSICHT EN TETE : c est l ecran que Wilfrid a
+  // 01.10.2026 · QM3 — SON UBERSICHT EN TETE : c est l ecran que Proprietaire a
   // demande, « un module qui guide le Qualitatsmanager a avoir un Ubersicht
   // general de tt ce qu il a a faire », et c est desormais son atterrissage.
   "qmcockpit",
@@ -80,7 +80,7 @@ const VUES = [
   // Meine ». Elle reste UNE file, celle de tout le monde.
   "entscheidungen",
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
-  // 07.10.2026 · lot Q1, ORDRE DE WILFRID : « il doit avoir l acces
+  // 07.10.2026 · lot Q1, ORDRE DE PROPRIETAIRE : « il doit avoir l acces
   // egalement a document & scheine ». La mesure a montre que le manque etait
   // plus large que la demande, et d ou il venait : le §12 du concept du 30.09
   // range ces vues aux rangs 3, 5, 6, 8 et 9, et la liste cablee par QM1
@@ -95,9 +95,9 @@ const VUES = [
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
   "berichte", "verlauf",                                   // son Qualitatsbericht (Aufgabe 8), l analyse de cause (Aufgabe 7)
   "msgs", "todos", "konto", "showroom",                    // le socle commun
-  // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid lui
+  // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Proprietaire lui
   // donne pour « preparer un audit de la DB ». En fin de liste.
-  "auditmappe", "antr", "abwesenheiten",  // 22.10.2026 · CONSIGNES-SIM5.md §0 bis l.280 (Wilfrid, 23 h 20) : « le profil QM doit avoir acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; les deux files Urlaub entrent EN FIN DE LISTE (n°156 : allow[0] ne bouge pas). LECTURE seule.
+  "auditmappe", "antr", "abwesenheiten",  // 22.10.2026 · CONSIGNES-SIM5.md §0 bis l.280 (Proprietaire, 23 h 20) : « le profil QM doit avoir acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; les deux files Urlaub entrent EN FIN DE LISTE (n°156 : allow[0] ne bouge pas). LECTURE seule.
   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : les 24 vues de la matrice,
   // dans son ordre — montants par personne et santé MASQUÉS, aucun droit d'écriture de plus.
   "cockpit", "gfcockpit", "koord", "todosall", "ziele", "ueberwachung", "finanzen", "rentab", "statzuord",
@@ -112,7 +112,7 @@ const AUTRES = {
   einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],
-  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [13, "ln"],
+  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [14, "ln"],   // lnb 13 → 14 : + projekte (04.12.2026, PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; VOIR seulement, migration 20261204400000) ; son accueil de métier reste « ln »
   projektmanager: [13, "projekte"],
 };
 
@@ -148,10 +148,10 @@ describe("QM1 ① le profil existe de bout en bout", () => {
   //
   //  01.10.2026 · QM3 — J AI FAIT ENTRER ICI « qmcockpit », ET JE L AI REMIS
   //  OU IL ETAIT. Mon raisonnement : l Ubersicht demandee le meme jour par
-  //  Wilfrid faisait tomber la premisse du §18. Mais la clause 287 ne raisonne
+  //  Proprietaire faisait tomber la premisse du §18. Mais la clause 287 ne raisonne
   //  pas, elle TRANCHE : « PREMIERE DECISION, L ECRAN D ATTERRISSAGE : c est
   //  `postfach`, le Baustellen-Postfach », et la clause 286 donne au concept
-  //  force de loi. Wilfrid a demande un module qui le guide, il n a pas demande
+  //  force de loi. Proprietaire a demande un module qui le guide, il n a pas demande
   //  a changer la porte par laquelle il entre.
   //  CE POINT TIENT DONC LES DEUX : l atterrissage est celui de la clause, et
   //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
@@ -182,7 +182,7 @@ describe("QM1 ② sa liste de vues est exactement celle-là", () => {
 describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", () => {
   const FERMEES = {
     // 07.10.2026 — CINQ DE CES VUES SONT OUVERTES PAR LE LOT Q1, et il faut
-    // dire POURQUOI plutot que de les effacer en silence. Wilfrid, le 07.10 :
+    // dire POURQUOI plutot que de les effacer en silence. Proprietaire, le 07.10 :
     // « il doit avoir l acces egalement a document & scheine ».
     //
     // Le motif ecrit ici le 01.10 — « un ecran d ecriture de la Verwaltung, et
@@ -216,7 +216,7 @@ describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", ()
   // 01.10.2026 · QM3 — LA FILE S OUVRE, ET C EST LA CLAUSE 287 QUI L OUVRE.
   //
   //  `entscheidungen` figurait ci-dessus parmi les vues fermees, au motif que
-  //  le n°60 reserve les menus a Wilfrid. Le motif etait juste le matin ; la
+  //  le n°60 reserve les menus a Proprietaire. Le motif etait juste le matin ; la
   //  clause 287 est venue l apres-midi et elle dit le contraire en toutes
   //  lettres : « Les regles neuves portent besitzer: "qm" (…) Sa file s ouvre
   //  par defaut sur "Meine". » Une file qui s ouvre sur un filtre suppose un
@@ -322,7 +322,7 @@ const SEIT_QM1 = Object.freeze([
   // Geschaeftsfuehrung et a l Administrator — pas au socle commun : c est SON
   // cockpit, et la direction le lit parce que l Aufgabe 8 lui adresse le
   // rapport de qualite.
-  "qmcockpit",
+  "qmcockpit", "fzteam",   // fzteam (12.11.2026, PROPRIÉTAIRE 14:18Z, DECISIONS.md:47) : « Fahrzeuge meines Teams », au Teamleiter SEUL, lecture
   // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
   // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
   // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
@@ -339,7 +339,7 @@ const SEIT_QM1 = Object.freeze([
 // 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide) : une vue EXISTANTE donnée à un profil de plus,
 // nommée ici avec sa décision — C5 b (l'Einsatzleitung attribue des tâches), B7 b (la paie voit les congés).
 const GEWAEHRT_QCM = Object.freeze({ einsatzleiter: ["todosall"], lohn: ["urlaubverw"] });
-// 09.11.2026 · G40 (Wilfrid) : une vue RETIRÉE sur décision explicite, nommée ici — l Einsatzleitung ne voit en aucun cas les salaires.
+// 09.11.2026 · G40 (Proprietaire) : une vue RETIRÉE sur décision explicite, nommée ici — l Einsatzleitung ne voit en aucun cas les salaires.
 const ENTZOGEN_G40 = Object.freeze({ einsatzleiter: ["lohnauto"] });
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
@@ -374,7 +374,7 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     abweichungen: null,
     // Le cockpit du Qualitaetsmanagement : a lui, et a la direction parce que
     // l Aufgabe 8 lui adresse le rapport de qualite.
-    qmcockpit: ["master", "chefin", "qm"],
+    qmcockpit: ["master", "chefin", "qm"],  fzteam: ["teamleiter"],   // fzteam (12.11.2026, PROPRIÉTAIRE, DECISIONS.md:47) : ses véhicules d équipe, en lecture, à lui seul
     // 01.10.2026 · clause 325 (fenetre 1) : l ecran du Josan-Assistent est le
     // collegue virtuel de CHAQUE profil. Il entre au socle commun, donc aux
     // quinze ; ce qu il repond, lui, se juge question par question par le

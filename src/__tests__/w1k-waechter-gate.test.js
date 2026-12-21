@@ -72,7 +72,14 @@ describe("B · die Hülle", () => {
   it("05-K1 · der Präsenz-Takt hängt am Gate und an der Sichtbarkeit", () => {
     const i = APP.indexOf("await planungRepository.praesenzSetzen(weekTag,offenerKasten);");
     expect(i).toBeGreaterThan(0);
-    const block = APP.slice(i - 400, i + 1400);
+    // RECALAGE MOTIVÉ — T44 · 41 P47 : la fenêtre autour de l'ancre passe de
+    // (−400, +1400) à (−900, +1800), celle que le banc JUMEAU du même geste
+    // emploie déjà (hotfix-1115-wochenplan-schnell/s9-presence-sans-boucle ⑦,
+    // posé après le hotfix du 15.11.2026). W1K.3 pose une branche de plus sur
+    // cette ligne ; les DEUX bancs du gel gardent leur ancre, mot pour mot, et
+    // aucune de leurs assertions n'est touchée — seule la taille de la fenêtre
+    // s'aligne sur la plus large des deux, déjà en vigueur.
+    const block = APP.slice(i - 900, i + 1800);
     expect(block).toMatch(/if\(!weekTag\|\|!praesenzAn\)return undefined;/);
     expect(block).toMatch(/\},\[weekTag,offenerKasten,praesenzAn\]\);/);
     expect(APP).toMatch(/const praesenzAn=praesenzTaktAktiv\(\{darfPlanen:darfSchreiben\("plan",drole,\(data&&data\.stammdaten&&data\.stammdaten\.schreibrechte\)\|\|null\),sichtbar:seiteSichtbar\}\);/);

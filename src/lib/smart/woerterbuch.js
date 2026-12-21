@@ -1,7 +1,7 @@
 // ============================================================
 //  SMART v2 · LOT H, PARTIE 1 · 07.10.2026 — LE WÖRTERBUCH DE LA MAISON.
 //  (Concept V2 §6 : « les corrections nourrissent le Wörterbuch de la maison
-//  tenu par l'Administrator » ; §15 réponse 9 de Wilfrid : « L'Administrator
+//  tenu par l'Administrator » ; §15 réponse 9 de Proprietaire : « L'Administrator
 //  seul » — « Les corrections sont proposées par tous, acceptées par
 //  l'Administrator, avec provenance et date. »)
 //

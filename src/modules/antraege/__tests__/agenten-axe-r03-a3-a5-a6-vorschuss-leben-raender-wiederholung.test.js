@@ -38,13 +38,13 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 // FRONTIERE R1 — la porte de sortie. Lue, jamais ecrite ici.
 import { abzuegeJeMitarbeiter } from "../../lohn/logic.js";
 
-const BERTIL = { id: "ma-bertil", name: "Bertil Bornemann" };
+const BERTIL = { id: "ma-bertil", name: "Joris Fernbach" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const alle = async () => (await sonstigeAntraegeRepository.uebersicht()).antraege;

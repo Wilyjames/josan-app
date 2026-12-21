@@ -35,7 +35,7 @@
 //    node scripts/v10/lauf4/liens.mjs --zeige <porte|fait>   montre, n'écrit rien
 //  Sortie 0 si le relevé est complet, 1 sinon.
 // ============================================================
-import fs, { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import fsRoh from "node:fs"; import { gardeFs, importOhnePaie, istPaie } from "../../paie-garde.mjs"; const fs = gardeFs(fsRoh); const { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } = fs;   // GARDE DE PAIE (C 19.12) : aucun chemin de paie listé ni lu
 import path, { join, dirname, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
@@ -45,7 +45,7 @@ import { alsTextKompakt, registreLesen } from "./liens-format.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
-/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que Wilfrid signe (mandat
+/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que Proprietaire signe (mandat
  *  LAUF 4, §3, ligne K1 ; concept §8, porte de sortie de la phase B et §13
  *  point 2). Ce n'est pas un artefact de la chaîne : c'est un document à
  *  signer, et il s'écrit par `--porte-b --exclusions` pour qu'aucune de ses
@@ -1356,7 +1356,7 @@ export function notOrte(erg, ankerId) {
  *
  *  Trois issues, et trois seulement, demandées par le mandat du LAUF 4 : la
  *  fonction reçoit son lien, ou son geste au Drehbuch, ou une ligne motivée
- *  dans `EXCLUSIONS-PHASE-B.md` que Wilfrid signe. Pour trancher il faut une
+ *  dans `EXCLUSIONS-PHASE-B.md` que Proprietaire signe. Pour trancher il faut une
  *  preuve et non une impression, et la preuve est la même pour toutes :
  *
  *   · `pousse` — les portes d'écriture que ses unités poussent. VIDE veut dire
@@ -1378,8 +1378,8 @@ export function notOrte(erg, ankerId) {
  *     chez moi : c'est la seule famille qui reste ouverte, et elle est nommée.
  *
  *  Rien n'est tranché par cette fonction : elle range et elle prouve. La
- *  signature de Wilfrid porte sur la liste, pas sur le classement. */
-/** LA SIGNATURE DE WILFRID, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
+ *  signature de Proprietaire porte sur la liste, pas sur le classement. */
+/** LA SIGNATURE DE PROPRIETAIRE, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
  *
  *  La liste des exclusions se refait à l'identique par
  *  `--porte-b --exclusions`. Une signature écrite DANS ce fichier serait donc
@@ -1402,7 +1402,7 @@ export function notOrte(erg, ankerId) {
  *  15.10.2026, SECONDE SIGNATURE, ET LE CHIFFRE QU'ELLE CORRIGE. La première
  *  couvrait 590 lignes ; la mesure en rendait une de plus, donc la garde
  *  ci-dessus l'avait périmée, et c'est elle qui a fait redemander la
- *  signature. Wilfrid l'a redonnée. Le document de passation annonçait
+ *  signature. Proprietaire l'a redonnée. Le document de passation annonçait
  *  « 590 → 597 lignes » : ce 597 était un chiffre RELAYÉ et jamais remesuré.
  *  La mesure du jour sur la tête du socle (train 88, b450252e0) rend
  *  371 fonctions à un côté vide sur 765, par classe 4 + 273 + 314, hors
@@ -1410,7 +1410,7 @@ export function notOrte(erg, ankerId) {
  *  précédente était d'UNE ligne, pas de sept. Un chiffre relayé n'est pas un
  *  chiffre publié. */
 export const SIGNATURE_PHASE_B = {
-  qui: "Wilfrid",
+  qui: "Proprietaire",
   jour: "2026-10-15",
   mots: "je resigne  pour la phase B",
   canal: "à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0",
@@ -1421,7 +1421,7 @@ export const SIGNATURE_PHASE_B = {
  *
  *  Le mandat du LAUF 4 donne trois issues à une fonction dont un côté est
  *  vide : son lien, son geste au Drehbuch, ou une ligne motivée ici, que
- *  Wilfrid signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
+ *  Proprietaire signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
  *  chaque ligne nomme sa fonction, son côté, sa classe et la preuve qu'on peut
  *  aller voir. Aucune ligne ne se tape à la main, et le document se refait à
  *  l'identique par `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions`.
@@ -1456,7 +1456,7 @@ export function exclusionsAlsText(r) {
     },
   };
   const L = [];
-  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR WILFRID");
+  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR PROPRIETAIRE");
   L.push("");
   L.push("> **Ce document est écrit par la mesure, jamais à la main.**  ");
   L.push("> `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions` le refait à l'identique.  ");
@@ -1549,7 +1549,7 @@ export function exclusionsAlsText(r) {
     L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
     L.push("> fermée tant qu'aucune fonction n'est ouverte.");
   } else {
-    L.push("> Je, Wilfrid, ai lu les " + lignesMesurees
+    L.push("> Je, Proprietaire, ai lu les " + lignesMesurees
       + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
     L.push(">");
     L.push("> Date : ............................   Signature : ............................");
@@ -1797,6 +1797,9 @@ export function fonctionsVon(erg, deps) {
 
 const basis = (p) => String(p || "").split("/").pop().replace(/[#:].*$/, "");
 
+/** Les portes de PAIE du Gate Sweep posé (nom de leur fichier, scripts/paie-garde.mjs) : jamais relevées (garde de paie, COORD 07:06Z). */
+export const paieToreVon = (racine = RACINE) => new Set(JSON.parse(readFileSync(join(racine, "src/diagnose/gate-sweep.json"), "utf8")).tore.filter((t) => istPaie(t.datei)).map((t) => t.porte));
+
 export function dokumenteKonfrontieren(erg, deps) {
   const { liens, q, sites } = erg;
   const alles = [...q.values()].map((d) => d.text).join("\n");
@@ -1874,6 +1877,7 @@ export function dokumenteKonfrontieren(erg, deps) {
     return (fakt && (schreib || les)) || (schreib && les);
   };
   const zaehler = { eintraege: 0, bestaetigt: 0, gestrichen: 0, ohneLien: 0, proDoc: {} };
+  const paieNonReleve = [];   // garde de paie : une entrée qui nomme une porte ou un fichier de paie n'est ni rayée ni « sans lien »
   const rayes = [];
   const ohneLien = [];
   const belege = new Map();
@@ -1906,6 +1910,12 @@ export function dokumenteKonfrontieren(erg, deps) {
     const totPorte = tot.filter((t) => t.art === "porte");
     const schreibNamen = e.schreiber.filter((t) => ["porte", "funktion"].includes(t.art) && situiert(t, e.schreiber));
     const schreiberTot = schreibNamen.length && schreibNamen.every((t) => !lebt(t));
+    const paieName = (t) => (deps.paieTore && deps.paieTore.has(t.basis || t.wert)) || istPaie(String(t.basis || t.wert).split("#")[0]);
+    if ((totFakt.length || totPorte.length || schreiberTot) && [...tot, ...schreibNamen].some(paieName)) {   // invisible parce que de paie, pas mort
+      zaehler.horsReleve = (zaehler.horsReleve || 0) + 1; pd.horsReleve = (pd.horsReleve || 0) + 1;
+      paieNonReleve.push({ doc: docRel, zeile: e.zeile, titel: e.titel, motif: "paie, non relevée (garde de paie)" });
+      continue;
+    }
     if (totFakt.length || totPorte.length || schreiberTot) {
       zaehler.gestrichen++; pd.gestrichen++;
       rayes.push({
@@ -1926,7 +1936,7 @@ export function dokumenteKonfrontieren(erg, deps) {
     ohneLien.push({ doc: docRel, zeile: e.zeile, titel: e.titel, motif });
   }
   for (const l of liens) if (belege.has(l.id)) { l.provenance = "code et document"; l.documents = [...new Set(belege.get(l.id))].sort(); }
-  return { zaehler, rayes, ohneLien };
+  return { zaehler, rayes, ohneLien, paieNonReleve };
 }
 
 /** Le domaine du journal d'une écriture du journal : le `domaene: "x"` de
@@ -2596,7 +2606,15 @@ const ECRANS = (() => {
         // (c) `()=>import("X")` nu : le composant paresseux, l'export par défaut.
         if (!gebunden) {
           const kk = vorZeichen(n, im.index);
+          //  C24 (18.12) : une flèche ÉLÉMENT D'UN TABLEAU (`[() => import("a"), () => import("b")]`, le préchargement de
+          //  leitstandVorladen, hotfix:leitstand_schnell_1214) ne rend aucun composant : son résultat est jeté. Elle n'est
+          //  ni un lecteur ni une liaison ; le lien ne passe pas par elle.
+          let vorPfeil = -1;
           if (n[kk] === ">" && n[kk - 1] === "=") {
+            const zu = vorZeichen(n, kk - 1);
+            if (n[zu] === ")") { let auf = zu - 1; while (auf >= 0 && n[auf] !== "(" && n[auf] !== "\n") auf--; if (n[auf] === "(") vorPfeil = vorZeichen(n, auf); }
+          }
+          if (n[kk] === ">" && n[kk - 1] === "=" && !(vorPfeil >= 0 && (n[vorPfeil] === "[" || n[vorPfeil] === ","))) {
             // sans export par défaut (un chargeur de semis, par exemple) : tout ce que le module exporte
             const def = exportAufloesen(ziel, "default");
             neueRef(im.index, def.length ? def : alleExporte(ziel), null, `import("${q.wert}")`, "default");
@@ -2825,7 +2843,7 @@ const ECRANS = (() => {
     wurzeln.sort((a, b) => (a.datei < b.datei ? -1 : a.datei > b.datei ? 1 : a.zeile - b.zeile || (a.ansicht < b.ansicht ? -1 : a.ansicht > b.ansicht ? 1 : 0)));
 
     // ---- Les profils ----
-    const { DISPO_ALLOW } = await import(pathToFileURL(join(racine, "src", "lib", "roles.js")).href);
+    const { DISPO_ALLOW } = await importOhnePaie(pathToFileURL(join(racine, "src", "lib", "roles.js")).href);
     const profilName = (p) => (p === "chefin" ? "gf" : p);
     const dispoProfile = Object.keys(DISPO_ALLOW).map(profilName).sort();
     const profileDerAnsicht = (v) => {
@@ -6398,7 +6416,7 @@ export async function liensBerechnen(racine = RACINE) {
   const karte = await ECRANS.ecranKarte(racine);
   const sk = SERVER.serverKarte(racine);
   const server = { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
-  const roles = await import(pathToFileURL(join(racine, "src", "lib", "roles.js")).href);
+  const roles = await importOhnePaie(pathToFileURL(join(racine, "src", "lib", "roles.js")).href);
   const q0 = quelleLesen(racine);
   const erg = erheben(racine, { karte, server, roles: { schreibRollen: roles.schreibRollen, wachen: wachenAlle(q0) } });
   erg.lienParId = new Map(erg.liens.map((l) => [l.id, l]));
@@ -6417,7 +6435,7 @@ export async function liensBerechnen(racine = RACINE) {
   const funktionsOrte = FONCTIONS.funktionsOrte(racine);
   const fonctions = fonctionsVon(erg, { racine, karte, funktionsOrte });
   const karten = CARTES.kartenEintraege(racine);
-  const dok = dokumenteKonfrontieren(erg, { karten, stand: "11.10.2026" });
+  const dok = dokumenteKonfrontieren(erg, { karten, stand: "11.10.2026", paieTore: paieToreVon(racine) });
 
   // la Seitenabdeckung confrontée : un lien que la prose d'une fonction nomme
   const seiten = new Map();
@@ -6596,7 +6614,7 @@ export async function liensBerechnen(racine = RACINE) {
       konzept: "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
       relevé: "scripts/v10/lauf4/liens.mjs",
       code: "src/ (hors __tests__), lu le jour du relevé ; seule source qui crée un lien (clause 546)",
-      gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
+      gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs", horsReleve: { motif: "paie, non relevée (garde de paie, COORD 07:06Z) : ni lue ni comptée", portes: JSON.parse(readFileSync(join(RACINE, "src/diagnose/gate-sweep.json"), "utf8")).tore.filter((t) => t.schreibend && istPaie(t.datei)).map((t) => t.porte).sort(), documents: dok.paieNonReleve } },
       seitenAbdeckung: {
         datei: "src/diagnose/seiten-abdeckung.json",
         couple: abdeckungCouple(RACINE),
@@ -6702,7 +6720,7 @@ async function main(argv) {
     const karte = await ECRANS.ecranKarte(RACINE);
     const sk = SERVER.serverKarte(RACINE);
     const server = { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
-    const roles = await import(pathToFileURL(join(RACINE, "src", "lib", "roles.js")).href);
+    const roles = await importOhnePaie(pathToFileURL(join(RACINE, "src", "lib", "roles.js")).href);
     const erg = erheben(RACINE, { karte, server, roles: { schreibRollen: roles.schreibRollen, wachen: wachenAlle(quelleLesen(RACINE)) } });
     const t = tablesKarte(erg, sk);
     writeFileSync(join(RACINE, TABLES_REL), JSON.stringify(t, null, 1) + "\n");
@@ -6728,7 +6746,7 @@ async function main(argv) {
       for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }
     // --porte-b --exclusions : LA LISTE À SIGNER. Le seul document que ce
-    // relevé écrit hors du registre, et il l'écrit parce que Wilfrid doit le
+    // relevé écrit hors du registre, et il l'écrit parce que Proprietaire doit le
     // SIGNER : une exclusion se signe sur un texte, et un texte tapé à la main
     // cesse d'être la mesure. Il se refait à l'identique par cette commande.
     if (argv.includes("--exclusions")) {
@@ -7246,7 +7264,7 @@ export function sentinelleEcarts(r, racine = RACINE) {
   let attendues = null;
   try {
     attendues = JSON.parse(readFileSync(join(racine, "src/diagnose/gate-sweep.json"), "utf8"))
-      .tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
+      .tore.filter((t) => t.schreibend && !istPaie(t.datei)).map((t) => t.porte).sort();   // (a) COORD 07:06Z : une porte de PAIE n'est pas relevée (garde de paie) : ni manque ni écart, nommée dans quellen.gateSweep.horsReleve
   } catch {
     ecarts.push("src/diagnose/gate-sweep.json illisible : la sentinelle n'a plus d'attendu pour les portes d'ecriture");
   }
@@ -7374,6 +7392,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   const parJour = {}, parChaine = {};
   const unbekanntePorten = new Map();
   const unbekannteAnker = new Map();
+  const paieTore = paieToreVon(racine), paieGesten = new Map();   // garde de paie : une porte de PAIE citée n'est pas « inconnue », elle n'est pas relevée
   let gesten = 0, mitLien = 0, lesungen = 0;
 
   for (const t of tage) {
@@ -7403,6 +7422,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       const schliesst = lp && !lp.schreibtDurchAufrufer
         ? [...new Set(lp.fakten.flatMap((f) => parFait.get(f) || []))] : [];
       if (!oeffnet.length && !durchFait.length && !schliesst.length) {
+        if (!parPorte.has(g.tor) && !lp && paieTore.has(g.tor)) { if (!paieGesten.has(g.tor)) paieGesten.set(g.tor, 0); paieGesten.set(g.tor, paieGesten.get(g.tor) + 1); continue; }
         if (!parPorte.has(g.tor) && !lp) {
           if (!unbekanntePorten.has(g.tor)) unbekanntePorten.set(g.tor, []);
           unbekanntePorten.get(g.tor).push(g.id);
@@ -7462,6 +7482,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       // s'appuie dessus pour rester rouge dans le premier cas.
       releve: { fichier: "scripts/v10/lauf4/liens.mjs", empreinte: releveEmpreinte(racine) },
       drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
+      horsReleve: { motif: "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues", portes: Object.fromEntries([...paieGesten].sort((a, b) => cmp(a[0], b[0]))) },
       regles: [
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
         "une porte qui ne écrit pas elle-même mais délègue l'écriture à un `schreibe` fourni par l'appelant (champ schreibtDurchAufrufer du registre) ouvre quand même les liens des faits qu'elle touche ; le geste porte alors `voie`",

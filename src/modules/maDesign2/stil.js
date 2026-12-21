@@ -119,7 +119,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
 /* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
 .maapp a.mx-mini{color:var(--tinte);text-decoration:none}
-/* 2c (Wilfrid en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
+/* 2c (Proprietaire en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
 .maapp .mx-q-leerwoche .mx-pl-days{margin-top:var(--sp-1)}
 .maapp .mx-q-leer{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4)}
 .maapp .mx-q-leer .mx-tic{flex:none}
@@ -160,11 +160,17 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-uw .sm-akt{display:flex;justify-content:flex-end;margin:0}
 /* 09.11 MA-DESIGN-2c (A 00:17Z) — Stunden, MA sans aucune heure : une carte vide compacte (tuile, phrase), pas de zéros. */
 .maapp .mx-q-std-leer{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
+.maapp .mx-q-buero{margin-top:var(--sp-3);min-width:0}
 .maapp .mx-q-std-leer-i{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
 .maapp .mx-q-std-leer-i svg{width:var(--sp-5);height:var(--sp-5)}
 .maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
 .maapp .mx-q-std-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
 .maapp .mx-q-std-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
+/* M9 (02.12) Stundenkonto erklärt r2 (hier : feuille « Welche Wochen? », clé stunden:konto_erklaerung_1202 — pas de style en ligne, mq2-keine-px) :
+   la petite ligne Soll · Ist · Gutschrift passe à la ligne au lieu d'être coupée (.mx-srow small = nowrap + ellipse) ;
+   le titre de la feuille ne se coupe pas (.maapp b = hyphens:auto). Rien d'autre ne porte ces classes. */
+.maapp .mx-srow .mx-tx small.mx-q-umbruch{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.maapp .mx-sh-h .mx-q-ohne-trennung{hyphens:none;-webkit-hyphens:none}
 /* 09.11 MA-DESIGN-2c (A, audit de parité) — « Deine Lage » revient dans Heute : carte repliable, rangées palette. */
 .maapp .mx-q-lage>summary{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--mx-ziel);padding:var(--sp-3) var(--sp-4);cursor:pointer;list-style:none}
 .maapp .mx-q-lage>summary::-webkit-details-marker{display:none}
@@ -195,7 +201,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-ws-s header span,.maapp .mx-q-ws-k,.maapp .mx-q-ws-leer{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 .maapp .mx-q-ws-leer{margin:0}
 .maapp .mx-q-ws-p{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-sm);color:var(--tinte)}
-.maapp .mx-q-ws-p li.rot{color:var(--mx-rot)}
+.maapp .mx-q-ws-p li.rot{color:var(--st-gefahr)}
 .maapp .mx-q-ws-p span{color:var(--tx-muted)}
 .maapp .mx-q-ws-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0;font-size:var(--mx-fs-sm)}
 .maapp .mx-q-ws-f dt{color:var(--tx-muted)}
@@ -212,11 +218,16 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 /* 09.11 MA-DESIGN-2c (finitions, clair) — Tank « Meine Woche », tuile « Rest » de nuit : un montant négatif (b.neg)
    restait en rouge de jour (rouge de jour sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
 .maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}
+/* 11.11 M3.css-ma (balayage CSS, W3-ma ①) — Plan › « Meine Verfügbarkeit » (.mx-q-plan .mx-q-verf, ma-app.js) :
+   de nuit, l'or de la coque s'éclaircit (--mx-gold-tief = clair) et le libellé restait BLANC (--mx-auf-nacht) :
+   1,85:1, mesuré dans l'app. Le texte prend l'encre des fonds d'or (--auf-akzent), comme .mx-btn.gold : 9,3:1.
+   Seule la nuit change ; de jour l'or est sombre et le blanc reste (4,77:1). */
+html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 /* 09.11 MA-DESIGN-2c (finitions, monde réel) — Heute « Alles zur Schicht » › Kontakte : des initiales en LETTRES
    (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;
    les numéros de la palette (2, 14, 17) gardent le chevauchement de l'image. */
 .maapp .mx-avs:has(.mx-av[data-buchst]) .mx-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
-/* 10.11 HOTFIX (capture de Wilfrid, téléphone, panneau d'une Schicht passée) :
+/* 10.11 HOTFIX (capture de Proprietaire, téléphone, panneau d'une Schicht passée) :
    ① « Nach der Schicht › Zeiten erfassen » : von / bis tombaient à la largeur de leur icône (deux pilules vides) à côté de
       « speichern ». Deux colonnes égales pour von et bis, « speichern » en dessous sur toute la largeur ;
    ② la rangée « Problem … melden / Kann nicht — Einsatzleitung informieren / Notfall » : au téléphone, trois boutons côte à
@@ -226,12 +237,69 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>button{grid-column:1 / -1;width:100%;justify-content:center;min-height:var(--mx-ziel)}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links{flex-direction:column}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links button{flex:none;width:100%;justify-content:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
-/* 10.11 (capture de Wilfrid, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
+/* 10.11 (capture de Proprietaire, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
    « Leistungsnachweis » (coupé en « Leistungsnachw »). Au téléphone le libellé prend sa ligne entière, les boutons passent
    dessous, à parts égales et à la hauteur d'un doigt. La rangée Ist-Zeit peut aussi passer à la ligne (pastille + bouton). */
 .maapp [data-testid="mc-ln-ist"]>.mx-sd-r{flex-wrap:wrap}
 .maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>span:not(.mx-pc):not(.mx-av){flex:1 1 100%}
 .maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>button{flex:1 1 0;justify-content:center;min-height:var(--mx-ziel);height:auto}
+/* 18.11.2026 · HOTFIX (captures du propriétaire, téléphone ~390, Plan › fiche de la Schicht du jour, Sakra) :
+   ① « Zeiterfassung — mein Team » (sakraTeil, [data-anker="ma-sakra-zeit"]) : sa règle de la page (styles.js : max-height
+      clamp(240px,44vh,480px) + overflow-y:auto) la faisait, dans la colonne flex de la fiche (.mx-sh-b), RÉTRÉCIR à ~28 px :
+      titre rogné, contenu invisible, « Problem auf dieser Baustelle melden » posé dessus. Dans la fiche, la carte garde
+      toute sa hauteur (flex:none, sans plafond) et c'est la fiche qui défile — un seul défilement, pas deux ;
+   ② « Team melden (Sakra) » : .mx-pres est une grille de TROIS colonnes ; pour deux boutons, chacun tombait à ~49 px
+      (« anwese|abwesend », pastille au-dessus du mot). Ici : deux colonnes, pastille + mot sur une ligne, et la rangée
+      passe sous le nom quand la place manque (390, 360). */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"]{flex:none;max-height:none;overflow:visible;margin-bottom:0}
+/* 18.11.2026 (suite R9 de 3bdc, M6) : dans la fiche, la table de la Zeiterfassung (.tbl-wrap, plafond de la page
+   min(64vh,600px) + overflow:auto) gardait SON défilement dans la fiche qui défile déjà : deux défilements imbriqués.
+   Dans la fiche seulement, la table prend sa hauteur ; la fiche fait le seul défilement (la largeur de la fiche reste
+   sous la requête de conteneur ze-tbl ≤ 1279 : la table y est en cartes, rien ne déborde en largeur). */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .tbl-wrap.ze-tbl-wrap{max-height:none;overflow:visible}
+/* 18.11.2026 · HOTFIX DESIGN (ordre du propriétaire, 08:30Z : « très mal designé… à la hauteur, comme le design de Team »).
+   La Zeiterfassung de la Sakra, DANS LA FICHE seulement, parle le langage des fiches et de Team MA :
+   ① actions = de vrais boutons (deux secondaires en contour, « Monat abschließen » principal sur toute la largeur), ≥ 44 ;
+   ② les « → … » deviennent une note discrète sur fond de fiche ;
+   ③ les quatre compteurs = une liste en carte (rangées séparées, libellé à gauche, compteur en pastille à droite,
+      pastille or quand il y a quelque chose à faire : [data-voll]) ; les choix Baustelle / Person / Erfasst von = des champs ;
+   ④ partout dans la carte (en-tête, Kasten, fiche de chaque personne, pied) : .btn-ghost = bouton contour, .btn-prim = bouton
+      principal, .btn-danger = contour rouge, .jw-knopf = champ ; la fiche d'une personne = UNE carte de fiche (fond --grund), plus de carte dans la carte. Aucun texte ni geste ne change. */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-kopf{display:grid;gap:var(--sp-3)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt>:not(button){grid-column:1 / -1}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger){display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:var(--mx-ziel);margin:0;padding:var(--sp-2) var(--sp-3);border:0;border-radius:calc(var(--sp-3) + var(--sp-1) / 2);font-size:var(--mx-fs-md);font-weight:var(--fw-text);line-height:1.25;white-space:normal;text-align:center;text-decoration:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-ghost{background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt>button.btn-prim{grid-column:1 / -1}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-danger{background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 45%,transparent);color:var(--st-gefahr)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-prim{background:var(--mx-nacht);box-shadow:none;color:var(--mx-auf-nacht)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):disabled{opacity:.5;cursor:not-allowed}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-ghost:not(:disabled){box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):not(:disabled):active{transform:scale(.98)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo{display:grid;gap:var(--sp-1);margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--grund);color:var(--tx-muted);font-size:var(--mx-fs-xs);line-height:1.4}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo span::before{color:var(--mx-gold-tief)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter{display:grid;gap:0;padding:0}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:100%;min-height:calc(var(--mx-ziel) + var(--sp-1));margin:0;padding:var(--sp-2) var(--sp-4);border:0;border-radius:0;background:var(--grund);box-shadow:none;color:var(--tinte);font-size:var(--mx-fs-md);font-weight:var(--fw-text);text-align:left;transform:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:first-child{border-top-left-radius:var(--sp-4);border-top-right-radius:var(--sp-4)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:not(:has(+ .ze-f)){border-bottom-left-radius:var(--sp-4);border-bottom-right-radius:var(--sp-4);margin-bottom:var(--sp-3)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f+.ze-f{box-shadow:inset 0 calc(var(--sp-1) / 4) 0 var(--linie)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:hover:not(:disabled){background:var(--mx-hover);transform:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f.ze-f-an{background:var(--akzent-weich);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter .ze-f-z{flex:none;display:inline-grid;place-items:center;min-width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1) / 2);padding:0 var(--sp-2);border-radius:var(--sp-5);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tx-muted);font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter .ze-f-z[data-voll]{background:var(--mx-gold);box-shadow:none;color:var(--mx-nacht)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f-feld{display:grid;gap:var(--sp-1);margin:0 0 var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .jw-knopf{min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:var(--sp-3);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-kasten-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-gruppe{padding:0;border:0;background:none;box-shadow:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile{margin:0 0 var(--sp-3);padding:var(--sp-3);border-radius:var(--sp-4);background:var(--grund);box-shadow:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile>td{background:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile button.btn-ghost{width:100%}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile td.ze-mehr{display:grid;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-unten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);padding:var(--sp-3) 0 0}
+.maapp [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r{flex-wrap:wrap;row-gap:var(--sp-2)}
+.maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span:not(.mx-pres){flex:1 1 auto;min-width:0}
+.maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span.mx-pres{flex:1 1 calc(var(--sp-7) * 5);grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp [data-anker="mitarbeiter-sakra-team"] .mx-pres button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);min-width:0;min-height:var(--mx-ziel);height:auto;padding:0 var(--sp-2);white-space:nowrap}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

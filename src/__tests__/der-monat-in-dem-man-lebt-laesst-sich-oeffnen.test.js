@@ -1,8 +1,8 @@
 // ============================================================
-//  LE MOIS DANS LEQUEL ON VIT S'OUVRE — K-1417, décision de Wilfrid du
+//  LE MOIS DANS LEQUEL ON VIT S'OUVRE — K-1417, décision de Proprietaire du
 //  02.09.2026.
 //
-//  CE QUI L'A FAIT NAÎTRE : Wilfrid, à l'écran, en production : « dans
+//  CE QUI L'A FAIT NAÎTRE : Proprietaire, à l'écran, en production : « dans
 //  monat&statistique ca spingen d aout a decembre ce n est pas normal », puis,
 //  de lui-même : « je ne sais pas si c est parcequ il ya que des datens pour
 //  ces mois la..si c est le cas c est que c est normal ». Reproduit dans son
@@ -34,6 +34,8 @@ import { join } from "node:path";
 // il tourne sous Node et le dit — sans cet import la Porte est ROUGE dès P1.
 import process from "node:process";
 import { monateVerfuegbar } from "../modules/lohn/logic.js";
+import { ft3Monat } from "../lib/fixTranche3_1208.js";
+import { heuteMonat, monthKey } from "../lib/dates.js";
 
 const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
 const APP = lies("src", "legacy", "App.jsx");
@@ -54,7 +56,11 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
   it("① Monat & Statistik : la barre ajoute le mois courant à ceux qui portent des données", () => {
     const b = block(APP, "function MonatView(");
     expect(b).toMatch(/const monateMitDaten\s*=\s*useMemo/);
-    expect(b).toMatch(/const monatJetzt\s*=\s*monthKey\(new Date\(\)\)/);
+    // 10.12 — bd391de374 (n°29, app:fix_tranche3_1208) : l'horloge passe par ft3Monat — AUS = monthKey(new Date())
+    // comme hier, AN = le mois de Berlin. Les deux rendent LE MOIS COURANT : c'est ce qui est vérifié ici.
+    expect(b).toMatch(/const monatJetzt\s*=\s*ft3Monat\(ft3\(\)\)/);
+    expect(ft3Monat(false)).toBe(monthKey(new Date()));
+    expect(ft3Monat(true)).toBe(heuteMonat());
     expect(b).toMatch(/monateMitDaten\.includes\(monatJetzt\)\s*\?\s*monateMitDaten\s*:\s*\[\.\.\.monateMitDaten,\s*monatJetzt\]\.sort\(\)/);
   });
 
@@ -87,7 +93,14 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
     // La règle écrite ne comble aucun trou : le mois COURANT s'ajoute une fois,
     // et rien ne va chercher les mois vides d'avant.
     for (const [nom, b] of [["MonatView", block(APP, "function MonatView(")], ["MonatTab", block(LOHN, "function MonatTab(")]]) {
-      expect(b, nom).not.toMatch(/while\s*\(|fuellen|combler|luecke/i);
+      // 18.11.2026 · DÉCISION DU PROPRIÉTAIRE (QCM, « Mois vide » : « Combler entre deux mois ») — K-1417 est desserré sur
+      // UN point, dans le Lohn-Monat seul et sous la clé lohn:monat_liste_lueckenlos_1118 (AUS par défaut) : un mois vide
+      // ENTRE deux mois de la barre devient ouvrable, par UN appel à `monateLueckenlos` (modules/lohn/monatListe.js, banc
+      // lohn-1117/monat-liste-lueckenlos). Rien avant le premier mois, rien après le dernier ; clé éteinte, la barre
+      // est celle de K-1417. « Monat & Statistik » (MonatView) n'est pas touché. Tout AUTRE comblement reste interdit.
+      const ohneEntscheid1118 = nom === "MonatTab" ? b.replace(/monateLueckenlos\(/, "").replace(/\/\/ 18\.11\.2026 \(Inhaber\)[^\n]*/, "") : b;
+      if (nom === "MonatTab") expect((b.match(/monateLueckenlos\(/g) || []).length, "MonatTab : un seul appel, celui de la décision du 18.11").toBe(1);
+      expect(ohneEntscheid1118, nom).not.toMatch(/while\s*\(|fuellen|combler|luecke/i);
       const zusaetze = [...b.matchAll(/\[\.\.\.monateMitDaten,\s*monatJetzt\]/g)];
       expect(zusaetze.length, `${nom} : le mois courant ajouté une seule fois`).toBe(1);
     }

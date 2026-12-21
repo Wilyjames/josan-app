@@ -22,7 +22,7 @@
 //  cette garde même — c'est-à-dire une garde qui ne peut pas s'armer pour le
 //  cas joué. Le banc lit le registre, il ne le récite pas.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend donc la clef de l'envoi (`src/modules/fuhrpark/repository.js:700`)
 //  et rend la ligne déjà écrite quand la clef a déjà été vue — sans erreur

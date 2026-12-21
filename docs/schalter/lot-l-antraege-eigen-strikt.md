@@ -31,6 +31,7 @@ ohne `maId` nicht mehr ganz (höchstens die Abwesenheit, wenn er im Team des Tag
   select position('LOT L F-L2-2' in prosrc) > 0 from pg_proc
    where oid = to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)');
   ```
+  Hinweis 22.11.2026 (Hotfix 20261122140000, `docs/schalter/antraege-ohne-maid-name-eindeutig-1122.md`): NACH dieser Aufpfropfung liefert die Abfrage oben `false` — der Marker steht dann als `LOT-L F-L2-2 [20261122140000]` im Körper (damit ein erneutes Einspielen von 20261111419500 die Aufpfropfung nicht entfernt). Dann stattdessen prüfen: `position('LOT-L F-L2-2 [20261122140000]' in prosrc) > 0`.
 - Sofort wirksam: nein — Schalter. Idempotent, rührt keine Daten an.
 - Rückweg: Schalter entfernen (AUS = Körper von vorher, Wort für Wort) ; ganz zurück: den Block
   `app_state_ma_antraege_sicht` aus `20261103172100` neu einspielen.

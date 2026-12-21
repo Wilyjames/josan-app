@@ -59,20 +59,20 @@ describe("S95 · la cloche de la remise à zéro des tableaux", () => {
     const avant = resetGlocken(await _kvBackend.list(CHEFIN));
     expect(avant, "rien ne sonne avant le geste").toHaveLength(0);
 
-    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Testlauf V10 S95" });
+    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Testlauf V10 S95" });
 
     const glocken = resetGlocken(await _kvBackend.list(CHEFIN));
     expect(glocken, "1 cloche « Zurücksetzen » chez la chefin").toHaveLength(1);
     const g = glocken[0];
     expect(g.titel, "le titre nomme le geste").toMatch(/zurückgesetzt/i);
-    expect(g.text, "l'auteur est nommé — jamais un rôle seul").toContain("Wilfrid");
+    expect(g.text, "l'auteur est nommé — jamais un rôle seul").toContain("Proprietaire");
     expect(g.text, "et le motif exigé à la porte voyage avec la cloche").toContain("Testlauf V10 S95");
     expect(g.ziel && g.ziel.view, "elle mène au journal, pas à un écran mort").toBe("verlauf");
     expect(g.id, "son identité est dérivée de l'entrée d'audit").toBe("reset:" + eintrag.id);
   });
 
   it("② la cloche SURVIT au vidage — les messages d'exploitation, eux, partent", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Testlauf V10 S95" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Testlauf V10 S95" });
 
     const liste = await sGet(KV_NOTIF_V2_KEY, []);
     expect(liste.map((n) => n.id), "la cloche d'avant est partie avec les tableaux")
@@ -81,14 +81,14 @@ describe("S95 · la cloche de la remise à zéro des tableaux", () => {
   });
 
   it("③ elle est adressée à la chefin — elle ne sonne pas chez le magasinier", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Testlauf V10 S95" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Testlauf V10 S95" });
     expect(resetGlocken(await _kvBackend.list(MATERIAL)), "pas de diffusion générale").toHaveLength(0);
     expect(resetGlocken(await _kvBackend.list(CHEFIN))).toHaveLength(1);
   });
 
   it("④ un geste REFUSÉ ne sonne nulle part et ne laisse aucune trace", async () => {
     for (const grund of [undefined, "", "   ", null]) {
-      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
+      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund })).rejects.toThrow(/Grund ist Pflicht/);
     }
     expect(resetGlocken(await _kvBackend.list(CHEFIN)), "aucune cloche pour un acte qui n'a pas eu lieu").toHaveLength(0);
     expect(await dashboardResetAudit(), "ni audit").toEqual([]);
@@ -97,7 +97,7 @@ describe("S95 · la cloche de la remise à zéro des tableaux", () => {
   });
 
   it("⑤ la cloche et la ligne du Verlauf disent la même chose que l'audit", async () => {
-    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "Testlauf V10 S95" });
+    const eintrag = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Testlauf V10 S95" });
 
     const audit = await dashboardResetAudit();
     expect(audit, "l'audit garde sa trace").toHaveLength(1);

@@ -36,7 +36,7 @@ afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 describe("R33 · Wache: aufraeumenAusfuehren zieht ohne Dispo-Schreibrecht nichts zurück", () => {
   it("Mitarbeiter-Sitzung (drole \"mitarbeiter\") → verweigert, die fremde Meldung bleibt", async () => {
     await notificationsRepository.sende(TOT);
-    setVerlaufAkteur({ name: "Dorian Hellmann", drole: "mitarbeiter" });
+    setVerlaufAkteur({ name: "Enno Sandmark", drole: "mitarbeiter" });
     await expect(aufraeumenAusfuehren([])).rejects.toThrow(/Keine Berechtigung/);
     expect(await istNochDa(), "ein Mitarbeiter zieht nie Fremdes zurück").toBe(true);
   });
@@ -81,7 +81,7 @@ describe("R33 · Schirm: 🧹 nur für Dispo-Profile mit Schreibrecht „meldung
   afterEach(() => { vi.unstubAllGlobals(); queryClient.clear(); });
 
   it("die eigene Glocke eines Mitarbeiters bietet KEIN 🧹", () => {
-    const html = glocke({ art: "ma", id: "dorian-hellmann" });
+    const html = glocke({ art: "ma", id: "enno-sandmark" });
     expect(html, "das Panel ist offen").toContain("Antrag genehmigt");
     expect(html).not.toContain("Erledigte aufräumen");
   });

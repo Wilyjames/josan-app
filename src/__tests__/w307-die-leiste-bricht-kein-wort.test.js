@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — CLAUSE 307 · LA BARRE DU BAS NE COUPE AUCUN MOT EN DEUX.
 //
-//  CE QUE WILFRID A VU, mot pour mot : « même dans le baustellepostfach la vue
+//  CE QUE PROPRIETAIRE A VU, mot pour mot : « même dans le baustellepostfach la vue
 //  mobile est catastrophique … les ecriture s ecrive a la verticale … il ya
 //  bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile ».
 //  Sur sa capture, la barre du bas rend « Entscheidu / ngen ».

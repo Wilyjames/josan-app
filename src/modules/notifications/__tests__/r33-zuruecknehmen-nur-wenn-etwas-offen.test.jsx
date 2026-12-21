@@ -1,7 +1,7 @@
 // ============================================================
 //  R33 · Etappe 3 — « ↩ Alle-gelesen zurücknehmen » ohne etwas zum Zurücknehmen.
 //
-//  Gemessen im Browser (Demo, Mitarbeiter Milan Alder, erster Besuch): die
+//  Gemessen im Browser (Demo, Mitarbeiter Sverre Morgental, erster Besuch): die
 //  offene Glocke bot den Knopf an, obwohl nie „Alle als gelesen“ geklickt
 //  wurde. Der Klick verlangte einen Grund und endete in « Keine
 //  Lesemarkierung zum Zurücknehmen ». Jetzt fragt die Glocke vorher dasselbe
@@ -16,8 +16,8 @@ import { notifKey } from "../repository.js";
 import NotificationBell from "../components/NotificationBell.jsx";
 import { offenerLot, lesemarkierungNs } from "../lesemarkierungOffen.js";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const MELDUNG = { id: "antrag:a1", an: "ma:dorian-hellmann", typ: "antrag", prioritaet: "wichtig",
+const WHO = { art: "ma", id: "enno-sandmark" };
+const MELDUNG = { id: "antrag:a1", an: "ma:enno-sandmark", typ: "antrag", prioritaet: "wichtig",
   titel: "Antrag genehmigt", text: "", created_at: new Date().toISOString(), gelesen_am: null, bestaetigt_am: null };
 
 function rendere(offen) {
@@ -47,7 +47,7 @@ describe("die Glocke bietet das Zurücknehmen nur an, wenn ein Lot offen ist", (
 });
 
 describe("offenerLot spricht die drei Ablehnungen der Porte", () => {
-  const ns = "ma:dorian-hellmann";
+  const ns = "ma:enno-sandmark";
   const lot = { aktion: "notifications_alle_gelesen", ref: ns, ts: "t2", details: { ids: ["x"] } };
   it("kein Lot, ein fremder Lot, ein leerer Lot → null", () => {
     expect(offenerLot([], ns)).toBe(null);

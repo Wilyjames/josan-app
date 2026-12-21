@@ -190,8 +190,8 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle", 
   });
 
   it("⑥ d'où vient la preuve : la tête, la propreté, l'exécuteur, le paquet SERVI, et le silence de git se dit", () => {
-    const h = herkunftBlock({ lauf: (cmd) => (cmd[0] === "rev-parse" ? "abc123def456\n" : ""), paket: { eintritt: "index-A1b2.js", sha256Servi: "ff00" }, maschine: "pc-wilfrid" });
-    expect(h).toMatchObject({ kopf: "abc123def456", schmutzig: false, gitStumm: null, maschine: "pc-wilfrid" });
+    const h = herkunftBlock({ lauf: (cmd) => (cmd[0] === "rev-parse" ? "abc123def456\n" : ""), paket: { eintritt: "index-A1b2.js", sha256Servi: "ff00" }, maschine: "pc-proprietaire" });
+    expect(h).toMatchObject({ kopf: "abc123def456", schmutzig: false, gitStumm: null, maschine: "pc-proprietaire" });
     expect(h.paket).toEqual({ eintritt: "index-A1b2.js", sha256Servi: "ff00" });
     expect(h.ausfuehrer).toMatch(/^[0-9a-f]{16}$/);
     expect(h.zeit).toMatch(/^\d{4}-\d{2}-\d{2}T/);

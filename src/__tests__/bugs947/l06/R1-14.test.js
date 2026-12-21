@@ -64,7 +64,7 @@ afterEach(() => { vi.restoreAllMocks(); });
 describe("R1-14 · une suppression qui touche un mois clos se REFUSE", () => {
   it("mois ouverts : la suppression passe, comme avant", async () => {
     vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(false);
-    await materialRepository.inventarLoeschen("a1", "Artikel wird nicht mehr geführt", "Wilfrid");
+    await materialRepository.inventarLoeschen("a1", "Artikel wird nicht mehr geführt", "Proprietaire");
     const nach = await zaehlung();
     expect(nach.artikel).toBe(false);
     expect(nach.bewegungen).toBe(0);
@@ -79,7 +79,7 @@ describe("R1-14 · une suppression qui touche un mois clos se REFUSE", () => {
     vi.spyOn(abschlussRepository, "istGeschlossen")
       .mockImplementation(async (m) => m === "2026-10");
 
-    await expect(materialRepository.inventarLoeschen("a1", "Artikel wird nicht mehr geführt", "Wilfrid"))
+    await expect(materialRepository.inventarLoeschen("a1", "Artikel wird nicht mehr geführt", "Proprietaire"))
       .rejects.toThrow(/Monat 2026-10 ist geschlossen/);
 
     // APRES : exactement le meme compte. Pas une piece, pas un euro de moins.
@@ -89,7 +89,7 @@ describe("R1-14 · une suppression qui touche un mois clos se REFUSE", () => {
   it("le refus NOMME le mois et le geste — il ne se fait pas en silence", async () => {
     vi.spyOn(abschlussRepository, "istGeschlossen")
       .mockImplementation(async (m) => m === "2026-10");
-    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Wilfrid"))
+    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Proprietaire"))
       .rejects.toThrow(/Artikel löschen nicht mehr möglich/);
   });
 
@@ -101,14 +101,14 @@ describe("R1-14 · une suppression qui touche un mois clos se REFUSE", () => {
     // Septembre clos ne protege PAS cette ligne : elle appartient a octobre.
     const spy = vi.spyOn(abschlussRepository, "istGeschlossen")
       .mockImplementation(async (m) => m === "2026-09");
-    await materialRepository.inventarLoeschen("a1", "Grund", "Wilfrid");
+    await materialRepository.inventarLoeschen("a1", "Grund", "Proprietaire");
     expect((await zaehlung()).artikel, "septembre clos ne verrouille pas octobre").toBe(false);
     expect(spy).toHaveBeenCalledWith("2026-10");
 
     // Et octobre clos, lui, la protege.
     MEM[MATERIAL_KEY] = { ...laden(), bewegungen: [{ ...BEWEGUNGEN[0] }] };
     spy.mockImplementation(async (m) => m === "2026-10");
-    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Wilfrid"))
+    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Proprietaire"))
       .rejects.toThrow(/Monat 2026-10 ist geschlossen/);
     expect(await zaehlung()).toEqual(vor);
   });
@@ -121,7 +121,7 @@ describe("R1-14 · une suppression qui touche un mois clos se REFUSE", () => {
     };
     vi.spyOn(abschlussRepository, "istGeschlossen")
       .mockImplementation(async (m) => m === "2026-08");
-    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Wilfrid"))
+    await expect(materialRepository.inventarLoeschen("a1", "Grund", "Proprietaire"))
       .rejects.toThrow(/Monat 2026-08 ist geschlossen/);
   });
 });

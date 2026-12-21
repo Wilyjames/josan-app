@@ -9,14 +9,15 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek } from "../../lib/dates.js";
+import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -159,7 +160,7 @@ export const WIRTSCHAFT_REGELN_STANDARD = {
 export const wirtschaftRegelnMitStandard = (r) => ({ ...WIRTSCHAFT_REGELN_STANDARD, ...(r || {}) });
 
 export function baustellenStatus({ marge = null, prognoseMarge = null,
-  datenQualitaet = null, regeln = null } = {}) {
+  datenQualitaet = null, regeln = null, lohnVorlaeufig = 0 } = {}) {   // ba-07 F7 : `lohnVorlaeufig` = Schichten dont la paie ne compte pas encore le Lohn
   const R = wirtschaftRegelnMitStandard(regeln);
   const gruende = [];
   let stufe = "gruen";
@@ -172,8 +173,8 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   } else if (prognoseMarge != null && prognoseMarge < R.margeGruen && stufe === "gruen") {
     stufe = "orange"; gruende.push(`Prognose ${prozent(prognoseMarge)} unter Ziel`);
   }
-  const provisorisch = datenQualitaet != null && datenQualitaet < R.qualitaetMin;
-  if (provisorisch) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`);
+  const provisorisch = (datenQualitaet != null && datenQualitaet < R.qualitaetMin) || lohnVorlaeufig > 0;   // ba-07 F7 : un Lohn inconnu n'est jamais 0 € (G15 GESAMT-K4)
+  if (datenQualitaet != null && datenQualitaet < R.qualitaetMin) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`); if (lohnVorlaeufig > 0) { if (stufe === "gruen") stufe = "unvollstaendig"; gruende.push(`${lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig`); }
   return { stufe, provisorisch, gruende };
 }
 
@@ -361,9 +362,9 @@ export function entscheidungFehler(e) {
   if (!clean(e && e.massnahme)) return "Maßnahme (Entscheidung) ist Pflicht";
   if (!clean(e && e.verantwortlich)) return "Verantwortlicher ist Pflicht (Regel 14)";
   if (!clean(e && e.baustelle)) return "Baustelle ist Pflicht";
-  return null;
+  if (entscheidungFristPflichtAn() && !clean(e && e.frist)) return "Frist ist Pflicht (K20.15)"; return null;   // ST-02 (QCM K20.15, propriétaire : « échéance obligatoire, effet attendu facultatif ») : sous EIN, une mesure sans Frist n'entre pas (elle ne serait jamais überfällig) ; le potentiel reste facultatif
 }
-
+export const ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER = "statistik.entscheidung_frist_pflicht"; export function entscheidungFristPflichtAn() { try { return wirtSchalterAn(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER); } catch { return false; } }
 /** La Wirkung : obtenu contre prévu — au moins 60 % du prévu = bestätigt. */
 export function wirkungBewerten({ geplant = 0, erreicht = null } = {}) {
   if (erreicht == null) return { urteil: "offen", quote: null };
@@ -416,13 +417,16 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const qualitaet = datenQualitaet({ fehlend: hol(fehlendBy, k, z.baustelle) || [] });
     // La Prognose ne compte comme signal que si elle a une vraie base
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
-    const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
+    // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : un rythme couru sur moins de WIRTSCHAFT_MINDEST_TAGE jours n'est pas
+    // projeté — ni chiffre, ni signal rouge/orange tiré de lui ; la ligne porte `prognoseVerlauf` (la base réelle). AUS : hier.
+    const zuKurz = !!zeit && (+zeit.tageRest || 0) > 0 && (+zeit.tageGelaufen || 0) < WIRTSCHAFT_MINDEST_TAGE && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER);
+    const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
-      datenQualitaet: qualitaet.prozent, regeln: R });
+      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
-    return { ...z, status, prognose: prognoseAktiv ? prognose : null,
-      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl };
+    return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: +zeit.tageGelaufen || 0, mindest: WIRTSCHAFT_MINDEST_TAGE, text: wirtschaftVerlaufText(+zeit.tageGelaufen || 0) } } : {}),
+      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
   rows.sort((a, b) => (rang[a.status.stufe] - rang[b.status.stufe])
@@ -474,7 +478,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
       alarme.push({ typ: "daten_unvollstaendig", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
+        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` }); else if (r.lohnVorlaeufig > 0) alarme.push({ typ: "lohn_vorlaeufig", baustelle: r.baustelle, prio: "info", text: `${r.baustelle}: ${r.lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig.` });   // ba-07 F7 (rejeu M1) : un Lohn vorläufig alarme même quand la qualité reste au-dessus du seuil
   }
   if (nichtZugeordnet > 0)
     alarme.push({ typ: "nicht_zugeordnet", baustelle: null, prio: "wichtig",
@@ -523,7 +527,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //  CE QUE LE 07.08 AVAIT DÉJÀ, ET CE QUI MANQUAIT. Le bloc du haut sait
 //  répartir, classer, prévoir et simuler. Il lui manquait la chose que
-//  Wilfrid demande d'abord : dire de quoi il PARLE quand il parle d'argent.
+//  Proprietaire demande d'abord : dire de quoi il PARLE quand il parle d'argent.
 //  Quatre manques mesurés sur la tête de branche, le 30.09 :
 //
 //   ① UN ZÉRO MUET. `row.erloes` vaut 0 aussi bien pour un chantier
@@ -546,7 +550,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //   ④ LE MOT « DÉFICIT » ARRIVE AVANT LA COMPLÉTUDE. Rien n'empêche
 //      aujourd'hui d'appeler « defizit » un chantier dont la seule facture
-//      n'est pas encore rentrée. Wilfrid : « signaler le niveau de
+//      n'est pas encore rentrée. Proprietaire : « signaler le niveau de
 //      complétude avant d'appeler cela un déficit ».
 //
 //  CE BLOC RÉPOND AUX QUATRE, EN LOGIQUE PURE. Il ne lit aucun magasin, ne
@@ -738,7 +742,7 @@ export function erloesStufen({ rechnungen = [], erbracht = [] } = {}) {
 /* ------------------------------------------------------------
  *  ③ LA COMPLÉTUDE AVANT TOUT MOT DE DÉFICIT.
  *
- *  Wilfrid : « signaler le niveau de complétude avant d'appeler cela un
+ *  Proprietaire : « signaler le niveau de complétude avant d'appeler cela un
  *  déficit ». Trois lacunes SUFFISENT à retirer le mot : une facture qui
  *  manque, un montant inconnu, une donnée non affectée. Les autres pèsent
  *  sur le pourcentage sans interdire le mot.
@@ -1190,7 +1194,7 @@ export function szenarioRechnen({ erloes = 0, kosten = 0, szenarien = [],
 /* ------------------------------------------------------------
  *  ⑨ CAUSE CONFIRMÉE, HYPOTHÈSE, ET LA TÂCHE QUI EN SORT.
  *
- *  Wilfrid : « distinguer cause confirmée de hypothèse, sans déduire la
+ *  Proprietaire : « distinguer cause confirmée de hypothèse, sans déduire la
  *  causalité de la seule corrélation ». La règle est dure et tient en une
  *  ligne : ce qui vient d'une COMPARAISON est une hypothèse, toujours.
  *  Une cause confirmée exige au moins un acte NOMMÉ — une facture, un LN,
@@ -1385,11 +1389,9 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
  *  de l'affectation (`anteile`, buildGeld) ; sans elle (lecteur ancien), le
  *  texte du registre. `null` = non rapprochée : 0 partout. */
 export function rechnungsAnteil(r, baustelle) {
-  const name = clean(baustelle).toLowerCase();
-  if (!r || !name) return 0;
-  if (!("anteile" in r)) return clean(r.baustelle).toLowerCase() === name ? 1 : 0;
-  if (!r.anteile) return 0;
-  return Object.entries(r.anteile).reduce((s, [b, q]) => s + (clean(b).toLowerCase() === name ? +q || 0 : 0), 0);
+  // M2 hotfix marge (11.11.2026) : la règle vit dans `lib/geld.js`, là où `anteile` naît —
+  // la marge sur factures (`margeRechnungAnwenden`) lit la MÊME part que Wirtschaft.
+  return anteilDerRechnung(r, baustelle);
 }
 
 /** Les factures d'une série : le registre ENTIER (`geld.rechnungen`) quand le
@@ -1407,17 +1409,17 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
   const out = [];
   for (const r of serienRechnungen(geld, forderungen)) {
     const q = rechnungsAnteil(r, baustelle);
-    const datum = String(r.datum || r.von || "").slice(0, 10);
+    const roh = r.datum || r.von || "", t = roh ? tagStart(roh) : null, datum = t ? isoDay(t) : "";   // M10-B2 (04.12) : le jour LOCAL d'un horodatage d'import (« 01.12.2026 » rangé « 2026-11-30T23:00Z »), pas ses 10 caractères
     if (!(q > 0) || !datum) continue;
     const fakturiert = R2((+r.netto || 0) * q);
     if (fakturiert > 0)
       out.push({ datum, art: "erloes_fakturiert", betrag: fakturiert, id: r.nr, quelle: "rechnungsregister" });
     const eingegangen = R2((+r.eingNetto || 0) * q);
-    if (eingegangen > 0)
-      out.push({ datum, art: "erloes_eingegangen", betrag: eingegangen, id: r.nr, quelle: "rechnungsregister" });
+    const eingBetrag = eingangGedeckeltAn() ? R2(Math.min(eingegangen, Math.max(0, fakturiert))) : eingegangen; if (eingBetrag > 0)   // ST-17 : EIN, l'encaissé ne dépasse jamais le facturé net d'avoirs (= l'Erlös de buildGeld)
+      out.push({ datum, art: "erloes_eingegangen", betrag: eingBetrag, id: r.nr, quelle: "rechnungsregister" });
   }
   return out;
-}
+} export const EINGANG_GEDECKELT_SCHALTER = "statistik:eingang_gedeckelt"; export function eingangGedeckeltAn() { try { return eingSchalterAn(EINGANG_GEDECKELT_SCHALTER); } catch { return false; } }   // ST-17 (train 42), AUS par défaut
 
 /* ------------------------------------------------------------
  *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
@@ -1426,9 +1428,12 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
  *  fabriquerait sa propre liste, et deux écrans donneraient deux verdicts
  *  sur le même chantier.
  * ---------------------------------------------------------- */
-export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null } = {}) {
+export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null, unbestaetigt = 0 } = {}) {   // P038-2 (11.11.2026) : `unbestaetigt` — les Schichten de la période que ni la Zusage ni la paie n'ont confirmées (einsatzKennzahlenJeBaustelle), comme le Cockpit les compte
   const z = zeile || {};
   const out = [];
+  if (+unbestaetigt > 0)   // P038-2 : LUECKE_ARTEN.stunden_offen existait, aucun producteur ne l'émettait — Wirtschaft disait « 83 % » quand le Controlling disait « 42 Schichten nicht bestätigt — Lohn vorläufig »
+    out.push({ art: "stunden_offen", ref: clean(z.baustelle) || null,
+      text: `${+unbestaetigt} ${+unbestaetigt === 1 ? "Schicht" : "Schichten"} nicht bestätigt — Lohn vorläufig` });
   const s = stufen || erloesStufenJeBaustelle({ zeile: z });
   if (s.erbrachtOffen.teile.length)
     out.push({ art: "rechnung_fehlt", ref: clean(z.baustelle) || null,
@@ -1445,7 +1450,7 @@ export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = nu
   return out;
 }
 
-// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » : l'ancienne
+// 27.10.2026 · ORDRE DE PROPRIETAIRE — « rien ne doit être redondant » : l'ancienne
 // Defizitanalyse (`DefizitTab`) quitte l'écran Wirtschaft qu'elle doublait.
 // La Baustelle que « Analysieren » de la Rentabilität a choisie était lue par
 // elle SEULE : la clé vit désormais ici, et l'écran Wirtschaft la lit.
@@ -1465,15 +1470,15 @@ export function startBaustelle(zeilen = [], gemerkt = "") {
 //  confirmées d'autres mois. Les deux se lisent désormais sur la période
 //  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
 // ============================================================
-export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date() } = {}) {
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), lohnZaehlt = null, netBy = null } = {}) {   // D9 stat-mineurs (C.aud-stat 07.11, fabec2574) : `netBy` = geld.netBy, les heures que le Lohn a payées (Ist, Zeitbefund) ; sans lui, les minutes du plan · ba-07 F7 (12.11.2026) : `lohnZaehlt(e)` = le juge de la PAIE ; une Schicht payable qu'elle refuse est un Lohn VORLÄUFIG
   const stunden = Object.create(null);
   const unbestaetigt = Object.create(null);
   for (const e of einsaetze || []) {
     if (!e || !inPeriode(e.date, periode, anker)) continue;
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
-    if (e.unbestaetigt) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;
-    if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
+    if (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
+    const net = netBy ? +(netBy[e.id] || 0) : +e.net; if (e.wirk && e.wirk.zaehlt && net > 0) stunden[k] = (stunden[k] || 0) + net / 60;   // D9 : heures du Lohn si netBy
   }
   return { stunden, unbestaetigt };
 }

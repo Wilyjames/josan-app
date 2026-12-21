@@ -20,6 +20,7 @@
 //  `nBuero` und nachweisReihe `bereich: "buero"`). ExcelJS wird erst beim Klick geladen.
 // ============================================================
 import { FUNKTIONS_KATALOG } from "../../lib/funktionen.js";
+import { dateiAusgeben } from "../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 export const MONATSNAMEN = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const TAGE = ["SO", "MO", "DI", "MI", "DO", "FR", "SA"];
@@ -41,7 +42,7 @@ export function bueroTagesZeile(z) {
   const kurz = KAT_KURZ[z.kategorie] || (z.code ? String(z.code) : "");
   let von = hm(z.von), bis = hm(z.bis);
   if (von == null || bis == null || bis <= von || (bis - von) < Math.round(std * 60)) { von = 8 * 60; bis = null; }   // c-lohn1 : un von/bis PLUS COURT que les heures payées (« oder Std. » l'emporte) rendait moins d'heures sur la ligne que le compteur 999
-  let pause = bis != null ? Math.max(0, (bis - von) - Math.round(std * 60)) : (std >= 6 ? 30 : 0);
+  let pause = bis != null ? Math.max(0, (bis - von) - Math.round(std * 60)) : (std > 9 ? 45 : std >= 6 ? 30 : 0);   // L09 (M1.ba-03b) : ArbZG § 4 — plus de 9 h : 45 min (la marche des 6 h reste comme avant)
   if (bis == null) bis = von + Math.round(std * 60) + pause;
   return { als: kurz, von, bis, pause, std, ort: KAT_ORT[z.kategorie] || z.baustelle || "" };
 }
@@ -153,9 +154,7 @@ export async function bueroNachweisExcelHerunterladen(dokumente, dateiname = "Na
   const wb = bueroNachweisMappe(ExcelJS, (dokumente || []).filter(Boolean));
   const buf = await wb.xlsx.writeBuffer();
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = `${dateiname}.xlsx`; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  dateiAusgeben({ blob, name: `${dateiname}.xlsx` }).catch(() => {});   // MOBIL-B : au bureau, le lien `download` d'hier, synchrone
   return `${dateiname}.xlsx`;
 }
 

@@ -12,7 +12,7 @@
 // COULEURS : les valeurs EXACTES de Material/MaterialQr/Kraftstoff.dc.html, posées UNE fois en jetons
 // locaux bornés aux racines (modèle side.js) ; le sombre reprend la palette de LageDunkel.dc.html
 // (planche 04, la référence du sombre du canvas). Tailles de texte : les px EXACTS des planches (décision
-// de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre à l'app, sans
+// de Proprietaire, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre à l'app, sans
 // pendant dans la planche ; rayons, marges et hauteurs : px de la planche. Le régime « cartes » des tableaux au téléphone (≤ 620 px) garde
 // le dernier mot : la tête et les cellules de tableau ne sont touchées qu'au-dessus.
 
@@ -155,7 +155,7 @@ ${alle(".sec>.sec-h>.sec-t", "padding:12px 6px")}
 ${alle(".sec>.sec-b", "padding:14px")}
 ${alle(".kpi,.kf-lt-b", "padding:14px 16px")}
 ${alle(".kpi .kv", "font-size:26px")}
-${alle(".table-scroll.tbl-karten>.tbl", "display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}
+${alle(".table-scroll.tbl-karten>.tbl", "display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}${alle(".tbl-karten>.tbl.mv-journal tbody td", "padding-left:10px;padding-right:10px")}
 ${alle(".linkbtn", "min-height:44px;display:inline-flex;align-items:center")}
 ${alle(".seg2", "display:flex;max-width:100%")}
 ${alle(".seg2>button,.chip-pick", "min-height:44px")}
@@ -208,7 +208,7 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 }
 /* ---- fin ANKER-css-seite-kraftstoff ---- */
 
-/* 09.11.2026, Wilfrid : la bascule « Leitstand / Auswertung » se place SOUS le bloc du module (tête + Bereiche),
+/* 09.11.2026, Proprietaire : la bascule « Leitstand / Auswertung » se place SOUS le bloc du module (tête + Bereiche),
    pas entre l'en-tête et ce bloc. Sans toucher au JSX : le cadre .kf-lt se fond dans .rf-kraft (display:contents)
    et l'ordre déjà posé (tête -2, Bereiche -1) laisse la bascule juste dessous. Même écart (14 px). */
 .shell .rf-kraft:has(>.ks-ansicht+.kf-lt){display:flex;flex-direction:column;gap:14px}
@@ -217,4 +217,8 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .rf-kraft>.ks-ansicht{display:flex;flex-wrap:nowrap;gap:4px;padding:4px}
 .shell .rf-kraft>.ks-ansicht>button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;justify-content:center;text-align:center;white-space:normal;font-size:12.5px;line-height:1.25}
 }
+/* N4 13.12 · radar Material : la ligne d'effet (135, zwilling:material_klassement_1213) et le « Warum? » vivant (208, zwilling:material_warum_1213) — la mise en page est portée par l'élément, la classe tient la coupure et l'échelle. */
+.mv-wirkung{min-width:0;overflow-wrap:break-word;font-size:var(--fs-md)}
+.mv-warum{min-width:0;overflow-wrap:break-word;font-size:var(--fs-md)}
+.mv-warum>summary{list-style-position:inside}
 `;

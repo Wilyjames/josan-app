@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:646",
+   "torOrt": "src/lib/ketten/repository.js:648",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -22,11 +22,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "einsatzleiter",
@@ -64,12 +64,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "kette_eroeffnet"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -77,15 +71,15 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -93,7 +87,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:699",
+     "zeile": "src/lib/ketten/repository.js:701",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -103,7 +97,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:721",
+     "zeile": "src/lib/ketten/repository.js:723",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer vorbereiten avec le même contexte relit le dossier déjà ouvert et ne réécrit rien (unveraendert:true) ; changer le remplaçant tant qu'aucune étape n'est terminée met à jour le même dossier (une ligne kette_kontext_geaendert) ; dès qu'une étape est partie, le contexte est gelé et vorbereiten ne le change plus",
@@ -113,11 +107,19 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:724",
+     "zeile": "src/lib/ketten/repository.js:726",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_eroeffnet",
      "quelle": "src/lib/ketten/repository.js:745"
+    },
+    {
+     "porte": "kettenRepository.vorbereiten",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:730",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
     },
     {
      "porte": "kettenRepository.vorbereiten",
@@ -127,15 +129,6 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : vorbereiten ne prend aucun grund ; aucun champ de motif ne retient l'écriture"
-    },
-    {
-     "porte": "kettenRepository.vorbereiten",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : vorbereiten ne décide rien seul ; aucune cloche ne part à l'ouverture ni à la mise à jour du contexte, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis à ce stade"
     }
    ],
    "deckt": [
@@ -143,8 +136,8 @@
     "kontrolle:kettenRepository.vorbereiten|DOUBLE CLICK",
     "kontrolle:kettenRepository.vorbereiten|IDEMPOTENCE",
     "kontrolle:kettenRepository.vorbereiten|AUDIT",
-    "kontrolle:kettenRepository.vorbereiten|MISSING REASON",
     "kontrolle:kettenRepository.vorbereiten|NOTIFICATION",
+    "kontrolle:kettenRepository.vorbereiten|MISSING REASON",
     "tor:kettenRepository.vorbereiten"
    ],
    "banc": {
@@ -153,7 +146,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste",
+   "text": "Einsatzleitung : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -171,9 +164,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:646",
+   "torOrt": "src/lib/ketten/repository.js:648",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -181,11 +174,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "statistiker",
@@ -219,7 +212,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -238,7 +231,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.vorbereiten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.vorbereiten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -266,9 +259,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:646",
+   "torOrt": "src/lib/ketten/repository.js:648",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -276,11 +269,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Camille Perrin"
+     "ersatz": "Mitarbeiter 3"
     },
     "von": null,
     "drole": "chefin",
@@ -295,11 +288,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:744"
+      "clefQuelle": "src/lib/ketten/repository.js:746"
      },
      {
       "was": "état final",
-      "wert": "le contexte porte le remplaçant du second onglet (Camille Perrin) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Emre Kaya) ne tient plus"
+      "wert": "le contexte porte le remplaçant du second onglet (Mitarbeiter 3) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Mitarbeiter 2) ne tient plus"
      }
     ]
    },
@@ -325,16 +318,16 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:721",
+     "zeile": "src/lib/ketten/repository.js:723",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:744"
+      "clefQuelle": "src/lib/ketten/repository.js:746"
      },
-     "endzustand": "le contexte porte le remplaçant du second onglet (Camille Perrin) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Emre Kaya) ne tient plus"
+     "endzustand": "le contexte porte le remplaçant du second onglet (Mitarbeiter 3) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Mitarbeiter 2) ne tient plus"
     }
    ],
    "deckt": [
@@ -347,7 +340,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.vorbereiten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.vorbereiten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -383,7 +376,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -529,13 +522,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste",
+   "text": "Einsatzleitung : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -562,7 +555,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "mitarbeiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -620,7 +613,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
@@ -658,7 +651,7 @@
     "beschreibung": "second onglet, même constat",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
     }
@@ -726,13 +719,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
@@ -879,7 +872,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -950,13 +943,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.sofortmassnahme : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.sofortmassnahme : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -986,7 +979,7 @@
     "text": "second onglet : autre mesure immédiate",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
     }
@@ -1050,13 +1043,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.sofortmassnahme depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.sofortmassnahme depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -1071,9 +1064,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:833",
+   "torOrt": "src/lib/ketten/repository.js:835",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1134,7 +1127,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1142,7 +1135,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:845",
+     "zeile": "src/lib/ketten/repository.js:847",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1152,7 +1145,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:802",
+     "zeile": "src/lib/ketten/repository.js:804",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "freigeben (que starten appelle pour le noyau) ne regarde que le stand pour décider d'écrire zu_genehmigen ; rejouer starten repose toujours une nouvelle freigabe (nouveau rang), même sur une étape déjà erledigt, sans toucher au résultat déjà écrit par schrittAusfuehren",
@@ -1162,7 +1155,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:811",
+     "zeile": "src/lib/ketten/repository.js:813",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_freigegeben",
@@ -1172,7 +1165,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:797",
+     "zeile": "src/lib/ketten/repository.js:799",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1204,7 +1197,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
+   "text": "Einsatzleitung : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1222,9 +1215,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:833",
+   "torOrt": "src/lib/ketten/repository.js:835",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1259,7 +1252,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1278,7 +1271,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1306,12 +1299,12 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:833",
+   "torOrt": "src/lib/ketten/repository.js:835",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "gf",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
@@ -1328,7 +1321,7 @@
      },
      {
       "was": "état final",
-      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Geschäftsführung) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que porte le dossier"
      }
     ]
    },
@@ -1354,7 +1347,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:802",
+     "zeile": "src/lib/ketten/repository.js:804",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1363,7 +1356,7 @@
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
-     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Geschäftsführung) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que porte le dossier"
     }
    ],
    "deckt": [
@@ -1376,7 +1369,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1531,7 +1524,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:457 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -1604,13 +1597,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:457 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -1641,7 +1634,7 @@
     "wesentlich": true,
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
     }
@@ -1705,13 +1698,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:457 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -1726,9 +1719,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:770)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:770",
+   "torOrt": "src/lib/ketten/repository.js:772",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -1792,7 +1785,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1800,7 +1793,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:774",
+     "zeile": "src/lib/ketten/repository.js:776",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1810,7 +1803,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:802",
+     "zeile": "src/lib/ketten/repository.js:804",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer freigeben sur une étape déjà zu_genehmigen écrase simplement l'ancienne freigabe par une nouvelle, de rang supérieur ; sur une étape déjà erledigt, une nouvelle freigabe est reposée sans toucher au résultat déjà écrit",
@@ -1820,7 +1813,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:811",
+     "zeile": "src/lib/ketten/repository.js:813",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_freigegeben",
@@ -1830,7 +1823,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:797",
+     "zeile": "src/lib/ketten/repository.js:799",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1862,7 +1855,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
+   "text": "Einsatzleitung : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1880,9 +1873,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:770)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:770",
+   "torOrt": "src/lib/ketten/repository.js:772",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -1920,7 +1913,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1939,7 +1932,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1967,15 +1960,15 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:770)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:770",
+   "torOrt": "src/lib/ketten/repository.js:772",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
      "bestaetigung_anfordern"
     ],
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
@@ -1988,11 +1981,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:802"
+      "clefQuelle": "src/lib/ketten/repository.js:804"
      },
      {
       "was": "état final",
-      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Teamleitung (rang supérieur) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que le dossier porte"
      }
     ]
    },
@@ -2018,16 +2011,16 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:802",
+     "zeile": "src/lib/ketten/repository.js:804",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:802"
+      "clefQuelle": "src/lib/ketten/repository.js:804"
      },
-     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Teamleitung (rang supérieur) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que le dossier porte"
     }
    ],
    "deckt": [
@@ -2040,7 +2033,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2061,9 +2054,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:858)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:858",
+   "torOrt": "src/lib/ketten/repository.js:860",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2130,7 +2123,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2138,7 +2131,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:869",
+     "zeile": "src/lib/ketten/repository.js:871",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2153,7 +2146,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:911",
+     "zeile": "src/lib/ketten/repository.js:913",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "même mécanisme que le double clic : répéter schrittAusfuehren sur une étape déjà erledigt la fait basculer en blockiert avec schon_erledigt, au lieu de laisser son résultat erledigt intact",
@@ -2163,7 +2156,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:912",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_erledigt",
@@ -2185,7 +2178,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Jonas Weber ni pour le Teamleiter"
+     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Mitarbeiter 1 ni pour le Teamleiter"
     }
    ],
    "deckt": [
@@ -2203,7 +2196,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
+   "text": "Einsatzleitung : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2221,9 +2214,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:858)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:858",
+   "torOrt": "src/lib/ketten/repository.js:860",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2265,7 +2258,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2284,7 +2277,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2312,13 +2305,13 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:858)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:858",
+   "torOrt": "src/lib/ketten/repository.js:860",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
@@ -2333,7 +2326,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:943"
+      "clefQuelle": "src/lib/ketten/repository.js:945"
      },
      {
       "was": "état final",
@@ -2363,7 +2356,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:911",
+     "zeile": "src/lib/ketten/repository.js:913",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
@@ -2372,7 +2365,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:943"
+      "clefQuelle": "src/lib/ketten/repository.js:945"
      },
      "endzustand": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
     }
@@ -2387,7 +2380,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2408,9 +2401,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:966)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:966",
+   "torOrt": "src/lib/ketten/repository.js:968",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2466,7 +2459,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2474,7 +2467,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:869",
+     "zeile": "src/lib/ketten/repository.js:871",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2489,7 +2482,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:911",
+     "zeile": "src/lib/ketten/repository.js:913",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittWiederholen sur une étape déjà erledigt est refusé avant toute écriture (schon_erledigt) ; sur une étape encore fehlgeschlagen ou blockiert, chaque appel relance l'exécuteur et écrit un nouveau résultat avec sa propre ligne de Verlauf",
@@ -2499,7 +2492,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:912",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_erledigt",
@@ -2521,7 +2514,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
+     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Mitarbeiter 1 ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
     }
    ],
    "deckt": [
@@ -2540,7 +2533,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
+   "text": "Einsatzleitung : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittWiederholen#kontrolle",
@@ -2551,9 +2544,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:966)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:966",
+   "torOrt": "src/lib/ketten/repository.js:968",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2583,7 +2576,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2603,7 +2596,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
    ],
@@ -2624,13 +2617,13 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:966)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:966",
+   "torOrt": "src/lib/ketten/repository.js:968",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
@@ -2662,7 +2655,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:911",
+     "zeile": "src/lib/ketten/repository.js:913",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
@@ -2687,7 +2680,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
    ]
@@ -2733,7 +2726,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Handlungsketten » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Handlungsketten » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -2751,9 +2744,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1085",
+   "torOrt": "src/lib/ketten/repository.js:1087",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -2782,7 +2775,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2802,7 +2795,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ],
@@ -2821,9 +2814,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:770)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:770",
+   "torOrt": "src/lib/ketten/repository.js:772",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -2861,7 +2854,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2880,7 +2873,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.freigeben : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.freigeben : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2906,9 +2899,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:858)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:858",
+   "torOrt": "src/lib/ketten/repository.js:860",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2950,7 +2943,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2969,7 +2962,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittAusfuehren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittAusfuehren : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2995,9 +2988,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:966)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:966",
+   "torOrt": "src/lib/ketten/repository.js:968",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3027,7 +3020,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3047,7 +3040,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ],
@@ -3066,9 +3059,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:978)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:978",
+   "torOrt": "src/lib/ketten/repository.js:980",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3107,7 +3100,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3126,7 +3119,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittZurueckziehen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittZurueckziehen : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3152,9 +3145,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:833",
+   "torOrt": "src/lib/ketten/repository.js:835",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -3189,7 +3182,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3208,7 +3201,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.starten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.starten : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -3234,9 +3227,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:646",
+   "torOrt": "src/lib/ketten/repository.js:648",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -3244,11 +3237,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "einsatzleiter",
@@ -3282,7 +3275,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3301,7 +3294,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.vorbereiten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.vorbereiten : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3359,7 +3352,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Handlungsketten » à Marek Wolf",
+   "text": "Le Master rend le droit « Handlungsketten » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3386,9 +3379,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:978)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:978",
+   "torOrt": "src/lib/ketten/repository.js:980",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3427,7 +3420,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:980",
+     "zeile": "src/lib/ketten/repository.js:982",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -3444,7 +3437,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)",
+   "text": "Einsatzleitung tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3462,9 +3455,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:978)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:978",
+   "torOrt": "src/lib/ketten/repository.js:980",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3528,7 +3521,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3536,7 +3529,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:988",
+     "zeile": "src/lib/ketten/repository.js:990",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3551,7 +3544,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1072",
+     "zeile": "src/lib/ketten/repository.js:1074",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittZurueckziehen sur une étape déjà retirée (zu_genehmigen) est refusé par schrittUmkehrbar (stand !== erledigt) avant toute écriture : aucune seconde marque, aucune seconde ligne",
@@ -3561,7 +3554,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1073",
+     "zeile": "src/lib/ketten/repository.js:1075",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_zurueckgezogen",
@@ -3574,7 +3567,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : schrittZurueckziehen ne pose aucune cloche EN SON PROPRE NOM, elle retire celle que fuehreBestaetigung avait posée (notificationsRepository.zurueckziehen), elle n'en adresse aucune de plus ; ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
+     "erwartung": "N0 : schrittZurueckziehen ne pose aucune cloche EN SON PROPRE NOM, elle retire celle que fuehreBestaetigung avait posée (notificationsRepository.zurueckziehen), elle n'en adresse aucune de plus ; ni Mitarbeiter 1 ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
     },
     {
      "porte": "kettenRepository.schrittZurueckziehen",
@@ -3611,7 +3604,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste",
+   "text": "Einsatzleitung : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3638,9 +3631,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:978)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:978",
+   "torOrt": "src/lib/ketten/repository.js:980",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3679,7 +3672,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3698,7 +3691,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3726,14 +3719,14 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:978)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:978",
+   "torOrt": "src/lib/ketten/repository.js:980",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
     "grund": "second onglet, même retrait",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
@@ -3748,7 +3741,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:1072"
+      "clefQuelle": "src/lib/ketten/repository.js:1074"
      },
      {
       "was": "état final",
@@ -3778,7 +3771,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1072",
+     "zeile": "src/lib/ketten/repository.js:1074",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
@@ -3787,7 +3780,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:1072"
+      "clefQuelle": "src/lib/ketten/repository.js:1074"
      },
      "endzustand": "le dossier porte une seule marque de retrait (celle du premier onglet) ; le rejeu du second après la collision trouve l'étape déjà zu_genehmigen et refuse"
     }
@@ -3802,7 +3795,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3823,19 +3816,19 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1292)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1292",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "grund": ""
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1356"
+    "quelle": "src/modules/zeitbefund/repository.js:1416"
    },
    "lesen": [
     {
@@ -3853,11 +3846,11 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1233",
+     "zeile": "src/modules/zeitbefund/repository.js:1293",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1356"
+     "quelle": "src/modules/zeitbefund/repository.js:1416"
     }
    ],
    "deckt": [
@@ -3870,13 +3863,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
+   "text": "Einsatzleitung tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -3891,12 +3884,12 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1292)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1292",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "rolle": "statistiker",
     "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique",
     "basis": {
@@ -3906,7 +3899,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:1248"
+     "quelle": "src/modules/zeitbefund/repository.js:1308"
     }
    },
    "erwartet": {
@@ -3930,7 +3923,7 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1370",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -3949,13 +3942,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -3978,12 +3971,12 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1292)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1292",
    "eingabe": {
     "antragId": "<même id>",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "rolle": "lohn",
     "grund": "Deuxième onglet, lecture périmée",
     "_zweitesOnglet": {
@@ -3993,13 +3986,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-    "quelle": "src/modules/zeitbefund/repository.js:1357",
+    "quelle": "src/modules/zeitbefund/repository.js:1417",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1248"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1308"
      },
      {
       "was": "état final",
@@ -4029,16 +4022,16 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1248",
+     "zeile": "src/modules/zeitbefund/repository.js:1308",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-     "quelle": "src/modules/zeitbefund/repository.js:1357",
+     "quelle": "src/modules/zeitbefund/repository.js:1417",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:antraege",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1248"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1308"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
@@ -4053,13 +4046,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
@@ -4074,9 +4067,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1085",
+   "torOrt": "src/lib/ketten/repository.js:1087",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "",
@@ -4105,7 +4098,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1086",
+     "zeile": "src/lib/ketten/repository.js:1088",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -4123,7 +4116,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
+   "text": "Einsatzleitung tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
   },
   {
    "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
@@ -4134,9 +4127,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1085",
+   "torOrt": "src/lib/ketten/repository.js:1087",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -4191,7 +4184,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4199,7 +4192,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1090",
+     "zeile": "src/lib/ketten/repository.js:1092",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4214,7 +4207,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1104",
+     "zeile": "src/lib/ketten/repository.js:1106",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer abbrechen sur un dossier déjà abandonné relit l'état et refuse (schon_abgebrochen) : aucune seconde marque, aucune seconde ligne",
@@ -4224,7 +4217,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1105",
+     "zeile": "src/lib/ketten/repository.js:1107",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_abgebrochen",
@@ -4237,7 +4230,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
+     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Mitarbeiter 1 (l'absent), ni Mitarbeiter 2 (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
     },
     {
      "porte": "kettenRepository.abbrechen",
@@ -4275,7 +4268,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
+   "text": "Einsatzleitung : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
    "nach": [
     "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle"
    ],
@@ -4294,9 +4287,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1085",
+   "torOrt": "src/lib/ketten/repository.js:1087",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -4325,7 +4318,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1200",
+     "zeile": "src/lib/ketten/repository.js:1202",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -4345,7 +4338,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
    ],
@@ -4366,13 +4359,13 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1085",
+   "torOrt": "src/lib/ketten/repository.js:1087",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "second onglet, même abandon",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "gf",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
@@ -4387,7 +4380,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/ketten/repository.js:1104"
+      "clefQuelle": "src/lib/ketten/repository.js:1106"
      },
      {
       "was": "état final",
@@ -4404,7 +4397,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1104",
+     "zeile": "src/lib/ketten/repository.js:1106",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kette ist schon abgebrochen.",
@@ -4413,7 +4406,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:1104"
+      "clefQuelle": "src/lib/ketten/repository.js:1106"
      },
      "endzustand": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
     }
@@ -4429,7 +4422,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
    ]
@@ -4503,7 +4496,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -4585,7 +4578,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:457 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -4605,9 +4598,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:858)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:858",
+   "torOrt": "src/lib/ketten/repository.js:860",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4690,9 +4683,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:966)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:966",
+   "torOrt": "src/lib/ketten/repository.js:968",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4803,13 +4796,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf défait nichtkonformitaetenRepository.erfassen par nichtkonformitaetenRepository.massnahmeZurueckziehen : l'état d'avant revient",
+   "text": "Einsatzleitung défait nichtkonformitaetenRepository.erfassen par nichtkonformitaetenRepository.massnahmeZurueckziehen : l'état d'avant revient",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
@@ -4824,9 +4817,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:833",
+   "torOrt": "src/lib/ketten/repository.js:835",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon après le démarrage",
@@ -4869,7 +4862,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
+   "text": "Einsatzleitung défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -4988,6 +4981,40 @@
    "text": "Le Master appelle la porte de lecture « abschlussRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|abwesenheitTor.auNachreichen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.auNachreichen, src/modules/abwesenheit/repository.js:199)",
+   "tor": "abwesenheitTor.auNachreichen",
+   "torOrt": "src/modules/abwesenheit/repository.js:199",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:abwesenheitTor.auNachreichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « abwesenheitTor.auNachreichen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|abwesenheitTor.entscheiden#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -5079,9 +5106,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#aktenRepository.lesen, src/modules/projekte/repository.js:134)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#aktenRepository.lesen, src/modules/projekte/repository.js:138)",
    "tor": "aktenRepository.lesen",
-   "torOrt": "src/modules/projekte/repository.js:134",
+   "torOrt": "src/modules/projekte/repository.js:138",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5113,9 +5140,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#aktenRepository.list, src/modules/projekte/repository.js:131)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#aktenRepository.list, src/modules/projekte/repository.js:135)",
    "tor": "aktenRepository.list",
-   "torOrt": "src/modules/projekte/repository.js:131",
+   "torOrt": "src/modules/projekte/repository.js:135",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5385,9 +5412,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#befundRepository.liste, src/modules/statistik/befunde.js:89)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#befundRepository.liste, src/modules/statistik/befunde.js:111)",
    "tor": "befundRepository.liste",
-   "torOrt": "src/modules/statistik/befunde.js:89",
+   "torOrt": "src/modules/statistik/befunde.js:111",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5419,9 +5446,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:350)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:368)",
    "tor": "bestaetigungRepository.list",
-   "torOrt": "src/modules/bestaetigung/repository.js:350",
+   "torOrt": "src/modules/bestaetigung/repository.js:368",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5659,9 +5686,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1255)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.bilanz",
-   "torOrt": "src/modules/chat/repository.js:1255",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5704,9 +5731,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1421)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1493)",
    "tor": "chatRepository.meineAbteilungsFaeden",
-   "torOrt": "src/modules/chat/repository.js:1421",
+   "torOrt": "src/modules/chat/repository.js:1493",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5742,9 +5769,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:989)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:1039)",
    "tor": "chatRepository.nachrichten",
-   "torOrt": "src/modules/chat/repository.js:989",
+   "torOrt": "src/modules/chat/repository.js:1039",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5786,9 +5813,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1464)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1536)",
    "tor": "chatRepository.schichtKonvId",
-   "torOrt": "src/modules/chat/repository.js:1464",
+   "torOrt": "src/modules/chat/repository.js:1536",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6530,9 +6557,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1237)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1239)",
    "tor": "dokumentationRepository.archivListe",
-   "torOrt": "src/modules/dokumentation/repository.js:1237",
+   "torOrt": "src/modules/dokumentation/repository.js:1239",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6564,9 +6591,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1119)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1121)",
    "tor": "dokumentationRepository.fuerEmpfaenger",
-   "torOrt": "src/modules/dokumentation/repository.js:1119",
+   "torOrt": "src/modules/dokumentation/repository.js:1121",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6613,9 +6640,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:950)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:952)",
    "tor": "dokumentationRepository.regelnLesen",
-   "torOrt": "src/modules/dokumentation/repository.js:950",
+   "torOrt": "src/modules/dokumentation/repository.js:952",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6647,9 +6674,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:994)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:996)",
    "tor": "dokumentationRepository.zusammenstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:994",
+   "torOrt": "src/modules/dokumentation/repository.js:996",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7268,6 +7295,74 @@
    "text": "Le Master appelle la porte de lecture « fgVorschlagRepository.roh » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.bestaetigte#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.bestaetigte, src/modules/lohn/fuhrparkAbzug.js:70)",
+   "tor": "fuhrparkAbzugRepository.bestaetigte",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:70",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkAbzugRepository.bestaetigte"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « fuhrparkAbzugRepository.bestaetigte » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.uebersicht#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.uebersicht, src/modules/lohn/fuhrparkAbzug.js:62)",
+   "tor": "fuhrparkAbzugRepository.uebersicht",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:62",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkAbzugRepository.uebersicht"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « fuhrparkAbzugRepository.uebersicht » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|fuhrparkRepository.einstellungen#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -7276,9 +7371,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungen, src/modules/fuhrpark/repository.js:1639)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungen, src/modules/fuhrpark/repository.js:1740)",
    "tor": "fuhrparkRepository.einstellungen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1639",
+   "torOrt": "src/modules/fuhrpark/repository.js:1740",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7310,9 +7405,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.liste, src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.liste, src/modules/fuhrpark/repository.js:1739)",
    "tor": "fuhrparkRepository.liste",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1739",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7344,9 +7439,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.uebersicht, src/modules/fuhrpark/repository.js:1637)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.uebersicht, src/modules/fuhrpark/repository.js:1738)",
    "tor": "fuhrparkRepository.uebersicht",
-   "torOrt": "src/modules/fuhrpark/repository.js:1637",
+   "torOrt": "src/modules/fuhrpark/repository.js:1738",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7406,6 +7501,40 @@
    "text": "Le Master appelle la porte de lecture « funktionenRepository.fiche » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|gfLeitlinienRepository.lesen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#gfLeitlinienRepository.lesen, src/modules/koordination/gfLeitlinien.js:77)",
+   "tor": "gfLeitlinienRepository.lesen",
+   "torOrt": "src/modules/koordination/gfLeitlinien.js:77",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:gfLeitlinienRepository.lesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « gfLeitlinienRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|kanalRepository.list#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -7414,9 +7543,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kanalRepository.list, src/modules/ln/kanalRepository.js:43)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kanalRepository.list, src/modules/ln/kanalRepository.js:60)",
    "tor": "kanalRepository.list",
-   "torOrt": "src/modules/ln/kanalRepository.js:43",
+   "torOrt": "src/modules/ln/kanalRepository.js:60",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7448,9 +7577,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.dossierStand, src/lib/ketten/repository.js:1121)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.dossierStand, src/lib/ketten/repository.js:1123)",
    "tor": "kettenRepository.dossierStand",
-   "torOrt": "src/lib/ketten/repository.js:1121",
+   "torOrt": "src/lib/ketten/repository.js:1123",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7489,9 +7618,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.holen, src/lib/ketten/repository.js:613)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.holen, src/lib/ketten/repository.js:615)",
    "tor": "kettenRepository.holen",
-   "torOrt": "src/lib/ketten/repository.js:613",
+   "torOrt": "src/lib/ketten/repository.js:615",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7528,9 +7657,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.liste, src/lib/ketten/repository.js:608)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.liste, src/lib/ketten/repository.js:610)",
    "tor": "kettenRepository.liste",
-   "torOrt": "src/lib/ketten/repository.js:608",
+   "torOrt": "src/lib/ketten/repository.js:610",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7562,9 +7691,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.vorschau, src/lib/ketten/repository.js:624)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.vorschau, src/lib/ketten/repository.js:626)",
    "tor": "kettenRepository.vorschau",
-   "torOrt": "src/lib/ketten/repository.js:624",
+   "torOrt": "src/lib/ketten/repository.js:626",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7670,9 +7799,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#koordinationRepository.uebersicht, src/modules/koordination/repository.js:1995)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#koordinationRepository.uebersicht, src/modules/koordination/repository.js:1998)",
    "tor": "koordinationRepository.uebersicht",
-   "torOrt": "src/modules/koordination/repository.js:1995",
+   "torOrt": "src/modules/koordination/repository.js:1998",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7709,9 +7838,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuche, src/modules/kraftstoff/repository.js:2975)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuche, src/modules/kraftstoff/repository.js:3169)",
    "tor": "kraftstoffRepository.doppelVersuche",
-   "torOrt": "src/modules/kraftstoff/repository.js:2975",
+   "torOrt": "src/modules/kraftstoff/repository.js:3169",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7743,9 +7872,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.fahrzeuge, src/modules/kraftstoff/repository.js:2748)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.fahrzeuge, src/modules/kraftstoff/repository.js:2935)",
    "tor": "kraftstoffRepository.fahrzeuge",
-   "torOrt": "src/modules/kraftstoff/repository.js:2748",
+   "torOrt": "src/modules/kraftstoff/repository.js:2935",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7777,9 +7906,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.leitstand, src/modules/kraftstoff/repository.js:2757)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.leitstand, src/modules/kraftstoff/repository.js:2944)",
    "tor": "kraftstoffRepository.leitstand",
-   "torOrt": "src/modules/kraftstoff/repository.js:2757",
+   "torOrt": "src/modules/kraftstoff/repository.js:2944",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7811,9 +7940,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzuege, src/modules/kraftstoff/repository.js:2971)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzuege, src/modules/kraftstoff/repository.js:3165)",
    "tor": "kraftstoffRepository.lohnabzuege",
-   "torOrt": "src/modules/kraftstoff/repository.js:2971",
+   "torOrt": "src/modules/kraftstoff/repository.js:3165",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7847,9 +7976,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegPapierkorb, src/modules/kraftstoff/repository.js:2745)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegPapierkorb, src/modules/kraftstoff/repository.js:2932)",
    "tor": "kraftstoffRepository.tankbelegPapierkorb",
-   "torOrt": "src/modules/kraftstoff/repository.js:2745",
+   "torOrt": "src/modules/kraftstoff/repository.js:2932",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7881,9 +8010,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.uebersicht, src/modules/kraftstoff/repository.js:2669)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.uebersicht, src/modules/kraftstoff/repository.js:2856)",
    "tor": "kraftstoffRepository.uebersicht",
-   "torOrt": "src/modules/kraftstoff/repository.js:2669",
+   "torOrt": "src/modules/kraftstoff/repository.js:2856",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7917,9 +8046,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegeln, src/modules/kraftstoff/repository.js:2956)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegeln, src/modules/kraftstoff/repository.js:3148)",
    "tor": "kraftstoffRepository.verbrauchRegeln",
-   "torOrt": "src/modules/kraftstoff/repository.js:2956",
+   "torOrt": "src/modules/kraftstoff/repository.js:3148",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7943,6 +8072,40 @@
    "text": "Le Master appelle la porte de lecture « kraftstoffRepository.verbrauchRegeln » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|kraftstoffRepository.wochenArchiv#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenArchiv, src/modules/kraftstoff/repository.js:3157)",
+   "tor": "kraftstoffRepository.wochenArchiv",
+   "torOrt": "src/modules/kraftstoff/repository.js:3157",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:kraftstoffRepository.wochenArchiv"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « kraftstoffRepository.wochenArchiv » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|kraftstoffRepository.wochenBuch#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -7951,9 +8114,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenBuch, src/modules/kraftstoff/repository.js:2962)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenBuch, src/modules/kraftstoff/repository.js:3154)",
    "tor": "kraftstoffRepository.wochenBuch",
-   "torOrt": "src/modules/kraftstoff/repository.js:2962",
+   "torOrt": "src/modules/kraftstoff/repository.js:3154",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8129,9 +8292,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.list, src/modules/ln/dossierRepository.js:120)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.list, src/modules/ln/dossierRepository.js:145)",
    "tor": "lnDossierRepository.list",
-   "torOrt": "src/modules/ln/dossierRepository.js:120",
+   "torOrt": "src/modules/ln/dossierRepository.js:145",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8153,6 +8316,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « lnDossierRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|lnDossierRepository.monatSperre#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.monatSperre, src/modules/ln/dossierRepository.js:147)",
+   "tor": "lnDossierRepository.monatSperre",
+   "torOrt": "src/modules/ln/dossierRepository.js:147",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:lnDossierRepository.monatSperre"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « lnDossierRepository.monatSperre » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|lnManagementRepository.list#kontrolle",
@@ -8361,6 +8558,40 @@
    "text": "Le Master appelle la porte de lecture « lnRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|lohnEinstellungenRepository.alle#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnEinstellungenRepository.alle, src/modules/lohn/einstellungen/repository.js:36)",
+   "tor": "lohnEinstellungenRepository.alle",
+   "torOrt": "src/modules/lohn/einstellungen/repository.js:36",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:lohnEinstellungenRepository.alle"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « lohnEinstellungenRepository.alle » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|lohnExportRepository.liste#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -8369,9 +8600,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnExportRepository.liste, src/modules/dateien/lohnexport.js:336)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnExportRepository.liste, src/modules/dateien/lohnexport.js:383)",
    "tor": "lohnExportRepository.liste",
-   "torOrt": "src/modules/dateien/lohnexport.js:336",
+   "torOrt": "src/modules/dateien/lohnexport.js:383",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8471,9 +8702,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:519)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:524)",
    "tor": "lohnRepository.dokumentSperre",
-   "torOrt": "src/modules/lohn/repository.js:519",
+   "torOrt": "src/modules/lohn/repository.js:524",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8509,9 +8740,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:484)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:489)",
    "tor": "lohnRepository.freigaben",
-   "torOrt": "src/modules/lohn/repository.js:484",
+   "torOrt": "src/modules/lohn/repository.js:489",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8543,9 +8774,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:493)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:498)",
    "tor": "lohnRepository.freigabeSperre",
-   "torOrt": "src/modules/lohn/repository.js:493",
+   "torOrt": "src/modules/lohn/repository.js:498",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8582,9 +8813,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:548)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:553)",
    "tor": "lohnRepository.klaerungSperre",
-   "torOrt": "src/modules/lohn/repository.js:548",
+   "torOrt": "src/modules/lohn/repository.js:553",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8621,9 +8852,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:853)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:857)",
    "tor": "lohnRepository.konditionen",
-   "torOrt": "src/modules/lohn/repository.js:853",
+   "torOrt": "src/modules/lohn/repository.js:857",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8655,9 +8886,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:481)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:486)",
    "tor": "lohnRepository.konfig",
-   "torOrt": "src/modules/lohn/repository.js:481",
+   "torOrt": "src/modules/lohn/repository.js:486",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8689,9 +8920,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:566)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:571)",
    "tor": "lohnRepository.ohneSatzSperre",
-   "torOrt": "src/modules/lohn/repository.js:566",
+   "torOrt": "src/modules/lohn/repository.js:571",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8758,40 +8989,6 @@
    "text": "Le Master appelle la porte de lecture « lohnSammelRepository.sammelPruefen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
-   "id": "2026-12-02|master|lesung|lohnSammelRepository.sammelZuruecknehmen#kontrolle",
-   "tag": "2026-12-02",
-   "uhr": "2026-12-02T23:50",
-   "akteur": {
-    "profil": "master",
-    "konto": "p-rolle-master"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnSammelRepository.sammelZuruecknehmen, src/modules/lohn/sammelfreigabe.js:257)",
-   "tor": "lohnSammelRepository.sammelZuruecknehmen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:257",
-   "lesung": true,
-   "eingabe": {
-    "lesung": []
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [],
-   "kontrollen": [],
-   "pruefungen": [],
-   "deckt": [
-    "tor:lohnSammelRepository.sammelZuruecknehmen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
-   },
-   "text": "Le Master appelle la porte de lecture « lohnSammelRepository.sammelZuruecknehmen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
-  },
-  {
    "id": "2026-12-02|master|lesung|materialRepository.uebersicht#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -8800,9 +8997,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2730)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2897)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2730",
+   "torOrt": "src/modules/material/repository.js:2897",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8939,6 +9136,40 @@
    "text": "Le Master appelle la porte de lecture « nachfassenRepository.regardJe » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|nachtragTerrainRepository.mehrleistungen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungen, src/modules/projekte/nachtragTerrainRepository.js:43)",
+   "tor": "nachtragTerrainRepository.mehrleistungen",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:43",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:nachtragTerrainRepository.mehrleistungen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « nachtragTerrainRepository.mehrleistungen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|nichtkonformitaetenRepository.liste#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -8981,9 +9212,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.meineStellungnahmen, src/modules/notation/repository.js:1129)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.meineStellungnahmen, src/modules/notation/repository.js:1158)",
    "tor": "notationRepository.meineStellungnahmen",
-   "torOrt": "src/modules/notation/repository.js:1129",
+   "torOrt": "src/modules/notation/repository.js:1158",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9017,9 +9248,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.regelnVerlauf, src/modules/notation/repository.js:1103)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.regelnVerlauf, src/modules/notation/repository.js:1131)",
    "tor": "notationRepository.regelnVerlauf",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1131",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9053,9 +9284,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.uebersicht, src/modules/notation/repository.js:1100)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.uebersicht, src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.uebersicht",
-   "torOrt": "src/modules/notation/repository.js:1100",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9087,9 +9318,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2072)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2115)",
    "tor": "notificationsRepository.hatPushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2072",
+   "torOrt": "src/modules/notifications/repository.js:2115",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9123,9 +9354,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2074)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2117)",
    "tor": "notificationsRepository.istPushKetteBereit",
-   "torOrt": "src/modules/notifications/repository.js:2074",
+   "torOrt": "src/modules/notifications/repository.js:2117",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9157,9 +9388,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1913)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1956)",
    "tor": "notificationsRepository.list",
-   "torOrt": "src/modules/notifications/repository.js:1913",
+   "torOrt": "src/modules/notifications/repository.js:1956",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9196,9 +9427,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:2002)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:2045)",
    "tor": "notificationsRepository.meldungenVomTyp",
-   "torOrt": "src/modules/notifications/repository.js:2002",
+   "torOrt": "src/modules/notifications/repository.js:2045",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9232,9 +9463,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.listWeeks, src/data/repositories/planung.js:1152)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.listWeeks, src/data/repositories/planung.js:1155)",
    "tor": "planungRepository.listWeeks",
-   "torOrt": "src/data/repositories/planung.js:1152",
+   "torOrt": "src/data/repositories/planung.js:1155",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9266,9 +9497,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.offeneKonflikte, src/data/repositories/planung.js:991)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.offeneKonflikte, src/data/repositories/planung.js:994)",
    "tor": "planungRepository.offeneKonflikte",
-   "torOrt": "src/data/repositories/planung.js:991",
+   "torOrt": "src/data/repositories/planung.js:994",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9302,9 +9533,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.praesenzLesen, src/data/repositories/planung.js:1117)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#planungRepository.praesenzLesen, src/data/repositories/planung.js:1120)",
    "tor": "planungRepository.praesenzLesen",
-   "torOrt": "src/data/repositories/planung.js:1117",
+   "torOrt": "src/data/repositories/planung.js:1120",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9374,9 +9605,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:605)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:617)",
    "tor": "projekteRepository.kataloge",
-   "torOrt": "src/modules/projekte/repository.js:605",
+   "torOrt": "src/modules/projekte/repository.js:617",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9408,9 +9639,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.liste, src/modules/projekte/repository.js:321)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.liste, src/modules/projekte/repository.js:326)",
    "tor": "projekteRepository.liste",
-   "torOrt": "src/modules/projekte/repository.js:321",
+   "torOrt": "src/modules/projekte/repository.js:326",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9442,9 +9673,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:620)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:632)",
    "tor": "projekteRepository.nachtraege",
-   "torOrt": "src/modules/projekte/repository.js:620",
+   "torOrt": "src/modules/projekte/repository.js:632",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9466,6 +9697,108 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « projekteRepository.nachtraege » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|projektierungRepository.auflisten#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.auflisten, src/modules/projektierung/repository.js:279)",
+   "tor": "projektierungRepository.auflisten",
+   "torOrt": "src/modules/projektierung/repository.js:279",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:projektierungRepository.auflisten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « projektierungRepository.auflisten » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|projektierungRepository.laden#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.laden, src/modules/projektierung/repository.js:287)",
+   "tor": "projektierungRepository.laden",
+   "torOrt": "src/modules/projektierung/repository.js:287",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:projektierungRepository.laden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « projektierungRepository.laden » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|projektierungRepository.regelwerkLesen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.regelwerkLesen, src/modules/projektierung/repository.js:298)",
+   "tor": "projektierungRepository.regelwerkLesen",
+   "torOrt": "src/modules/projektierung/repository.js:298",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:projektierungRepository.regelwerkLesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « projektierungRepository.regelwerkLesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|qmFreigabeRepository.liste#kontrolle",
@@ -9510,9 +9843,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:174)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:178)",
    "tor": "rechnungRepository.list",
-   "torOrt": "src/modules/ln/rechnungRepository.js:174",
+   "torOrt": "src/modules/ln/rechnungRepository.js:178",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9536,6 +9869,40 @@
    "text": "Le Master appelle la porte de lecture « rechnungRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|rueckRepository.offeneFaelleAlle#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.offeneFaelleAlle, src/modules/bestaetigung/repository.js:662)",
+   "tor": "rueckRepository.offeneFaelleAlle",
+   "torOrt": "src/modules/bestaetigung/repository.js:662",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:rueckRepository.offeneFaelleAlle"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « rueckRepository.offeneFaelleAlle » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|rueckRepository.uebersicht#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -9544,9 +9911,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:626)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:664)",
    "tor": "rueckRepository.uebersicht",
-   "torOrt": "src/modules/bestaetigung/repository.js:626",
+   "torOrt": "src/modules/bestaetigung/repository.js:664",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9614,9 +9981,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.papierkorb, src/modules/antraege/repository.js:1764)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.papierkorb, src/modules/antraege/repository.js:1769)",
    "tor": "sonstigeAntraegeRepository.papierkorb",
-   "torOrt": "src/modules/antraege/repository.js:1764",
+   "torOrt": "src/modules/antraege/repository.js:1769",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9648,9 +10015,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.uebersicht, src/modules/antraege/repository.js:1751)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.uebersicht, src/modules/antraege/repository.js:1756)",
    "tor": "sonstigeAntraegeRepository.uebersicht",
-   "torOrt": "src/modules/antraege/repository.js:1751",
+   "torOrt": "src/modules/antraege/repository.js:1756",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9823,9 +10190,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.lesen, src/modules/unterkunft/repository.js:2293)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.lesen, src/modules/unterkunft/repository.js:2388)",
    "tor": "unterkunftEntscheidungRegelnRepository.lesen",
-   "torOrt": "src/modules/unterkunft/repository.js:2293",
+   "torOrt": "src/modules/unterkunft/repository.js:2388",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9849,6 +10216,40 @@
    "text": "Le Master appelle la porte de lecture « unterkunftEntscheidungRegelnRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|unterkunftEntscheidungRepository.beides#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.beides, src/modules/unterkunft/repository.js:2086)",
+   "tor": "unterkunftEntscheidungRepository.beides",
+   "torOrt": "src/modules/unterkunft/repository.js:2086",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:unterkunftEntscheidungRepository.beides"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « unterkunftEntscheidungRepository.beides » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|unterkunftEntscheidungRepository.kandidatenListe#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -9857,9 +10258,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatenListe, src/modules/unterkunft/repository.js:1999)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatenListe, src/modules/unterkunft/repository.js:2094)",
    "tor": "unterkunftEntscheidungRepository.kandidatenListe",
-   "torOrt": "src/modules/unterkunft/repository.js:1999",
+   "torOrt": "src/modules/unterkunft/repository.js:2094",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9891,9 +10292,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.liste, src/modules/unterkunft/repository.js:1992)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.liste, src/modules/unterkunft/repository.js:2077)",
    "tor": "unterkunftEntscheidungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1992",
+   "torOrt": "src/modules/unterkunft/repository.js:2077",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9925,9 +10326,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRegelnRepository.lesen, src/modules/unterkunft/repository.js:1906)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRegelnRepository.lesen, src/modules/unterkunft/repository.js:1991)",
    "tor": "unterkunftRegelnRepository.lesen",
-   "torOrt": "src/modules/unterkunft/repository.js:1906",
+   "torOrt": "src/modules/unterkunft/repository.js:1991",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9959,9 +10360,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRepository.liste, src/modules/unterkunft/repository.js:93)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRepository.liste, src/modules/unterkunft/repository.js:142)",
    "tor": "unterkunftRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:93",
+   "torOrt": "src/modules/unterkunft/repository.js:142",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9993,9 +10394,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftVertragRepository.liste, src/modules/unterkunft/repository.js:1425)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftVertragRepository.liste, src/modules/unterkunft/repository.js:1507)",
    "tor": "unterkunftVertragRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1425",
+   "torOrt": "src/modules/unterkunft/repository.js:1507",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10027,9 +10428,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZahlungRepository.liste, src/modules/unterkunft/repository.js:1637)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZahlungRepository.liste, src/modules/unterkunft/repository.js:1721)",
    "tor": "unterkunftZahlungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1637",
+   "torOrt": "src/modules/unterkunft/repository.js:1721",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10061,9 +10462,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.liste, src/modules/unterkunft/repository.js:1209)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.liste, src/modules/unterkunft/repository.js:1284)",
    "tor": "unterkunftZuordnungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1209",
+   "torOrt": "src/modules/unterkunft/repository.js:1284",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10085,6 +10486,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « unterkunftZuordnungRepository.liste » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|urlaubKuerzungRepository.liste#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#urlaubKuerzungRepository.liste, src/modules/lohn/urlaubKuerzungRepository.js:35)",
+   "tor": "urlaubKuerzungRepository.liste",
+   "torOrt": "src/modules/lohn/urlaubKuerzungRepository.js:35",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:urlaubKuerzungRepository.liste"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « urlaubKuerzungRepository.liste » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|verwaltungRepository.einsatzFreigaben#kontrolle",
@@ -10153,6 +10588,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « verwaltungRepository.uebersicht » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|vorhersageRepository.liste#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#vorhersageRepository.liste, src/modules/zwillingRegler/verhalten/vorhersageRepository.js:31)",
+   "tor": "vorhersageRepository.liste",
+   "torOrt": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:31",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:vorhersageRepository.liste"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « vorhersageRepository.liste » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|wirtschaftRegelnRepository.lesen#kontrolle",
@@ -10231,9 +10700,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#zeitbefundRepository.list, src/modules/zeitbefund/repository.js:311)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#zeitbefundRepository.list, src/modules/zeitbefund/repository.js:336)",
    "tor": "zeitbefundRepository.list",
-   "torOrt": "src/modules/zeitbefund/repository.js:311",
+   "torOrt": "src/modules/zeitbefund/repository.js:336",
    "lesung": true,
    "eingabe": {
     "lesung": []

@@ -1,5 +1,5 @@
 // ============================================================
-//  TUTORIAL INTÉGRÉ · LE BANC DU LOT K16, PHASE 1. (Ordre de Wilfrid du
+//  TUTORIAL INTÉGRÉ · LE BANC DU LOT K16, PHASE 1. (Ordre de Proprietaire du
 //  12.10.2026 ; concept docs/KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md,
 //  section 8 ; inventaire docs/AUTOPILOT/VT2609/LAUF-4/TUTORIAL-INVENTAR.json.)
 //
@@ -21,14 +21,14 @@
 //     « 0 » le ferme ; l'amorce se montre sur chaque écran, avec ou sans
 //     chapitre (rendu au banc par renderToStaticMarkup), et ses classes sont
 //     DÉCLARÉES dans la feuille. (Phase 1 : fermé, la chaîne vide ; l'ordre
-//     de Wilfrid du 05.11 l'a ouvert.)
+//     de Proprietaire du 05.11 l'a ouvert.)
 //
 //  Et le garde-fou du banc des cinq langues tient : l'amorce vit HORS de
 //  src/modules/tutorial (ses trois joueurs y sont figés), le banc le relit.
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { MA_TABS } from "../../../modules/notifications/maZiel.js";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { createElement } from "react";
@@ -104,7 +104,7 @@ describe("K16 ② · aucun chapitre orphelin dans les registres dérivés", () =
     expect(ids.sort()).toEqual(alle.map((k) => k.id).sort());
     for (const s of Object.keys(reg)) expect(reg[s].length, s).toBeGreaterThan(0);
   });
-  it("module → chapitres couvre les 82 aussi (l'unité d'organisation de Wilfrid)", () => {
+  it("module → chapitres couvre les 82 aussi (l'unité d'organisation de Proprietaire)", () => {
     const ids = Object.values(modulRegister()).flat();
     expect(ids.sort()).toEqual(alle.map((k) => k.id).sort());
   });

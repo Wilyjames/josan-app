@@ -80,14 +80,14 @@ const essaie = async (f) => { try { return { ok: await f() }; } catch (e) { retu
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   vi.useFakeTimers();
-  setVerlaufAkteur({ name: "VT2609 Master · Wilfrid Nya", drole: "master" });
+  setVerlaufAkteur({ name: "VT2609 Master · Proprietaire", drole: "master" });
 });
 afterEach(() => vi.useRealTimers());
 
 describe("LAUF 4 · GS-0 · D2 ⑤ un tirage sans chiffre et le groupe des artefacts se défait", () => {
   it("① LA PORTE EST GARDÉE : deux appels EN VOL ne ferment pas deux fois", async () => {
     vi.setSystemTime(new Date(2026, 11, 6, 9, 0));
-    const geste = { monat: "2026-11", schnappschuss: {}, akteur: "Wilfrid Nya", rolle: "master", notiz: "LAUF 4" };
+    const geste = { monat: "2026-11", schnappschuss: {}, akteur: "Proprietaire", rolle: "master", notiz: "LAUF 4" };
     const [a, b] = await Promise.all([
       essaie(() => abschlussRepository.schliessen({ ...geste })),
       essaie(() => abschlussRepository.schliessen({ ...geste })),

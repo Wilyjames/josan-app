@@ -721,14 +721,14 @@ export function ficheGleich(a, b) {
  *
  *  PAR LA FONCTION SERVEUR, PAS PAR UN `select`. `mitarbeiter` est lisible
  *  colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version`
- *  n'y sont pas (relevé de Wilfrid au staging, 10.10 : « mitarbeiter
+ *  n'y sont pas (relevé de Proprietaire au staging, 10.10 : « mitarbeiter
  *  permission denied »). `stammdaten_fichen_lesen` (migration 20261010140000)
  *  rend la fiche entière à qui peut l'écrire, et refuse les autres
  *  (`code = "kein_recht"`). Jette en cas d'erreur. */
 export async function fichenZeilenLesen(refs) {
   const liste = refs == null ? null : [...new Set(refs.map(String))];
   if (liste && !liste.length) return new Map();
-  const supabase = await sb();
+  fix403Tor.stammdatenFichen(); const supabase = await sb();   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
   const { data, error } = await supabase.rpc("stammdaten_fichen_lesen", { p_refs: liste });
   if (error) {
     const e = new Error("stammdaten_fichen_lesen: " + error.message);
@@ -838,3 +838,4 @@ async function alleZeilenLesen(tabelle, spalten) {
     if (seite.length < SEITE) return aus;
   }
 }
+import { fix403Tor } from "../../lib/fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne du haut ne bouge)

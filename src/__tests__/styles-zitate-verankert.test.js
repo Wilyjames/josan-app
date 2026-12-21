@@ -25,7 +25,7 @@
  *  - tu as ajouté une citation neuve → gèle son entrée dans TRACES (clause ③).
  */
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 
 export function zitatTient(lignesStyles, citee, jeton) {
@@ -76,13 +76,13 @@ export const TRACES = Object.freeze([
     "citant": "src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx",
     "ligneCitante": 310,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx",
     "ligneCitante": 143,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/ln/__tests__/agenten-bauE-kachel-mehrerloes.test.js",
@@ -136,7 +136,7 @@ export const TRACES = Object.freeze([
     "citant": "src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx",
     "ligneCitante": 259,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/diagnose/components/DiagnoseView.jsx",

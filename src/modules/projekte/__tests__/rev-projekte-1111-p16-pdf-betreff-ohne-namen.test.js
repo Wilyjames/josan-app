@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE PROJEKTE — P-16 (décision de l'audit, TRANCHÉE selon la
-//  recommandation la plus prudente, délégation de Wilfrid du 10.11).
+//  recommandation la plus prudente, délégation de Proprietaire du 10.11).
 //  Un candidat Zeitraum / Ausfall porte « 2026-11-03 · Baustelle · Nom du
 //  salarié — … » : ce Betreff partait tel quel dans le PDF remis au Kunde.
 //  Au Kunde : « 03.11.2026 · Baustelle — … », sans le nom. Le Betreff

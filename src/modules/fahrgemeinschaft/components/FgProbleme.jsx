@@ -3,13 +3,13 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState } from "react"; import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // n°606 d3-23 : clé fahrgemeinschaft:geklaert_id_1123
 
 const TYP_WORT = {
   fahrer_ausgefallen: "Fahrer ausgefallen", fahrzeug_problem: "Fahrzeug-Problem",
@@ -22,13 +22,13 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   // BUGS-947 S131-5 / S131-7 : le droit se juge avec la SURCHARGE, comme chez
   // le parent. Sans `schreibRechte`, un droit retire dans les Stammdaten
   // laissait l ecran ouvrir et rouvrir des cas.
-  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte); let geklaertIdAn = false; try { geklaertIdAn = schalterAn("fahrgemeinschaft:geklaert_id_1123") === true; } catch { geklaertIdAn = false; }   // n°606 d3-23 : AUS = la ligne sans id, comme avant
   const offen = probleme.filter((p) => p.status === "offen");
-  const geklaert = probleme.filter((p) => p.status !== "offen");
+  const geklaert = probleme.filter((p) => p.status !== "offen"); const [alleGeklaert, setAlleGeklaert] = useState(false);   /* BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable */
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
   const klaeren = async (p) => {
-    const a = await frage({ titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
+    const a = await frage({ gefahr: false, titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
       eingabe: { label: tt("Lösung"), pflicht: true }, okLabel: tt("Geklärt") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -39,7 +39,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   };
 
   const wiederOeffnen = async (p) => {
-    const a = await frage({ titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
+    const a = await frage({ gefahr: false, titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wieder öffnen") });
     if (!a || !a.ok || !String(a.text).trim()) return;
     try {
@@ -98,8 +98,8 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               maison a sa graphie nommée pour « rangé, encore lisible » —
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
-          {geklaert.slice(-8).reverse().map((p) => (
-            <div key={p.id} className="drow dim">
+          {geklaert.length > 8 && <button className="linkbtn no-print" data-anker="fg-problem-alle-geklaert" onClick={() => setAlleGeklaert((x) => !x)}>{alleGeklaert ? tt("nur die letzten 8 zeigen") : `${tt("alle geklärten Fälle zeigen")} (${geklaert.length})`}</button>}{(alleGeklaert ? geklaert : geklaert.slice(-8)).slice().reverse().map((p) => (
+            <div key={p.id} className="drow dim" data-id={geklaertIdAn ? p.id : undefined}>
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&

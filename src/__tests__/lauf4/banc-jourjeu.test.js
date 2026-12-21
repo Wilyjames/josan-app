@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · PHASE C · LE JEU DES JOURS AU BANC (ordre de Wilfrid, 12.10.2026).
+//  LAUF 4 · PHASE C · LE JEU DES JOURS AU BANC (ordre de Proprietaire, 12.10.2026).
 //
 //  Un jour par processus, sur ordre de l'état du test : la clause 285 veut que
 //  la RAM d'un jour reparte avec lui, et la leçon R17 de M7 veut une horloge

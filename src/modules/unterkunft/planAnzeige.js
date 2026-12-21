@@ -1,7 +1,7 @@
 // ============================================================
 //  TRAIN 7 · lot unterkunft-sichtbar — CE QUE LE PLAN MONTRE DE LA 🏠.
 //
-//  23.10.2026 · Wilfrid, capture du Wochenplan mobile à l'appui :
+//  23.10.2026 · Proprietaire, capture du Wochenplan mobile à l'appui :
 //  « Sur le planning ça doit être mieux visible quand on setzen le
 //  unterkunft à un mitarbeiter... j'ai l'impression que le niveau
 //  unterkunft ne fonctionne toujours pas... ça doit être bien visuel. »
@@ -54,7 +54,7 @@ export function ukKurzName(name, max = 14) {
  */
 export function ukPlanAnzeige(stufe, uh, t = tt) {
   // ============================================================
-  //  24.10.2026 · Wilfrid, capture de la PRODUCTION à l'appui (la KW 44
+  //  24.10.2026 · Proprietaire, capture de la PRODUCTION à l'appui (la KW 44
   //  venait d'être posée : chaque nom planifié portait une maison rouge) :
   //  « le signal là ne doit être là que si le unterkunft a été attribué
   //  manuellement à un mitarbeiter par le einsatzleiter... déjà le signe

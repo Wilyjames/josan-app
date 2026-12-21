@@ -1,5 +1,5 @@
 // ============================================================
-//  Clause 311 (mesure de Wilfrid sur son téléphone, production, 01.10.2026) —
+//  Clause 311 (mesure de Proprietaire sur son téléphone, production, 01.10.2026) —
 //  « Team des Tages » débordait à gauche, mots coupés, colonne Buchstabe hors
 //  champ : la règle générale `.tbl-wrap table{min-width:max-content}` sous
 //  760 px, dans une modale de 375 px. Sous 760 px, les trois tableaux du

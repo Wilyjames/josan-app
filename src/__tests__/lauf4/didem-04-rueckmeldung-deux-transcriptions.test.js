@@ -23,7 +23,7 @@
 //  la même parole, et chacune se laisse valider — la maison croit avoir reçu
 //  deux réponses d'un homme qui n'a parlé qu'une fois.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend la clef de l'envoi (`src/modules/bestaetigung/repository.js:514`) et rend
 //  ce qui est déjà fait quand la clef a déjà été vue — sans erreur rendue à
@@ -96,7 +96,7 @@ describe(`LAUF 4 · D-IDEM ④ · ${PORTE} — une parole transcrite deux fois f
   it("⑦ ET LA PORTE REND TOUJOURS LE RETOUR QUI EST AU MAGASIN — c'est ce qui sauve la chaîne `erfasse → validiere`", async () => {
     // LA QUESTION QUE CETTE CLAUSE FERME. L'écran de l'Einsatzleitung
     // (`bestaetigung/components/UnbestaetigtBoard.jsx`) transcrit PUIS valide
-    // dans la foulée (décision de Wilfrid du 12.10). Il validait avec l'id de
+    // dans la foulée (décision de Proprietaire du 12.10). Il validait avec l'id de
     // l'objet qu'il venait de FABRIQUER — or `neueRueckmeldung` frappe un id
     // neuf à chaque appel. Sur un envoi rejoué, la porte dédoublonne et rend
     // le PREMIER retour : l'id local ne désigne alors RIEN qui soit rangé, et

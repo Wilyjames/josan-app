@@ -21,7 +21,7 @@ Plan : `docs/TEST-FINAL/00-INDEX.md` (21 chaînes) · Résultats :
 `docs/TEST-FINAL/RESULTATS.md`, scénario par scénario, mesure avant/après.
 
 **L'accès navigateur, à chaque reprise :** l'app exige e-mail + mot de passe,
-que je ne saisis pas. Wilfrid ouvre la session **Disposition** dans le panneau
+que je ne saisis pas. Proprietaire ouvre la session **Disposition** dans le panneau
 Browser ; de là, **🔑 → « Profil wechseln »** donne les 14 profils Dispo sans
 mot de passe, et la liste « MITARBEITER-ANSICHT » de la barre latérale donne
 tous les Mitarbeiter. Une session fraîche repart sur l'écran de connexion : le

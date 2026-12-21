@@ -3,7 +3,7 @@ import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orak
 //  SIM5 · BLANC-O2-X18-ZUSCHLAG-01 — LES MAJORATIONS D'UNE NUIT DE
 //  CHANGEMENT D'HEURE SE COMPTENT EN MINUTES VÉCUES.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 à 22 h 20 (« decide tt selon tn
+//  DÉCISION DE PROPRIETAIRE, 21.10.2026 à 22 h 20 (« decide tt selon tn
 //  vorschlag », CONSIGNES-SIM5.md § 0 bis) : la boucle du Wortlaut 455 se
 //  réécrit pour que les majorations de la nuit du changement d'heure se
 //  comptent EXACTES — **et l'attribution du JOUR ne change pas**.
@@ -43,6 +43,8 @@ import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orak
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { zuschlaegeFuer, netMinutes, ZUSCHLAG_DEF } from "../lohn.js";
+// Le banc veut TZ=Europe/Berlin (sa garde le dit) : les minutes vécues du changement d'heure n'existent qu'à Berlin. Aucun calcul touché. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const SD = { zuschlaege: ZUSCHLAG_DEF };
 const TAUX = 20;

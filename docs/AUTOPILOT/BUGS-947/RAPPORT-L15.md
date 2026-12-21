@@ -18,7 +18,7 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | Lint du depot | 22 problemes, contre **23 sur la base intouchee** (j en ai retire un, aucun n est dans mes fichiers) |
 | Seuils ou plafonds deplaces | **AUCUN**, nulle part. Un seul aurait du bouger : il est nomme plus bas et laisse intact. |
 
-## CE QUE WILFRID DOIT JOUER LUI-MEME
+## CE QUE PROPRIETAIRE DOIT JOUER LUI-MEME
 
 > ### 16.10, EN FIN DE JOURNEE — CE CHAPITRE EST DEPASSE PAR LES FAITS, ET C EST UNE BONNE NOUVELLE
 >
@@ -256,7 +256,7 @@ les lance pas : la borne est la consigne, pas la prudence.**
 > ~16h00 -> 17h22 (heure de Berlin) — la PROD a subi des vagues de latence
 >   REST declare UNHEALTHY, timeouts de 15-20 s, « Keine Verbindung » chez les
 >   utilisateurs. PostgREST relance ; puis l instance passee de MICRO a SMALL
->   sur le bestaetigung explicite de Wilfrid (une a deux minutes de coupure,
+>   sur le bestaetigung explicite de Proprietaire (une a deux minutes de coupure,
 >   la coupure ATTENDUE de la bascule). PROD SEULE — le staging reste Micro.
 >   FERMEE a 17h22 : cinq services sains, REST en 0,4-0,8 s.
 > ```
@@ -696,7 +696,7 @@ et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
   cet ordre... ». La parade, pour les lots suivants : **toujours
   `git commit -F -` avec un here-document QUOTE** (`<<'MSG'`), jamais `-m`
   entre guillemets doubles. Le fond du constat, lui, est intact au chapitre
-  « CE QUE WILFRID DOIT JOUER LUI-MEME », qui est le texte que Wilfrid lit.
+  « CE QUE PROPRIETAIRE DOIT JOUER LUI-MEME », qui est le texte que Proprietaire lit.
 - **`FAELLE_KEY` nomme DEUX cles differentes** dans deux modules. Toute
   derivation de la matrice doit resoudre les constantes **par fichier**, en
   suivant les imports. `_matrix-aus-dem-code.js` le fait ; une table globale
@@ -1273,7 +1273,7 @@ chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 
 Arrive de L11 par la coordination le 16.10, apres la fusion des seize lots. Sur
 l arbre fondu, `anschlaegeRepository.erstellen` IDEMPOTENCE tombait a `ohne` /
-`I0`, alors que la porte porte la garde de Wilfrid du 15.10 (forme (a),
+`I0`, alors que la porte porte la garde de Proprietaire du 15.10 (forme (a),
 `clientRequestId` frappee par l appelant). L alternative posee par la fenetre :
 « soit le critere ne voit plus une clef REELLE, soit la composition a casse le
 corps ».
@@ -1318,7 +1318,7 @@ pour la porte de L11 :
 
 **SANS CLEF, DEUX ANNONCES POUR UN CLIC.** Mesure, pas lecture.
 
-**La faute exacte de mon verdict.** La garde de Wilfrid est **CONDITIONNELLE A
+**La faute exacte de mon verdict.** La garde de Proprietaire est **CONDITIONNELLE A
 LA COOPERATION DE L APPELANT** : `clientRequestId = null` par defaut, et
 `const gleicherRuf = ruf && ...find(...)`. Pas de clef, pas de garde. Or le
 danger que ⑧ surveille est le DOUBLE CLIC — precisement le cas ou personne ne
@@ -1601,7 +1601,7 @@ grosse.
 
 Constat de **L07**, et il l a mesure par EXECUTION — il a envoye le second clic
 pour de vrai sur six portes de `fuhrpark`/`fahrgemeinschaft`. **Posee sur
-l accord explicite de Wilfrid**, et il le fallait : c est la seule correction de
+l accord explicite de Proprietaire**, et il le fallait : c est la seule correction de
 ce lot qui **ABAISSE** un compte de rouges, et c est la direction dont l erreur
 se paie en defaut vivant.
 
@@ -2153,7 +2153,7 @@ Les onze controles parlent tous du droit et du refus ; une porte sans garde
 n a pas de refus a produire. Deux reponses sont defendables — lui donner une
 garde (c est corriger l app), ou donner au generateur une forme d essai pour
 « ecrit sans garde » (c est corriger la campagne) — et c est une decision de
-Wilfrid, pas un trou que je comble en remplissant une table de FAITS.
+Proprietaire, pas un trou que je comble en remplissant une table de FAITS.
 
 ### Ce qui est deja ferme de mon cote
 
@@ -2164,11 +2164,11 @@ Wilfrid, pas un trou que je comble en remplissant une table de FAITS.
 ## « DONNE-LEUR UNE GARDE » : LES VINGT-SIX, ET POURQUOI DEUX SEULEMENT SONT SANS DISCUSSION
 
 La reponse a ma question est arrivee par la coordination, qui relaie la
-fenetre, qui relaie Wilfrid : **« Oui, donne-leur une garde : une porte qui
+fenetre, qui relaie Proprietaire : **« Oui, donne-leur une garde : une porte qui
 ecrit demande un droit. »** C est « corriger l application », pas l instrument.
 
 **Je l enregistre avec sa chaine : DEUX RELAIS entre lui et moi**, et ce n est
-donc pas Wilfrid me parlant. La coordination le dit elle-meme et me laisse le
+donc pas Proprietaire me parlant. La coordination le dit elle-meme et me laisse le
 choix de demander le mot directement. Je ne le demande pas, pour une raison
 precise : **rien n est a poser avant le train 2**, et ce chapitre n est pas une
 pose. Il ne fait que ce que personne ne m a demande et que mon instrument sait
@@ -2278,7 +2278,7 @@ commit ne peut jamais se fermer.
 | `b4d5a3747` | Mon plancher etait juste par coincidence : deux populations differentes donnaient le meme nombre |
 | `2639e06be` | Mon 4042 n etait pas faux : la population bouge avec l arbre, et mon rapport enregistrait une faute qui n a pas eu lieu |
 | `51bf918e3` | Les deux bancs epinglaient le NOM DU FICHIER de la derniere definition : ils nomment maintenant ce qu elle garde |
-| `6a282ff59` | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
+| `6a282ff59` | La verification de `state:lohnkosten` entre dans le rapport que Proprietaire lit avant de jouer les migrations |
 | `cb9ef74a6` | Un correctif d idempotence pose, puis **retire** : voir les deux lignes suivantes |
 | `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
 | `1eb4bb1a5` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |

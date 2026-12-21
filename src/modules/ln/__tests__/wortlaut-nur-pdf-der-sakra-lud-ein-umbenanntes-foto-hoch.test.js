@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
+//  23.10.2026 · Wortlaut de Proprietaire — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
 //  LA MAISON L'APPELAIT LEISTUNGSNACHWEIS.
 //
 //  « les leistungsnachweis uploade par les sakra doivent uniquement et
-//  exclusivement etre en pdf » (Wilfrid, 23.10.2026).
+//  exclusivement etre en pdf » (Proprietaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ AVANT LE CORRECTIF. Les DEUX chemins par lesquels un
@@ -44,7 +44,7 @@ const HIER = dirname(fileURLToPath(import.meta.url));
 const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
 const HOOKS = readFileSync(join(HIER, "..", "hooks.js"), "utf8");
 const REPO = readFileSync(join(HIER, "..", "repository.js"), "utf8");
-const APP = readFileSync(join(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+const APP = readFileSync(join(HIER, "..", "..", "ma", "MaPlan.jsx"), "utf8");   // T36 (12.11, M2.u-app1-a) : MaPlan est sorti d'App.jsx vers src/modules/ma/MaPlan.jsx — même texte, lu là où il vit
 
 // ------------------------------------------------------------
 //  LES PIÈCES DU BANC. De VRAIS octets : une signature inventée ne
@@ -144,7 +144,7 @@ describe("① `nurPdf` — le verdict se prend sur les octets", () => {
 describe("② `SakraLnBereich` — l'écran du Sakra ne propose plus que le PDF", () => {
   it("`accept` vient de l'autorité, et ne nomme plus `image/*`", () => {
     expect(SAKRA, "l'autorité est importée").toContain('from "../../../lib/dokument/nurPdf.js"');
-    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={PDF_ACCEPT}");
+    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT}");   // P75 · QCM D9 (14.11.2026, réécriture déclarée) : sous AUS ln:foto_pdf, PDF_ACCEPT seul
     expect(SAKRA, "plus aucune photo proposée au sélecteur").not.toContain('accept="image/*,application/pdf"');
     expect(PDF_ACCEPT).toBe("application/pdf,.pdf");
   });
@@ -203,7 +203,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("le socle : un vrai PDF rangé est accepté, et le rec s'écrit", async () => {
     await saveFile("f-gut", { name: "LN.pdf", type: PDF_MIME, data: datenUrl(PDF_OCTETS, PDF_MIME) });
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-gut", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-gut", fname: "LN.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-gut", fname: "LN.pdf" }],
     });
     const ln = await sGet(LN_KEY, {});
@@ -213,7 +213,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("UN JPEG RANGÉ SOUS UN NOM `.pdf` EST REFUSÉ PAR LA PORTE, et nommé", async () => {
     await saveFile("f-luege", { name: "LN.pdf", type: PDF_MIME, data: datenUrl(JPEG_OCTETS, PDF_MIME) });
     const fehler = await lnRepository.einreichen({
-      key: KEY, fileId: "f-luege", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-luege", fname: "LN.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-luege", fname: "LN.pdf" }],
     }).then(() => null, (e) => e);
     expect(fehler, "l'appel direct devait être refusé").toBeTruthy();
@@ -224,7 +224,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("… et le refus N'ÉCRASE RIEN : aucun rec n'est écrit", async () => {
     await saveFile("f-luege2", { name: "x.pdf", type: PDF_MIME, data: datenUrl(PNG_OCTETS, PDF_MIME) });
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-luege2", fname: "x.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-luege2", fname: "x.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-luege2", fname: "x.pdf" }],
     }).catch(() => {});
     const ln = await sGet(LN_KEY, {});
@@ -236,7 +236,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
     // son compte. 64 bancs du dépôt déposent un `fileId` sans binaire :
     // leur refuser le format serait accuser à tort (mémoire du 15.10).
     await expect(lnRepository.einreichen({
-      key: KEY, fileId: "f-nie-gespeichert", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-nie-gespeichert", fname: "LN.pdf", wer: "Sverre Morgental",
     })).resolves.toBeTruthy();
   });
 
@@ -264,7 +264,7 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   };
 
   it("l'autorité y est importée", () => {
-    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/lib\/dokument\/nurPdf\.js";/);
+    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/\.\.\/lib\/dokument\/nurPdf\.js";/);   // T36 : depuis src/modules/ma, la même autorité est à ../../lib
   });
 
   it("le format est jugé AVANT `prepFile`/`saveFile`", () => {
@@ -275,12 +275,20 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
     expect(garde, "avant d'écrire au magasin").toBeLessThan(t.indexOf("saveFile("));
   });
 
-  it("son `input` ne propose plus que le PDF", () => {
+  // RÉÉCRITURE DÉCLARÉE · 14.11.2026, P3 P75 D9 (M3.ma-b, part C-MA-b de l'item de M3.lnp3).
+  // CE QUI CHANGE, ET POURQUOI. Le sélecteur n'est plus écrit en dur : sous l'interrupteur `ln:foto_pdf`
+  // (AUS par défaut) il reste `PDF_ACCEPT`, et sous AN il devient `LN_FOTO_ACCEPT` (lib/lnPapier.js), qui
+  // ajoute JPG et PNG parce que la photo est convertie en PDF avant d'être jugée.
+  // CE QUI NE CHANGE PAS, et que ce test garde : `image/*` n'entre JAMAIS dans le sélecteur du Sakra, et
+  // sous AUS l'écran est exactement celui d'aujourd'hui. L'autorité sur les octets (test précédent) juge
+  // toujours AVANT prepFile et saveFile : la porte reste fermée, elle accepte seulement un format de plus.
+  it("son `input` ne propose que le PDF sous AUS, et jamais `image/*`", () => {
     const i = APP.indexOf("<input ref={lnFileRef} type=\"file\"");
     expect(i, "l'input du dépôt LN de la vue Sakra existe toujours").toBeGreaterThan(0);
     const ligne = APP.slice(i, APP.indexOf("/>", i));
     expect(ligne, "plus d'`image/*` dans le sélecteur du Sakra").not.toContain("image/*");
-    expect(ligne).toContain("accept={PDF_ACCEPT}");
+    expect(ligne, "AUS = l'écran d'aujourd'hui").toContain("PDF_ACCEPT");
+    expect(ligne, "AN = le format de plus, derrière l'interrupteur").toContain("lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT");
   });
 
   it("son refus se dit, traduit", () => {

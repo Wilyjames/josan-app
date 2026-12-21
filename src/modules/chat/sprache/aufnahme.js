@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · B.ma2 · t-3 — COPIE de src/modules/dispoteam/audio/aufnahme.js
-//  (Dispo-Team, en pause : Wilfrid le refait de zéro ; l'original n'est pas
+//  (Dispo-Team, en pause : Proprietaire le refait de zéro ; l'original n'est pas
 //  touché). Seul l'import change : les bornes viennent de ../sprache/vertrag.js,
 //  celles du serveur du chat MA (20261108220200).
 // ============================================================

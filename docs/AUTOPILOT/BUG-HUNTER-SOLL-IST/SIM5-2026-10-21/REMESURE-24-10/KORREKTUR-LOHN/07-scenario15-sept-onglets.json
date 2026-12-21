@@ -5,7 +5,7 @@
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
  "t0": "2026-10-25T00:44:51.784Z",
- "ordre": "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+ "ordre": "d2 (25.10) sur ordre de Proprietaire : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
  "tete_annoncee_par_la_coordination": "5dacd70bd (train 12 + hotfix)",
  "fautes_de_mes_passes_precedentes": [
   "passe 05 : /lohnmonat au lieu de /lohnauto (écran legacy sans détail)",

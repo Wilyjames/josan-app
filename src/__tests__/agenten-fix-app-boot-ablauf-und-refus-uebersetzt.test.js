@@ -29,8 +29,9 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // LE POINT UNIQUE D'AFFICHAGE des toasts, copié à l'identique d'`App.jsx`
 // (`<div className={"toast "+t.type}>{t.msg}</div>`) — la même div que le
@@ -74,11 +75,11 @@ describe("K-1728 réparé — le déclencheur d'échéance est AU BOOT (App.jsx)
 
     // Les Mitarbeiter que le semis démo connaît par id (repository.js l. 1446).
     const MA = [
-      { id: "dorian-hellmann", name: "Dorian Hellmann" },
-      { id: "fabian-nack", name: "Fabian Nack" },
-      { id: "timon-neuber", name: "Timon Neuber" },
-      { id: "milan-alder", name: "Milan Alder" },
-      { id: "bertil-bornemann", name: "Bertil Bornemann" },
+      { id: "enno-sandmark", name: "Enno Sandmark" },
+      { id: "arvid-brachfeld", name: "Arvid Brachfeld" },
+      { id: "linus-tannreich", name: "Linus Tannreich" },
+      { id: "sverre-morgental", name: "Sverre Morgental" },
+      { id: "joris-fernbach", name: "Joris Fernbach" },
     ];
     const r = await ablaufAmBootMelden({ mitarbeiter: MA }, now);
     expect(r.gesendet, "K-1728 réparé : le boot seul fait sonner les échéances").toBeGreaterThan(0);
@@ -115,7 +116,7 @@ describe("K-1729 réparé (moitié App.jsx) — `rechteSetzen` traduit son motif
 
   
   it("le point unique porte le branchement dans le fichier livré", () => {
-    expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\)/);
+    expect(APP).toMatch(/setToasts\(t=>toastHinzu\(t,\{id,msg:toastText\(msg\),type\}\)\)/);   // M3 10.12 (ui:toast_ohne_doppel_1210) : toastHinzu = [...t, neu] sous AUS, même point unique
     expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
   });
 });

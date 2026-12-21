@@ -89,7 +89,7 @@ describe("le fil qui vit : un autre membre poste entre les deux coups", () => {
   it("le jumeau n'est plus le dernier message — et il est reconnu quand meme", async () => {
     const ruf = "r-kanal-interleave";
     await kanalRepository.senden({ ...AUTOR, text: PHRASE, clientRequestId: ruf });
-    await kanalRepository.senden({ vonName: "Dorian Hellmann", vonRolle: "sakra", vonId: "u-s1",
+    await kanalRepository.senden({ vonName: "Enno Sandmark", vonRolle: "sakra", vonId: "u-s1",
       text: "Mache ich heute Abend." });
     await kanalRepository.senden({ ...AUTOR, text: PHRASE, clientRequestId: ruf });
     const msgs = await fil();

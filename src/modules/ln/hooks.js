@@ -5,17 +5,17 @@
 //  pour que l'état React legacy (lnState) relise state:ln — la clé v1
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { bandKontextSetzen } from "../zwillingRegler/verhalten/bandKontext.js"; /* Z1 F5b Fähigkeit 9 (13.12) */ import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
-import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
-import { uid, clean, euro } from "../../lib/format.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
+import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
+import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv } from "../../lib/sakraMaId.js";   /* n°148 : la clé se lit ici, ln/logic.js reste pur */
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js"; import { lnAbrechenbarMelden, lnAbrechenbarErledigt } from "./abrechenbarGlocke.js";   /* L3 v2 (3) : ln:abrechenbar_glocke_1130 (AUS) */   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -28,31 +28,31 @@ import {
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
-  tageImZeitraum, hakenTageZurueck,
+  hakenTageZurueck, hakenTageAkzeptanz,
 } from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
-import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
+import { lnAnfrageRepository, LNANFRAGE_QK, lnAnfrageGlockeNachUpload } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "./erloesSchicht.js"; import { erloesSchichtRepository } from "./erloesSchichtRepository.js";
 import { sakraKanalMitglieder, istKanalRolle,
   // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
-import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
+import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
-export function useMaLnOffen({ data, name, antraege = null } = {}) {
+export function useMaLnOffen({ data, name, antraege = null, maId = "" } = {}) {   // n°148 : maId
   // E5 4b : LA même lecture de state:ln que useSakraLn (même clé, même cache).
   const q = useQuery({
     queryKey: ["ln", "state"],
     queryFn: () => lnRepository.list(),
   });
   return useMemo(() => (data && Array.isArray(data.weeks)
-    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege }) : null), [data, name, antraege, q.data]);
+    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId: sakraMaIdAktiv(maId) ? maId : "" }) : null), [data, name, antraege, q.data, maId]);
 }
 
 export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
@@ -98,7 +98,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
       // 07.11 « ln-nur-bestaetigt » : une Schicht refusée (future, non confirmée, pas finie, Ausfall) ne reçoit pas
       // de PREMIER dépôt ; une pièce déjà là se corrige toujours.
       if (eintrag && eintrag.grund && !eintrag.rec) throw new Error(LN_GRUND[eintrag.grund] || "Leistungsnachweis nicht möglich");
-      const files = Array.isArray(file) ? file.filter(Boolean) : [file]; await nurPdfPruefen(files); /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
+      const files = await lnFotosAlsPdf(Array.isArray(file) ? file.filter(Boolean) : [file]); await nurPdfPruefen(files); /* P75 · QCM D9 : sous AN ln:foto_pdf, une photo devient PDF avant la MÊME Prüfung ; AUS : la liste telle quelle */ /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
       const dateien = [];
       for (const f of files) {
         const pf = await prepFile(f, 1600);
@@ -116,7 +116,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
         datumLabel: eintrag.dd ? dateLabel(eintrag.dd) : "",
       });
       if (onSyncRef.current) await onSyncRef.current();
-      refresh();
+      refresh(); void lnAnfrageGlockeNachUpload({ key: sakraZielKey(eintrag), name });   // NUIT 1121 : il a livré — sa cloche « bitte hochladen » de cette box tombe (tâche de fond, le dépôt ne l'attend pas)
       return Object.assign(dateien, { lohnMonatZu: (res && res.lohnMonatZu) || null }); // R3.5.1 L-B1 : le Lohnmonat clos voyage jusqu'à l'écran, qui le DIT
     };
     const entfernen = async (eintrag, grund = "") => {
@@ -228,7 +228,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       weeks: (data && data.weeks) || [] };
   }, [lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi, data]);
 
-  return useMemo(() => {
+  const ergebnis = useMemo(() => {   // Z1 F5b Fähigkeit 9 (13.12) : rendu après le relais de la bande (fin du hook)
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
     const sakraSprache = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return (m && m.sprache) || "de"; };
     const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
@@ -246,7 +246,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
-    const setRechnung = (e, nr, reOn) => {
+    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...(e.tage || []).map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {
@@ -258,21 +258,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt((r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
 
     // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
-    const notifySakra = async (e, ok, motiv, note) => {
-      const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
+    // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
+    // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
+    const notifySakra = async (e) => {
+      const id = sakraId(lnEinreicherName(e, sakraId));
       if (!id) return;
-      const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
-      if (ok) {
-        await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
-          titel: ttFor(L, "Leistungsnachweis akzeptiert"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      } else {
-        await melde({ an: "ma:" + id, typ: "ln_abgelehnt", prioritaet: "wichtig",
-          titel: ttFor(L, "Leistungsnachweis abgelehnt"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${wo(e, L)}${motiv ? ": " + motiv : ""}${note ? " — „" + note + "“" : ""}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      }
+      const L = sakraSprache(lnEinreicherName(e, sakraId));
+      await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
+        titel: ttFor(L, "Leistungsnachweis akzeptiert"),
+        text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
+        ziel: { tab: "antr", bereich: "ln" } });
     };
 
     // --- Message ciblé aux SAKRA de la team du chantier ohne LN (Mitteilungen) ---
@@ -348,11 +343,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Kasten dans cette période, pas seulement le jour de la clé.
       const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null;
       const bi = Number(String(e.key).split("|")[1]);
-      const tage = zr ? tageImZeitraum(week, bi, zr.von, zr.bis) : [];
+      const tage = zr ? hakenTageAkzeptanz(week, bi, e.gedecktVon || e.key, zr) : [];   // M10-B2 : + le jour de la clé (symétrique de hakenTageZurueck)
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3) : AN → « abrechenbar » au lnb
       verlaufQ.refetch();
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓") + ohneLohn(r));
     };
@@ -367,13 +362,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  connaît pas `drole`) : la porte les exige, elle ne les devine pas.
     // ============================================================
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      hakenZurueck(e, e.rec);
+      hakenZurueck(e, e.rec); lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : plus d'acceptation, plus d'« abrechenbar »
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
@@ -388,7 +383,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  le Sakra est informé, pas sommé.
     // ============================================================
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       const r = await lnManagementRepository.entkoppeln({
         key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
@@ -405,7 +400,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
       // le destinataire sont fournis ici, où on connaît l'équipe.
-      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const ziel = lnEinreicherName(e, sakraId);
       let r;
       try {
         r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,
@@ -418,7 +413,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      hakenZurueck(e, e.rec);
+      hakenZurueck(e, e.rec); lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3)
       sync(r.ln);
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
       // repository — voir ablehnen(). Rien à émettre ici.
@@ -480,7 +475,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHakenTage(box.bi, tage, []);
       sync(r.ln);
-      verlaufQ.refetch();
+      verlaufQ.refetch(); await lnAbrechenbarMelden(box, { weekTag: week.tag });   // L3 v2 (3)
       toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
     };
 
@@ -702,19 +697,19 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const treffer = boxenGleicherBaustelle(weeks, ls, stamm, { titel, anr, von, bis });
       if (!treffer.length) return { boxen: treffer, wochen: 0 };
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      let letzte = null;
+      const liste = [];   // S-CHANTIER ln-11 (12.11, M1.ba-13) : les boxes sœurs partent en UN dépôt groupé — 1 lecture et 1 écriture de state:ln, plus 2 et 1 PAR box
       for (const b of treffer) {
         if (b.key === quelleBoxKey) continue;          // la box source est déjà écrite
         const d0 = (b.gedeckteTage || [])[0];
         if (d0 == null) continue;
         const k = lnKey(b.tag, b.bi, d0);
-        let r; try { r = await lnManagementRepository.lnHochladen({   // REV-LN 1111 · P092-3 : une box sœur au LN déjà geprüft n'est pas écrasée par la propagation (la porte refuse) — on passe à la suivante
+        liste.push({   // REV-LN 1111 · P092-3 tient : une box sœur au LN déjà geprüft n'est pas écrasée (la porte refuse cette clé, la saute, les autres passent)
           key: k, fileId, fname, akteur: wer, baustelle: b.title,
           von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
-        }); } catch (err) { console.warn("[ln] propagation", err); continue; }
-        letzte = r.ln;
-      }
-      if (letzte) sync(letzte);
+        });
+      }   // la règle de chaque dépôt reste celle de lnHochladen (managementRepository.js, fin : lnHochladenMehrere)
+      let r = null; if (liste.length) try { r = await lnManagementRepository.lnHochladenMehrere(liste); } catch (err) { console.warn("[ln] propagation", err); }
+      if (r && r.ln) sync(r.ln);
       return { boxen: treffer, wochen: boxenNachWoche(treffer).size };
     };
 
@@ -741,7 +736,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // cliquait donc « 📨 LN anfordern » et rien ne se passait, sans un mot :
       // trois tours de suite, ni toast, ni libelle change, ni trace. Le refus
       // reste le MEME ; il est dit, avec le texte de la porte.
-      // Le meme jour, decision de Wilfrid (« droit etroit ») : la porte juge
+      // Le meme jour, decision de Proprietaire (« droit etroit ») : la porte juge
       // desormais `ln_anforderung` (`ln` plus le Teamleiter, carte `je` de
       // anfrageRepository.js). Le `catch` reste : un profil hors du domaine,
       // ou retire au tableau des Schreibrechte, lit toujours le motif.
@@ -800,8 +795,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
-      const pf = await prepFile(file, 1600);
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ const lnPf = await lnPapierDatei(file); if (!lnPf) await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const pf = lnPf || await prepFile(file, 1600);   // HOTFIX LN-PAPIER 12.11 (AN) : la photo WhatsApp arrive ici déjà en PDF (lib/lnPapier.js)
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
@@ -817,7 +812,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      sync(r.ln);
+      sync(r.ln); if (lnPapierErhaltenDarf()) { try { const rE = await lnManagementRepository.alsErhalten({ key, rec: r.rec, akteur: ref.current.akteur, baustelle: box.title, wer: ref.current.akteur }); setHakenTage(box.bi, tage, []); sync(rE.ln); } catch (err) { toast && toast(String((err && err.message) || err), "err"); } }   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » (haken LN liegt vor) ; la Prüfung reste à part (S67)
       verlaufQ.refetch();
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
       // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
@@ -846,15 +841,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const alsErhalten = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
+        r = await lnManagementRepository.alsErhalten({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      setHaken(e, "ln", true);
+      { const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null, bi = Number(String(e.key).split("|")[1]), tage = zr ? hakenTageAkzeptanz(week, bi, e.gedecktVon || e.key, zr) : []; if (tage.length) setHakenTage(bi, tage, []); else setHaken(e, "ln", true); }   // M10-B2 (04.12) : « erhalten » vaut acceptation (rec « whatsapp », Zeitraum gardé) → mêmes jours que akzeptieren (n°61)
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3)
       verlaufQ.refetch();
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓") + ohneLohn(r));
     };
@@ -870,7 +865,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
       if (zu) { toast && toast(zu, "err"); return null; }
-      setHaken(e, "re", on);
+      setHaken(e, "re", on); if (on) lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : la RE posée éteint « abrechenbar »
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
       verlaufQ.refetch();
       toast && toast(on ? tt("RE gesetzt ✓") : tt("RE entfernt"));
@@ -913,7 +908,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         // et n a donc rien a faire dans la trace.
         for (const m of add) if (m.name && !empf.includes(m.name)) empf.push(m.name);
       }
-      const total = alle.length;
+      const total = alle.length; if (!(await anmahnenFreigegeben({ total, orte }))) return 0;   // E2 22.11 · ln:anmahnen_bestaetigen_1122 : sous AN, « Fehlende LN anmahnen? » comme la vue classique, AVANT toute écriture ; AUS = rend vrai sans rien demander
       if (total) {
         setM([...(M || []), ...alle]);          // UNE seule ecriture, apres la boucle
         await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel",
@@ -955,7 +950,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       fuelreqQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Datei gelöscht"));
-    };
+    }; const tankbelegDateiWiederherstellen = async (b) => { try { await lnManagementRepository.tankbelegDateiWiederherstellen({ belegId: b.id || b.belegId, akteur: ref.current.akteur }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; } fuelreqQ.refetch(); verlaufQ.refetch(); toast && toast(tt("Tankbeleg-Datei wiederhergestellt")); return true; };   // AB-122 (M1.ba-03)
 
     // --- Tankbeleg → Baustellenkasten (+ note) : Wortlaut §94 ---
     const tankbelegZuordnen = async (b, baustelleKey, baustelle, note) => {
@@ -1002,7 +997,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
     };
     // ============================================================
-    //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+    //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
     //  MORTE DU VORSCHLAG AUTOMATIQUE.
     //
     //  `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen` existent
@@ -1227,40 +1222,40 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // BUGS-947 S158-4 : effacer les coches RE avant que la porte n'accepte
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
-      try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage });
+      let bezahltWeg = null; try {   // M3 AUDIT C23 (clé ln:audit_fix_1208) : AN, la porte rend le Zahlungseingang retiré avec la Zuordnung — l'écran le dit
+        const aufg = await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage }); bezahltWeg = (aufg && aufg.bezahltEntfernt) || null;
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;
       }
-      setRechnung(e, "", false);
+      try { wocheUebernehmen(e, await rechnungImPlanSetzen(e, "", false)); } catch (err) { zuordnungQ.refetch(); verlaufQ.refetch(); toast && toast(`${tt("Zuordnung aufgehoben, aber der Plan wurde nicht gespeichert:")} ${String((err && err.message) || err)}`, "err"); return; }   // M3 AUDIT C11 (08.12) : le plan s'écrit ATTENDU par la porte de l'attribution (rechnungImPlanSetzen) — `setRechnung` partait sans attente ni contrôle, et un plan refusé gardait les coches RE pendant que l'écran disait « aufgehoben »
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(tt("Rechnungs-Zuordnung aufgehoben"));
+      toast && toast(bezahltWeg ? `${tt("Rechnungs-Zuordnung aufgehoben")} · ${tt("Zahlungseingang entfernt")}: ${bezahltWeg}` : tt("Rechnungs-Zuordnung aufgehoben"));
     };
     // Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88) : la Nr (reprise de
     // l'Ausgangstabelle) est posée sur TOUTES les Baustellen dont un jour tombe
     // dans [vonD,bisD]. Pose rechnr + RE sur chaque Baustelle (updateWeek).
     const rechnungZeitraumZuordnen = async (nr, betrag, vonD, bisD) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
-      const ziele = baustellenImZeitraum(week, vonD, bisD);
+      let ziele = baustellenImZeitraum(week, vonD, bisD); let ohneLn = new Set();   // M3 AUDIT C10 (clé ln:audit_fix_1208) : AN, la porte rend les Kästen sans LN accepté — ni Nr ni RE pour eux
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
       try {
-        await rechnungRepository.zeitraumZuordnen({
+        ohneLn = new Set(((await rechnungRepository.zeitraumZuordnen({
           keys: ziele.map((o) => o.key), nr, betrag,
           von: iso(dayDate(week.monday, Math.min(vonD, bisD))),
           bis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
           baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
-        });
+        })) || {}).ohneLn || []);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
@@ -1271,7 +1266,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}`);
+      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
       return ziele.length;
     };
     // Rechnung par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung … doit
@@ -1283,7 +1278,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const rechnungAnrZuordnen = async (nr, betrag, anr, vonD = null, bisD = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
       if (!anr || !String(anr).trim()) { toast && toast(tt("Bitte eine A-Nummer wählen"), "warn"); return 0; }
-      const ziele = baustellenNachAnr(week, anr, vonD, bisD);
+      let ziele = baustellenNachAnr(week, anr, vonD, bisD); let ohneLn = new Set();   // M3 AUDIT C10 (clé ln:audit_fix_1208)
       if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
@@ -1291,17 +1286,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const hatZr = vonD != null && bisD != null;
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
       try {
-        await rechnungRepository.zeitraumZuordnen({
+        ohneLn = new Set(((await rechnungRepository.zeitraumZuordnen({
           keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),
           von: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
           bis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
           baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
-        });
+        })) || {}).ohneLn || []);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
@@ -1311,7 +1306,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
+      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
       return ziele.length;
     };
 
@@ -1328,7 +1323,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       boxBilanz: boxenBilanz(boxen),
       boxAkzeptieren, boxManuellZuordnen, boxZuordnungAufheben,
       // Leistungszeitraum multi-Baustelle + par A-Nummer + réassignation + upload (source c).
-      zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
+      zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen, lnPapierMehrfachHochladen: (box, file, o) => lnPapierMehrfachFuer({ lies: () => ref.current, sync, toast, verlaufQ })(box, file, o),   // HOTFIX LN-PAPIER phase 3 (AN) : écran 07, plusieurs LN papier, chacun sa période (fin de fichier)
       // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
       gleicheBaustellenZuordnen,
       lnAnfordern: lnAnfordernEinmal, lnAusDatencenter, anfragen: anfragenQ.data || [],
@@ -1341,7 +1336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading, zaehlerLaedt: !!dokQ.isLoading,   // AUD-D08-410 (05.11.2026) : les compteurs (bilanz, boxBilanz) attendent la Dokumentenablage — sans elle un LN dérivé du plan compte « ohne LN » (9 → 5 au premier rendu)
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
-      sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
+      sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen, tankbelegDateiWiederherstellen, tankbelegeImKorb: ((fuelreqQ.data && fuelreqQ.data.belege) || []).filter((b) => b && !b.dateiId && b.dateiPapierkorb && b.dateiPapierkorb.fileId && !b.deletedAt),   // AB-122
       // Rechnung
       rechnung: abgleich,
       // S66 : ce que la semaine affichée ne montre pas — les Vorschläge ailleurs.
@@ -1355,7 +1350,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, boxen, ausgabeRueckgabe, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
+  }, [liste, alleWochenListe, boxen, ausgabeRueckgabe, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]); useEffect(() => bandKontextSetzen("ln", "ln_fehlt", (fakt) => { const bs = String((fakt && fakt.baustelle) || "").trim().toLowerCase(); if (!bs || !Array.isArray(ergebnis.boxen)) return null; const offen = (box) => (ergebnis.anfragen || []).some((a) => a && a.key === box.key && a.status === "offen"); const treffer = ergebnis.boxen.filter((b) => b && b.needsLn && !(b.tage || []).some((t) => t && ["eingereicht", "abgelehnt"].includes(t.lnStatus)) && String(b.title || "").trim().toLowerCase() === bs && (!fakt.tag || (b.tage || []).some((t) => t && t.dd && isoDay(t.dd) === fakt.tag))); if (treffer.length !== 1 || offen(treffer[0])) return null; const box = treffer[0]; return { box, offen: () => offen(box), anfordern: () => ergebnis.lnAnfordern(box) }; }), [ergebnis]); return ergebnis;   /* Z1 F5b Fähigkeit 9 (13.12) : la box du fait ln_fehlt pour la bande (verhalten/bandKontext.js) — la box que l'écran Zeitraum montre (même Baustelle, le jour du fait dans la box, une seule, sans demande ouverte) et la porte du bouton « LN anfordern » ; clé zwilling:band_handeln_1213 AUS : rien ne la lit */
 }
 
 // ============================================================
@@ -1411,7 +1406,7 @@ export function useSakraKanal(data, mich = {}) {
     const pinnen = async (id, on = true) => {
       await kanalRepository.pinnen({ id, on });
       storeQ.refetch();
-    };
+    }; const zuruecknehmen = async (id, grund) => { const { mich: m, michId: mid } = ref.current; const r = await kanalRepository.zuruecknehmen({ id, vonId: mid, vonName: (m && m.name) || null, grund }); storeQ.refetch(); return r; };   // T49 (interrupteur komm:zuruecknehmen)
     const alsGelesen = async () => {
       const { michId: id } = ref.current;
       if (!id) return;
@@ -1426,8 +1421,37 @@ export function useSakraKanal(data, mich = {}) {
       bilanz,
       michId,
       darfPinnen,
-      senden, pinnen, alsGelesen,
+      senden, pinnen, alsGelesen, zuruecknehmen, darfZurueck: (m) => zuruecknehmenAn() && darfZuruecknehmen(m, michId),   // T49
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — ÉCRAN 07,
+//  « 📎 LN hochladen » / « LN selbst hochladen » sous AN, pour lnb, master et
+//  chefin. Le dialogue donne le Leistungszeitraum (von → bis) de CE dépôt ;
+//  les cibles sont toutes les Baustellenboxen de même nom dans la période,
+//  toutes semaines confondues (même règle que le Baustellen-Postfach). Aucun
+//  Nachweis n'est remplacé (lib/lnPapierMehrfach.js). Le haken du plan suit
+//  la porte du plan (016-F5) ; « liegt vor » se lit par la période.
+// ============================================================
+function lnPapierMehrfachFuer({ lies, sync, toast, verlaufQ }) {
+  return async (box, file, { von, bis, drole = null, vorhanden = null } = {}) => {
+    const { weeks, akteur, updateWeek } = lies() || {};
+    const ziele = ablageZieleP3(weeks || [], { name: box && box.title, vonISO: von, bisISO: bis }).ziele;
+    let r;
+    try {
+      r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
+        repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
+    } catch (err) {
+      toast && toast(tt(String((err && err.message) || err)), "err");
+      return null;
+    }
+    for (const g of r.geschrieben) lnPlanMarkeP3(updateWeek, g.z);
+    sync(await sGet("state:ln", {}));
+    if (verlaufQ && verlaufQ.refetch) verlaufQ.refetch();
+    toast && toast(lnPapierMehrfachText(r, tt));
+    return r;
+  };
 }

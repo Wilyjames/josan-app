@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -124,7 +124,7 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
             {darf && <button type="button" className="btn-prim sm" data-anker="unterkunft.bedarf.zuweisen" disabled={!wahl.length || laeuft}
               title={wahl.length ? undefined : tt("Erst Personen ankreuzen")}
               onClick={() => zuweisen(h, wahl)}>{wahl.length ? `${zahlDe(wahl.length)} ${tt("zuweisen")}` : tt("Zuweisen")}</button>}
-          </div>
+          </div>{darf && wahl.length > 0 && <ImpaktVorschau geste="bett_zuweisen" daten={{ haus: { name: h.name, freiMin: h.freiMin }, personen: wahl.map((p) => ({ name: p.name, baustelle: p.baustelle })), baustelle: g.schluessel }} />}
         </div>))}
     </div>);
 }
@@ -200,13 +200,13 @@ function Schnittstellen({ speicher }) {
 }
 
 export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], weeks = [], mitarbeiter = [],
-  baustellenAdr = {}, regeln = null, drole = "verwaltung", akteur = "Verwaltung", toast, speicher, schmal,
+  baustellenAdr = {}, regeln = null, drole = "verwaltung", schreibRechte = null, akteur = "Verwaltung", toast, speicher, schmal,
   onHaus, onNeu, onAdressen }) {
   const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal });
   const lage = useMemo(() => ukBedarf({ kw: nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln }),
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });
-  const darf = darfSchreiben("unterkunft", drole);
+  const darf = darfSchreiben("unterkunft", drole, schreibRechte);   // UK-07 (08-B7) : la surcharge des Stammdaten
   const [gewaehlt, setGewaehlt] = useState(() => new Set());
   const [laeuft, setLaeuft] = useState(false);
   const rufe = useRef({});

@@ -12,7 +12,7 @@ import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { frage } from "../../lib/frage.js";
 import { teamLeser } from "./teamLeser.js";
 import { fuerDichOffen } from "./fuerDichPalette.js";
-import { DEMO } from "../../lib/storage.js";
+import { DEMO } from "../../lib/storage.js"; import { tausch403An, tauschVerweigert } from "./tauschGesperrt.js";   // n°301
 
 // mod-mateam 2 : `laedt` = pas encore lu (l'écran ne dit pas « Alles erledigt » avant de savoir)
 export const FUER_DICH_LEER = Object.freeze({ gruppen: [], tausch: [], ts1: [], n: 0, laedt: true });
@@ -21,7 +21,7 @@ const wert = (r) => (r.status === "fulfilled" ? r.value : null);
 /** mod-mateam 2 · pur : les trois lectures (allSettled) → le modèle ; `fehler` si l'une a échoué (hors ligne, serveur) —
  *  jamais en démo, où il n'y a pas de serveur à joindre. Ce qui a été lu se montre quand même. */
 export function fuerDichStand([f, t, a], meId, demo = DEMO) {
-  return { ...fuerDichOffen({ fuerDich: wert(f), tausch: wert(t), uebersicht: wert(a), meId }), fehler: !demo && [f, t, a].some((r) => r.status === "rejected") };
+  const gesperrt = tausch403An() && tauschVerweigert(t); return { ...fuerDichOffen({ fuerDich: wert(f), tausch: wert(t), uebersicht: wert(a), meId }), fehler: !demo && (gesperrt ? [f, a] : [f, t, a]).some((r) => r.status === "rejected"), ...(gesperrt ? { tauschGesperrt: true } : {}) };   // n°301 : un 403 de team_tausch_lesen n'est pas une panne (team:tausch_403_text_1121, AUS : comme avant)
 }
 
 /** Les écritures, sans React (banc) : chacune rend false SANS APPEL en Nur-Ansicht. */

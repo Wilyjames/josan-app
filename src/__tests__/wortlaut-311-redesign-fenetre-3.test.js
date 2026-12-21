@@ -3,7 +3,7 @@
 //  (reprise) : Datencenter, Kunden, Pflichten-Deckung, Kombinationen, et la
 //  collision de classes qui défaisait tous les petits boutons de la maison.
 //
-//  Wilfrid : « tout ce qui a ete programmer depui lundi est tellement moche
+//  Proprietaire : « tout ce qui a ete programmer depui lundi est tellement moche
 //  en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre
 //  redesigner d urgence... ».
 //
@@ -86,7 +86,7 @@ describe("la collision `.sm` : la racine de la Mappe ne vise plus que la Mappe",
     // La marge automatique revient sur un bouton qui n'a rien demandé...
     expect(w(M, BTN, 1440, "margin-left")).toBe("auto");
     // ... et son rembourrage horizontal disparaît, ce qui est le défaut que
-    // Wilfrid a photographié : le mot collé au bord de son bouton.
+    // Proprietaire a photographié : le mot collé au bord de son bouton.
     expect(w(M, BTN, 1440, "padding-left")).toBe("var(--sicher-links)");
   });
 });
@@ -126,7 +126,7 @@ describe("REDESIGN-311 · DATENCENTER", () => {
   //  seul long défilement de l'écran — la faute 6 disparaît au lieu de
   //  naître.
   //
-  //  ORDRE DE WILFRID, 25.10 : « repere dans tout l application les zone a
+  //  ORDRE DE PROPRIETAIRE, 25.10 : « repere dans tout l application les zone a
   //  long defilement et met ce systeme de scrollage ». La question a été
   //  posée avec sa mesure avant d'être tranchée ; réponse reçue dans la
   //  fenêtre du lot : « corrige et continu ».
@@ -164,7 +164,7 @@ describe("REDESIGN-311 · DATENCENTER", () => {
     // lignes plus haut »). Le mutant visait donc une ligne inerte à cette
     // largeur, et il restait vert en retirant le vrai gardien. Il vise
     // maintenant ce gardien-là : sans lui, les cartes du pouce retombent
-    // dans la lucarne, qui EST le défaut que Wilfrid a photographié.
+    // dans la lucarne, qui EST le défaut que Proprietaire a photographié.
     const mute = css.replace(".table-scroll.tbl-karten{max-height:none!important}", "");
     expect(mute, "la mutation n'a pas pris").not.toBe(css);
     expect(w(resolveur(mute), CADRE, 375, "max-height")).not.toBe("none");

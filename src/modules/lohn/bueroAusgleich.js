@@ -19,8 +19,8 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 1 ? `${+t[1] - 1}-12` : `${t[1]}-${String(+t[2] - 1).padStart(2, "0")}`; };
 
 /** Das Büro-Brutto eines Monats je maId, wie der Schirm (mit den bezahlten Abwesenheiten). */
-export function bueroLohnVoll({ eintraege = [], sd, monat, konfig = {}, antraege = [], schulungen = [], einsaetze = [] } = {}) {
-  return bueroLohnMonat(eintraege, sd, monat, konfig, bueroKategorienJeMa({ sd, monat, eintraege, antraege, schulungen, konfig, einsaetze }));
+export function bueroLohnVoll({ eintraege = [], sd, monat, konfig = {}, antraege = [], schulungen = [], einsaetze = [], ist = null, befund = null } = {}) {
+  return bueroLohnMonat(eintraege, sd, monat, konfig, bueroKategorienJeMa({ sd, monat, eintraege, antraege, schulungen, konfig, einsaetze, ist, befund }));
 }
 
 /** Ein ausgezahlter Monat (alte Regel) : je maId `{ bereitsAusgezahlt, neu, differenz }`, oder null außerhalb der Liste. */

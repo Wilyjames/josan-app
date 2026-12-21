@@ -46,11 +46,11 @@ est servi à la demande, après connexion.
 **Piège rencontré et à retenir :** je n'ai pas pu prouver moi-même le rendu
 APRÈS connexion — saisir un mot de passe m'est interdit, et les deux profils
 Chrome de campagne avaient perdu leur session (tués de force une trentaine de
-fois). C'est Wilfrid qui l'a tranché en se connectant. Prévoir ce trou de
+fois). C'est Proprietaire qui l'a tranché en se connectant. Prévoir ce trou de
 mesure avant de toucher au point d'entrée.
 
 **Why:** c'est la cause structurelle de la lenteur du premier chargement dont
-Wilfrid se plaint. Le retrait du tableau des traductions du démarrage
+Proprietaire se plaint. Le retrait du tableau des traductions du démarrage
 (`73ba7519`, 13.09, 487 ko brotli et 2,5 Mo d'analyse en moins) était réel mais
 c'était le petit morceau.
 

@@ -19,7 +19,7 @@
 #    attentes : une nuit de veille ne gele plus six jours de campagne ;
 #  - les limites d'usage du plan sont LUES (heure de reprise comprise)
 #    au lieu d'etre traitees comme des erreurs anonymes ;
-#  - un drapeau sur le Bureau previent Wilfrid quand lui seul peut agir ;
+#  - un drapeau sur le Bureau previent Proprietaire quand lui seul peut agir ;
 #  - un disjoncteur coupe les boucles d'echec rapide au lieu de bruler
 #    la machine.
 # ======================================================================
@@ -401,7 +401,7 @@ $AllowedTools = @(
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\audit-campagne.ps1:*)",
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\marathon\\audit-campagne.ps1:*)",
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/audit-campagne.ps1:*)",
-    # Migrations Supabase (decision Wilfrid, 18.08). Le script porte
+    # Migrations Supabase (decision Proprietaire, 18.08). Le script porte
     # lui-meme ses cinq portes : coffre, banc a blanc, garde destructive,
     # sauvegarde, ecart. Le worker peut l'appeler ; il ne peut PAS parler a
     # la base autrement - ni psql, ni supabase brut, ni node arbitraire.
@@ -410,7 +410,7 @@ $AllowedTools = @(
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/migration-supabase.ps1:*)",
     "mcp__josan-playwright__*"
 )
-# REGLE DURE (Wilfrid, 17.08) : JAMAIS d'outils de sous-agents pour les
+# REGLE DURE (Proprietaire, 17.08) : JAMAIS d'outils de sous-agents pour les
 # workers — Agent, Task et Workflow ne sont pas dans la liste, quel que soit
 # le reglage ultracode. Le budget de tokens ne supporte pas le fan-out.
 # Ultracode, quand il est actif, n'est qu'une posture d'exhaustivite : le

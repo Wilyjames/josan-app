@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC — RONDE DES AUDITS DU 04.09.2026, TERRITOIRE app-jsx
 //
-//  Les quatre règles de Wilfrid (04.09.2026, 13 h 30 – 14 h 15) :
+//  Les quatre règles de Proprietaire (04.09.2026, 13 h 30 – 14 h 15) :
 //    (1) avant un acte irréversible ou très important, la boîte demande
 //        « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'ouvre ;
@@ -24,11 +24,12 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const src = (p) => readFileSync(join(ICI, "..", p), "utf8");
 
-const APP = src("legacy/App.jsx");
+const APP = quelle();
 const AUTH = src("AuthGate.jsx");
 const GS = src("components/GlobalSearch.jsx");
 const MS = src("components/MaSearch.jsx");
@@ -218,7 +219,7 @@ describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
       .toContain(':{className:"kpi"}');
   });
 
-  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Wilfrid 08.11 23:52Z : Team remplace Mitteilungen)", () => {
+  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Proprietaire 08.11 23:52Z : Team remplace Mitteilungen)", () => {
     expect(APP).toMatch(/Kpi l="Offene Anträge"[^/]*onOpen=\{\(\)=>goto\("antr"\)\}/);
     expect(APP).not.toMatch(/Kpi l="Neue Mitteilungen"/);
     expect(APP).not.toMatch(/goto\("msgs"\)/);   // aucune tuile ne mène plus à l'ancien écran : Team › Postfach le porte

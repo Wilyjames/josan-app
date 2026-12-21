@@ -217,6 +217,7 @@ describe("R09 rejoue · PORTE ⑤ — la cloche du Mitarbeiter, EXECUTEE depuis 
       weekEinsaetze, gleicherName, selbstAntwortErlaubt, queryClient,
       bestaetigungRepository,
       bstKey: sKey, bstSchnappschuss: schnappschuss, bstAlleSchichten: alleSchichtenVon,
+      wartetInSchlange: (await import("../../../lib/ehrlicheRueckmeldung.js")).wartetInSchlange, WARTET_TEXT: (await import("../../../lib/ehrlicheRueckmeldung.js")).WARTET_TEXT, antwortFehlerMeldung: (await import("../kollisionGehalten.js")).antwortFehlerMeldung,   // n°97 (21.11) : la cloche regarde la file et reconnaît la réponse gardée
       name: MA,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),

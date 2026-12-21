@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « surtout si tous les Kosten remontent ».
 //  Les sources des seaux « ohne Baustelle » (firmenkosten.js) : absences
 //  approuvées, Schulungen, Büro et ses Konditionen. Lues UNE fois, sous une
 //  clé, par la Statistik ET le GF-Cockpit. Une lecture refusée au profil (Q15 :

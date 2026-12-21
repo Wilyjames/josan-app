@@ -15,12 +15,12 @@
 import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
-import { useBestaetigung } from "../../bestaetigung/hooks.js";
+import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { naechsteVeroeffentlichteWoche } from "../planPastilleN1.js";   // n°150
 import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 import { teamUngelesenSumme } from "../logic.js"; import { useTagWechsel } from "../tagWechsel.js";
-import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js";
+import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js"; import { useTeamRest } from "../teamRest.js";   // nuit 1121 : le reste de Team (0 sous AUS)
 
 export function Pastille({ n, anker, klasse = null }) {
   const vomOrt = useContext(PastilleKlasseKontext);
@@ -40,18 +40,23 @@ export function TeamPastille({ data, name, me, dispo = 0 }) {
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
-  const abt = useMeineAbteilungsFaeden(name, michId, 0);
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" />;
+  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
 }
 
-export function PlanPastille({ data, name, ausser = null, freigegeben = null }) {
+export function PlanPastille({ data, name, me = null, ausser = null, freigegeben = null }) {
   const tag = useTagWechsel(); const week = useMemo(() => {   // rev-maheute 7 (D2) : à minuit, la semaine en cours se relit
     const i = data && Array.isArray(data.weeks) ? weekIndexForDate(data, new Date()) : -1;
     return i >= 0 ? data.weeks[i] : null;
   }, [data, tag]);   // eslint-disable-line react-hooks/exhaustive-deps -- `tag` relit la semaine à minuit
-  const best = useBestaetigung(week, name, { ausser });
+  const maId = maeClientAn() ? ((me && me.id) || null) : null;   // n°150 (A) : le même juge que MaPlan.jsx:233 (mae:client)
+  const best = useBestaetigung(week, name, { ausser, maId });
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
   const offen = week && typeof freigegeben === "function" && !freigegeben(week) ? 0 : liste.faellige.length + liste.aktualisiert.length;
-  return <Pastille n={offen} anker="ma-tab-plan-badge" />;
+  // n°150 (B) : la semaine N+1 déjà publiée compte aussi (ma:plan_pastille_n1_1121, AUS → n1 = null, rien ne s'ajoute)
+  const n1 = naechsteVeroeffentlichteWoche(data, new Date(), freigegeben);
+  const best1 = useBestaetigung(n1, name, { ausser, maId });
+  const liste1 = wochenplanListe(n1, name, best1.statusMap, { ausser, conf2: best1.conf2 });
+  return <Pastille n={offen + liste1.faellige.length + liste1.aktualisiert.length} anker="ma-tab-plan-badge" />;
 }

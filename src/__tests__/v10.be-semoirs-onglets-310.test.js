@@ -147,7 +147,8 @@ describe("① le cockpit Unterkunft : les onglets se visent par leur pictogramme
   it("la barre de l app rend les cinq onglets, Entscheidung en tete", () => {
     // K1 30.10.2026 : deux onglets de plus, EN QUEUE (les cinq gardent leur rang) — 📅 Woche, 📍 Baustellen-Adressen.
     // r363.6 (31.10, K1-UNTERKUNFT-NAVI) : 🛏 Bedarf, lui aussi EN QUEUE.
-    expect(bilder).toEqual(["\u{1F9ED}", "\u{1F4CA}", "\u{1F3E0}", "\u{1F3D7}", "\u{1F4C4}", "\u{1F4C5}", "\u{1F4CD}", "\u{1F6CF}"]);
+    // M2.reste-non-fait (12.11, Wortlaut 525) : 📥 Postfach, EN QUEUE (les rangs d'avant inchangés ; onglet rendu seulement si postfach:unterkunft = an).
+    expect(bilder).toEqual(["\u{1F9ED}", "\u{1F4CA}", "\u{1F3E0}", "\u{1F3D7}", "\u{1F4C4}", "\u{1F4C5}", "\u{1F4CD}", "\u{1F6CF}", "\u{1F4E5}"]);
   });
 
   it("unterkunft-1 vise chaque onglet par un pictogramme que la barre rend, et plus par un rang", () => {

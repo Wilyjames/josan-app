@@ -42,8 +42,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mitarbeiterEntfernen, verwaisteLohnsaetze } from "../lib/stammdaten.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const VERWALTUNG_REPO = readFileSync(
   new URL("../modules/verwaltung/repository.js", import.meta.url), "utf8");
 
@@ -134,7 +135,7 @@ describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran"
 //  `if (!betroffen.length) return { archiviert: 0 };` (l. 326) sort AVANT
 //  la boucle de trace.
 //
-//  SCÉNARIO, joué à la main sur la doctrine du n°168 : Wilfrid retire un
+//  SCÉNARIO, joué à la main sur la doctrine du n°168 : Proprietaire retire un
 //  Mitarbeiter sans document, taux horaire 18,50 €/h posé sur sa fiche.
 //  La liste passe de 70 à 69, `loehne[<son id>]` est effacé — donc DE
 //  L'ARGENT est supprimé — et le Verlauf global ne porte AUCUNE entrée :

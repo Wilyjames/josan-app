@@ -2,7 +2,7 @@
 // =============================================================================
 // EXTRAIRE UN ÉCRAN DE LA MAQUETTE — HTML → JSX et CSS, par script, sans retouche.
 //
-// Ordre de Wilfrid (LAUF 4, méthode MA-DESIGN) : on ne redessine rien. La
+// Ordre de Proprietaire (LAUF 4, méthode MA-DESIGN) : on ne redessine rien. La
 // maquette (maquettes/ma-mitarbeiter-app.html, branche coord/uebergabe) dessine
 // ses écrans en JavaScript ; ce script la charge donc dans Chromium (Playwright,
 // déjà installé), la met dans l'état voulu, prend le conteneur de l'écran
@@ -25,6 +25,7 @@
 //   "viewport": [390, 844] }
 // Relancer le script réécrit les deux fichiers : comparer avec git diff.
 // =============================================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -32,7 +33,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 
 const args = process.argv.slice(2);
 const cfgPath = args.find((a) => a.endsWith(".json"));

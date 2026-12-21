@@ -62,7 +62,7 @@
 //  La campagne est FINIE (245 défauts mesurés, 194 réparés, 69 des 73 clefs
 //  closes ; 7 « expected fail » dans ~790 fichiers et ~10 975 tests verts —
 //  un expected fail n'est PAS un rouge). Trois des règles tranchées en bloc
-//  par Wilfrid touchent CE TERRAIN, et aucune ne change le calcul mesuré ici :
+//  par Proprietaire touchent CE TERRAIN, et aucune ne change le calcul mesuré ici :
 //
 //   · Q15 — LE €/h NOMINATIF EST UNE PERMISSION. `lohnsatz.select` naît par la
 //     migration 20260903091000 : les taux par Mitarbeiter restent aux TROIS

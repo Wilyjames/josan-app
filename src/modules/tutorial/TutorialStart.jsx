@@ -46,7 +46,34 @@ function Ring({ anteil }) {
     </span>);
 }
 
-export default function TutorialStart({ profil = "", profilText, kapitel, weitere = [], fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
+/**
+ *  T46 · PHASE 2 — L'ANNEAU PAR MODULE. La page n'avait qu'un anneau, global.
+ *  `ringe` vient de `phase2.js` : ÉTEINT, il est vide et cette rangée ne rend
+ *  rien du tout — la page reste celle d'aujourd'hui, au caractère près.
+ *  Un module dont le progrès ne se lit pas sur cet appareil le DIT, au lieu de
+ *  montrer un anneau à zéro.
+ */
+export function ModulRingReihe({ ringe = [] }) {
+  const liste = Array.isArray(ringe) ? ringe.filter(Boolean) : [];
+  if (!liste.length) return null;
+  return (
+    <section className="tut-gruppe" data-anker="tutorial.modul-ringe">
+      <h3 className="tut-zwischen">{tt("Dein Stand je Modul")}</h3>
+      <div className="tut-kap-liste">
+        {liste.map((r) => (
+          <div className="tut-stand" key={r.modul} data-anker="tutorial.modul-ring" data-modul={r.modul}>
+            {r.gemessen ? <Ring anteil={r.anteil} /> : null}
+            <span className="tut-kap-modul">{tt(r.modul)}</span>
+            <span className="tut-chip">
+              {r.gemessen ? `${r.gesehen} / ${r.von} ${tt("Kapitel gesehen")}`
+                : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
+            </span>
+          </div>))}
+      </div>
+    </section>);
+}
+
+export default function TutorialStart({ profil = "", profilText, kapitel, weitere = [], fortschritt, ringe = [], sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
   const liste = Array.isArray(kapitel) ? kapitel : [];
   // Wortlaut 360 : l'Administrator et la Geschäftsführung voient les chapitres
   // de TOUS les profils (ils en ont tous les droits) ; le compte porte sur tout
@@ -124,6 +151,7 @@ export default function TutorialStart({ profil = "", profilText, kapitel, weiter
             {stand.gemessen ? `${stand.gesehen} / ${stand.von} ${tt("Kapitel gesehen")}`
               : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
           </p>) : null}
+        <ModulRingReihe ringe={ringe} />
         {hier ? (
           <section className="tut-gruppe">
             <h3 className="tut-zwischen">{tt("Diese Seite erklären")}</h3>

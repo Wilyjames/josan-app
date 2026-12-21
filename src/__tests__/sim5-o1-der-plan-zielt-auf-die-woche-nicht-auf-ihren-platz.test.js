@@ -88,7 +88,10 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
     const visee = (n) => L[n - 1] || "";
     //  Dispo : le tag etait DEJA sur la ligne du dessus.
     expect(visee(5209), "la confirmation lit bien r.weekTag").toContain("tag:r.weekTag");
-    expect(visee(5212), "donc l ecriture le vise aussi").toContain("props.updateWeek(r.weekTag,");
+    //  10.12 — 99a9a598ec (M3 dispo-verw-fix-1208 (4)(5)) : le PLAN s ecrit d abord, l. 5207, AVANT la
+    //  confirmation (l. 5209) ; l ecriture et son retour arriere visent toujours r.weekTag.
+    expect(visee(5207), "donc l ecriture le vise aussi").toContain("props.updateWeek(r.weekTag,");
+    expect(visee(5207), "et son retour arriere aussi").toContain("planZurueck=()=>{if(planDavor)props.updateWeek(r.weekTag,");
     //  LE PIRE DES TREIZE : une boucle sur plusieurs semaines.
     expect(visee(8701), "elle lit w.tag et elle ecrit w.tag").toContain("updateWeek(w.tag,nw=>");
     expect(visee(8701), "et c est bien une boucle sur toutes les semaines")

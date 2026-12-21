@@ -168,7 +168,7 @@ describe("② le surcoût par écriture, garde allumée contre garde éteinte �
       expect(urteil(bericht)).toEqual([]);
     }, 600000);
     // Rückfall, akzeptiert Koordinator 28.10 (PR #18, 05:30Z, réponse (a)) : le PATCH entier
-    // (collision, file hors ligne) dépasse le budget ; la marque reste en rappel.
+    // (collision, file hors ligne) dépasse le budget ; la marque reste en rappel. CAUSE PROUVÉE 12.11.2026 (M1.ba-15, décision M1 (b)) : 3 passes complètes, Ø du surcoût PATCH 189/201/246 ms à 1 200 fiches (8,6 Mo) et 440/399/424 ms à 2 000 (14,4 Mo) — échec STABLE, pas une mesure instable. Sonde PGlite : app_state_dokumente_geaendert déplie les DEUX listes entières (json_array_elements + e::text, CTE matérialisées, full join par id), même pour une seule fiche changée : O(taille de la liste), ≈ 258 ms dans le trigger à 1 200 (370 ms − 112 ms de seul passage des textes) ; un dépliage UNIQUE par côté coûte déjà ≥ 2 × 40 ms. 50 ms est donc hors d'atteinte sur CE chemin sans changer la propriété, et on ne monte jamais la borne. Le levier est côté client : en repli, écrire par dokument_setzen chaque fiche changée (≈ 0–15 ms) au lieu du PATCH entier.
     it.fails(`${n} fiches : PATCH entier — moyenne < 50 ms, maximum < 150 ms (Rückfall, akzeptiert Koordinator 28.10)`, () => {
       expect(BERICHT[n], "mesure absente").toBeTruthy();
       expect(BERICHT[n].patch.avg, "patch Ø").toBeLessThan(50);

@@ -1,8 +1,8 @@
-// 09.11.2026 · FIX-TEAM · ORDRE DE WILFRID (A 00:17Z / 00:31Z) : la carte verte du haut de Team est TOUJOURS là —
+// 09.11.2026 · FIX-TEAM · ORDRE DE PROPRIETAIRE (A 00:17Z / 00:31Z) : la carte verte du haut de Team est TOUJOURS là —
 // « c'est ce qui rendait Team beau ». Sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz s'il y en a un,
 // et le Chat de la Disposition. Son pied dit toujours où il en est : offene Punkte, sinon Anträge en attente, sinon rien d'ouvert.
 // Pur : aucune lecture, aucune écriture.
-import { schichtFindetStatt } from "../antraege/logic.js";
+import { schichtFindetStatt } from "../antraege/logic.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 
 const tag0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 
@@ -29,7 +29,7 @@ export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbek
   return { zahl: 0, text: "Keine offenen Punkte", ueberfaellig: 0 };
 }
 
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
+// FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
 // à l'arrivée, le fil du chantier du jour ; sans Einsatz, il garde l'accueil (qui reprend la carte : jour + prochain Einsatz).
 // A 01:04Z (décision) : sans Einsatz, le fil Disposition s'ouvre d'office (la carte y mène déjà) ; l'accueil ne reste que
 // si le MA n'a AUCUN fil (ni message ni non-lu).
@@ -47,7 +47,7 @@ export function standardFaden(held, breit, zeilen = []) {
 // rev-mateam : la carte n'a plus de lecture à elle (une seule lecture team_fuer_dich_lesen, celle de Für dich) — pendant la lecture
 // ou après un échec sans rien de lu, elle le DIT (`unbekannt`) au lieu de « Keine offenen Punkte » ; un échec partiel montre ce qui est lu.
 export function heldMitFuerDich(held, daten) {
-  if (!held || !daten) return held;
+  if (!held || !daten) return held && lesbarAn() ? { ...held, offen: 0, ueberfaellig: 0, unbekannt: "fehler" } : held;
   if (daten.laedt || (daten.fehler && !(daten.n > 0))) return { ...held, offen: 0, ueberfaellig: 0, unbekannt: daten.laedt ? "laedt" : "fehler" };
   return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n), unbekannt: null };
 }

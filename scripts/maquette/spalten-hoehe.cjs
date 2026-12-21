@@ -2,7 +2,8 @@
 // BANC DE HAUTEUR du Profil à ≥ 1024 px (constat k4 c1q, 08.11) : l'écart entre les deux colonnes est BORNÉ.
 // Usage : node scripts/maquette/spalten-hoehe.cjs [largeur=1440] [port=5179] [--mutant]   → code 0 si écart ≤ 250 px, 1 sinon.
 //  · --mutant : remet l'ANCIENNE répartition (A[0..5]+B à gauche, A[6..]+pied à droite) dans le DOM → l'écart dépasse la borne : code 1.
-const { chromium } = require("playwright");
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../lib/playwright-garde.mjs");
 const args = process.argv.slice(2); const mutant = args.includes("--mutant"); const [w = "1440", port = "5179"] = args.filter((a) => !a.startsWith("--"));
 const BORNE = 250;
 (async () => {

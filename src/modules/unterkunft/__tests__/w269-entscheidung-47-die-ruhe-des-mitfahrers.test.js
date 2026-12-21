@@ -12,7 +12,7 @@
 //  D'OÙ VIENT LA QUESTION. C'est moi qui l'ai posée ce matin, en corrigeant
 //  le carburant du passager : j'avais laissé le signal de repos se déclencher
 //  comme pour un conducteur, en écrivant dans le code que la question
-//  appartenait à Wilfrid. Elle est tranchée ; le commentaire qui la disait
+//  appartenait à Proprietaire. Elle est tranchée ; le commentaire qui la disait
 //  ouverte a été corrigé en même temps, parce qu'un commentaire qui dit
 //  « ouvert » quand c'est décidé est une fausse affirmation dans le code.
 //

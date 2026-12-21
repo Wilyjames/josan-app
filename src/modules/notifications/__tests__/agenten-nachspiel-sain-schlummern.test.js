@@ -7,7 +7,7 @@
 //  garde neuve ; le second (« `wendeStatusAn` avale le `g: null` du snooze »)
 //  a été écarté SUR LECTURE du code : « la garde amont `aktionenFuer` retire
 //  le bouton à toute notification qui porte déjà son `gelesen_am` ».
-//  Wilfrid n'accepte plus un verdict rendu en LISANT. Ce banc-ci rejoue les
+//  Proprietaire n'accepte plus un verdict rendu en LISANT. Ce banc-ci rejoue les
 //  deux cas par les PORTES RÉELLES du module — `_kvBackend.sende`,
 //  `markGelesen`, `erinnern`, `bestaetigen`, `list`, puis `aktionenFuer` et
 //  `gruppiere`, exactement la chaîne de NotificationBell — sur le magasin en
@@ -44,8 +44,8 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { _kvBackend, _resetDemo } from "../repository.js";
 import { aktionenFuer, gruppiere, istOffen } from "../logic.js";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const AN = "ma:dorian-hellmann";
+const WHO = { art: "ma", id: "enno-sandmark" };
+const AN = "ma:enno-sandmark";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -209,7 +209,7 @@ describe("R17 · rejeu FONCTIONNEL — l'avalement du `g: null` a-t-il une porte
   it("SAIN — une cloche née d'un VRAI module arrive non lue : le snooze a prise sur elle", async () => {
     const { durchfuehrungRepository } = await import("../../durchfuehrung/repository.js");
     await durchfuehrungRepository.setzen({
-      tag: "03.08-09.08.26", name: "Dorian", maId: "dorian-hellmann",
+      tag: "03.08-09.08.26", name: "Dorian", maId: "enno-sandmark",
       schichtKey: "b0:t0:p0", status: "nicht_durchgefuehrt",
       grundId: "nicht_erschienen", akteur: "Einsatzleitung" });
 

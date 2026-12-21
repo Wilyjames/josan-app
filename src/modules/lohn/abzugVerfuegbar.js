@@ -14,6 +14,19 @@
 //  que la soustraction.
 // ============================================================
 import { gleicherName } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
+import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { auditFix1208An } from "./auditFix1208.js";
+
+/** M1.ba-03 · L11 (audit M2 lohn.md, MAJEURE), interrupteur AUS : le Vorschuss au format ANCIEN
+ *  (`status: "abgezogen"`, `abzugMonat`/`abzugBetrag`, sans `abzuege[]`) que la paie retient
+ *  (logic.js#abzuegeJeMitarbeiter) n'était pas soustrait du disponible → double retenue possible.
+ *  AN : la même lecture que la paie. Fiche docs/schalter/lohn-ba03-l11.md. */
+export const ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER = "lohn:abzug_verfuegbar_altformat";
+const altFormatAn = () => { try { return schalterAn(ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER) === true; } catch { return false; } };
+
+/** D2 (17.11.2026) : `lohn:abzug_verfuegbar_alles_1117` — AUS = die Rechnung von heute. Fiche docs/schalter/lohn-abzug-verfuegbar-alles-1117.md. */
+export const ABZUG_VERFUEGBAR_ALLES_SCHALTER = "lohn:abzug_verfuegbar_alles_1117";
+export const abzugAllesAn = () => lohnEntscheidAn(ABZUG_VERFUEGBAR_ALLES_SCHALTER);
 
 const monatVon = (x) => String(x || "").slice(0, 7);
 
@@ -21,20 +34,34 @@ const monatVon = (x) => String(x || "").slice(0, 7);
  *  de paie de cet homme n'existe pas ce mois-là (« une ignorance n'est pas une limite »).
  *  `vorschuesse` : les Anträge (typ « vorschuss », `abzuege: [{ monat, betrag }]`) ;
  *  `kraftstoff` : les Lohnabzüge carburant (`status`, `maName`, `monat`, `betrag`). */
-export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [] } = {}) {
+export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [], maId = null } = {}) {
   const m = monatVon(monat);
   if (!m) return null;
   // n°321 : la ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
-  const r = (zeilen || []).find((x) => x && gleicherName(x.name, name));
+  const r = (zeilen || []).find((x) => x && gleicherName(x.name, name)) || zeileUeberMaId(zeilen, maId);   // M3 08.12 (audit Lohn n°18, lohn:audit_fix_1208, AUS) : nom introuvable → repli sur `maId` (fin de fichier)
   if (!r) return null;
   const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
   let schon = 0;
   for (const v of vorschuesse || []) {
     if (!v || v.typ !== "vorschuss" || !gleicherName(v.name, name)) continue;
-    for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
+    const liste = Array.isArray(v.abzuege) && v.abzuege.length ? v.abzuege
+      : (altFormatAn() && v.status === "abgezogen" ? [{ monat: v.abzugMonat, betrag: v.abzugBetrag != null ? v.abzugBetrag : v.betrag }] : []);   // L11 : la forme de logic.js#abzuegeJeMitarbeiter
+    for (const z of liste)
       if (monatVon(z.monat) === m) schon += (+z.betrag || 0);
   }
-  for (const l of kraftstoff || [])
-    if (l && l.status === "bestaetigt" && gleicherName(l.maName, name) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
+  // D2 (17.11.2026), Schalter AUS : die Paie (logic.js#abzuegeJeMitarbeiter) hält auch den bestätigten Fuhrpark-Abzug ein und findet
+  // einen Kraftstoff-Abzug ohne Namen über die maId — beides fehlte hier : « verfügbar » zu hoch, Auszahlung negativ möglich.
+  const alles = abzugAllesAn(), rId = String(r.maId == null ? "" : r.maId).trim();
+  const seiner = (l) => gleicherName(l.maName, name) || (alles && !!rId && String(l.maId == null ? "" : l.maId).trim() === rId);
+  for (const l of [...(kraftstoff || []), ...(alles ? fuhrpark || [] : [])])
+    if (l && l.status === "bestaetigt" && seiner(l) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
   return Math.max(0, Math.round((brutto - schon) * 100) / 100);
+}
+
+/** M3 08.12 (audit Lohn n°18) — sous `lohn:audit_fix_1208`, la ligne de paie de cet homme par `maId` quand le nom de la
+ *  cellule ne correspond pas (sinon `null` = AUCUN plafond). Ne calcule rien : retrouve la ligne que la paie paie. AUS : undefined. */
+function zeileUeberMaId(zeilen, maId) {
+  const mid = String(maId == null ? "" : maId).trim();
+  if (!mid || !auditFix1208An()) return undefined;
+  return (zeilen || []).find((x) => x && String(x.maId == null ? "" : x.maId).trim() === mid);
 }

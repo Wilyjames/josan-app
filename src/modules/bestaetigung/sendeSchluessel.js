@@ -14,3 +14,12 @@ import { namensSchluessel } from "../../lib/format.js";
 
 export const rufSchluesselFuer = ({ tag, name, umfang, schichtKey, antwort }) =>
   `${tag}|${namensSchluessel(name)}|${umfang}|${schichtKey || ""}|${antwort === "abgelehnt" ? "abgelehnt" : "bestaetigt"}`;
+
+//  M10-B1 (04.12.2026) — ET LA RÉPONSE OPPOSÉE PERD SA CLEF. ✓ dont la
+//  validation échoue (clef ✓ vivante), puis ✕ validé, puis ✓ quand l'homme se
+//  ravise : le troisième geste reprenait la clef du premier, `erfassen` rendait
+//  le PREMIER retour (horodaté avant le ✕) et la validation le sautait — la
+//  Schicht restait rouge. Une réponse différente invalide la clef de l'autre ;
+//  le même geste rejoué garde la sienne (D-IDEM inchangé).
+export const rufGegenSchluesselFuer = ({ antwort, ...rest }) =>
+  rufSchluesselFuer({ ...rest, antwort: antwort === "abgelehnt" ? "bestaetigt" : "abgelehnt" });

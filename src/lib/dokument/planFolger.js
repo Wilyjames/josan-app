@@ -5,7 +5,7 @@
 //  « le system de signature de leistungsnachweis n est pas deployer..les cran
 //  n existe pas..pour les templates » puis « il ya pas les ecrans neccessaire
 //  pour la signature...ca existe seulement dans la demo..mais pas en
-//  production » (Wilfrid, CEO, 08.10.2026, 12 h 55 et 13 h 05).
+//  production » (Proprietaire, CEO, 08.10.2026, 12 h 55 et 13 h 05).
 //
 //  LA CAUSE, LUE DANS LE CODE. L'écran de signature (DokumentAnsicht, le
 //  lecteur 475, le pad) existe et il est hébergé : la Mappe de la Sakra
@@ -43,7 +43,7 @@
 //  08.10.2026 · WORTLAUT 516 — EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y
 //  AVAIT TOUJOURS PAS D'ÉCRAN POUR SIGNER. « ouvre le server...tume montre
 //  comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour
-//  la demo.. » puis « montre moicomment on signe » (Wilfrid, CEO, 17 h 25).
+//  la demo.. » puis « montre moicomment on signe » (Proprietaire, CEO, 17 h 25).
 //
 //  LA CAUSE, MESURÉE SUR LA COPIE DE LA KW 42 DE LA PRODUCTION (sauvegarde
 //  377, docs/AUTOPILOT/LN-516/MESSUNG.md) : dix grappes ; huit dérivaient
@@ -55,7 +55,7 @@
 //
 //  CE QUI CHANGE (décision 456, motif écrit) : UNE PRÉCONDITION QUI MANQUE
 //  NE REFUSE PLUS LE DOCUMENT, ELLE S'ÉCRIT DEDANS (« Noch zu ergänzen »,
-//  décision de Wilfrid du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
+//  décision de Proprietaire du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
 //  514 : avertir, ne pas bloquer).
 //   · Kunde sans LNW-Typ réglé : le gabarit se choisit d'après le nom
 //     (InfraGO, FWD, FSG, Fahrwegdienste ; `lnwTypAusName`), sinon le
@@ -80,7 +80,7 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
 // chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
-import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerNachzugNoetig } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
@@ -95,6 +95,8 @@ import { koepfeFuerPlanFolger, KOEPFE_AUSGEFALLEN } from "./koepfe.js";
 import { pushFehler } from "../../modules/diagnose/errorLog.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
+import { lnZeitraumPerioden, lnZeitraumTeilt, SCHALTER_AUF_KOMMANDO } from "../lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
+import { zeitraumWaehlen } from "./zeitraumKette.js"; import { nachfuehrenAufKommandoAn, veraltetMerken, veraltetVergessen, gruppenSchluessel } from "./nachfuehrenAufKommando.js";   // 17.11 · « tout sur commande »
 
 
 
@@ -126,7 +128,7 @@ export const PLANFOLGER_PAUSE_MS = 2000;
 /** Ce que le plan DÉRIVE pour une grappe, sans rien écrire : les brouillons
  *  du Leistungsnachweis (un par période) et de la Checkliste, ou la raison
  *  pour laquelle il n'y en a pas. Pur : un banc le mesure sans magasin. */
-export function planAbleiten(data, gruppe) {
+export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l'Akte de la grappe, quand le passage la connaît (défaut : null, comme avant)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
   const out = { ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null };
   if (!gruppe) return out;
@@ -146,18 +148,33 @@ export function planAbleiten(data, gruppe) {
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  for (const v of fassung.vorbereitungen) out.ln.push(v);
+  if (bueroErzwingtVorbereitung(fassung.buero)) { out.buero = true; out.bueroProjekt = fassung.buero.projekt; for (const v of fassung.vorbereitungen) out.ln.push(v); } else /* OF-1 (ln:projekt_buero_1203, AUS : jamais) : un LN Büro naît du plan, LN-Art forcée « Vorbereitet » */ if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
+  // ---- HOTFIX LN-ZEITRAUM 11.11 : un LN-Zeitraum réglé sur la Baustelle
+  //      (jour, semaine, 2 semaines, mois, 2 mois, libre) fait UNE Checkliste
+  //      par période, toutes A-Nummern de la période comprises, sur sa propre
+  //      chaîne (Zeitraum « gewaehlt »). Sans réglage : la règle d'avant.
+  const lnz = g ? g.lnZeitraum : null;
+  if (lnz && lnZeitraumTeilt(lnz)) {
+    const tage = (Array.isArray(g.einsaetze) ? g.einsaetze : []).map((e) => e && e.datum);
+    for (const p of lnZeitraumPerioden({ tage, einstellung: lnz }) || []) {
+      const teil = postfachDerGruppe(weeks, { ...gruppe, zeitraum: zeitraumWaehlen(p.von, p.bis) });
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte, sammelAnr: true }) : null;
+      if (e) out.checklisten.push(e);
+    }
+    out.checkliste = out.checklisten[0] || null;
+    return out;
+  }
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
   //      A-Nummer (516).
   if (anrs.length <= 1) {
-    out.checkliste = checklisteEntwurf(bund, { akte: null });
+    out.checkliste = checklisteEntwurf(bund, { akte });
     out.checklisten = out.checkliste ? [out.checkliste] : [];
   } else {
     for (const anr of anrs) {
       const teil = postfachDerGruppe(weeks, { ...gruppe, nurAnr: anr });
-      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte: null }) : null;
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte }) : null;
       if (e) out.checklisten.push(e);
     }
     if (!out.checklisten.length) out.uebersprungen.push("checkliste_anr_" + anrs.length);
@@ -178,16 +195,28 @@ export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuend
 export function planAnlassBleibt(anlass, bilanz) {
   return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht || (bilanz.ln && bilanz.ln.refus && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus && bilanz.checkliste.refus.length)); // AUDIT 12-5 : ein gescheitertes Schreiben (refus) ist auch nichts Geschriebenes
 }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null } = {}) {
+/** HOTFIX LN-ZEITRAUM 11.11 — L'INTERRUPTEUR « SUR COMMANDE » (app_config
+ *  read_from["ln:auf_kommando"] = "an"). AUS par défaut : le Wochenplan fait
+ *  naître ses pièces comme avant. EIN : le Wochenplan ne fait plus NAÎTRE
+ *  aucun LN ni aucune Checkliste ; la naissance est le bouton de la personne
+ *  (« Vorbereitung anlegen », « Entwurf in das Baustellen-Postfach legen »).
+ *  Une pièce déjà née sur commande continue de suivre le plan. */
+export async function planFolgerAufKommando({ schalter = null } = {}) {
+  if (typeof schalter === "boolean") return schalter;
+  try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
+  catch { return false; }
+}
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null, bueroProjekte = undefined } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
     offen: [], vorgabe: { standard: [], name: [] },
     // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
-    gehalten: 0 };
+    gehalten: 0, ohneKommando: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
+  const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando }); const geste = freigabe instanceof Set && freigabe.size > 0; const haltNachKommando = !geste && (typeof nachKommando === "boolean" ? nachKommando : nachfuehrenAufKommandoAn()); let gruppeJetzt = "";   // 17.11 · dokument:nachfuehren_auf_kommando : AN, une pièce existante n'est plus réécrite par le passage, elle attend le clic (geste = la liste des chaînes libérées par ce clic)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
-  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
+  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen(); const bp = bueroProjekte !== undefined ? bueroProjekte : await bueroProjekteLesen(); if (Array.isArray(bp) && bp.length) data = { ...data, bueroProjekte: bp };   // OF-1 : AUS = rien lu, `data` inchangé   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
     if (!r || r.refus) { ziel.refus.push({ was, code: r && r.refus ? r.refus.code || "refus" : "keine_antwort" }); return; }
     if (r.art === "unveraendert") { ziel.unveraendert += 1; if (r.gehalten) bilanz.gehalten += 1; }
@@ -228,12 +257,13 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   //     sessions n'en posent pas deux), au nom de qui a planifié, et UNE fois
   //     par onglet, même si l'écriture échoue.
   // Sans cliché (doublure, lecture tombée), la porte seule, comme avant.
-  const fuehreNach = async (auftrag, planStaende = []) => {
+  const fuehreNach = async (auftrag, planStaende = []) => { let geburtId = null;   // L-REFUS-6 · F-PLAN-06 : l'id d'une naissance tentée par ce passage
     if (still) return { refus: { code: "keine_berechtigung", still: true } };
     // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
     if (anlass === "laden") auftrag = { ...auftrag, nurGeburt: true };
-    const p = await holePruefer();
+    const bestellt = auftrag.bestellt === true; if (bestellt) { auftrag = { ...auftrag }; delete auftrag.bestellt; }   /* HF18 : un LN COMMANDÉ au Kasten peut naître (ln:bestellung_gebiert) */ if (nurAufKommando && !bestellt) auftrag = { ...auftrag, keineGeburt: true };   // HOTFIX LN-ZEITRAUM : interrupteur EIN — aucune naissance sans commande
+    const p = await holePruefer(); if (p && typeof auftrag.lnNummerHolen === "function" && typeof p.letzte === "function") { const l0 = p.letzte(auftrag); if (l0 && lnNummerNachzugNoetig(l0)) { const r0 = await ablage.nachfuehren({ ...auftrag, nurGeburt: true, keineGeburt: true, ohneGeste: !geste }, { gebuendelt: true }); if (r0 && r0.lnNummerNachgezogen) { pruefer = undefined; return r0; } } }   // M3 AUDIT C1 (08.12) : une chaîne Büro SANS numéro n'est pas « inchangée » — le passage la fait tirer (sur place, jamais une version ni une naissance), même quand le plan n'a pas bougé
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
     if (p && typeof p.letzte === "function") {
@@ -243,32 +273,37 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
         // K4 · DOK-BOOT 30.10.2026 (#43 6515725237) : ein Lade-Durchgang (`anlass: "laden"`, keine Geste)
         // legt nie eine NEUE VERSION an — der Wächter deckt nur die Geburt (`planfolger_geburt`, leseAufrufe.js).
         // Die neue Version entsteht beim Plan-Schreiben DIESER Sitzung (planGeschriebenAbonnieren) oder per Geste.
-        if (stand.veraltet !== true || anlass === "laden") return { art: "unveraendert", gehalten: true, dokument: letzte };
-        auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
+        const kette = letzte.wurzel || letzte.id; if (haltNachKommando && stand.veraltet === true) { veraltetMerken(letzte, { gruppe: gruppeJetzt, am: stand.am || null, von: stand.von || null }); (bilanz.wartet = bilanz.wartet || []).push(kette); return { art: "unveraendert", gehalten: true, veraltet: true, dokument: letzte }; } if (stand.veraltet !== true) veraltetVergessen(kette); if (geste && !freigabe.has(kette)) return { art: "unveraendert", gehalten: true, dokument: letzte }; if (stand.veraltet !== true || (anlass === "laden" && !geste)) return { art: "unveraendert", gehalten: true, dokument: letzte };   // 17.11 · AN : marquée, pas écrite ; au clic, SEULE la chaîne libérée s'écrit
+        auftrag = { ...auftrag, von: geste ? von : (stand.von || PLANFOLGER_VON_PLAN), am: geste ? new Date().toISOString() : stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, geste ? "geste" : stand.am])) }; if (geste) veraltetVergessen(kette);
+      } else if (geste) { return { art: "unveraendert", gehalten: true, dokument: null }; } else if (nurAufKommando && !bestellt) {
+        bilanz.ohneKommando += 1;
+        return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };
       } else {
         const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
           [auftrag.baustelle, ...(auftrag.baustellen || [])].filter(Boolean).map(String).sort(), (auftrag.zeitraum && auftrag.zeitraum.von) || null]));
-        if (!einmalJeTab("planfolger-geburt|" + id)) return { art: "unveraendert", gehalten: true, dokument: null };
+        if (!einmalJeTab("planfolger-geburt|" + id)) { if (GEBURT_NACH_REFUS.has(id)) geburtOffen.n++; return { art: "unveraendert", gehalten: true, dokument: null }; } geburtId = id;   // L-REFUS-6 · F-PLAN-06 : une naissance REFUSÉE dans cet onglet, retenue par la marque, n'est pas « propre »
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    if (geste && !(p && typeof p.letzte === "function")) return { art: "unveraendert", gehalten: true, dokument: null }; const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: !geste, ...(haltNachKommando ? { nurGeburt: true } : {}) }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    if (r && r.keineGeburt) bilanz.ohneKommando += 1;   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);
     }
     return r;
   };
-  for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
-    bilanz.grappen += 1;
-    const ab = planAbleiten(data, gruppe);
+  const akteAn = typeof akteMitCheckliste === "boolean" ? akteMitCheckliste : await akteMitChecklisteAn(); let aktenTuer = null, aktenRegister, registerGelesen = false;   /* HF14 (17.11.2026) · dokument:akte_mit_checkliste — UNE lecture du registre par passage ; une Akte qui manque est ouverte par la porte existante (même numérotation, même droit, même trace) ; sous « auf Kommando » rien n'est ouvert ; ambiguë, refusée ou illisible : la Checkliste naît comme avant et le bilan le dit. */ const akteDerGrappe = async (gruppe) => { const was = gruppe.baustelle || "?"; try { if (!aktenTuer) aktenTuer = akten || await aktenStandard(); if (!registerGelesen) { try { aktenRegister = await aktenTuer.lesen(); registerGelesen = true; } catch (e) { bilanz.akte.offen.push(`${was}: Register nicht lesbar (${String((e && e.message) || e)})`); return null; } } const da = aktenTuer.finden(aktenRegister, gruppe); if (da && da.nummer) { bilanz.akte.uebernommen += 1; return da.nummer; } if (nurAufKommando) return null; const k = gruppenKaesten(weeks, gruppe)[0]; const r = await aktenTuer.konsolidieren({ gruppe, kunde: String((k && k.kasten && k.kasten.kunde) || "").trim(), grund: AKTE_MIT_CHECKLISTE_GRUND }); if (r && r.mehrdeutig && r.mehrdeutig.length) { bilanz.akte.offen.push(`${was}: mehrdeutig (${r.mehrdeutig.join(", ")})`); return null; } if (!r || !r.eintrag || !r.eintrag.nummer) { bilanz.akte.offen.push(`${was}: keine Akte möglich (weder Name noch A-Nr. noch Projekt-Nr.)`); return null; } if (r.neu) bilanz.akte.angelegt.push(r.eintrag.nummer); else bilanz.akte.uebernommen += 1; registerGelesen = false; return r.eintrag.nummer; } catch (e) { bilanz.akte.offen.push(`${was}: ${String((e && e.message) || e)}`); return null; } };
+  let dokListeC25 = null; const bueroWahlDerGrappe = async (keys) => { const ids = new Set((Array.isArray(data && data.bueroProjekte) ? data.bueroProjekte : []).filter((p) => p && !p.archiviert && String(p.ln_modus || "").trim() === "infrago_buero").map((p) => String(p.id || "").trim()).filter(Boolean)); const k = new Set((keys || []).map((x) => String(x || "").trim()).filter(Boolean)); if (!ids.size || !k.size || typeof ablage.liste !== "function") return null; if (dokListeC25 === null) { try { const l = await ablage.liste(); dokListeC25 = Array.isArray(l) ? l : []; } catch { dokListeC25 = []; } } const gefunden = new Set(dokListeC25.filter((d) => d && String(d.vorlage || "").startsWith("LNW-") && d.zustand !== "archiviert" && d.zustand !== "abgelehnt" && (k.has(String(d.baustelle || "").trim()) || (Array.isArray(d.baustellen) && d.baustellen.some((b) => k.has(String(b || "").trim()))))).map((d) => String(d.lnProjekt || "").trim()).filter((id) => ids.has(id))); return gefunden.size === 1 ? [...gefunden][0] : null; }; for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // M3 AUDIT C25 : une lecture au plus par passage, et seulement devant une ambiguïté   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
+    if (nurGruppe && gruppenSchluessel(gruppe) !== nurGruppe) continue; gruppeJetzt = gruppenSchluessel(gruppe); bilanz.grappen += 1;   // 17.11 : le clic ne rejoue que SA grappe
+    let ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && !haltNachKommando && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); } if (lnAuditFixAn() && ab.uebersprungen.includes("lnw_mehrere_buero_projekte")) { const wahl = await bueroWahlDerGrappe(ab.baustellen); if (wahl) { const akteJetzt = (ab.checklisten.find((e) => e && e.akte) || {}).akte || null; ab = planAbleiten({ ...(lnArtKarte ? { ...data, lnArtKarte } : data), bueroProjektId: wahl }, gruppe, { akte: akteJetzt }); } }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe ; 17.11 : sous dokument:nachfuehren_auf_kommando, l'Akte n'est reprise qu'au clic   // M3 AUDIT C25 : plusieurs projets Büro que la règle (projektBuero.js#bueroProjektEindeutig) ne départage pas — le choix du LN-Manager, posé sur un LN de la grappe (lnProjekt), est repris ; sinon rien ne naît et le bilan le dit
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }, planStaende); }
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}), ...(ab.buero ? { lnNummerHolen: (dok) => lnNummerFuerGeburt({ projekt: ((dok && dok.lnProjekt && Array.isArray(data.bueroProjekte)) ? data.bueroProjekte.find((x) => x && String(x.id) === String(dok.lnProjekt)) : null) || ab.bueroProjekt, jahr: lnNummerJahr(v.entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
@@ -424,7 +459,7 @@ function planFolgerDiag(art) {
   try { if (einmalJeTab("diag-planfolger|" + art)) pushFehler({ typ: "warnung", kategorie: "planfolger", message: PLANFOLGER_DIAG[art], quelle: "lib/dokument/planFolger.js" }); }
   catch { /* un journal muet ne change rien au passage */ }
 }
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
   if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   // 04.11.2026 · AUD-D08-406 — l'hôte (App.jsx) ne passe que le plan et les Stammdaten : les absences
@@ -441,7 +476,7 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null, (data && data.anwesen) || null, (data && data.antraege) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
-  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
+  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, String(anlass || ""), inhalt, vorher].join("|") : null;   // L-REFUS-6 · F-PLAN-07 : la signature porte `anlass` — un passage « laden » ne fait pas sauter le « plan » du même contenu
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
   const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
   // K3-LN-MITTEL (Audit 12-8) : les têtes tombées (réseau, 5xx) → ce passage ne mesure rien, et ne retombe
@@ -450,11 +485,11 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
     try { await koepfeFuerPlanFolger(); }
     catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) { planFolgerDiag("koepfeAusgefallen"); return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; } }
   }
-  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
-  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
+  const offenVorher = geburtOffen.n; const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass, freigabe, nurGruppe, nachKommando });
+  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length && geburtOffen.n === offenVorher;   // L-REFUS-6 · F-PLAN-06 : une naissance refusée puis retenue par la marque d'onglet ne range pas la signature (le rechargement la retente)
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
-  const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
+  const behalten = sig && lager && sauber && !geschrieben && !(bilanz.wartet && bilanz.wartet.length) && kopfMarke(await ruhigAsync(kopf)) === vorher;   // 17.11 : une pièce qui attend un clic garde le passage ouvert (la marque se recalcule à chaque ouverture)
   if (lager) ruhig(() => (behalten ? lager.setItem(schluessel, sig) : lager.removeItem(schluessel)));   // stockage plein ou refusé : on repassera
   return bilanz;
 }
@@ -494,7 +529,53 @@ function ruhig(f) { try { return f(); } catch { return null; } }
 async function ruhigAsync(f) { try { return await f(); } catch { return null; } }
 
 function leereBilanz() {
-  return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
-    checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
-    offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0 };
+  return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
+    offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
 }
+
+// ============================================================
+//  L-REFUS-6 · F-PLAN-06 (11.11.2026) — UNE NAISSANCE REFUSÉE N'EST PAS UNE NAISSANCE FAITE.
+//  `einmalJeTab("planfolger-geburt|…")` (l. 251) est consommé AVANT l'écriture : refusée (réseau), la
+//  naissance était ensuite « gehalten » sans appel, le passage se disait propre et rangeait la signature
+//  appareil — même après rechargement, LN et Checkliste ne naissaient plus tant que le plan ne bougeait pas.
+//  Ici : l'id d'une naissance refusée est noté ; un passage qui la retient par la marque d'onglet compte
+//  `geburtOffen`, n'est pas « sauber », et ne range pas la signature. Le même onglet ne bat pas (la marque
+//  tient, comme R3.4 le veut) ; le rechargement la retente. Réussie, l'id sort de la liste.
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦).
+// ============================================================
+const GEBURT_NACH_REFUS = new Set();
+const geburtOffen = { n: 0 };
+
+// ============================================================
+//  HOTFIX LN-PAPIER (12.11.2026, propriétaire, via M2) — LE LN « VORBEREITET »
+//  SEULEMENT SUR COMMANDE.
+//  « Les LN vorbereitet par l'application, c'est uniquement sur commande :
+//  seulement si cela a été commandé dès le départ. Sinon c'est le papier qui
+//  gilt. Le système ne produit le LN vorbereitet que si on le lui demande (on
+//  optimise le Speicher). »
+//  La commande vit AU KASTEN, avec Kunde, Vorlage et numéros du donneur
+//  d'ordre : `block.nachweis.vorbereitet === true` (lib/nachweis.js), posée à
+//  la mise au plan (KastenAuftrag, Schicht-Detail). Une grappe dont AUCUN
+//  Kasten ne la porte ne reçoit ni ne range de LN préparé (bilan :
+//  « ln_papier ») ; la Checkliste n'est pas touchée.
+//  Interrupteur `ln:vorbereitet_nur_auf_wunsch` (read_from, "an" = allumé ;
+//  absent, autre valeur, carte illisible : AUS = la naissance d'aujourd'hui pour
+//  chaque grappe). Rien de déjà rangé n'est effacé ni archivé.
+//  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md.
+// ============================================================
+import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART, lnBestellungGebiert } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
+export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
+/** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
+/** OF-1 (03.12) · les projets du passage, lus UNE fois et seulement sous ln:projekt_buero_1203 (AUS : null, rien lu). */ async function bueroProjekteLesen() { if (!lnProjektBueroAn()) return null; try { const { projekteRepository } = await import("../../modules/projekte/repository.js"); const l = await projekteRepository.liste(); return Array.isArray(l) ? l : null; } catch { return null; } } export function lnPapierGilt(weeks, gruppe, karte = null) {
+  if (!lnVorbereitetNurAufWunsch()) return false;
+  for (const { kasten, week: w } of gruppenKaesten(weeks || [], gruppe)) {
+    const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
+    if (b && lnArtWirksam({ karte, tag: w.tag, bi: Number(kasten.bi), nachweis: b.nachweis }) === LN_ART.VORBEREITET) return false;
+  }
+  return true;
+}
+/** Une fois par passage : la carte des choix du LN-Manager (state:ln, `…|lnart`). Sous AUS : null, rien n'est lu. */
+async function lnArtKarteLesen() {
+  if (!lnVorbereitetNurAufWunsch()) return null;
+  try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
+} /** HF14 (17.11.2026) · `dokument:akte_mit_checkliste` = "an" (clé neuve, AUS) : l'Akte de la grappe naît avec la Checkliste préparée par le plan. Fiche : docs/schalter/dokument-akte-mit-checkliste.md. */ export const AKTE_MIT_CHECKLISTE_SCHALTER = "dokument:akte_mit_checkliste"; export const AKTE_MIT_CHECKLISTE_GRUND = "Akte mit der Checkliste aus dem Wochenplan angelegt"; async function akteMitChecklisteAn() { try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(AKTE_MIT_CHECKLISTE_SCHALTER); } catch { return false; } } async function aktenStandard() { const [{ aktenRepository }, { akteFuerGruppe }] = await Promise.all([import("../../modules/projekte/repository.js"), import("../akte.js")]); return { lesen: () => aktenRepository.lesen(), finden: akteFuerGruppe, konsolidieren: ({ gruppe, kunde, grund }) => aktenRepository.konsolidieren({ gruppe, kunde }, { grund }) }; } /** 17.11.2026 · « Nach Plan aktualisieren » — LE GESTE de la personne sur UNE pièce marquée (dokument:nachfuehren_auf_kommando) : le même passage, pour SA grappe et SA chaîne seulement, écrit par la même porte (`nachfuehren`, droit de la personne), trace à son nom ; pas de naissance, l'Akte reprise ici (HF14). */ export async function nachPlanAktualisieren(data, { ablage, von = "Disposition", wer = "", kette = "", gruppe = "", darf = undefined, rechteFrist = undefined } = {}) { const k = String(kette || "").trim(); if (!k || !ablage) return { refus: { code: "keine_kette" }, geschrieben: 0 }; const b = await planFolgenAufGeraet(data, { ablage, von, wer, anlass: "geste", lager: null, freigabe: new Set([k]), nurGruppe: String(gruppe || "") || null, ...(darf ? { darf } : {}), ...(rechteFrist != null ? { rechteFrist } : {}) }); const neu = [...((b.ln && b.ln.neue_version) || []), ...((b.checkliste && b.checkliste.neue_version) || [])]; const refus = [...((b.ln && b.ln.refus) || []), ...((b.checkliste && b.checkliste.refus) || [])]; return { bilanz: b, geschrieben: neu.length, refus, ohneRecht: !!b.ohneRecht }; }

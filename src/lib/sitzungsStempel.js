@@ -1,7 +1,7 @@
 // ============================================================
 //  G31 · LE DERNIER GESTE SURVIT AU RECHARGEMENT.
 //
-//  DÉCISION DE WILFRID (09.11.2026, audit Business, relayée par A, kzwp) :
+//  DÉCISION DE PROPRIETAIRE (09.11.2026, audit Business, relayée par A, kzwp) :
 //  « dernière activité gardée sur l'appareil ; au-delà de 25 min, déconnexion
 //  même après rechargement ».
 //

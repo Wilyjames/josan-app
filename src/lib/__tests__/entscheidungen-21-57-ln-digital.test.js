@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — LES DÉCISIONS 21 À 32 DU LEISTUNGSNACHWEIS DIGITAL.
 //
-//  Wilfrid a tranché trente-sept décisions déléguées (clause 298,
+//  Proprietaire a tranché trente-sept décisions déléguées (clause 298,
 //  `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`). Huit touchent le LN
 //  digital. Chaque cas de ce banc CITE SON NUMÉRO, parce qu'une décision se
 //  cite et ne se rediscute pas : si quelqu'un veut l'inverse, il change la

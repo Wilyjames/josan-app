@@ -1,6 +1,6 @@
 // ============================================================
 //  VT2609 · PREUVE D'ÉCRAN — la pastille « NICHT IM BESTAND » et la barre
-//  latérale fixe (ordres de Wilfrid du 11.09.2026, capture à l'appui).
+//  latérale fixe (ordres de Proprietaire du 11.09.2026, capture à l'appui).
 //
 //  CE QUI A ÉTÉ LU (jamais deviné) :
 //   · App.jsx l.6425-6442 : la table du Material d'un Kasten est
@@ -105,7 +105,7 @@ const pastilleLesen = (page) => page.evaluate(() => {
 export const probe = {
   nom: "rz-el-css-pastille-und-side-nav",
   braucht: "sitzung",
-  origine: "Ordres de Wilfrid du 11.09.2026 : pastille « NICHT IM BESTAND » lisible (capture), menu latéral fixe au défilement — styles.js l.154-158 et l.548-557",
+  origine: "Ordres de Proprietaire du 11.09.2026 : pastille « NICHT IM BESTAND » lisible (capture), menu latéral fixe au défilement — styles.js l.154-158 et l.548-557",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 800 });
     const a = await anfangEinsatzleitung(page, o);

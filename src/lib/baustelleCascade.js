@@ -13,7 +13,7 @@ import { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER } from "./schichtS
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
 import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
-import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
+import { BACKUP_KEYS, sammleBackupSicher, AUTO_RESET_BACKUP_KEY } from "./backup.js"; import { fotoMitNotiz, standMitNotizWennAn } from "./kaskadeFotoH3.js";   // F8 (14.11.2026) : collé ici exprès, pour ne pas décaler les numéros de ligne que src/diagnose/gate-sweep.json cite (:3033, :3077, :3078)
 import { planungRepository, wochenLesen } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
@@ -91,7 +91,7 @@ export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glo
 //  `offen` — dont la seule qui change un droit reel : l'Einsatzleitung
 //  supprime aujourd'hui un chantier depuis l'Einsatzplanung, et lui passer
 //  son `drole` le lui retirerait. Ce fichier ne tranche pas cela dans le dos
-//  de Wilfrid : il pose la porte, l'ecran declare quand la decision est prise.
+//  de Proprietaire : il pose la porte, l'ecran declare quand la decision est prise.
 // ============================================================
 /** Ce role a-t-il le droit de declencher une cascade ? Rendu :
  *  `{ok, geprueft, grund}` — `geprueft:false` quand l'appelant n'a rien
@@ -118,7 +118,7 @@ export const KASKADE_SPERRWORT = "Zum vollständigen Löschen einer Baustelle fe
 //  DEMANDÉ. Conséquence dite, pas tue : l'Einsatzleitung, qui supprimait de
 //  fait une Baustelle entière parce que personne ne déclarait son rôle, reçoit
 //  `KASKADE_SPERRWORT` ; lui rendre ce geste est un Haken de l'écran des
-//  droits (décision de Wilfrid, l.88-94), pas une ligne de code.
+//  droits (décision de Proprietaire, l.88-94), pas une ligne de code.
 //  Une LIGNE de la semaine (`bis`, sans nom — Wortlaut 435) ne supprime pas
 //  « überall » : elle se juge au droit d'écrire la planification, celui-là
 //  même qui arme le bouton (`DISPO_PLAN_SCHREIBT`) — rien n'est retiré.
@@ -492,7 +492,7 @@ function remapHinweise(obj, plan) {
   const out = {};
   for (const [k, v] of Object.entries(obj || {})) {
     const m = String(k).match(/^(\d+)_(\d+)$/);
-    if (!m) { if (!hatBaustellenFeld(v, plan)) out[k] = v; continue; }
+    if (!m) { const nk = String(k).includes("|") ? remapPipeKey(k, plan) : k; if (nk != null && !hatBaustellenFeld(v, plan)) out[nk] = v; continue; }   // L-REFUS-7 · A#5/X5 : la clé stable `tag|bi` suit son Kasten
     const wi = Number(m[1]), oldBi = Number(m[2]);
     const map = [...plan.maps.values()].find((x) => x.wi === wi);
     if (!map || (!map.entfernen.has(oldBi) && map.indexMap.get(oldBi) == null)) { out[k] = v; continue; }
@@ -689,11 +689,11 @@ export function nachDuplikationReindexieren(plan, bi) {
       continue;
     }
     if (DUPLIKATION_HINWEIS_SPEICHER.includes(name)) {
-      if (wi == null) { out[name] = wert; continue; }
+      if (wi == null) { out[name] = Object.fromEntries(Object.entries(wert || {}).map(([k, v]) => [pipeKeyVerschieben(k, weekTag, index), v])); continue; }   // L-REFUS-7 · A#5/X5 : la clé stable n'a pas besoin du rang
       const neu = {};
       for (const [k, v] of Object.entries(wert || {})) {
         const m = String(k).match(/^(\d+)_(\d+)$/);
-        if (!m || Number(m[1]) !== wi) { neu[k] = v; continue; }
+        if (!m || Number(m[1]) !== wi) { neu[m ? k : pipeKeyVerschieben(k, weekTag, index)] = v; continue; }   // L-REFUS-7 · A#5/X5
         neu[`${wi}_${nachDuplikation(m[2], index)}`] = v;
       }
       out[name] = neu;
@@ -1561,7 +1561,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // cela : c'est une remise a zero de l'import, sa boite promet en toutes
   // lettres que les Dateien partent, et elle exige le mot ecrit. On ne
   // retourne pas cette promesse-la dans le dos de celui qui l'a lue ; la
-  // question part a Wilfrid, elle ne se tranche pas ici.
+  // question part a Proprietaire, elle ne se tranche pas ici.
   const archiviertHier = !plan.alles;
   const entfaellt = (k, v) => archiviertHier
     && (remapPipeKey(k, plan) == null || hatBaustellenFeld(v, plan));
@@ -1836,7 +1836,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
   // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
   // chantier qui hérite de l'index libéré (Wortlaut 40 : « tout doit se
-  // löschen automatiquement », vérifié le 04.08 sur question de Wilfrid).
+  // löschen automatiquement », vérifié le 04.08 sur question de Proprietaire).
   const klaerungen = lese("state:lnklaerung", []);
   await schreibe("state:lnklaerung", (Array.isArray(klaerungen) ? klaerungen : []).filter((k) => {
     const r = (k && k.ref) || {};
@@ -1856,7 +1856,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Un plan modifie doit etre renvoye/reconfirme. Les anciens retours WhatsApp
   // de la semaine ne doivent pas reappliquer une affectation supprimee.
-  //  07.11.2026, ordre de Wilfrid : une modification sans « Plan senden » ne
+  //  07.11.2026, ordre de Proprietaire : une modification sans « Plan senden » ne
   //  retire plus l'envoi (state:wa) — sinon toute la semaine disparaissait du
   //  portail des Mitarbeiter. Le changement reste « veraltet » (date du
   //  planificateur > envoi) et se renvoie par la ligne Plan senden.
@@ -2008,9 +2008,9 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Une adresse de chantier dans les Stammdaten n'a plus de raison de vivre
   // lorsque ce chantier n'existe plus dans l'Einsatzplanung.
-  const stammdaten = lese("app:stammdaten", {});
+  const stammdaten = lese("app:stammdaten", {}); const adresseBehalten = adresseNurRechtGesperrt({ drole });   // L-REFUS-6 · W4 : sans baustellen.adresse_bearbeiten sous EIN de stammdaten.adresse_nur_recht, l'adresse reste (le serveur la refuserait : 42501, tout le lot tombait)
   const baustellenAdr = Object.fromEntries(Object.entries(stammdaten?.baustellenAdr || {})
-    .filter(([name]) => !istBaustelle(name, plan)));
+    .filter(([name]) => adresseBehalten || !istBaustelle(name, plan)));
   // ============================================================
   //  n°370 · LE PIÈGE LE PLUS VICIEUX DES QUATRE.
   //
@@ -2555,7 +2555,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     vollstaendig: gescheitert.length === 0 && tabellenZeilen !== null && !teilReprise,
     // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
     // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
-    unveraendert, geschrieben: zuSchreiben.length,
+    unveraendert, geschrieben: zuSchreiben.length, adresseBehalten,   // L-REFUS-6 · W4 : « adresse conservée » (sans le droit, sous EIN)
     // S33 bord (2) : l'identifiant de la cascade, et si le journal a pu être
     // tenu. `journalGefuehrt:false` = l'intention n'a pas pu s'écrire, donc
     // cette cascade-ci n'est PAS rattrapable — l'audit le dit au lieu de
@@ -3074,8 +3074,8 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   const zuMonate = await kaskadeLohnmonateGesperrt(plan);
   if (zuMonate.length) { const e = new Error(lohnmonatSatz(zuMonate)); e.verweigert = true; e.lohnmonate = zuMonate; throw e; }
   await kaskadeVorpruefung(plan);
-  const backup = await sammleBackup();
-  await sSet(AUTO_RESET_BACKUP_KEY, backup);
+  const backup = await fotoMitNotiz(() => sammleBackupSicher({}, "Löschen abgebrochen: Stand"), { wer, drole, ziel: namen });   // R24-01 (11.11.2026) : la photo d'avant suppression est JUGÉE — une lecture tombée y entrait comme `null` et la restauration vidait ce magasin ; elle refuse avant la première écriture. Une seule ligne, remplacée : les lignes de ce fichier sont citées par numéro (baustelleCascade.js:3077)  F8 (14.11.2026) : si la photo REFUSE, la ligne part au Verlauf (interrupteur planung:kaskade_foto_h3, AUS) et le refus repart INTACT — meme message, meme type. Une seule ligne, remplacee : les lignes de ce fichier sont citees par numero (baustelleCascade.js:3077)
+  await sSet(AUTO_RESET_BACKUP_KEY, await standMitNotizWennAn(backup));   // F8 (A) v2 · 14.11.2026 — AUS, le stand depose est celui d avant F8, champ pour champ (backup.js ne pose plus rien) ; ALLUME, la cascade AJOUTE `h3` ici, a son niveau. Une seule ligne, remplacee : les lignes de ce fichier sont citees par numero (baustelleCascade.js:3078)
   // S042-5 — LE PLAN RESTAIT SALE QUAND LE MENAGE TOMBAIT. `writeWeek` ne
   // partait qu'APRES `baustelleSidecarsLoeschen` : si celui-ci jetait, les
   // Kaesten vides restaient dans le plan, et le geste n'avait servi a rien
@@ -3162,3 +3162,28 @@ export function auditIdFrei(liste, id) {
   while (da.has(`${id}-${n}`)) n += 1;
   return `${id}-${n}`;
 }
+
+// ============================================================
+//  L-REFUS-6 · W4 (11.11.2026) — LA CASCADE NE TOUCHE À L'ADRESSE QU'AVEC LE DROIT.
+//  Préalable à l'EIN de 20261111428800 (read_from["stammdaten.adresse_nur_recht"] = "ein") : sous EIN, le
+//  serveur n'ouvre `app:stammdaten / baustellen_adresse` que par baustellen.adresse_bearbeiten. La suppression
+//  d'une Baustelle retirait son adresse du carnet (l. 2012-2026) : pour un profil sans le droit (chefin,
+//  einsatzleiter à qui l'administrateur l'a retiré), 42501 — et avec le lot, toute la cascade échouait
+//  (l. 2406, zweigFiel). Verrou : sans le droit ET sous EIN, l'adresse reste (`adresseBehalten: true` dans le
+//  rendu), le reste de la cascade passe. Avec le droit, ou sous AUS : comme avant, mot pour mot.
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦, preuve gf-c-12).
+// ============================================================
+export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";
+export function adresseNurRechtGesperrt({ karte = null, darf = null, drole = null } = {}) {
+  let k = karte;
+  if (!k) { try { k = readFromKarte(); } catch { k = {}; } }
+  if (!k || k[ADRESSE_NUR_RECHT_SCHALTER] !== "ein") return false;
+  let recht = darf;
+  if (typeof recht !== "boolean") { const d = kaskadeRolle(drole); try { recht = !!d && hatRecht("baustellen.adresse_bearbeiten", d); } catch { recht = true; } }
+  return !recht;
+}
+import { readFromKarte } from "../data/backendFlag.js";   // L-REFUS-6 · W4 : import en bas — les lignes du haut sont citées par numéro
+// FAUTE-A2-droits-01 (13.11.2026) — adresseNurRechtGesperrt (l.3177, commentaire en fin de module : les lignes sont citées par numéro, lauf4/liens) : le droit se juge sur le profil de la SESSION (celui de la cascade :
+// `drole` déclaré, sinon verlaufAkteur().drole — kaskadeRolle, l.130), comme les autres portes. Avant :
+// hatRecht(name) sans profil = profil AKTUELL de lib/rechte.js, que rien ne pose → refus pour TOUS sous EIN.
+// Aucun profil connu : pas de droit (l'adresse reste, comme sans le droit). Sous AUS : inchangé, mot pour mot.

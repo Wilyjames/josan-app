@@ -1,0 +1,131 @@
+{
+  "_": "Carte des couloirs du programme 40-43, pour scripts/porte-rendu.mjs. COPIE de travail/M4/plan/PLAN-2-DROITS-SERVEUR.md § 1 (branche coord/bus-1111) : le plan reste la source. Une zone changée là-bas doit être changée ici, dans le même train. `zones` = motifs glob ; `prose: true` = zone décrite en mots, que la porte ne sait PAS vérifier (elle REFUSE alors de juger, elle ne laisse pas passer). · 14.11 : src/lib/kraftstoffVorladen.js ajouté à PERF, d'après la correction de PLAN-2 § 1 par M4 (11:48Z).",
+  "jeton": [
+    "src/legacy/App.jsx",
+    "src/styles.js",
+    "src/lib/roles.js",
+    "src/lib/backup.js"
+  ],
+  "jamais": [
+    "src/lib/echtzeitKarte.js",
+    "src/**/echtzeitKarte.js"
+  ],
+  "migrations": [
+    "supabase/migrations/**"
+  ],
+  "couloirs": {
+    "SQL": {
+      "zones": [
+        "supabase/migrations/**",
+        "supabase/baseline/manifest-abweichungen.json"
+      ],
+      "migrations_permises": true
+    },
+    "DROITS-LIB": {
+      "zones": [
+        "src/lib/rechte*.js",
+        "src/lib/rechteKatalog.js",
+        "src/lib/rechteMaSpalte.js",
+        "src/modules/rechte/**"
+      ]
+    },
+    "AUTH": {
+      "zones": [
+        "src/AuthGate.jsx",
+        "src/modules/ma-profil/**",
+        "src/ma/MaProfilDokumente.jsx",
+        "src/**/kontenFehler.js",
+        "src/**/StammdatenSchirm.jsx"
+      ]
+    },
+    "SOCLE-RESEAU": {
+      "zones": [
+        "src/supabase.js",
+        "src/lib/storage.js",
+        "src/data/netzTot.js",
+        "src/**/sessionMeldungen.js",
+        "src/**/sitzungsmagazin.js",
+        "src/**/frische.js"
+      ]
+    },
+    "HORS-LIGNE": {
+      "zones": [
+        "public/sw.js",
+        "public/_headers",
+        "vite.config.js"
+      ]
+    },
+    "VERLAUF": {
+      "zones": [
+        "src/lib/verlauf.js",
+        "src/lib/verlaufTabelle.js",
+        "src/lib/duplikationSchreiben.js",
+        "src/lib/baustelleCascade.js",
+        "src/data/repositories/planung.js"
+      ]
+    },
+    "PERF": {
+      "zones": [
+        "scripts/lib/chunk-plan.mjs",
+        "src/main.jsx",
+        "src/lib/imLeerlauf.js",
+        "src/lib/kraftstoffVorladen.js",
+        "src/lib/maStart*.js",
+        "src/lib/teilVorab.js",
+        "src/ma/MaSchlank.jsx",
+        "scripts/perf/**",
+        "scripts/porte-rendu.mjs",
+        "scripts/porte-rendu.couloirs.json"
+      ],
+      "marques": ["perf-", "perf/", "porte-rendu"]
+    },
+    "DATENCENTER": {
+      "zones": [
+        "src/modules/datencenter/**",
+        "src/data/repositories/auditMappe.js"
+      ]
+    },
+    "DIAG": {
+      "zones": [
+        "src/modules/diagnose/**",
+        "src/diagnose/*.json",
+        "scripts/v10/**",
+        "scripts/lib/register-projektion.mjs"
+      ]
+    },
+    "A11Y-TUTO": {
+      "zones": [
+        "src/modules/gemeinsam/barrierefrei.js",
+        "src/lib/tutorial/**"
+      ],
+      "prose": true,
+      "prose_quoi": "« composants des modales (hors App.jsx) » : la liste n'est pas écrite."
+    },
+    "RAPPELS": {
+      "zones": [
+        "src/modules/todo/**",
+        "src/**/koordination/components/KoordinationWaechter.jsx",
+        "supabase/functions/push-dispatch/**"
+      ]
+    },
+    "LIGNES": {
+      "zones": [
+        "src/data/backendFlag.js",
+        "src/lib/liesZeile.js",
+        "src/lib/schreibZeile.js",
+        "src/lib/umzug/**",
+        "src/lib/elementSid.js"
+      ]
+    },
+    "FEHLER": {
+      "zones": [],
+      "prose": true,
+      "prose_quoi": "« modules métier, un module à la fois » : la liste n'est pas écrite."
+    },
+    "BANCS": {
+      "zones": [
+        "src/__tests__/**"
+      ]
+    }
+  }
+}

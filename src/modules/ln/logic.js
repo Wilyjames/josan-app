@@ -24,6 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
+import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   /* M3 08.12 : « digital » sans document (ln:digital_ohne_dokument_zaehlt_nicht_1208) */   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -106,7 +107,7 @@ export function lnFehltFuerMa({ weeks = [], name, heute = new Date(), antraege =
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
     if (abs && isAbsent(abs, e.name, dayDate(w.monday, e.tag))) continue;
-    if (clean(e.status) === "Storniert") continue;   // n°55
+    if (istStorniert(e.status)) continue;   // n°55
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
@@ -120,7 +121,7 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
   const heuteIso = isoDay(heute);
   const je = new Map(); // weekTag|bi|d -> {baustelle, datum, sakras[]}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert" || e.ln) continue;
+    if (istStorniert(e.status) || e.ln) continue;
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;
     const k = `${w.tag}|${e.block}|${e.tag}`;
@@ -131,12 +132,12 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
 }
 
 // ============================================================
-//  07.11.2026 · LOT « ln-nur-bestaetigt » — DÉCISION DE WILFRID (via B.design
+//  07.11.2026 · LOT « ln-nur-bestaetigt » — DÉCISION DE PROPRIETAIRE (via B.design
 //  8hnv / 1bq3 / eii0, B w1zj) : un Leistungsnachweis n'est demandé QUE pour
 //  une Schicht GEARBEITET ET BESTÄTIGT. Remplace, pour le LN seulement :
 //    · Wortlaut 55 (04.08) « seul Storniert sort du circuit LN » — l'Ausfall
 //      (bezahlt, unbezahlt, offen) en sort aussi : elle n'a pas été
-//      travaillée (règle de Wilfrid ; À CONFIRMER par lui, RENDU) ;
+//      travaillée (règle de Proprietaire ; À CONFIRMER par lui, RENDU) ;
 //    · la CORRECTION 08.08 « unbestaetigt reste dedans » — une Schicht non
 //      confirmée n'est plus demandée : elle se liste « nicht möglich » avec
 //      sa raison, et revient d'elle-même dès qu'elle est confirmée.
@@ -173,6 +174,27 @@ export function lnSchichtEnde(e, datum) {
   return ende;
 }
 
+// ============================================================
+//  07.11.2026 · m-L1, OPTION (i) — DEUX LISTES, VOLONTAIREMENT DIFFÉRENTES.
+//
+//  `lnGrund` est la règle du SAKRA (ce qu'on DEMANDE au Mitarbeiter) :
+//  pas de LN pour une Ausfallschicht (payée ou non : elle n'est pas
+//  « gearbeitet » — décision (1) de C.rel-dt, u468), ni pour une Schicht
+//  future / pas encore finie, ni pour une Schicht non confirmée.
+//
+//  Le LN-MANAGER et la FACTURATION (management.js : `nachweisPflichtig` de
+//  lnManagementListe, `zaehlendTage` de lnBaustellenboxen) suivent une AUTRE
+//  règle, celle du Wortlaut 55 (04.08.2026) et 42 : « dans les
+//  ausfallschicht l entreprise recoit les sous » — l'Ausfall (bezahlt ET
+//  unbezahlt) reste dans le circuit LN/RE ; SEUL Storniert en sort. Ils
+//  n'appliquent ni la fenêtre de temps ni « nicht bestätigt ».
+//
+//  NE PAS ALIGNER l'une sur l'autre sans décision du propriétaire : aligner
+//  management.js sur lnGrund sortirait des Ausfallschichten de la facture
+//  (argent reçu, plus facturé) ; aligner lnGrund sur management.js
+//  redemanderait un LN au Mitarbeiter pour une Schicht non travaillée.
+//  Le banc ml1-zwei-listen.test.js tient les deux côtés.
+// ============================================================
 export function lnGrund(e, { datum = null, jetzt = null } = {}) {
   if (!e) return "zaehlt_nicht";
   const st = clean(e.status);
@@ -227,15 +249,15 @@ export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.ang
 //                        par Einsatzzeitraum.
 //  Rétrocompatibilité : un rec v1 sans champ `quelle` = fourni par le Sakra.
 // ------------------------------------------------------------
-export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"];
+export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"]; /* P75 · QCM D6 (AN ln:digital_hinweis) : der Satz zu « Digital » — eine Stelle für Tafel und Postfach */ export const DIGITAL_HINWEIS = "Digital: Leistungsnachweis aus dem Plan, Unterschrift in der App. Kein Upload und keine Eingabe durch den Mitarbeiter."; export const DIGITAL_ZUSATZ = "Unterschrift in der App, kein Upload des Mitarbeiters";
 export const LN_QUELLE_META = {
   sakra:       { label: "Sakra",         kurz: "SA",  ic: "🦺" },
   mitarbeiter: { label: "Mitarbeiter",   kurz: "MA",  ic: "👷" },
-  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" },
+  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" }, plan: { label: "Digital", kurz: "DIG", ic: "✍", hinweis: DIGITAL_HINWEIS, zusatz: DIGITAL_ZUSATZ },   // P75 · QCM D6 : in der App unterschrieben bleibt « Digital » — nicht « Sakra » ; lu par quelleMeta sous AN seulement
 };
 /** Source d'un LN (défaut rétrocompatible : 'sakra' pour les recs v1). */
 export const quelleVon = (rec) => (rec && rec.quelle) || "sakra";
-export const quelleMeta = (q) => LN_QUELLE_META[q] || LN_QUELLE_META.sakra;
+export const quelleMeta = (q) => (q === "plan" && !lnDigitalHinweisAn() ? null : LN_QUELLE_META[q]) || LN_QUELLE_META.sakra;   // P75 · QCM D6 : AUS ln:digital_hinweis = « plan » s'affiche comme hier (Sakra)
 
 /** Statut v2 dérivé du rec v1 (+ haken plan). Aucune écriture : lecture seule.
  *    absent / st vide  → 'akzeptiert' si le Schicht porte déjà le haken (LN
@@ -244,7 +266,7 @@ export const quelleMeta = (q) => LN_QUELLE_META[q] || LN_QUELLE_META.sakra;
  *    'geprueft'/'whatsapp'/'excel'    → 'akzeptiert'
  *    'abgelehnt'                      → 'abgelehnt'  (à corriger & renvoyer). */
 export function mapStatus(rec, planX = false) {
-  if (!rec || rec.st == null || rec.st === "") return planX ? "akzeptiert" : "angefordert";
+  if (!rec || rec.st == null || rec.st === "" || lnRecZaehltNicht(rec)) return planX ? "akzeptiert" : "angefordert";   // M3 08.12 : « digital » sans document = pas de rec
   switch (rec.st) {
     case "hochgeladen":
     case "digital": return "eingereicht";
@@ -331,7 +353,7 @@ export function istLnPflichtig(data, name, { jetzt = new Date() } = {}) {
  *  et dans la fenêtre de temps (lnGrund). `mitGrund: true` garde AUSSI les
  *  refusées, chacune avec son `grund` (sauf Storniert) — pour la liste
  *  « nicht möglich » et pour une pièce déjà déposée. Trié par date. */
-export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false } = {}) {
+export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false, maId = "" } = {}) {   // n°148 : maId — non vide seulement clé « an » (l'appelant, ln/hooks.js, en décide)
   const out = [];
   (data && data.weeks || []).forEach((week, wi) => {
     const eins = weekEinsaetze(week);
@@ -345,8 +367,8 @@ export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = fals
       // Wortlaut 24.07 : les Sakras (TOUS) sinon TOUTE l'équipe — avant, seul
       // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
       // (le LN n'apparaissait alors chez personne).
-      if (!istLnZustaendig(team, name)) continue;
-      const sak = team.find((e) => gleicherName(e.name, name));   // n°320
+      if (!(clean(maId) ? lnZustaendigPerson(team, name, maId, sakrasDesTeams) : istLnZustaendig(team, name))) continue;   // n°148 : AUS = au nom
+      const sak = clean(maId) ? meineZelleImTeam(team, name, maId) : team.find((e) => gleicherName(e.name, name));   // n°320 ; n°148 : maId sous la clé
       if (!sak) continue;
       const grund = lnGrund(sak, { datum: dayDate(week.monday, sak.tag), jetzt });
       if (grund && (!mitGrund || grund === "storniert")) continue;
@@ -465,7 +487,7 @@ export function deckenderLn(lnState, { tag, bi, dd, key } = {}) {
     // mécanique (`boxRec.tage`), on ne la double pas ici.
     if (!/^\d+$/.test(k.slice(prefix.length))) continue;
     const r = lnState[k];
-    if (!r || !DECKT.includes(r.st)) continue;
+    if (!r || !DECKT.includes(r.st) || lnRecZaehltNicht(r)) continue;   // M3 08.12 : « digital » sans document ne couvre rien
     const z = r.zeitraum;
     if (!z || !z.von || !z.bis) continue;
     if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
@@ -510,7 +532,7 @@ export const sakraZielKey = (eintrag) => (eintrag && (eintrag.gedecktVon || eint
 // lisent comme l'absence de rec. Vide = aucun champ : un rec qui porte un
 // champ quelconque, même vide de sens, reste lu.
 export const lnRecLeer = (rec) => !!rec && typeof rec === "object" && !Array.isArray(rec) && Object.keys(rec).length === 0;
-export const lnRecMitInhalt = (rec) => (rec && !lnRecLeer(rec) ? rec : null);
+export const lnRecMitInhalt = (rec) => (rec && !lnRecLeer(rec) && !lnRecZaehltNicht(rec) ? rec : null);   // M3 08.12 : la coquille 1208 et, sous AN, le « digital » sans document se lisent comme pas de rec
 const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
   if (rec) return true;
   const iso = s.dd ? isoDay(s.dd) : "";
@@ -523,14 +545,14 @@ const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
  *  Periodizität du client (lib/kunden.js, PERIODIZITAET_LABEL). Source : sim
  *  s-t0t1 (Stammdaten › Periodizität), KORREKTUREN « Leistungsnachweise ». */
 export const LN_EINHEIT_REGEL = "Ein Leistungsnachweis je Baustelle und Leistungszeitraum — der Zeitraum folgt der Periodizität des Kunden (Standardregel des Hauses: 1 bis 7 Tage genau, danach je ISO-Woche).";
-export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antraege = null } = {}) {
+export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antraege = null, maId = "" } = {}) {   // n°148 : maId
   const heuteIso = heute ? isoDay(heute) : "";
   // E5 4b : le portail du salarié tient ses Anträge À CÔTÉ du monde (`data` = weltFuerMa, sans `antraege`) — l'appelant les passe.
   const antr = Array.isArray(antraege) ? antraege : (data && Array.isArray(data.antraege) ? data.antraege : null);
   const abs = antr ? buildAbsences(antr) : null;
   // 07.11 « ln-nur-bestaetigt » : une Schicht refusée (grund) n'est pas demandée — sauf si une pièce y est déjà (elle reste visible et ouvrable).
   const jetzt = heute || new Date();
-  const eintraege = sakraSchichten(data, name, { jetzt, mitGrund: true }).filter((s) => { const rec = lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s); return (!s.grund || !!rec) && lnSchichtFaellig(s, rec, heuteIso, abs, name); }).map((s) => {
+  const eintraege = sakraSchichten(data, name, { jetzt, mitGrund: true, maId }).filter((s) => { const rec = lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s); return (!s.grund || !!rec) && lnSchichtFaellig(s, rec, heuteIso, abs, name); }).map((s) => {
     const eigen = lnRecMitInhalt(lnState[s.key]);
     // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
     const deckung = eigen ? null : deckenderLn(lnState, s);
@@ -621,10 +643,35 @@ export function lnBilanz(eintraege) {
 //  la bannière et `lnZiel` lisent (weekTag, tag, datum, baustelle).
 // ============================================================
 export const LN_OFFEN_STATUS = Object.freeze(["angefordert", "abgelehnt"]);
-export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute = new Date() } = {}) {
-  return lnEintraege(data, name, lnState || {}, { heute, antraege })
+export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute = new Date(), maId = "" } = {}) {   // n°148 : maId
+  return lnEintraege(data, name, lnState || {}, { heute, antraege, maId })
     .filter((e) => LN_OFFEN_STATUS.includes(e.status))
     .map((e) => ({ weekTag: e.tag, tag: e.d, block: e.bi, key: e.key, datum: e.dd ? isoDay(e.dd) : "",
       baustelle: e.baustelle, funktion: e.funktion, status: e.status, motiv: e.motiv || "" }))
     .sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026) — LA CLÔTURE LIT LA PÉRIODE.
+//  Le jour d'une Schicht sans Nachweis propre est COUVERT quand un Nachweis
+//  ACCEPTÉ d'un autre jour de la même Baustellenbox porte une période qui
+//  l'englobe (même règle que `deckenderLn`, n°207, mais seulement les états
+//  acceptés : la clôture ne se contente pas d'un dépôt à prüfen). `iso` : le
+//  jour civil (AAAA-MM-JJ), une Date locale ou une chaîne ISO.
+//  Lu par abschluss/logic.js sous AN de `ln:vorbereitet_nur_auf_wunsch` seul.
+// ============================================================
+export function lnTagAkzeptiertGedeckt(lnState, { tag, bi, iso, key } = {}) {
+  if (!lnState || !tag || bi == null || bi === "") return null;
+  const jour = iso instanceof Date ? isoDay(iso) : String(iso || "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return null;
+  const prefix = `${tag}|${bi}|`;
+  for (const k of Object.keys(lnState)) {
+    if (k === key || !k.startsWith(prefix) || !/^\d+$/.test(k.slice(prefix.length))) continue;
+    const r = lnState[k];
+    if (!r || !LN_AKZEPTIERT_ST.includes(r.st)) continue;
+    const z = r.zeitraum;
+    if (!z || !z.von || !z.bis) continue;
+    if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
+  }
+  return null;
 }

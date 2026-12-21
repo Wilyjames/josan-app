@@ -1,0 +1,97 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "aus": {
+    "planTopRem": 37.7,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "planTopRem": 38.64,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   }
+  },
+  {
+   "name": "plan-1440-sombre",
+   "aus": {
+    "planTopRem": 37.7,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "planTopRem": 38.64,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   }
+  },
+  {
+   "name": "plan-390-clair",
+   "aus": {
+    "planTopRem": 64.79,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "planTopRem": 64.79,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   }
+  },
+  {
+   "name": "plan-390-sombre",
+   "aus": {
+    "planTopRem": 64.79,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "planTopRem": 64.79,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   }
+  }
+ ]
+}

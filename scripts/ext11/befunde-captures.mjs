@@ -43,9 +43,9 @@ try {
   console.log("② Passwort leer:", JSON.stringify(t2));
   await page.screenshot({ path: join(OUT, "befund-2-profil-passwort.png") });
   await page.close();
-  // ③ : le pad du Leistungsnachweis (Bertil Bornemann, Sakra de la zone)
+  // ③ : le pad du Leistungsnachweis (Joris Fernbach, Sakra de la zone)
   page = await ctx.newPage();
-  await page.goto(`${BASE}/?dev=ma&mid=bertil-bornemann`, { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.goto(`${BASE}/?dev=ma&mid=joris-fernbach`, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe-zu-oeffnen"]', { timeout: 120000 }); await warte(2000);
   await page.locator('[data-anker="sakra-mappe-zu-oeffnen"]').first().tap(); await warte(2500);
   const u = page.locator('[data-anker="dokument.pdf-ansicht.unterschreiben"]').first(); await u.scrollIntoViewIfNeeded(); await u.tap(); await warte(2500);

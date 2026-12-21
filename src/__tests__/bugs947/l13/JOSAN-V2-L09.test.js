@@ -21,7 +21,7 @@ import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Statistiker" });
 });
 
 async function monatSchliessen(monat) {
@@ -30,7 +30,7 @@ async function monatSchliessen(monat) {
 }
 
 const setzen = (o) => statistikRepository.rechnungZeitraumSetzen({
-  nr: "RE-947-L09", akteur: "Wilfrid", drole: "statistiker", ...o });
+  nr: "RE-947-L09", akteur: "Proprietaire", drole: "statistiker", ...o });
 
 describe("JOSAN-V2-L09 — le CA d'un mois clos ne sort plus", () => {
   it("SORTIR d'un mois clos vers un mois ouvert est refuse", async () => {

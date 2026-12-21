@@ -17,6 +17,8 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { tankbelegeLeitstand } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
+import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C5, clé fuhrpark:audit_fix_1208)
+import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   // BA-05 F-01
 
 const STATUS_META = {
   manuell:  { farbe: "gruen",  ic: "🛠", label: "manuell zugeordnet" },
@@ -55,7 +57,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
 
   const start = (t) => {
     setPickFor(t.belegId);
-    setPickKey(t.baustelleKey || t.autoKey || (kaesten[0] ? kaesten[0].key : ""));
+    // BA-05 F-01 : sans Zuordnung ni Vorschlag, aucun Kasten n'est choisi à la place du Manager.
+    setPickKey(zuordnungVorwahl(t));
     setNote(t.note || "");
   };
   const abbrechen = () => { setPickFor(null); setNote(""); };
@@ -79,11 +82,14 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
 
   const alleAutoUebernehmen = async () => {
     if (!gruppen.auto.length) return;
+    // AUDIT 08.12 (C5, clé fuhrpark:audit_fix_1208) : un refus n'arrête plus le lot, et le compte dit ce qui est fait et ce qui ne l'est pas.
+    const c5 = auditFix1208An(); let ok = 0; const fehl = [];
     setBusy(true);
     try {
       for (const t of gruppen.auto)
-        if (t.autoKey) await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)"));
-      toast && toast(`✓ ${gruppen.auto.length} ${tt("Tankbelege automatisch zugeordnet")}`);
+        if (t.autoKey) { try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")); ok++; } catch (e) { if (!c5) throw e; fehl.push((e && e.message) || "Fehler"); } }
+      if (fehl.length) toast && toast(`${ok} ${tt("von")} ${ok + fehl.length} ${tt("Tankbelege automatisch zugeordnet")} — ${fehl.length} ${tt("nicht")}: ${[...new Set(fehl)].join(" · ")}`, "err");
+      else toast && toast(`✓ ${c5 ? ok : gruppen.auto.length} ${tt("Tankbelege automatisch zugeordnet")}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -100,6 +106,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <label className="kf-k">{tt("Baustellenkasten wählen")}</label>
       {kaesten.length
         ? <JosanWahl className="inp" value={pickKey} onChange={(e) => setPickKey(e.target.value)}>
+            <option value="">{tt(ZUORDNUNG_WAEHLEN)}</option>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
           </JosanWahl>
         : <div className="hint">{tt("Keine Baustelle in den geladenen Wochen.")}</div>}
@@ -109,8 +116,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-lt-akt">
         {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du `hint`
             qui remplace déjà le sélecteur quand aucune Baustelle n'est là. */}
-        <button className="bst-ok" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="zuordnen" disabled={busy || !kaesten.length}
-          title={kaesten.length ? "" : tt("Keine Baustelle in den geladenen Wochen.")}
+        <button className="bst-ok" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="zuordnen" disabled={busy || !kaesten.length || !pickKey}
+          title={!kaesten.length ? tt("Keine Baustelle in den geladenen Wochen.") : !pickKey ? tt("Zuerst einen Baustellenkasten wählen.") : ""}
           onClick={() => zuordnen(t)}>
           ✓ {tt("Zuordnen")}
         </button>

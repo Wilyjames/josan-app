@@ -1,6 +1,6 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les rubriques de Team (Mitteilungen, Postfach, Anträge), l'épinglé et les Termine.
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { mitteilungZeile, mitteilungenFiltern, mitteilungenDesFadens, postZeile, antragZeile, antragPasst } from "../komm/kommRubriken.js";
 import { terminAnzeige, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { chatZeilen, FIX } from "../komm/kommAnsicht.js";
@@ -47,7 +47,7 @@ describe("komm-rubriken · lecture", () => {
       .toEqual({ monat: "NOV", tag: "14", zeile: "Sa., 14. Nov. · 07:00 Uhr · Halle 1", zusagen: "3 Zusagen" });
     expect(terminAnzeige({ beginn: "kaputt" })).toBeNull();
   });
-  // HOTFIX 09.11 (décision de Wilfrid, via A) : les côtés Dispo puis Mitarbeiter, jamais mélangés ; « Eingänge von Mitarbeitern »
+  // HOTFIX 09.11 (décision de Proprietaire, via A) : les côtés Dispo puis Mitarbeiter, jamais mélangés ; « Eingänge von Mitarbeitern »
   //  (flux d'avis automatiques) n'est plus une ligne de chat — ce banc figeait l'ancien rendu, il dit le nouveau.
   it("D10 : Ganzes Team du côté Dispo ; Alle et Schwarzes Brett épinglés du côté Mitarbeiter ; plus de ligne Eingänge ; Archiv Showroom sous « Archiviert »", () => {
     const z = chatZeilen({ brett: [{ titel: "Unterweisung", von: "MA-1", ts: iso(7, 30) }], eingaenge: [{ art: "urlaub", wer: "MA-17", ts: iso(6, 58) }], jetzt: JETZT, archiv: false });

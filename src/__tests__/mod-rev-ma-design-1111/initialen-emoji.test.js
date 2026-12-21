@@ -14,14 +14,14 @@ describe("revue 11.11 · initiales : jamais un demi-caractère", () => {
     expect(initialen("🦊 Fuchs")).toBe("🦊F");
     expect(initialen("Anna 🦊")).toBe("A🦊");
     expect(ganz(initialen("𝐀nna Berg"))).toBe(true);
-    expect(initialen("Fabian Nack")).toBe("FN");
+    expect(initialen("Arvid Brachfeld")).toBe("AB");
     expect(initialen("MA-13")).toBe("13");
     expect(initialen("")).toBe("");
   });
   it("Plan (kuerzel)", () => {
     expect(kuerzel("🦊 Fuchs")).toBe("🦊F");
     expect(ganz(kuerzel("𝐀nna Berg"))).toBe(true);
-    expect(kuerzel("Fabian Nack")).toBe("FN");
+    expect(kuerzel("Arvid Brachfeld")).toBe("AB");
     expect(kuerzel("MA-14")).toBe("14");
     expect(kuerzel("")).toBe("?");
   });

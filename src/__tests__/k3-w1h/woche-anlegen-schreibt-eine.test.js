@@ -19,7 +19,7 @@ import { wocheMitNeuenSids } from "../../lib/woche.js";
 import { kopieDurchDieTuer } from "../../lib/kopieTuer.js";
 import { zeilenIdsVergeben, reihenfolgeFuerKopie } from "../../lib/wochenplanZeilen.js";
 import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
-import { persistTeile } from "../../lib/planTeilSchreiben.js";
+import { persistTeile } from "../../lib/planTeilSchreiben.js"; import { kontingentWocheSperre } from "../../lib/planung/kontingentDurchgehend.js";   // n°1051 (22.11) : copyWeek lit kontingentWocheSperre depuis 98d4283796 (clé planung:vertrag_kontingent, AUS → "")
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 function quelltext(debut, fin) {
@@ -56,10 +56,12 @@ function bank(n = 20) {
   };
   const addWeek = ausApp("const addWeek=", "  // n°105 : « ce n'est plus", {
     ...gemeinsam, frisch: { current: d }, normSd: (x) => x,
+    // d9c0e7cda9 : addWeek lit jahrFrei et la clé AUS plan:woche_jahr_garde (absente = aus).
+    jahrFrei: { current: null }, kastenKarte: () => ({}),
   });
   const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
     ...gemeinsam, logEreignis: async () => {}, kopieDurchDieTuer, wocheMitNeuenSids, zeilenIdsVergeben,
-    reihenfolgeFuerKopie, kopierRef: { current: null },
+    reihenfolgeFuerKopie, kopierRef: { current: null }, kontingentWocheSperre,
   });
   return { addWeek, copyWeek, persistAll, zaehler, etat: () => d, toasts };
 }

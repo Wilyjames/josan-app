@@ -12,7 +12,7 @@
 //  QUE `darf` — le droit du profil — et **jamais le statut du groupe**.
 //
 //  Mesuré en production : carte « FINALTEST-BAU-001 · Di 11.08.26 ·
-//  abgeschlossen · wilfried_r@yahoo.fr · 12.08.2026, 09:35 », champs Ist
+//  abgeschlossen · ma-4@example.invalid · 12.08.2026, 09:35 », champs Ist
 //  présents et `disabled === false`.
 //
 //  Une trace qui dit « X a clôturé à 09:35 » couvrirait alors des chiffres

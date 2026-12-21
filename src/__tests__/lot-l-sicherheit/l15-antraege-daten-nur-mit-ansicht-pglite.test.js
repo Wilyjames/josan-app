@@ -20,9 +20,11 @@ const MIGRATION = "20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql";
 const OHNE = process.env.LOTL_OHNE === "1";
 const KEY = "state:antraege";
 const uid = (i) => `00000000-0000-4000-8000-0000085111${String(i).padStart(2, "0")}`;
-const OHNE_ANSICHT = ["material", "kraftstoff", "fuhrpark", "statistiker", "qm", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft"];
+const OHNE_ANSICHT = ["material", "kraftstoff", "fuhrpark", "statistiker", "qm", "projektmanager", "unterkunft", "fahrgemeinschaft"];
+// 20261111428500 : le LN-Management écrit des absences (Zeiterfassung, schreiben.zeitbefund) — il garde en EIN la lecture d'AUS.
+const ZEITBEFUND = ["lnb"];
 const MIT_ANSICHT = ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"];
-const KONTEN = Object.fromEntries([...OHNE_ANSICHT, ...MIT_ANSICHT].map((d, i) => [d, { sub: uid(i + 1), drole: d }]));
+const KONTEN = Object.fromEntries([...OHNE_ANSICHT, ...MIT_ANSICHT, ...ZEITBEFUND].map((d, i) => [d, { sub: uid(i + 1), drole: d }]));
 const ANTRAEGE = [
   { id: "a-1", name: "Dora Probe", maId: "m-1", typ: "urlaub", art: "Urlaub", von: "2026-11-16", bis: "2026-11-20", status: "offen", detail: "Familienfeier in Musterstadt", grund: "privat" },
   { id: "a-2", name: "Emil Beispiel", maId: "m-2", typ: "tausch", art: "Schicht-Tausch", von: "2026-11-18", bis: "2026-11-18", status: "offen", detail: "Tausch mit Dora wegen Arzttermin" },
@@ -70,7 +72,7 @@ afterAll(async () => { if (db) await db.close(); });
 describe("lot L 17 · state:antraege — les motifs seulement pour qui a la vue Anträge", () => {
   let vorher;
   it("① interrupteur AUS (défaut) : comme avant — Materialwirtschaft reçoit les motifs", async () => {
-    vorher = await bild([...OHNE_ANSICHT, ...MIT_ANSICHT]);
+    vorher = await bild([...OHNE_ANSICHT, ...MIT_ANSICHT, ...ZEITBEFUND]);
     const w = await liest(KONTEN.material);
     expect(w.map((a) => a.detail)).toEqual(ANTRAEGE.map((a) => a.detail));
   });
@@ -85,14 +87,15 @@ describe("lot L 17 · state:antraege — les motifs seulement pour qui a la vue 
     }
   });
 
-  it("③ EIN : les six profils de la vue Anträge lisent exactement ce qu'ils lisaient", async () => {
-    const jetzt = await bild(MIT_ANSICHT);
-    for (const d of MIT_ANSICHT) expect(jetzt[d], d).toBe(vorher[d]);
+  it("③ EIN : les six profils de la vue Anträge — et le LN-Management (428500) — lisent exactement ce qu'ils lisaient", async () => {
+    const jetzt = await bild([...MIT_ANSICHT, ...ZEITBEFUND]);
+    for (const d of [...MIT_ANSICHT, ...ZEITBEFUND]) expect(jetzt[d], d).toBe(vorher[d]);
+    expect(JSON.parse(jetzt.lnb).map((a) => a.detail)).toEqual(ANTRAEGE.map((a) => a.detail));
     expect(JSON.parse(jetzt.teamleiter).map((a) => a.detail)).toEqual(ANTRAEGE.map((a) => a.detail));
   });
 
   it("④ bascule arrière : AUS rend à chacun, octet pour octet, ce qu'il lisait", async () => {
     await schalter(false);
-    expect(await bild([...OHNE_ANSICHT, ...MIT_ANSICHT])).toEqual(vorher);
+    expect(await bild([...OHNE_ANSICHT, ...MIT_ANSICHT, ...ZEITBEFUND])).toEqual(vorher);
   });
 });

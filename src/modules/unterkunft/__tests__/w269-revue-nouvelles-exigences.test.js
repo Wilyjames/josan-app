@@ -1,6 +1,6 @@
 // ============================================================
 //  REVUE DU 30.09 AU SOIR — « update selon les nouvelles exigences, update
-//  et corrige » (Wilfrid). Les clauses 269, 271, 272 et 273 relues contre le
+//  et corrige » (Proprietaire). Les clauses 269, 271, 272 et 273 relues contre le
 //  code ; quatre écarts trouvés, corrigés ici :
 //
 //   A. 269 ③ « celui-ci habite où ? La Baustelle est où ? » : l'onglet

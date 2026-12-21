@@ -2,7 +2,7 @@
 //  22.10.2026 · SIM5 · ABW-BESTAETIGUNG-CONF2-UPSERT-NACH-TIMEOUT-01 —
 //  UNE LECTURE TOMBÉE NE DOIT PAS FAIRE UNE ÉCRITURE AVEUGLE.
 //
-//  D'OÙ VIENT CE BANC. Production, 22.10 à 17 h 15 (Wilfrid) : « la
+//  D'OÙ VIENT CE BANC. Production, 22.10 à 17 h 15 (Proprietaire) : « la
 //  Bestätigung par l'Einsatzleiter ne fonctionne pas », pendant que le
 //  démarrage traînait sur `app_state` (SQL 544, lectures expirées). Le
 //  diagnostic du coordinateur cloud, retenu par la coordination principale

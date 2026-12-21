@@ -1,6 +1,6 @@
 # Wortlaut 444, lot ② et ③ : la Dispo et l uniformité, l inventaire
 
-Ordre de Wilfrid (444, 08.10.2026) : « le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) ».
+Ordre de Proprietaire (444, 08.10.2026) : « le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) ».
 
 Précisions reçues pendant le lot : 447 (« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition »), 453 (la charte des vingt principes, écrite dans docs/KONZEPT-ERLEBNIS-453.md), 457 (« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie »).
 

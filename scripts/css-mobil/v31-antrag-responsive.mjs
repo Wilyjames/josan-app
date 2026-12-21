@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · T2-a étape 3 — CONTRÔLE RESPONSIVE des formulaires v31 (AntragModal),
-//  condition d acceptation (Wilfrid, INFO xxhb) : 320, 375, 414, 768, 1024, 1440, 568×320, 844×390.
+//  condition d acceptation (Proprietaire, INFO xxhb) : 320, 375, 414, 768, 1024, 1440, 568×320, 844×390.
 //  App réelle sur le serveur de dev LOCAL (`npx vite --port 5199`, harnais `?demo=ma`, données démo
 //  locales) — jamais prod ni staging. Mesure : défilement horizontal, formulaire dans la largeur,
 //  chaque bouton et champ atteignable (premier sous le doigt), texte réellement coupé, cartes sur une
@@ -8,10 +8,11 @@
 //  Usage : node scripts/css-mobil/v31-antrag-responsive.mjs [url] [sortie.json] [dossier-images]
 //  Code de sortie : 0 = vert, 1 = au moins un rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const BASIS = process.argv[2] || "http://localhost:5199";
 const AUS = process.argv[3] || "v31-responsive.json";
@@ -85,7 +86,7 @@ if (BILDER) mkdirSync(BILDER, { recursive: true });
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 });
   const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 });
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 });
   await warte(p, 2500);
   for (const typ of TYPEN) {
     await p.evaluate(() => { history.pushState({}, "", "/ma/antr" + location.search); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); });

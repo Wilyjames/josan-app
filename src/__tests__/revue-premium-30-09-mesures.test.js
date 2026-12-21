@@ -1,7 +1,7 @@
 // ============================================================
 //  REVUE PREMIUM DU 30.09.2026 — LES DÉFAUTS VUS SUR LES CLICHÉS, CORRIGÉS.
 //  Clause 228 (« mobile responsive, raffiné, premium, téléphone ET
-//  ordinateur ») ; Wilfrid, sur la revue : « corrige et continu ».
+//  ordinateur ») ; Proprietaire, sur la revue : « corrige et continu ».
 //
 //  Chacun a été MESURÉ au navigateur avant d'être corrigé (?dev=dispo, à 375,
 //  768 et 1280 px), puis remesuré après. Ce banc garde la RÈGLE dans la

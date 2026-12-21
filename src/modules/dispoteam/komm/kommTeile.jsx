@@ -12,19 +12,19 @@ export function Ro({ n }) {
 }
 /** `pav` / `cav` de la maquette. */
 export function Av({ z, cls = "" }) {
-  /* KOMM-12 (ordre de Wilfrid : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
+  /* KOMM-12 (ordre de Proprietaire : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
   if (z.art === "grp" && z.bild) return <span className={"av grp km-av-foto " + cls} style={{ "--ab": z.farbe, backgroundImage: "url(" + z.bild + ")" }} role="img" aria-label={tt(z.titel || "Gruppe")} />;
   if (z.art === "grp") return <span className={"av grp " + cls} style={{ "--ab": z.farbe }}><Ic n={z.ikone} /></span>;
   if (z.foto) return <PersonAv foto={z.foto} ab={z.farbe} ini={z.ini} cls={cls} label={z.titel} />;
   return <span className={"av " + cls} style={{ "--ab": z.farbe }}>{z.ini}</span>;
 }
-/** HOTFIX 10.11 (Wilfrid : la photo du profil de l'app doit paraître dans Team) : le rond d'une personne — sa photo si elle
+/** HOTFIX 10.11 (Proprietaire : la photo du profil de l'app doit paraître dans Team) : le rond d'une personne — sa photo si elle
  *  en a une (teamFotos.js), sinon ses initiales sur sa couleur, comme avant. */
 export function PersonAv({ foto = null, ab, ini, cls = "", label = "" }) {
   if (foto) return <span className={"av km-av-foto " + cls} style={{ "--ab": ab, backgroundImage: "url(" + foto + ")" }} role="img" aria-label={tt(label || "Profilfoto")} />;
   return <span className={"av " + cls} style={{ "--ab": ab }}>{ini}</span>;
 }
-/** FIX-TEAM 09.11 (ordre de Wilfrid, relayé par A) : un service = un rond de SA couleur et son pictogramme blanc (src/lib/abteilungIkonen.js), jamais d'initiales. */
+/** FIX-TEAM 09.11 (ordre de Proprietaire, relayé par A) : un service = un rond de SA couleur et son pictogramme blanc (src/lib/abteilungIkonen.js), jamais d'initiales. */
 export function AbtAv({ ik, cls = "" }) {
   return <span className={"av km-abt " + cls} data-ikone={ik.motiv} style={{ "--ab": ik.farbe }}><svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={ik.pfad} fill="currentColor" /></svg></span>;
 }
@@ -39,7 +39,7 @@ export function FadenKopfAv({ ik, wurzel }) {
   }, [wurzel]);
   return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;
 }
-/** 09.11 KOMM-12 (Wilfrid : « même le Postfach doit être mieux intégré… l'ancien système doit disparaître de Team ») : l'en-tête
+/** 09.11 KOMM-12 (Proprietaire : « même le Postfach doit être mieux intégré… l'ancien système doit disparaître de Team ») : l'en-tête
  *  d'un fil Postfach ou Baustelle est CELUI de Team (.chead : retour, avatar, nom, gestes à droite) ; celui de DispoFaden est masqué. */
 export function TeamFadenKopf({ anker, av, titel, unter = "", archiviert = false, onZurueck, children = null }) {
   return <header className="chead km-fk" data-anker={anker}>
@@ -57,6 +57,19 @@ export function Ruecknahme({ busy = false, onOk }) {
   return <form className="km-ruecknahme" onSubmit={(e) => { e.preventDefault(); if (grund.trim()) onOk(grund.trim()); }}>
     <input value={grund} onChange={(e) => setGrund(e.target.value)} placeholder={tt("Grund der Rücknahme")} aria-label={tt("Grund der Rücknahme")} data-anker="team.zuruecknehmen.grund" autoFocus />
     <button type="submit" className="mi" disabled={busy || !grund.trim()} title={!grund.trim() ? tt("Grund der Rücknahme fehlt") : ""}>{tt("Zurücknehmen")}</button></form>;
+}
+/** P3 P101 part 1 (14.11.2026) — « Für alle entfernen » : la DIRECTION retire le message d'un AUTRE.
+ *  Le motif est FACULTATIF (le serveur l'accepte nul) et borné à 500 signes : il va au JOURNAL
+ *  (team.alle.entfernt), jamais à l'écran d'un lecteur. Le texte reste en base, plus aucun lecteur
+ *  ne le rend. Derrière l'interrupteur chat:alle_entfernen_leitung ; règle et bornes dans
+ *  chat/alleEntfernen.js, fiche docs/schalter/chat-alle-entfernen-leitung.md. */
+export function LeitungEntfernen({ busy = false, onOk, max = 500 }) {
+  const [auf, setAuf] = useState(false); const [grund, setGrund] = useState("");
+  if (!auf) return <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => setAuf(true)} data-anker="team.alle-entfernen"><Ic n="trash" />{tt("Für alle entfernen")}</button>;
+  const zuLang = grund.trim().length > max;
+  return <form className="km-ruecknahme" onSubmit={(e) => { e.preventDefault(); if (!zuLang) onOk(grund.trim()); }}>
+    <input value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={max + 1} placeholder={tt("Grund (optional)")} aria-label={tt("Grund des Entfernens (optional)")} data-anker="team.alle-entfernen.grund" autoFocus />
+    <button type="submit" className="mi" disabled={busy || zuLang} title={zuLang ? tt("Grund zu lang (höchstens 500 Zeichen)") : ""} data-anker="team.alle-entfernen.ok">{tt("Entfernen")}</button></form>;
 }
 /** Audit de parité (A 09.11, « Verweis ouvrable ») : la carte d'un Verweis OUVRE sa cible, comme l'ancien VerweisKarte
  *  (verweisAufloesen → verweisOeffnen, la même adresse que Retour) ; une cible disparue le dit. */

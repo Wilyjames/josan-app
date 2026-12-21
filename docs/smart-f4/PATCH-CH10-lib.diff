@@ -1,0 +1,174 @@
+diff -ru a/src/lib/ketten/repository.js b/src/lib/ketten/repository.js
+--- a/src/lib/ketten/repository.js
++++ b/src/lib/ketten/repository.js
+@@ -67,7 +67,7 @@
+   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
+   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
+   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
+-  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN,
++  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN, ketteDefinition,
+ } from "./kette.js";
+ import {
+   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
+@@ -195,9 +195,9 @@
+ const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
+ 
+ /** La définition d'une chaîne, ou `null`. */
+-export const definitionVon = (code) =>
++export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
+   Object.prototype.hasOwnProperty.call(KETTEN_DEFINITIONEN, txt(code))
+-    ? KETTEN_DEFINITIONEN[txt(code)] : null;
++    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : null;
+ 
+ export const KETTEN_REFUS = Object.freeze({
+   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
+@@ -594,7 +594,7 @@
+   ...Object.fromEntries(Object.entries(AUFGABEN_KETTEN).flatMap(([code, ak]) =>
+     KETTEN_DEFINITIONEN[code].schritte.map((s) => [s.code, (kette, opt) =>
+       aufgabeFuer(kette, s.code, { ...opt, besitzerRolle: s.traeger, titel: ak.titel[s.code] })]))),
+-  kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {
++  ...lektionAusfuehrer(), kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {   // CH10 : + les tâches des étapes de leçon
+     ...opt, besitzerRolle: "teamleiter", titel: "Kunden über den Personalwechsel informieren" }),
+ };
+ 
+@@ -621,8 +621,8 @@
+    * courant en fait partie (§10 : « les autorisations nécessaires »), et que
+    * ce droit se lit dans la matrice, pas dans l'écran.
+    */
+-  async vorschau({ kette = KETTE_ABWESENHEIT, drole = null } = {}) {
+-    const def = definitionVon(kette);
++  async vorschau({ kette = KETTE_ABWESENHEIT, drole = null, kontext = null } = {}) {
++    const def = definitionVon(kette, kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
+     return {
+       vorschau: kettenVorschau(def, {
+@@ -644,7 +644,7 @@
+    * @rueckweg abbrechen
+    */
+   async vorbereiten({ kette = KETTE_ABWESENHEIT, kontext = null, von = null, drole = null, jetzt = null } = {}) {
+-    const def = definitionVon(kette);
++    const def = definitionVon(kette, kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
+     const ktx = kontext && typeof kontext === "object" ? { ...kontext } : null;
+     // Chaque chaîne dit ce qu il lui faut pour s ouvrir : une Schicht et deux
+@@ -772,7 +772,7 @@
+     const k = findeK(alt, id);
+     if (!k) return schrittRefus("kette_unbekannt");
+     if (k.abgebrochen) return schrittRefus("kette_abgebrochen");
+-    const def = definitionVon(k.kette);
++    const def = definitionVon(k.kette, k.kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
+     const { person, rolle } = handelnde(von, drole);
+     if (!person) return schrittRefus("ohne_freigabe");
+@@ -833,7 +833,7 @@
+   async starten({ ketteId: id, von = null, drole = null, jetzt = null } = {}) {
+     const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+     if (!k) return schrittRefus("kette_unbekannt");
+-    const def = definitionVon(k.kette);
++    const def = definitionVon(k.kette, k.kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
+     const { rolle } = handelnde(von, drole);
+     const plan = sammelFreigabe(def, {
+@@ -861,7 +861,7 @@
+     const alt = nurListe(await sGet(KETTEN_KEY, null));
+     const k = findeK(alt, id);
+     if (!k) return schrittRefus("kette_unbekannt");
+-    const def = definitionVon(k.kette);
++    const def = definitionVon(k.kette, k.kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
+     const code = txt(schritt);
+     const d = schrittVon(def, code);
+@@ -981,7 +981,7 @@
+     const alt = nurListe(await sGet(KETTEN_KEY, null));
+     const k = findeK(alt, id);
+     if (!k) return schrittRefus("kette_unbekannt");
+-    const def = definitionVon(k.kette);
++    const def = definitionVon(k.kette, k.kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
+     const code = txt(schritt);
+     const u = schrittUmkehrbar(def, k, code);
+@@ -1121,7 +1121,7 @@
+   async dossierStand({ ketteId: id } = {}) {
+     const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+     if (!k) return schrittRefus("kette_unbekannt");
+-    const def = definitionVon(k.kette);
++    const def = definitionVon(k.kette, k.kontext);
+     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
+     const ktx = k.kontext || {};
+     const beobachtet = {};
+@@ -1199,3 +1199,45 @@
+   nurLesen: ["liste", "holen", "vorschau", "dossierStand"],
+   wache: torWache("kette"),
+ });
++
++// ============================================================
++//  PLAN SMART 12.11 · CH10 — L'ÉTAPE QU'UNE LEÇON EXIGE (V5 §3 : « les Ketten
++//  ajoutent une étape si une leçon l'exige »). Code neuf en FIN de fichier :
++//  ce fichier est cité par numéro de ligne.
++//
++//  L'hôte (Akte, sous AUS smart.erfahrung_verbunden) pose dans le CONTEXTE de
++//  la fin de chantier `lektionSchritte` (modules/erfahrung/verbundenLehren.js).
++//  Ici, seules les étapes de leçon NOMMÉES passent (`lektion_beachten_<ln|
++//  unterkunft|material>`), et chacune reprend la forme fixe d'une tâche
++//  réversible chez le responsable du domaine : un contexte stocké ne peut rien
++//  ajouter d'autre. Sans elles : la définition d'hier, LA MÊME instance.
++// ============================================================
++const LEKTION_CODE = /^lektion_beachten_(ln|unterkunft|material)$/;
++function lektionTraeger(b) { return b === "ln" ? "lnb" : b; }
++function mitLektionSchritten(def, kontext) {
++  if (!def || def.code !== KETTE_BAUSTELLENENDE) return def;
++  const roh = kontext && Array.isArray(kontext.lektionSchritte) ? kontext.lektionSchritte : [];
++  const gesehen = new Set(def.schritte.map((s) => s.code));
++  const extra = [];
++  for (const r of roh) {
++    const m = LEKTION_CODE.exec(txt(r && r.code));
++    if (!m || gesehen.has(m[0])) continue;
++    gesehen.add(m[0]);
++    extra.push({ nr: def.schritte.length + extra.length + 1, code: m[0], label: "kette.schritt.lektion_beachten",
++      wirkung: "kette.wirkung.lektion_beachten", tor: "todoRepository.todoSpeichern", zielTor: "Erfahrung",
++      bereich: "koordination", umkehrbar: true, zugewiesen: true, traeger: lektionTraeger(m[1]),
++      vorbedingungen: [], bedingungCode: "lektion_beachtet_" + m[1] });
++  }
++  if (!extra.length) return def;
++  try { return ketteDefinition({ code: def.code, label: def.label, schritte: [...def.schritte, ...extra] }); } catch { return def; }
++}
++/** Le titre de la tâche : l'action de la leçon, telle que le contexte la porte. */
++function lektionTitel(kette, code) {
++  const r = ((kette && kette.kontext && kette.kontext.lektionSchritte) || []).find((x) => x && txt(x.code) === code);
++  return txt(r && r.aufgabe) || "Lektion der Baustelle beachten";
++}
++/** Les trois exécutants : chacun pose UNE tâche, comme les cinq autres étapes. */
++function lektionAusfuehrer() {
++  return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
++    aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
++}
+diff -ru a/src/lib/smart/verbunden.js b/src/lib/smart/verbunden.js
+--- a/src/lib/smart/verbunden.js
++++ b/src/lib/smart/verbunden.js
+@@ -68,7 +68,7 @@
+ import { DIMENSION_IDS } from "./dimensionen.js";
+ import { matNormalisieren, matAnzeige } from "../atws.js";
+ import { koepfeAm } from "../../modules/unterkunft/logic.js";
+-import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
++import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js"; import { lehreKontextFuerBaustelle } from "../../modules/erfahrung/verbundenLehren.js";   // PLAN SMART 12.11 · CH10 : le client du chantier juge ses leçons (AUS smart.erfahrung_verbunden = { kunde: null }, comme hier)
+ import { dayDate, isoDay, DAYS } from "../dates.js";
+ 
+ const txt = (v) => clean(v == null ? "" : String(v));
+@@ -1226,7 +1226,7 @@
+       auftragDerBaustelle(welt, name),
+       unterkuenfteDerBaustelle(welt, name),
+       margeDerBaustelle(welt, name),
+-      lektionenFuer(welt, { kunde: null }),
++      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, name)),
+       auditProbeDerBaustelle(welt, name),
+       maengelDerBaustelle(welt, name),
+       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
+@@ -1258,7 +1258,7 @@
+     return { objekt: { art, baustelle, weekTag }, gruppen: [
+       personenDesLn(welt, baustelle, weekTag),
+       standDesLn(welt, baustelle, weekTag),
+-      lektionenFuer(welt, { kunde: null }),
++      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, baustelle)),
+       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle })),
+       ...nochNicht("ln"),
+     ] };

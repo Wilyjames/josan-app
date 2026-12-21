@@ -58,7 +58,7 @@ const LUNDIS = [
 /** Le décalage du poste, en minutes, POSITIF à l'est de Greenwich, tel que le
  *  langage le déclare pour CET instant (il suit donc l'heure d'été ; aucune
  *  heure de Berlin n'est écrite en dur dans ce fichier). */
-const versatzMinuten = (d) => -d.getTimezoneOffset();
+const versatzMinuten = (d) => 0 - d.getTimezoneOffset();   // M9 (01.12) : sous TZ=UTC, « -0 » n’égalait pas « 0 » (Object.is de toBe) ; le décalage est le même nombre (hier : -d.getTimezoneOffset())
 /** Une semaine comme les gabarits et les semis l'écrivent : le lundi en DATE
  *  SEULE, posée par isoDay. Ce n'est pas la forme de packWeek (un instant). */
 const woche = (tag, [j, m, t]) => ({ tag, monday: isoDay(new Date(j, m, t)), blocks: [] });

@@ -54,7 +54,7 @@ garde « ACHTUNG MAßNAHME IST NICHT VON JOSAN » s'écrivent au même endroit.
 
 **① Les absences de la KW 41 ne sont lues par personne.** L'onglet porte en tête
 un bloc « Mitarbeiter Abwesendheit » (lignes 3 à 7) : « Boris Mbatchou
-06.10.2026 Bahnarzt », « Franck Manga 06.10.2026 Bahnarzt », « Noute Michel
+06.10.2026 Bahnarzt », « Dimul Togatib 06.10.2026 Bahnarzt », « Bivirev Mibil
 06.10.2026 Bahnarzt », chacun avec « 13h » en colonne D et « In frankfurt » en
 colonne E, plus une ligne « Hermann ». `dispoLesen` rend `absenzen: []`. La
 cause est nommée : `ABSENZ_MUSTER` (dispoImport.js ligne 418) n'accepte que la
@@ -66,9 +66,9 @@ seraient donc planifiés sur un chantier si l'on écrivait en l'état.
 **② Le mercredi de la KW 41 est coupé en deux Kästen.** Le Kasten
 « Niederbrechen/Bad Camberg » commence ligne 9 en colonne M, avec son Uhrzeit
 22:00-06:00 et son Auftrag Infrago A837457, et ses cinq premières personnes
-(lignes 10 à 14). À partir de la ligne 15, le même mercredi continue (BÜP Teddy
-Noumsi, BÜP Dylan Rühl, HIBA Yannick Fongang, HIBA, BED Yves Mendoza, HFE Fahad
-Ahmad, HFE Evrey Vaneck Nya, Fahrer Foko Yannick), mais ces lignes tombent dans
+(lignes 10 à 14). À partir de la ligne 15, le même mercredi continue (BÜP Gutar
+Mipavab, BÜP Dylan Rühl, HIBA Fimepot Rupero, HIBA, BED Pusiv Zisofe, HFE Zesefu
+Bavus, HFE Evrey Vaneck Nya, Fahrer Foko Yannick), mais ces lignes tombent dans
 le Kasten ancré sur le MARDI (« ( FSG ) Bf Lambrecht (Pfalz) », ligne 15 colonne
 G). Mesuré dans le rendu du §4 : le Kasten 2 porte un mercredi qui n'est pas le
 sien, et son Ansprechpartner « 4.2 : Nico 015116576577 » part dans le Kasten 3.
@@ -96,14 +96,14 @@ contenu, et le voici, dans ses mots :
 
 « tous les postes ouverts (fonction sans nom). Ludwigshafen, Kaiserslautern,
 Neustadt et Göppingen arrivent sans un seul poste » ; « SA ( KOORDINATOR ) :
-Antoine Kamdem disparaît de Lohr am Main (A639419) » ; « Fahrer Foko Yannick
-(Niederbrechen), Scheibensteller ? Blend Lushaku, BED Zöllner Honore Kaptuemen
-Nzoupet : trois personnes perdues » ; « une heure saisie en heure Excel
+Mitarbeiter X disparaît de Lohr am Main (A639419) » ; « Fahrer Foko Yannick
+(Niederbrechen), Scheibensteller ? Blend Lushaku, BED Zöllner Honore Kolamu
+Pobipu : trois personnes perdues » ; « une heure saisie en heure Excel
 (Offenbach, E30) arrive en 0.875 » ; « FA 55 M, FA 60 M, FA 300 M et ATWS 60 M
 ne deviennent pas du matériel » ; « SAP, Share-ID et Projekt Nr finissent en
 remarques au lieu de leurs champs ».
 
-Wilfrid l'avait dit avant nous : le lecteur ne lit pas correctement CE fichier.
+Proprietaire l'avait dit avant nous : le lecteur ne lit pas correctement CE fichier.
 
 **CE QUE CELA FAIT AU §5 DE CE DOCUMENT, ET IL FAUT LE DIRE SANS L'ADOUCIR.**
 Le plan lu au §5 a été produit par CE lecteur, celui-là même. Ce n'est donc plus
@@ -141,7 +141,7 @@ bascules, il attend la seconde.
 ## 3 quater. La nouvelle référence du pas 5, et d'où elle vient
 
 Le lecteur corrigé est vert sur `origin/dispo-dieses-blatt` (`fc3fa6ee`), sous
-la clause 396, qui porte le Wortlaut de Wilfrid : « le probleme c est que le
+la clause 396, qui porte le Wortlaut de Proprietaire : « le probleme c est que le
 lecteur import n etait pas adapter pour ce fichier excel ». Il entre dans la
 bascule FINALE, pas avant.
 
@@ -182,7 +182,7 @@ La recette des sept pertes, elle, se joue par
 sept ont disparu, 1 sinon AVEC son motif, 2 si le classeur n'a pas pu être lu.
 Les deux sont des lectures : aucune n'écrit dans une base.
 
-## 3 bis. La décision de Wilfrid du 07.10 : on supprime, mais on sauvegarde avant
+## 3 bis. La décision de Proprietaire du 07.10 : on supprime, mais on sauvegarde avant
 
 Question posée : la fusion d'un import reconnaît un Kasten par ses titres sur
 les sept jours. Si la production porte déjà, pour les semaines du 05.10 et du
@@ -190,7 +190,7 @@ les sept jours. Si la production porte déjà, pour les semaines du 05.10 et du
 nouvel import ne les fusionnerait pas : il en poserait d'autres à côté, et la
 semaine serait doublée.
 
-Réponse de Wilfrid, mot pour mot : « on supprime mais avant on sauvegarde ».
+Réponse de Proprietaire, mot pour mot : « on supprime mais avant on sauvegarde ».
 
 La marche à suivre, dans cet ordre, et aucun pas ne se saute :
 
@@ -201,12 +201,12 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
 2. COMPTER ce qui va disparaître, et le dire : combien de Kästen, combien de
    personnes posées, et si l'un d'eux porte déjà un acte vécu (une
    confirmation, une Ist-Zeit, un scan). Un Kasten qui porte du VÉCU ne se
-   supprime pas sans que Wilfrid le voie nommé : la clause 375 dit que le vécu
+   supprime pas sans que Proprietaire le voie nommé : la clause 375 dit que le vécu
    ne se copie pas, et il ne s'efface pas davantage par commodité.
 
    L'outil : `node scripts/dispo/gelebtes-nennen.mjs <sauvegarde.json>`. Il
    nomme chaque Kasten et ce qu'il porte, en clair. Codes de sortie : 1 si du
-   vécu est trouvé (la suppression s'arrête et remonte à Wilfrid), 0 si les
+   vécu est trouvé (la suppression s'arrête et remonte à Proprietaire), 0 si les
    cases sont nettes, 2 si le fichier n'est pas lisible.
 
    **AUCUN DE SES CODES NE VEUT DIRE « VAS-Y », ET IL FAUT LE SAVOIR AVANT DE
@@ -239,7 +239,7 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    et ne prouve rien.
 
    Ignorer LN pour « réparer » l'outil reviendrait à choisir au hasard de
-   perdre la seconde sorte. C'est donc l'outil qui NOMME et Wilfrid qui tranche,
+   perdre la seconde sorte. C'est donc l'outil qui NOMME et Proprietaire qui tranche,
    ce que le pas 2 demande depuis le début — la signature lui donne de quoi
    trancher vite.
 
@@ -326,26 +326,26 @@ import, ce que l'app montrera.
 
 Mi · Niederbrechen/Bad Camberg
 : Uhrzeit 22:00-06:00 ; Kunde Infrago ; A-Nummer A837457
-: personnel SA : Alain Nguemnang
-: personnel SIPO : Annie Begue
-: personnel SIPO : Yaffo Thierry
-: personnel SIPO : Diffo Eya´ane Lili Nidelle
-: personnel SIPO : Marc Wandji
+: personnel SA : Mikep Vegula
+: personnel SIPO : Sezopen Bugede
+: personnel SIPO : Lemepik Regetu
+: personnel SIPO : Batedi Bomudet´ane Lugomud Fumug
+: personnel SIPO : Nufati Fodun
 
 **Kasten 2 : ( FSG ) Bf Lambrecht (Pfalz)**
 
 Di · ( FSG ) Bf Lambrecht (Pfalz)
 : Uhrzeit 21:30 - 05:30 ; Kunde FWD ; A-Nummer A830746 ; Ansprechpartner Jung, Sebastian :0170 - 7908400
-: personnel SA : Alain Nguemnang
-: personnel HELFER : Noute Michel
+: personnel SA : Mikep Vegula
+: personnel HELFER : Bivirev Mibil
 : personnel HELFER : Foko Yannick
 
 Mi 
-: personnel BÜP : Teddy Noumsi
+: personnel BÜP : Gutar Mipavab
 : personnel BÜP : Dylan Rühl
-: personnel HIBA : Yannick Fongang
-: personnel 400 ATWS B : Yves Mendoza
-: personnel HFE : Fahad Ahmad
+: personnel HIBA : Fimepot Rupero
+: personnel 400 ATWS B : Pusiv Zisofe
+: personnel HFE : Zesefu Bavus
 
 **Kasten 3 : ( FSG ) NAH**
 
@@ -355,8 +355,8 @@ Mi
 
 Do · ( FSG ) NAH
 : Uhrzeit 22:00 - 5:00 ; Kunde FWD ; A-Nummer A832515 ; Ansprechpartner Sarkis 0151-46300563
-: personnel SA : Alain Nguemnang
-: personnel Helfer : Noute Michel
+: personnel SA : Mikep Vegula
+: personnel Helfer : Bivirev Mibil
 : personnel Helfer : Nabil Laamimach
 
 **Kasten 4 : Bf Einsiedlerhof / FSG (Karlsruhe)**
@@ -373,72 +373,72 @@ Mo · Bf Offenbach (Main) Hbf
 : Kunde Infrago ; A-Nummer A757260
 
 Fr 
-: personnel SA : Marc Aurel Tatchim Kamgne
+: personnel SA : Lesim Buzaro Fegaz Kubag
 
 **Kasten 6 : Niederbrechen**
 
 Mo 
-: personnel SA : Alain Nguemnang
+: personnel SA : Mikep Vegula
 
 Mi · Niederbrechen
 : Uhrzeit Ab 14h00 ; Kunde Infrago ; A-Nummer A837457
 
 Fr 
-: personnel SIPO : Simon Ntoumba
+: personnel SIPO : Vekog Vefim
 
 **Kasten 7 : FSG (Erzhausen)**
 
 Mo 
 : Ansprechpartner Herr M. Debbo +49 151 29 25 27 37 ; Treffpunkt Am Alten Güterbahnhof, 63075 Offenbach am Main
-: personnel SIPO : Marc Wandji
-: personnel 400 ATWS B : Yves Mendoza
-: personnel HFE : (vide) (abgerechnet als Brice Tchouami)
+: personnel SIPO : Nufati Fodun
+: personnel 400 ATWS B : Pusiv Zisofe
+: personnel HFE : (vide) (abgerechnet als Sivumi Vunet)
 : personnel HFE : Evrey Vaneck Nya
 
 Mi 
 : Treffpunkt Niederbrechen
-: personnel BÜP : Teddy Noumsi
+: personnel BÜP : Gutar Mipavab
 : personnel BÜP : Dylan Rühl
 
 Fr 
 : Ansprechpartner Lars Kopka: 0160 97494887 / Adem Dag 015233331126
-: personnel SIPO : Yves Mendoza
-: personnel SIPO : Aziz Daoudi
+: personnel SIPO : Pusiv Zisofe
+: personnel SIPO : Zotetid Nemarof
 : personnel SIPO : (vide) (abgerechnet als saron?)
 
 Sa · FSG (Erzhausen)
 : Uhrzeit 21:00 - 05:00 ; Kunde FWD ; A-Nummer 833357
-: personnel SA : Alain Pierre Nguemnang
-: personnel SAS : Marc Wandji
-: personnel 250 BE : Yves Mendoza
-: personnel 400 ATWS B : Diffo Eya´ane Lili Nidelle
-: personnel Helfer : Ngankam Hendji Valery
-: personnel Helfer : Noute Michel
+: personnel SA : Mikep Kabuza Vegula
+: personnel SAS : Nufati Fodun
+: personnel 250 BE : Pusiv Zisofe
+: personnel 400 ATWS B : Batedi Bomudet´ane Lugomud Fumug
+: personnel Helfer : Puzeni Geseko Valery
+: personnel Helfer : Bivirev Mibil
 : personnel Helfer : Nabil Laamimach
 
 **Kasten 8 : Lohr Am Main**
 
 Mo · Lohr Am Main
 : Kunde Infrago ; A-Nummer A463666 ; LN X
-: personnel SA : Ephraim Okbai
+: personnel SA : Bodeso Dodudiv
 
 Di · Lohr Am Main
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A463666 ; LN X
-: personnel SA : Ephraim Okbai
+: personnel SA : Bodeso Dodudiv
 
 **Kasten 9 : Karlsruhe West**
 
 Mo 
 : Ansprechpartner H. Heumuller 015122940373 ; Treffpunkt Am Dietelrasen 5, 36381 Schüchtern
-: personnel SIPO : Rudolf Danton, Sihombing
+: personnel SIPO : Neget Bavozam, Kulab
 
 Di 
 : Ansprechpartner H. Heumuller 015122940373 ; Treffpunkt Am Dietelrasen 5, 36381 Schüchtern
-: personnel SIPO : Rudolf Danton, Sihombing
+: personnel SIPO : Neget Bavozam, Kulab
 
 Mi · Karlsruhe West
 : Uhrzeit 07.30 - 16.30 ; Kunde Infrago ; A-Nummer A661084 ; Ansprechpartner Hugues Gabin Tchinda :+49 151 702 212 72
-: personnel SA : Ephraim Okbai
+: personnel SA : Bodeso Dodudiv
 
 Sa 
 : Ansprechpartner Hasanovic Arzet 0160 6974108
@@ -447,138 +447,138 @@ Sa
 
 Mo · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
-: personnel SA : Reza, Ansari
-: personnel SA : Emmanuele Waffo
-: personnel SIPO : Mustafa Al Baroodi
-: personnel SIPO : Mohammed Saad
-: personnel SIPO : Diffo Eya´ane Lili Nidelle
-: personnel SIPO : Aziz Daoudi
-: personnel SIPO : Fahad Ahmad
-: personnel SIPO : Saron Afewerki
-: personnel SIPO : Kamal Soulimani
+: personnel SA : Tuzuro, Dunetu
+: personnel SA : Bekera Lozed
+: personnel SIPO : Tomizar Todab Runak
+: personnel SIPO : Tirel Baligul
+: personnel SIPO : Batedi Bomudet´ane Lugomud Fumug
+: personnel SIPO : Zotetid Nemarof
+: personnel SIPO : Zesefu Bavus
+: personnel SIPO : Zumoma Tuvema
+: personnel SIPO : Pokuru Pinab
 
 Di · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
-: personnel SA : Reza, Ansari
-: personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
-: personnel SIPO : Kamal Soulimani
-: personnel SIPO : Diffo Eya´ane Lili Nidelle
-: personnel SIPO : Aziz Daoudi
-: personnel SIPO : Fahad Ahmad
-: personnel SIPO : Saron Afewerki
+: personnel SA : Tuzuro, Dunetu
+: personnel SA : Bekera Lozed
+: personnel SIPO : Dimul Togatib Ribuno
+: personnel SIPO : Pokuru Pinab
+: personnel SIPO : Batedi Bomudet´ane Lugomud Fumug
+: personnel SIPO : Zotetid Nemarof
+: personnel SIPO : Zesefu Bavus
+: personnel SIPO : Zumoma Tuvema
 
 Mi · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
-: personnel SA : Reza, Ansari
-: personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
-: personnel SIPO : Kamal Soulimani
-: personnel SIPO : Nya Wilfried (abgerechnet als Noute Michel)
-: personnel SIPO : Aziz Daoudi
-: personnel SIPO : Brice Tchouami
-: personnel SIPO : Saron Afewerki
+: personnel SA : Tuzuro, Dunetu
+: personnel SA : Bekera Lozed
+: personnel SIPO : Dimul Togatib Ribuno
+: personnel SIPO : Pokuru Pinab
+: personnel SIPO : Nya Wilfried (abgerechnet als Bivirev Mibil)
+: personnel SIPO : Zotetid Nemarof
+: personnel SIPO : Sivumi Vunet
+: personnel SIPO : Zumoma Tuvema
 
 Do · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
-: personnel SA : Reza, Ansari
-: personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
-: personnel SIPO : Kamal Soulimani
-: personnel SIPO : Diffo Eya´ane Lili Nidelle
-: personnel SIPO : Aziz Daoudi
-: personnel SIPO : Fahad Ahmad
-: personnel SIPO : Saron Afewerki
+: personnel SA : Tuzuro, Dunetu
+: personnel SA : Bekera Lozed
+: personnel SIPO : Dimul Togatib Ribuno
+: personnel SIPO : Pokuru Pinab
+: personnel SIPO : Batedi Bomudet´ane Lugomud Fumug
+: personnel SIPO : Zotetid Nemarof
+: personnel SIPO : Zesefu Bavus
+: personnel SIPO : Zumoma Tuvema
 
 **Kasten 11 : Main KORIDOR**
 
 Mo · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Teddy Noumsi
+: personnel HIBA : Gutar Mipavab
 
 Di · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Teddy Noumsi
+: personnel HIBA : Gutar Mipavab
 
 Mi · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Bashar Alsaleh
+: personnel HIBA : Fuzobop Nedavur
 
 Do · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Bashar Alsaleh
+: personnel HIBA : Fuzobop Nedavur
 
 Fr · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Reza, Ansari
+: personnel HIBA : Tuzuro, Dunetu
 
 Sa · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Reza, Ansari
+: personnel HIBA : Tuzuro, Dunetu
 
 So · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Reza, Ansari
+: personnel HIBA : Tuzuro, Dunetu
 
 **Kasten 12 : Main KORIDOR**
 
 Mo · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Keitchoum Lutrin
+: personnel HIBA : Pemip Gareva
 
 Di · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Keitchoum Lutrin
+: personnel HIBA : Pemip Gareva
 
 Mi · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Keitchoum Lutrin
+: personnel HIBA : Pemip Gareva
 
 Do · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Keitchoum Lutrin
+: personnel HIBA : Pemip Gareva
 
 Fr · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Bashar Alsaleh
+: personnel HIBA : Fuzobop Nedavur
 
 Sa · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Bashar Alsaleh
+: personnel HIBA : Fuzobop Nedavur
 
 So · Main KORIDOR
 : Uhrzeit 18:00-06:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Bashar Alsaleh
+: personnel HIBA : Fuzobop Nedavur
 
 **Kasten 13 : Bf Bad Friedrichshall**
 
 Mo · Bf Bad Friedrichshall
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Maximilian Nai : +49 151 590 782 33 ; Treffpunkt M. Beyrer Tel.: 0163 4007717
-: personnel SA : Juri Karavasileiadis Georgios
+: personnel SA : Vanuziv Tokifiz Tifis
 
 Di · Bf Bad Friedrichshall
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner M. Beyrer Tel.: 0163 4007717 ; Treffpunkt Maximilian Nai : +49 151 590 782 33
-: personnel SA : Juri Karavasileiadis Georgios
+: personnel SA : Vanuziv Tokifiz Tifis
 
 Mi · Bf Bad Friedrichshall
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner M. Beyrer Tel.: 0163 4007717
-: personnel SA : Juri Karavasileiadis Georgios
+: personnel SA : Vanuziv Tokifiz Tifis
 
 Do · Bf Bad Friedrichshall
-: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Daniel Winter : 0151 524 779 45
-: personnel SA : Juri Karavasileiadis Georgios
+: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Dorian Winter : 0151 524 779 45
+: personnel SA : Vanuziv Tokifiz Tifis
 
 Fr · Bf Bad Friedrichshall
-: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Daniel Winter : 0151 524 779 45
-: personnel SA : Juri Karavasileiadis Georgios
+: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Dorian Winter : 0151 524 779 45
+: personnel SA : Vanuziv Tokifiz Tifis
 
 Sa · Bf Bad Friedrichshall
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Joachim Idasiak : 0175 679 195 8
-: personnel SA : Juri Karavasileiadis Georgios
+: personnel SA : Vanuziv Tokifiz Tifis
 
 So · Bf Bad Friedrichshall
 : Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Joachim Idasiak : 0175 679 195 8
-: personnel SA : Juri Karavasileiadis Georgios
+: personnel SA : Vanuziv Tokifiz Tifis
 
 **Kasten 14 : FSG (NW)**
 
@@ -594,95 +594,95 @@ Di · FSG (NW)
 
 Di · ( SAG ) Rastatt
 : Uhrzeit 22:00 - 06:00 ; Kunde Infrago ; A-Nummer A650864 ; Ansprechpartner Chris 0176 41852334
-: personnel 250 BE : Mustafa Al Baroodi
-: personnel 250 BE : Mohammed Saad
+: personnel 250 BE : Tomizar Todab Runak
+: personnel 250 BE : Tirel Baligul
 
 Mi · ( SAG ) Rastatt
 : Uhrzeit 22:00 - 06:00 ; Kunde Infrago ; A-Nummer A650864 ; Ansprechpartner Chris 0176 41852334
-: personnel 250 BE : Mustafa Al Baroodi
-: personnel 250 BE : Mohammed Saad
+: personnel 250 BE : Tomizar Todab Runak
+: personnel 250 BE : Tirel Baligul
 
 Do · ( SAG ) Rastatt
 : Uhrzeit 22:00 - 06:00 ; Kunde Infrago ; A-Nummer A650864 ; Ansprechpartner Chris 0176 41852334
-: personnel 250 BE : Mustafa Al Baroodi
-: personnel 250 BE : Mohammed Saad
+: personnel 250 BE : Tomizar Todab Runak
+: personnel 250 BE : Tirel Baligul
 
 Fr · ( SAG ) Rastatt
 : Uhrzeit 22:00 - 06:00 ; Kunde Infrago ; A-Nummer A650864 ; Ansprechpartner Chris 0176 41852334
-: personnel 250 BE : Mustafa Al Baroodi
-: personnel 250 BE : Mohammed Saad
+: personnel 250 BE : Tomizar Todab Runak
+: personnel 250 BE : Tirel Baligul
 
 **Kasten 16 : (FSG) Gelnhausen 5.17 / (FSG) Gelnhause 5.17**
 
 Mo · (FSG) Gelnhausen 5.17
 : Uhrzeit 06:30 - 18:00 ; Kunde Projekt ; Ansprechpartner Chris Spreewald 0173 6542611
-: personnel SA : Yusuf Maslah
+: personnel SA : Guvevuf Fozota
 
 Di · (FSG) Gelnhause 5.17
 : Uhrzeit 06:30 - 18:00 ; Kunde Projekt ; Ansprechpartner Chris Spreewald 0173 6542611
-: personnel SA : Yusuf Maslah
+: personnel SA : Guvevuf Fozota
 
 Mi · (FSG) Gelnhause 5.17
 : Uhrzeit 06:30 - 18:00 ; Kunde Projekt ; Ansprechpartner Chris Spreewald 0173 6542611
-: personnel SA : Yusuf Maslah
+: personnel SA : Guvevuf Fozota
 
 Do · (FSG) Gelnhause 5.17
 : Uhrzeit 06:30 - 18:00 ; Kunde Projekt ; Ansprechpartner Chris Spreewald 0173 6542611
-: personnel SA : Yusuf Maslah
+: personnel SA : Guvevuf Fozota
 
 **Kasten 17 : (FSG) Hanau Gelnhausen**
 
 Di · (FSG) Hanau Gelnhausen
 : Uhrzeit 22:00 - 5:00 ; Kunde Projekt
-: personnel SA : Yannick Fongang
-: personnel 400 ATWS B : Yves Mendoza
+: personnel SA : Fimepot Rupero
+: personnel 400 ATWS B : Pusiv Zisofe
 : personnel HFE : Evrey Vaneck Nya
-: personnel HFE : (vide) (abgerechnet als Brice Tchouami)
+: personnel HFE : (vide) (abgerechnet als Sivumi Vunet)
 
 **Kasten 18 : (FSG) Hochseyer**
 
 Di · (FSG) Hochseyer
 : Uhrzeit 07:00 - 17:00 ; Kunde Projekt
-: personnel SA : Yasar Yaman
+: personnel SA : Vefev Suneti
 
 Mi · (FSG) Hochseyer
 : Uhrzeit 07:00 - 17:00 ; Kunde Projekt
-: personnel SA : Yasar Yaman
+: personnel SA : Vefev Suneti
 
 Do · (FSG) Hochseyer
 : Uhrzeit 07:00 - 17:30 ; Kunde Projekt
-: personnel SA : Yasar Yaman
+: personnel SA : Vefev Suneti
 
 **Kasten 19 : (FSG) ESTW Landstuhl**
 
 Mo · (FSG) ESTW Landstuhl
 : Uhrzeit 08:00 - 17:00 ; Kunde Projekt
-: personnel SA : Khodr Khodr
+: personnel SA : Movamos Rusabe
 
 Di · (FSG) ESTW Landstuhl
 : Uhrzeit 08:00 - 17:00 ; Kunde Projekt
-: personnel SA : Khodr Khodr
+: personnel SA : Movamos Rusabe
 : personnel SA : Behzad
 : personnel SA : Patrick fandio (abgerechnet als Pat fandio)
 : personnel SIPO : Blend Lushaku
 
 Mi · (FSG) ESTW Landstuhl
 : Uhrzeit 08:00 - 17:00 ; Kunde Projekt
-: personnel SA : Khodr Khodr
+: personnel SA : Movamos Rusabe
 : personnel SA : Behzad
 : personnel SA : Patrick fandio (abgerechnet als Pat fandio)
 : personnel SIPO : Blend Lushaku
 
 Do · (FSG) ESTW Landstuhl
 : Uhrzeit 08:00 - 17:00 ; Kunde Projekt
-: personnel SA : Khodr Khodr
+: personnel SA : Movamos Rusabe
 : personnel SA : Behzad
 : personnel SA : Patrick fandio (abgerechnet als Pat fandio)
 : personnel SIPO : Blend Lushaku
 
 Fr · (FSG) ESTW Landstuhl
 : Uhrzeit 08:00 - 17:00 ; Kunde Projekt
-: personnel SA : Khodr Khodr
+: personnel SA : Movamos Rusabe
 : personnel SA : Behzad
 : personnel SA : Patrick fandio (abgerechnet als Pat fandio)
 : personnel SIPO : Blend Lushaku
@@ -694,36 +694,36 @@ Fr · (FSG) ESTW Landstuhl
 
 Sa · ( FSG ) Karlsruhe
 : Uhrzeit 08:00 - 16:00 ; Kunde FWD ; A-Nummer A832678
-: personnel SA : Franck Nami
-: personnel SAS : Yves Mendoza
-: personnel HELFER : Noute Michel
+: personnel SA : Arvid Brachfeld
+: personnel SAS : Pusiv Zisofe
+: personnel HELFER : Bivirev Mibil
 : personnel HELFER : Mbatchou Boris
-: personnel HELFER : Ngankam Hendji Valery
+: personnel HELFER : Puzeni Geseko Valery
 
 So · ( FSG ) Karlsruhe
 : Uhrzeit 08:00 - 16:00 ; Kunde FWD ; A-Nummer A832678
-: personnel SA : Franck Nami
-: personnel SAS : Yves Mendoza
-: personnel HELFER : Noute Michel
+: personnel SA : Arvid Brachfeld
+: personnel SAS : Pusiv Zisofe
+: personnel HELFER : Bivirev Mibil
 : personnel HELFER : Mbatchou Boris
-: personnel HELFER : Ngankam Hendji Valery
+: personnel HELFER : Puzeni Geseko Valery
 
 **Kasten 2 : Kirch Göns**
 
 Mi · Kirch Göns
 : Uhrzeit 22:00-05:00 ; Kunde Infrago ; A-Nummer A791657 ; Ansprechpartner Anton Kulesch :01523 7445061
-: personnel SA : Franck Nami
-: personnel SAS : Medard Keitchoum Nyanda
+: personnel SA : Arvid Brachfeld
+: personnel SAS : Rolatu Risesi Fugek
 : personnel 250 BE : Demeuni Prado Dimitri
 
 Sa 
 : Ansprechpartner Müller, Peter : 0160-97445792
-: personnel HELFER : Simon Ntoumba
+: personnel HELFER : Vekog Vefim
 : personnel HELFER : Nabil Laamimach
 
 So 
 : Ansprechpartner Müller, Peter : 0160-97445792
-: personnel HELFER : Simon Ntoumba
+: personnel HELFER : Vekog Vefim
 : personnel HELFER : Nabil Laamimach
 
 **Kasten 3 : ( FSG ) Ludwigshafen**
@@ -757,23 +757,23 @@ Do · Neustadt ( Hessen )
 
 Mi · Lohr Am Main
 : Uhrzeit 22:00-06:00 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt https://maps.app.goo.gl/Vph7QvFb3r7uhS1V9
-: personnel SA : Franck Nami
-: personnel SA : Teddy Noumsi
+: personnel SA : Arvid Brachfeld
+: personnel SA : Gutar Mipavab
 : personnel SIPO : Hononore Nzoupet
-: personnel SIPO : Yves Mendoza
-: personnel SIPO : Fahad Ahmad
-: personnel SIPO : Mustafa Al Baroodi
-: personnel SIPO : Mohammed Saad
+: personnel SIPO : Pusiv Zisofe
+: personnel SIPO : Zesefu Bavus
+: personnel SIPO : Tomizar Todab Runak
+: personnel SIPO : Tirel Baligul
 
 Do · Lohr Am Main
 : Uhrzeit 22:00-06:00 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt https://maps.app.goo.gl/Vph7QvFb3r7uhS1V9
-: personnel SA : Franck Nami
-: personnel SA : Teddy Noumsi
+: personnel SA : Arvid Brachfeld
+: personnel SA : Gutar Mipavab
 : personnel SIPO : Hononore Nzoupet
-: personnel SIPO : Yves Mendoza
-: personnel SIPO : Fahad Ahmad
-: personnel SIPO : Mustafa Al Baroodi
-: personnel SIPO : Mohammed Saad
+: personnel SIPO : Pusiv Zisofe
+: personnel SIPO : Zesefu Bavus
+: personnel SIPO : Tomizar Todab Runak
+: personnel SIPO : Tirel Baligul
 
 **Kasten 7 : Göppingen-Süßen**
 

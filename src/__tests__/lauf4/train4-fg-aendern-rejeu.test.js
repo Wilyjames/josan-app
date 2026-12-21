@@ -10,7 +10,7 @@
 //  l'écriture, comme partout (durchfuehrung.setzen, zielSpeichern forme (a)).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { fahrgemeinschaftenRepository } from "../../modules/fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../../modules/fahrgemeinschaft/repository.js";
 import { verlaufListe } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 import { sGet, sSet } from "../../lib/storage.js";
@@ -34,12 +34,12 @@ const cloches = async () =>
 describe("train 4 · fahrgemeinschaften.aendern — le rejeu rend la pièce, il ne re-sonne pas", () => {
   it("un patch identique : ni écriture, ni ligne, ni cloche — et il se nomme", async () => {
     const fg = await fgPoser();
-    const r1 = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Tor 5" }, "Essai");
+    const r1 = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Tor 5" }, "Essai"); await _fgGlockenRuhe();
     expect(r1.treffpunkt).toBe("Tor 5");
     const j1 = (await verlaufListe("fahrgemeinschaft")).length;
     const c1 = await cloches();
     const S1 = JSON.stringify(await sGet(FAHRGN_KEY, {}));
-    const r2 = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Tor 5" }, "Essai Zwei");
+    const r2 = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Tor 5" }, "Essai Zwei"); await _fgGlockenRuhe();
     expect(r2.unveraendert, "le no-op se nomme à l'appelant").toBe(true);
     expect(JSON.stringify(await sGet(FAHRGN_KEY, {})), "le magasin ne bouge pas").toBe(S1);
     expect((await verlaufListe("fahrgemeinschaft")).length, "pas de ligne pour un non-changement").toBe(j1);
@@ -50,7 +50,7 @@ describe("train 4 · fahrgemeinschaften.aendern — le rejeu rend la pièce, il 
     const fg = await fgPoser();
     const j1 = (await verlaufListe("fahrgemeinschaft")).length;
     const c1 = await cloches();
-    const r = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Halle Nord" }, "Essai");
+    const r = await fahrgemeinschaftenRepository.aendern(fg.id, { treffpunkt: "Halle Nord" }, "Essai"); await _fgGlockenRuhe();
     expect(r.treffpunkt).toBe("Halle Nord");
     expect(r.unveraendert).toBeUndefined();
     expect((await verlaufListe("fahrgemeinschaft")).length).toBe(j1 + 1);

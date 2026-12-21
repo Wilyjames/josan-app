@@ -12,7 +12,7 @@
 //  magasins ne dit une chose que l'autre ne dit pas.
 // ============================================================
 import { planungRepository } from "../../data/repositories/planung.js";
-import { rechnungRepository } from "./rechnungRepository.js";
+import { rechnungRepository, lnRechnungRueckwegAn } from "./rechnungRepository.js";
 import { tt } from "../../i18n.js";
 import { clean } from "../../lib/format.js";
 import { kaestenJeRechnungsNr, istSammelZeile, nrmBst } from "../../lib/geld.js";
@@ -53,7 +53,7 @@ export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, ma
     try {
       if (!vorher) await rechnungRepository.aufheben({ key: e.key, akteur, baustelle: e.title, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });
       else if (vorher.abgelehnt) await rechnungRepository.ablehnen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur: vorher.abgelehnt_von || akteur, baustelle: e.title, tage: e.tage, grund: vorher.abgelehnt_grund || "Plan nicht gespeichert" }); /* MOD-LN 1111 · 13 : l'état d'avant était un REFUS — il revient refusé, pas « bestätigt » */ else if (clean(vorher.nr) !== clean(nr) || String(vorher.betrag) !== String(betrag))
-        await rechnungRepository.bestaetigen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell, tage: e.tage });
+        await rechnungRepository[lnRechnungRueckwegAn() ? "zuruecksetzen" : "bestaetigen"]({ key: e.key, vorher, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });   // P3 P40 (F-PLAN-08) : sous ln:rechnung_rueckweg, `zuruecksetzen` rend l'état d'avant TEL QUEL (Zeitraum, auteur) ; AUS = ré-bestaetigen d'hier (`vorher` et `grund` ignorés par bestaetigen)
     } catch (zurueck) { console.warn("[ln] Zuordnung zurücksetzen", zurueck); }
     throw new Error(`${tt("Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert:")} ${grund}`, { cause: err });   // REV-LN 1111 · D9 : la cause voyage (eslint preserve-caught-error)
   }
