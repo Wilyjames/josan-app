@@ -1465,3 +1465,8 @@
   - Lieu changé : le bouton Rundgang est dans PlanspielTor (épinglé), donc le lot passe par le Steuerpult.
   - Incident : des marqueurs de conflit, en local seulement, ont été retirés par un commit suivant ; git grep ne trouve aucun marqueur dans les sources.
   - Au train, L11 + L12 : conflits attendus dans pilot-173-174 HORS_V2 (union) et fichenIndex.json (régénérer).
+- 01:41Z PRÊT HOTFIX c3/planspiel-fiche-vertrag-1221 0cc3592fad (K-PS-ZEIT, Planspiel L13 P-FICHE-VERTRAG ; planspiel:fiche_vertrag_1221 AUS, sans ligne plan.js, même repli que L3) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - Parties : §16.3 FAISABLE (« Vertragsprüfung der Woche », moteur lageVertragAlle sur le calcul réel de la semaine) ; §16.3 priorité du contrat client BLOQUÉ (Projekte, affiché « nicht gelesen ») ; §16.4 FAISABLE (« Rechenzeit der Woche » et « Neu gerechnet »).
+  - Chemin : n'importe quelle fiche du Planspiel, puis « Was ist das? », sous « Stand ». Montage par host/leser.js.
+  - Bancs 37/37 UTC et Berlin ; voisins : 22 rouges, la liste identique à la prod c4640bbdd1. Captures 390 dans captures-planspiel-fiche-vertrag-1221/.
+  - En prod, la partie est lue seulement si l'app a déposé l'état du Wochenplan dans la session ; sinon « nicht gelesen ».
