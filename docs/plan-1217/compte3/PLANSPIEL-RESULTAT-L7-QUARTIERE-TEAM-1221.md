@@ -18,3 +18,9 @@ Captures 390 : `docs/plan-1217/compte3/captures-planspiel-quartiere-team-1221/` 
 4. Banc `v2/pilot/__tests__/pilot-173-174.test.js` : la liste exacte `HORS_V2` reçoit la fiche de la clé (comme L6) — à la fusion avec L6, unir les deux entrées (conflit d'une ligne).
 5. Résultats écrits dans ce fichier, pas dans la carte.
 6. Bancs à liste exacte : le calcul et la vue V2 sont dans `src/modules/v2/ansicht/planspiel1221/` (quartiereTeam.js, QuartiereTeamBlock.jsx) pour que le Planspiel ne lise la V2 que par un écran (lot6-konvergenz) ; `src/modules/v2/zeit/__tests__/zeit.test.js` V2_HOSTS nomme l'hôte neuf (host/quartiereTeamTor1221.jsx → ansicht/planspiel1221/QuartiereTeamBlock.jsx) et une cible de plus pour host/innenMotor.jsx (ansicht/planspiel1221/quartiereTeam.js) — même voie que les « CORRIGÉ-BANC inter-lots » de cette liste.
+7. Banc `v2/teamUnterkunft1219/__tests__/team-unterkunft-1219.test.js` (un seul importeur admis du moteur des nuits, l'écran Team) : rouge au premier passage des voisins larges, corrigé dans le code (commit e985491d6a) — le bloc lit la clé `concept:v2_team_unterkunft_1219` par son littéral et ne nomme plus le dossier ; le banc n'est pas touché.
+8. `v2/ansicht/__tests__/wochenplan-v2-unten-1220-browser.test.js` (mesure 390 au navigateur) a rougi une fois pendant le passage large, machine chargée ; rejoué seul sur cette branche : vert. Le lot ne touche pas le Wochenplan.
+
+Banc : `src/modules/planspiel1215/host/__tests__/quartiere-team-1221.test.jsx` 10/10 en UTC et en Europe/Berlin (avec zeit.test et lot6-konvergenz : 54/54).
+Voisins larges (toute la V2 `src/modules/v2`, le Planspiel `src/modules/planspiel1215`, `src/lib/assistent`, les deux manifestes), après la correction 7 : en UTC, exactement les 174 rouges de la prod 5dbcd8167e ; en Europe/Berlin, exactement la liste de la prod rejouée en Berlin (les mêmes + `wochenplan-v2-unten-1220-browser`, rouge aussi sur la prod). 0 nouveau rouge.
+Générés : `--pruefen` 0.
