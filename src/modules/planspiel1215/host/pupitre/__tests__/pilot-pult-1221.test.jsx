@@ -4,6 +4,8 @@
 //   ② AUS : le Steuerpult de la prod 173df27d63 à l'octet (empreintes relevées sur la prod avant le lot), profils et Bereiche ;
 //   ③ AN, §17.1 : « Reihenfolge L0–L7 », huit lots, livraison + validation, AUCUN état affirmé (« Stand: nicht gelesen ») ;
 //   ④ AN, §17.3 + §17.4 : BLOQUÉ (n°146 COORD2 + K-PS-FIX-PROD 21.12) — « nicht verfügbar », aucun import de v2, §17.1 entier ;
+//   ⑥ HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l11_ecrans_v2_1221 AUS = ④ à l'octet, aucun
+//      module V2 chargé ; AN = §17.3 + §17.4 l'écran Pilot (V2Pilot) monté tel quel dans « Phasen und Ablauf ».
 //   ⑤ profil : Geschäftsführung et Administrator seulement ; le chargement est à la demande (rien d'importé clé AUS).
 //  DONNÉES INVENTÉES (Steuerpult lu sur pupitre.gen.json, sans nom) ; aucune lecture réseau, rien écrit.
 // ============================================================
@@ -14,7 +16,8 @@ import { createHash } from "node:crypto";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import Pupitre from "../Pupitre.jsx";
-import PilotPult from "../PilotPult.jsx";
+import PilotPult, { ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../PilotPult.jsx";
+import * as SK from "../../../../../lib/schalterKarte.js";
 import PilotPultPlatz from "../PilotPultPlatz.jsx";
 import { REIHENFOLGE } from "../pilotReihenfolge.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
@@ -121,12 +124,13 @@ describe("④ AN · §17.3 + §17.4 : BLOQUÉ, « nicht verfügbar »", () => {
       expect(text(html)).toBe("Pilot der V2 Nur lesen: in welcher Reihenfolge die V2 gebaut wird, in welchen Phasen sie zu den Teams kommt und wie der Pilot abläuft. Hier wird nichts eingeschaltet und niemand benachrichtigt. Reihenfolge L0–L7 Phasen und Ablauf nicht verfügbar");
     } finally { _appTorLeeren(); }
   });
-  it("la cause est écrite dans l'hôte, et l'hôte n'importe pas la V2 (lecture du fichier)", () => {
+  it("la cause est écrite dans l'hôte ; l'hôte n'importe pas la V2 en statique, seulement V2Pilot par import() (⑥, autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
     const src = fs.readFileSync(path.join(HIER, "../PilotPult.jsx"), "utf8");
     expect(src).toMatch(/BLOQUÉ, cause : pas d'hôte inscrit vers ansicht\/pilot\/V2Pilot\.jsx/);
-    const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
-    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js"]);
+    const ziele = [...src.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
+    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js", "../../../../lib/schalterKarte.js"]);
     expect(ziele.filter((z) => /(^|\/)v2\//.test(z))).toEqual([]);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../../v2/ansicht/pilot/V2Pilot.jsx"]);
   });
   it("§17.1 toujours présent avec la clé AN : huit lots, « Stand: nicht gelesen »", () => {
     const t = text(r(h(PilotPult, { profil: "chefin" })));
@@ -143,5 +147,37 @@ describe("⑤ profil et place", () => {
   it("la place rend le morceau reçu ; vide tant qu'il n'est pas chargé", () => {
     expect(r(h(PilotPultPlatz, { profil: "chefin" }))).toBe("");
     expect(r(h(PilotPultPlatz, { profil: "chefin", Teil: PilotPult }))).toContain('data-anker="planspiel-pilot-pult"');
+  });
+});
+
+describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l11_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé ; « nicht verfügbar », même HTML avant et après un chargement ; empreintes de la prod (②) intactes", async () => {
+    const vor = ["chefin", "master"].map((p) => r(h(PilotPult, { profil: p, start: "phasen" })));
+    expect(ecransV2Stand()).toBeNull();
+    for (const x of vor) expect(x).toContain('<div data-pilot-teil="phasen"><p class="pp-hinweis" data-pilot-nicht-verfuegbar="">nicht verfügbar</p></div>');
+    await ecransV2Laden();
+    expect(["chefin", "master"].map((p) => r(h(PilotPult, { profil: p, start: "phasen" })))).toEqual(vor);
+    for (const k of Object.keys(PROD)) { const [profil, bereich, alle] = k.split("|"); expect(sha(pupitre(profil, bereich, alle === "true")), k).toBe(PROD[k]); }
+  });
+  it("AN : « Phasen und Ablauf » = l'écran Pilot de la Zwilling-Steuerung, monté tel quel ; §17.1 entier", async () => {
+    await ecransV2Laden();
+    _appTorLeeren(); appTorSetzen({ meineProfile: () => ["chefin"], hatRecht: () => true });
+    SK.schalterLeserSetzen(() => ({ [ECRANS_V2_SCHALTER]: "an" }));
+    try {
+      const pilot = r(h(V2Pilot, {}));
+      expect(pilot).toContain('data-anker="v2.pilot"');
+      const html = r(h(PilotPult, { profil: "chefin", start: "phasen" }));
+      expect(html).toContain(`<div data-pilot-teil="phasen">${pilot}</div>`);
+      expect(html).not.toContain("data-pilot-nicht-verfuegbar");
+      const t = text(r(h(PilotPult, { profil: "chefin" })));
+      expect((t.match(/Stand: nicht gelesen/g) || []).length).toBe(8);
+      expect(html).not.toMatch(/<select/);
+    } finally { _appTorLeeren(); SK.schalterLeserSetzen(null); }
   });
 });

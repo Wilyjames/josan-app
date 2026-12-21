@@ -13,7 +13,12 @@ import path from "node:path";
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const DEPOT = path.resolve(HIER, "../..");
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
-const AUS = path.join(DEPOT, "docs/plan-1217/compte3/captures-planspiel-pilot-pult-1221");
+// HÔTES L11 (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : --sortie=<dossier>, --fix=<clé fix:> (ajoutée aux vues AN),
+// --praefix=<p> (noms des captures), --nur=id1,id2.
+const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : "docs/plan-1217/compte3/captures-planspiel-pilot-pult-1221");
+const FIX = typeof ARG.fix === "string" && /^fix:[a-z0-9_]+$/.test(ARG.fix) ? ARG.fix : null;
+const PRAEFIX = typeof ARG.praefix === "string" && /^[a-z-]+$/.test(ARG.praefix) ? ARG.praefix : "";
+const NUR = typeof ARG.nur === "string" ? new Set(ARG.nur.split(",")) : null;
 const SZENE = "scripts/planspiel-pilot-pult-1221/szene/pilot.html";
 const KEY = "planspiel:v2_pilot_pult_1221";
 const TZ = typeof ARG.tz === "string" ? ARG.tz : "Europe/Berlin";
@@ -57,7 +62,9 @@ fs.mkdirSync(AUS, { recursive: true });
 const texte = {};
 let rot = 0;
 try {
-  for (const v of VUES) {
+  for (const v0 of VUES) {
+    if (NUR && !NUR.has(v0.id)) continue;
+    const v = { ...v0, id: `${PRAEFIX}${v0.id}`, query: FIX && /&an=/.test(v0.query) ? `${v0.query},${FIX}` : v0.query };
     const { ctx, page, fehler } = await oeffnen(browser, basis, v.query);
     let ok = true, notiz = "";
     try { notiz = (await v.tun(page)) || ""; } catch (e) { ok = false; rot++; notiz = String(e.message).slice(0, 200); }
@@ -70,6 +77,7 @@ try {
     await ctx.close();
   }
   const datei = path.join(AUS, TZ === "Europe/Berlin" ? "texte.json" : "texte-utc.json");
-  fs.writeFileSync(datei, JSON.stringify(texte, null, 1) + "\n");
+  const alt = PRAEFIX && fs.existsSync(datei) ? JSON.parse(fs.readFileSync(datei, "utf8")) : {};
+  fs.writeFileSync(datei, JSON.stringify({ ...alt, ...texte }, null, 1) + "\n");
 } finally { await browser.close(); await server.close(); }
 process.exit(rot ? 1 : 0);
