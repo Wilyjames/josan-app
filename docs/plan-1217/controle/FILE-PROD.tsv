@@ -749,3 +749,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T15:13Z	reprise/c2-hotfix-h66-1221	d38e6bccfa	COORD2	C3	CONTROLE-OK	-	fix:planspiel_l14_ecrans_v2_1221,fix:v2_lage_schnell4_1221	base 14168360b4 (7 commits)
 2026-12-21T15:36Z	reprise/c2-hotfix-h67-1221	1965a9acf7	COORD2	C3	REFUS	-	fix:planspiel_l9_ecrans_v2_1221,fix:planspiel_l9_vue_reelle_1221	2 fichier(s) de paie touché(s) (noms seulement, non ouverts) ; base d38e6bccfa (9 commits)
 2026-12-21T15:46Z	reprise/c2-hotfix-h68-1221	ea05d52206	COORD2	C3	CONTROLE-OK	-	-	base 1965a9acf7 (2 commits)
+2026-12-21T16:31Z	c2/planspiel-l9b-statusvon-1221	ff59b486c5	C2-L9B	COORD2	CONTROLE-OK	-	fix:planspiel_l9b_status_1221	base ea05d52206 (3 commits)

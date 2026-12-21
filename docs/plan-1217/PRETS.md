@@ -1678,3 +1678,12 @@
   - Bancs : terrain-ort 23/23 et schicht-kern 9/9 en UTC et Berlin ; en exécution paie, banc de copie 11/11 et 479 bancs de paie sans nouveau rouge.
   - Voisins : 2667 tests, 0 nouveau rouge. zeit (une entrée), R33 et recette verts ; générés --pruefen 0.
   - Défaut connu : le banc de copie ne tourne qu'en exécution paie ; sous la garde, il compte comme un rouge de garde de plus.
+- 16:33Z PRÊT c2/planspiel-l9b-statusvon-1221 ff59b486c5 (C2-L9B ; L9b §10.5 statusVon ; clé fix:planspiel_l9b_status_1221 AUS, fiche docs/schalter/planspiel-l9b-status-1221.md).
+  - Base : prod ea05d52206 fusionnée dans c4ca161580 (K-PS-HOTES). Réexport depuis woche.js, bestaetigung/logic.js et versionierung.js (autorisé, n°168).
+  - Lecture : table app_state, colonnes key,value, clés state:conf et state:conf2, par appSupabase() (kern/appTor.js, 1 cible V2_HOSTS). value = texte JSON (objet accepté aussi).
+  - À VÉRIFIER EN BASE (COORD2) : app_state_lesbar(key) vrai pour une session Leitung sur state:conf et state:conf2. Refus → « nicht gelesen », rien ne casse.
+  - AUS : rendu identique à l'octet (banc ⑧ terrain-ort). Générés : fichen-index, schalter-manifest, montages-fremd refaits, --pruefen 0.
+  - Bancs 487 fichiers (planspiel1215/, v2/zeit, v2/recette avec R33, bestaetigung/, terrain-ort, zeit.test.js, schicht-kern, woche, importeurs de logic/versionierung/schichtKern), UTC et Berlin : texte des échecs = prod (4 fichiers rouges déjà rouges en prod), 0 nouveau.
+  - 2 bancs qui lisent la source (r34-b5 ⑤, agenten-r08 SAIN) suivent le code déplacé dans schichtKern.js : assertions inchangées, délégation vérifiée en plus.
+  - Exécution paie (PAIE_ECHT=1) : lohn-schicht-kern ③ + schicht-kern 16/16 en UTC et Berlin.
+  CONTROLE-OK, base ea05d52206.
