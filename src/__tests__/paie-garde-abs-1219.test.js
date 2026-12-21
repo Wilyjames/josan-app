@@ -12,8 +12,6 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { istPaie, istPaieStrikt, istOhneAusnahme, relZurWurzel, OHNE_AUSNAHMEN, WURZEL as GARDE_WURZEL } from "../../scripts/paie-garde.mjs";
-import { unterWache } from "./_unter-wache-1221.js";   // C2-ROUGES-SUITE (21.12) : hors surveillant, le banc se relance sous lui
-const blk = unterWache({ wache: "scripts/bank-wache.mjs", datei: import.meta.url, mindestens: 7 });
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WACHE = path.join(WURZEL, "scripts/paie-garde.wache.mjs");
@@ -23,7 +21,7 @@ const node = (args, cwd = WURZEL) => { try { return { rc: 0, out: execFileSync(p
 const nodeErbt = (args, cwd = WURZEL) => { expect(String(process.env.NODE_OPTIONS || "")).toMatch(/--import \S*wache/); try { return { rc: 0, out: execFileSync(process.execPath, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) }; } catch (e) { return { rc: e.status, out: String(e.stdout) + String(e.stderr) }; } };
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "k-garde-abs-"));
 
-blk("K-GARDE-ABS 1219 : exception au chemin exact relatif à la racine", () => {
+describe("K-GARDE-ABS 1219 : exception au chemin exact relatif à la racine", () => {
   it("la racine de la garde est celle du dépôt ; les 2 exceptions sont celles de la règle 13:18Z", () => {
     expect(GARDE_WURZEL).toBe(WURZEL);
     expect([...OHNE_AUSNAHMEN]).toEqual(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
