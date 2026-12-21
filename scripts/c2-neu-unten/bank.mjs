@@ -69,7 +69,8 @@ const MESSEN = (WURZEL_SEL) => {
   for (let i = 0; i < 12 && !fest; i++) { const k = kinder(wurzel); if (k.length >= 3) break; if (!k.length) break; wurzel = k.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0]; }
   const blk = kinder(wurzel).map((k, dom) => ({ dom, anker: k.getAttribute("data-anker") || "", innen: [...k.querySelectorAll("[data-anker]")].slice(0, 3).map((x) => x.getAttribute("data-anker")).join(" "),
     cls: String(k.className || "").slice(0, 50), tag: k.tagName.toLowerCase(), titel: kurz((k.querySelector("h1,h2,h3,h4,summary,b,strong") || k).textContent).slice(0, 50),
-    order: getComputedStyle(k).order, ...r(k) }));
+    order: getComputedStyle(k).order, display: getComputedStyle(k).display, ...r(k),
+    kinder: kinder(k).slice(0, 25).map((x) => { const b = r(x); return { anker: x.getAttribute("data-anker") || "", cls: String(x.className || "").slice(0, 30), y: b.y, h: b.h, order: getComputedStyle(x).order, titel: kurz((x.querySelector("h1,h2,h3,h4,summary,b,strong") || x).textContent).slice(0, 36) }; }).sort((a, b) => a.y - b.y) }));
   blk.sort((a, b) => a.y - b.y || a.x - b.x);
   const ueber = [];
   for (let i = 0; i < blk.length; i++) for (let j = i + 1; j < blk.length; j++) {
@@ -77,9 +78,10 @@ const MESSEN = (WURZEL_SEL) => {
     const dy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), dx = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
     if (dy > 2 && dx > 2) ueber.push(`${a.anker || a.cls} × ${b.anker || b.cls} (${dy})`);
   }
-  const scroller = [...document.querySelectorAll("*")].filter((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.clientHeight > innerHeight * 0.5).length;
+  const scrollerListe = [...document.querySelectorAll("*")].filter((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.clientHeight > innerHeight * 0.5).map((e) => (e.getAttribute("data-anker") || e.tagName.toLowerCase() + "." + String(e.className || "").split(" ")[0]) + ":" + e.clientHeight + "/" + e.scrollHeight);
+  const scroller = scrollerListe.length;
   return { pfad: location.pathname, wurzel: { anker: wurzel.getAttribute("data-anker") || "", cls: String(wurzel.className || "").slice(0, 60), display: getComputedStyle(wurzel).display, fd: getComputedStyle(wurzel).flexDirection },
-    bloecke: blk, ueber, scroller, breiteSeite: document.documentElement.scrollWidth, sichtBreite: innerWidth,
+    bloecke: blk, ueber, scroller, scrollerListe, breiteSeite: document.documentElement.scrollWidth, sichtBreite: innerWidth,
     ankerAlle: [...main.querySelectorAll("[data-anker]")].filter(sicht).length,
     leitstand: (() => { const p = document.querySelector('[data-anker="zwilling.leitstand.premium"]'); return p ? { display: getComputedStyle(p).display, kinder: kinder(p).map((k) => ({ anker: k.getAttribute("data-anker") || "", cls: String(k.className || "").slice(0, 30), order: getComputedStyle(k).order, ...r(k), titel: kurz(k.textContent).slice(0, 40) })).sort((a, b) => a.y - b.y) } : null; })() };
 };
