@@ -77,7 +77,8 @@ describe("FLUX 21.12 · host/fluss1221.js", () => {
     expect(dims).toEqual(["draht", "folge", "signal", "vorschlag", "vorgang", "erledigt", "aktion"]);
     expect(p3).toContain('if (k === "alle") FL_DIM.forEach((d) => FL_AN.add(d.k));');
     expect(p3).toContain("else if (FL_AN.size === FL_DIM.length) { FL_AN.clear(); FL_AN.add(k); }");
-    expect(p3).toContain("if (!FL_AN.has(e.art)) return;");
+    expect(p3).toContain('if (!FL_AN.has(e.art)) g.classList.add("fluss-leise");');   // en sourdine, pas cachée
+    expect(p3).toContain('localStorage.setItem(FL_SPEICHER, JSON.stringify([...FL_AN]))');
     expect(p3).not.toMatch(/<select/);
     expect(sp).toContain("export const appDatenLaden = (app, ...r) => datenLaden0(flussAnlegen(app), ...r);");
   });
