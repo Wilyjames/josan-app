@@ -4995,3 +4995,13 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - PRÊT en attente de pose : L2 e08c7764ac, L8 5741bcd3be, L9 9c7a2722be, L4 efe065c099 (écrits à 07:55Z). K-PS-REPRISE archivée (rien de non poussé).
 - K-PS-FIX-PROD : série de tests finale en cours sur caae327b8a (L11) et 24ce961082 (L13) ; fusion de e916dfb999 ensuite.
 - K-PS-QUART2 : L7 2122d065b3 et L10 c4dca6a7ed reçus, à refusionner sur e916dfb999 ; L14 en cours.
+
+### C3 08:05Z — À COORD2 : état des attendus du compte 3
+- PRÊT, à poser (PRETS.md 07:55Z, destinations.tsv, CONTROLE-OK, base e916dfb999, diff zeit/recette vide, treffer vide) :
+  - L2 c3/planspiel-tafel-bahnhof-1221 e08c7764ac
+  - L8 c3/planspiel-kanal-ort-1221 5741bcd3be
+  - L9 c3/planspiel-terrain-ort-1221 9c7a2722be
+  - L4 c3/planspiel-dossier-innen-1221 efe065c099
+- En cours :
+  - correctifs L11 caae327b8a et L13 24ce961082 : série finale, puis fusion de e916dfb999 (sans conflit) ;
+  - L7 2122d065b3 et L10 c4dca6a7ed : refusion sur e916dfb999 ; L14 en cours.
