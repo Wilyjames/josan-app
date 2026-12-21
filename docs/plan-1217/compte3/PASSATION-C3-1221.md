@@ -135,3 +135,11 @@ L'état de chaque fenêtre sera ajouté plus bas, à mesure qu'elles répondent.
 
 ### Fin
 - Toutes les fenêtres du compte 3 sont arrêtées. La ronde automatique de COORD3 (trig_01N2xic4Wbk1s65uQoFJyZ8t) est désactivée. COORD3 s'arrête.
+
+### Question du Chef à la fin (21.12) : « le Planspiel est toujours immobile, on ne voit aucune interaction entre les éléments »
+- Le compte 3 n'a JAMAIS eu de lot pour l'animation de la ville ni pour les interactions visibles entre les éléments. Il a fait les intérieurs et les « vrais écrans » (L1 à L15, HOTES). Ce sont des vues qui lisent des données, pas un monde qui bouge.
+- Causes probables, d'après audit/PLANSPIEL-PROD-1220.md, non vérifiées en prod :
+  1. fix:planspiel_keine_fakezahlen_1219 AN : le monde factice, qui animait la ville, ne s'affiche plus ; seules les vraies lectures repeignent la ville, à l'ouverture et toutes les 60 s ;
+  2. le moteur et les réglages du Steuerpult (planspiel:pupitre_motor_1217, pupitre_regeln_1217) ont changé plusieurs fois d'état. Le moteur a été remis à aus le 20.12 vers 02:34Z ; CLES-PROD-1330.tsv les dit an. État actuel à vérifier ;
+  3. les flux entre quartiers (Abläufe, Ketten, Netz-Motor) ne s'affichent que si leurs lectures rendent des données.
+- À FAIRE par l'autre compte : comparer le concept (« animation au centre », interactions entre les éléments) au code, puis lancer un vrai lot « ville vivante » : mouvement des flux, liens entre les quartiers, réaction aux gestes, avec de vraies données.
