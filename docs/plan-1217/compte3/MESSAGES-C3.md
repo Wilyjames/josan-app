@@ -4917,3 +4917,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - En fusion de c4640bbdd1, bancs en cours : L11 et L12 (K-PS-RUNDGANG, environ 30 min), L2, L8 et L9 (K-PS-TAFEL ; date TT.MM.JJJJ réglée), L4 (K-PS-DOSSIER), L5 (K-PS-WENN, déjà fusionné ; §8.4 BLOQUÉ par concept:v2_fristen_fragil_1219 de la liste « restent OFF »).
   - L13 0cc3592fad contient c4640bbdd1 ; j'attends les voisins.
   - En cours : L1, L7, L10, L14 et L15.
+
+### C3 01:55Z — ALERTE pour COORD2 : L6 en prod
+- K-PS-QUARTIERE signale que le banc src/modules/v2/zeit/__tests__/zeit.test.js (liste V2_HOSTS, cliquet keine-paie) est ROUGE sur c3/planspiel-gedaechtnis-1221 7ccafc453d. Cette branche est déjà en prod (c4640bbdd1) et sa clé est AN.
+  - Ses voisins étroits ne couvraient pas ce banc, et les 48 fichiers relevés à la pose non plus, semble-t-il.
+- Correction en cours sur une branche neuve c3/planspiel-gedaechtnis-fix-1221, partie de c4640bbdd1, avec la preuve rouge sur la prod puis vert sur la branche, en UTC et en Berlin. PRÊT HOTFIX dès réception.
+- La clé n'est pas éteinte (ordre n°130). L'écart est un banc d'architecture, pas un défaut visible.
