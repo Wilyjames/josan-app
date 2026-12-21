@@ -16,7 +16,7 @@ import { resolve } from "node:path";
 import * as SK from "../../../../lib/schalterKarte.js";
 import { KANAL_ORT_SCHALTER, kanalOrtAn, KANAL_ORT, ERINNERUNG_SOFORT, erinnerungSofortZustand } from "../kanalOrt1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
-import { KanalOrt, KANAL_ORT_CSS, TEXT } from "../KanalOrt1221.jsx";
+import { KanalOrt, KANAL_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../KanalOrt1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/kanalOrt.js";
@@ -105,7 +105,11 @@ describe("④ la section", () => {
     expect(renderToStaticMarkup(<KanalOrt zustand={() => { throw new Error("y"); }} />)).toContain(TEXT.sofortAus);
   });
   it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["kanalOrt1221.js", "KanalOrt1221.jsx", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    for (const f of ["kanalOrt1221.js", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la section est un hôte inscrit — aucun import statique, import() de SES cibles (⑥)
+    const src = readFileSync(resolve(__dirname, "../KanalOrt1221.jsx"), "utf8");
+    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"]);
   });
   it("la règle du serveur : sa clé, exactement « an »", () => {
     expect(ERINNERUNG_SOFORT).toBe("concept:v2_erinnerung_sofort_1218");
@@ -121,5 +125,50 @@ describe("⑤ règles d'écran", () => {
     expect(KANAL_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
     for (const m of KANAL_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
     expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});
+
+describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const an = () => "an", aus = () => "aus";
+  const FIX = { [ECRANS_V2_SCHALTER]: "an" };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l8_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé, « nicht verfügbar » ; même HTML avant et après un chargement ; `lesen` jamais appelé", async () => {
+    const vu = [];
+    const vor = [renderToStaticMarkup(<KanalOrt profil="chefin" zustand={an} lesen={(o) => { vu.push(o); return { aus: true }; }} />), renderToStaticMarkup(<KanalOrt zustand={aus} />)];
+    expect(ecransV2Stand()).toBeNull();
+    expect(vu).toEqual([]);
+    expect(vor[0]).toContain(TEXT.tauschGesperrt);
+    await ecransV2Laden();
+    expect([renderToStaticMarkup(<KanalOrt profil="chefin" zustand={an} />), renderToStaticMarkup(<KanalOrt zustand={aus} />)]).toEqual(vor);
+  });
+  it("AN · TauschVerlauf lu : monté tel quel, les quatre états ; aucun ✓", async () => {
+    await ecransV2Laden();
+    SK.schalterLeserSetzen(() => FIX);
+    const r = { aus: false, recht: true, gelesen: true, text: "1 Tausch gelesen", zeilen: [{ tag: "15.12.2026", stand: "imPlan", abschluss: true,
+      schritte: [{ name: "Zustimmung", stand: "erreicht" }, { name: "Im Plan", stand: "erreicht" }, { name: "Bestätigung an die Mitarbeiter", stand: "nicht gelesen" }, { name: "Ergebnis", stand: "nicht gelesen" }] }] };
+    const h = renderToStaticMarkup(<KanalOrt profil="chefin" lesen={() => r} zustand={an} />);
+    expect(h).toContain('data-v2kanal-tausch="gelesen"');
+    expect(h).toContain("data-v2-tausch-verlauf");
+    expect(h).toContain("Bestätigung an die Mitarbeiter · nicht gelesen");
+    expect(h).not.toContain(TEXT.tauschGesperrt);
+    expect(h).toContain('data-v2kanal-liste="nicht"');   // la liste des relances retirées : aucune lecture n'existe, inchangée
+    expect(h).not.toMatch(/✓|✔/);
+  });
+  it("AN · non lu : « nicht gelesen » de l'écran ; clé de l'écran AUS ; sans droit ; le profil de la ville passé au droit", async () => {
+    await ecransV2Laden();
+    SK.schalterLeserSetzen(() => FIX);
+    expect(renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: false, recht: true, gelesen: false, text: "Tausch: nicht gelesen" })} zustand={aus} />)).toContain("data-v2-nicht-gelesen");
+    expect(renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: true })} zustand={aus} />)).toContain(TEXT.tauschAus);
+    expect(renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: false, recht: false })} zustand={aus} />)).toContain(TEXT.tauschRecht);
+    expect(renderToStaticMarkup(<KanalOrt lesen={() => { throw new Error("x"); }} zustand={aus} />)).toContain(TEXT.tauschAus);
+    expect(renderToStaticMarkup(<KanalOrt zustand={aus} />)).toContain(TEXT.tauschAus);   // la vraie lecture : clé de l'écran AUS → « ausgeschaltet »
+    const vu = [];
+    renderToStaticMarkup(<KanalOrt profil="chefin" lesen={(o) => { vu.push(o); return { aus: true }; }} zustand={aus} />);
+    expect(vu[0]).toHaveProperty("profil");
   });
 });

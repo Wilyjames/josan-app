@@ -1,0 +1,16 @@
+{
+ "avant-10-3-10-7": {
+  "titel": "AUS fix · §10.3 §10.7 Digitaler Zwilling : la cause dite",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Digitaler Zwilling: vier Ansichten und Organisation Unternehmen, Karte, Szenarien, Organisation: derselbe Zwilling aus vier Blickwinkeln. Hier noch nicht zu sehen: diese Ansicht steht heute nur unter „Tagesberichte Team › Cockpit“. Sie kommt in den Planspiel, sobald ein Weg ohne neue Verbindung zur V2 freigegeben ist. Digitaler Zwilling, vier Ansichten: an Zwilling auf dem echten Plan: an Organisation: an"
+ },
+ "apres-10-3-10-7": {
+  "titel": "AN fix · §10.3 §10.7 Digitaler Zwilling : V2Modi monté",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Digitaler Zwilling: vier Ansichten und Organisation Unternehmen, Karte, Szenarien, Organisation: derselbe Zwilling aus vier Blickwinkeln. neu · V2 DIGITALER ZWILLING Unternehmen Karte und Abhängigkeiten Organisation Dienste, einzelne Ausfallpunkte und was sich seit deinem letzten Besuch geändert hat. Echter Plan, wie er in dieser Sitzung geladen ist · nur lesen, nichts wird geändert Nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst. Digitaler Zwilling, vier Ansichten: an Zwilling auf dem echten Plan: an Organisation: an"
+ }
+}
