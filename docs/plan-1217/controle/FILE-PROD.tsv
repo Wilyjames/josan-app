@@ -804,3 +804,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T21:45Z	c2/neu-unten-1221	ea8c2bea5d	C2-NEU	COORD2	CONTROLE-OK	-	-	base 6edd50ba60 (1 commits)
 2026-12-21T21:52Z	c2/rouges-suite-p1-1221	7be99f948f	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (7 commits)
 2026-12-21T22:01Z	c2/rouges-suite-p2-1221	bf576d8be3	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (3 commits)
+2026-12-21T22:05Z	c2/rouges-suite-p3-1221	207482e1c1	C2-ROUGES	COORD2	CONTROLE-OK	20261221090000_klassen_nachtrag_1219.sql	-	base ea05d52206 (3 commits)
