@@ -30,4 +30,8 @@ export const HZ_KOMPLEMENTE = Object.freeze([
   ["mitPflichtAlarm(ersterSchirm({ mz, daten, heute, gemeinsam }), daten, heute)", "ersterSchirm({ mz, daten, heute, gemeinsam })"],
   ["mitPflichtAlarm(ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null }), daten, heute)", "ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null })"],
   ["{s.pflichtText ? <p className=\"v2hz-leise\" data-v2hz=\"pflicht\">{tt(s.pflichtText)}</p> : null}", ""],
+  // compléments du lot css:v2_mz_heute_1221 (compte 3, 21.12.2026, K-MZ-CSS ; AUS : le bloc SUITE rend comme hier) : import (après
+  // la JSDoc du bloc SUITE) et un retour en tête de HeuteZuerstSuiteBlock. Chacun trouvé exactement 1 fois.
+  [" import { heute1221An, HeuteZuerst1221 } from \"./heute1221.jsx\";   /* css:v2_mz_heute_1221 (AUS : rendu d'hier) */", ""],
+  [" if (heute1221An()) return <HeuteZuerst1221 suite ziel={ziel} schirm={schirm} />;", ""],
 ].map((p) => Object.freeze(p)));
