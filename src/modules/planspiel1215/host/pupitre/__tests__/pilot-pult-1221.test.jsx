@@ -3,7 +3,7 @@
 //   ① la clé : seul « an » allume ; illisible ou absente = AUS ;
 //   ② AUS : le Steuerpult de la prod 173df27d63 à l'octet (empreintes relevées sur la prod avant le lot), profils et Bereiche ;
 //   ③ AN, §17.1 : « Reihenfolge L0–L7 », huit lots, livraison + validation, AUCUN état affirmé (« Stand: nicht gelesen ») ;
-//   ④ AN, §17.3 + §17.4 : « Phasen und Ablauf » monte l'écran « Pilot » de la Zwilling-Steuerung TEL QUEL (mêmes octets) ;
+//   ④ AN, §17.3 + §17.4 : BLOQUÉ (n°146 COORD2 + K-PS-FIX-PROD 21.12) — « nicht verfügbar », aucun import de v2, §17.1 entier ;
 //   ⑤ profil : Geschäftsführung et Administrator seulement ; le chargement est à la demande (rien d'importé clé AUS).
 //  DONNÉES INVENTÉES (Steuerpult lu sur pupitre.gen.json, sans nom) ; aucune lecture réseau, rien écrit.
 // ============================================================
@@ -105,21 +105,33 @@ describe("③ AN · §17.1 Reihenfolge L0–L7", () => {
   });
 });
 
-describe("④ AN · §17.3 + §17.4 : l'écran « Pilot » monté tel quel", () => {
-  it("« Phasen und Ablauf » rend exactement l'écran de la Zwilling-Steuerung (mêmes octets)", () => {
+describe("④ AN · §17.3 + §17.4 : BLOQUÉ, « nicht verfügbar »", () => {
+  // BLOQUÉ, ordre n°146 de COORD2 (V2_HOSTS inchangé) + rendu K-PS-FIX-PROD 21.12 : PilotPult.jsx n'est pas un hôte V2_HOSTS, et aucun
+  // hôte inscrit ne rend ansicht/pilot/V2Pilot.jsx de façon synchrone (pilotHost.jsx le charge à la demande). Banc périmé remplacé
+  // par l'état réel, clé AN : « Phasen und Ablauf » dit « nicht verfügbar » ; §17.1 reste entier.
+  it("« Phasen und Ablauf » affiche exactement « nicht verfügbar », jamais l'écran de la Zwilling-Steuerung", () => {
     _appTorLeeren(); appTorSetzen({ meineProfile: () => ["chefin"], hatRecht: () => true });
     try {
       const pilot = r(h(V2Pilot, {}));
       expect(pilot).toContain('data-anker="v2.pilot"');
       const html = r(h(PilotPult, { profil: "chefin", start: "phasen" }));
-      expect(html).toContain(`<div data-pilot-teil="phasen">${pilot}</div>`);
-      const t = text(html);
-      for (const w of ["Fünf Phasen", "Referenz", "Vergleich", "Pilot auf Lesen", "Vorbereitung", "Erweiterung", "Sofort anhalten, wenn", "Umfang des Piloten", "Ablauf Tag für Tag", "Abweichungen je Motiv", "Übergang in die Vorbereitung", "Schalter je Profil"]) expect(t, w).toContain(w);
-      // le stand des phases vient de la carte read_from (ici : aucune clé posée) ; les compteurs sans source : « nicht gemessen »
-      expect(html).toContain("data-pilot-stand");
-      expect(t).toMatch(/Schalter: nicht gelesen\.|Noch keine Phase vollständig eingeschaltet\./);
-      expect(t).toContain("nicht gemessen");
+      expect(html).toContain('<div data-pilot-teil="phasen"><p class="pp-hinweis" data-pilot-nicht-verfuegbar="">nicht verfügbar</p></div>');
+      expect(html).not.toContain(pilot);
+      expect(html).not.toContain('data-anker="v2.pilot"');
+      expect(text(html)).toBe("Pilot der V2 Nur lesen: in welcher Reihenfolge die V2 gebaut wird, in welchen Phasen sie zu den Teams kommt und wie der Pilot abläuft. Hier wird nichts eingeschaltet und niemand benachrichtigt. Reihenfolge L0–L7 Phasen und Ablauf nicht verfügbar");
     } finally { _appTorLeeren(); }
+  });
+  it("la cause est écrite dans l'hôte, et l'hôte n'importe pas la V2 (lecture du fichier)", () => {
+    const src = fs.readFileSync(path.join(HIER, "../PilotPult.jsx"), "utf8");
+    expect(src).toMatch(/BLOQUÉ, cause : pas d'hôte inscrit vers ansicht\/pilot\/V2Pilot\.jsx/);
+    const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
+    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js"]);
+    expect(ziele.filter((z) => /(^|\/)v2\//.test(z))).toEqual([]);
+  });
+  it("§17.1 toujours présent avec la clé AN : huit lots, « Stand: nicht gelesen »", () => {
+    const t = text(r(h(PilotPult, { profil: "chefin" })));
+    for (const l of REIHENFOLGE) expect(t).toContain(`${l.los} · ${l.name}`);
+    expect((t.match(/Stand: nicht gelesen/g) || []).length).toBe(8);
   });
 });
 
