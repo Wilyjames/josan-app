@@ -15,7 +15,7 @@ const norm = (s) => String(s == null ? "" : s).trim().toLowerCase();
 let MARKE = null;   // { baustellen, uhr }
 const DOK = () => (typeof document !== "undefined" ? document : null);
 /** Pose (ou repose : la ville redessine ses maisons) les marques de la crise sur la ville. → nombre d'éléments marqués. */
-export function stadtMarkieren(baustellen, { wurzel = DOK(), dok = DOK(), etikett = null } = {}) {
+export function stadtMarkieren(baustellen, { wurzel = DOK(), dok = DOK(), etikett = null, ort = KRISE_ORT, bauEtikett = null } = {}) {   // P3 : `ort` = le lieu marqué (défaut « Störungen »), `bauEtikett` = l'étiquette des maisons
   if (!wurzel || typeof wurzel.querySelectorAll !== "function") return 0;
   const namen = [...new Set((Array.isArray(baustellen) ? baustellen : []).map(norm).filter(Boolean))];
   try { if (dok && !dok.getElementById(STADT_STIL_ID)) { const s = dok.createElement("style"); s.id = STADT_STIL_ID; s.textContent = STADT_CSS; dok.head.appendChild(s); } } catch { /* sans style */ }
@@ -24,7 +24,7 @@ export function stadtMarkieren(baustellen, { wurzel = DOK(), dok = DOK(), etiket
     if (g.classList && g.classList.contains("chip")) continue;   // la puce d'un lieu : sa maison porte déjà la marque
     const id = g.getAttribute("data-o"), lab = norm(g.getAttribute("aria-label"));
     const bau = g.classList && g.classList.contains("o-bau") && namen.some((x) => lab === x || lab.includes(x));
-    const art = id === KRISE_ORT ? "stoerung" : bau ? "baustelle" : null;
+    const art = id === ort ? "stoerung" : bau ? "baustelle" : null;
     if (!art) continue;
     if (g.getAttribute("data-krise-1221") !== art) g.setAttribute("data-krise-1221", art);
     try {
@@ -34,7 +34,7 @@ export function stadtMarkieren(baustellen, { wurzel = DOK(), dok = DOK(), etiket
       if (alt && art === "stoerung" && etikett && alt.textContent !== etikett) alt.textContent = etikett;   // P2 : le plan choisi (Probe)
       if (dok && r && !alt) {   // l'étiquette visible, au-dessus de la zone du lieu
         const x = Number(r.getAttribute("x")), y = Number(r.getAttribute("y")), w = Number(r.getAttribute("width"));
-        if (Number.isFinite(x) && Number.isFinite(y)) { const t = dok.createElementNS("http://www.w3.org/2000/svg", "text"); t.setAttribute("data-krise-1221", ""); t.setAttribute("x", String(x + (Number.isFinite(w) ? w / 2 : 0))); t.setAttribute("y", String(y - 6)); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "13"); t.textContent = art === "stoerung" ? etikett || "Krise · nur Probe" : "betroffen · Probe"; g.appendChild(t); }
+        if (Number.isFinite(x) && Number.isFinite(y)) { const t = dok.createElementNS("http://www.w3.org/2000/svg", "text"); t.setAttribute("data-krise-1221", ""); t.setAttribute("x", String(x + (Number.isFinite(w) ? w / 2 : 0))); t.setAttribute("y", String(y - 6)); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "13"); t.textContent = art === "stoerung" ? etikett || "Krise · nur Probe" : bauEtikett || "betroffen · Probe"; g.appendChild(t); }
       }
     } catch { /* sans titre */ }
     n += 1;
@@ -49,11 +49,11 @@ export function stadtLeeren({ wurzel = DOK() } = {}) {
   for (const g of wurzel.querySelectorAll("[data-krise-1221]")) { const tag = String(g.tagName || "").toLowerCase(); if (tag === "title" || tag === "text") g.remove(); else g.removeAttribute("data-krise-1221"); }
 }
 /** Marque la ville et la tient marquée (la ville redessine ses maisons) jusqu'à « entfernen » ou la fermeture du Planspiel. */
-export function stadtHalten(baustellen, { wurzel = DOK(), dok = DOK(), uhr = typeof setInterval === "function" ? setInterval : null, etikett = null } = {}) {
+export function stadtHalten(baustellen, { wurzel = DOK(), dok = DOK(), uhr = typeof setInterval === "function" ? setInterval : null, etikett = null, ort = KRISE_ORT, bauEtikett = null } = {}) {
   stadtLeeren({ wurzel });
-  const n = stadtMarkieren(baustellen, { wurzel, dok, etikett });
-  const u = uhr && wurzel ? uhr(() => { try { if (!wurzel.querySelector(".ps1215")) { stadtLeeren({ wurzel }); return; } stadtMarkieren(baustellen, { wurzel, dok, etikett }); } catch { /* ville absente */ } }, 1500) : null;
-  MARKE = { baustellen, uhr: u, etikett };
+  const n = stadtMarkieren(baustellen, { wurzel, dok, etikett, ort, bauEtikett });
+  const u = uhr && wurzel ? uhr(() => { try { if (!wurzel.querySelector(".ps1215")) { stadtLeeren({ wurzel }); return; } stadtMarkieren(baustellen, { wurzel, dok, etikett, ort, bauEtikett }); } catch { /* ville absente */ } }, 1500) : null;
+  MARKE = { baustellen, uhr: u, etikett, ort };
   return n;
 }
 export const stadtMarke = () => MARKE;
