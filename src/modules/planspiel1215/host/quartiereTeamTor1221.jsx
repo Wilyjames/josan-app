@@ -1,7 +1,8 @@
 // ============================================================
 //  L7 P-V2-QUARTIERE-TEAM · 21.12.2026 — la PORTE légère du bloc « Team, Posten, Ressourcen » sous « Quartiere »
-//  (clé planspiel:v2_quartiere_team_1221, livrée AUS). Chargée avec la vue des Quartiere ; le calcul (v2/ansicht/planspiel1221/quartiereTeam.js,
-//  importé par host/innenMotor.jsx) et la vue (v2/ansicht/planspiel1221/QuartiereTeamBlock.jsx) ne sont importés qu'à la demande, clé AN seulement.
+//  (clé planspiel:v2_quartiere_team_1221, livrée AUS). Chargée avec la vue des Quartiere ; le calcul (./quartiereTeam1221.js,
+//  importé par host/innenMotor.jsx) et la vue (./QuartiereTeamBlock1221.jsx) ne sont importés qu'à la demande, clé AN seulement.
+//  CORRECTIF K-PS-QUART2 (21.12) : tous deux HORS de src/modules/v2 (garde zeit V2_HOSTS, liste inchangée) ; ce fichier n'importe pas la V2.
 //   · quartiereTeamAn(an)  : seul « an » allume ; illisible = AUS ;
 //   · TeamDazu             : sous la vue d'ensemble, le bloc chargé à la demande (rien tant qu'il n'est pas là) ;
 //   · SprungKnopf          : dans la barre du haut, le bouton qui mène au bloc.
@@ -18,7 +19,7 @@ export function quartiereTeamAn(an = schalterAn) {
   try { return an(QUARTIERE_TEAM_SCHALTER) === true; } catch { return false; }
 }
 
-export const BLOCK_LADEN = () => import("../../v2/ansicht/planspiel1221/QuartiereTeamBlock.jsx");
+export const BLOCK_LADEN = () => import("./QuartiereTeamBlock1221.jsx");
 
 /** Le bloc, chargé à la première ouverture ; chargement tombé : une ligne le dit. */
 export function TeamDazu({ team, laden = BLOCK_LADEN }) {

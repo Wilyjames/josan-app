@@ -142,7 +142,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       const woche = app.zeit && typeof app.zeit.montag === "string" ? app.zeit.montag : null;   // ZEIT 1218 : la semaine de la ville (AUS : app.zeit absent)
       const r = await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L });
       if (quartiereTeamAn(an)) {   // L7 1221 : + le bloc « Team, Posten, Ressourcen » (le même calcul de la semaine, en cache) ; AUS : r tel quel
-        try { const T = await import("../../v2/ansicht/planspiel1221/quartiereTeam.js"); return gelesenUm(T.quartiereTeamDazu(r, { an, lauf: T.laufDerWoche({ stand: L.stand, laufen: L.laufen, montag: L.montag, woche, heute }), rechte })); } catch { /* r tel quel */ }
+        try { const T = await import("./quartiereTeam1221.js");   /* K-PS-QUART2 : hors V2 (V2_HOSTS inchangée) */ return gelesenUm(T.quartiereTeamDazu(r, { an, lauf: T.laufDerWoche({ stand: L.stand, laufen: L.laufen, montag: L.montag, woche, heute }), rechte })); } catch { /* r tel quel */ }
       }
       return gelesenUm(r);
     }
