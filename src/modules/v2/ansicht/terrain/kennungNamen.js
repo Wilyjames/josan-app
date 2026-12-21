@@ -62,7 +62,7 @@ export function verdikteMitNamen(verdikte, { profil = null, selbst = null, mitar
   const tafel = kennungTafel(mitarbeiter);
   const karte = (() => { if (typeof namenRegel !== "function") return {}; const r = namenRegel(profil, { selbst, mitarbeiter }); for (const id of new Set(tafel.values())) r.add(id); return r.karte() || {}; })();
   const wort = (id) => txt(karte[`mitarbeiter:${id}`]) || EINE_PERSON;
-  return (Array.isArray(verdikte) ? verdikte : []).map((v) => (v && Array.isArray(v.gruende) ? { ...v, gruende: v.gruende.map((g) => kennungErsetzen(g, { tafel, wort })) } : v));
+  const ers = lageSchnell4An() ? kennungErsetzenGemerkt(tafel, wort) : (g) => kennungErsetzen(g, { tafel, wort }); return (Array.isArray(verdikte) ? verdikte : []).map((v) => (v && Array.isArray(v.gruende) ? { ...v, gruende: v.gruende.map((g) => ers(g)) } : v));   // fix:v2_lage_schnell4_1221 : même raison → même texte, calculé une fois par appel (AUS : l'appel d'hier)
 }
 
 let REGEL = null;
@@ -115,4 +115,19 @@ function kennungErsetzenSchnell(s, tafel, wort) {
     if (hit) { out += wort(tafel.get(hit)); i += hit.length; } else { out += s[i]; i += 1; }
   }
   return out;
+}
+
+// fix:v2_lage_schnell4_1221 (AUS) — n°130, 4e lot : dans un même appel de verdikteMitNamen (même table, même `wort`), les mêmes
+// raisons reviennent pour des centaines de verdicts (profil Chromium de la Lage : ~2,3 s dans kennungErsetzen). AN : chaque
+// raison TEXTE est remplacée une fois (par kennungErsetzen, le chemin d'hier) puis relue. Une raison non texte : l'appel d'hier.
+import { lageSchnell4An } from "../../anschluss/lageSchnell4.js";
+function kennungErsetzenGemerkt(tafel, wort) {
+  const merk = new Map();
+  return (g) => {
+    if (typeof g !== "string") return kennungErsetzen(g, { tafel, wort });
+    if (merk.has(g)) return merk.get(g);
+    const r = kennungErsetzen(g, { tafel, wort });
+    merk.set(g, r);
+    return r;
+  };
 }
