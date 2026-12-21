@@ -352,3 +352,5 @@ m3/w12-606-d304-1123	8eb7dda3b7	REMPLACÉ PAR unterkunft:tag_haus_fehlt_1123 c89
 c3/gf-cockpit-schnell-1220	be9d18247f	prod (hotfix accueil v3 ; mesure COORD2 sur staging)	n°130
 m2/fix-verw-2-1111	bfbfabd15b	REMPLACÉ PAR A2-gestes-03, sans clé (en prod : bestaetigung/monatSperre.js:8, appelé dans repository.js:815,839 ; banc de couverture av-12 « abandon déclaré, option A ») — K-OUBLIS-C1 n°138
 c3/wochenplan-oben-1220	05450dae4e	prod (hotfix n°137 Wochenplan ; App.jsx 0 ligne)	n°137
+c3/concept-dossier-mehrere2-1221	fbccae2351	prod (lots 13+14 refaits, remplace 267121c8ca ; migrations COORD2)	n°140
+c3/rouges-n140-1221	03b43aef32	prod (hotfix rouges n°140)	n°140
