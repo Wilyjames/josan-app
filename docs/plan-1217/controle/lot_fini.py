@@ -12,11 +12,11 @@ Chaque lot terminé passe par cet outil AVANT d'être mis en file pour la prod, 
 Contrôles (tous automatiques, par NOMS de fichiers et diff hors paie ; aucun fichier de paie n'est ouvert) :
   1. la branche distante pointe sur SHA (ls-remote) ;
   2. SHA n'est pas déjà dans la prod ;
-  3. aucun fichier de paie touché (par le nom) ;
-  4. fichiers épinglés : 0 ligne ajoutée ; src/styles.js inchangé ;
-  5. aucun lookbehind ajouté dans src ;
+  3. fichiers de paie touchés : signalés seulement (règle retirée, ordre du Chef 21.12) ;
+  4. fichiers épinglés, src/styles.js : signalés seulement (règle retirée, ordre du Chef 21.12) ;
+  5. lookbehind ajouté dans src : AVERTISSEMENT seulement (vieux Safari) ;
   6. chaque clé nouvelle citée dans le diff a sa fiche docs/schalter (titre « # <clé> ») ;
-  7. aucune clé interdite mise à "an" dans le diff ;
+  7. aucune clé qui supprime des données réelles (tagesbericht:aufbewahrung_loeschen, netz:testmodus_1201) mise à "an" ;
   8. migrations nouvelles listées (à appliquer par COORD2 au déploiement : rien n'est oublié).
 """
 import datetime, os, re, subprocess, sys
@@ -32,9 +32,9 @@ EXCL = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", "
         ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
         ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
 PROTEGE_PROJEKTE = {"fix:planspiel_max_ohne_projekte_1220"}  # exception nominative, COORD2 n°72
-INTERDITES = re.compile(r"dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
-                        r"|tagesbericht:(datenschutz|aufbewahrung_loeschen)|netz:(testmodus_1201|qe_saisie_1202)"
-                        r"|fix:projekte_kein_falsches_gruen_1219", re.I)
+# 21.12.2026 (C2-GARDES-RETRAIT, ordre du Chef : « S'il y a une protection de n'importe quoi, tu m'enlèves les bêtises ») :
+# seules restent interdites à "an" les clés qui SUPPRIMENT des données réelles.
+INTERDITES = re.compile(r"tagesbericht:aufbewahrung_loeschen|netz:testmodus_1201", re.I)
 ENTETE = "date\tbranche\tsha\tfenetre\tcompte\tstatut\tmigrations\tcles\tremarque\n"
 
 
@@ -111,18 +111,19 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
         print(f"note : {len(paie)} fichier(s) de paie touché(s)")
     for ligne in git("diff", "--numstat", base, full, "--", "src", *EXCL).split("\n"):
         p = ligne.split("\t")
+        # 21.12.2026 (C2-GARDES-RETRAIT, ordre du Chef) : épinglés et styles.js ne refusent plus rien ; ils sont seulement signalés.
         if len(p) == 3 and any(p[2].endswith(e) or f"/{e}" in p[2] for e in EPINGLES) and p[0] not in ("0", "-"):
-            refus.append(f"épinglé {p[2]} +{p[0]}")
+            notes.append(f"note épinglé {p[2]} +{p[0]}")
         if len(p) == 3 and p[2] == "src/styles.js":
-            refus.append("src/styles.js modifié")
+            notes.append("note src/styles.js modifié")
     GEN = [":(exclude,glob)**/fichenIndex.json", ":(exclude,glob)**/schalterManifest.json", ":(exclude,glob)**/*.gen.js",
            ":(exclude,glob)**/*.gen.json"]
     diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs", *EXCL, *GEN)
     ajouts = [l[1:] for l in diff.split("\n") if l.startswith("+") and not l.startswith("+++")]
     diff_app = git("diff", "-U0", base, full, "--", "src", *EXCL, ":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**")
     lb = [l[1:].strip()[:80] for l in diff_app.split("\n") if l.startswith("+") and not l.startswith("+++") and re.search(r"\(\?<[=!]", l)]
-    if lb:
-        refus.append(f"{len(lb)} lookbehind ajouté(s) : {lb[0]}")
+    if lb:   # 21.12.2026 (C2-GARDES-RETRAIT) : avertissement seulement — un lookbehind casse l'app sur un vieil iPhone (Safari < 16.4)
+        notes.append(f"AVERTISSEMENT {len(lb)} lookbehind ajouté(s) (vieux Safari) : {lb[0]}")
     KRE = r"['\"]((?:fix|perf|concept|planspiel|dossier|netz|kv|v2|selbst):[a-z0-9_.]+)['\"]"
     dans_prod = set()
     for ref in (P, base):  # une clé déjà présente dans la prod OU dans la base du lot (essai) n'est pas nouvelle

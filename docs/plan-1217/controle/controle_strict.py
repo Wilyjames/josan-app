@@ -27,11 +27,10 @@ os.chdir(BUS)
 D = "docs/plan-1217"
 SANS_DB = "--sans-db" in sys.argv
 PAIE_NAME = re.compile(r"(^|/)(lohn|Lohn|LOHN)|lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|/)woche\.js$", re.I)
-INTERDITES = re.compile(
-    r"lohn|paie|projekte|autopilot:(geld|lohn|paie)|wirkung_lohn|ecran_(modi|szenarien|steuerung|krise|vergleich|stadt)"
-    r"|v2_(pilot|steuerung|krise|vergleich|szenari|modi|stadt|events_factures|fristen_fragil)|pilot_|events_factures|fristen_fragil"
-    r"|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218|tagesbericht:(datenschutz|aufbewahrung_loeschen)"
-    r"|netz:(testmodus_1201|qe_saisie_1202)|autopilot_terrain_1214:meldung_gf|^(innen|netz|v2fall|tagesbericht):[a-z0-9]+$", re.I)
+# 21.12.2026 (C2-GARDES-RETRAIT, ordre du Chef : « S'il y a une protection de n'importe quoi, tu m'enlèves les bêtises ») :
+# le filtre cachait du volet C des clés du concept (pilot, steuerung, krise, vergleich, stadt, modi, projekte, paie…).
+# Seules restent écartées les clés qui SUPPRIMENT des données réelles.
+INTERDITES = re.compile(r"tagesbericht:aufbewahrung_loeschen|netz:testmodus_1201", re.I)
 
 
 def git(*a):
