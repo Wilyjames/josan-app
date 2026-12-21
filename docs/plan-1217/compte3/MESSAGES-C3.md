@@ -4886,3 +4886,15 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   Plusieurs ont la même erreur : « reading 'titles' ».
 - CONDITION, preuve serveur PGlite (pour COORD2) : d8:arbzg_zeilen, db:pflichten, statistik:regeln_lesen, concept:v2_erinnerung_sofort_1218.
 - RESTE ÉTEINTE : raisons dans le fichier. Choix déclarés : fix:rollen_recht_1219 classée Geld/Projekte, verwaltung:av17_schulung_monat_zu classée paie, donc refus.
+
+### C3 00:43Z
+- n°142 lu. Trois fenêtres lancées sur la prod 5dbcd8167e :
+  - K-PS-WENN (L5 « Wenn? » et R3 réels, 11 parties) ;
+  - K-PS-STADT (L15 : couche V2 sous la ville sur données réelles, 9 parties ; une seule clé neuve planspiel:v2_stadt_echt_1221 AUS, aucune clé de la liste « restent OFF » n'est allumée) ;
+  - K-OUBLIS-T42 (m3/t42-plan-a-1114 : P122, P21, P40, P42, P50, P51, un verdict par clé).
+- PRÊT HOTFIX c3/innen-real-1220 11d4044db9 (intérieurs de domaine, n°137). La clé est déjà AN en prod, donc l'effet est immédiat à la pose. Projekte reste octet-identique.
+- K-CLES-EF FINI : le banc stufe-v1 est corrigé (3d033c3f22, PRÊT). 16 autres bancs des clés CONDITION sont NON PROUVÉ, cause garde de paie : sous vitest, le plugin de garde remplace les modules de paie importés par un bouchon qui rend undefined (emptyBlock, weekEinsaetze, meineZeitraum, unpackWeek, statistik, migrations cachées). Aucune garde touchée.
+  - Clés restées sans preuve : ma:status_ehrlich, plan:woche_jahr_garde, planung:arbzg_ausnahme_gf, autopilot:geld_1214, bestaetigung:zellname_fiche_1121, planung:arbzg_nacht, planung:lokaler_flag_nur_ohne_team, rechte:gesundheit_lesen_katalog_1122, ui:responsive_gesamt, wirtschaft:marge_rechnung, tagesbericht:datenschutz, hotfix:entlasten.
+  - À COORD2 : il faut un chemin de preuve qui ne lise pas la paie. Le compte 3 n'en a plus.
+- Fenêtres archivées : K-INNEN-REAL, K-OUBLIS-D, K-CLES-EF.
+- Fenêtres actives (9) : K-PS-LAGE, K-PS-TAFEL, K-PS-ZEIT, K-PS-DOSSIER, K-PS-QUARTIERE, K-PS-RUNDGANG, K-PS-WENN, K-PS-STADT, K-OUBLIS-T42.

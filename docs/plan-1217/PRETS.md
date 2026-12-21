@@ -1446,3 +1446,4 @@
   - Projekte EXCLU : octet-identique avec la clé AN, prouvé par un cas de banc.
   - Bancs innen-real et innen-meldungen : 63/63 UTC et Berlin ; voisins 0 nouveau rouge. Inventaire : INVENTAR.md ; captures 390 avant/après dans docs/plan-1217/compte3/captures-innen-real-1220/.
   - ATTENTION : la clé est déjà AN en prod. Poser cette branche ALLUME donc tout de suite la version domaines.
+- 00:43Z PRÊT c3/rouges-cles-ef-1221 3d033c3f22 (K-CLES-EF, n°131/n°138 E+F) — 1 banc corrigé : stufe-v1 (banc périmé : 30e lecteur faelleListe1220.js, entrée exacte ajoutée avec sa source). 1 fichier, aucun code d'app, base 5dbcd8167e, CONTROLE-OK.
