@@ -362,3 +362,6 @@ c3/concept-praeferenzen-1220	12cbeed86b	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49)
 c3/concept-unterkunft-storno-1220	372047d903	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49) + migration
 c3/innen-real-1220	5577bcb3f2	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49)
 c3/np-tout-corr-1220	f97bba1b73	prod (hotfix rouges : repli + maxBuffer ; remplace a9ded3c0e3)	n°132
+c3/oubli-ad4-urlaub-anteilig-1221	3d8a03f666	prod (hotfix oubli n°138, ad4 prorata congé)	n°138
+c3/experte-codes-1219	530547d56f	REMPLACÉ PAR concept:v2_lage_komplett_1219 + v2_echte_daten_1217 R2 R-8 + v2_ohne_id_null_1219 (LageKomplett.jsx:85,87 ; modell.js:155,160 ; bancs 41/41) — K-OUBLIS-D n°138
+m2/a2-partiels-mineures-1113	12a982274a	REMPLACÉ PAR abschluss.durchfuehrung_pflicht (logic.js:133,251,639) + abschluss.erzwungen_mit_notiz (repository.js:200,234,449) + abschluss.laufender_monat_zu (repository.js:200,461-464) ; bancs 17/18 (le rouge est préexistant, garde de paie) — K-OUBLIS-C1 n°138
