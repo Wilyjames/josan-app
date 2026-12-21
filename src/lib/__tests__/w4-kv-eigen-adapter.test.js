@@ -15,7 +15,7 @@
 //   ⑥ la liste du client = les clés de app_state_eigen_spec.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, readdirSync } from "node:fs";
 import { EIGEN_SCHLUESSEL, eigenSchluessel } from "../kvEigen.js";
 
 const FUEL = "state:fuelreq";

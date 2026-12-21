@@ -53,7 +53,14 @@ describe("gedaechtnis · pureté", () => {
     expect(gelesen.length).toBeGreaterThan(100);
     expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
     for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
-    expect(fremd).toEqual([]);
+    // C2-ROUGES-SUITE (21.12) : un seul hôte, inscrit dans la liste fermée V2_HOSTS (v2/zeit/__tests__/zeit.test.js, autorisation du Chef
+    // 21.12, LISTE-BLOQUE-HOTES-1221), et pour le seul fichier rahmenZeilen.js : nommé ici, avec ce qu'il importe du lot, à l'octet.
+    const HOTES = { "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["../../v2/gedaechtnis/rahmenZeilen.js"] };
+    for (const [h, ziele] of Object.entries(HOTES)) {
+      const t = readFileSync(resolve(WURZEL, h), "utf8");
+      expect([...t.matchAll(/["']([^"']*v2\/gedaechtnis[^"']*)["']/g)].map((m) => m[1]), h).toEqual(ziele);
+    }
+    expect(fremd.filter((f) => !Object.hasOwn(HOTES, f.slice(WURZEL.length + 1).split("\\").join("/")))).toEqual([]);
     for (const f of alleDateien(resolve(__dirname, ".."))) {
       if (f.includes("__tests__")) continue;
       expect(readFileSync(f, "utf8")).not.toMatch(/from\s+["'][^"']*(lohn|AbwesenheitenView)/i);

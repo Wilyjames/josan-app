@@ -10,7 +10,7 @@ import { abschlussStand, V2_AUDIT_12_SCHALTER, V2_ABSCHLUSS_LN_SCHALTER, V2_ABSC
 import { V2_ERSTE_SCHICHT_SCHALTER } from "../../personal/ersteSchicht.js";
 import { V2_AUDIT_TERRAIN } from "../../propagation/audit1218.js";
 import { kurzHash } from "../../../zwillingZustand/kurzHash.js";
-import { V2_BAUSTELLE_ABSCHLUSS_SCHALTER, baustelleAbschlussAn, baustellenendeDossier, baustelleQuelle, baustelleAbschluss, OHNE_QUELLE } from "../baustelleAbschluss.js";
+import { V2_BAUSTELLE_ABSCHLUSS_SCHALTER, baustelleAbschlussAn, baustellenendeDossier, baustelleQuelle, baustelleAbschluss, OHNE_QUELLE } from "../../gedaechtnis/baustelleAbschluss.js";
 
 afterEach(() => { schalterLeserSetzen(null); vi.unstubAllGlobals(); });
 const min = (iso) => Math.floor(Date.parse(iso) / 60000);
