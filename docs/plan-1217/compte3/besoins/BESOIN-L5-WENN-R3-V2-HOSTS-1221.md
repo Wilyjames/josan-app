@@ -1,5 +1,7 @@
 # BESOIN · L5 P-V2-WENN-R3 — une ligne dans `V2_HOSTS` (src/modules/v2/zeit/__tests__/zeit.test.js)
 
+> **CADUC (21.12, reprise n°146)** : la vue L5 monte maintenant ReglerPanel (hôte déjà inscrit) et n'importe plus rien de la V2 ; aucune ligne de L5 dans `treffer`. Cette ligne V2_HOSTS n'est plus demandée.
+
 Demandé par COORD3 (21.12, après le RENDU L5). Pas posé par la fenêtre K-PS-WENN : la règle du compte 3 interdit à une fenêtre de lot de modifier une garde ou un banc de garde (« le code revient au banc, jamais le banc au code »). À poser par qui en a le droit (coordination, au train), comme les lignes « CORRIGÉ-BANC inter-lots ».
 
 ## Côté code (fait, branche c3/planspiel-wenn-r3-1221)

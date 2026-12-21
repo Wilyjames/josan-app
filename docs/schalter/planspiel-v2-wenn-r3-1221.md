@@ -11,17 +11,17 @@
 
 ## Ce que fait la clé AN
 
-Planspiel › Karte › lieu « Probe » (Der Zwilling, « probiert vorher aus », le signe de la question « Wenn? ») → un intérieur (Zurück, fil « Stadt › Probe ») qui MONTE les écrans R3 existants, sans les réécrire (`zwillingRegler/etape7/ReglerSeite.jsx` n'est pas touché) :
+Planspiel › Karte › lieu « Probe » (Der Zwilling, « probiert vorher aus », le signe de la question « Wenn? ») → un intérieur (Zurück, fil « Stadt › Probe ») qui MONTE la Zwilling-Steuerung elle-même : `zwillingRegler/etape7/ReglerSeite.jsx#ReglerPanel`, **non modifié**, hôte V2 déjà inscrit (ordre n°146 : aucun nouvel import de la V2 ; la vue n'importe rien de `src/modules/v2`). Trois entrées, une seule Zwilling-Steuerung montée à la fois, ouverte sur l'onglet de l'entrée :
 
-- **Szenarien** (§1.2, §2.4, §8.3) : `v2/ansicht/zwilling/V2Zwilling.jsx#V2Szenarien` → `szenarienEcht/SzenarienEcht.jsx` (semaine réelle, fragilité `resilienz/fragilitaet.js`) — clés `concept:v2_szenarien_echt_1219`, `concept:v2_ecran_szenarien_1218`.
-- **Vergleich, Strategie, Abwägung** (§1.2, §1.4, §2.4, §8.1, §8.2, §8.5) : `v2/ansicht/V2Vergleich.jsx` avec `inverse/StrategieGF.jsx`, `inverse/InverseEcht.jsx`, `EntlastungBelegt`, `choix/Choix.jsx` — clés `concept:v2_ecran_vergleich_1217`, `concept:v2_inverse_1219`, `concept:v2_inverse_reel_1219`, `concept:v2_entlastung_belegt_1219`, `concept:v2_ecran_choix_1219`, `concept:v2_abwaegung_rang_1219`.
-- **Krise, Fristen und Fragilität** (§1.4, §8.4, §8.5) : `v2/ansicht/V2Krise.jsx` avec `kriseEchtDazu`, `kriseVollDazu`, `fristenDazu` — clés `concept:v2_ecran_krise_1217`, `concept:v2_krise_echt_1219`, `concept:v2_krise_voll_1218`, `concept:v2_fristen_fragil_1219`, `concept:v2_fristen_echt_1219`.
-- **Digitaler Zwilling, 4 Ansichten, Organisation** (§10.3, §10.7) : `V2Zwilling.jsx#V2Modi` (Unternehmen, Karte, Organisation `zwilling/OrganisationEcht.jsx`) — clés `concept:v2_ecran_modi_1218`, `concept:v2_zwilling_reel_1219`, `concept:v2_profile15_ecran_1220`.
-- **Katalog** (§2.5) : `v2/ansicht/selbst/KatalogVergleich.jsx` (lectures existantes `zwilling_katalog_lesen`, `zwilling_autonomie_lesen`) — clé `concept:v2_kataloge_vergleich_1220`.
+- **« Szenarien und Krise »** → onglet Szenarien (§1.2, §1.4, §2.4, §8.3, §8.4, §8.5) : V2Szenarien / SzenarienEcht (semaine réelle, fragilité), V2Krise avec Krise réelle, Krise 16:40 et Fristen (`fristenDazu`).
+- **« Vergleich, Strategie und Abwägung »** → onglet Vergleich (§1.2, §1.4, §2.4, §8.1, §8.2, §8.5) : V2Vergleich avec Strategie (StrategieGF, InverseEcht, EntlastungBelegt) et Choix / Rang. L'onglet n'existe que sous `zwilling:leitstand_voll_1213` (AN dans le relevé de prod), comme dans la Zwilling-Steuerung.
+- **« Grenzen des Abbilds: Katalog und Selbstständigkeit »** → onglet Selbstständigkeit (§2.5) : V2Selbst avec KatalogVergleich (clés `concept:v2_ecran_selbst_1217`, `concept:v2_kataloge_vergleich_1220`).
 
-Chaque écran garde SA clé et SES lectures. Sous chaque écran, la vue dit l'état LU de ses clés (« an » / « aus ») ; un écran dont la clé est AUS : « <Titel>: ausgeschaltet ». Cette clé n'allume aucune autre clé. Aucun chiffre inventé, aucun ✓, aucun nom, aucun montant, aucune donnée de paie.
+Chaque écran garde SES clés, SES lectures, SES gestes et SES droits, exactement comme dans la Zwilling-Steuerung. Sous chaque entrée, la vue dit l'état LU de ses clés (« an » / « aus »). Cette clé n'allume aucune autre clé. La vue n'écrit rien ; aucun chiffre inventé, aucun ✓, aucun nom, aucun montant, aucune donnée de paie.
 
-**Partie BLOQUÉE** : §8.4 (options qui expirent, Fristen réelles) — l'écran `fristen/V2Fristen.jsx` ne se monte que par `fristenDazu`, sous `concept:v2_fristen_fragil_1219`, clé de la liste « restent OFF » (hors des 27 clés R3 du 20.12). La vue ne l'allume pas : elle dit « aus ». Le jour où cette clé est allumée, Fristen apparaît sous Krise sans changement de code.
+**Parties BLOQUÉES** :
+- **§8.4** (options qui expirent, Fristen réelles) : l'écran `fristen/V2Fristen.jsx` ne se monte que par `fristenDazu` (sous Krise, onglet Szenarien), sous `concept:v2_fristen_fragil_1219`, clé de la liste « restent OFF » (hors des 27 clés R3 du 20.12). Non allumée ; le jour où elle l'est, Fristen apparaît sans code.
+- **§10.3, §10.7** (Digitaler Zwilling, 4 Ansichten, Organisation) : `V2Modi` n'a pour hôte inscrit que la page entière `tagesbericht/components/TagesberichteTeam.jsx` (onglet Cockpit) ; la monter amènerait toute la page Team dans le Planspiel, et l'importer directement serait un nouvel import de la V2 (garde `zeit.test` V2_HOSTS, non modifiée). La vue le dit (« Hier noch nicht zu sehen… »).
 
 ## Empfehlung
 
@@ -33,7 +33,7 @@ Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/wennR3122
 
 ## Bancs
 
-`src/modules/planspiel1215/host/__tests__/wenn-r3-1221.test.jsx` (UTC et Europe/Berlin) : AUS (absente, « aus », illisible) = aucun élément détourné, lecture « aus », vue non demandée ; AN = « org.sim » → les écrans R3 pour la Leitung seulement ; les 11 parties portées ; clés R3 AN → écrans montés, données réelles sans copie ; clés AUS → « ausgeschaltet » ; §8.4 : la clé « restent OFF » jamais allumée ; règles d'écran.
+`src/modules/planspiel1215/host/__tests__/wenn-r3-1221.test.jsx` (UTC et Europe/Berlin) : AUS (absente, « aus », illisible) = aucun élément détourné, lecture « aus », vue non demandée ; AN = « org.sim » → l'intérieur pour la Leitung seulement ; les 11 parties portées (montées ou bloquées avec leur cause) ; la vue n'importe rien de la V2 (seulement ReglerPanel) ; une seule Zwilling-Steuerung montée ; §8.4 : la clé « restent OFF » jamais allumée ; règles d'écran. Garde `zeit.test` : aucune ligne de ce lot dans `treffer` (UTC et Berlin).
 
 ## Standardwerte
 

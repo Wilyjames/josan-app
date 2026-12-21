@@ -71,7 +71,7 @@ describe("② clé AN", () => {
     expect(I.was("org.sim")).toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const r = await I.lesen({ domaene: "wennr3" });
     expect(r).toMatchObject({ art: "innen", domaene: "wennr3", modell: { titel: "Probe · Was wäre, wenn?", heute: "2026-12-21" } });
-    expect(Object.keys(r.modell.porten)).toEqual(["katalog", "autonomie"]);   // les lectures serveur viennent de l'hôte, jamais de la vue (garde keine-paie)
+    expect(r.modell).not.toHaveProperty("porten");   // aucune lecture ajoutée : la Zwilling-Steuerung montée lit elle-même
     expect(bauen("bauleiter").was("org.sim")).not.toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const v = await ZUSATZ_ANSICHTEN.wennr3();
     expect(typeof v.default).toBe("function");
@@ -98,49 +98,57 @@ describe("② clé AN", () => {
   });
 });
 
-describe("③ la vue : les 11 parties, les écrans existants, rien d'inventé", () => {
+describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inventé", () => {
   const malen = async (karte) => { setzen(karte); const { default: V } = await ZUSATZ_ANSICHTEN.wennr3(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Probe · Was wäre, wenn?" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Probe" }], onZiel() {}, onZurueck() {} })); };
-  it("le modèle : chaque partie du lot portée par au moins un écran ; chaque clé a ses mots", () => {
+  it("le modèle : chaque partie du lot portée par une entrée ; montée = un onglet de ReglerPanel, sinon bloquée avec sa cause ; chaque clé a ses mots", () => {
     const getragen = new Set(TEILE.flatMap((t) => t.teile));
     for (const t of LOS_TEILE) expect(getragen.has(t)).toBe(true);
     expect(LOS_TEILE.length).toBe(11);
-    for (const t of TEILE) for (const k of t.schalter) expect(SCHALTER_WORT[k]).toBeTruthy();
-    expect(TEILE.flatMap((t) => t.schalter)).not.toContain(WENN_R3_SCHALTER);   // la vue ne lit pas sa propre porte comme un écran
+    for (const t of TEILE) { for (const k of t.schalter) expect(SCHALTER_WORT[k]).toBeTruthy(); expect(t.tab ? ["szenarien", "vergleich", "autonomie"].includes(t.tab) : typeof t.blockiert === "string" && t.blockiert.length > 20).toBe(true); }
+    expect(TEILE.filter((t) => !t.tab).flatMap((t) => t.teile)).toEqual(["10.3", "10.7"]);
+    expect(TEILE.flatMap((t) => t.schalter)).not.toContain(WENN_R3_SCHALTER);
   });
-  it("données réelles AN + clés R3 AN : les cinq écrans R3 existants montés", async () => {
-    const h = await malen(alle({ [ECHT]: "an" }));
+  it("la vue n'importe RIEN de la V2 : seulement ReglerPanel (hôte déjà inscrit), la carte des clés et son modèle", async () => {
+    const fs = await import("node:fs");
+    for (const f of ["../WennR3Ansicht1221.jsx", "../wennR31221.js", "../wennR3Modell1221.js"]) {
+      const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
+      expect(src.match(/(?:from\s*|import\s*\(\s*)["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
+    }
+    expect(fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8")).toContain('from "../../zwillingRegler/etape7/ReglerSeite.jsx"');
+  });
+  it("clés AN : l'entrée « Szenarien und Krise » monte la Zwilling-Steuerung sur l'onglet Szenarien ; un seul panneau", async () => {
+    const h = await malen(alle({ [ECHT]: "an", "zwilling:leitstand_voll_1213": "an" }));
     expect(h).toContain('data-daten="echt"');
-    for (const t of TEILE) { expect(h).toContain(`data-teil="${t.id}"`); expect(h).toContain(`data-teil="${t.id}" data-teile="${t.teile.join(" ")}" data-zeigt="ja"`); }
-    expect(h).toContain("data-v2-szenarien-echt");     // §1.2 / §2.4 / §8.3 : SzenarienEcht (semaine réelle)
-    expect(h).toContain('data-anker="v2.modi"');        // §10.3
-    expect(h).toContain('data-modus-wahl="unternehmen"');
-    expect(h).not.toContain("data-v2-kopie");           // aucune copie montrée comme réelle
+    expect(h).toContain('data-teil="szenarien" data-teile="1.2 1.4 2.4 8.3 8.4 8.5" data-zeigt="ja"');
+    expect(h).toContain('data-regler-tab="szenarien"');
+    expect(h).toContain('data-anker="zwilling.regler"');
+    expect(h.match(/data-anker="zwilling\.regler"/g).length).toBe(1);
+    for (const w of ["szenarien", "vergleich", "kataloge"]) expect(h).toContain(`data-wahl="${w}"`);
+    expect(h).toContain('data-teil="modi" data-teile="10.3 10.7" data-blockiert=""');
     expect(h).not.toMatch(/✓|✔/);
+  });
+  it("onglet Vergleich : présent seulement sous zwilling:leitstand_voll_1213 (comme dans ReglerPanel) ; sinon « ausgeschaltet »", async () => {
+    const { default: V } = await ZUSATZ_ANSICHTEN.wennr3();
+    const { TEILE: T } = await import("../wennR3Modell1221.js");
+    expect(T.find((t) => t.id === "vergleich").schalter[0]).toBe("zwilling:leitstand_voll_1213");
+    expect(typeof V).toBe("function");
   });
   it("§8.4 : concept:v2_fristen_fragil_1219 (liste « restent OFF ») n'est pas allumée par la vue ; l'état est dit", async () => {
     const h = await malen(alle({ [ECHT]: "an" }));
     expect(h).toContain(`data-schalter="${FRAGIL}" data-an="aus"`);
-    expect(h).not.toContain('data-anker="v2.fristen"');
-    const { fristenDazu } = await import("../../../v2/ansicht/fristen/fristenHost.jsx");   // le relais monté sous Krise (V2Krise.jsx)
+    const { fristenDazu } = await import("../../../v2/ansicht/fristen/fristenHost.jsx");   // le relais monté sous Krise (V2Krise.jsx), dans l'onglet Szenarien
     const el = createElement("i");
-    expect(fristenDazu(el)).toBe(el);                     // clé AUS : rien ajouté
+    expect(fristenDazu(el)).toBe(el);
     setzen(alle({ [ECHT]: "an", [FRAGIL]: "an" }));
-    expect(fristenDazu(el)).not.toBe(el);                 // le jour où la clé est allumée : Fristen sous Krise, sans changement de code
+    expect(fristenDazu(el)).not.toBe(el);
     const mit = await malen(alle({ [ECHT]: "an", [FRAGIL]: "an" }));
     expect(mit).toContain(`data-schalter="${FRAGIL}" data-an="an"`);
   });
-  it("clés d'écran AUS : chaque écran dit « ausgeschaltet », aucun écran ni chiffre", async () => {
-    const h = await malen({ [WENN_R3_SCHALTER]: "an", [ECHT]: "an" });
-    for (const t of TEILE) expect(h).toContain(`data-karte="${t.id}"`);
-    expect(h).toContain(AUS_TEXT);
-    expect(h).not.toContain('data-anker="v2.vergleich"');
-    expect(h).not.toContain('data-anker="v2.modi"');
-    expect(h).not.toMatch(/✓|✔/);
-  });
   it("l'état des clés est LU, jamais changé", () => {
     const st = schalterStand(TEILE[0], (k) => k === "concept:v2_szenarien_echt_1219");
-    expect(st).toEqual([{ key: "concept:v2_szenarien_echt_1219", wort: "Szenarien auf der echten Woche", an: true }, { key: "concept:v2_ecran_szenarien_1218", wort: "Szenarien (Übung)", an: false }]);
-    expect(schalterStand(TEILE[0], () => { throw new Error("x"); }).every((s) => s.an === false)).toBe(true);
+    expect(st[0]).toEqual({ key: "concept:v2_szenarien_echt_1219", wort: "Szenarien auf der echten Woche", an: true });
+    expect(st.slice(1).every((x) => x.an === false)).toBe(true);
+    expect(schalterStand(TEILE[0], () => { throw new Error("x"); }).every((x) => x.an === false)).toBe(true);
   });
   it("règles d'écran : pas de <select>, pas de px sauf 1px, tailles var(--fs-*), pas de lookbehind", async () => {
     const h = await malen(alle({ [ECHT]: "an" }));

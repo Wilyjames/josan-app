@@ -1,23 +1,21 @@
 // ============================================================
-//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — la VUE du lieu « Probe » dans la couche des intérieurs du Planspiel
-//  (registre host/innenAnsichten.js#ZUSATZ_ANSICHTEN). Rangée dans l'hôte, hors de v2 : V2Zwilling.jsx atteint la paie (garde
-//  keine-paie, cliquet) ; la lecture serveur lui vient de l'hôte (wennR31221.js#WENN_R3_PORTEN, par le modèle de l'intérieur). Elle ne dessine
-//  rien de neuf : elle MONTE les écrans R3 qui existent déjà dans la Zwilling-Steuerung (host/wennR31221.js dit quand) :
-//   · Szenarien (§1.2, §2.4, §8.3) : v2/ansicht/zwilling/V2Zwilling.jsx#V2Szenarien (→ szenarienEcht/SzenarienEcht.jsx sur la
-//     semaine réelle, fragilité resilienz/fragilitaet.js) ;
-//   · Vergleich (§1.2, §1.4, §2.4, §8.1, §8.2, §8.5) : v2/ansicht/V2Vergleich.jsx (avec mitStrategie → inverse/StrategieGF.jsx et
-//     inverse/InverseEcht.jsx, EntlastungBelegt ; mitChoix → choix/Choix.jsx, rang) ;
-//   · Krise (§1.4, §8.4, §8.5) : v2/ansicht/V2Krise.jsx (avec kriseEchtDazu, kriseVollDazu et fristenDazu → fristen/V2Fristen.jsx) ;
-//   · Digitaler Zwilling (§10.3, §10.7) : V2Zwilling.jsx#V2Modi (Unternehmen, Karte, Organisation → zwilling/OrganisationEcht.jsx) ;
-//   · Katalog (§2.5) : v2/ansicht/selbst/KatalogVergleich.jsx (lectures zwilling_katalog_lesen / zwilling_autonomie_lesen).
-//  Chaque écran garde SA clé et SES lectures : clé AUS → la vue dit « ausgeschaltet » ; lecture absente → l'écran dit lui-même
-//  « nicht gelesen ». Aucune donnée inventée montrée comme réelle, aucun ✓, aucune clé allumée ici.
+//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026 ; reprise ordre n°146) — la VUE du lieu « Probe » dans la couche des
+//  intérieurs du Planspiel (registre host/innenAnsichten.js#ZUSATZ_ANSICHTEN). Elle ne dessine rien de neuf et n'importe RIEN de
+//  la V2 : elle MONTE la Zwilling-Steuerung elle-même, zwillingRegler/etape7/ReglerSeite.jsx#ReglerPanel (NON modifié ; hôte V2
+//  déjà inscrit, avec ses cibles V2Zwilling, V2Krise, V2Vergleich, V2Selbst), ouverte sur l'onglet de la partie choisie :
+//   · « Szenarien und Krise » → onglet Szenarien (§1.2, §1.4, §2.4, §8.3, §8.4, §8.5) : V2Szenarien / SzenarienEcht, V2Krise avec
+//     Krise réelle, Krise 16:40 et Fristen (fristenDazu, concept:v2_fristen_fragil_1219, liste « restent OFF ») ;
+//   · « Vergleich, Strategie und Abwägung » → onglet Vergleich (§1.2, §1.4, §2.4, §8.1, §8.2, §8.5) : V2Vergleich avec Strategie
+//     (Inverse, InverseEcht, EntlastungBelegt) et Choix / Rang ; l'onglet n'existe que sous zwilling:leitstand_voll_1213 ;
+//   · « Katalog und Selbstständigkeit » → onglet Selbstständigkeit (§2.5) : V2Selbst avec KatalogVergleich ;
+//   · « Digitaler Zwilling » (§10.3, §10.7) : BLOQUÉ — V2Modi n'a pour hôte inscrit que la page Tagesberichte Team ; la vue le dit.
+//  Une seule Zwilling-Steuerung montée à la fois (une lecture). Chaque écran garde SES clés, SES lectures, SES gestes et SES
+//  droits, comme dans la Zwilling-Steuerung. La vue montre l'état LU des clés (« an » / « aus ») ; aucune clé n'est allumée ici,
+//  aucun ✓, aucune donnée inventée montrée comme réelle.
 // ============================================================
+import { useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { V2Szenarien, V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";
-import { V2Vergleich } from "../../v2/ansicht/V2Vergleich.jsx";
-import { V2Krise } from "../../v2/ansicht/V2Krise.jsx";
-import { KatalogVergleich } from "../../v2/ansicht/selbst/KatalogVergleich.jsx";
+import { ReglerPanel } from "../../zwillingRegler/etape7/ReglerSeite.jsx";
 import { TEILE, AUS_TEXT, schalterStand } from "./wennR3Modell1221.js";
 
 const CSS = `
@@ -26,36 +24,35 @@ const CSS = `
 .ps1215 .pwr-teil h2{margin:0;font-size:var(--fs-lg,0.9375rem);font-weight:700;color:var(--tinte,#F2F7FA)}
 .ps1215 .pwr-teil>p{margin:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body,#B9CEDC)}
 .ps1215 .pwr-teil [data-nicht-gelesen]{font-style:italic}
+.ps1215 .pwr-wahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.ps1215 .pwr-wahl button{min-height:2.75rem;padding:0 1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:62.5rem;background:transparent;color:var(--tinte,#F2F7FA);font:inherit;font-size:var(--fs-md);cursor:pointer}
+.ps1215 .pwr-wahl button[aria-pressed=true]{border-color:var(--akzent,#5BC0EB);font-weight:700}
+.ps1215 .pwr-wahl button:focus-visible{outline:.125rem solid var(--akzent,#5BC0EB);outline-offset:.125rem}
 .ps1215 .pwr-schalter{display:flex;flex-wrap:wrap;gap:.25rem .75rem;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);color:var(--leise,#8799AC)}
 .ps1215 .pwr-schalter b{color:var(--tinte,#F2F7FA);font-weight:600}
-.ps1215 .pwr-bild:empty::after{content:"Für dieses Profil ausgeschaltet.";font-style:italic;font-size:var(--fs-md);color:var(--leise,#8799AC)}
+.ps1215 .pwr-regler{min-width:0}
 `;
 
-// UNE porte vers la V2 : les quatre écrans ci-dessus, rien d'autre (garde zeit.test V2_HOSTS). Les clés sont LUES par leur nom
-// (lib/schalterKarte.js, la même carte que les écrans) ; la porte de profil d'un écran (v2SichtbarFuerIch, Organisation) reste
-// dans l'écran : clé AN mais profil fermé → l'écran ne rend rien et le cadre vide le dit (CSS :empty, « für dieses Profil aus »).
-const ECHT = "concept:v2_echte_daten_1217";
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
-/** Ce que la clé de chaque écran laisse passer (mêmes conditions que l'écran lui-même, sans sa porte de profil). */
-const SICHTBAR = Object.freeze({
-  szenarien: () => (an("concept:v2_szenarien_echt_1219") && an(ECHT)) || an("concept:v2_ecran_szenarien_1218"),
-  vergleich: () => an("concept:v2_ecran_vergleich_1217"),
-  krise: () => an("concept:v2_ecran_krise_1217"),
-  modi: () => an("concept:v2_ecran_modi_1218") && (!an(ECHT) || an("concept:v2_zwilling_reel_1219")),
-  kataloge: () => an("concept:v2_kataloge_vergleich_1220"),
-});
-const BILDSCHIRM = Object.freeze({
-  szenarien: () => <V2Szenarien />,
-  vergleich: () => <V2Vergleich />,
-  krise: () => <V2Krise />,
-  modi: () => <V2Modi />,
-  kataloge: (innen) => <KatalogVergleich porten={innen && innen.porten && typeof innen.porten.katalog === "function" ? innen.porten : { katalog: null, autonomie: null }} />,   // les lectures viennent de l'hôte (wennR31221.js#WENN_R3_PORTEN) ; sans elles : « nicht gelesen »
-});
-const sicher = (f) => { try { return f() === true; } catch { return false; } };
+const ECHT = "concept:v2_echte_daten_1217";
+/** L'onglet monté s'affiche-t-il ? (l'onglet Vergleich n'existe que sous zwilling:leitstand_voll_1213, comme dans ReglerPanel) */
+const ONGLET_DA = Object.freeze({ szenarien: () => true, vergleich: () => an("zwilling:leitstand_voll_1213"), autonomie: () => true });
+
+function Schalter({ teil }) {
+  return (
+    <ul className="pwr-schalter" aria-label="Schalter">
+      {schalterStand(teil, schalterAn).map((s) => <li key={s.key} data-schalter={s.key} data-an={s.an ? "an" : "aus"}>{s.wort}: <b>{s.an ? "an" : "aus"}</b></li>)}
+    </ul>
+  );
+}
 
 export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurueck, aktionen = null }) {
   const echt = an(ECHT);
   const titel = (innen && innen.titel) || "Probe · Was wäre, wenn?";
+  const montiert = TEILE.filter((t) => t.tab);
+  const [wahl, setWahl] = useState(montiert[0].id);
+  const t = montiert.find((x) => x.id === wahl) || montiert[0];
+  const da = (() => { try { return ONGLET_DA[t.tab]() === true; } catch { return false; } })();
   return (
     <div className="pwr" data-planspiel-wenn-r3="" data-daten={echt ? "echt" : "kopie"}>
       <style>{CSS}</style>
@@ -71,24 +68,28 @@ export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurue
       </nav>
       <section className="pwr-teil" data-teil="einleitung">
         <h2>Was wäre, wenn? · vorher ausprobieren</h2>
-        <p>Hier stehen die Proben des Zwillings, so wie in der Zwilling-Steuerung: Szenarien, Vergleich, Strategie, Krise, die vier Ansichten des Zwillings und der Katalog. Eine Probe schreibt nichts in den Betrieb.</p>
+        <p>Hier steht die Zwilling-Steuerung selbst, mit ihren Proben: Szenarien und Krise, Vergleich und Strategie, Katalog und Selbstständigkeit. Eine Probe schreibt nichts in den Betrieb; was die Steuerung sonst einstellen lässt, gilt hier wie dort.</p>
         <p data-datenart="">{echt ? "Daten: echte Lesungen. Wo eine Lesung fehlt, steht „nicht gelesen“ oder „nicht gemessen“." : "Daten: Übungskopie (keine echten Zahlen, so gekennzeichnet)."}</p>
+        <div className="pwr-wahl" role="group" aria-label="Was willst du ausprobieren?">
+          {montiert.map((x) => <button key={x.id} type="button" aria-pressed={x.id === t.id} data-wahl={x.id} onClick={() => setWahl(x.id)}>{x.titel}</button>)}
+        </div>
         {innen && innen.objekte && typeof onZiel === "function" ? <p><button type="button" className="pli-kn" data-geste="wennr3-objekte" onClick={() => onZiel(innen.objekte)}>Alle Objekte des Orts „Probe“</button></p> : null}
       </section>
-      {TEILE.map((t) => {
-        const zeigt = sicher(SICHTBAR[t.id]);
-        const st = schalterStand(t, schalterAn);
-        return (
-          <section key={t.id} className="pwr-teil" data-teil={t.id} data-teile={t.teile.join(" ")} data-zeigt={zeigt ? "ja" : "nein"} aria-label={t.titel}>
-            <h2>{t.titel}</h2>
-            <p>{t.satz}</p>
-            <ul className="pwr-schalter" aria-label="Schalter">
-              {st.map((s) => <li key={s.key} data-schalter={s.key} data-an={s.an ? "an" : "aus"}>{s.wort}: <b>{s.an ? "an" : "aus"}</b></li>)}
-            </ul>
-            {zeigt ? <div className="pwr-bild" data-bild={t.id}>{BILDSCHIRM[t.id](innen)}</div> : <p className="v2e-leise" data-nicht-gelesen="" data-karte={t.id}>{t.titel}: {AUS_TEXT}</p>}
-          </section>
-        );
-      })}
+      <section className="pwr-teil" data-teil={t.id} data-teile={t.teile.join(" ")} data-zeigt={da ? "ja" : "nein"} aria-label={t.titel}>
+        <h2>{t.titel}</h2>
+        <p>{t.satz}</p>
+        <Schalter teil={t} />
+        {da ? <div className="pwr-regler" data-regler-tab={t.tab}><ReglerPanel key={t.tab} seite tabStart={t.tab} /></div>
+          : <p className="v2e-leise" data-nicht-gelesen="" data-karte={t.id}>{t.titel}: {AUS_TEXT}</p>}
+      </section>
+      {TEILE.filter((x) => !x.tab).map((x) => (
+        <section key={x.id} className="pwr-teil" data-teil={x.id} data-teile={x.teile.join(" ")} data-blockiert="" aria-label={x.titel}>
+          <h2>{x.titel}</h2>
+          <p>{x.satz}</p>
+          <p data-nicht-gelesen="">{x.blockiert}</p>
+          <Schalter teil={x} />
+        </section>
+      ))}
     </div>
   );
 }

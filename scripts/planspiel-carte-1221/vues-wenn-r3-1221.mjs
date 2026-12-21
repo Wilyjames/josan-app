@@ -14,10 +14,14 @@ const ort = (id) => async (p) => {
 // la personne connectée, comme l'hôte de l'app la pose à la connexion (lib/akteurKarte.js) : profil Geschäftsführung (chefin),
 // celui de la carte ; sans elle, les portes de profil des écrans (Organisation, v2SichtbarFuerIch) restent fermées
 const ich = async (p, drole = "chefin") => { await p.evaluate(async (d) => { const m = await import("/src/lib/akteurKarte.js"); m.akteurLeserSetzen(() => ({ name: "Person A", drole: d })); }, drole); };
-const zu = (sel, vor = null) => async (p) => {
-  await ich(p);
+// La Zwilling-Steuerung montée lit zwilling_regler_lesen (une requête vers le serveur, coupée dans la scène) : pour la CAPTURE
+// seulement, cette lecture reçoit une réponse INVENTÉE et vide (aucun objectif, aucun verlauf), marquée ici ; rien d'autre n'est servi.
+const reglerLesen = async (p) => { await p.route(/\/rpc\/zwilling_regler_lesen/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ziele: [], verlauf: [], fristen: [], matrix: [], darf_regeln: true, tag: "2026-12-21", _erfunden: true }) })); };
+const zu = (sel, wahl = null, vor = null) => async (p) => {
+  await ich(p); await reglerLesen(p);
   await ort("org.sim")(p);
   await p.waitForSelector("[data-planspiel-wenn-r3]", { timeout: 60000 });
+  if (wahl) { await p.click(`[data-wahl="${wahl}"]`); await p.waitForTimeout(1500); }
   if (vor) { await p.click(vor); await p.waitForTimeout(1200); }
   await p.waitForSelector(sel, { timeout: 30000 });
   await p.evaluate((x) => document.querySelector(x).scrollIntoView({ block: "start" }), sel);
@@ -30,22 +34,21 @@ const R3 = ["concept:v2_ecran_krise_1217", "concept:v2_ecran_vergleich_1217", "c
   "concept:v2_kataloge_vergleich_1220", "concept:v2_vergleich_folgewoche_1220", "concept:v2_zwilling_reel_1219",
   // AN en prod hors des 27 (ordres n°93, n°116, n°118) : lues par les écrans montés
   "concept:v2_echte_daten_1217", "concept:v2_szenarien_echt_1219", "concept:v2_fristen_echt_1219", "concept:v2_profile15_ecran_1220"];
-const AN = `an=planspiel:v2_wenn_r3_1221,${R3.join(",")}`;
+const AN = `an=planspiel:v2_wenn_r3_1221,zwilling:leitstand_voll_1213,concept:v2_ecran_selbst_1217,${R3.join(",")}`;
 const AVANT = "p=chefin&alle=1", APRES = `p=chefin&alle=1&${AN}`;
 const TXT = ".pli, .pl-innen, .pl-seite:not([hidden])";
 const T = (id) => `[data-teil="${id}"]`;
 export const VUES = [
   { id: "avant-probe", query: AVANT, titel: "AVANT · Planspiel › Karte › « Probe » (clé AUS : la fiche d'hier ; §1.2 §1.4 §2.4 §2.5 §8.1–§8.5 §10.3 §10.7 absents)", tun: ort("org.sim"), text: TXT },
   { id: "avant-wenn", query: AVANT, titel: "AVANT · Planspiel › Wenn? (les leviers, gris ; aucun écran R3)", tun: frage("wenn"), text: ".pl-seite:not([hidden]), .pl-panel, body" },
-  { id: "apres-probe-oben", query: APRES, titel: "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut)", tun: async (p) => { await ich(p); await ort("org.sim")(p); }, text: TXT },
-  { id: "apres-1-2-2-4-8-3-szenarien", query: APRES, titel: "APRÈS · §1.2 §2.4 §8.3 · Szenarien (semaine réelle, fragilité)", tun: zu(T("szenarien")), text: T("szenarien") },
-  { id: "apres-1-2-2-4-vergleich", query: APRES, titel: "APRÈS · §1.2 §2.4 · Vergleich der Varianten", tun: zu(T("vergleich")), text: T("vergleich") },
-  { id: "apres-8-1-8-5-strategie", query: APRES, titel: "APRÈS · §8.1 §8.5 §1.4 · Strategie 30 / 90 Tage (Jumeau inversé, niveau stratégique, heures gagnées)", tun: zu(`${T("vergleich")} [data-anker="v2.strategie"], ${T("vergleich")} [data-anker="v2.inverse.echt"]`), text: T("vergleich") },
-  { id: "apres-8-2-choix", query: APRES, titel: "APRÈS · §8.2 · Gewissheit und Abwägung (Choix, Rang)", tun: zu(`${T("vergleich")} [data-anker="v2.choix"]`), text: T("vergleich") },
-  { id: "apres-1-4-8-5-krise", query: APRES, titel: "APRÈS · §1.4 §8.5 · Krise (drei Pläne, Krise auf echten Daten)", tun: zu(T("krise")), text: T("krise") },
-  { id: "apres-8-4-fristen", query: APRES, titel: "APRÈS · §8.4 · Fristen und Fragilität : clé concept:v2_fristen_fragil_1219 « aus » (BLOQUÉ, liste « restent OFF »)", tun: zu(`${T("krise")} .pwr-schalter`), text: `${T("krise")} .pwr-schalter` },
-  { id: "apres-10-3-modi", query: APRES, titel: "APRÈS · §10.3 · Digitaler Zwilling, vier Ansichten", tun: zu(T("modi")), text: T("modi") },
-  { id: "apres-10-7-organisation", query: APRES, titel: "APRÈS · §10.7 · Organisation (Zustände zu prüfen)", tun: zu(T("modi"), '[data-modus-wahl="organisation"]'), text: T("modi") },
-  { id: "apres-2-5-kataloge", query: APRES, titel: "APRÈS · §2.5 · Katalog und Selbstständigkeit verglichen", tun: zu(T("kataloge")), text: T("kataloge") },
+  { id: "apres-probe-oben", query: APRES, titel: "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut : les trois entrées)", tun: zu("[data-planspiel-wenn-r3]"), text: TXT },
+  { id: "apres-1-2-2-4-8-3-szenarien", query: APRES, titel: "APRÈS · §1.2 §2.4 §8.3 · Szenarien (Zwilling-Steuerung montée, onglet Szenarien)", tun: zu('[data-regler-tab="szenarien"] [data-anker="v2.szenarien"]'), text: T("szenarien") },
+  { id: "apres-1-4-8-5-krise", query: APRES, titel: "APRÈS · §1.4 §8.5 · Krise (même onglet, sous les Szenarien)", tun: zu('[data-regler-tab="szenarien"] [data-anker="v2.krise"], [data-regler-tab="szenarien"] [data-anker^="v2.krise"]'), text: T("szenarien") },
+  { id: "apres-8-4-fristen", query: APRES, titel: "APRÈS · §8.4 · Fristen und Fragilität : clé concept:v2_fristen_fragil_1219 « aus » (BLOQUÉ, liste « restent OFF »)", tun: zu(`${T("szenarien")} .pwr-schalter`), text: `${T("szenarien")} .pwr-schalter` },
+  { id: "apres-1-2-2-4-vergleich", query: APRES, titel: "APRÈS · §1.2 §2.4 · Vergleich (onglet Vergleich)", tun: zu('[data-regler-tab="vergleich"] [data-anker="v2.vergleich"]', "vergleich"), text: T("vergleich") },
+  { id: "apres-8-1-8-5-strategie", query: APRES, titel: "APRÈS · §8.1 §8.5 §1.4 · Strategie 30 / 90 Tage (onglet Vergleich)", tun: zu('[data-regler-tab="vergleich"] [data-anker="v2.strategie"], [data-regler-tab="vergleich"] [data-anker="v2.inverse.echt"]', "vergleich"), text: T("vergleich") },
+  { id: "apres-8-2-choix", query: APRES, titel: "APRÈS · §8.2 · Gewissheit und Abwägung (onglet Vergleich)", tun: zu('[data-regler-tab="vergleich"] [data-anker="v2.choix"]', "vergleich"), text: T("vergleich") },
+  { id: "apres-2-5-kataloge", query: APRES, titel: "APRÈS · §2.5 · Katalog und Selbstständigkeit (onglet Selbstständigkeit)", tun: zu('[data-regler-tab="autonomie"] [data-anker="v2.selbst.katalog-vergleich"], [data-regler-tab="autonomie"] [data-anker="v2.selbst"]', "kataloge"), text: T("kataloge") },
+  { id: "apres-10-3-10-7-blockiert", query: APRES, titel: "APRÈS · §10.3 §10.7 · Digitaler Zwilling : BLOQUÉ (seul hôte inscrit : Tagesberichte Team › Cockpit), la cause est dite", tun: zu(T("modi")), text: T("modi") },
   { id: "apres-andere-profil", query: `p=teamleiter&alle=1&${AN}`, titel: "APRÈS · profil hors Leitung : la fiche d'hier", tun: ort("org.sim"), text: TXT },
 ];
