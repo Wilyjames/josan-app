@@ -9,7 +9,7 @@ import { istPaie } from "../../../scripts/paie-garde.mjs";
 export const VERBOTEN = /\b(importOriginal|importActual|requireActual)\b/;
 const IST_PAIE = (p) => istPaie(p) || /lohn/i.test(p);   // chemin ENTIER, testé AVANT toute lecture (woche.js, AbwesenheitenView.jsx, vertretungQuelle.js : istPaie)
 const racine = path.resolve(__dirname, "../../..");
-const dateien = () => execFileSync("git", ["ls-files", "--", "src"], { cwd: racine, encoding: "utf8" }).split("\n")
+const dateien = () => execFileSync("git", ["ls-files", "--", "src"], { cwd: racine, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n")
   .filter((f) => /\.(jsx?|mjs)$/.test(f) && !IST_PAIE(f) && !f.endsWith("garde-statique.test.js"));
 const nutzer = () => dateien().filter((f) => f.includes("_kasten-ohne-paie/") || /_kasten-ohne-paie\/(alle|kasten)\.js/.test(fs.readFileSync(path.join(racine, f), "utf8")));
 

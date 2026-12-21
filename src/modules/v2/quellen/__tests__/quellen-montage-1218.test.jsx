@@ -32,7 +32,7 @@ describe("clé AUS = identique à l'octet", () => {
   it("chaque montage passe par une aide gardée (aucune logique dans l'écran, aucune épingle)", () => {
     const V2 = path.resolve(__dirname, "../..");
     const orte = {
-      "ansicht/Teile.jsx": "stempelDazu(v.quellen)", "ansicht/lage/V2LageVoll.jsx": "stempelDazu(e.quellen",
+      "ansicht/Teile.jsx": "stempelDazu(v.quellen)", "ansicht/lage/V2LageVoll.jsx": "stempelDazu(eq, { kopie: q.kopie })",   // 21.12 (C2-ROUGES-SUITE) : eq = e.quellen sans doublon (36437249fe4, fix:v2_lage_quellen_doppelt_1221 ; AUS : le même tableau)
       "ansicht/terrain/V2TerrainLeitung.jsx": "stempelDazu({ Wochenplan", "ansicht/terrain/V2TerrainMa.jsx": "standOder(",
       "ansicht/selbst/SelbstFaelle.jsx": "stempelEinzeln({ quelle: \"Fälle je Bereich\"", "ansicht/mz/V2MeinZwilling.jsx": "stempelEinzeln({ quelle: \"Vertretungsplan\"",
     };

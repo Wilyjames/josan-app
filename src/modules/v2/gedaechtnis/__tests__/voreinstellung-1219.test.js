@@ -120,7 +120,7 @@ describe("concept 15.1 / 15.2 — clé AUS = app identique, fiche, pureté", () 
 
 describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les git grep de ce banc ne parcourent aucun fichier de paie", () => {
   it("git ls-files (suivis + non suivis) avec les mêmes pathspecs : des NOMS seulement, rien n'est ouvert", () => {
-    const ls = (...spec) => __execFile("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+    const ls = (...spec) => __execFile("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n").filter(Boolean);
     const istPaie = (f) => /lohn/i.test(f) || __PAIE_NAME.test(f);
     const gesucht = ls("src", ...__OHNE_PAIE);
     expect(gesucht.length).toBeGreaterThan(100);

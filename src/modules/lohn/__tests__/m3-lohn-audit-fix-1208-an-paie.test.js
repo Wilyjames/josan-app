@@ -47,6 +47,10 @@ describe("(1) la clé n'atteint aucun module du calcul de paie", () => {
     const s = readFileSync(datei, "utf8"); const aus = [];
     for (const m of s.matchAll(/(?:^|[;\n])\s*(?:import|export)\s[^'"]*?from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/gm)) {
       const sp = m[1] || m[2] || m[3]; if (!sp.startsWith(".")) continue;
+      // 21.12 (C2-ROUGES-SUITE) : UNE arête nommée, l'installation du pont (f1c2cf2de23, LOT 56) — import() de pont.js dans
+      // pontKarteGekommen, seulement dans le navigateur et seulement clé vernetzung:pont_1218 AN ; pont.js charge ensuite les dépôts
+      // (PONT_LADER, import() eux aussi). Aucun calcul ne la suit : verlauf.js n'importe statiquement que l'oreille (pontGemeldet).
+      if (datei.endsWith(`${path.sep}lib${path.sep}vernetzung${path.sep}pontHoerer.js`) && sp === "./pont.js" && m[3]) continue;
       const r = path.resolve(path.dirname(datei), sp);
       const ziel = [r, r + ".js", r + ".jsx", r + "/index.js"].find((c) => existsSync(c) && statSync(c).isFile());
       if (ziel) aus.push(ziel);
