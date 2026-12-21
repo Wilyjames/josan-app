@@ -1178,3 +1178,8 @@ Clé AN : planspiel:konzept_engagement_1221.
 h79 en prod 44d024c73d (index-7vpqFkba.js, staging/prod smoke 4/4, chk 0). FLUX-SINN 09436a3ba3 (« Was gerade im Betrieb läuft » lu dans event_log), NEU-UNTEN point 1 ea8c2bea5d (Lage téléphone : Kette der Stunde d'abord), ROUGES p1 7be99f948f (84 rouges corrigés ; bank-wache-revue reste supprimé, P5), SQL-EING P1 78cfa51944 + P2 921d8fb402. spaet.js : flussAnlegen de SINN + enveloppe engagement. Diagnose : préfixes « planspiel. » et « josan:v2: » admis ; gardes d'ordre des migrations proposées (pilot-passage ⑥, sicht-baustelle ⑤) retirées. Bancs 1059 fichiers : 7 rouges (prod 12), nouveaux corrigés sauf compteur pilot-1218 connu.
 SQL prod (staging d'abord) : 20261221900000_planspiel_eingestellt_real.sql (greffe eing:1) ; nur-produktion/20261221_draehte_ja_23.sql → 23 Drähte « ja ».
 Clés AN : planspiel:eingestellt_real_1221 (Frist 2, global 4 vérifiés), fix:planspiel_flux_sinn_1221, css:v2_lage_ordre_mobil_1221.
+
+## n°181 — COORD2 21.12 23:15Z
+h80 en prod 042658976e (index-Dk15b4IJ.js, staging/prod smoke 4/4, chk 0). NEU-UNTEN point 2 9b512c2f2d (tout ce qu'une clé ajoute passe en bas de chaque page), PSE P2 cf91a03953 (« Entscheiden und ausführen » sous chaque Einsatzzusage), ROUGES p2 bf576d8be3, p3 207482e1c1, p7 870c342466, p8 ac1b725d85. spaet.js : engagementAnlegen = entscheidungAnlegen(engagement0(app)) par-dessus SINN. Bancs 1097 fichiers : 7 rouges (prod 26) ; seul écart = fn-assistent (course de fichier temporaire, vert seul) + compteur pilot-1218 connu.
+Migration 20261221090000_klassen_nachtrag_1219.sql posée staging puis prod (2 tables classées « betrieb »).
+Clés AN : css:neu_unten_1221, planspiel:konzept_entscheidung_1221.
