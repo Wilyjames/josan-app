@@ -679,3 +679,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T01:40Z	c3/planspiel-rundgang-recette-1221	aeca9710ca	K-PS-RUNDGANG	C3	CONTROLE-OK	-	planspiel:rundgang_recette_1221	base c4640bbdd1 (4 commits)
 2026-12-21T01:41Z	c3/planspiel-fiche-vertrag-1221	0cc3592fad	K-PS-ZEIT	C3	CONTROLE-OK	-	planspiel:fiche_vertrag_1221	base c4640bbdd1 (2 commits)
 2026-12-21T01:45Z	c3/planspiel-dossier-innen-1221	0a0ab727cb	K-PS-DOSSIER	C3	CONTROLE-OK	-	concept:v2_dossier_mehrere_auftraege_1220,concept:v2_dossier_phasen_1220,planspiel:v2_dossier_innen_1221	base c4640bbdd1 (8 commits)
+2026-12-21T01:58Z	c3/planspiel-tafel-bahnhof-1221	b5ebcb8ee0	K-PS-TAFEL	C3	CONTROLE-OK	-	planspiel:v2_tafel_bahnhof_1221	base c4640bbdd1 (4 commits)
+2026-12-21T01:58Z	c3/planspiel-kanal-ort-1221	69d6b7136b	K-PS-TAFEL	C3	CONTROLE-OK	-	planspiel:v2_kanal_ort_1221	base c4640bbdd1 (3 commits)
+2026-12-21T01:58Z	c3/planspiel-terrain-ort-1221	0deffd53fb	K-PS-TAFEL	C3	CONTROLE-OK	-	planspiel:v2_terrain_ort_1221	base c4640bbdd1 (3 commits)

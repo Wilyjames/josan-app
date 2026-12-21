@@ -1476,3 +1476,18 @@
   - Le lot monte V2Dossier, entscheidungDazu, ausfuehrungDazu, V2Krise, EchtWochenplan et V2Selbst ; chacun garde ses clés et ses droits. Aucune écriture nouvelle.
   - Banc 10/10 UTC et Berlin ; voisins : 52 rouges, les mêmes que la prod. Captures 390 dans captures-planspiel-dossier-innen-1221/ (20/20).
   - Les ajouts_dangereux sont des noms de bancs PGlite listés et du SQL dans la documentation ; le select relevé est dans un commentaire.
+- 01:58Z PRÊT HOTFIX c3/planspiel-tafel-bahnhof-1221 b5ebcb8ee0 (K-PS-TAFEL, Planspiel L2 P-V2-TAFEL-BAHNHOF ; planspiel:v2_tafel_bahnhof_1221 AUS) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - Parties FAISABLE : §6.2, §6.3, §6.4, §6.6, §6.7 et §4.2 (Beleg-Stand et Machbarkeitsnachweis). §4.2 LV-Ursache est BLOQUÉ (Projekte).
+  - Chemin : intérieur d'une gare 2 à 7, section « Tafel V2 dieses Bahnhofs ». La gare 6 (paie-1) est « nur sichtbar », rien n'y est lu.
+  - La date « Stand » est en TT.MM.JJJJ dans la section, derrière la clé, car fix:datum_anzeige_1219 n'est pas AN. V2Tafel n'est pas touché.
+  - Banc 17 vert ; voisins : 31 rouges, les mêmes que c4640bbdd1. Captures 390 refaites.
+- 01:58Z PRÊT HOTFIX c3/planspiel-kanal-ort-1221 69d6b7136b (K-PS-TAFEL, Planspiel L8 P-V2-KANAL-ORT ; planspiel:v2_kanal_ort_1221 AUS) — base c4640bbdd1, CONTROLE-OK.
+  - §4.1 historique des échanges : FAISABLE (Kommunikation, « Tausch · vier Stände »).
+  - §4.1 règle des rappels annulés : FAISABLE. La liste des relances retirées est BLOQUÉ (aucune lecture n'existe, affiché « nicht gelesen »).
+  - Banc 13 vert, 0 nouveau rouge.
+- 01:58Z PRÊT HOTFIX c3/planspiel-terrain-ort-1221 0deffd53fb (K-PS-TAFEL, Planspiel L9 P-V2-TERRAIN-ORT ; planspiel:v2_terrain_ort_1221 AUS) — base c4640bbdd1, CONTROLE-OK.
+  - §10.5 journée sur les Baustellen (bureau) : FAISABLE.
+  - §10.5 téléphone : FAISABLE en forme seulement (exemple « Kopie », sans nom). La vue réelle d'un salarié depuis le bureau est BLOQUÉ (aucune lecture par salarié).
+  - Condition : concept:v2_ecran_terrain_1217 doit rester AN ; il a été rallumé selon n°128.
+  - Banc 11 vert, 0 nouveau rouge.
+  - Au train, L2 + L8 + L9 : l'accroche commune innenMotor/innenSchicht et le registre pied1221 sont identiques à l'octet. Conflits attendus : plan.js (union), HORS_V2 de pilot-173-174 (union), fichenIndex et schalterManifest (régénérer).

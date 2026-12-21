@@ -391,3 +391,6 @@ c3/planspiel-pilot-pult-1221	9c8c829983	prod (Planspiel L11 ; clé AUS)	n°142
 c3/planspiel-rundgang-recette-1221	aeca9710ca	prod (Planspiel L12 ; clé AUS ; avec L11 : HORS_V2 union + fichenIndex régénéré)	n°142
 c3/planspiel-fiche-vertrag-1221	0cc3592fad	prod (Planspiel L13 ; clé AUS)	n°142
 c3/planspiel-dossier-innen-1221	0a0ab727cb	prod (Planspiel L4 ; clé AUS ; contient 13+14 fbccae2351 avec ses besoins SQL)	n°142
+c3/planspiel-tafel-bahnhof-1221	b5ebcb8ee0	prod (Planspiel L2 ; clé AUS)	n°142
+c3/planspiel-kanal-ort-1221	69d6b7136b	prod (Planspiel L8 ; clé AUS)	n°142
+c3/planspiel-terrain-ort-1221	0deffd53fb	prod (Planspiel L9 ; clé AUS ; condition v2_ecran_terrain_1217 AN)	n°142
