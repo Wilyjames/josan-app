@@ -18,3 +18,7 @@ Captures 390 : `docs/plan-1217/compte3/captures-planspiel-assistent-stimme-1221/
 5. Données : l'état que l'app a déjà chargé (`appStand`) ; rien chargé → « Verdikte des Zwillings: der Wochenplan ist nicht gelesen. » (banc). Rien d'inventé montré comme réel ; les captures utilisent l'état inventé des bancs (codes MA-01, pas de nom).
 6. AUS = octet : banc `assistent-stimme-1221.test.jsx` (was() identique sur les 1 412 éléments de la table et lesen("org.stimme") identique, clé absente / « aus » / « true » / illisible) ; capture vorher-stimme = la ville d'hier.
 7. Le test de liste des vues (`ANSICHTEN`) du banc L6 est rendu non exclusif dans la correction L6 (les domaines de L6 et L10 coexistent après fusion).
+
+Banc : `src/modules/planspiel1215/host/__tests__/assistent-stimme-1221.test.jsx` 15/15 en UTC et en Europe/Berlin (avec zeit.test, lot6-konvergenz, pilot-173-174 : 76/76).
+Voisins larges (toute la V2 `src/modules/v2`, le Planspiel `src/modules/planspiel1215`, `src/lib/assistent`, les deux manifestes) : en UTC, 174 rouges de la prod 5dbcd8167e + 1 ; en Europe/Berlin, les mêmes + 3. Les rouges en plus sont des courses de la machine chargée, verts rejoués seuls sur cette branche : `v2/ansicht/__tests__/wochenplan-v2-unten-1220-browser.test.js` (mesure au navigateur) et `v2/__tests__/c2-cles-2bis-1219.test.js` (un autre banc crée un fichier temporaire pendant son parcours). 0 nouveau rouge dû au lot.
+Générés : `scripts/zwilling-fichen-index.mjs --pruefen` et `scripts/messung-schalter-manifest.mjs --pruefen` : 0.
