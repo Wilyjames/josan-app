@@ -1491,3 +1491,9 @@
   - Condition : concept:v2_ecran_terrain_1217 doit rester AN ; il a été rallumé selon n°128.
   - Banc 11 vert, 0 nouveau rouge.
   - Au train, L2 + L8 + L9 : l'accroche commune innenMotor/innenSchicht et le registre pied1221 sont identiques à l'octet. Conflits attendus : plan.js (union), HORS_V2 de pilot-173-174 (union), fichenIndex et schalterManifest (régénérer).
+- 02:26Z PRÊT SOUS CONDITION c3/planspiel-wenn-r3-1221 2c2b874cf4 (K-PS-WENN, Planspiel L5 P-V2-WENN-R3 ; planspiel:v2_wenn_r3_1221 AUS, sans ligne plan.js) — base 2aab7d64a8, CONTROLE-OK, 0 épinglé.
+  - 10 parties FAISABLE : §1.2, §1.4, §2.4, §2.5, §8.1, §8.2, §8.3, §8.5, §10.3, §10.7. §8.4 BLOQUÉ (concept:v2_fristen_fragil_1219, de la liste « restent OFF »).
+  - Chemin : Karte, lieu « Probe », intérieur (Leitung). Une seule porte vers la V2 : host/WennR3Ansicht1221.jsx, 4 cibles.
+  - Banc 13/13 UTC et Berlin ; recette R33 vert ; keine-paie et garde serveur verts ; voisins 0 nouveau rouge. Captures 390 dans captures-planspiel-v2-wenn-r3-1221/.
+  - CONDITION : zeit.test.js « V2_HOSTS » relève les 4 imports de la porte. Ce test est déjà rouge en prod (L6), mais ces 4 lignes seraient un nouveau rouge une fois L6 corrigé.
+  - L'entrée exacte est dans docs/plan-1217/compte3/besoins/BESOIN-L5-WENN-R3-V2-HOSTS-1221.md, sur la branche. Au compte 3, la modification de V2_HOSTS a été refusée par la sécurité de session : DÉCISION COORD2.
