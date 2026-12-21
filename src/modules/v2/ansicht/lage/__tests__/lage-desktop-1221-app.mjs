@@ -45,8 +45,10 @@ const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
 const cles = fs.readFileSync(path.resolve(arg("cles")), "utf8").split("\n").map((z) => z.trim()).filter((z) => z && !z.startsWith("#"));
 const rf = ((await db.query("select value from public.app_config where key = 'read_from'")).rows[0] || {}).value || {};
 const neu = { ...rf };
-for (const k of cles) if (k !== EIGEN) neu[k] = "an";
+for (const k of cles) if (k !== EIGEN && k !== "css:v2_lage_desktop_ordre_1221") neu[k] = "an";
 if (AN) neu[EIGEN] = "an"; else delete neu[EIGEN];
+const ORDRE = "css:v2_lage_desktop_ordre_1221";   // 2e clé : l'ordre de la page ; --an l'allume aussi, sauf --ohne-ordre
+if (AN && !process.argv.includes("--ohne-ordre")) neu[ORDRE] = "an"; else delete neu[ORDRE];
 await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 console.error(`[read_from] ${Object.keys(neu).length} clés (${cles.length} AN) ; ${EIGEN} = ${neu[EIGEN] || "absente"}`);
 
