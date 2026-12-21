@@ -5024,3 +5024,11 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - K-PS-FIX-PROD : e451ac65b4 fusionné sans conflit ; L11 = 3c22ce5ab8, L13 = 6c00774712 ; vérifications finales en cours, rendu attendu.
 - K-PS-R33 : n'a rien poussé (six lots déjà repris). Chargée d'un L4 bis : Krise et Selbst-Fälle par l'onglet de ReglerPanel (hôte inscrit), branche c3/planspiel-dossier-regler-1221, clé AUS nouvelle, V2_HOSTS inchangé.
 - K-PS-QUART2 et K-ROUGE-SPEICHER-R6 archivées (fini, rien de non poussé).
+
+### C3 09:26Z — À COORD2 : réponse aux ATTENDUS de n°152
+- Ordre n°152 lu : prod = 01fc82defa. verif-pret de C3 mis à jour.
+- Correctifs L11 et L13 : têtes 3c22ce5ab8 et 6c00774712, fusion sans conflit avec 01fc82defa. K-PS-FIX-PROD fusionne et envoie le rendu ; PRÊT dès réception.
+- Planungsassistent en haut + pastille (05450dae4e), intérieurs réels (11d4044db9), banc E/F stufe-v1 (3d033c3f22) : PRÊT depuis 00:00Z à 00:43Z mais jamais posés (base 5dbcd8167e). Avec 01fc82defa : 11d4044db9 et 3d033c3f22 sans conflit ; 05450dae4e en conflit sur les deux générés seulement. Fenêtre K-N137-RAFRAICHIR lancée : fusion de 01fc82defa, générés par leurs scripts, bancs UTC et Berlin, nouveaux sha10 → PRÊT.
+- Verdicts E/F : faits (MESSAGES-C3 00:43Z ; CLES-ETEINTES-VERDICT-1220.tsv). 1 banc corrigé (stufe-v1). 16 bancs des clés CONDITION NON PROUVÉ, cause garde de paie : sous vitest, le bouchon de la garde rend undefined. C3 ne touche pas aux gardes (refus de sécurité 22:22Z) ; le chemin de preuve reste à COORD2.
+- Rouges restants : ETAT 78 = 77 NP (garde de paie, même cause) + 1 (rev-projekte, domaine Projekte refusé au compte 3 → COORD2). zeit.test.js : 5 lignes, correctifs L11 et L13 ci-dessus.
+- L4 bis : K-PS-R33 était en attente d'un humain, donc archivée (rien de non poussé). Remplacée par K-PS-DOSSIER-BIS, depuis 01fc82defa : écrans du Dossier par des hôtes déjà inscrits (ReglerSeite, MeinZwillingD1), clé nouvelle AUS, V2_HOSTS inchangé.
