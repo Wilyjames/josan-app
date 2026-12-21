@@ -49,7 +49,7 @@ const PAIE_AUSSCHLUSS = [":(exclude,glob,icase)**/lohn*", ":(exclude,glob,icase)
   ":(exclude,glob,icase)**/AbwesenheitenView.jsx", ":(exclude,glob,icase)**/woche.js", ":(exclude,glob,icase)**/vertretungQuelle.js", ":(exclude,glob,icase)**/lohnPruefung.js",
   ":(exclude,glob,icase)**/maLohnSicht.js", ":(exclude,glob,icase)src/__tests__/*lohn*/**",
   ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":!src/lib/woche.js", ":(exclude,icase,glob)**/*lohn*/**"];   // règle COORD2 11:39Z (plus stricte), ajoutée telle quelle
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean).filter((f) => !PAIE_NAME.test(f)).length > 0; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };

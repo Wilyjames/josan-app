@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // --- PAIE : copies exactes de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (vérifiées comme texte par ohne-paie-1219) ---
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 export const istPaie = (rel) => PAIE_NAME.test(rel) || /(^|\/)lohn/i.test(rel);   // + « lohn » en tête de segment, sans casse (LohnAusgleichHinweis.jsx), comme a2fd8eddbf
 
 // --- copie de c2-sans-kopie-1219/schluessel.js (c2Schluessel), le nom testé AVANT la lecture ---

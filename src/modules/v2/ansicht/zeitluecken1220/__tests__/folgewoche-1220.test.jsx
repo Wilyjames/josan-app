@@ -21,7 +21,7 @@ import { folgewocheDazu } from "../dazu.js";
 import { FolgewocheAnsicht, FolgewocheHost } from "../Folgewoche.jsx";
 import { folgewocheModell, lesungMerken, letzteLesungen, _folgewocheLeeren, V2_FOLGEWOCHE } from "../folgewoche.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const ECHT = "concept:v2_echte_daten_1217";
 const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
 const JETZT = new Date("2026-12-20T11:00:00Z");   // = 12:00 Berlin

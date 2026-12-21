@@ -3007,13 +3007,13 @@
        "art": "notification",
        "typ": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1071"
+       "beleg": "src/modules/bestaetigung/repository.js:1076"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1053"
+       "beleg": "src/modules/bestaetigung/repository.js:1058"
       }
      ],
      "quelle": "D1"
@@ -3482,7 +3482,7 @@
        "art": "verlauf",
        "typ": "bestaetigung_zurueckgenommen (spure, avec motif)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:468"
+       "beleg": "src/modules/bestaetigung/repository.js:473"
       },
       {
        "art": "notification",
@@ -3525,7 +3525,7 @@
        "art": "verlauf",
        "typ": "schicht_offen (antwort)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:390"
+       "beleg": "src/modules/bestaetigung/repository.js:395"
       }
      ],
      "quelle": "D1"
@@ -6011,7 +6011,7 @@
        "art": "cloche",
        "typ": "zuweisungStatusNotif vers la Disposition",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:401"
+       "beleg": "src/modules/bestaetigung/repository.js:406"
       }
      ],
      "quelle": "D1"
@@ -6038,7 +6038,7 @@
        "art": "cloche",
        "typ": "zuweisungStatusNotif (abgelehnt + Grund) vers l'Einsatzplanung",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:401"
+       "beleg": "src/modules/bestaetigung/repository.js:406"
       },
       {
        "art": "nachricht",
@@ -12606,25 +12606,25 @@
        "art": "cloche",
        "typ": "zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:403"
+       "beleg": "src/modules/bestaetigung/repository.js:408"
       },
       {
        "art": "cloche",
        "typ": "melde → notificationsRepository.sende (Durchreiche der Cloche)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:61"
+       "beleg": "src/modules/bestaetigung/repository.js:62"
       },
       {
        "art": "cloche",
        "typ": "solde la cloche « Bitte bestätigen » du MA (schichtGlockenErledigen)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:407"
+       "beleg": "src/modules/bestaetigung/repository.js:412"
       },
       {
        "art": "verlauf",
        "typ": "schicht_<status> (vorher → nachher, Grund, Quelle)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:224"
+       "beleg": "src/modules/bestaetigung/repository.js:228"
       },
       {
        "art": "cloche",
@@ -12663,19 +12663,19 @@
        "art": "cloche",
        "typ": "zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:438"
+       "beleg": "src/modules/bestaetigung/repository.js:443"
       },
       {
        "art": "cloche",
        "typ": "schließt die Glocken « Bitte bestätigen » jeder Schicht ab",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:444"
+       "beleg": "src/modules/bestaetigung/repository.js:449"
       },
       {
        "art": "verlauf",
        "typ": "woche_bestaetigt (Liste der Schichten)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:273"
+       "beleg": "src/modules/bestaetigung/repository.js:278"
       },
       {
        "art": "cloche",
@@ -12750,7 +12750,7 @@
        "art": "verlauf",
        "typ": "bestaetigung_erinnert (namen, anzahl)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:786"
+       "beleg": "src/modules/bestaetigung/repository.js:791"
       },
       {
        "art": "notification",
@@ -12793,7 +12793,7 @@
        "art": "verlauf",
        "typ": "bestaetigung_erinnert",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:786"
+       "beleg": "src/modules/bestaetigung/repository.js:791"
       }
      ],
      "quelle": "D1"
@@ -12836,13 +12836,13 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "nach Schichtende Grund + Quelle Pflicht (src/modules/bestaetigung/repository.js:681)",
+     "frist_beleg": "nach Schichtende Grund + Quelle Pflicht (src/modules/bestaetigung/repository.js:686)",
      "meldet": [
       {
        "art": "verlauf",
        "typ": "whatsapp_rueckmeldung_erfasst (Quelle, Grund, umfang)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:733"
+       "beleg": "src/modules/bestaetigung/repository.js:738"
       }
      ],
      "quelle": "D1"
@@ -12873,19 +12873,19 @@
        "art": "verlauf",
        "typ": "whatsapp_rueckmeldung_validiert (angewendet/übersprungen)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:882"
+       "beleg": "src/modules/bestaetigung/repository.js:887"
       },
       {
        "art": "verlauf",
        "typ": "whatsapp_rueckmeldung_erfasst (cas M3 b : saisie rangée à la validation)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:874"
+       "beleg": "src/modules/bestaetigung/repository.js:879"
       },
       {
        "art": "cloche",
        "typ": "schließt die Glocken « Bitte bestätigen » des MA für die abgedeckten Schichten ab",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:895"
+       "beleg": "src/modules/bestaetigung/repository.js:900"
       },
       {
        "art": "notification",
@@ -12922,7 +12922,7 @@
        "art": "verlauf",
        "typ": "whatsapp_rueckmeldung_verworfen (Grund Pflicht à l'écran, facultatif à la porte)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:934"
+       "beleg": "src/modules/bestaetigung/repository.js:939"
       }
      ],
      "quelle": "D1"
@@ -12953,7 +12953,7 @@
        "art": "verlauf",
        "typ": "whatsapp_rueckmeldung_zurueckgenommen (Grund)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:819"
+       "beleg": "src/modules/bestaetigung/repository.js:824"
       },
       {
        "art": "cloche",
@@ -13009,19 +13009,19 @@
        "art": "cloche",
        "typ": "zuweisungStatusNotif « bestätigt » à l'Einsatzplanung",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:403"
+       "beleg": "src/modules/bestaetigung/repository.js:408"
       },
       {
        "art": "verlauf",
        "typ": "schicht_bestaetigt avec ablehnungKorrigiert, vorherGrund",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:224"
+       "beleg": "src/modules/bestaetigung/repository.js:228"
       },
       {
        "art": "cloche",
        "typ": "solde la cloche « Bitte bestätigen »",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:407"
+       "beleg": "src/modules/bestaetigung/repository.js:412"
       },
       {
        "art": "notification",
@@ -13058,25 +13058,25 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
-     "geste": "src/modules/bestaetigung/repository.js:1049",
+     "geste": "src/modules/bestaetigung/repository.js:1054",
      "schirm": "src/legacy/App.jsx:7641",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:1090",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:1095",
      "ausloeser": {
       "art": "laden"
      },
-     "frist_beleg": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:984) ; nie in einem geschlossenen Monat (repository.js:997)",
+     "frist_beleg": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)",
      "meldet": [
       {
        "art": "notification",
        "typ": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1070"
+       "beleg": "src/modules/bestaetigung/repository.js:1075"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (akteur System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1052"
+       "beleg": "src/modules/bestaetigung/repository.js:1057"
       }
      ],
      "quelle": "D1"
@@ -13107,7 +13107,7 @@
        "art": "verlauf",
        "typ": "planungs_fall_entschieden",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:962"
+       "beleg": "src/modules/bestaetigung/repository.js:967"
       }
      ],
      "quelle": "D1"
@@ -13138,9 +13138,9 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.wocheZuruecknehmen",
-     "geste": "src/modules/bestaetigung/repository.js:466",
+     "geste": "src/modules/bestaetigung/repository.js:471",
      "schirm": "src/legacy/App.jsx:12825",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:629",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
       "von": "app.bestaetigungZuruecknehmen"
@@ -13150,7 +13150,7 @@
        "art": "verlauf",
        "typ": "bestaetigung_zurueckgenommen (Grund)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:468"
+       "beleg": "src/modules/bestaetigung/repository.js:473"
       },
       {
        "art": "cloche",
@@ -13187,9 +13187,9 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.bloeckeVerschieben",
-     "geste": "src/modules/bestaetigung/repository.js:555",
+     "geste": "src/modules/bestaetigung/repository.js:560",
      "schirm": "src/legacy/App.jsx:8568",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:629",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
       "von": "app.kastenDuplizieren"
@@ -13199,7 +13199,7 @@
        "art": "verlauf",
        "typ": "bestaetigungen_verschoben",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:558"
+       "beleg": "src/modules/bestaetigung/repository.js:563"
       }
      ],
      "quelle": "D1"
@@ -13219,9 +13219,9 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.zeileEntfernt",
-     "geste": "src/modules/bestaetigung/repository.js:610",
+     "geste": "src/modules/bestaetigung/repository.js:615",
      "schirm": "src/legacy/App.jsx:9483",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:629",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
       "von": "app.personenZeileLoeschen"
@@ -13231,7 +13231,7 @@
        "art": "verlauf",
        "typ": "bestaetigungen_verschoben (Grund)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:611"
+       "beleg": "src/modules/bestaetigung/repository.js:616"
       },
       {
        "art": "notification",
@@ -31322,7 +31322,7 @@
      ],
      "gesteId": "unterkunft.unterkunftVertrag.aendern",
      "geste": "src/modules/unterkunft/repository.js:1553",
-     "schirm": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:213",
+     "schirm": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:212",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"

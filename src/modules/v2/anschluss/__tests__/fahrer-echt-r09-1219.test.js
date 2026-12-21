@@ -24,7 +24,7 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../werkzeugTor.js";
 import { aktuellerLeser, verdikteSicht, VERLAUF_RECHT } from "../sicht.js";
 import { ereignisseAusVerdikten } from "../../propagation/index.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const ECHT = "concept:v2_echte_daten_1217";
 const FAHRER = "fix:v2_fahrer_echt_1219";
 const H = "2026-12-16";
