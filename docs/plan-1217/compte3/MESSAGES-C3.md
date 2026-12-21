@@ -5079,3 +5079,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 
 ### C3 11:06Z
 - 3 PRÊT vrais écrans : L2 f93006b501, L3 70924e6fe2, L4 ff47296cf8 (base 07b6967310, fiches docs/schalter, V2_HOSTS +1 entrée chacun). Entre eux : union des lignes de zeit.test.js.
+
+### C3 11:18Z
+- 2 PRÊT vrais écrans : L5 9df77213a9, L6 b3d1d65545.

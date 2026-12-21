@@ -1597,3 +1597,12 @@
   - Sous la clé AN : §5.4, §9.5, §11.1, §12.2, §14.1, §14.2, §14.4, §14.7 et §19.3 à l'écran réel (6/6 écrans montés). Clé AUS identique, rien de chargé.
   - Bancs UTC et Berlin : dossier-innen-1221 15/15, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l4-1221/. Le seul « select » ajouté est dans une assertion qui en vérifie l'absence.
   - Entre L2, L3 et L4 : conflit seulement dans zeit.test.js (chaque lot ajoute sa ligne V2_HOSTS au même endroit) ; résolution par union des lignes.
+- 11:18Z PRÊT HOTFIX c3/planspiel-hotes-l5-1221 9df77213a9 (K-PS-HOTES, Planspiel L5 vrais écrans ; fix:planspiel_l5_ecrans_v2_1221 AUS, fiche docs/schalter) — base 07b6967310, CONTROLE-OK, 0 épinglé.
+  - V2_HOSTS : +1 entrée, autorisation du Chef 21.12 : WennR3Ansicht1221.jsx → ansicht/zwilling/V2Zwilling.jsx. recette.test.js inchangé.
+  - Sous la clé AN : §10.3 et §10.7 à l'écran réel (V2Modi ; si concept:v2_ecran_modi_1218 est AUS, l'écran dit « ausgeschaltet »). §8.4 inchangé (clé de la liste « restent OFF »). Clé AUS : rendu identique, rien de chargé.
+  - Bancs UTC et Berlin : wenn-r3-1221 17/17, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l5-1221/.
+- 11:18Z PRÊT HOTFIX c3/planspiel-hotes-l6-1221 b3d1d65545 (K-PS-HOTES, Planspiel L6 vrais écrans ; fix:planspiel_l6_ecrans_v2_1221 AUS, fiche docs/schalter) — base 07b6967310, CONTROLE-OK, 0 épinglé.
+  - V2_HOSTS : +1 entrée, autorisation du Chef : gedaechtnisOrtAnsicht1221.jsx → V2Nutzen, nutzen/schalter, V2Zwilling, zwilling/schalter, steuerungEcht.
+  - Sous la clé AN : §1.3, §15.1 et §15.2 (V2Steuerung, Ergebniskontrolle) et §18.6 (nutzenDazu) à l'écran réel. Clé AUS : rendu identique, rien de chargé.
+  - Bancs UTC et Berlin : gedaechtnis-ort-1221 18/18, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l6-1221/.
+  - Avec L2, L3 et L4 : même conflit d'union dans zeit.test.js.
