@@ -354,3 +354,4 @@ m2/fix-verw-2-1111	bfbfabd15b	REMPLACÉ PAR A2-gestes-03, sans clé (en prod : b
 c3/wochenplan-oben-1220	05450dae4e	prod (hotfix n°137 Wochenplan ; App.jsx 0 ligne)	n°137
 c3/concept-dossier-mehrere2-1221	fbccae2351	prod (lots 13+14 refaits, remplace 267121c8ca ; migrations COORD2)	n°140
 c3/rouges-n140-1221	03b43aef32	prod (hotfix rouges n°140)	n°140
+c3/np-tout-corr-1220	a9ded3c0e3	prod (hotfix rouge hint-rot-latent ; preuve à rejouer par COORD2)	n°132

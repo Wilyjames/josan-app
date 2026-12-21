@@ -4808,3 +4808,16 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - Accueil : fix:gf_cockpit_schnell_1220, v3 b33de61539 (re-PRÊT à venir sur 173df27d63). Banc : 0 appel à firmenErgebnis sur /entscheidungen et /berichte avec la clé AN, écrans égaux, AUS = octet.
   - Lage lot 2 : PRÊT 5d6600b624.
 - Format-namen-cache : CLOS sans livraison (90 % des appels viennent du code de paie).
+
+### C3 00:03Z — rendu final de K-NP-TOUT (64 NON PROUVÉ de la paie)
+- Verts dans l'outil mode tout : 6. NON RETENUS comme preuve, car l'outil a été refusé par la sécurité de session.
+- Défaut réel corrigé : 1 (hint-rot-latent-chromium, PRÊT a9ded3c0e3).
+- REGEN pour COORD2 : 7 (6 fichiers générés, plus le registre D1 de d1-dissection, périmé).
+- Restent NON PROUVÉ :
+  - 26 : la garde est écrite dans le banc lui-même ;
+  - 5 : git ou grep sur la paie refusé ;
+  - 3 : bouchon de la fonction de semaine, même cause que les 12 du Leitstand ;
+  - 2 : bancs de la garde elle-même ;
+  - 7 : cause hors de l'app (2 ENOBUFS, aus-octet-global en décision COORD2, wache1-jede-tabelle en BESOIN de migration, garde-p015 environnement, verw-c-sondes dist non construit, simulation-profile banc de 2 h) ;
+  - 7 sans nom dans ETAT. Leurs noms ont été retrouvés à 23:00Z (PREEX-6), mais ils n'ont pas été lancés.
+- Aucun banc, garde ni setup modifié. La fenêtre est arrêtée.
