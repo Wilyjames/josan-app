@@ -5,10 +5,12 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs"; import path from "node:path";
 import { istPaieMigration, anwendenOhneLesen, gardeKind } from "../../scripts/paie-garde.mjs";
+import { unterWache } from "./_unter-wache-1221.js";   // C2-ROUGES-SUITE (21.12) : hors surveillant, le banc se relance sous lui
+const blk = unterWache({ wache: "scripts/paie-garde.wache.mjs", datei: import.meta.url, mindestens: 7 });
 const vider = () => (globalThis.__paieWacheVersuche || []).splice(0);   // les refus voulus ici ne font pas rougir ce banc
 const MIG = path.join(process.cwd(), "supabase", "migrations");
 
-describe("① migrations de paie", () => {
+blk("① migrations de paie", () => {
   const name = fs.readdirSync(MIG).find((n) => /lohn/i.test(n) && n.endsWith(".sql"));   // un NOM (la liste n'est pas une lecture)
   it("la règle reconnaît une migration ou un inverse *lohn* (toute casse), et pas les autres", () => {
     expect(name).toBeTruthy();
@@ -26,7 +28,7 @@ describe("① migrations de paie", () => {
   });
 });
 
-describe("④ git grep sous le surveillant", () => {
+blk("④ git grep sous le surveillant", () => {
   const faux = (namen) => { const appels = []; const cp = { execFileSync: (f, a) => { appels.push([f, ...a]); return a[0] === "ls-files" ? namen.join("\0") : ""; }, execSync() {}, spawnSync() { return {}; }, execFile() {}, exec() {}, spawn() {} }; gardeKind(cp, () => true, { pathspecStreng: true }); return { cp, appels }; };
   const VOLL = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"];
   it("tout l'arbre sans exclusion : refusé", () => { expect(() => faux([]).cp.execFileSync("git", ["grep", "-n", "x"])).toThrow(/git grep sans exclusion/); });

@@ -16,6 +16,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { lancer, rendre, estPaie, parseArgs } from "../oublis.mjs";
+import { unterWache } from "../../../src/__tests__/_unter-wache-1221.js";   // C2-ROUGES-SUITE (21.12) : hors surveillant, le banc se relance sous lui
+const blk = unterWache({ wache: "scripts/bank-wache.mjs", datei: import.meta.url, mindestens: 6 });
 
 let R; // dépôt temporaire
 const g = (args, env = {}) => execFileSync("git", args, { cwd: R, encoding: "utf8", env: { ...process.env, ...env } }).trim();
@@ -56,47 +58,48 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
   g(["checkout", "-q", "main"]);
 }
 
-beforeAll(() => {
-  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs|bank-wache\.mjs/);   // K-TOUT-4a (20.12) : scripts/bank-wache.mjs (K-WACHE-FILS 70c0d03fd5) REMPLACE paie-garde.wache.mjs et le transmet aux fils par NODE_OPTIONS
-  R = fs.mkdtempSync(path.join(os.tmpdir(), "c3-oublis-"));
-  g(["init", "-q", "-b", "main"]); g(["config", "user.name", "banc"]); g(["config", "user.email", "banc@local"]);
-  const base = commit({ "src/a.js": "export const a = 1;\n", "docs/schalter/concept-fiche-1219.md": "# fiche\n", "docs/schalter/autre.md": "cite `perf:citee_1219`\n" }, "base", "2026-12-12");   // borne : ≥ --depuis (12.12) compte
-  // essai = base + un commit
-  S.prod = base;
-  const branche = (nom, fichiers, d = "2026-12-19") => { g(["checkout", "-q", "-B", `w-${nom}`, base]); const s = commit(fichiers, nom, d); pose(`reprise/${nom}`, s); return s; };
-  S.essai = (g(["checkout", "-q", "-B", "essai", base]), commit({
-    "src/cles.js": "if (an('fix:connue_1219') || an(\"perf:inconnue_1219\") || an('concept:fiche_1219') || an(`perf:citee_1219`)) {}\n",
-    "src/__tests__/x.test.js": "an('fix:banc_1219')\n",
-    "src/lib/lohnTabelle.js": "an('fix:paie_1219')\n",
-    "src/modules/x/austrittLohnGlocke.js": "an('fix:mitte_paie_1219')\n",
-    "docs/schalter/f2-gruppe-lohn-buero.md": "`fix:inconnue_paie_1219`\n",
-  }, "essai", "2026-12-18"));
-  pose("reprise/pose-1218-n-essai", S.essai);
-  pose("reprise/dedans-1219", base);                                    // ancêtre de l'essai (et de la prod)
-  S.oubli = branche("oubli-1219", { "src/oubli.js": "1\n", "src/modules/lohn/geheim.js": "x\n" });
-  S.juge = branche("juge-1219", { "src/juge.js": "1\n" });
-  S.vide = branche("vide-1219", { "src/vide.js": "1\n" });
-  S.bougeAvant = branche("bouge-1219", { "src/bouge.js": "1\n" });
-  S.bouge = (g(["checkout", "-q", "w-bouge-1219"]), commit({ "src/bouge.js": "2\n" }, "bouge 2")); pose("reprise/bouge-1219", S.bouge);
-  S.livree = branche("livree-1219", { "src/livree.js": "1\n" });
-  S.prete = branche("prete-1219", { "src/prete.js": "1\n" });
-  S.integree = branche("integree-1219", { "src/integree.js": "1\n" });
-  S.averifier = branche("averifier-1219", { "src/averifier.js": "1\n" });
-  S.fichee = (g(["checkout", "-q", "-B", "w-fichee", base]), commit({ "src/fichee.js": "1\n" }, "fichee")); pose("c3/fichee-1219", S.fichee);   // lot_fini → FILE-PROD.tsv
-  S.seulementb = branche("seulementb-1219", { "src/b.js": "1\n" });
-  S.vieille = branche("vieille-1210", { "src/vieille.js": "1\n" }, "2026-12-10");
-  // une branche dont le contenu est déjà dans l'essai par un autre sha (cherry -)
-  g(["checkout", "-q", "-B", "w-copie", S.essai]); const c = commit({ "src/copie.js": "1\n" }, "copie");
-  g(["checkout", "-q", "-B", "essai", S.essai]); g(["cherry-pick", c], quand("2026-12-19")); S.essai = g(["rev-parse", "HEAD"]); pose("reprise/pose-1218-n-essai", S.essai);
-  g(["checkout", "-q", "-B", "w-copie2", base]); g(["cherry-pick", c], quand("2026-12-19")); S.copie = g(["rev-parse", "HEAD"]); pose("reprise/copie-1219", S.copie);
-  g(["checkout", "-q", "-B", "main", base]);
-  bus();
-});
-afterAll(() => { if (R) fs.rmSync(R, { recursive: true, force: true }); });
 
 const etat = (res, nom) => res.lignes.find((l) => l.nom === `reprise/${nom}`);
 
-describe("A5 · oublis.mjs", () => {
+blk("A5 · oublis.mjs", () => {
+  // C2-ROUGES-SUITE (21.12) : préparation et ménage DANS le bloc (ils ne tournent que sous le surveillant)
+  beforeAll(() => {
+    expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs|bank-wache\.mjs/);   // K-TOUT-4a (20.12) : scripts/bank-wache.mjs (K-WACHE-FILS 70c0d03fd5) REMPLACE paie-garde.wache.mjs et le transmet aux fils par NODE_OPTIONS
+    R = fs.mkdtempSync(path.join(os.tmpdir(), "c3-oublis-"));
+    g(["init", "-q", "-b", "main"]); g(["config", "user.name", "banc"]); g(["config", "user.email", "banc@local"]);
+    const base = commit({ "src/a.js": "export const a = 1;\n", "docs/schalter/concept-fiche-1219.md": "# fiche\n", "docs/schalter/autre.md": "cite `perf:citee_1219`\n" }, "base", "2026-12-12");   // borne : ≥ --depuis (12.12) compte
+    // essai = base + un commit
+    S.prod = base;
+    const branche = (nom, fichiers, d = "2026-12-19") => { g(["checkout", "-q", "-B", `w-${nom}`, base]); const s = commit(fichiers, nom, d); pose(`reprise/${nom}`, s); return s; };
+    S.essai = (g(["checkout", "-q", "-B", "essai", base]), commit({
+      "src/cles.js": "if (an('fix:connue_1219') || an(\"perf:inconnue_1219\") || an('concept:fiche_1219') || an(`perf:citee_1219`)) {}\n",
+      "src/__tests__/x.test.js": "an('fix:banc_1219')\n",
+      "src/lib/lohnTabelle.js": "an('fix:paie_1219')\n",
+      "src/modules/x/austrittLohnGlocke.js": "an('fix:mitte_paie_1219')\n",
+      "docs/schalter/f2-gruppe-lohn-buero.md": "`fix:inconnue_paie_1219`\n",
+    }, "essai", "2026-12-18"));
+    pose("reprise/pose-1218-n-essai", S.essai);
+    pose("reprise/dedans-1219", base);                                    // ancêtre de l'essai (et de la prod)
+    S.oubli = branche("oubli-1219", { "src/oubli.js": "1\n", "src/modules/lohn/geheim.js": "x\n" });
+    S.juge = branche("juge-1219", { "src/juge.js": "1\n" });
+    S.vide = branche("vide-1219", { "src/vide.js": "1\n" });
+    S.bougeAvant = branche("bouge-1219", { "src/bouge.js": "1\n" });
+    S.bouge = (g(["checkout", "-q", "w-bouge-1219"]), commit({ "src/bouge.js": "2\n" }, "bouge 2")); pose("reprise/bouge-1219", S.bouge);
+    S.livree = branche("livree-1219", { "src/livree.js": "1\n" });
+    S.prete = branche("prete-1219", { "src/prete.js": "1\n" });
+    S.integree = branche("integree-1219", { "src/integree.js": "1\n" });
+    S.averifier = branche("averifier-1219", { "src/averifier.js": "1\n" });
+    S.fichee = (g(["checkout", "-q", "-B", "w-fichee", base]), commit({ "src/fichee.js": "1\n" }, "fichee")); pose("c3/fichee-1219", S.fichee);   // lot_fini → FILE-PROD.tsv
+    S.seulementb = branche("seulementb-1219", { "src/b.js": "1\n" });
+    S.vieille = branche("vieille-1210", { "src/vieille.js": "1\n" }, "2026-12-10");
+    // une branche dont le contenu est déjà dans l'essai par un autre sha (cherry -)
+    g(["checkout", "-q", "-B", "w-copie", S.essai]); const c = commit({ "src/copie.js": "1\n" }, "copie");
+    g(["checkout", "-q", "-B", "essai", S.essai]); g(["cherry-pick", c], quand("2026-12-19")); S.essai = g(["rev-parse", "HEAD"]); pose("reprise/pose-1218-n-essai", S.essai);
+    g(["checkout", "-q", "-B", "w-copie2", base]); g(["cherry-pick", c], quand("2026-12-19")); S.copie = g(["rev-parse", "HEAD"]); pose("reprise/copie-1219", S.copie);
+    g(["checkout", "-q", "-B", "main", base]);
+    bus();
+  });
+  afterAll(() => { if (R) fs.rmSync(R, { recursive: true, force: true }); });
   it("① classement des branches", () => {
     const res = lancer({ repo: R });
     expect(res.prod).toBe(S.prod);                          // défaut = 1re ligne de PROD-SHA du bus

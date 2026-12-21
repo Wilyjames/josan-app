@@ -11,6 +11,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { istPgliteSpez, istPglitePfad, PGLITE_SPEC, istPaie, istPaieStrikt, OHNE_AUSNAHMEN } from "../../scripts/paie-garde.mjs";
+import { unterWache } from "./_unter-wache-1221.js";   // C2-ROUGES-SUITE (21.12) : hors surveillant, le banc se relance sous lui
+const blk = unterWache({ wache: "scripts/bank-wache.mjs", datei: import.meta.url, mindestens: 6 });
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WACHE = path.join(WURZEL, "scripts/paie-garde.wache.mjs");
@@ -40,7 +42,7 @@ afterAll(() => {
 });
 
 
-describe("n°46 : PGlite refusé par la garde commune", () => {
+blk("n°46 : PGlite refusé par la garde commune", () => {
   it("reconnaissance par le nom : spécifieurs et chemins (rien d'autre n'est pris)", () => {
     for (const s of [PAKET, `${PAKET}/template`, `${PAKET}/worker`, "@ELECTRIC-SQL/PGLITE"]) expect(istPgliteSpez(s), s).toBe(true);
     for (const p of [`/x/node_modules/${PAKET}/dist/postgres.wasm`, `node_modules/${PAKET}/package.json`, `file:///x/node_modules/${PAKET}/dist/index.js`,
