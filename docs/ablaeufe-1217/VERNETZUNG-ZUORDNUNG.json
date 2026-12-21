@@ -37620,7 +37620,7 @@
   {
    "ablauf": "D5.antraege.tauschPruefen",
    "nr": 1,
-   "text": "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:29); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposit…",
+   "text": "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposit…",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "D5.autopilotPlanung.tauschImPlanEintragen",
    "domaene": "plan",

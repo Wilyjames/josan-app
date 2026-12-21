@@ -139,7 +139,10 @@ const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
 /** ROUGES 1218 (pose l) : écritures qui ne sont PAS un pas d'Ablauf — les marques d'un signal V2 (lu, übernommen,
  *  ausgeführt, geprüft) que CHAQUE profil pose pour lui-même sur sa cloche (V2-RACCORD R4, table v2_signal_marken).
  *  Scannées, elles donnaient un Ablauf « v2_signalmarken » sans profil ni droit. Liste nommée, fichier par fichier. */
-const KEIN_ABLAUF = /^src\/modules\/v2\/anschluss\/SignalMarken\.jsx$/;
+//  · C2-ROUGES-SUITE (21.12) : la validation du passage pilote (passage1220.js, lot 26, 20.12) — chacun des quatre profils de
+//    plan.js UEBERGANG pose SON point (PUNKT_PROFIL, revérifié par la RLS) ; aucun profil unique, aucun domaine de
+//    SCHREIB_BEREICHE : scannée, elle donnait un Ablauf « v2_passage1220 » sans profil ni droit (banc ablaeufe-v2-1216 ③ ⑥).
+const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js)$/;
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */
