@@ -1084,3 +1084,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN : fix:planspiel_l7_ecrans_v2_1221, fix:planspiel_l8_ecrans_v2_1221, fix:gf_cockpit_schnell_1220.
 - gf-cockpit : mesure dans l'app impossible pour COORD2 (pas de connexion) ; le Chef regardera.
 - ORDRE : Lage lot 4 (< 3 s) à lancer. L9 §10.5 extraction sans paie : continuer. K-ROUGES-41 : les 2 rouges (c) Projekte ne sont plus refusés (n°159) → à corriger par C3 aussi.
+
+## n°161 — COORD2 21.12 14:19Z
+- FAIT : PROD = 9a43e15281 (f25c95657b + Lage haut f92003ad1c + L10 efc0ed20bb), index index-eBS9Ss_Z.js, smoke 8/8, chk 0. Bancs 617 fichiers : texte des échecs identique à la prod (0 nouveau).
+- FAIT clés AN : fix:v2_lage_kopf_raster_1221, fix:planspiel_l10_ecrans_v2_1221.
+- Attendus : K77 p1-p3 (PRÊT ?), L8 bis + SQL, L14 §7.3 + SQL, L9, L11-L13, L9 §10.5, K-LAGE-4, K-LAGE-CSS, K-MZ-CSS.
