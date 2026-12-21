@@ -10,7 +10,7 @@ N'agit que là où `concept:planspiel_1215` est « an ». **À allumer avec** `p
 
 **Ce que fait la clé** (fiche d'une Baustelle et « Überblick », sous les Einsatzzusagen qui ne sont pas « bereit ») :
 - **Entscheiden und ausführen** : chaque condition ouverte (Funktion frei, Bestätigung fehlt, Fahrzeug, Material, Unterkunft, Durchführung, LN) → son levier, la fonction zuständig, et un bouton « In der App ausführen » qui ouvre l'écran EXISTANT (Wochenplan, Nicht bestätigt, Fuhrpark, Material, Unterkunft, Durchführung, Leistungsnachweise, Entscheidungen) par la porte de la recherche (`suche/ziel.js#zuSchirm`).
-- **14.6** : ce que chaque geste a le droit de faire MAINTENANT, par la vraie règle de la V2 (`v2/ausfuehrung/tore.js#torPruefen`) : nur ein Mensch · führt der Server · nur Vorschlag · nach deinem Ja · erst ankündigen · macht Josan allein.
+- **14.6** : ce que chaque geste a le droit de faire MAINTENANT, par la règle des gestes de la V2 appliquée aux leviers (`host/entscheidung1221.js#planspielTor` : inventaire `autopilotRessourcen/inventar.js` + gestes humains « aufgabe », « tausch_umsetzen » ; le contrat V2 §1 interdit d'importer le dossier d'exécution hors V2) : nur ein Mensch · führt der Server · nur Vorschlag · nach deinem Ja · erst ankündigen · macht Josan allein.
 - **Dossier öffnen** : le niveau « Dossier » existant (Entscheidung anlegen, Vorprüfung, Ausführung und Lebenszyklus) s'ouvre directement depuis la ville.
 - **14.2–14.4** : le cycle de vie (Entwurf → Vorprüfung → Entschieden → kurz vor dem Ausführen geprüft → ausgeführt / teilweise wieder aufgenommen → Ergebnis gemessen). **14.5** : la Stufe observée pour Planung, Ressourcen, LN (lue ; sinon « nicht gelesen »). **14.7** : Handlung ≠ Ergebnis.
 

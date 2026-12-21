@@ -4,10 +4,10 @@
 //   · 14.1 / 14.2 : le dossier de décision et son cycle de vie (Entwurf → Vorprüfung → Entschieden → kurz vor dem Ausführen
 //     geprüft → ausgeführt / teilweise → Ergebnis gemessen) ; le dossier lui-même est l'écran V2 existant (niveau « Dossier »).
 //   · 14.3 / 14.4 : la validation juste avant application et la reprise d'une opération partielle sont dites à chaque levier.
-//   · 14.5 / 14.6 : pour chaque levier, ce que le geste a le droit de faire MAINTENANT (torPruefen de la V2, injecté) et le
+//   · 14.5 / 14.6 : pour chaque levier, ce que le geste a le droit de faire MAINTENANT (règle des gestes, injectée) et le
 //     niveau d'autonomie observé du domaine.
 //   · 14.7 : action ≠ résultat — un levier fait n'est un résultat que quand l'Einsatzzusage redevient « bereit ».
-//  MODULE PUR : aucun import, aucune écriture ; `tor` (v2/ausfuehrung/tore.js#torPruefen) et les lectures sont injectés.
+//  MODULE PUR : aucun import, aucune écriture ; `tor` (host/entscheidung1221.js#planspielTor) et les lectures sont injectés.
 // ============================================================
 
 export const ENTSCHEIDUNG_SCHALTER = "planspiel:konzept_entscheidung_1221";

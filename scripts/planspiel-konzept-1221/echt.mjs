@@ -5,7 +5,7 @@
 //  + les clés AN de la prod (fichier « une clé par ligne », docs/plan-1217/CLES-AN-PROD.txt du bus) + la clé du paquet quand AN.
 //  Toute requête hors 127.0.0.1 / faux hôte est coupée. Aucune vraie base, aucun réseau.
 //  Usage : node scripts/planspiel-konzept-1221/echt.mjs --cles <CLES-AN-PROD.txt> --schalter <clé> --pruefung <module.mjs>
-//          [--dist <dir>] [--basis-dist <dir prod>] [--neu-bauen] [--tz Europe/Berlin] [--json sortie.json]
+//          [--dist <dir>] [--basis-dist <dir prod>] [--neu-bauen] [--tz Europe/Berlin] [--json sortie.json] [--dazu clé1,clé2]
 //   --pruefung : module qui exporte `async function pruefen(page, { an, drole, breite })` → { ok, zeilen[] } (le contenu du paquet).
 //   --basis-dist : un build de la PROD ; clé AUS, le texte de chaque fiche et de chaque question doit être le même qu'en prod.
 // ============================================================
@@ -57,7 +57,8 @@ const { db } = await weltBauen({ log: (s) => log("[welt] " + s), lesetuer: LESET
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
 const PROD = fs.readFileSync(CLES, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-const BASIS = { ...welt0, ...Object.fromEntries(PROD.map((k) => [k, "an"])) };
+const DAZU = String(arg("dazu", "")).split(",").map((k) => k.trim()).filter(Boolean);   // clés allumées avec le paquet (AUS comme AN : la base du paquet)
+const BASIS = { ...welt0, ...Object.fromEntries(PROD.map((k) => [k, "an"])), ...Object.fromEntries(DAZU.map((k) => [k, "an"])) };
 delete BASIS[SCHALTER];
 log(`carte : ${Object.keys(BASIS).length} clés (prod AN : ${PROD.length})`);
 const karte = async (an) => { await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify({ ...BASIS, ...(an ? { [SCHALTER]: "an" } : {}) })]); };
@@ -118,7 +119,7 @@ async function sitzung(APP, drole, breite, an) {
 
 const ERG = [];
 const LAEUFE_ALLE = [["chefin", 1280, false], ["chefin", 1280, true], ["chefin", 390, true], ["einsatzleiter", 390, true], ["verwaltung", 1280, true]];
-const LAEUFE = flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
+const LAEUFE = flag("nur-an") ? LAEUFE_ALLE.slice(1, 2) : flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
 const ich = await serve(DIST);
 for (const [drole, breite, an] of LAEUFE) {
   await karte(an);

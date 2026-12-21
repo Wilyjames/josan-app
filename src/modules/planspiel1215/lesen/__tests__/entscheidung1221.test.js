@@ -1,11 +1,11 @@
 // ============================================================
 //  PLANSPIEL · KONZEPT-ENTSCHEIDUNG P2 — lesen/entscheidung1221.js (concept V2 ch. 14). Lecteur pur, données INVENTÉES ;
-//  la règle des gestes est la VRAIE (v2/ausfuehrung/tore.js#torPruefen), injectée comme par l'hôte.
+//  la règle des gestes est celle de l'hôte (planspielTor : inventaire des gestes + gestes humains de la V2), injectée comme par l'hôte.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { lesenEntscheidung1221, hebelAus, stufenNormal, stufeSatz, LEBENSZYKLUS, ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID } from "../entscheidung1221.js";
 import { engagementsAus } from "../engagement1221.js";
-import { torPruefen } from "../../../v2/ausfuehrung/tore.js";
+import { planspielTor as torPruefen } from "../../host/entscheidung1221.js";
 
 const posten = (o) => ({ iso: "2026-12-17", baustelle: "Probestrecke Nord", block: 0, von: "22:00", bis: "06:00", stunden: 8, funktion: "SAKRA", besetzt: true, bestaetigt: true, ...o });
 const ENG = { engagements: engagementsAus([posten({ besetzt: false, bestaetigt: false, funktion: "Sipo" }), posten({ bestaetigt: false }), posten({ baustelle: "Probestrecke Süd" })], { heute: "2026-12-16" }) };
