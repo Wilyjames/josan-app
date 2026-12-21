@@ -1,0 +1,20 @@
+# L7 P-V2-QUARTIERE-TEAM — résultat par partie (K-PS-QUARTIERE, compte 3, 21.12.2026, ordre n°138)
+
+Carte : `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0). Branche du lot : `c3/planspiel-quartiere-team-1221`, partie de la prod 173df27d63, prod 5dbcd8167e fusionnée en avant.
+Clé : `planspiel:v2_quartiere_team_1221`, livrée AUS (fiche `docs/schalter/planspiel-v2-quartiere-team-1221.md`, 1 ligne `src/modules/v2/pilot/plan.js`). Profil : qui ouvre « Quartiere » (bureau) ; postes et ressources avec le droit Plan / du domaine.
+Captures 390 : `docs/plan-1217/compte3/captures-planspiel-quartiere-team-1221/` (banc `scripts/planspiel-lots-1221/lot-390.mjs --lot=quartiere-team`, scène de la carte + état INVENTÉ des bancs V2 `?stand=echt` : KW 51/2026, personnes « Person MA-0x »).
+
+| § | Partie | Résultat | Chemin dans le Planspiel (clé AN) | Clés dont la partie dépend (les siennes, inchangées) | Captures |
+|---|---|---|---|---|---|
+| 3.2 | Cinq raisons (essais 2 et 3 : équipe simultanée, nuitées) | **FAISABLE** | Planspiel › en-tête › « Quartiere » › bouton « Team · Posten · Ressourcen ↓ » › « Neue Baustelle: Team, Termin, Nächte » : choisir les personnes → jours communs à toute l'équipe, Std. prêtes sur Std. demandées, nuits-personnes | concept:v2_team_ecran_1219 (état en prod non lu), concept:v2_team_unterkunft_1219 (AN, ordre n°109), concept:v2_echte_daten_1217 ; droit Plan | nachher-3.2-7.2-team, nachher-3.2-naechte |
+| 7.2 | Construction d'une solution (une équipe) | **FAISABLE** | même carte : équipe choisie, date fixe ou négociable, jours indissociables, Std. par jour → « équipe complète oui/non », premier manque | idem | nachher-3.2-7.2-team |
+| 7.6 | Preuve qu'une équipe existe (besoin par poste, priorité contractuelle) | **FAISABLE** | « Quartiere » › « Posten nach vertraglicher Priorität » : chaque poste de la semaine (fonction · Platz, Schicht) rangé par priorité | concept:v2_vertrag_prioritaet_1220 (AN, ordre n°135) ; droit Plan. L'app ne lit encore aucun Auftrag avec priorité : chaque poste dit « Vertragliche Priorität nicht hinterlegt » (vrai, rien d'inventé) | nachher-7.6-posten |
+| 7.8 | Logement, matériel, mobilité (lit, matériel, véhicule, double retrait) | **FAISABLE** | « Quartiere » › « Bett, Material, Fahrzeug je Schicht » (verdict de chaque domaine par Schicht) › « Doppelt entnommen oder belegt » | concept:v2_ressourcen_1216 (AN) ; droits Unterkunft / Material / Fuhrpark (sinon « nicht freigegeben ») | nachher-7.8-ressourcen |
+
+Écarts déclarés :
+1. La carte « Neue Baustelle » montrait déjà les nuits (§3.2) dans Mein Zwilling ; elle est montée TELLE QUELLE (mêmes clés, mêmes droits, mêmes noms : le bureau voit les noms, comme dans Mein Zwilling). Les parties ② et ③, elles, n'affichent aucun nom (fonctions, jours, Baustellen).
+2. La carte affiche le prix simulé par nuit (décision D3) : dans les captures seulement, la ligne qui porte un montant est remplacée par « Betrag in der Aufnahme ausgeblendet » (règle : aucun montant dans les captures ni dans texte.json).
+3. Scène : Unterkünfte, Material et Fahrzeuge ne sont pas servis → la capture 7.8 montre « nicht geprüft (… nicht gelesen) » ; le banc prouve les verdicts et le double retrait sur données inventées (BETT_DOPPELT, MAT_DOPPELT…).
+4. Banc `v2/pilot/__tests__/pilot-173-174.test.js` : la liste exacte `HORS_V2` reçoit la fiche de la clé (comme L6) — à la fusion avec L6, unir les deux entrées (conflit d'une ligne).
+5. Résultats écrits dans ce fichier, pas dans la carte.
+6. Bancs à liste exacte : le calcul et la vue V2 sont dans `src/modules/v2/ansicht/planspiel1221/` (quartiereTeam.js, QuartiereTeamBlock.jsx) pour que le Planspiel ne lise la V2 que par un écran (lot6-konvergenz) ; `src/modules/v2/zeit/__tests__/zeit.test.js` V2_HOSTS nomme l'hôte neuf (host/quartiereTeamTor1221.jsx → ansicht/planspiel1221/QuartiereTeamBlock.jsx) et une cible de plus pour host/innenMotor.jsx (ansicht/planspiel1221/quartiereTeam.js) — même voie que les « CORRIGÉ-BANC inter-lots » de cette liste.

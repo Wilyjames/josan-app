@@ -13,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
 import { innenMeldungenAn, sitzungsWer } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : rien)
 import { InnenSchicht } from "./innenSchicht.jsx";
+import { quartiereTeamAn } from "./quartiereTeamTor1221.jsx";   // L7 P-V2-QUARTIERE-TEAM 1221 (planspiel:v2_quartiere_team_1221, AUS : rien n'est chargé ni lu)
 import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
@@ -134,7 +135,11 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       let L = null; try { L = await montageLeser.quartiere(); } catch { return { art: "fehler", domaene: "quartiere" }; }
       let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
       const woche = app.zeit && typeof app.zeit.montag === "string" ? app.zeit.montag : null;   // ZEIT 1218 : la semaine de la ville (AUS : app.zeit absent)
-      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L }));
+      const r = await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L });
+      if (quartiereTeamAn(an)) {   // L7 1221 : + le bloc « Team, Posten, Ressourcen » (le même calcul de la semaine, en cache) ; AUS : r tel quel
+        try { const T = await import("../../v2/ansicht/planspiel1221/quartiereTeam.js"); return gelesenUm(T.quartiereTeamDazu(r, { an, lauf: T.laufDerWoche({ stand: L.stand, laufen: L.laufen, montag: L.montag, woche, heute }), rechte })); } catch { /* r tel quel */ }
+      }
+      return gelesenUm(r);
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
