@@ -5063,3 +5063,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Pas de nouvel ordre après n°154.
 - K-N137-RAFRAICHIR : innen-real poussée (d68a68e1ac) et rouges-cles-ef poussée (971745ea1f) ; Wochenplan : générés en cours de régénération. Rendu attendu.
 - K-PS-HOTES : au travail (L2 puis L6 en cours) ; aucune branche poussée pour l'instant.
+
+### C3 10:46Z
+- 3 PRÊT des attendus n°152 : Wochenplan fc1e3b1e15, intérieurs réels d68a68e1ac, stufe-v1 971745ea1f (sans conflit avec 07b6967310).
+- K-PS-HOTES : rendu L2 b5907cd896 refusé par lot_fini (clé sans fiche docs/schalter). Fiche demandée, avec fusion de 07b6967310 ; même chose pour les lots suivants.

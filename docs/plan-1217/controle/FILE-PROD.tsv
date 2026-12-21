@@ -707,3 +707,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T09:31Z	c3/planspiel-pilot-pult-fix-1221	3abeb1129c	K-PS-FIX-PROD	C3	CONTROLE-OK	-	-	base 01fc82defa (8 commits)
 2026-12-21T09:31Z	c3/planspiel-fiche-vertrag-fix-1221	a4868db002	K-PS-FIX-PROD	C3	CONTROLE-OK	-	-	base 01fc82defa (8 commits)
 2026-12-21T09:46Z	reprise/c2-hotfix-h59-1221	07b6967310	COORD2	C3	CONTROLE-OK	-	-	base 01fc82defa (17 commits)
+2026-12-21T10:39Z	c3/wochenplan-oben-1220	fc1e3b1e15	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	fix:wochenplan_assistent_oben_1220	base 01fc82defa (2 commits)
+2026-12-21T10:39Z	c3/innen-real-1220	d68a68e1ac	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	-	base 01fc82defa (6 commits)
+2026-12-21T10:39Z	c3/rouges-cles-ef-1221	971745ea1f	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	-	base 01fc82defa (2 commits)

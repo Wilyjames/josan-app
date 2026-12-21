@@ -435,3 +435,6 @@ c3/planspiel-pilot-pult-fix-1221	3abeb1129c	prod (correctif L11 ; zeit.test.js)	
 c3/planspiel-fiche-vertrag-fix-1221	a4868db002	prod (correctif L13 ; zeit.test.js ; avec L11 : 0 ligne)	n°146
 c3/planspiel-pilot-pult-fix-1221	3abeb1129c	prod (correctif L11)	n°154
 c3/planspiel-fiche-vertrag-fix-1221	a4868db002	prod (correctif L13)	n°154
+c3/wochenplan-oben-1220	fc1e3b1e15	prod (n°137 Wochenplan ; clé AUS ; remplace 05450dae4e)	n°152
+c3/innen-real-1220	d68a68e1ac	prod (n°137 intérieurs ; clé déjà AN ; remplace 11d4044db9)	n°152
+c3/rouges-cles-ef-1221	971745ea1f	prod (banc stufe-v1 ; remplace 3d033c3f22)	n°152

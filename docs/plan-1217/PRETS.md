@@ -1576,3 +1576,11 @@
   - Rechenzeit FAISABLE ; Vertragsprüfung et Neu gerechnet BLOQUÉ (« nicht verfügbar »).
   - Bancs UTC et Berlin : fiche-vertrag-1221, R33, pilot-173-174 verts ; voisins : 0 nouveau rouge.
   - L11 + L13 ensemble (essai local de la fenêtre) : zeit.test.js 34/34 vert, UTC et Berlin. Fusion des deux sans conflit.
+- 10:45Z PRÊT HOTFIX c3/wochenplan-oben-1220 fc1e3b1e15 (K-N137-RAFRAICHIR, n°137 Planungsassistent en haut + pastille ; fix:wochenplan_assistent_oben_1220 AUS) — base 01fc82defa, sans conflit avec la prod 07b6967310, CONTROLE-OK, 0 épinglé. Remplace 05450dae4e.
+  - Conflits sur les 2 générés (fichenIndex, schalterManifest), régénérés par leurs scripts, --pruefen 0.
+  - AUS : rendu identique à l'octet à la prod (390 et 1280, Berlin et UTC). Bancs : assistent-oben-1220 12/12, wochenplan-v2-unten-1220 + browser 22/22, R33 24/24. Voisins : 0 nouveau rouge.
+  - Ajouts signalés par verif-pret : script de mesure seulement (serveur vite local, écriture des mesures), pas de code de l'appli.
+- 10:45Z PRÊT HOTFIX c3/innen-real-1220 d68a68e1ac (K-N137-RAFRAICHIR, n°137 intérieurs réels de domaine ; fix:innen_real_1220 déjà AN en prod : effet immédiat) — base 01fc82defa, sans conflit avec 07b6967310, CONTROLE-OK. Remplace 11d4044db9.
+  - Bancs innen 229/229 (dont innen-real 52/52), R33 vert ; voisins planspiel1215 : 0 nouveau rouge.
+- 10:45Z PRÊT c3/rouges-cles-ef-1221 971745ea1f (K-N137-RAFRAICHIR, n°138 E/F, banc stufe-v1) — base 01fc82defa, sans conflit avec 07b6967310, CONTROLE-OK. Remplace 3d033c3f22.
+  - stufe-v1 24/24 (prod 23/24) ; R33 vert ; voisins lib/vernetzung : 0 nouveau rouge.
