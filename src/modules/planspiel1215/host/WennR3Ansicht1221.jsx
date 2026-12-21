@@ -18,12 +18,6 @@ import { V2Szenarien, V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";
 import { V2Vergleich } from "../../v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "../../v2/ansicht/V2Krise.jsx";
 import { KatalogVergleich } from "../../v2/ansicht/selbst/KatalogVergleich.jsx";
-import { v2EchteDatenAn } from "../../v2/anschluss/schalter.js";
-import { kopieGesperrt } from "../../v2/anschluss/OhneKopie.jsx";
-import { v2SichtbarFuerIch, V2_ECRAN_KRISE, V2_ECRAN_VERGLEICH } from "../../v2/ansicht/schalter.js";
-import { v2SzenarienAn, v2ModiAn, v2ZwillingReelAn } from "../../v2/ansicht/zwilling/schalter.js";
-import { v2SzenarienEchtAn } from "../../v2/ansicht/szenarienEcht/schalter.js";
-import { katalogeVergleichAn } from "../../v2/ansicht/selbst/katalogVergleichSchalter.js";
 import { TEILE, AUS_TEXT, schalterStand } from "./wennR3Modell1221.js";
 
 const CSS = `
@@ -34,15 +28,21 @@ const CSS = `
 .ps1215 .pwr-teil [data-nicht-gelesen]{font-style:italic}
 .ps1215 .pwr-schalter{display:flex;flex-wrap:wrap;gap:.25rem .75rem;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);color:var(--leise,#8799AC)}
 .ps1215 .pwr-schalter b{color:var(--tinte,#F2F7FA);font-weight:600}
+.ps1215 .pwr-bild:empty::after{content:"Für dieses Profil ausgeschaltet.";font-style:italic;font-size:var(--fs-md);color:var(--leise,#8799AC)}
 `;
 
-/** Ce que chaque écran monté rend : true = l'écran s'affiche (sa clé et sa porte de profil le laissent passer). */
+// UNE porte vers la V2 : les quatre écrans ci-dessus, rien d'autre (garde zeit.test V2_HOSTS). Les clés sont LUES par leur nom
+// (lib/schalterKarte.js, la même carte que les écrans) ; la porte de profil d'un écran (v2SichtbarFuerIch, Organisation) reste
+// dans l'écran : clé AN mais profil fermé → l'écran ne rend rien et le cadre vide le dit (CSS :empty, « für dieses Profil aus »).
+const ECHT = "concept:v2_echte_daten_1217";
+const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
+/** Ce que la clé de chaque écran laisse passer (mêmes conditions que l'écran lui-même, sans sa porte de profil). */
 const SICHTBAR = Object.freeze({
-  szenarien: () => v2SzenarienEchtAn() || v2SzenarienAn(),
-  vergleich: () => v2SichtbarFuerIch(V2_ECRAN_VERGLEICH) === true,
-  krise: () => v2SichtbarFuerIch(V2_ECRAN_KRISE) === true,
-  modi: () => v2ModiAn() && (!kopieGesperrt() || v2ZwillingReelAn()),
-  kataloge: () => katalogeVergleichAn(),
+  szenarien: () => (an("concept:v2_szenarien_echt_1219") && an(ECHT)) || an("concept:v2_ecran_szenarien_1218"),
+  vergleich: () => an("concept:v2_ecran_vergleich_1217"),
+  krise: () => an("concept:v2_ecran_krise_1217"),
+  modi: () => an("concept:v2_ecran_modi_1218") && (!an(ECHT) || an("concept:v2_zwilling_reel_1219")),
+  kataloge: () => an("concept:v2_kataloge_vergleich_1220"),
 });
 const BILDSCHIRM = Object.freeze({
   szenarien: () => <V2Szenarien />,
@@ -54,7 +54,7 @@ const BILDSCHIRM = Object.freeze({
 const sicher = (f) => { try { return f() === true; } catch { return false; } };
 
 export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurueck, aktionen = null }) {
-  const echt = sicher(() => v2EchteDatenAn());
+  const echt = an(ECHT);
   const titel = (innen && innen.titel) || "Probe · Was wäre, wenn?";
   return (
     <div className="pwr" data-planspiel-wenn-r3="" data-daten={echt ? "echt" : "kopie"}>
@@ -85,7 +85,7 @@ export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurue
             <ul className="pwr-schalter" aria-label="Schalter">
               {st.map((s) => <li key={s.key} data-schalter={s.key} data-an={s.an ? "an" : "aus"}>{s.wort}: <b>{s.an ? "an" : "aus"}</b></li>)}
             </ul>
-            {zeigt ? BILDSCHIRM[t.id](innen) : <p className="v2e-leise" data-nicht-gelesen="" data-karte={t.id}>{t.titel}: {AUS_TEXT}</p>}
+            {zeigt ? <div className="pwr-bild" data-bild={t.id}>{BILDSCHIRM[t.id](innen)}</div> : <p className="v2e-leise" data-nicht-gelesen="" data-karte={t.id}>{t.titel}: {AUS_TEXT}</p>}
           </section>
         );
       })}
