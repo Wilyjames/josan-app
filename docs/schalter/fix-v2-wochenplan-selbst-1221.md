@@ -25,7 +25,7 @@ laissait le Wochenplan « nicht gelesen » avec la raison « bitte die Woche öf
   jour + 11 jours, projeté par `planProjizieren`), déposé comme part (`vertretungsplan`) ; refus du serveur (leitung seule) ou
   échec → rien, « nicht gelesen » ;
 - étape 3 : la **porte de confirmation** (`v2BestaetigungLaden`) — l'app la charge au démarrage, mais le résultat « porte chargée »
-  (appTor `bestaetigungsTorGeladen`, lu par `quote/quoteEcht.js`) n'était posé que par la page de confirmation : il est posé
+  (appTor `bestaetigungsTorGeladen`, lu par `quote/quoteEcht.js`) n'était posé que par la page de confirmation : la V2 le pose
   (porte déjà chargée) ou la porte est lue par le chemin de l'app (`bestaetigungRepository.list` de la semaine du jour), AVANT
   le dépôt ; la Lage (V2LageVoll) relit la garde à chaque relais. « Bestätigung » est mesurée sans ouvrir la confirmation ;
   échec → « nicht gelesen », jamais 100 % ;

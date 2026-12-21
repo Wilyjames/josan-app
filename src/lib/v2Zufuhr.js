@@ -86,18 +86,18 @@ export function v2VertretungLaden() {
 /** fix:v2_wochenplan_selbst_1221 (étape 3) — LA PORTE DE CONFIRMATION, pour que « Bestätigung » soit mesurée sans ouvrir la page
  *  de confirmation. Le résultat « porte chargée » (appTor `bestaetigungsTorGeladen`, lu par v2/ansicht/quote/quoteEcht.js) n'était
  *  posé que par `bestaetigungRepository.list` (page de confirmation) ; l'app charge pourtant la porte au démarrage
- *  (legacy/App.jsx setBestaetigungsTor). Porte déjà chargée (woche.bestaetigungsTorLesen) → le résultat est posé ; sinon, le
- *  chemin de l'app : `bestaetigungRepository.list(tag)` (lecture de conf/conf2, pose la porte et le résultat ; rien n'est écrit).
- *  → true si la porte est chargée ; échec → false (Bestätigung reste « nicht gelesen », jamais 100 %). */
+ *  (legacy/App.jsx setBestaetigungsTor). Porte déjà chargée (woche.bestaetigungsTorLesen) → true ; sinon, le chemin de l'app :
+ *  `bestaetigungRepository.list(tag)` (lecture de conf/conf2, pose la porte et le résultat ; rien n'est écrit). → true si la
+ *  porte est chargée — la V2 (anschluss/wocheSelbst1221.js) pose alors le résultat dans sa porte ; échec → false (Bestätigung
+ *  reste « nicht gelesen », jamais 100 %). Aucun import de la V2 ici (banc zeit : hôtes nommés). */
 export function v2BestaetigungLaden(weekTag) {
-  return Promise.all([import("./woche.js"), import("../modules/v2/kern/appTor.js")])
-    .then(async ([wo, tor]) => {
-      if (tor.appTorTeil("bestaetigungsTorGeladen") === true) return true;
-      if (wo.bestaetigungsTorLesen() != null) { tor.appTorSetzen({ bestaetigungsTorGeladen: true }); return true; }
+  return import("./woche.js")
+    .then(async (wo) => {
+      if (wo.bestaetigungsTorLesen() != null) return true;
       if (!weekTag) return false;
       const { bestaetigungRepository } = await import("../modules/bestaetigung/repository.js");
       await bestaetigungRepository.list(weekTag);
-      return tor.appTorTeil("bestaetigungsTorGeladen") === true;
+      return wo.bestaetigungsTorLesen() != null;
     })
     .catch(() => false);
 }

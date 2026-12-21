@@ -19,7 +19,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { appStand, appStandMelden, appStandTeilMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
-import { appTorTeil } from "../kern/appTor.js";
+import { appTorTeil, appTorSetzen } from "../kern/appTor.js";
 import { aktuellerLeser } from "./sicht.js";
 
 export const V2_WOCHE_SELBST = "fix:v2_wochenplan_selbst_1221";
@@ -61,7 +61,7 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
       .then((m) => (m && typeof m.v2WocheLaden === "function" ? Promise.resolve(m.v2WocheLaden()).then((p) => ({ m, p })) : { m, p: null }))
       .then(({ m, p }) => {
         // étape 3 : la porte de confirmation (Bestätigung mesurée) — AVANT le dépôt, pour que l'écran réveillé la voie déjà
-        const b = p && m && typeof m.v2BestaetigungLaden === "function" ? Promise.resolve(m.v2BestaetigungLaden(p.week && p.week.tag ? p.week.tag : null)).catch(() => false) : false;
+        const b = p && m && typeof m.v2BestaetigungLaden === "function" ? Promise.resolve(m.v2BestaetigungLaden(p.week && p.week.tag ? p.week.tag : null)).then((ja) => { if (ja === true) appTorSetzen({ bestaetigungsTorGeladen: true }); }, () => false) : false;
         return Promise.resolve(b).then(() => ({ m, p }));
       })
       .then(({ m, p }) => {

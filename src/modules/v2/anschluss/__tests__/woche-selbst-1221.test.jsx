@@ -17,7 +17,7 @@ import { appStand, appStandMelden, _appStandLeeren } from "../appStand.js";
 import { wocheSelbstMelden, wocheSelbstAn, wocheSelbstAnstossen, _wocheSelbstLeeren, V2_WOCHE_SELBST } from "../wocheSelbst1221.js";
 import { V2_SELBST_LESEN, _selbstLeeren } from "../selbstLesen.js";
 import { _zusatzLeeren } from "../zusatz.js";
-import { appTorSetzen, _appTorLeeren } from "../../kern/appTor.js";
+import { appTorSetzen, appTorTeil, _appTorLeeren } from "../../kern/appTor.js";
 import { QuellenBand } from "../QuellenBand.jsx";
 import { V2LageVoll } from "../../ansicht/lage/V2LageVoll.jsx";
 import { echtStand } from "./_echtWelt.js";
@@ -187,11 +187,13 @@ describe("④ le déclenchement par la porte v2Zufuhr", () => {
     await wocheSelbstAnstossen({ sofort: true });
     expect(ordre).toEqual([["tor", p0.week.tag, null]]);
     expect(appStand().weeks).toBe(p0.weeks);
+    expect(appTorTeil("bestaetigungsTorGeladen")).toBe(true);   // la V2 pose le résultat dans sa porte
   });
   it("étape 3 · porte de confirmation en échec : le Wochenplan est quand même déposé", async () => {
     an(); alsProfil("einsatzleiter");
     appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => appP(), v2BestaetigungLaden: async () => { throw new Error("x"); } }) });
     expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
+    expect(appTorTeil("bestaetigungsTorGeladen")).toBe(null);
   });
   it("le module V2 n'importe ni woche.js ni la paie ; QuellenBand déclenche dans useAppStand", () => {
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/wocheSelbst1221.js"), "utf8");
