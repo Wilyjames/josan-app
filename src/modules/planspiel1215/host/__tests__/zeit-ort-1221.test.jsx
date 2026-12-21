@@ -6,6 +6,8 @@
 //   ③ la vue : les parties (§2.3, §13.2, §13.4, §13.5, §13.6, §16.8) présentes, en mots du Chef ; §13.x BLOQUÉ (V2_HOSTS gelé,
 //      n°146) → « nicht verfügbar », aucun chiffre inventé ; §2.3 et §16.8 = la V2 vivante (zeitOrt1221.gen.json, --pruefen 0) ;
 //      aucun fichier du lot hors v2 n'importe la V2 ; aucun ✓.
+//   ④ HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l3_ecrans_v2_1221 AUS = ③ à l'octet, aucun
+//      module V2 chargé ; AN = §13.2/§13.4/§13.5 l'écran Zeit V2 (ZeitAnsicht) et ses cartes, §13.6 Folgewoche / Variante.
 //  Lancé en UTC et en Europe/Berlin (TZ=… npx vitest run …). DONNÉES : aucune (rien n'est lu dans ce banc).
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -112,7 +114,9 @@ describe("③ la vue : six parties, rien d'inventé", () => {
     const { zeitOrtDaten } = await import("../../../../../scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs");
     const GEN = JSON.parse(fs.readFileSync(new URL("../zeitOrt1221.gen.json", import.meta.url), "utf8"));
     expect(GEN).toEqual(zeitOrtDaten());
-    for (const f of ["ZeitOrtAnsicht1221.jsx", "zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    for (const f of ["zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit — AUCUN import statique de la V2, des import() seulement (④)
+    expect(fs.readFileSync(new URL("../ZeitOrtAnsicht1221.jsx", import.meta.url), "utf8")).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
   });
   it("§16.8 : la décision du moteur seulement avec fix:v2_neubewerten_einheit_1220 AN", async () => {
     const aus = await malen({ [ZEIT_ORT_SCHALTER]: "an" });
@@ -141,6 +145,43 @@ describe("③ la vue : six parties, rien d'inventé", () => {
       const src = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
+    }
+  });
+});
+
+describe("④ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l3_ecrans_v2_1221";
+  const malen = async (karte) => { setzen(karte); const { default: V } = await Z.zeitort(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Zeit" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zeit" }], onZiel() {}, onZurueck() {} })); };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", async () => {
+    const V = await import("../ZeitOrtAnsicht1221.jsx");
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(V.ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(V.ecransV2An((k) => k === FIX)).toBe(true);
+    for (const an of [() => false, () => "an", () => { throw new Error("x"); }]) expect(V.ecransV2An(an)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === FIX)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé ; même HTML avant et après un chargement (« nicht verfügbar »)", async () => {
+    const V = await import("../ZeitOrtAnsicht1221.jsx");
+    const karten = [{ [ZEIT_ORT_SCHALTER]: "an" }, { [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an" }, { [ZEIT_ORT_SCHALTER]: "an", [EINHEIT]: "an" }];
+    const vor = []; for (const k of karten) vor.push(await malen(k));
+    expect(V.ecransV2Stand()).toBeNull();
+    for (const h of vor) { expect(h).toContain(": nicht verfügbar"); expect(h).not.toContain("data-v2-laedt"); }
+    await V.ecransV2Laden();
+    const nach = []; for (const k of karten) nach.push(await malen(k));
+    expect(nach).toEqual(vor);
+  });
+  it("AN : §13.2/§13.4/§13.5 → l'écran Zeit V2 monté ; §13.6 → ses cartes ; plus de « nicht verfügbar », aucun ✓", async () => {
+    const V = await import("../ZeitOrtAnsicht1221.jsx");
+    await V.ecransV2Laden();
+    for (const karte of [{ [ZEIT_ORT_SCHALTER]: "an", [FIX]: "an" }, { [ZEIT_ORT_SCHALTER]: "an", [FIX]: "an", [ECHT]: "an" }]) {
+      const h = await malen(karte);
+      expect(h).not.toContain("nicht verfügbar");
+      expect(h).not.toContain("data-v2-laedt");
+      const t13 = h.slice(h.indexOf('data-teil="13.2-13.4-13.5"'), h.indexOf('data-teil="13.6"'));
+      expect(t13.length).toBeGreaterThan(1500);   // l'écran ZeitAnsicht rendu dans la partie
+      for (const k of ["13.6-folgewoche", "13.6-variante"]) expect(h).toMatch(new RegExp(`data-karte="${k}">[^<]*: nicht gelesen · Lesung aus<|data-v2`));
+      expect(h).not.toMatch(/✓|✔/);
+      expect(h).toContain("Deckung nicht gemessen");
     }
   });
 });
