@@ -110,7 +110,7 @@
       // ses lignes (« Ist nicht gelesen », « Lohn · nur sichtbar ») étaient dessinées hors de la pastille de 34 unités
       if (!I.name) { I.zeilen = []; return; }
       const n = +m[1], rk = A.lesen && A.lesen.regelkreis, ist = rk && (rk.eintraege || []).find((e) => e.id === `rk.ist.glied.${n}`), w = A.werte || {};
-      const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %` : null;
+      const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %${w.herkunft && w.herkunft[`soll.glied.${n}`] ? ` · ${w.herkunft[`soll.glied.${n}`]}` : ""}` : null;   // C2-PS-EING 1b : l'origine (AUS : w.herkunft absent)
       I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ist && ist.offen ? [[`+ ${ist.offen} offen`, ""]] : []), ...(ziel ? [[ziel, ""]] : [])];   // KORREKTUR 16.12 (audit 1 B2) : l'Ist prouvé du Leitstand, l'offen à part
       if (n === 6) I.zeilen = [["Lohn · nur sichtbar", ""]];
       return;
