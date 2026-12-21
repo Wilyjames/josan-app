@@ -5104,3 +5104,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 11:49Z
 - PRÊT vrais écrans L2 à L6 sur f79f809725 (d7add0e4d9, a90f023de0, 5785e311f6, 12d615b147, 690a65c803) : ils remplacent les suspendus.
 - K-ROUGE-IMPAKT : banc 6/6, vérification en cours.
+
+### C3 11:53Z
+- PRÊT HOTFIX ROUGE wochenplan-impakt cbea83d3eb (banc prouvé périmé, semaine inventée par vi.mock ; 3 rouges en prod disparus : ①, ② et ④).

@@ -1614,3 +1614,8 @@
   - L6 c3/planspiel-hotes-l6-1221 690a65c803 (fix:planspiel_l6_ecrans_v2_1221 AUS) : §1.3, §15.1, §15.2, §18.6.
   - Chacun : 1 entrée V2_HOSTS (cibles réellement importées), recette.test.js inchangé, zeit.test.js 34/34, R33 vert, AUS identique à l'octet.
   - Entre les 5 : conflits dans zeit.test.js (union des lignes V2_HOSTS) et dans les 2 générés (à refaire par leurs scripts après la fusion).
+- 11:52Z PRÊT HOTFIX ROUGE c3/rouge-wochenplan-impakt-1221 cbea83d3eb (K-ROUGE-IMPAKT, rouge préexistant wochenplan-impakt, n°155) — base f79f809725, CONTROLE-OK, 1 commit, 1 fichier : le banc seul, +40 lignes, 0 retirée. Aucun code de l'appli, pas de clé.
+  - Cause (banc PROUVÉ périmé, source : be5b6b196f1 et 9683a976dbf du 19.12, bouchon vite de la garde) : sous vitest, le module de semaine est remplacé par un bouchon neutre. Le banc chronométrait ce bouchon, d'où 3 parties rouges en prod : ①, ② et ④.
+  - Correction : vi.mock du module de semaine dans le banc (voie prévue par l'en-tête de la garde), avec une semaine modèle INVENTÉE. Aucun fichier de paie lu ni chargé. Seuil et assertions inchangés ; pas de .skip ni de .only. La garde n'est pas touchée.
+  - Après : 7/7 vert, 3 passes en UTC et 3 en Berlin (15×7 : AUS 56 à 66 ms, AN 3 ms ; 25×7 : AUS 193 à 210 ms, AN 5 ms).
+  - Bancs : assistent-oben-1220, wochenplan-v2-unten-1220 et R33 verts. Voisins : 0 nouveau rouge, textes identiques à la prod. wochenplan-v2-unten-1220-browser reste intermittent, comme en prod.
