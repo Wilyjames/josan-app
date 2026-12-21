@@ -14,6 +14,7 @@ import { lesenInnenKraftstoff as domaeneKraftstoff } from "../../lesen/innen/kra
 import { innenReal1220 } from "../innenReal1220.js";
 import { universModell } from "../../lesen/innen/ansicht/univers/universModell.js";
 import { UniversSeite, UNIVERS_CSS } from "../../lesen/innen/ansicht/univers/UniversAnsicht.jsx";
+import { ALLE } from "../../lesen/innen/ansicht/univers/__tests__/_nurBildFaelle.js";
 
 const ZIEL = path.resolve(__dirname, "../../../../../docs/plan-1217/compte3/captures-innen-real-1220");
 const SCHREIBEN = process.env.INNEN_REAL_CAPTURE === "1";
@@ -75,6 +76,20 @@ const FAELLE = [
     return `<div class="pu-huelle" data-nur-bild=""><style>${UNIVERS_CSS}</style>${renderToStaticMarkup(<UniversSeite modell={M} {...props(I, "Kraftstoff")} nurBild wahl={{ art: "objekt", item }} onWahl={() => {}} ficheZu={() => {}} />)}</div>`;
   } },
 ];
+
+// n°137 : chaque intérieur de DOMAINE dessiné (cas inventés des bancs univers), avant (AUS) / après (AN)
+async function domaene(F, karte) {
+  schalterLeserSetzen(() => karte);
+  const I = await innenReal1220(F.domaene, null, F.lesen(F.voll()), {}, { heute: HEUTE });
+  schalterLeserSetzen(() => karte);
+  const A = await ansichtFuer(F.domaene);
+  return renderToStaticMarkup(<A {...props(I, F.titel)} />);
+}
+for (const F of ALLE) {
+  if (F.domaene === "profil") continue;   // profil : cas ci-dessus (Kraftstoff, Einsatzleitung)
+  FAELLE.push({ name: `domaene-${F.domaene}-vorher-aus`, an: false, html: () => domaene(F, BASIS) });
+  FAELLE.push({ name: `domaene-${F.domaene}-nachher-an`, an: true, html: () => domaene(F, MIT_REAL) });
+}
 
 describe("captures 390 px", () => {
   for (const C of FAELLE) {
