@@ -25,7 +25,7 @@ describe("D9 · App.jsx l.4735 : une ligne, l'import seulement si matSeg", () =>
     const t = fs.readFileSync(path.join(WURZEL, "src/legacy/App.jsx"), "utf8");
     const zeilen = t.split("\n");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(zeilen[4734]).toBe(ZEILE);
+    expect(zeilen).toContain(ZEILE);   // 22.12 (C2-GARDES-RETRAIT-4, point 4) : la ligne, où qu'elle soit
     expect(t.split("matZiel.js").length - 1).toBe(1);
   });
 });

@@ -21,17 +21,17 @@ const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d i
 const readdirSync = __ohnePaie;
 
 const SRC = resolve(__dirname, "../../../..");
-const zeile = (p, n) => readFileSync(join(SRC, p), "utf8").split("\n")[n - 1];
+const lies = (p) => readFileSync(join(SRC, p), "utf8");   // 22.12 (C2-GARDES-RETRAIT-4, point 4) : motif dans le fichier, plus de numéro de ligne
 const ohne = (m) => { const x = { ...m }; delete x.robustheit; delete x.empfaenger; return x; };
 
 describe("concept 8.1 · 8.5 — sources des valeurs par défaut (ziel)", () => {
   it("Entscheider = Geschäftsführung (realZustand.js:86)", () => {
-    expect(zeile("modules/v2/ziel/lesen/realZustand.js", 86)).toMatch(/entscheider: "Geschäftsführung"/);
+    expect(lies("modules/v2/ziel/lesen/realZustand.js")).toMatch(/entscheider: "Geschäftsführung"/);
     expect(VOREINSTELLUNG.entscheider.wert).toBe("Geschäftsführung");
     expect(VOREINSTELLUNG.betraegeSehen.wert).toEqual(["Geschäftsführung"]);
   });
   it("Beispiel-Störung « eine Verstärkung sagt ab » (mandat.js:56)", () => {
-    expect(zeile("modules/v2/ziel/mandat.js", 56)).toMatch(/eine Verstärkung sagt ab/);
+    expect(lies("modules/v2/ziel/mandat.js")).toMatch(/eine Verstärkung sagt ab/);
   });
   it("Kostengrenze bleibt manuell (null, Freigabe)", () => {
     expect(VOREINSTELLUNG.kostenObergrenze.wert).toBeNull();

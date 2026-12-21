@@ -19,17 +19,17 @@ const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d i
 const readdirSync = __ohnePaie;
 
 const SRC = resolve(__dirname, "../../../..");
-const zeile = (p, n) => readFileSync(join(SRC, p), "utf8").split("\n")[n - 1];
+const lies = (p) => readFileSync(join(SRC, p), "utf8");   // 22.12 (C2-GARDES-RETRAIT-4, point 4) : motif dans le fichier, plus de numéro de ligne
 const plaene = (w) => Object.entries(PLAENE).map(([id, p]) => planBild(id, guenstigsterPlan(w, { ...p, optionen: OPTIONEN }), p.engagements));
 
 describe("concept 9.3 — source de la valeur par défaut (szenario)", () => {
   it("Referenz P0 = stresstest (krise.js:123)", () => {
-    expect(zeile("modules/v2/szenario/krise.js", 123)).toMatch(/referenz = "P0"/);
+    expect(lies("modules/v2/szenario/krise.js")).toMatch(/referenz = "P0"/);
     expect(VOREINSTELLUNG.referenz.wert).toBe("P0");
   });
   it("bereits gesetzt: Frist = Schichtbeginn (nachweis.js:64), wochenende = false (neueBaustelle.js:23)", () => {
-    expect(zeile("modules/v2/szenario/nachweis.js", 64)).toMatch(/: x\.segment\.von;/);
-    expect(zeile("modules/v2/szenario/neueBaustelle.js", 23)).toMatch(/wochenende = false/);
+    expect(lies("modules/v2/szenario/nachweis.js")).toMatch(/: x\.segment\.von;/);
+    expect(lies("modules/v2/szenario/neueBaustelle.js")).toMatch(/wochenende = false/);
   });
 });
 

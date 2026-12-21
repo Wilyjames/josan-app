@@ -22,23 +22,23 @@ const readdirSync = __ohnePaie;
 
 const SRC = resolve(__dirname, "../../../..");
 const lies = (p) => readFileSync(join(SRC, p), "utf8");
-const zeile = (p, n) => lies(p).split("\n")[n - 1];
+// 22.12 (C2-GARDES-RETRAIT-4, point 4) : motif dans le fichier, plus de numéro de ligne
 
 describe("concept 6.2 · 13.1 — sources des valeurs par défaut (modell)", () => {
   it("frisch ≤ 30 Min. = REGELKREIS_FRISCH_MIN (conceptReste/frische.js:22)", () => {
-    expect(zeile("modules/zwillingRegler/conceptReste/frische.js", 22)).toMatch(/REGELKREIS_FRISCH_MIN = 30;/);
+    expect(lies("modules/zwillingRegler/conceptReste/frische.js")).toMatch(/REGELKREIS_FRISCH_MIN = 30;/);
     expect(VOREINSTELLUNG.frischMin.wert).toBe(30);
   });
   it("veraltet ab 24 Std. = FRISCH_STUNDEN (stundenKette.js:115)", () => {
-    expect(zeile("modules/zwillingRegler/stundenKette.js", 115)).toMatch(/FRISCH_STUNDEN = 24;/);
+    expect(lies("modules/zwillingRegler/stundenKette.js")).toMatch(/FRISCH_STUNDEN = 24;/);
     expect(VOREINSTELLUNG.veraltetMin.wert).toBe(24 * 60);
   });
   it("Wiederkehr-Fenster 28 Tage = WIEDERKEHR_TAGE (koordination/logic.js:2396)", () => {
-    expect(zeile("modules/koordination/logic.js", 2396)).toMatch(/WIEDERKEHR_TAGE = 28;/);
+    expect(lies("modules/koordination/logic.js")).toMatch(/WIEDERKEHR_TAGE = 28;/);
     expect(VOREINSTELLUNG.wiederkehrFensterMin.wert).toBe(28 * 1440);
   });
   it("Vorbereitung 0 = Standard des Motors (ressourcen.js:103)", () => {
-    expect(zeile("modules/v2/modell/ressourcen.js", 103)).toMatch(/vorbereitungMin = 0/);
+    expect(lies("modules/v2/modell/ressourcen.js")).toMatch(/vorbereitungMin = 0/);
     expect(VOREINSTELLUNG.vorbereitungMin.wert).toBe(0);
   });
   it("jede Voreinstellung nennt ihre Quelle", () => {
