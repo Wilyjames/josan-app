@@ -26,7 +26,7 @@
 //  couverte par au moins une invalidation de ce domaine. Il attrapera donc
 //  aussi les divergences futures, pas seulement celle-ci.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // garde de paie retirée (C2-GARDES-RETRAIT-2, 21.12)   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
@@ -39,7 +39,6 @@ const lohnEcarte = (p) => { const r = path.relative(process.cwd(), p).replace(/\
 function fichiers(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
-    if (lohnEcarte(p)) return [];
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiers(p);
     return /\.jsx?$/.test(e.name) ? [p] : [];
   });
