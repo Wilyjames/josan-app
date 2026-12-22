@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import teil, { modell } from "../teil.js";
 import { PROFILE } from "../daten.js";
-import { funktionenLesen, modellFuer, quellenAus } from "../quellen1222.js";
+import { funktionenLesen, quellenAus } from "../quellen1222.js";
 import { probeStand } from "../../stunde/_probe.js";
 import { zielAus } from "../stadt.jsx";
 
@@ -29,9 +29,5 @@ describe("das Teil profile", () => {
     const L = { plan: vi.fn(async () => { throw new Error("x"); }), stamm: vi.fn(async () => ({ zuordnungen: [] })), namen: vi.fn(async () => ({})) };
     expect(await funktionenLesen({ profil: "lnb", heute: "2026-12-22", laden: L })).toEqual({ vertretungsplan: null, stamm: null, namen: null }); expect(L.plan).not.toHaveBeenCalled();
     const r = await funktionenLesen({ profil: "chefin", heute: "2026-12-22", laden: L }); expect(r.vertretungsplan).toBeNull(); expect(r.stamm).toEqual({ zuordnungen: [] }); expect(L.plan).toHaveBeenCalledWith({ von: "2026-12-22", bis: "2027-01-18" });
-  });
-  it("derselbe Stand, neu zusammengesetzt (standSammeln), rechnet das Modell nicht neu ; ein anderer Wert schon", () => {
-    const app = { _q: { katalog: { zeilen, vertretungen: [] } }, _heute: "2026-12-22" }, stand = probeStand(), k = (s) => ({ app, profil: "chefin", stand: s });
-    const m = modellFuer(k(stand)); expect(modellFuer(k({ ...stand }))).toBe(m); expect(modellFuer(k({ ...stand, neu: {} }))).not.toBe(m);
   });
 });

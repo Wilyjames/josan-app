@@ -69,13 +69,11 @@ export function quellenAus(app, { stand = null, karte = null } = {}) {
 
 // une fois par lecture, par état et par jeu : la scène se redessine souvent, le catalogue a 1535 lignes
 let merk = null;
-/** Le même état, refait par son appelant (standSammeln rend un objet neuf à chaque appel) : comparé champ par champ, comme bild/host.js. Sinon chaque étiquette de la ville recalculait tout le modèle. */
-export const gleicherStand = (a, b) => a === b || (!!a && !!b && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]));
 /** Le modèle complet pour le k du socle. `spiel` : { abwesend:[profils] }. */
 export function modellFuer(k, spiel = null, funktionen = null) {
   const app = k && k.app, q = app && app._q, stand = (k && k.stand) || null, profil = (k && k.zoom && k.zoom.stufe === "profil" && k.zoom.id) || (k && k.profil) || null;
   const schluessel = [q, schirmeVon(app), stand, spiel, funktionen, profil];
-  if (merk && merk.s.length === schluessel.length && merk.s.every((x, i) => (i === 2 ? gleicherStand(x, schluessel[i]) : x === schluessel[i]))) return merk.m;
+  if (merk && merk.s.length === schluessel.length && merk.s.every((x, i) => x === schluessel[i])) return merk.m;
   const quellen = { ...quellenAus(app, { stand }), ...(funktionen || {}), darfPlan: istLeitung(k && k.profil), namenErlaubt: darfNamen(k && k.profil) };
   const m = profileModell({ stand, quellen, profil, heute: (app && app._heute) || "", spiel });
   merk = { s: schluessel, m };
