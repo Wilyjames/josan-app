@@ -40,6 +40,19 @@ export function istVeralteterChunk(fehler) {
   );
 }
 
+/** 22.12.2026 (AU-7.7) — L'ÉCHEC QUI N'EST PAS UN FICHIER MANQUANT. Vite enveloppe AUSSI la suite d'un import
+ *  (`import("…").then((m) => m.lire())`) : un refus du serveur (« Keine Berechtigung … ») part alors en
+ *  `vite:preloadError`, et la page se rechargeait toute seule (QM, ville ouverte : la ville disparaissait).
+ *  Vrai seulement pour une réponse de l'app : un `Error` simple ou un objet d'erreur du serveur, avec un message qui
+ *  n'est pas celui d'un module ou d'un style. Les erreurs du moteur (SyntaxError, TypeError, ReferenceError : un mélange
+ *  de deux builds) et l'absence de détail gardent la règle d'avant. */
+export function istAntwortDerApp(fehler) {
+  if (!fehler || typeof fehler !== "object") return false;
+  const txt = String(fehler.message || "");
+  if (!txt || istVeralteterChunk(fehler) || /preload css|module/i.test(txt)) return false;
+  return !["SyntaxError", "TypeError", "ReferenceError"].includes(String(fehler.name || ""));
+}
+
 /** Délai minimal entre deux rechargements automatiques. */
 export const NEULADEN_ABSTAND_MS = 60_000;
 
