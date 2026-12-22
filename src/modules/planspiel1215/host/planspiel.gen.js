@@ -14908,6 +14908,8 @@ window.PL_KORREKTUR = (() => {
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
     [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
     [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  // PLAN 22.12 (planspiel:plan_konzept_1222, posé par l'hôte : PL_APP.plan1222) : le Chef dit « Regelkreis », « Soll », « Engpass » — ces mots restent ; AUS : traduits comme hier
+  const CHEF_WORT = VOKAB.map(([re]) => /Regelkreis|Soll|Engp/.test(re.source)), chefWorte = () => { const A = APP(); return !!A && A.plan1222 === true; };
   const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
   // KORREKTUR 16.12 (audit 4 §3.1) : les notes du chantier — chapitres de l'étude, numéros d'inventaire et de registre, « RPC »,
   // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
@@ -14926,7 +14928,7 @@ window.PL_KORREKTUR = (() => {
   }
   const wortSauber = (t) => {
     if (typeof t !== "string" || !t.trim()) return t;
-    const v = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    const chef = chefWorte(), v = VOKAB.reduce((x, [re, w], i) => (chef && CHEF_WORT[i] ? x : x.replace(re, w)), t);
     let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
     if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }
     if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }

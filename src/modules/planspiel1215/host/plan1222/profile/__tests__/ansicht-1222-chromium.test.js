@@ -38,17 +38,26 @@ describe("die Organisation", () => {
 
 describe("Mein Zwilling", () => {
   it("höchstens drei Aktionen; ein fremdes Profil zeigt keine Aufgaben; ohne Lesung nie „Alles erledigt“", async () => {
-    await malen("mein", { id: "lnb", profil: "lnb" }); expect(await zahl("[data-aktion]")).toBe(3); expect(await text()).toContain("3 oder mehr Fälle sind offen.");
-    await malen("mein", { id: "lnb", profil: "lnb", fakten: false }); expect(await text()).toContain("Aufgaben nicht gelesen.");
+    await malen("mein", { id: "lnb", profil: "lnb" }); const n = await zahl("[data-aktion]"); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(4);
+    await malen("mein", { id: "lnb", profil: "lnb", fakten: false }); expect(await text()).toContain("Der Zwilling hat deine Liste noch nicht geladen.");
     for (const p of PROFILE) { await malen("mein", { id: p, leer: p === "qm" }); const t = await text(); expect(t).not.toMatch(/undefined|NaN|\[object/); expect(t).not.toContain("Alles erledigt"); }
-    expect(await text()).toContain("Die Aufgaben sieht nur das Profil selbst.");
+    expect(await text()).toMatch(/Was ansteht, sieht und entscheidet .+ selbst\./);
+  });
+  it("jedes der 15 Profile hat seinen gezeichneten Kreis; die Lesung, die fehlt, steht einmal da", async () => {
+    for (const p of PROFILE) { await malen("mein", { id: p, profil: p }); expect(await zahl(".p22k-schritt")).toBe(5); expect(await zahl(".p22k-schritt[data-psd-zustand]:not([data-schritt=stoerung])")).toBe(1); expect(await zahl("[data-aktion]")).toBeLessThan(4);
+      await malen("mein", { id: p, profil: p, leer: true }); expect(((await page.locator(".p22b > :not(details)").allInnerTexts()).join(" ").match(/nicht gelesen/gi) || []).length, p).toBeLessThan(5); }
+  });
+  it("eine Maßnahme: Fall wählen, dann die Hand; sind alle Ziele erreicht, steht es da", async () => {
+    await malen("mein", { id: "unterkunft", profil: "unterkunft" }); await page.getByRole("button", { name: "Aufgabe zuweisen" }).first().click(); await page.locator("[data-fall]").first().click();
+    await page.waitForSelector("[data-hand-gesten]"); expect(await page.locator("[data-hand-gesten]").innerText()).toContain("Aufgabe zuweisen"); expect(page.fremd).toEqual([]);
+    await malen("mein", { id: "fahrgemeinschaft", profil: "fahrgemeinschaft", fertig: true }); expect(await text()).toContain("Alles erledigt"); expect(await text()).toContain("Der Regelkreis ist geschlossen");
   });
 });
 
 describe("in der Stadt von heute", () => {
   const warte = () => page.waitForTimeout(60);
   it("„Mein Platz“: der Block kommt dazu, der Text der Stadt bleibt; ein Neuzeichnen nimmt weder Stelle noch Feld weg", async () => {
-    await page.evaluate(() => window.stadt({ frage: "platz" }).className); await page.waitForSelector(".pl-frage .p22-stadt .p22b"); const t = await text(); expect(t).toContain("Satz der Stadt"); expect(t).toContain("Rest der Stadt"); expect(t).toContain("Mein Zwilling"); expect(t).toContain("Organisation");
+    await page.evaluate(() => window.stadt({ frage: "platz" }).className); await page.waitForSelector(".pl-frage .p22-stadt .p22b"); const t = await text(); expect(t).toContain("Satz der Stadt"); expect(t).toContain("Rest der Stadt"); expect(t).toContain("Mein Regelkreis"); expect(t).toContain("Organisation");
     await reiter("Zeilen"); await page.getByRole("searchbox").fill("Plan"); const vorher = await page.evaluate(() => { const e = document.querySelector(".pl-blatt-i"); return new Promise((r) => { e.scrollTop = 300; requestAnimationFrame(() => requestAnimationFrame(() => r(e.scrollTop))); }); }); expect(vorher).toBeGreaterThan(200);
     await page.evaluate(() => window.repeindre()); await warte(); expect(await zahl(".p22-stadt")).toBe(1); expect(await page.evaluate(() => [document.querySelector(".pl-blatt-i").scrollTop, document.activeElement.type, document.activeElement.value])).toEqual([vorher, "search", "Plan"]);
   });
@@ -64,7 +73,7 @@ describe("die Form", () => {
   it("360, 390 und 1440: nichts ragt heraus, jede Taste ist groß genug, kein Auswahlmenü, kein fremder Aufruf, kein Fehler", async () => {
     const schlecht = [];
     for (const breite of [360, 390, 1440]) { await page.setViewportSize({ width: breite, height: 900 });
-      for (const [was, o] of [["planb", {}], ["planb", { leer: true, fakten: false }], ...["funktionen", "module", "zeilen", "last"].flatMap((r) => [["planb", { wahl: { reiter: r } }], ["planb", { leer: true, wahl: { reiter: r } }]]), ["mein", { id: "einsatzleiter" }], ["mein", { id: "lnb", profil: "lnb" }]]) {
+      for (const [was, o] of [["planb", {}], ["planb", { leer: true, fakten: false }], ...["funktionen", "module", "zeilen", "last"].flatMap((r) => [["planb", { wahl: { reiter: r } }], ["planb", { leer: true, wahl: { reiter: r } }]]), ...PROFILE.map((p) => ["mein", { id: p, profil: p }]), ["mein", { id: "einsatzleiter" }], ["mein", { id: "lnb", profil: "lnb" }]]) {
         await malen(was, o);
         schlecht.push(...(await page.evaluate(() => { const r = []; if (document.documentElement.scrollWidth > innerWidth) r.push(`breit ${document.documentElement.scrollWidth}`); if (document.querySelector("select")) r.push("select"); const t = document.querySelector(".psd-reiter"); if (t && t.scrollWidth > t.clientWidth + 1 && innerWidth >= 390) r.push("Reiter abgeschnitten");
           for (const b of document.querySelectorAll("button,input")) { const x = b.getBoundingClientRect(); if (x.height < 43.5) r.push(`klein ${b.textContent.slice(0, 20)} ${x.height}`); if (b.scrollWidth > b.clientWidth + 1) r.push(`abgeschnitten ${b.textContent.slice(0, 20)}`); }

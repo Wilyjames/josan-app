@@ -64,7 +64,7 @@ export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel
     const eigene = einheit !== "h", roh1 = gelesen ? (eigene ? m.abstand : m.abstandStunden) : null, abstand = istZahl(roh1) ? roh1 : null;
     const v0 = verlustVon(stand, p), verlust = v0 === 0 && !gelesen ? null : v0;   // 0 sans mesure lue = « nicht gelesen », jamais un faux 0
     const anteil = e && istZahl(e.gewicht) && !(e.gewicht === 0 && !gelesen) ? e.gewicht : null;
-    const g = gelesen && e ? liste(stand.glieder).find((x) => liste1(e.glieder).includes(x.nr) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
+    const g = gelesen && e ? liste(stand.glieder).find((x) => (liste1(e.glieder).includes(x.nr) || (!liste1(e.glieder).length && !e.bedingung)) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
     const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null));
     const abw = zl.some((z) => z.stand === "abweichung"), bremst = !!engpass && haelt.some((h) => h.key === engpass);
     const zieleOk = zl.length > 0 && zl.every((z) => z.stand === "erreicht");

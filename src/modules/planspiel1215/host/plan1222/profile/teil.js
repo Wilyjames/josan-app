@@ -18,4 +18,4 @@ export function modell(k) {
 }
 /** Pose le plan B dans les panneaux de la ville (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*) ; appelé à chaque lecture. */
 export const montieren = (app) => import("./stadt.jsx").then((m) => m.stadtMontieren(app)).catch((e) => { console.error(e); });
-export default { id: "profile", modell, montieren };
+export default { id: "profile", modell, stadt: montieren };
