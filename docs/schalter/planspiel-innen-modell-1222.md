@@ -31,7 +31,7 @@
 
 **Contenus d'aujourd'hui** (`modell1222/heute.js`) : les 117 signaux de `signalPlan.js` et tous les Abläufe du Katalog 1217 ont leur lieu et leur pièce, dans la fiche de la pièce ; ceux du Mitarbeiter, du serveur (« macht der Server von allein ») et de l'Einsatzleitung n'en avaient pas. Un signal d'avant prend son nom du jour et garde son compte. Les 72 Abläufe de la Lohnabrechnung restent dehors : elle n'a pas de bâtiment dans la ville.
 **Rien d'inventé, rien d'écrit** : une source absente = « nicht gelesen » ; aucune écriture ; aucun motif d'absence, aucun montant.
-**Kommunikation compte comme le menu** : en plus des fils de la personne, les messages non lus des Mitarbeiter (sujets du profil) et le Postfach de ses Abteilungen ; de qui, sur quoi, depuis quand, jamais le texte. Lecture seule : la lecture des Abteilungen part sans profil, elle ne peut donc pas réparer l'index du chat.
+**Kommunikation lit aussi ce que l'écran Team compte** : en plus des fils de la personne, les messages non lus des Mitarbeiter (sujets du profil) et le Postfach de ses Abteilungen ; de qui, sur quoi, depuis quand, jamais le texte. Lecture seule : la lecture des Abteilungen part sans profil, elle ne peut donc pas réparer l'index du chat. Le nombre du menu « Kommunikation » est autre chose : il additionne toute la rubrique (Bestätigungen, Anträge…).
 **La vue d'hier reste ouverte** quand la ville relit ses données (`host/Modell1222Ansicht.jsx`) ; fermer le lieu ramène au bâtiment.
 **Limites dites** : Le Wochenplan s'ouvre sur la semaine et la ligne de la Baustelle ; les autres écrans n'ont pas d'adresse par objet et s'ouvrent sur leur liste.
 

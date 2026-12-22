@@ -2,7 +2,7 @@
 // Placement : ce que la Nachricht demande encore — lire, répondre, faire. Seulement les fils de la personne connectée ; jamais le texte.
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
 // Source `meldungen` (hôte, la Glocke de la personne connectée) : seulement ses Anforderungen ouvertes, celles qu'un rappel lui a transmises comprises.
-// Sources `teamPost` et `abteilungPost` (hôte) : ce que les Mitarbeiter ont écrit au bureau et que personne n'a lu — le nombre du menu « Kommunikation ».
+// Sources `teamPost` et `abteilungPost` (hôte) : ce que les Mitarbeiter ont écrit au bureau et que personne n'a lu (la règle de l'écran Team, legacy/App.jsx `unread`).
 import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
 

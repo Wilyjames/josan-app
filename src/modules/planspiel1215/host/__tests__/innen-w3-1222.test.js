@@ -56,7 +56,7 @@ const leser = (mehr = {}) => ({
 const lies = (d, profil = "chefin", L = leser()) => innenW3Quellen1222(d, quellen, { rechte: ansichtenVon(profil), profil, heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L, jetzt: Date.parse("2026-12-22T10:00:00Z") })
   .then((gelesen) => ({ gelesen, heute: "2026-12-22", kw: "2026-W52", rechte: ansichtenVon(profil), profil }));
 
-describe("les messages des Mitarbeiter au bureau, comptés comme le menu", () => {
+describe("les messages des Mitarbeiter au bureau, comptés comme l'écran Team", () => {
   const M = (id, mehr = {}) => ({ id, from: "ma", maId: "m1", name: "Anna Muster", topic: "material", text: "GEHEIM", ts: "2026-12-21T08:00:00Z", rd: false, ...mehr });
   const msgs = [M("1"), M("2", { rd: true }), M("3", { from: "dispo" }), M("4", { ts: "2026-10-01T08:00:00Z" }), M("5", { topic: "lohn" }), M("6", { topic: undefined })];
   const L = (v = msgs) => leser({ schluessel: vi.fn(async (k, leer) => (k === "state:msgs" ? v : KEYS[k] ?? leer)) });

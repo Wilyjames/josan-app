@@ -124,7 +124,7 @@ const LADEN = {
     const [H, R] = await Promise.all([import("../../dispoteam/logic.js"), import("../../../lib/roles.js")]);
     return A.postAuszug(p.roh, p.ich, c.jetzt, { ...H, nameAusEmail: R.nameAusEmail });
   },
-  // les messages non lus des Mitarbeiter, comptés comme le menu (legacy/App.jsx `unread`) : les sujets du profil, depuis le jour de référence
+  // les messages non lus des Mitarbeiter, comptés comme l'écran Team (legacy/App.jsx `unread`) : les sujets du profil, depuis le jour de référence
   async teamPost(c) {
     const [R, S] = await Promise.all([import("../../../lib/roles.js"), import("../../notifications/stichtag.js")]);
     return A.teamPostAuszug(await c.L.schluessel("state:msgs", []), { themen: R.themenVon(c.profil), thema: R.msgTopic, wort: R.TOPICS, alt: S.vorStichtag });
