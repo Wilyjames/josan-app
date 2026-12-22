@@ -388,6 +388,8 @@ export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "chat:konv:a_",
   "file:-",
   "foto:-",
+  "foto:rueckgabe:",
+  "foto:verlust:",
   "ln:sakra:",
   "plan:schreiben:"
 ];
