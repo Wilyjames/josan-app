@@ -23,6 +23,10 @@ beforeEach(() => { _laufLeeren(); v2WerkzeugeSetzen(WERKZEUG); });
 afterAll(() => { _werkzeugeLeeren(); _laufLeeren(); });
 
 describe("weltAusApp", () => {
+  it("chaque personne inscrite garde son nom pour le bureau, même vue d'abord comme Ersatz d'une autre Schicht", () => {
+    const w = bauen(), da = new Map(w.personen.map((p) => [p.id, p])), im = new Set(w.schichten.flatMap((s) => s.posten.map((p) => p.person).filter(Boolean)));
+    expect(im.size).toBeGreaterThan(1); for (const id of im) { expect(da.get(id)).toBeTruthy(); expect(da.get(id).name).not.toBe("eine Person"); expect(da.get(id).nurKandidat).toBeUndefined(); }
+  });
   it("toutes les Schichten de la semaine, avec EXACTEMENT les heures du Leitstand", () => {
     const s = voll(), w = bauen(s), m = wocheMessenVoll(s.weeks[0], { vorschau: true });
     expect(w.schichten.map((x) => x.id).sort()).toEqual(["KW51-2026|0|0", "KW51-2026|0|1", "KW51-2026|1|0", "KW51-2026|2|2", "KW51-2026|3|3"]);

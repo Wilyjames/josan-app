@@ -56,7 +56,7 @@ export function lichtInDerStadt(graph, id, tafel) {
     const d = graph.dinge.get(s), haus = tafel.id(d.roh.baustelle);
     for (const g of [...d.gruende, ...liste(graph.dinge.get(`ln:${d.roh.id}`)?.gruende)]) {
       const ort = g.bedingung ? `bed.${g.bedingung}` : g.glied ? `g${g.glied}` : null; if (!ort) continue;
-      dazu(ort, haus, g.zustand, g.code === "geteilt" ? "doppelt verlangt" : g.text.split(":")[0]); dazu(`prof.${g.profil}`, ort, g.zustand, "");
+      dazu(ort, haus, g.zustand, g.code !== "geteilt" ? g.text.split(":")[0] : g.ding.startsWith("person:") || g.ding.startsWith("fahrzeug:") ? "doppelt verlangt" : g.text.split(": ").pop()); dazu(`prof.${g.profil}`, ort, g.zustand, "");
     }
   }
   // une seule Schicht : aussi ce qui tient déjà et ce qui n'est pas lu

@@ -5,7 +5,7 @@
 //   · fiche d'une gare, d'une condition, d'un profil   StadtOrt : les Schichten arrêtées LÀ
 //  `stadt` = { wahl, zoom, sicht, setzen(x), licht(id) , woche() } : l'état gardé hors de React, la ville repeint ses panneaux souvent.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Knopf, Gesten, Liste, Zeile, Reiter, Teil, Leer } from "../design/Bauteile.jsx";
 import { PSD, NG, std, anzahl, did } from "./_form.js";
 import { DingeKarte, ProjektZoom, SchichtZoom, Abhaengigkeiten, LichtInnen, Rahmen, Gitter, Legende } from "./DingeAnsicht.jsx";
@@ -23,12 +23,19 @@ function useK(stadt) {
 }
 const Gewaehlt = ({ k }) => (k.wahl && !(k.zoom.id === k.wahl) ? <Rahmen k={k} was="Die Verbindungen">{(g) => (g.dinge.has(k.wahl) ? <section className="pdg-wahl" aria-label="Gewählt"><LichtInnen graph={g} k={k} /><Gesten><Knopf art="still" onClick={() => k.waehlen(null)}>Auswahl aufheben</Knopf></Gesten></section> : null)}</Rahmen> : null);
 
+/** Un autre zoom ou un autre choix commence en haut du panneau ; une simple relecture ne bouge rien. */
+function useAnfang(...was) {
+  const ref = useRef(null), alt = useRef(was.join("|")), jetzt = was.join("|");
+  useEffect(() => { if (alt.current === jetzt) return; alt.current = jetzt; const i = ref.current && ref.current.closest(".pl-blatt-i"); if (i) i.scrollTop = 0; }, [jetzt]);
+  return ref;
+}
 export function StadtWoche({ stadt }) {
   const k = useK(stadt), Vue = k.sicht === "abhaengigkeiten" ? Abhaengigkeiten : k.zoom.stufe === "projekt" ? ProjektZoom : k.zoom.stufe === "schicht" ? SchichtZoom : DingeKarte;
-  return <>
+  const ref = useAnfang(k.sicht, k.zoom.id, k.wahl);
+  return <div ref={ref}>
     <Reiter name="Ansicht" liste={[{ id: "netz", name: "Karte der Woche" }, { id: "abhaengigkeiten", name: "Was hängt woran?" }]} an={k.sicht} onWahl={k.sichtSetzen} />
     {k.sicht === "netz" ? <Gewaehlt k={k} /> : null}<Vue k={k} />
-  </>;
+  </div>;
 }
 
 function BauInnen({ graph, k, stadt, bau }) {

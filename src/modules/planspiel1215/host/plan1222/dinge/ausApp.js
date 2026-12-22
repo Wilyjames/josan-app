@@ -229,7 +229,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   return {
     ...kopf,
     gelesen: { ...gelesen0, projekte: projekteGelesen || standProjekt.size > 0, lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
-    projekte, schichten, personen: [...personen.values()].filter((p) => !p.nurKandidat || !imEinsatz.has(p.id)),
+    projekte, schichten, personen: [...personen.values()].map((p) => (p.nurKandidat && imEinsatz.has(p.id) ? { id: p.id, name: p.name } : p)),   // vue d'abord comme Ersatz, inscrite ailleurs : la même personne
     fahrzeuge: [...liste(F && F.fahrzeuge)].filter((f) => f && f.id != null).map((f) => { const e = f.eigenschaften || {}, st = txt(e.status); const z = e.sperre || st === "stillgelegt" ? ["rot", "gesperrt"] : st === "werkstatt" ? ["rot", "in der Werkstatt"] : ["ok", null];
       return { id: String(f.id), name: txt(e.kennzeichen) || "Fahrzeug ohne Kennzeichen", zustand: genutzteFz.has(String(f.id)) || z[0] === "ok" ? z[0] : "ohne", text: z[1] }; }),
     unterkuenfte: haeuser.map((u) => ({ id: String(u.id), name: txt(u.name) || "Unterkunft ohne Namen", plaetze: txt(u.plaetze) !== "" && Number.isFinite(Number(u.plaetze)) ? Number(u.plaetze) : null })),
