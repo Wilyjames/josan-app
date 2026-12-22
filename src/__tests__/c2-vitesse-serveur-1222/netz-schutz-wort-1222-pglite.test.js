@@ -7,7 +7,7 @@
 //   ② transaction en LECTURE SEULE (comme l'API pour une fonction STABLE) : même verdict, rien d'écrit ;
 //   ③ une LISTE DE MOTS change : la mémoire (empoisonnée) est ignorée, le nouveau mot est vu ; mémoire absente : calcul complet ;
 //   ④ le verdict n'est PAS gardé : une classe ou un titre changé est vu tout de suite, aussi dans la même transaction ;
-//   ⑤ clé AN plus rapide (lecture seule, mémoire remplie ; chiffres dans C2_VITESSE_MESSUNG si posée) ;
+//   ⑤ clé AN, mémoire remplie : 0 lecture de la liste de mots par netz_schutz_liste (AUS : une par élément) ;
 //   ⑥ pose ×2, inverse ×2 : enveloppe et noyau 1214 à l'octet, fonctions neuves retirées, lignes 1221 gardées ; droits.
 //  DONNÉES INVENTÉES (comptes de banc _welt.js ; scripts/c2-vitesse/gross.mjs ; titres pièges inventés).
 // ============================================================
@@ -164,13 +164,16 @@ describe("perf:netz_schutz_wort_1222", () => {
     expect(await u()).toBeNull();
   }, 900000);
 
-  it("⑤ clé AN plus rapide (lecture seule, mémoire remplie ; appels alternés AUS / AN, médiane de 21)", async () => {
-    await entscheid(false); await karte({}); await q("select public.netz_wort_memo_fuellen_1222()"); const m = {};
-    for (const f of ["netz_schutz_liste", "netz_automatik_heute"]) { const t = { aus: [], an: [] };
-      for (let i = 0; i < 22; i++) for (const v of i % 2 ? ["aus", "an"] : ["an", "aus"]) { await karte({ [NEU]: v }); const x = await ruf(f, true); if (i) t[v].push(x.ms); }
-      for (const v of ["aus", "an"]) m[`${f}_${v}`] = Math.round(t[v].sort((a, b) => a - b)[10]); }
-    if (process.env.C2_VITESSE_MESSUNG) fs.writeFileSync(process.env.C2_VITESSE_MESSUNG, J(m));
-    expect(m.netz_schutz_liste_an).toBeLessThan(m.netz_schutz_liste_aus);
+  it("⑤ clé AN, mémoire remplie : la liste de mots n'est plus lue par netz_schutz_liste (compteur d'appels ; les temps, mesurés à part, sont dans la fiche)", async () => {
+    await entscheid(false); await karte({}); await q("select public.netz_wort_memo_fuellen_1222()"); const n = {};
+    await W.exec("set track_functions = 'all'");
+    for (const v of ["aus", "an"]) {
+      await karte({ [NEU]: v }); await W.exec("begin read only"); await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+      const zahl = async () => (await q("select coalesce(pg_stat_get_xact_function_calls('public.netz_schutz_wortliste(text)'::regprocedure), 0)::int n"))[0].n;   // peut porter un reste non vidé : la différence
+      const vor = await zahl(); await q("select public.netz_schutz_liste()"); n[v] = (await zahl()) - vor; await W.exec("rollback");
+    }
+    await W.exec("set track_functions = 'none'");
+    expect(n.aus).toBeGreaterThan(300); expect(n.an).toBe(0);
   }, 900000);
 
   it("⑥ droits ; pose ×2 ; inverse ×2 (enveloppe et noyau 1214 à l'octet, lignes 1221 gardées) ; repose", async () => {
