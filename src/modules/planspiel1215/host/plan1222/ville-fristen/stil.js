@@ -29,6 +29,14 @@ export const FRISTEN_CSS = `
 .vf .vf-innen p{margin:0;max-width:62ch}
 .vf-objekt{display:grid;gap:var(--psd-a2)}
 .vf-objekt>strong{font-size:var(--psd-t-neben);color:var(--psd-tinte)}
+.vf-accord{margin-top:var(--psd-a2);padding-left:var(--psd-a3);border-left:1px solid var(--psd-rand);font-size:var(--psd-t-neben);display:grid;gap:var(--psd-a2)}
+.vf-accord[data-vf-accord="neu"]{border-left-color:var(--psd-spaet)}
+.vf-accord ul{list-style:none;margin:0;padding:0}
+.vf-accord li{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.vf-accord :is(s,span){color:var(--psd-leise)}
+.vf-accord strong{color:var(--psd-tinte)}
+.vf-accord p{margin:0}
+.vf-nur-ton{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .vf-felder{display:grid;gap:var(--psd-a3);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:var(--psd-a2) 0}
 .vf-feld{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
 .vf-feld input{font:inherit;font-size:1rem;color:inherit;color-scheme:inherit;background:var(--psd-druck,transparent);border:1px solid var(--psd-rand);border-radius:.5rem;min-height:2.75rem;padding:0 .75rem;width:100%;box-sizing:border-box}
