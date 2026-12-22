@@ -13,7 +13,7 @@ import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
 import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQuelle.js"; import { lesenBaustellen } from "../lesen/baustellen.js";   // BAUSTELLEN 1218 (AUS : rien)
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
-import { tor } from "../../zwillingRegler/leitstand/laden.js";
+import { tor, torDirekt, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
@@ -43,7 +43,7 @@ function vorabLesungen(app, profil) {
   let karte = null; try { karte = readFromKarte(); } catch { karte = null; }
   import("../lesen/fiche.js").catch(() => {}); if (zeitAn()) import("./zeitHost.jsx").catch(() => {});   // leur code aussi, pendant que le serveur répond
   return {
-    autopilot: autopilotNetzAn(karte) && leitung && (() => tor("autopilot_stufen_lesen", {})),
+    autopilot: autopilotNetzAn(karte) && leitung && (() => torDirekt("autopilot_stufen_lesen", {})),
     einstellenStamm: lesbarAn() && leitung && (() => lesbarStammLesen()),
     fil: seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) && (() => import("./seitHost.jsx").then((m) => m.seitLesen(app, profil))),
     baustellenNamen: baustellenAn() && (() => baustellenNamenLesen()),
@@ -58,7 +58,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const q = quellen || {};
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
-  if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await vorabNehmen(vorab, "autopilot", () => tor("autopilot_stufen_lesen", {})); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }   if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await vorabNehmen(vorab, "einstellenStamm", lesbarStammLesen);   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
+  if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}, (n, a) => vorabNehmen(vorab, "autopilot", () => torDirekt(n, a))); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }   if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await vorabNehmen(vorab, "einstellenStamm", lesbarStammLesen);   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
   // PLANSPIEL A5 17.12. (clé planspiel:spiegel_1217, AUS : rien n'est posé) : envois de signaux (Verlauf du Netz, déjà lu) et
   //  file du Kompass (état unique déjà tenu, zustandStand) en lecture seule, Leitung seulement — aucune lecture neuve ; relu à
   //  chaque accès (la file change sans que la ville relise) → les ponts et la fiche d'un signal ou d'un pont
@@ -81,7 +81,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // BAUSTELLEN 1218 (planspiel:baustellen_1218) : toutes les Baustellen réelles, KW par KW, sans aucun nom de personne ; le carnet
   // des Stammdaten (noms seulement) est relu à chaque lecture complète, gardé lors d'une relecture ciblée. AUS : rien n'est lu, aucun champ.
   if (baustellenAn()) {
-    if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = await vorabNehmen(vorab, "baustellenNamen", baustellenNamenLesen); q.baustellenNamenAm = new Date().toISOString(); }
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = await stammHalten("baustellenNamen", () => vorabNehmen(vorab, "baustellenNamen", baustellenNamenLesen)); q.baustellenNamenAm = new Date().toISOString(); }
     try {
       const v = ketteAus(q.leitstand || null, heute);
       app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: namenNachRecht(profil, { an: namenSchalterAn }) ?? PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (le Chef, 18.12. 19:23) */ }) }, { profil, heute });
@@ -98,7 +98,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
   // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
-  app._q = q; app._profil = profil; app._heute = heute;
+  app._q = q; app._profil = profil; app._heute = heute; quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });
   if (!app._relesen && typeof window !== "undefined") {
     const tick = async () => {
       if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
@@ -154,7 +154,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
   // gardée lors d'une relecture ciblée ; les autres sources sont celles déjà lues (q). Une couche ouverte se relit (E2).
   if (innenMotorAn()) {
-    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await vorabNehmen(vorab, "innenStamm", innenStammdatenLesen);
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await stammHalten("innenStamm", () => vorabNehmen(vorab, "innenStamm", innenStammdatenLesen));
     const st = q.innenStamm || {};
     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
     app._innenMinute = Math.floor(Date.now() / 60000);   // MONTAGES · QUELLEN : la minute de cette lecture, celle des tampons (jamais inventée)

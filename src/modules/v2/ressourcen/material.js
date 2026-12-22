@@ -17,7 +17,7 @@
 //  pas lisibles dans l'app → « zu_bestaetigen » si elle seule comblerait le manque (R49).
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js"; import { lagerZahl, BESTAND_NICHT_GELESEN } from "./bestand1219/ungelesen.js";   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js"; import { lagerZahl, BESTAND_NICHT_GELESEN } from "./bestand1219/ungelesen.js"; import { doppelabzugAn, reservierungenAbziehen, ABGLEICH_TEXT } from "./doppelabzug1222.js";   /* 7.8 : fix:v2_material_doppelabzug_1222 (AUS : le retrait d'avant) */   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 export const DOMAENE_MATERIAL = "material";
 export const LAGER = "Lager";
@@ -96,9 +96,9 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
         const aktiv = meine.filter((x) => ueberlappt(x.b.segment, stueck));
         if (!aktiv.length) continue;
         let lager = Number(art.imLager) || 0;
-        for (const r of fremd) if (ueberlappt(r.segment, stueck)) lager -= Number(r.menge) || 0;
+        const einmalig = doppelabzugAn(); if (!einmalig) for (const r of fremd) if (ueberlappt(r.segment, stueck)) lager -= Number(r.menge) || 0;
         lager = Math.max(0, R2(lager));
-        const vorOrt = new Map(Object.entries(art.jeBaustelle || {}).map(([k, v]) => [norm(k), Number(v) || 0]));
+        const vorOrt = new Map(Object.entries(art.jeBaustelle || {}).map(([k, v]) => [norm(k), Number(v) || 0])); if (einmalig) { const a = reservierungenAbziehen({ lager, vorOrt, reservierungen: fremd.filter((r) => ueberlappt(r.segment, stueck)) }); lager = a.lager; for (const x of aktiv) x.abgleich = Math.max(x.abgleich || 0, a.offen); }   // 7.8 : AN → une réservation prend d'abord les pièces déjà sorties sur SA Baustelle
         for (const x of aktiv) {
           const k = norm(x.b.baustelle);
           let rest = x.p.menge;
@@ -151,7 +151,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
         const nurDoppelt = doppelt && Math.max(...p.einzeln) <= R2(p.menge - fehlt);
         const nurTransfer = x && x.ausAndererBaustelle >= fehlt;
         if (nurTransfer) gruende.push({ code: "MAT_ANDERE_BAUSTELLE", text: `${p.name}: ${MAT_TEXT.ANDERE_BAUSTELLE}`, quelle: "artikel" });
-        const z = nurDoppelt || nurTransfer ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.NICHT_MOEGLICH;
+        const nurAbgleich = !!x && (x.abgleich || 0) >= fehlt; if (nurAbgleich) gruende.push({ code: "MAT_ABGLEICH", text: `${p.name}: ${ABGLEICH_TEXT}`, quelle: "artikel" }); const z = nurDoppelt || nurTransfer || nurAbgleich ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.NICHT_MOEGLICH;
         if (z === ZUSTAND.NICHT_MOEGLICH || zustand === ZUSTAND.BEREIT) zustand = z;
         positionen.push({ ...p, status: "fehlt", fehlt });
       } else {

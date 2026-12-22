@@ -227,6 +227,3 @@ describe("⑤ à l'écran (clé AN) : le même filtre, rendu", () => {
   });
 });
 
-describe("PAIE (COORD 08:00Z) : les deux parcours de ce banc n'ouvrent aucun fichier de paie", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});
