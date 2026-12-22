@@ -3,7 +3,8 @@ import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { farbe, schildText } from "../stadt.js";
 import { passationLesen, ausStadt } from "../lesen.js";
-import { passationNach } from "../tor.js";
+import * as Lot from "../../compte4/lots/ville-passation.js";
+import { LOTS, compte4Anlegen } from "../../compte4/tor.js";
 import { villePassationAn, VILLE_PASSATION_SCHALTER } from "../schalter.js";
 import * as Pied from "../../../pied1221/villePassation.js";
 import PassationFiche from "../Fiche.jsx";
@@ -14,15 +15,14 @@ const P = (o = {}) => ({ id: "fuhrpark|x", von: "fuhrpark", an: "material", begi
   dossiers: [{ id: "a#2", name: "Schaden", schritt: "Prüfen", nr: 2, von: 3, frist: "2026-12-21", fristLage: "ueberfaellig" }], erledigt: [], entschieden: null, ...o });
 
 describe("ville-passation · clé", () => {
-  it("AUS (absente, illisible, autre valeur) : la promesse d'hier elle-même, rien n'est chargé", () => {
-    const laden = vi.fn(), pr = Promise.resolve(1);
-    for (const an of [() => false, () => villePassationAn(() => { throw new Error("x"); }), () => villePassationAn(() => "an")]) expect(passationNach({}, pr, { an, laden })).toBe(pr);
-    expect(laden).not.toHaveBeenCalled(); expect(VILLE_PASSATION_SCHALTER).toBe("planspiel:ville_passation_1222");
+  it("AUS (absente, illisible, autre valeur) : l'app elle-même, rien n'est chargé", () => {
+    const laden = vi.fn(), app = {}; expect(VILLE_PASSATION_SCHALTER).toBe("planspiel:ville_passation_1222");
+    for (const an of [() => false, () => villePassationAn(() => { throw new Error("x"); }), () => villePassationAn(() => "an")]) expect(compte4Anlegen(app, { lots: [{ an, laden }] })).toBe(app);
+    expect(laden).not.toHaveBeenCalled(); expect(Lot.an()).toBe(false); expect(app).toEqual({});
   });
-  it("AN : posé APRÈS la lecture de l'hôte ; la promesse reste la même", async () => {
-    const montieren = vi.fn(), pr = Promise.resolve(1), app = {};
-    expect(passationNach(app, pr, { an: () => true, laden: async () => ({ montieren }) })).toBe(pr);
-    await vi.waitFor(() => expect(montieren).toHaveBeenCalledWith(app));
+  it("AN : le branchement commun trouve le lot et monte l'app", async () => {
+    expect(LOTS).toContain(Lot); const montieren = vi.fn(), app = {}; compte4Anlegen(app, { lots: [{ an: () => true, laden: async () => ({ montieren }) }] });
+    await vi.waitFor(() => expect(montieren).toHaveBeenCalledWith(app)); expect(typeof (await Lot.laden()).montieren).toBe("function");
   });
 });
 describe("ville-passation · le pied des intérieurs", () => {
