@@ -5,7 +5,8 @@
 //  ② AN : une seule <style data-ma-karten-1222> ;
 //  ③ la feuille : chaque règle sous .maapp (jamais le bureau) ; rem seulement, aucun px, aucun !important, aucune liste
 //    déroulante, rien que des marges/retraits ;
-//  ④ le montage : legacy/App.jsx, deux lignes complétées (import ; racine .maapp), aucune ligne ajoutée ni retirée (contre h88).
+//  ④ le montage : MaKopfTor.jsx (en-tête MA, sur chaque onglet), deux lignes complétées (import ; fragment rendu), aucune ligne
+//    ajoutée ni retirée (contre h88) ; legacy/App.jsx intouché (épinglé par une dizaine de gardes).
 //  La vraie app : scripts/c2-css-ressourcen/releve.mjs --rollen mitarbeiter --probe (bord gauche du titre = bord du contenu).
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -52,15 +53,15 @@ describe("③ la feuille", () => {
 });
 
 describe("④ montage", () => {
-  it("legacy/App.jsx : 2 lignes complétées contre h88, aucune ajoutée", () => {
-    let num = "";
-    try { num = execFileSync("git", ["diff", "--numstat", "dbfa2a166c2", "--", "src/legacy/App.jsx"], { cwd: WURZEL, encoding: "utf8" }).trim(); }
-    catch { return; }   // clone sans h88
-    if (!num) return;
+  it("legacy/App.jsx intouché (épinglé par ses gardes) ; MaKopfTor.jsx (en-tête MA) : 2 lignes complétées contre h88, aucune ajoutée", () => {
+    const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+    try { git(["cat-file", "-e", "dbfa2a166c2^{commit}"]); } catch { return; }   // clone sans h88
+    expect(git(["diff", "--name-only", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).trim()).toBe("");
+    const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
+    expect(num).not.toBe("");
     const [plus, moins] = num.split(/\s+/).map(Number);
-    expect(plus).toBe(moins);
-    const diff = execFileSync("git", ["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
-    const neu = diff.split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
-    expect(neu.filter((z) => /maKartenStil/.test(z)).length).toBe(2);
+    expect([plus, moins]).toEqual([2, 2]);
+    const neu = git(["diff", "-U0", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
+    expect(neu.every((z) => /maKartenStil/.test(z))).toBe(true);
   });
 });

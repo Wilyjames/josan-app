@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["css:v2_ma_karten_1222"] = "an"` — livrée **AUS**. Client seulement : aucune migration, aucune écriture,
 aucune lecture, aucun réseau. STYLE SEUL : `src/lib/maKarten1222.jsx` (`MA_KARTEN_REGELN`, `maKartenStil`), posé à la racine de
-l'app MA (`src/legacy/App.jsx`, `<div className="maapp">`, deux lignes complétées : import et racine ; aucune ajoutée).
+l'app MA (`src/modules/ma-design/MaKopfTor.jsx`, l'en-tête MA rendu sur chaque onglet dans `<div className="maapp">` : deux lignes complétées, import et fragment rendu ; aucune ajoutée). `src/legacy/App.jsx` n'est PAS touché (épinglé par une dizaine de gardes). Repli d'en-tête « ma.kopf = alt » (réglage de l'appareil) : l'en-tête d'avant est rendu tel quel, la feuille n'est alors pas posée.
 Lot C2-CSS-RESSOURCEN P7 (compte 2, 22.12.2026), demande de COORD2 (« app MA : même revue de style V2, écran par écran »).
 
 **Profil** : Mitarbeiter (App : Heute, Plan, Stunden, Team, Tank, Material, Anträge, Profil). Kein neues Recht, kein Lohn,
@@ -45,11 +45,11 @@ Seule.
 
 ## Fichiers
 - `src/lib/maKarten1222.jsx` — clé, règles, `maKartenStil`.
-- `src/legacy/App.jsx` — import complété ; `{maKartenStil()}` sur la ligne de la racine `.maapp`.
+- `src/modules/ma-design/MaKopfTor.jsx` — import complété ; `{maKartenStil()}` au début du fragment rendu. `src/legacy/App.jsx` intouché.
 
 ## Bancs
 - `src/lib/__tests__/ma-karten-1222.test.jsx` : ① AUS → null ; ② AN : une feuille ; ③ portée `.maapp`, rem, marges seulement ;
-  ④ App.jsx : 2 lignes complétées contre h88.
+  ④ MaKopfTor.jsx : 2 lignes complétées contre h88 ; App.jsx identique à h88.
 - Vraie app : `scripts/c2-css-ressourcen/releve.mjs --rollen mitarbeiter --probe ".mx-sec-h h3|.mx-card>*"` : AN, le bord
   gauche du titre est celui du contenu (Heute, Stunden, Tank : 33 px ; AUS 21 px, contre-épreuve) ; Team : « Abteilungen » à 16 px
   (AUS 0 px) ; 8 écrans, 0 erreur, 0 défilement en largeur.

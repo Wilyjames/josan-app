@@ -8,7 +8,8 @@
 //  Team : section « Abteilungen » pleine largeur (0 px) → marge 1rem comme les autres cartes ; salut coupé « Mor-gen » → coupure
 //  entre les mots seulement.
 //  STYLE SEULEMENT : aucune lecture, aucun texte, aucun nœud hors la <style>. Posée à la racine de l'app MA
-//  (legacy/App.jsx, <div className="maapp">, une ligne complétée). Portée : .maapp seulement (jamais le bureau).
+//  (src/modules/ma-design/MaKopfTor.jsx, l'en-tête MA rendu dans <div className="maapp"> sur chaque onglet : une ligne complétée ;
+//  legacy/App.jsx est épinglé par ses gardes, il n'est pas touché). Portée : .maapp seulement (jamais le bureau).
 //  Racine triplée (.maapp.maapp.maapp) : passe devant les retouches d'origine (le 4 px vient de plusieurs feuilles).
 //  Jetons et rem seulement ; aucune unité px hors 1px ; aucune liste déroulante.
 //  AUS (clé absente ou ≠ « an ») : maKartenStil() → null ; la racine MA rend exactement l'arbre d'hier.
