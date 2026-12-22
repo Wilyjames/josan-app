@@ -212,7 +212,7 @@ ${ZL} .pl-kopf:has(.ps-seit [aria-expanded="true"]) .pl-seit-platz{flex:0 0 calc
 
 /* dans un bâtiment et sous une fiche au téléphone, la ligne reste, les outils de la carte se retirent */
 ${ZL} .pl-innen{top:calc(var(--psz-h) + 1px)}
-${ZL}[data-innen] :is(.pl-werk,.pl-seit-platz,.psz-sicht){display:none}
+${ZL}[data-innen] .pl-kopf>:is(.pl-werk,.pl-seit-platz,.psz-sicht,.psz-sicht.psz-sicht){display:none}
 ${ZL}[data-innen] .pi-kw{display:none}
 /* au téléphone, la fin d'une fiche passe au-dessus du bouton de l'assistant */
 @media (max-width:47.5rem){${ZL} .pl-seite .pl-blatt-i.pl-blatt-i{padding-bottom:5rem}}
@@ -491,6 +491,25 @@ ${R} :is(.pi-kopf,details.pi-teil){padding-inline:var(--psd-a4);background:none;
 ${R} .pi-zahl{padding:0 var(--psd-a4) 0 0;background:none;border:0}
 ${R} .pi-art{text-transform:none;letter-spacing:0;font-size:var(--psd-t-neben)}
 ${R} .pi-link{border-radius:var(--psd-r-knopf);font-size:var(--psd-t-neben)}
+/* le bâtiment dessiné : d'abord lui, bord à bord ; ce qui l'accompagne suit dessous, avec une marge */
+${R} .pi-innen[data-einsatzmodell] .pi-rahmen>.vp-oben{order:1}
+${R} .pi-innen .el>.el-kopf{flex-wrap:nowrap;align-items:center;gap:var(--psd-a3);margin:0;padding:var(--psd-a3) var(--psd-a4)}
+${R} .pi-innen .el>.el-kopf>div:first-child{flex:1 1 0;min-width:0}
+${R} .pi-innen .el>.el-kopf p{font-size:var(--psd-t-neben);color:var(--psd-leise)}
+${R} .pi-innen .el>.el-kopf h2{font-size:var(--psd-t-titel);line-height:1.25}
+${R} .el .gb-werkzeug{flex:none}
+${R} .el .gb-zoom{gap:0;background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf)}
+${R} .el .gb-zoom button{padding:0 var(--psd-a2);text-align:center;justify-content:center;background:none;border:0;border-radius:var(--psd-r-knopf);font-size:var(--psd-t-neben);font-weight:600}
+${R} .el .gb-zoom button+button{border-left:1px solid var(--psd-linie);border-radius:0}
+${R} .el .gb-zoom button[aria-pressed="true"]{color:var(--psd-wahl)}
+${R} .el :is(.gb-halt,.gb-gestern){border-radius:var(--psd-r-knopf);border-color:var(--psd-rand);background:none;font-size:var(--psd-t-neben);font-weight:600}
+${R} .el .gb-rahmen{border-width:1px 0;border-color:var(--psd-linie);border-radius:0}
+${R} .pi-innen .el>:is(.gb-namen,.el-fuss){margin-inline:var(--psd-a4)}
+${R} .pli-seite{background:var(--psd-flaeche);border-color:var(--psd-linie)}
+@media (min-width:47.5625rem){${R} .pli-seite{padding-bottom:5rem}}
+${R} .pli-rumpf :is(.vp-oben,.vp-innen,.vm-fuss){padding-inline:var(--psd-a4)}
+/* au téléphone, la barre du bas laisse sa place au bouton de l'assistant */
+@media (max-width:47.5rem){${R} .pli-seite .kf{padding-right:4.75rem}}
 ${R} .pli-quellen .v2e-chip{padding:0;border:0;background:none;font-size:var(--psd-t-neben);color:var(--psd-leise)}`;
 
 // 8. « Mein Zwilling » (page claire de l'app) : mêmes onglets que la ville, une seule marge à gauche, plus de texte sous 12
