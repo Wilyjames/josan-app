@@ -17,7 +17,7 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-05:34Z — p14 prêt à committer (banc katalog-d1-1222 6/6, fiche, manifeste, générateurs --check 0 sauf auto-max déjà rouge sur p13) ; voisins p13 vs p14 en cours (280 fichiers, UTC puis Berlin) ; p14-sql préparé (delta upsert 20261222120000 + inverse, prouvé sur PGlite).
+06:04Z — p14 : la cascade de D1 est traitée dans w10 (non commité) ; voisins p13/p14 en cours (462 fichiers, UTC puis Berlin). Message envoyé à COORD2 avec 2 décisions : A = catalogue 1216 gardé sur D1 gelé ; B = delta auto-max pour les 5 nouveaux Abläufe (bloquant).
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -48,15 +48,15 @@ Décisions et raisons :
   en Berlin sur h87 : charge, rien à corriger.
 
 ## 4. EN CE MOMENT
-- Worktree /tmp/claude-0/s/685139568424/scratchpad/w10, branche c2/rouges-suite-p14-1221 (= p13 69ab2b97ac + travail NON commité) :
-  D1.json/D1.md réassemblés (d1-zusammenfuehren + d1-md : 488 gestes) ; cascade refaite (KATALOG, VERNETZUNG, V8-LUECKEN,
-  ablaeufeKatalog1217.gen.json 705, pupitre.gen.json, src/lib/vernetzung/{domaenen,ereignisse,luecken,pont}.gen.js, et 3
-  migrations posées 20261217120300/120600/120700 — à sortir dans un paquet p14-sql à part) ;
-  NOUVEAU lesen/katalogD1Schalter1222.js (clé, katalog1217Roh(), pupitreGen()) ; copies gelées
-  lesen/ablaeufeKatalog1217.gestern-1222.json (sha256 ebaaa352…) et lesen/pupitre.gestern-1222.json (sha256 4b2692b5…) = h87 à l'octet ;
-  lecteurs branchés : lesen/katalog1217.js, host/fluss1221.js, lesen/innen/ablauf.js, host/pupitre/{pupitreDaten,motor}.js,
-  zwillingRegler/vernetzung/ketteEinzeln.js. Reste : fiche, banc AN/AUS, voisins.
-- Question ouverte à COORD2 (05:20Z) : les 4 modules vernetzung *.gen.js suivent D1 sans clé (proposé) ; p14-sql à part.
+- w10 (branche c2/rouges-suite-p14-1221, non commité), en plus de la clé et des copies gelées :
+  · docs/ablaeufe-1217/vernetzung-bauen.mjs : découpage des lots V6/V8 GELÉ (VERNETZUNG-LOTS-GEPINNT-1222.json) ; les nouveaux groupes vont dans 5 lots « Nachtrag D1 » ;
+  · scripts/ablaeufe-1216/rassembler.mjs lit D1.gestern-1222.json (catalogue 1216 = hier ; décision A à confirmer) ;
+  · 6 gestes Wirkung au plafond 1 (plan.js ×4, projekte.js ×1, verwNachtragD1.js ×1 enregistré par verw.js) ;
+  · pontDomaenen/plan.js : wocheBestaetigen reconnu au RPC woche_bestaetigen (comme avant) ;
+  · compteurs de 7 bancs vernetzung + VERNETZUNG.md ; bancs Planspiel lisant par la clé (pupitreGen / katalog1217Roh) ;
+  · autoMax.gen.json régénéré ; auto-max-bauen --check refuse les 5 nouveaux Abläufe (décision B attendue de COORD2).
+- p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
+- Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
