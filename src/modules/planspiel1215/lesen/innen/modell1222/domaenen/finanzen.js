@@ -102,12 +102,12 @@ export function modell(ein = {}) {
   const inWoche = (r) => { const d = isoTag(r.datum), f = isoTag(r.faellig), w = k.woche; return !!w && [d, f].some((x) => x && x >= w.von && x <= w.bis); };
   const nrWort = (v) => txt(v).toLowerCase().replace(/\s+/g, ""), nummern = new Set(rechnungen.map((r) => nrWort(r.nr))), B = quelle(k.q, "belege", "objekt");
   const dateien = new Map(liste(B && B.zeilen).filter((z) => z && z.kategorie === "rechnung" && txt(z.schluessel)).map((z) => [nrWort(z.schluessel), z.datei === true || z.freigegeben === true]));
-  // une Baustelle seule dans son projet : le projet porte déjà ce résultat, il ne se dit pas deux fois
-  const ortWort = (b) => txt(b).toLowerCase(), allein = new Set(liste(W).filter((p) => !p.geteilt && liste(p.gebuchte).length === 1).map((p) => ortWort(p.gebuchte[0])));
+  // une Baustelle seule dans son projet : le projet porte déjà ce résultat, il ne se dit pas deux fois (une Rechnung qui manque reste dans sa pièce)
+  const ortWort = (b) => txt(b).toLowerCase(), minus = (u) => u === "defizit" || u === "defizit_vermutet", allein = new Set(liste(W).filter((p) => minus(p.urteil) && !p.geteilt && liste(p.gebuchte).length === 1).map((p) => ortWort(p.gebuchte[0])));
   const objekte = [
     ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
     ...liste(W).filter((p) => txt(p.id)).map((p) => wirtschaftObjekt(k, p)),
-    ...liste(E).filter((e) => txt(e.baustelle) && !allein.has(ortWort(e.baustelle))).map((e) => ergebnisObjekt(k, e)),
+    ...liste(E).filter((e) => txt(e.baustelle) && !(minus(e.urteil) && allein.has(ortWort(e.baustelle)))).map((e) => ergebnisObjekt(k, e)),
     // la datei d'une Rechnung du registre est dite dans sa Rechnung ; une datei sans ligne au registre attend dans le Posteingang
     ...belegObjekte(k, { neu: "offen", pruefung: "offen", fertig: "offen" }, { nimm: (z) => !R || !nummern.has(nrWort(z.schluessel)), mit: (z) => (R ? { ...z, luecke: "Steht nicht im Rechnungsausgang" } : z) }),
   ].filter(Boolean).map((o) => (o.id.startsWith("rechnung:") && dateien.has(nrWort(o.id.slice(9))) ? { ...o, bedingungen: [...o.bedingungen, bedingung("datei", "Rechnungsdatei erhalten", dateien.get(nrWort(o.id.slice(9))))] } : o));

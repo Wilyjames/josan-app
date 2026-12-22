@@ -25,6 +25,10 @@ describe("Finanzen : une seule source", () => {
     for (const x of ergebnisseAuszug(b)) { expect(x.urteil).not.toBe("defizit"); expect(x.kostenFehlen).toBe(true); }
     for (const p of wirtschaftAuszug(b).filter((x) => x.kosten != null)) expect(p.kostenFehlen).toBe(true);
   });
+  it("une Rechnung qui manque reste visible, même si la Baustelle est seule dans son projet", () => {
+    const o = seite(bildProbe({ jahre: [{ jahr: "2026", zeilen: [zeile("Probebaustelle Nord", 100, 0, { arbeitFehlt: true })] }] })).objekte;
+    expect(o.find((x) => x.id.startsWith("ergebnis:"))).toMatchObject({ stufe: "ohne_rechnung", grund: "Leistung erbracht, noch keine Rechnung" });
+  });
   it("rien lu : null, pas une liste vide", () => { expect(ergebnisseAuszug(bildProbe({ jahre: null }))).toBe(null); expect(ergebnisseAuszug(null)).toBe(null); });
   it("deux années : la période est dite", () => { const b = bildProbe({ jahre: [2025, 2026].map((j) => ({ jahr: String(j), zeilen: [zeile("Allein", 20, 10)] })) }); expect(ergebnisseAuszug(b)[0]).toMatchObject({ zeit: "2025 bis 2026", gewinn: -20 }); });
   it("la somme du module dit ce qu'elle ne compte pas ; une perte n'est pas un « Gewinn »", () => {
