@@ -25,6 +25,7 @@ export function echtePorten() {
       return { lage: m.planLage, einsetzen: m.ersatzEinsetzen, zurueck: m.ersatzZurueck, zelle: (w, o) => { const z = m.zelleVon(w, o) || {}; return String((z.abgerechnet ? z.abMaId : z.maId) || ""); }, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
     einplanen: () => import("./planPorten.js"),
     ablauf: () => import("./ablaufPorten.js"),
+    ketten: () => import("./kettePorten.js"),
     tagebuch: async () => (await import("./tagebuchLesen.js")).tagebuchLesen(),
     senden: async () => { const [s, q, z] = await Promise.all([import("../../../../einsatzsteuerung/planSenden.js"), import("../../../../zwillingRegler/q3/mitgezogenStand.js"), import("../../../../zwillingZustand/planAenderung.js")]);
       return { lage: s.planSendenLage, senden: s.planAnAlleSenden, melden(week, lage) { q.sendungMelden(week, lage.einsaetze); z.planGesendetMelden(week, lage.zuSenden); } }; },

@@ -7,7 +7,8 @@
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { standSammeln } from "../register.js";
-import { ablaeufeAus } from "./daten.js";
+import { ablaeufeAus, gleichNachladen } from "./daten.js";
+import { beiTagebuch } from "../hand/tagebuchNeu.js";
 import { pastillen } from "./pastillen.js";
 import { folgenAus, neueFolgen, trajekte } from "./folgen.js";
 import { folgenRoh } from "./folgenLesen.js";
@@ -19,6 +20,8 @@ let APP = null, WAHL = null, STAND = { q: undefined, wert: null };
 let ANFANG = null;   // la ville était-elle à son cadrage de départ avant le choix d'un incident ?
 let FOLGEN, FOLGEN_VON = null, FOLGEN_AM = 0;
 const VUE = new Map(), SCROLL = new Map();
+
+beiTagebuch(() => { if (APP) gleichNachladen(APP); });   // la main vient d'agir : la relecture qui suit reprend aussi les Ketten
 
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
 export const kontextJetzt = () => (APP ? kontext() : null);
