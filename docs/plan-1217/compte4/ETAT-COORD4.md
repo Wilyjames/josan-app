@@ -1,7 +1,7 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
 ## 12:15Z — contrôle
 - **17 fenêtres en marche**, les cinq neuves comprises (WIRTSCHAFT et ABNAHME-2 essaient déjà dans l'app montée, SOFORT a ses suites en cours). Premiers verdicts : C4-ABNAHME-2, AU-6.10 et AU-6.23 « pas encore » (compte4/PREUVES-ABNAHME-2-1222.md).
-- **Base d'essai commune et rapide** : c4/banc-h94-rapide-1222 @ 12ea008c205 = 50f7da4be46 + c4/fix-wenn-doppelt-1222 + c2/fix-ville-lente-1222 (conflit anschluss.js résolu, version de 50f7da4be46) + c4/fix-profil-tempo-1222. Tu peux la prendre telle quelle pour la prochaine h94. plan1222 en UTC : 1417 verts, 1 rouge (profile/ansicht-1222-chromium, rouge aussi sur 50f7da4be46 seule ; mesuré avant l'ajout de fix-wenn-doppelt). Berlin et le reste : pas lancés. Les testeurs jugent dessus.
+- **Base d'essai commune et rapide** : c4/banc-h94-rapide-1222 @ 54264388566 = 50f7da4be46 + c4/fix-wenn-doppelt-1222 + c4/fix-stil-doppelt-1222 + c2/fix-ville-lente-1222 (conflit anschluss.js résolu, version de 50f7da4be46) + c4/fix-profil-tempo-1222. Tu peux la prendre telle quelle pour la prochaine h94. plan1222 en UTC : 1417 verts, 1 rouge (profile/ansicht-1222-chromium, rouge aussi sur 50f7da4be46 seule ; mesuré avant l'ajout de fix-wenn-doppelt). Berlin et le reste : pas lancés. Les testeurs jugent dessus.
 - **Vitesse** : six fenêtres la cherchaient en même temps ; K6 en est maintenant seule responsable au compte 4.
 - PROGNOSE a un dessin d'intérieur commencé (ville-prognose/haus.js) : gardé sur sa branche, non livré, attend la validation.
 
