@@ -1,0 +1,162 @@
+// ============================================================
+//  PLANSPIEL · PLAN 1222 · SIMKERN — LE MOTEUR UNIQUE : rechnen(eingang, ereignisse, opt) → ERGEBNIS (contrat : _vertrag.js).
+//  PUR et SYNCHRONE : ni réseau, ni horloge, ni écriture ; l'état reçu n'est jamais modifié.
+//  Le chemin : lire la copie (lesen.js) → poser les événements (ereignisse.js) → juger chaque Schicht sans chercher (lage.js),
+//  avant et après → chercher la meilleure combinaison (optimum/) → rejouer chaque option avec le MÊME juge → ranger (wirkung.js).
+// ============================================================
+import { besteKombination, optionAnwenden, stoerungAnwenden } from "../optimum/kombination.js";
+import { berlinMinuten } from "../../../../v2/kern/zeit.js";
+import { SIMKERN_VERTRAG, EREIGNIS } from "./_vertrag.js";
+import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
+import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
+import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon } from "./lage.js";
+import { verlustJeGlied, ketteBauen, bedingungenBauen, profileBauen, markenBauen, vorzeichen } from "./wirkung.js";
+import { optionLesen, nacharbeit, optionTitel } from "./optionen.js";
+import { segmentWort, stundenText } from "./worte.js";
+
+export { EREIGNIS, FELDER, pflichtFelder, SIMKERN_VERTRAG } from "./_vertrag.js";
+export { SIGNALE } from "./signale.js";
+
+const SCHNITT = {   // les causes que seul le moteur OPTIMUM voit : le conducteur du groupe, la maison
+  FAHRER_WEG: { glied: 4, grund: { code: "FAHRER_WEG", text: "Der Fahrer der Fahrgemeinschaft fällt aus", bedingung: "fahrt" } },
+  BETT_WEG: { glied: 4, grund: { code: "BETT_WEG", text: "Die Unterkunft des Teams fällt weg", bedingung: "unterkunft" } },
+};
+const nichts = (grund, mehr = {}) => ({ vertrag: SIMKERN_VERTRAG, schreibt: false, gelesen: false, grund, gerechnetFuer: null, ereignisse: [], abgelehnt: [], lage: null, kette: [], bedingungen: [], profile: [],
+  schichten: [], woche: [], optionen: [], ohneOption: null, alarm: null, marken: [], summe: null, nichtGelesen: [], suche: null, ...mehr });
+
+export function rechnen(eingang, ereignisse = [], opt = {}) {
+  const E = eingang || {}, heute = E.heute;
+  if (!istIsoTag(heute)) return nichts("Der heutige Tag fehlt.");
+  const { gut, abgelehnt } = ereignissePruefen(ereignisse, { heute });
+  const jetzt = Number.isInteger(E.jetzt) ? E.jetzt : berlinMinuten(heute, "00:00");
+  const tage = fensterTage(gut, heute); if (istIsoTag(opt.bis) && opt.bis > tage.bis) tage.bis = opt.bis;
+  const montage = wochenZwischen(tage.von, tage.bis);
+  if (!E.stand || !Array.isArray(E.stand.weeks) || !E.stand.weeks.length) return nichts("Der Wochenplan ist nicht gelesen.", { abgelehnt });
+  const stand0 = mitWochen(E.stand, montage), alt = weltLesen(stand0, montage);
+  if (!alt.gelesen) return nichts(alt.grund, { abgelehnt });
+  const sonntag = alt.bis;
+
+  // ---- ① poser ---------------------------------------------------------------------------------------------
+  const stand1 = fakten(stand0, gut, { sonntag });
+  const gelesen1 = stand1 === stand0 ? alt : weltLesen(stand1, montage);
+  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand });
+  abgelehnt.push(...A.abgelehnt);
+
+  // ---- ② juger, avant et après, sans chercher ----------------------------------------------------------------
+  const geplant = new Map();
+  for (const z of liste(alt.welt.personal.zuteilungen)) geplant.set(z.engagementId, [...(geplant.get(z.engagementId) || []), { ressourceId: z.ressourceId, rolle: String(z.rolle || "") }]);
+  const imBild = (s) => alt.inFenster(s.segment), vorbei = (s) => s.segment.bis <= jetzt;
+  const S0 = schichtenLesen(alt.welt, { geplant });
+  const weltDanach = fahrerSetzen(stoerungAnwenden(A.welt, A.stoerung), stand1);
+  const S1 = schichtenLesen(weltDanach, { geplant });
+  // ce que la personne laisse : les places perdues par l'événement
+  const nochDa = new Set(liste(weltDanach.personal.zuteilungen).map((z) => `${z.engagementId}|${z.ressourceId}|${z.rolle}`));
+  const verloren = liste(alt.welt.personal.zuteilungen).filter((z) => !A.weg.has(z.engagementId) && (!nochDa.has(`${z.engagementId}|${z.ressourceId}|${z.rolle}`)
+    || (S1.has(z.engagementId) && A.geaendert.has(z.engagementId) && !S1.get(z.engagementId).personen.includes(z.ressourceId))));
+
+  // ---- ③ chercher --------------------------------------------------------------------------------------------
+  const neuOffen = [...S1.values()].filter((s) => imBild(s) && !vorbei(s) && s.zustand === "offen" && (A.auchOffene || !S0.has(s.id) || S0.get(s.id).zustand !== "offen" || S0.get(s.id).minutenOffen < s.minutenOffen)).map((s) => s.id);
+  // seul le conducteur manque (permis) : OPTIMUM cherche des personnes, pas un permis. On libère donc sa place dans CETTE Schicht, pour que
+  // quelqu'un d'autre, avec permis, la prenne ; lui-même reste disponible ailleurs.
+  const fahrerTausch = A.fahrerPruefen.filter((x) => { const s = S1.get(x.engagementId); return s && !vorbei(s) && s.zustand === "offen" && s.gruende.every((g) => g.code === "FAHRZEUG_FEHLT"); });
+  let stoerungK = fahrerTausch.length ? { ...A.stoerung, ohnePersonen: [...A.stoerung.ohnePersonen, ...fahrerTausch.map((x) => ({ id: x.personId, ...S1.get(x.engagementId).segment }))] } : A.stoerung;
+  if (opt.umfang === "alle") {   // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste
+    const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
+    if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
+  }
+  for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
+  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
+    wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
+  /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
+  const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
+    for (const b of K.betroffen) {
+      const s = S.get(b.engagementId); if (!s || vorbei(s) || gerettet.has(b.engagementId)) continue;
+      for (const u of b.ursachen) {
+        if (!SCHNITT[u.code]) continue;
+        S.set(s.id, schneiden(S.get(s.id), SCHNITT[u.code]));
+      }
+    }
+    for (const x of A.haengt) for (const id of x.engagementIds) {
+      const s = S.get(id); if (!s) continue;
+      S.set(id, nachgearbeitet ? { ...s, zustand: s.zustand === "offen" ? "offen" : "zu_bestaetigen" }
+        : schneiden(s, { glied: x.glied, grund: { code: "HAENGT", text: x.ereignis.titel, bedingung: x.bedingung } }));
+    }
+    for (const e of gut) if (e.art === EREIGNIS.ausfall && e.bedingung && !nachgearbeitet) for (const z of verloren.filter((y) => y.ressourceId === String(e.personId))) {
+      const s = S.get(z.engagementId); if (s && s.minutenOffen) S.set(s.id, { ...s, bed: { ...s.bed, [e.bedingung]: "rot" }, gruende: [...s.gruende, { code: "PERSON_REGEL", text: e.titel, bedingung: e.bedingung }] });
+    }
+    // une Schicht déjà finie garde l'état qu'elle avait, sauf ce qui la suit (LN, Bilanz)
+    for (const s of [...S.values()]) if (vorbei(s) && S0.has(s.id) && !A.haengt.some((x) => x.engagementIds.includes(s.id))) S.set(s.id, S0.get(s.id));
+    return [...S.values()].filter(imBild);
+  };
+  const vor = [...S0.values()].filter(imBild), nach = zuschnitt(S1);
+  const weg = vor.filter((s) => A.weg.has(s.id));
+
+  // ---- ④ ranger -----------------------------------------------------------------------------------------------
+  const kette = ketteBauen(verlustJeGlied(vor), verlustJeGlied(nach, weg));
+  const w = alt.welt, gelesen = { person_regel: !!(w.personal.quellen && w.personal.quellen.Qualifikationen === "gelesen"), einweisung: false, fahrzeug: !!(w.fahrzeug && Array.isArray(w.fahrzeug.fahrzeuge)),
+    fahrt: Array.isArray(E.gruppen), unterkunft: !!(w.betten && Array.isArray(w.betten.unterkuenfte)), material: !!(w.material && Array.isArray(w.material.artikel)), kraftstoff: false, system: false };
+  const bedingungen = bedingungenBauen(vor, nach, { gelesen });
+  const wirksam = gut.filter((e) => A.saetze.some((s) => s.id === e.id && s.wirkt));
+  const profile = profileBauen(wirksam, kette, bedingungen);
+  const alt1 = new Map(vor.map((s) => [s.id, s])), neu1 = new Map(nach.map((s) => [s.id, s]));
+  const schichten = [...new Set([...alt1.keys(), ...neu1.keys()])].map((id) => {
+    const a = alt1.get(id) || null, b = neu1.get(id) || null, s = b || a;
+    const anders = !a || !b || a.zustand !== b.zustand || a.minuten !== b.minuten || a.minutenOffen !== b.minutenOffen || a.segment.von !== b.segment.von || a.segment.bis !== b.segment.bis || a.personen.join() !== b.personen.join();
+    if (!anders) return null;
+    return { schichtId: id, baustelle: s.baustelle, segment: s.segment, wann: segmentWort(s.segment), minuten: s.minuten, minutenOffen: b ? b.minutenOffen : a.minuten, vorher: a ? a.zustand : null, danach: b ? b.zustand : "faellt_weg", glied: b ? b.glied : 1,
+      gruende: b ? b.gruende : [{ code: "FAELLT_WEG", text: "Die Schicht steht nicht mehr im Auftrag", bedingung: null }], personen: s.personen, verloren: verloren.filter((z) => z.engagementId === id).map((z) => z.ressourceId).filter((x, i, l) => l.indexOf(x) === i) };
+  }).filter(Boolean).sort((x, y) => x.segment.von - y.segment.von || (x.schichtId < y.schichtId ? -1 : 1));
+  const lageDanach = lageVon(nach);
+
+  // ---- ⑤ les options, rejouées ----------------------------------------------------------------------------------
+  const kontext = { stand: stand0, namen: alt.namen, verloren, abwesend: new Set(wirksam.filter((e) => [EREIGNIS.krank, EREIGNIS.unfall, EREIGNIS.ausfall].includes(e.art)).map((e) => String(gut.find((x) => x.id === e.id).personId))) };
+  const nachB = A.haengt.length ? nacharbeit(A.haengt, { stand: E.stand }) : null;
+  const optionBauen = (o, rang) => {
+    const welt = o ? fahrerSetzen(optionAnwenden(A.welt, stoerungK, o, { fuehrerschein: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")) }), stand1) : weltDanach;
+    const wahl = new Map(o ? o.wahl.filter((x) => x.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x]) : []);
+    const S = schichtenLesen(welt, { geplant });
+    for (const [id, x] of wahl) { const s = S.get(id); if (!s || s.zustand === "offen") continue;
+      const spaet = Math.max(0, x.beginn - x.segment.von) * plaetzeVon({ posten: (A.welt.engagements.find((e) => e.engagementId === id) || {}).posten });
+      S.set(id, { ...s, zustand: x.zustand === "bereit" ? s.zustand : "zu_bestaetigen", ...(spaet ? { minutenOffen: Math.min(s.minuten, spaet), glied: 4 } : {}) }); }
+    const danach = zuschnitt(S, { gerettet: new Set(wahl.keys()), nachgearbeitet: true }), je = new Map(danach.map((s) => [s.id, s]));
+    let gerettet = 0, sicher = 0;
+    for (const s of nach) { const d = je.get(s.id); if (!d) continue; const m = s.minutenOffen - d.minutenOffen; gerettet += m; if (d.zustand === "gedeckt") sicher += m; }
+    const lage = lageVon(danach), t = o ? optionLesen(o, kontext) : { schritte: [], aktionen: [], handarbeit: [], effekte: [] };
+    if (nachB) { t.schritte.push(...nachB.schritte); t.handarbeit.push(...nachB.handarbeit); t.aktionen.push(...nachB.aktionen); }
+    return { id: `option-${rang}`, rang, titel: o ? [optionTitel(o), nachB ? "Nacharbeiten" : ""].filter(Boolean).join(", ") : "Nacharbeiten",
+      satz: gerettet > 0 ? `${stundenText(gerettet)} gerettet, davon ${stundenText(sicher)} sicher und ${stundenText(gerettet - sicher)} noch zu bestätigen.` : "Rettet keine Stunde.",
+      minutenGerettet: gerettet, minutenSicher: sicher, minutenOffen: lage.minutenOffen, woche: danach.map(wocheZeile), stunden: { gerettet: stundenText(gerettet), sicher: stundenText(sicher), offen: stundenText(lage.minutenOffen) }, lage,
+      effekte: t.effekte, schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, warum: o ? o.warum.map((x) => x.text) : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
+  };
+  const roh = K.optionen.length ? K.optionen.map((o, i) => optionBauen(o, i + 1)) : nachB ? [optionBauen(null, 1)] : [];
+  const optionen = roh.filter((o) => o.minutenGerettet > 0).map((o, i) => ({ ...o, rang: i + 1, id: `option-${i + 1}` }));
+  const summe = kette.reduce((n, g) => n + g.minuten, 0);
+  const unfall = wirksam.find((e) => e.art === EREIGNIS.unfall);
+  return {
+    vertrag: SIMKERN_VERTRAG, schreibt: false, gelesen: true, grund: null, gerechnetFuer: { heute, jetzt, von: alt.von, bis: alt.bis },
+    ereignisse: A.saetze, abgelehnt, lage: { vorher: lageVon(vor), danach: lageDanach }, kette, bedingungen, profile, schichten, optionen,
+    woche: nach.map(wocheZeile), ohneOption: optionen.length ? null : ohneOption(K, summe, schichten, weg),
+    alarm: unfall ? { text: "Arbeitsunfall: die Geschäftsführung wird sofort informiert.", profil: "chefin" } : null,
+    marken: markenBauen(kette, bedingungen, profile), summe: { minuten: summe, stunden: Math.round((summe / 60) * 100) / 100, text: vorzeichen(summe) },
+    nichtGelesen: [...new Set([...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten },
+  };
+}
+
+const wocheZeile = (s) => ({ schichtId: s.id, baustelle: s.baustelle, segment: s.segment, minuten: s.minuten, minutenOffen: s.minutenOffen, zustand: s.zustand });
+function ohneOption(K, summe, schichten, weg) {
+  if (!K.betroffen.length) {
+    const offen = schichten.filter((s) => s.danach === "offen" && s.vorher !== "offen"), frage = schichten.filter((s) => s.danach === "zu_bestaetigen" && s.vorher === "gedeckt").length;
+    if (offen.length) return { text: "Ein anderer Mensch oder ein anderes Fahrzeug hilft hier nicht. Zuerst die Ursache lösen.", gruende: [...new Set(offen.flatMap((s) => s.gruende.map((g) => `${s.baustelle}: ${g.text}`)))] };
+    if (frage) return { text: `Keine Schicht wird offen, aber ${frage === 1 ? "eine Schicht muss" : `${frage} Schichten müssen`} neu bestätigt werden.`, gruende: [] };
+    return weg.length && summe > 0 ? { text: "Hier hilft kein Ersatz: die Stunden fehlen im Auftrag.", gruende: [] } : { text: "Nichts zu retten: keine Schicht wird dadurch offen.", gruende: [] };
+  }
+  const gruende = [...new Set(K.offen.flatMap((o) => o.gruende.map((g) => `${o.baustelle}: ${g.text}`)))];
+  return { text: K.suche.vollstaendig ? "Mit den heutigen Personen und Fahrzeugen ist keine Schicht zu retten." : "Suche unterbrochen: bisher keine Lösung gefunden.", gruende };
+}
+
+/** Plusieurs résultats côte à côte : l'état après l'événement, et la meilleure option de chacun. */
+export const vergleichen = (ergebnisse) => liste(ergebnisse).map((r, index) => {
+  const b = r && r.optionen && r.optionen[0];
+  return { index, gelesen: !!(r && r.gelesen), minutenVerloren: r && r.summe ? r.summe.minuten : null, minutenOffen: r && r.lage ? r.lage.danach.minutenOffen : null,
+    minutenGerettet: b ? b.minutenGerettet : 0, minutenOffenDanach: b ? b.minutenOffen : r && r.lage ? r.lage.danach.minutenOffen : null, effekte: b ? b.effekte.length : 0, aktionen: b ? b.aktionen.length : 0, titel: b ? b.titel : null };
+});
