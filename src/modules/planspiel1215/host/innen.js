@@ -30,7 +30,7 @@ import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuel
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
 import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
 import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
-import { innenReal1220 } from "./innenReal1220.js";   import { innenHalten, innenGrundDazu, innenBereiche } from "./plan1222/innen/grund.js"; import { belegeDazu } from "./plan1222/belege/belege.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222, AUS : la même chaîne, les mêmes objets)   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
+import { innenReal1220 } from "./innenReal1220.js";   import { innenHalten, innenGrundDazu, innenBereiche, innenGrundAn } from "./plan1222/innen/grund.js"; import { belegeDazu } from "./plan1222/belege/belege.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222, AUS : la même chaîne, les mêmes objets)   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { innenW2Modell1222 } from "./innenW2Modell1222.js";   // C2-PS-INNEN-W2 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien chargé)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
@@ -196,6 +196,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
   if (out.weeks) { try { const s = schichtenAusWeeks(out.weeks, { sperren: null, baustellen: out.baustellen || null, mitarbeiter: out.mitarbeiter || null }); if (Array.isArray(s)) out.schichten = s; } catch { /* nicht gelesen */ } }
+  if (innenGrundAn(an) && istObj(x.netzVerlauf) && !x.netzVerlauf.fehler) out.netzVerlauf = x.netzVerlauf;   // C2-PLAN-QUELLEN 1222 : déjà lu par la ville ; AUS : champ absent
   if (katalog1217An(an)) out.katalog1217 = true;   // D1b 1218 (planspiel:katalog_1217_1218) : les intérieurs et les profils lisent le 1217 ; AUS : champ absent
   return out;
 }
