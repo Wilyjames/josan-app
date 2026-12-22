@@ -28,7 +28,8 @@ export const STIL = `
 .k10 .k10-zahl span{display:block;padding:.5rem .625rem;border:1px solid var(--linie);border-radius:.75rem;font-size:.8125rem;color:var(--tx-muted)}
 .k10 .k10-zahl b{display:block;font-size:1.25rem;color:var(--tinte)}
 .k10 .k10-schritt{display:flex;align-items:center;gap:.5rem}.k10 .k10-schritt .k10-k{min-width:2.75rem;text-align:center}.k10 .k10-schritt output{min-width:1.5rem;text-align:center;font-weight:700}
-.k10 .pl-eng-st{text-align:left}
+.k10 .pl-bau-st.pl-eng-st{text-align:left;max-width:none}
+.k10 .k10-wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}.k10 .k10-weg .pl-h4{margin-top:0}.k10 .k10-weg{border:1px solid var(--linie);border-radius:.75rem;padding:.625rem;min-width:0}
 .k10 small{overflow-wrap:anywhere}`;
 
 const DOM = { ok: ["ok", "✓", "geprüft"], offen: ["offen", "!", "offen"], fehlt: ["rot", "✕", "fehlt"], kein: ["ruhig", "–", "nicht nötig"], ungelesen: ["ruhig", "?", "nicht gelesen"] };

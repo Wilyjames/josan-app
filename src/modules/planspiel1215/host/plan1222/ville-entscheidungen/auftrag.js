@@ -40,6 +40,8 @@ export function funktionenDerWoche(l) {
   const n = new Map(); for (const b of liste(l.a.eingabe.bedarfe)) for (const p of liste(b.posten)) n.set(p.funktion, (n.get(p.funktion) || 0) + (Number(p.anzahl) || 0));
   return [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([code, anzahl]) => ({ code, text: funktionText(code), anzahl }));
 }
+/** Les fonctions demandées dont les titres ne sont pas lus : le lecteur ne prend que celles planifiées cette semaine-là. */
+export function funktionenUngelesen(l, posten) { const da = new Set(funktionenDerWoche(l).map((f) => f.code)); return Object.entries(posten).filter(([c, n]) => n > 0 && !da.has(c)).map(([c]) => funktionText(c)); }
 /** L'équipe la plus courante de la semaine : le point de départ de la saisie, visible et modifiable. */
 export function teamVorschlag(l) {
   const n = new Map();
