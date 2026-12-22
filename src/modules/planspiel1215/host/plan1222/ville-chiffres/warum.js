@@ -36,7 +36,7 @@ export function warumSchicht(M, graph, id) {
   const n = (key, titel, text, zustand, quelle, nach, typ, extra = {}) => ({ key, titel, text, zustand, ...(extra.dinge ? { dinge: extra.dinge } : {}), bz: bz(nach, typ, quelle, zustand, extra) });
   const vertrag = G[0].messung.sollHerkunft, eins = d ? l(d.roh.einsaetze).length : null;
   const stamm = [
-    n("vertrag", "Vertrag und Los", P ? `${P.name}${vertrag ? ` · Soll: ${vertrag.text}` : ""}` : "kein Projekt zugeordnet", P ? (vertrag && vertrag.key === "vertrag" ? "ok" : "offen") : "unbekannt", P ? "Projekte" : Q.plan, { art: "projekt", id: s.projekt || "ohne" }, "vertrag"),
+    n("vertrag", "Vertrag und Los", P ? `${P.name}${vertrag ? ` · Soll: ${vertrag.text}` : " · kein Soll aus dem Vertrag gelesen"}` : "kein Projekt zugeordnet", P ? (vertrag && vertrag.key === "vertrag" ? "ok" : "offen") : "unbekannt", P ? "Projekte" : Q.plan, { art: "projekt", id: s.projekt || "ohne" }, "vertrag"),
     n("bedarf", "Bedarf mit Datum", s.funktion || "Funktion fehlt", s.funktion ? "ok" : "unbekannt", Q.plan, { art: "bedarf", id }, "bedarf"),
     n("zusage", "Zusage auf der Baustelle", `${s.baustelle || "Baustelle fehlt"}${eins ? ` · ${eins} ${eins === 1 ? "Einsatz" : "Einsätze"} in dieser Schicht` : ""}`, s.besetzt ? "ok" : "rot", Q.plan, { art: "baustelle", id: s.baustelle || "ohne" }, "zusage"),
   ];

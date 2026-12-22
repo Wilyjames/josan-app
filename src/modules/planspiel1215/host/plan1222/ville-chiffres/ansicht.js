@@ -77,7 +77,8 @@ const streitListe = (M) => (M.widersprueche.length ? h4("Zwei Quellen, zwei Antw
 const FOLGE = { gilt: ["gut", "sicher"], begrenzt: ["warten", "teils sicher"], wartet: ["ruhig", "noch offen"], ausgesetzt: ["rot", "ruht"], ungueltig: ["warten", "neu lesen"] };
 function vertrauenInnen(M, nr) {
   const v = M.vertrauen[nr - 1], g = M.stand.glieder[nr - 1], [ton, wort] = g.messung.ist == null ? ["ruhig", "keine Aussage"] : FOLGE[v.schluss.folge];
-  const kopf = zeile(g.messung.ist == null ? "Keine Zahl" : `${v.art === "geschaetzt" ? "≈ " : ""}${std(g.messung.ist * 60)}`, [ART_WORT[v.art] || v.art, g.messung.ist == null ? null : v.frischeText, M.stand.fenster.text].filter(Boolean).join(" · "), marke(ton, wort));
+  const f = M.fristen.find((x) => x.nr === nr), nochNicht = g.messung.ist == null && f && f.wartet.minuten > 0 && !f.ueberfaellig.minuten && !v.quellen.some((q) => q.zustand === "nicht gelesen" || q.zustand === "nicht erlaubt");
+  const kopf = nochNicht ? zeile("Noch nicht fällig", `${std(f.wartet.minuten)} warten · Frist ${f.regel}`, marke("warten", "wartet")) : zeile(g.messung.ist == null ? "Keine Zahl" : `${v.art === "geschaetzt" ? "≈ " : ""}${std(g.messung.ist * 60)}`, [ART_WORT[v.art] || v.art, g.messung.ist == null ? null : v.frischeText, M.stand.fenster.text].filter(Boolean).join(" · "), marke(ton, wort));
   return h4("Wie sicher ist die Zahl?") + `<div class="pl-liste">${kopf}${v.quellen.map((q) => quelleZeile(q, M.jetzt)).join("")}</div>` + (nr === 4 ? streitListe(M) : "");
 }
 
@@ -117,4 +118,4 @@ export const STIL = `.vc-fuss{margin:1rem 0;padding:.25rem 1rem 1rem;border:1px 
 .vc .vc-k>summary::-webkit-details-marker{display:none}.vc .vc-k>summary::after{content:"";flex:none;width:.4375rem;height:.4375rem;margin:0 .25rem;border-right:.125rem solid currentColor;border-bottom:.125rem solid currentColor;transform:rotate(45deg)}
 .vc .vc-k[open]>summary::after{transform:rotate(-135deg)}.vc .vc-k>summary>span{flex:1;min-width:0}.vc .vc-k>summary:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .vc .vc-i{padding:0 0 .75rem}.vc button.pl-z{text-align:left;cursor:pointer}.vc .pl-bau-n{min-width:0;overflow-wrap:anywhere}.vc .pl-bau-n small{display:block;color:var(--tx-muted)}.vc .pl-z>em:not(.vc-st),.vc summary>em:not(.vc-st){font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
-.vc .vc-st{flex:none;max-width:48%;white-space:normal}.vc .vc-st.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}`;
+.vc .vc-st{flex:none;max-width:48%;white-space:normal}.vc .pl-z>.vc-st{border-radius:1rem;padding:.25rem .625rem;font-weight:650}.vc .pl-z>.vc-st.ok{background:var(--st-ok-fl);color:var(--st-ok)}.vc .pl-z>.vc-st.offen{background:var(--st-warn-fl);color:var(--st-warn)}.vc .pl-z>.vc-st.rot,.vc .vc-st.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}`;
