@@ -55,14 +55,14 @@ describe("① le défaut, prouvé sur la lecture réelle", () => {
 describe("② AN : la bonne personne, et elle seule", () => {
   it("e05 malade jeudi (West, SIPO) : e01 prend le poste ; e06 garde le sien", () => {
     const z = zeile(ausfall(lesen(), "e05"), "West");
-    expect(z.ersatz).toBe("Ersatz möglich: Person MA-01");
+    expect(z.ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-01");
     expect(z.fehlt).toBe("");
     expect(z.umbau).toBe(null);
   });
   it("e01 malade (Nord Mo+Di, SIPO) : mardi e05 et pas e04 (Ost commence à 06:00, pas de repos)", () => {
     const r = ausfall(lesen(), "e01");
-    expect(zeile(r, "Nord", "Di").ersatz).toBe("Ersatz möglich: Person MA-05");
-    expect(zeile(r, "Nord", "Mo").ersatz).toMatch(/^Ersatz möglich: Person MA-0[45]$/);
+    expect(zeile(r, "Nord", "Di").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-05");
+    expect(zeile(r, "Nord", "Mo").ersatz).toMatch(/^Ersatz möglich: Person MA-0[45] statt Person MA-01 \(100 SI\)$/);
   });
   it("e05 « nein » mardi, sans titre = gesperrt : plus personne pour Nord mardi, le manque est nommé", () => {
     nurSperre();
@@ -85,7 +85,7 @@ describe("② AN : la bonne personne, et elle seule", () => {
     const v = verf({ e01: { "2026-12-17": "nein" }, e04: { "2026-12-17": "nein" } });
     expect(zeile(ausfall(lesen({ verf: v }), "e05"), "West").ersatz).toMatch(/^Ersatz möglich: Person MA-0[23] \(kein Nachweis für 100/);
     const u = verf({ e01: { "2026-12-17": "nein" } }); delete u.e04["2026-12-17"];
-    expect(zeile(ausfall(lesen({ verf: u }), "e05"), "West").ersatz).toBe("Ersatz möglich: Person MA-04 (Verfügbarkeit nicht erfasst)");
+    expect(zeile(ausfall(lesen({ verf: u }), "e05"), "West").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-04 (Verfügbarkeit nicht erfasst)");
   });
 });
 
@@ -93,12 +93,12 @@ describe("③ une disponibilité inconnue n'est ni un oui ni un non", () => {
   it("rien de saisi : proposé, « Verfügbarkeit nicht erfasst », jamais « bereit »", () => {
     const v = verf(); delete v.e01["2026-12-17"]; delete v.e04["2026-12-17"];
     const z = zeile(ausfall(lesen({ verf: v }), "e05"), "West");
-    expect(z.ersatz).toBe("Ersatz möglich: Person MA-01 (Verfügbarkeit nicht erfasst)");
+    expect(z.ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-01 (Verfügbarkeit nicht erfasst)");
     expect(z.zustand).toBe("zu_bestaetigen");
   });
   it("celui qui a dit « ja » passe devant celui dont on ne sait rien", () => {
     const v = verf(); delete v.e01["2026-12-17"];
-    expect(zeile(ausfall(lesen({ verf: v }), "e05"), "West").ersatz).toBe("Ersatz möglich: Person MA-04");
+    expect(zeile(ausfall(lesen({ verf: v }), "e05"), "West").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-04");
   });
   it("source non lue : « Verfügbarkeit nicht gelesen »", () => {
     expect(zeile(ausfall(lesen({ verf: null }), "e05"), "West").ersatz).toContain("(Verfügbarkeit nicht gelesen)");
@@ -119,17 +119,17 @@ describe("④ Doppelfunktion et semaine d'avant", () => {
   it("e05 tenait SIPO et SAKRA : une seule personne qui sait les deux suffit", () => {
     const w = lesen({ qualis: [...zweiTitel("e05"), ...zweiTitel("e02")] }, beide);
     expect(w.l.a.eingabe.zuteilungen.filter((z) => z.ressourceId === "e05")).toHaveLength(2);
-    expect(zeile(ausfall(w, "e05"), "West").ersatz).toBe("Ersatz möglich: Person MA-02");
+    expect(zeile(ausfall(w, "e05"), "West").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-02");
   });
   it("personne ne sait les deux : deux personnes", () => {
-    expect(zeile(ausfall(lesen({}, beide), "e05"), "West").ersatz).toBe("Ersatz möglich: Person MA-01, Person MA-02");
+    expect(zeile(ausfall(lesen({}, beide), "e05"), "West").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-01, Person MA-02");
   });
   it("une nuit de la semaine d'avant occupe sa personne (repos), elle n'est jamais « touchée »", () => {
     const w = lesen(); const e = w.l.a.eingabe;
     const do8 = e.bedarfe.find((b) => b.baustelle === "West").segment.von;
     const alt = (id) => ({ ressourceId: id, engagementId: "07.12-13.12.26|0|0", segment: { von: do8 - 600, bis: do8 - 120 }, rolle: "100" });
     const mit = { ...w, l: { ...w.l, a: { ...w.l.a, eingabe: { ...e, zuteilungen: [...e.zuteilungen, alt("e01")] } } } };
-    expect(zeile(ausfall(mit, "e05"), "West").ersatz).toBe("Ersatz möglich: Person MA-04");
+    expect(zeile(ausfall(mit, "e05"), "West").ersatz.replace(/ statt .*$/, "")).toBe("Ersatz möglich: Person MA-04");
     expect(ausfall(mit, "e01").zeilen.map((z) => z.wo)).toEqual(["Nord", "Nord"]);
   });
 });
