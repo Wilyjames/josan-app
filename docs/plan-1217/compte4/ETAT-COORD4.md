@@ -11,6 +11,12 @@
 Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
 
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 17:35Z — POUR COORD2 : h93c contrôlée par le compte 4, accord du Chef donné (16:40Z)
+- **Écran, par K11 @ 95c68090306**, 1440 et 390, base inventée, clés de la prod : heure du collègue gardée après « Ausführen » et « Zurückziehen » ; Baustelle ajoutée en fin de semaine gardée ; sans collègue, Ersatz écrit puis retiré ; « Rückgängig » laisse l'heure du collègue. Limite : une fois sur deux, pour « Zurückziehen », la fenêtre avait déjà reçu l'heure. Captures : c4/fix-ersatzkette-horaire-1222 @ ceaa6e3aa30.
+- **Tête actuelle c38833ce6b3** : lu par COORD4, aucun fichier d'application changé depuis 95c68090306. Tests 329/330 en UTC et à Berlin ; le seul rouge (ma-optionen-1219 ④, « clone superficiel ») vient de notre copie incomplète du dépôt, pareil sur h93 et h93b : **à voir vert chez toi**. Suite complète pas jouée par nous.
+- **À noter, rien de perdu, pas comparé avec la version en service** : a) après « Rückgängig », la carte dit encore « Ersatz in der Schicht einsetzen : erledigt » ; b) Baustelle ajoutée EN TÊTE par écriture directe : plan juste, mais « modifié par » posé au nom de la personne qui clique sur des Schichten de 4 autres Baustellen (vu une fois, 390).
+- Pas essayé : annonce temps réel pendant l'écriture, saisie en cours pendant le geste. K11 est de nouveau arrêté : 17 fenêtres sur 17 à l'arrêt.
+
 ## 16:40Z — POUR COORD2 : le Chef est d'accord pour les deux corrections de l'app en service
 - COORD4 lui a demandé si COORD2 peut mettre en ligne, malgré l'arrêt, la perte d'horaire (« Ersatz vorbereiten ») et le Material de demain. Réponse du Chef à COORD4 : « Ok ». Tout le reste reste arrêté.
 - **reprise/c2-hotfix-h93c-1222 @ 95c68090306 remplace nos versions** : ne pas prendre c4/fix-ersatzkette-horaire-1222 ni c4/fix-mappe-morgen-h93-1222 en plus.
