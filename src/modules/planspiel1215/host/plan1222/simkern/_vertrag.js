@@ -21,7 +21,8 @@
 //    (schichtId = engagementId = « weekTag|block|tag »). Un champ obligatoire manque ou l'objet n'existe pas : l'événement est
 //    rendu dans `abgelehnt` avec sa raison en mots ; les autres sont calculés.
 //    { art: "signal", code, …felder } : un des 46 signaux (signale.js) ; il est traduit en événement, ou dit « ohne Rechnung ».
-//    { art: "regler", reglerId, wert, … } : un réglage (Soll, Frist, Verteilung, Vertretung, Autonomie).
+//    { art: "ablauf", ablaufId, ablaufName?, …felder } : un des 53 Abläufe reste bloqué (ablaeufe.js), même traduction.
+//    Un réglage (Soll, Frist, Verteilung, Vertretung, Autonomie) est ASYNCHRONE : reglerRechnen (regler.js). Les 16 Szenarien : szenarien.js.
 //
 //  opt = { anzahl = 3, beweglich = [], umfang = "betroffen", grenzeKnoten? }     (sens : optimum/_vertrag.js)
 //
@@ -31,14 +32,15 @@
 //    ereignisse     [{ id, art, titel, satz, wirkt: bool, grund? }]        ce qui a été posé, en mots, sans nom de personne
 //    abgelehnt      [{ id, art, grund }]
 //    lage           { vorher: LAGE, danach: LAGE }                          danach = si personne ne fait rien
-//                   LAGE = { minutenGefordert, minutenGedeckt, minutenOffen, stunden { gefordert, gedeckt, offen } (textes), schichten, schichtenOffen }
+//                   LAGE = { minutenGefordert, minutenGedeckt, minutenOffen, minutenZuBestaetigen (compris dans gedeckt), stunden { gefordert, gedeckt, offen } (textes), schichten, schichtenOffen }
 //                   toujours minutenGefordert === minutenGedeckt + minutenOffen
 //    kette[7]       { nr, key, label, profil, minuten, stunden (nombre), text }    heures PERDUES à ce maillon par l'événement, SIGNÉ : + = mauvais
 //                   Σ kette.minuten === summe.minuten (à la minute) ; une heure n'est comptée qu'à son premier maillon coupé
 //    bedingungen[8] { key, label, profil, vorher, danach, neuRot: bool, minuten, faelle, saetze[] }   vorher/danach : "gut"|"achtung"|"rot"|null (nicht gelesen)
 //    profile[]      { key, label, rolle: "verursacht"|"betroffen", grund, minuten|null, ziel }  la propagation, la ligne la plus lourde d'abord ; seulement les profils touchés
-//    schichten[]    { schichtId, baustelle, segment { von, bis }, wann (texte), minuten, vorher, danach ("gedeckt"|"zu_bestaetigen"|"offen"),
-//                     glied (1..7 | null), gruende: [{ code, text, bedingung|null, ereignisId|null }], personen: [personId] }      les Schichten changées
+//    schichten[]    { schichtId, baustelle, segment { von, bis }, wann (texte), minuten, vorher, danach ("gedeckt"|"zu_bestaetigen"|"offen"|"faellt_weg"),
+//                     glied (1..7 | null), gruende: [{ code, text, bedingung|null, }], personen: [personId], verloren: [personId] }      les Schichten changées
+//    woche[]        TOUTES les Schichten de la fenêtre après l'événement { schichtId, baustelle, segment, minuten, minutenOffen, zustand } ; option.woche : après l'option
 //    optionen[]     au plus `anzahl`, la meilleure d'abord :
 //                   { id, rang, titel, satz, minutenGerettet, minutenSicher, minutenOffen, stunden { gerettet, sicher, offen } (textes),
 //                     lage: LAGE (REJOUÉE dans gesamtPruefen), effekte: [{ art, text, minuten|null, profil }],
@@ -57,7 +59,7 @@
 //  Lohn : visible comme profil touché, jamais un calcul ni un montant.
 //
 //  Comparer deux scénarios : rechnen(…) deux fois, puis vergleichen([ergebnisA, ergebnisB]) → [{ index, minutenOffen, minutenGerettet, … }].
-//  Prognose gegen Ist : prognoseMerken(ergebnis) → objet à garder ; prognosePruefen(prognose, standSpaeter) → { zeilen, treffer, abweichungMinuten }.
+//  Prognose gegen Ist : prognoseMerken(ergebnis) → objet à garder ; prognosePruefen(prognose, standSpaeter, { jetzt?, ist? }) (prognose.js) → { zeilen, treffer, abweichungMinuten }.
 // ============================================================
 export const SIMKERN_VERTRAG = 1;
 
@@ -65,7 +67,7 @@ export const SIMKERN_VERTRAG = 1;
 export const EREIGNIS = Object.freeze({
   krank: "krank", planAenderung: "plan_aenderung", auftragNeu: "auftrag_neu", baustelleEnde: "baustelle_ende", aufnahme: "aufnahme",
   nachweisAb: "nachweis_ab", tuevAb: "tuev_ab", fuehrerscheinAb: "fuehrerschein_ab", lnAbgelehnt: "ln_abgelehnt", unfall: "unfall",
-  panne: "panne", unterkunftWeg: "unterkunft_weg", materialFehlt: "material_fehlt", signal: "signal", regler: "regler",
+  panne: "panne", unterkunftWeg: "unterkunft_weg", materialFehlt: "material_fehlt", ausfall: "ausfall", stundenOffen: "stunden_offen", signal: "signal", ablauf: "ablauf", regler: "regler",
 });
 
 /** Les champs par événement (« ? » : facultatif). */
@@ -83,7 +85,10 @@ export const FELDER = Object.freeze({
   panne: "fahrzeugId von? bis?",
   unterkunft_weg: "hausId",
   material_fehlt: "name baustelle?",
+  ausfall: "personId von bis?",                                 // nicht einsetzbar, aus einem anderen Grund als Krankheit
+  stunden_offen: "glied schichtIds? baustelle? bedingung?",     // diese Schichten hängen an Glied 3, 4, 5 oder 7 (unbestätigt, ohne Einweisung, ohne LN …)
   signal: "code",
+  ablauf: "ablaufId ablaufName?",                                     // cet Ablauf reste bloqué (ablaeufe.js) ; + les champs de l'événement qu'il devient
   regler: "reglerId wert",
 });
 export const pflichtFelder = (art) => String(FELDER[art] || "").split(" ").filter((x) => x && !x.endsWith("?"));
