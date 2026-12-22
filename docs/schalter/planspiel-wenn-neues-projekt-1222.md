@@ -23,7 +23,7 @@ Zwilling-Steuerung › Szenarien, `zwillingRegler/q6`) : période préremplie, e
 
 ## Fichiers
 `src/modules/planspiel1215/host/plan1222/projekt/{neuesProjekt1222.js,NeuesProjektKnopf.jsx}` ; `host/NeuAB1221.jsx` (2 lignes) ;
-`src/modules/zwillingRegler/q6/weitere.js` (une fonction ajoutée) ; `src/modules/v2/pilot/plan.js` (1 ligne).
+`src/modules/zwillingRegler/q6/weitere.js` (une fonction ajoutée).
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/planspiel1215/host/plan1222/projekt/__tests__/neues-projekt-1222.test.jsx`.
