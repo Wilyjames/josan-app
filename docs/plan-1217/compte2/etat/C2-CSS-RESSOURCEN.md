@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 Kraftstoff : code écrit, banc pur vert (14/14), captures AN/AUS en cours — 22.12.2026 ~04:00Z
+en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromium verts (18/18), bancs voisins (419 fichiers) UTC puis Berlin en cours — 22.12.2026 ~05:10Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -32,6 +32,12 @@ en cours — P1 Kraftstoff : code écrit, banc pur vert (14/14), captures AN/AUS
   (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
   src/lib/__tests__/ressourcen-css-1222.test.jsx, scripts/c2-css-ressourcen/releve.mjs.
 - Captures AN/AUS (Chromium vraie app, build $S/dist-p) en arrière-plan → $S/p1-an, $S/p1-aus.
+- Relevé écrit sur le bus : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
+- Décision : au bureau, la borne des listes longues est GARDÉE (décision du propriétaire 25.10, styles.js ANKER-D2-LANGE-LISTEN) ;
+  au téléphone (< 40rem) un seul défilement.
+- Fiche docs/schalter/css-v2-kraftstoff-1222.md écrite ; fichenIndex régénéré ; --pruefen 0 / 0.
+- Bancs voisins : liste $S/voisins.txt (tests qui citent ZentraleBand, docs/schalter, fichenIndex, schalterManifest + gemeinsam),
+  sorties $S/v-p1-UTC.json / v-p1-Europe_Berlin.json.
 - Choix du montage : la bande de la Zentrale (présente sur chaque onglet des 3 modules), pas le fil d'Ariane (absent
   d'Unterkunft quand il n'a qu'un élément).
 
