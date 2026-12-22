@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:47Z UTC — **P4 et P5 PRÊTS** (CONTROLE-OK). Plus aucune RPC > 150 ms au banc, hors netz_schutz_liste (à la demande,
-  attend l'avis de COORD2) et les lectures de têtes (taille fixée par l'écran, P4-têtes non livré).
+- 07:55Z UTC — P4 et P5 RENUMÉROTÉS (ordre COORD2) et re-PRÊTS : P4 @ eb44155cd9 (20261222125000), P5 @ 21ee2cd1e8 (20261222125100).
+  Ensuite : netz_schutz_liste (accord COORD2, migration 20261222125200).
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,14 +31,14 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Rien en cours ; j'attends COORD2 (netz_schutz_liste : oui ou non).
+- netz_schutz_liste : cause et paquet P6 (perf:netz_schutz_liste_1222, migration 20261222125200).
 
 ## 5. Prochaines étapes
-1. COORD2 : poser 20261222124000 puis 20261222125000 en staging (après 122000/123000), comparer les md5, allumer les clés …_1222.
-2. netz_schutz_liste si COORD2 le demande.
+1. P6 netz_schutz_liste : mesure, migration + inverse, banc AN = AUS, voisins, PRÊT.
+2. dokumente_offene_pflicht_zaehlen : vérifier si elle est lente hors faux documents (Stand frais) ; sinon rien.
 
 ## 6. Reste
-- netz_schutz_liste (198 ms au banc, ouverte à la demande) : sur ordre seulement.
+- P6 netz_schutz_liste ; dokumente_offene_pflicht_zaehlen à vérifier.
 
 ## 7. Comment reprendre
 - Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
