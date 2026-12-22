@@ -11,6 +11,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
+import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
 
@@ -26,10 +27,12 @@ export const fahrtenAuszug = auszug(["id", "datum", "baustelle", "fahrerId", "fa
   mitfahrer: (Array.isArray(f.mitfahrer) ? f.mitfahrer : []).filter(istObj).map(person),
   treffpunkt: f.treffpunkt || f.abfahrtOrt ? "eingetragen" : "",   // l'adresse ne sort pas : seulement si elle est écrite
 }));
-export const fahrzeugeAuszug = auszug(["id", "kennzeichen", "name", "typ", "status", "tuevBis"]);
+export const fahrzeugeAuszug = auszug(["id", "kennzeichen", "name", "typ", "status", "tuevBis", "sitze"]);
+/** Les permis : une ligne par personne, « eingetragen » et le jour de fin ; jamais le numéro ni les classes. */
+export const scheineAuszug = (o) => Object.entries(o).filter(([, f]) => istObj(f)).map(([maId, f]) => ({ maId, eingetragen: !!String(f.nummer == null ? "" : f.nummer).trim(), gueltigBis: f.gueltigBis || null }));
 
-/** La lecture d'un registre `{ [feld]: [...] }`, ou null si le serveur n'a pas répondu. `ports` : pour le banc. */
-export async function registerLesen(schluessel, feld, { ports = null } = {}) {
+/** Un registre entier, ou null si le serveur n'a pas répondu ({} : lu, vide). `ports` : pour le banc. */
+async function rohLesen(schluessel, ports) {
   try {
     let p = ports;
     if (!p) {
@@ -38,15 +41,27 @@ export async function registerLesen(schluessel, feld, { ports = null } = {}) {
     }
     const roh = await p.sGet(schluessel, null);
     if (!p.sicher(schluessel) || (roh != null && !istObj(roh))) return null;
-    const v = roh ? roh[feld] : null;
-    return v == null ? [] : Array.isArray(v) ? v : null;
+    return roh || {};
   } catch { return null; }
+}
+/** La lecture d'un registre `{ [feld]: [...] }`, ou null si le serveur n'a pas répondu. */
+export async function registerLesen(schluessel, feld, { ports = null } = {}) {
+  const roh = await rohLesen(schluessel, ports);
+  if (!roh) return null;
+  const v = roh[feld];
+  return v == null ? [] : Array.isArray(v) ? v : null;
+}
+/** Les permis, par la règle de l'écran Fuhrpark (les Dokumente d'abord, l'ancienne fiche en repli). Une des deux lectures manque : null. */
+export async function scheineLesen({ ports = null } = {}) {
+  const [f, v] = await Promise.all([rohLesen("state:fuhrpark", ports), rohLesen("state:verwaltung", ports)]);
+  if (!f || !v) return null;
+  return fuehrerscheineSicht(istObj(f.fuehrerscheine) ? f.fuehrerscheine : {}, v);
 }
 
 /** Les signalements ne sont suivis que sous leur propre clé : sans elle, l'app n'a pas de liste, et « aucun problème » serait faux. */
 const problemListeAn = (an) => { try { return an("unterkunft:meldung_status") === true; } catch { return false; } };
 
-export function jeModellW2Bauen({ lesen = registerLesen, an = schalterAn } = {}) {
+export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, an = schalterAn } = {}) {
   const mit = (ansichten, f) => ({ rechte = null, basis = null } = {}) => (darfInnen(rechte, ansichten) ? f(basis) : null);
   const register = (ansichten, schluessel, feld, form) => mit(ansichten, () => Promise.resolve(lesen(schluessel, feld)).then((r) => (Array.isArray(r) ? form(r) : null)));
   const probleme = register(["unterkunft"], "state:unterkunft_probleme", "probleme", problemeAuszug);
@@ -59,6 +74,7 @@ export function jeModellW2Bauen({ lesen = registerLesen, an = schalterAn } = {})
     fahrgemeinschaft: {
       fahrten: register(["fahrgemeinschaft"], "state:fahrgemeinschaft", "fahrten", fahrtenAuszug),
       fahrzeuge: register(["fahrgemeinschaft"], "state:fuhrpark", "fahrzeuge", fahrzeugeAuszug),
+      scheine: mit(["fahrgemeinschaft"], () => Promise.resolve(scheine()).then((r) => (istObj(r) ? scheineAuszug(r) : null))),
     },
     material: {
       bedarf: mit(["material", "matverfolgung"], (basis) => {

@@ -3,13 +3,13 @@
 //  LA QUESTION : chacun arrive-t-il à sa Baustelle ? LE CHEMIN : sans trajet → proposition → à
 //  adapter → accords → prêt au départ → roulé ; chaque trajet est dans la pièce de son étape, porte son jour (`tag`) et
 //  `plaetze` (une case par siège : fahrer, zugesagt, wartet, frei, zuviel).
-//  SOURCES (`gelesen`) : fahrgemeinschaften, vorschlaege, probleme, fahrten (écrites à la main), fahrzeuge, schichten, mitarbeiter, baustellen.
+//  SOURCES (`gelesen`) : fahrgemeinschaften, vorschlaege, probleme, fahrten (écrites à la main), fahrzeuge, scheine (permis : inscrit ou non, jour de fin), schichten, mitarbeiter, baustellen.
 //  JAMAIS LUS : l'adresse et le texte du Treffpunkt (seulement « eingetragen » ou non), ablehnGrund, le texte d'un problème, km et euros.
 //  LES GESTES suivent le statut, comme FgVorschlaege.jsx : confirmer un Vorschlag ; « durchgeführt » seulement un trajet confirmé dont le
 //  jour est venu ; rendre une confirmation, un refus, un trajet terminé, chacun par sa porte.
 // ============================================================
 import {
-  txt, liste, istObj, tagAus, datumDe, mehr, reihe, zahl, gleich, woche, leser, personen,
+  txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, mehr, reihe, zahl, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
@@ -67,7 +67,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const FG = L.reihe("fahrgemeinschaften", "Fahrgemeinschaften"), VS = L.reihe("vorschlaege", "Vorschläge"), PR = L.reihe("probleme", "Gemeldete Probleme");
-  const FT = L.reihe("fahrten", "Von Hand eingetragene Fahrten"), FZ = L.reihe("fahrzeuge", "Fahrzeuge"), S = L.reihe("schichten", "Schichten im Wochenplan");
+  const FT = L.reihe("fahrten", "Von Hand eingetragene Fahrten"), FZ = L.reihe("fahrzeuge", "Fahrzeuge"), S = L.reihe("schichten", "Schichten im Wochenplan"), FS = P0team(profil, selbst) ? L.reihe("scheine", "Führerscheine") : null;
   if (!Array.isArray(L.q.mitarbeiter)) L.fehlt("Mitarbeiter");
   if (!g) L.fehlt("Kalenderwoche");
   if (!tag) L.fehlt("Heutiger Tag");
@@ -76,6 +76,19 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const fz = new Map(liste(FZ).map((f) => [txt(f.id), f]));
   const objekte = [], imBild = new Map();
   let ohneStunden = false;
+
+  const scheinVon = new Map(liste(FS).map((x) => [txt(x.maId), x]));
+  /** Le trajet entier : du départ au retour (fin de la dernière Schicht des passagers) ; une nuit finit le lendemain. Heure inconnue : null. */
+  const spanne = (f) => {
+    const t = tagAus(f.datum), bid = bauId ? bauId(f.baustelle) : null; if (!t) return null;
+    const sch = S && bid ? leuteVon(f).flatMap((p) => S.filter((s) => txt(p.maId) && txt(s.ma) === txt(p.maId) && tagAus(s.datum) === t && txt(s.baustelle) === bid && s.abwesend !== true)) : [];
+    const enden = sch.map((s) => { const a = minuten(s.von), b = minuten(s.bis); return a == null || b == null ? null : b + (b <= a ? 1440 : 0); });
+    const ab = minuten(f.abfahrtZeit || f.abfahrtEmpfohlen), bis = enden.length && enden.every((x) => x != null) ? Math.max(...enden) : null, start = ab == null ? null : tageBis(EPOCHE, t) * 1440 + ab;
+    return { tag: t, start, ende: bis == null ? null : tageBis(EPOCHE, t) * 1440 + bis, zurueck: bis == null ? null : plusTage(t, bis >= 1440 ? 1 : 0), uhr: bis == null ? null : `${String(Math.floor((bis % 1440) / 60)).padStart(2, "0")}:${String(bis % 60).padStart(2, "0")}` };
+  };
+  const trifft = (a, b) => (a && b && a.start != null && b.start != null && a.ende != null && b.ende != null ? a.start < b.ende && b.start < a.ende : a && b && a.tag === b.tag ? null : false);
+  const mitAuto = [...liste(FG).filter((f) => txt(f.status) === "Bestätigt").map((f) => ({ f, id: `fg:${txt(f.id)}` })), ...liste(FT).map((f) => ({ f, id: `fahrt:${txt(f.id)}` }))]
+    .filter(({ f }) => txt(f.fahrzeugId) && txt(f.fahrzeugId) !== "privat" && !f.durchgefuehrt).map((x) => ({ ...x, sp: spanne(x.f) }));
 
   // Qui roule quand : une personne ne peut pas être dans deux trajets confirmés du même jour vers deux Baustellen.
   const alleFahrten = [
@@ -97,7 +110,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const auto = txt(f.fahrzeugId) && f.fahrzeugId !== "privat" ? fz.get(txt(f.fahrzeugId)) || null : null;
     const privat = f.fahrzeugArt === "privat" || f.fahrzeugId === "privat";
     const tuev = auto ? tagAus(auto.tuevBis) : null;
-    const autoZu = !auto ? null : ZU[txt(auto.status)] ? `Fahrzeug ist ${ZU[txt(auto.status)]}` : tuev && tuev < t ? `TÜV endet am ${datumDe(tuev)}, vor der Fahrt` : null;
+    const sp = spanne(f), zurueck = (sp && sp.zurueck) || t;
+    const autoZu = !auto ? null : ZU[txt(auto.status)] ? `Fahrzeug ist ${ZU[txt(auto.status)]}` : tuev && tuev < t ? `TÜV endet am ${datumDe(tuev)}, vor der Fahrt` : tuev && tuev < zurueck ? `TÜV endet am ${datumDe(tuev)}, vor der Rückfahrt` : null;
+    const sitze = auto ? sitzplaetze(auto) : null, zuVielSitze = sitze != null && mit.length > sitze;   // places de passagers : le conducteur a la sienne en plus
+    const scheinDa = fahrer && FS && txt(fahrer.maId) ? scheinVon.get(txt(fahrer.maId)) || null : null, scheinBis = scheinDa ? tagAus(scheinDa.gueltigBis) : null;
+    const scheinWeg = scheinBis && scheinBis < t ? "vor der Fahrt" : scheinBis && scheinBis < zurueck ? "vor der Rückfahrt" : null, scheinFehlt = !!(fahrer && FS && txt(fahrer.maId) && !(scheinDa && scheinDa.eingetragen));
+    const autoDoppelt = aktiv && auto ? mitAuto.filter((x) => x.id !== `${art}:${txt(f.id)}` && txt(x.f.fahrzeugId) === txt(f.fahrzeugId)).map((x) => ({ x, trifft: trifft(sp, x.sp) })) : [], autoZugleich = autoDoppelt.find((x) => x.trifft === true), autoUnklar = autoDoppelt.find((x) => x.trifft === null);
     const autoWeg = !!FZ && !!txt(f.fahrzeugId) && !privat && !auto;
     const nichtImPlan = S && bid && aktiv ? leuteVon(f).filter((p) => txt(p.maId) && !S.some((s) => txt(s.ma) === txt(p.maId) && tagAus(s.datum) === t && txt(s.baustelle) === bid && s.abwesend !== true)) : [];
     const doppelt = aktiv ? leuteVon(f).filter((p) => txt(p.maId) && alleFahrten.some((x) => x.id !== `${art}:${txt(f.id)}` && x.tag === t && !gleich(x.bau, f.baustelle) && x.leute.includes(txt(p.maId)))) : [];
@@ -111,18 +129,24 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       if (!fahrer) nimm("blockiert", "Es ist kein Fahrer eingetragen.");
       if (autoWeg) nimm("blockiert", "Das Fahrzeug gibt es im Fuhrpark nicht mehr.", "Fuhrpark");
       if (autoZu) nimm("blockiert", `${autoZu}.`, "Fuhrpark");
+      if (scheinWeg) nimm("blockiert", `Der Führerschein von ${wer(fahrer, "der fahrenden Person")} läuft ${scheinWeg} ab.`, "Fuhrpark");
+      if (autoZugleich) nimm("blockiert", `Das Fahrzeug ist zur selben Zeit für die Fahrt nach ${txt(autoZugleich.x.f.baustelle) || "einer anderen Baustelle"} am ${datumDe(autoZugleich.x.sp.tag)} vergeben.`);
       if (zuviel) nimm("blockiert", `${mehr(mit.length, "Mitfahrer", "Mitfahrer")} auf ${mehr(plaetze, "Platz", "Plätze")}.`);
+      if (zuVielSitze) nimm("blockiert", `Das Fahrzeug hat neben dem Fahrer ${mehr(sitze, "Platz", "Plätze")}, eingetragen sind ${mehr(mit.length, "Mitfahrer", "Mitfahrer")}.`);
       if (doppelt.length) nimm("blockiert", `${namen(doppelt)} fährt am selben Tag schon zu einer anderen Baustelle mit.`);
       if (st === "Problem") nimm("blockiert", "Es ist ein Problem gemeldet und noch nicht gelöst.");
       if (nichtImPlan.length) nimm("offen", `${namen(nichtImPlan)} ${nichtImPlan.length === 1 ? "ist" : "sind"} an diesem Tag nicht auf ${bs} eingeplant.`, "Einsatzleitung");
       if (st === "Änderung erforderlich") nimm("offen", "Die Bestätigung wurde zurückgenommen, die Fahrt muss angepasst werden.");
       if (st === "Vorschlag") nimm("offen", f.simulation ? "Der Vorschlag enthält Schichten, die noch nicht bestätigt sind." : "Der Vorschlag wartet auf die Entscheidung.", f.simulation ? "Einsatzleitung" : "Fahrgemeinschaft");
+      if (scheinFehlt && !vorbei) nimm("offen", `Für ${wer(fahrer, "die fahrende Person")} ist kein Führerschein eingetragen, bitte prüfen.`, "Fuhrpark");
+      if (autoUnklar && !vorbei) nimm("offen", `Das Fahrzeug steht am selben Tag auch für ${txt(autoUnklar.x.f.baustelle) || "eine andere Baustelle"}; ohne Abfahrt und Schichtende ist nicht klar, ob beides geht.`);
       if (vorbei && st === "Bestätigt") nimm("offen", "Die Fahrt ist vorbei, ob sie stattfand, ist nicht eingetragen.");
       if (warten.length && !da) nimm("offen", `Die Zusage fehlt noch von ${namen(warten)}.`, warten.length === 1 ? wer(warten[0], "Mitfahrer") : "Mitfahrer");
     } else if (st === "Abgelehnt") { zustand = "ohne"; grund = "Der Vorschlag wurde abgelehnt."; }
     if (!grund) grund = f.durchgefuehrt ? "Die Fahrt hat stattgefunden." : st === "Beendet" ? "Die Fahrgemeinschaft ist beendet." : art === "fahrt" ? "Fahrer und Plätze passen." : "Bestätigt, Fahrer und Plätze passen.";
 
-    const gesten = art === "vorschlag" ? geste(!f.simulation && !zuviel && fahrer ? G.bestaetigen : null, G.ablehnen)
+    const nichtSo = scheinWeg || autoZugleich || autoZu || autoWeg || zuVielSitze || doppelt.length;   // une fahrt qui ne peut pas rouler ne se confirme pas
+    const gesten = art === "vorschlag" ? geste(!f.simulation && !zuviel && !nichtSo && fahrer ? G.bestaetigen : null, G.ablehnen)
       : art === "fahrt" ? geste(zuviel ? G.aussteigen : null, plaetze != null && mit.length < plaetze && !vorbei ? G.einsteigen : null, G.fahrtAendern, mit.length && !zuviel ? G.aussteigen : null)
         : st === "Bestätigt" ? geste(f.durchgefuehrt ? G.dochNicht : da ? G.gefahren : null, ...(f.durchgefuehrt ? [] : [G.aendern, G.fahrer, G.melden]), G.aufheben)
           : st === "Problem" || st === "Änderung erforderlich" ? geste(G.fahrer, G.aktivieren, G.aendern)
@@ -141,9 +165,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       bedingungen: [
         bed("fahrer", fahrer ? `Fahrer: ${wer(fahrer, "eingetragen")}` : "Fahrer fehlt", !!fahrer || "blockiert"),
         bed("fahrzeug", privat ? "Privatwagen" : autoZu || (autoWeg ? "Fahrzeug fehlt im Fuhrpark" : txt(f.fahrzeugId) ? "Fahrzeug nutzbar" : "Fahrzeug nicht eingetragen"), autoZu || autoWeg ? "blockiert" : privat || auto ? "ok" : txt(f.fahrzeugId) ? null : false),
-        bed("plaetze", plaetze == null ? "Plätze nicht eingetragen" : `${mit.length} von ${plaetze} Plätzen besetzt`, plaetze == null ? null : !zuviel || "blockiert"),
+        fahrer && FS && bed("schein", scheinWeg ? `Führerschein läuft ${scheinWeg} ab` : scheinFehlt ? "Führerschein nicht eingetragen" : txt(fahrer.maId) ? "Führerschein für die ganze Fahrt gültig" : "Führerschein des Fahrers", scheinWeg ? "blockiert" : scheinFehlt ? false : txt(fahrer.maId) ? "ok" : null),
+        auto && bed("frei", autoZugleich ? "Fahrzeug zugleich anders vergeben" : autoUnklar ? "Zweite Fahrt am selben Tag, Uhrzeit fehlt" : "Fahrzeug nur für diese Fahrt vergeben", autoZugleich ? "blockiert" : !autoUnklar),
+        bed("plaetze", plaetze == null ? "Plätze nicht eingetragen" : `Fahrer und ${mit.length} von ${plaetze} Mitfahrern${zuVielSitze && !zuviel ? `, Fahrzeug hat nur ${sitze}` : ""}`, plaetze == null ? null : !(zuviel || zuVielSitze) || "blockiert"),
         S && bid ? bed("plan", nichtImPlan.length ? `Nicht eingeplant: ${namen(nichtImPlan)}` : "Alle an diesem Tag eingeplant", !nichtImPlan.length) : bed("plan", "Einsatz an diesem Tag", null),
         bed("abfahrt", abfahrt ? `Abfahrt ${abfahrt} Uhr` : "Abfahrtszeit fehlt", !!abfahrt),
+        bed("rueckfahrt", sp && sp.uhr ? `Rückfahrt ab ${sp.uhr} Uhr${sp.zurueck === t ? "" : ` am ${datumDe(sp.zurueck)}`}` : "Rückfahrt: Schichtende nicht eingetragen", sp && sp.uhr ? "ok" : null),
         bed("treffpunkt", treff ? "Treffpunkt eingetragen" : "Treffpunkt fehlt", treff),
         art === "fg" && st === "Bestätigt" && bed("zusagen", mit.length ? `${mit.length - warten.length} von ${mit.length} Zusagen` : "Keine Mitfahrer", !warten.length),
       ],
@@ -199,6 +226,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }
 
+const EPOCHE = "2020-01-01";
+const minuten = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(v)); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
+/** Les places de passagers d'un véhicule, conducteur non compris (fahrgemeinschaft/logic.js#sitzplaetze). */
+export const sitzplaetze = (f) => (zahl(f && f.sitze) > 0 ? Math.floor(zahl(f.sitze)) : txt(f && f.typ) === "bus" ? 8 : 4);
+function P0team(profil, selbst) { return personen(profil, selbst, []).team; }
 function fahrerVon(f) {
   if (istObj(f.fahrer)) return txt(f.fahrer.maId) || txt(f.fahrer.name) ? f.fahrer : null;
   return txt(f.fahrerId) || txt(f.fahrerName) ? { maId: f.fahrerId, name: f.fahrerName } : null;

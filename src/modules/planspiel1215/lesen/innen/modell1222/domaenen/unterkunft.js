@@ -111,6 +111,16 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const gesten = !tag ? [] : [nachfass && G.aktuell, kuenftig ? G.entfernen : !bis ? G.auszug : G.zurueck, G.periode];
     return { von, bis, kuenftig, laeuft, faellig, nachfass, gesten: gesten.filter(Boolean) };
   };
+  /**
+   * Les gestes d'un LIT, d'après la période de chaque séjour et ce qui l'entoure (audit AU-2.4 : jamais deux gestes contradictoires).
+   *  · un départ inscrit ne se retire pas quand quelqu'un prend le lit après, quand la maison ferme, ni quand le lit est déjà en double ;
+   *  · « heute ausziehen » ne vaut que pour un séjour en cours sans fin ; « entfernen » que pour un séjour pas commencé ;
+   *  · deux séjours dans le lit : chaque geste dit de qui il parle.
+   */
+  const bettGesten = (auf, { konflikt = false, u, danach }) => auf.flatMap(({ b, a }) => {
+    const fest = konflikt || (a.bis && (danach(b) || hausZu(u, plusTage(a.bis, 1))));
+    return a.gesten.filter((x) => !(x === G.zurueck && fest) && !(x === G.aktuell && konflikt)).map((x) => (auf.length > 1 ? [x[0], `${wer(b)}: ${x[1]}`, x[2]] : x));
+  });
 
   for (const [uid, u] of haus) {
     const name = txt(u.name) || "Unterkunft ohne Namen";
@@ -130,7 +140,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       });
       const doppelt = naechte.filter((n) => n.zustand === "doppelt"), belegt = naechte.filter((n) => n.zustand === "belegt" || n.zustand === "doppelt");
       const frei = naechte.filter((n) => n.zustand === "frei"), zu = naechte.filter((n) => n.zustand === "zu");
-      const auf = hier.map((b) => ({ b, a: aufenthalt(b) }));
+      const auf = hier.map((b) => ({ b, a: aufenthalt(b) })), imBett = alle.filter((b) => gleich(b.bett, bett));
+      const danach = (b) => imBett.some((x) => x !== b && tagAus(x.von) && tagAus(b.bis) && tagAus(x.von) > tagAus(b.bis));
+      // toutes les nuits du lit, pas seulement celles de la semaine affichée : déplacer une date peut le doubler plus tard
+      const spaeter = !tag ? null : imBett.flatMap((x, i) => imBett.slice(i + 1).map((y) => ({ x, y, ab: [tagAus(x.von), tagAus(y.von)].sort()[1] })))
+        .filter(({ x, y, ab }) => ab && ab > g.bis && !(txt(x.maId) && txt(x.maId) === txt(y.maId)) && deckt(x, ab) && deckt(y, ab)).sort((p, q) => p.ab.localeCompare(q.ab))[0] || null;
       const nachfass = auf.find((x) => x.a.nachfass), dannZu = belegt.find((n) => hausZu(u, n.tag));
       const ungewiss = !belegt.length && ohneBett.length > 0 && frei.length > 0;
       const namen = [...new Set(hier.map(wer))];
@@ -138,20 +152,25 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       if (doppelt.length) {
         zustand = "blockiert"; raum = "zuweisen"; stufe = doppelt[0].tag; frist = doppelt[0].tag;
         grund = `${mehr(doppelt.length, "Nacht", "Nächte")} doppelt belegt ab ${datumDe(doppelt[0].tag)}: ${reihe(doppelt[0].namen)}.`;
-        gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
+        gesten = geste(...bettGesten([...auf].sort((x, y) => (y.a.von || "").localeCompare(x.a.von || "")), { konflikt: true, u, danach }));
       } else if (dannZu) {
         zustand = "blockiert"; raum = "auszug"; stufe = dannZu.tag; frist = dannZu.tag;
         grund = `Das Haus ist ab ${datumDe(dannZu.tag)} nicht mehr nutzbar, aber ${reihe(namen)} schläft noch hier.`;
-        gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
+        gesten = geste(...bettGesten(auf, { konflikt: true, u, danach }));
+      } else if (spaeter) {
+        zustand = "offen"; raum = "zuweisen"; stufe = belegt.length ? belegt[0].tag : tage[0]; frist = spaeter.ab;
+        grund = `Ab ${datumDe(spaeter.ab)} doppelt belegt: ${reihe([wer(spaeter.x), wer(spaeter.y)])}.`;
+        gesten = geste(...bettGesten([spaeter.y, spaeter.x].map((b) => ({ b, a: aufenthalt(b) })), { konflikt: true, u, danach }));
       } else if (nachfass) {
         zustand = "offen"; raum = "bestaetigen"; stufe = tage.includes(tag) ? tag : belegt[0].tag; frist = nachfass.a.faellig;
         grund = `Ob ${wer(nachfass.b)} noch hier wohnt, ist seit ${datumDe(nachfass.a.faellig)} zu bestätigen.`;
-        gesten = geste(...nachfass.a.gesten);
+        gesten = geste(...bettGesten(auf, { u, danach }).sort((x, y) => (y[0] === G.aktuell[0]) - (x[0] === G.aktuell[0])));
       } else if (belegt.length) {
         const ende = auf.map((x) => x.a.bis).filter((t) => t && t < g.bis).sort().pop() || null;
         zustand = "ok"; raum = "bewohnt"; stufe = belegt[0].tag; frist = auf.map((x) => x.a.bis).filter(Boolean).sort()[0] || null;
-        grund = ende && frei.length ? `Belegt durch ${reihe(namen)}; ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : `Belegt durch ${reihe(namen)}.`;
-        gesten = geste(...auf.flatMap((x) => x.a.gesten), frei.length ? G.belegen : null);
+        const kommt = frei.filter((n) => !tag || n.tag >= tag);
+        grund = `${auf.map(({ b }) => `${wer(b)}: ${zeitraum(b)}`).join("; ")}.${ende && frei.length ? ` ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : ""}`;
+        gesten = geste(...bettGesten(auf, { u, danach }), kommt.length ? [G.belegen[0], "Freie Nächte vergeben", G.belegen[2]] : null);
       } else if (ungewiss) {
         zustand = "ohne"; raum = "zuweisen"; stufe = frei[0].tag;
         grund = `Ob dieses Bett frei ist, steht nicht fest: Im Haus ${ohneBett.length === 1 ? "schläft eine Person" : `schlafen ${ohneBett.length} Personen`} ohne eingetragenes Bett.`;
@@ -163,7 +182,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       } else {
         zustand = "ohne"; raum = "auszug"; stufe = zu.length ? zu[0].tag : null; grund = "Das Haus ist diese Woche nicht nutzbar."; gesten = [];
       }
-      const einmalig = [...new Map(gesten.map((x) => [x.id, x])).values()];
+      const einmalig = [...new Map(gesten.map((x) => [`${x.id}|${x.name}`, x])).values()];
+      const letzte = auf.length && auf.every((x) => x.a.bis) ? auf.map((x) => x.a.bis).sort().pop() : null;
       const personenH = [...new Set(hier.map((b) => txt(b.maId)).filter(Boolean))].map((m) => stundenAn(m, belegt.map((n) => n.tag)));
       objekte.push({ ...objekt({
         id: `bett:${uid}:${bett}`, art: "bett", name: `${name} · ${bett}`, stufe: raum, zustand, grund, verantwortlich: "Unterkunft", frist,
@@ -172,6 +192,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bedingungen: [
           bed("haus", hausZu(u, stufe || g.von) ? "Haus nicht nutzbar" : "Haus nutzbar", !hausZu(u, stufe || g.von) || (belegt.length ? "blockiert" : "ohne")),
           bed("einfach", doppelt.length ? "Bett doppelt belegt" : "Bett nur einmal belegt", doppelt.length ? "blockiert" : belegt.length ? "ok" : "ohne"),
+          spaeter && bed("spaeter", `Ab ${datumDe(spaeter.ab)} doppelt belegt`, "blockiert"),
+          belegt.length && bed("frei_ab", letzte ? `Frei ab ${datumDe(plusTage(letzte, 1))}` : "Kein Auszug eingetragen", letzte ? "ok" : null),
           belegt.length && bed("aktuell", nachfass ? "Aufenthalt zu bestätigen" : "Aufenthalt aktuell", tag ? !nachfass : null),
         ],
         geplant: belegt.length ? `${belegt.length} von 7 Nächten belegt.` : "Diese Woche ist niemand eingetragen.",
@@ -205,7 +227,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bedingungen: [bed("bett", hatBett ? "Bett eingetragen" : "Bett nicht eingetragen", hatBett), bed("aktuell", a.nachfass ? "Aufenthalt zu bestätigen" : "Aufenthalt aktuell", tag ? !a.nachfass : null)],
         geplant: `${zeitraum(b)}.`, getan: `Aufenthalt eingetragen, ${mehr(n.length, "Nacht", "Nächte")} in dieser Woche.`,
         beweise: tagAus(b.nachgefasstAm) ? `Bestätigt am ${datumDe(b.nachgefasstAm)}.` : "Eintrag der Belegung, noch nie bestätigt.",
-        fehlt: hatBett ? "Nichts." : "Das Bett.", gesten: geste(!hatBett ? G.periode : null, ...a.gesten.filter((x) => hatBett || x !== G.periode)),
+        fehlt: hatBett ? "Nichts." : "Das Bett.", gesten: P.team ? geste(!hatBett ? G.periode : null, ...a.gesten.filter((x) => hatBett || x !== G.periode)) : [],
       }), tag: n[0], naechte: tage.map((t) => ({ tag: t, zustand: n.includes(t) ? "belegt" : "frei", namen: [] })) });
     }
 

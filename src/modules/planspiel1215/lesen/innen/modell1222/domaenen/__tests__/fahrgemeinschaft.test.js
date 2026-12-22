@@ -11,7 +11,7 @@ const [A, B, C, D] = [p("m1", "Anna Muster"), p("m2", "Bert Beispiel"), p("m3", 
 const fg = (id, x = {}) => ({ id, datum: "2026-12-23", baustelle: "BS Nord", fahrer: A, mitfahrer: [B], plaetze: 4, fahrzeugId: "f1", status: "Bestätigt", abfahrtZeit: "05:00", treffpunkt: "Geheimstraße 1", empfangen: { m2: "2026-12-21T10:00:00Z" }, ...x });
 const sch = (ma, datum, baustelle = "bs1", bis = "15:00") => ({ ma, datum, baustelle, baustelleName: baustelle === "bs1" ? "BS Nord" : "BS Süd", von: "07:00", bis, abwesend: null });
 const Q = (x = {}) => ({
-  fahrgemeinschaften: [fg("a")], vorschlaege: [], probleme: [], fahrten: [],
+  fahrgemeinschaften: [fg("a")], vorschlaege: [], probleme: [], fahrten: [], scheine: ["m1", "m2", "m3", "m4"].map((maId) => ({ maId, eingetragen: true, gueltigBis: "2030-01-01" })),
   fahrzeuge: [{ id: "f1", kennzeichen: "KS-XX 1", tuevBis: "2027-05-01", status: "verfuegbar" }, { id: "f2", kennzeichen: "KS-XX 2", tuevBis: "2026-12-22", status: "verfuegbar" }, { id: "f3", kennzeichen: "KS-XX 3", status: "werkstatt" }],
   schichten: [sch("m1", "2026-12-23"), sch("m2", "2026-12-23")], baustellen: [{ id: "bs1", name: "BS Nord" }, { id: "bs2", name: "BS Süd" }], mitarbeiter: [A, B, C, D].map((m) => ({ id: m.maId, name: m.name })), ...x,
 });
@@ -89,7 +89,7 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
   });
   it("rien lu, sans droit, sans profil, un Mitarbeiter", () => {
     const leer = modell({ ...O }); haeltVertrag(leer);
-    expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toHaveLength(7);
+    expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toHaveLength(8);
     expect(modell({ gelesen: Q(), ...O, rechte: [] }).verweigert).toBe(true);
     expect(JSON.stringify(modell({ gelesen: Q(), ...O, profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = modell({ gelesen: Q({ fahrgemeinschaften: [fg("a"), fg("b", { fahrer: C, mitfahrer: [D] })] }), ...O, profil: "mitarbeiter", selbst: "m2" });
