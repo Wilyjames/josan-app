@@ -1,6 +1,6 @@
 # fix:ein_fenster_1222 — une seule fenêtre de jours pour la Kette der Stunde, sur tous les écrans (recette 13.5, 22.12.2026)
 
-**Clé** : `read_from["fix:ein_fenster_1222"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration, aucune écriture.
+**Clé** : `read_from["fix:ein_fenster_1222"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration, aucune écriture nouvelle.
 Module pur : `src/lib/einFenster1222.js`.
 
 **Retour / Rückweg** : « aus » ou absente → chaque écran garde sa fenêtre d'hier.
@@ -15,6 +15,7 @@ La même semaine donnait trois « Beauftragt » : 82,5 Std. au Planspiel (jusqu'
 - Le matin, les heures du jour ne sont donc pas « perdues » : la décision du Propriétaire du 14.12 (`hotfix:anzeige_1214` ③) reste tenue.
 - Le lundi : la semaine d'avant, entière (même décision, ③ bis).
 - Les jours comptés sont écrits : « 21.12.–22.12., bis jetzt » ou « 14.12.–20.12., ganze Woche ».
+- La Tagesübersicht lit la **même mesure** que le Leitstand (`wocheQuelle`) : même écart, même Engpass. Elle partage sa lecture ; comme à l'ouverture du Leitstand, cette lecture lance, pour la Chefin, la sauvegarde existante de la semaine d'avant. Lecture en échec : « nicht gelesen ».
 - Une semaine close et l'historique écrit au serveur ne sont jamais filtrés.
 
 | Écran | Fichier |
@@ -28,7 +29,7 @@ La même semaine donnait trois « Beauftragt » : 82,5 Std. au Planspiel (jusqu'
 
 ## Ce que la clé ne change pas
 
-- La Tagesübersicht et Josan gardent leur calcul des maillons 4 et 5 (`stundenKette.js`, sans la « Wahrheit ») : « Beauftragt » est le même partout ; « Durchgeführt » et « Nachgewiesen » peuvent encore différer.
+- Josan garde son calcul des maillons 4 et 5 (`stundenKette.js`, sans la « Wahrheit ») : « Beauftragt » est le même, « Durchgeführt » et « Nachgewiesen » peuvent encore différer dans ses réponses.
 - Les conditions du Leitstand restent comptées sur la fenêtre d'hier.
 
 Banc : `src/modules/planspiel1215/host/plan1222/stunde/__tests__/ein-fenster-1222.test.js`.

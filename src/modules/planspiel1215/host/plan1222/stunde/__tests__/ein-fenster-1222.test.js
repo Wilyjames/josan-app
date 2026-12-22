@@ -53,6 +53,19 @@ describe("une seule fenêtre pour tous les écrans", () => {
     expect(M.standPruefen(b.stand)).toEqual([]);
     expect(b.sub).toContain("07.12.–11.12., bis jetzt"); expect(b.zeitraum.text).toContain("07.12.–11.12., bis jetzt");
   });
+  for (const [heute, jetzt] of [["2026-12-11", "2026-12-11T05:53:00.000Z"], ["2026-12-11", "2026-12-11T21:30:00.000Z"], ["2026-12-14", "2026-12-14T08:00:00.000Z"]]) it(`Tagesübersicht (${jetzt}) : même écart, même goulot, mêmes maillons que le Leitstand et le Planspiel`, async () => {
+    const M = await lade(MIT, jetzt), d = daten(), q = M.wocheQuelle(d, [], heute, M.F.startZeitraum(heute)), k = M.kettenBefund({ quelle: q, heute });
+    const s = M.standBauen({ daten: d, faelle: [], heute, jetzt: new Date(jetzt) }), zahl = (t) => Number(String(t).replace(/[^\d,]/g, "").replace(",", "."));
+    expect(q.luecke).toBeGreaterThan(0); expect(zahl(k.zahlen[0].n)).toBe(q.luecke);
+    expect(k.titel).toContain(q.engpass ? `Engpass: ${q.engpass.label}` : "fehlen"); if (q.engpass) expect(zahl(k.zahlen[1].n)).toBe(Math.round(q.engpass.stunden * 10) / 10);
+    expect((s.engpass && s.engpass.nr) || null).toBe(q.engpass ? q.engpass.nr : null);
+    expect(zahl(/([\d.,]+) Std\. beauftragt/.exec(k.sub)[1])).toBe(q.basis);
+    for (const g of q.modell.kette.glieder) expect(k.zeilen.filter((z) => z.key.startsWith(`g${g.nr}|`)).length).toBe(g.verlust > 0 ? g.jeProjekt.length : 0);
+  });
+  it("Tagesübersicht, lecture en échec : « nicht gelesen », jamais un 0", async () => {
+    const M = await lade(MIT, "2026-12-11T15:00:00.000Z"), k = M.kettenBefund({ quelle: false, heute: "2026-12-11" });
+    expect(k.titel).toContain("nicht gelesen"); expect(k.zahlen).toEqual([]);
+  });
   it("à 06:53, aucune heure du jour n'est comptée ni perdue ; le soir elle l'est ; aucune Schicht ne disparaît", async () => {
     const f = "2026-12-11T05:53:00.000Z", a = "2026-12-11T21:30:00.000Z";
     const F = beauftragt(await lade(MIT, f), "2026-12-11", f), G = beauftragt(await lade(PROD, f), "2026-12-11", f), A = beauftragt(await lade(MIT, a), "2026-12-11", a);

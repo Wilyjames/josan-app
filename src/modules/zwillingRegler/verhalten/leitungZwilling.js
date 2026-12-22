@@ -84,12 +84,14 @@ export function berichteBefund({ berichte = [], todos = [], jetzt = new Date(), 
 }
 
 /** Le Befund du GF-Cockpit : la chaîne de la semaine et ses exceptions. `heute` : ISO (Berlin), `stand` : ISO. */
-export function kettenBefund({ week = null, lnState = null, faelle = [], heute = "", stand = null, zuEntscheidungen = null } = {}) {
-  if (!week || !Array.isArray(week.blocks)) {
+export function kettenBefund({ week = null, lnState = null, faelle = [], heute = "", stand = null, zuEntscheidungen = null, quelle = null } = {}) {
+  // PLAN 1222 (fix:ein_fenster_1222) : `quelle` = wocheQuelle(...) du Leitstand — la même mesure que la Lage, le Planspiel et la Zwilling-Steuerung ; AUS : null, le calcul d'hier
+  if (quelle === false) return { titel: "Kette der Stunde: nicht gelesen", ruhig: true, ruhigText: "Kette der Stunde: nicht gelesen", ruhigSub: "Der Plan dieser Woche konnte nicht gelesen werden — nichts wird angenommen.", zahlen: [], zeilen: [] };
+  if (!quelle && (!week || !Array.isArray(week.blocks))) {
     return { titel: "Kette der Stunde: nicht gemessen", ruhig: true, ruhigText: "Kette der Stunde: nicht gemessen", ruhigSub: "Für diese Woche liegt kein Plan vor — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }
-  const m = wocheMessen(week, { lnState, bis: heute, stand }), tage = tageText(heute);   // PLAN 1222 (fix:ein_fenster_1222) : les jours comptés, écrits ; AUS : ""
-  const k = ketteSumme(m.jeProjekt);
+  const m = quelle ? { einsaetze: quelle.modell.einsaetze } : wocheMessen(week, { lnState, bis: heute, stand }), tage = tageText(heute);   // PLAN 1222 (fix:ein_fenster_1222) : les jours comptés, écrits ; AUS : ""
+  const k = quelle ? quelle.modell.kette : ketteSumme(m.jeProjekt), eng = quelle ? quelle.engpass : null, engNr = quelle ? (eng ? eng.nr : null) : k.engpass;
   const zeilen = [];
   for (const g of k.glieder) {
     if (!(g.verlust > 0)) continue;
@@ -97,16 +99,16 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
     for (const p of g.jeProjekt) {
       zeilen.push({ key: `g${g.nr}|${p.projekt}`, tag: g.label, klein: `Glied ${g.nr}/7`, wer: p.projekt, grund: `−${fmtH(p.verlust)} Std. zwischen ${vor ? vor.label : "Start"} und ${g.label}`,
         warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${g.profil}`, tage ? `Gezählt: ${tage}. Eine Schicht zählt, sobald sie beendet ist.` : "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
-        ton: k.engpass === g.nr ? "rot" : "orange", rang: k.engpass === g.nr ? 0 : 1, verlust: p.verlust });
+        ton: engNr === g.nr ? "rot" : "orange", rang: engNr === g.nr ? 0 : 1, verlust: p.verlust });
     }
   }
-  for (const b of bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
+  for (const b of quelle ? quelle.modell.bed : bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
     if (!b.faelle) continue;
     zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} Fall${b.faelle === 1 ? "" : "e"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
       warum: [`Verantwortlich: ${b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
-  const engpass = k.engpass ? k.glieder[k.engpass - 1] : null;
+  const engpass = engNr ? k.glieder[engNr - 1] : null;
   const ungemessen = k.glieder.filter((g) => !g.gemessen).map((g) => g.label);
   const basis = k.glieder.find((g) => g.gemessen);
   return {
@@ -117,7 +119,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
     ruhigSub: ungemessen.length ? `Nicht gemessen: ${ungemessen.join(", ")}.` : "",
     zahlen: [
       { n: `${fmtH(k.luecke || 0)} Std.`, text: "Lücke", ton: k.luecke ? "rot" : "ok" },
-      { n: engpass ? `${fmtH(engpass.verlust)} Std.` : "0 Std.", text: engpass ? "am Engpass" : "kein Engpass", ton: engpass ? "orange" : "ok" },
+      { n: engpass ? `${fmtH(eng ? eng.stunden : engpass.verlust)} Std.` : "0 Std.", text: engpass ? (eng && eng.regel === "unter_soll" ? "am Engpass unter dem Ziel" : "am Engpass") : "kein Engpass", ton: engpass ? "orange" : "ok" },
       { n: zeilen.length, text: "Ausnahmen", ton: zeilen.length ? "orange" : "ok" },
     ],
     zeilen,
