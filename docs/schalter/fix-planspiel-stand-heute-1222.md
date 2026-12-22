@@ -13,6 +13,8 @@
   avec à qui ils vont, quand, comment, et l'Ablauf qu'ils démarrent ;
 - « Meine Schritte in den Abläufen », « Gibt Dossiers weiter an », la liste des Abläufe, les Bahnhöfe : le catalogue d'aujourd'hui ;
 - Mitarbeiter : « Was er heute in der App tun kann », « Welche Signale er bekommt ».
+- les fiches de la ville montrent ces listes sous « Was passiert hier? », avec les noms du catalogue en allemand lisible
+  (sans nom technique ni ae/oe/ue) ; chaque signal et chaque Ablauf a sa fiche.
 - Un Ablauf de paie : son nom seulement, jamais joué. Une Frist que le catalogue ne donne pas : « nicht gelesen ».
 
 **Standardwerte** : clé absente = AUS = la ville d'hier, mêmes listes ; rien n'est attendu, calculé ni posé.
