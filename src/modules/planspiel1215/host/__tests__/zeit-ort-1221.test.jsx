@@ -135,13 +135,12 @@ describe("③ la vue : six parties, rien d'inventé", () => {
     expect(m.zeilen.every((z) => z.misst && z.fehlt)).toBe(true);
     expect(m.erklaerung).toMatch(/messen Verschiedenes/);
   });
-  it("règles d'écran : pas de <select>, pas de px sauf 1px, tailles var(--fs-*)", async () => {
-    const h = await malen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an", [EINHEIT]: "an" });
-    expect(h).not.toContain("<select");
+  it("pas de lookbehind", async () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
+    await malen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an", [EINHEIT]: "an" });
     const fs = await import("node:fs");
     for (const f of ["ZeitOrtAnsicht1221.jsx", "zeitOrt1221.js", "zeitOrtModell1221.js"]) {
       const src = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
-      expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
     }
   });

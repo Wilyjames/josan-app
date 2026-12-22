@@ -121,12 +121,12 @@ describe("④ clé AN : Alle Ketten auf Maximum", () => {
     expect(res.fehler).toBe(null);
     expect(porten.kette.mock.calls.map((c) => c[0].kette)).toEqual(["kette:a", "kette:b"]);
   });
-  it("rendu du MotorPult : porte AN ou AUS, le bouton est là ; pas de <select>", () => {
+  it("rendu du MotorPult : porte AN ou AUS, le bouton est là", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const p = lesen();
     for (const ohne of [false, true]) {
       const html = r(h(MotorPult, { pult: { ...p, netzVerlauf: null }, profil: "chefin", porten: {}, neuLesen: async () => {}, ohneProjekte: ohne }));
       expect(html).toContain("Alle Ketten auf Maximum");
-      expect(html).not.toMatch(/<select/i);
     }
   });
 });

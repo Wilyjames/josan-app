@@ -6,8 +6,6 @@
 //   ③ Netz : la Stufe 0–3 d'un signal que le Netz connaît, plafond du Schutz ; Grund → Simulieren → Übernehmen ; Probe sans appel
 //   ④ le source : aucun <select>, pas de px sauf 1px ; les textes : ni « h » pour les heures, ni identifiant
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -98,15 +96,10 @@ describe("③ Netz-Stufe d'un signal", () => {
 });
 
 describe("④ le source et les textes", () => {
-  it("aucun <select>, pas de px sauf 1px, pas de « h » d'heure, aucun identifiant à l'écran", () => {
-    const wurzel = path.resolve(__dirname, "../../..");
-    for (const f of ["host/gestenBruecke.js", "host/einstellen/Einstellen.jsx", "host/einstellen/steuerung.js", "host/appDaten.jsx", "gesten/index.js"]) {
-      const t = fs.readFileSync(path.join(wurzel, f), "utf8");
-      expect(t, f).not.toMatch(/<select/i);
-      expect(t.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+px\b/);
-    }
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
+  it("aucun identifiant à l'écran", () => {
     const zeilen = [...autopilotZusatz(AUTOPILOT_EL, { stufen: {}, an: true }), ...netzZusatz("sig.person_signal", { verlauf: VERLAUF, an: true })];
     const text = zeilen.map((x) => [x.name, ...x.optionen.map((o) => o.n), ...x.regeln].join(" ")).join(" ");
-    expect(text).not.toMatch(/\d\s?h\b|_1214|autopilot_|zwilling_/);
+    expect(text).not.toMatch(/_1214|autopilot_|zwilling_/);
   });
 });

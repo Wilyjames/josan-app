@@ -98,9 +98,10 @@ describe("④ ⑤ la ville et la source", () => {
     expect((p8.match(/const m = MB\(\); if \(!m\) return "";/g) || []).length).toBe(2);
     const gen = lies("src/modules/planspiel1215/host/planspiel.gen.js"); expect(gen).toContain("window.PL_APP.machbarkeit");
   });
-  it("aucun <select>, aucun px, aucun lookbehind ; rien dans lesen/ ni gesten/", () => {
+  it("aucun lookbehind ; rien dans lesen/ ni gesten/", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const s = lies("src/modules/planspiel1215/host/machbarkeit1221.js");
-    expect(s).not.toMatch(/<select|\(\?<[=!]/); expect((s.match(/\b(?!1px)\d+px\b/g) || [])).toEqual([]);
+    expect(s).not.toMatch(/\(\?<[=!]/);
     for (const d of ["src/modules/planspiel1215/lesen", "src/modules/planspiel1215/gesten"]) {
       for (const f of fs.readdirSync(path.join(WURZEL, d))) if (f.endsWith(".js")) expect(lies(`${d}/${f}`), f).not.toMatch(/machbarkeit1221/);
     }

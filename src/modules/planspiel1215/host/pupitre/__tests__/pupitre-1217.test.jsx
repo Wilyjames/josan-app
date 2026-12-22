@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import Pupitre, { PULT_CSS } from "../Pupitre.jsx";
+import Pupitre from "../Pupitre.jsx";
 import { pultLesen, PULT_RPC } from "../pupitreDaten.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
 import GEN from "../../../lesen/pupitre.gen.json";
@@ -83,11 +83,7 @@ describe("③ l'écran", () => {
     expect(html).toContain("nicht gemessen");
     expect(html).not.toMatch(/<b>0<\/b>/);
   });
-  it("aucun <select>, aucun px sauf 1px", () => {
-    const html = r(h(Pupitre, { start: pult, profil: "chefin" }));
-    expect(html).not.toMatch(/<select/i);
-    expect([...PULT_CSS.matchAll(/(\d*\.?\d+)px/g)].filter((m) => Number(m[1]) !== 1)).toEqual([]);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("④ purge des Modelle v1 (K8) : la ville sans les anciens Abläufe, clé AN seulement", () => {

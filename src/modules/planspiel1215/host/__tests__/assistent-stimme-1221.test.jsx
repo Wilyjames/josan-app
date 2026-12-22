@@ -157,12 +157,10 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(html).toContain(TEXT.aus(V2_ASSISTENT));
     expect(html).not.toContain("<input");
   });
-  it("épinglés intacts : rien n'importe AssistentFrage* ; règles d'écran (rem, var(--fs-*), 1px ; aucun <select>)", () => {
+  it("épinglés intacts : rien n'importe AssistentFrage*", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const src = ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js", "../assistentStimmeBlock1221.jsx"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
     expect(src).not.toMatch(/from\s*["'][^"']*AssistentFrage/);
-    expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
-    expect(src).not.toMatch(/<select/);
-    expect(src).toMatch(/var\(--fs-/);
   });
 });
 

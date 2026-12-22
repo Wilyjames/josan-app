@@ -18,12 +18,11 @@ const B = bank("chefin");
 const sichtbar = (h) => h.replace(/<[^>]+>/g, " ");
 
 describe("vues spéciales — règles UI", () => {
-  it("pas de <select>, pas de px sauf 1px, focus visible, jetons de stil.js", () => {
+  it("focus visible, jetons de stil.js", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const dir = path.resolve(__dirname, "..");
     for (const f of ["baustelle.jsx", "mitarbeiter.jsx", "wochenplan.jsx", "profil.jsx", "_spezial.js"]) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
-      expect(src, f).not.toMatch(/<select/i);
-      expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1"), f).toEqual([]);
       for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i, f).toMatch(/^(react|\.\/InnenAnsicht\.jsx|\.\/_spezial\.js|\.\.\/kw\.js|\.\/listen1220\.jsx)$/);
     }
     expect(SPEZIAL_CSS).toMatch(/:focus-visible/);

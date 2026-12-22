@@ -78,8 +78,8 @@ describe("DESIGN PREMIUM 1218 · la feuille de la porte : forme seulement", () =
       for (const s of sel.split(",")) expect(s.trim().startsWith(T)).toBe(true);
     }
   });
-  it("③ pas de px sauf 1px, aucun texte, aucune image, aucun hôte, aucune autre police", () => {
-    expect(DESIGN_CSS.replace(/(^|[^0-9.])1px/g, "$1").match(/\d+(\.\d+)?px/g)).toBeNull();
+  it("③ aucun texte, aucune image, aucun hôte, aucune autre police", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(DESIGN_CSS).not.toMatch(/content\s*:|url\(|https?:|@import|font-family|font:/);
   });
   it("③ un seul !important : la marge que la porte écrit en ligne sous ses onglets", () => {

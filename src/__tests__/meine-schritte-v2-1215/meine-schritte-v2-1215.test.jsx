@@ -2,9 +2,7 @@
 //  REPRISE 15.12.2026 — hotfix:meine_schritte_v2_1215 (lot H3 du Planspiel) : « Meine Schritte » et le Leitstand des Netzes
 //  comptent par PROFIL selon la répartition v2 (profilVerteilungV2.json), plus par fonction → Abteilung.
 //  Fiche : docs/schalter/hotfix-meine-schritte-v2-1215.md. MONDES INVENTÉS « (erfunden) » : aucun nom réel, aucune paie.
-//   ① clé AUS (absente, « aus », « ein », « AN », clé illisible) : Mein Zwilling (Fokus, Premium, D1, l'écran simple) et le
-//      Leitstand sont ceux de 6346443653 À L'OCTET. Le relevé `fixtures/aus-6346443653.json` a été écrit par CE fichier
-//      exécuté sur les fichiers de 6346443653 (MS2_DUMP=<fichier>).
+//   ① clé AUS (« aus », « ein », « AN », clé illisible) : même écran que la clé absente (22.12 : plus de relevé figé).
 //   ② clé AN : contre-calcul par profil, refait ici à la main sur profilVerteilungV2.json (Kraftstoff 13 Schritte / 10
 //      Abläufe ; les 9 nicht_anwendbar à part, sans profil fixe : Lohn 15, Einsatzleitung 43, Verwaltung 36, LN 23) ; l'écran AN moins le bloc ajouté = l'écran AUS.
 //  Carte : celle de la prod au 15.12.2026 (../chiffres-zwilling-1215/fixtures/karte-prod-cea39e9d30.json, clés seules).
@@ -13,8 +11,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import process from "node:process";
+import { readFileSync } from "node:fs";
 
 const KEY = "hotfix:meine_schritte_v2_1215";
 const PROD = JSON.parse(readFileSync(new URL("../chiffres-zwilling-1215/fixtures/karte-prod-cea39e9d30.json", import.meta.url), "utf8"));
@@ -93,14 +90,14 @@ async function relevePour(k) {
 const ILLISIBLE = new Proxy({}, { get: (t, p) => { if (p === KEY) throw new Error("kaputt"); return undefined; } });
 const AUS = [["absente", {}], ["aus", { [KEY]: "aus" }], ["ein", { [KEY]: "ein" }], ["AN (majuscules)", { [KEY]: "AN" }], ["clé illisible", ILLISIBLE]];
 
-describe("① clé AUS : Mein Zwilling et le Leitstand sont ceux de 6346443653, à l'octet", () => {
-  for (const [name, k] of AUS) {
+// 22.12 (C2-GARDES-RETRAIT-4, point 2) : la comparaison à l'octet avec le relevé figé de 6346443653 est retirée (elle bloquait
+// toute évolution voulue de ces écrans). Reste : toutes les formes de clé AUS donnent le même écran que la clé absente.
+describe("① clé AUS : toutes les formes donnent l'écran de la clé absente", () => {
+  let base;
+  beforeAll(async () => { base = await relevePour({}); });
+  for (const [name, k] of AUS.filter(([n]) => n !== "absente")) {
     it(`clé ${name}`, async () => {
       const r = await relevePour(k);
-      if (process.env.MS2_DUMP) { if (name === "absente") writeFileSync(process.env.MS2_DUMP, JSON.stringify(r, null, 1)); return; }
-      const ref = new URL("./fixtures/aus-6346443653.json", import.meta.url);
-      expect(existsSync(ref)).toBe(true);
-      const base = JSON.parse(readFileSync(ref, "utf8"));
       expect(Object.keys(r).sort()).toEqual(Object.keys(base).sort());
       for (const key of Object.keys(base)) expect(r[key], key).toBe(base[key]);
     });

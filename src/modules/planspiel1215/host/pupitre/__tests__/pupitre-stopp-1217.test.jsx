@@ -13,7 +13,7 @@ import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import Pupitre from "../Pupitre.jsx";
-import StoppLeiste, { STOPP_CSS } from "../StoppLeiste.jsx";
+import StoppLeiste from "../StoppLeiste.jsx";
 import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText } from "../stopp.js";
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
@@ -95,11 +95,11 @@ describe("④ les portes", () => {
       expect(mig).toMatch(new RegExp(`function public\\.${n}\\(`));
     }
   });
-  it("le Stopp n'écrit aucune ligne de réglage ; écran : rem seulement, aucune liste déroulante", () => {
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
+  it("le Stopp n'écrit aucune ligne de réglage", () => {
     for (const f of ["src/modules/planspiel1215/host/pupitre/stopp.js", "src/modules/planspiel1215/host/pupitre/StoppLeiste.jsx"]) {
       const t = fs.readFileSync(path.join(WURZEL, f), "utf8");
-      expect(t).not.toMatch(/\.rpc\(|\.from\(|<select|planAnwenden|ablauf_stufe_setzen/);
+      expect(t).not.toMatch(/\.rpc\(|\.from\(|planAnwenden|ablauf_stufe_setzen/);
     }
-    expect([...STOPP_CSS.matchAll(/(\d*\.?\d+)px/g)].filter((m) => Number(m[1]) !== 1)).toEqual([]);
   });
 });
