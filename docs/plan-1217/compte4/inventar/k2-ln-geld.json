@@ -1,0 +1,1049 @@
+[
+ {
+  "id": "vm.ln",
+  "name": "Leistungsnachweise",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.lnb",
+  "orte": [
+   "mod.ln"
+  ],
+  "etappe": "g5",
+  "objekt": "Leistungsnachweis",
+  "ordner": [
+   "ln"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   },
+   {
+    "id": "lnState",
+    "wort": "Leistungsnachweise",
+    "herkunft": "state:ln"
+   },
+   {
+    "id": "dokumente",
+    "wort": "Dokumente",
+    "herkunft": "lib/dokument/listenLeser.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "ln",
+  "sichtbar": [
+   "ln"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lnb",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.postfach",
+  "name": "LN-Postfach",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.lnb",
+  "orte": [
+   "mod.postfach"
+  ],
+  "etappe": "g5",
+  "objekt": "erwarteter Leistungsnachweis",
+  "ordner": [
+   "postfachDomaenen",
+   "ln"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   },
+   {
+    "id": "lnState",
+    "wort": "Leistungsnachweise",
+    "herkunft": "state:ln"
+   },
+   {
+    "id": "dokumente",
+    "wort": "Dokumente",
+    "herkunft": "lib/dokument/listenLeser.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "postfach",
+  "sichtbar": [
+   "postfach"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.projekte",
+  "name": "Projekte",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.projektmanager",
+  "orte": [
+   "mod.projekte"
+  ],
+  "etappe": "g1",
+  "objekt": "Projekt (LV-Hülle)",
+  "ordner": [
+   "projekte"
+  ],
+  "quellen": [
+   {
+    "id": "projekte",
+    "wort": "Projekte",
+    "herkunft": "modules/projekte/repository.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "projekte",
+  "sichtbar": [
+   "projekte"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.projektierung",
+  "name": "Projektierung",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.projektmanager",
+  "orte": [
+   "mod.projekte"
+  ],
+  "etappe": "g2",
+  "objekt": "Sicherungsplan",
+  "ordner": [
+   "projektierung"
+  ],
+  "quellen": [
+   {
+    "id": "projektierung",
+    "wort": "Sicherungspläne",
+    "herkunft": "modules/projektierung/repository.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "projekte",
+  "sichtbar": [
+   "projekte"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.anschlaege",
+  "name": "Anschläge",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.einsatzleiter",
+  "orte": [
+   "mod.plan"
+  ],
+  "etappe": "g3",
+  "objekt": "Anschlag je Schicht",
+  "ordner": [
+   "anschlaege"
+  ],
+  "quellen": [
+   {
+    "id": "anschlaege",
+    "wort": "Anschläge",
+    "herkunft": "modules/anschlaege/repository.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "plan",
+  "sichtbar": [
+   "plan"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.ablaeufe",
+  "name": "Abläufe",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.teamleiter",
+  "orte": [
+   "mod.tagesberichte_team"
+  ],
+  "etappe": null,
+  "objekt": "laufender Ablauf",
+  "ordner": [
+   "tagesbericht"
+  ],
+  "quellen": [
+   {
+    "id": "ablaeufe",
+    "wort": "Abläufe",
+    "herkunft": "app._q.dossiers (von der Stadt schon gelesen)"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": null,
+  "sichtbar": "wer die Stadt sieht",
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": false,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": null
+ },
+ {
+  "id": "vm.ketten",
+  "name": "Ketten",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.teamleiter",
+  "orte": [
+   "mod.koord"
+  ],
+  "etappe": null,
+  "objekt": "Kette",
+  "ordner": [
+   "ketten"
+  ],
+  "quellen": [
+   {
+    "id": "ketten",
+    "wort": "Ketten",
+    "herkunft": "lib/ketten/repository.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "koord",
+  "sichtbar": [
+   "koord"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.koordination",
+  "name": "Koordination",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.teamleiter",
+  "orte": [
+   "mod.koord"
+  ],
+  "etappe": null,
+  "objekt": "Abweichung und Aufgabe",
+  "ordner": [
+   "koordination"
+  ],
+  "quellen": [
+   {
+    "id": "koordination",
+    "wort": "Aufgaben",
+    "herkunft": "modules/koordination/repository.js"
+   }
+  ],
+  "liestAuch": [
+   "abweichungen"
+  ],
+  "rueckweg": "koord",
+  "sichtbar": [
+   "koord"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.aufgaben",
+  "name": "Aufgaben",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.teamleiter",
+  "orte": [
+   "mod.todosall",
+   "mod.todos"
+  ],
+  "etappe": null,
+  "objekt": "Aufgabe",
+  "ordner": [
+   "todo"
+  ],
+  "quellen": [
+   {
+    "id": "koordination",
+    "wort": "Aufgaben",
+    "herkunft": "modules/koordination/repository.js"
+   }
+  ],
+  "liestAuch": [
+   "abweichungen"
+  ],
+  "rueckweg": "todos",
+  "sichtbar": [
+   "todos"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.tagesbericht",
+  "name": "Tagesbericht",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.teamleiter",
+  "orte": [
+   "mod.berichte"
+  ],
+  "etappe": "g4",
+  "objekt": "Arbeitstag",
+  "ordner": [
+   "tagesbericht"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "lnState",
+    "wort": "Leistungsnachweise",
+    "herkunft": "state:ln"
+   }
+  ],
+  "liestAuch": [
+   "istMagazine"
+  ],
+  "rueckweg": "berichte",
+  "sichtbar": [
+   "berichte"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.kraftstoff",
+  "name": "Kraftstoff",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.kraftstoff",
+  "orte": [
+   "mod.fuel"
+  ],
+  "etappe": "g4",
+  "objekt": "Tankanfrage",
+  "ordner": [
+   "kraftstoff"
+  ],
+  "quellen": [
+   {
+    "id": "kraftstoff",
+    "wort": "Tankanfragen",
+    "herkunft": "modules/kraftstoff/repository.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "fuel",
+  "sichtbar": [
+   "fuel"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "kraftstoff",
+   "lohn",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.zuordnung",
+  "name": "Kosten-Zuordnung",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.statzuord"
+  ],
+  "etappe": "g7",
+  "objekt": "Kostenposition",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "statistik",
+    "wort": "Kosten",
+    "herkunft": "modules/statistik/hooks.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "statzuord",
+  "sichtbar": [
+   "statzuord"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.kosten",
+  "name": "Kosten je Baustelle",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.statkosten",
+   "mod.kosten"
+  ],
+  "etappe": "g7",
+  "objekt": "Baustelle",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "statistik",
+    "wort": "Kosten",
+    "herkunft": "modules/statistik/hooks.js"
+   },
+   {
+    "id": "geld",
+    "wort": "Rechnungen",
+    "herkunft": "lib/geld.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   }
+  ],
+  "liestAuch": [
+   "ist"
+  ],
+  "rueckweg": "statkosten",
+  "sichtbar": [
+   "statkosten"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.wirtschaft",
+  "name": "Wirtschaftlichkeit",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.rentab",
+   "mod.finanzen"
+  ],
+  "etappe": "g7",
+  "objekt": "Baustelle",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "statistik",
+    "wort": "Kosten",
+    "herkunft": "modules/statistik/hooks.js"
+   },
+   {
+    "id": "geld",
+    "wort": "Rechnungen",
+    "herkunft": "lib/geld.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   }
+  ],
+  "liestAuch": [
+   "ist"
+  ],
+  "rueckweg": "rentab",
+  "sichtbar": [
+   "rentab"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "projektmanager",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.defizit",
+  "name": "Defizite",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.defizit"
+  ],
+  "etappe": "g7",
+  "objekt": "Baustelle",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "statistik",
+    "wort": "Kosten",
+    "herkunft": "modules/statistik/hooks.js"
+   },
+   {
+    "id": "geld",
+    "wort": "Rechnungen",
+    "herkunft": "lib/geld.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   },
+   {
+    "id": "stamm",
+    "wort": "Stammdaten",
+    "herkunft": "app:stammdaten"
+   }
+  ],
+  "liestAuch": [
+   "ist"
+  ],
+  "rueckweg": "defizit",
+  "sichtbar": [
+   "defizit"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.monat",
+  "name": "Monat",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.monat"
+  ],
+  "etappe": "g7",
+  "objekt": "Monat",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "monat",
+  "sichtbar": [
+   "monat"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.quartal",
+  "name": "Quartal",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.statistiker",
+  "orte": [
+   "mod.quartal"
+  ],
+  "etappe": "g7",
+  "objekt": "Quartal",
+  "ordner": [
+   "statistik"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "quartal",
+  "sichtbar": [
+   "quartal"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.bilanz",
+  "name": "Bilanz",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "prof.chefin",
+  "orte": [
+   "mod.bilanz"
+  ],
+  "etappe": "g7",
+  "objekt": "Woche",
+  "ordner": [
+   "smart"
+  ],
+  "quellen": [
+   {
+    "id": "bilanz",
+    "wort": "Wochenbilder",
+    "herkunft": "modules/smart/bilanzRepository.js"
+   },
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [],
+  "rueckweg": "bilanz",
+  "sichtbar": [
+   "bilanz"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": true,
+   "schreiben": false
+  },
+  "nurFortschritt": false,
+  "profile": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.lohn",
+  "name": "Lohn",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "g6",
+  "orte": [
+   "mod.lohnmonat",
+   "mod.lohnauto",
+   "mod.lohn",
+   "mod.loehne"
+  ],
+  "etappe": "g6",
+  "objekt": "Abrechnungsmonat",
+  "ordner": [
+   "lohn"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [
+   "stamm",
+   "lnState",
+   "dokumente",
+   "bestaetigung",
+   "ist",
+   "abschluss",
+   "kraftstoff",
+   "statistik"
+  ],
+  "rueckweg": null,
+  "sichtbar": [
+   "lohnmonat"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": false,
+   "schreiben": false
+  },
+  "nurFortschritt": true,
+  "profile": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ]
+ },
+ {
+  "id": "vm.abschluss",
+  "name": "Monatsabschluss",
+  "paket": "K2",
+  "schalter": "planspiel:ville_module_ln_geld_1222",
+  "haus": "g6",
+  "orte": [
+   "mod.lohnmonat"
+  ],
+  "etappe": "g6",
+  "objekt": "Abrechnungsmonat",
+  "ordner": [
+   "abschluss",
+   "lohn"
+  ],
+  "quellen": [
+   {
+    "id": "wochen",
+    "wort": "Wochenplan",
+    "herkunft": "data/repositories/planung.js"
+   }
+  ],
+  "liestAuch": [
+   "stamm",
+   "lnState",
+   "dokumente",
+   "bestaetigung",
+   "ist",
+   "abschluss",
+   "kraftstoff",
+   "statistik"
+  ],
+  "rueckweg": null,
+  "sichtbar": [
+   "lohnmonat"
+  ],
+  "kann": {
+   "lesen": true,
+   "faelle": true,
+   "grund": true,
+   "oeffnen": false,
+   "schreiben": false
+  },
+  "nurFortschritt": true,
+  "profile": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ]
+ }
+]
