@@ -2,15 +2,12 @@
 //  PLANSPIEL · C2-KONZEPT-RESTE P9 (22.12.2026) — UNE DÉCISION QUI TOMBE EN PANNE, JOUÉE SUR LA COPIE (concept V2, R15 à R18 ; 14.3, 14.4).
 //  Clé planspiel:uebung_panne_1222 (AUS : jamais chargé). AUCUN moteur neuf :
 //   · la semaine lue, ses droits et ses noms : wennEinsModell1222.js `basisLesen` (le même filtre que Lage et Wochenplan) ;
-//   · la décision et son exécution : v2/dossier/entscheidung.js, v2/ausfuehrung (vorpruefung, ausfuehren, wiederaufnahme) ;
+//   · la décision et son exécution : v2/ansicht/ausfuehrung/uebung1222.js (les moteurs de la V2, avec une porte d'école) ;
 //   · ce que la panne coûte et ce qui reste possible : SIM-KERN `rechnen`.
 //  La porte des modules est ici une porte d'ÉCOLE, en mémoire : une réservation par clé de demande, une unité pour une seule
 //  décision. Aucune porte réelle n'est importée : rien n'est réservé, envoyé ni enregistré. PUR : `jetzt` est passé.
 // ============================================================
-import { dossierOeffnen, varianteHinzufuegen, waehlen, uebergang, operationPlanen } from "../../v2/dossier/entscheidung.js";
-import { ausfuehren, menschAntwort } from "../../v2/ausfuehrung/ausfuehren.js";
-import { vorAnwendung } from "../../v2/ausfuehrung/vorpruefung.js";
-import { teilStand } from "../../v2/ausfuehrung/wiederaufnahme.js";
+import { SCHUL_QUELLEN as QUELLEN, menschAntwort, schulEntscheidung as entscheidung, schulLauf as lauf, schulTuer, teilStand, vorAnwendung } from "../../v2/ansicht/ausfuehrung/uebung1222.js";
 import { berlinTeile, stundenText, ueberlappt } from "../../v2/kern/zeit.js";
 import { auswahl, uhrText } from "./wennEinsModell1222.js";
 import { rechnen } from "./plan1222/simkern/index.js";
@@ -46,43 +43,6 @@ export function uebungsSchichten(b) {
   schichten.sort((a, c) => (a.luecke ? 1 : 0) - (c.luecke ? 1 : 0) || (c.haus ? 1 : 0) - (a.haus ? 1 : 0) || a.segment.von - c.segment.von);
   return { grund: schichten.length ? null : "In dieser Woche hat ab jetzt keine Schicht ein zugeteiltes Fahrzeug.", schichten, hausGrund: betten.gelesen ? null : betten.grund };
 }
-
-/** La porte d'école : une demande = une clé ; la même clé ne réserve qu'une fois ; une unité ne va qu'à une décision. `gesendet` compte les demandes du véhicule. */
-export function schulTuer({ antwortWeg = false } = {}) {
-  const reserviert = new Map(), halter = new Map(); let gesendet = 0;
-  const hand = async ({ schluessel, ziel }) => {
-    if (ziel.startsWith("fahrzeug:")) gesendet += 1;
-    if (reserviert.has(schluessel)) return "ok";
-    if (halter.has(ziel)) return "belegt";
-    reserviert.set(schluessel, ziel); halter.set(ziel, schluessel);
-    if (antwortWeg && ziel.startsWith("fahrzeug:")) throw new Error("Antwort verloren");
-    return "ok";
-  };
-  return { hand, nachsehen: async (k) => (reserviert.has(k) ? "da" : "nicht_da"), stand: () => ({ gesendet, reserviert: [...reserviert.values()].filter((z) => z.startsWith("fahrzeug:")).length }) };
-}
-
-const QUELLEN = Object.freeze({ wochenplan: "gelesen", fuhrpark: "gelesen", unterkunft: "gelesen" });
-// les clés de l'exercice, pas celles de l'app : la porte est d'école, l'exercice se joue même si l'exécution réelle est éteinte
-const SCHUL_KARTE = Object.freeze({ "concept:v2_ausfuehrung_1216": "an", "zwilling:autopilot_1214": "an", "autopilot:res_1214": "an" });
-const WAGEN = "res-fz-bedarf-zuordnen", FAHRT = "res-fg-analyse", ANREISE = "res-uk-nachfassen";
-
-/** Une décision autorisée, prête à être exécutée : véhicule → trajet ; lit (un humain répond) → arrivée. */
-function entscheidung(s, wer, jetzt) {
-  let d = dossierOeffnen({ mandat: { objekt: `schicht:${s.id}`, verantwortlich: wer, ziel: "Schicht bereitstellen", geschuetzt: [], kostenGrenze: null }, ausgang: { stichtag: jetzt, versionen: {}, quellen: QUELLEN } });
-  d = varianteHinzufuegen(d, { name: "Übung" });
-  d = waehlen(d, { varianteId: d.varianten[0].id, autor: wer }).dossier;
-  for (const p of ["autorisiert", "revalidierung", "in_ausfuehrung"]) d = uebergang(d, p, { zeit: jetzt }).dossier;
-  const op = (schritt) => d.operationen.find((o) => o.schritt === schritt).id;
-  d = operationPlanen(d, { schritt: "fahrzeug", modul: "fuhrpark", geste: WAGEN, art: "umkehrbar", ziel: `fahrzeug:${s.fahrzeug.id}` }).dossier;
-  d = operationPlanen(d, { schritt: "fahrt", modul: "fahrgemeinschaft", geste: FAHRT, art: "vorbereitend", ziel: `fahrt:${s.id}`, abhaengig: [op("fahrzeug")] }).dossier;
-  if (s.haus) {
-    d = operationPlanen(d, { schritt: "bett", modul: "unterkunft", geste: "aufgabe", art: "zustimmungspflichtig", ziel: `haus:${s.haus.id}`, extern: true }).dossier;
-    d = operationPlanen(d, { schritt: "anreise", modul: "unterkunft", geste: ANREISE, art: "umkehrbar", ziel: `anreise:${s.id}`, abhaengig: [op("bett")] }).dossier;
-  }
-  return d;
-}
-const lauf = async (d, tuer, jetzt, pruefung = vorAnwendung(d, { quellen: QUELLEN })) => ({ pruefung, ...(await ausfuehren(d, { lage: { karte: SCHUL_KARTE, stufen: { res: 4 }, jetzt }, haende: { [WAGEN]: tuer.hand, [FAHRT]: tuer.hand, [ANREISE]: tuer.hand },
-  nachsehen: tuer.nachsehen, pruefung, rechte: Object.fromEntries(d.operationen.map((o) => [o.id, true])) })) });
 
 /** L'état de chaque geste, en mots. `ungueltig` : les gestes que la relecture a arrêtés. */
 function gesten(d, s, ungueltig = []) {

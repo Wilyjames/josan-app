@@ -15,7 +15,7 @@ En bas des lieux « Simulation » et « Umsetzung » : on prend une vraie Schich
 - Schicht entière seulement : tant qu'un problème reste, aucune heure ne revient.
 - Ce qui manque déjà aujourd'hui dans la Schicht est dit à part.
 
-Calculs existants : `plan1222/simkern` pour les places et les trous d'aujourd'hui, `v2/dossier/segmente.js` pour les heures.
+Calculs existants : `plan1222/simkern` pour les places et les trous d'aujourd'hui, `v2/ansicht/exposition/zweiProbleme1222.js` (le calcul de la V2) pour les heures.
 
 ## Limites
 Un exercice : ni le plan ni la règle de l'équipe ne sont changés. Les heures se déplacent par pas d'une heure.

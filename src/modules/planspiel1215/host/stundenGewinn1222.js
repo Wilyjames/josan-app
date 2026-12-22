@@ -2,10 +2,10 @@
 //  PLANSPIEL · C2-KONZEPT-RESTE P10 (22.12.2026) — DEUX PROBLÈMES SUR UNE SCHICHT : ce que la solution de l'un rend vraiment (concept V2,
 //  6.7 et R45). Clé planspiel:stunden_gewinn_1222 (AUS : jamais chargé). AUCUN moteur neuf :
 //   · la semaine, ses droits : wennEinsModell1222.js `basisLesen` ; les places et ce qui manque déjà : SIM-KERN `rechnen` ;
-//   · les heures qui se recouvrent, la relève possible ou non : v2/dossier/segmente.js (`exposition`, `gewinn`), à la minute.
+//   · les heures qui se recouvrent, la relève possible ou non : v2/ansicht/exposition/zweiProbleme1222.js (le calcul de la V2), à la minute.
 //  PUR : rien n'est écrit, le plan n'est jamais modifié.
 // ============================================================
-import { exposition, gewinn } from "../../v2/dossier/segmente.js";
+import { zweiProbleme } from "../../v2/ansicht/exposition/zweiProbleme1222.js";
 import { berlinTeile, stundenText } from "../../v2/kern/zeit.js";
 import { uhrText } from "./wennEinsModell1222.js";
 import { rechnen } from "./plan1222/simkern/index.js";
@@ -50,14 +50,11 @@ export function schieben(s, l, ende, richtung) {
  * `teilbar` : la relève en pleine Schicht est possible ; sinon l'équipe travaille toute la Schicht ou pas du tout.
  */
 export function zweiLuecken(s, luecken, teilbar) {
-  const posten = Array.from({ length: s.plaetze }, (_, i) => ({ id: `${s.id}|${i}`, engagementId: s.id, team: s.id, segment: s.segment, teilbar }));
-  const signale = luecken.map((l) => ({ id: l.id, ursache: l.id, dienst: l.problem, team: s.id, segment: { von: l.von, bis: l.bis } }));
-  const e = exposition(posten, signale), g = (ohne) => gewinn(posten, signale, { ohneSignale: ohne }).gewinn;
-  const einzeln = luecken.map((l) => ({ id: l.id, titel: `Nur ${problemName(l.problem)} (${uhr(l.von)}–${uhr(l.bis)} Uhr) gelöst`, gewinn: g([l.id]) }));
-  const beide = g(luecken.map((l) => l.id)), best = Math.max(...einzeln.map((x) => x.gewinn));
+  const r = zweiProbleme(s, luecken, teilbar);
+  const einzeln = luecken.map((l) => ({ id: l.id, titel: `Nur ${problemName(l.problem)} (${uhr(l.von)}–${uhr(l.bis)} Uhr) gelöst`, gewinn: r.einzeln[l.id] }));
+  const best = Math.max(...einzeln.map((x) => x.gewinn));
   const satz = teilbar
     ? best ? `Eine Lösung allein bringt höchstens ${stundenText(best)} zurück, denn wo beides fehlt, bleibt es zu.` : "Eine Lösung allein bringt keine Stunde zurück: Überall, wo das eine fehlt, fehlt auch das andere."
     : best ? `Eine Lösung allein bringt ${stundenText(best)} zurück.` : "Eine Lösung allein bringt keine Stunde zurück. Das Team kann erst los, wenn beides gelöst ist.";
-  const erst = e.jePosten[posten[0].id];
-  return { bedroht: e.direktMinuten, blockiert: teilbar ? e.direktMinuten : s.plaetze * (s.segment.bis - s.segment.von), gesamt: s.plaetze * (s.segment.bis - s.segment.von), stuecke: erst.stuecke.map((x) => ({ segment: x.segment, luecken: x.ursachen })), einzeln, beide, satz };
+  return { bedroht: r.bedroht, blockiert: r.blockiert, gesamt: r.gesamt, stuecke: r.stuecke, beide: r.beide, einzeln, satz };
 }
