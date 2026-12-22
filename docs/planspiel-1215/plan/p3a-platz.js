@@ -19,13 +19,14 @@
     // chaque tour met devant une étiquette obligatoire restée sans place, mais derrière celles qui priment (`fest` : 2 = l'Engpass et le
     // choix, 1 = la tour). Place très rare (téléphone, carte d'accueil ouverte), par paliers : ① tout prime ; ② la tour se raccourcit ;
     // ③ l'Engpass dit nom et perte, les autres leur signe ; ④ plus rien ne prime. Le premier palier où personne ne manque est pris.
+    // `mind` : la forme la plus courte qui dit encore le nom ; un signe seul ne suffit qu'au palier ④
     let aus = null, rest = Infinity; const lager = new Map();   // ce qui ne dépend pas des autres étiquettes n'est compté qu'une fois
     for (const [stufe, knapp] of [[1, 2], [2, 2], [2, 1], [3, 1]]) {
       const vorn = new Map(), da = liste.map((e) => (knapp === 1 && e.fest === 2 ? { ...e, ab: Math.max(e.ab || 0, Math.min(1, e.formen.length - 1)) } : e)), fest = (e) => (e.fest || 0) >= stufe;
       const lauf = () => einmal([...da.filter(fest), ...vorn.values(), ...da.filter((e) => !fest(e) && !vorn.has(e.id))], o, lager); let W = lauf();
-      const fehlt = () => da.filter((e) => e.pflicht && !W.get(e.id));
-      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.formen.length - knapp) })); W = lauf(); }
-      const m = fehlt().length; if (m < rest) { rest = m; aus = W; } if (!m) break;
+      const ohne = (e) => e.pflicht && !W.get(e.id), nurZeichen = (e) => e.pflicht && e.mind != null && !!W.get(e.id) && W.get(e.id).form > e.mind, fehlt = () => da.filter((e) => ohne(e) || (stufe < 3 && nurZeichen(e)));
+      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.formen.length - (e.mind != null && stufe < 3 ? 2 : knapp)) })); W = lauf(); }
+      const m = da.filter(ohne).length * 100 + da.filter(nurZeichen).length; if (m < rest) { rest = m; aus = W; } if (!m) break;
     }
     return aus;
   };

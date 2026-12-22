@@ -4,34 +4,42 @@
 //    { kette: { engpass, glieder[7]{ nr, gemessen, ist, verlust } },        couleur des gares, largeur de la voie, anneau rouge
 //      bed:   { "bed.<key>": { offen } | null },                            barrière et couleur des ponts (null : pas lu)
 //      chips: { <id de la ville>: { name, zeilen [[texte, classe]], kurz, knapp?, art, marke?, farbe? } } }   art : "eng" | "rot" | "wert"
+//      weiter: [{ von, nach, texte }]                                       un nombre et un mot sur les liaisons de la chaîne
 //      fiche: { <id>: { kreis { ziel, gemessen, abstand }, zeilen [[mot, valeur]], ersetzt [mots de la fiche d'hier] } }
 //  Pas lu = « nicht gelesen », jamais 0. Rien n'est recalculé ici : modell.js lit, ce fichier écrit les mots.
 // ============================================================
-import { szeneModell, std, wert, uhr, NICHT } from "./modell.js";
+import { szeneModell, std, wert, uhr, NICHT, PROFIL_NAME } from "./modell.js";
 
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const GELB = "#FFB547", MINT = "#3FE0B0";   // les couleurs de la ville (p3-karte.js)
 const minus = (x) => `−${std(x)}`;
+/** Ce qui manque à une gare quand la Frist est passée : dit avec le mot de la gare (une confirmation en retard n'est pas une heure perdue). */
+export const FEHLT = Object.freeze({ 1: "nicht beauftragt", 2: "nicht besetzt", 3: "nicht bestätigt", 4: "nicht durchgeführt", 5: "ohne Nachweis", 6: "nicht freigegeben", 7: "nicht in der Bilanz" });
+/** Le nom court d'une condition : il tient partout, même au téléphone. */
+export const BED_KURZ = Object.freeze({ person_regel: "Person", einweisung: "Einweisung", fahrzeug: "Fahrzeug", fahrt: "Fahrt", unterkunft: "Unterkunft", material: "Material", kraftstoff: "Kraftstoff", system: "System" });
 
 function bahnhof(g) {
   const m = g.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), Z = [];
+  const eigen = m.einheit && m.einheit !== "h", zeit = uhr(m.istZeit), wer = PROFIL_NAME[g.profil];
   if (ist == null) Z.push([`Ist ${NICHT}`, "z-leer"]);
+  else if (eigen) Z.push([soll != null ? `${F.format(ist)} von ${wert(soll, m.einheit)}` : wert(ist, m.einheit), "z-wert"]);
   else Z.push([soll != null && !g.nochNichtFaellig ? `${m.geschaetzt ? "geschätzt " : ""}${F.format(ist)} von ${std(soll)}` : `${m.geschaetzt ? "geschätzt " : ""}${std(ist)}`, "z-wert"]);
   if (g.nochNichtFaellig) Z.push(["noch nicht fällig", "z-leise"]);
-  if (verlust) Z.push([`${minus(verlust)} ${g.engpass ? "· hier hakt es" : "verloren"}`, g.engpass ? "z-rot" : "z-gelb"]);
+  if (verlust) Z.push([`${minus(verlust)} ${g.engpass ? "· hier hakt es" : FEHLT[g.nr]}`, g.engpass ? "z-rot" : "z-gelb"]);
   if (offen) Z.push([`${std(offen)} noch offen`, "z-leise"]);
   if (g.nr === 6) Z.push(["Lohn · nur sichtbar", "z-leer"]);
-  return { name: g.label, zeilen: Z, kurz: verlust ? minus(verlust) : ist != null ? std(ist) : "", art: g.engpass ? "eng" : verlust ? "rot" : ist != null ? "wert" : "" };
+  else if (wer) Z.push([`${wer}${ist != null && zeit ? ` · ${zeit} Uhr` : ""}`, "z-leise z-fuss"]);   // qui en répond, et l'heure de la mesure
+  return { name: g.label, zeilen: Z, kurz: verlust ? minus(verlust) : ist != null ? wert(ist, m.einheit) : "", art: g.engpass ? "eng" : verlust ? "rot" : ist != null ? "wert" : "" };
 }
 
 function bruecke(b) {
-  const ist = b.gelesen ? zahl(b.messung.ist) : null, inStunden = b.messung.einheit === "h";
-  if (ist == null) return { name: b.label, zeilen: [[NICHT, "z-leer"]], kurz: "", art: "" };
+  const knapp = BED_KURZ[b.key] || b.label, ist = b.gelesen ? zahl(b.messung.ist) : null, inStunden = b.messung.einheit === "h";
+  if (ist == null) return { name: b.label, zeilen: [[NICHT, "z-leer"]], kurz: "", knapp, art: "" };
   if (ist > 0) { const wert = inStunden ? std(ist) : `${F.format(ist)} ${ist === 1 ? "Fall" : "Fälle"}`;
-    return { name: b.label, zeilen: [[inStunden ? `${wert} blockiert` : `${wert} offen`, "z-gelb"]], kurz: `${b.label} · ${wert}`, knapp: wert, art: "rot" }; }
-  if (b.faelle) return { name: b.label, zeilen: [[`${b.faelle} ${b.faelle === 1 ? "Fall" : "Fälle"} offen`, "z-gelb"]], kurz: "", art: "rot" };
-  return { name: b.label, zeilen: [["frei", "z-ok"]], kurz: "", art: "" };
+    return { name: b.label, zeilen: [[inStunden ? `${wert} blockiert` : `${wert} offen`, "z-gelb"]], kurz: `${knapp} · ${wert}`, knapp, art: "rot" }; }
+  if (b.faelle) return { name: b.label, zeilen: [[`${b.faelle} ${b.faelle === 1 ? "Fall" : "Fälle"} offen`, "z-gelb"]], kurz: "", knapp, art: "rot" };
+  return { name: b.label, zeilen: [["frei", "z-ok"]], kurz: "", knapp, art: "" };
 }
 
 const ERSETZT = ["Ist", "Ziel", "Fehlt hier", "Offen", "Stunden"];
@@ -57,7 +65,7 @@ export function stadtModell(stand) {
   for (const g of M.glieder) {
     const verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), ursachen = g.engpass && stand.engpass ? stand.engpass.ursachen : null;
     chips[g.id] = bahnhof(g);
-    fiche[g.id] = ficheVon(g, [["Hier verloren", verlust == null ? NICHT : verlust ? std(verlust) : "nichts"], ...(offen ? [["Noch offen", std(offen)]] : []), ...(g.engpass ? [["Hier hakt es", (stand.engpass && stand.engpass.satz) || "die größte Lücke der Woche"]] : []),
+    fiche[g.id] = ficheVon(g, [["Zuständig", PROFIL_NAME[g.profil] || NICHT], ["Gezählt", (stand.fenster && stand.fenster.text) || NICHT], ["Frist vorbei", verlust == null ? NICHT : verlust ? `${std(verlust)} ${FEHLT[g.nr]}` : "nichts offen"], ...(offen ? [["Noch in der Frist", std(offen)]] : []), ...(g.engpass ? [["Hier hakt es", (stand.engpass && stand.engpass.satz) || "die größte Lücke der Woche"]] : []),
       ...(ursachen || []).map((u) => ["Grund", `${u.text}${zahl(u.stunden) ? ` · ${std(u.stunden)}` : ""}`])]);
   }
   for (const b of M.bedingungen) { chips[b.id] = bruecke(b); chips[b.id] = { ...chips[b.id], marke: { b: "schranke" }, ...(b.gelesen ? { farbe: chips[b.id].art ? GELB : MINT } : {}) }; bed[b.id] = b.gelesen ? { offen: zahl(b.faelle) || (b.messung.ist > 0 ? 1 : 0) } : null; }
@@ -71,5 +79,7 @@ export function stadtModell(stand) {
   const eng = M.glieder.find((g) => g.engpass);
   fiche["zw.tuerme"] = { ersetzt: [], kreis: { ziel: std(ziel), gemessen: E ? `${std(E.stunden)} · ${E.label}` : NICHT, abstand: ab == null ? NICHT : ab > 0 ? `${std(ab)} verloren` : "keiner" },
     zeilen: [...(eng ? [["Hier hakt es", `Bahnhof ${eng.nr} · ${eng.label}`]] : []), ["Vorschläge", v == null ? NICHT : `${v} in 7 Tagen`], ["Maßnahmen", n == null ? NICHT : `${n} in 7 Tagen`]] };
-  return { kette: { engpass: eng ? eng.nr : null, glieder: M.glieder.map((g) => ({ nr: g.nr, gemessen: g.fluss.gelesen, ist: g.fluss.gelesen ? g.fluss.lebt : null, verlust: zahl(g.verlustStunden) || 0 })) }, bed, chips, fiche };
+  // les liaisons de la chaîne : les heures qui passent à la gare suivante (prouvées ou encore dans leur Frist)
+  const weiter = M.glieder.slice(1).filter((g) => g.fluss.gelesen && M.glieder[g.nr - 2].fluss.gelesen && zahl(g.fluss.lebt) != null && (!g.messung.einheit || g.messung.einheit === "h")).map((g) => ({ von: g.nr - 1, nach: g.nr, texte: [`${std(g.fluss.lebt)} weiter`] }));
+  return { weiter, kette: { engpass: eng ? eng.nr : null, glieder: M.glieder.map((g) => ({ nr: g.nr, gemessen: g.fluss.gelesen, ist: g.fluss.gelesen ? g.fluss.lebt : null, verlust: zahl(g.verlustStunden) || 0 })) }, bed, chips, fiche };
 }

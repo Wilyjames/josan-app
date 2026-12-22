@@ -10,10 +10,10 @@ const server = await createServer({ root: DEPOT, plugins: [paieAttrappe()], conf
 await server.listen(); const basis = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch(); fs.mkdirSync(AUS, { recursive: true });
 const oeffne = (id) => async (p) => { await p.evaluate((x) => window.PL_SEITE.oeffne(x), id); await p.waitForTimeout(1600); };
-const FAELLE = [["vorher", "&an=", null], ["stadt", `&an=${KEY}`, null], ["empfang", `&an=${KEY}`, null], ["leer", `&an=${KEY}&stand=leer`, null], ["bahnhof", `&an=${KEY}`, oeffne("g3")], ["bedingung", `&an=${KEY}`, oeffne("bed.material")], ["zwilling", `&an=${KEY}`, oeffne("zw.tuerme")]];
+const FAELLE = [["vorher", "&an=", null], ["stadt", `&an=${KEY}`, null], ["leer", `&an=${KEY}&stand=leer`, null], ["bahnhof", `&an=${KEY}`, oeffne("g3")], ["bedingung", `&an=${KEY}`, oeffne("bed.material")], ["zwilling", `&an=${KEY}`, oeffne("zw.tuerme")]];
 const pruefen = () => {
   const k = document.querySelector("#pl-buehne"), K = k.getBoundingClientRect(), fehler = [], sicht = (n) => { const r = n.getBoundingClientRect(), c = getComputedStyle(n); return r.width > 1 && r.height > 1 && c.visibility !== "hidden" && c.display !== "none" && +c.opacity > 0.05 ? r : null; };
-  const L = [...k.querySelectorAll(".pl-svg .chip, .pl-svg .bau-name")].map((n) => [n, sicht(n)]).filter((x) => x[1] && x[1].right > K.left && x[1].left < K.right && x[1].bottom > K.top && x[1].top < K.bottom), t = (n) => n.textContent.trim().slice(0, 26);
+  const L = [...k.querySelectorAll(".pl-svg .chip, .pl-svg .bau-name, .pl-svg .plan-weiter>g")].map((n) => [n, sicht(n)]).filter((x) => x[1] && x[1].right > K.left && x[1].left < K.right && x[1].bottom > K.top && x[1].top < K.bottom), t = (n) => n.textContent.trim().slice(0, 26);
   const deckt = (r, s) => Math.min(r.right, s.right) - Math.max(r.left, s.left) > 1 && Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top) > 1;
   for (let i = 0; i < L.length; i++) { const [a, r] = L[i]; if (r.left < K.left - 1 || r.right > K.right + 1) fehler.push(`coupée : ${t(a)}`); for (let j = i + 1; j < L.length; j++) if (deckt(r, L[j][1])) fehler.push(`${t(a)} × ${t(L[j][0])}`);
     for (const s of [".pl-titel", ".pl-werk", ".pl-fragen", ".pl-seite", ".pl-zeichen", ".pl-seit-platz", ".ps1215-tor>.seg2"]) { const n = document.querySelector(s), q = n && !n.hidden && sicht(n); if (q && deckt(r, q)) fehler.push(`${t(a)} sous ${s}`); } }
@@ -33,8 +33,6 @@ async function eine(breite, [id, q, tun]) {
     await p.goto(`${basis}/scripts/planspiel-plan-1222/szene/plan.html?p=chefin&alle=1${q}`, { timeout: 90000 });
     await p.click('[data-geste="planspiel-reiter-planspiel"]', { timeout: 90000 });
     await p.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }); if (q.includes(KEY)) await p.waitForFunction(() => typeof window.PL_APP.planStadt === "function", null, { timeout: 60000 }); await p.waitForTimeout(2000);
-    // profile/ : « Mein Platz » s'ouvre à la connexion ; « empfang » le montre, les autres vues le ferment
-    if (q.includes(KEY)) { await p.waitForSelector(".pl-frage .pl-blatt-i", { timeout: 60000 }); if (id !== "empfang") { await p.click(".pl-frage .pl-zu"); await p.waitForTimeout(1200); } }
     const zu = !ARG.karte && await p.$(".pl-start:not([hidden]) .pl-zu"); if (zu) await zu.click();
     if (ARG.sag) console.log(await p.evaluate(async (c) => { try { return String(await eval(c)); } catch (e) { return String(e.stack); } }, ARG.sag));
     if (tun) await tun(p); await p.waitForTimeout(500);

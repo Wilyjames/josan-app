@@ -18,6 +18,9 @@ import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus } from "./s
 import { lichtMaler } from "./stadtLicht.js";
 import { dingeLaden } from "./laden.js";
 import { dingeMerken } from "./halten.js";
+import { bedWahl } from "../bild/bedWahl.js";
+import { schichtenVon, bedingungVon } from "./graph.js";
+import { BEDINGUNGEN } from "../stunde/_vertrag.js";
 
 const PLATZ = "data-p22-dinge", VUE = { woche: StadtWoche, baustelle: StadtBaustelle, ort: StadtOrt };
 const platz = (art, id = "") => `<div class="pl-echt" ${PLATZ}="${art}" data-p22-id="${String(id).replace(/[^\w.-]/g, "")}"></div>`;
@@ -38,19 +41,22 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
 
   // ---------- la lumière : un seul choix à la fois ; une réponse en retard ne rallume rien ----------
   const waehlen0 = K.waehlen, fokus0 = K.fokus;
+  // une Schicht choisie : les huit ponts disent ce qu'elle demande (bild/bedWahl.js) ; sinon, leurs valeurs de la semaine
+  const ponts = (g, id) => { if (!K.bedingungen) return []; const s = g && id && /^(schicht|ln):/.test(id) && g.dinge.get(id) ? schichtenVon(g, id) : [];
+    const w = s.length === 1 ? bedWahl(Object.fromEntries(BEDINGUNGEN.map((b) => [b.key, bedingungVon(g.dinge.get(s[0]), b.key)]))) : null; K.bedingungen(w); return w ? Object.keys(w) : []; };
   function licht(id, { zeigen = false } = {}) {
     const n = ++runde;
-    if (!id && seite().frage !== "baustellen") { maler.setzen(null); return; }
+    if (!id && seite().frage !== "baustellen") { maler.setzen(null); ponts(null, null); return; }
     laden().then((g) => {
       if (n !== runde) return;
       const l = id ? lichtInDerStadt(g, id, tafel()) : konflikteInDerStadt(g, tafel());
-      maler.setzen(l);
-      if (id && l) { fokus0(l.orte.concat("bs.B")); if (zeigen && l.haeuser[0]) K.hausZeigen(l.haeuser[0]); } else fokus0(null);
+      maler.setzen(l); const P = ponts(g, l ? id : null);
+      if (id && l) { fokus0([...new Set(l.orte.concat("bs.B", P))]); if (zeigen && l.haeuser[0]) K.hausZeigen(l.haeuser[0]); } else fokus0(null);
     }, (e) => { console.error(e); });
   }
   const bauLicht = (bau) => { const n = ++runde; laden().then((g) => { if (n !== runde) return; const name = namenAmHaus(g, tafel(), bau)[0]; if (!name) { maler.setzen(null); return; } licht(`baustelle:${name}`); }, () => {}); };
   K.waehlen = (id, z) => {
-    waehlen0(id, z); runde += 1; maler.setzen(null);
+    waehlen0(id, z); runde += 1; maler.setzen(null); ponts(null, null);
     const n = runde;   // après la séquence de la ville (waehlen, bezuege, fokus) : elle efface d'abord, nous dessinons ensuite
     queueMicrotask(() => { if (n !== runde) return; if (typeof id === "string" && /^bau\./.test(id)) bauLicht(id); else if (!id && seite().frage === "baustellen") licht(zustand.wahl); });
   };

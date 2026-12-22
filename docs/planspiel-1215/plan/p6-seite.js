@@ -111,7 +111,6 @@
     function fragenKarte() {
       if (S.aktiv() || offenKarte()) return;
       K.waehlen(null); K.bezuege(null); K.fokus(null); K.zustand({});
-      if (EMPFANG) { if (buehne.getBoundingClientRect().width >= 700) K.ganz(); return; }   // téléphone : le cadrage ne bouge pas, ses étiquettes restent lisibles au-dessus de la fiche
       if (FRAGE === "platz") { const id = `prof.${ICH}`, bz = bezuegeVon(id), orte = orteVon(id, bz), a = S.anstehend(ICH), n = a.dran.length + a.karten.length + B.offenBei(ICH).length, eng = a.dran.some((d) => d.zustand === "eng");
         K.waehlen(id); K.bezuege(bz); K.fokus(orte); if (n) K.zustand({ [id]: [n === 1 ? "1 wartet auf dich" : `${n} warten auf dich`, eng ? "rot" : "gold"] }); K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }
       else if (FRAGE === "laeuft") { const je = {}; S.dossiers().forEach((d) => { const o = K.ortVon(d.ort); if (!o) return; const x = (je[o] = je[o] || { n: 0, eng: 0 }); x.n += 1; if (d.zustand === "eng") x.eng += 1; });
@@ -250,15 +249,9 @@
 
       { const WS = window.PL_APP && window.PL_APP.wennSim; if (WS) WS.montieren(FRAGE === "wenn" ? frageEl.querySelector("[data-wenn-sim]") : null); }   // WENN-SIMULATION 21.12 (clé AN seulement : sinon wennSim absent)
     }
-    // PLAN 1222 (planspiel:plan_konzept_1222, profile/) : à la connexion, « Mein Platz » s'ouvre à côté de la ville ENTIÈRE (ni zoom, ni
-    // bâtiment éteint) ; la carte « So geht's » attend dessous et revient à la fermeture. Un geste de la personne reprend la vue du profil.
-    let EMPFANG = false, START_WARTET = false;
-    function empfang() { START_WARTET = !startEl.hidden; startEl.hidden = true; EMPFANG = true; FRAGE = "platz"; frage("platz", true); }
     function frage(f, bleib) {
-      const war = EMPFANG; EMPFANG = war && !!bleib && f === FRAGE;   // une lecture redessine le même panneau : l'accueil reste
       if (S.aktiv()) S.ende(); if (offenKarte()) B.schliessen(); B.probeAus(); deckeZu(); startAus();
       FRAGE = f && (FRAGE !== f || bleib) ? f : null; SUCHE = ""; fragenMalen(); frageMalen(); seiteZeigen(); fragenKarte();
-      if (war && !EMPFANG) { if (!FRAGE && K.istGanz()) K.anfang(); if (START_WARTET) { START_WARTET = false; if (FRAGE) merken({ start: 1 }); else { startEl.hidden = false; einsatz(); } } }
     }
 
     // ---------- « Ich bin … » et « Alles finden » ----------
@@ -392,7 +385,7 @@
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, empfang, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();

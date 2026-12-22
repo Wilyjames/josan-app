@@ -181,6 +181,9 @@
   // ---------- la ville peinte (canvas) ----------
   const ton = (c, hell) => `rgb(${Math.round(c[0] * hell)},${Math.round(c[1] * hell)},${Math.round(c[2] * hell)})`;
   const KT = [[34, 58, 76], [19, 36, 50], [52, 84, 105]];
+  // PLAN 1222 : la ville calme — le décor recule (maisons plus sombres, un tiers des fenêtres, eau sans reflets) et les bâtiments ont la
+  // silhouette de leur métier (p3c-bauten.js). PL_APP.plan1222 est posé par la porte avant la première peinture : une seule image peinte.
+  const PLAN_BILD = () => !!(window.PL_APP && window.PL_APP.plan1222 === true);
   function stadtMalen(g, S) {   // S : la partie visible { x0, y0, x1, y1 } ou rien (tout)
     const drin = (x, y, m) => !S || (x > S.x0 - m && x < S.x1 + m && y > S.y0 - m && y < S.y1 + m);
     const poly = (pts, f) => { g.beginPath(); for (let n = 0; n < pts.length; n += 1) { if (n) g.lineTo(pts[n][0], pts[n][1]); else g.moveTo(pts[n][0], pts[n][1]); } g.closePath(); g.fillStyle = f; g.fill(); };
@@ -194,7 +197,7 @@
     poly([pt(23, 23), pt(23, 90), pt(90, 90), pt(90, 23)], "rgba(3,10,16,.22)"); poly([pt(23, 23), pt(23, 42), pt(42, 42), pt(42, 23)], "rgba(255,210,122,.035)");
     // le fleuve : une nappe en Λ, des reflets, les lumières des quais
     { const fl = g.createLinearGradient(0, 560, 0, 1400); fl.addColorStop(0, "#0D3D58"); fl.addColorStop(0.5, "#0A3148"); fl.addColorStop(1, "#082636"); poly([pt(20, 20), pt(20, 90), pt(23, 90), pt(23, 23), pt(90, 23), pt(90, 20)], fl);
-      g.lineWidth = 1; for (let k = 0; k < 640; k += 1) { const links = k % 2 === 0, s = 20.25 + hash(k, 1, 90) * 2.5, t = 20 + hash(k, 2, 91) * 64, [x, y] = links ? pt(s, t) : pt(t, s); if (!drin(x, y, 30)) continue; const l = 5 + hash(k, 3, 92) * 15; g.strokeStyle = `rgba(140,215,235,${(0.05 + hash(k, 4, 93) * 0.1).toFixed(3)})`; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (links ? -l : l), y + l / 2); g.stroke(); }
+      g.lineWidth = 1; for (let k = PLAN_BILD() ? 560 : 0; k < 640; k += 1) { const links = k % 2 === 0, s = 20.25 + hash(k, 1, 90) * 2.5, t = 20 + hash(k, 2, 91) * 64, [x, y] = links ? pt(s, t) : pt(t, s); if (!drin(x, y, 30)) continue; const l = 5 + hash(k, 3, 92) * 15; g.strokeStyle = `rgba(140,215,235,${(0.05 + hash(k, 4, 93) * 0.1).toFixed(3)})`; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (links ? -l : l), y + l / 2); g.stroke(); }
       for (let t = 20; t < 86; t += 1.5) [[20.1, 0, 1], [22.9, 0.7, -1]].forEach(([s, ver, dir]) => { if (dir < 0 && t + ver < 23) return; [pt(s, t + ver), pt(t + ver, s)].forEach(([x, y], arm) => { if (!drin(x, y, 20)) return; g.fillStyle = "rgba(255,205,140,.85)"; g.beginPath(); g.arc(x, y, 1.1, 0, 7); g.fill(); const dx = (arm ? -10 : 10) * dir, dy = 5 * dir, rf = g.createLinearGradient(x, y, x + dx, y + dy); rf.addColorStop(0, "rgba(255,200,130,.28)"); rf.addColorStop(1, "rgba(255,200,130,0)"); g.strokeStyle = rf; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke(); }); }); }
     // avenues, chemins, quais, places
     for (let i = -34; i <= 86; i += 1) for (let j = -34; j <= 86; j += 1) { const [x, y] = pt(i + 0.5, j + 0.5); if (x < -30 || x > W + 30 || y < -20 || y > H + 20 || !drin(x, y, 40)) continue; const s = sorte(i, j); if (!s || s === "fluss") continue;
@@ -204,12 +207,12 @@
       if (s === "strasse" && (i + j) % 2 === 0) { g.fillStyle = "rgba(255,200,130,.14)"; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.fillStyle = "rgba(255,214,160,.9)"; g.beginPath(); g.arc(x, y, 1.1, 0, 7); g.fill(); } }
     { const m = ORT["prof.mitarbeiter"]; if (m && drin(m.x, m.y, 260)) { g.globalCompositeOperation = "lighter"; const h = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, 240); h.addColorStop(0, "rgba(255,200,110,.16)"); h.addColorStop(1, "rgba(255,200,110,0)"); g.save(); g.translate(m.x, m.y); g.scale(1, 0.5); g.translate(-m.x, -m.y); g.fillStyle = h; g.fillRect(m.x - 240, m.y - 240, 480, 480); g.restore(); g.globalCompositeOperation = "source-over"; } }
     // les maisons : de l'arrière vers l'avant
-    for (const z of ZELLEN) { if (!drin(z.x, z.y, 90)) continue; const { x, y, h, i, j } = z, r2 = hash(i, j, 1), r3 = hash(i, j, 2), fa = a * (0.7 + r3 * 0.12), fb = fa / 2, hell = 0.86 + r2 * 0.3;
+    const still0 = PLAN_BILD(); for (const z of ZELLEN) { if (!drin(z.x, z.y, 90)) continue; const { x, y, h, i, j } = z, r2 = hash(i, j, 1), r3 = hash(i, j, 2), fa = a * (0.7 + r3 * 0.12), fb = fa / 2, hell = (0.86 + r2 * 0.3) * (still0 ? 0.72 : 1), hell2 = still0 ? 0.6 : 1, an0 = still0 ? z.an * 0.36 : z.an;
       if (z.geist) { g.setLineDash([3, 3]); g.strokeStyle = "rgba(170,225,245,.5)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x - fa, y); g.lineTo(x, y + fb); g.lineTo(x + fa, y); g.lineTo(x + fa, y - h); g.lineTo(x, y - fb - h); g.lineTo(x - fa, y - h); g.closePath(); g.moveTo(x - fa, y - h); g.lineTo(x, y + fb - h); g.lineTo(x + fa, y - h); g.moveTo(x, y + fb - h); g.lineTo(x, y + fb); g.stroke(); g.setLineDash([]); poly([[x - fa, y - h], [x, y - fb - h], [x + fa, y - h], [x, y + fb - h]], "rgba(150,210,235,.07)"); continue; }
       g.fillStyle = "rgba(3,10,16,.5)"; g.beginPath(); g.ellipse(x + 4, y + 2.5, fa * 1.08, fb * 1.08, 0, 0, 7); g.fill();
       kasten(x, y, fa, fb, h, hell, z.ton);
       if (!z.lohn) for (let k = 5; k < h - 2.5; k += 5) for (let u = 0; u < 3; u += 1) { const t = 0.17 + u * 0.3; for (let seite = 0; seite < 2; seite += 1) { const q = hash(i * 7 + u, j * 5 + Math.round(k), seite + 3);
-        if (q < z.an) { const al = (0.6 + (q / z.an) * 0.4).toFixed(2); g.fillStyle = z.lf === 1 ? `rgba(214,238,255,${al})` : z.lf === 2 ? `rgba(120,228,205,${al})` : `rgba(255,${206 + (Math.round(q * 300) % 30)},${140 + (Math.round(q * 900) % 40)},${al})`; } else if (h > 22) g.fillStyle = "rgba(130,180,205,.11)"; else continue;
+        if (q < an0) { const al = ((0.6 + (q / z.an) * 0.4) * hell2).toFixed(2); g.fillStyle = z.lf === 1 ? `rgba(214,238,255,${al})` : z.lf === 2 ? `rgba(120,228,205,${al})` : `rgba(255,${206 + (Math.round(q * 300) % 30)},${140 + (Math.round(q * 900) % 40)},${al})`; } else if (h > 22) g.fillStyle = "rgba(130,180,205,.11)"; else continue;
         const wx = seite ? x + t * fa : x - fa + t * fa, wy = seite ? y + fb - t * fb - k : y + t * fb - k, s = seite ? -0.5 : 0.5; g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + 3, wy + 3 * s); g.lineTo(wx + 3, wy + 3 * s - 2.6); g.lineTo(wx, wy - 2.6); g.closePath(); g.fill(); } }
       if (h > 34) kasten(x - 2, y - h - 1, fa * 0.36, fb * 0.36, 4 + r3 * 5, hell, z.ton); else if (h > 16 && r3 < 0.45) kasten(x + 3, y - h, fa * 0.24, fb * 0.24, 2.6, hell, z.ton); }
     // la lumière de la ville : un halo chaud sur chaque quartier, la brume en haut, la vignette
@@ -375,6 +378,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     let s = "";
     if (o.art === "turm") s = turmStr(o);
     else if (o.art === "organ") s = `${ringe(o)}${block(o.x, o.y, o.aa, o.hh, { saat: o.x, an: 0.72, l: "url(#k-glasL)", r: "url(#k-glasR)", t: "#E6FBFF", licht: "#FFF1CC", licht2: "#F4FDFF", kante: "#FFFFFF", kanteB: 1.4 })}`;
+    else if (o.art === "profil" && PLAN_BILD() && PL.planBau && (s = PL.planBau(id.slice(5), { x: o.x, y: o.y, h: o.hh, f: o.farbe, a, b, quader }) || "")) s = `${ringe(o)}${s}`;
     else if (o.art === "profil") s = `${ringe(o)}${block(o.x, o.y, o.aa, o.hh, { saat: o.x + o.y, an: o.lohn ? 0.08 : 0.62, l: o.lohn ? "#2B3138" : "#1F3D52", r: o.lohn ? "#1D2228" : "#132A3B", t: o.farbe, tDeck: o.lohn ? 0.5 : 0.96, kante: o.lohn ? null : o.farbe, kanteB: 1.5 })}`;
     else if (o.art === "mensch" && id === "prof.mitarbeiter") s = `<ellipse cx="${o.x}" cy="${o.y}" rx="150" ry="75" fill="${GOLD}" fill-opacity=".07" stroke="${GOLD}" stroke-opacity=".5" stroke-width="1.6"/><ellipse cx="${o.x}" cy="${o.y}" rx="116" ry="58" fill="none" stroke="${GOLD}" stroke-opacity=".35" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="1.6"/><ellipse cx="${o.x + 5}" cy="${o.y + 4}" rx="60" ry="30" fill="#02080D" fill-opacity=".5"/>${block(o.x, o.y, o.aa, o.hh, { saat: 5, an: 0.8, t: GOLD, tDeck: 0.97, kante: "#FFF1CC", kanteB: 1.8, glut: true })}`;
     else if (o.art === "mensch") s = `${ringe(o)}${block(o.x, o.y, o.aa, o.hh, { saat: 8, an: 0.7, t: o.farbe, tDeck: 0.96, kante: o.farbe, kanteB: 1.4 })}`;
@@ -482,10 +486,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const planBreite = (s, gr, dick) => { const t = String(s); if (!messCtx) { messCtx = document.createElement("canvas").getContext("2d"); messCtx.__f = getComputedStyle(svg).fontFamily || "sans-serif"; } messCtx.font = `${dick} ${gr * 4}px ${messCtx.__f}`; return Math.max(messCtx.measureText(t).width / 4, t.length * gr * 0.5); };
   const planMass = (f) => (f.name || f.zeilen.length ? { w: Math.ceil(P_RAND + Math.max(f.name ? planBreite(f.name, P_GN, 700) : 0, ...f.zeilen.map((z) => planBreite(z[0], P_GZ, 600))) + 8), h: (f.name ? 31 : 13) + f.zeilen.length * P_ZH } : { w: 34, h: 31 });
   const planPille = (id) => { const z = ZST.get(id); return z && !/\d/.test(z[0]) ? { s: PL.kurz(z[0], 34), cls: Z_ART[z[1]] || "z-kommt", w: breite(PL.kurz(z[0], 34), 13) + 32 } : null; };
+  // une Schicht choisie : ce que CHAQUE condition vaut pour elle ({ "bed.<key>": { wort, klasse, farbe } }) ; null : les valeurs de la semaine
+  let BED_WAHL = null;
+  function bedingungen(w) { if (w === BED_WAHL) return; BED_WAHL = w || null; if (PLAN_AN) for (const id in ORT) if (ORT[id].art === "bedingung") planChip(id); }
   function planChip(id) {
-    const c = CHIP.get(id); if (!c) return; const I = chipInhalt(id); if (I) { PL.app.chip(id, ORT[id], I); if (I.farbe2) I.farbe = I.farbe2; } entzerrNoetig = true; wecken(); c.I = I; c.neu = true;
+    const c = CHIP.get(id); if (!c) return; let I = chipInhalt(id); if (I) { PL.app.chip(id, ORT[id], I); if (I.farbe2) I.farbe = I.farbe2; } { const q = BED_WAHL && BED_WAHL[id]; if (I && q) I = { ...I, zeilen: [[q.wort, q.klasse]], kurz: `${I.knapp || I.name} · ${q.wort}`, farbe: q.farbe, art: q.klasse === "z-rot" ? "rot" : "wert" }; } entzerrNoetig = true; wecken(); c.I = I; c.neu = true;
     if (!I) { c.formen = null; c.w = 0; c.g.style.display = "none"; c.stiel.style.display = "none"; return; }
-    const F = [{ name: I.name, zeilen: I.zeilen }]; if (I.name && I.zeilen.length > 1) F.push({ name: I.name, zeilen: [I.zeilen.find((z) => /z-(rot|gelb)/.test(z[1])) || I.zeilen[0]] });
+    const F = [{ name: I.name, zeilen: I.zeilen }]; { const ohne = I.zeilen.filter((z) => !/z-fuss/.test(z[1])); if (I.name && ohne.length > 1 && ohne.length < I.zeilen.length) F.push({ name: I.name, zeilen: ohne }); } if (I.name && I.zeilen.length > 1) F.push({ name: I.name, zeilen: [I.zeilen.find((z) => /z-(rot|gelb)/.test(z[1])) || I.zeilen[0]] });
     if (I.name && I.zeilen.length) F.push({ name: I.kurz || I.name, zeilen: [] }); if (I.knapp) F.push({ name: I.knapp, zeilen: [] }); if (I.name) F.push({ name: "", zeilen: [] });
     const p = planPille(id); c.formen = F.map((f) => { const m = planMass(f); return { ...f, bw: m.w, bh: m.h, w: Math.max(m.w, p ? p.w : 0), h: m.h + (p ? 28 : 0) }; });
     // le lecteur d'écran entend les mêmes valeurs que l'œil
@@ -497,18 +504,24 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (lg === "u") { const f = o.art === "bahnhof" ? 14 : o.aa / 2; return { lg, ax: o.x, ay: o.y + f + spalt, sx: o.x, sy: o.y + f }; }
     const y = o.y - Math.min(o.hh, 70) * 0.55, v = lg === "l" ? -1 : 1, q = o.art === "bahnhof" ? 40 : o.aa; return { lg, ax: o.x + v * (q + spalt), ay: y, sx: o.x + v * q * 0.7, sy: y };
   }
-  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng") return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
+  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng" || I.mein) return 1; if (ZWANG.has(id) || (BED_WAHL && BED_WAHL[id]) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
   function planStellen() {
     entzerrNoetig = false; stellNoetig = false; stellK = cam.k; stellZeit = performance.now(); if (!SCHIRM || !host) return;
     const [sx0, sy0, k] = SCHIRM, f = frei(), wx = (x) => (x - sx0) / k, wy = (y) => (y - sy0) / k;
+    // téléphone, la ville entière : les huit conditions disent leur nom, les gares leur valeur ; le reste vient en s'approchant
     const schmal = f.W < 600, schirm = { l: wx(5), o: wy(5), r: wx(f.W - 5), u: wy(f.H - 5) }, hart = DECKEN.map((d) => ({ l: wx(d.l), r: wx(d.r), o: wy(d.o), u: wy(d.u) }));
     const drin = (o) => o.x > schirm.l && o.x < schirm.r && o.y > schirm.o && o.y - o.hh < schirm.u, L = [];
     CHIP.forEach((c, id) => { const o = ORT[id]; if (!c.formen || !drin(o)) return; const erst = o.lage || "o", seiten = [erst, ...["o", "u", "r", "l"].filter((s) => s !== erst)];
-      const rang = planRang(id); c.stellen = (schmal && rang > 6 && o.art !== "organ" ? [0, 1] : [0, 1, 2, ...(o.art === "bedingung" || o.art === "bahnhof" || o.art === "organ" ? [3] : [])]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
-      const pflicht = (o.art === "bedingung" && id !== "bed.gleis") || o.art === "bahnhof" || o.art === "organ" || o.art === "turm"; L.push({ id, rang, y: o.y, pflicht, fest: rang <= 1 ? 2 : o.art === "turm" ? 1 : 0, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
+      const rang = schmal && cam.k < 0.3 && o.art === "bedingung" && id !== "bed.gleis" ? Math.min(3.5, planRang(id)) : planRang(id); c.stellen = (schmal && rang > 6 && o.art !== "organ" ? [0, 1] : [0, 1, 2, ...(schmal && o.art === "bedingung" ? [4, 5] : []), ...(o.art === "bedingung" || o.art === "bahnhof" || o.art === "organ" ? [3] : [])]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
+      // la ville entière au téléphone : le nom d'une condition peut aussi se poser dans une bande libre au-dessus ou au-dessous, relié par sa tige
+      if (schmal && cam.k < 0.3 && o.art === "bedingung" && id !== "bed.gleis") for (let y = schirm.o; y < schirm.u; y += 17 / k) for (let x = 48; x < f.W; x += 22) { const ax = wx(x), d = Math.hypot(ax - o.x, y - o.y) * k; if (d > 40) c.stellen.push({ lg: "u", ax, ay: y, sx: o.x, sy: o.y, v: 0, preis: 1 + d / 60 }); }
+      const pflicht = (o.art === "bedingung" && id !== "bed.gleis") || o.art === "bahnhof" || o.art === "organ" || o.art === "turm"; L.push({ id, rang, y: o.y, pflicht, fest: rang <= 1 ? 2 : o.art === "turm" ? 1 : 0, muss: rang <= 4, stellen: c.stellen, mind: o.art === "bedingung" && c.I.name ? c.formen.length - 2 : undefined, ab: schmal && cam.k < 0.3 && id !== gewaehlt && (c.I.art === "eng" || c.I.mein) ? Math.max(0, c.formen.findIndex((q) => q.zeilen.length < 2)) : schmal && cam.k < 0.3 && o.art === "turm" && c.I.kurz ? c.formen.length - 2 : schmal && cam.k < 0.3 && o.art === "bedingung" && c.I.name ? c.formen.length - 2 : schmal && cam.k < 0.3 && rang > 1 && o.art === "bahnhof" && c.I.kurz ? c.formen.length - 2 : schmal && rang > 1 && o.art === "bahnhof" ? Math.max(0, c.formen.findIndex((q) => q.zeilen.length < 2)) : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
+    // les liaisons de la chaîne : combien d'heures passent d'une gare à la suivante ; elles prennent la place qui reste, jamais celle d'un nom
+    const W = planWeiter(); W.forEach((w) => L.push({ id: w.id, rang: schmal ? 99 : 6.5, y: 0, stellen: WEITER_T.map((t, n) => ({ lg: "m", ax: w.p.x + (w.q.x - w.p.x) * t, ay: w.p.y + (w.q.y - w.p.y) * t, preis: n * 0.2 })), formen: w.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }));
     L.sort((p, q) => p.rang - q.rang || p.y - q.y);
     const weich = Object.keys(ORT).filter((id) => CHIP.has(id) && CHIP.get(id).formen && drin(ORT[id]) && ORT[id].art !== "bedingung").map((id) => { const o = ORT[id], q = o.art === "bahnhof" ? 34 : o.aa * 0.9; return { id, n: o.art === "bahnhof" ? 3 : 1, l: o.x - q, r: o.x + q, o: o.y - o.hh - 6, u: o.y + q / 2 }; });
     const wahl = PL.platzWaehlen(L, { schirm, hart, weich, luft: 5 / k });
+    planWeiterMalen(W, wahl);
     CHIP.forEach((c, id) => { const w = wahl.get(id); c.g.style.display = w ? "" : "none"; c.stiel.style.display = w && !(ORT[id].art === "baustelle" && appBauV() !== undefined) ? "" : "none"; if (!w) { c.w = 0; c.offen = !!c.formen; return; }
       const s = c.stellen[w.stelle], F = c.formen[w.form]; Object.assign(c, { ax: f1(s.ax), ay: f1(s.ay), offen: false }); planZeichne(id, c, F, s.lg, s.v);
       c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`); for (const [n, v] of [["x1", s.sx], ["y1", s.sy], ["x2", s.ax], ["y2", s.ay]]) c.stiel.setAttribute(n, f1(v)); });
@@ -525,6 +538,15 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     Object.assign(c, { w, h, x0, y0 }); c.pille = null;
     if (p) { const y = lg === "u" ? y0 + h + 16 : y0 - 16, x = lg === "l" ? -p.w : lg === "r" ? 0 : x0 + (w - p.w) / 2, zg = el("g", { class: `zst ${p.cls}` }, c.g); c.pille = { x, y: y - 12, w: p.w, h: 24 }; el("rect", { x, y: y - 12, width: p.w, height: 24, rx: 12 }, zg); el("circle", { cx: x + 12, cy: y, r: 4 }, zg); tx(zg, x + 22, y + 4.6, p.s, "t-zst", 13); }
   }
+  let gWeiter = null; const WEITER_T = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74];
+  function planWeiter() {
+    const P = PLAN(), V = (P && P.weiter) || []; return V.map((v) => ({ id: `weiter.${v.von}`, p: ORT[`g${v.von}`], q: ORT[`g${v.nach}`], formen: v.texte.map((t) => ({ t, w: Math.ceil(planBreite(t, 12.5, 700) + 18), h: 21 })) })).filter((w) => w.p && w.q);
+  }
+  function planWeiterMalen(W, wahl) {
+    if (!gWeiter) gWeiter = el("g", { class: "plan-weiter", "aria-hidden": "true" }); if (gWeiter.parentNode !== gChip) gChip.insertBefore(gWeiter, gChip.firstChild);
+    gWeiter.textContent = ""; for (const w of W) { const s = wahl.get(w.id); if (!s) continue; const f = w.formen[s.form], t = WEITER_T[s.stelle], g = el("g", { transform: `translate(${f1(w.p.x + (w.q.x - w.p.x) * t)} ${f1(w.p.y + (w.q.y - w.p.y) * t)}) scale(${SKAL.toFixed(3)})`, "data-weiter": w.id.slice(7) }, gWeiter);
+      el("rect", { x: -f.w / 2, y: -f.h / 2, width: f.w, height: f.h, rx: f.h / 2 }, g); tx(g, 0, 4.4, f.t, "plan-weiter-t", 12.5, { "text-anchor": "middle" }); }
+  }
   // l'anneau du Regelkreis : le même anneau, plus net, avec le sens de la marche (messen → vergleichen → vorschlagen → handeln)
   function planRing() {
     if (!gPlan) { gPlan = el("g", { class: "plan-ring", "aria-hidden": "true" }); welt.insertBefore(gPlan, gOrt); }
@@ -533,7 +555,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       s += `<path d="M${f1(x + dx * 13)} ${f1(y + dy * 13)}L${f1(x - dx * 10 - dy * 10)} ${f1(y - dy * 10 + dx * 10)}L${f1(x - dx * 10 + dy * 10)} ${f1(y - dy * 10 - dx * 10)}z" fill="#E9FBFF" stroke="#06141D" stroke-width="2"/>`; });
     gPlan.innerHTML = s;
   }
-  const planSkal = () => Math.min(4.4, 0.94 / cam.k);
+  const planSkal = () => Math.min(9, 0.94 / cam.k);   // au téléphone, la ville entière : les étiquettes gardent leur taille, les moins importantes ne montrent que leur signe
   function planMalen() {   // appelé par neuZeichnen : le premier état lu allume les étiquettes du plan ; les ponts suivent les heures bloquées
     if (!PLAN()) return;
     if (!PLAN_AN) { PLAN_AN = true; svg.classList.add("plan1222"); KNAPP.clear(); WEG.clear(); CHIP.forEach((c) => { c.g.classList.remove("pl-unter"); c.stiel.classList.remove("pl-unter"); }); planRing(); CHIP.forEach((c) => gChip.insertBefore(c.stiel, gChip.firstChild)); /* les tiges sous les étiquettes, jamais devant un texte */ if (flussLeg && flussLeg.parentElement === host) { flussLeg.remove(); flussLeg = null; } /* la légende des Flüsse dans le tiroir « Zeichen », hors de la carte */ SKAL = planSkal(); requestAnimationFrame(() => { if (PL.designPlan) PL.designPlan(); }); }
@@ -620,12 +642,14 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // Tant qu'il est posé, la ville se recadre toute seule quand la place libre change (une fiche s'ouvre, le lecteur apparaît, la fenêtre change).
   let rahmenArt = "anfang";
   function fliegen(c, ms) { rahmenArt = null; wecken(); const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); if (PLAN_AN) entzerren(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
-  const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
+  // PLAN 1222 : la ville utile (de la gare 1 à la gare 7, de la pointe des tours aux halles du bas), sans la marge vide du dessin
+  const NUTZ = { w: 2290, o: 90, h: 1530, eng: 1310 };
+  const ganz = (ms) => { const f = frei(), P = PLAN_BILD(); fliegen(P ? { x: W / 2, y: NUTZ.o + NUTZ.h / 2, k: Math.min(f.w / NUTZ.w, f.h / NUTZ.h) } : { x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
   const istGanz = () => !!rahmenArt;
   // l'ouverture : sur un écran étroit on règle la ville sur la hauteur (le centre : Zwilling, île, gare 4), sinon on montre tout
   // HOTFIX 16.12 (Chefin, « l'image ne prend que très peu de place ») : dans l'app, sur un cadre large et bas, la ville remplit
   // 92 % de la largeur (le haut et le bas de l'île, vides, sortent du cadre ; on y glisse) au lieu de tenir entière en hauteur
-  function anfang(ms) { const f = frei(), ganzK = Math.min(f.w / W, f.h / H) * 0.985, inApp = !!(svg && svg.closest(".pl-in-app")), k = f.w / f.h < (W / H) * 0.72 ? (f.h / H) * 0.985 : inApp ? Math.max(ganzK, (f.w / W) * 0.92) : ganzK; if (ms == null) { cam = grenzen({ x: W / 2, y: H / 2, k }); ziel = null; setzen(); } else fliegen({ x: W / 2, y: H / 2, k }, ms); rahmenArt = "anfang"; }
+  function anfang(ms) { const f = frei(), ganzK = Math.min(f.w / W, f.h / H) * 0.985, inApp = !!(svg && svg.closest(".pl-in-app")), schmal = f.w / f.h < (W / H) * 0.72, plan = PLAN_BILD() && !schmal, k = schmal ? (f.h / H) * 0.985 : inApp ? Math.max(ganzK, plan ? Math.min((f.w / W) * 0.92, f.h / NUTZ.eng) : (f.w / W) * 0.92) : ganzK, my = plan ? NUTZ.o + 60 + f.h / 2 / k : H / 2; /* PLAN 1222 : la pointe des tours reste sous l'en-tête, jamais derrière */ if (ms == null) { cam = grenzen({ x: W / 2, y: my, k }); ziel = null; setzen(); } else fliegen({ x: W / 2, y: my, k }, ms); rahmenArt = "anfang"; }
   const rahmen = (ms) => { if (rahmenArt === "ganz") ganz(ms); else if (rahmenArt === "anfang") anfang(ms == null ? 620 : ms); };
   function sichtbar(B, k) { const f = frei(), hw = f.w / 2 / cam.k, hh = f.h / 2 / cam.k; return cam.k >= Math.min(k, 0.62) * 0.9 && B.every((p) => p.x - p.w / 2 > cam.x - hw && p.x + p.w / 2 < cam.x + hw && p.y - p.h / 2 > cam.y - hh && p.y + p.h / 2 < cam.y + hh); }
   function zeigen(ids, o) {
@@ -1103,7 +1127,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     wecken();
   }
 
-  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
+  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, bedingungen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); if (PLAN_AN && !ziel) entzerren(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
