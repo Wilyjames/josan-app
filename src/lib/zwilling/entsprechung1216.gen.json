@@ -63,7 +63,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "KUNDE",
-   "grund": "Contact client (appel, courrier) : aucun canal client dans l'app."
+   "grund": "Kundenkontakt (Anruf, Post): kein Kundenkanal in der App."
   },
   {
    "alt": "abwesenheit_ersatz#4",
@@ -85,7 +85,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas de liste Altfälle ; remplacé par fall_dossier (smart/dossierRepository.js))"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (keine Liste Altfälle; ersetzt durch fall_dossier (smart/dossierRepository.js))"
   },
   {
    "alt": "altfall_klaerung#2",
@@ -97,7 +97,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (remplacé par fall_dossier#2)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (ersetzt durch fall_dossier#2)"
   },
   {
    "alt": "altfall_klaerung#3",
@@ -109,7 +109,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (remplacé par fall_dossier#3)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (ersetzt durch fall_dossier#3)"
   },
   {
    "alt": "arbeitsunfall#1",
@@ -152,7 +152,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ORT",
-   "grund": "Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible."
+   "grund": "Handgriff vor Ort (Unfallort, Sicherung): die App sieht ihn nicht und ermöglicht ihn nicht."
   },
   {
    "alt": "arbeitsunfall#3",
@@ -248,7 +248,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Auslage rattaché à un Einsatz)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (kein Objekt Auslage, das an einem Einsatz hängt)"
   },
   {
    "alt": "auslagen#3",
@@ -270,7 +270,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "auslagen#5",
@@ -282,7 +282,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "ausschreibung_angebot#1",
@@ -294,7 +294,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "EXTERN",
-   "grund": "Portail externe sans lien (Vergabeportale, dépôt de l'offre)."
+   "grund": "Externes Portal ohne Anbindung (Vergabeportale, Abgabe des Angebots)."
   },
   {
    "alt": "ausschreibung_angebot#2",
@@ -368,7 +368,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "EXTERN",
-   "grund": "Portail externe sans lien (Vergabeportale, dépôt de l'offre)."
+   "grund": "Externes Portal ohne Anbindung (Vergabeportale, Abgabe des Angebots)."
   },
   {
    "alt": "austritt#1",
@@ -546,7 +546,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "baustellenende#4",
@@ -588,7 +588,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "eingangsrechnung#2",
@@ -600,7 +600,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Eingangsrechnung)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (kein Objekt Eingangsrechnung)"
   },
   {
    "alt": "eingangsrechnung#3",
@@ -612,7 +612,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "einsatz_zur_rechnung#1",
@@ -692,7 +692,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "einsatz_zur_rechnung#5",
@@ -704,7 +704,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "einsatz_zur_rechnung#6",
@@ -734,7 +734,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "einsatz_zur_rechnung#8",
@@ -746,7 +746,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "fahrgemeinschaft_ausfall#1",
@@ -807,7 +807,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Tankfreigabe permanente Fahrer↔Fahrzeug)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (kein Objekt dauerhafte Tankfreigabe Fahrer↔Fahrzeug)"
   },
   {
    "alt": "fahrzeug#1",
@@ -939,7 +939,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "fahrzeug#6",
@@ -951,7 +951,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "fahrzeug_nehmen#1",
@@ -1041,7 +1041,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Tankkarte ; la Freigabe se fait par Anfrage)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (kein Objekt Tankkarte; die Freigabe läuft über eine Anfrage)"
   },
   {
    "alt": "fahrzeug_rueckgabe#1",
@@ -1223,7 +1223,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "fahrzeug_schaden#7",
@@ -1235,7 +1235,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "fuehrerschein_kontrolle#1",
@@ -1360,7 +1360,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "jahresabschluss#4",
@@ -1372,7 +1372,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "jahresabschluss#5",
@@ -1384,7 +1384,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "jahresabschluss#6",
@@ -1396,7 +1396,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "ln_anforderung#1",
@@ -1572,7 +1572,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = materialbestellung#1 (Lagerbestand prüfen)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = materialbestellung#1 (Lagerbestand prüfen)",
    "nach": "materialbestellung#1"
   },
   {
@@ -1665,7 +1665,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = materialbestellung (le Zwilling la démarre)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = materialbestellung (der Zwilling startet sie)",
    "nach": "materialbestellung"
   },
   {
@@ -1769,7 +1769,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "materialbestellung#5",
@@ -1781,7 +1781,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Eingangsrechnung)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (kein Objekt Eingangsrechnung)"
   },
   {
    "alt": "materialbestellung#6",
@@ -1793,7 +1793,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "mietmaterial#1",
@@ -1905,7 +1905,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "mietmaterial#6",
@@ -2092,7 +2092,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "monatsabschluss_lohn#7",
@@ -2104,7 +2104,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "nachtrag#1",
@@ -2250,7 +2250,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "nachtrag#7",
@@ -2262,7 +2262,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "nachweis_ablauf#1",
@@ -2667,7 +2667,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ORT",
-   "grund": "Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible."
+   "grund": "Handgriff vor Ort (Unfallort, Sicherung): die App sieht ihn nicht und ermöglicht ihn nicht."
   },
   {
    "alt": "problem_baustelle#3",
@@ -2863,7 +2863,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "APP",
-   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+   "grund": "App und Tabellen verbessern: Arbeit außerhalb der App."
   },
   {
    "alt": "prozess_verbesserung#2",
@@ -2875,7 +2875,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "APP",
-   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+   "grund": "App und Tabellen verbessern: Arbeit außerhalb der App."
   },
   {
    "alt": "prozess_verbesserung#3",
@@ -2887,7 +2887,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "APP",
-   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+   "grund": "App und Tabellen verbessern: Arbeit außerhalb der App."
   },
   {
    "alt": "qm_jahresbewertung#1",
@@ -3044,7 +3044,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "rechnung_verfolgung#2",
@@ -3056,7 +3056,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "KUNDE",
-   "grund": "Contact client (appel, courrier) : aucun canal client dans l'app."
+   "grund": "Kundenkontakt (Anruf, Post): kein Kundenkanal in der App."
   },
   {
    "alt": "rechnung_verfolgung#3",
@@ -3068,7 +3068,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = ln_anforderung#2 (LN anmahnen)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = ln_anforderung#2 (LN anmahnen)",
    "nach": "ln_anforderung#2"
   },
   {
@@ -3081,7 +3081,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "schicht_tausch#1",
@@ -3269,7 +3269,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "steuer_finanzamt#2",
@@ -3281,7 +3281,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "steuer_finanzamt#3",
@@ -3293,7 +3293,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "steuer_finanzamt#4",
@@ -3305,7 +3305,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "steuer_finanzamt#5",
@@ -3317,7 +3317,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "storno_ausgangsrechnung#1",
@@ -3329,7 +3329,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "storno_ausgangsrechnung#2",
@@ -3341,7 +3341,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "storno_ausgangsrechnung#3",
@@ -3353,7 +3353,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = ln_anforderung#4 (Abweichungen LN / Einsatztabelle)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = ln_anforderung#4 (Abweichungen LN / Einsatztabelle)",
    "nach": "ln_anforderung#4"
   },
   {
@@ -3367,7 +3367,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "RE",
-   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab)."
   },
   {
    "alt": "storno_ausgangsrechnung#5",
@@ -3379,7 +3379,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "storno_ausgangsrechnung#6",
@@ -3391,7 +3391,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "strafzettel#1",
@@ -3447,7 +3447,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "PAPIER",
-   "grund": "Courrier papier (Anhörungsbogen) : aucun objet dans l'app."
+   "grund": "Papierpost (Anhörungsbogen): kein Objekt in der App."
   },
   {
    "alt": "strafzettel#5",
@@ -3469,7 +3469,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "tank_beleg_fehlt#1",
@@ -3539,7 +3539,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "tank_kontrolle#1",
@@ -3593,7 +3593,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft#2 (Tankgeld oder Unterkunft)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = unterkunft#2 (Tankgeld oder Unterkunft)",
    "nach": "unterkunft#2"
   },
   {
@@ -3606,7 +3606,7 @@
    "status": "retire",
    "art": "fantome",
    "code": "PHANTOM",
-   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (seulement un écran générique, aucun geste)"
+   "grund": "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C). (nur ein allgemeiner Bildschirm, kein Handgriff)"
   },
   {
    "alt": "tank_kontrolle#5",
@@ -3708,7 +3708,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "tankbeleg#4",
@@ -3720,7 +3720,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "unterkunft#1",
@@ -3846,7 +3846,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft_einzug#1",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = unterkunft_einzug#1",
    "nach": "unterkunft_einzug#1"
   },
   {
@@ -3858,7 +3858,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft_einzug#2",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = unterkunft_einzug#2",
    "nach": "unterkunft_einzug#2"
   },
   {
@@ -3871,7 +3871,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "unterkunft#8",
@@ -3883,7 +3883,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "unterkunft_auszug#1",
@@ -3985,7 +3985,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "unterkunft_auszug#5",
@@ -4379,7 +4379,7 @@
    ],
    "status": "fondu",
    "art": "doublon",
-   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = tankbeleg#2 (Tankbeleg für Lexoffice vorlegen)",
+   "grund": "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs. = tankbeleg#2 (Tankbeleg für Lexoffice vorlegen)",
    "nach": "tankbeleg#2"
   },
   {
@@ -4392,7 +4392,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "ust_bwa#3",
@@ -4404,7 +4404,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "LEX",
-   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+   "grund": "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell)."
   },
   {
    "alt": "ust_bwa#4",
@@ -4416,7 +4416,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "STB",
-   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+   "grund": "Steuerberater, Finanzamt, Bilanz: außerhalb der App."
   },
   {
    "alt": "vorschuss#1",
@@ -4438,7 +4438,7 @@
    "status": "retire",
    "art": "hors_app",
    "code": "ZAHL",
-   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+   "grund": "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts)."
   },
   {
    "alt": "vorschuss#3",
