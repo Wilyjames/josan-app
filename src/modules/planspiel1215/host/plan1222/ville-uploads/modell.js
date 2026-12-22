@@ -2,12 +2,12 @@
 //  K4 · 22.12.2026 — LE BÂTIMENT DES BELEGE (contrat lesen/innen/modell1222/_vertrag.js). PUR : aucune lecture, aucune horloge.
 //  Quatre pièces, dans l'ordre du travail : Eingang (erhalten) → Zuordnung (zugeordnet) → Prüfung (geprüft) → Ablage (angenommen, ou la fin de son chemin).
 //  Une pièce déposée se tient là où elle ATTEND : au guichet tant qu'elle n'est rattachée à rien, à la table de contrôle tant que personne
-//  n'a décidé. L'étape atteinte vient du moteur de l'app (v2/dossier/belegStand.js, concept:v2_beleg_stand_1220) ; il ne saute aucune étape.
+//  n'a décidé. L'étape atteinte vient du moteur de l'app (par sa porte belegSicht, concept:v2_beleg_stand_1220) ; il ne saute aucune étape.
 //  Peu de pièces d'un chemin : une à une. Beaucoup : un paquet avec son nombre. Jamais de nom de personne, ni montant, ni nom de fichier.
 //  stueck = { id, weg, am, zugeordnet: true|false|null, geprueft: true|false|null, angenommen: true|null, an?: "Baustelle …", geraet? }
 //  gelesen = { <weg>: [stueck] | null (nicht gelesen) } ; un chemin absent de la carte : l'app ne sait pas le compter.
 // ============================================================
-import { belegStand } from "../../../../v2/dossier/belegStand.js";
+import { belegSicht } from "../../../../v2/ansicht/ressourcen/belegSicht.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 
 export const RAEUME = Object.freeze([
@@ -36,8 +36,8 @@ const geraetText = (w, s = null) => ({ Handy: "vom Handy", Büro: "aus dem Büro
 /** Où en est une pièce : la pièce du bâtiment, son état, ce qui manque. `w.stufen` dit quelles étapes ce chemin a dans l'app. */
 export function lageVon(w, s) {
   const hat = (k) => w.stufen.includes(k), pruefer = prueferVon(w);
-  const st = belegStand({ erhalten: true, zuordnung: s.zugeordnet === false ? null : { engagementId: s.id, bestaetigt: true },
-    pruefung: s.angenommen === true ? true : s.geprueft === undefined ? null : s.geprueft, annahme: s.angenommen === true ? true : null });
+  const st = belegSicht([{ erhalten: true, zuordnung: s.zugeordnet === false ? null : { engagementId: s.id, bestaetigt: true },
+    pruefung: s.angenommen === true ? true : s.geprueft === undefined ? null : s.geprueft, annahme: s.angenommen === true ? true : null }]).zeilen[0];
   if (st.stufe === "abgelehnt") return { raum: "pruefung", zustand: "blockiert", kurz: "Abgelehnt", grund: "Abgelehnt, ein neuer Beleg fehlt", fehlt: "Ein neuer Beleg", tuer: true, wer: vonWem(w) };
   if (st.stufe === "erhalten") return { raum: "eingang", zustand: "offen", kurz: "Zuordnung fehlt", grund: "Erhalten, noch nicht zugeordnet", fehlt: "Zuordnung", wer: pruefer };
   if (st.stufe === "akzeptiert") return { raum: "ablage", zustand: "ok", kurz: "Angenommen", grund: "Angenommen", fehlt: null, wer: null };
