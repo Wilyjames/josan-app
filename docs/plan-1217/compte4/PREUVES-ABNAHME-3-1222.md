@@ -37,3 +37,52 @@ Captures : `captures/abnahme-3/` (données inventées).
 ## V1 · AU-11.3 · La ville au repos occupe le navigateur
 - Mesuré dans trois sessions, Einsatzleitung ouverte ou ville seule, sans rien toucher : le navigateur travaille 99 % du temps, dont 67 à 90 % à recalculer les styles. Animations CSS coupées : 9 %. « Mouvement réduit » demandé par le système : toujours 97 %.
 - Conséquence vue : des bâtiments restent longtemps sur « Wird gelesen … ». Geschäftsführung à 1440 : environ 32 s avec trois sessions ouvertes ; à 390 : pas de dessin après 13 s.
+
+---
+Deuxième groupe, même version, mêmes clés, rôle Geschäftsführung, 1440, entre 13:20 et 13:35. Les pièces ont toutes été ouvertes ; les fiches citées ont été touchées. La base du banc contient depuis E1 le remplaçant du 24.12.
+
+## E4 · AU-4.2b · Projekte, Projektmanager, Baustelle
+- **Bon** : bâtiment Projekte, de « Projekt aufsetzen » à « Abgeschlossen ». « Projekt Übung Zwei » : 2100 Std. planifiées, « 300 Std. mehr als im Vertrag », responsable, geste « Nachtrag für Mehrstunden erfassen ». « Projekt Übung Eins » : 3 Schichten sur 10 ne peuvent pas avoir lieu, 38 hors période. Baustelle « Probeheim Strecke » : huit pièces avec Schichten, personnes, véhicule et matériel.
+- **Pas bon** : 1) au même moment, le Projektmanager dit « Nichts ist blockiert », « Über dem Vertrag: gerade leer » et « Kein Vertragswert eingetragen » pour les trois projets, alors que Finanzen coche « Vertragswert eingetragen ». 2) Pièce « Nachweis: nicht gelesen » à la Baustelle, dont la pièce suivante montre pourtant le Nachweis « angenommen ». 3) Aucune position LV vue dans ces bâtiments.
+- **Non fait** : créer un Nachtrag, alertes LV regroupées, 390. **Verdict** : vu en partie.
+
+## E5 · AU-4.2d · Verwaltung et QM
+- **Bon** : Empfang, Prüfbüro, Archiv, Fristenraum, Erneuerung, Klärung. Un document expiré dit depuis quand, combien de Schichten sont touchées, les heures et le responsable ; les conditions séparent « Heute gültig » et « Gültig für alle Schichten der Woche ». QM : une Abweichung à sa pièce, cinq conditions, geste « Abweichung bewerten ».
+- **Limite dite par l'app** : « Einweisungen: noch nicht in der App. »
+- **Non fait** : exclusion à l'heure de la mission essayée dans le plan, données limitées selon le rôle, 390. **Verdict** : vu en partie.
+
+## E6 · AU-4.2f · Kraftstoff
+- **Bon** : Angefragt, Geld freigegeben, Tankbeleg fehlt, Tankbeleg zu prüfen, Rückzahlung, Abgeschlossen. Un Beleg manquant dit depuis combien de jours et chez qui ; une demande avec TÜV expiré reste à décider, la cause est écrite.
+- **Non fait** : déposer un Beleg, l'attribuer, le contrôler, 390. **Verdict** : vu en partie.
+
+## E7 · AU-4.2h · Material
+- **Bon** : sept pièces, de « Bedarf klären » à « Defekt oder verloren » ; stock sous le minimum, matériel dehors depuis plus de 7 jours, retour sans photo.
+- **Pas bon** : les quatre besoins « Mit keinem Artikel verbunden » nomment un responsable mais disent « Gerade ist nichts zu tun ». Aucun transfert possible montré.
+- **Non fait** : réserver, sortir, vérifier que le stock ne baisse qu'une fois, 390. **Verdict** : vu en partie.
+
+## E8 · AU-4.2i · Berichte et LN
+- **Départ** : trois LN du lundi 21.12. acceptés dans la semaine inventée (état `geprueft`), un à contrôler, un refusé en KW 51.
+- **Bon** : bâtiment Berichte, de « Noch nicht fällig » à « Archiv » : trois « angenommen », un « zu prüfen », le retard de la KW 51 par Baustelle, le refus avec « Korrektur nachfassen ».
+- **Pas bon, grave** : Einsatzleitung → pièce « Nachweis » → Musterstadt Gbf, 21.12. : « Leistungsnachweis fehlt. Für diese Schicht liegt keiner vor » avec le geste « Nachweis anfordern », et plus bas dans la même fiche « Leistungsnachweis: geprueft ». Même chose pour Probeheim Strecke. On redemanderait une preuve déjà acceptée. Cause lue : `einsatzWoche.js:46`, la liste `LN_BELEGT` ne contient pas `geprueft`, l'état que l'app écrit. Sur la carte, la gare 5 dit aussi « noch nicht erfasst, 75 Std. warten ».
+- **Pas bon** : la pièce « Korrektur » dit « Kein Nachweis ist zurückgegeben » alors qu'un LN refusé attend dans « Rückstand ».
+- **Non fait** : refuser un LN et suivre sa correction, 390. **Verdict** : vu en partie.
+
+## E9 · AU-4.2j · Anträge et Kommunikation
+- **Kommunikation** : aucune pièce du métier, seulement le petit bâtiment des Belege, vide. « Noch nichts erfasst » et les cinq questions « nicht gelesen », pendant que le menu compte 17 messages.
+- **Anträge** : pas de bâtiment trouvé depuis la ville. « Alles finden » → « Anträge » ouvre la fiche du module « Anträge (antr) » ou une liste de réglages, avec le texte « der Zustand des offenen Fensters (App.jsx) ». Dans la maison de la Geschäftsführung, les demandes ont par contre leur type, leur personne et leur attente (« Schichttausch – … wartet seit 1 Tag ») : « Antrag · 1 » n'a pas été revu.
+- **Verdict** : pas encore.
+
+## E10 · AU-4.2k · Finanzen et Statistiker
+- **Bon** : pièces de « Vertrag und Verbrauch » à « Archiv », facture en retard devant sa porte avec délai et conditions ; Statistiker : coûts sans Baustelle avec une proposition d'attribution.
+- **Pas bon** : 1) « Rechnung fehlt: gerade leer » alors que les trois projets de la pièce voisine disent « Rechnung fehlt noch ». 2) Une Baustelle est « Defizit bestätigt » avec « Kosten vollständig » coché, alors que son projet dit « Kosten unvollständig » et que 16 coûts sont sans Baustelle.
+- **Non fait** : ouvrir un montant jusqu'à ses composantes, 390. **Verdict** : vu en partie.
+
+## E11 · AU-4.2l · Geschäftsführung, Signale, Administrator, Der Zwilling
+- **Bon** : quatre bâtiments dessinés. Regler : les neuf pièces sont lues, plus aucun « Stand nicht gelesen ». Administrator : « leer, nicht alles gelesen » au lieu d'un faux zéro.
+- **Pas bon** : « Vorschläge » : 64 attendent un Ja, et dessous « Kein Vorschlag offen » ; de même « könnte mehr allein » contre « Keine Stufe vorgeschlagen ». Signale : un seul signal, alors que « Störungen » en montre 84.
+- **Non fait** : suivre une décision jusqu'au contrôle, Umsetzung, 390. **Verdict** : vu en partie.
+
+## E12 · AU-4.1 et AU-4.5 · Ce qui vaut pour tous les bâtiments
+- **Bon** : 22 bâtiments vus dessinés avec pièces numérotées, couloir, portes, vraies personnes et vrais objets (inventés). Une pièce vide dit le plus souvent pourquoi (« Keine Zusage fehlt. »), mais Projektmanager, Finanzen, QM et Signale disent seulement « gerade leer ». Beaucoup d'objets : « + 10 weitere », puis « Raum ganz öffnen » les montre tous, la fiche garde « Raum wieder schließen » ; essayé avec 28 trajets et 13 objets de la Besetzung.
+- **Pas bon** : dans une maison avec « Dossiers », une liste sans style précède le dessin.
+- **Verdict** : AU-4.1 vu en partie, AU-4.5 vu en partie (1440).

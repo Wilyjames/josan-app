@@ -73,3 +73,62 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **Obtenu** : exactement ces quatre chiffres ; remplaçants et Schichten propres à chaque semaine (3 puis 4 Schichten, 22,5 puis 30 Std. à confirmer).
 - **Donnée de départ changée** (attestation de Hanno) : nouvelle réponse, sans Hanno, mais les anciennes restent à l'écran.
 - **Verdict : vu en partie** : deux semaines, deux réponses justes à 1440. Jusqu'à la confirmation : non fait. 390 : non fait.
+
+## AU-7.6 et AU-2.6 · Jusqu'au « Ja », base relue (1440)
+- **Clics** : Gesa absente › option Hanno › « Übernehmen » › trois fois « Trotzdem zustimmen » › « Plan senden » laissé de côté › « Ja, diese 3 Schritte übernehmen ».
+- **Avant le « Ja »** : ouvrir la liste n'écrit rien (0 table changée).
+- **Après** : plan de la semaine relu en base : Hanno à la place de Gesa les 23., 24. et 25.12.2026, le 22.12. inchangé. L'écran dit « 3 von 4 erledigt, 1 offen » et offre « Rückgängig » par pas. Environ 15 s par pas au banc.
+- **Mais** fausse alerte sur les trois pas (voir défauts). « Rückgängig » : non fait ici.
+- **Verdict AU-7.6 : pas encore** (Falk, fausse alerte). **AU-2.6 : vu en partie** : deux semaines, chiffres justes ; la confirmation passe seulement après une fausse alerte.
+
+## AU-7.3 · Le poste vide (1440, bloc sous la ville)
+| Cas | Obtenu |
+|---|---|
+| bonne identité | oui : Testdorf BÜ, 25.12.2026, 06–14, 1 × 100 SI non occupé ; Probeheim Strecke, ce soir, 1 × 100 SI (attestation de Falk expirée) |
+| un remplaçant apte | oui pour Probeheim : Jaro Erfunden (attestation valable, libre). Pour Testdorf, le matériel manquant bloque et aucun nom n'est donné |
+| aucun | oui, base d'essai où toutes les attestations 100 SI sauf deux sont expirées : « Keine Lösung im Haus: Für diese Funktion ist niemand zulässig », raisons comptées |
+- « Wenn? » ne nomme pas le poste vide de Testdorf. **Verdict : vu en partie**, sous la ville à 1440. 390 : non fait.
+
+## AU-7.4 et AU-6.21 · Optimisation (1440)
+- **Zwilling** : trois options, « Was das woanders auslöst », ce qui reste à la main. Pas de liste des options écartées, rien ne dit qu'aucun autre chantier n'est dégradé, pas de limite de recherche.
+- **« Wenn? »** : la règle de classement et la limite sont écrites. Mais une commande faisable est dite impossible, et un non vérifié passe avant le seul qualifié (voir défauts).
+- **« Suche beenden »** : non fait, la recherche finit avant le clic.
+- **Verdict : pas encore**, les deux lignes.
+
+## AU-6.13 · Gestes et effets (1440)
+- Vus : remplacement, autre véhicule trouvé, annulation, délai proposé (non joué) ; propagation dans la ville en 5 étapes ; « Was das woanders auslöst » au Zwilling. Renfort, transfert de matériel, modification d'hébergement, effet déplacé par un échange : non faits.
+- **Verdict : pas encore.**
+
+## AU-6.14 · Essayer un réglage (1440)
+| Réglage | Présent | Quatre semaines |
+|---|---|---|
+| objectif « Schichten bestätigt » 98 → 97 % | juste : 80,9 → 80 Std., manque 5,9 → 5 | « nicht berechenbar » |
+| délai « dringend » 72 → 60 Std. | « Wirkung nicht berechenbar » | idem |
+| suppléance, autonomie | écran ouvert, essai non fait | non fait |
+| titulaire, distribution | non cherchés | non fait |
+- Règle active : 0 table changée tant qu'on n'a pas dit « Übernehmen ». **Verdict : pas encore**, 2 sur 6.
+
+## AU-6.15 · Référence et variantes (1440)
+- Vus : avant/après, deux à trois options différentes, « Keine Lösung im Haus » avec raisons (sous la ville). Pas vus dans « Wenn? » : la référence « ohne Eingriff » nommée comme telle, pourquoi une option disparaît, fixer une contrainte puis relancer.
+- **Verdict : pas encore.**
+
+## AU-6.16 · Cinq « Warum? » (1440)
+- « Bestätigt » : cause puis quatre Schichten, ni fait ni source. Fuhrpark : cinq cas, sans leur liste. Unterkunft, « Nachgewiesen » et LN-Management : contredits par la ville (voir défauts).
+- « Frage an Josan » : une question touchée au LN-Management, page inchangée ; réponse : non faite (pas de serveur d'IA au banc).
+- **Verdict : pas encore**, aucune chaîne complète sur cinq.
+
+## AU-6.19 · Fiche de candidat (1440)
+- Raisons d'exclusion comptées, réserve « Verfügbarkeit nicht erklärt » écrite. Pas de fiche par personne. « laut Plan frei », « hat zugesagt », « erreichbar », « eingeteilt » : 0 occurrence à l'écran du chantier.
+- **Verdict : pas encore.**
+
+## AU-6.20 · La commande dans les deux sens
+- La version essayée ne contient pas le lot de K10 (25659b1f342). **Non fait.**
+
+## AU-6.22 · Le justificatif (1440, Chefin puis Einsatzleiter)
+- **Clics** : commande › « An die Disposition geben ». **Relu** : une écriture (un message pour l'Einsatzleitung). **Chez l'Einsatzleitung**, cloche : même résultat, mêmes manques, même heure (13:24).
+- Manquent : le second jour, la durée de validité, le responsable. « Öffnen » depuis la cloche : non fait.
+- **Verdict : vu en partie**, le même texte des deux côtés pour un seul jour.
+
+## 390 · ce qui a été joué
+- « Wenn? » : absence, absence + véhicule, semaine suivante ; rien ne déborde, boutons d'au moins 44 px dans ce panneau. L'empilement du résultat après une relecture existe aussi. Écriture : seules deux tables de fond (`zwilling_fakten`, `zwilling_melde_puls`) bougent.
+- « Und wenn? » depuis Störungen, Probe, Zwilling et un chantier : non prouvé, mes touches n'ont pas abouti (page occupée ou bouton couvert) ; à rejouer.

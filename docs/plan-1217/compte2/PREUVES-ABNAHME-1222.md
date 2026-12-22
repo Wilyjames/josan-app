@@ -131,3 +131,11 @@ Vorausschau : « 22 Befunde kommen auf euch zu, der nächste morgen ». Exemple 
 
 ## AU-9.9 · Les sept organes (1440)
 Sinne (17 von 36 verbunden), Vorausschau (8 von 11), Vorschläge (9 von 28), Probe (8 von 18), Hände (13 von 23), Gedächtnis (4 von 14), Stimme (11 von 34). Chacun dit ce qu'il fait maintenant et montre ses liaisons, « verbunden » ou « teilweise verbunden ». Les assistants y sont, avec leur gare.
+
+## AU-2.9 · Rien n'a disparu, profil Geschäftsführung (22.12 12:35Z)
+
+- **Version** 2d23b56d891, CLES-CONTROLE-H94.tsv, 1440, semaine inventée KW 52. **Référence** : relevé h90 avec les clés de la prod.
+- **Clics** : les 6 onglets, puis chaque lieu ouvert, « Alle bisherigen Angaben » compris. Script `scripts/planspiel-abnahme-1222/bestand.mjs`.
+- **Obtenu** : 65 lieux avec fiche (57 avant, tous retrouvés, plus 8 Vorgänge), 62 visibles (55 avant), 6 onglets, 22 boutons (15 avant).
+- **Écarts triés** : 92 libellés différents. 57 viennent de la liste « Alle Einstellungen, nach Ort » qui se referme seule (défaut noté) ; ils sont bien là pendant qu'elle est ouverte. Les autres sont des mots changés (quartiers sans nom technique, « Der Regelkreis » pour « Der Kreislauf », cartes de Baustelle, questions du Sakra). `bs.B`, l'ancienne étiquette « Projekte der Woche », n'est plus dessinée ; « Baustellen · KW 52 » la remplace.
+- **Verdict : pas encore**, à cause de la liste qui se referme. Les autres profils tournent.
