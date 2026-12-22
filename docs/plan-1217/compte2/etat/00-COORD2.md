@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 04:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 05:18Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -112,6 +112,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 04:45Z ROUGES p13 (schutz-regler via générateur, d5-abdeckung, d2, KATALOG, VERNETZUNG) en voisins ; D1 = choix (A) p14 avec clé fix AUS, allumée à la pose. KONZEPT : « Fahrzeug fällt weg » n'est pas un défaut (monde de test sans Fuhrpark). Bancs h88 en cours.
 
 - 04:55Z PRÊT pour h89 aussi : T5 8e71608d5a (planspiel:konzept_versuche_wenn_1222), VITESSE P6 e615c83b5e1 (perf:autopilot_heute_1221, migration 20261222120000), CSS P2 a84df995959 (P3 Material à venir, contient P1+P2). T5 suite : brouillons → Ausfall (c2/planspiel-versuche-ausfall-1222). Bancs h88 en cours.
+
+- 05:18Z h88 EN PROD n°189 dbfa2a166c (index-C-g_2tZI, VITE_PERF_CSS_KRITISCH_1221=an vérifié : stil 2 251 Ko → 1,4 Ko). h89 en bancs ($S/wt-h89, banc89.sh, 1369 fichiers) = h88 + GARDES q3 q4 q5 + T5 8e71608d5a + VITESSE P6 e615c83b5e (migration 20261222120000 posée en STAGING, md5 AUS=AN, clé AN en staging) + CSS P2 a84df99595 + NICHT-GELESEN P3 82e1cc1b6d + ENTSCHEIDUNG-2 P3 1ea05a4603 (spaet.js : versuche + lernen gardés tous deux). Planspiel 2289/2289. Clés à allumer à la pose : planspiel:konzept_versuche_wenn_1222, perf:autopilot_heute_1221, css:v2_kraftstoff_1222, css:v2_unterkunft_1222, fix:v2_vertretung_nicht_erlaubt_1221, planspiel:konzept_lernen_1221.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
