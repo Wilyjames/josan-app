@@ -2,7 +2,7 @@
 //  PLANSPIEL 1222 · VILLE-MODULE LN & GELD (K2) — LES MODULES d'aujourd'hui des groupes Abläufe, LN, Projekte et Geld :
 //  pour chacun, le bâtiment de la ville qui le porte, ce que le Zwilling y fait (concept V1, ch. 6), ce qu'il lit et sa règle.
 //  Forme commune avec K1 et K3 : { id, name, haus, orte, ansicht, tut, lesen({ basis, app, rechte, profil, heute }) → données | null,
-//  befund(données) → Befund }. null = « nicht gelesen ». La règle est celle du module de l'app (zwillingRegler/verhalten/*), appelée
+//  befund(données) → Befund }. null ou une erreur « … nicht gelesen » = non lu. La règle est celle du module de l'app (zwillingRegler/verhalten/*), appelée
 //  telle quelle ; les quatre qui manquaient sont dans regeln.js. Les calculs lourds sont chargés quand on ouvre le module.
 //  `personen` : les lignes peuvent nommer quelqu'un (tues sans le droit de voir les noms). `schwer` : lu seulement à l'ouverture.
 //  LOHN : un avancement en nombres, jamais un montant ni une personne ; aucun fichier de src/modules/lohn n'est appelé d'ici.
@@ -16,6 +16,9 @@ import { periodeBefund } from "../../../../zwillingRegler/verhalten/periodeZwill
 import { FUNKTION_ABTEILUNG } from "../../../../tagesbericht/zwillingLernenKomplett.js";
 import { dayDate, isoDay } from "../../../../../lib/dates.js";
 import { allEinsaetze } from "../../../../../lib/woche.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { namenNachRecht } from "../../namenRecht.js";
+import { PLANSPIEL_PROFILE } from "../../schalter.js";
 import { ablaufBefund, kettenBefund, anschlagBefund, abschlussBefund, lohnBefund } from "./regeln.js";
 
 const TAG_MS = 864e5;
@@ -23,8 +26,16 @@ const ms = (iso) => Date.parse(`${iso}T00:00:00Z`);
 const imMonat = (iso, monat) => String(iso || "").slice(0, 7) === monat;
 const vormonat = (heute) => { const [j, m] = heute.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
 
-/** Une source obligatoire tombée → tout le module est « nicht gelesen ». */
-const alle = async (basis, namen) => { const w = await Promise.all(namen.map((n) => basis(n))); return w.some((x) => x == null) ? null : w; };
+/** Le mot de chaque source dans la rue (« Gelesen »). */
+export const WORT = Object.freeze({ wochen: "Wochenplan", stamm: "Stammdaten", lnState: "Leistungsnachweise", dokumente: "Dokumente", projekte: "Projekte", projektierung: "Sicherungspläne", anschlaege: "Anschläge", ablaeufe: "Abläufe", ketten: "Ketten", koordination: "Aufgaben", abweichungen: "Abweichungen", kraftstoff: "Tankanfragen", statistik: "Kosten", geld: "Rechnungen", bilanz: "Wochenbilder", bestaetigung: "Bestätigungen", ist: "Ist-Zeiten", abschluss: "Abschluss-Stand" });
+/** Une source obligatoire tombée → tout le module est « nicht gelesen », et il dit laquelle. */
+export function fehltFehler(namen) { const w = namen.map((n) => WORT[n] || n); return Object.assign(new Error(`${w.join(", ")}: nicht gelesen.`), { fehlt: w }); }
+const alle = async (basis, namen) => { const w = await Promise.all(namen.map((n) => basis(n))), f = namen.filter((_, i) => w[i] == null); if (f.length) throw fehltFehler(f); return w; };
+/** Les noms de personnes : la règle de la ville (namenRecht.js), sinon les phrases qui en portent se taisent. */
+export const namenDarf = (profil) => namenNachRecht(profil, { an: schalterAn }) ?? PLANSPIEL_PROFILE.includes(profil);
+const PERSON = / bei .+$/, MIT_PERSON = /^(Funktion fehlt bei|Eingeplant:)/;
+export const ohnePersonen = (b) => ({ ...b, zeilen: (b.zeilen || []).map((z) => ({ ...z, grund: MIT_PERSON.test(z.grund || "") ? z.grund.replace(PERSON, "") : z.grund, warum: (z.warum || []).filter((x) => !MIT_PERSON.test(x)) })) });
+const still = (regel) => (d) => (d.namen === false ? ohnePersonen(regel(d)) : regel(d));
 
 /** Les LN : la liste de l'écran LN-Management, toutes semaines pour les délais, six semaines pour ce qui est attendu. */
 export function lnListen({ wochen, stamm, lnState, dokumente, heute }) {
@@ -32,9 +43,9 @@ export function lnListen({ wochen, stamm, lnState, dokumente, heute }) {
   const ab = ms(heute) - 42 * TAG_MS;
   return { alle: alleLn, liste: alleLn.filter((e) => e && e.dd instanceof Date && e.dd.getTime() >= ab) };
 }
-const lnLesen = (postfach) => async ({ basis, heute }) => {
+const lnLesen = (postfach) => async ({ basis, heute, profil }) => {
   const w = await alle(basis, ["wochen", "stamm", "lnState", "dokumente"]);
-  return w && { ...lnListen({ wochen: w[0], stamm: w[1], lnState: w[2], dokumente: w[3], heute }), heute, postfach };
+  return { ...lnListen({ wochen: w[0], stamm: w[1], lnState: w[2], dokumente: w[3], heute }), heute, postfach, namen: namenDarf(profil) };
 };
 
 /** Projektierung : tous les dossiers en cours, un par ligne — le besoin calculé contre les Schichten déjà posées. */
@@ -82,7 +93,7 @@ export function abschlussMonat(status, heute) {
 /** Les points qui retiennent la clôture, comptés par les règles de l'écran (abschlussPruefung, istUnentschieden). null = non lu. */
 export async function abschlussPunkte({ basis, heute }) {
   const [wochen, stamm, lnState, dokumente, best, ist, status, kraft, st] = await Promise.all(["wochen", "stamm", "lnState", "dokumente", "bestaetigung", "ist", "abschluss", "kraftstoff", "statistik"].map((n) => basis(n)));
-  if (!wochen) return null;
+  if (!wochen) throw fehltFehler(["wochen"]);
   const [{ abschlussPruefung, abschliessbarAb }, { wochenStatus }, { istUnentschieden }] = await Promise.all([import("../../../../abschluss/logic.js"), import("../../../../bestaetigung/logic.js"), import("../../../../zeitbefund/logic.js")]);
   const monat = abschlussMonat(status, heute), einsaetze = einsaetzeDatiert(wochen).filter((e) => e.date && imMonat(isoDay(e.date), monat));
   let statusMap = null;
@@ -110,7 +121,6 @@ export async function abschlussPunkte({ basis, heute }) {
 /** Kraftstoff : les semaines estimées par la règle du module ; les montants ne sortent que pour le profil Kraftstoff (Z1, 13.12). */
 async function kraftstoffLesen({ basis, profil, heute }) {
   const w = await alle(basis, ["kraftstoff", "wochen", "stamm"]);
-  if (!w) return null;
   const [k, wochen, stamm] = w;
   const [{ wochenVerbrauch }, { wegToleranzWert }, { echterVerbrauch }, { kraftstoffBefund }] = await Promise.all([import("../../../../kraftstoff/verbrauchSchaetzung.js"), import("../../../../kraftstoff/wegToleranz.js"), import("../../../../kraftstoff/logic.js"), import("../../../../zwillingRegler/verhalten/kraftstoffZwilling.js")]);
   const preisEurL = +(stamm.preis || 0) || null, ab = ms(heute) - 56 * TAG_MS;
@@ -127,7 +137,6 @@ export const betragWeg = (b) => ({ ...b, zeilen: (b.zeilen || []).map((z) => ({ 
 const ERGEBNIS = new WeakMap();
 async function ergebnisLesen({ basis, heute }) {
   const w = await alle(basis, ["statistik", "geld", "wochen", "stamm"]);
-  if (!w) return null;
   const [st, g, wochen, stamm] = w, ist = (await basis("ist")) || {};
   if (ERGEBNIS.has(g)) return ERGEBNIS.get(g);
   const lauf = (async () => {
@@ -154,7 +163,6 @@ const rechnen = (d) => (d.ohneBetrag ? betragWeg(d.rechne(d.daten)) : d.rechne(d
 /** Bilanz : la dernière semaine finie, avec ses deux photos ; la semaine en cours n'a pas encore la seconde. */
 async function bilanzLesen({ basis }) {
   const w = await alle(basis, ["bilanz", "wochen"]);
-  if (!w) return null;
   const [{ bilanzZeitraeume, bilanzDerWoche }, { verlaufFuerBilanz }, { verlaufListe }, { wochenMessen }, { verhindertBefund }] = await Promise.all([import("../../../../../lib/smart/bilanzWoche.js"), import("../../../../../lib/verlaufMarke.js"), import("../../../../../lib/verlauf.js"), import("../../../../zwillingRegler/stundenKette.js"), import("../../../../zwillingRegler/verhalten/appZwilling.js")]);
   const z = (bilanzZeitraeume(w[0], { jetzt: new Date().toISOString() }) || []).find((x) => x && x.nachher !== "jetzt") || null;
   const bilanz = z ? bilanzDerWoche(z, { verlauf: (await verlaufFuerBilanz(w[0], verlaufListe).catch(() => null)) || null }) : null;
@@ -163,19 +171,22 @@ async function bilanzLesen({ basis }) {
   return { rechne: (d) => { const b = verhindertBefund(d), neu = (t) => String(t || "").replace(/[Dd]iese Woche/g, (m) => (m[0] === "D" ? "Letzte Woche" : "letzte Woche")); return { ...b, titel: neu(b.titel), ruhigText: neu(b.ruhigText) }; }, daten: { bilanz, einsaetze: z ? wochenMessen(nah, {}).einsaetze : [], recht: true } };
 }
 
-const m = (id, name, haus, orte, ansicht, tut, lesen, befund, extra = {}) => Object.freeze({ id, name, haus, orte: Object.freeze(orte), ansicht, tut, lesen, befund, ...extra });
+/** Le profil a-t-il cet écran dans l'app ? (droits vivants, passés par l'appelant ; sans droits connus : non) */
+export const darf = (rechte, ansicht) => (Array.isArray(rechte) ? rechte.includes(ansicht) : rechte instanceof Set ? rechte.has(ansicht) : false);
+// La garde est ICI, avant la première lecture : un profil sans l'écran ne lit rien, quel que soit l'affichage qui appelle.
+const m = (id, name, haus, orte, ansicht, tut, lesen, befund, { quellen = [], ...extra } = {}) => Object.freeze({ id, name, haus, orte: Object.freeze(orte), ansicht, rechte: Object.freeze([ansicht]), tut, lesen: async (k) => { if (!(k && darf(k.rechte, ansicht))) throw Object.assign(new Error("kein Recht"), { art: "recht" }); return lesen(k); }, befund, quellen: Object.freeze(quellen.map((q) => [q, WORT[q]])), ...extra });
+// LOHN : `ansicht: null` — la ville n'y ouvre rien (« Lohnbuchhaltung bleibt außen, ohne Link ») ; le droit reste celui de l'écran.
 
 /** L'ordre de lecture : Abläufe, LN & Projekte, Geld. */
 export const MODULE_LN_GELD = Object.freeze([
-  m("ln", "Leistungsnachweise", "prof.lnb", ["mod.ln"], "ln", "Bereitet jeden Leistungsnachweis aus Plan und Durchführung vor, prüft ihn vor dem Versand und sagt, wann er zurückkommt.", lnLesen(false), lnBefund, { personen: true }),
-  m("postfach", "LN-Postfach", "prof.lnb", ["mod.postfach"], "postfach", "Zeigt, welche Leistungsnachweise noch fehlen und wann Nachfassen wirkt.", lnLesen(true), lnBefund),
+  m("ln", "Leistungsnachweise", "prof.lnb", ["mod.ln"], "ln", "Bereitet jeden Leistungsnachweis aus Plan und Durchführung vor, prüft ihn vor dem Versand und sagt, wann er zurückkommt.", lnLesen(false), still(lnBefund), { quellen: ["wochen", "stamm", "lnState", "dokumente"] }),
+  m("postfach", "LN-Postfach", "prof.lnb", ["mod.postfach"], "postfach", "Zeigt, welche Leistungsnachweise noch fehlen und wann Nachfassen wirkt.", lnLesen(true), still(lnBefund), { quellen: ["wochen", "stamm", "lnState", "dokumente"] }),
   m("projekte", "Projekte", "prof.projektmanager", ["mod.projekte"], "projekte", "Rechnet voraus, ob die Stunden aus dem Leistungsverzeichnis bis zum Ende reichen, und meldet den Nachtrag rechtzeitig.",
-    async ({ basis, heute }) => { const w = await alle(basis, ["projekte", "wochen"]); return w && { ...w[0], weeks: w[1], heute }; }, projekteBefund, { personen: true }),
+    async ({ basis, heute, profil }) => { const w = await alle(basis, ["projekte", "wochen"]); return { ...w[0], weeks: w[1], heute, namen: namenDarf(profil) }; }, still(projekteBefund), { quellen: ["projekte", "wochen"] }),
   m("projektierung", "Projektierung", "prof.projektmanager", ["mod.projektierung"], "projekte", "Liest den Bedarf aus dem Sicherungsplan und vergleicht ihn mit dem Wochenplan.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["projektierung", "wochen"]);
-      if (!w) return null;
-      const [{ planVon, modellMitKorrekturen }, { schichtenZumPlan, geltung }, { bedarfVon }] = await Promise.all([import("../../../../projektierung/dossier.js"), import("../../../../projektierung/wochenplan.js"), import("../../../../projektierung/besetzung.js")]);
+          const [{ planVon, modellMitKorrekturen }, { schichtenZumPlan, geltung }, { bedarfVon }] = await Promise.all([import("../../../../projektierung/dossier.js"), import("../../../../projektierung/wochenplan.js"), import("../../../../projektierung/besetzung.js")]);
       const dossiers = [];
       for (const d of w[0].dossiers) {
         const kopf = (d.modell && d.modell.kopf) || {}, g = geltung(kopf);
@@ -185,48 +196,45 @@ export const MODULE_LN_GELD = Object.freeze([
         dossiers.push({ id: d.id, titel: kopf.baustelle || kopf.titel || kopf.nummer || "Sicherungsplan", bis: g ? g.bis : null, bedarf, schichten: schichtenZumPlan(w[1], kopf).schichten || [] });
       }
       return { dossiers, anzahl: w[0].anzahl };
-    }, projektierungAlle, { schwer: true }),
+    }, projektierungAlle, { schwer: true, quellen: ["projektierung", "wochen"] }),
   m("anschlaege", "Anschläge", "prof.einsatzleiter", ["mod.anschlaege"], "plan", "Zeigt, wer einen Anschlag nicht gelesen hat und welche Schicht das gefährdet.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["anschlaege", "wochen", "stamm"]);
-      if (!w) return null;
-      const [A, { aushangVorSchicht }, { isSakraFn }] = await Promise.all([import("../../../../anschlaege/logic.js"), import("../../../../zwillingRegler/verhalten/aushangVorSchicht.js"), import("../../../../../lib/lohn.js")]);
+          const [A, { aushangVorSchicht }, { isSakraFn }] = await Promise.all([import("../../../../anschlaege/logic.js"), import("../../../../zwillingRegler/verhalten/aushangVorSchicht.js"), import("../../../../../lib/lohn.js")]);
       const mitarbeiter = w[2].mitarbeiter || [], istSakra = (x) => isSakraFn(x.funktion), jetzt = heute === isoDay(new Date()) ? new Date() : new Date(`${heute}T12:00:00`);
       return { offen: A.offeneLesebestaetigungen(w[0].anschlaege, w[0].lesungen, mitarbeiter.filter((x) => x && x.name), { istSakra, jetzt }), schichten: aushangVorSchicht({ ...w[0], mitarbeiter, data: { weeks: w[1] }, istSakra, jetzt }), aktiv: A.alleAnschlaege(w[0].anschlaege).filter((a) => A.istGueltig(a, jetzt)).length };
-    }, anschlagBefund, { personen: true }),
+    }, anschlagBefund, { personen: true, quellen: ["anschlaege", "wochen", "stamm"] }),
 
   m("ablaeufe", "Abläufe", "prof.teamleiter", ["mod.tagesberichte_team"], "tagesberichte_team", "Vergleicht jeden laufenden Ablauf mit seinem Modell: Verzug, übersprungene Schritte, wer aufhält.",
-    async ({ app, heute }) => { const q = (app && app._q) || {}; return q.dossiers && Array.isArray(q.dossiers.ketten) ? { dossiers: q.dossiers, verlauf: q.netzVerlauf || null, funktionProfil: FUNKTION_ABTEILUNG, heute } : null; }, ablaufBefund),
+    async ({ app, heute }) => { const q = (app && app._q) || {}; return q.dossiers && Array.isArray(q.dossiers.ketten) ? { dossiers: q.dossiers, verlauf: q.netzVerlauf || null, funktionProfil: FUNKTION_ABTEILUNG, heute } : null; }, ablaufBefund, { quellen: ["ablaeufe"] }),
   m("ketten", "Ketten", "prof.teamleiter", ["mod.ketten"], "koord", "Zeigt, bei welchem Schritt eine Kette steht und warum der nächste nicht startet.",
-    async ({ basis }) => { const ketten = await basis("ketten"); if (!ketten) return null; const [{ KETTEN_DEFINITIONEN }, { SCHRITT_WORT }] = await Promise.all([import("../../../../../lib/ketten/repository.js"), import("../../../../ketten/wortlaut.js")]); return { ketten, definitionen: KETTEN_DEFINITIONEN, wort: (s) => SCHRITT_WORT[`kette.schritt.${s.code}`] || s.label || s.code }; }, kettenBefund),
-  m("koordination", "Koordination", "prof.teamleiter", ["mod.koord"], "koord", "Schlägt eine Aufgabe zur Abnahme vor, sobald ihre Ursache verschwunden ist.", (k) => aufgabenLesen(k, true), koordAufgabenBefund),
-  m("aufgaben", "Aufgaben", "prof.teamleiter", ["mod.todosall", "mod.todos"], "todos", "Reiht die Aufgaben nach ihrer Wirkung und misst, ob ihr Grund noch besteht.", (k) => aufgabenLesen(k, false), meineAufgabenBefund),
+    async ({ basis }) => { const [ketten] = await alle(basis, ["ketten"]); const [{ KETTEN_DEFINITIONEN }, { SCHRITT_WORT }] = await Promise.all([import("../../../../../lib/ketten/repository.js"), import("../../../../ketten/wortlaut.js")]); return { ketten, definitionen: KETTEN_DEFINITIONEN, wort: (s) => SCHRITT_WORT[`kette.schritt.${s.code}`] || s.label || s.code }; }, kettenBefund, { quellen: ["ketten"] }),
+  m("koordination", "Koordination", "prof.teamleiter", ["mod.koord"], "koord", "Schlägt eine Aufgabe zur Abnahme vor, sobald ihre Ursache verschwunden ist.", (k) => aufgabenLesen(k, true), koordAufgabenBefund, { quellen: ["koordination"] }),
+  m("aufgaben", "Aufgaben", "prof.teamleiter", ["mod.todosall", "mod.todos"], "todos", "Reiht die Aufgaben nach ihrer Wirkung und misst, ob ihr Grund noch besteht.", (k) => aufgabenLesen(k, false), meineAufgabenBefund, { quellen: ["koordination"] }),
   m("tagesbericht", "Tagesbericht", "prof.teamleiter", ["mod.berichte"], "berichte", "Füllt den Tagesbericht mit dem vor, was am letzten Arbeitstag wirklich getan wurde.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["wochen", "lnState"]);
-      if (!w) return null;
-      const t = letzterArbeitstag(w[0], heute);
+          const t = letzterArbeitstag(w[0], heute);
       return { week: t ? t.week : null, datum: t ? t.datum : heute, lnState: w[1], periode: "tag", ist: (await basis("istMagazine")) || undefined };
-    }, tagesberichtBefund),
+    }, tagesberichtBefund, { quellen: ["wochen", "lnState"] }),
 
-  m("kraftstoff", "Kraftstoff", "prof.kraftstoff", ["mod.fuel"], "fuel", "Vergleicht jede Tankanfrage mit der geplanten Fahrt und dem Verbrauch des Fahrzeugs.", kraftstoffLesen, rechnen, { personen: true, schwer: true }),
+  m("kraftstoff", "Kraftstoff", "prof.kraftstoff", ["mod.fuel"], "fuel", "Vergleicht jede Tankanfrage mit der geplanten Fahrt und dem Verbrauch des Fahrzeugs.", kraftstoffLesen, rechnen, { personen: true, schwer: true, quellen: ["kraftstoff", "wochen", "stamm"] }),
   m("zuordnung", "Kosten-Zuordnung", "prof.statistiker", ["mod.statzuord"], "statzuord", "Schlägt für jede Kostenposition die Baustelle vor.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["statistik", "wochen"]);
-      if (!w) return null;
-      const [{ kostenZuordnungListe }, { zuordnungBefund }] = await Promise.all([import("../../../../statistik/logic.js"), import("../../../../zwillingRegler/verhalten/geldZwilling.js")]);
+          const [{ kostenZuordnungListe }, { zuordnungBefund }] = await Promise.all([import("../../../../statistik/logic.js"), import("../../../../zwillingRegler/verhalten/geldZwilling.js")]);
       const baustellen = [...new Set(allEinsaetze({ weeks: w[1] }).map((e) => e.baustelle).filter(Boolean))];
       return { rechne: zuordnungBefund, daten: { liste: kostenZuordnungListe({ kostenPositionen: w[0].alleKosten || [], decisions: w[0].zuordnungen || {}, einstellungen: w[0].einstellungen || null, baustellen }), heute } };
-    }, rechnen, { schwer: true }),
-  m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true }),
-  m("wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", ["mod.rentab", "mod.finanzen"], "rentab", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet.", statistik("rentab"), rechnen, { schwer: true }),
-  m("defizit", "Defizite", "prof.statistiker", ["mod.defizit"], "defizit", "Nennt zu jedem Defizit das Glied der Kette, an dem es entsteht.", statistik("defizit"), rechnen, { schwer: true }),
-  m("monat", "Monat", "prof.statistiker", ["mod.monat"], "monat", "Rechnet die Stunden des Monats bis zum letzten Tag voraus.", async ({ basis, heute }) => { const weeks = await basis("wochen"); return weeks && { weeks, art: "monat", heute }; }, periodeBefund),
-  m("quartal", "Quartal", "prof.statistiker", ["mod.quartal"], "quartal", "Rechnet die Stunden des Quartals bis zum letzten Tag voraus.", async ({ basis, heute }) => { const weeks = await basis("wochen"); return weeks && { weeks, art: "quartal", heute }; }, periodeBefund),
-  m("bilanz", "Bilanz", "prof.chefin", ["mod.bilanz"], "bilanz", "Zählt die Stunden, die durch eine rechtzeitige Entscheidung gehalten wurden.", bilanzLesen, rechnen, { schwer: true }),
+    }, rechnen, { schwer: true, quellen: ["statistik", "wochen"] }),
+  m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
+  m("wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", ["mod.rentab", "mod.finanzen"], "rentab", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet.", statistik("rentab"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
+  m("defizit", "Defizite", "prof.statistiker", ["mod.defizit"], "defizit", "Nennt zu jedem Defizit das Glied der Kette, an dem es entsteht.", statistik("defizit"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
+  m("monat", "Monat", "prof.statistiker", ["mod.monat"], "monat", "Rechnet die Stunden des Monats bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "monat", heute }; }, periodeBefund, { quellen: ["wochen"] }),
+  m("quartal", "Quartal", "prof.statistiker", ["mod.quartal"], "quartal", "Rechnet die Stunden des Quartals bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "quartal", heute }; }, periodeBefund, { quellen: ["wochen"] }),
+  m("bilanz", "Bilanz", "prof.chefin", ["mod.bilanz"], "bilanz", "Zählt die Stunden, die durch eine rechtzeitige Entscheidung gehalten wurden.", bilanzLesen, rechnen, { schwer: true, quellen: ["bilanz", "wochen"] }),
   m("lohn", "Lohn", "prof.lohn", ["mod.lohnmonat", "mod.lohnauto", "mod.lohn"], "lohnmonat", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person.",
-    async (k) => { const p = await abschlussPunkte(k); return p && { ...p, auFehlt: auZahl(k.app) }; }, lohnBefund, { schwer: true, lohn: true }),
-  m("abschluss", "Monatsabschluss", "prof.lohn", ["mod.abschluss"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true }),
+    async (k) => { const p = await abschlussPunkte(k); return p && { ...p, auFehlt: auZahl(k.app) }; }, lohnBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
+  m("abschluss", "Monatsabschluss", "prof.lohn", ["mod.abschluss"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
 ]);
 
 /** AU manquantes : le compte déjà agrégé par le serveur (zwilling_messung_q_au_3t) ; aucune demande de maladie n'est lue ici. */
@@ -238,8 +246,7 @@ export function auZahl(app) {
 
 /** Koordination et Aufgaben : le recette de MeineAufgabenInnen (AufgabenZwilling.jsx), toutes les tâches de la maison ou les miennes. */
 async function aufgabenLesen({ basis, profil }, haus) {
-  const [ko, nks] = await Promise.all([basis("koordination"), basis("abweichungen")]);
-  if (!ko) return null;
+  const [[ko], nks] = await Promise.all([alle(basis, ["koordination"]), basis("abweichungen")]);
   const [E, N, L, S, A] = await Promise.all([import("../../../../../lib/entscheidungen.js"), import("../../../../../lib/audit/nichtkonformitaeten.js"), import("../../../../koordination/logic.js"), import("../../../../koordination/sichten.js"), import("../../../../zwillingRegler/verhalten/aufgabenZwilling.js")]);
   const jetzt = new Date().toISOString(), alleT = ko.todos, todos = haus ? alleT : A.eigeneAufgaben(alleT, { rolle: profil, id: "" }) || [];
   const nk = nks ? N.nkOffeneSchritte(nks, { jetzt }) : null;

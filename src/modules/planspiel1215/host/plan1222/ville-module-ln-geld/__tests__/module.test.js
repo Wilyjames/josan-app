@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { MODULE_LN_GELD, projektierungAlle, betragWeg, auZahl, letzterArbeitstag, abschlussMonat } from "../module.js";
+import { MODULE_LN_GELD, projektierungAlle, betragWeg, ohnePersonen, auZahl, letzterArbeitstag, abschlussMonat } from "../module.js";
 import { leserFuer } from "../quellen.js";
 import { demoData } from "../../../../../../lib/demoData.js";
 
@@ -11,17 +11,20 @@ const WELT = {
   geld: { fin: null, rechnreg: { rows: [] }, fuelwk: {}, erloes: {}, lohnAgregate: {} }, bilanz: [], anschlaege: { anschlaege: { items: [] }, lesungen: {} },
 };
 const app = () => ({ _q: { dossiers: { ketten: [] }, leitstand: {} } });
-const los = async (m, welt, a = app()) => { const d = await m.lesen({ app: a, basis: async (n) => { if (!(n in WELT)) throw new Error("Quelle unbekannt: " + n); return welt[n] ?? null; }, profil: "chefin", heute }); return d && m.befund(d); };
+const los = async (m, welt, a = app(), rechte = null) => { const d = await m.lesen({ app: a, basis: async (n) => { if (!(n in WELT)) throw new Error("Quelle unbekannt: " + n); return welt[n] ?? null; }, profil: "chefin", rechte: rechte || m.rechte, heute }); return d && m.befund(d); };
 
 describe("die Module LN & Geld", () => {
   it("Ids eindeutig, jede hat Haus, Ansicht und Satz", () => {
     expect(new Set(MODULE_LN_GELD.map((m) => m.id)).size).toBe(MODULE_LN_GELD.length);
-    for (const m of MODULE_LN_GELD) { expect(m.haus).toMatch(/^prof\./); expect(m.tut).toMatch(/\.$/); expect(m.ansicht).toBeTruthy(); }
+    for (const m of MODULE_LN_GELD) { expect(m.haus).toMatch(/^prof\./); expect(m.tut).toMatch(/\.$/); expect(m.rechte[0]).toBeTruthy(); expect(m.ansicht === null).toBe(!!m.lohn); expect(m.quellen.length).toBeGreaterThan(0); for (const [, w] of m.quellen) expect(w).toBeTruthy(); }
   });
   it.each(MODULE_LN_GELD.map((m) => [m.id, m]))("%s: liest und urteilt auf einer leeren erfundenen Welt", async (_, m) => {
     const b = await los(m, WELT); expect(b, m.id).toBeTruthy(); expect(typeof b.titel).toBe("string"); expect(Array.isArray(b.zeilen) || b.ruhig).toBe(true);
   });
-  it.each(MODULE_LN_GELD.filter((m) => m.id !== "ablaeufe").map((m) => [m.id, m]))("%s: nichts gelesen → null, nie 0", async (_, m) => { expect(await los(m, {})).toBe(null); });
+  it.each(MODULE_LN_GELD.filter((m) => m.id !== "ablaeufe").map((m) => [m.id, m]))("%s: nichts gelesen → gesagt, nie 0", async (_, m) => { await expect(los(m, {})).rejects.toThrow(/nicht gelesen\.$/); });
+  it("ohne die Ansicht im Profil wird keine einzige Quelle gelesen", async () => {
+    for (const m of MODULE_LN_GELD) for (const rechte of [[], ["cockpit"], undefined]) { let n = 0; await expect(m.lesen({ app: app(), basis: async () => { n++; return null; }, profil: "kraftstoff", rechte, heute })).rejects.toMatchObject({ art: "recht" }); expect(n).toBe(0); }
+  });
   it("Abläufe nicht gelesen → null", async () => { expect(await los(MODULE_LN_GELD.find((m) => m.id === "ablaeufe"), WELT, { _q: {} })).toBe(null); });
   it("Lohn nennt weder Betrag noch Person", async () => {
     for (const id of ["lohn", "abschluss"]) { const s = JSON.stringify(await los(MODULE_LN_GELD.find((m) => m.id === id), WELT)); expect(s).not.toMatch(/€|Brutto|Netto/); for (const p of d0.stammdaten.mitarbeiter) expect(s).not.toContain(p.name); }
@@ -29,6 +32,10 @@ describe("die Module LN & Geld", () => {
   it("Kraftstoff: ohne Profil Kraftstoff kein Betrag", () => {
     const b = betragWeg({ titel: "x", zeilen: [{ grund: "30,00 € beantragt, 20,00 € aus dem geplanten Weg", ton: "rot", warum: ["Preis 1 €", "Regel"] }] });
     expect(JSON.stringify(b)).not.toContain("€"); expect(b.zeilen[0].warum).toEqual(["Regel"]);
+  });
+  it("ohne Recht auf Namen: keine Person im Grund", () => {
+    const b = ohnePersonen({ zeilen: [{ grund: "Funktion fehlt bei Alba Testmann", warum: ["Eingeplant: Bruno", "Vor der Ausführung klären"] }] });
+    expect(b.zeilen[0]).toMatchObject({ grund: "Funktion fehlt", warum: ["Vor der Ausführung klären"] });
   });
   it("AU nur als Zahl des Servers, sonst nicht gelesen", () => {
     expect(auZahl(app())).toBe(null);
