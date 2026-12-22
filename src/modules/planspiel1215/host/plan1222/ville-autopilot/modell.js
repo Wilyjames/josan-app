@@ -10,6 +10,9 @@ import { laufModell } from "../motor/lauf.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { spurenVon, jeTag, amTag, TAGE } from "./spuren.js";
 import { aufstiegModell, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
+import { wacheModell } from "./wache.js";
+import { geradeVon } from "./gerade.js";
+import { zahlenVon } from "./zahlen.js";
 import { bereichLesen } from "../../../../v2/ansicht/selbst/faelle.js";
 
 export const RAEUME = Object.freeze([
@@ -62,7 +65,7 @@ function stufeObjekt(x, regler) {
 
 const satzZahl = (z) => (!z ? null : [mehrzahl(z.getan, "Aktion", "Aktionen"), z.faelle < z.getan ? ` in ${mehrzahl(z.faelle, "Fall", "Fällen")}` : ""].join(""));
 /** @returns { lauf, tage, zahl, aufstieg, faelle, haus } ; `haus` = le modèle à dessiner (Ansicht1222). */
-export function autopilotModell(q = {}, { jetzt, ort, tag = null } = {}) {
+export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = null } = {}) {
   const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich });
   const alle = S.spuren || [], LAEUFT = new Set(["offen", "wartet"]), hier = tag ? alle.filter((s) => LAEUFT.has(s.art) || amTag(s, tag)) : alle;
   const gruppen = new Map();
@@ -85,6 +88,7 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null } = {}) {
     S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
   ].filter(Boolean);
   const stufen = RAEUME.map((r) => (r.id !== "stufe" ? (!S.spuren || teil ? { ...r, leer: S.spuren ? "nur zum Teil gelesen" : "nicht gelesen" } : r) : !A.gelesen ? { ...r, leer: "nicht gelesen" } : bereich === "geld" ? { ...r, leer: "Stufen bleiben fest" } : r));
-  return { lauf, tage: jeTag(S.spuren, jetzt), teil, zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
+  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
+    lauf, tage: jeTag(S.spuren, jetzt), teil, zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
     ort: { schluessel: `autopilot:${ort.ort}`, titel, von: { titel: "Vorschläge", ziel: "org.vorschlag" }, nach: { titel: "Gedächtnis", ziel: "org.gedaechtnis" } } } };
 }
