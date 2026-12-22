@@ -3785,6 +3785,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:netz_wort_memo_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-wort-memo-1221.md",
+   "migration": "20261222110000_perf_netz_wort_memo_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P3) : garde lue par 20261222110000_perf_netz_wort_memo_1221.sql (perf_netz_wort_memo_1221_an) ; netz_reglage_schutz lit sa partie « mots » (pure) dans la mémoire netz_wort_memo_1221. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
