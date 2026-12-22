@@ -31125,6 +31125,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -31134,7 +31135,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -31599,6 +31601,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -31608,7 +31611,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32245,6 +32249,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32254,7 +32259,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32364,6 +32370,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32373,7 +32380,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32751,6 +32759,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32760,7 +32769,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -33003,6 +33013,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33012,7 +33023,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33075,6 +33087,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33084,7 +33097,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "nicht_anfassen": [
     "src/modules/tagesbericht/demo.js"
@@ -33185,6 +33199,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33194,7 +33209,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33230,6 +33246,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33239,7 +33256,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33348,6 +33366,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33357,7 +33376,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   }
  ],
