@@ -30,7 +30,15 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:37Z UTC — **P0 mesuré : aucun gain.** Pas de PRÊT. Branche `c2/vitesse-p0-lesung-teilen-1222` @ d10ff118c06, poussée pour mémoire. Message envoyé à COORD2 avec les chiffres et la recommandation : abandonner P0, passer à P1. **J'attends la décision de COORD2 sur P1** (chargeur d'App.jsx figé par ~10 gardes). Les voisins de P0 tournent pour mémoire.
+07:50Z UTC — **P0 abandonné (COORD2 07:50Z, branche gardée). P1 hôte + coque : ACCORD COORD2 07:50Z.** Conditions :
+- tout ce qui change dans App.jsx reste derrière `VITE_PERF_LAGE_ZUERST_1222` AUS ;
+- les gardes du chargeur sont complétées comme CSS P6c (une liste fermée de compléments nommés, rien retiré, contre-épreuves, banc) ;
+- AUS = même séquence RPC, même DOM, même texte ;
+- AN = aucune RPC en plus ;
+- mesures à froid avec frappe, à froid et avec cache, à 390 et 1280 ;
+- petits paquets ; base h90 5f2a75edf24.
+
+Je démarre : étude des gardes et du modèle P6c.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
