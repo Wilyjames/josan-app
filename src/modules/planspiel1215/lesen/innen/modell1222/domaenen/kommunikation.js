@@ -2,6 +2,7 @@
 // Placement : ce que la Nachricht demande encore — lire, répondre, faire. Seulement les fils de la personne connectée ; jamais le texte.
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
 import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -35,7 +36,7 @@ function nachricht(k, m) {
     bedingungen: [bedingung("gelesen", "Gelesen", m.vonMir === true ? null : m.gelesen === true), f && bedingung("antwort", "Beantwortet", !frageOffen), a && bedingung("erledigt", "Aufgabe erledigt", spaet ? "blockiert" : !aufgabeOffen)]
       .filter((b) => b && !(b.id === "gelesen" && m.vonMir === true)),
     fuenf: { geplant: [wort, frist && `bis ${deDatum(frist)}`], getan: deDatum(m.ts) ? `Gesendet am ${deDatum(m.ts)}` : null,
-      beweise: a && a.erledigt === true ? (deDatum(a.erledigtAm) ? `Erledigt am ${deDatum(a.erledigtAm)}` : "Als erledigt gemeldet") : f && f.offen === false ? "Antwort liegt vor" : null },
+      beweise: a && a.erledigt === true ? (deDatum(a.erledigtAm) ? `Erledigt am ${deDatum(a.erledigtAm)}` : "Als erledigt gemeldet") : f && f.offen === false ? "Antwort liegt vor" : m.anhang === true ? "Datei angehängt" : null },
     gesten: stufe === "erledigt" ? [] : [aufgabeOffen && g("erledigen", "Aufgabe als erledigt melden", m.vonMir !== true), frageOffen && g("antworten", "Antworten", m.vonMir !== true),
       neu && !aufgabeOffen && !frageOffen && g("lesen", "Nachricht lesen"), m.vonMir === true && g("nachfragen", "Nachfragen")],
   });
@@ -45,5 +46,6 @@ export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("post");
   const objekte = liste(P).filter((m) => txt(m.id)).map((m) => ({ m, o: nachricht(k, m) }))
     .filter(({ m, o }) => o.zustand !== "ok" || (k.woche && isoTag(m.ts) >= k.woche.von && isoTag(m.ts) <= k.woche.bis)).map(({ o }) => o);
+  objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
   return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

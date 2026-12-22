@@ -9,7 +9,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { innenCss } from "../../ansicht/stil.js";
 import { Leiste } from "../../ansicht/univers/UniversAnsicht.jsx";
-import { inhaltText, nichtGelesenText, raeumeVon, ARTEN, ZUSTAND_WORT } from "../_vertrag.js";
+import { inhaltText, nichtGelesenText, raeumeVon, zeileText, ARTEN, ZUSTAND_WORT } from "../_vertrag.js";
+import { zumZeichnen } from "../uebernehmen.js";
 import { grundriss, PFAD_Y, PAS, TIEFE, U, WAND } from "./geometrie.js";
 import { Gebaeude } from "./Gebaeude.jsx";
 import { Fiche } from "./Fiche.jsx";
@@ -24,19 +25,22 @@ const std = (h) => `${h.toLocaleString("de-DE")} Std.`;
 function raumFiche(r, alle) {
   const z = (w) => r.objekte.filter((o) => o.zustand === w);
   return { id: r.id, titel: r.name, unter: `Raum ${r.nr} von ${alle}`, raum: true, zustand: r.zu ? "blockiert" : z("offen").length ? "offen" : "ok", punkte: [], bedingungen: [], gesten: [], weg: null, innen: null,
-    fragen: [...(r.text ? [{ frage: "Was passiert hier?", antwort: [r.text] }] : []), { frage: "Was steht hier?", antwort: [inhaltText(r)] },
+    fragen: [...(r.text ? [{ frage: "Was passiert hier?", antwort: [r.text] }] : []), { frage: "Was steht hier?", antwort: [r.objekte.length ? inhaltText(r) : r.leerSatz || inhaltText(r)] },
       { frage: "Wie weit ist es?", antwort: r.objekte.length ? ["blockiert", "offen", "ohne", "ok"].filter((w) => z(w).length).map((w) => `${z(w).length} ${ZUSTAND_WORT[w]}`) : ["hier wartet nichts"] },
-      ...(r.stunden != null ? [{ frage: "Wie viele Stunden?", antwort: [std(r.stunden)] }] : [])], links: r.objekte.map((o) => o.id) };
+      ...(r.stunden != null ? [{ frage: "Wie viele Stunden?", antwort: [std(r.stunden)] }] : []), ...((r.zurueck || []).length ? [{ frage: "Wann geht es zurück?", antwort: r.zurueck }] : [])], inhalte: r.inhalte || [], links: r.objekte.map((o) => o.id) };
 }
 
+/** L'entrée ou la sortie : un bouton vers le bâtiment voisin ; son intérieur n'est pas ouvert → son nom seul. */
+const Tor = ({ n, aus = false, style, hin, children }) => (n.ziel ? <button type="button" className="gb-tor" data-aus={aus ? "" : undefined} style={style} onClick={hin(n)}>{children}</button> : <span className="gb-tor" data-aus={aus ? "" : undefined} data-nur="" style={style}>{children}</span>);
+
 export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null }) {
-  const M = innen && innen.modell1222;
-  const ort = innen && innen.ort1222;   // { schluessel, titel, von, nach }
+  const roh = innen && innen.modell1222, M = useMemo(() => zumZeichnen(roh), [roh]);
+  const ort = (M && M.ort) || { schluessel: "", titel: "", von: null, nach: null };
   const merk = M ? ortGemerkt(`${ort.schluessel}|${M.kw || ""}`) : null;
   const raeume = useMemo(() => (M ? raeumeVon(M) : []), [M]);
   const je = useMemo(() => new Map(M ? M.objekte.map((o) => [o.id, o]) : []), [M]);
   const kennt = (id) => !!id && (je.has(id) || raeume.some((r) => r.id === id));
-  const [wahl, setWahl] = useState(() => (merk && kennt(merk.id) ? merk.id : null));
+  const [wahl, setWahl] = useState(() => (merk && kennt(merk.id) ? merk.id : !merk && M && kennt(M.start) ? M.start : null));
   const [offen, setOffen] = useState(() => (merk && merk.raum) || null);
   const [k, setK] = useState(null);   // null = à la taille du cadre
   const [weite, setWeite] = useState(0);
@@ -137,6 +141,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const oid = (id) => ({ "data-oid": id, "data-an": !wahl || V.ids.has(id) ? "" : undefined, "aria-pressed": wahl === id });
   const setz = (x, y, z = 0) => { const [a, b] = plan.pt(x, y, z); return { left: `${(a * faktor).toFixed(1)}px`, top: `${(b * faktor).toFixed(1)}px` }; };
   const fil = Array.isArray(pfad) ? pfad.filter((p, i) => i === pfad.length - 1 || p.titel !== pfad[i + 1].titel) : pfad;
+  const [, satz, mehr] = /^(.*?[^.]\.) (?=[A-ZÄÖÜ0-9])(.*)$/.exec(M.antwort || "") || [null, M.antwort || M.frage, null];   // la réponse d'abord, le détail dessous
   const ng = nichtGelesenText(M), hin = (n) => () => { if (typeof onZiel === "function") onZiel(n.ziel); };
 
   return (
@@ -145,7 +150,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
       <div className="pi-rahmen">
         <Leiste pfad={fil} titel={ort.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={M.kw} />
         <div className="el" ref={huelle} data-wahl={wahl ? "" : undefined} data-klein={faktor < K_LESBAR ? "" : undefined} data-schmal={schmal ? "" : undefined} onKeyDown={taste}>
-          <header className="el-kopf"><div><p>{M.frage}</p><h2>{M.antwort || M.frage}</h2></div>
+          <header className="el-kopf"><div><p>{M.frage}</p><h2>{satz}</h2>{mehr && <p>{mehr}</p>}</div>
             <div className="gb-werkzeug">
               {halte.length > 0 && <button type="button" className="gb-halt" onClick={() => waehle(halte[(hier + 1) % halte.length].id)}>{hier < 0 ? "Zum ersten Halt" : halte.length > 1 ? `Nächster Halt (${hier + 1} von ${halte.length})` : "Der einzige Halt"}</button>}
               <span className="gb-zoom" role="group" aria-label="Größe"><button type="button" aria-label="Kleiner" onClick={() => zoom(faktor / 1.25)}>−</button><button type="button" onClick={() => { setK(null); if (k == null || Math.abs(k - weite / plan.breite) > 0.01) zoom(weite / plan.breite); }}>Ganz</button><button type="button" aria-label="Größer" onClick={() => zoom(faktor * 1.25)}>+</button></span>
@@ -155,14 +160,14 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
               <div className="gb-rahmen" ref={rahmen} tabIndex={-1} {...ziehen}>
                 <div className="gb-plan" style={{ width: `${plan.breite * faktor}px`, height: `${plan.hoehe * faktor}px`, "--gb-b": `${(2 * PAS * U * faktor - 6).toFixed(0)}px` }}>
                   <Gebaeude plan={plan} wahl={wahl} verbunden={V.ids} linien={V.linien} k={faktor} onObjekt={waehle} onRaum={(id, auf) => (auf ? raumOeffnen(id) : waehle(id))} />
-                  {ort.von && <button type="button" className="gb-tor" style={setz(0, PFAD_Y, WAND)} onClick={hin(ort.von)}><small>Eingang, kommt aus</small>{ort.von.titel}</button>}
+                  {ort.von && <Tor n={ort.von} style={setz(0, PFAD_Y, WAND)} hin={hin}><small>Eingang, kommt aus</small>{ort.von.titel}</Tor>}
                   {plan.raeume.map((r) => <div key={r.id} role="group" aria-label={`Raum ${r.nr}: ${r.name}`} style={{ display: "contents" }}>
-                    <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{inhaltText(r)}</span></button>
+                    <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText(r)}</span></button>
                     {[...r.sichtbar].sort((a, b) => a.x - b.x).map(({ o, x, y }) => <button key={o.id} type="button" className="gb-schild" style={setz(x, y)} data-z={o.zustand} {...oid(o.id)} onClick={() => (wahl === o.id ? schliessen() : waehle(o.id))} title={o.name}>
-                      <b>{o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || ZUSTAND_WORT[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
-                    {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => raumOeffnen(r.id)}><b>{`+ ${r.gruppe.objekte.length} weitere`}</b><span>Raum ganz öffnen</span></button>}
+                      <b>{o.schild || o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || ZUSTAND_WORT[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
+                    {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => (offen === r.id ? waehle(r.id) : raumOeffnen(r.id))}><b>{`+ ${r.gruppe.objekte.length} weitere`}</b><span>{offen === r.id ? "alle in der Liste" : "Raum ganz öffnen"}</span></button>}
                   </div>)}
-                  {ort.nach && <button type="button" className="gb-tor" data-aus="" style={setz(plan.X + 2.7, PFAD_Y, 0)} onClick={hin(ort.nach)}><small>Ausgang, weiter zu</small>{ort.nach.titel}</button>}
+                  {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
               {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} />}

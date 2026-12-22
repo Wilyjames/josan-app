@@ -2,6 +2,7 @@
 // Placement : le temps qui reste avant l'échéance. Un Nachweis échu pèse par les heures planifiées de la personne dans la semaine.
 // Sources : verwaltung { typen, dokumente } (sans Personalakte, sans type médical), personen [{ id, name, eintritt, austritt }] (dates seules).
 import { txt, liste, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -18,6 +19,7 @@ export const AUSGANG = Object.freeze({ name: "Wochenplan", domaene: "wochenplan"
 export const INHALT_ORT = Object.freeze([[/eintritt|austritt|einstell|einlad|konto|zugang|stammdat|unvollst/i, "empfang"], [/abgelaufen|blockiert/i, "abgelaufen"], [/ablauf|l[äa]uft|frist|unterweis|f[äa]llig|mahn/i, "bald"], [/pr[üu]f|eingereicht|auff[äa]llig|unklar/i, "ungeprueft"], [/./, "gueltig"]]);
 const GESPERRT = /medizin|gesundheit|krank|arzt|befund|\bau\b|attest|impf|lohn|gehalt|vorschuss|pf[äa]nd|steuer|sozialvers|bank/i;
 const WARN_TAGE = 30;
+export const Q_DOK = "dok-q-";   // = lib/befaehigungen.js#Q_DOK_PRAEFIX (comparé au banc)
 
 function dokument(k, d, typ) {
   const ablauf = isoTag(d.ablaufAm) || null, n = tageBis(k.tag, ablauf), wer = k.wer(d.mitarbeiterId);
@@ -76,5 +78,8 @@ export function modell(ein = {}) {
   }
   const objekte = [...letzte.values()].map((d) => dokument(k, d, typen.get(txt(d.typId))));
   for (const p of liste(P)) if (txt(p.id) && k.buero) objekte.push(person(k, p, "eintritt", "Eintritt"), person(k, p, "austritt", "Austritt"));
+  // un Nachweis déjà repris dans les Dokumente (id « dok-q-… ») est montré là, pas deux fois
+  const da = new Set(liste(V && V.dokumente).map((d) => txt(d && d.id)));
+  objekte.push(...belegObjekte(k, { neu: "ungeprueft", pruefung: "ungeprueft", fertig: "gueltig" }, { nimm: (z) => !da.has(`${Q_DOK}${txt(z.schluessel)}`) }));
   return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }

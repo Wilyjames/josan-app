@@ -54,7 +54,7 @@ export function antraegeAuszug(roh) {
   return liste(roh.antraege).filter((a) => txt(a.id) && !a.geloescht && !PAIE_ANTRAG.test(txt(a.typ))).map((a) => {
     const r = istObj(a.schichtRef) ? a.schichtRef : null;
     return { id: txt(a.id), mitarbeiterId: txt(a.mitarbeiterId) || null, name: txt(a.name) || null, typ: txt(a.typ), status: txt(a.status), zielMitarbeiterId: txt(a.zielMitarbeiterId) || null, zielName: txt(a.zielName) || null,
-      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), einweisungBestaetigt: !!a.einweisungBestaetigt,
+      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
       schichtRef: r ? { weekTag: r.weekTag, block: r.block, tag: r.tag, pi: r.pi, datum: tag(r.datum) } : null };
   });
 }
@@ -116,7 +116,7 @@ export function postAuszug(roh, ich, jetzt, H) {
   const adressen = (m) => [...(Array.isArray(m.to) ? m.to : []), ...(Array.isArray(m.toIds) ? m.toIds : []), ...(Array.isArray(m.cc) ? m.cc : [])].map(H.em).filter(Boolean);
   return liste(roh).filter((m) => txt(m.id) && m.zurueckgezogen !== true && !m.event && !m.poll && (H.istVon(m, ich) || adressen(m).some((x) => me.includes(x))) && H.sichtbarFuer(m, ich, jetzt)).map((m) => {
     const vonMir = H.istVon(m, ich), an = [...new Set((Array.isArray(m.to) ? m.to : []).map(H.em).filter(Boolean))], a = istObj(m.aufgabe) ? m.aufgabe : null;
-    return { id: txt(m.id), art: txt(m.art) || "nachricht", kollege: !vonMir ? H.absenderName(m) : an.length > 1 ? `${an.length} Kollegen` : H.nameAusEmail(an[0]) || "Kollege", ts: tag(m.ts), dringend: m.dringend === true, vonMir, gelesen: vonMir ? true : !H.istUngelesen(m, ich, jetzt),
+    return { id: txt(m.id), art: txt(m.art) || "nachricht", kollege: !vonMir ? H.absenderName(m) : an.length > 1 ? `${an.length} Kollegen` : H.nameAusEmail(an[0]) || "Kollege", ts: tag(m.ts), dringend: m.dringend === true, vonMir, gelesen: vonMir ? true : !H.istUngelesen(m, ich, jetzt), anhang: !!txt(m.dateiId),
       frage: txt(m.art) === "frage" ? { offen: !istObj(m.antwort) } : null,
       aufgabe: a ? { titel: txt(m.titel) || null, faellig: tag(m.faellig) || tag(a.faellig), erledigt: a.status === "erledigt", erledigtAm: tag(a.erledigtAm) } : null };
   });
@@ -145,5 +145,5 @@ export function projekteAuszug(roh, stand) {
 export function nachtraegeAuszug(roh, projekte) {
   if (!Array.isArray(roh)) return null;
   const namen = new Map((projekte || []).map((p) => [p.id, p.titel]));
-  return liste(roh).filter((n) => txt(n.id)).map((n) => ({ id: txt(n.id), projektId: txt(n.projektId) || null, projekt: namen.get(txt(n.projektId)) || null, betreff: txt(n.betreff) || null, betrag: zahl(n.betrag), status: txt(n.status), ts: tag(n.ts) || tag(n.createdAt) }));
+  return liste(roh).filter((n) => txt(n.id)).map((n) => ({ id: txt(n.id), projektId: txt(n.projektId) || null, projekt: namen.get(txt(n.projektId)) || null, betreff: txt(n.betreff) || null, betrag: zahl(n.betrag), status: txt(n.status), ts: tag(n.ts) || tag(n.createdAt), dateien: Array.isArray(n.dateien) ? n.dateien.filter(Boolean).length : 0 }));
 }
