@@ -32,7 +32,7 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Voisins (24 bancs) sur la pile P3 refaite sur h88, UTC puis Berlin. P2/P3 ne touchent aucune fonction de P6.
+- 05:51Z : voisins h88 UTC 19 verts sur ~23, 0 rouge (le banc P1 est absent, normal) ; Berlin ensuite.
 
 ## 5. Prochaines étapes
 1. Voisins verts → push P2, P3 → lot_fini ×2 → PRÊT ×2 → message COORD2.
