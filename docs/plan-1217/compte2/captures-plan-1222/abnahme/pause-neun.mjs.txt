@@ -1,0 +1,8 @@
+// AU-2.1 / AU-5.2 : même semaine, tous les écrans ; relève chaque phrase portant des heures commandées, planifiées, confirmées
+import {bank,T} from "./h94.mjs"; import fs from "fs"; const b=await bank(); const s=await b.sitzung({breite:1440,drole:"chefin"}),p=s.page; const aus={};
+const lies=()=>p.evaluate(()=>{const l=document.body.innerText.split("\n").map(x=>x.trim()).filter(Boolean),o=[];l.forEach((x,i)=>{if(/\d[\d.,:]*\s*(h|Std\.?|Stunden)\b/.test(x)){const k=l.slice(Math.max(0,i-2),i+2).join(" / ");if(/beauftragt|geplant|bestätig|Soll|Bestellt/i.test(k))o.push(k.slice(0,220));}});return [...new Set(o)].slice(0,25)});
+const st=async(n)=>{await p.waitForTimeout(3000);await s.ruhig();aus[n]=await lies();await p.screenshot({path:`${T}/cap/neun-${n}.png`});console.log("== "+n+" "+p.url().slice(21)+"\n  "+aus[n].join("\n  "));};
+await st("planspiel");
+for(const o of ["/plan","/lage","/cockpit","/zwilling_regler","/zwilling","/tagesberichte_team"]){await s.geh(o);await st(o.slice(1));}
+await s.geh("/mein_zwilling"); await st("mein_zwilling");
+fs.writeFileSync(T+"/neun.json",JSON.stringify(aus,null,1)); process.exit(0)

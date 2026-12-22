@@ -325,3 +325,10 @@ Geschäftsführung, « Hände » ouvert au toucher. Quatre échecs de suite inve
 - **Trajet sans conducteur : absent des causes.** « Fahrgemeinschaft » est seulement « informiert » et nommée dans « Zu prüfen ».
 - **Nachweis 100 SI périmé : absent des causes**, avant, pendant et après.
 - **Pas joué** : « Ersatz prüfen » jusqu'au bout ; 390.
+
+## EN PAUSE · 22.12, ordre transmis par COORD2
+
+- **Dernière tête essayée** : h94 @50f7da4be46 ; branches @ecc2398a841 (PROFILE) et @f212e98e498 (INNEN-W1, essai non fini, la ville s'y fige encore). **0 « vu » sur 138.**
+- **Pas encore essayé** : c2/plan-einstellen-p3-1222 @0ae95acc12a ; cc5228fda54 (l'app se rechargeait pour Material et Teamleiter).
+- **À la reprise** : construire la nouvelle h94 (`pause-tete.sh.txt`), lot 0 (AU-2.1 en premier), les métiers, le lundi 05:40, les contre-épreuves, le film (FICHES-PRETES-1222.md). Puis les trois questions du Sakra, les noms des pièces dans Berichte, les écritures d'INNEN-W1.
+- Scripts d'essai : `captures-plan-1222/abnahme/pause-*.txt`. Banc : c2/plan-abnahme-1222 @add6f25c4cd.

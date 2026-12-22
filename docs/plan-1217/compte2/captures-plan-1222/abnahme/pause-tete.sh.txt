@@ -1,0 +1,6 @@
+#!/bin/bash
+# tete.sh <nom> : nouvelle tête h94 -> arbre + build + h94.mjs avec toutes les clés planspiel:*_1222 et ville du dépôt
+set -e; N=$1; cd /home/user/w; ./essai.sh reprise/c2-hotfix-h94-1222 $N
+cd /home/user/w/essai/$N; K=$(grep -rhoE '"(planspiel:[a-z0-9_]+_1222|fix:(planspiel_[a-z0-9_]+|naechte_voll|neue_baustelle_[a-z]+|homonyme|krise_reserve_echt|ein_fenster|ersatz_echte_personen|ersatz_schicht_ref|soll_bedingung|v2_material_transfer)_1222)"' src --include=*.js --include=*.jsx | tr -d '"' | sort -u | paste -sd,)
+K="$K,concept:v2_nachtabfahrt_echt_1222,concept:v2_verlagert_echt_1222"
+sed -i "s#^export const AN=.*#export const AN=\"$K\".split(\",\");#; s#essai/h94[a-z0-9]*/#essai/$N/#; s#\"/h94[a-z0-9]*\"#\"/$N\"#" $BANK_TMP/h94.mjs; echo "$K" | tr , '\n'
