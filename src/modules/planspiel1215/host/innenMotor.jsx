@@ -11,6 +11,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
+import { gebaeude1222 } from "./innenGebaeude1222.js";   // C2-PS-INNEN-W2 1222
 import { innenMeldungenAn, sitzungsWer } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : rien)
 import { InnenSchicht } from "./innenSchicht.jsx";
 import { quartiereTeamAn } from "./quartiereTeamTor1221.jsx";   // L7 P-V2-QUARTIERE-TEAM 1221 (planspiel:v2_quartiere_team_1221, AUS : rien n'est chargé ni lu)
@@ -192,7 +193,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       const basisLesen = (z) => { const w = innenWas(z, optWas()); return w && w.art === "innen" ? innenLesen(w.ref, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an }) : w; };
       return assistentStimmeLesen(r, { profil, basisLesen });
     }
-    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) });   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
+    return gebaeude1222(await innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) }));   // C2-PS-INNEN-W2 1222 : un lieu qui porte `modell1222` s'ouvre dans le dessin (AUS : la réponse elle-même)   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
   };
   const standZusatz = (modell) => {
     try {

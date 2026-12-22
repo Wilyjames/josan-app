@@ -39,7 +39,7 @@
 //  planificateur la touche.
 // ============================================================
 import { clean } from "./format.js";
-import { markenVon, markenNormalisieren, tagGeplant } from "./tagMarken.js";
+import { markenVon, markenNormalisieren, tagGeplant, identitaetAn } from "./tagMarken.js";
 
 export const DUP_MODUS = Object.freeze({ UEBERSCHREIBEN: "ueberschreiben", ERGAENZEN: "ergaenzen" });
 const INFO_FELDER = ["uhrzeit", "kunde", "anr", "pnr", "shareId", "sap", "tp", "ap"];
@@ -105,6 +105,7 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
   if (!Array.isArray(b.titles)) b.titles = Array(7).fill("");
   const ueber = modus !== DUP_MODUS.ERGAENZEN;
   const Z = b.days[nach] || (b.days[nach] = {});
+  const zielWar = zielBelegt(ziel, nach);
   const kopiert = { infos: false, personen: 0, material: 0 };
   // FAUTE-A2-plan-06 (audit 13.11) : la personne que l'écrasement RETIRE de la case
   // cible est rendue (`entfernt`, même forme que `aenderungUebertragen`) pour que
@@ -146,6 +147,9 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
     if (ueber) { if (mq[k]) mz[k] = true; else delete mz[k]; }
     else if (mq[k] && !mz[k]) mz[k] = true;
   }
+  // V2 §5.4 : la case remplacée en entier (ou qui était vide) est la copie de la source ; une case seulement complétée
+  // reste elle-même. AUS : rien n'est posé.
+  if ((t.infos || t.team) && (ueber || !zielWar)) { if (identitaetAn() && Q.sid) mz.ursprung = String(Q.sid); else delete mz.ursprung; }
   const n = markenNormalisieren(mz);
   if (n) Z.marken = n; else delete Z.marken;
 
