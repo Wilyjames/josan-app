@@ -1,0 +1,127 @@
+// PLAN 1222 · HAND — LES MOYENS : véhicule, trajet, logement (les repositories de l'app, sous le nom de la personne connectée).
+import { ART } from "../_vertrag.js";
+import { txt, gleich, datum, RUECK_GRUND } from "../form.js";
+
+const opt = (p) => { const w = p.wer(); return { rolle: w.drole, schreibRechte: p.rechte() }; };
+const fzName = (f) => [f.kennzeichen, f.name].map(txt).filter(Boolean).join(" · ") || "Fahrzeug";
+
+export const fahrzeug = {
+  art: ART.fahrzeug, titel: "Fahrzeug zuordnen", bereich: "fuhrpark", neu: [["fuhrpark"]],
+  async lesen(w, p) {
+    const s = await (await p.fuhrpark()).uebersicht(), f = s && (s.fahrzeuge || []).find((x) => x.id === w.fahrzeugId);
+    if (!s) return null;
+    if (!f) return { fahrzeug: "", maId: "", person: "" };
+    const z = (s.zuordnungen || []).find((x) => x.fahrzeugId === f.id && !x.bis);
+    return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "" };
+  },
+  pruefen: (w, l) => (!l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
+  satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von; },
+  betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
+  zurueck: { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." },
+  async tun(w, l, p) {
+    await (await p.fuhrpark()).zuordnen({ fahrzeugId: w.fahrzeugId, mitarbeiterId: w.mitarbeiterId || null, mitarbeiterName: w.mitarbeiterName || "", akteur: p.wer().name, erwartetMaId: l.maId || null, grund: w.grund || null, ...opt(p) });
+    return { merk: { maId: l.maId || null, person: l.person || "" }, schluessel: ["state:fuhrpark"] };
+  },
+  async rueck(w, m, p) {
+    await (await p.fuhrpark()).zuordnen({ fahrzeugId: w.fahrzeugId, mitarbeiterId: m.maId, mitarbeiterName: m.person, akteur: p.wer().name, erwartetMaId: w.mitarbeiterId || null, grund: RUECK_GRUND, ...opt(p) });
+  },
+  ziel: () => ({ view: "fzzuord" }), zielName: "Auto ↔ Mitarbeiter",
+};
+
+const fahrtText = (f) => [datum(f.datum), txt(f.abfahrtZeit), txt(f.abfahrtOrt) && `ab ${txt(f.abfahrtOrt)}`, txt(f.baustelle) && `nach ${txt(f.baustelle)}`].filter(Boolean).join(" ");
+const sitzt = (f, w) => (f.mitfahrer || []).some((m) => (w.maId && m.maId ? m.maId === w.maId : gleich(m.name, w.name)));
+async function fahrtLesen(w, p) {
+  const l = await (await p.fahrten()).fahrten.liste();
+  if (!Array.isArray(l)) return null;
+  const f = l.find((x) => x.id === w.fahrtId);
+  return f ? { fahrt: fahrtText(f), plaetze: Number.isFinite(+f.plaetze) ? +f.plaetze : null, besetzt: (f.mitfahrer || []).length, dabei: sitzt(f, w) } : { fahrt: "", dabei: false };
+}
+const einsteigen = async (w, p) => (await p.fahrten()).fahrten.einsteigen(w.fahrtId, { maId: w.maId, name: w.name, ...opt(p) }, p.wer().name);
+const aussteigenTun = async (w, p) => (await p.fahrten()).fahrten.aussteigen(w.fahrtId, w.maId || w.name, p.wer().name, opt(p));
+const FAHRT = { bereich: "fahrgemeinschaft", neu: [["fahrgemeinschaft"]], lesen: fahrtLesen, betroffen: (w) => [w.name], ziel: () => ({ view: "fahrgemeinschaft" }), zielName: "Fahrgemeinschaft" };
+export const mitfahren = { ...FAHRT, art: ART.mitfahren, titel: "Mitfahren lassen",
+  pruefen: (w, l) => (!l.fahrt ? "Diese Fahrt gibt es nicht mehr." : l.dabei ? `${w.name} fährt schon mit.` : l.plaetze != null && l.besetzt >= l.plaetze ? "In dieser Fahrt ist kein Platz mehr frei." : ""),
+  satz: (w, l) => `${w.name} fährt mit${l && l.fahrt ? `: ${l.fahrt}` : ""}.`,
+  zurueck: { moeglich: true, satz: "Rückgängig möglich: die Person steigt wieder aus." },
+  async tun(w, l, p) { await einsteigen(w, p); return { merk: {}, schluessel: ["state:fahrgemeinschaft"] }; }, rueck: (w, m, p) => aussteigenTun(w, p) };
+export const aussteigen = { ...FAHRT, art: ART.aussteigen, titel: "Aus der Fahrt nehmen",
+  pruefen: (w, l) => (!l.fahrt ? "Diese Fahrt gibt es nicht mehr." : l.dabei ? "" : `${w.name} fährt hier nicht mit.`),
+  satz: (w, l) => `${w.name} fährt nicht mehr mit${l && l.fahrt ? `: ${l.fahrt}` : ""}.`,
+  zurueck: { moeglich: true, satz: "Rückgängig möglich, solange der Platz frei bleibt." },
+  async tun(w, l, p) { await aussteigenTun(w, p); return { merk: {}, schluessel: ["state:fahrgemeinschaft"] }; }, rueck: (w, m, p) => einsteigen(w, p) };
+
+async function fahrerSetzen(w, neu, grund, p) {
+  const [f, s] = await Promise.all([p.fahrten(), p.fuhrpark().then((r) => r.uebersicht())]);
+  await f.gemeinschaften.fahrerWechseln(w.fahrtId, { ...neu, fuehrerscheine: (s && s.fuehrerscheine) || null }, grund, p.wer().name);
+}
+export const fahrer = { ...FAHRT, art: ART.fahrer, titel: "Fahrer wechseln",
+  async lesen(w, p) {
+    const l = await (await p.fahrten()).gemeinschaften.liste();
+    if (!Array.isArray(l)) return null;
+    const f = l.find((x) => x.id === w.fahrtId), a = (f && f.fahrer) || {};
+    return f ? { fahrt: fahrtText(f) || "Fahrgemeinschaft", fahrerId: txt(a.maId || a.id || f.fahrerId), fahrer: txt(a.name || f.fahrerName) } : { fahrt: "", fahrerId: "", fahrer: "" };
+  },
+  pruefen: (w, l) => (!l.fahrt ? "Diese Fahrgemeinschaft gibt es nicht mehr." : l.fahrerId && l.fahrerId === txt(w.fahrerId) ? `${w.fahrerName} fährt schon.` : ""),
+  satz: (w, l) => `${w.fahrerName} fährt${l && l.fahrer ? ` statt ${l.fahrer}` : ""}. Alle in der Fahrt bekommen Bescheid.`,
+  betroffen: (w, l) => [l && l.fahrer, w.fahrerName],
+  zurueck: (w, l) => (l && l.fahrerId ? { moeglich: true, satz: "Rückgängig möglich: der alte Fahrer fährt wieder." } : { moeglich: false, satz: "Nicht rückgängig: der alte Fahrer ist nicht bekannt." }),
+  async tun(w, l, p) { await fahrerSetzen(w, { fahrerId: w.fahrerId, fahrerName: w.fahrerName }, w.grund, p); return { merk: l.fahrerId ? { fahrerId: l.fahrerId, fahrerName: l.fahrer } : null, schluessel: ["state:fahrgemeinschaften"] }; },
+  rueck: (w, m, p) => fahrerSetzen(w, m, RUECK_GRUND, p) };
+
+// ---------- Unterkunft ----------
+const HAUS = { bereich: "unterkunft", neu: [["unterkunft"]], ziel: () => ({ view: "unterkunft" }), zielName: "Unterkunft" };
+const deckt = (b, von, bis) => !(b.bis && von && b.bis < von) && !(bis && b.von && b.von > bis);
+async function hausLesen(w, p) {
+  const l = await (await p.unterkunft()).repo.liste();
+  if (!Array.isArray(l)) return null;
+  const u = l.find((x) => x.id === w.unterkunftId);
+  if (!u) return { haus: "" };
+  const b = w.belegungId ? (u.belegungen || []).find((x) => x.id === w.belegungId) : null;
+  return b ? { haus: txt(u.name), person: txt(b.name), von: txt(b.von), bis: txt(b.bis), bett: txt(b.bett) }
+    : { haus: txt(u.name), plaetze: Number.isFinite(+u.plaetze) && u.plaetze !== "" && u.plaetze != null ? +u.plaetze : null, belegt: w.belegungId ? null : (u.belegungen || []).filter((x) => deckt(x, w.von, w.bis)).length, person: "" };
+}
+export const belegen = { ...HAUS, art: ART.belegen, titel: "Unterkunft zuordnen", lesen: hausLesen,
+  pruefen: (w, l) => (!l.haus ? "Diese Unterkunft gibt es nicht mehr." : w.bis && w.bis < w.von ? "Das Ende liegt vor dem Beginn." : ""),
+  satz: (w, l) => `${w.name} wohnt ab ${datum(w.von)}${w.bis ? ` bis ${datum(w.bis)}` : ""} in ${(l && l.haus) || "dieser Unterkunft"}.${l && l.plaetze != null && l.belegt != null ? ` Belegt: ${l.belegt} von ${l.plaetze}${l.belegt >= l.plaetze ? ", das Haus ist damit überbelegt" : ""}.` : ""}`,
+  betroffen: (w) => [w.name],
+  zurueck: (w, l, p) => (txt(w.von) > heute(p) ? { moeglich: true, satz: "Rückgängig möglich, bis der Aufenthalt beginnt." } : { moeglich: false, satz: "Nicht rückgängig: der Aufenthalt hat begonnen. Dann hilft nur ein Auszug." }),
+  async tun(w, l, p) {
+    const u = await p.unterkunft(), a = p.wer();
+    const r = await u.zuordnen({ unterkunftId: w.unterkunftId, belegung: { maId: w.maId, name: w.name, von: w.von, bis: w.bis || "", bett: w.bett || "", clientRequestId: p.ruf }, akteur: a.name, drole: a.drole });
+    const e = (r && r.ergebnis) || {}, warn = ((r && r.auswirkungen) || []).filter((x) => /doppelt/.test(x.was)).map((x) => x.text);
+    const id = e.belegungId || (e.belegung || {}).id || (e.von ? e.id : null) || await gelegt(w, p);
+    return { merk: id && txt(w.von) > heute(p) ? { id } : null, hinweis: warn.join(" "), schluessel: ["state:unterkunft"] };
+  },
+  async rueck(w, m, p) { await (await p.unterkunft()).entfernen(w.unterkunftId, m.id, RUECK_GRUND, p.wer().name); } };
+const heute = (p) => p.heute();
+/** Le séjour que la porte vient de poser (par la clé du geste). */
+async function gelegt(w, p) {
+  const u = ((await (await p.unterkunft()).repo.liste()) || []).find((x) => x.id === w.unterkunftId);
+  const b = ((u && u.belegungen) || []).find((x) => x.clientRequestId === p.ruf) || null;
+  return b ? b.id : null;
+}
+export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Belegung ändern", lesen: hausLesen,
+  pruefen(w, l) {
+    if (!l.haus || !l.person) return "Diese Belegung gibt es nicht mehr.";
+    const n = patch(w), da = Object.keys(n);
+    if (!da.length) return "Es ist nichts zu ändern angegeben.";
+    if (n.bis === "" && l.bis) return "Ein gesetzter Auszug wird im Schirm « Unterkunft » zurückgenommen.";
+    return da.every((k) => n[k] === l[k]) ? "Die Belegung steht schon so." : "";
+  },
+  satz: (w, l) => { const n = patch(w), t = []; if ("von" in n) t.push(`ab ${datum(n.von)}`); if ("bis" in n) t.push(`bis ${datum(n.bis)}`); if ("bett" in n) t.push(`Bett ${n.bett || "frei wählbar"}`); return `${(l && l.person) || "Die Belegung"} in ${(l && l.haus) || "der Unterkunft"}: neu ${t.join(", ")}.`; },
+  betroffen: (w, l) => [l && l.person],
+  zurueck: (w, l) => ("bis" in patch(w) && l && !l.bis ? { moeglich: true, satz: "Rückgängig möglich: der Auszug wird zurückgenommen." } : { moeglich: true, satz: "Rückgängig möglich: die alten Angaben kommen zurück." }),
+  async tun(w, l, p) { const n = patch(w); await (await p.unterkunft()).repo.belegungAendern(w.unterkunftId, w.belegungId, n, p.wer().name); return { merk: Object.fromEntries(Object.keys(n).map((k) => [k, l[k] || ""])), schluessel: ["state:unterkunft"] }; },
+  async rueck(w, m, p) {
+    const r = (await p.unterkunft()).repo, alt = { ...m };
+    if (alt.bis === "") { await r.belegungWiederOeffnen(w.unterkunftId, w.belegungId, RUECK_GRUND, p.wer().name); delete alt.bis; }
+    if (Object.keys(alt).length) await r.belegungAendern(w.unterkunftId, w.belegungId, alt, p.wer().name);
+  } };
+const patch = (w) => Object.fromEntries(["von", "bis", "bett"].filter((k) => w[k] !== undefined).map((k) => [k, txt(w[k])]));
+export const ausziehen = { ...HAUS, art: ART.ausziehen, titel: "Auszug eintragen", lesen: hausLesen,
+  pruefen: (w, l) => (!l.haus || !l.person ? "Diese Belegung gibt es nicht mehr." : l.bis ? `Der Auszug steht schon: ${datum(l.bis)}.` : w.bis < l.von ? "Der Auszug liegt vor dem Einzug." : ""),
+  satz: (w, l) => `${(l && l.person) || "Die Person"} zieht am ${datum(w.bis)} aus ${(l && l.haus) || "der Unterkunft"} aus.`,
+  betroffen: (w, l) => [l && l.person],
+  zurueck: { moeglich: true, satz: "Rückgängig möglich: der Auszug wird zurückgenommen." },
+  async tun(w, l, p) { await (await p.unterkunft()).repo.freigeben(w.unterkunftId, w.belegungId, w.bis, p.wer().name); return { merk: {}, schluessel: ["state:unterkunft"] }; },
+  async rueck(w, m, p) { await (await p.unterkunft()).repo.belegungWiederOeffnen(w.unterkunftId, w.belegungId, RUECK_GRUND, p.wer().name); } };
