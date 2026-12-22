@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 07:03Z UTC
+# État C2-VITESSE — 22.12.2026 07:08Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:03Z UTC — **vrai hôte « Lage d'abord » (accord COORD2 06:59Z, clé VITE_PERF_LAGE_ZUERST_1222)** : phase de conception. J'analyse ce que coûte App au démarrage (trace) avant d'écrire P1. La conception sera envoyée à COORD2 avant le code.
+07:08Z UTC — **Lage d'abord, voie (i) par étapes (choix COORD2 07:05Z).** P0 en question : une dizaine de gardes figent le texte du chargeur dans App.jsx, alors j'ai proposé de commencer par le partage des lectures au démarrage (App.jsx intact). J'attends la réponse de COORD2.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -60,19 +60,13 @@
 
 ## 4. En ce moment
 - Worktree `/home/user/josan-app`, branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755). Rien de non commis.
-- Build de banc avec cartes de sources : `scratchpad/dist-h89m` (`bauen-map.sh`).
-- Trace Chromium, h89, 390, froid avec frappe : `scratchpad/trace-h89.json`. Lage à 3,2 s. Fil principal :
-
-  | Poste | Temps |
-  |---|---|
-  | Exécution JS | ≈ 1,0 s |
-  | Compilation V8 | ≈ 0,7 s, en 16 841 petites compilations (pas de fonction géante) |
-  | Layout, style, texte | ≈ 0,6 s |
-
-  Le coût d'App vient de l'**étendue** de ce qu'il exécute au démarrage (les données de tous les métiers), pas d'un point chaud.
-- Dans le profil CPU, « (program) » est surtout fait des pauses du ralentissement ×4 : ne pas le lire comme de la compilation.
-- La Lage dépend d'environ 20 morceaux de l'état d'App : week, data.weeks, ub, lnOffen, openA, openAEnt, unread, postUngelesen, menueWelt, erfahrungLage, lageZusatz, bilanz*, verlaufBilanzQ, droits d'écriture.
-- `sGet` (src/lib/storage.js) ne mémorise pas ses lectures : « aucune RPC en plus » demande un passage de relais des lectures entre l'hôte et App.
+- Relectures au démarrage (h89, Chefin, 390, une session) :
+  - 256 lectures de clés app_state pour 173 clés, soit 83 relectures (32 %), dont 12 avant la Lage ;
+  - 10 requêtes sont des doublons exacts (plan_wochen_lesen ×2, index ×2, eventlog_stand ×3…) ;
+  - pires clés : notifv2 ×8 ; antraege, ln, les 4 semaines, verwaltung, personalakte, eventlog ×4.
+  - Données : `scratchpad/h89-keys.json`.
+- Gardes qui figent le chargeur d'App : `scratchpad/p0-gardes.txt` (19 bancs, dont ≈ 10 avec du texte exact d'App.jsx).
+- Où poser le partage proposé : `SUPABASE_SPEICHER.get` / `getViele` (src/supabase.js), sous les enveloppes liesZeile et dateienSpeicher, plus une liste blanche des RPC de lecture du client Supabase.
 
 ## 5. Prochaines étapes
 1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
