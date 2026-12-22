@@ -5,6 +5,8 @@ import { lesenInnenTeamleiter } from "../../profil/teamleiter.js";
 import { lesenInnenZwilling } from "../../zwilling.js";
 import { motorModell } from "../../../../host/plan1222/motor/modell.js";
 import { zwillingZimmer } from "../../../../host/plan1222/motor/zimmer.js";
+import { allgemeinWeg } from "../allgemein.js";
+import { AUTOPILOT, QUARTIERE, ablaufInnen } from "./_allgemein.js";
 import FICHE from "../../../fiche.gen.json";
 const D = import.meta.glob("../domaenen/*.js", { eager: true });
 const modell = (d, o) => D[`../domaenen/${d}.js`].modell(o);
@@ -79,5 +81,6 @@ export const ORTE = Object.freeze({
   chefin: () => modell("chefin", w3({ ...QM, antraege: [tausch("a", "pruefung")], abwesenheiten: [], rechnreg: { rows: RECHNUNGEN }, ergebnisse: ERGEBNISSE, nachtraege: [{ id: "n", projektId: "p", status: "eingereicht", betrag: 5, betreff: "Mehrstunden" }], meldungen: [signal("s", "fz_panne")] })),
   projektmanager: () => modell("projektmanager", w3({ projekte: [proj("1", "ueber", 1.2), proj("2", "ueber", 1.1), proj("3", "warnung", 0.85), proj("4", "ok", 0.3), proj("5", "ohne_preis", null)], nachtraege: [nt("n1", "2", "erfasst"), nt("n3", "3", "eingereicht")] })),
   administrator: () => modell("administrator", { ...w3({ meldungen: [signal("s", "fz_panne")], konten: { verwaist: [{ id: "k1", name: "Konto Eins" }], doppelt: [{ akteId: "m1", anzahl: 2 }], ohneZugang: [{ id: "m2" }] } }), profil: "master" }),
+  autopilot: () => allgemeinWeg(AUTOPILOT, { auswahl: "quartier:eingestellt" }).modell1222, quartiere: () => allgemeinWeg(QUARTIERE).modell1222, ablauf: () => allgemeinWeg(ablaufInnen()).modell1222,
   teamleiter: () => lauf("teamleiter"), zwilling: () => lauf("org.sinne"), werkstatt: () => lauf("netz"),
 });
