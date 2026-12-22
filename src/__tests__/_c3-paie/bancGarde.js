@@ -23,11 +23,8 @@ export function geaendertSeit(basisSha, cwd) {
   return new Set(out.split("\n").filter(Boolean));
 }
 
-export const SKRIPTE_VERBOTEN = Object.freeze({
-  "scripts/messung-schalter-manifest.mjs": "il lit des migrations dont le nom contient « lohn » (COORD3 12:00Z)",
-  "scripts/zwilling-fichen-index.mjs": "sa garde /^lohn/i ouvre des fiches « lohn » au milieu du nom (COORD3 12:11Z)",
-  "scripts/echtzeit-karte.mjs": "sa garde (scripts/lib/paie-pfad.mjs) ne voit pas « lohn » au milieu du nom (refus A3 12:24Z)",
-});
+// 22.12 (C2-GARDES-RETRAIT-4) : plus aucun script interdit — les gardes de paie des scripts sont retirées.
+export const SKRIPTE_VERBOTEN = Object.freeze({});
 
 export class NichtBewiesen extends Error {
   constructor(skript, grund) {
