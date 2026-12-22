@@ -35,6 +35,18 @@ describe("clé AN", () => {
     a._q = { ...a._q, leitstand: { n: 2 } }; await Promise.resolve(); await Promise.resolve();
     expect(f).toHaveBeenCalledTimes(1); expect(f.mock.calls[0][0].daten).toEqual({ n: 2 });
   });
+  it("appDaten écrit app.lesen puis app._q : la scène est prévenue APRÈS, avec les nouvelles heures", async () => {
+    const gesehen = []; const a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, lebt: () => true });
+    let l = { n: 1 }; Object.defineProperty(a, "lesen", { configurable: true, get: () => l, set: (v) => { l = v; queueMicrotask(() => gesehen.push(a.stunde.daten.n)); } });
+    void a.stunde; a.lesen = { n: 2 }; await Promise.resolve(); await Promise.resolve();   // appDaten : un import() attendu entre les deux
+    a._q = { ...a._q, leitstand: { n: 2 } }; await new Promise((ok) => setTimeout(ok, 0));
+    expect(gesehen[gesehen.length - 1]).toBe(2);
+  });
+  it("par le registre : k.stand EST cet état ; clé AUS : null", async () => {
+    const { standSammeln } = await import("../../register.js"); const teil = (await import("../teil.js")).default;
+    expect(standSammeln(neu(), [teil])).toBe(null);
+    const a = an(neu()); expect(standSammeln(a, [teil])).toEqual(a.stunde);
+  });
   it("le Zeitregler, l'âge et la porte de la file", () => {
     const a = an(neu()); const s = a.stunde;
     a.zeit = { jetzt: false, wert: "w:-2" }; expect(a.stunde.zeitraum).toBe("w:-2"); a.zeit = { jetzt: true, wert: "woche" }; expect(a.stunde.zeitraum).toBe(null);
