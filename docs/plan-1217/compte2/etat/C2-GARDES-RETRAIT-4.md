@@ -21,16 +21,13 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS (05:19Z) — base des nouveaux paquets : h88 dbfa2a166c (q1, q2 en prod ; q3, q4, q5 dans h89).
-- q6 c2/gardes-retrait4-q6-1222 @0b84e96a30 CONTROLE-OK (aides Chromium sans bouchon de paie) ; 2e commit en cours pour
-  fusionner sans conflit avec q3 (_buendelnBouchon, _paieHorsScene reprennent les lignes de q3). Voisins UTC+Berlin : 0 nouveau
-  rouge ; hors suite : baustellen-browser 0/8 → 8/8, innen-browser 0/11 → 10/11.
-- q7 (paie-pfad neutre + LAUF 4 sans instantané, drehbuch identiques) : course en cours.
-- q8 (23 bancs : pathspecs et filtres locaux) : course en cours.
-- q9 (points 2 et 5 : 3 bancs AUS figés, 35 it de règles d'écran du Planspiel) : en attente de course.
-- (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite lancés par lots de 150 sur h86 sans les deux
-  exclusions (après q9) ; ne rentreront que les verts, les rouges resteront nommés.
-GARDÉ (règles produit, hors liste) : le code d'app qui cache la paie (vie privée MA, champs sensibles, Planspiel).
+## EN COURS (05:22Z) — base des nouveaux paquets : h88 dbfa2a166c.
+FAIT depuis : q6 @c719537d5d CONTROLE-OK ; q8 @4bcf1013fa CONTROLE-OK (tous deux fusionnent sans conflit avec q1…q5).
+- q7 (paie-pfad neutre + LAUF 4 sans instantané, drehbuch identiques) : course base/branche en cours.
+- q9 (points 2 et 5) : course en attente derrière q7.
+- (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite, lancés par lots de 150 après q9.
+- Après fusion de q3 : 6 fichiers (post-pose, bancGarde, k436, rollen-recht, ohne-marke, schalter-reinheit, sicht-1218).
+GARDÉ (règles produit, hors liste) : le code d'app qui cache la paie ; hint-orange et aud-d10 (constats sur la paie elle-même).
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
