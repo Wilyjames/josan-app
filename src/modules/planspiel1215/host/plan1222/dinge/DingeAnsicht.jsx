@@ -61,7 +61,7 @@ const Weg = ({ k, teile }) => <ol className="pdg-weg">{teile.map(([name, stufe, 
 // ------------------------------------------------------------
 //  LA GRILLE
 // ------------------------------------------------------------
-const kurzZeit = (z) => { const m = /^(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})$/.exec(z || ""), f = (h, min) => (min === "00" ? String(Number(h)) : `${Number(h)}:${min}`); return m ? [f(m[1], m[2]), f(m[3], m[4])] : null; };
+const kurzZeit = (z) => { const m = /^(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})$/.exec(z || ""), f = (h, min) => `${Number(h)}:${min}`; return m ? [f(m[1], m[2]), f(m[3], m[4])] : null; };
 
 function Kachel({ graph, x, amProjekt, zeile, tag, gewaehlt, onClick }) {
   const eine = x.id ? graph.dinge.get(x.id) : null, zeit = amProjekt && eine ? kurzZeit(x.zeit) : null;
@@ -69,7 +69,7 @@ function Kachel({ graph, x, amProjekt, zeile, tag, gewaehlt, onClick }) {
     <button type="button" className="pdg-kachel" data-psd-zustand={PSD[x.zustand]} data-licht={x.licht == null ? undefined : x.licht ? "ja" : "nein"} aria-pressed={x.id ? gewaehlt === x.id : undefined}
       aria-label={eine ? `${x.text}${x.zeit ? "" : `, Zeit ${NG}`}` : `${zeile}, ${tag.text}: ${x.text}`} onClick={onClick}>
       {x.konflikt ? <span className="pdg-doppelt" title="Doppelt verlangt oder zu knapp">2</span> : null}
-      <b><Zeichen zustand={PSD[x.zustand]} />{amProjekt && eine ? (zeit ? <span>{zeit[0]}<span className="pdg-bis">–{zeit[1]}</span></span> : "?") : x.zahl}</b>
+      <b data-uhr={amProjekt && eine ? "" : undefined}><Zeichen zustand={PSD[x.zustand]} />{amProjekt && eine ? (zeit ? <span>{zeit[0]}<span className="pdg-bis">–{zeit[1]}</span></span> : "?") : x.zahl}</b>
       {amProjekt && eine
         ? <span className="pdg-posten" aria-hidden="true">{eine.roh.posten.slice(0, 6).map((p, i) => <i key={i} data-da={p.person ? "" : undefined} />)}</span>
         : <><span className="pdg-anteil" aria-hidden="true">{["rot", "offen", "unbekannt", "ok", "ohne"].filter((z) => x.zaehler[z]).map((z) => <i key={z} data-psd-zustand={PSD[z]} style={{ "--n": x.zaehler[z] }} />)}</span><span className="pdg-lang">{std(x.stunden)}</span></>}
@@ -87,7 +87,7 @@ export function Gitter({ graph, k, modell, onMehr }) {
       {modell.zeilen.map((z) => (
         <div key={z.id} className="pdg-zeile" data-licht={z.licht == null ? undefined : z.licht ? "ja" : "nein"}>
           <button type="button" className="pdg-name" onClick={() => (amProjekt ? k.waehlen(k.wahl === z.id ? null : z.id) : k.zoomen("projekt", z.id))}>
-            <span>{z.name}</span><small>{anzahl(z.schichten, "Schicht", "Schichten")} · {std(z.stunden)}</small>
+            <span>{z.name}</span><small>{anzahl(z.schichten, "Schicht", "Schichten")} mit {anzahl(z.einsaetze, "Einsatz", "Einsätzen")} · {std(z.stunden)}</small>
           </button>
           {z.zellen.map((c, i) => <span key={c.iso} className="pdg-zelle">{c.kacheln.map((x) => <Kachel key={x.ids[0]} graph={graph} x={x} amProjekt={amProjekt} zeile={z.name} tag={modell.tage[i]} gewaehlt={k.wahl} onClick={() => tippen(z, x)} />)}</span>)}
         </div>
@@ -99,6 +99,7 @@ export const Legende = ({ amProjekt }) => (
   <ul className="pdg-legende" aria-label="Zeichen">
     {["rot", "offen", "unbekannt", "ok"].map((z) => <li key={z}><Zeichen zustand={PSD[z]} />{ZUSTAND[z].wort}</li>)}
     <li><span className="pdg-doppelt">2</span>doppelt verlangt oder zu knapp</li>
+    {amProjekt ? <li>Uhrzeit: Beginn der Schicht</li> : null}
     {amProjekt ? <li><span className="pdg-posten"><i data-da="" /><i /></span>Posten besetzt, Posten frei</li> : <li>Zahl: Schichten an diesem Tag</li>}
   </ul>
 );
@@ -113,10 +114,10 @@ function Arten({ graph, licht, an, setAn }) {
   const l = useMemo(() => artenLeiste(graph, { licht }), [graph, licht]);
   return (
     <ul className="pdg-arten" aria-label="Die Dinge der Woche">
-      {l.map((a) => { const n = a.zaehler.rot + a.zaehler.offen; return (
+      {l.map((a) => (
         <li key={a.art} data-leer={a.gelesen ? undefined : ""}><button type="button" aria-pressed={an === a.art} onClick={() => setAn(an === a.art ? null : a.art)}>
           <Form art={a.art} /><b>{a.gelesen ? a.zahl : NG}</b>{a.gelesen && a.zahl ? <Zeichen zustand={PSD[a.zustand]} /> : <span />}
-          <small>{a.label}{n ? `, ${n} offen` : ""}</small></button></li>); })}
+          <small>{a.label}{a.zaehler.rot ? `, ${a.zaehler.rot} blockiert` : a.zaehler.offen ? `, ${a.zaehler.offen} offen` : ""}</small></button></li>))}
     </ul>
   );
 }
@@ -182,8 +183,8 @@ function ProjektInnen({ graph, k }) {
     <header className="pdg-kopf"><h2>{p.titel}</h2><Zustand zustand={PSD[p.zustand]} wort={ZUSTAND[p.zustand].wort} />
       <p>{[p.kw, m.summe.text, p.huelle ? `Hülle der Woche ${std(p.huelle.stunden)}` : p.ohneProjekt ? null : `Hülle der Woche: ${NG}`].filter(Boolean).join(" · ")}</p></header>
     <p className="pdg-antwort">{p.engpass ? `${p.engpass.text}.` : p.kette.some((g) => g.gelesen) ? rot.length ? `Noch ist keine Stunde verloren. Blockiert: ${anzahl(rot.length, "Schicht", "Schichten")}, ${std(rot.reduce((n, s) => n + (s.stunden || 0), 0))}` : "Hier geht diese Woche keine Stunde verloren." : `Kette der Stunde: ${NG}`}</p>
-    <Teil titel="Die Stunde dieses Projekts"><Kette kette={p.kette} />
-      {p.huelle ? <Wert>{p.huelle.quelle}. {p.huelle.abstand >= 0 ? `Frei in der Hülle: ${std(p.huelle.abstand)}` : `Über der Hülle: ${std(-p.huelle.abstand)}`}</Wert> : null}</Teil>
+    <Teil titel={`Die Stunde dieses Projekts${p.zeitraum ? `, ${p.zeitraum}` : ""}`}><Kette kette={p.kette} />
+      {p.huelle ? <Wert>Ganze Woche: {std(p.stunden)} im Plan, {std(p.huelle.stunden)} in der Hülle ({p.huelle.quelle}). {p.huelle.abstand >= 0 ? `Frei in der Hülle: ${std(p.huelle.abstand)}` : `Über der Hülle: ${std(-p.huelle.abstand)}`}</Wert> : null}</Teil>
     {karte}
     <div className="pdg-spalten">
       <Teil titel="LV und Nachtrag"><p className="psd-satz"><Zeichen zustand={PSD[p.nachtrag.zustand]} /> {p.nachtrag.text}</p>

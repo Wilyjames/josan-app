@@ -61,6 +61,11 @@ describe("weltAusApp", () => {
     const x = bauen(s, datenVon(s), { stand, lauf: null }).schichten.find((y) => y.id === "KW51-2026|0|0");
     expect(x.einsaetze.find((e) => e.id === id)).toMatchObject({ stunden: 6, stufen: { 3: "nein" } }); expect(x.bedingungen.fahrt.zustand).toBe("rot"); expect(x.projekt).toBe("P7"); expect(x.posten).toHaveLength(2);
   });
+  it("qui a confirmé n'a plus à déclarer sa disponibilité ; sans confirmation, la question reste", () => {
+    const s = voll({ verf: {} }), w = bauen(s), x = w.schichten.find((y) => y.id === "KW51-2026|3|3"); expect(x.einsaetze.every((e) => e.stufen[3] === "ja")).toBe(true); expect(x.bedingungen.person_regel.text).not.toMatch(/Verfügbarkeit/);
+    const offen = { fenster: { montag: MO, bis: MO, text: "bis heute" }, projekte: [], schichten: x.einsaetze.map((e) => ({ id: e.id, projekt: null, stunden: e.stunden, stufen: { ...e.stufen, 3: "offen" }, bedingungen: {} })) }, w2 = bauen(s, datenVon(s), { stand: offen });
+    expect(w2.schichten.find((y) => y.id === x.id).bedingungen.person_regel.text).toMatch(/Verfügbarkeit nicht gemeldet/); expect(w2).toMatchObject({ istBis: MO, istText: "bis heute" });
+  });
   it("aucun identifiant technique ni motif d'absence dans les textes ; hors bureau : « eine Person »", () => {
     const s = voll(), g = graphBauen(bauen(s)), t = JSON.stringify([...g.dinge.values()].flatMap((d) => [d.name, ...d.gruende.map((x) => x.text)]).concat([...g.dinge.keys()].filter((i) => i.startsWith("schicht:")).flatMap((i) => schichtZoom(g, i).bedingungen.map((b) => b.text))));
     expect(t).not.toMatch(/KW51-2026\||zuordnung:|\be0\d\b|krank|urlaub/i);

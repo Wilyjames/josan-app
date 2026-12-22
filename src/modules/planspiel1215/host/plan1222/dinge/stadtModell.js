@@ -6,7 +6,7 @@
 //  Aucun nom de personne sur la carte : « 1 Person doppelt verlangt ».
 // ============================================================
 import { adressSchluessel } from "../../../../../lib/baustellen-adresse.js";
-import { ZUSTAND, ART, txt, liste } from "./_form.js";
+import { ZUSTAND, ART, txt, liste, minuten } from "./_form.js";
 import { anleuchten } from "./graph.js";
 
 export const MAX_HAEUSER = 8, MAX_KONFLIKTE = 12;
@@ -71,6 +71,22 @@ export function lichtInDerStadt(graph, id, tafel) {
   return { haeuser: [...sicht], orte, linien: l, mehr: Math.max(0, haeuser.length - MAX_HAEUSER) };
 }
 
+const haengt = (e, nr) => !!e.stufen && (e.stufen[nr] === "nein" || e.stufen[nr] === "offen");
+/** Les heures arrêtées à UN maillon : jusqu'au jour où compte la gare (le même nombre qu'elle : verloren, offen), puis la suite de la semaine.
+ *  Après ce jour, une étape qui n'est pas encore due (4, 5) n'est pas une attente. */
+export function zahlAmGlied(graph, nr) {
+  const w = graph.welt, je = { verloren: [], offen: [], danach: [] };
+  for (const d of graph.dinge.values()) if (d.art === "schicht") for (const e of d.roh.einsaetze || []) {
+    if (!haengt(e, nr)) continue;
+    const nein = e.stufen[nr] === "nein", spaeter = !!w.istBis && d.roh.datum > w.istBis;
+    if (!spaeter) je[nein ? "verloren" : "offen"].push(e); else if (nein || nr <= 3) je.danach.push(e);
+  }
+  // des heures arrivées juste avant ce maillon, mais que l'état commun n'a pas lues ici : la gare dit « nicht gelesen », nous aussi
+  const ng = [...graph.dinge.values()].some((d) => d.art === "schicht" && !!w.istBis && d.roh.datum <= w.istBis && (d.roh.einsaetze || []).some((e) => e.stufen && e.stufen[nr] == null && e.stufen[nr - 1] === "ja"));
+  const z = (l) => ({ n: l.length, stunden: l.reduce((n, e) => n + minuten(e.stunden), 0) / 60 });
+  return { text: (w.istBis && w.istText) || null, gelesen: !ng, verloren: z(je.verloren), offen: z(je.offen), danach: z(je.danach) };
+}
+
 /** Les Schichten arrêtées ou en attente à une gare, à une condition ou chez un profil → [{ id, name, zustand, text, stunden }]. */
 export function dingeAmOrt(graph, ort) {
   const g = /^g([1-7])$/.exec(ort), b = /^bed\.(\w+)$/.exec(ort), p = /^prof\.(\w+)$/.exec(ort);
@@ -80,7 +96,13 @@ export function dingeAmOrt(graph, ort) {
     if (d.art !== "schicht" && d.art !== "ln") continue;
     const l = d.gruende.filter(hier); if (!l.length) continue;
     const s = d.art === "ln" ? graph.dinge.get(`schicht:${d.roh.schicht}`) : d, x = l.reduce((u, v) => (ZUSTAND[v.zustand].rang > ZUSTAND[u.zustand].rang ? v : u)), alt = out.get(s.id);
-    if (!alt || ZUSTAND[x.zustand].rang > ZUSTAND[alt.zustand].rang) out.set(s.id, { id: s.id, name: s.name, zustand: x.zustand, text: x.text, stunden: s.stunden });
+    if (!alt || ZUSTAND[x.zustand].rang > ZUSTAND[alt.zustand].rang) out.set(s.id, { id: s.id, name: s.name, zustand: x.zustand, text: x.text, stunden: g ? s.roh.einsaetze.filter((e) => haengt(e, Number(g[1]))).reduce((n, e) => n + minuten(e.stunden), 0) / 60 || null : s.stunden });
   }
   return [...out.values()].sort((u, v) => ZUSTAND[v.zustand].rang - ZUSTAND[u.zustand].rang || (v.stunden || 0) - (u.stunden || 0) || (u.id < v.id ? -1 : 1));
 }
+
+/** Un mot par chose : la liste d'hier appelle « Schicht » l'heure d'UNE personne ; ici une Schicht est une équipe un jour, et cette ligne-là un
+ *  « Einsatz ». Seuls les nombres écrits devant le mot changent de nom, dans le texte, jamais dans une balise. */
+export const einWort = (html) => String(html || "").replace(/(^|>)([^<]*)/g, (_, a, t) => a + t.replace(/(\d) Schichten\b/g, "$1 Einsätze").replace(/(^|\D)1 Schicht\b/g, "$11 Einsatz").replace(/^Schichten \(geplant\)/, "Einsätze (geplant)").replace(/^alle Schichten bestätigt/, "alle Einsätze bestätigt"));
+/** Toute la fiche d'une Baustelle, tête comprise ; le nom, les ids et les fonctions restent tels quels. */
+export const einWortFiche = (b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, k === "name" || k === "id" ? v : typeof v === "string" ? einWort(v) : Array.isArray(v) ? v.map((x) => (typeof x === "string" ? einWort(x) : x)) : v]));
