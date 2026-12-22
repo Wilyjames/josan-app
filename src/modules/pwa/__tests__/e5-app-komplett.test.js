@@ -4,7 +4,7 @@
 //  (raccourci, captures), pas de flash blanc, iPhone sans installation.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { ziehenUrteil, SEUIL_PX, istInstalliert, obenAngekommen } from "../ziehenZumAktualisieren.js";
 import { vorNeuladenMerken, hinweisNehmen, UPDATE_HINWEIS_KEY } from "../updateHinweis.js";
 import { iosOhneInstallation, installHinweisZeigen } from "../../notifications/iosInstallation.js";

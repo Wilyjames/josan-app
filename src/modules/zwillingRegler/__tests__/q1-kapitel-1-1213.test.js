@@ -5,7 +5,7 @@
 //  Clés allumées seulement par les bancs : zwilling:* du lot (jamais une clé interdite).
 //  Monde inventé, aucune personne réelle, aucune donnée de paie, aucun montant, aucune donnée de santé.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 

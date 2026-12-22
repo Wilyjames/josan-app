@@ -7,7 +7,7 @@
 //    motifs, refus de ce qui manque), comptage par motif, décision de passage, trous de population du pilote.
 //  ③ gardes : module pur (aucun import), aucun envoi ; le signal d'arrêt est au plan des signaux, sous la clé du pilote.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { PHASEN, SCHLUESSEL, MANUELL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,

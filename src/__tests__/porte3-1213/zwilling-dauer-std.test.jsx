@@ -6,7 +6,7 @@
 //  Une heure d'horloge reste « 19:05 Uhr ». Données INVENTÉES, aucune personne réelle.
 //  Rouge si « \d h » (chiffre, espace, h) arrive au rendu, ou si une source de ces écrans l'écrit.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";

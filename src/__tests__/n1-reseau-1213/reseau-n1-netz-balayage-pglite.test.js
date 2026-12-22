@@ -17,7 +17,7 @@
 //  PGlite dérive après des milliers d'erreurs : 54001 sans rapport avec la fonction appelée).
 //  DONNÉES INVENTÉES.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";

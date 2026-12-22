@@ -3,7 +3,7 @@
 //     seul un import() à la demande, derrière la démo, peut le charger ;
 //  ② la porte d'entrée `?dev=ma` est fermée hors développement (import.meta.env.DEV = false).
 import { describe, it, expect, vi } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readdirSync, readFileSync, statSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { harnischKonto } from "../../dev-harnisch.js";

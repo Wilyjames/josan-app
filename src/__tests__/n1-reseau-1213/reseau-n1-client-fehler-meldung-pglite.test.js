@@ -15,7 +15,7 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 import { meldungSaeubern, fehlerWortschatzSetzen, fehlerMerken, fehlerZaehlerSetzen, fehlerZaehlerSenderSetzen, fehlerZaehlerSenden, fehlerZaehlerZuruecksetzen, fehlerZaehlerFetch } from "../../lib/fehlerZaehler.js";

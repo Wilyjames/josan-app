@@ -7,7 +7,7 @@
 //   · le code de gesten/ n'appelle jamais la base (ni supabase, ni .rpc, ni .from) et n'ajoute aucune migration.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, readdirSync, existsSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GESTEN, GRAU, zuordnen, geste, LEITUNG } from "../index.js";

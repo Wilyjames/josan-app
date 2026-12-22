@@ -1,7 +1,7 @@
 // C2-MAXALTER (compte 2, lot F6, 19.12.2026) — concept 13.3 « Périmée » et 5.3 « durée de validité » : la proposition par
 // défaut de maxAlter (LISTE-RESTE-V2-1218 §H) pour les 15 sources, lue depuis la table GÉNÉRÉE
 // docs/v2-1216/quellen/maxalter.gen.json (scripts/c2-maxalter/maxalter.mjs). Aucune activation : rien dans src/ ne lit la table.
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, vi } from "vitest";

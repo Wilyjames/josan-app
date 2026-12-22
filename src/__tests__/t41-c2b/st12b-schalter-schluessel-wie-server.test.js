@@ -7,7 +7,7 @@
 //  ROUGE tant que la ligne de lohnkosten.js (écrite par M1.a3-sql) porte le point ; VERT avec les deux-points.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readdirSync, readFileSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { LOHNKOSTEN_SERVER_SCHALTER } from "../../modules/statistik/lohnkosten.js";
 
