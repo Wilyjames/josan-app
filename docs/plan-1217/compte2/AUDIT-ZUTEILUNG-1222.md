@@ -25,7 +25,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 ## §2 · Ce qui limite la confiance
 | N° | Ce que l'audit demande | Lot | Fenêtre | État | Preuve | Verdict ABNAHME |
 |---|---|---|---|---|---|---|
-| AU-2.1 | Heures commandées : 82,5 / 180 / 532,5 selon l'écran. Dates, filtres et lignes incluses visibles ; les trois calculs rapprochés à périmètre égal, à la minute | 0 | PLAN-STUNDE | h94 (P2) | les trois écrans, même semaine, même chiffre ou écart expliqué | pas encore |
+| AU-2.1 | Heures commandées : 82,5 / 180 / 532,5 selon l'écran. Dates, filtres et lignes incluses visibles ; les trois calculs rapprochés à périmètre égal, à la minute | 0 | PLAN-STUNDE | h94 (P2) | les trois écrans, même semaine, même chiffre ou écart expliqué | pas encore · Tagesübersicht « 180 Std. fehlen » contre Lage 75 faites sur 82,5 (@405f0ba69ec, PREUVES-ABNAHME) |
 | AU-2.2 | Toucher « 7,5 Std. » → les Schichten exactes, leur cause, le délai, le prochain geste ; une confirmation tardive n'est pas une perte | 0 | PLAN-DINGE, K9 | h94 | clic sur le chiffre | pas encore |
 | AU-2.3 | Schicht vide : séparer « keine Lösung », « Angabe fehlt », « Suche abgebrochen », « möglich unter Vorbehalt » ; plus de référence de case inconnue | 0 | SIM-KERN | h94 (P3) | le poste vide de la recette, puis aucun candidat | pas encore |
 | AU-2.4 | Un lit occupé : sa période, et seulement les gestes valables pour cette période et ce rôle ; jamais deux gestes contradictoires | 1 | PS-INNEN-W2 | h94 à voir | ouvrir un lit occupé, trois rôles | pas encore |
@@ -88,7 +88,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | N° | Ce que l'audit demande | Lot | Fenêtre | État | Preuve | Verdict ABNAHME |
 |---|---|---|---|---|---|---|
 | AU-5.1 | Au clic sur une valeur : source, population, période, fuseau, chantier, version de plan, statut exigé, unité, responsable, heure de la dernière lecture réussie | 0 | PLAN-STUNDE | h94 en partie | 12 valeurs ouvertes | pas encore |
-| AU-5.2 | Même réponse dans Planspiel, Tagesübersicht, Leitstand, Mein Zwilling, Regler, Lage, Cockpit, Zwilling-Steuerung et Josan ; deux semaines additionnées = écrit | 0 | PLAN-STUNDE, PLAN-QUELLEN | en cours (75 ou 82,5 selon l'ouverture) | 9 écrans, un tableau | pas encore · « Bestätigt » 75 ou 82,5 selon l'ouverture (@405f0ba69ec) |
+| AU-5.2 | Même réponse dans Planspiel, Tagesübersicht, Leitstand, Mein Zwilling, Regler, Lage, Cockpit, Zwilling-Steuerung et Josan ; deux semaines additionnées = écrit | 0 | PLAN-STUNDE, PLAN-QUELLEN | en cours (75 ou 82,5 selon l'ouverture) | 9 écrans, un tableau | pas encore · « Bestätigt » 75 ou 82,5 selon l'ouverture (@405f0ba69ec) ; semaine confirmée 300 (Lage) ou 360 (Wochenplan) |
 | AU-5.3 | Plan publié, projet, hypothèse, constat, preuve ; lecture impossible, attente, estimation, non applicable, zéro mesuré ; montant partiel dit partiel | 0 | NICHT-GELESEN | h94 en partie | un exemple de chaque | pas encore |
 | AU-5.4 | Calcul en minutes par Schicht et poste, arrondi à l'affichage ; minuit, changement de semaine et changement d'heure coupés au même endroit partout | 0 | PLAN-STUNDE, VITESSE-SERVEUR | h94 en partie | nuit du 24 au 25.10 et dimanche-lundi | pas encore |
 | AU-5.5 | L'écart remonte par deux chemins (Schicht → chantier → entreprise ; tâche → étape → Ablauf → fonction → service → entreprise) aux mêmes minutes, avec « nicht zugeordnet » visible | 0 | PLAN-STUNDE | h94 | les deux sommes | pas encore |
