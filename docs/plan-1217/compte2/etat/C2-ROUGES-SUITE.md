@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE — 22.12.2026 06:55Z
+# État C2-ROUGES-SUITE — 22.12.2026 07:05Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -58,7 +58,7 @@ Décisions et raisons :
 - p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
 - Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
 
-- Battement 06:55Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
+- Battement 07:05Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
