@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 06:14Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 06:15Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 06:14Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:14Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 06:15Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -139,6 +139,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 05:55Z Pour h90 aussi : KONZEPT c2/planspiel-wenn-mb-fix-1222 86877845bb (Machbarkeit lundi Berlin sous clé déjà AN ; Ausfall sous fix:szenarien_ausfall_fenster_1222 à allumer). KONZEPT → T7.
 
 - 06:14Z h89 bancs finis : 15 nouveaux, 11 verts seuls ; corrigés par COORD2 (2140e85e0c1) : moteurs-1216-tete, r58 bouchons, nachweis-1219 (version prod). BLOQUE : cycles-scenes-1219 3/9 (q3 ouvre la paie au graphe) → GARDES q11 sur reprise/c2-hotfix-h89-1221. PRÊT pour h90 : T5-mission2 456bfa0c1d (contient T5+fix KONZEPT, clé planspiel:konzept_versuche_ausfall_1222), VITESSE-SERVEUR P2 0921c957d5 + P3 b651821887 (migrations 122000, 123000), CSS P4 48ba0b1b6b3 (fix:datum_jjjj_1222). ROUGES : décisions A (1216 gelé) et B (auto_max) = oui ; numéros 124000/124100.
+
+- 06:15Z VITESSE : froid avec 3 s de frappe = Lage 2,5–2,8 s (< 3 s) ; clic immédiat 5,1 s (réseau). P7 faul et P8 chunk-plan mesurés sans gain, non livrés. Accordé : outils de banc (petit lot), paquet brotli-11 (staging d'abord), étude chiffrée du découpage de fond avant code.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
@@ -459,7 +461,7 @@ puis python3 -I docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2 
 - Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-PRÊT — 22.12.2026 06:05Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
+PRÊT — 22.12.2026 06:14Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -502,7 +504,7 @@ Rien pour les missions 1 et 2. Possible ensuite : capture avec le script officie
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-ROUGES-SUITE.md -->
-# État C2-ROUGES-SUITE — 22.12.2026 06:04Z
+# État C2-ROUGES-SUITE — 22.12.2026 06:15Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -561,6 +563,8 @@ Décisions et raisons :
   · autoMax.gen.json régénéré ; auto-max-bauen --check refuse les 5 nouveaux Abläufe (décision B attendue de COORD2).
 - p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
 - Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
+
+- Battement 06:15Z : mesures finies — voisins p14 : aucune encore ; relevé h88 : 0/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).

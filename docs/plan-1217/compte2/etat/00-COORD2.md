@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:14Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 06:15Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -124,6 +124,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 05:55Z Pour h90 aussi : KONZEPT c2/planspiel-wenn-mb-fix-1222 86877845bb (Machbarkeit lundi Berlin sous clé déjà AN ; Ausfall sous fix:szenarien_ausfall_fenster_1222 à allumer). KONZEPT → T7.
 
 - 06:14Z h89 bancs finis : 15 nouveaux, 11 verts seuls ; corrigés par COORD2 (2140e85e0c1) : moteurs-1216-tete, r58 bouchons, nachweis-1219 (version prod). BLOQUE : cycles-scenes-1219 3/9 (q3 ouvre la paie au graphe) → GARDES q11 sur reprise/c2-hotfix-h89-1221. PRÊT pour h90 : T5-mission2 456bfa0c1d (contient T5+fix KONZEPT, clé planspiel:konzept_versuche_ausfall_1222), VITESSE-SERVEUR P2 0921c957d5 + P3 b651821887 (migrations 122000, 123000), CSS P4 48ba0b1b6b3 (fix:datum_jjjj_1222). ROUGES : décisions A (1216 gelé) et B (auto_max) = oui ; numéros 124000/124100.
+
+- 06:15Z VITESSE : froid avec 3 s de frappe = Lage 2,5–2,8 s (< 3 s) ; clic immédiat 5,1 s (réseau). P7 faul et P8 chunk-plan mesurés sans gain, non livrés. Accordé : outils de banc (petit lot), paquet brotli-11 (staging d'abord), étude chiffrée du découpage de fond avant code.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
