@@ -143,4 +143,13 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **Par 05:40** : Ida Fantasius annoncée à 05:43, toujours « empfohlen » après « Damit weiterrechnen », trois pas « bereit ». « Plan senden » écarté, puis « Ja » : semaine relue en base, une seule case changée (Ida pour Enno, 23.12.). « Alles rückgängig » : l'attribution est rendue, seule reste la trace « qui, quand ». **Vu.** Capture : captures/abnahme-2/ida-uebernommen-1440.jpg
 - **Enno choisi directement** (absent toute la semaine) : Falk proposé seul, « Ja » accepté, une heure de repos écrite dans le plan. **Pas encore, bloquant.** Captures : captures/abnahme-2/senden-nur-nachweis-1440.jpg, captures/abnahme-2/senden-ohne-ruhezeit-1440.jpg. Envoi annulé au dernier bouton.
 - La liste dit encore « Die Probe sagt nicht, auf welchem Stand sie beruht » pour Ida et Falk, pas pour Hanno.
-- **Verdict AU-7.6 : vu en partie.** 390 : non fait sur cette base.
+- **390**, monde neuf : 05:40 › Musterstadt 23.12. › Enno, Ida de 05:41 jusqu'au « Ja », une seule case changée, puis rendue par « Alles rückgängig » ; pas de débordement en largeur. Enno choisi directement : Falk écrit le 25.12., comme à 1440. Plusieurs de mes touches ont dépassé leur délai pendant un calcul (cause non cherchée), je les ai refaites.
+- **Verdict AU-7.6 : vu en partie**, 1440 et 390.
+
+## AU-6.10, 6.12, 6.18 rejoués sur a4053eda10b (1440)
+- Changement réel pendant le jeu (attestation de Hanno expirée) : l'option cochée passe de Hanno à Ida, aucun mot d'avertissement. **Toujours en défaut.**
+- « Und wenn? » depuis Beispielhausen Bf et « Störungen » : même départ Testdorf BÜ / Joris ; × ramène à la ville nue. **Toujours en défaut.**
+- Véhicule XX-UE 103 retiré, lit Pension Probe retiré : **inchangés.**
+- Déroulé dans la ville (Gesa, Joris, XX-UE 100) : six étapes jusqu'à « Fertig ». Vu.
+- « Suche beenden » : le bouton n'est pas apparu en 9 s, essai non concluant, **non fait**.
+- **Verdicts : 6.10, 6.12 et 6.18 restent « pas encore ».**
