@@ -4,7 +4,7 @@
 Fenêtre C2-PS-KONZEPT-T5 (session_013TyqLFqSMU5tqpZSYxjHB2), fille de COORD2. Mission 3 (22.12, 06:47Z) : vérifier que chaque chapitre du concept a au moins un Ablauf jouable de bout en bout (auto jusqu'au niveau 4) ; liste des trous ici ; corriger sur c2/planspiel-t5-trous-1222 (base h89 96f4924f755) ; clé planspiel:t5_ablaeufe_spiel_1222 (AUS par défaut).
 
 ## 2. Statut et heure UTC
-PRÊT — 22.12.2026 08:12Z : c2/planspiel-t5-finanzende-1222 @ fe47c09a90, CONTROLE-OK. Missions 3 (badc27c064), 4 (76ebdd2595) et 5 (relevé h90 sans régression) faites.
+MISSION 6 LIVRÉE — 22.12.2026 08:47Z : compte2/CONCEPT-RELEVE-1222.md + captures-releve-1222/ sur le bus.
 
 ## 3. Passé
 - Mission 1 (T5, versuche Wenn) PRÊTE @ 8e71608d5a — dans h89. Mission 2 (Ausfall + brouillons) PRÊTE @ 456bfa0c1d — dans h90.
