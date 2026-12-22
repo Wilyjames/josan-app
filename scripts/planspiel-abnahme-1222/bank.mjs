@@ -126,7 +126,8 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       await page.evaluate((i) => { const g = [...document.querySelectorAll(`.ps1215 [data-o="${CSS.escape(i)}"]`)].find((x) => x.getBoundingClientRect().width > 0); if (g) { const r = g.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 90) g.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); } }, id); await page.waitForTimeout(60);
       const p = await page.evaluate((i) => { const g = [...document.querySelectorAll(`.ps1215 [data-o="${CSS.escape(i)}"]`)].find((x) => x.getBoundingClientRect().width > 0); if (!g) return { grund: "absent" };
         for (const e of [...g.querySelectorAll("text,path,rect,polygon,circle"), g]) { const r = e.getBoundingClientRect(); if (!r.width) continue; for (const [fx, fy] of [[.5, .5], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) { const x = r.left + r.width * fx, y = r.top + r.height * fy; const t = document.elementFromPoint(x, y); if (t && t.closest && t.closest("[data-o]") === g) return { x, y }; } }
-        return { grund: "couvert ou hors écran" }; }, id);
+        const r = g.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2; if (mx < 0 || mx > innerWidth || my < 0 || my > innerHeight) return { grund: `hors écran (${Math.round(mx)}, ${Math.round(my)})` };
+        const u = document.elementFromPoint(mx, my); return { grund: `couvert par « ${((u && (u.innerText || u.getAttribute("class"))) || "?").replace(/\s+/g, " ").slice(0, 40)} »` }; }, id);
       if (p.grund) return p.grund;
       if (mobil) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
       await page.waitForTimeout(250); await s.ruhig(2500, 250); return true;
