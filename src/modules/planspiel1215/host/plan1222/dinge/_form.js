@@ -7,6 +7,7 @@
 import { GLIEDER, BEDINGUNGEN } from "../stunde/_vertrag.js";
 
 export { GLIEDER, BEDINGUNGEN };
+export const NICHT_DEIN = "nicht für dein Profil";
 export const NG = "nicht gelesen";
 export const txt = (v) => (v == null ? "" : String(v)).trim();
 export const liste = (x) => (Array.isArray(x) ? x : []);

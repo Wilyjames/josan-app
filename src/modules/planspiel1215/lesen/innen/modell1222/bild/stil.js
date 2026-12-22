@@ -107,7 +107,7 @@ button.el-geste{width:100%;cursor:pointer}
 .el .gb-weglein li::after{content:"";position:absolute;left:0;top:.1875rem;width:.9375rem;height:.9375rem;border-radius:50%;background:var(--ps-nacht,#08121B);border:.1875rem solid var(--el-leise)}
 .el .gb-weglein li[data-z=ja]::after{background:var(--el-ok);border-color:var(--el-ok)}.el .gb-weglein li[data-z=offen]::after{border-color:var(--el-warn)}.el .gb-weglein li[data-z=nein]::after{background:var(--el-rot);border-color:var(--el-rot)}.el .gb-weglein li[data-z=ng]::after{border-style:dotted}
 .el .gb-weglein b{font-weight:650}.el .gb-weglein span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
-@container el (min-width:62rem){.el .gb-platz[data-fiche]{grid-template-columns:minmax(0,1fr) 22rem}.el .el-fiche{max-height:calc(100vh - 6rem);overflow:auto;position:sticky;top:0}}
+@container el (min-width:62rem){.el .gb-platz[data-fiche]{grid-template-columns:minmax(0,1fr) 22rem}.el .el-fiche{max-height:calc(100vh - 6rem);max-height:calc(100dvh - 6rem);overflow:auto;position:sticky;top:0}}
 @container el (max-width:47.99rem){.el .el-kopf h2{font-size:var(--fs-xl,1.25rem)}.el .gb-rahmen{height:min(34rem,72vh)}.el .gb-platz[data-fiche] .gb-rahmen{height:min(20rem,42vh)}}
 @media (prefers-reduced-motion:no-preference){
 .el .gb-dach{animation:gb-dach .9s cubic-bezier(.22,.8,.3,1)}

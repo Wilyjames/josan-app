@@ -14999,7 +14999,7 @@ window.PL_KORREKTUR = (() => {
     const A = APP(); if (!A) return;
     // PLAN 1222 : l'étiquette vient de l'état commun (host/plan1222/bild/stadt.js) ; AUS : planStadt = null, rien ne change
     const P = PL.planStadt(), c = P && P.chips[id];
-    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; return; }
+    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; if (c.mein) I.mein = true; return; }
     const m = /^g(\d)$/.exec(id);
     if (m) {
       // VISUEL 1219 (audit 390) : une gare montrée SANS nom (vue lointaine, ou serrée par ses voisines) n'a que son numéro —
@@ -15140,6 +15140,9 @@ window.PL_KORREKTUR = (() => {
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'état commun (host/plan1222/stunde, app.stunde) — la plage de jours, le Ziel en heures avec
+  //  son origine, « noch nicht fällig », le temps mort. Clé AUS : app.stunde n'existe pas → null, la ville d'hier à l'octet.
+  PL.appStunde = () => { try { const A = APP(), s = A && A.stunde; return s && Array.isArray(s.glieder) && s.fenster ? s : null; } catch (e) { return null; } };
   // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
@@ -15422,7 +15425,7 @@ window.PL_KORREKTUR = (() => {
 (() => {
   const PL = window.PL, A = PL.A, NS = "http://www.w3.org/2000/svg";
   const W = 2600, H = 1700, a = 26, b = 13, MX = 1300, MY = 130;
-  const el = (tag, at, parent) => { const n = document.createElementNS(NS, tag); if (at) for (const k in at) if (at[k] != null) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
+  const el = (tag, at, parent) => { const n = document.createElementNS(NS, tag); if (at) for (const k in at) if (at[k] != null) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }; const schnell1222 = () => typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true; let RECHTECK_1222 = null;   // C2-VITESSE (perf:planspiel_schnell_1222) : pendant une repeinture, la taille de la scène lue une fois, AVANT d'écrire (AUS : null, toujours relue)
   const tx = (parent, x, y, s, cls, gr, at) => { const t = el("text", Object.assign({ x, y, class: cls, "font-size": gr }, at || {}), parent); t.textContent = s; return t; };
   const breite = (s, gr) => String(s).length * gr * 0.56;
   const f1 = (v) => Math.round(v * 10) / 10;
@@ -15808,7 +15811,6 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
-      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
       if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
@@ -15909,15 +15911,15 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (lg === "u") { const f = o.art === "bahnhof" ? 14 : o.aa / 2; return { lg, ax: o.x, ay: o.y + f + spalt, sx: o.x, sy: o.y + f }; }
     const y = o.y - Math.min(o.hh, 70) * 0.55, v = lg === "l" ? -1 : 1, q = o.art === "bahnhof" ? 40 : o.aa; return { lg, ax: o.x + v * (q + spalt), ay: y, sx: o.x + v * q * 0.7, sy: y };
   }
-  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng") return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
+  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng" || I.mein) return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
   function planStellen() {
     entzerrNoetig = false; stellNoetig = false; stellK = cam.k; stellZeit = performance.now(); if (!SCHIRM || !host) return;
     const [sx0, sy0, k] = SCHIRM, f = frei(), wx = (x) => (x - sx0) / k, wy = (y) => (y - sy0) / k;
     const schmal = f.W < 600, schirm = { l: wx(5), o: wy(5), r: wx(f.W - 5), u: wy(f.H - 5) }, hart = DECKEN.map((d) => ({ l: wx(d.l), r: wx(d.r), o: wy(d.o), u: wy(d.u) }));
     const drin = (o) => o.x > schirm.l && o.x < schirm.r && o.y > schirm.o && o.y - o.hh < schirm.u, L = [];
     CHIP.forEach((c, id) => { const o = ORT[id]; if (!c.formen || !drin(o)) return; const erst = o.lage || "o", seiten = [erst, ...["o", "u", "r", "l"].filter((s) => s !== erst)];
-      const rang = planRang(id); c.stellen = (schmal && rang > 6 ? [0, 1] : [0, 1, 2]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
-      L.push({ id, rang, y: o.y, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
+      const rang = planRang(id); c.stellen = (schmal && rang > 6 && o.art !== "organ" ? [0, 1] : [0, 1, 2, ...(o.art === "bedingung" || o.art === "bahnhof" || o.art === "organ" ? [3] : [])]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
+      const pflicht = (o.art === "bedingung" && id !== "bed.gleis") || o.art === "bahnhof" || o.art === "organ" || o.art === "turm"; L.push({ id, rang, y: o.y, pflicht, fest: rang <= 1 ? 2 : o.art === "turm" ? 1 : 0, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
     L.sort((p, q) => p.rang - q.rang || p.y - q.y);
     const weich = Object.keys(ORT).filter((id) => CHIP.has(id) && CHIP.get(id).formen && drin(ORT[id]) && ORT[id].art !== "bedingung").map((id) => { const o = ORT[id], q = o.art === "bahnhof" ? 34 : o.aa * 0.9; return { id, n: o.art === "bahnhof" ? 3 : 1, l: o.x - q, r: o.x + q, o: o.y - o.hh - 6, u: o.y + q / 2 }; });
     const wahl = PL.platzWaehlen(L, { schirm, hart, weich, luft: 5 / k });
@@ -15945,7 +15947,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       s += `<path d="M${f1(x + dx * 13)} ${f1(y + dy * 13)}L${f1(x - dx * 10 - dy * 10)} ${f1(y - dy * 10 + dx * 10)}L${f1(x - dx * 10 + dy * 10)} ${f1(y - dy * 10 - dx * 10)}z" fill="#E9FBFF" stroke="#06141D" stroke-width="2"/>`; });
     gPlan.innerHTML = s;
   }
-  const planSkal = () => Math.min(4.4, 0.94 / cam.k);
+  const planSkal = () => Math.min(9, 0.94 / cam.k);   // au téléphone, la ville entière : les étiquettes gardent leur taille, les moins importantes ne montrent que leur signe
   function planMalen() {   // appelé par neuZeichnen : le premier état lu allume les étiquettes du plan ; les ponts suivent les heures bloquées
     if (!PLAN()) return;
     if (!PLAN_AN) { PLAN_AN = true; svg.classList.add("plan1222"); KNAPP.clear(); WEG.clear(); CHIP.forEach((c) => { c.g.classList.remove("pl-unter"); c.stiel.classList.remove("pl-unter"); }); planRing(); CHIP.forEach((c) => gChip.insertBefore(c.stiel, gChip.firstChild)); /* les tiges sous les étiquettes, jamais devant un texte */ if (flussLeg && flussLeg.parentElement === host) { flussLeg.remove(); flussLeg = null; } /* la légende des Flüsse dans le tiroir « Zeichen », hors de la carte */ SKAL = planSkal(); requestAnimationFrame(() => { if (PL.designPlan) PL.designPlan(); }); }
@@ -15960,7 +15962,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { if (!schnell1222() || !host) return neuZeichnen0(); if (!messCtx && svg) planBreite("", 1, 400); RECHTECK_1222 = host.getBoundingClientRect(); try { return neuZeichnen0(); } finally { RECHTECK_1222 = null; } }   // perf:planspiel_schnell_1222 : une lecture au début, au lieu d'un recalcul de la page entière après chaque écriture
+  function neuZeichnen0() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
     if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
@@ -16015,7 +16018,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
 
   // ---------- caméra : une seule pour la ville (canvas) et les branchements (SVG) ----------
-  const frei = () => { const r = host.getBoundingClientRect(); return { w: Math.max(80, r.width - einsatz.l - einsatz.r), h: Math.max(80, r.height - einsatz.o - einsatz.u), W: r.width, H: r.height }; };
+  const frei = () => { const r = RECHTECK_1222 || host.getBoundingClientRect(); return { w: Math.max(80, r.width - einsatz.l - einsatz.r), h: Math.max(80, r.height - einsatz.o - einsatz.u), W: r.width, H: r.height }; };
   const kMin = () => { const f = frei(); return Math.min(f.w / W, f.h / H) * 0.92; };
   function setzen() {
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
@@ -16211,7 +16214,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function kreisBauen() {   // la lumière qui fait le tour du Regelkreis : la gare où ça coince → Sinne → autour de l'anneau → Stimme → le profil qui tient la gare → la gare
     const ak = appK(), eng = (ak ? ak.engpass || 1 : (PL.kette ? PL.kette().engpass : A.kette().engpass) || 3), e = ORT[`g${eng}`], si = ORT["org.sinne"], st = ORT["org.stimme"], h = A.glied(eng) ? A.glied(eng).profil : null, hp = h && ORT[`prof.${h}`] ? `prof.${h}` : "prof.einsatzleiter", w = gleisWeg("org.stimme", hp), p = ORT[hp];
     const d = `${bogen({ x: e.x, y: e.y - 16 }, { x: si.x, y: si.y - si.hh }, 150)} L${si.x} ${si.y} A${RING.rx} ${RING.ry} 0 1 1 ${st.x} ${st.y} ${w ? w.replace(/^M[^L]*L/, "L") : ""} ${bogen({ x: p.x, y: p.y - p.hh }, { x: e.x, y: e.y - 16 }, 40).replace(/^M/, "L")}`;
-    gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG); if (appK()) { const c0 = kreisP.getPointAtLength(0); kreisG.setAttribute("transform", `translate(${c0.x.toFixed(1)} ${c0.y.toFixed(1)})`); }   // VIVANT 21.12 (Chef) : la lumière fait le tour du Regelkreis aussi dans l'app (avant : cachée, FIDÉLITÉ 16.12) ; posée au départ de son tour (mouvement réduit : elle y reste)
+    gKreis.textContent = ""; const vor1222 = schnell1222(); kreisP = el("path", { d, fill: "none", stroke: "none" }, vor1222 ? null : gKreis); kreisL = kreisP.getTotalLength(); const anfang1222 = vor1222 && kreisL > 0 && appK() ? kreisP.getPointAtLength(0) : null; if (vor1222) { gKreis.appendChild(kreisP); if (!(kreisL > 0)) kreisL = kreisP.getTotalLength(); } /* perf:planspiel_schnell_1222 : mesuré avant d'être posé, la page n'est pas recalculée ; AUS : posé puis mesuré */ kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG); if (appK()) { const c0 = anfang1222 || kreisP.getPointAtLength(0); kreisG.setAttribute("transform", `translate(${c0.x.toFixed(1)} ${c0.y.toFixed(1)})`); }   // VIVANT 21.12 (Chef) : la lumière fait le tour du Regelkreis aussi dans l'app (avant : cachée, FIDÉLITÉ 16.12) ; posée au départ de son tour (mouvement réduit : elle y reste)
   }
   // KORREKTUR 16.12 (audit 3 D1) : l'horloge ne tourne que s'il y a quelque chose à bouger. Elle s'arrête d'elle-même quand
   // la ville est quittée (hôte détaché ou caché), quand l'onglet est caché, et quand plus rien ne bouge : une caméra posée,
@@ -16497,8 +16500,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
-      for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
-      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } }
+      const lese1222 = typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true, setz1222 = []; for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); if (lese1222) { setz1222.push(l.c, c.x.toFixed(1), c.y.toFixed(1)); continue; } l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
+      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } for (let i = 0; i < setz1222.length; i += 3) { setz1222[i].setAttribute("cx", setz1222[i + 1]); setz1222[i].setAttribute("cy", setz1222[i + 2]); } }   // perf:planspiel_schnell_1222 : lire tout, puis écrire (AUS : l'ordre d'hier)
     if (dekor || ziel || schmutz || scharfNoetig || entzerrNoetig || stellNoetig || FX.length) requestAnimationFrame(takt); else laeuft = false;
   }
 
@@ -16538,6 +16541,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 //    stellen : les places possibles autour du bâtiment, la préférée d'abord ; preis = son éloignement (0 = tout près) ; lg = le côté (o oben, u unten, l links, r rechts), v = décalée le long de ce côté (part de la largeur)
 //    formen  : les tailles possibles, la plus complète d'abord (la dernière : le signe seul)
 //    ab      : la première forme essayée (téléphone : les gares commencent par l'essentiel, chacune garde sa valeur)
+//    pflicht : jamais absente (gares, ponts, anneau) : si la place manque, elle passe devant, en version courte ; fest : garde son rang
 //    muss    : jamais retirée tant qu'une place existe, même sur un bâtiment voisin
 //  o : { schirm: { l, o, r, u }, hart: [boîtes interdites], weich: [{ id, n, l, o, r, u }] bâtiments à laisser voir (n = leur poids : une gare pèse plus), luft }
 //  → Map id → { stelle, form } ou null (aucune place : l'étiquette attend qu'on approche). Deux étiquettes ne se touchent jamais.
@@ -16547,21 +16551,37 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const kasten = (s, f) => { const l = s.lg === "l" ? s.ax - f.w : s.lg === "r" ? s.ax : s.ax - f.w * (0.5 - (s.v || 0)), o = s.lg === "o" ? s.ay - f.h : s.lg === "u" ? s.ay : s.ay - f.h / 2; return { l, o, r: l + f.w, u: o + f.h }; }; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
   const trifft = (a, b, luft) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > -luft && Math.min(a.u, b.u) - Math.max(a.o, b.o) > -luft;
   PL.platzKasten = kasten;
-  PL.platzWaehlen = (liste, { schirm, hart = [], weich = [], luft = 0 }) => {
+  PL.platzWaehlen = (liste, o) => {
+    // chaque tour met devant une étiquette obligatoire restée sans place, mais derrière celles qui priment (`fest` : 2 = l'Engpass et le
+    // choix, 1 = la tour). Place très rare (téléphone, carte d'accueil ouverte), par paliers : ① tout prime ; ② la tour se raccourcit ;
+    // ③ l'Engpass dit nom et perte, les autres leur signe ; ④ plus rien ne prime. Le premier palier où personne ne manque est pris.
+    let aus = null, rest = Infinity; const lager = new Map();   // ce qui ne dépend pas des autres étiquettes n'est compté qu'une fois
+    for (const [stufe, knapp] of [[1, 2], [2, 2], [2, 1], [3, 1]]) {
+      const vorn = new Map(), da = liste.map((e) => (knapp === 1 && e.fest === 2 ? { ...e, ab: Math.max(e.ab || 0, Math.min(1, e.formen.length - 1)) } : e)), fest = (e) => (e.fest || 0) >= stufe; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+      const lauf = () => einmal([...da.filter(fest), ...vorn.values(), ...da.filter((e) => !fest(e) && !vorn.has(e.id))], o, lager); let W = lauf();
+      const fehlt = () => da.filter((e) => e.pflicht && !W.get(e.id));
+      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.formen.length - knapp) })); W = lauf(); }
+      const m = fehlt().length; if (m < rest) { rest = m; aus = W; } if (!m) break;
+    }
+    return aus;
+  };
+  const einmal = (liste, { schirm, hart = [], weich = [], luft = 0 }, lager) => {
     const gesetzt = [], aus = new Map();
     for (const e of liste) {
       let wahl = null;
       for (let f = e.ab || 0; f < e.formen.length && !wahl; f += 1) { // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-        let best = null;
-        for (let s = 0; s < e.stellen.length; s += 1) {
-          const b = kasten(e.stellen[s], e.formen[f]);
-          if (b.l < schirm.l || b.o < schirm.o || b.r > schirm.r || b.u > schirm.u) continue;
-          if (hart.some((x) => trifft(b, x, 0)) || gesetzt.some((x) => trifft(b, x, luft))) continue;
-          const n = weich.reduce((a, x) => a + (x.id !== e.id && trifft(b, x, 0) ? x.n || 1 : 0), 0);
-          const preis = n + (e.stellen[s].preis || 0);   // un bâtiment voisin caché coûte 1 ; s'éloigner coûte aussi // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-          if (!best || preis < best.preis) best = { n, preis, stelle: s, form: f, b };
-          if (preis === 0) break;
+        let P = lager.get(`${e.id}|${f}`);
+        if (!P) {   // les places libres de cette forme, la moins chère d'abord (à prix égal : l'ordre donné)
+          P = []; lager.set(`${e.id}|${f}`, P);
+          for (let s = 0; s < e.stellen.length; s += 1) {
+            const b = kasten(e.stellen[s], e.formen[f]);
+            if (b.l < schirm.l || b.o < schirm.o || b.r > schirm.r || b.u > schirm.u || hart.some((x) => trifft(b, x, 0))) continue;
+            const n = weich.reduce((a, x) => a + (x.id !== e.id && trifft(b, x, 0) ? x.n || 1 : 0), 0);
+            P.push({ n, preis: n + (e.stellen[s].preis || 0), stelle: s, form: f, b });   // un bâtiment voisin caché coûte 1 ; s'éloigner coûte aussi // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+          }
+          P.sort((p, q) => p.preis - q.preis || p.stelle - q.stelle);
         }
+        const best = P.find((p) => !gesetzt.some((x) => trifft(p.b, x, luft))) || null;
         // sur un bâtiment voisin : seulement une étiquette importante, ou les deux formes les plus courtes (un nom vaut mieux qu'un signe)
         if (best && (best.n === 0 || e.muss || f >= e.formen.length - 2)) wahl = best;
       }
@@ -16618,12 +16638,25 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (tech.length) teile.push(technik(tech));
     return teile.join("");
   }
+  // PLAN 1222 (planspiel:plan_konzept_1222) : les quatre mêmes mots, lus dans l'état commun — jours comptés, origine du Ziel, temps mort
+  const dauer = (h) => (h == null ? null : h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : PL.std(h));
+  function kreisStunde(S, n, eng, hal) {
+    const x = S.glieder[n - 1], m = x.messung, tage = S.fenster.text || "", uhr = m.istZeit ? new Date(m.istZeit) : null, stand = uhr && !isNaN(uhr) ? `Stand ${uhr.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })}` : "";
+    const ziel = n === 1 && m.soll == null ? ["kein Ziel", "Anfang der Kette"] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.soll != null ? [PL.std(m.soll), (m.sollHerkunft && m.sollHerkunft.text) || ""] : ["nicht gelesen", ""];
+    const abst = m.ist == null ? ["nicht gemessen", ""] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.abstandStunden == null ? ["kein Vergleich", ""] : m.abstandStunden > 0 ? [`${PL.zahl(m.abstandStunden)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
+    const t = x.totzeit, warte = t && t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : "";
+    const tot = t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", warte].filter(Boolean).join(" · ") : x.totzeitFehlt;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel[0])}</b><em>${esc(ziel[1])}</em></div><div><span>Gemessen</span><b class="${m.ist != null ? "" : "grau"}">${esc(m.ist != null ? PL.std(m.ist) : "nicht gemessen")}</b><em>${esc(m.ist != null ? [m.geschaetzt ? "geschätzt" : "", tage, stand].filter(Boolean).join(" · ") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`
+      + (tot ? `<p class="pl-hinweis" data-totzeit="${n}">Zeit bis zur Messung: ${esc(tot)}</p>` : "");
+  }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
     const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
       return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
+    const S = PL.appStunde && !PROBE ? PL.appStunde() : null;
+    if (S) return kreisStunde(S, n, eng, hal);   // PLAN 1222 : l'état commun ; clé AUS : null
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
     return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
@@ -17499,6 +17532,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     function fragenKarte() {
       if (S.aktiv() || offenKarte()) return;
       K.waehlen(null); K.bezuege(null); K.fokus(null); K.zustand({});
+      if (EMPFANG) { if (buehne.getBoundingClientRect().width >= 700) K.ganz(); return; }   // téléphone : le cadrage ne bouge pas, ses étiquettes restent lisibles au-dessus de la fiche
       if (FRAGE === "platz") { const id = `prof.${ICH}`, bz = bezuegeVon(id), orte = orteVon(id, bz), a = S.anstehend(ICH), n = a.dran.length + a.karten.length + B.offenBei(ICH).length, eng = a.dran.some((d) => d.zustand === "eng");
         K.waehlen(id); K.bezuege(bz); K.fokus(orte); if (n) K.zustand({ [id]: [n === 1 ? "1 wartet auf dich" : `${n} warten auf dich`, eng ? "rot" : "gold"] }); K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }
       else if (FRAGE === "laeuft") { const je = {}; S.dossiers().forEach((d) => { const o = K.ortVon(d.ort); if (!o) return; const x = (je[o] = je[o] || { n: 0, eng: 0 }); x.n += 1; if (d.zustand === "eng") x.eng += 1; });
@@ -17637,9 +17671,15 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
 
       { const WS = window.PL_APP && window.PL_APP.wennSim; if (WS) WS.montieren(FRAGE === "wenn" ? frageEl.querySelector("[data-wenn-sim]") : null); }   // WENN-SIMULATION 21.12 (clé AN seulement : sinon wennSim absent)
     }
+    // PLAN 1222 (planspiel:plan_konzept_1222, profile/) : à la connexion, « Mein Platz » s'ouvre à côté de la ville ENTIÈRE (ni zoom, ni
+    // bâtiment éteint) ; la carte « So geht's » attend dessous et revient à la fermeture. Un geste de la personne reprend la vue du profil.
+    let EMPFANG = false, START_WARTET = false;
+    function empfang() { START_WARTET = !startEl.hidden; startEl.hidden = true; EMPFANG = true; FRAGE = "platz"; frage("platz", true); }
     function frage(f, bleib) {
+      const war = EMPFANG; EMPFANG = war && !!bleib && f === FRAGE;   // une lecture redessine le même panneau : l'accueil reste
       if (S.aktiv()) S.ende(); if (offenKarte()) B.schliessen(); B.probeAus(); deckeZu(); startAus();
       FRAGE = f && (FRAGE !== f || bleib) ? f : null; SUCHE = ""; fragenMalen(); frageMalen(); seiteZeigen(); fragenKarte();
+      if (war && !EMPFANG) { if (!FRAGE && K.istGanz()) K.anfang(); if (START_WARTET) { START_WARTET = false; if (FRAGE) merken({ start: 1 }); else { startEl.hidden = false; einsatz(); } } }
     }
 
     // ---------- « Ich bin … » et « Alles finden » ----------
@@ -17773,7 +17813,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, empfang, oeffne, oeffneZeile, innen: (id) => innenAuf(id), innenZu: () => innenZu(null), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();
@@ -17993,14 +18033,14 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const B = r.baustelle;
     if (!B || !B.gelesen) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ng">Wochenplan: ${NG}.</p>${wo}`;
     if (!B.zeilen.length) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="voll">Kein offener Posten auf dieser Baustelle in dieser KW.</p>${wo}`;
-    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen == null ? `offene Posten: ${NG}` : `${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}`}${B.luecken ? ` · ${B.luecken} nicht gedeckt` : " · alle deckbar"}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
+    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen == null ? `offene Posten: ${NG}` : `${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}`}${B.luecken ? ` · ${B.fehlen > 0 ? `${B.fehlen} Posten` : B.luecken} nicht gedeckt` : B.unklar ? "" : " · alle deckbar"}${B.unklar ? ` · ${B.unklar} nicht beurteilbar` : ""}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
   }
   function machbarkeitKurz(w) {
     const m = MB(); if (!m) return "";
     const r = m.fuer(w.montag);
     if (r.stand !== "ok" || !r.kurz || !r.kurz.gelesen) return `<p class="pl-hinweis" data-bau-machbarkeit-kw="${esc(r.stand)}">Machbarkeit dieser KW: ${esc(MB_STAND[r.stand] || NG)}.</p>`;
     const k = r.kurz;
-    return `<p class="pl-satz" data-bau-machbarkeit-kw="ok">${esc(`Machbarkeit dieser KW: ${k.posten} ${k.posten === 1 ? "offener Posten" : "offene Posten"}, ${k.luecken ? `${k.luecken} nicht gedeckt auf ${k.baustellenMitLuecke} ${k.baustellenMitLuecke === 1 ? "Baustelle" : "Baustellen"}` : "alle deckbar"} (wie in ${m.wo}).`)}</p>`;
+    return `<p class="pl-satz" data-bau-machbarkeit-kw="ok">${esc(`Machbarkeit dieser KW: ${k.posten} ${k.posten === 1 ? "offener Posten" : "offene Posten"}, ${k.luecken ? `${k.fehlen > 0 ? `${k.fehlen} Posten` : k.luecken} nicht gedeckt auf ${k.baustellenMitLuecke} ${k.baustellenMitLuecke === 1 ? "Baustelle" : "Baustellen"}` : k.unklar ? "" : "alle deckbar"}${k.unklar ? `${k.luecken ? ", " : ""}${k.unklar} nicht beurteilbar` : ""} (wie in ${m.wo}).`)}</p>`;
   }
   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la Baustelle a son univers (lesenInnenBaustelle, la règle des noms
   // namenRegel) — la fiche n'en recopie pas les personnes, elle y mène. AUS : PL_APP.innen n'existe pas, « Wer arbeitet hier » reste.
@@ -18079,7 +18119,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // ---------- la légende : deux signes de plus (clé AN) ----------
   function legende() {
     if (!an() || !wurzel || !wurzel.querySelector) return;
-    const ul = wurzel.querySelector(".pl-zeichen ul"); if (!ul || ul.querySelector(".pl-bau-leg")) return;
+    const ul = wurzel.querySelector(typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true ? ".pl-zeichen>ul" : ".pl-zeichen ul") /* perf:planspiel_schnell_1222 : la liste des signes elle-même ; « la première » (AUS) peut être celle des Flüsse, la légende manquait ou se doublait selon le moment */; if (!ul || ul.querySelector(".pl-bau-leg")) return;
     ul.insertAdjacentHTML("beforeend", `<li class="pl-bau-leg"><i class="z-bau-mit"></i><span><b>Oranges Haus im Baustellen-Viertel</b> · eine Baustelle mit Schichten in der gewählten KW (✓ alle bestätigt, ! nicht alle)</span></li><li class="pl-bau-leg"><i class="z-bau-ohne"></i><span><b>Dunkles Haus im Baustellen-Viertel</b> · eine bekannte Baustelle ohne Schicht in dieser KW</span></li>`);
   }
   // les données arrivent après la ville (appDatenLaden → neuMalen → K.neuZeichnen) : on suit chaque repeinture
@@ -18173,10 +18213,13 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   if (!PL || !PL.app) return;
   const esc = PL.esc;
   const da = () => { const a = window.PL_APP; return !!a && typeof a === "object" && "engagement" in a; };
-  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? v : null; };
+  // PLAN 1222 : un maillon lu mais sans aucune heure jugée n'est pas « gezählt » : ses heures attendent encore (clé AUS : la même lecture qu'hier)
+  const nurErfasst = (e) => { const S = PL.appStunde ? PL.appStunde() : null; if (!S || !e || !Array.isArray(e.glieder)) return e; return { ...e, glieder: e.glieder.map((g) => { const h = (S.glieder[g.nr - 1] || {}).nichtErfasstStunden; return h > 0 ? { ...g, wert: null, zaehler: null, anteil: null, ueberfaellig: 0, art: "nichterfasst", farbe: "gelb", satz: `${g.name}: noch nicht erfasst · ${std(h)} warten.` } : g; }) }; };
+  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? nurErfasst(v) : null; };
   const NG = "nicht gelesen";
   const std = (x) => `${PL.zahl(x)} Std.`;
-  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand" };
+  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand", nichterfasst: "noch nicht erfasst" };
+  const leerWort = (g) => (g.art === "ohne" || g.art === "nichterfasst" ? ART[g.art] : "unbekannt");
   const FARBE = { gruen: "ok", gelb: "offen", rot: "rot", grau: "ruhig" };
   const FARBE_WORT = { gruen: "gehalten", gelb: "wartet", rot: "überfällig", grau: "zu prüfen" };
   const ZUSTAND = { "geprüft": ["ok", "✓"], offen: ["rot", "!"], unbekannt: ["ruhig", "?"] };
@@ -18203,16 +18246,25 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     return `<div class="pl-eng-stand" role="group" aria-label="Arbeitsstand">${a.alle.map((x) => `<span class="${x.aktiv ? "an" : ""}"${x.aktiv ? ' aria-current="true"' : ""}>${esc(x.wort)}</span>`).join("")}</div><p class="pl-hinweis">${esc(a.satz)}</p>`;
   }
   function gliedZeile(g) {
-    const wert = g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert);
+    const wert = g.wert == null ? leerWort(g) : std(g.wert);
     return `<div class="pl-z"><span class="pl-bau-n"><b>${esc(`${g.nr} · ${g.name}`)}</b><small>${esc(g.satz)}</small></span>${marke(FARBE[g.farbe] || "ruhig", g.farbe === "rot" ? "!" : g.farbe === "gruen" ? "✓" : g.farbe === "gelb" ? "…" : "?", wert)}</div>`;
   }
   function gliedBlock(e, n) {
     if (!e) return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen</h4><p class="pl-satz">Wochenplan: ${NG}.</p></div>`;
     const g = (e.glieder || []).find((x) => x.nr === n); if (!g) return "";
-    const z = [["Frage", g.frage], ["Wert", g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert)],
+    const z = [["Frage", g.frage], ["Wert", g.wert == null ? leerWort(g) : std(g.wert)],
       ["Zähler ÷ Nenner", g.wert != null && g.nenner != null && n > 1 ? `${std(g.zaehler)} ÷ ${std(g.nenner)}${g.anteil != null ? ` = ${PL.zahl(g.anteil)} %` : ""}` : n === 1 ? "Basis der Kette" : "unbekannt"],
       ["Art", ART[g.art] || g.art], ["Frist", g.ueberfaellig ? `${std(g.ueberfaellig)} überfällig` : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist"],
       ["Farbe", FARBE_WORT[g.farbe] || g.farbe], ["Quelle", g.quelle || NG], ["Zuständig", g.wer]];
+    // PLAN 1222 : l'état commun — jours comptés, Ziel en heures et son origine, temps mort ; clé AUS : rien de plus
+    const S = PL.appStunde ? PL.appStunde() : null, x = S && S.glieder[n - 1];
+    if (x) {
+      const m = x.messung, t = x.totzeit, dauer = (h) => (h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : std(h));
+      if (S.fenster.text) z.splice(2, 0, ["Gezählt", S.fenster.text]);
+      z.push(["Ziel", x.nochNichtFaellig ? "noch nicht fällig" : m.soll != null ? `${std(m.soll)}${m.sollHerkunft ? ` · ${m.sollHerkunft.text}` : ""}` : x.sollWoche != null ? `${std(x.sollWoche)} für die ganze Woche · Aus dem Vertrag` : n === 1 ? "Anfang der Kette" : NG]);
+      if (m.abstandStunden != null && !x.nochNichtFaellig) z.push(["Abstand", m.abstandStunden > 0 ? `${std(m.abstandStunden)} unter dem Ziel` : "im Ziel"]);
+      if (n > 1) z.push(["Zeit bis zur Messung", t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : ""].filter(Boolean).join(" · ") : x.totzeitFehlt || NG]);
+    }
     return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen${e.kw ? ` · ${esc(e.kw)}` : ""}</h4>${dl(z)}<p class="pl-hinweis">${esc(g.satz)}</p>${standLeiste(e)}</div>`;
   }
   function warumListe(eng) {
@@ -18245,7 +18297,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // ---------- les enveloppes (clé AUS : la fonction d'hier) ----------
   const kette0 = PL.appKette;
   if (kette0) PL.appKette = () => {
-    const k = kette0(); const e = E(); if (!k || !e) return k;
+    const k = kette0(); const e = E(); if (!k || !e || (PL.planStadt && PL.planStadt())) return k;
     return { ...k, glieder: k.glieder.map((g) => {
       const m = (e.glieder || []).find((x) => x.nr === g.nr); if (!m || m.wert == null || g.gemessen) return g;
       const warte = m.farbe === "rot" ? m.ueberfaellig : m.farbe === "gelb" ? m.offen || 0.1 : 0;
@@ -18256,8 +18308,9 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   PL.app.chip = (id, o, I) => {
     chip0(id, o, I);
     const m = /^g(\d)$/.exec(id), e = E(); if (!m || !e || !I || !I.name) return;
+    { const Q = PL.planStadt ? PL.planStadt() : null; if (Q && Q.chips[id]) return; }   // PLAN 1222 : l'étiquette vient de l'état commun (bild/stadt.js), une seule vérité
     const g = (e.glieder || []).find((x) => x.nr === +m[1]); if (!g) return;
-    I.zeilen = [[g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
+    I.zeilen = [[g.wert == null ? leerWort(g) : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
       ...(g.ueberfaellig ? [[`${std(g.ueberfaellig)} überfällig`, ""]] : g.frist ? [[`fällig ab ${g.frist}`, ""]] : [])];
   };
   const blatt0 = PL.app.blatt;
@@ -18337,6 +18390,141 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (t.hasAttribute("data-pl-ent-dossier")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen("konzept.entscheidung"); return; }
     const a = window.PL_APP; if (a && typeof a.entscheidungOeffnen === "function") a.entscheidungOeffnen(t.getAttribute("data-pl-ent-ansicht"));
   });
+})();
+
+  }
+  // ---- plan/p9-fragen.js
+  {
+// ============================================================
+//  Planspiel · DIE KARTE ANTWORTET (clé planspiel:karte_fuenf_fragen_1222) — konzept §2, §3, §7.
+//   · toucher un lieu ENTRE dans son bâtiment, comme avant ; sa fiche est à droite, dans le bâtiment (sans intérieur : sur la carte) ; en tête, les cinq
+//     questions, puis Ursache · Zuständig · Frist · Stunden im Spiel ;
+//   · le lieu, ses maillons, ses profils et ses conditions s'allument ensemble, les conditions une par une ;
+//   · toucher une Schicht de la liste allume ses maillons, ses profils et ses conditions ; « Warum? » trace la chaîne des causes ;
+//   · les 6 gestes : Zwilling · Wirkung · nach Stunden · Warum? · Und wenn? · Faden ; le geste ouvre le vrai écran réglé sur l'objet.
+//  Le calcul est dans src/modules/planspiel1215/lesen/karteFragen1222.js (pur), la porte dans host/karteFragen1222.js.
+//  Clé AUS : PL.fragen.an() rend false → chaque enveloppe rend la fonction d'hier, aucun style, aucun geste.
+// ============================================================
+(() => {
+  const PL = window.PL, K = PL && PL.karte, esc = PL && PL.esc;
+  if (!PL || !PL.app || !K) return;
+  const T = () => window.PL_KARTE_FRAGEN || null;
+  const an = () => { try { const t = T(); return !!(window.PL_APP && t && t.an()); } catch (e) { return false; } };
+  const NG = "nicht gelesen";
+  let OFFEN = null, SCHICHT = null, WARUM = false, FADEN = false, LAUF = 0, TIMER = null, INNEN = null, ZU = false;   // INNEN : la fiche posée dans le bâtiment ouvert { id, el }
+  const drin = () => (INNEN && INNEN.el && INNEN.el.isConnected ? INNEN : (INNEN = null));
+
+  // ---------- le lieu, dans les mots du lecteur ----------
+  function ortVon(id) {
+    const o = PL.ORT.get(id), i = PL.info(id); if (!i) return null;
+    if (/^bau\./.test(id)) return { id, art: "baustelle", name: i.name };
+    if (!o) return null;
+    if (o.typ === "bahnhof") return { id, art: "bahnhof", nr: o.n, name: i.name, halter: PL.PROFILE.filter((p) => p !== "lohn" && PL.profil(p).bahnhoefe.includes(o.n)).map((p) => `prof.${p}`) };
+    if (o.typ === "bedingung") { const b = PL.A.bedingungen().find((x) => x.key === o.key); return b ? { id, art: "bedingung", key: b.key, name: b.label, profil: b.profil, profilName: PL.pname(b.profil), offen: PL.bedOffen(b) } : null; }
+    if (o.typ === "baustelle") return null;   // l'étiquette du quartier : la liste des Baustellen reste sa fiche
+    const p = o.typ === "profil" ? PL.profil(o.p) : null;
+    return { id, art: "gebaeude", name: i.name, lohn: !!i.lohn, bahnhoefe: p ? p.bahnhoefe : id === "zw.tuerme" ? [1, 2, 3, 4, 5, 7] : [], bedingungen: (p ? p.bedingungen : id === "bed.gleis" ? PL.A.bedingungen() : []).map((b) => ({ key: b.key, label: b.label, offen: PL.bedOffen(b) })) };
+  }
+  function quellen() {
+    let e = null; try { e = T().engagement(window.PL_APP); } catch (er) { e = null; }
+    const L = PL.appLeben ? PL.appLeben() : null;
+    return { engagement: e, dossiers: L && L.gelesen ? L.zuege : null, autopilot: L ? L.autopilot : null };
+  }
+  const josanVon = (ort, r, e) => { try { const J = T().josan; return J && J.an() ? J.fragen(ort, r.schichten, e) : []; } catch (er) { return []; } };   // T9 (planspiel:karte_josan_frage_1222) ; AUS : rien
+  function antwort(id) {
+    const ort = ortVon(id); if (!ort) return null;
+    const q = quellen(), r = T().fragen(ort, q); if (!r) return null;
+    const e = SCHICHT && q.engagement ? (q.engagement.engagements || []).find((x) => x.id === SCHICHT) : null;
+    return { ort, q, r, s: e ? T().schicht(e) : null, engagement: q.engagement, josan: josanVon(ort, r, e) };
+  }
+
+  // ---------- la carte : tout s'allume ensemble, les conditions une par une ----------
+  const zielOrt = (id) => (K.wo(id) ? id : /^bau\./.test(id) && K.wo("bs.B") ? "bs.B" : null);
+  function beleuchten(id) {
+    clearTimeout(TIMER); const lauf = (LAUF += 1), a = an() && id ? antwort(id) : null; if (!a) return;
+    if (PL.spiel && PL.spiel.aktiv && PL.spiel.aktiv()) return;
+    const x = a.s || a.r, Z = {}, licht = [...new Set([id, ...x.licht].map(zielOrt).filter(Boolean))], bed = x.bedingungen.filter((b) => zielOrt(b.ort));
+    if (WARUM) { x.kette.forEach((k, n) => { if (zielOrt(k)) Z[k] = [n === 0 ? "hier beginnt es" : n === x.kette.length - 1 ? "hier wirkt es" : "gibt es weiter", n === 0 ? "gold" : "rot"]; }); }
+    const nurKette = WARUM && x.kette.length ? [...new Set([zielOrt(id), ...x.kette.map(zielOrt)].filter(Boolean))] : null;
+    K.waehlen(id); K.fokus(nurKette || licht);
+    if (WARUM) K.bezuege(x.pfeile); else if (a.s || a.ort.art === "baustelle") K.bezuege(bed.filter((b) => b.ort !== "g4").map((b) => ({ von: b.ort, nach: "g4", art: b.zustand === "offen" ? "fehlt" : "liefert", text: b.name })));
+    if (PL.ORT.has(id) || a.s || WARUM) K.zeigen(nurKette || licht, { nurWennNoetig: true, kMax: 1.15, rand: 120 });
+    K.zustand(Z); if (WARUM) return;
+    const eins = (n) => { if (lauf !== LAUF || n >= bed.length) return; const b = bed[n]; if (!Z[b.ort] || b.zustand === "offen") Z[b.ort] = [b.zustand, b.ton]; K.zustand(Z); if (PL.ruhig()) eins(n + 1); else TIMER = setTimeout(() => eins(n + 1), 420); };
+    eins(0);
+  }
+  const spaeter = (id) => requestAnimationFrame(() => requestAnimationFrame(() => { if (PL.blatt.id() === id) beleuchten(id); }));   // après la carte de la fiche (p6-seite, elle-même remise d'une image)
+
+  // ---------- la fiche ----------
+  const dl = (z) => `<dl class="pl-dl">${z.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+  const kn = (t, art, wert, gedrueckt) => `<button type="button" class="pl-kn klein" data-kf="${art}"${wert != null ? ` data-kf-w="${esc(wert)}"` : ""}${gedrueckt == null ? "" : ` aria-pressed="${gedrueckt}"`}>${esc(t)}</button>`;
+  const ZEICHEN = { "geprüft": ["ok", "✓"], offen: ["rot", "!"], unbekannt: ["ruhig", "?"] };
+  const innenDa = (id) => { try { const I = window.PL_APP.innen, w = I && I.was(id); return !!(w && w.art === "innen"); } catch (e) { return false; } };
+  const name = (id) => { const i = PL.info(id); return i ? i.name : ""; };
+  function block(id, innen) {
+    const a = antwort(id); if (!a) return "";
+    const { q, r, s } = a, x = s || r, A = T().ablaeufe(x.profile || [], q.dossiers), S = r.schichten.slice(0, 8), H = [];
+    H.push(`<ol class="kf-fragen">${x.fragen.map((f) => `<li><b>${esc(f.frage)}</b><span>${esc(f.antwort)}</span></li>`).join("")}</ol>`);
+    H.push(dl([["Ursache", x.ursache], ["Zuständig", x.zustaendig], ["Frist", x.frist], ["Stunden im Spiel", x.stunden]]));
+    if (r.hinweis) H.push(`<p class="pl-hinweis">${esc(r.hinweis)}</p>`);
+    H.push(`<div class="kf-gesten" role="group" aria-label="Gesten">${x.weg ? `<button type="button" class="pl-kn haupt" data-kf="weg">${esc(x.weg.text)}</button>` : ""}${innen ? kn("Auf der Karte zeigen", "karte") : innenDa(id) ? kn("Innen ansehen", "innen") : ""}${kn("Warum?", "warum", null, WARUM)}${kn("Und wenn?", "wenn")}${kn("Faden", "faden", null, FADEN)}</div>`);
+    if (a.josan.length) H.push(`<h4 class="pl-h4">Frage an Josan</h4><div class="kf-gesten" role="group" aria-label="Frage an Josan">${a.josan.map((t) => kn(t, "josan", t)).join("")}</div><p class="pl-hinweis">Josan öffnet sich mit dieser Frage. Du kannst sie noch ändern, dann fragen.</p>`);
+    if (WARUM) H.push(`<h4 class="pl-h4">Warum?</h4>${x.kette.length ? `<ol class="kf-kette">${x.kette.map((k, n) => `<li>${esc(name(k))}${n === 0 ? ` · ${esc(x.ursache)}` : ""}</li>`).join("")}</ol><p class="pl-hinweis">${innen ? "„Auf der Karte zeigen“ zeichnet die Kette in die Stadt." : "Die Kette ist auf der Karte gezeichnet."}</p>` : `<p class="pl-hinweis">${x.ursache === NG ? "Die Ursache ist nicht gelesen." : "Hier fehlt nichts: keine Ursache zu zeigen."}</p>`}`);
+    H.push(`<h4 class="pl-h4">Wirkung</h4><p class="pl-satz klein">${esc(x.wirkung)}</p>`);
+    if (x.bedingungen.length) H.push(`<h4 class="pl-h4">Bedingungen</h4><div class="pl-liste">${x.bedingungen.map((b) => { const [k, z] = ZEICHEN[b.zustand] || ["ruhig", "?"]; return `<div class="pl-z"><span class="pl-bau-n"><b>${esc(b.name)}</b><small>${esc(b.text)}${b.wer ? ` · zuständig: ${esc(b.wer)}` : ""}</small></span><em class="pl-bau-st kf-${k}"><i aria-hidden="true">${z}</i>${esc(b.zustand)}</em></div>`; }).join("")}</div>`);
+    if (S.length) H.push(`<h4 class="pl-h4">Schichten nach Stunden im Spiel · ${r.schichten.length}</h4><div class="pl-liste">${S.map((e) => `<button type="button" class="pl-z" data-kf="schicht" data-kf-w="${esc(e.id)}" aria-pressed="${SCHICHT === e.id}"><span class="pl-bau-n"><b>${esc(e.baustelle)}</b><small>${esc(`${e.datum} · ${e.plage}`)}</small></span><em>${esc(e.spiel.direkt > 0 ? `${PL.zahl(e.spiel.direkt)} Std.` : e.team.wort)}</em></button>`).join("")}</div>${r.schichten.length > S.length ? `<p class="pl-hinweis">und ${r.schichten.length - S.length} weitere mit weniger Stunden.</p>` : ""}${s ? kn("Auswahl aufheben", "schicht", "") : ""}`);
+    const lauf = A == null ? `<p class="pl-satz klein">Laufende Abläufe: ${NG}.</p>` : A.length ? `<div class="pl-liste">${A.slice(0, 8).map((d) => `<div class="pl-z"><span class="pl-bau-n"><b>${esc(d.name)}</b><small>${esc(`Schritt ${d.nr} · ${name(d.id)}`)}</small></span><em>${esc(d.text)}</em></div>`).join("")}</div>` : `<p class="pl-satz klein">Bei diesen Profilen läuft gerade kein Ablauf.</p>`;
+    H.push(`<h4 class="pl-h4">Der Zwilling hier</h4><p class="pl-satz klein">Autopilot: ${q.autopilot == null ? NG : q.autopilot ? "an" : "aus"}</p>${lauf}`);
+    if (FADEN) { const G = (a.engagement && a.engagement.glieder) || [], W = x.kette.length ? x.kette : x.licht;
+      H.push(`<h4 class="pl-h4">Faden</h4>${G.length ? `<div class="pl-liste">${G.filter((g) => a.ort.art === "baustelle" || W.includes(`g${g.nr}`) || id === `g${g.nr}`).map((g) => `<div class="pl-z"><span>${esc(`${g.nr} · ${g.name}`)}</span><em>${esc(g.wert == null ? "unbekannt" : `${PL.zahl(g.wert)} Std.`)}</em></div>`).join("")}</div><p class="pl-hinweis">Die ganze Kette, wie der Leitstand sie misst${a.engagement.kettenKw ? ` (${esc(a.engagement.kettenKw)}, abgeschlossene Tage)` : ""}.</p>` : `<p class="pl-hinweis">Der Faden ist ${NG}.</p>`}${/^bau\./.test(id) ? `<button type="button" class="pl-kn klein" data-reiter="passiert">Frühere Wochen ansehen</button>` : ""}`); }
+    return `<section class="pl-echt kf" data-kf-ort="${esc(id)}">${innen ? `<button type="button" class="pl-kn kf-klappe" data-kf="klappe" aria-expanded="${!ZU}">${esc(`${s ? s.titel : "Fünf Fragen"}${/\d/.test(x.stunden) ? ` · ${x.stunden} im Spiel` : ""}`)}</button>` : `<h4 class="pl-h4">${esc(s ? s.titel : "Fünf Fragen")}</h4>`}${innen && ZU ? "" : H.join("")}</section>`;
+  }
+  function stil() {
+    const w = window.PL_WURZEL; if (!w || !w.querySelector || w.querySelector("style[data-pl-kf]")) return;
+    const s = document.createElement("style"); s.setAttribute("data-pl-kf", "1");
+    s.textContent = ".kf{margin-bottom:1rem}.kf-fragen,.kf-kette{margin:0 0 .75rem;padding:0;list-style:none;display:grid;gap:.5rem}.kf-fragen li{display:grid;gap:.125rem;padding-bottom:.5rem;border-bottom:1px solid var(--linie)}.kf-fragen b{font-size:var(--fs-md);color:var(--tx-muted);font-weight:600}.kf-fragen span{overflow-wrap:anywhere}"
+      + ".kf-kette{counter-reset:kf}.kf-kette li{counter-increment:kf;overflow-wrap:anywhere}.kf-kette li::before{content:counter(kf) \" · \";color:var(--tx-muted)}"
+      + ".kf-gesten{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.kf-gesten .pl-kn{min-height:2.75rem}.kf-gesten .haupt{flex:1 1 100%}.kf [aria-pressed=\"true\"]{outline:1px solid var(--akzent)}"
+      + ".kf-ok{color:var(--st-ok)}.kf-rot{color:var(--st-gefahr)}.kf-ruhig{color:var(--tx-muted)}.kf-klappe{width:100%;min-height:2.75rem;margin-bottom:.5rem;overflow-wrap:anywhere}.pli-seite .kf{margin:0}";
+    w.appendChild(s);
+  }
+
+  // ---------- les branchements (clé AUS : la fonction d'hier) ----------
+  const blatt0 = PL.app.blatt;
+  PL.app.blatt = (id, reiter) => {
+    const b = blatt0(id, reiter); if (!an() || !b || typeof id !== "string" || (reiter && reiter !== "was")) return b;
+    if (OFFEN !== id) { OFFEN = id; SCHICHT = null; WARUM = false; FADEN = false; }
+    let h = ""; try { h = block(id); } catch (e) { console.error(e); h = ""; } if (!h) return b;
+    stil(); return { ...b, inhalt: `${h}${b.inhalt || ""}`, keine: false };
+  };
+  PL.auf("blatt", (id) => { clearTimeout(TIMER); LAUF += 1; if (!an()) return; if (!id && drin()) return; if (!id) { OFFEN = null; SCHICHT = null; WARUM = false; FADEN = false; return; } spaeter(id); });
+  /** La fiche dans le bâtiment : même contenu, posée par l'hôte à droite (host/innenSchicht.jsx). Le focus reste sur le geste. */
+  function innenMalen() {
+    const I = drin(); if (!I) return; let h = ""; try { h = block(I.id, true); } catch (e) { console.error(e); h = ""; }
+    const f = I.el.contains(document.activeElement) ? document.activeElement : null, k = f && f.getAttribute("data-kf"), kw = f && f.getAttribute("data-kf-w");
+    stil(); I.el.innerHTML = h; if (PL.sauber) PL.sauber(I.el);
+    if (k) { const z = [...I.el.querySelectorAll("[data-kf]")].find((n) => n.getAttribute("data-kf") === k && n.getAttribute("data-kf-w") === kw); if (z) z.focus({ preventScroll: true }); }
+  }
+  const innen = (el, id) => { if (!an() || !el) return; if (!INNEN || INNEN.el !== el) ZU = window.innerWidth <= 960; if (OFFEN !== id) { OFFEN = id; SCHICHT = null; WARUM = false; FADEN = false; } INNEN = { id, el }; innenMalen(); };
+  const neu = () => { if (drin()) { innenMalen(); return; } const id = PL.blatt.id(); if (!id) return; PL.blatt.malen(); beleuchten(id); };
+  const wurzel = window.PL_WURZEL;
+  if (wurzel && wurzel.addEventListener) wurzel.addEventListener("click", (e) => {
+    if (!an() || !e.target || !e.target.closest) return;
+    const t = e.target.closest("[data-kf]"); if (!t) return; e.stopPropagation();
+    const I = drin(), id = I ? I.id : PL.blatt.id(), art = t.getAttribute("data-kf"), w = t.getAttribute("data-kf-w"); if (!id) return;
+    if (art === "warum") { WARUM = !WARUM; neu(); return; }
+    if (art === "klappe") { ZU = !ZU; neu(); return; }
+    if (art === "karte") { const m = [id, SCHICHT, WARUM, FADEN]; window.PL_SEITE.innenZu(); INNEN = null; [OFFEN, SCHICHT, WARUM, FADEN] = m; window.PL_SEITE.oeffne(id, "was"); return; }
+    if (art === "faden") { FADEN = !FADEN; neu(); return; }
+    if (art === "schicht") { SCHICHT = w && w !== SCHICHT ? w : null; neu(); const k = SCHICHT ? (I ? I.el : wurzel.querySelector(".pl-blatt-i")) : null; if (k) k.scrollTop = 0; return; }
+    if (art === "innen") { if (window.PL_SEITE) window.PL_SEITE.innen(id); return; }
+    if (art === "wenn") { if (I) window.PL_SEITE.innenZu(); else PL.blatt.schliessen(); PL.ruf("frage", "wenn"); return; }
+    if (art === "weg" || art === "josan") { const a = antwort(id), x = a && (a.s || a.r), merk = { s: SCHICHT, w: WARUM, f: FADEN }; if (!x || (art === "weg" && !x.weg)) return;
+      const geh = (o) => (art === "josan" ? T().josan.oeffnen(w, o) : T().weg(x.weg, o));
+      geh({ danach: () => { if (I) { if (!drin() || drin().id !== id) window.PL_SEITE.innen(id); OFFEN = id; } else if (PL.blatt.id() !== id && window.PL_SEITE) window.PL_SEITE.oeffne(id, "was"); SCHICHT = merk.s; WARUM = merk.w; FADEN = merk.f; neu(); } }); }
+  }, true);
+  /** L'hôte (innenMotor.jsx) : `hat` = ce lieu a une fiche ici ; `innen` = la poser à droite, dans le bâtiment ouvert. */
+  PL.fragen = { an, innen, hat: (id) => an() && !!ortVon(id), stand: () => ({ ort: OFFEN, schicht: SCHICHT, warum: WARUM, faden: FADEN }) };
 })();
 
   }
@@ -18442,6 +18630,31 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const S = window.PL_SEITE; if ((ort !== ORTE.gedaechtnis && ort !== ORTE.assistent) || !S) return;
     if (!(S.innen && S.innen(ort)) && S.oeffne) S.oeffne(ort);   // l'intérieur du lieu ; s'il n'est pas ouvrable (moteur d'intérieur AUS) : la fiche du lieu
   });
+})();
+
+  }
+  // ---- plan/p9-wirtschaft.js
+  {
+// ============================================================
+//  Planspiel · WIRTSCHAFT JE PROJEKT (M.7, clé planspiel:wirtschaft_1222) — le bloc « Wirtschaft » en bas de la fiche (onglet « was »)
+//  des lieux Finanzen et Projekte et de chaque Baustelle. L'écran est celui de l'hôte (PL_APP.wirtschaft.montieren, host/wirtschaft1222.js) :
+//  ici, seulement son emplacement. Clé AUS : PL_APP n'a pas de champ « wirtschaft » → la fonction d'hier, à l'octet.
+// ============================================================
+(() => {
+  const PL = window.PL;
+  if (!PL || !PL.app) return;
+  const W = () => { const a = window.PL_APP; return a && typeof a === "object" && "wirtschaft" in a ? a.wirtschaft : null; };
+  const blatt0 = PL.app.blatt;
+  function montieren() {
+    const w = W(), wurzel = window.PL_WURZEL || document; if (!w) return;
+    wurzel.querySelectorAll("[data-pl-wirtschaft]").forEach((el) => w.montieren(el, el.getAttribute("data-pl-wirtschaft")));
+  }
+  PL.app.blatt = (id, reiter) => {
+    const b = blatt0(id, reiter), w = W();
+    if (!w || !b || typeof id !== "string" || (reiter && reiter !== "was") || !w.ort(id)) return b;
+    setTimeout(montieren, 0);
+    return { ...b, inhalt: `${b.inhalt || ""}<div data-pl-wirtschaft="${PL.esc(id)}"></div>`, keine: false };
+  };
 })();
 
   }

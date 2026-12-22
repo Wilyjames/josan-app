@@ -23,7 +23,7 @@ import { entfernen } from "../../resilienz/fragilitaet.js"; import { werMitVorbe
 import { berlinTeile, berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
 import { personenEindeutig, vielleichtDa, nurImPlan, NICHT_EINDEUTIG } from "../../anschluss/personEindeutig1222.js";   // ERSATZ-ECHT : une case sans maId = la même personne que son id
-import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
+import { ausfallFensterAn, ausfallFahrtAn } from "./schalter.js"; import { fahrtQuellen, fahrtFolge } from "./fahrt1222.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
 export const BAND = "Simulation · keine Änderungen am Einsatzplan";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -56,7 +56,7 @@ export function wocheLesen(stand, { heute = "", profil = null, selbst = null } =
   const p = ersatzEchtAn() ? personenEindeutig(stand) : null;
   const l = lauf(p ? p.stand : stand, { heute });
   if (!l || !l.gelesen || !l.a || !l.a.eingabe) return { gelesen: false };
-  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, heute, ...(p ? { mehrdeutig: p.mehrdeutig } : {}) };
+  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, heute, ...(p ? { mehrdeutig: p.mehrdeutig } : {}), ...(ausfallFahrtAn() ? { fahrt: fahrtQuellen(stand) } : {}) };   // fix:szenarien_ausfall_fahrt_1222 (AUS : aucun champ)
 }
 
 /** Les sources que la lecture n'a pas pu lire (« Schulungen », …) : dites, jamais remplies. */
@@ -155,6 +155,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
       ersatz: b.ersatz ? (neu.length ? `Ersatz möglich: ${wer(neu)}${statt}` : "Ersatz möglich, ohne neue Person") : null,
       umbau: sonst.length ? `Außerdem ist in dieser Schicht offen: ${[...new Set(sonst.map((z) => funktionText(z.rolle)))].join(", ")}. Möglich: ${wer(sonst)}.` : b.ersatz && liste(b.ersatz.umbau).length ? "Dafür müssten andere Schichten umgeplant werden." : null,
       fehlt: b.ersatz ? "" : fehltText(liste(b.offen).flatMap((o) => liste(o.fehlend))),
+      ...(w.fahrt ? { fahrt: fahrtFolge(w.fahrt, { person: schluessel, engagementId: b.engagementId, zuteilungen: e.zuteilungen, tag: berlinTeile(s.segment.von).tag, name: (id) => nameVon(m, id) }) } : {}),
     };
   });
   //  c3/fragilitaet-doppel-1219 (clé fix:fragilitaet_doppel_1219) : le moteur calcule malgré une double affectation déjà

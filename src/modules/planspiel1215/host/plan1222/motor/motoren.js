@@ -18,9 +18,11 @@ export const MOTOREN = Object.freeze([
   { id: "gelernt", name: "Was wir gelernt haben", macht: "Merkt sich Entscheidungen und ihre Wirkung.", schluessel: ["planspiel:konzept_lernen_1221", "planspiel:v2_gedaechtnis_ort_1221"], ziel: { geh: "org.gedaechtnis" }, knopf: "Gedächtnis öffnen" },
   { id: "selbst", name: "Was der Zwilling selbst macht", macht: "Erledigt freigegebene Schritte. Du kannst widersprechen.", schluessel: ["zwilling:autopilot_1214"], ziel: { teil: '[data-motor-teil="autopilot"]' }, knopf: "Ansehen, was er gemacht hat" },
 ]);
+/** Ceux qui calculent sur demande : leur phrase vient de werte.js ; les autres disent un compte lu. */
+const AUF_FRAGE = Object.freeze(["ziel", "geht", "plan", "halt", "kosten"]);
 const WORT = Object.freeze({ laeuft: "läuft", bereit: "bereit", aus: "ausgeschaltet", gesperrt: "nur Geschäftsführung", ungelesen: "nicht gelesen" });
 
-export function motorenModell({ karte = null, stoerungen, autonomie, autopilot, folgen = null, ansichten = null } = {}, { profil = "" } = {}) {
+export function motorenModell({ karte = null, stoerungen, autonomie, autopilot, folgen = null, ansichten = null, werte = null } = {}, { profil = "" } = {}) {
   const K = obj(karte) ? karte : null, s = stoerungen && stoerungen.gelesen ? stoerungen : null;
   const eins = (n, ja, nein) => (n > 0 ? { an: true, text: ja } : { an: false, text: nein });
   const nF = folgen && Array.isArray(folgen.dossiers) && folgen.gelesen !== false && !folgen.simuliert ? folgen.dossiers.length : null, nL = s && s.laeuft && !s.nichtGelesen.some((x) => x.id === "dossiers") ? s.laeuft.length : null, nT = autopilot && autopilot.gelesen ? autopilot.taten.length : null, nG = autonomie && autonomie.summe ? autonomie.summe.ausgefuehrt : null;
@@ -34,8 +36,8 @@ export function motorenModell({ karte = null, stoerungen, autonomie, autopilot, 
   const zeilen = MOTOREN.map((m) => {
     const zu = (m.nur && !m.nur.includes(profil)) || (m.ziel.schirm && !(Array.isArray(ansichten) ? ansichten : []).includes(m.ziel.schirm));
     const zustand = zu ? "gesperrt" : m.schluessel.length && !K ? "ungelesen" : m.schluessel.length && !m.schluessel.some((k) => K[k] === "an") ? "aus" : jetzt[m.id] && jetzt[m.id].an ? "laeuft" : "bereit";
-    return { id: m.id, name: m.name, macht: m.macht, zustand, wort: WORT[zustand], gerade: !["laeuft", "bereit"].includes(zustand) || m.ziel.schirm ? null : jetzt[m.id] ? jetzt[m.id].text : "Rechnet, sobald du ihn öffnest.", ziel: ["laeuft", "bereit"].includes(zustand) ? m.ziel : null, knopf: m.knopf };
+    return { id: m.id, name: m.name, macht: m.macht, zustand, wort: WORT[zustand], gerade: !["laeuft", "bereit"].includes(zustand) ? null : jetzt[m.id] ? jetzt[m.id].text : !AUF_FRAGE.includes(m.id) ? "Noch keine Zahl: nicht gelesen." : werte ? werte[m.id] || "Noch keine Zahl: Dieser Plan lässt sich gerade nicht berechnen." : "Wird gerade gerechnet.", ziel: ["laeuft", "bereit"].includes(zustand) ? m.ziel : null, knopf: m.knopf };
   });
   const an = zeilen.filter((z) => z.ziel).length;
-  return { zeilen, satz: `${an} von ${zeilen.length} Motoren kannst du hier öffnen.` };
+  return { zeilen, satz: `${an} von ${zeilen.length} Motoren kannst du hier öffnen.`, quelle: werte && werte.um ? `Gerechnet um ${werte.um} Uhr mit einer Kopie des geladenen Wochenplans. Nichts wird geändert.` : null };
 }

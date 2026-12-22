@@ -65,6 +65,8 @@ const DEV = (d) => W(d, "import.meta.env.DEV");
 const KRISE_TOR = W("src/modules/v2/ansicht/V2Krise.jsx", ["if (!v2KriseAn()) return null;", "if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;"]);
 const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof echt !== \"function\") return an() ? { daten: null, echt: false, grund: \"Echte Daten nicht gelesen\" } : { daten: kopie(), echt: false, grund: null };");   // I160b : clé AN sans lecteur → null, jamais la copie
 
+const PLAN_1222 = W("src/modules/planspiel1215/host/plan1222/tor.js", "return an(PLAN_KONZEPT_SCHALTER) === true;");
+
 /** Le registre : datei → { klasse, wachen:[{ datei, muster }], warum }. */
 export const REGISTRE = Object.freeze({
   // ---- SICHTBAR : montrés en prod aujourd'hui (rapport §VISIBLE) — à sortir d'ici quand la zone propriétaire les corrige
@@ -119,6 +121,9 @@ export const REGISTRE = Object.freeze({
   "src/modules/demo/global.js": { klasse: "KEIN_FAKE", wachen: [], warum: "démo globale = photo du réel ; « Betrieb mit Testdaten » est un libellé de journal" },
   "src/modules/demo/neuerSpeicher.js": { klasse: "KEIN_FAKE", wachen: [], warum: "outillage" },
   "src/modules/demo/werksResetSicher.js": { klasse: "KEIN_FAKE", wachen: [], warum: "outillage" },
+  // PLAN 1222 (22.12, h93), derrière planspiel:plan_konzept_1222 : le mot seul, aucune donnée inventée
+  "src/modules/planspiel1215/host/plan1222/heute/stand.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "lit les signaux et les Abläufe du code ; docs/planspiel-1215/daten.json n'est cité que dans la note" },
+  "src/modules/planspiel1215/host/plan1222/profile/module.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "la liste des 73 modules ; « Beispieldaten » décrit le module maTabbarB2" },
 });
 
 const S = spur();

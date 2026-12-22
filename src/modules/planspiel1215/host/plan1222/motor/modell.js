@@ -23,7 +23,7 @@ export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } 
   const assistenten = assistentenModell(q.stand, { profilNamen: q.profilNamen });
   const anschluesse = anschluesseModell({ elemente: q.elemente, karte: q.karte });
   const autopilot = autopilotModell(q, { jetzt, autonomie });
-  const motoren = motorenModell({ karte: q.karte, stoerungen, autonomie, autopilot, folgen: q.folgen, ansichten: q.ansichten }, { profil });
+  const motoren = motorenModell({ karte: q.karte, stoerungen, autonomie, autopilot, folgen: q.folgen, ansichten: q.ansichten, werte: q.werte }, { profil });
   const ng = new Map([alarm, lauf, autonomie, stoerungen, organe, anschluesse, autopilot].flatMap((t) => t.nichtGelesen).map((x) => [x.id, x]));
   return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, autopilot, motoren, nichtGelesen: [...ng.values()] };
 }

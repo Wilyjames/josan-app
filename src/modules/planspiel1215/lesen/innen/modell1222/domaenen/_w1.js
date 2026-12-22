@@ -26,6 +26,7 @@ import { funktionsCode, normFunktion } from "../../../../../../lib/funktionen.js
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
+import { planBedingung, planStandVon, stundenHerkunft, vierDatenVon } from "./_planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222) : sans la source, rien ne change
 
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
@@ -225,6 +226,7 @@ export function schichtUrteil(K, s) {
       dazu("anwesend", weg.length ? `Abwesend: ${namenListe(weg)}` : unklar.length ? `Verfügbar: ${NG}` : "Verfügbar: alle", weg.length ? sperrt : unklar.length ? "ohne" : "ok", "Einsatzleitung");
       const dop = P.filter((p) => p.doppelt);
       if (dop.length) dazu("doppelt", `Doppelt eingeteilt: ${namenListe(dop)}, gleichzeitig auf ${[...new Set(dop.map((p) => p.doppelt))].join(", ")}`, sperrt, "Einsatzleitung");
+      const pl = planBedingung(K.q, s); if (pl) dazu("plan", pl.name, pl.zustand, "Einsatzleitung");
       const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null && p.abwesend !== true), Z = P.filter((p) => p.abwesend !== true || p.bestaetigt != null);   // qui est absent n'a rien à confirmer : ce n'est pas une lecture qui manque
       const warten = Z.length - nein.length - neu.length - ja.length - best0.length;
       dazu("bestaetigt", nein.length ? `Bestätigt: ${namenListe(nein)} hat abgelehnt` : !Z.length ? "Bestätigt: entfällt, alle sind abwesend" : warten || neu.length ? `Bestätigt: ${ja.length} von ${Z.length}${neu.length ? `, ${neu.length} nach einer Änderung neu zu bestätigen` : ""}`
@@ -254,13 +256,14 @@ export function schichtUrteil(K, s) {
   const stunden = tot || s.je == null || !koepfe ? null : rund(s.je * koepfe);
   const gesten = tot ? [] : schichtGesten(K, s, B);
   const ja = P.filter((p) => p.bestaetigt === "bestaetigt").length;
-  return {
+  const pst = tot ? null : planStandVon(K.q, s), her = tot ? null : stundenHerkunft(K.q, s, !!K.durchfuehrung), vier = vierDatenVon(K.q, s);
+  return { ...(vier ? { vierDaten: vier } : {}),
     zustand, grund, verantwortlich: tot || !schlimm ? null : schlimm.wer, bedingungen: B.map((b) => ({ id: b.id, name: b.name, zustand: b.zustand })), stunden, gesten, koepfe,
     frist: tot || !schlimm || s.vorbei ? null : datum(s.datum),
     fuenf: {
-      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`,
+      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.${pst ? ` Stand: ${pst.text}.` : ""}`,
       getan: P.length ? `${zahlWort(P.length, "Person", "Personen")} eingeteilt: ${namenListe(P)}. Bestätigt: ${K.bestaetigungen ? `${ja} von ${P.length}` : NG}.` : "Niemand ist eingeteilt.",
-      beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.`
+      beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.${her ? ` ${her}` : ""}`
         : `Bestätigungen in der App: ${K.bestaetigungen ? ja : NG}. Der Leistungsnachweis kommt nach der Schicht.`,
       fehlt: B.filter((b) => (b.zustand === "blockiert" || b.zustand === "offen") && !/^ersatz\d*$/.test(b.id)).map((b) => b.name).join(" · ") || (B.some((b) => b.zustand === "ohne") ? B.filter((b) => b.zustand === "ohne").map((b) => b.name).join(" · ") : "Nichts."),
       geste: gesteSatz(gesten),
@@ -296,6 +299,7 @@ function schichtGesten(K, s, B) {
     if (nichtOk("besetzt")) G.push(geste(K, "besetzen", s.personen.length ? "Fehlende Person einteilen" : "Schicht besetzen", { ...kasten, bereich: "plan" }));
     if (nichtOk("anwesend") || nichtOk("doppelt") || s.personen.some((p) => p.bestaetigt === "abgelehnt")) G.push(geste(K, "ersatz", "Ersatz einteilen", { ...kasten, bereich: "plan" }));
     if (nichtOk("uhrzeit")) G.push(geste(K, "uhrzeit", "Uhrzeit eintragen", { ...kasten, bereich: "plan" }));
+    if (z.get("plan") === "offen") G.push(geste(K, "plan_senden", "Plan senden", { view: "plan", montag: s.montag, bereich: "plan" }));   // P11 : la condition n'existe que sous sa clé
     if (z.get("bestaetigt") === "offen") G.push(geste(K, "bestaetigung", "Bestätigung nachfassen", { view: "unbest", montag: s.montag, bereich: "bestaetigung" }));
     if (nichtOk("einweisung")) G.push(geste(K, "einweisung", "Einweisung eintragen", { ...kasten, bereich: "plan" }));
   } else {
