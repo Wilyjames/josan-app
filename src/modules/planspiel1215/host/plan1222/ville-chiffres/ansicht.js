@@ -57,7 +57,7 @@ function fristInnen(M, nr, offen) {
   const f = M.fristen.find((x) => x.nr === nr); if (!f) return "";
   const da = Object.keys(STAND).filter((k) => f[k].minuten);
   const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
-  return h4("Wartet oder zu spät?") + (Z.length ? Z.join("") : satz("Nichts offen: alles, was fällig war, ist da.")) + hinweis(`Frist: ${f.regel}. Vorher heißt es „wartet“, erst danach „überfällig“.`);
+  return h4("Wartet oder zu spät?") + (Z.length ? Z.join("") : satz("Nichts offen: alles, was fällig war, ist da.")) + hinweis(`Frist: ${f.regel}. Vorher heißt es „wartet“, erst danach „überfällig“. Gezählt sind alle Schichten der Woche.`);
 }
 function fristSumme(M) { return M.fristen.reduce((a, f) => ({ spaet: a.spaet + f.ueberfaellig.minuten, warten: a.warten + f.wartet.minuten }), { spaet: 0, warten: 0 }); }
 

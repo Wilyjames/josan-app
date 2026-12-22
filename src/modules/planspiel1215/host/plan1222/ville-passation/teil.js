@@ -74,7 +74,7 @@ function stadtMalen() {
   const K = window.PL && window.PL.karte, welt = document.querySelector(".ps1215 .pl-svg .welt"); if (!K || !K.ORT || !welt) return;
   malen(welt, K, Z.modell ? [...Z.modell.passationen].sort((a, b) => RANG[a.phase] - RANG[b.phase]) : [], { name, oeffnen: hinein });
   wegMalen(welt, K, Z.weg, { name, oeffnen: hinein, zu: () => { Z.weg = null; stadtMalen(); } });
-  if (Z.welt !== welt) { if (Z.blick) Z.blick.disconnect(); Z.welt = welt; Z.blick = new MutationObserver(() => stellen(welt)); Z.blick.observe(welt, { attributes: true, attributeFilter: ["transform"] }); }
+  if (Z.welt !== welt) { if (Z.blick) Z.blick.disconnect(); if (Z.platzAb) Z.platzAb(); Z.welt = welt; Z.platzAb = K.nachStellen ? K.nachStellen(() => stellen(welt, K)) : null; Z.blick = new MutationObserver(() => stellen(welt, K)); Z.blick.observe(welt, { attributes: true, attributeFilter: ["transform"] }); }
 }
 function rechnen() {
   if (!Z.app || !Z.eigen || !document.querySelector(".ps1215 .pl")) return;

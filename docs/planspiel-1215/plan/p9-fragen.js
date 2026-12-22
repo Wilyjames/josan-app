@@ -36,7 +36,9 @@
   const josanVon = (ort, r, e) => { try { const J = T().josan; return J && J.an() ? J.fragen(ort, r.schichten, e) : []; } catch (er) { return []; } };   // T9 (planspiel:karte_josan_frage_1222) ; AUS : rien
   function antwort(id) {
     const ort = ortVon(id); if (!ort) return null;
-    const q = quellen(), r = T().fragen(ort, q); if (!r) return null;
+    const q = quellen(), P = PL.planStadt ? PL.planStadt() : null, f1222 = P && P.fiche && P.fiche[id]; if (f1222 && f1222.lage) q.lage = f1222.lage;   // PLAN 1222 : la gare répond avec l'état commun, comme son étiquette
+    if (P && K.schild) q.schild = K.schild(id);
+    const r = T().fragen(ort, q); if (!r) return null;
     const e = SCHICHT && q.engagement ? (q.engagement.engagements || []).find((x) => x.id === SCHICHT) : null;
     return { ort, q, r, s: e ? T().schicht(e) : null, engagement: q.engagement, josan: josanVon(ort, r, e) };
   }

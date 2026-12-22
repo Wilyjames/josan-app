@@ -103,7 +103,19 @@ export function schichtFragen(e) {
     licht: [...new Set(["g2", "g3", "g4", "g5", ...profile, ...bed.map((b) => b.ort)])], profile, schichten: [], weg };
 }
 
-function bahnhof(ort, q) {
+/** PLAN 1222 (q.lage, clé AN seulement) : mesure, écart et heures en jeu viennent de l'état commun — les mêmes mots que l'étiquette et la fiche ; causes et chemins restent ceux de la gare. */
+function mitLage(ort, r0, x) {
+  const r = x.wer && ort.nr !== 6 ? { ...r0, zustaendig: x.wer } : r0;   // un seul nom par responsable, celui de l'étiquette
+  const spiel = R1((zahl(x.verlust) || 0) + (zahl(x.offen) || 0)), wartet = zahl(x.wartet) || 0, alt = liste(r.fragen).map((f) => f.antwort), offen = spiel > 0 || wartet > 0;
+  const fehlt = [x.verlust ? `${std(x.verlust)} ${x.wort || "fehlen"}` : "", x.offen ? `${std(x.offen)} noch in der Frist` : "", wartet ? `${std(wartet)} warten auf die Erfassung` : ""].filter(Boolean).join(" · ") || (x.gelesen ? "nichts offen" : NG);
+  const e0 = ECRAN_GLIED[ort.nr], schritt = ort.nr === 6 ? alt[4] : offen ? `${r.zustaendig}: ${e0 ? e0[1].replace(/ öffnen$/, "") : "prüfen"}` : x.gelesen ? "Kein Schritt offen." : NG;
+  return { ...r, fragen: antworten([ort.nr === 6 ? alt[0] : `Ziel: ${x.ziel}`, x.gemessen, x.gelesen ? x.quelle || NG : wartet ? "noch nicht erfasst" : NG, fehlt, schritt]),
+    ursache: spiel > 0 ? (r.ursache === "keine" ? `Einzelne Ursache: ${NG}` : r.ursache) : wartet ? "noch nicht erfasst" : x.gelesen ? "keine" : NG,
+    stunden: x.gelesen ? std(spiel) : wartet ? std(wartet) : NG, frist: x.verlust ? "überfällig" : offen && !/^(überfällig|keine offene Frist)$/.test(r.frist) ? r.frist : x.offen || wartet ? "läuft noch" : x.gelesen ? "keine offene Frist" : NG,
+    wirkung: ort.nr === 6 ? r.wirkung : spiel > 0 ? r.wirkung === "Keine Stunde ist bedroht." ? `Bis zu ${std(spiel)} kommen am nächsten Bahnhof an.` : r.wirkung : wartet ? `${std(wartet)} zählen erst, wenn sie erfasst sind.` : x.gelesen ? "Keine Stunde ist bedroht." : `Wirkung in Stunden: ${NG}` };
+}
+function bahnhof(ort, q) { const r = bahnhofAlt(ort, q); return r && q.lage ? mitLage(ort, r, q.lage) : r; }
+function bahnhofAlt(ort, q) {
   const g = liste(q.engagement && q.engagement.glieder).find((x) => x.nr === ort.nr) || null;
   if (ort.nr === 6) return { fragen: antworten(["Lohn bleibt außen: hier nur sichtbar.", g && g.wert != null ? `${std(g.wert)} freigegeben (nur der Status)` : NG, g && g.quelle ? g.quelle : NG, g && g.ueberfaellig ? `${std(g.ueberfaellig)} noch nicht freigegeben` : g && g.wert != null ? "nichts überfällig" : NG, "Kein Schritt im Planspiel."]),
     ursache: NG, zustaendig: "Lohnbüro (nur Status)", frist: g && g.frist ? `fällig ab ${g.frist}` : "keine offene Frist", stunden: g && g.wert != null ? std(g.ueberfaellig) : NG, wirkung: "Lohn wird hier nie durchgespielt.", bedingungen: [], kette: [], pfeile: [], schichten: [], weg: null };
@@ -161,13 +173,20 @@ function leerAntwort(ort, wer, satz, glied) {
   return { fragen: antworten([NG, NG, NG, NG, NG]), hinweis: satz || "", ursache: NG, zustaendig: wer || NG, frist: NG, stunden: NG, wirkung: `Wirkung in Stunden: ${NG}`, bedingungen: [], kette: [], pfeile: [], schichten: [], weg: e0 ? { view: e0[0], text: e0[1], montag: null, objekt: null } : null };
 }
 
+/** PLAN 1222 (q.schild) : ce que l'étiquette du lieu dit d'ouvert est aussi dans la réponse ; la fiche ne dit plus « nichts offen » à côté de « 7 Fälle warten ». */
+function mitSchild(ort, q, r) {
+  const S = Array.isArray(q.schild) ? q.schild.filter((t) => typeof t === "string" && t) : [];
+  if (!r || !S.length || ort.art === "bahnhof" || ort.art === "baustelle" || ort.lohn) return r;
+  const alt = r.fragen.map((f) => f.antwort), rest = alt[3].split(" · ").filter((t) => !/^(nichts offen|kein offener Fall|nicht gelesen)$/.test(t) && !S.includes(t));
+  return { ...r, fragen: antworten([alt[0], alt[1], alt[2], [...S, ...rest].join(" · "), alt[4] === "Kein Schritt offen." || alt[4] === NG ? `${r.zustaendig}: offene Fälle prüfen` : alt[4]]), ursache: r.ursache === "keine" || r.ursache === NG ? S[0] : r.ursache };
+}
 /**
  * ort : { id, art: "bahnhof"|"baustelle"|"bedingung"|"gebaeude", nr?, key?, name, profil?, profilName?, offen?, bahnhoefe?, bedingungen?, lohn? }
  * q   : { engagement (host/karteFragen1222.js#karteEngagement : la semaine entière, les maillons du Leitstand ; ou null), dossiers: [{ id: "prof.X", name, nr, text, zustand }] | null, autopilot: bool|null }
  */
 export function karteFragen(ort, q = {}) {
   if (!ort || !ort.id) return null;
-  const r = ort.art === "bahnhof" ? bahnhof(ort, q) : ort.art === "baustelle" ? baustelle(ort, q) : ort.art === "bedingung" ? bedingung(ort, q) : gebaeude(ort, q);
+  const r = mitSchild(ort, q, ort.art === "bahnhof" ? bahnhof(ort, q) : ort.art === "baustelle" ? baustelle(ort, q) : ort.art === "bedingung" ? bedingung(ort, q) : gebaeude(ort, q));
   const nachbarn = ort.art === "bahnhof" ? [`g${ort.nr}`, ...(ort.halter || [])] : ort.art === "baustelle" ? ["g2", "g3", "g4", "g5", "prof.einsatzleiter"] : ort.art === "bedingung" ? [`prof.${ort.profil}`, "g4"] : [...(ort.bahnhoefe || []).map((n) => `g${n}`), ...liste(ort.bedingungen).map((b) => `bed.${b.key}`)];
   const licht = [...new Set([ort.id, ...nachbarn, ...r.bedingungen.map((b) => b.ort), ...r.kette])];
   return { art: ort.art, titel: ort.name, ...r, licht, profile: licht.filter((x) => /^prof\./.test(x)) };

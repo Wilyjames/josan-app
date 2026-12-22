@@ -24,9 +24,12 @@ export function engagementMitFristen(eng, M, { std, datumVon }) {
   if (!eng || !M || !Array.isArray(eng.glieder)) return eng;
   return { ...eng, glieder: eng.glieder.map((g) => {
     const f = M.fristen.find((x) => x.nr === g.nr); if (!f || g.nr === 2 || g.wert == null) return g;
-    const spaet = f.ueberfaellig.minuten, warten = f.wartet.minuten, naechste = f.wartet.liste[0], frist = naechste ? datumVon(naechste.faelligAm) : null, erst = g.satz.split(" · ")[0].replace(/(?<!Std)\.$/, "");
+    // le magasin est lu mais aucune heure n'est encore jugée : la gare dit « noch nicht erfasst » partout, sans valeur ni pourcentage (AU-5.2)
+    const z = M.stand.glieder[g.nr - 1], offenErfasst = z && z.messung.ist == null ? z.nichtErfasstStunden || 0 : 0;
+    if (offenErfasst) return { ...g, wert: null, zaehler: null, nenner: null, anteil: null, art: "wartet", nichtErfasst: offenErfasst, ueberfaellig: f.ueberfaellig.minuten / 60, offen: offenErfasst, frist: f.wartet.liste[0] ? datumVon(f.wartet.liste[0].faelligAm) : null, farbe: "gelb", satz: `${g.name}: noch nicht erfasst · ${std(offenErfasst * 60)} warten.` };
+    const spaet = f.ueberfaellig.minuten, warten = f.wartet.minuten, naechste = f.wartet.liste[0], frist = naechste ? datumVon(naechste.faelligAm) : null, erst = g.satz.split(" · ")[0].replace(/(Std)?\.$/, (m, s) => (s ? m : ""));
     const rot = spaet > 0, gelb = !rot && (f.wartet.gezaehlt > 0 || f.korrektur.minuten > 0 || g.art === "wartet");
-    const satz = [erst, ...(g.anteil != null ? [`${String(g.anteil).replace(".", ",")} % des Bahnhofs davor`] : []), ...(warten ? [`${std(warten)} warten, Frist noch nicht erreicht`] : []), ...(f.korrektur.minuten ? [`${std(f.korrektur.minuten)} brauchen eine Korrektur`] : []),
+    const satz = [erst, ...(g.anteil != null ? [`${String(g.anteil).replace(".", ",")} % des Bahnhofs davor`] : []), ...(warten ? [`${std(warten)} der Woche warten, Frist noch nicht erreicht`] : []), ...(f.korrektur.minuten ? [`${std(f.korrektur.minuten)} brauchen eine Korrektur`] : []),
       ...(rot ? [`${std(spaet)} überfällig · zuständig: ${g.wer}`] : [])].join(" · ").replace(/\.$/, "");
     return { ...g, ueberfaellig: spaet / 60, offen: warten / 60, frist, farbe: rot ? "rot" : gelb ? "gelb" : "gruen", satz: `${satz}.` };
   }) };

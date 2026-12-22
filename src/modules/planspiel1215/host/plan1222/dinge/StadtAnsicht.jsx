@@ -55,9 +55,10 @@ export function StadtBaustelle({ stadt, id }) {
 
 function OrtInnen({ graph, k, ort }) {
   const [max, setMax] = useState(6), l = useMemo(() => dingeAmOrt(graph, ort), [graph, ort]);
-  if (!l || graph.welt.gelesen.plan === false) return <p className="psd-satz">Wochenplan: {NG}.</p>;
+  if (!l || graph.welt.gelesen.plan === false) return <p className="psd-satz">{graph.welt.kw == null ? "Wochenplan wird gelesen …" : `Wochenplan: ${NG}.`}</p>;   // ni semaine ni jour connus : l'app lit encore, ce n'est pas un échec
   const gl = /^g([2-5])$/.exec(ort), z = gl ? zahlAmGlied(graph, Number(gl[1])) : null, teil = (x, wort) => (x.n ? `${anzahl(x.n, "Einsatz", "Einsätze")} (${std(x.stunden)}) ${wort}` : null);
-  const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || "nichts verloren, nichts offen", teil(z.danach, "hängen noch")] : null;
+  const eigen = gl && k.stand && Array.isArray(k.stand.glieder) ? k.stand.glieder.find((x) => x.nr === Number(gl[1])) : null, wartet = !!(eigen && eigen.nichtErfasstStunden);   // le même mot que l'étiquette de la gare
+  const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${wartet ? "noch nicht erfasst" : NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || "nichts verloren, nichts offen", teil(z.danach, "hängen noch")] : null;
   if (!l.length) return <p className="psd-satz">{graph.welt.kw}: hier wartet keine Schicht.</p>;
   return <>{satz ? <p className="psd-satz">{!z.gelesen ? "" : z.text ? `Wie am Bahnhof, ${z.text}: ` : `${graph.welt.kw}: `}{satz[0]}.{satz[1] ? ` Danach in dieser Woche: ${satz[1]}.` : ""}</p>
     : <p className="psd-satz">Im Plan der ganzen Woche: {anzahl(l.length, "Schicht", "Schichten")} mit {std(l.reduce((n, x) => n + Math.round((x.stunden || 0) * 60), 0) / 60)} nicht in Ordnung.{/^bed/.test(ort) ? " Oben an der Brücke zählen nur gemeldete Fälle." : ""}</p>}

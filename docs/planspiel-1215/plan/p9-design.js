@@ -56,6 +56,7 @@
       messen();
     };
     folgen();
+    let ruht = null; window.addEventListener("scroll", () => { clearTimeout(ruht); ruht = setTimeout(() => { if (pl.isConnected) decken(); }, 160); }, { passive: true });   // la page défile sous ce qui flotte (bouton de l'assistant) : les étiquettes s'écartent de nouveau
   };
   PL.designMessen = messen; PL.designDecken = decken;
 })();

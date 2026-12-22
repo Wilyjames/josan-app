@@ -25,7 +25,7 @@ export function malen(welt, karte, passationen, { name, oeffnen }) {
     const G = el("g", { class: `vp-lien vp-${p.phase}`, "data-vp": p.id, role: "button", tabindex: "0", "aria-label": `${name(p.von)}: ${z1}, ${z2}` }, g);
     const auf = (e) => { e.preventDefault(); e.stopPropagation(); oeffnen(`prof.${p.von}`); };
     G.addEventListener("click", auf); G.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") auf(e); });
-    let mx = a.x, my = a.y - 150;
+    let mx = a.x, my = a.y - 150, punkte = [[0, 0], [0, 60], [0, -60], [120, 0], [-120, 0]].map(([dx, dy]) => ({ x: mx + dx, y: my + dy }));
     if (b) {
       const [von, nach] = p.phase === "zurueck" ? [b, a] : [a, b], cx = (von.x + nach.x) / 2, cy = (von.y + nach.y) / 2 - Math.min(190, Math.hypot(nach.x - von.x, nach.y - von.y) * 0.4);
       const y0 = von.y - 26, y1 = nach.y - 26, l = Math.hypot(nach.x - cx, y1 - cy) || 1, ux = (nach.x - cx) / l, uy = (y1 - cy) / l, d = `M${f1(von.x)} ${f1(y0)}Q${f1(cx)} ${f1(cy)} ${f1(nach.x - ux * 12)} ${f1(y1 - uy * 12)}`;
@@ -33,8 +33,10 @@ export function malen(welt, karte, passationen, { name, oeffnen }) {
       el("path", { d, fill: "none", stroke: f, "stroke-width": 4, "stroke-linecap": "round", ...(p.phase === "geplant" ? { "stroke-dasharray": "10 9" } : {}) }, G);
       el("path", { d: `M${f1(nach.x)} ${f1(y1)}L${f1(nach.x - ux * 18 - uy * 8)} ${f1(y1 - uy * 18 + ux * 8)}L${f1(nach.x - ux * 18 + uy * 8)} ${f1(y1 - uy * 18 - ux * 8)}z`, fill: f }, G);
       mx = (von.x + 2 * cx + nach.x) / 4; my = (y0 + 2 * cy + y1) / 4;
+      punkte = [0, -70, 70, -140, 140].flatMap((dy) => [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].map((t) => ({ x: (1 - t) ** 2 * von.x + 2 * t * (1 - t) * cx + t * t * nach.x, y: (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1 + dy })));
     }
     const S = el("g", { class: "vp-schild", "data-x": f1(mx), "data-y": f1(my) }, G), w = Math.max(z1.length * 7.4, z2.length * 6.8) + 24;
+    S.punkte = punkte; S.masse = [w, 44]; el("title", {}, G).textContent = `${name(p.von)}: ${z1} · ${z2}`;
     // la ville prend le pointeur pour glisser et choisir : sur l'écriteau, le clic est à lui
     for (const n of ["pointerdown", "pointerup"]) S.addEventListener(n, (e) => e.stopPropagation());
     el("rect", { x: f1(-w / 2), y: -22, width: f1(w), height: 44, rx: 10, fill: "#0A1823", stroke: f, "stroke-width": 1.6 }, S);
@@ -42,14 +44,17 @@ export function malen(welt, karte, passationen, { name, oeffnen }) {
     el("text", { x: 0, y: 13, "text-anchor": "middle", "font-size": 12, fill: p.warnungen.length ? "#FFD08A" : "#C6D6E2" }, S).textContent = z2;
     n += 1;
   }
-  if (n) { welt.appendChild(g); stellen(welt); }
+  if (n) { welt.insertBefore(g, welt.querySelector(":scope > .chips")); stellen(welt, karte); }   // sous les étiquettes : un trait ne barre jamais un nom
   return n;
 }
 /** Les écriteaux gardent leur taille à l'écran (même règle que les liens de la ville : au plus 2,4 fois). */
-export function stellen(welt) {
+export function stellen(welt, karte = null) {
   const m = /scale\(([\d.]+)/.exec(welt.getAttribute("transform") || "") || /matrix\(([\d.]+)/.exec(welt.getAttribute("transform") || ""), k = m ? Number(m[1]) : 1;
   const s = Math.max(1, Math.min(2.4, 0.8 / (k || 1)));
-  welt.querySelectorAll(":scope > .vp-ebene .vp-schild, :scope > .vp-weg-ebene .vp-schild").forEach((x) => x.setAttribute("transform", `translate(${x.dataset.x} ${x.dataset.y}) scale(${s.toFixed(3)})`));
+  const belegt = [];   // PLAN 1222 : l'écriteau prend une place libre le long de son trait ; sans place, le trait seul (son texte au survol et au lecteur d'écran)
+  welt.querySelectorAll(":scope > .vp-ebene .vp-schild, :scope > .vp-weg-ebene .vp-schild").forEach((x) => { const frei = karte && karte.planPlatz && x.punkte ? karte.planPlatz(x.punkte, ...x.masse, belegt) : undefined;
+    if (frei) belegt.push(frei.kasten); x.style.display = frei === null ? "none" : "";
+    x.setAttribute("transform", frei ? `translate(${f1(frei.x)} ${f1(frei.y)}) scale(${frei.skal.toFixed(3)})` : `translate(${x.dataset.x} ${x.dataset.y}) scale(${s.toFixed(3)})`); });
 }
 
 const WEG = { erledigt: "#7FF0CC", offen: "#C9B8FF", hakt: "#FF8A66", wartet: "#FFD08A", spaeter: "#7D95A6" };
@@ -75,5 +80,5 @@ export function wegMalen(welt, karte, d, { name, oeffnen, zu }) {
   if (!erst) return 0;
   const t = `${d.name.length > 34 ? `${d.name.slice(0, 33)}…` : d.name}  ✕`, w = t.length * 7.4 + 24, S = el("g", { class: "vp-schild", "data-x": f1(erst.x), "data-y": f1(erst.y - 84), role: "button", tabindex: "0", "aria-label": `Weg ausblenden: ${d.name}`, "data-vp-weg-zu": "" }, g);
   el("rect", { x: f1(-w / 2), y: -16, width: f1(w), height: 32, rx: 10, fill: "#F2F7FA" }, S); el("text", { x: 0, y: 5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#0A1823" }, S).textContent = t; klick(S, zu);
-  welt.appendChild(g); stellen(welt); return je.size;
+  welt.appendChild(g); stellen(welt, karte); return je.size;
 }

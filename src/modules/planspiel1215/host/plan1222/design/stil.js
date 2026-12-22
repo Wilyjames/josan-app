@@ -25,6 +25,6 @@ export function designSetzen({ an = plan1222An, dok = typeof document !== "undef
   if (!aktiv) { if (da) da.remove(); return false; }
   const s = da || dok.createElement("style");
   if (!da) { s.id = STIL_ID; s.textContent = PLAN_DESIGN_CSS; }
-  dok.head.appendChild(s);   // toujours après la feuille de la ville et de la finition
+  if (dok.head.lastElementChild !== s) dok.head.appendChild(s);   // toujours après la feuille de la ville et de la finition ; déjà la dernière : on n'y touche pas (la reposer fait recalculer toute la page)
   return true;
 }

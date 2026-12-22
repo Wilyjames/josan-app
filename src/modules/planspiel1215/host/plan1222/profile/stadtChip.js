@@ -3,6 +3,7 @@
 //  à l'arrivée on voit la ville entière, rien ne la recouvre) ; et les ponts des conditions, qui ne disent « frei » que si c'est prouvé. PUR.
 //  Complète app.planStadt() (bild/stadt.js) sans rien y recalculer : { chips, bed, fiche, kette }.
 // ============================================================
+import { BED_KURZ } from "../bild/stadt.js";
 import { BEDINGUNGEN } from "./daten.js";
 import { grundVon, kopfVon } from "./schirme.js";
 
@@ -32,7 +33,7 @@ export function stadtMit(basis, { mein = null, schirm = null } = {}) {
     const id = `bed.${b.key}`, alt = chips[id], l = schirm.anPlatz(id), q = schirm.quelle(id); if (!alt || !q) continue;
     if (alt.art === "rot") continue;   // la file a déjà un cas, en heures : elle reste
     const n = l.length, wort = `${n} ${n === 1 ? "Fall" : "Fälle"}`, grund = grundVon(q);
-    if (n) { chips[id] = { ...alt, zeilen: [[`${wort} offen`, "z-gelb"], [kurz(kopfVon(l[0]), LANG), "z-leise"]], kurz: `${alt.name} · ${wort}`, knapp: wort, art: "rot", farbe: "#FFB547" }; bed[id] = { offen: n }; }
+    if (n) { chips[id] = { ...alt, zeilen: [[`${wort} offen`, "z-gelb"], [kurz(kopfVon(l[0]), LANG), "z-leise"]], kurz: `${BED_KURZ[b.key] || alt.name} · ${wort}`, knapp: BED_KURZ[b.key] || alt.name, art: "rot", farbe: "#FFB547" }; bed[id] = { offen: n }; }
     else if (grund) { const { farbe, ...rest } = alt; chips[id] = { ...rest, zeilen: [[q.zustand === "teil" ? "nicht ganz gelesen" : "nicht gelesen", "z-leer"]], kurz: "", art: "" }; void farbe; bed[id] = null; }
     if ((n || grund) && fiche[id]) fiche[id] = { ...fiche[id], kreis: { ...fiche[id].kreis, gemessen: n ? `${wort} offen · ${q.name}` : `nicht gelesen (${grund})`, abstand: n ? `${wort} zu viel` : null }, zeilen: [["Offene Fälle", n ? String(n) : "nicht gelesen"], ...l.slice(0, 3).map((x) => ["Grund", x.titel])] };
   }

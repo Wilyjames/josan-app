@@ -241,10 +241,10 @@
     }
     function frageMalen() {
       if (!FRAGE) { frageEl.innerHTML = ""; delete frageEl.dataset.f; { const WS = window.PL_APP && window.PL_APP.wennSim; if (WS) WS.montieren(null); } return; }
-      const alt = frageEl.querySelector(".pl-blatt-i"), st = alt ? alt.scrollTop : 0, gleich = frageEl.dataset.f === FRAGE;
+      const alt = frageEl.querySelector(".pl-blatt-i"), st = alt ? alt.scrollTop : 0, gleich = frageEl.dataset.f === FRAGE, zuHat = gleich && wurzel.hasAttribute("data-plan1222") && document.activeElement === frageEl.querySelector(".pl-zu");
       const [titel, unter, inhalt] = (PL.app && PL.app.an() && PL.app.frage(FRAGE)) || (FRAGE === "ueberblick" ? ueberblick() : FRAGE === "laeuft" ? laeuftF() : FRAGE === "platz" ? platzF() : FRAGE === "wenn" ? wennF() : stellenF());
       frageEl.dataset.f = FRAGE; frageEl.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">${esc(unter)}</span><h2>${esc(titel)}</h2></div><button class="pl-zu" data-fzu="1" aria-label="Schließen">×</button></header><div class="pl-blatt-i" tabindex="0">${inhalt}</div>`;
-      if (gleich) frageEl.querySelector(".pl-blatt-i").scrollTop = st;
+      if (gleich) frageEl.querySelector(".pl-blatt-i").scrollTop = st; if (zuHat) frageEl.querySelector(".pl-zu").focus({ preventScroll: true });   // une relecture ne prend pas le focus
       if (PL.sauber) PL.sauber(frageEl);   // dans l'app : les mots de la ville, avant toute lecture
       if (PL.app && PL.app.an() && !PL.app.frage(FRAGE)) PL.app.textOhneZahl(frageEl);   // un panneau de la maquette, dans l'app : sans quantité non lue
 
@@ -380,6 +380,17 @@
     K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
+    // PLAN 1222 (AU-11.2) : au clavier, le focus ne tombe jamais sur la page. Une fiche s'ouvre : son « Schließen » ; elle se ferme : la touche d'où l'on vient.
+    let HER = null;
+    wurzel.addEventListener("focusin", (e) => { const t = e.target; if (seite.contains(t) || decke.contains(t)) return; const d = [...t.attributes].find((a) => /^data-/.test(a.name)); HER = { el: t, wahl: d ? `${t.tagName.toLowerCase()}${t.classList.contains("o") ? ".o" : ""}[${d.name}="${CSS.escape(d.value)}"]` : null }; });
+    document.addEventListener("keydown", (e) => {
+      if (!wurzel.hasAttribute("data-plan1222") || !/^(Enter| |Escape)$/.test(e.key) || !wurzel.isConnected || !(wurzel.contains(e.target) || e.target === document.body)) return;
+      const zu = e.key === "Escape"; let t = 0;   // un téléphone lent ouvre ou ferme le panneau bien après la touche : on regarde l'écran, 34 fois au plus (jamais l'horloge : une page figée la ferait passer d'un coup)
+      const setzen = () => setTimeout(() => { const a = document.activeElement; t += 1; if ((a && a !== document.body) || t > 34 || !wurzel.isConnected || INNEN_EL || !decke.hidden) return;
+        const z = seite.hidden ? null : [...seite.querySelectorAll(".pl-zu")].find((n) => n.getClientRects().length), n = z && (!zu || t > 6) ? z : !z && (zu || t > 26) ? HER && (HER.el.isConnected ? HER.el : HER.wahl && wurzel.querySelector(HER.wahl)) : null;
+        if (n && n.focus) n.focus({ preventScroll: true }); if (document.activeElement === document.body) setzen(); }, 90);
+      setzen();
+    }, true);
     document.addEventListener("keydown", (e) => {
       if (!wurzel.isConnected || INNEN_EL) return;   // dans l'app : la page n'est pas affichée ; INTÉRIEURS 1218 : la couche a ses touches
       if (e.key === "Escape") { if (!decke.hidden) { deckeZu(); e.preventDefault(); return; } if (S.aktiv()) { S.ende(); e.preventDefault(); return; } if (offenKarte()) { B.schliessen(); e.preventDefault(); return; } if (FRAGE) { frage(null); e.preventDefault(); } return; }

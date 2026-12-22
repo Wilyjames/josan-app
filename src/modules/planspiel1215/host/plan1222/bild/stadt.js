@@ -7,7 +7,7 @@
 //      fiche: { <id>: { kreis { ziel, gemessen, abstand }, zeilen [[mot, valeur]], ersetzt [mots de la fiche d'hier] } }
 //  Pas lu = « nicht gelesen », jamais 0. Rien n'est recalculé ici : modell.js lit, ce fichier écrit les mots.
 // ============================================================
-import { szeneModell, std, wert, uhr, NICHT } from "./modell.js";
+import { szeneModell, std, wert, uhr, NICHT, PROFIL_NAME } from "./modell.js";
 
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
@@ -28,11 +28,14 @@ function bahnhof(g, tage = null) {
   return { name: g.label, zeilen: Z, kurz: verlust ? minus(verlust) : ist != null ? std(ist) : "", art: g.engpass ? "eng" : verlust ? "rot" : ist != null ? "wert" : "" };
 }
 
+/** Le nom court d'une condition : une étiquette raccourcie garde toujours un nom, jamais « 63 Fälle » tout seul (AU-4.1). */
+export const BED_KURZ = Object.freeze({ person_regel: "Person", einweisung: "Einweisung", fahrzeug: "Fahrzeug", fahrt: "Fahrt", unterkunft: "Unterkunft", material: "Material", kraftstoff: "Kraftstoff", system: "System" });
+
 function bruecke(b) {
   const ist = b.gelesen ? zahl(b.messung.ist) : null, inStunden = b.messung.einheit === "h";
   if (ist == null) return { name: b.label, zeilen: [[NICHT, "z-leer"]], kurz: "", art: "" };
   if (ist > 0) { const wert = inStunden ? std(ist) : `${F.format(ist)} ${ist === 1 ? "Fall" : "Fälle"}`;
-    return { name: b.label, zeilen: [[inStunden ? `${wert} blockiert` : `${wert} offen`, "z-gelb"]], kurz: `${b.label} · ${wert}`, knapp: wert, art: "rot" }; }
+    return { name: b.label, zeilen: [[inStunden ? `${wert} blockiert` : `${wert} offen`, "z-gelb"]], kurz: `${BED_KURZ[b.key] || b.label} · ${wert}`, knapp: BED_KURZ[b.key] || b.label, art: "rot" }; }
   if (b.faelle) return { name: b.label, zeilen: [[`${b.faelle} ${b.faelle === 1 ? "Fall" : "Fälle"} offen`, "z-gelb"]], kurz: "", art: "rot" };
   return { name: b.label, zeilen: [["frei", "z-ok"]], kurz: "", art: "" };
 }
@@ -70,6 +73,8 @@ function stadtBauen(stand) {
     chips[g.id] = bahnhof(g, stand.fenster ? stand.fenster.text : null);
     fiche[g.id] = ficheVon(g, [["Hier verloren", verlust == null ? NICHT : verlust ? std(verlust) : "nichts"], ...(offen ? [["Noch offen", std(offen)]] : []), ...(g.engpass ? [["Hier hakt es", (stand.engpass && stand.engpass.satz) || "die größte Lücke der Woche"]] : []),
       ...(ursachen || []).map((u) => ["Grund", `${u.text}${zahl(u.stunden) ? ` · ${std(u.stunden)}` : ""}`])]);
+    // les « Fünf Fragen » (lesen/karteFragen1222.js) répondent avec ces mêmes mots : un seul état par gare
+    fiche[g.id].lage = { wer: PROFIL_NAME[g.profil] || null, ziel: fiche[g.id].kreis.ziel, gemessen: fiche[g.id].kreis.gemessen, gelesen: zahl(g.messung && g.messung.ist) != null, quelle: (g.messung && g.messung.istQuelle) || null, verlust: verlust || 0, wort: "verloren", offen: offen || 0, wartet: (zahl(g.messung && g.messung.ist) == null && zahl(g.nichtErfasstStunden)) || 0 };
   }
   for (const b of M.bedingungen) { chips[b.id] = bruecke(b); chips[b.id] = { ...chips[b.id], marke: { b: "schranke" }, ...(b.gelesen ? { farbe: chips[b.id].art ? GELB : MINT } : {}) }; bed[b.id] = b.gelesen ? { offen: zahl(b.faelle) || (b.messung.ist > 0 ? 1 : 0) } : null; }
   for (const b of M.bedingungen) fiche[b.id] = ficheVon(b, [["Offene Fälle", b.faelle == null ? NICHT : String(b.faelle)], ...(b.schichten.length ? [["Blockierte Schichten", String(b.schichten.length)]] : [])]);

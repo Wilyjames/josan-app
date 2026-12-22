@@ -115,7 +115,7 @@ export const BAUTEILE_CSS = `
 /* ---- le clavier et le calme ---- */
 :is(.psd-knopf.psd-knopf,.psd-zeile.psd-zeile,.psd-reiter>[role="tab"],.psd-blatt-inhalt):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 :is(.psd-zeile.psd-zeile,.psd-reiter>[role="tab"]):focus-visible{outline-offset:-.125rem}
-@media (max-width:30rem){.psd-werte{grid-template-columns:minmax(0,1fr);gap:0}.psd-werte dd+dt{margin-top:var(--psd-a2)}.psd-blatt-fuss .psd-knopf.psd-knopf[data-art="haupt"]{flex:1 1 100%}}
+@media (max-width:30rem){.psd-zeile-wert{max-width:9rem;white-space:normal;text-align:end;overflow-wrap:break-word}.psd-werte{grid-template-columns:minmax(0,1fr);gap:0}.psd-werte dd+dt{margin-top:var(--psd-a2)}.psd-blatt-fuss .psd-knopf.psd-knopf[data-art="haupt"]{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.psd-knopf.psd-knopf{transition:none}.psd-laden::before{animation:none}}
 @media (forced-colors:active){.psd-zeichen{background:CanvasText}.psd-balken>i{background:Highlight}}
 `;

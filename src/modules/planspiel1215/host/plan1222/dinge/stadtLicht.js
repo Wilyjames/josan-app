@@ -7,7 +7,7 @@ const NS = "http://www.w3.org/2000/svg", f = (n) => Math.round(n * 10) / 10;
 const el = (n, a, eltern) => { const x = document.createElementNS(NS, n); for (const [k, v] of Object.entries(a)) x.setAttribute(k, v); eltern.appendChild(x); return x; };
 
 export function lichtMaler(K) {
-  let plan = null;
+  let plan = null, ab = null;   // ab : les textes des traits reprennent une place libre quand la ville replace ses étiquettes
   const punkt = (id) => { const h = K.haus(id); if (h && /^bau\./.test(id)) return { x: h.x, y: h.y - h.h * 0.6 }; const p = K.wo(id); return p ? { x: p.x, y: p.y - p.h * 0.2 } : null; };
   const alteWeg = () => { const s = K.svg(); if (s) s.querySelectorAll(".pdg-bezug").forEach((n) => n.remove()); };
   function malen() {
@@ -23,7 +23,9 @@ export function lichtMaler(K) {
       if (z.text && z.zustand === "rot") schilder.push({ x: 0.25 * p.x + 0.5 * mx + 0.25 * q.x, y: 0.25 * p.y + 0.5 * my + 0.25 * q.y, t: z.text });
     }
     // au plus une étiquette par endroit : jamais deux textes l'un sur l'autre
-    const belegt = []; for (const s0 of schilder.reverse()) { const w = s0.t.length * 9 * skal, h = 22 * skal; if (belegt.some((r) => Math.abs(r.x - s0.x) < (r.w + w) / 2 && Math.abs(r.y - s0.y) < h)) continue; belegt.push({ x: s0.x, y: s0.y, w }); el("text", { transform: `translate(${f(s0.x)} ${f(s0.y)}) scale(${skal.toFixed(2)})` }, g).textContent = s0.t; }
+    const belegt = [], plan1222 = typeof K.planPlatz === "function" && K.nachStellen; if (plan1222 && !ab) ab = K.nachStellen(() => { if (plan) malen(); });
+    for (const s0 of schilder.reverse()) { if (plan1222) { const q = K.planPlatz([0, -26, 26, -52, 52].map((dy) => ({ x: s0.x, y: s0.y + dy * skal })), s0.t.length * 9, 22, belegt); if (!q) continue; belegt.push(q.kasten); el("text", { transform: `translate(${f(q.x)} ${f(q.y + 5 * q.skal)}) scale(${q.skal.toFixed(2)})` }, g).textContent = s0.t; continue; }
+      const w = s0.t.length * 9 * skal, h = 22 * skal; if (belegt.some((r) => Math.abs(r.x - s0.x) < (r.w + w) / 2 && Math.abs(r.y - s0.y) < h)) continue; belegt.push({ x: s0.x, y: s0.y, w }); el("text", { transform: `translate(${f(s0.x)} ${f(s0.y)}) scale(${skal.toFixed(2)})` }, g).textContent = s0.t; }
     return n;
   }
   return { setzen(p) { plan = p; return malen(); }, malen, plan: () => plan };
