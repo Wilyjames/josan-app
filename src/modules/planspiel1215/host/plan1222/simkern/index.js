@@ -9,13 +9,15 @@ import { berlinMinuten } from "../../../../v2/kern/zeit.js";
 import { SIMKERN_VERTRAG, EREIGNIS } from "./_vertrag.js";
 import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
 import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
-import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon } from "./lage.js";
+import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon, nettoMinuten } from "./lage.js";
 import { verlustJeGlied, ketteBauen, bedingungenBauen, profileBauen, markenBauen, vorzeichen } from "./wirkung.js";
 import { optionLesen, nacharbeit, optionTitel } from "./optionen.js";
-import { segmentWort, stundenText } from "./worte.js";
+import { segmentWort, stundenText, satzRein } from "./worte.js";
 
 export { EREIGNIS, FELDER, pflichtFelder, SIMKERN_VERTRAG } from "./_vertrag.js";
 export { SIGNALE } from "./signale.js";
+export { signalVerzeichnis } from "./signale117.js";
+export { ablaufVerzeichnis } from "./ablaeufe.js";
 
 const SCHNITT = {   // les causes que seul le moteur OPTIMUM voit : le conducteur du groupe, la maison
   FAHRER_WEG: { glied: 4, grund: { code: "FAHRER_WEG", text: "Der Fahrer der Fahrgemeinschaft fällt aus", bedingung: "fahrt" } },
@@ -27,7 +29,7 @@ const nichts = (grund, mehr = {}) => ({ vertrag: SIMKERN_VERTRAG, schreibt: fals
 export function rechnen(eingang, ereignisse = [], opt = {}) {
   const E = eingang || {}, heute = E.heute;
   if (!istIsoTag(heute)) return nichts("Der heutige Tag fehlt.");
-  const { gut, abgelehnt } = ereignissePruefen(ereignisse, { heute });
+  const { gut, abgelehnt } = ereignissePruefen(ereignisse, { heute, katalog: E.katalog });
   const jetzt = Number.isInteger(E.jetzt) ? E.jetzt : berlinMinuten(heute, "00:00");
   const tage = fensterTage(gut, heute); if (istIsoTag(opt.bis) && opt.bis > tage.bis) tage.bis = opt.bis;
   const montage = wochenZwischen(tage.von, tage.bis);
@@ -116,7 +118,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     const wahl = new Map(o ? o.wahl.filter((x) => x.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x]) : []);
     const S = schichtenLesen(welt, { geplant });
     for (const [id, x] of wahl) { const s = S.get(id); if (!s || s.zustand === "offen") continue;
-      const spaet = Math.max(0, x.beginn - x.segment.von) * plaetzeVon({ posten: (A.welt.engagements.find((e) => e.engagementId === id) || {}).posten });
+      const spaet = Math.max(0, nettoMinuten(x.segment) - nettoMinuten({ von: Math.max(x.beginn, x.segment.von), bis: x.segment.bis })) * plaetzeVon({ posten: (A.welt.engagements.find((e) => e.engagementId === id) || {}).posten });
       S.set(id, { ...s, zustand: x.zustand === "bereit" ? s.zustand : "zu_bestaetigen", ...(spaet ? { minutenOffen: Math.min(s.minuten, spaet), glied: 4 } : {}) }); }
     const danach = zuschnitt(S, { gerettet: new Set(wahl.keys()), nachgearbeitet: true }), je = new Map(danach.map((s) => [s.id, s]));
     let gerettet = 0, sicher = 0;
@@ -126,10 +128,22 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     return { id: `option-${rang}`, rang, titel: o ? [optionTitel(o), nachB ? "Nacharbeiten" : ""].filter(Boolean).join(", ") : "Nacharbeiten",
       satz: gerettet > 0 ? `${stundenText(gerettet)} gerettet, davon ${stundenText(sicher)} sicher und ${stundenText(gerettet - sicher)} noch zu bestätigen.` : "Rettet keine Stunde.",
       minutenGerettet: gerettet, minutenSicher: sicher, minutenOffen: lage.minutenOffen, woche: danach.map(wocheZeile), stunden: { gerettet: stundenText(gerettet), sicher: stundenText(sicher), offen: stundenText(lage.minutenOffen) }, lage,
-      effekte: t.effekte, schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, warum: o ? o.warum.map((x) => x.text) : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
+      effekte: effekteNetto(t.effekte, o, nach, danach, E.huellen), schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, _o: o, warum: o ? [] : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
   };
   const roh = K.optionen.length ? K.optionen.map((o, i) => optionBauen(o, i + 1)) : nachB ? [optionBauen(null, 1)] : [];
   const optionen = roh.filter((o) => o.minutenGerettet > 0).map((o, i) => ({ ...o, rang: i + 1, id: `option-${i + 1}` }));
+    // le pourquoi : les heures d'ici (sans Pause), puis le critère qui a séparé deux options quand ce n'est pas une affaire d'heures
+  optionen.forEach((o, i) => {
+    const x = o._o, b = optionen[i === 0 ? 1 : 0]; delete o._o; if (!x) return;
+    o.warum = [`${stundenText(o.minutenGerettet)} werden frei${o.minutenOffen ? `; ${stundenText(o.minutenOffen)} bleiben offen` : ""}.`];
+    if (o.minutenGerettet > o.minutenSicher) o.warum.push(`Davon ${stundenText(o.minutenGerettet - o.minutenSicher)} erst nach Bestätigung.`);
+    if (!b) return;
+    const wer = i === 0 ? "Option 2" : "Option 1", m = o.minutenGerettet - b.minutenGerettet, s = o.minutenSicher - b.minutenSicher;
+    if (m) o.warum.push(`Gegen ${wer}: ${stundenText(Math.abs(m))} ${m > 0 ? "mehr" : "weniger"} gerettet.`);
+    else if (s) o.warum.push(`Gegen ${wer}: ${stundenText(Math.abs(s))} ${s > 0 ? "mehr" : "weniger"} sicher.`);
+    else o.warum.push(...x.warum.filter((w) => /^(VERGLEICH_|GLEICHWERTIG)/.test(w.code) && !/_(geschuetztVerloren|verloren|bedingt)$/.test(w.code)).map((w) => `${w.text}.`));
+    o.warum = o.warum.map(satzRein);
+  });
   const summe = kette.reduce((n, g) => n + g.minuten, 0);
   const unfall = wirksam.find((e) => e.art === EREIGNIS.unfall);
   return {
@@ -142,7 +156,21 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   };
 }
 
-const wocheZeile = (s) => ({ schichtId: s.id, baustelle: s.baustelle, segment: s.segment, minuten: s.minuten, minutenOffen: s.minutenOffen, zustand: s.zustand });
+/** Les effets qui portent des heures, recomptés sans la Pause (OPTIMUM compte la durée de la Schicht). */
+function effekteNetto(effekte, o, nach, danach, huellen) {
+  if (!o) return effekte;
+  const je = new Map(danach.map((s) => [s.id, s])), alt = new Map(nach.map((s) => [s.id, s]));
+  return effekte.map((x) => {
+    if (x.art === "FEHLT_ANDERSWO" && x.minuten != null) { const n = x.schichtIds.reduce((m, id) => m + ((alt.get(id) || {}).minuten || 0), 0); return { ...x, minuten: n || null }; }
+    if (x.art === "LV_HUELLE") {
+      const bau = (alt.get(x.schichtIds[0]) || {}).baustelle, h = huellen && huellen[bau]; if (!h) return x;
+      const n = nach.filter((s) => s.baustelle === bau).reduce((m, s) => m + s.minutenOffen - (je.get(s.id) || s).minutenOffen, 0), rest = Number(h.restMinuten) - n;
+      return { ...x, minuten: n, text: satzRein(rest >= 0 ? `Im Leistungsverzeichnis: ${stundenText(Number(h.restMinuten))} übrig, danach ${stundenText(rest)}.` : `Das Leistungsverzeichnis reicht nicht: ${stundenText(-rest)} darüber.`) };
+    }
+    return x;
+  });
+}
+const wocheZeile = (s) => ({ schichtId: s.id, baustelle: s.baustelle, segment: s.segment, minuten: s.minuten, minutenOffen: s.minutenOffen, zustand: s.zustand, gruende: s.gruende });
 function ohneOption(K, summe, schichten, weg) {
   if (!K.betroffen.length) {
     const offen = schichten.filter((s) => s.danach === "offen" && s.vorher !== "offen"), frage = schichten.filter((s) => s.danach === "zu_bestaetigen" && s.vorher === "gedeckt").length;

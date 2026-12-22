@@ -1,6 +1,6 @@
 // Banc SIMKERN : une semaine INVENTÉE à la forme de l'app (KW 52/2026, lundi 21.12.), assez petite pour être calculée à la main.
 // Baustellen : Nord Mo+Di 22–06 (SIPO p1, SAKRA p2) · Süd Mi 06–14 (SIPO p3, SAKRA p4) · West Do 06–14 (SIPO p1, SAKRA p2).
-// Réserve : p5 SIPO, p6 SAKRA, p7 SIPO + SAKRA. Chaque Schicht : 2 personnes × 8 Std. = 16 Std. = 960 min ; la semaine : 64 Std.
+// Réserve : p5 SIPO, p6 SAKRA, p7 SIPO + SAKRA. Chaque Schicht : 2 personnes × 8 Std., sans 30 min de Pause = 15 Std. = 900 min ; la semaine : 60 Std.
 export const MO = "2026-12-21", DI = "2026-12-22", MI = "2026-12-23", DO = "2026-12-24", FR = "2026-12-25", SO = "2026-12-27";
 export const TAG = "KW52-2026", NORD_MO = `${TAG}|0|0`, NORD_DI = `${TAG}|0|1`, SUED = `${TAG}|1|2`, WEST = `${TAG}|2|3`;
 export const IDS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"];
