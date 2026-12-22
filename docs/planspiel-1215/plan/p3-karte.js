@@ -397,7 +397,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       const S = PL.appStunde ? PL.appStunde() : null, sg = S ? S.glieder[n - 1] : null;   // PLAN 1222 : l'état commun ; clé AUS : null
       if (S && g.gemessen && S.fenster.text) Z.push([S.fenster.text, "z-leise"]);
       if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
-      if (sg && !PROBE && (weit || zw) && n > 1) { if (sg.nochNichtFaellig) Z.push(["noch nicht fällig", "z-leise"]); else if (sg.messung.soll != null) Z.push([`Ziel ${PL.std(sg.messung.soll)}`, "z-leise"]); }
+      if (sg && !PROBE && (weit || zw) && n > 1) { if (sg.nochNichtFaellig) Z.push(["Ziel noch nicht fällig", "z-leise"]); else if (sg.messung.soll != null) Z.push([`Ziel ${PL.std(sg.messung.soll)}`, "z-leise"]); }
       else if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }

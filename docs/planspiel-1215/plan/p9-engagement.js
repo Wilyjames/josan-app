@@ -101,6 +101,11 @@
     const g = (e.glieder || []).find((x) => x.nr === +m[1]); if (!g) return;
     I.zeilen = [[g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
       ...(g.ueberfaellig ? [[`${std(g.ueberfaellig)} überfällig`, ""]] : g.frist ? [[`fällig ab ${g.frist}`, ""]] : [])];
+    const S = PL.appStunde ? PL.appStunde() : null, sg = S && S.glieder[g.nr - 1];   // PLAN 1222 : l'état commun (jours comptés, Ziel en heures) ; clé AUS : null
+    if (sg) {
+      if (g.wert != null && S.fenster.text) I.zeilen[1] = [`${I.zeilen[1][0]} · ${S.fenster.text}`, ""];
+      if (sg.nochNichtFaellig) I.zeilen.push(["Ziel noch nicht fällig", ""]); else if (g.nr > 1 && sg.messung.soll != null) I.zeilen.push([`Ziel ${std(sg.messung.soll)}`, ""]);
+    }
   };
   const blatt0 = PL.app.blatt;
   PL.app.blatt = (id, reiter) => {
