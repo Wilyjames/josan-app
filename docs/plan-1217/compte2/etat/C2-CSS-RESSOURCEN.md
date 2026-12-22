@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — MISSION 2 (COORD2 05:19Z) : P1–P3 posés (P2 dans h89, P3 dans h90, 3 clés allumées par COORD2). Point (1) dates Material en cours — 22.12.2026 05:20Z
+en cours — P4 dates TT.MM.JJJJ : code + banc (12/12 UTC et Berlin) faits, fiche et preuves en cours — 22.12.2026 ~05:45Z
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -37,8 +37,11 @@ p6 (emoji), p7… (app MA).
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-Rien ne tourne. Aucun fichier non commité dans les branches de lot. (Note : les heures « 06:xxZ » plus haut étaient l'heure
-locale du conteneur, Berlin ; en UTC, retrancher 1 h.)
+- P4 : worktree /home/user/josan-app, branche locale c2/css-ressourcen-p4-1222 (depuis h88 dbfa2a166c2), NON commitée.
+  Clé fix:datum_jjjj_1222 (AUS) dans src/lib/dates.js : dateLabel() et la fin de weekLabel() en TT.MM.JJJJ quand AN ; export
+  jahrStelle() ("numeric"/"2-digit") utilisé par DokumentFiche, DatencenterView (×2), DokumentWaehler, DispoPosteingang.
+  weekTagFor() (clé de semaine STOCKÉE) inchangé. Banc src/lib/__tests__/datum-jjjj-1222.test.js 12/12.
+  Source des dates « Mo 21.12.26 » de Material : legacy/App.jsx dayLabels() → dateLabel() (lib/dates.js), donc partout dans l'app.
 
 ## 5. PROCHAINES ÉTAPES
 1. P4 dates Material TT.MM.JJJJ. 2. P5 majuscules. 3. P6 emoji. 4. P7+ app MA écran par écran.
