@@ -84,7 +84,7 @@ insert into public.vernetzung_folgen (von, nach, schritt, paie, signal) values
   ('D1.bestaetigung.maAntwortet', 'D1.bestaetigung.ablehnungKorrigieren', 'bestaetigung.ablehnungKorrigieren', false, 'cloche zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant'),
   ('D1.bestaetigung.maAntwortet', 'D1.bestaetigung.einsatzleitungNimmtAuf', 'bestaetigung.rueckmeldungErfassen', false, 'cloche zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant'),
   ('D1.bestaetigung.maAntwortet', 'D1.durchfuehrung.feststellen', 'durchfuehrung.durchgefuehrtFesthalten', false, 'cloche zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant'),
-  ('D1.bestaetigung.wocheBestaetigen', 'D1.durchfuehrung.feststellen', 'durchfuehrung.durchgefuehrtFesthalten', false, 'cloche zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung'),
+  ('D1.bestaetigung.wocheBestaetigen', 'D1.durchfuehrung.feststellen', 'durchfuehrung.durchgefuehrtFesthalten', false, 'écriture du dernier geste : kv:state:conf (projection v1 via onLegacy après Ganze Woche) (aucun signal hors écran)'),
   ('D1.bestaetigung.wocheZuruecknehmen', 'D1.bestaetigung.maAntwortet', 'bestaetigung.schichtBeantworten', false, 'verlauf bestaetigung_zurueckgenommen (Grund)'),
   ('D1.dispoteam.alleMitarbeiter', 'D4.chat.alleModeration', 'chat.alleEntfernen', false, 'écriture du dernier geste : rpc:team_alle_zurueckziehen (teamServer.alleZurueckziehen) (aucun signal hors écran)'),
   ('D1.dispoteam.aufgabeGeben', 'D1.dispoteam.aufgabeErledigen', 'dispoteam.direktnachrichtGelesen', false, 'cloche « Neue Aufgabe von <Name> » an konto:<Empfänger>'),

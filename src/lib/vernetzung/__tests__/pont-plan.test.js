@@ -1,6 +1,6 @@
 // ============================================================
 //  LOT 58 (18.12.2026, B) — le pont, domaine plan, sans base.
-//   ① partage complet des 36 : registre généré, table plan, appel explicite, « nicht » (App.jsx, automatique, doublon,
+//   ① partage complet des 37 (36 + wocheBestaetigen au 22.12, C2-ROUGES p14) : registre généré, table plan, appel explicite, « nicht » (App.jsx, automatique, doublon,
 //      orphelin — raison dite), retour : chacun une seule fois ;
 //   ② la table plan se pose sur les VRAIS modules (chaque méthode existe sur l'objet exporté) ;
 //   ③ conditions : les dépôts de l'app MA par sorte (pas « buero », pas « durchfuehrung », pas décidés) ; la décision
@@ -30,13 +30,13 @@ describe("LOT 58 · ① partage du domaine plan", () => {
     const plan = Object.keys(ENDE).filter((a) => ABLAUF_DOMAENE[a] === "plan");
     const tabelle = new Set(PLAN.map((e) => e.ablauf));
     const offen = plan.filter((a) => !generisch.has(a) && !PONT_RETOUR.includes(a));
-    expect(offen.length).toBe(36);
+    expect(offen.length).toBe(37);   // C2-ROUGES p14 (22.12.2026) : + D1.bestaetigung.wocheBestaetigen (sa fin n'est plus au registre générique : table plan, même RPC)
     for (const a of plan) {
       const n = [generisch.has(a), tabelle.has(a), PLAN_EXPLIZIT.includes(a), a in PLAN_NICHT, PONT_RETOUR.includes(a)].filter(Boolean).length;
       expect(n, a).toBe(1);
     }
     expect(tabelle.size).toBe(PLAN.length);
-    expect(PLAN.length + PLAN_EXPLIZIT.length).toBe(16);
+    expect(PLAN.length + PLAN_EXPLIZIT.length).toBe(17);   // C2-ROUGES p14 : + wocheBestaetigen
     expect(Object.keys(PLAN_NICHT).length).toBe(20);
     expect(PONT_DOMAENEN.plan).toBe(PLAN);
   });

@@ -5,7 +5,8 @@
 //  Donnée d'essai : _probe.js (inventée, même forme). L'état réel : stand.js.
 //
 //  stand = {
-//    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau },
+//    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau, text },
+//                                 fenster.text : la plage de jours à écrire À CÔTÉ de chaque Ist (« bis gestern », « bis heute », « ganze Woche » …)
 //    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, schaetzung? }
 //                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
@@ -132,11 +133,24 @@ function messungFehler(m, wo) {
   return f;
 }
 
+/** La plage de jours que mesurent les Ist, en mots : deux écrans qui s'arrêtent à deux jours différents doivent se voir. */
+export function fensterText(fenster, heute = "") {
+  if (!fenster || !fenster.montag) return null;
+  if (fenster.vorschau) return "ganze Woche, Vorschau";
+  const { montag, bis } = fenster, tag = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  if (!bis) return null;
+  if (bis < montag) return "noch kein Tag abgeschlossen";
+  if (bis >= tag(montag, 6)) return "ganze Woche";
+  if (heute && bis === heute) return "bis heute";
+  if (heute && bis === tag(heute, -1)) return "bis gestern";
+  return `bis ${bis.slice(8, 10)}.${bis.slice(5, 7)}.${bis.slice(0, 4)}`;
+}
 export function standPruefen(s) {
   if (!s || typeof s !== "object") return ["kein Stand"];
   const f = [];
   for (const k of ["vertrag", "gelesenAm", "kw", "glieder", "bedingungen", "profile", "projekte", "schichten", "engpass", "summe", "nichtGelesen"]) if (!(k in s)) f.push(`Feld ${k} fehlt`);
   if (f.length) return f;
+  if (s.fenster && !s.fenster.text) f.push("fenster: Text fehlt");
   const gleich = (name, liste, soll) => { const a = liste.map((x) => x.key).join(), b = soll.join(); if (a !== b) f.push(`${name}: ${a} statt ${b}`); };
   gleich("glieder", s.glieder, GLIEDER.map((g) => g.key));
   gleich("bedingungen", s.bedingungen, BEDINGUNGEN.map((b) => b.key));

@@ -8,6 +8,8 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { NACHTRAG_TRACKER_SCHALTER, facetteSetzen, facettenOptionen } from "../einsatzProjekt.js";
 import { useWochenplanProjekte } from "../wochenplanProjekte.js";
+import { identitaetAn } from "../identitaet1222.js";
+import { NichtZugeordnet } from "./Identitaet1222.jsx";
 
 export default function ProjektFacette(props) {
   if (!schalterAn(NACHTRAG_TRACKER_SCHALTER)) return null;
@@ -20,6 +22,7 @@ function FacetteAn({ week, filters, setFilters, tt = (x) => x }) {
   const optionen = useMemo(() => (projekte ? facettenOptionen(week, projekte, tt) : []), [week, projekte, tt]);
   if (!projekte) return null;
   const wert = (filters && filters.projekt && filters.projekt.schluessel) || "";
-  return (<JosanWahl value={wert} onChange={(e) => setFilters(facetteSetzen(filters, e.target.value, projekte))}>
+  const wahl = (<JosanWahl value={wert} onChange={(e) => setFilters(facetteSetzen(filters, e.target.value, projekte))}>
     <option value="">{tt("Projekt: alle")}</option>{optionen.map((o) => <option key={o.wert} value={o.wert}>{o.text}</option>)}</JosanWahl>);
+  return identitaetAn() ? <>{wahl}<NichtZugeordnet week={week} projekte={projekte} tt={tt} /></> : wahl;
 }

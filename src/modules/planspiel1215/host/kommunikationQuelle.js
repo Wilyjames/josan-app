@@ -53,7 +53,7 @@ export function kopfzeilen(roh, ich, jetzt = Date.now()) {
 }
 
 /** L'identité de la session : { id, email } (le compte et l'adresse de la session), sinon null. Lecture seule. */
-async function sitzungsIch() {
+export async function sitzungsIch() {
   try {
     const { kontoAktuell } = await import("../../../lib/storage.js");
     const { supabase } = await import("../../../supabase.js");
@@ -65,7 +65,7 @@ async function sitzungsIch() {
 }
 
 /** Le droit « nachrichten » de la matrice pour le profil de la session (aucune trace de refus, aucune écriture). */
-async function darfLesen() {
+export async function darfLesen() {
   try {
     const { darfSchreiben, schreibRechteAktuell, istProfil } = await import("../../../lib/roles.js");
     const { verlaufAkteur } = await import("../../../lib/verlauf.js");
@@ -76,7 +76,7 @@ async function darfLesen() {
 }
 
 /** La lecture brute de l'écran (state:dispomsgs), la même que legacy/App.jsx. */
-async function rohLesen() {
+export async function rohLesen() {
   const { sGet } = await import("../../../lib/storage.js");
   return sGet(NACHRICHTEN_KEY, null);
 }
