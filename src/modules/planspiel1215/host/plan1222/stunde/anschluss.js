@@ -14,9 +14,8 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { zustandStand, zustandNurServer, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
 import { neuMalen } from "../../neuMalen.js";
 import { standBauen } from "./stand.js";
-import { PLAN_SCHALTER } from "./_vertrag.js";
+import { planKonzeptAn } from "../tor.js";
 
-export const planKonzeptAn = (an = schalterAn) => { try { return an(PLAN_SCHALTER) === true; } catch { return false; } };
 /** L'âge des mesures en attente avance avec l'heure : l'état est refait au plus tard après ce délai, même sans fait nouveau. */
 export const ALTER_MS = 10 * 60 * 1000;
 
@@ -28,8 +27,11 @@ export function faelleDesProfils(profil, stand = zustandStand()) {
 }
 const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl, f.sid, f.tag, f.baustelle, f.nichtGemessen ? 1 : 0].join("|")).sort().join("\n") : "nicht gelesen");
 
+/** Prévenir la scène (bild/host.jsx écoute l'écriture de app.lesen) et repeindre la ville. */
+function allesMalen(app) { const l = app.lesen; if (l !== undefined) app.lesen = l; neuMalen(); }
+
 /** Pose app.stunde. `bauen`, `malen`, `jetzt`, `an`, `lebt` : les portes des bancs. */
-export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = neuMalen, jetzt = () => new Date(),
+export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(),
   lebt = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
   if (!app || !planKonzeptAn(an)) return app;
   if (app._stunde) return app;   // déjà posé (la ville relit)
@@ -53,12 +55,13 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     return true;
   };
   // ① un cas arrive ou se ferme : la file du serveur vient d'être relue
-  Z.ab = zustandAbonnieren(() => { if (!lebt()) { stundeAbbauen(app); return; } if (Z.wert && Z.melden()) malen(); });
-  // ② le plan, un LN, une Durchführung : la ville pose de nouvelles lectures sur app._q (sonnettes, relecture, « Ja ») — elle se repeint elle-même
+  Z.ab = zustandAbonnieren(() => { if (!lebt()) { stundeAbbauen(app); return; } if (Z.wert && Z.melden()) malen(app); });
+  // ② le plan, un LN, une Durchführung : la ville pose de nouvelles lectures sur app._q (sonnettes, relecture, « Ja ») — appDaten écrit app.lesen
+  //    AVANT app._q : sans ce second signal, la scène garderait les heures de la lecture d'avant
   let q = app._q; let geplant = false;
   Object.defineProperty(app, "_q", { configurable: true, enumerable: true, get: () => q, set: (neu) => {
     const anders = (neu && neu.leitstand) !== (q && q.leitstand); q = neu;
-    if (anders && Z.wert && !geplant) { geplant = true; Promise.resolve().then(() => { geplant = false; if (app._stunde === Z) Z.melden(); }); }
+    if (anders && Z.wert && !geplant) { geplant = true; Promise.resolve().then(() => { geplant = false; if (app._stunde === Z && Z.melden()) malen(app); }); }
   } });
   return app;
 }
