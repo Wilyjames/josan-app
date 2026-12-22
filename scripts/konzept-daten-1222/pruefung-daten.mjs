@@ -14,7 +14,8 @@ const geh = async (page, pfad, ruhig) => {
 export async function pruefen(page, { an, drole, planspielVerlassen, planspielZurueck, ruhig, anfragen }) {
   const Z = []; let ok = true;
   const sagt = (name, text, gut) => { Z.push(`${name} : ${text} → ${gut}`); ok = ok && gut === true; };
-  const gf = drole === "chefin", projekte = drole !== "verwaltung";   // verwaltung : ni la vue Projekte ni projekte.select
+  const gf = drole === "chefin", projekte = drole !== "verwaltung";   // projekte = le droit projekte.select (verwaltung : non)
+  const sichtProjekte = ["chefin", "teamleiter"].includes(drole);   // la VUE Projekte (lib/roles.js) : Einsatzleitung et Verwaltung ne l'ont pas
   // ① Planspiel : PilotPult (Steuerpult sous la ville), lecture seule
   await page.waitForTimeout(2500);
   const lose = await LESEN(page, '[data-anker="planspiel-pilot-pult"] [data-los]');
@@ -39,7 +40,7 @@ export async function pruefen(page, { an, drole, planspielVerlassen, planspielZu
   await geh(page, "/plan", ruhig); await page.waitForTimeout(4000); await ruhig();   // la V2 reçoit le Wochenplan de l'écran Wochenplan (appStand)
   await geh(page, "/lage", ruhig); await page.waitForTimeout(3000); await ruhig();
   const fragen = await LESEN(page, "[data-v2l-fragen] dd[data-frage]"), f1 = fragen[0] || "(keine Fünf Fragen)";
-  if (drole === "verwaltung" && !fragen.length) sagt("Lage Frage 1", "profil sans la Lage V2", true);
+  if (!gf && !fragen.length) sagt("Lage Frage 1", "profil sans la Lage V2 de la direction (sa Lage : « Heute » du bureau)", true);
   else sagt("Lage Frage 1", `« ${f1} »`, !an ? /Art des Auftrags \(fest, Rahmen, angefragt, Hypothese\) nicht gelesen/.test(f1)
     : projekte ? /Art des Auftrags: (\d+ (feste Bestellung|Hypothese)|keine Einsätze)/.test(f1) : /Art des Auftrags: nicht gelesen/.test(f1));
   // ④ hors Planspiel : Projekte › détail de Probe A
@@ -48,7 +49,7 @@ export async function pruefen(page, { an, drole, planspielVerlassen, planspielZu
   await page.waitForTimeout(2000); await ruhig();
   const werte = () => page.evaluate(() => { const e = document.querySelector("[data-projekt-auftrag]"), t = (q) => { const x = e && e.querySelector(q); return x ? x.textContent.trim() : ""; }; return `${t("[data-auftrag-art]")} | ${t("[data-auftrag-prioritaet]")} | ${t("[role=status]")}`; });
   const panel = await LESEN(page, "[data-projekt-auftrag]"), w0 = await werte(), knoepfe = await page.evaluate(() => document.querySelectorAll("[data-projekt-auftrag] button").length);
-  if (!projekte) sagt("Projekte", `vue refusée au profil : ouvert=${offen}, panneau ${panel.length}`, !offen && panel.length === 0);
+  if (!sichtProjekte) sagt("Projekte", `vue refusée au profil : ouvert=${offen}, panneau ${panel.length}`, !offen && panel.length === 0);
   else sagt("Projekte › Probe A", `ouvert=${offen} · boutons ${knoepfe} · « ${w0} »`, offen && (an
     ? panel.length === 1 && /^(feste Bestellung \| Priorität 1 \(höchste\)|Hypothese \| Priorität 2) \|/.test(w0) && knoepfe === (gf ? 11 : 0)
     : panel.length === 0));

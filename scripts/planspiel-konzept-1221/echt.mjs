@@ -133,7 +133,8 @@ async function sitzung(APP, drole, breite, an) {
 
 const ERG = [];
 const LAEUFE_ALLE = [["chefin", 1280, false], ["chefin", 1280, true], ["chefin", 390, true], ["einsatzleiter", 390, true], ["verwaltung", 1280, true]];
-const LAEUFE = flag("nur-an") ? LAEUFE_ALLE.slice(1, 2) : flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
+const LAEUFE = arg("laeufe", "") ? arg("laeufe", "").split(",").map((x) => { const [d, b, z] = x.split(":"); return [d, Number(b), z !== "aus"]; })   // (C2 22.12) --laeufe teamleiter:1280:an,…
+  : flag("nur-an") ? LAEUFE_ALLE.slice(1, 2) : flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
 const ich = await serve(DIST);
 for (const [drole, breite, an] of LAEUFE) {
   await karte(an);
