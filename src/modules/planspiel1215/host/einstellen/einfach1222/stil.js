@@ -24,7 +24,8 @@ export const E22_CSS = `
 .e22 .psd-reiter>[role="tab"][aria-selected="true"]{color:var(--psd-tinte)}
 
 /* le tiroir de la ville quand il porte ces réglages : la barre touche le bas, plus haut sur le téléphone */
-.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:1.125rem;padding:0 var(--e22-rand)}
+.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:1.125rem;padding:var(--psd-a3) var(--e22-rand) 0!important}
+.ps1215 .pl-in-app .pl-blatt-i:has(.e22)>:last-child{margin-bottom:var(--psd-a5)}
 .ps1215 .pl-in-app :is(.pl-blatt,.pl-frage):has(.e22) .pl-blatt-k{padding-bottom:var(--psd-a2)}
 
 /* les buts */

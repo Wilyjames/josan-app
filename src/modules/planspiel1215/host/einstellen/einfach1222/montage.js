@@ -38,18 +38,27 @@ export function platzHalten(app, dok = typeof document !== "undefined" ? documen
   const seite = dok && dok.querySelector(".ps1215 .pl-seite");
   if (!seite || !lageVon(app) || seite._e22) return;
   const teile = { frage: null, blatt: null };
-  const falten = (titel, knoten) => { const d = dok.createElement("details"), s = dok.createElement("summary"); d.className = "e22-alle"; s.textContent = titel; d.append(s, ...knoten); return d; };
-  const platz = (art) => { if (!teile[art]) { const k = dok.createElement("div"); k.className = "e22-platz"; teile[art] = { k, w: createRoot(k) }; } return teile[art]; };
+  // chaque lecture redessine le panneau : la place dans la page, le focus et le repli ouvert restent, sinon le doigt tombe à côté
+  const stelle = { frage: {}, blatt: {} };
+  const falten = (titel, knoten, st) => { const d = dok.createElement("details"), s = dok.createElement("summary"); d.className = "e22-alle"; s.textContent = titel; d.append(s, ...knoten); d.open = !!st.auf; d.addEventListener("toggle", () => { if (d.isConnected) st.auf = d.open; }); return d; };
+  const zurueck = (art, was) => { const st = stelle[art], k = teile[art].k, rolle = k.closest(".pl-blatt-i");
+    if (rolle && st.oben) rolle.scrollTop = st.oben;
+    if (st.fokus && k.contains(st.fokus) && dok.activeElement !== st.fokus) st.fokus.focus({ preventScroll: true });
+    st.was = was; };
+  const frisch = (art, was) => { if (stelle[art].was !== was) stelle[art] = {}; return stelle[art]; };
+  seite.addEventListener("scroll", (e) => { for (const art of ["frage", "blatt"]) { const t = teile[art]; if (t && t.k.isConnected && t.k.closest(".pl-blatt-i") === e.target) stelle[art].oben = e.target.scrollTop; } }, true);
+  const platz = (art) => { if (!teile[art]) { const k = dok.createElement("div"); k.className = "e22-platz"; teile[art] = { k, w: createRoot(k) }; k.addEventListener("focusin", (e) => { stelle[art].fokus = e.target; }); k.addEventListener("focusout", () => queueMicrotask(() => { if (k.isConnected && !k.contains(dok.activeElement)) stelle[art].fokus = null; })); } return teile[art]; };
   const legen = () => {
     if (app.zeit && app.zeit.jetzt === false) return;   // hors « Jetzt » : la ville reste en lecture seule
     const lage = lageVon(app); if (!lage) return;
     const f = seite.querySelector('.pl-frage[data-f="stellen"] .pl-blatt-i');
-    if (f && !f.querySelector(".e22-platz")) { const p = platz("frage"); p.w.render(createElement(Betrieb, { lage })); f.replaceChildren(p.k, falten("Alle Einstellungen, nach Ort", [...f.childNodes])); }
+    if (f && !f.querySelector(".e22-platz")) { const p = platz("frage"); p.w.render(createElement(Betrieb, { lage })); const st = frisch("frage", "frage"); f.replaceChildren(p.k, falten("Alle Einstellungen, nach Ort", [...f.childNodes], st)); zurueck("frage", "frage"); }
     const o5 = seite.querySelector(".pl-blatt .pl-o5"), ort = o5 && offenerOrt();
+    if (!f) stelle.frage = {}; if (!o5) stelle.blatt = {};   // fermé : la prochaine ouverture commence en haut
     if (o5 && lage.porten.oeffnen) lage.porten.oeffnen();   // ce que la ville ne lit pas ; à l'arrivée, legen repasse
     if (o5 && ort && !o5.closest(".pl-blatt-i").querySelector(".e22-platz") && ortWahl(lage.porten, ort).zuerst.length) {
       const p = platz("blatt"); p.w.render(createElement(OrtRegler, { key: ort, lage, ort, titel: "" }));
-      const d = falten("Alle Einstellungen an diesem Ort", []); o5.replaceWith(p.k, d); d.append(o5);
+      const d = falten("Alle Einstellungen an diesem Ort", [], frisch("blatt", ort)); o5.replaceWith(p.k, d); d.append(o5); zurueck("blatt", ort);
     }
   };
   Object.defineProperty(app, "_e22Legen", { value: legen, configurable: true, writable: true });

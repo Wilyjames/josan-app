@@ -34,7 +34,7 @@ for (const breite of breiten.split(",").map(Number)) {
       throw new Error(`Klick nicht möglich: ${warum}`); };
     const eins = (t) => t.replace(/\n+/g, " | ");
     await s.ruhig(30000, 3000); s.schreiben.length = 0;
-    const oeffne = async (ort) => { await p.evaluate((o) => { const m = /^kat\.(.+)$/.exec(o); if (m) window.PL_SEITE.oeffneZeile(window.PL.kat().findIndex((z) => z.id === m[1])); else window.PL_SEITE.oeffne(o, "stellen"); }, ort); await p.waitForSelector(".e22-ort", { timeout: 15000 }).catch(() => {}); await s.ruhig(10000, 1200); const m = p.locator(".e22-ort > button", { hasText: "Mehr" }); if (await m.count()) await k(m.first()).catch(() => {}); };
+    const oeffne = async (ort) => { await p.evaluate((o) => { const m = /^kat\.(.+)$/.exec(o); if (m) window.PL_SEITE.oeffneZeile(window.PL.kat().findIndex((z) => z.id === m[1])); else window.PL_SEITE.oeffne(o, "stellen"); }, ort); await p.waitForSelector(".e22-ort", { timeout: 15000 }).catch(() => {}); await s.ruhig(10000, 1200); const m = p.locator(".e22-ort > button", { hasText: "Mehr" }); if (await m.count()) { await k(m.first()).catch(() => {}); await p.waitForTimeout(400); if (await m.count()) await k(m.first()).catch(() => {}); } };
     const R = (id) => p.locator(`[data-e22-regler="${id}"]`).first();
     const probieren = async (ort, id, tun) => {
       await oeffne(ort); const r = R(id); if (!(await r.count())) return sag("FEHLT", ort, id, eins(await s.text(".e22-ort")).slice(0, 300));
@@ -69,6 +69,6 @@ for (const breite of breiten.split(",").map(Number)) {
     await p.evaluate(() => { try { window.PL_SEITE.innenZu(); } catch { /* rien d'ouvert */ } }); await p.waitForTimeout(600); await k(p.locator(".pl-fragen button", { hasText: "Einstellen" }).first()); await p.waitForTimeout(500); await s.ruhig(8000); await k(p.getByRole("tab", { name: "Hat es gewirkt" })); await p.waitForTimeout(400);
     sag("GEWIRKT:", eins(await s.text(".e22-verlauf")).slice(0, 1200)); const ko = p.locator("[data-e22-korrektur] button").first(); if (await ko.count()) { await k(ko); await s.ruhig(6000); sag("KORREKTUR:", eins(await s.text(".e22-leiste"))); } await s.bild(`${n}-gewirkt.jpg`);
   } catch (e) { sag("FEHLER", String(e.message).slice(0, 700)); await s.bild(`${n}-fehler.jpg`).catch(() => {}); }
-  finally { const b = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => null); sag("Konsole", s.konsole.slice(0, 6), "4xx", [...new Set(s.http4)].slice(0, 8), "fremd", s.fremd.length, "Überlauf", b); await s.zu(); }
+  finally { const b = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => null);  sag("Konsole", s.konsole.slice(0, 6), "4xx", [...new Set(s.http4)].slice(0, 8), "fremd", s.fremd.length, "Überlauf", b); await s.zu(); }
 }
 await bank.zu(); process.exit(0);
