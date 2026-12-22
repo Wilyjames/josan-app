@@ -60,3 +60,10 @@ Référence : docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md §4 (Soll, Fristen ré
 | C2-PLAN-EINSTELLEN | `einstellen/` l'écran et les réglages sur place : ce que l'utilisateur voit et touche |
 | C2-PLAN-REGLER | `regler/` le catalogue complet des réglages du concept, leur lecture, leur effet calculé, leur enregistrement par la porte existante |
 Principes : 1. On part d'un BUT en mots simples (« Mehr Schichten rechtzeitig bestätigt »), jamais d'un paramètre. 2. Le Zwilling propose le meilleur réglage déjà rempli ; un seul bouton suffit. 3. L'effet se lit en heures et en phrases avant de valider. 4. Trois réglages au plus par profil ; le reste derrière « Mehr ». 5. Aucun mot technique : ni clé, ni Schalter, ni RPC, ni Stufe sans son sens (« Er schlägt vor », « Er fragt dich », « Er macht es, du kannst widersprechen »). 6. Chaque objet de la carte et chaque résultat de simulation porte SES réglages, sur place. 7. Toujours « Übernehmen » et « Rückgängig », avec ce qui a changé, qui et quand. 8. Les droits existants restent.
+## PRÉCISIONS DU CHEF (08:57Z) — la ville reste, elle devient un outil
+1. La ville RESTE. Elle perd ce qui fait « jeu vidéo » : cubes sans objet, lueurs, effets. Elle devient sobre, précise et lisible.
+2. Le REGELKREIS se lit d'un seul regard dans la ville, comme une boucle complète : Ziel → Abweichung en heures → Ursache → Maßnahme → Ergebnis, avec Störungen et Vorausschau. Aujourd'hui il est éparpillé (tour, gares, liste « Der Kreislauf »).
+3. COMPRENDRE VITE, AGIR VITE : à côté de la carte, « Jetzt entscheiden » : les problèmes les plus importants, triés par heures en jeu ; ce qui se passe, pourquoi, qui, jusqu'à quand, la Maßnahme proposée, son effet, « Übernehmen ».
+4. CHAQUE PROFIL a son jumeau adapté : sa boucle, son Ziel, son Ist, ses Störungen, ses Maßnahmen.
+5. GESTION DE CRISE pour la Geschäftsführung : état, temps restant, plans comparés, décision, suivi de l'exécution.
+6. Tout nombre a une unité, une source et une heure ; toute couleur a un seul sens.
