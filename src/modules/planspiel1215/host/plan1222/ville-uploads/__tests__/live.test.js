@@ -41,6 +41,16 @@ describe("belegeHoeren", () => {
   });
 });
 
+it("AU-4.6 : refusé, corrigé, envoyé deux fois : une seule pièce, au même dossier, et la correction est dite ; puis la décision", async () => {
+  const K = "w|0|1", rec = (fileId, st) => ({ [K]: { fileId, st, quelle: "mitarbeiter", baustelle: "Musterstadt", anzahlAblehnungen: 1 } }), wege = haus("berichte").wege;
+  const lies = (ln) => { belegeVergessen(); return belegeHausLesen("berichte", { heute: "2026-12-22", rechte: ANSICHT_IDS, leser: { ...nichts, ln: async () => ln } }); };
+  const nein = await lies(rec("1", "abgelehnt")), neu = await lies(rec("2", "hochgeladen")), doppelt = await lies(rec("3", "hochgeladen")), ja = await lies(rec("3", "akzeptiert"));
+  expect([nein, neu, doppelt, ja].map((m) => [m.zahlen.gesamt, m.zahlen.abgelehnt, m.objekte[0].stufe])).toEqual([[1, 1, "pruefung"], [1, 0, "zuordnung"], [1, 0, "zuordnung"], [1, 0, "ablage"]]);
+  expect(neu.objekte[0]).toMatchObject({ anzahl: 1 }); expect(neu.objekte[0].grund).toMatch(/^Neue Datei nach 1 Ablehnung, Prüfung fehlt/); expect(nein.objekte[0].zustand).toBe("blockiert");
+  expect(neuAngekommen(nein, neu, wege)).toBe("Neue Datei nach der Ablehnung: Unterschriebener Leistungsnachweis"); expect(neuAngekommen(neu, doppelt, wege)).toBe(null);
+  expect(neuAngekommen(doppelt, ja, wege)).toBe("Gerade geändert, jetzt „Angenommen“: Unterschriebener Leistungsnachweis");
+});
+
 describe("belegeFuerEinsatz (Beleg · Stand)", () => {
   const ln = { "w|0|1": { fileId: "1", st: "hochgeladen", quelle: "mitarbeiter", baustelle: "Musterstadt", ts: "2026-12-20T08:00:00Z", name: "Erika Geheim" }, "w|1|1": { fileId: "2", st: "akzeptiert", quelle: "ln_manager", baustelle: "Probe" }, "w|2|1": { fileId: "3", st: "abgelehnt", quelle: "mitarbeiter", baustelle: "Probe" }, "w|3|1": { fileId: "4", st: "hochgeladen", quelle: "mitarbeiter" } };
   const dokumente = [{ id: "p", eingang: { art: "papier", am: "2026-12-21" }, rueckgabe: { dateiId: "x" } }];

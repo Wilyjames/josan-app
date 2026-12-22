@@ -4,7 +4,7 @@
 //  Une pièce déposée se tient là où elle ATTEND : au guichet tant qu'elle n'est rattachée à rien, à la table de contrôle tant que personne
 //  n'a décidé. L'étape atteinte vient du moteur de l'app (par sa porte belegSicht, concept:v2_beleg_stand_1220) ; il ne saute aucune étape.
 //  Peu de pièces d'un chemin : une à une. Beaucoup : un paquet avec son nombre. Jamais de nom de personne, ni montant, ni nom de fichier.
-//  stueck = { id, weg, am, zugeordnet: true|false|null, geprueft: true|false|null, angenommen: true|null, an?: "Baustelle …", geraet? }
+//  stueck = { id, weg, am, zugeordnet: true|false|null, geprueft: true|false|null, angenommen: true|null, an?: "Baustelle …", geraet?, korrektur?: refus d'avant cette pièce (l'app les compte) }
 //  gelesen = { <weg>: [stueck] | null (nicht gelesen) } ; un chemin absent de la carte : l'app ne sait pas le compter.
 // ============================================================
 import { belegSicht } from "../../../../v2/ansicht/ressourcen/belegSicht.js";
@@ -45,6 +45,7 @@ export function lageVon(w, s) {
     : { raum: "ablage", zustand: "ok", kurz: "Geprüft", grund: "Geprüft. Mehr Schritte hat dieser Beleg in der App nicht.", fehlt: null, wer: null };
   // zugeordnet : quelqu'un doit-il décider ? sinon la pièce est au bout de son chemin
   if (hat("p") || hat("a")) return s.geprueft === undefined ? { raum: "zuordnung", zustand: "ohne", kurz: "Prüfstand nicht gelesen", grund: "Zugeordnet, Prüfstand nicht gelesen", fehlt: null, wer: null }
+    : s.korrektur > 0 ? { raum: "zuordnung", zustand: "offen", kurz: "Neu nach Ablehnung", grund: `Neue Datei nach ${s.korrektur === 1 ? "1 Ablehnung" : `${zahl(s.korrektur)} Ablehnungen`}, Prüfung fehlt`, fehlt: "Prüfung", wer: pruefer }
     : { raum: "zuordnung", zustand: "offen", kurz: "Prüfung fehlt", grund: "Zugeordnet, Prüfung fehlt", fehlt: "Prüfung", wer: pruefer };
   return { raum: "ablage", zustand: "ok", kurz: "Abgelegt", grund: pruefer ? "Abgelegt. Die App hält für diese Datei kein eigenes Prüfergebnis fest." : "Abgelegt. Niemand prüft diese Datei in der App.", fehlt: null, wer: null };
 }
@@ -107,7 +108,7 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
     if (!w.bleibt) continue;
     if (l === undefined) { ohneZahl.push({ name: w.name, grund: warum.get(w.name) || "die App führt darüber keine Liste" }); continue; }
     if (l === null) { nicht.push(w.name); continue; }
-    gelesenZahl += 1; jeWeg[w.id] = l.length;
+    gelesenZahl += 1; jeWeg[w.id] = new Map(l.map((s) => [s.id, lageVon(w, s)]));
     const je = new Map();
     for (const s of l) { const L = lageVon(w, s), k = `${L.raum}|${L.kurz}`; if (!je.has(k)) je.set(k, { L, l: [] }); je.get(k).l.push(s); gesamt += 1; if (L.zustand === "offen") wartet += 1; if (L.zustand === "blockiert") abgelehnt += 1; if (tag(s.am) && tag(s.am) === tag(heute)) neu += 1; }
     for (const { L, l: g } of je.values()) for (const teil of g.length <= EINZELN && L.zustand !== "ok" ? g.map((s) => [s]) : [g]) objekte.push(objekt(w, L, teil, heute, geste(w)));
@@ -123,9 +124,17 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
   return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu }, jeWeg };
 }
 
-/** Ce qui est arrivé depuis la lecture d'avant : les chemins qui ont plus de pièces. Une source qui n'était pas lue n'est pas « neuve ». */
+/**
+ * Ce qui a bougé depuis la lecture d'avant, en une phrase : arrivé, corrigé après un refus, décidé. Une source qui n'était pas lue n'est
+ * pas « neuve ». Une pièce corrigée garde sa place (même Schicht, même dossier) : son nombre ne monte pas, c'est son état qui change.
+ */
 export function neuAngekommen(alt, jetzt, wege) {
   if (!alt || !jetzt) return null;
-  const l = wege.map((w) => ({ w, n: (jetzt.jeWeg[w.id] ?? 0) - (alt.jeWeg[w.id] ?? Infinity) })).filter((x) => x.n > 0);
-  return l.length ? `Gerade angekommen: ${l.map((x) => (x.n === 1 ? x.w.name : `${zahl(x.n)} × ${x.w.name}`)).join(", ")}` : null;
+  const da = [], neu = new Map(), sag = (k, w) => { const x = neu.get(k) || neu.set(k, new Map()).get(k); x.set(w, (x.get(w) || 0) + 1); };
+  for (const w of wege) {
+    const a = alt.jeWeg[w.id], j = jetzt.jeWeg[w.id]; if (!a || !j) continue;
+    for (const [id, L] of j) { const v = a.get(id); if (!v) sag("Gerade angekommen", w.name); else if (v.zustand === "blockiert" && L.zustand === "offen") sag("Neue Datei nach der Ablehnung", w.name); else if (v.kurz !== L.kurz) sag(`Gerade geändert, jetzt „${L.kurz}“`, w.name); }
+  }
+  for (const [k, x] of neu) da.push(`${k}: ${[...x].map(([n, z]) => (z === 1 ? n : `${zahl(z)} × ${n}`)).join(", ")}`);
+  return da.length ? da.join(" · ") : null;
 }
