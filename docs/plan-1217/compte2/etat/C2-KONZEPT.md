@@ -1,4 +1,4 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 07:20 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:25 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
@@ -9,7 +9,7 @@ niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'i
 base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-EN COURS — Krise-Finanzende ch. 09 (code) — 07:20 UTC.
+EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:25 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -22,7 +22,7 @@ EN COURS — Krise-Finanzende ch. 09 (code) — 07:20 UTC.
 - Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-Worktree scratchpad/kf (c2/planspiel-krise-finanzende-1222 @ h89), NON COMMITÉ : host/kriseFinanzende1222.js (clé + modèle pur + chargement), host/KriseFinanzende1222.jsx (partie 9, lecture auto pas à pas), KonzeptKrise1221.jsx (+import, +1 ligne, composant Finanzende). Plafonds lus dans pupitre.gen.json (Zahlung = Stufe 1, raison écrite) ; Rechnungen = state:rechnreg via innenFinanzenLesen1220 + règle lesen/innen/finanzen.js. Reste : banc, fiche, générés, capture, voisins, PRÊT.
+Exploration en cours (agent) ; worktree scratchpad/kf sur h89, rien de modifié.
 
 ## 5. Prochaines étapes
 1. Krise-Finanzende (ch. 09) : exploration (concept, modèle des Abläufe, lecteurs de Rechnung) → Ablauf + clé + fiche + banc → générés → voisins UTC+Berlin → lot_fini → PRÊT.
