@@ -19,7 +19,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. DESIGN P3 135fb3aae25 : lieux et boutons tous là. Autres branches et profils à faire ; **réunion h94 5b3d0dc48a1, GF 1440 : rien n'a disparu.** 57 lieux de h90 présents (65 maintenant) ; 448 écarts au premier passage, 20 une fois « Alle bisherigen Angaben zu diesem Ort » ouvert ; les 20 sont des libellés changés ou des contenus redessinés, ou retrouvés à la main (Beweisstufen), sauf « Sakra » (6 écarts), pas rouvert. Einsatzleitung et 13 autres profils à faire |
 | V.2 | La ville est l'écran principal ; le Regelkreis se lit dedans | C2-PLAN-BILD, C2-PLAN-MOTOR | en route | h90 : la chaîne est dessinée en 7 gares ; Soll, Σ, Regler ne se lisent pas |
 | V.3 | Pas de nouvelle scène, pas de schéma à la place de la ville | C2-PLAN-BILD | en route |  |
-| V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z |
+| V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z ; **h94 4bfcb923f78, vu** : les 15 profils du bureau ouvrent leur propre Regelkreis (moitié à 1440, moitié à 390), 0 erreur. Reste : faux vert chez Unterkunft, écart sans geste chez Fahrgemeinschaft et Administrator |
 
 ## §2 plan A
 
@@ -193,7 +193,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| R.1 | On part d'un but en mots simples, jamais d'un paramètre | C2-PLAN-EINSTELLEN | en route |  |
+| R.1 | On part d'un but en mots simples, jamais d'un paramètre | C2-PLAN-EINSTELLEN | en route | **h94 4bfcb923f78, vu, 15 profils** : « Was willst du verbessern? » en buts simples avec les heures manquantes. Reste : « Unterkunft erreicht » alors qu'un lit manque |
 | R.2 | Le meilleur réglage est déjà rempli ; un seul bouton suffit | C2-PLAN-EINSTELLEN, C2-PLAN-REGLER | en route |  |
 | R.3 | L'effet se lit en heures et en phrases avant de valider | C2-PLAN-REGLER, C2-PLAN-EINSTELLEN | en route | h90 : Hebel « nicht gemessen » |
 | R.4 | 3 réglages au plus par profil, le reste derrière « Mehr » | C2-PLAN-EINSTELLEN | en route |  |
@@ -259,8 +259,8 @@ REGLER : sans écran, attend EINSTELLEN. Correction de mon banc à e1ea47a146c :
 | Rien n'a disparu (GF) | tient, « Sakra » à rouvrir | ABNAHME |
 | Intérieurs dessinés (6 ouverts : Sinne, Umsetzung, Material, LN, Regler, Einsatzleitung) | pièces, chemin, objets réels, blocage à la porte | INNEN |
 | Même chiffre à chaque ouverture | **rouge** : 75 ou 82,5 Std. | QUELLEN, STUNDE |
-| Fuhrpark et TÜV expiré | **rouge** (vu sur PROFILE P3, pas rejoué ici) | PROFILE |
+| Fuhrpark et TÜV expiré | **corrigé, vu** @ 4bfcb923f78 ; même faux vert chez Unterkunft | PROFILE |
 | Pièces « Stand nicht gelesen » : 5 sur 9 (bâtiment du Zwilling), 5 sur 6 (Umsetzung) | **rouge** | INNEN |
-| « in der Produktion nicht gelesen », « hinter 3 Schaltern der App » | **rouge**, jargon | EINSTELLEN |
+| « in der Produktion nicht gelesen », « hinter 3 Schaltern der App » | **corrigé, vu** @ 4bfcb923f78 sur la vue de départ | EINSTELLEN |
 | 450 et 435 Std. sur le même panneau | **rouge** | DINGE |
-| Arrivée sur « Mein Platz » ouvert, qui couvre la ville | à trancher | COORD2 |
+| Arrivée sur « Mein Platz » ouvert, qui couvre la ville | tranché par COORD2 : ville d'abord ; encore ouvert @ 4bfcb923f78 | PROFILE |
