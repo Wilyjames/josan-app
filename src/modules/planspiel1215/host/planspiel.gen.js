@@ -15122,6 +15122,9 @@ window.PL_KORREKTUR = (() => {
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'état commun (host/plan1222/stunde, app.stunde) — la plage de jours, le Ziel en heures avec
+  //  son origine, « noch nicht fällig », le temps mort. Clé AUS : app.stunde n'existe pas → null, la ville d'hier à l'octet.
+  PL.appStunde = () => { try { const A = APP(), s = A && A.stunde; return s && Array.isArray(s.glieder) && s.fenster ? s : null; } catch (e) { return null; } };
   // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
@@ -15774,8 +15777,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
+      const S = PL.appStunde ? PL.appStunde() : null, sg = S ? S.glieder[n - 1] : null;   // PLAN 1222 : l'état commun ; clé AUS : null
+      if (S && g.gemessen && S.fenster.text) Z.push([S.fenster.text, "z-leise"]);
       if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
-      if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
+      if (sg && !PROBE && (weit || zw) && n > 1) { if (sg.nochNichtFaellig) Z.push(["noch nicht fällig", "z-leise"]); else if (sg.messung.soll != null) Z.push([`Ziel ${PL.std(sg.messung.soll)}`, "z-leise"]); }
+      else if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
     else if (o.art === "organ") { marke = { b: id }; if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); if (id === "org.haende" && PL.motor && (weit || zw)) Z.push([`Stufe ${PL.motor.selbstGlobal()} von 5`, "z-wert"]); }
@@ -16469,12 +16475,25 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (tech.length) teile.push(technik(tech));
     return teile.join("");
   }
+  // PLAN 1222 (planspiel:plan_konzept_1222) : les quatre mêmes mots, lus dans l'état commun — jours comptés, origine du Ziel, temps mort
+  const dauer = (h) => (h == null ? null : h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : PL.std(h));
+  function kreisStunde(S, n, eng, hal) {
+    const x = S.glieder[n - 1], m = x.messung, tage = S.fenster.text || "", uhr = m.istZeit ? new Date(m.istZeit) : null, stand = uhr && !isNaN(uhr) ? `Stand ${uhr.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })}` : "";
+    const ziel = n === 1 && m.soll == null ? ["kein Ziel", "Anfang der Kette"] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.soll != null ? [PL.std(m.soll), (m.sollHerkunft && m.sollHerkunft.text) || ""] : ["nicht gelesen", ""];
+    const abst = m.ist == null ? ["nicht gemessen", ""] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.abstandStunden == null ? ["kein Vergleich", ""] : m.abstandStunden > 0 ? [`${PL.zahl(m.abstandStunden)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
+    const t = x.totzeit, warte = t && t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : "";
+    const tot = t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", warte].filter(Boolean).join(" · ") : x.totzeitFehlt;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel[0])}</b><em>${esc(ziel[1])}</em></div><div><span>Gemessen</span><b class="${m.ist != null ? "" : "grau"}">${esc(m.ist != null ? PL.std(m.ist) : "nicht gemessen")}</b><em>${esc(m.ist != null ? [m.geschaetzt ? "geschätzt" : "", tage, stand].filter(Boolean).join(" · ") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`
+      + (tot ? `<p class="pl-hinweis" data-totzeit="${n}">Zeit bis zur Messung: ${esc(tot)}</p>` : "");
+  }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
     const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
       return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
+    const S = PL.appStunde && !PROBE ? PL.appStunde() : null;
+    if (S) return kreisStunde(S, n, eng, hal);   // PLAN 1222 : l'état commun ; clé AUS : null
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
     return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;

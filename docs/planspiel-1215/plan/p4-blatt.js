@@ -40,12 +40,25 @@
     if (tech.length) teile.push(technik(tech));
     return teile.join("");
   }
+  // PLAN 1222 (planspiel:plan_konzept_1222) : les quatre mêmes mots, lus dans l'état commun — jours comptés, origine du Ziel, temps mort
+  const dauer = (h) => (h == null ? null : h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : PL.std(h));
+  function kreisStunde(S, n, eng, hal) {
+    const x = S.glieder[n - 1], m = x.messung, tage = S.fenster.text || "", uhr = m.istZeit ? new Date(m.istZeit) : null, stand = uhr && !isNaN(uhr) ? `Stand ${uhr.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })}` : "";
+    const ziel = n === 1 && m.soll == null ? ["kein Ziel", "Anfang der Kette"] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.soll != null ? [PL.std(m.soll), (m.sollHerkunft && m.sollHerkunft.text) || ""] : ["nicht gelesen", ""];
+    const abst = m.ist == null ? ["nicht gemessen", ""] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.abstandStunden == null ? ["kein Vergleich", ""] : m.abstandStunden > 0 ? [`${PL.zahl(m.abstandStunden)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
+    const t = x.totzeit, warte = t && t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : "";
+    const tot = t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", warte].filter(Boolean).join(" · ") : x.totzeitFehlt;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel[0])}</b><em>${esc(ziel[1])}</em></div><div><span>Gemessen</span><b class="${m.ist != null ? "" : "grau"}">${esc(m.ist != null ? PL.std(m.ist) : "nicht gemessen")}</b><em>${esc(m.ist != null ? [m.geschaetzt ? "geschätzt" : "", tage, stand].filter(Boolean).join(" · ") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`
+      + (tot ? `<p class="pl-hinweis" data-totzeit="${n}">Zeit bis zur Messung: ${esc(tot)}</p>` : "");
+  }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
     const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
       return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
+    const S = PL.appStunde && !PROBE ? PL.appStunde() : null;
+    if (S) return kreisStunde(S, n, eng, hal);   // PLAN 1222 : l'état commun ; clé AUS : null
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
     return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;

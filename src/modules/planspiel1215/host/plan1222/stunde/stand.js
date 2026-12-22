@@ -8,7 +8,7 @@
 //  projet ni par Schicht. Aucun nom de personne ne sort. Les textes des cas (qui peuvent nommer quelqu'un) ne sortent pas :
 //  seul le texte général de la règle.
 // ============================================================
-import { dayDate, isoDay } from "../../../../../lib/dates.js";
+import { dayDate, isoDay, berlinTagPlus } from "../../../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { zeitraumHotfix } from "../../../../../lib/hotfixAnzeige1214.js";
@@ -21,6 +21,7 @@ import { schichtWeg } from "../../../../zwillingRegler/kettePremium/wahrheit.js"
 import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
 import { totzeitMessen } from "../../../../zwillingRegler/conceptReste/totzeit.js";
 import { beobachterSchaetzen } from "../../../../zwillingRegler/q6/beobachter.js";
+import { totzeitBestaetigung, totzeitGrund } from "./totzeit.js";
 import { VERTRAG, GLIEDER, BEDINGUNGEN, PROFILE, messung, herkunft, addition, minuten, stundenAus, fensterText } from "./_vertrag.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -61,7 +62,7 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
   const leer = { stunden: null, rest: null, gruende: [] };
   return {
     vertrag: VERTRAG, gelesenAm, kw: null, fenster: null,
-    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, nochNichtFaellig: false, totzeit: null })),
+    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, nochNichtFaellig: false, totzeit: null, totzeitFehlt: g.nr === 1 ? null : "nicht gelesen" })),
     bedingungen: BEDINGUNGEN.map((b) => ({ ...b, messung: m(), faelle: null, totzeit: null })),
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
@@ -80,9 +81,10 @@ function halt(key) {
  * @param faelle    la file des cas (celle que le Leitstand reçoit) ; null = pas lue
  * @param faelleAm  l'heure de lecture de la file (sinon celle du Leitstand)
  * @param heute     AAAA-MM-JJ (Berlin) ; jetzt : l'instant (temps mort, observateur)
+ * @param conf2, wa state:conf2 et state:wa (réponses et envois du plan), pour le seul temps mort du maillon 3 ; null = pas lus
  * @param zeitraum  la position du Zeitregler ; absent = la semaine de départ du Leitstand
  */
-export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null } = {}) {
+export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null } = {}) {
   if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null });
   const fl = Array.isArray(faelle) ? faelle : null;
   const zr = zeitraum || zeitraumHotfix("woche", heute), jetztBis = einFensterAn();   // fix:ein_fenster_1222 : jusqu'à maintenant (Schichten finies) ; AUS : jours clos
@@ -98,8 +100,10 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const durch = daten.wahr && daten.wahr.durch ? daten.wahr.durch : null;
   const gel = { durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") };
   const schichtPlan = (ws) => planSchichten(ws, { lnState: daten.lnState, durchState: durch });
-  const schleifen = totzeitMessen(schichtPlan(daten.weeks), { jetzt, gelesen: gel });
-  const beobachter = fenster.vorschau ? [] : beobachterSchaetzen(schichtPlan(wochen), { jetzt, gelesen: gel, totzeit: schleifen }).zeilen;
+  const ab = berlinTagPlus(heute, -35);   // l'envoi et la réponse : les cinq dernières semaines et le plan à venir
+  const t3 = conf2 && wa ? totzeitBestaetigung(wochenMessenVoll(daten.weeks.filter((x) => montagVonWoche(x) >= ab), { vorschau: true }).einsaetze.map((x) => ({ ...x.e, geplant: x.geplant })), { conf2, wa, jetzt }) : null;
+  const schleifen = [...totzeitMessen(schichtPlan(daten.weeks), { jetzt, gelesen: gel }), ...(t3 ? [t3] : [])];
+  const beobachter = fenster.vorschau ? [] : beobachterSchaetzen(schichtPlan(wochen), { jetzt, gelesen: gel, totzeit: schleifen.filter((x) => x.glied !== 3) }).zeilen;
 
   // ── les 7 maillons ──
   const sollZeile = (nr) => (r.soll && r.soll[nr] && fin(Number(r.soll[nr].wert)) != null ? r.soll[nr] : null);
@@ -114,7 +118,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const ausBeobachter = z.ist == null && schaetzung;   // aucune mesure du Leitstand : l'observateur, dit « geschätzt » ; il n'entre ni dans la perte ni dans le goulot
     if (z.gemessen) vorher = g.wirksam;
     if (z.ist == null) fehlt(QUELLE_FEHLT[g.nr], `„${g.label}“ ${schaetzung ? "nur geschätzt" : "nicht gelesen"}`);
-    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, nochNichtFaellig: g.nr > 1 && basis > 0 && sollStunden(g.nr) === 0, totzeit: totzeitVon(schleifen, g.nr),
+    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, nochNichtFaellig: g.nr > 1 && basis > 0 && sollStunden(g.nr) === 0, totzeit: totzeitVon(schleifen, g.nr), totzeitFehlt: totzeitGrund(g.nr, totzeitVon(schleifen, g.nr), { gelesen: g.nr === 3 ? !!t3 : g.nr === 4 ? gel.durch : g.nr === 5 ? gel.ln : true }),
       verlustStunden: g.gemessen ? g.verlust : 0, offenStunden: z.gemessen ? offen : null, ...(schaetzung ? { schaetzung } : {}),
       messung: messung({ soll: sollStunden(g.nr), sollHerkunft: sollHerkunft(g.nr), offen,
         ist: ausBeobachter ? schaetzung.ist : z.ist, istQuelle: ausBeobachter ? "Beobachter" : g.quelle || QUELLE_FEHLT[g.nr], istZeit: (ausBeobachter ? null : g.stand) || zeit,
