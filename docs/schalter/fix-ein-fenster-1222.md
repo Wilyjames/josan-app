@@ -16,6 +16,7 @@ La même semaine donnait trois « Beauftragt » : 82,5 Std. au Planspiel (jusqu'
 - Le lundi : la semaine d'avant, entière (même décision, ③ bis).
 - Les jours comptés sont écrits : « 21.12.–22.12., bis jetzt » ou « 14.12.–20.12., ganze Woche ».
 - La Tagesübersicht lit la **même mesure** que le Leitstand (`wocheQuelle`) : même écart, même Engpass. Elle partage sa lecture ; comme à l'ouverture du Leitstand, cette lecture lance, pour la Chefin, la sauvegarde existante de la semaine d'avant. Lecture en échec : « nicht gelesen ».
+- La Zwilling-Steuerung montre la semaine en cours et, à part et nommé, ce que la semaine d'avant laisse ouvert (« Vorwoche (KW …), nicht mitgezählt: … noch offen bei … »).
 - Une semaine close et l'historique écrit au serveur ne sont jamais filtrés.
 
 | Écran | Fichier |

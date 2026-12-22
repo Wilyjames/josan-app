@@ -30,8 +30,8 @@ import { bedingungVorlauf } from "../leitstand/fristenWirken.js";   // ligne 12 
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
-import { gehoertZuProjekt } from "../../projekte/logic.js";
-import { einFenster, einFensterAn, offenPruefer, tageText, wochenEinFenster } from "../../../lib/einFenster1222.js";   // PLAN 1222 (recette 13.5)
+import { projektFuer } from "../../projekte/identitaet1222.js";
+import { einFenster, einFensterAn, offenPruefer, tageText, wochenEinFenster, montagDer } from "../../../lib/einFenster1222.js";   // PLAN 1222 (recette 13.5)
 import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { heuteFensterAn, fensterGrenzen } from "../../../lib/hotfixHeuteFenster1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4, G6/G11
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -184,7 +184,7 @@ export function bilanzEinrechnen(mess, weeks = [], projekte = [], { von = null, 
       if (!iso || iso > bis || iso < von || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
-      const p = [...abruf.keys()].find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } });
+      const p = projektFuer([...abruf.keys()], e, proj);
       if (!p) continue;
       const weg = schichtWeg(e, week.tag, q);
       if (weg[5] !== "ja") continue;
@@ -415,6 +415,20 @@ export function bedingungenOrdnen(bed = []) {
 //  LE CALCUL DE L'ÉCRAN : une seule entrée pour la vue d'hier et la vue premium.
 //  Clé `fix:stundenkette_wahrheit_1213` AUS : exactement le calcul d'hier (wochenMessen + ketteSumme + bedingungenMessen).
 // ------------------------------------------------------------
+/** PLAN 1222 (fix:ein_fenster_1222, § 13.5) — ce que la semaine d'avant laisse encore ouvert, À PART de « Beauftragt » : les heures en route au dernier
+ *  maillon lu (4 à 6 ; la Bilanz a sa propre liste). → { montag, kw, stunden, label } | { …, stunden: null } (plan pas lu) | null (rien à dire : clé AUS, lundi). */
+export function vorwocheOffen(daten, heute) {
+  const f = einFenster(heute);
+  if (!f || !daten || !Array.isArray(daten.weeks) || f.montag !== montagIso(heute)) return null;   // le lundi, la fenêtre EST la semaine d'avant
+  const von = berlinTagPlus(f.montag, -7), bis = berlinTagPlus(f.montag, -1), kopf = { montag: von, kw: `KW ${kwVon(von)}`, tage: `${dm(von)}–${dm(bis)}` };
+  const l = daten.weeks.filter((w) => montagDer(w) === von);
+  if (!l.length) return { ...kopf, stunden: null, label: null };
+  const obj = (x) => (istObjekt(x) ? x : null);
+  const k = ketteWahrRechnen(ketteWahrMessen(l, { von, bis, durch: obj(daten.durch), ist: obj(daten.ist), anwesen: obj(daten.anwesen), ln: obj(daten.lnState), mitFreigabe: true }));
+  const g = k.glieder.filter((x) => x.nr >= 4 && x.nr <= 6 && x.status !== "nicht_gelesen" && x.status !== "ohne_quelle").pop();
+  return { ...kopf, stunden: g ? g.offen : null, label: g ? g.label : null };
+}
+
 export function ketteBerechnen(daten, faelle, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   if (einFensterAn() && !wahrheitAn()) daten = { ...daten, alleWochen: daten.weeks, weeks: wochenEinFenster(daten.weeks, heute) };

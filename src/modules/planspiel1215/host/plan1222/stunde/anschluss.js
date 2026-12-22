@@ -12,7 +12,7 @@ import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { ansichtenVon } from "../../../../../lib/roles.js";
 import { aufschubFuer } from "../../../../../lib/kompass.js";
 import { aufschuebeLesen } from "../../../../../lib/smart/aufschub.js";
-import { zustandStand, zustandNurServer, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
+import { zustandStand, zustandNurServer, zustandAbonnieren, gemesseneRegeln } from "../../../../zwillingZustand/zustand.js";
 import { neuMalen } from "../../neuMalen.js";
 import { standBauen } from "./stand.js";
 import { zieleAnhaengen } from "./ziele.js";
@@ -32,11 +32,18 @@ async function versandLesen() {
   return { conf2, wa };
 }
 
+/** Ce que l'app a vraiment mesuré, règle par règle : « leer » (regardé, rien trouvé, ou tout mis de côté) ou « offen » (des faits existent, la file de ce profil ne les
+ *  montre pas encore). Règle absente = pas regardée : la condition dira « nicht gelesen », jamais 0. */
+export function regelStandVon(alle, gemessen = gemesseneRegeln()) {
+  const da = new Set((Array.isArray(alle) ? alle : []).filter((f) => f && !f.nichtGemessen).map((f) => f.regel));
+  return Object.fromEntries([...Object.entries(gemessen || {}).map(([r, n]) => [r, n > 0 && !da.has(r) ? "offen" : "leer"]), ...[...da].map((r) => [r, "leer"])]);
+}
+
 /** La file que voit ce profil → { faelle, am } ; faelle null = pas lue (jamais « aucun cas »). */
 export function faelleDesProfils(profil, stand = zustandStand(), { speicher = geraet(), jetzt = new Date() } = {}) {
-  let faelle;
-  try { faelle = ohneVertagte(zustandNurServer(profil, new Set(ansichtenVon(profil)), stand), aufschuebeLesen(speicher), jetzt.toISOString()); } catch { faelle = null; }
-  return { faelle, am: faelle && stand ? stand.gelesenAm || null : null };
+  let faelle, alle = null;
+  try { alle = zustandNurServer(profil, new Set(ansichtenVon(profil)), stand); faelle = ohneVertagte(alle, aufschuebeLesen(speicher), jetzt.toISOString()); } catch { faelle = null; }
+  return { faelle, regelStand: regelStandVon(alle), am: faelle && stand ? stand.gelesenAm || null : null };
 }
 const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl, f.sid, f.tag, f.baustelle, f.nichtGemessen ? 1 : 0].join("|")).sort().join("\n") : "nicht gelesen");
 
@@ -50,7 +57,7 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
   if (app._stunde) return app;   // déjà posé (la ville relit)
   const Z = { wert: null, daten: undefined, file: null, heute: null, zeitraum: null, t: 0, versand: null, versandFuer: null, alt: false, hoerer: new Set(), ab: null };
   app._stunde = Z;
-  const file = () => { if (typeof app.faelleLesen === "function") { let l; try { l = app.faelleLesen(); } catch { l = null; } return { faelle: Array.isArray(l) ? l : null, am: null }; } return faelleDesProfils(app._profil, undefined, { jetzt: jetzt() }); };
+  const file = () => { if (typeof app.faelleLesen === "function") { let l; try { l = app.faelleLesen(); } catch { l = null; } return { faelle: Array.isArray(l) ? l : null, regelStand: regelStandVon(l), am: null }; } return faelleDesProfils(app._profil, undefined, { jetzt: jetzt() }); };
   const versandHolen = async (daten) => {   // l'état s'affiche sans attendre ; il est refait quand la lecture arrive
     Z.versandFuer = daten; let v; try { v = await versand(); } catch { v = null; }
     if (app._stunde !== Z || Z.versandFuer !== daten || !v || !v.conf2 || !v.wa) return;
@@ -59,10 +66,10 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
   const holen = () => {
     const q = app._q || null, daten = q ? q.leitstand || null : null, heute = app._heute || "";
     const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
-    const f = file(), a = abdruck(f.faelle), j = jetzt();
+    const f = file(), a = `${abdruck(f.faelle)}\n${JSON.stringify(f.regelStand || null)}`, j = jetzt();
     if (daten && versand && Z.versandFuer !== daten) versandHolen(daten);
     if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
-    let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
+    let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
     Object.assign(Z, { alt: false, wert: w, daten, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };

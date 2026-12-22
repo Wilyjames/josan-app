@@ -62,6 +62,13 @@ describe("une seule fenêtre pour tous les écrans", () => {
     expect(zahl(/([\d.,]+) Std\. beauftragt/.exec(k.sub)[1])).toBe(q.basis);
     for (const g of q.modell.kette.glieder) expect(k.zeilen.filter((z) => z.key.startsWith(`g${g.nr}|`)).length).toBe(g.verlust > 0 ? g.jeProjekt.length : 0);
   });
+  it("Zwilling-Steuerung : le reste ouvert de la semaine d'avant est dit à part, jamais dans « Beauftragt » ; le lundi et clé AUS : rien", async () => {
+    const j = "2026-12-11T15:00:00.000Z", M = await lade(MIT, j), d = daten(), v = M.vorwocheOffen(flach(d), "2026-12-11");
+    expect(v).toMatchObject({ montag: "2026-11-30", kw: "KW 49", tage: "30.11.–06.12." }); expect(v.stunden).toBeGreaterThanOrEqual(0); expect(v.label).toBeTruthy();
+    expect(M.vorwocheOffen({ ...flach(d), weeks: d.weeks.slice(1) }, "2026-12-11").stunden).toBe(null);
+    expect(M.vorwocheOffen(flach(d), "2026-12-07")).toBe(null);
+    const A = await lade(PROD, j); expect(A.vorwocheOffen(flach(d), "2026-12-11")).toBe(null);
+  });
   it("Tagesübersicht, lecture en échec : « nicht gelesen », jamais un 0", async () => {
     const M = await lade(MIT, "2026-12-11T15:00:00.000Z"), k = M.kettenBefund({ quelle: false, heute: "2026-12-11" });
     expect(k.titel).toContain("nicht gelesen"); expect(k.zahlen).toEqual([]);

@@ -87,7 +87,7 @@ describe("③ le Stopp et son Rückgängig font ce qu'ils disent", () => {
     expect(st.vorher).toBeNull();
     expect(await an()).toBe(false);
     expect((await vs()).wirksam).toBe(1);
-    expect(code(await S.rpc("zwilling_selbststaendigkeit_zuruecknehmen", { p_stufe: null, p_domaene: "planung", p_version_erwartet: st.version + 5 }))).toBe("40001");
+    expect(code(await S.rpc("zwilling_selbststaendigkeit_zuruecknehmen", { p_stufe: null, p_domaene: "planung", p_version_erwartet: st.version + 5 }))).toBe("PT409");   // v2_kein_40001 (640000) : conflit de version = PT409
     expect(code(await S.rpc("zwilling_selbststaendigkeit_zuruecknehmen", { p_stufe: null, p_domaene: "planung", p_version_erwartet: st.version }))).toBe("ok");
     expect(await an()).toBe(true);
     expect((await vs()).wirksam).toBe(4);

@@ -15,10 +15,13 @@
   if (!PL || !PL.app) return;
   const esc = PL.esc;
   const da = () => { const a = window.PL_APP; return !!a && typeof a === "object" && "engagement" in a; };
-  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? v : null; };
+  // PLAN 1222 : un maillon lu mais sans aucune heure jugée n'est pas « gezählt » : ses heures attendent encore (clé AUS : la même lecture qu'hier)
+  const nurErfasst = (e) => { const S = PL.appStunde ? PL.appStunde() : null; if (!S || !e || !Array.isArray(e.glieder)) return e; return { ...e, glieder: e.glieder.map((g) => { const h = (S.glieder[g.nr - 1] || {}).nichtErfasstStunden; return h > 0 ? { ...g, wert: null, zaehler: null, anteil: null, ueberfaellig: 0, art: "nichterfasst", farbe: "gelb", satz: `${g.name}: noch nicht erfasst · ${std(h)} warten.` } : g; }) }; };
+  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? nurErfasst(v) : null; };
   const NG = "nicht gelesen";
   const std = (x) => `${PL.zahl(x)} Std.`;
-  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand" };
+  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand", nichterfasst: "noch nicht erfasst" };
+  const leerWort = (g) => (g.art === "ohne" || g.art === "nichterfasst" ? ART[g.art] : "unbekannt");
   const FARBE = { gruen: "ok", gelb: "offen", rot: "rot", grau: "ruhig" };
   const FARBE_WORT = { gruen: "gehalten", gelb: "wartet", rot: "überfällig", grau: "zu prüfen" };
   const ZUSTAND = { "geprüft": ["ok", "✓"], offen: ["rot", "!"], unbekannt: ["ruhig", "?"] };
@@ -45,13 +48,13 @@
     return `<div class="pl-eng-stand" role="group" aria-label="Arbeitsstand">${a.alle.map((x) => `<span class="${x.aktiv ? "an" : ""}"${x.aktiv ? ' aria-current="true"' : ""}>${esc(x.wort)}</span>`).join("")}</div><p class="pl-hinweis">${esc(a.satz)}</p>`;
   }
   function gliedZeile(g) {
-    const wert = g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert);
+    const wert = g.wert == null ? leerWort(g) : std(g.wert);
     return `<div class="pl-z"><span class="pl-bau-n"><b>${esc(`${g.nr} · ${g.name}`)}</b><small>${esc(g.satz)}</small></span>${marke(FARBE[g.farbe] || "ruhig", g.farbe === "rot" ? "!" : g.farbe === "gruen" ? "✓" : g.farbe === "gelb" ? "…" : "?", wert)}</div>`;
   }
   function gliedBlock(e, n) {
     if (!e) return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen</h4><p class="pl-satz">Wochenplan: ${NG}.</p></div>`;
     const g = (e.glieder || []).find((x) => x.nr === n); if (!g) return "";
-    const z = [["Frage", g.frage], ["Wert", g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert)],
+    const z = [["Frage", g.frage], ["Wert", g.wert == null ? leerWort(g) : std(g.wert)],
       ["Zähler ÷ Nenner", g.wert != null && g.nenner != null && n > 1 ? `${std(g.zaehler)} ÷ ${std(g.nenner)}${g.anteil != null ? ` = ${PL.zahl(g.anteil)} %` : ""}` : n === 1 ? "Basis der Kette" : "unbekannt"],
       ["Art", ART[g.art] || g.art], ["Frist", g.ueberfaellig ? `${std(g.ueberfaellig)} überfällig` : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist"],
       ["Farbe", FARBE_WORT[g.farbe] || g.farbe], ["Quelle", g.quelle || NG], ["Zuständig", g.wer]];
@@ -96,7 +99,7 @@
   // ---------- les enveloppes (clé AUS : la fonction d'hier) ----------
   const kette0 = PL.appKette;
   if (kette0) PL.appKette = () => {
-    const k = kette0(); const e = E(); if (!k || !e) return k;
+    const k = kette0(); const e = E(); if (!k || !e || (PL.planStadt && PL.planStadt())) return k;
     return { ...k, glieder: k.glieder.map((g) => {
       const m = (e.glieder || []).find((x) => x.nr === g.nr); if (!m || m.wert == null || g.gemessen) return g;
       const warte = m.farbe === "rot" ? m.ueberfaellig : m.farbe === "gelb" ? m.offen || 0.1 : 0;
@@ -107,16 +110,10 @@
   PL.app.chip = (id, o, I) => {
     chip0(id, o, I);
     const m = /^g(\d)$/.exec(id), e = E(); if (!m || !e || !I || !I.name) return;
+    { const Q = PL.planStadt ? PL.planStadt() : null; if (Q && Q.chips[id]) return; }   // PLAN 1222 : l'étiquette vient de l'état commun (bild/stadt.js), une seule vérité
     const g = (e.glieder || []).find((x) => x.nr === +m[1]); if (!g) return;
-    I.zeilen = [[g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
+    I.zeilen = [[g.wert == null ? leerWort(g) : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
       ...(g.ueberfaellig ? [[`${std(g.ueberfaellig)} überfällig`, ""]] : g.frist ? [[`fällig ab ${g.frist}`, ""]] : [])];
-    const S = PL.appStunde ? PL.appStunde() : null, sg = S && S.glieder[g.nr - 1];   // PLAN 1222 : l'état commun (jours comptés, Ziel en heures) ; clé AUS : null
-    if (sg) {
-      // deux lignes comme hier, à peine plus larges : une étiquette trop large ferait disparaître le nom de la gare voisine
-      const ziel = sg.nochNichtFaellig ? "noch nicht fällig" : g.nr > 1 && sg.messung.soll != null ? `Ziel ${std(sg.messung.soll)}` : "";
-      if (g.wert != null && S.fenster.text) I.zeilen[0] = [`${I.zeilen[0][0]} · ${S.fenster.text}`, ""];
-      if (ziel) I.zeilen[1] = [g.wert == null || (g.art === "gemessen" && window.innerWidth < 600) ? ziel : `${g.art === "gezaehlt" ? "gezählt" : I.zeilen[1][0]} · ${ziel}`, ""];
-    }
   };
   const blatt0 = PL.app.blatt;
   PL.app.blatt = (id, reiter) => {

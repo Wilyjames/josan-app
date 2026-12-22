@@ -19,7 +19,7 @@
 //  PUR : rien n'est lu (hors arguments), écrit, envoyé ni réservé ; la copie de l'état n'est jamais rendue à l'app.
 // ============================================================
 import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
-import { entfernen } from "../../resilienz/fragilitaet.js";
+import { entfernen } from "../../resilienz/fragilitaet.js"; import { werMitVorbehalt, ersatzEchtAn } from "../../resilienz/ersatzEcht.js";   // ERSATZ-ECHT : sans `vorbehalt` (clé AUS), le nom seul, comme hier
 import { berlinTeile } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
 import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
@@ -123,7 +123,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
     //  ungültig ») → « kann nicht rechnen » pour TOUTES les personnes. AN : seules les affectations d'un engagement lu partent au
     //  moteur — le résultat ne montrait déjà que celles-là (filtre `bedarf.has` plus bas). AUS : à l'octet d'hier.
     const zut = fenster() ? liste(e.zuteilungen).filter((x) => x && bedarf.has(x.engagementId)) : e.zuteilungen;
-    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut }, { ohne: [schluessel] });
+    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut, ...(ersatzEchtAn() && fenster() ? { belegt: liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)) } : {}) }, { ohne: [schluessel] });
   } catch {
     //  Le moteur refuse de rendre un repli quand le plan réel contient déjà une double affectation (constat du banc :
     //  « Doppelbelegung im Ergebnis ») : on le DIT, avec les personnes concernées ; rien n'est calculé à sa place.
@@ -134,7 +134,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
   }
   const zeilen = liste(r.betroffen).filter((b) => bedarf.has(b.engagementId) && segInWoche(bedarf.get(b.engagementId).segment, w)).map((b) => {
     const s = bedarf.get(b.engagementId);
-    const neu = b.ersatz ? [...new Set(liste(b.ersatz.neu).map((z) => nameVon(m, z.ressourceId)))] : [];
+    const neu = b.ersatz ? [...new Set(werMitVorbehalt(b.ersatz.neu, (id) => nameVon(m, id)))] : [];
     return {
       wo: txt(s.baustelle) || "Baustelle ohne Namen", wann: mitJahr(s.segment), tag: tagVon(s.segment),
       zustand: b.verdikt ? b.verdikt.zustand : "nicht_moeglich", zustandText: zustandWort(b.verdikt && b.verdikt.zustand),

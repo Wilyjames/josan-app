@@ -3,7 +3,7 @@
 //  du Mitarbeiter (P3). Deux volets : Meine Anfragen (liste +
 //  saldo + Belege) et Neue Anfrage (Stepper 5 étapes).
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { reiterEmoji } from "../../../lib/ohneEmoji1222.js";
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -32,7 +32,7 @@ export default function KraftstoffBereich({ me, name, sd, toast, onZurueck, onZu
       {seg === "liste" && <KraftstoffHeld anfragen={kf.anfragen} saldo={kf.saldo} laedt={kf.laedt} nurLesen={nurLesen}
         onNeu={() => setSeg("neu")} onListe={() => setSeg("liste")} onKonto={zumKonto} />}
       <div className="seg2 wide no-print">
-        <button className={seg === "liste" ? "on" : ""} data-anker="kraftstoff.meine-anfragen" onClick={() => setSeg("liste")}>⛽ {tt("Meine Anfragen")}</button>
+        <button className={seg === "liste" ? "on" : ""} data-anker="kraftstoff.meine-anfragen" onClick={() => setSeg("liste")}>{reiterEmoji("⛽ ")}{tt("Meine Anfragen")}</button>
         <button className={seg === "neu" ? "on" : ""} data-anker="kraftstoff.neue-anfrage" disabled={nurLesen}
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setSeg("neu"); }}>+ {tt("Neue Anfrage")}</button>
