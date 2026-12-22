@@ -16,6 +16,24 @@ export const REITER_HOTE = Object.freeze({
     reiter: Object.freeze(["🧭 ", "📊 ", "🏠 ", "🏗 ", "📄 ", "📅 ", "📍 ", "🛏 ", "📥 "]) }),
   "src/modules/kraftstoff/components/KraftstoffBereich.jsx": Object.freeze({ imp: IMP("../../../lib"), reiter: Object.freeze(["⛽ "]) }),
 });
+// ------------------------------------------------------------
+//  PLAN 22.12 (C2-UEBERNEHMEN, planspiel:plan_konzept_1222) — les DEUX compléments de « Übernehmen » dans legacy/App.jsx,
+//  mot pour mot : l'import, et l'appel qui prête au Planspiel les gestes déjà donnés à l'écran (AUS : l'appel rend null et ne
+//  garde rien, <MeinZwilling/> se rend comme hier). Les deux ou aucun ; un mot changé reste dans le texte → la garde tombe.
+// ------------------------------------------------------------
+export const HAND_APP = Object.freeze({
+  imp: " import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */",
+  auf: "<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}", zu: "</>",
+});
+/** Le texte sans les deux compléments de « Übernehmen » ; un seul des deux, ou répété → lève. */
+export function ohneHand(text, pfad) {
+  const t = String(text);
+  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  const a = t.split(HAND_APP.imp).length - 1, b = t.split(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`).length - 1;
+  if (a === 0 && b === 0) return t;
+  if (a !== 1 || b !== 1) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (import ×${a}, appel ×${b})`);
+  return t.replace(HAND_APP.imp, "").replace(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>");
+}
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 const norm = (p) => String(p || "").replace(/\\/g, "/");
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
@@ -28,7 +46,7 @@ export function reiterHost(pfad) {
  *  Compléments présents mais pas EXACTEMENT ceux de la liste (nombre, ordre, emoji, import) → lève. */
 export function ohneReiterEmoji(text, pfad) {
   const h = reiterHost(pfad);
-  const t = String(text);
+  const t = ohneHand(text, pfad);
   if (!h) return t;
   const rufe = [...t.matchAll(RUF)].map((m) => m[1]);
   const imp = t.split(h.imp).length - 1;
