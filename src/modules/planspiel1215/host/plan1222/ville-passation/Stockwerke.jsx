@@ -7,7 +7,7 @@ import Nachweis from "./Nachweis.jsx";
 import { fuerProfil } from "./modell.js";
 
 /** `m` = la passation ; `w` = { dossiers, schranken, tafel, regler } (null = pas encore calculé). */
-export default function Stockwerke({ m, w, profil, ich, name, springen, zeigen, geaendert, notizAn, notizNeu, start = null }) {
+export default function Stockwerke({ m, w, profil, ich, name, springen, zeigen, geaendert, notizAn, notizNeu, fachLaden = null, start = null }) {
   const [wahl, setWahl] = useState(start);
   if (!m || !w) return null;
   const pass = fuerProfil(m, profil).length > 0 || (ich === profil && notizAn), eng = w.dossiers ? w.dossiers.filter((d) => d.eng).length : 0;
@@ -19,7 +19,7 @@ export default function Stockwerke({ m, w, profil, ich, name, springen, zeigen, 
       {hier === "uebergabe" ? <PassationFiche m={m} profil={profil} ich={ich} name={name} springen={springen} notizAn={notizAn} notizNeu={notizNeu} innen />
         : hier === "dossiers" ? <><h3>Ein Ergebnis, ein Verantwortlicher</h3><Haus key={profil} dossiers={w.dossiers} profil={profil} ich={ich} regler={w.regler} name={name} springen={springen} zeigen={zeigen} geaendert={geaendert} /></>
         : hier === "schranken" ? <><h3>Was Josan hier allein darf</h3><Schranken key={profil} schranken={w.schranken} /></>
-        : <><h3>Getan ist nicht geschafft</h3><Nachweis key={profil} tafel={w.tafel} /></>}
+        : <><h3>Getan ist nicht geschafft</h3><Nachweis key={profil} tafel={w.tafel} profil={profil} fachLaden={fachLaden} /></>}
     </section>
   );
 }

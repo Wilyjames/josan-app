@@ -12,6 +12,10 @@ try {
   // un résultat arrêté : la commande de matériel n'avance plus (monde inventé du banc)
   const v = await roh(), a = v.todos.find((t) => t.id === ID); Object.assign(a, { status: "blockiert", blockGrund: "Lieferant hat nichts mehr da" }); const neu = JSON.stringify(v);
   await bank.db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:koordination'", [neu]);
+  // deux échanges inventés : l'un accordé, l'autre inscrit
+  const an0 = (await bank.db.query("select value from public.app_state where key = 'state:antraege'")).rows[0].value, an1 = typeof an0 === "string" ? JSON.parse(an0) : an0;
+  an1.push({ id: "pa-t1", typ: "tausch", maId: "pa-x", name: "Übung", status: "genehmigt", erstellt: new Date().toISOString(), schichtRef: { datum: "2026-12-23" } }, { id: "pa-t2", typ: "tausch", maId: "pa-x", name: "Übung", status: "umgesetzt", erstellt: new Date().toISOString(), schichtRef: { datum: "2026-12-24" } });
+  await bank.db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:antraege'", [JSON.stringify(an1)]);
   await bank.db.query("select public.kv_spiegel_angleichen('koordination', true)").catch((e) => console.log("Spiegel: " + e.message.slice(0, 120)));
   const oeffnen = async (s, id) => { const r = await s.klick(id); await s.page.waitForSelector(".pli .vp-lift", { timeout: 8000 }).catch(() => {}); return r; };
   const etage = async (p, k) => { await p.locator(`.pli [data-vp-etage=${k}]`).click(); await p.waitForTimeout(250); };
@@ -35,7 +39,12 @@ try {
     await etage(p, "nachweis"); const n = (await s.text(".pli .vp-oben")).replace(/\s+/g, " "); ok(`${wo} : l'escalier des preuves`, /angekommen/.test(n) && (await p.locator(".pli .vp-kiste").count()) > 0, n.slice(0, 500)); await p.locator(".pli .vp-kiste").last().click(); await foto(p, `nachweis-${drole}-${breite}`); ok(`${wo} : largeur preuves`, (await breit(p)) <= 1);
     await etage(p, "schranken"); const sch = (await s.text(".pli .vp-oben")).replace(/\s+/g, " "); ok(`${wo} : cinq barrières`, (await p.locator(".pli [data-schranke]").count()) === 6, sch.slice(0, 700)); await foto(p, `schranken-${drole}-${breite}`);
     if (drole === "chefin" && breite === 1440) for (const [id, w] of [["prof.fuhrpark", /darf Josan allein|wartet auf dich|nur Vorschlag/], ["prof.kraftstoff", /Lexoffice/]]) { await p.locator(".pi-leiste .pi-knopf").first().click(); await p.waitForTimeout(400); await oeffnen(s, id); await etage(p, "schranken"); const x = (await s.text(".pli .vp-oben")).replace(/\s+/g, " "); ok(`${wo} : barrières ${id}`, w.test(x), x.slice(60, 1100)); await foto(p, `schranken-${id.slice(5)}`); }
-    if (drole === "chefin" && breite === 1440) { await p.locator(".pi-leiste .pi-knopf").first().click(); await p.waitForTimeout(400); await oeffnen(s, "prof.material"); }
+    // les escaliers propres aux métiers
+    if (drole === "chefin") for (const [id, w] of [["prof.lnb", /Unterschrift fehlt/], ["prof.kraftstoff", /Tankbeleg vom/], ["prof.fahrgemeinschaft", /berechnet|bestätigt/i], ["prof.einsatzleiter", /Tausch 23\.12\.2026|Tausch/]]) {
+      await p.locator(".pi-leiste .pi-knopf").first().click(); await p.waitForTimeout(400); const k2 = await oeffnen(s, id); if (k2 !== true) { await p.evaluate((i) => window.PL_SEITE.innen(i), id); await p.waitForSelector(".pli .vp-lift"); }
+      await etage(p, "nachweis"); await p.locator(".pli [data-vp-treppe=fach]").click(); await p.waitForSelector(".pli .vp-treppe", { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(300);
+      const x = (await s.text(".pli .vp-oben")).replace(/\s+/g, " "); ok(`${wo} : escalier ${id}`, w.test(x) && (await p.locator(".pli .vp-kiste").count()) > 0, `${k2} · ${x.slice(60, 600)}`); await foto(p, `fach-${id.slice(5)}-${breite}`); }
+    if (drole === "chefin") { await p.locator(".pi-leiste .pi-knopf").first().click(); await p.waitForTimeout(400); await oeffnen(s, "prof.material"); }
     await etage(p, "dossiers"); await p.locator(".pli [data-vp-dossier*=materialbestellung]").click(); await p.getByText("Weg in der Stadt zeigen").click(); await p.waitForTimeout(900);
     ok(`${wo} : le chemin du dossier sur la ville`, (await p.locator(".vp-weg-ebene .vp-schild").count()) >= 3); await s.bild(`${aus}/weg-${drole}-${breite}.png`);
     await p.locator("[data-vp-weg-zu]").click({ force: true }); await p.waitForTimeout(200); ok(`${wo} : chemin effacé d'un clic`, (await p.locator(".vp-weg-ebene").count()) === 0);
