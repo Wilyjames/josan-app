@@ -7,9 +7,9 @@
 //  "material:<id>", "nachweis:<id>", "ln:<KW|Kasten|Tag>", "lv:<projet>|<nr>". Un id ne s'affiche jamais : lire ding.name.
 export { dingeLaden } from "./laden.js";
 export { dingeJetzt } from "./halten.js";
-export { graphBauen, anleuchten, nachbarnVon, schichtenVon } from "./graph.js";
+export { graphBauen, anleuchten, nachbarnVon, schichtenVon, dingId } from "./graph.js";
 export { schichtZoom } from "./schicht.js";
 export { projektZoom } from "./projekt.js";
 export { abhaengigkeitenVon, geteiltSicht } from "./abhaengigkeiten.js";
-export { kartenModell, artenLeiste, artListe, lichtMenge } from "./karte.js";
+export { kartenModell, artenLeiste, artListe, lichtMenge, lichtAmOrt } from "./karte.js";
 export { ART, ZUSTAND, artVon, did } from "./_form.js";

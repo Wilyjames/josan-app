@@ -29,6 +29,15 @@ export function abhaengigkeitenVon(graph, id) {
   };
 }
 
+/** Les Schichten d'un conflit sur un axe de temps commun : { von, bis, balken [{ id, name, links, breite (0..1), zeit }] } | null. */
+export function zeitleiste(graph, k) {
+  const l = k.schichten.map((id) => graph.dinge.get(id)).filter((d) => Number.isFinite(d.roh.von) && Number.isFinite(d.roh.bis));
+  if (l.length < 2) return null;
+  const paar = k.paare.length ? new Set(k.paare[0]) : null, sch = (paar ? l.filter((d) => paar.has(d.id)) : l).sort((a, b) => a.roh.von - b.roh.von || cmp(a.id, b.id)).slice(0, 6);
+  const von = Math.min(...sch.map((d) => d.roh.von)), bis = Math.max(...sch.map((d) => d.roh.bis)), r = (x) => Math.round((x / (bis - von)) * 1000) / 1000;
+  return { balken: sch.map((d) => ({ id: d.id, name: txt(d.roh.baustelle), wann: tagText(d.roh.datum), zeit: d.roh.zeit || "", links: r(d.roh.von - von), breite: r(d.roh.bis - d.roh.von) })), mehr: l.length - sch.length };
+}
+
 /** Toutes les ressources partagées, par sorte ; `konflikte` : ce qu'il faut trancher, trié par heures touchées. */
 export function geteiltSicht(graph) {
   const zeile = (k) => ({ ...k, orte: [...new Set(k.schichten.map((s) => txt(graph.dinge.get(s).roh.baustelle)))], schichtNamen: k.schichten.map((s) => ({ id: s, name: graph.dinge.get(s).name, zustand: graph.dinge.get(s).zustand })) });
@@ -40,6 +49,6 @@ export function geteiltSicht(graph) {
     konflikte, geteilt: alle.filter((k) => !k.konflikt), schichten: beruehrt.size, stunden: min / 60,
     jeArt: ["person", "fahrzeug", "unterkunft", "material"].map((a) => ({ art: a, label: ART[a].viele, konflikte: konflikte.filter((k) => k.art === a).length, geteilt: alle.filter((k) => k.art === a && !k.konflikt).length })),
     nichtGelesen: [["fahrzeuge", "Fahrzeuge"], ["unterkuenfte", "Unterkünfte"], ["material", "Material"]].filter(([k]) => g[k] === false).map(([, n]) => n),
-    text: konflikte.length ? `${anzahl(konflikte.length, "Ressource wird", "Ressourcen werden")} an zwei Stellen verlangt: ${anzahl(beruehrt.size, "Schicht", "Schichten")}, ${std(min / 60)}` : liste(graph.welt.schichten).length ? "Niemand und nichts wird an zwei Stellen zugleich verlangt." : "Keine Schicht in dieser Woche.",
+    text: konflikte.length ? `${anzahl(konflikte.length, "Ding ist", "Dinge sind")} doppelt verlangt oder zu knapp: ${anzahl(beruehrt.size, "Schicht", "Schichten")}, ${std(min / 60)}` : liste(graph.welt.schichten).length ? "Nichts ist doppelt verlangt, nichts ist zu knapp." : "Keine Schicht in dieser Woche.",
   };
 }

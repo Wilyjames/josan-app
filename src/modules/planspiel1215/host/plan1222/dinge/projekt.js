@@ -36,6 +36,7 @@ function ketteAusStand(glieder) {
 /** Les positions LV : reste maintenant, prise de la semaine, reste après. */
 function lvStand(p, sch) {
   if (!Array.isArray(p.lv)) return { gelesen: false, positionen: [], text: `LV: ${NG}` };
+  if (p.ohneProjekt) return { gelesen: true, positionen: [], text: "Kein Projekt zugeordnet: ohne Projekt kein LV" };
   if (!p.lv.length) return { gelesen: true, positionen: [], text: "Kein LV erfasst" };
   const schwelle = zahl(p.schwelle) == null ? SCHWELLE_STANDARD : p.schwelle;
   const positionen = p.lv.map((x) => {
@@ -81,7 +82,7 @@ function beleg(sch, heute, frist) {
     const fehlt = da.filter((e) => e.stufen[5] !== "ja"), tage = /^\d{4}/.test(txt(heute)) ? Math.max(0, tageZwischen(s.datum, heute)) : null;
     const z = !fehlt.length ? "ok" : frist != null && tage != null && tage > frist ? "rot" : "offen";
     zeilen.push({ id: did("schicht", s.id), name: `${txt(s.baustelle)} · ${tagText(s.datum)}`, zustand: z, tage: fehlt.length ? tage : null, stunden: fehlt.reduce((n, e) => n + minuten(e.stunden), 0) / 60,
-      text: !fehlt.length ? "nachgewiesen" : tage == null ? "Nachweis offen" : z === "rot" ? `seit ${anzahl(tage, "Tag", "Tagen")} offen, Frist ${anzahl(frist, "Tag", "Tage")}` : `seit ${anzahl(tage, "Tag", "Tagen")} offen` });
+      text: !fehlt.length ? "nachgewiesen" : tage == null ? "Nachweis offen" : tage === 0 ? "seit heute offen" : z === "rot" ? `seit ${anzahl(tage, "Tag", "Tagen")} offen, Frist ${anzahl(frist, "Tag", "Tage")}` : `seit ${anzahl(tage, "Tag", "Tagen")} offen` });
   }
   zeilen.sort((a, b) => ZUSTAND[b.zustand].rang - ZUSTAND[a.zustand].rang || (b.tage || 0) - (a.tage || 0) || cmp(a.id, b.id));
   const n = zeilen.length, ok = zeilen.filter((z) => z.zustand === "ok").length, spaet = zeilen.filter((z) => z.zustand === "rot").length;
@@ -105,7 +106,7 @@ export function projektZoom(graph, id) {
   const min = sch.reduce((n, s) => n + (schichtMinuten(s) || 0), 0);
   const baustellen = nachbarnVon(graph, id, "projekt").filter((x) => artVon(x) === "baustelle").map((x) => { const b = graph.dinge.get(x), eigene = sd.filter((s) => txt(s.roh.baustelle) === b.name); return { id: x, name: b.name, schichten: eigene.length, stunden: eigene.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zustand: schlechtester(eigene.map((s) => s.zustand)) }; });
   return {
-    id, art: "projekt", titel: d.name, zustand: schlechtester([d.zustand, nt.zustand === "unbekannt" ? "ohne" : nt.zustand, ln.zustand === "unbekannt" ? "ohne" : ln.zustand]),
+    id, art: "projekt", titel: d.name, ohneProjekt: p.ohneProjekt === true, zustand: schlechtester([d.zustand, nt.zustand === "unbekannt" ? "ohne" : nt.zustand, ln.zustand === "unbekannt" ? "ohne" : ln.zustand]),
     stunden: sch.length ? min / 60 : null, zaehler: zaehlen(sd), kw: w.kw || null,
     huelle: p.huelle && zahl(p.huelle.stunden) != null ? { stunden: p.huelle.stunden, quelle: txt(p.huelle.quelle), abstand: (minuten(p.huelle.stunden) - min) / 60 } : null,
     kette, ketteQuelle: ausStand ? "gemeinsamer Stand" : "aus den Schichten der Woche", engpass: verl ? { nr: verl.nr, label: verl.label, profil: verl.profil, stunden: verl.verlust, text: `„${verl.label}“ verliert hier ${std(verl.verlust)}` } : null,

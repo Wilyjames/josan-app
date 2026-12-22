@@ -131,6 +131,15 @@ export function nachbarnVon(graph, id, art = null) {
   const out = []; for (const [k, a] of m) if (!art || a === art) out.push(k);
   return out;
 }
+/** L'id d'un objet depuis ce qu'un autre morceau connaît : id complet, id nu (« p1 »), ou id d'un Einsatz de l'état commun. */
+export function dingId(graph, art, id) {
+  const x = txt(id); if (!graph || !x) return null;
+  if (graph.dinge.has(x)) return x;
+  if (graph.dinge.has(did(art, x))) return did(art, x);
+  if (art !== "schicht") return null;
+  const s = dingeDerArt(graph, "schicht").find((d) => liste(d.roh.einsaetze).some((e) => e.id === x));
+  return s ? s.id : null;
+}
 export const artVonDing = (graph, id) => (graph.dinge.has(id) ? graph.dinge.get(id).art : null);
 export const dingeDerArt = (graph, art) => [...graph.dinge.values()].filter((d) => d.art === art);
 
@@ -184,8 +193,14 @@ export function anleuchten(graph, id) {
     dinge: [...dinge].sort(cmp), schichten,
   };
 }
+/** Une condition d'une Schicht, double emploi compris : un véhicule demandé à deux endroits n'est pas « in Ordnung ». */
+export function bedingungVon(d, key) {
+  const x = (d.roh.bedingungen && d.roh.bedingungen[key]) || { zustand: "unbekannt", text: NG };
+  const g = d.gruende.find((y) => y.code === "geteilt" && y.bedingung === key);
+  return g && x.zustand !== "rot" ? { zustand: "rot", text: g.text } : x;
+}
 function bedingungZustand(graph, schichten, key) {
-  const l = schichten.map((s) => { const x = graph.dinge.get(s).roh.bedingungen; return x && x[key] ? x[key] : { zustand: "unbekannt", text: NG }; });
+  const l = schichten.map((s) => bedingungVon(graph.dinge.get(s), key));
   if (!l.length) return { zustand: "unbekannt", text: NG };
   const z = schlechtester(l.map((x) => x.zustand));
   const treffer = l.filter((x) => x.zustand === z);

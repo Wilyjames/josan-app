@@ -1,6 +1,7 @@
 // ============================================================
-//  PLANSPIEL · PLAN 1222 · DINGE — LA LECTURE : ce que l'app a DÉJÀ chargé, sans une requête de plus sauf les Nachträge (state:nachtraege,
-//  la même lecture que l'écran Projekte), et seulement quand les projets ont été lus pour ce profil.
+//  PLANSPIEL · PLAN 1222 · DINGE — LA LECTURE : ce que l'app a DÉJÀ chargé, sans une requête de plus sauf deux :
+//  les Nachträge (state:nachtraege, comme l'écran Projekte ; seulement quand les projets ont été lus pour ce profil) et les dossiers des
+//  chaînes (state:ketten, la même lecture que la fenêtre ABLAEUFE).
 //   · app._q.leitstand        la lecture du Leitstand (Wochenplan, LN, Freigabe, projets)  — host/appDaten.jsx
 //   · appStand()              l'état déposé pour la V2 (Fuhrpark, Unterkünfte, Material, Qualifikationen…) — v2/anschluss/appStand.js
 //   · laufImHintergrund       la semaine jugée, dans le Worker existant : l'écran ne bloque pas — v2/anschluss/laufHintergrund.js
@@ -12,6 +13,14 @@ import { laufImHintergrund } from "../../../../v2/anschluss/laufHintergrund.js";
 import { weltAusApp, montagVon } from "./ausApp.js";
 import { graphBauen } from "./graph.js";
 import { tagPlus } from "./_form.js";
+
+/** Les dossiers en cours, jugés par la fenêtre ABLAEUFE sur ce que la ville a déjà lu ; null = pas lus. */
+export async function vorgaengeLesen({ q, stand, profil, heute }) {
+  const [A, V, L] = await Promise.all([import("../ablaeufe/index.js"), import("./vorgaenge.js"), import("../ablaeufe/laden.js")]);
+  const { kettenDossiers } = await L.ablaeufeQuellen({ leser: { kettenDossiers: L.LESER_ABLAEUFE.kettenDossiers } });
+  const { punkte } = A.ablaeufeLesen({ ...q, kettenDossiers }, stand, { heute, profil });
+  return V.vorgaengeAus({ punkte, dossiers: q.dossiers, kettenDossiers, stand });
+}
 
 const sicher = (p) => Promise.resolve().then(p).catch(() => null);
 
@@ -38,14 +47,14 @@ export function dingeLaden({ app = {}, stand = null, profil = null } = {}, porte
   const woche = app.zeit && app.zeit.jetzt === false && /^\d{4}-\d{2}-\d{2}$/.test(String(app.zeit.montag || "")) ? app.zeit.montag : null;
   const montag = woche || (stand && stand.fenster && stand.fenster.montag) || (/^\d{4}-\d{2}-\d{2}$/.test(heute) ? tagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)) : null);
   const abgelegt = (porten.appStand || (() => appStand() || appStandSelbst()))();
-  const schluessel = [daten, stand, abgelegt, montag, profil, heute];
+  const schluessel = [daten, stand && stand.schichten, abgelegt, montag, profil, heute];
   const alt = daten ? MERK.get(daten) : OHNE;
   if (alt && alt.schluessel.every((x, i) => x === schluessel[i])) return alt.p;
   const p = (async () => {
     const s = motorStand(daten, montag, abgelegt);
     const mitProjekten = !!daten && (Array.isArray(daten.lvMeldungen) || (Array.isArray(daten.projekte) && daten.projekte.length > 0));
-    const [lauf, nachtraege] = await Promise.all([s ? sicher(() => (porten.lauf || laufImHintergrund)(s, { heute })) : null, mitProjekten ? sicher(porten.nachtraege || nachtraegeLesen) : null]);
-    const vorgaenge = stand && Array.isArray(stand.vorgaenge) ? stand.vorgaenge : null;   // fenêtre ABLAEUFE : les dossiers en cours, avec leurs objets
+    const [lauf, nachtraege, vorgaenge] = await Promise.all([s ? sicher(() => (porten.lauf || laufImHintergrund)(s, { heute })) : null, mitProjekten ? sicher(porten.nachtraege || nachtraegeLesen) : null,
+      sicher(() => (porten.vorgaenge || vorgaengeLesen)({ q, stand, profil, heute }))]);
     return graphBauen(weltAusApp({ daten, lauf, app: s || abgelegt, stand, nachtraege, vorgaenge }, { heute, montag, profil }));
   })();
   const eintrag = { schluessel, p };

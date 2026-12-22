@@ -29,7 +29,7 @@ describe("toucher un objet (concept §2)", () => {
   it("une Schicht : maillons 2 à 4, le 5 par son LN ; ses conditions une par une ; ses objets ; son Ablauf en cours", () => {
     const a = anleuchten(graph(), "schicht:s2");
     expect(a.glieder.map((g) => [g.nr, g.wie])).toEqual([[2, "selbst"], [3, "selbst"], [4, "selbst"], [5, "ueber"]]);
-    expect(a.bedingungen.map((b) => [b.key, b.zustand])).toEqual([["person_regel", "ok"], ["einweisung", "ok"], ["fahrzeug", "ok"], ["fahrt", "ok"], ["unterkunft", "ok"], ["system", "unbekannt"]]);
+    expect(a.bedingungen.map((b) => [b.key, b.zustand])).toEqual([["person_regel", "ok"], ["einweisung", "ok"], ["fahrzeug", "rot"], ["fahrt", "ok"], ["unterkunft", "ok"], ["system", "unbekannt"]]);   // f1 est demandé à deux endroits : jamais « in Ordnung »
     expect(a.profile.map((p) => p.key)).toEqual(expect.arrayContaining(["einsatzleiter", "lnb", "verwaltung", "qm", "fuhrpark", "unterkunft"]));
     expect(a.ablaeufe.laufend).toEqual([{ id: "v1", ablauf: "schicht_tausch", titel: "Schichttausch", zustand: "offen" }]);
     expect(a.dinge).toEqual(expect.arrayContaining(["person:m1", "person:m2", "fahrzeug:f1", "unterkunft:u1", "ln:s2", "projekt:p1"]));

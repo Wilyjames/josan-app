@@ -5,7 +5,7 @@
 //  ailleurs à la même heure n'est jamais « sofort »).
 // ============================================================
 import { GLIEDER, BEDINGUNGEN, ZUSTAND, ART, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, datum, wochentag, zustandGueltig, schlechtester, anzahl } from "./_form.js";
-import { nachbarnVon, personName, schichtMinuten } from "./graph.js";
+import { nachbarnVon, bedingungVon, personName, schichtMinuten } from "./graph.js";
 
 const schneidet = (a, b) => zahl(a.von) != null && zahl(a.bis) != null && zahl(b.von) != null && zahl(b.bis) != null && a.von < b.bis && b.von < a.bis;
 
@@ -60,7 +60,7 @@ export function schichtZoom(graph, id) {
   const bestaetigt = !e.length || ngConf ? { zustand: "unbekannt", bestaetigt: null, gesamt: e.length || null, text: `Bestätigung: ${NG}` }
     : { zustand: fest === e.length ? "ok" : "offen", bestaetigt: fest, gesamt: e.length, text: fest === e.length ? "Alle haben bestätigt" : `${fest} von ${e.length} bestätigt` };
   const bedingungen = BEDINGUNGEN.map((b) => {
-    const x = (s.bedingungen && s.bedingungen[b.key]) || { zustand: "unbekannt", text: NG }, z = zustandGueltig(x.zustand);
+    const x = bedingungVon(d, b.key), z = zustandGueltig(x.zustand);
     return { key: b.key, label: b.label, profil: b.profil, zustand: z, zeichen: ZUSTAND[z].zeichen, text: txt(x.text) || ZUSTAND[z].wort };
   });
   const gr = [...d.gruende].sort((a, b) => ZUSTAND[b.zustand].rang - ZUSTAND[a.zustand].rang);
