@@ -64,6 +64,13 @@ export function profilWeg({ alt, quellen, rechte, ziel, signale = null, profil =
     eingang: { domaene: "signale", name: "Signale" }, ausgang: ziel === "teamleiter" ? { domaene: "profil/einsatzleiter", name: "Einsatzleitung" } : null };
 }
 
+/** La semaine d'un Teamleiter : les pièces de la Schicht (`W`), précédées d'une pièce avec tout ce que montrait son bâtiment d'Abläufe (`A`). */
+export function mitAblaeufen(W, A) {
+  const id = "ablaeufe", L = A.objekte.map((o) => ({ ...o, stufe: o.stufe == null ? null : id })), ng = A.nichtGelesen || [];
+  const raum = { id, name: "Aufgaben und Abläufe", moebel: "pult", leer: ng.length ? `nicht gelesen: ${ng.join(", ")}` : "Gerade wartet kein Ablauf.", text: "Was auf dieses Profil wartet, was kommt und was diese Woche erledigt ist." };
+  return { ...W, titel: A.titel, frage: "Steht die Woche, und was wartet auf dieses Profil?", antwort: `${W.antwort}. ${A.antwort}`, achse: { ...W.achse, stufen: [{ ...raum, inhalte: A.inhalte.map((x) => ({ ...x, stufe: id })) }, ...W.achse.stufen] },
+    objekte: [...L, ...W.objekte], inhalte: [...A.inhalte.map((x) => ({ ...x, stufe: id })), ...(W.inhalte || [])], nichtGelesen: [...new Set([...ng, ...W.nichtGelesen])], eingang: A.eingang, ausgang: A.ausgang };
+}
 const KREIS = [["stoerungen", "Störungen", "fach"], ["sinne", "Sinne", "pult"], ["regler", "Regler", "tafel"], ["vorausschau", "Vorausschau", "tresor"], ["vorschlaege", "Vorschläge", "runde"], ["probe", "Probe", "buero"], ["haende", "Hände", "schalter"], ["stimme", "Stimme", "telefon"], ["gedaechtnis", "Gedächtnis", "akten"]];
 const WERKSTATT = [["zeit", "Zeit", "tafel"], ["katalog", "Katalog", "fach"], ["netz", "Netz der Abläufe", "pult"], ["kanal", "Kommunikation", "telefon"], ["fenster", "Fenster der App", "buero"], ["umsetzung", "Umsetzung", "regal"]];
 const familieVon = (alt, ziel) => (alt && FAMILIEN[alt.familie] ? alt.familie : FAMILIEN[ziel] ? ziel : null);

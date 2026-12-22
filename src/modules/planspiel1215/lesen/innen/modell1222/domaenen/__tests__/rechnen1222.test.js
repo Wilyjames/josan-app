@@ -1,33 +1,9 @@
 // C2-PS-INNEN-W1 — audit du Chef §4 : le remplaçant depuis la Schicht, le contrat face au travail, la correction attendue. Données inventées.
 import { describe, it, expect } from "vitest";
 import { modell as wochenplan } from "../wochenplan.js"; import { modell as projekte } from "../projekte.js"; import { modell as baustelle } from "../baustelle.js"; import { modell as berichte } from "../berichte.js"; import { modell as sakra } from "../sakra.js";
-import { ausblick, lvBedingungen } from "../_auftrag1222.js"; import { ersatzFlach, auftraegeFlach } from "../../../../../host/innenW1Rechnen1222.js"; import { normFunktion } from "../../../../../../../lib/funktionen.js"; import { kandidatPruefen, grundText, RUHE_STANDARD } from "../../../../../../v2/personal/motor.js"; import { losVerbrauch } from "../../../../../../projekte/lvVerbrauch1213.js";
+import { ausblick, lvBedingungen } from "../_auftrag1222.js"; import { auftraegeFlach } from "../../../../../host/innenW1Rechnen1222.js"; import { losVerbrauch } from "../../../../../../projekte/lvVerbrauch1213.js";
 import { GELESEN, opt, obj, bed, vertragPruefen } from "./_welt.js";
-const MO = "2026-12-14", mit = (x) => opt({ gelesen: { ...GELESEN, ...x } });
-const Z = (x) => [{ montag: MO, bi: 0, d: 3, funktion: "300 SAS", personen: [], weitere: 0, nein: 0, rest: [], ...x }];
-describe("le remplaçant depuis la Schicht", () => {
-  const schicht = (ersatz) => { const M = wochenplan(mit({ ersatz })); vertragPruefen(M); return M.objekte.find((o) => o.art === "schicht" && o.zustand === "blockiert" && o.bedingungen.some((b) => b.id === "doppelt") && /-3$/.test(o.id)); };
-  const ALLE = [...new Set(GELESEN.weeks.flatMap((w) => w.blocks).flatMap((b) => b.pers || []).flatMap((p) => p.perDay || []).map((x) => normFunktion(x && x.funktion)).filter(Boolean))];
-  const satz = (ersatz) => bed(schicht(ersatz), "ersatz");
-  it("réponse déjà donnée, ce qui reste à éclaircir, personne, pas calculé : jamais l'un pour l'autre", () => {
-    const zeilen = (x) => ALLE.flatMap((funktion) => Z({ funktion, ...x }));
-    expect(satz(zeilen({ personen: [{ ma: "m4", frei: true, klaeren: [] }, { ma: "m5", frei: false, klaeren: ["Verfügbarkeit nicht erklärt"] }], weitere: 2 })).name).toMatch(/möglich: Dora Demo \(hat sich frei gemeldet\) · .* \(noch zu klären: Verfügbarkeit nicht erklärt\) · 2 weitere$/);
-    expect(satz(zeilen({ personen: ["m4", "m5"].map((ma) => ({ ma, frei: false, klaeren: ["Verfügbarkeit nicht erklärt"] })), weitere: 9 })).name).toMatch(/möglich: [^(]*\. Bei allen noch zu klären: Verfügbarkeit nicht erklärt · 9 weitere$/);
-    expect(satz(zeilen({ nein: 2 })).name).toMatch(/niemand frei und geeignet, 2 Personen haben für den Tag „nein“ gemeldet$/);
-    expect(satz([])).toMatchObject({ zustand: "ohne", name: "Ersatz: für diese Schicht nicht gerechnet" });
-    expect(satz(null).name).toMatch(/Nachweise hier nicht geprüft/); expect(wochenplan(mit({ ersatz: null })).nichtGelesen).toContain("Suche nach Ersatz");
-    const o = schicht(zeilen({ rest: ["Fahrzeug oder Fahrer fehlt"] })); expect(bed(o, "ersatz_rest").name).toBe("Auch mit Ersatz noch offen: Fahrzeug oder Fahrer fehlt"); expect(o.bedingungen.filter((b) => b.id === "ersatz")).toHaveLength(1);
-  });
-  it("le vrai juge de la V2 : titre, absence, repos, autre Schicht, « nein » déclaré ; une Schicht finie n'est pas cherchée", () => {
-    const H = 60, seg = (a, b) => ({ von: a * H, bis: b * H }), p = (id, x = {}) => ({ id, typ: "person", verfuegbar: [], eigenschaften: { funktionen: { "100 SI": { gueltig: [seg(0, 900)], offen: [] } }, sperren: [], nein: [], unsicher: [], ...x } });
-    const welt = { engagements: [{ engagementId: "w|0|3", segment: seg(100, 108), posten: [{ funktion: "100 SI", anzahl: 2 }] }, { engagementId: "w|0|0", segment: seg(1, 9), posten: [{ funktion: "100 SI", anzahl: 1 }] }],
-      personal: { quellen: { "Verfügbarkeit": "gelesen" }, zuteilungen: [{ engagementId: "w|0|3", ressourceId: "team", rolle: "100 SI", segment: seg(100, 108) }, { engagementId: "w|1|3", ressourceId: "woanders", rolle: "100 SI", segment: seg(102, 110) }, { engagementId: "w|1|2", ressourceId: "muede", rolle: "100 SI", segment: seg(85, 95) }],
-        ressourcen: [p("team"), p("woanders"), p("muede"), p("frei"), p("stumm", { unsicher: [seg(90, 114)] }), p("nein", { nein: [seg(90, 114)] }), p("krank", { sperren: [seg(90, 114)] }), p("ohneTitel", { funktionen: {} })] } };
-    const r = ersatzFlach([{ tag: "w", monday: MO }], { gelesen: true, welt }, { jetzt: 50 * H, pruefen: (x, s, plan) => kandidatPruefen(x, s, plan, RUHE_STANDARD), grundText, normFunktion, lage: new Map([["w|0|3", { gruende: [{ text: "Material fehlt", bedingung: "material" }, { text: "1 × 100 SI fällt aus", bedingung: null }] }]]) });
-    expect(r).toEqual([{ montag: MO, bi: 0, d: 3, funktion: "100 SI", personen: [{ ma: "frei", frei: true, klaeren: [] }, { ma: "stumm", frei: false, klaeren: ["Verfügbarkeit nicht erklärt"] }], weitere: 0, nein: 1, rest: ["Material fehlt"] }]);
-    expect(ersatzFlach([{ tag: "w", monday: MO }], { gelesen: false })).toBeNull();
-  });
-});
+const mit = (x) => opt({ gelesen: { ...GELESEN, ...x } });
 describe("le contrat face au travail", () => {
   const los = { id: "l1", projektNr: "L-1", positionen: [{ nr: "01.01", kurztext: "Sicherungsposten", mengeLV: 100, einheit: "Std", ep: 777 }, { nr: "01.02", kurztext: "Absperrung", mengeLV: 10, einheit: "m" }, { nr: "01.03", kurztext: "Aufsicht", mengeLV: 50, einheit: "Std" }], abrufe: [{ mengen: { "01.01": 100, "01.02": 8, "01.03": 5 } }] };
   const auftraege = auftraegeFlach([{ ...GELESEN.projekte[0], lose: [los] }, GELESEN.projekte[1]], [], losVerbrauch);

@@ -4,13 +4,14 @@
 // d'un métier (le bâtiment de son métier), les autres profils (leurs Abläufe), le Zwilling. Pas de bâtiment, ou rien de lisible : le modèle
 // reçu lui-même, donc l'intérieur d'hier. LECTURE SEULE.
 import { einsatzleitungModell } from "../lesen/innen/modell1222/einsatzleitung.js";
-import { profilWeg, zwillingWeg } from "../lesen/innen/modell1222/ablaufWege.js";
+import { mitAblaeufen, profilWeg, zwillingWeg } from "../lesen/innen/modell1222/ablaufWege.js";
 import { modell as signaleModell } from "../lesen/innen/modell1222/domaenen/signale.js";
 import { heuteErgaenzen } from "../lesen/innen/modell1222/heute.js";
 import { liste } from "../lesen/innen/_innen.js";
 import { ortVon } from "../lesen/innen/modell1222/uebernehmen.js";
 import { einsatzModellLesen } from "./innenModellEinsatz1222.js";
 import { innenW3Quellen1222 } from "./innenW3Lesen1222.js";
+import { ersatzSucherVon } from "./innenErsatz1222.js";
 import { INNEN_MODELL_SCHALTER } from "../../../lib/planspielInnenModell1222.js";
 import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG } from "./schalter.js";
@@ -38,21 +39,28 @@ async function motorLesenFuer(quellen, opt) {
 async function eigenes(e, modell, quellen, opt) {
   if (e.domaene === "zwilling") { const [signale, motor] = await Promise.all([signaleLesen(quellen, opt), motorLesenFuer(quellen, opt)]); return zwillingWeg({ alt: modell, quellen, heute: opt.heute, kw: opt.kw || (modell.stand && modell.stand.kw), rechte: opt.rechte, profil: opt.profil, ziel: e.ziel, signale, motor }); }
   if (e.domaene !== "profil") return null;
+  const profilFuer = async () => profilWeg({ alt: modell, quellen, rechte: opt.rechte, ziel: e.ziel, profil: opt.profil, heute: opt.heute, signale: opt.profil === e.ziel ? await signaleLesen(quellen, opt) : null });
   if (e.ziel === "einsatzleiter" && opt.rechte.includes("plan")) {
     const [W, q] = await Promise.all([einsatzModellLesen(quellen, opt), planStandAn(opt.an) ? planStandQuellen("wochenplan", quellen, { rechte: opt.rechte, an: opt.an, ...(opt.planLesen ? { lesen: opt.planLesen } : {}) }) : null]);
     const M = einsatzleitungModell(W); if (M) return { ...(q ? planStandDazu(M, W, q) : M), titel: "Einsatzleitung" };
+  }
+  if (e.ziel === "teamleiter" && opt.rechte.includes("plan")) {   // le chemin de la Schicht (Bedarf → Nachweis), et ses Abläufe dans la première pièce
+    const [W, A] = await Promise.all([einsatzModellLesen(quellen, opt).then((m) => (m && m.woche ? einsatzleitungModell(m) : null), () => null), profilFuer()]);
+    if (W && A) return mitAblaeufen(W, A);
+    if (A) return A;
   }
   const ort = PROFIL_ORT[e.ziel];
   if (ort && typeof opt.lesen === "function") {   // le même chemin, avec les droits de celui qui regarde
     const r = await opt.lesen({ domaene: ort, ziel: ort === "mitarbeiter" && opt.profil === "mitarbeiter" ? opt.selbst : null }).catch(() => null), M = r && r.modell && r.modell.modell1222;
     if (M && !M.verweigert) { const { ort: weg, ...rest } = M; void weg; return rest; }
   }
-  return profilWeg({ alt: modell, quellen, rechte: opt.rechte, ziel: e.ziel, profil: opt.profil, heute: opt.heute, signale: opt.profil === e.ziel ? await signaleLesen(quellen, opt) : null });
+  return profilFuer();
 }
 
 export async function modell1222Fertig(e, modell, quellen, opt) {
   const roh = modell.modell1222 || await eigenes(e, modell, quellen, opt);
   if (!roh || roh.verweigert) return modell;
   const M = heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene);
-  return { ...modell, modell1222: { ...M, kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
+  const ersatzSuchen = M.objekte.some((o) => o.ersatz) ? ersatzSucherVon({ ...opt, kw: M.kw || opt.kw || null }, opt.ersatzPorten) : null;
+  return { ...modell, modell1222: { ...M, ...(ersatzSuchen ? { ersatzSuchen } : {}), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }

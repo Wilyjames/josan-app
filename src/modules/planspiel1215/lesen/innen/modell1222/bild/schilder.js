@@ -9,6 +9,13 @@ export const KOPF = 44;   // hauteur d'un objet dessiné, en unités du plan
 /** La boîte d'un objet dressé au point (x, y) de l'écran. */
 export const dingKasten = (x, y, f, id = null) => ({ id, l: x - 32 * f, r: x + 32 * f, o: y - (KOPF - 6) * f, u: y + 13 * f });
 
+/** L'objet le plus proche d'un doigt, à `weit` points au plus de son bord ; aucun : null. `ziele` : [{ id, k: boîte de l'écran }]. */
+export function naechstesDing(x, y, ziele, weit = 14) {
+  let best = null, d0 = weit;
+  for (const { id, k } of ziele) { const d = Math.hypot(Math.max(k.left - x, 0, x - k.right), Math.max(k.top - y, 0, y - k.bottom)); if (d <= d0) { d0 = d; best = id; } }
+  return best;
+}
+
 /** Ce qu'une étiquette ne doit pas couvrir dans une pièce : les meubles du mur et la porte. `ort(x, y, z)` → [px, py]. */
 export function raumKaesten(r, ort, f) {
   const aus = [], b = U * f;
@@ -34,17 +41,17 @@ export function schilderSetzen(schilder, fest, feld, f, weit = 170) {
   // une étiquette repliée garde son signe au-dessus de son objet : les autres lui laissent cette place (au plus quelques tours)
   const zu = new Set(); let aus = new Map();
   for (let i = 0; i < 6; i += 1) {
-    const zeichen = schilder.filter((s) => zu.has(s.id)).map((s) => ({ l: s.x - 11, r: s.x + 11, o: s.y - KOPF * f - 21, u: s.y - KOPF * f + 1 }));
+    const zeichen = schilder.filter((s) => zu.has(s.id) && !s.id.startsWith("tuer:")).map((s) => ({ l: s.x - 11, r: s.x + 11, o: s.y - KOPF * f - 21, u: s.y - KOPF * f + 1 }));
     aus = runde(schilder.filter((s) => !zu.has(s.id)), [...fest, ...zeichen], feld, f, weit);
     const neu = [...aus].filter(([, p]) => !p).map(([id]) => id); if (!neu.length) break; neu.forEach((id) => zu.add(id));
   }
   for (const id of zu) aus.set(id, null);
   return aus;
 }
-function runde(schilder, fest, feld, f, weit) {
+function runde(schilder, fest, feld, f, weit0) {
   const aus = new Map(), belegt = fest.slice(), dinge = fest.filter((x) => x.id), kopf = KOPF * f;
   for (const s of schilder.slice().sort((a, b) => a.rang - b.rang || a.x - b.x)) {
-    let best = null;
+    let best = null; const weit = s.id.startsWith("tuer:") ? Math.max(260, weit0) : weit0;
     for (let dy = -weit; dy <= weit; dy += 8) for (let dx = -weit; dx <= weit; dx += 12) {
       const u = s.y - kopf - 5 + dy, l = s.x - s.b / 2 + dx, k = { l, r: l + s.b, o: u - s.h, u };
       if (k.l < 4 || k.o < 4 || k.r > feld.b - 4 || k.u > feld.h - 4) continue;

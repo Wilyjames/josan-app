@@ -12,7 +12,7 @@ import { STUECK_QUELLEN, stueckObjekte } from "./_stuecke1222.js";
 
 export const DOMAENE = "baustelle";
 export const FRAGE = "Kann diese Baustelle jeden Tag wie geplant arbeiten?";
-export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "fahrzeuge", "unterkunft", "tagesberichte", "ersatz", ...STUECK_QUELLEN]);
+export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "fahrzeuge", "unterkunft", "tagesberichte", ...STUECK_QUELLEN]);
 
 /** L'Auftrag de cette Baustelle, là où elle commence : contrat, LV, places à pourvoir, heures constatées. */
 function auftragObjekte(K, S) {

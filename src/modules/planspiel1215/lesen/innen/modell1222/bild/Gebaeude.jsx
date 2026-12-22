@@ -1,7 +1,7 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — LE DESSIN du bâtiment ouvert : socle aux fenêtres allumées, sols, murs, couloirs, portes, meubles du
 // métier, objets lus. Couleurs et volumes de la ville (quader de p3-karte.js). Un meuble ne porte aucun chiffre ; le tableau de la semaine
 // montre une carte par Schicht LUE. Purement visuel (aria-hidden) : les étiquettes (Ansicht.jsx) sont les vrais boutons.
-import { GANG, PFAD_Y, SOCKEL, TIEFE, TRENN, WAND, bogen, flaeche, linie } from "./geometrie.js";
+import { GANG, PFAD_Y, SOCKEL, TIEFE, TRENN, WAND, bogen, flaeche, linie, treppen } from "./geometrie.js";
 import { Figur } from "./figuren.jsx";
 
 const F = { boden: "#22343F", boden2: "#1D2D38", gang: "#33485A", rand: "#9FB6C6", wand: "#1D394C", wand2: "#16303F", block: "#2B4254", blockL: "#1C3040", blockR: "#142531", gold: "#FFD27A", rot: "#FF5A4E", gelb: "#FFB547", glas: "#9FEAFF", holz: "#8A6A4C", holzL: "#6B5039", holzR: "#533D2C", stahl: "#7FA0B8", hell: "#DCE7EE" };
@@ -63,46 +63,52 @@ function Tuer({ pt, x, zu }) {
 /** Le cloisonnement à x : deux murs bas de part et d'autre de la porte. */
 const Trennung = ({ pt, x }) => <g>{[[0, PFAD_Y - 0.95], [PFAD_Y + 0.95, TIEFE]].map(([a, b]) => <g key={a}><path d={flaeche(pt, [[x, a, 0], [x, b, 0], [x, b, TRENN], [x, a, TRENN]])} fill={F.glas} fillOpacity=".1" /><path d={linie(pt, [[x, a, TRENN], [x, b, TRENN]])} stroke={F.rand} strokeWidth="2" /></g>)}</g>;
 
-function Fassade({ pt, X }) {
+function Fassade({ pt, x0, X }) {
   const fen = [];
-  for (let i = 0; i < Math.floor(X / 0.95); i += 1) for (let k = 0; k < 2; k += 1) if (hash(i, k) < 0.62) { const x = 0.35 + i * 0.95, z = -0.62 - k * 0.72; fen.push(<path key={`a${i}${k}`} d={flaeche(pt, [[x, TIEFE, z], [x + 0.5, TIEFE, z], [x + 0.5, TIEFE, z + 0.36], [x, TIEFE, z + 0.36]])} fill="#FFE3AE" fillOpacity={(0.35 + hash(i, k + 5) * 0.5).toFixed(2)} />); }
+  for (let i = 0; i < Math.floor((X - x0) / 0.95); i += 1) for (let k = 0; k < 2; k += 1) if (hash(i + x0, k) < 0.62) { const x = x0 + 0.35 + i * 0.95, z = -0.62 - k * 0.72; fen.push(<path key={`a${i}${k}`} d={flaeche(pt, [[x, TIEFE, z], [x + 0.5, TIEFE, z], [x + 0.5, TIEFE, z + 0.36], [x, TIEFE, z + 0.36]])} fill="#FFE3AE" fillOpacity={(0.35 + hash(i + x0, k + 5) * 0.5).toFixed(2)} />); }
   for (let i = 0; i < Math.floor(TIEFE / 0.95); i += 1) for (let k = 0; k < 2; k += 1) if (hash(i, k + 9) < 0.55) { const y = 0.35 + i * 0.95, z = -0.62 - k * 0.72; fen.push(<path key={`b${i}${k}`} d={flaeche(pt, [[X, y, z], [X, y + 0.5, z], [X, y + 0.5, z + 0.36], [X, y, z + 0.36]])} fill="#DDF3FF" fillOpacity={(0.25 + hash(i, k + 14) * 0.45).toFixed(2)} />); }
-  return <g><path d={flaeche(pt, [[0, TIEFE, 0], [X, TIEFE, 0], [X, TIEFE, -SOCKEL], [0, TIEFE, -SOCKEL]])} fill="#1F3D52" /><path d={flaeche(pt, [[X, 0, 0], [X, TIEFE, 0], [X, TIEFE, -SOCKEL], [X, 0, -SOCKEL]])} fill="#132A3B" />{fen}</g>;
+  return <g><path d={flaeche(pt, [[x0, TIEFE, 0], [X, TIEFE, 0], [X, TIEFE, -SOCKEL], [x0, TIEFE, -SOCKEL]])} fill="#1F3D52" /><path d={flaeche(pt, [[X, 0, 0], [X, TIEFE, 0], [X, TIEFE, -SOCKEL], [X, 0, -SOCKEL]])} fill="#132A3B" />{fen}</g>;
 }
+/** Un corps de bâtiment de x0 à X : ombre, façade, sol, les deux murs du fond et la porte d'entrée. */
+const Koerper = ({ pt, x0, X, rand = 1 }) => <g>
+  <path d={flaeche(pt, [[x0 - rand, -0.4, -SOCKEL], [X + 1.4 * rand, -0.4, -SOCKEL], [X + 1.4 * rand, TIEFE + 1.2 * rand, -SOCKEL], [x0 - rand, TIEFE + 1.2 * rand, -SOCKEL]])} fill="#02080D" fillOpacity=".55" />
+  <Fassade pt={pt} x0={x0} X={X} />
+  <path d={flaeche(pt, [[x0, 0, 0], [X, 0, 0], [X, TIEFE, 0], [x0, TIEFE, 0]])} fill={F.boden2} />
+  <path d={flaeche(pt, [[x0, 0, 0], [x0, TIEFE, 0], [x0, TIEFE, WAND], [x0, 0, WAND]])} fill={F.wand2} />
+  <path d={flaeche(pt, [[x0, 0, 0], [X, 0, 0], [X, 0, WAND], [x0, 0, WAND]])} fill={F.wand} />
+  <path d={linie(pt, [[x0, TIEFE, 0], [x0, TIEFE, WAND], [x0, 0, WAND], [X, 0, WAND], [X, 0, 0]])} fill="none" stroke={F.rand} strokeWidth="2.4" strokeLinejoin="round" />
+  <path d={flaeche(pt, [[x0, PFAD_Y - 0.95, 0], [x0, PFAD_Y + 0.95, 0], [x0, PFAD_Y + 0.95, 2.25], [x0, PFAD_Y - 0.95, 2.25]])} fill="#08121B" stroke={F.gold} strokeWidth="3" /></g>;
+/** Le chemin : une bande au sol, dorée. */
+const Weg = ({ d }) => <g><path d={d} fill="none" stroke="#0B1722" strokeWidth="19" strokeLinecap="round" /><path d={d} fill="none" stroke={F.gold} strokeOpacity=".9" strokeWidth="3.4" /><path className="gb-weg" d={d} fill="none" stroke="#FFF4DA" strokeWidth="3.4" strokeDasharray="10 34" strokeLinecap="round" /></g>;
+const Pfeil = ({ pt, x }) => <path d={flaeche(pt, [[x, PFAD_Y - 0.55, 0.03], [x + 0.9, PFAD_Y, 0.03], [x, PFAD_Y + 0.55, 0.03]])} fill={F.gold} />;
 
 export function Gebaeude({ plan, wahl, verbunden, linien, k, onObjekt, onRaum }) {
-  const { pt, raeume, X } = plan, an = (id) => !wahl || verbunden.has(id);
-  const weg = [[-0.9, PFAD_Y, 0.03], [X + 1.7, PFAD_Y, 0.03]];
+  const { raeume, X, hochkant } = plan, an = (id) => !wahl || verbunden.has(id);
+  // au téléphone un corps par étage ; sinon un seul, de la première pièce à la dernière
+  const koerper = hochkant ? raeume.map((r) => ({ id: `${r.id}:${r.teil}`, pt: r.pt, x0: r.x0, X: r.x1 })) : [{ id: "alles", pt: plan.pt, x0: 0, X }];
   return (
     <svg className="gb-svg" width={plan.breite * k} height={plan.hoehe * k} viewBox={`0 0 ${plan.breite} ${plan.hoehe}`} aria-hidden="true" focusable="false">
-      <path d={flaeche(pt, [[-1, -0.4, -SOCKEL], [X + 1.4, -0.4, -SOCKEL], [X + 1.4, TIEFE + 1.2, -SOCKEL], [-1, TIEFE + 1.2, -SOCKEL]])} fill="#02080D" fillOpacity=".55" />
-      <Fassade pt={pt} X={X} />
-      <path d={flaeche(pt, [[0, 0, 0], [X, 0, 0], [X, TIEFE, 0], [0, TIEFE, 0]])} fill={F.boden2} />
-      {/* les deux murs du fond, avec leur arête claire */}
-      <path d={flaeche(pt, [[0, 0, 0], [0, TIEFE, 0], [0, TIEFE, WAND], [0, 0, WAND]])} fill={F.wand2} />
-      <path d={flaeche(pt, [[0, 0, 0], [X, 0, 0], [X, 0, WAND], [0, 0, WAND]])} fill={F.wand} />
-      <path d={linie(pt, [[0, TIEFE, 0], [0, TIEFE, WAND], [0, 0, WAND], [X, 0, WAND], [X, 0, 0]])} fill="none" stroke={F.rand} strokeWidth="2.4" strokeLinejoin="round" />
-      <path d={flaeche(pt, [[0, PFAD_Y - 0.95, 0], [0, PFAD_Y + 0.95, 0], [0, PFAD_Y + 0.95, 2.25], [0, PFAD_Y - 0.95, 2.25]])} fill="#08121B" stroke={F.gold} strokeWidth="3" />
-      {raeume.map((r) => <path key={r.id} className="gb-boden" data-an={an(r.id) ? "" : undefined} data-wahl={wahl === r.id ? "" : undefined} d={flaeche(pt, [[r.x0, 0, 0], [r.x1, 0, 0], [r.x1, TIEFE, 0], [r.x0, TIEFE, 0]])} fill={r.nr % 2 ? F.boden : "#263B47"} onClick={() => onRaum(r.id)} />)}
-      {/* le chemin : une bande au sol, de l'entrée à la sortie */}
-      <path d={linie(pt, weg)} stroke="#0B1722" strokeWidth="19" strokeLinecap="round" /><path d={linie(pt, weg)} stroke={F.gold} strokeOpacity=".9" strokeWidth="3.4" /><path className="gb-weg" d={linie(pt, weg)} stroke="#FFF4DA" strokeWidth="3.4" strokeDasharray="10 34" strokeLinecap="round" />
-      <path d={flaeche(pt, [[X + 1.6, PFAD_Y - 0.55, 0.03], [X + 2.5, PFAD_Y, 0.03], [X + 1.6, PFAD_Y + 0.55, 0.03]])} fill={F.gold} />
+      {koerper.map((b) => <Koerper key={b.id} {...b} rand={hochkant ? 0.4 : 1} />)}
+      {raeume.map((r) => <path key={`${r.id}:${r.teil}`} className="gb-boden" data-an={an(r.id) ? "" : undefined} data-wahl={wahl === r.id ? "" : undefined} d={flaeche(r.pt, [[r.x0, 0, 0], [r.x1, 0, 0], [r.x1, TIEFE, 0], [r.x0, TIEFE, 0]])} fill={r.nr % 2 ? F.boden : "#263B47"} onClick={() => onRaum(r.id)} />)}
+      {koerper.map((b) => <Weg key={b.id} d={linie(b.pt, [[b.x0 - 0.9, PFAD_Y, 0.03], [b.X + (hochkant ? 0.9 : 1.7), PFAD_Y, 0.03]])} />)}
+      {treppen(plan).map((t) => <Weg key={t.id} d={t.d} />)}
+      {koerper.slice(-1).map((b) => <Pfeil key={b.id} pt={b.pt} x={b.X + (hochkant ? 0.9 : 1.6)} />)}
       {raeume.map((r, i) => {
-        const letzt = i === raeume.length - 1;
-        const dinge = [...r.sichtbar.map((s) => ({ ...s, id: s.o.id })), ...(r.gruppe ? [{ ...r.gruppe, id: `gruppe:${r.id}`, gruppe: true }] : [])].sort((a, b) => a.x + a.y - b.x - b.y);
-        return <g key={r.id}>
+        const letzt = i === raeume.length - 1, pt = r.pt;
+        const dinge = [...r.sichtbar.map((s) => ({ ...s, id: s.o.id })), ...r.gruppen.map((g) => ({ ...g, gruppe: true }))].sort((a, b) => a.x + a.y - b.x - b.y);
+        return <g key={`${r.id}:${r.teil}`}>
           <g opacity={an(r.id) ? 1 : 0.55}><Moebel pt={pt} r={r} /></g>
-          {dinge.map((d) => { const [x, y] = pt(d.x, d.y); return <g key={d.id} className="gb-ding" data-ding={d.id} opacity={an(d.id) ? 1 : 0.28} transform={`translate(${x} ${y})`} onClick={() => (d.gruppe ? onRaum(r.id, true) : onObjekt(d.id))}>
+          {dinge.map((d) => { const [x, y] = pt(d.x, d.y); return <g key={d.id} className="gb-ding" data-ding={d.id} opacity={an(d.id) ? 1 : 0.28} transform={`translate(${x} ${y})`} onClick={() => (d.gruppe ? onRaum(r.id, d.art) : onObjekt(d.id))}>
             <ellipse cx="0" cy="2" rx="34" ry="17" fill="#02080D" fillOpacity=".35" /><ellipse className="gb-ring" data-an={wahl === d.id ? "" : undefined} cx="0" cy="0" rx="36" ry="18" fill="none" stroke={d.gruppe ? "none" : { blockiert: F.rot, offen: F.gelb, ok: "#3FE0B0", ohne: F.stahl }[d.o.zustand]} strokeWidth="2" strokeDasharray={!d.gruppe && d.o.zustand === "ohne" ? "4 4" : undefined} />
             {d.gruppe ? d.objekte.slice(0, 3).map((o, n) => <g key={o.id} transform={`translate(${(n - 1) * 17} ${n === 1 ? 6 : 0}) scale(.62)`}><Figur o={o} /></g>) : <Figur o={d.o} />}</g>; })}
-          <Trennung pt={pt} x={r.x1} /><Tuer pt={pt} x={r.x1} zu={r.zu} />
-          {!letzt && <g><Quader pt={pt} x={r.x1} y={0} dx={GANG} dy={PFAD_Y - 0.95} dz={TRENN} kante={F.rand} /><Quader pt={pt} x={r.x1} y={PFAD_Y + 0.95} dx={GANG} dy={TIEFE - PFAD_Y - 0.95} dz={TRENN} kante={F.rand} /></g>}
+          {r.letzter && <><Trennung pt={pt} x={r.x1} /><Tuer pt={pt} x={r.x1} zu={r.zu} /></>}
+          {!letzt && !hochkant && <g><Quader pt={pt} x={r.x1} y={0} dx={GANG} dy={PFAD_Y - 0.95} dz={TRENN} kante={F.rand} /><Quader pt={pt} x={r.x1} y={PFAD_Y + 0.95} dx={GANG} dy={TIEFE - PFAD_Y - 0.95} dz={TRENN} kante={F.rand} /></g>}
         </g>;
       })}
-      <path d={linie(pt, [[0, TIEFE, 0], [X, TIEFE, 0], [X, 0, 0]])} fill="none" stroke={F.rand} strokeOpacity=".6" strokeWidth="2" />
+      {koerper.map((b) => <path key={b.id} d={linie(b.pt, [[b.x0, TIEFE, 0], [b.X, TIEFE, 0], [b.X, 0, 0]])} fill="none" stroke={F.rand} strokeOpacity=".6" strokeWidth="2" />)}
       {linien.map((l) => <path key={l.nach} className="gb-linie" d={bogen(l.a, l.b)} data-art={l.art} />)}
       {/* le toit s'ouvre à l'entrée (sans mouvement : il est déjà ouvert) */}
-      <path className="gb-dach" d={flaeche(pt, [[0, 0, WAND], [X, 0, WAND], [X, TIEFE, WAND], [0, TIEFE, WAND]])} fill="#2F5870" stroke={F.rand} strokeWidth="2" />
+      {koerper.map((b) => <path key={b.id} className="gb-dach" d={flaeche(b.pt, [[b.x0, 0, WAND], [b.X, 0, WAND], [b.X, TIEFE, WAND], [b.x0, TIEFE, WAND]])} fill="#2F5870" stroke={F.rand} strokeWidth="2" />)}
     </svg>
   );
 }
