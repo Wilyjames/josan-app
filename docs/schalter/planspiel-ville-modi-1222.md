@@ -26,7 +26,11 @@ Fermer le panneau, poser une autre question ou toucher le mode une seconde fois 
   « Noch nicht vollständig geprüft ». Une action choisie montre son chemin sur la carte ; son verbe ouvre l'écran existant avec le cas. Pas pour le profil Lohn.
 - **Droits** : un geste n'est offert que si le profil ouvre déjà l'écran (`ansichtenVon`, lib/roles.js).
 - **10.1** : chaque mode a sa porte vers le grand écran existant ; au retour, mode, filtres et position de lecture reviennent.
-- **10.7** : période non lue → « nicht gelesen », jamais la valeur d'une autre période.
+- **Lien vers un cas (10.1)** : « Link kopieren » dans la décision ; il rouvre le jour, la Baustelle et la Schicht (`?v2fall=` de la V2, sous la forme `/?ort=…` que
+  la coque ouvre à froid, puis l'onglet Planspiel). Un lien périmé montre l'état actuel et ce qui a changé ; un cas invisible ne rend aucun libellé.
+- **10.7** : période non lue → « nicht gelesen », jamais la valeur d'une autre période. Pendant une relecture, la dernière valeur datée
+  reste, avec « wird neu gelesen ». Szenarien : ce qui a changé depuis la simulation et ce qui reste valable (`v2/anschluss/seitSimulation.js`). « Womit gerechnet? » :
+  la règle, l'heure de chaque lecture, ce qui a servi. L'échec partiel d'une exécution n'a pas de place ici : les modes n'exécutent rien.
 
 ## Sources (aucune écriture, aucune migration)
 

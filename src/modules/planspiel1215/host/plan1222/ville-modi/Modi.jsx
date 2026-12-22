@@ -29,8 +29,17 @@ function Dienste({ liste, mehr, t, leer }) {
     {liste.length > l.length ? <Wahl onClick={() => t.wahl({ liste: true })}>{anzahlText(liste.length - l.length, "weiterer Dienst", "weitere Dienste")}</Wahl> : null}</div>;
 }
 
+/** Pour qui veut vérifier (10.7) : la règle, l'heure de chaque lecture, ce qui a servi. */
+function Womit({ d, s }) {
+  const q = (s.quellen && s.quellen.eintraege) || [];
+  return <details data-vm-womit=""><summary>Womit gerechnet?</summary>
+    <p><b>Regel:</b> bereit, wenn alle Funktionen besetzt und bestätigt sind. Fragil, solange eine Bestätigung fehlt. Blockiert, wenn eine Funktion leer ist oder nicht durchgeführt wurde. Es zählt das ganze Team.</p>
+    <p><b>Gerechnet mit:</b> {anzahlText(d.funktionen.length, "Funktion", "Funktionen")}, {anzahlText(d.geprueft.length, "geprüfte Bedingung", "geprüfte Bedingungen")}, {d.offen.length} offen, {d.ungeprueft.length} nicht geprüft.</p>
+    {q.length ? <ul>{q.map((x) => <li key={x.titel}>{x.titel}: {x.zustand}{x.stand ? ` · Stand ${x.stand}` : ""}</li>)}</ul> : <p className="vm-leise">Stand der Daten {NICHT_GELESEN}.</p>}</details>;
+}
+
 /** Le volet de décision (10.2) ; les gestes ouvrent l'écran existant, avec ses droits. */
-function Fall({ d, t }) {
+function Fall({ d, s, t }) {
   return <section className="vm-fall" data-vm-fall={d.id} aria-label="Ausgewählte Entscheidung">
     <div className="vm-reihe"><h4 style={{ margin: 0, flex: 1 }}>{d.baustelle}</h4><Marke stufe={d.stufe} /></div>
     <p>{d.tag} · {d.plage} · {stdText(d.stunden)}</p>
@@ -41,8 +50,10 @@ function Fall({ d, t }) {
       {d.gesten.filter((g) => t.darf(g.ansicht)).map((g, i) => <Wahl key={g.ansicht} haupt={i === 0 && g.offen} data-vm-ansicht={g.ansicht} onClick={() => t.ansicht(g.ansicht)}>{g.verb}</Wahl>)}
       {d.stufe !== "bereit" && !d.vorbei ? <Wahl data-vm-varianten="" onClick={() => t.modus("szenarien")}>Möglichkeiten durchspielen</Wahl> : null}
       {d.bau ? <Wahl onClick={() => t.innen(d.bau)}>Baustelle öffnen</Wahl> : null}
+      <Wahl data-vm-link="" onClick={() => t.link(d)}>Link kopieren</Wahl>
       <Wahl onClick={() => t.wahl({ auswahl: null })}>Schließen</Wahl>
-    </div></section>;
+    </div>
+    <Womit d={d} s={s} /></section>;
 }
 
 function Lage({ s, z, t }) {
@@ -52,11 +63,11 @@ function Lage({ s, z, t }) {
   return <>
     <div className="vm-kopf"><p className="vm-leise">Ganzer Betrieb · {b.woche} · {b.art}</p>
       <b data-vm-satz="">{b.kopf.satz}</b><p>{b.kopf.zahl}{b.kopf.gemessen ? ` · ${b.kopf.quote}` : ""}</p><p className="vm-leise">{b.folge}</p>
-      <p className="vm-leise" data-vm-quellen={b.quellen.stand}>{b.quellen.text}{s.gelesenUm ? ` · Stand ${s.gelesenUm}` : ""}</p></div>
-    <div className="vm-reihe"><Wahl onClick={() => t.oeffne("g3")}>Ursache prüfen</Wahl><Wahl onClick={() => t.modus("szenarien")}>Möglichkeiten vergleichen</Wahl>{b.quellen.offen.length ? <Wahl onClick={t.neu}>Neu lesen</Wahl> : null}</div>
+      <p className="vm-leise" data-vm-quellen={b.quellen.stand}>{b.quellen.text}{s.gelesenUm ? ` · Stand ${s.gelesenUm}` : ""}{s.liest ? " · wird neu gelesen" : ""}</p></div>
+    <div className="vm-reihe"><Wahl onClick={() => t.oeffne("g3")}>Ursache prüfen</Wahl><Wahl onClick={() => t.modus("szenarien")}>Möglichkeiten vergleichen</Wahl>{b.quellen.offen.length || s.liest ? <Wahl disabled={s.liest} data-vm-neu="" onClick={t.neu}>{s.liest ? "Wird gelesen …" : "Neu lesen"}</Wahl> : null}</div>
     {b.fries.length ? <div className="vm-fries" role="group" aria-label="Zeitraum">{b.fries.map((f) => <Wahl key={f.key} data-vm-horizont={f.key} an={z.horizont === f.key} onClick={() => t.wahl({ horizont: f.key, auswahl: null, liste: false })}>{f.wort}<small>{f.gelesen ? anzahlText(f.anzahl, "Dienst", "Dienste") : NICHT_GELESEN}</small></Wahl>)}</div> : null}
     {b.fries.filter((f) => f.key === z.horizont && f.hinweis).map((f) => <p key={f.key} className="vm-leise">{f.wort}: {f.hinweis}</p>)}
-    {b.gewaehlt ? <Fall d={b.gewaehlt} t={t} /> : null}
+    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} /> : null}
     <section><h4>Einsatzzusagen · {b.gesamt}</h4>
       <div className="vm-reihe" role="group" aria-label="Zustand">{stufen.map(([key, n]) => <Wahl key={key} data-vm-stufe={key} an={z.stufe === key} onClick={() => t.wahl({ stufe: z.stufe === key ? null : key, liste: false })}>{STUFEN[key].zeichen} {n} {STUFEN[key].wort}</Wahl>)}
         <Wahl data-vm-stufe="pruefen" an={z.stufe === "pruefen"} onClick={() => t.wahl({ stufe: z.stufe === "pruefen" ? null : "pruefen", liste: false })}>? {k.pruefen} zu prüfen</Wahl></div>
@@ -72,7 +83,7 @@ function Unternehmen({ s, z, x, t }) {
   if (!b.gelesen) return <NichtGelesen grund={b.grund} t={t} />;
   const u = x && x.unternehmen, f = x && x.fristen, neu = seitBesuch(s.vorher, b.alle);
   return <>
-    {b.gewaehlt ? <Fall d={b.gewaehlt} t={t} /> : null}
+    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} /> : null}
     <section data-vm-dienste=""><h4>{s.bezug.jetzt ? "Dienste in den nächsten 24 Std." : `Dienste · ${s.bezug.text}`} · {b.gesamt}</h4><Dienste liste={b.dienste} mehr={z.liste} t={t} leer="Kein Dienst im Plan in diesem Zeitraum." /></section>
     <section data-vm-einzelpunkte=""><h4>Einzelne Ausfallpunkte</h4>
       {!x ? <Warte /> : !u || !u.gelesen ? <><p className="vm-leise">{u ? u.grund : `${NICHT_GELESEN}.`}</p>{t.darf("plan") ? <Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl> : null}</> : u.verweigert ? <p className="vm-leise">{u.text}</p>
@@ -112,8 +123,17 @@ function Karte({ s, z, x, t }) {
   </>;
 }
 
-function Szenarien({ t }) {
-  return <><p className="vm-sim" role="note">{SIMULATION_SATZ}</p>
+/** L'état a changé pendant qu'on simulait : ce qui est à refaire, ce qui reste valable (10.7). */
+export function SeitSim({ r, t }) {
+  if (!r) return null; const n = (z) => anzahlText(z, "Dienst", "Dienste");
+  return <div className="vm-fall" role="status" data-vm-seit-sim=""><h4>Seit der Simulation geändert</h4>
+    {r.quellen.length ? <p className="vm-leise">Neu gelesen: {r.quellen.join(", ")}</p> : null}
+    {r.zeilen.map((z) => <p key={z.zeile}><b>{z.aenderung}</b> · {anzahlText(z.anzahl, "Änderung", "Änderungen")}<br /><small className="vm-leise">{z.entscheidung}</small></p>)}
+    <p>Neu zu rechnen: <b>{n(r.neuRechnen)}</b> · gültig geblieben: <b>{n(r.stabil)}</b>{r.entfallen ? <> · entfallen: <b>{n(r.entfallen)}</b></> : null}</p>
+    <div className="vm-reihe"><Wahl onClick={t.simNeu}>Neuen Stand übernehmen</Wahl></div></div>;
+}
+function Szenarien({ s, t }) {
+  return <><p className="vm-sim" role="note">{SIMULATION_SATZ}</p><SeitSim r={s.seitSim} t={t} />
     <div>{FRAGEN.map((f) => <button key={f.id} type="button" className="vm-zeile" data-vm-frage={f.id} onClick={() => t.weg(f)}><span><b>{f.frage}</b><small>{f.wo}</small></span><span aria-hidden="true">›</span></button>)}</div></>;
 }
 
@@ -132,6 +152,7 @@ export default function Modi({ s, z, x, t }) {
   const m = MODI.find((y) => y.id === z.modus), P = { s, z, x, t }; if (!m) return null;
   const tuer = TUEREN.find((y) => y.modus === m.id);
   return <section className="vm" data-vm={m.id} aria-label={m.titel}><div><h3>{m.titel}</h3><p className="vm-leise">{m.satz}</p></div>
+    {z.hinweis ? <div className="vm-sim" role="status" data-vm-hinweis=""><p>{z.hinweis.text}</p>{z.hinweis.zeilen.map((x) => <p key={x}>{x}</p>)}</div> : null}
     {m.id === "lage" ? <Lage {...P} /> : m.id === "unternehmen" ? <Unternehmen {...P} /> : m.id === "karte" ? <Karte {...P} /> : m.id === "szenarien" ? <Szenarien {...P} /> : <Organisation {...P} />}
     {tuer && t.darf(tuer.ansicht) ? <Wahl data-vm-tuer={tuer.ansicht} onClick={() => t.ansicht(tuer.ansicht)}>Ganzer Bildschirm: {tuer.wort}</Wahl> : null}</section>;
 }
