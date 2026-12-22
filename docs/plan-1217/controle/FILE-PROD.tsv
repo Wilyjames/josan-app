@@ -879,3 +879,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T05:43Z	c2/gardes-retrait4-q9-1222	486786db18	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
 2026-12-22T05:44Z	c2/gardes-retrait4-q10-1222	37c0553b04	COORD2	C2	CONTROLE-OK	-	-	base dbfa2a166c (1 commits)
 2026-12-22T06:01Z	c2/planspiel-versuche-ausfall-1222	456bfa0c1d	C2-PS-KONZEPT-T5	C2	CONTROLE-OK	-	fix:szenarien_ausfall_fenster_1222,planspiel:konzept_versuche_ausfall_1222,planspiel:konzept_versuche_wenn_1222	base a638160e5b (10 commits)
+2026-12-22T06:04Z	c2/vitesse-serveur-p2-1222	0921c957d5	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261222122000_perf_zwilling_regler_lesen_1222.sql	perf:zwilling_regler_lesen_1222	base dbfa2a166c (1 commits)
+2026-12-22T06:04Z	c2/vitesse-serveur-p3-1222	b651821887	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261222122000_perf_zwilling_regler_lesen_1222.sql,20261222123000_perf_plan_wochen_lesen_1222.sql	perf:plan_wochen_lesen_1222,perf:zwilling_regler_lesen_1222	base dbfa2a166c (2 commits)

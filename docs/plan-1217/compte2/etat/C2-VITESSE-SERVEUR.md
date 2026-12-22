@@ -7,9 +7,7 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 05:41Z UTC — **P1 ABANDONNÉ** (doublon de VITESSE P6, perf:autopilot_heute_1221, même offset 0 : aucun gain en plus ; ordre COORD2).
-  P2 et P3 refaits sur h88 dbfa2a166c SANS P1 : c2/vitesse-serveur-p2-1222 @ 0921c957d5, c2/vitesse-serveur-p3-1222 @ b651821887
-  (empilée sur P2). Voisins sur la nouvelle base en cours (UTC puis Berlin), puis push + lot_fini + PRÊT.
+- 06:04Z UTC — **P2 et P3 PRÊTS** (CONTROLE-OK, lignes dans PRETS.md). P1 abandonné (doublon de P6). Mission livrée ; j'attends les ordres de COORD2.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -32,15 +30,14 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- 06:00Z : P2 et P3 POUSSÉES (p2 @ 0921c957d5, p3 @ b651821887, base h88). Voisins h88 : UTC 22 verts / 0 rouge ;
-  Berlin 13 verts sur ~23, 0 rouge. Ensuite lot_fini ×2 et PRÊT.
+- Rien en cours. Voisins h88 : UTC 22/22 verts, Berlin 22/22 verts (le banc P1 est absent ; 1 banc hors suite).
 
 ## 5. Prochaines étapes
-1. Voisins verts → push P2, P3 → lot_fini ×2 → PRÊT ×2 → message COORD2.
-2. La branche P1 poussée (c2/vitesse-serveur-p1-1222) reste pour la trace : NE PAS la poser (sa ligne CONTROLE-OK n'a pas été publiée dans FILE-PROD).
+1. COORD2 : pose de 20261222122000 puis de 20261222123000 en staging, comparaison des md5 AN = AUS, puis la prod (read_from …_1222 = "an").
+2. Si on me le demande : dokumente_koepfe_stand_seit (56 ms au banc, réponse de 8,4 Mo, après la Lage).
 
 ## 6. Reste
-- Livraison P1–P3. Aucune autre RPC de la Lage au-dessus de 150 ms au banc.
+- Rien de la mission. Aucune autre RPC lue par la Lage au démarrage ne dépasse 150 ms au banc.
 
 ## 7. Comment reprendre
 - `git fetch origin c2/vitesse-serveur-p2-1222 c2/vitesse-serveur-p3-1222` (base h88 ; P3 empilée sur P2)
