@@ -12,7 +12,6 @@ import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { ketteAus } from "./quellenLeser.js";
-import { netMinutes } from "../../../lib/lohn.js";   // la règle des heures du Wochenplan (weekEinsaetze l'appelle aussi)
 import { werteEchtAn } from "../lesen/werteEcht1222.js";
 import { lesenEngagement1221, ENGAGEMENT_SCHALTER } from "../lesen/engagement1221.js";
 
@@ -22,6 +21,14 @@ export const engagementAn = (an = schalterAn) => { try { return an(ENGAGEMENT_SC
 const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const txt = (v) => (v == null ? "" : String(v).trim());
 const montagVon = (w) => { const d = w && w.monday ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
+
+/** Les minutes nettes d'un poste ouvert par la règle du Wochenplan lui-même (weekEinsaetze) : le même jour, un seul Kasten, la place tenue par « ? ».
+ *  L'hôte n'importe rien de la paie (rechte-matrix-1215 ③) ; aucun nom réel, rien n'est gardé. */
+function postenNetto(w, o) {
+  const je = (v) => Array.from({ length: 7 }, (_, d) => (d === o.d ? v : null));
+  const [e] = weekEinsaetze({ tag: w.tag, monday: w.monday, blocks: [{ titles: je("—"), days: je({ uhrzeit: o.uhrzeit }), pers: [{ perDay: je({ gemeldet: "?" }) }] }] });
+  return Number(e && e.net) || 0;
+}
 
 /** Les sources du lecteur, depuis le Leitstand déjà lu (pur sauf weekEinsaetze, la fonction du Wochenplan de l'app). */
 export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = weekEinsaetze, offen = offenePosten, echt = werteEchtAn } = {}) {
@@ -34,7 +41,7 @@ export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = 
   const schichten = [];
   let durchGelesen = false;
   for (const w of W) {
-    let E = []; try { E = einsaetze(w) || []; } catch { E = []; }
+    let E; try { E = einsaetze(w) || []; } catch { E = []; }
     for (const e of E) {
       if (!e) continue;
       const d = dayDate(w.monday, e.tag), iso = d ? isoDay(d) : "";
@@ -47,13 +54,13 @@ export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = 
         durchgefuehrt: e.durchgefuehrt === true ? true : null, ln: e.ln === true, fahrer: e.auto === true });
     }
     // les postes du plan qui ont une fonction mais personne (offenePosten, le même relevé que l'Assistent « Unbesetzte Schichten »)
-    let O = []; try { O = offen(w) || []; } catch { O = []; }
+    let O; try { O = offen(w) || []; } catch { O = []; }
     for (const o of O) {
       const iso = txt(o && o.datum); if (!iso || (bis && iso > bis && !(r.fenster && r.fenster.vorschau))) continue;
       const a = /^(\d{1,2}):(\d{2})/.exec(txt(o.von)), b = /^(\d{1,2}):(\d{2})/.exec(txt(o.bis));
       let min = a && b ? (Number(b[1]) * 60 + Number(b[2])) - (Number(a[1]) * 60 + Number(a[2])) : 0; if (min <= 0 && a && b) min += 1440;
       //  fix:planspiel_werte_echt_1222 AN (recette 60, D14) : la même règle que le poste pourvu à côté (Pause, nuit du changement d'heure)
-      if (echt()) min = Number(netMinutes(txt(o.von), txt(o.bis), dayDate(w.monday, o.d), o.uhrzeit)) || 0;
+      if (echt()) min = postenNetto(w, o);
       schichten.push({ id: `offen_${o.bi}_${o.d}_${o.pi == null ? "s" : o.pi}`, iso, baustelle: txt(o.baustelle) || "—", block: o.bi == null ? null : o.bi, von: txt(o.von), bis: txt(o.bis),
         stunden: min / 60, funktion: txt(o.funktion), besetzt: false, bestaetigt: false, durchgefuehrt: null, ln: false, fahrer: false });
     }

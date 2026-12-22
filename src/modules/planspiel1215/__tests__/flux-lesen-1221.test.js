@@ -49,7 +49,7 @@ describe("fix:planspiel_flux_lesen_1221", () => {
   it("⑤ spaet.js : 7 lignes ; AUS = l'appel d'hier ; la ville : « nicht gelesen » seulement lecture finie, légende dans « Zeichen »", () => {
     const sp = fs.readFileSync("src/modules/planspiel1215/host/spaet.js", "utf8");
     expect(sp.trimEnd().split("\n")).toHaveLength(7);
-    expect(sp).toMatch(/export const appDatenLaden = \(app, \.\.\.r\) => datenLaden0\((?:engagementAnlegen\()?flussAnlegen\(app\)\)?, \.\.\.r\);/);   // h78 : l'engagement (planspiel:konzept_engagement_1221) peut envelopper flussAnlegen
+    expect(sp).toContain("export const appDatenLaden = (app, ...r) => passationNach(app, datenLaden0(engagementAnlegen(flussAnlegen(app)), ...r));");   // la ligne entière : engagementAnlegen (planspiel:konzept_engagement_1221) autour du flux, passationNach (planspiel:ville_passation_1222 ; AUS : la promesse telle quelle) autour de la lecture
     expect(sp).toContain("flussLesenAn() ? flussAnlegenFix(app, anlegen0) : anlegen0(app)"); expect(sp).toContain("flussLesenAn() ? flussLadenUm(app, laden || quellenLesen0) : laden");
     const p3 = fs.readFileSync("docs/planspiel-1215/plan/p3-karte.js", "utf8"), gen = fs.readFileSync("src/modules/planspiel1215/host/planspiel.gen.js", "utf8");
     for (const t of [p3, gen]) {

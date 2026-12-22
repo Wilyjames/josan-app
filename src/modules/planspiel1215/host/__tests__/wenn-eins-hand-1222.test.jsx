@@ -13,7 +13,7 @@ import { gesamtPruefen } from "../../../v2/szenario/gesamt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import * as M from "../wennEinsModell1222.js";
 import * as O from "../wennEinsOptionen1222.js";
-import { aktionenVon, reglerOrte, leereZelle, BESETZEN, handKennt } from "../wennEinsHand1222.js";
+import { aktionenVon, leereZelle, BESETZEN, handKennt } from "../wennEinsHand1222.js";
 import { Angebot, Blatt } from "../WennEinsHand1222.jsx";
 import { WennEins } from "../WennEins1222.jsx";
 import { WennEinsOptionen } from "../WennEinsOptionen1222.jsx";
@@ -74,16 +74,16 @@ describe("② les actions, à la main", () => {
       for (const o of x.optionen) for (const a of aktionenVon(b, o.r, { kennt: OHNE }).aktionen) { expect(a.basis, a.art).toBeTruthy(); for (const f of pflichtVon(a.art)) expect(String(a.werte[f] ?? ""), `${a.art}.${f}`).not.toBe(""); }
     }
   });
-  it("poste vide : la ligne sans personne, sinon la ligne suivante ; jamais deux fois la même", () => {
+  it("poste vide : la ligne sans personne, et seulement avec la même fonction ; jamais une ligne qui n'existe pas", () => {
     const s = weltStand(), da = new Set();
-    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toEqual({ weekTag: "KW51-2026", block: 2, tag: 1, pi: 1 });
-    expect(leereZelle(s, "KW51-2026|2|1", "150", da).pi).toBe(2);
-    expect(leereZelle(s, "KW51-2026|0|3", "100").pi).toBe(0);   // Nord, jeudi : les lignes existent, personne n'y est
+    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toBe(null);   // Ost, mardi : une seule ligne, tenue
+    s.weeks[0].blocks[2].pers.push({ perDay: Array.from({ length: 7 }, () => ({ funktion: "SAKRA" })) });
+    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toEqual({ weekTag: "KW51-2026", block: 2, tag: 1, pi: 1 }); expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toBe(null); expect(leereZelle(s, "KW51-2026|2|1", "100")).toBe(null);
   });
 });
 
 describe("③ ce que la main ne sait pas faire", () => {
-  it("la main ne connaît pas encore plan.besetzen : une tâche à l'Einsatzleitung, avec les noms, avant le début", async () => {
+  it("si la main ne connaissait pas plan.besetzen : une tâche à l'Einsatzleitung, avec les noms, avant le début", async () => {
     const { b, r } = await spiel([person("SA2")]), a = aktionenVon(b, r, { kennt: OHNE }), t = a.aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter");
     expect(t.werte.beschreibung).toContain("Carla SA-3 statt Britta SA-2 einsetzen"); expect(t.werte.titel).not.toMatch(/Carla|Britta/);
     expect(t.werte.deadline).toBe("2026-12-15T21:00:00.000Z");
@@ -97,7 +97,7 @@ describe("③ ce que la main ne sait pas faire", () => {
   });
   it("Tausch : la personne qui part est dite, son ancienne Schicht aussi", async () => {
     const { b, von } = await spiel([person("SI1")]), t = aktionenVon(b, von("tausch"), { kennt: ALLES });
-    expect(t.aktionen.filter((y) => y.art === BESETZEN)).toHaveLength(1);
+    expect(arten(t)).not.toContain(BESETZEN); expect(arten(t)).not.toContain("plan.senden");   // encore dans « Ost » : l'app refuserait
     expect(t.aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter").werte.beschreibung).toMatch(/Detlef SI-3 aus „Ost“ .* herausnehmen/);
   });
   it("un poste vide n'est dit qu'une fois : avec le nom de l'absent, sans « Offen bleibt » en double", async () => {
@@ -136,13 +136,13 @@ describe("⑤ noms et droits", () => {
 });
 
 describe("⑥ l'écran", () => {
-  const Hand = { Angebot, Blatt, Regler: () => createElement("p", { "data-test-regler": "" }) };
+  const Hand = { Angebot, Blatt };
   it("chaque possibilité a son « Übernehmen » ; sans Hand (clé AUS) : rien", async () => {
     const E = [person("SI1")], { b, r, x } = await spiel(E), namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
     const p = { b, ereignisse: E, r, namen, rechnen, schluessel: "s", Zeile: () => null, start: x };
     const mit = renderToStaticMarkup(createElement(WennEinsOptionen, { ...p, Hand, am: "2026-12-15T11:00:00Z", starten() {} })), ohne = renderToStaticMarkup(createElement(WennEinsOptionen, p));
-    expect(mit).toContain("data-wh-start"); expect(mit).toContain("Ohne dein Ja passiert nichts."); expect(mit).toContain("data-test-regler");
-    expect(ohne).not.toMatch(/data-wh|test-regler/);
+    expect(mit).toContain("data-wh-start"); expect(mit).toContain("Ohne dein Ja passiert nichts.");
+    expect(ohne).not.toMatch(/data-wh/);
   });
   it("la carte ouverte prend la place du résultat et y reste quand l'app change dessous", () => {
     const { p } = falscheWelt(), merk = { hand: { titel: "A: Ersatz übernehmen", aktionen: [], am: "2026-12-15T11:00:00Z", stunden: 8 } };
@@ -152,10 +152,5 @@ describe("⑥ l'écran", () => {
   it("le contenu de chaque tâche se lit avant le Ja", async () => {
     const { b, r } = await spiel([person("SA2")]), a = aktionenVon(b, r, { kennt: OHNE }).aktionen, h = renderToStaticMarkup(createElement(Blatt, { hand: { titel: "x", aktionen: a, am: null, stunden: null }, zu() {}, neu() {}, porten: falscheWelt().p }));
     expect(h).toContain('data-wh-inhalt="einsatzleiter"'); expect(h).toContain("Carla SA-3 statt Britta SA-2 einsetzen");
-  });
-  it("les réglages : le lieu de l'événement le plus lourd d'abord, deux au plus", () => {
-    const z = (id, minuten) => ({ ursachen: [id], minuten });
-    expect(reglerOrte([{ id: "a", art: "fahrzeug" }, { id: "b", art: "person" }, { id: "c", art: "bett" }], { zeilen: [z("a", 60), z("b", 480), z("c", 120)] })).toEqual(["g3", "bed.unterkunft"]);
-    expect(reglerOrte([])).toEqual([]);
   });
 });

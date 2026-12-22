@@ -23,6 +23,18 @@ LV-Volumen, Kosten, Erlös, Ergebnis ; le verdict (« Defizit bestätigt », « 
 - Une Baustelle portée par plusieurs projets n'est attribuée à aucun : elle a sa propre carte.
 - **Paie** : lecture et calcul des coûts dans `statistik/baustellenKosten1222.js` ; le Planspiel n'importe aucun module de paie et ne reçoit que des sommes. `state:lohnsaetze` n'est pas lu, aucun calcul par personne ; seule la somme déjà déposée par Baustelle (`state:lohnkosten`) entre dans le total.
 
+## Mehrkosten in « Was wäre, wenn? » (compte 4, 22.12.2026, AU-6.7 et AU-8.0)
+
+Avec `planspiel:wenn_eins_optionen_1222` AN aussi. Code : `host/plan1222/wirtschaft/` ; crochet dans `host/WennEinsOptionen1222.jsx`.
+
+- **Chaque Möglichkeit porte ses Mehrkosten** : trajet, Unterkunft, Verstärkung, Ersatzfahrzeug, Material ; chaque poste avec son calcul et sa source.
+- **Un prix absent est nommé** (« ab 151,20 €, unvollständig. Es fehlt: Preis der Unterkunft (3 Nächte) »), jamais 0 €. On peut taper une hypothèse, marquée « deine Annahme » ; rien n'est enregistré.
+- **Recommandation** : à heures égales, sans annulation ni aide extérieure en plus, la moins chère. Une possibilité incomplète n'est jamais classée devant une complète ; l'écran dit pourquoi.
+- **Was die Schichten bringen** : projet, position LV et heures encore libres, prix par heure, montant facturable si c'est geleistet et nachgewiesen, Budget libre avec ce choix.
+- **Règles existantes** : `unterkunft/entscheidung.js` (Fahrtregel, seuil de nuitée), `unterkunft/erfahrung.js` (dernier prix payé par nuit), matrice de distances et Kraftstoffanfragen (aucune requête neuve), `projekte/sollLvGruppen1212.js`, `projekte/lvLose.js`.
+- **Limites, dites à l'écran** : Arbeitskosten non comprises (la paie n'est pas lue), trajets sans Fahrgemeinschaft, ce que l'absence économise n'est pas déduit. L'app n'a aucun prix pour la Verstärkung, l'Ersatzfahrzeug et le Material.
+- Clé AUS ou sans droit aux montants : ni chargé, ni lu ; l'ordre des possibilités est celui d'hier.
+
 ## Empfehlung
 
 **Empfehlung: an** — lecture seule, mêmes montants que la Statistik, visible seulement avec le droit aux montants.
@@ -30,3 +42,4 @@ LV-Volumen, Kosten, Erlös, Ergebnis ; le verdict (« Defizit bestätigt », « 
 ## Bancs
 
 `src/modules/planspiel1215/host/__tests__/wirtschaft-1222.test.jsx` (UTC et Europe/Berlin).
+`src/modules/planspiel1215/host/plan1222/wirtschaft/__tests__/mehrkosten-1222.test.jsx` (UTC et Europe/Berlin).

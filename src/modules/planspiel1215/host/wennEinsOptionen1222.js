@@ -38,6 +38,19 @@ export function kennzahlen(b, r) {
 }
 const fingerabdruck = (r) => JSON.stringify([...r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).sort()) + r.zeilen.map((z) => `${z.id}${z.nachher}`).sort().join();
 
+/** Ce qu'une possibilité fait vraiment : qui vient, qui change de Schicht, ce qui est annulé. Deux calculs du même choix ont le même contenu, la lettre et l'id ne le disent pas. */
+export const inhaltVon = (o) => JSON.stringify([[...o.r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).filter(([, e, w]) => e.length || w.length).sort(), o.r.zeilen.filter((z) => z.abgesagt).map((z) => z.id).sort()]);
+/** AU-6.10 : le choix d'avant, dans une nouvelle liste. → { id } (le même contenu y est encore), { weg: texte } (il n'y est plus), null (aucun choix pour ces événements). */
+export function wahlWieder(alt, ereignisse, optionen, woche = "") {
+  if (!alt || alt.ev !== ereignisseKey(ereignisse, woche) || !optionen.length) return null;
+  const da = optionen.find((o) => inhaltVon(o) === alt.inhalt);
+  return da ? { id: da.id } : { weg: `Die App hat neue Daten. ${alt.geklickt ? "Deine Wahl" : "Die Empfehlung"} „${alt.name}“ gibt es so nicht mehr. Bitte neu wählen.` };
+}
+export const ereignisseKey = (E, woche = "") => JSON.stringify([woche, ...liste(E).map((e) => ({ ...e, id: undefined }))]);
+export const wahlMerken = (o, ereignisse, woche = "") => ({ ev: ereignisseKey(ereignisse, woche), inhalt: inhaltVon(o), name: `${o.buchstabe ? `${o.buchstabe}: ` : ""}${o.name}${o.wer ? `, ${o.wer}` : ""}` });
+/** L'option montrée sans clic. Un choix cliqué pour les mêmes événements reste ce qu'il est. */
+export const gezeigtMerken = (alt, o, ereignisse, woche = "") => (alt && alt.geklickt && alt.ev === ereignisseKey(ereignisse, woche) ? alt : wahlMerken(o, ereignisse, woche));
+
 /** Les postes vides des Schichten perdues : [{ eid, funktion, anzahl, segment, ort }] (moteur : `luecken`, domaine personnel). */
 export function leerePosten(r) {
   const weg = new Map(neuUnmoeglich(r).map((z) => [z.id, z]));
@@ -65,16 +78,23 @@ const zaehlen = (posten) => { const m = new Map(); for (const p of posten) m.set
 
 /**
  * → { optionen: [{ id, name, satz, r, k, empfohlen }], tauschGeprueft, tauschMoeglich, abgebrochen }
+ * Un événement porteur de `wege` (le récit 05:40, WennEinsHeute1222.jsx) : ses propositions d'abord, dans le même ordre — la personne annoncée est celle qui sera inscrite.
  * @param r0       le résultat de P1 pour ces événements
  * @param rechnen  welt → résultat (Worker ou page) ; @param weiter  () => boolean (temps écoulé ou écran quitté → false)
  */
-export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () => true } = {}) {
+export async function optionenRechnen(b, ereignisse, rFrei, { rechnen, weiter = () => true } = {}) {
   const spiel = (eingriff) => durchspielenAsync(b, ereignisse, rechnen, eingriff);
   const out = [], sicht = new Set();
   const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); const ids = [...r.roh.je.values()].flatMap((x) => x.ersatz).filter((y) => !String(y).startsWith(FIKTIV)); out.push({ id, name, satz, r, k: kennzahlen(b, r), wer: ids.length ? namenKurz(b, ids) : "" }); return true; };
+  const satzErsatz = (r) => { const ids = [...new Set([...r.roh.je.values()].flatMap((x) => x.ersatz))]; return ids.length ? `Der Plan bleibt. Es ${ids.length === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ids)}.` : "Der Plan bleibt, niemand springt ein."; };
+  const wege = liste(ereignisse).length === 1 ? liste(ereignisse[0].wege) : [], gewaehlt = [];
+  let wegeAb = false;
+  for (const w of wege) { if (gewaehlt.length && !weiter()) { wegeAb = true; break; } const r = await spiel({ setzen: [w] }), x = r && !r.fehler && r.roh.je.get(w.eid); if (x && x.ersatz.includes(w.rid)) gewaehlt.push(r); if (gewaehlt.length === (gewaehlt[0] && neuUnmoeglich(gewaehlt[0]).length ? 2 : 3)) break; }
+  const r0 = gewaehlt[0] || rFrei;
   const ersatz0 = [...r0.roh.je.values()].flatMap((x) => x.ersatz.map((rid) => ({ rid, von: x.segment.von }))), verloren = neuUnmoeglich(r0);
-  dazu("ersatz", ersatz0.length ? "Ersatz" : "Plan lassen", ersatz0.length ? `Der Plan bleibt. Es ${new Set(ersatz0.map((x) => x.rid)).size === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ersatz0.map((x) => x.rid))}.` : "Der Plan bleibt, niemand springt ein.", r0);
-  let geprueft = 0, moeglich = 0, abgebrochen = false;
+  dazu("ersatz", ersatz0.length ? "Ersatz" : "Plan lassen", satzErsatz(r0), r0);
+  gewaehlt.slice(1).forEach((r, i) => dazu(`ersatz${i + 2}`, i ? "Noch ein Ersatz" : "Anderer Ersatz", satzErsatz(r), r));
+  let geprueft = 0, moeglich = 0, abgebrochen = wegeAb;
   if (verloren.length) {
     // ① un échange : une personne tenue ailleurs, libérée ; gardé seulement s'il perd moins d'heures que « Ersatz »
     const kand = tauschKandidaten(b, r0); moeglich = kand.length;
@@ -100,7 +120,7 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
       if (nurNeu) dazu("ablehnen", "Ablehnen", neu.length === 1 ? `Der neue Auftrag wird nicht angenommen.${verlust}` : `Die neuen Aufträge werden nicht angenommen.${verlust}`, r);
       else dazu("absagen", "Absagen", `Abgesagt: ${verloren.map((z) => `${z.wo} ${z.wann}`).slice(0, 3).join("; ")}${verloren.length > 3 ? ` und ${verloren.length - 3} weitere` : ""}.${verlust}`, r);
     }
-  } else if (ersatz0.length) {
+  } else if (ersatz0.length && !gewaehlt.length) {
     // tout tient : d'autres remplaçants — d'abord sans aucun de ceux proposés, sinon sans l'un d'eux
     let ohne = [];
     for (let i = 0; i < 2; i += 1) {

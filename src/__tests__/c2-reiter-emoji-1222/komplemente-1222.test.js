@@ -6,10 +6,12 @@
 //     une autre ligne changée → le texte rendu diffère de la base (la garde qui compare tombe) ;
 //  ③ la liste au format K-R8 : l'import, puis chaque appel connu.
 // ============================================================
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";
 import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -20,13 +22,14 @@ const basis = (p) => { try { return execFileSync("git", ["show", `${BASIS}:${p}`
 describe("① les hôtes : compléments retirés = h88", () => {
   for (const [p, h] of Object.entries(REITER_HOTE)) {
     it(`${p} : ${h.reiter.length} onglet(s)`, () => {
-      const t = lies(p);
+      const t = vorParcours(p, lies(p));
       expect([...t.matchAll(/\{reiterEmoji\("([^"]*)"\)\}/g)].map((m) => m[1])).toEqual([...h.reiter]);
       const b = basis(p);
       if (b === null) return;   // clone sans h88
-      expect(ohneReiterEmoji(t, p) === b).toBe(true);
+      const o = vorParcours(p, t);   // 22.12 : + les compléments nommés de concept:v2_parcours_1222 dans App.jsx
+      expect(ohneReiterEmoji(o, p) === b).toBe(true);
       expect(ohneReiterEmoji(b, p) === b).toBe(true);   // le fichier d'hier passe tel quel
-      expect(ohneReiterEmoji(t, `/abs/chemin/${p}`) === b).toBe(true);   // chemin absolu
+      expect(ohneReiterEmoji(o, `/abs/chemin/${p}`) === b).toBe(true);   // chemin absolu
     });
   }
   it("hors hôte : rien n'est retiré, même un appel", () => {

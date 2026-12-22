@@ -27,7 +27,7 @@ export function stufeVon(s) {
   const p = s.befunde.map((b) => STUFE_DES_PUNKTS[b.art]).filter(Boolean).sort((a, b) => REIHE.indexOf(a) - REIHE.indexOf(b))[0];
   return p || (s.vergangen ? "nachweis" : "durchfuehrung");
 }
-const ZUSTAND = { blockiert: "blockiert", offen: "offen", bereit: "ok", storniert: "ohne" };
+const ZUSTAND = { blockiert: "blockiert", offen: "offen", bereit: "ok", ng: "ohne", storniert: "ohne" };
 const BED = { ja: "ok", offen: "offen", fehlt: "blockiert", kein: "ohne", ng: "ohne" };
 
 export function einsatzleitungModell(M) {
@@ -36,7 +36,7 @@ export function einsatzleitungModell(M) {
   stufen[0].tafel = M.tage.map((t) => ({ kurz: t.kurz, anzahl: t.schichten.length, rot: t.schichten.filter((x) => S.get(x).zustand === "blockiert").length }));
   const obj = (o, art, stufe, x = {}) => {
     const F = ficheVon(M, o.id), b = F.befunde[0] || null, f = Object.fromEntries(F.fragen.map((q) => [q.frage, q.antwort.join(" · ")]));
-    return { id: o.id, art, name: o.titel, stufe, zustand: ZUSTAND[F.zustand], grund: b ? b.titel : F.zustand === "storniert" ? F.zustandText : null, verantwortlich: b ? b.zustaendig : null,
+    return { id: o.id, art, name: o.titel, stufe, zustand: ZUSTAND[F.zustand], grund: b ? b.titel : F.zustand === "storniert" || F.zustand === "ng" ? F.zustandText : null, verantwortlich: b ? b.zustaendig : null,
       frist: b && b.frist ? `${b.frist.slice(8, 10)}.${b.frist.slice(5, 7)}.${b.frist.slice(0, 4)}` : null, stunden: null, unter: F.unter, links: F.links.map((l) => l.id),
       bedingungen: (F.bedingungen || []).map((c) => ({ id: c.key, name: `${c.titel}: ${c.text}`, titel: c.titel, text: c.text, wer: c.profil, zustand: BED[c.zustand] })),
       punkte: F.befunde.map((p) => ({ id: p.id, titel: p.titel, ursache: p.ursache, zustaendig: p.zustaendig, frist: p.fristText, stunden: p.stunden === NG ? null : p.stunden, stundenNg: p.stunden === NG && !["tuev", "werkstatt", "auszug", "ueberbelegt", "fahrt"].includes(p.art), schwere: p.schwere })),
@@ -46,7 +46,7 @@ export function einsatzleitungModell(M) {
   };
   const objekte = [
     ...M.schichten.map((s) => { const t = M.tage[s.tag].kurz, h = s.befunde.find((b) => b.schwere === "blockiert") || s.befunde[0];
-      return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle],
+      return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.zustand === "ng" ? "Nachweis nicht gelesen" : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle],
         bild: { nacht: s.nacht, steht: s.storniert, leute: s.leute.length ? [...s.leute.map((l) => (l.abwesend ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: Math.max(0, (s.soll || 0) - s.leute.length) }, () => "leer")] : Array.from({ length: Math.min(4, s.soll || 2) }, () => "leer") } }); }),
     ...M.personen.map((p) => obj(p, "person", p.schichten.length ? null : "besetzung", p.schichten.length ? {} : { zustand: p.abwesend.length ? "ohne" : "ok", grund: p.abwesend.length ? "abwesend" : null, kurz: p.abwesend.length ? `abwesend: ${p.abwesend.map((i) => M.tage[i].kurz).join(", ")}` : "frei", bild: { art: p.abwesend.length ? "weg" : "da" } })),
     ...(M.fahrzeuge || []).map((f) => obj(f, "fahrzeug", "bereitstellung", { kurz: f.befunde.length ? (f.tuevVorbei ? "TÜV abgelaufen" : f.tuevBald ? "TÜV läuft bald ab" : "steht nicht bereit") : f.schichten.length ? "im Einsatz" : "frei" })),

@@ -375,6 +375,24 @@ export function personalPruefen({
     if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
   }
 
+  // 22.12 (AU-7.6, `regeln.planZaehlt`, facultatif : absent → rien ne change) : une place rouverte (dossier bloqué, double inscription) reste au PLAN
+  // de la personne, qui y va toujours. Elle n'est donc ni libre ni reposée pour une AUTRE Schicht ; ses propres places planifiées restent jugées comme avant.
+  if (regeln && regeln.planZaehlt === true) {
+    const gehalten = new Set([...fest].map(([key, f]) => `${key}§${f.rid}`)), planVon = new Map();
+    for (const z of n.zuteilungen) if (imAuftrag.has(z.engagementId)) planVon.set(z.ressourceId, [...(planVon.get(z.ressourceId) || []), z]);
+    for (const [rid, plan] of planVon) {
+      const eigene = new Set(plan.map((z) => z.engagementId));
+      const offen = plan.filter((z) => !slots.some((s) => s.engagementId === z.engagementId && gehalten.has(`${s.key}§${rid}`)));
+      if (!offen.length) continue;
+      for (const s of slots) {
+        const u = eigene.has(s.engagementId) ? null : urteil.get(s.key).get(rid);
+        if (!u) continue;
+        for (const z of offen) { const k = konflikt(s.segment, z.segment, ruhe); if (k && !u.nein.includes(k)) u.nein.push(k); }
+        if (u.ok && u.nein.length) { u.ok = false; u.sicher = false; kandidaten.set(s.key, kandidaten.get(s.key).filter((x) => x.rid !== rid)); }
+      }
+    }
+  }
+
   const { belegung, vollstaendig, knoten } = schnell === true
     ? suchenSchnell({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten, konflikt, vergleiche })
     : suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });

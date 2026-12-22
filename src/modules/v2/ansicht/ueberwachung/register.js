@@ -19,6 +19,10 @@ export const SERVER_JOBS = Object.freeze([
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
 ]);
 
+/** 22.12 : les jobs des migrations 20261222125200 et 20261222151000, écrites au dépôt et pas encore posées. Nommés ici (registre exact), PAS encore
+ *  montrés : l'écran dirait « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
+export const SERVER_JOBS_1222 = Object.freeze(["netz-wort-memo-fuellen-1222", "v2-lesejournal-purge"]);
+
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
 export const DURCH = Object.freeze({

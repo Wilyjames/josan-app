@@ -1,7 +1,7 @@
 // PLAN 1222 · HAND — LES MOYENS : véhicule, trajet, logement (les repositories de l'app, sous le nom de la personne connectée).
 import { ART } from "../_vertrag.js";
 import { txt, gleich, datum, RUECK_GRUND } from "../form.js";
-import { fahrzeugAndersBesetzt, zweitesFahrzeugText } from "../../../../../fuhrpark/logic.js";
+import { fahrzeugAndersBesetzt, fahrzeugNutzungssperre, zweitesFahrzeugText } from "../../../../../fuhrpark/logic.js";
 
 const opt = (p) => { const w = p.wer(); return { rolle: w.drole, schreibRechte: p.rechte() }; };
 const fzName = (f) => [f.kennzeichen, f.name].map(txt).filter(Boolean).join(" · ") || "Fahrzeug";
@@ -14,10 +14,12 @@ export const fahrzeug = {
     if (!f) return { fahrzeug: "", maId: "", person: "" };
     const z = (s.zuordnungen || []).find((x) => x.fahrzeugId === f.id && !x.bis);
     return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "",
+      // AU-4.2e : la serrure du Fuhrpark (TÜV expiré), dite avant le Ja ; rendre un véhicule libre reste possible
+      ...(((t) => (t ? { sperre: t } : {}))(txt(w.mitarbeiterId) ? fahrzeugNutzungssperre(f, p.jetzt()) : null)),
       // VILLE-FRISTEN 22.12 (accord : clé planspiel:ville_fristen_1222) : la règle du Fuhrpark (R33) est dite AVANT le Ja, avec sa fonction et sa phrase
       ...(p.accord ? { zweites: ((a) => (a && !txt(w.grund) ? zweitesFahrzeugText(txt(w.mitarbeiterName), a) : ""))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
   },
-  pruefen: (w, l) => (l.zweites ? l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
+  pruefen: (w, l) => (l.zweites ? l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.sperre ? `${l.sperre}.` : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von; },
   betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." },
@@ -80,12 +82,22 @@ async function hausLesen(w, p) {
   const u = l.find((x) => x.id === w.unterkunftId);
   if (!u) return { haus: "" };
   const b = w.belegungId ? (u.belegungen || []).find((x) => x.id === w.belegungId) : null;
-  return b ? { haus: txt(u.name), person: txt(b.name), von: txt(b.von), bis: txt(b.bis), bett: txt(b.bett) }
-    : { haus: txt(u.name), plaetze: Number.isFinite(+u.plaetze) && u.plaetze !== "" && u.plaetze != null ? +u.plaetze : null, belegt: w.belegungId ? null : (u.belegungen || []).filter((x) => deckt(x, w.von, w.bis)).length, person: "" };
+  // Règle 15 de l'app (melden statt blockieren) : le lit déjà pris se dit AVANT le Ja, avec sa fonction et ses mots (unterkunft/logic.js)
+  let achtung = "";
+  const neu = b ? { ...b, ...patch(w) } : { von: w.von, bis: w.bis || "", bett: w.bett };
+  if (txt(neu.bett) && neu.von && (!b || Object.keys(patch(w)).length)) { const L = await import("../../../../../unterkunft/logic.js"); achtung = L.bettWarnungText(bettWort(neu.bett), L.bettKonflikte(u, neu, b ? { ausser: b.id } : {}).map((k) => ({ ...k, von: datum(k.von), bis: k.bis ? datum(k.bis) : "" }))); }
+  const mehr = achtung ? { achtung } : {};
+  return b ? { haus: txt(u.name), person: txt(b.name), von: txt(b.von), bis: txt(b.bis), bett: txt(b.bett), ...mehr }
+    : { haus: txt(u.name), plaetze: Number.isFinite(+u.plaetze) && u.plaetze !== "" && u.plaetze != null ? +u.plaetze : null, belegt: w.belegungId ? null : (u.belegungen || []).filter((x) => deckt(x, w.von, w.bis)).length, person: "", ...mehr };
 }
+const bettWort = (x) => (/^bett\b/i.test(txt(x)) ? txt(x) : `Bett ${txt(x)}`), mitAchtung = (l) => (l && l.achtung ? ` Achtung: ${l.achtung}.` : "");
+const vortag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+/** Ce que le changement remplace : le séjour d'aujourd'hui, et les nuits qui sortent du registre quand le début recule vers l'avant. */
+const bisher = (l) => (l && l.von ? ` Bisher: ${datum(l.von)} bis ${l.bis ? datum(l.bis) : "offen"}${l.bett ? `, ${bettWort(l.bett)}` : ""}.` : "");
+const verloren = (n, l) => (l && l.von && n.von && n.von > l.von ? ` Achtung: Die Nächte vom ${datum(l.von)} bis ${datum(vortag(n.von))} stehen dann nicht mehr im Verzeichnis. Hat ${l.person || "die Person"} dort geschlafen: den Beginn stehen lassen.` : "");
 export const belegen = { ...HAUS, art: ART.belegen, titel: "Unterkunft zuordnen", lesen: hausLesen,
   pruefen: (w, l) => (!l.haus ? "Diese Unterkunft gibt es nicht mehr." : w.bis && w.bis < w.von ? "Das Ende liegt vor dem Beginn." : ""),
-  satz: (w, l) => `${w.name} wohnt ab ${datum(w.von)}${w.bis ? ` bis ${datum(w.bis)}` : ""} in ${(l && l.haus) || "dieser Unterkunft"}.${l && l.plaetze != null && l.belegt != null ? ` Belegt: ${l.belegt} von ${l.plaetze}${l.belegt >= l.plaetze ? ", das Haus ist damit überbelegt" : ""}.` : ""}`,
+  satz: (w, l) => `${w.name} wohnt ab ${datum(w.von)}${w.bis ? ` bis ${datum(w.bis)}` : ""} in ${(l && l.haus) || "dieser Unterkunft"}.${l && l.plaetze != null && l.belegt != null ? ` Belegt: ${l.belegt} von ${l.plaetze}${l.belegt >= l.plaetze ? ", das Haus ist damit überbelegt" : ""}.` : ""}${mitAchtung(l)}`,
   betroffen: (w) => [w.name],
   zurueck: (w, l, p) => (txt(w.von) > heute(p) ? { moeglich: true, satz: "Rückgängig möglich, bis der Aufenthalt beginnt." } : { moeglich: false, satz: "Nicht rückgängig: der Aufenthalt hat begonnen. Dann hilft nur ein Auszug." }),
   async tun(w, l, p) {
@@ -111,7 +123,7 @@ export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Bele
     if (n.bis === "" && l.bis) return "Ein gesetzter Auszug wird im Schirm « Unterkunft » zurückgenommen.";
     return da.every((k) => n[k] === l[k]) ? "Die Belegung steht schon so." : "";
   },
-  satz: (w, l) => { const n = patch(w), t = []; if ("von" in n) t.push(`ab ${datum(n.von)}`); if ("bis" in n) t.push(`bis ${datum(n.bis)}`); if ("bett" in n) t.push(`Bett ${n.bett || "frei wählbar"}`); return `${(l && l.person) || "Die Belegung"} in ${(l && l.haus) || "der Unterkunft"}: neu ${t.join(", ")}.`; },
+  satz: (w, l) => { const n = patch(w), t = []; if ("von" in n) t.push(`ab ${datum(n.von)}`); if ("bis" in n) t.push(`bis ${datum(n.bis)}`); if ("bett" in n) t.push(n.bett ? bettWort(n.bett) : "Bett frei wählbar"); return `${(l && l.person) || "Die Belegung"} in ${(l && l.haus) || "der Unterkunft"}: neu ${t.join(", ")}.${bisher(l)}${verloren(n, l)}${mitAchtung(l)}`; },
   betroffen: (w, l) => [l && l.person],
   zurueck: (w, l) => ("bis" in patch(w) && l && !l.bis ? { moeglich: true, satz: "Rückgängig möglich: der Auszug wird zurückgenommen." } : { moeglich: true, satz: "Rückgängig möglich: die alten Angaben kommen zurück." }),
   async tun(w, l, p) { const n = patch(w); await (await p.unterkunft()).repo.belegungAendern(w.unterkunftId, w.belegungId, n, p.wer().name); return { merk: Object.fromEntries(Object.keys(n).map((k) => [k, l[k] || ""])), schluessel: ["state:unterkunft"] }; },

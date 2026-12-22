@@ -12,6 +12,7 @@
 // ============================================================
 import { txt, liste, istObj, isoTag, namenRegel, baustellenIndex } from "../_innen.js";
 import { kwGrenzen, kwVon } from "../kw.js";
+import { lnStand } from "./lnStand.js";
 import { adresseBauen, linkAdresse } from "../../../../../lib/navigation/adresse.js";
 
 export const NG = "nicht gelesen";
@@ -146,7 +147,7 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
       const s = { id, art: "schicht", titel: name, kasten: bi, tag: d, datum, baustelle: voie.id, spur, von, bis, nacht: spur ? spur === "Nacht" : !!(von && (von >= "18:00" || von < "04:00")),
         netto, status, storniert, vergangen: !!heute && datum < heute, istHeute: datum === heute, leute, soll, fahrzeuge: [], haeuser: [], fahrt: [], auftrag: !!txt(day.anr), pfad: planPfad(bi) };
       const rec = LN ? LN[`${txt(woche.tag)}|${bi}|${d}`] : null;
-      s.ln = !LN ? NG : istObj(rec) && txt(rec.st) ? txt(rec.st) : (E.length > 0 && E.every((e) => e.lnHaken)) ? "akzeptiert" : null;
+      s.ln = !LN ? NG : lnStand(rec) || ((E.length > 0 && E.every((e) => e.lnHaken)) ? "akzeptiert" : null);
       s.abruf = istObj(q.abruf) ? q.abruf[`${bi}-${d}`] || (E.length ? "ohne" : null) : null;
       const ein = istObj(day.z) && istObj(day.z.einweisung) ? day.z.einweisung : null;
       s.einweisung = ein && (ein.pflicht === true || txt(ein.status)) ? txt(ein.status) || "fehlt" : null;
@@ -240,8 +241,8 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
 
   // ---------- maillons et conditions de chaque Schicht ----------
   for (const s of schichten) {
-    s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : s.leute.length ? "bereit" : "offen";
-    s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.vergangen ? "erledigt" : "bereit";
+    s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : !s.leute.length ? "offen" : s.vergangen && s.ln === NG ? "ng" : "bereit";   // AU-4.2a : Nachweise nicht gelesen → weder « erledigt » noch grün
+    s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.zustand === "ng" ? `Leistungsnachweis: ${NG}` : s.vergangen ? "erledigt" : "bereit";
     s.kette = ketteVon(s); s.bedingungen = bedingungenVon(s);
   }
   // « Freigegeben » : la règle de la Kette der Stunde (freigabeStufe) : après le Nachweis, le statut seul ; « Bilanz » : l'heure appelée au contrat

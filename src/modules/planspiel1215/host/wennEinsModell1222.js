@@ -89,6 +89,11 @@ export function basisLesen(stand, { heute = "", jetzt = null, profil = null, sel
   const unklar = vielleichtDa(liste(l.a.eingabe.zuteilungen), eindeutig.mehrdeutig);
   if (unklar.length) Object.assign(l, { g: null, welt: { ...l.welt, personal: { ...l.welt.personal, ressourcen: l.welt.personal.ressourcen.map((r) => { const s = unklar.filter((x) => x.ressourceId === r.id).map((x) => x.segment);
     return s.length ? { ...r, eigenschaften: { ...r.eigenschaften, sperren: [...liste(r.eigenschaften.sperren), ...s] } } : r; }) } } });
+  //  AU-7.6 : une Schicht planifiée compte pour le repos, même si la personne n'y est plus apte (motor.js `planZaehlt`). Le « vorher » déjà
+  //  calculé reste bon quand le moteur y a gardé tout le plan ; sinon il est recalculé avec la même règle.
+  const da0 = l.g && new Set(liste(l.g.personal.zuteilungen).map((z) => `${z.ressourceId}§${z.engagementId}`)), e0 = new Set(liste(l.welt.engagements).map((e) => e.engagementId)), plan0 = liste(l.welt.personal.zuteilungen).filter((z) => e0.has(z.engagementId));
+  if (!da0 || plan0.some((z) => !da0.has(`${z.ressourceId}§${z.engagementId}`))) l.g = null;
+  l.welt = { ...l.welt, personal: { ...l.welt.personal, regeln: { ...l.welt.personal.regeln, planZaehlt: true } } };
   const ab = jetztAb || berlinMinuten(w.von, "00:00");
   const b = { gelesen: true, unklar: unklar.length > 0, teilbar, netto, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
   b.bedarfe = liste(l.a.eingabe.bedarfe).filter((x) => { const t = berlinTeile(x.segment.von).tag; return t >= b.von && t <= b.bis; });
@@ -195,14 +200,14 @@ export function umschalten(alle, e) {
 export const nochGueltig = (b, alle) => liste(alle).filter((e) => (e.art === "auftrag" ? auftragMoeglich(b, e) : auswahl(b, e.art).eintraege.some((x) => x.id === e.ref)));
 
 /** `eingriff` (P2, wennEinsOptionen1222.js) : ce qu'une option change EN PLUS sur la copie —
- *  { loesen: [{ rid, eid }], ohne: [{ rid, von }], verstaerkung: [Ressource], absagen: [engagementId] } ; absent : la combinaison seule. */
+ *  { loesen: [{ rid, eid }], ohne: [{ rid, von }], setzen: [{ rid, eid, rolle }] (P8 : cette personne sur ce poste), verstaerkung: [Ressource], absagen: [engagementId] } ; absent : la combinaison seule. */
 /** La copie du monde avec TOUS les événements. → { welt, a, pruef, weg:Set(engagementId), neu:[engagementId] } */
 /** P6 : l'absence d'une personne. Sans `tag` : à partir de maintenant ; avec `tag` : ce seul jour. → [{ von, bis }] */
 const weltEnde = (b) => tagSegment(plusTage(b.bis, 2)).bis;
 const abwesendVon = (b, E, rid) => liste(E).filter((e) => e.art === "person" && e.ref === rid).map((e) => (e.tag ? { von: Math.max(b.ab, tagSegment(e.tag).von), bis: tagSegment(e.tag).bis } : { von: b.ab, bis: weltEnde(b) }));
 const fehltAb = (b, E, rid, von) => abwesendVon(b, E, rid).some((s) => von >= s.von && (von < s.bis || s.bis === weltEnde(b)));
 export function kopieMit(b, ereignisse, eingriff = null) {
-  const X = eingriff || {}, loesen = new Set(liste(X.loesen).map((x) => `${x.rid}§${x.eid}`)), absagen = new Set(liste(X.absagen));
+  const X = eingriff || {}, loesen = new Set(liste(X.loesen).map((x) => `${x.rid}§${x.eid}`)), absagen = new Set(liste(X.absagen)), setzen = liste(X.setzen);
   const E = liste(ereignisse), je = (art) => E.filter((e) => e.art === art);
   let quelle = b.l;
   const nw = je("nachweis");
@@ -224,6 +229,8 @@ export function kopieMit(b, ereignisse, eingriff = null) {
   const welt = variante(quelle.welt, { ohneEngagements: [...weg], plusEngagements: neu.filter((n) => !weg.has(n.engagementId)), plusRessourcen: liste(X.verstaerkung), aendern(w) {
     // une affectation d'un engagement retiré ou d'une personne absente (à partir de maintenant) n'existe plus sur la copie
     w.personal.zuteilungen = liste(w.personal.zuteilungen).filter((z) => !weg.has(z.engagementId) && !loesen.has(`${z.ressourceId}§${z.engagementId}`) && !(personen.has(z.ressourceId) && fehltAb(b, E, z.ressourceId, z.segment.von)));
+    w.personal.regeln = { ...w.personal.regeln, planZaehlt: true };   // aussi quand la semaine est relue (Nachweis)
+    for (const s of setzen) { const x = liste(w.engagements).find((y) => y.engagementId === s.eid); if (x) w.personal.zuteilungen.push({ ressourceId: s.rid, engagementId: s.eid, segment: { ...x.segment }, rolle: s.rolle }); }
     for (const r of w.personal.ressourcen) if (personen.has(r.id)) r.eigenschaften.sperren = [...liste(r.eigenschaften.sperren), ...abwesendVon(b, E, r.id)];
     for (const o of liste(X.ohne)) for (const r of w.personal.ressourcen) if (r.id === o.rid) r.eigenschaften.nein = [...liste(r.eigenschaften.nein), { von: o.von, bis: o.von + 1 }];   // « ohne diese Person » : jugé au début de la Schicht
     if (w.fahrzeug) {
@@ -237,7 +244,7 @@ export function kopieMit(b, ereignisse, eingriff = null) {
   if (welt.betten && quelle.welt.betten) welt.betten.werkzeuge = quelle.welt.betten.werkzeuge;
   const pruef = { ...quelle.pruef };
   for (const n of neu) pruef[n.engagementId] = { fahrzeug: n.fahrzeug ? { geprueft: true } : { geprueft: false, grund: "kein Fahrzeug angefragt" }, bett: { geprueft: false, grund: "keine Unterkunft angefragt" }, material: { geprueft: false, grund: "kein Material angefragt" } };
-  return { welt, a: quelle.a, pruef, weg, neu, loesen: liste(X.loesen), absagen };
+  return { welt, a: quelle.a, pruef, weg, neu, loesen: liste(X.loesen), absagen, setzen };
 }
 
 /** Les conducteurs des équipes changées, relus avec les vrais permis. → true s'il faut recalculer. */
@@ -291,7 +298,7 @@ function auswerten(b, E, k, g, planWeg) {
     return v ? [...new Set(v.fehlend.filter((t) => bett || !/ × Unterkunft: Bett$/.test(t)).map((t) => textFuer(t, b.leser)).filter(Boolean).map(fehltLesbar))] : []; };
   //  La réserve du moteur pour chaque remplaçant proposé (« Verfügbarkeit nicht erklärt », « kein Nachweis … erfasst ») : dite, jamais tue.
   const vorbehalt = (id, rid) => { const v = nachL.g.personal.verdikte.find((y) => y.engagementId === id);
-    for (const t of liste(v && v.detail && v.detail.teams)) for (const p of t.posten) if (p.ressourceId === rid && !p.fest) { const k = p.kandidaten.find((y) => y.ressourceId === rid); return k ? txt(textFuer(k.text, b.leser)).replace("fiktiver Verstärker: ", "").replace(/für (\d{3})\b/g, (_, c) => `für ${funktionText(c)}`) : ""; }
+    for (const t of liste(v && v.detail && v.detail.teams)) for (const p of t.posten) if (p.ressourceId === rid && (!p.fest || k.setzen.some((s) => s.rid === rid && s.eid === id))) { const k = p.kandidaten.find((y) => y.ressourceId === rid); return k ? txt(textFuer(k.text, b.leser)).replace("fiktiver Verstärker: ", "").replace(/für (\d{3})\b/g, (_, c) => `für ${funktionText(c)}`) : ""; }
     return ""; };
   const verdikt = (L, x) => { const v = L.g.personal.verdikte.find((y) => y.engagementId === x.engagementId); return v ? anzeigeEcht(v, L.a, x, L) : null; };
   const team = (G, id) => G.personal.zuteilungen.filter((z) => z.engagementId === id);
@@ -302,7 +309,7 @@ function auswerten(b, E, k, g, planWeg) {
     const voll = minutenJe(b, x), je = b.teilbar && L.g.jeEngagement.find((y) => y.engagementId === x.engagementId); if (!je || je.blockiert.some((d) => d !== "personal")) return voll;
     const n = liste(je.luecken).filter((f) => f.domaene === "personal").reduce((s, f) => s + (Number(f.anzahl) || 0), 0); return n ? Math.min(voll, n * dauerVon(b, x.segment)) : voll;
   };
-  const zeilen = [], roh = { g, k, je: new Map() };
+  const zeilen = [], roh = { g, k, je: new Map() }, neuFest = (z, eid) => z.fest && k.setzen.some((s) => s.eid === eid && s.rid === z.ressourceId);   // posé par l'option : un remplaçant comme un autre
   const alle = [...b.gezeigt, ...k.neu], verdeckt = b.offeneBedarfe.length - b.gezeigt.length;
   for (const x of alle) {
     const istNeu = !!x._ereignis, id = x.engagementId, vor = istNeu ? null : verdikt(vorL, x), minuten = minutenJe(b, x);
@@ -311,10 +318,10 @@ function auswerten(b, E, k, g, planWeg) {
       roh.je.set(id, { segment: x.segment, weg: planWeg.get(id) || [], ersatz: [], wechselt: [], frei: teamPlan(b, id).filter((r) => !(planWeg.get(id) || []).includes(r)) }); continue; }
     const nach = verdikt(nachL, x); if (!nach) continue;
     let nachher = nach.zustand;
-    const vorher = new Set(istNeu ? [] : team(vorL.g, id).map((z) => z.ressourceId)), dazu = [...new Set(team(g, id).filter((z) => !z.fest).map((z) => z.ressourceId))];
+    const vorher = new Set(istNeu ? [] : team(vorL.g, id).map((z) => z.ressourceId)), dazu = [...new Set(team(g, id).filter((z) => !z.fest || neuFest(z, id)).map((z) => z.ressourceId))];
     //  Une personne DÉJÀ absente dans l'app : la lecture lui a déjà trouvé quelqu'un, avant même la Probe. Il compte comme son Ersatz (sinon « Fehlt » sans personne).
     const wegIds = planWeg.get(id) || [], rolleSchonWeg = new Set(liste(vorL.a.eingabe.zuteilungen).filter((z) => z.engagementId === id && wegIds.includes(z.ressourceId) && !vorher.has(z.ressourceId)).map((z) => String(z.rolle)));
-    const schonErsetzt = (r) => rolleSchonWeg.size > 0 && team(g, id).some((z) => z.ressourceId === r && !z.fest && rolleSchonWeg.has(String(z.rolle)));
+    const schonErsetzt = (r) => rolleSchonWeg.size > 0 && team(g, id).some((z) => z.ressourceId === r && (!z.fest || neuFest(z, id)) && rolleSchonWeg.has(String(z.rolle)));
     const weg = wegIds, ersatzIds = dazu.filter((r) => !vorher.has(r) || schonErsetzt(r)), fehlt = mangel(nachL, x), da = new Set(team(g, id).map((z) => z.ressourceId)), wechselt = k.loesen.filter((y) => y.eid === id && !da.has(y.rid)).map((y) => y.rid), offenerPosten = dazu.length > 0 || fehlt.length > 0;
     const vw = istNeu ? null : wagen(vorL.g, id), nw = wagen(g, id), wagenNeu = !istNeu && vw !== nw && jeArt("fahrzeug").some((e) => e.ref === vw);
     let entscheidung = null;

@@ -172,7 +172,7 @@ function anbinden(M, versuch = 0) {
   if (Z !== M) return;
   const PL = plan(), wurzel = document.querySelector(".ps1215");
   if (!PL || !PL.app || !PL.karte || !wurzel || !wurzel.querySelector(".pl-frage") || !M.app._q) { if (versuch < 480) M.t.warten = setTimeout(() => anbinden(M, versuch + 1), 250); return; }
-  if (!document.getElementById("vp1222-stil")) { const s = document.createElement("style"); s.id = "vp1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
+  if (!document.getElementById("vpr1222-stil")) { const s = document.createElement("style"); s.id = "vpr1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
   huellen(PL); hoeren(wurzel); M.frischAm = Date.now();
   M.ab.push(appStandAbonnieren(() => bald()), markenAbonnieren(() => bald()), zustandAbonnieren(() => { bald(); bueroNeu(); }));
   try { const ab = window.storage && window.storage.subscribe && window.storage.subscribe((c) => klingel(c && c.key)); if (typeof ab === "function") M.ab.push(ab); } catch { /* sans canal : le filet */ }

@@ -42,7 +42,7 @@ export function zwillingZimmer(m, { leitung = true } = {}) {
   raum("katalog", m.autonomie.gelesen, "keine Aktion im Katalog");
   for (const x of m.autonomie.jeStufe || []) if (x.anzahl) o("katalog", `stufe${x.n}`, { art: "ablauf", name: x.name, zustand: "ok", grund: `${mehrzahl(x.anzahl, "Aktion", "Aktionen")}. ${x.rolle}`, kurz: mehrzahl(x.anzahl, "Aktion", "Aktionen") });
   raum("kanal", a.nichtAngekommen, "alles angekommen");
-  for (const x of a.nichtAngekommen || []) o("kanal", x.id, { art: "nachricht", name: x.titel, grund: `${x.warum} ${mehrzahl(x.n, "Mal", "Mal")}, zuletzt ${x.zeitText}.`, kurz: "nicht angekommen" });
+  if (a.nichtAngekommen) for (const x of a.nichtAngekommen) o("kanal", x.id, { art: "nachricht", name: x.titel, grund: `${x.warum} ${mehrzahl(x.n, "Mal", "Mal")}, zuletzt ${x.zeitText}.`, kurz: "nicht angekommen" });
   const bausteine = m.organe.gelesen ? m.organe.organe.flatMap((x) => x.bausteine || []) : null, je = new Map();
   for (const b of bausteine || []) { const f = txt(b.fenster); if (!f) continue; if (!je.has(f)) je.set(f, []); je.get(f).push(b); }
   raum("fenster", bausteine, "keine Fenster"); if (!bausteine) leer.fenster = "nicht gelesen";

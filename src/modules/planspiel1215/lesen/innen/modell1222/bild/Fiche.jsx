@@ -1,5 +1,8 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — LA FICHE d'un objet ou d'une pièce : ce qui l'arrête (cause, responsable, délai, heures), ce qu'on peut
 // faire dans son ÉTAT, son propre chemin (fait, ici, à venir), ses conditions une par une, les cinq questions, ses liens.
+import { lazy, Suspense } from "react";
+import { handAn } from "../../../../host/plan1222/hand/fenster.js";
+const Hand = lazy(() => import("../../../../host/plan1222/hand/HandInnen.jsx"));   // planspiel:plan_konzept_1222 : les gestes sur place
 const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
 const WORT = { ok: "in Ordnung", offen: "offen", blockiert: "fehlt", ohne: "ohne Stand" };
 const FUENF = [["geplant", "Was ist geplant?"], ["getan", "Was ist erledigt?"], ["beweise", "Welche Nachweise gibt es?"], ["fehlt", "Was fehlt?"]];
@@ -15,7 +18,7 @@ function Gesten({ gesten, vorher, oeffnen }) {
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
 
-export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null }) {
+export function Fiche({ F, kw = "", je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null }) {
   const punkte = F.punkte || (F.zustand !== "ok" && F.grund ? [{ id: "grund", titel: F.grund, zustaendig: F.verantwortlich || (F.tuer && F.tuer.wer) || null, tuer: F.tuer && F.tuer.name, frist: F.frist, stunden: F.stunden, schwere: F.zustand }] : []);
   const fragen = F.fragen || FUENF.map(([k, frage]) => ({ frage, antwort: [F.fuenf && F.fuenf[k] || "nicht gelesen"] }));
   const links = F.links.map((id) => je.get(id)).filter(Boolean);
@@ -26,6 +29,7 @@ export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeff
         <dl>{p.zustaendig && <><dt>Zuständig</dt><dd>{p.zustaendig}</dd></>}{p.tuer && <><dt>Steht vor</dt><dd>{p.tuer}</dd></>}{p.frist && <><dt>Frist</dt><dd>{p.frist}</dd></>}
           {(typeof p.stunden === "number" || p.stundenNg) && <><dt>Stunden</dt><dd>{typeof p.stunden === "number" ? `${p.stunden.toLocaleString("de-DE")} Std. hängen daran` : "nicht berechenbar, die Uhrzeit fehlt"}</dd></>}</dl></section>)}
       {!F.raum && <h4>Was bringt es voran?</h4>}
+      {!F.raum && handAn() && <Suspense fallback={null}><Hand F={F} kw={kw} /></Suspense>}
       <div className="el-gesten">
         {zusatz}
         {F.gesten.length ? <Gesten gesten={F.gesten} vorher={vorher} oeffnen={oeffnen} /> : !F.raum && <p className="el-wer">{F.zustand === "ok" || F.zustand === "ohne" || !links.length ? "Gerade ist nichts zu tun." : "Öffne den Eintrag unter „Gehört dazu“."}</p>}

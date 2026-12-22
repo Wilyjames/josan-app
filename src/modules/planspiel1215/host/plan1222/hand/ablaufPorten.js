@@ -7,4 +7,4 @@ import { verlaufAkteur } from "../../../../../lib/verlauf.js";
 export const liste = () => ablaufGesten.liste();
 export const weitergeben = (x) => ablaufGesten.weitergeben(x);
 export const leitungWeitergeben = (x) => ablaufGesten.leitungWeitergeben(x);
-export function ich() { let k = ""; try { k = kontoAktuell() || ""; } catch { k = ""; } return sitzungsIch(k, verlaufAkteur()); }
+export function ich() { let k; try { k = kontoAktuell() || ""; } catch { k = ""; } return sitzungsIch(k, verlaufAkteur()); }
