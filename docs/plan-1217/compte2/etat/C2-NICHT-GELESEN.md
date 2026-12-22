@@ -24,13 +24,13 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 08:20Z — P6a PRÊT ; P6b 75958fdd9b : voisins relancés pour identifier lohn-1118 (rouge en lot, vert seul) ; P6 : banc 11/11, app montée 12 cas en cours (wt-p6, indexé, non commité) ; P7 : lecture des sources.**
+**22.12.2026 08:40Z — P6b PRÊT (75958fdd9b, migration à poser) ; P6 772a1c2f62e commité, app montée puis voisins ; P7 écrit dans wt-p7 (NON commité), banc 247/247.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
 - **P6a PRÊT** c2/nicht-gelesen-p6a-1221 @ fb55e87388 (CONTROLE-OK, poussée), clé fix:keine_quelle_1221 : « keine Quelle » pour Stand L0–L7, Art des Auftrags, Vertragspriorität ; banc 9/9.
-- **P6b EN COURS** c2/nicht-gelesen-p6b-1221 @ 75958fdd9b (wt-p6b, sur P6a) : migration 20261222130100_vier_daten_basis_1220 + inverse + PGlite 8/8 ; fiche vier_daten → an.
+- **P6b PRÊT** c2/nicht-gelesen-p6b-1221 @ 75958fdd9b (wt-p6b, sur P6a) : migration 20261222130100_vier_daten_basis_1220 + inverse + PGlite 8/8 ; fiche vier_daten → an.
 - **P5 PRÊT** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (CONTROLE-OK, poussée ; dans h91), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 EN PROD** (h90, n°191) c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
@@ -43,11 +43,13 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-- P6b : ng/p6b-voisins.sh wt-p6b (UTC puis Berlin). Ensuite push, lot_fini, PRÊT.
-- P6, worktree wt-p6, branche c2/nicht-gelesen-p6-1221 (sur P6b 75958fdd9b), PAS ENCORE COMMITÉ, clé fix:v2_zeit_liste_versand_1221 :
-  src/lib/v2Zufuhr.js (+ v2PlanVersandLaden : state:wa + nichtGesendeteSchichten), src/modules/v2/ansicht/zeit/listeVersand1221.js
-  (nouveau), V2ZeitBand.jsx (schnittModell, sm). Écran Zeit, « Liste » en vue jetzt/Vorausschau ; Rückblick reste « nicht gelesen ».
-  Reste : banc, fiche, générés, app montée avec un state:wa inventé, voisins.
+- P6, wt-p6, branche c2/nicht-gelesen-p6-1221 @ 772a1c2f62e (sur P6b), clé fix:v2_zeit_liste_versand_1221 : banc 188/188 UTC + Berlin ;
+  app montée (ng/p6-app.sh, --uhr 21.12 10:00) : plan envoyé → « veröffentlichter Plan », jamais envoyé → « Planentwurf ».
+  Reste : fin des 12 cas aus/an, voisins (src/modules/v2, src/lib/__tests__/v2-woche-laden), push, lot_fini, PRÊT, message.
+- P7, wt-p7, branche c2/nicht-gelesen-p7-1221 (sur P6), clé fix:v2_lage_horizont_1221 : v2Zufuhr.v2HorizontLaden +
+  ansicht/lage/horizont1221.js + 3 lignes de V2LageVoll.jsx ; fiche écrite. Reste : commit, build dist-p7, app montée /lage et
+  /gfcockpit, voisins, RENDU.
+- Ensuite P8 : Audit-Probe et Tafel, source par source.
 
 ## 5bis. File validée par COORD2 (dans l'ordre)
 1. P6a : PilotPult L0–L7 « Stand », « Art des Auftrags », « Vertragspriorität » → « keine Quelle » (clé fix:…_1221 AUS) + note au
