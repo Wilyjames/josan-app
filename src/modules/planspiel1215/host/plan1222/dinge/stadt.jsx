@@ -50,7 +50,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
   }
   const bauLicht = (bau) => { const n = ++runde; laden().then((g) => { if (n !== runde) return; const name = namenAmHaus(g, tafel(), bau)[0]; if (!name) { maler.setzen(null); return; } licht(`baustelle:${name}`); }, () => {}); };
   K.waehlen = (id, z) => {
-    waehlen0(id, z); runde += 1; maler.setzen(null);
+    waehlen0(id, z); runde += 1; if (id || seite().frage !== "baustellen") maler.setzen(null);   // la question relue garde sa lumière jusqu'à la nouvelle réponse
     const n = runde;   // après la séquence de la ville (waehlen, bezuege, fokus) : elle efface d'abord, nous dessinons ensuite
     queueMicrotask(() => { if (n !== runde) return; if (typeof id === "string" && /^bau\./.test(id)) bauLicht(id); else if (!id && seite().frage === "baustellen") licht(zustand.wahl); });
   };
@@ -62,7 +62,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     woche: (x) => { Object.assign(zustand, { sicht: "netz" }, x); if (frageVorher) frageVorher("baustellen", true); licht(zustand.wahl); } };
   // La ville repeint ses panneaux à chaque lecture. Le même panneau garde SON élément : une saisie commencée, un « Ja » en attente et
   // le focus survivent ; un panneau fermé ou remplacé est démonté.
-  const WURZELN = new Map();   // clé « art|id » → { el, w, fokus }
+  const WURZELN = new Map();   // clé « art|id » → { el, w, fokus, rollt }
   const bauen = (V, id) => <V stadt={stadt} id={id} />;
   function montieren() {
     const plaetze = [...wurzel.querySelectorAll(`[${PLATZ}]`)], da = new Set();
@@ -70,7 +70,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
       const art = el.getAttribute(PLATZ), id = el.getAttribute("data-p22-id") || null, V = VUE[art]; if (!V) continue;
       const key = `${art}|${id || ""}`, alt = WURZELN.get(key); da.add(key);
       if (alt) {
-        if (alt.el !== el) { el.replaceWith(alt.el); if (alt.fokus && alt.el.contains(alt.fokus) && wurzel.ownerDocument.activeElement !== alt.fokus) alt.fokus.focus({ preventScroll: true }); }
+        if (alt.el !== el) { el.replaceWith(alt.el); const rolle = alt.el.closest(".pl-blatt-i"); if (rolle && alt.rollt) rolle.scrollTop = alt.rollt; if (alt.fokus && alt.el.contains(alt.fokus) && wurzel.ownerDocument.activeElement !== alt.fokus) alt.fokus.focus({ preventScroll: true }); }
         alt.w.render(bauen(V, id)); continue;
       }
       const w = createRoot(el), x = { el, w, fokus: null }; WURZELN.set(key, x);
@@ -79,7 +79,8 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     }
     for (const [key, x] of WURZELN) if (!da.has(key)) { WURZELN.delete(key); setTimeout(() => x.w.unmount(), 0); }
   }
-  const bald = () => queueMicrotask(montieren);
+  // la ville remet la position de lecture AVANT que notre partie soit revenue (panneau encore court) : nous la remettons après
+  const bald = () => { for (const x of WURZELN.values()) if (x.el.isConnected) { const rolle = x.el.closest(".pl-blatt-i"); x.rollt = rolle ? rolle.scrollTop : 0; } queueMicrotask(montieren); };
   // Après chaque lecture la ville repeint la question ouverte (neuMalen.js) ; ce geste fermait la fiche posée dessus, avec une saisie ou un
   // « Ja » en attente. Fiche ouverte : c'est elle qui est relue, au même onglet (« Einstellen » : pas touchée, une probe peut courir) ;
   // la question, cachée dessous, est repeinte quand la fiche se ferme.

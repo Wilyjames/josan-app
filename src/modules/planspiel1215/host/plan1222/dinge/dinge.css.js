@@ -48,6 +48,15 @@ export const DINGE_CSS = `
 .pdg :is(.pdg-kachel,.pdg-leiste button,.pdg-konflikt>button,.pdg-name,.pdg-arten button,.pdg-weg button,.pdg-glied):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 @media (hover:hover){.pdg .pdg-kachel:hover{border-color:var(--psd-wahl)}.pdg button.pdg-name:hover{text-decoration:underline;text-underline-offset:.2em}.pdg .pdg-arten button:hover{background:var(--psd-hoch)}}
 
+/* la ville remet tout bouton à nu (.ps1215 .pl :where(button), deux classes) : dans nos panneaux, ceux de design/ et hand/ gardent leur forme */
+.pdg .psd-knopf{border:1px solid var(--psd-rand);padding:var(--psd-a2) var(--psd-a4)}
+.pdg .psd-knopf[data-art="haupt"]{background:var(--psd-haupt);border-color:var(--psd-haupt);color:var(--psd-haupttx)}
+.pdg .psd-knopf[data-art="still"]{border-color:transparent;padding-inline:var(--psd-a2)}
+.pdg .psd-knopf[aria-pressed="true"]{border-color:var(--psd-wahl);background:var(--psd-wahlfl);color:var(--psd-wahl)}
+.pdg .psd-knopf[aria-disabled="true"]{background:var(--psd-hoch);border-color:var(--psd-linie);color:var(--psd-leise)}
+.pdg button.psd-zeile{padding:var(--psd-a3) 0}
+.pdg .psd-zeile[aria-current="true"]{background:var(--psd-wahlfl)}
+
 .pdg-bezug path{fill:none;vector-effect:non-scaling-stroke}
 .pdg-bezug .pdg-l{stroke-width:.1875rem;stroke-linecap:round}
 .pdg-bezug .pdg-ls{stroke:#08121B;stroke-width:.4375rem;stroke-opacity:.7}
