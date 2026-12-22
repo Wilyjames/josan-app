@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — PRÊTS : P4b @65889f6fc74, P5 @5f911b36a20, P7b @e6142b04ce9. P6c c2/css-ressourcen-p6c-1222 @f625c9433b4 (remplace P6/P6b ; 2 commits depuis h88) : 30 gardes 597/597 UTC+Berlin ; captures AN/AUS fuel/unterkunft/material 390/1280 OK (dist-p6c) ; voisins 374 fichiers en cours ($S/v-p6c-*.json) — 22.12.2026 07:37Z (UTC vrai)
+MISSION 2 LIVRÉE — PRÊTS : P4b @65889f6fc74 (dates), P5 @5f911b36a20 (majuscules), P6c @e01a8cefd0c (emoji), P7b @e6142b04ce9 (app MA). Ne pas prendre P4 (→P4b), P6/P6b (→P6c), P7 (→P7b). En attente d'ordres de COORD2 — 22.12.2026 07:47Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -46,7 +46,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P6c : voisins → lot_fini f625c9433b4 → PRÊT → message. 2. Puis rendre compte à COORD2 : mission 2 complète (P4b, P5, P6c, P7b) ; signalés : titres MAJUSCULES de l'app MA (Profil), badge « EINGEREICHT », « DATENCENTER (3) ».
+1. Attendre COORD2. Signalés, non faits : titres en MAJUSCULES dans l'app MA (Profil : PROFILFOTO, MEINE DATEN…), badge « EINGEREICHT » (Anträge), « DATENCENTER (3) ».
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
