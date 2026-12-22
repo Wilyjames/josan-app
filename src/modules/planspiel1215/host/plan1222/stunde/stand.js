@@ -16,7 +16,7 @@ import { einFensterAn } from "../../../../../lib/einFenster1222.js";
 import { wocheQuelle } from "../../../../zwillingRegler/quelle/zahlenQuelle1216.js";
 import { ketteVoll, wochenMessenVoll, verlusteJeGlied } from "../../../../zwillingRegler/leitstand/kette.js";
 import { BEDINGUNGEN as BED_REGELN, faktTrifft } from "../../../../zwillingRegler/stundenKette.js";
-import { SYSTEM_REGELN, q1KonzeptAn } from "../../../../zwillingRegler/q1Konzept/q1Konzept.js";
+import { SYSTEM_REGELN, q1KonzeptAn } from "../../../../zwillingRegler/q1Konzept/q1Konzept.js"; import { q1SollOptionen } from "../../../../zwillingRegler/q1Konzept/rechnen.js";
 import { schichtWeg } from "../../../../zwillingRegler/kettePremium/wahrheit.js";
 import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
 import { totzeitMessen } from "../../../../zwillingRegler/conceptReste/totzeit.js";
@@ -115,7 +115,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
 
   // ── les 7 maillons ──
   const sollZeile = (nr) => (r.soll && r.soll[nr] && fin(Number(r.soll[nr].wert)) != null ? r.soll[nr] : null);
-  const sollHerkunft = (nr) => { const s = sollZeile(nr); return s ? { ...herkunft(s.quelle, { stand: s.stand || null, erreichbar: s.erreichbar ?? null }), ...(s.gedeckelt ? { gedeckelt: s.gedeckelt } : {}) } : null; };
+  const sollHerkunft = (nr) => { const s = sollZeile(nr); return s ? { ...herkunft(s.quelle, { stand: s.stand || null, erreichbar: s.erreichbar ?? null }), anteil: Number(s.wert), wochen: s.wochen ?? null, nieErreicht: s.nieErreicht === true, ...(s.gedeckelt ? { gedeckelt: s.gedeckelt } : {}) } : null; };
   const sollStunden = (nr) => { const s = sollZeile(nr); return s && basis != null ? R1(basis * Number(s.wert)) : null; };
   // lu, mais aucune heure encore jugée (le Leitstand ne mesure pas le maillon) : les heures qui attendent, jamais « nicht gelesen »
   const magazin = { 4: gel.durch || gel.ln || !!(daten.wahr && (daten.wahr.ist || daten.wahr.anwesen)), 5: gel.ln, 6: !!daten.istState };
@@ -167,6 +167,13 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
 
   if (projekte.length && projekte.every((p) => p.glieder[0].sollWoche != null)) glieder[0].sollWoche = R1(projekte.reduce((s, p) => s + p.glieder[0].sollWoche, 0));
 
+  // le Ziel du contrat reste dit, même si un autre rang commande ou si le plan ne l'atteint pas (concept ch. 4, rang 2)
+  let vertrag = {}; try { vertrag = q1SollOptionen(daten, heute, r.einsaetze).vertrag || {}; } catch { vertrag = {}; }
+  for (const g of glieder) {
+    const v = vertrag[g.nr], h = g.nr === 1 ? g.sollWoche ?? (g.messung.sollHerkunft && g.messung.sollHerkunft.key === "vertrag" ? g.messung.soll : null) : v && v.wert != null && basis != null ? R1(basis * Number(v.wert)) : null;
+    if (h != null) g.vertragsZiel = { stunden: h, woche: g.nr === 1, stand: (v && v.stand) || null };
+  }
+
   // ── les conditions ──
   const regeln = (b) => (b.key === "system" ? (q1KonzeptAn() ? SYSTEM_REGELN : []) : (BED_REGELN.find((x) => x.key === b.key) || { regeln: [] }).regeln);
   const stumm = (b) => fl.some((f) => f && f.nichtGemessen && regeln(b).includes(f.regel));
@@ -207,6 +214,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const schichten = r.einsaetze.map((x) => schichtAus(x, true));
   const platz = (e) => `${e.weekTag}_${e.block}_${e.tag}_${e.pi}`, schon = new Set(r.einsaetze.map((x) => platz(x.e)));
   if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute || (jetztBis && !schon.has(platz(x.e)))) schichten.push(schichtAus(x, false));   // les Schichten du jour pas encore finies : montrées, pas comptées
+  if (glieder[0].vertragsZiel && !fenster.vorschau) glieder[0].vertragsZiel.geplant = summe(schichten.filter((s) => s.besetzt).map((s) => s.stunden));   // la semaine entière du plan, face à l'enveloppe de la semaine
   const jeId = new Map(projekte.map((p) => [p.id, p]));
   for (const s of schichten) { const p = jeId.get(s.projekt); if (p) p.schichten.push(s.id); }
 
@@ -259,7 +267,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     schichten: addition(verlust, verloren.map((s) => s.stunden), gruendeSchicht((nr) => glieder[nr - 1].verlustStunden, verloren, tol), tol),
     organisation: { je: orgJe, ohneSchicht, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
   };
-  S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zuordenbar"));
+  S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zugeordnet"));
 
   // ── le goulot du moment, et pourquoi ──
   const ursacheProfil = (regel, halter) => { const f = fl.find((x) => x && x.regel === regel && x.verantwortlich), b = BEDINGUNGEN.find((x) => regeln(x).includes(regel)); return f ? f.verantwortlich : b ? b.profil : halter; };   // la même attribution que verlustAn (verlusteJeGlied)

@@ -43,7 +43,7 @@ describe("l'état réel est conforme au contrat", () => {
       expect(M.standPruefen(s)).toEqual([]);
       expect(s.schichten.length).toBeGreaterThan(0);
       if (zeitraum) expect(s.summe.verlust).toBeGreaterThanOrEqual(0); else expect(s.summe.verlust).toBeGreaterThan(0);   // la semaine d'avant du monde inventé ne perd rien sous les clés de la prod : ses heures sont prouvées ou offen
-      for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zuordenbar");
+      for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zugeordnet");
     });
   }
   it("condition sans cas : 0 seulement si toutes ses règles sont mesurées ; sinon « nicht gelesen » avec la raison", async () => {

@@ -4,7 +4,9 @@
 //  LA RÈGLE : la semaine en cours, du lundi à MAINTENANT. Une Schicht compte dès que son heure de fin est passée (Berlin) : le
 //  matin, les heures du jour ne sont donc pas « perdues » (décision du Propriétaire du 14.12, hotfix:anzeige_1214) ; sans heure
 //  de fin lisible, elle compte quand son jour est clos. Le lundi : la semaine d'avant, entière (même décision, zeitraumHotfix).
-//  Une fenêtre close (semaine passée, historique écrit) n'est jamais filtrée. PUR ; l'heure est réglable par les bancs.
+//  UNE Schicht appartient au jour où elle COMMENCE, avec toutes ses minutes (jamais coupée à minuit, au dimanche ni au changement
+//  d'heure) ; l'heure de fin se lit à la montre de Berlin. Une fenêtre close (semaine passée, historique écrit) n'est jamais filtrée ;
+//  le lundi, la nuit du dimanche ne compte qu'à 06:00. PUR ; l'heure est réglable par les bancs.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
 import { zeitraumHotfix } from "./hotfixAnzeige1214.js"; export { WOCHE_SATZ_1222 } from "./hotfixAnzeige1214.js";
@@ -27,11 +29,12 @@ export function endeText(iso, von, bis) {
   return `${tag} ${zwei(Math.floor(b / 60))}:${zwei(b % 60)}`;
 }
 
-/** → (iso, von, bis) → vrai si la Schicht n'est pas encore finie ; null = rien à filtrer (clé AUS, ou fenêtre qui ne finit pas aujourd'hui). */
+/** → (iso, von, bis) → vrai si la Schicht n'est pas encore finie ; null = rien à filtrer (clé AUS, ou fenêtre finie avant hier soir). */
 export function offenPruefer(fensterBis) {
   if (!fensterBis || !einFensterAn()) return null;
   const j = uhr(), heute = berlinTag(j), t = berlinTeile(j);
-  if (!t || heute !== String(fensterBis).slice(0, 10)) return null;
+  const bis = String(fensterBis).slice(0, 10);
+  if (!t || (heute !== bis && heute !== berlinTagPlus(bis, 1))) return null;   // la fenêtre finie hier : sa dernière nuit (22:00–06:00) court peut-être encore
   const jetzt = `${heute} ${zwei(t.stunde)}:${zwei(t.minute)}`;
   return (iso, von, bis) => { const e = endeText(iso, von, bis); return e == null ? iso >= heute : e > jetzt; };
 }
@@ -61,4 +64,10 @@ export function tageText(heute) {
   if (!f) return "";
   const offen = f.bis === String(heute).slice(0, 10);
   return `${dm(f.montag)}${f.bis === f.montag ? "" : `–${dm(f.bis)}`}, ${offen ? BIS_JETZT : "ganze Woche"}`;
+}
+/** « KW 53, 28.12.–03.01., ganze Woche » : la semaine d'un chiffre qui ne parle pas de la fenêtre commune. */
+export function wochenTage(mo) {
+  const h = String(mo || "").slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(h)) return "";
+  const don = new Date(`${berlinTagPlus(h, 3)}T12:00:00Z`), kw = 1 + Math.floor((don - Date.UTC(don.getUTCFullYear(), 0, 1)) / 86400000 / 7);
+  return `KW ${kw}, ${dm(h)}–${dm(berlinTagPlus(h, 6))}, ganze Woche`;
 }

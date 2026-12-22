@@ -94,7 +94,7 @@ const sidVon = (week, e) => {
  * une Schicht pas encore jugée est « offen » — elle n'est ni perdue ni livrée ; seule une perte constatée est un Verlust.
  * Un maillon sans aucune heure jugée n'est pas mesuré (« nicht gemessen »), jamais « 0 h ohne Verlust ». Sans `wahr` : hier.
  */
-export function wocheMessenVoll(week, { lnState = null, istState = null, projekte = [], bis = null, stand = null, vorschau = false, wahr = null } = {}) {
+export function wocheMessenVoll(week, { lnState = null, istState = null, projekte = [], bis = null, stand = null, vorschau = false, wahr = null, ganzeWoche = false } = {}) {
   const jeProjekt = {};
   const einsaetze = [];
   if (!week || !Array.isArray(week.blocks)) return { jeProjekt, einsaetze };
@@ -105,7 +105,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
   let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
-  const alle = weekEinsaetze(week); const nochOffen = vorschau ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
+  const alle = weekEinsaetze(week); const nochOffen = vorschau || ganzeWoche ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
   const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
   for (const e of alle) {

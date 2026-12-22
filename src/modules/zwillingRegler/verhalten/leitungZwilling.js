@@ -104,7 +104,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   }
   for (const b of quelle ? quelle.modell.bed : bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
     if (!b.faelle) continue;
-    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} Fall${b.faelle === 1 ? "" : "e"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
+    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} ${b.faelle === 1 ? "Fall" : quelle ? "Fälle" : "Falle"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
       warum: [`Verantwortlich: ${b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
@@ -113,7 +113,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   const basis = k.glieder.find((g) => g.gemessen);
   return {
     titel: k.luecke ? `${fmtH(k.luecke)} Std. fehlen in der Kette dieser Woche${engpass ? ` — Engpass: ${engpass.label}` : ""}` : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",
-    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt${tage ? ` (${tage})` : " auf den vergangenen Tagen"}.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}`,
+    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt${tage ? ` (${tage})` : " auf den vergangenen Tagen"}.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}${quelle ? " Die Kachel „Netto-h Woche“ zählt anders: die ganze Woche, nur bestätigte Schichten." : ""}`,
     ruhig: !zeilen.length,
     ruhigText: basis ? "Die Kette dieser Woche hält, keine Ausnahme" : "Kette der Stunde: noch kein vergangener Tag in dieser Woche",
     ruhigSub: ungemessen.length ? `Nicht gemessen: ${ungemessen.join(", ")}.` : "",

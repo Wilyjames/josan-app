@@ -78,5 +78,12 @@ describe("les neuf écrans, mêmes chiffres", () => {
     for (const a of [M.J.leseEngpass(p, leer), M.J1.leseStundenkette(p, leer)]) { expect(JSON.stringify(a)).toContain("nicht gelesen"); expect(a.kopf).not.toMatch(/\d Std/); }
     const A = await lade(PROD, JETZT); expect(A.J.leseGlieder({ ...p, text: "Soll und Ist der Kette?" }, w).kopf).toContain("diese und letzte Woche"); expect(A.sollGemeinsam(d, HEUTE)).toBe(null);
   });
+  it("un chiffre d'une autre semaine porte ses dates ; la tuile de la Tagesübersicht est expliquée ; AUS : comme hier", async () => {
+    const M = await lade(MIT, JETZT), d = daten(), { faktenPrognose } = await import("../../../../../zwillingRegler/q6/prognose.js"), p = faktenPrognose(d, [], HEUTE).prognose;
+    expect(M.F.wochenTage("2026-12-28")).toBe("KW 53, 28.12.–03.01., ganze Woche"); expect(M.F.wochenTage("2027-01-04")).toMatch(/^KW 1, /); expect(M.F.wochenTage("2024-12-30")).toMatch(/^KW 1, /);
+    if (p) expect(p.zeitraum).toBe("KW 51, 14.12.–20.12., ganze Woche");
+    expect(M.kettenBefund({ quelle: M.wocheQuelle(d, [], HEUTE, "woche"), heute: HEUTE }).sub).toContain("die ganze Woche, nur bestätigte Schichten");
+    await lade(PROD, JETZT); const alt = (await import("../../../../../zwillingRegler/q6/prognose.js")).faktenPrognose(d, [], HEUTE).prognose; if (alt) expect("zeitraum" in alt).toBe(false);
+  });
   it("Soll pas lu : aucun autre Ziel à la place", async () => { const M = await lade(MIT, JETZT); expect(M.sollGemeinsam(null, HEUTE)).toEqual({}); });
 });

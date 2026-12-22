@@ -61,6 +61,8 @@ const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuc
   ' if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };'];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
 // C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : les fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
 const QUELLEN_1222 = Object.freeze([
+  [" import { lesungStadtAnlegen } from \"./plan1222/quellen/lesungStadt.js\";", ""],
+  [" lesungStadtAnlegen(app, { profil, laden, leser: LESER, nachladen: appDatenLaden });", ""],
   ["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from \"./baustelleSicht1222.js\";   /* C2-KONZEPT-RECHTE P1 (§16.5) */", "import { neuMalen } from \"./neuMalen.js\";"],   // C2-KONZEPT-RECHTE P1
   ["const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */", "const q = quellen || {};"],   // C2-KONZEPT-RECHTE P1
   ["q.baustellenNamen = namenNachSicht(await stammHalten(\"baustellenNamen\", baustellenNamenLesen));", "q.baustellenNamen = await stammHalten(\"baustellenNamen\", baustellenNamenLesen);"],   // C2-KONZEPT-RECHTE P1

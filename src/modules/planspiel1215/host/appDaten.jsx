@@ -13,7 +13,7 @@ import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
 import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQuelle.js"; import { lesenBaustellen } from "../lesen/baustellen.js";   // BAUSTELLEN 1218 (AUS : rien)
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
-import { tor, torDirekt, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js";
+import { tor, torDirekt, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js"; import { lesungStadtAnlegen } from "./plan1222/quellen/lesungStadt.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
@@ -98,7 +98,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
   // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
-  app._q = q; app._profil = profil; app._heute = heute; quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });
+  app._q = q; app._profil = profil; app._heute = heute; quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden }); lesungStadtAnlegen(app, { profil, laden, leser: LESER, nachladen: appDatenLaden });
   if (!app._relesen && typeof window !== "undefined") {
     const tick = async () => {
       if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
