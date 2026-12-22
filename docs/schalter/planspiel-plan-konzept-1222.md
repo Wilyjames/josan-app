@@ -178,6 +178,9 @@ indicateurs : Rückstand, Blockade, Dringend, Automatik. Un clic ouvre le détai
 état commun (`stunde/`), `ville-chiffres/`, `ville-propagation/stand.js` (lecture seule ; clé `planspiel:ville_propagation_1222` AUS → « nicht gelesen »),
 `ville-autopilot/`. Rien n'est écrit sans « Übernehmen » puis un Ja. AUS : le rang n'existe pas. Code : `host/plan1222/profile/kopf*.js(x)`.
 
+Détail « Rückstand », « Je Abteilung » (exigence T5) : Unternehmen → Abteilung → Funktion → Ablauf → Schritt → Aufgabe, un étage à la fois,
+par clic. L'addition est celle de `stunde/organisation.js`, vérifiée à la minute avant d'être montrée ; sinon aucune heure n'est donnée.
+
 ## App des Mitarbeiters : « Bei dir » (C2-PLAN-PROFILE, audit AU-4.2c)
 
 Défaut : « Heute » disait « 3 offen », la feuille « Mein digitaler Zwilling » disait « 0 bei dir », le chemin dans la ville « Nichts zu tun ».

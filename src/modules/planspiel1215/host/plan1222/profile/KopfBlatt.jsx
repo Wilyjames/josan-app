@@ -7,6 +7,7 @@ import { fensterVon, zelleAus, personAus } from "./quellen1222.js";
 import { datumText, zahlText } from "./daten.js";
 import { objektVon } from "./regelkreis.js";
 import Massnahmen from "./Massnahmen.jsx";
+import OrgBaum from "./OrgBaum.jsx";
 import PlanBStil from "./PlanBStil.jsx";
 
 const MAX = 8;
@@ -25,12 +26,13 @@ const Mehr = ({ von, bis }) => (von > bis ? <p className="psd-quelle">{`${zahlTe
 const Anteile = ({ name, l, rest = [] }) => <Liste name={name}>{l.map((x) => <Zeile key={x.id || x.name} name={x.name} neben={x.schichten ? `${zahlText(x.schichten)} ${x.schichten === 1 ? "Schicht" : "Schichten"}` : null} wert={std(x.minuten)} />)}
   {rest.map((x) => <Zeile key={`r-${x.name}`} data-rest="" zustand="neutral" name={x.name === "nicht zuordenbar" ? "Keiner Schicht zugeordnet" : x.name} neben="Rest, zählt in der Summe mit" wert={std(x.minuten)} />)}</Liste>;
 
-function Rueckstand({ d }) {
+function Rueckstand({ d, k }) {
   return <>
     <p className="psd-satz">{d.minuten ? `${std(d.minuten)} waren fällig und haben ihren Bahnhof nicht erreicht (${d.fenster}). Jede Stunde zählt einmal.` : `Alles, was fällig war, ist angekommen (${d.fenster}).`}</p>
     {d.minuten ? <><Teil titel="Je Baustelle"><Anteile name="Je Baustelle" l={d.projekte} rest={d.projektRest} /></Teil>
       <Teil titel="Je Ursache"><Anteile name="Je Ursache" l={d.ursachen} rest={d.schichtRest} /></Teil>
-      <Teil titel="Je Schicht"><Liste name="Je Schicht">{d.schichten.slice(0, MAX).map((x) => <Zeile key={x.id} data-schicht={x.id} zustand="spaet" name={x.name} neben={[x.lage, x.ursache, x.wer].filter(Boolean).join(" · ")} wert={std(x.minuten)} />)}</Liste><Mehr von={d.schichten.length} bis={MAX} /></Teil></> : null}
+      <Teil titel="Je Schicht"><Liste name="Je Schicht">{d.schichten.slice(0, MAX).map((x) => <Zeile key={x.id} data-schicht={x.id} zustand="spaet" name={x.name} neben={[x.lage, x.ursache, x.wer].filter(Boolean).join(" · ")} wert={std(x.minuten)} />)}</Liste><Mehr von={d.schichten.length} bis={MAX} /></Teil>
+      <OrgBaum k={k} /></> : null}
     <Teil titel="Nicht mitgezählt"><Liste name="Nicht mitgezählt">
       <Zeile name="Unterwegs" neben="fällig, die Antwort steht noch aus" wert={std(d.offen)} />
       <Zeile name="Bedroht in den nächsten Tagen" neben={d.vorUnsNichtGelesen.length ? `Nicht gelesen: ${d.vorUnsNichtGelesen.join(", ")}` : "noch nicht verloren"} wert={d.vorUns == null ? "nicht gelesen" : std(d.vorUns)} />
@@ -81,7 +83,7 @@ export default function KopfBlatt({ k, id }) {
   return <section className="p22b" data-eingebettet="" data-kopf-blatt={id} aria-label={TITEL[id]}><PlanBStil />
     <h3 className="p22b-titel">{TITEL[id]}{id === "zuerst" && x && x.name ? `: ${x.name}` : ""}</h3>
     {!x ? <p className="psd-satz">Diese Quelle ist nicht gelesen. Das heißt nicht „alles in Ordnung“.</p>
-      : id === "rueckstand" ? <Rueckstand d={x} /> : id === "blockade" ? <Blockade b={x} k={k} massnahmen={P.mein && P.mein.massnahmen} darf={fensterVon(k.profil)} /> : id === "dringend" ? <Dringend d={x} k={k} />
+      : id === "rueckstand" ? <Rueckstand d={x} k={k} /> : id === "blockade" ? <Blockade b={x} k={k} massnahmen={P.mein && P.mein.massnahmen} darf={fensterVon(k.profil)} /> : id === "dringend" ? <Dringend d={x} k={k} />
         : id === "automatik" ? <Automatik a={x} bestaetigt={m.bestaetigt} haus={m.automatikHaus} /> : <Zuerst z={x} />}
     {id === "automatik" || !zeit ? null : <p className="psd-quelle">Quelle: Wochenplan und Meldungen der App · Stand {datumText(zeit.slice(0, 10))}, {new Date(zeit).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" })} Uhr</p>}
   </section>;
