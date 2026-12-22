@@ -30,7 +30,7 @@ import { bedingungVorlauf } from "../leitstand/fristenWirken.js";   // ligne 12 
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
-import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { projektFuer } from "../../projekte/identitaet1222.js";
 import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { heuteFensterAn, fensterGrenzen } from "../../../lib/hotfixHeuteFenster1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4, G6/G11
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -182,7 +182,7 @@ export function bilanzEinrechnen(mess, weeks = [], projekte = [], { von = null, 
       if (!iso || iso > bis || iso < von) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
-      const p = [...abruf.keys()].find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } });
+      const p = projektFuer([...abruf.keys()], e, proj);
       if (!p) continue;
       const weg = schichtWeg(e, week.tag, q);
       if (weg[5] !== "ja") continue;

@@ -1,16 +1,16 @@
 {
  "_quelle": "docs/ablaeufe-1217/vernetzung-bauen.mjs (B4, 17.12) depuis KATALOG.json et D2/D4/D5/D-LOHN. Ne pas éditer à la main.",
  "zaehlung": {
-  "regler_ohne_wirkung": 2245,
+  "regler_ohne_wirkung": 2251,
   "schutz": 388,
-  "luecken": 784,
+  "luecken": 789,
   "loeschen": 14,
   "row_je_quelle": {
    "D4": 1558,
    "D2": 43,
    "D5": 84,
    "DL": 27,
-   "D1": 369,
+   "D1": 375,
    "D3": 164
   },
   "row_je_muster": {
@@ -19,17 +19,17 @@
    "P4 selbst mit Einspruch": 338,
    "P1 Signal": 253,
    "P2 Vorschlag": 317,
-   "P2–P4 (selon le niveau réglé)": 654
+   "P2–P4 (selon le niveau réglé)": 660
   },
   "row_je_domaene": {
-   "verw": 874,
+   "verw": 875,
    "lohn": 50,
    "geld": 163,
    "komm": 344,
    "terrain": 184,
-   "plan": 316,
+   "plan": 320,
    "netz": 123,
-   "projekte": 16,
+   "projekte": 17,
    "ln": 9,
    "notation": 2,
    "res": 164
@@ -44,21 +44,21 @@
    "stufe:4": 8
   },
   "luecken_je_art": {
-   "E4 Kettenende prüfen": 146,
+   "E4 Kettenende prüfen": 151,
    "E1 Endsignal als Ereignis": 356,
    "E2 Server-Takt": 125,
    "E3 Glocke/Signal fehlt": 157
   },
   "luecken_je_domaene": {
-   "plan": 90,
+   "plan": 93,
    "lohn": 103,
    "komm": 71,
    "terrain": 49,
-   "projekte": 79,
+   "projekte": 80,
+   "verw": 126,
    "ln": 35,
    "notation": 14,
    "netz": 136,
-   "verw": 125,
    "geld": 42,
    "res": 40
   }
@@ -202,6 +202,24 @@
    "ereignis": {}
   },
   {
+   "id": "V6.verw.4",
+   "titel": "Regler ohne Wirkung anschließen — Domäne verw (Nachtrag D1 22.12.2026)",
+   "teil": "④",
+   "schluessel": "vernetzung:wirkung_verw_1217",
+   "nach": [
+    "V6.verw.3"
+   ],
+   "domaene": "verw",
+   "regler_ohne_wirkung": 1,
+   "schutz": 0,
+   "luecken": 0,
+   "loeschen": 0,
+   "muster": {
+    "P2–P4 (selon le niveau réglé)": 1
+   },
+   "ereignis": {}
+  },
+  {
    "id": "V6.plan.1",
    "titel": "Regler ohne Wirkung anschließen — Domäne plan (1/6)",
    "teil": "④",
@@ -264,12 +282,12 @@
     "V6.plan.3"
    ],
    "domaene": "plan",
-   "regler_ohne_wirkung": 50,
+   "regler_ohne_wirkung": 51,
    "schutz": 0,
    "luecken": 0,
    "loeschen": 0,
    "muster": {
-    "P2–P4 (selon le niveau réglé)": 50
+    "P2–P4 (selon le niveau réglé)": 51
    },
    "ereignis": {}
   },
@@ -314,6 +332,24 @@
     "P3 nach Ja": 9,
     "P4 selbst mit Einspruch": 8,
     "P2–P4 (selon le niveau réglé)": 1
+   },
+   "ereignis": {}
+  },
+  {
+   "id": "V6.plan.7",
+   "titel": "Regler ohne Wirkung anschließen — Domäne plan (Nachtrag D1 22.12.2026)",
+   "teil": "④",
+   "schluessel": "vernetzung:wirkung_plan_1217",
+   "nach": [
+    "V6.plan.6"
+   ],
+   "domaene": "plan",
+   "regler_ohne_wirkung": 3,
+   "schutz": 0,
+   "luecken": 0,
+   "loeschen": 0,
+   "muster": {
+    "P2–P4 (selon le niveau réglé)": 3
    },
    "ereignis": {}
   },
@@ -384,12 +420,12 @@
     "V5"
    ],
    "domaene": "projekte",
-   "regler_ohne_wirkung": 16,
+   "regler_ohne_wirkung": 17,
    "schutz": 0,
    "luecken": 0,
    "loeschen": 0,
    "muster": {
-    "P2–P4 (selon le niveau réglé)": 16
+    "P2–P4 (selon le niveau réglé)": 17
    },
    "ereignis": {}
   },
@@ -686,6 +722,24 @@
    }
   },
   {
+   "id": "V8.verw.4",
+   "titel": "Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne verw (Nachtrag D1 22.12.2026)",
+   "teil": "⑤",
+   "schluessel": "vernetzung:luecken_verw_1217",
+   "nach": [
+    "V8.verw.3"
+   ],
+   "domaene": "verw",
+   "regler_ohne_wirkung": 0,
+   "schutz": 0,
+   "luecken": 1,
+   "loeschen": 0,
+   "muster": {},
+   "ereignis": {
+    "E4 Kettenende prüfen": 1
+   }
+  },
+  {
    "id": "V8.plan.1",
    "titel": "Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (1/3)",
    "teil": "⑤",
@@ -742,6 +796,24 @@
    "ereignis": {
     "E1 Endsignal als Ereignis": 1,
     "E2 Server-Takt": 1
+   }
+  },
+  {
+   "id": "V8.plan.4",
+   "titel": "Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (Nachtrag D1 22.12.2026)",
+   "teil": "⑤",
+   "schluessel": "vernetzung:luecken_plan_1217",
+   "nach": [
+    "V8.plan.3"
+   ],
+   "domaene": "plan",
+   "regler_ohne_wirkung": 0,
+   "schutz": 0,
+   "luecken": 3,
+   "loeschen": 0,
+   "muster": {},
+   "ereignis": {
+    "E4 Kettenende prüfen": 3
    }
   },
   {
@@ -844,6 +916,24 @@
    "ereignis": {
     "E1 Endsignal als Ereignis": 2,
     "E2 Server-Takt": 1
+   }
+  },
+  {
+   "id": "V8.projekte.3",
+   "titel": "Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne projekte (Nachtrag D1 22.12.2026)",
+   "teil": "⑤",
+   "schluessel": "vernetzung:luecken_projekte_1217",
+   "nach": [
+    "V8.projekte.2"
+   ],
+   "domaene": "projekte",
+   "regler_ohne_wirkung": 0,
+   "schutz": 0,
+   "luecken": 1,
+   "loeschen": 0,
+   "muster": {},
+   "ereignis": {
+    "E4 Kettenende prüfen": 1
    }
   },
   {
@@ -22492,6 +22582,19 @@
   },
   {
    "quelle": "D1",
+   "ref": "D1.app.demoLadenModule#1",
+   "ablauf": "D1.app.demoLadenModule",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "plan",
+   "lot": "V6.plan.7",
+   "implizit": true,
+   "gruppe": "D1.app.demoLadenModule"
+  },
+  {
+   "quelle": "D1",
    "ref": "D1.app.einsatzplanungEntfernen#1",
    "ablauf": "D1.app.einsatzplanungEntfernen",
    "stufe": "2-4",
@@ -24546,6 +24649,19 @@
   },
   {
    "quelle": "D1",
+   "ref": "D1.bestaetigung.erinnerungMitteilungenAblegen#1",
+   "ablauf": "D1.bestaetigung.erinnerungMitteilungenAblegen",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "plan",
+   "lot": "V6.plan.7",
+   "implizit": true,
+   "gruppe": "D1.bestaetigung.erinnerungMitteilungenAblegen"
+  },
+  {
+   "quelle": "D1",
    "ref": "D1.bestaetigung.istzeitNachholen#1",
    "ablauf": "D1.bestaetigung.istzeitNachholen",
    "stufe": "2-4",
@@ -24608,6 +24724,32 @@
    "lot": "V6.plan.4",
    "implizit": true,
    "gruppe": "D1.bestaetigung.wocheBestaetigen"
+  },
+  {
+   "quelle": "D1",
+   "ref": "D1.bestaetigung.wocheBestaetigen#2",
+   "ablauf": "D1.bestaetigung.wocheBestaetigen",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "plan",
+   "lot": "V6.plan.4",
+   "implizit": true,
+   "gruppe": "D1.bestaetigung.wocheBestaetigen"
+  },
+  {
+   "quelle": "D1",
+   "ref": "D1.bestaetigung.wochenprojektionSetzen#1",
+   "ablauf": "D1.bestaetigung.wochenprojektionSetzen",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "plan",
+   "lot": "V6.plan.7",
+   "implizit": true,
+   "gruppe": "D1.bestaetigung.wochenprojektionSetzen"
   },
   {
    "quelle": "D1",
@@ -26909,6 +27051,32 @@
    "lot": "V6.terrain.2",
    "implizit": true,
    "gruppe": "D1.maTeamB2.schwarzesBrett"
+  },
+  {
+   "quelle": "D1",
+   "ref": "D1.projekte.planLvGlockeSenden#1",
+   "ablauf": "D1.projekte.planLvGlockeSenden",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "projekte",
+   "lot": "V6.projekte",
+   "implizit": true,
+   "gruppe": "D1.projekte.planLvGlockeSenden"
+  },
+  {
+   "quelle": "D1",
+   "ref": "D1.stammdaten.wochenkontingentSetzen#1",
+   "ablauf": "D1.stammdaten.wochenkontingentSetzen",
+   "stufe": "2-4",
+   "muster": "P2–P4 (selon le niveau réglé)",
+   "fall": "implicite : dissection sans champs d'autonomie, aucun niveau lu",
+   "brancher": "le pas interroge le lecteur unique et suit la règle ≤ 2 propose · 3 après Ja · ≥ 4 seul avec Einspruch (V5)",
+   "domaene": "verw",
+   "lot": "V6.verw.4",
+   "implizit": true,
+   "gruppe": "D1.stammdaten.wochenkontingentSetzen"
   },
   {
    "quelle": "D3",
@@ -33198,6 +33366,16 @@
    "gruppe": "D1.app.baustelleLoeschen"
   },
   {
+   "ablauf": "D1.app.demoLadenModule",
+   "nr": 1,
+   "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
+   "art": "E4 Kettenende prüfen",
+   "ziel": null,
+   "domaene": "plan",
+   "lot": "V8.plan.4",
+   "gruppe": "D1.app.demoLadenModule"
+  },
+  {
    "ablauf": "D1.app.einsatzplanungEntfernen",
    "nr": 1,
    "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
@@ -33608,6 +33786,16 @@
    "gruppe": "D1.befehle.tankAnfrage"
   },
   {
+   "ablauf": "D1.bestaetigung.erinnerungMitteilungenAblegen",
+   "nr": 1,
+   "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
+   "art": "E4 Kettenende prüfen",
+   "ziel": null,
+   "domaene": "plan",
+   "lot": "V8.plan.4",
+   "gruppe": "D1.bestaetigung.erinnerungMitteilungenAblegen"
+  },
+  {
    "ablauf": "D1.bestaetigung.istzeitNachholen",
    "nr": 1,
    "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
@@ -33636,6 +33824,16 @@
    "domaene": "plan",
    "lot": "V8.plan.2",
    "gruppe": "D1.bestaetigung.umbenennen"
+  },
+  {
+   "ablauf": "D1.bestaetigung.wochenprojektionSetzen",
+   "nr": 1,
+   "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
+   "art": "E4 Kettenende prüfen",
+   "ziel": null,
+   "domaene": "plan",
+   "lot": "V8.plan.4",
+   "gruppe": "D1.bestaetigung.wochenprojektionSetzen"
   },
   {
    "ablauf": "D1.dispoteam.anfragen",
@@ -34096,6 +34294,26 @@
    "domaene": "terrain",
    "lot": "V8.terrain.1",
    "gruppe": "D1.maTeamB2.schwarzesBrett"
+  },
+  {
+   "ablauf": "D1.projekte.planLvGlockeSenden",
+   "nr": 1,
+   "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
+   "art": "E4 Kettenende prüfen",
+   "ziel": null,
+   "domaene": "projekte",
+   "lot": "V8.projekte.3",
+   "gruppe": "D1.projekte.planLvGlockeSenden"
+  },
+  {
+   "ablauf": "D1.stammdaten.wochenkontingentSetzen",
+   "nr": 1,
+   "text": "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)",
+   "art": "E4 Kettenende prüfen",
+   "ziel": null,
+   "domaene": "verw",
+   "lot": "V8.verw.4",
+   "gruppe": "D1.stammdaten.wochenkontingentSetzen"
   },
   {
    "ablauf": "D2.anschlaege.aushangVeroeffentlichen",

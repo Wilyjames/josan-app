@@ -31,7 +31,10 @@
 //
 //  Ce fichier n'importe RIEN du domaine : il est lu par `lib/woche.js`, qui est
 //  la racine de presque tout. Une dépendance de plus ici serait une boucle.
+//  Seule exception (V2 §5.4) : tagMarken.js, qui n'importe que la carte des clés.
 // ============================================================
+import { schalterAn } from "./schalterKarte.js"; import { markenNormalisieren, tagGeplant } from "./tagMarken.js";   // C2-KONZEPT-RESTE 22.12 : deux feuilles sans aucun import du domaine (la règle ci-dessus tient : pas de boucle)
+import { mitUrsprung as mitOriginal } from "./tagMarken.js";   // C2-LUECKEN-A P3 (concept:v2_identitaet_1222)
 
 export const SID_NEU_PRAEFIX = "s1-";
 export const SID_ABGELEITET_PRAEFIX = "s0-";
@@ -152,11 +155,24 @@ export function sidIndex(weeks) {
  *  Fonction pure : elle rend un bloc neuf, elle n'écrit pas dans l'ancien. */
 export function blockMitNeuenSids(block) {
   if (!block || typeof block !== "object") return block;
-  return { ...block, days: (block.days || []).map((D) => (D ? { ...D, sid: neueSid() } : D)) };
+  // deux clés, un seul sens : concept:v2_identitaet_1222 (LUECKEN-A P3, contient la copie d'un seul jour et l'affichage) ou fix:plan_kopie_ursprung_1222
+  return { ...block, days: (block.days || []).map((D) => { if (!D) return D; const Q = mitOriginal(D, D.sid); return mitUrsprung({ ...Q, sid: neueSid() }, Q); }) };
 }
 
 /** Idem pour une semaine entière (copie de semaine). */
 export function wocheMitNeuenSids(week) {
   if (!week || typeof week !== "object") return week;
   return { ...week, blocks: (week.blocks || []).map((b) => (b ? blockMitNeuenSids(b) : b)) };
+}
+
+/** fix:plan_kopie_ursprung_1222 (concept 5.4 : une copie a sa propre identité ET une référence à son origine) — AN : un jour
+ *  PLANIFIÉ copié (Kasten, semaine) garde le sid de la Schicht d'origine dans sa marque `ursprungSid`. AUS, jour vide ou origine
+ *  sans sid : la copie d'hier, à l'octet. Un sid « s0- » compte : il est figé à la première écriture (en-tête). */
+export const KOPIE_URSPRUNG_SCHALTER = "fix:plan_kopie_ursprung_1222";
+function mitUrsprung(kopie, original) {
+  let an = false;
+  try { an = schalterAn(KOPIE_URSPRUNG_SCHALTER) === true; } catch { an = false; }
+  if (!an || !original.sid || !tagGeplant(original)) return kopie;
+  const m = markenNormalisieren({ ...(original.marken || {}), ursprungSid: original.sid });
+  return m ? { ...kopie, marken: m } : kopie;
 }

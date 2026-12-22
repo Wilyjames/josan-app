@@ -1,6 +1,6 @@
 // ============================================================
 //  SIMKERN 1222 — L'EXACTITUDE : une semaine construite à la main (_woche.js), dont chaque réponse est calculée ici de tête.
-//  Une Schicht = 2 personnes × 8 Std. = 960 min ; la semaine = 4 Schichten = 3840 min. Outils des métiers : les vrais (sauf le stock).
+//  Une Schicht = 2 personnes × 8 Std., sans 30 min de Pause = 2 × 450 = 900 min ; la semaine = 4 Schichten = 3600 min. Outils des métiers : les vrais (sauf le stock).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { _readFromFuerBank } from "../../../../../../data/backendFlag.js";
@@ -39,9 +39,9 @@ function stimmt(r) {
 }
 
 describe("① sans événement : rien ne bouge", () => {
-  it("4 Schichten, 64 Std., 0 offen, aucune option, l'état reçu est intact", () => {
+  it("4 Schichten, 60 Std., 0 offen, aucune option, l'état reçu est intact", () => {
     const s = voll(), davor = JSON.stringify(s), r = stimmt(rechnen({ stand: s, heute: MO }, []));
-    expect(r.lage.vorher).toMatchObject({ minutenGefordert: 3840, minutenOffen: 0, schichten: 4 });
+    expect(r.lage.vorher).toMatchObject({ minutenGefordert: 3600, minutenOffen: 0, schichten: 4 });
     expect([kette(r), r.schichten, r.optionen, r.profile, r.marken]).toEqual([[0, 0, 0, 0, 0, 0, 0], [], [], [], []]);
     expect(JSON.stringify(s)).toBe(davor);
   });
@@ -56,37 +56,37 @@ describe("① sans événement : rien ne bouge", () => {
 });
 
 describe("② les 8 perturbations", () => {
-  it("Krankmeldung p1 lundi : Nord lundi perdu (960), pas mardi ni jeudi ; 3 remplaçants possibles, 960 sauvées", () => {
+  it("Krankmeldung p1 lundi : Nord lundi perdu (900), pas mardi ni jeudi ; 3 remplaçants possibles, 900 sauvées", () => {
     const r = stimmt(R([{ art: "krank", personId: "p1", von: MO, bis: MO }]));
-    expect([kette(r), ids(r)]).toEqual([[0, 0, 960, 0, 0, 0, 0], [NORD_MO]]);
+    expect([kette(r), ids(r)]).toEqual([[0, 0, 900, 0, 0, 0, 0], [NORD_MO]]);
     expect(r.optionen.map((o) => o.schritte[0].personId)).toEqual(["p3", "p5", "p7"]);       // les 3 autres SIPO, tous reposés (Süd mercredi 06:00)
-    expect(r.optionen.map((o) => [o.minutenGerettet, o.minutenSicher])).toEqual([[960, 960], [960, 960], [960, 960]]);
+    expect(r.optionen.map((o) => [o.minutenGerettet, o.minutenSicher])).toEqual([[900, 900], [900, 900], [900, 900]]);
     expect(r.optionen[0].aktionen[0]).toMatchObject({ art: "plan.ersatz", werte: { weekTag: TAG, block: 0, tag: 0, pi: 0, abwesender: "Person p1", ersatz: "Person p3", ersatzMaId: "p3" } });
     expect(arten(r.optionen[0])).toEqual(["plan.ersatz", "plan.senden"]);
     expect(r.profile.map((p) => p.key).sort()).toEqual(["einsatzleiter", "fahrgemeinschaft", "lnb", "lohn", "unterkunft"]);   // ch. 13
     expect(r.profile.find((p) => p.key === "lohn").minuten).toBeNull();
   });
-  it("Krankmeldung sans fin : toute la semaine de p1 (Nord ×2, West) = 2880", () => {
+  it("Krankmeldung sans fin : toute la semaine de p1 (Nord ×2, West) = 2700", () => {
     const r = stimmt(R([{ art: "krank", personId: "p1", von: MO }]));
-    expect([kette(r)[2], ids(r)]).toEqual([2880, [NORD_MO, NORD_DI, WEST]]);
-    expect(r.optionen[0].minutenGerettet).toBe(2880);
+    expect([kette(r)[2], ids(r)]).toEqual([2700, [NORD_MO, NORD_DI, WEST]]);
+    expect(r.optionen[0].minutenGerettet).toBe(2700);
   });
-  it("Planänderung : Süd 10 Std. et 2 SIPO → 3 × 600 = 1800 à trouver, au maillon Geplant ; un SIPO la ferme", () => {
+  it("Planänderung : Süd 10 Std. et 2 SIPO → 3 × 540 = 1620 à trouver, au maillon Geplant ; un SIPO la ferme", () => {
     const r = stimmt(R([{ art: "plan_aenderung", schichtId: SUED, von: "10:00", bis: "20:00", posten: [{ funktion: "SIPO", anzahl: 2 }, { funktion: "SAKRA", anzahl: 1 }] }]));
-    expect([kette(r), r.lage.danach.minutenGefordert]).toEqual([[0, 1800, 0, 0, 0, 0, 0], 4680]);
-    expect(r.optionen[0].minutenGerettet).toBe(1800);
+    expect([kette(r), r.lage.danach.minutenGefordert]).toEqual([[0, 1620, 0, 0, 0, 0, 0], 4320]);
+    expect(r.optionen[0].minutenGerettet).toBe(1620);
   });
-  it("Schicht abgesagt : 960 au maillon Beauftragt, rien à remplacer", () => {
+  it("Schicht abgesagt : 900 au maillon Beauftragt, rien à remplacer", () => {
     const r = stimmt(R([{ art: "plan_aenderung", schichtId: SUED, faelltAus: true }]));
-    expect([kette(r), r.optionen, r.schichten[0].danach]).toEqual([[960, 0, 0, 0, 0, 0, 0], [], "faellt_weg"]);
+    expect([kette(r), r.optionen, r.schichten[0].danach]).toEqual([[900, 0, 0, 0, 0, 0, 0], [], "faellt_weg"]);
     expect(r.ohneOption.text).toMatch(/fehlen im Auftrag/);
   });
-  it("Neuer Auftrag vendredi 1 SIPO 8 Std. : 480 à besetzen ; à inscrire à la main (la main ne crée pas de place)", () => {
+  it("Neuer Auftrag vendredi 1 SIPO 8 Std. : 450 à besetzen ; à inscrire à la main (la main ne crée pas de place)", () => {
     const r = stimmt(R([AUFTRAG]));
-    expect([kette(r), r.lage.danach.minutenGefordert, r.optionen[0].minutenGerettet]).toEqual([[0, 480, 0, 0, 0, 0, 0], 4320, 480]);
+    expect([kette(r), r.lage.danach.minutenGefordert, r.optionen[0].minutenGerettet]).toEqual([[0, 450, 0, 0, 0, 0, 0], 4050, 450]);
     expect(r.optionen[0].handarbeit[0].text).toMatch(/^Im Wochenplan eintragen/);
   });
-  it("Baustellenende West jeudi : 960 au maillon 1", () => { const r = stimmt(R([{ art: "baustelle_ende", baustelle: "West", ab: DO }])); expect([kette(r)[0], ids(r)]).toEqual([960, [WEST]]); });
+  it("Baustellenende West jeudi : 900 au maillon 1", () => { const r = stimmt(R([{ art: "baustelle_ende", baustelle: "West", ab: DO }])); expect([kette(r)[0], ids(r)]).toEqual([900, [WEST]]); });
   it("Aufnahme : aucune heure perdue ; la nouvelle personne peut remplacer, mais jamais « sicher » sans dossier", () => {
     expect(kette(stimmt(R([{ art: "aufnahme", funktionen: ["SIPO"], ab: DI }])))).toEqual([0, 0, 0, 0, 0, 0, 0]);
     const nurNeu = R([{ art: "aufnahme", funktionen: ["SIPO"], ab: DI }, ...["p1", "p3", "p5", "p7"].map((personId) => ({ art: "krank", personId, von: DO, bis: DO }))]);
@@ -103,14 +103,14 @@ describe("② les 8 perturbations", () => {
     expect(r.bedingungen[0]).toMatchObject({ vorher: "gut", danach: "achtung", neuRot: false });
     expect(r.ohneOption.text).toMatch(/neu bestätigt/);
   });
-  it("LN abgelehnt Süd : 960 au maillon Nachgewiesen ; la seule réponse est de le redemander", () => {
+  it("LN abgelehnt Süd : 900 au maillon Nachgewiesen ; la seule réponse est de le redemander", () => {
     const r = stimmt(R([{ art: "ln_abgelehnt", baustelle: "Süd" }]));
-    expect([kette(r), arten(r.optionen[0]), r.optionen[0].minutenSicher]).toEqual([[0, 0, 0, 0, 960, 0, 0], ["ln.anfordern"], 0]);
+    expect([kette(r), arten(r.optionen[0]), r.optionen[0].minutenSicher]).toEqual([[0, 0, 0, 0, 900, 0, 0], ["ln.anfordern"], 0]);
     expect(r.profile[0].key).toBe("lnb");
   });
-  it("Arbeitsunfall p2 : l'alarme va à la Geschäftsführung ; ses 3 Schichten = 2880", () => {
+  it("Arbeitsunfall p2 : l'alarme va à la Geschäftsführung ; ses 3 Schichten = 2700", () => {
     const r = stimmt(R([{ art: "unfall", personId: "p2", schichtId: NORD_MO }]));
-    expect([r.alarm.profil, kette(r)[2]]).toEqual(["chefin", 2880]);
+    expect([r.alarm.profil, kette(r)[2]]).toEqual(["chefin", 2700]);
     expect(r.profile.map((p) => p.key)).toContain("chefin");
   });
 });
@@ -119,47 +119,47 @@ describe("③ véhicule, permis, maison, matériel", () => {
   it("Panne F1 et TÜV F1 : Süd perdu au maillon 4, condition Fahrzeug rouge ; F2 le sauve", () => {
     for (const e of [{ art: "panne", fahrzeugId: "F1" }, { art: "tuev_ab", fahrzeugId: "F1", ab: MI }]) {
       const r = stimmt(R([e]));
-      expect([kette(r), rot(r)]).toEqual([[0, 0, 0, 960, 0, 0, 0], ["fahrzeug"]]);
+      expect([kette(r), rot(r)]).toEqual([[0, 0, 0, 900, 0, 0, 0], ["fahrzeug"]]);
       expect(r.optionen[0].aktionen).toEqual([expect.objectContaining({ art: "fahrzeug.zuordnen", werte: { fahrzeugId: "F2", mitarbeiterId: "p3", mitarbeiterName: "Person p3" } })]);
     }
     expect(kette(R([{ art: "tuev_ab", fahrzeugId: "F1", ab: DO }]))).toEqual([0, 0, 0, 0, 0, 0, 0]);   // après la Schicht : rien
   });
   it("Führerschein p3 : p4 n'a pas de permis → Süd perdu ; seul p5 (SIPO avec permis) le sauve, à échanger à la main", () => {
     const r = stimmt(R([{ art: "fuehrerschein_ab", personId: "p3", ab: MI }]));
-    expect([kette(r)[3], rot(r)]).toEqual([960, ["fahrzeug"]]);
+    expect([kette(r)[3], rot(r)]).toEqual([900, ["fahrzeug"]]);
     expect(r.optionen.map((o) => o.schritte[0].personId)).toEqual(["p5"]);
     expect(arten(r.optionen[0])).not.toContain("plan.ersatz");
     expect(r.optionen[0].handarbeit[0].text).toMatch(/austauschen/);
   });
   it("Unterkunft weg : Süd perdu, condition Unterkunft ; deux lits à chercher, jamais « sicher »", () => {
     const r = stimmt(R([{ art: "unterkunft_weg", hausId: "H1" }]));
-    expect([kette(r)[3], rot(r), r.optionen[0].minutenSicher]).toEqual([960, ["unterkunft"], 0]);
+    expect([kette(r)[3], rot(r), r.optionen[0].minutenSicher]).toEqual([900, ["unterkunft"], 0]);
     expect(r.optionen[0].effekte[0]).toMatchObject({ profil: "unterkunft" });
   });
   it("Material fehlt : Süd perdu ; aucune personne ne remplace du matériel", () => {
     const r = stimmt(R([{ art: "material_fehlt", name: "Funkgerät" }]));
-    expect([kette(r)[3], rot(r), r.optionen, r.ohneOption.gruende]).toEqual([960, ["material"], [], ["Süd: Material fehlt"]]);
+    expect([kette(r)[3], rot(r), r.optionen, r.ohneOption.gruende]).toEqual([900, ["material"], [], ["Süd: Material fehlt"]]);
   });
 });
 
 describe("④ les combinaisons", () => {
   const DREI = ["p1", "p3", "p5"].map((personId) => ({ art: "krank", personId, von: MO }));
-  it("3 malades + 1 panne + 1 Auftrag : tout tombe (4320) ; p7 seul, 11 Std. de repos → au mieux Nord ×2 + West + Ost = 3360", () => {
+  it("3 malades + 1 panne + 1 Auftrag : tout tombe (4050) ; p7 seul, 11 Std. de repos → au mieux Nord ×2 + West + Ost = 3150", () => {
     const r = stimmt(R([...DREI, { art: "panne", fahrzeugId: "F1" }, AUFTRAG]));
-    expect([kette(r), r.lage.danach.minutenOffen]).toEqual([[0, 480, 3840, 0, 0, 0, 0], 4320]);
+    expect([kette(r), r.lage.danach.minutenOffen]).toEqual([[0, 450, 3600, 0, 0, 0, 0], 4050]);
     expect(rot(r)).toEqual(["fahrzeug"]);
-    expect(r.optionen[0].minutenGerettet).toBe(3360);
+    expect(r.optionen[0].minutenGerettet).toBe(3150);
     expect(new Set(r.optionen[0].schritte.map((s) => s.personId))).toEqual(new Set(["p7"]));
   });
   it("l'ordre des événements ne change pas le résultat ; une heure n'est comptée qu'une fois", () => {
     const l = [...DREI, { art: "panne", fahrzeugId: "F1" }, AUFTRAG], a = R(l), b = R([...l].reverse());
     expect([kette(b), b.lage, b.optionen.map((o) => o.minutenGerettet)]).toEqual([kette(a), a.lage, a.optionen.map((o) => o.minutenGerettet)]);
-    expect(kette(R([{ art: "krank", personId: "p3", von: MI }, { art: "krank", personId: "p4", von: MI }, { art: "panne", fahrzeugId: "F1" }, { art: "unterkunft_weg", hausId: "H1" }]))).toEqual([0, 0, 960, 0, 0, 0, 0]);
+    expect(kette(R([{ art: "krank", personId: "p3", von: MI }, { art: "krank", personId: "p4", von: MI }, { art: "panne", fahrzeugId: "F1" }, { art: "unterkunft_weg", hausId: "H1" }]))).toEqual([0, 0, 900, 0, 0, 0, 0]);
   });
   it("Baustellenende + malade ailleurs : ceux qui sont libérés peuvent aider", () => {
     const r = stimmt(R([{ art: "baustelle_ende", baustelle: "Süd", ab: MI }, { art: "krank", personId: "p1", von: MI }]));
-    expect(kette(r)).toEqual([960, 0, 960, 0, 0, 0, 0]);
-    expect(r.optionen[0].minutenGerettet).toBe(960);
+    expect(kette(r)).toEqual([900, 0, 900, 0, 0, 0, 0]);
+    expect(r.optionen[0].minutenGerettet).toBe(900);
   });
   it("les Schichten confirmées ne bougent pas : aucune option ne touche une Schicht qui n'a rien perdu", () => {
     const r = R([...DREI, AUFTRAG]), offen = new Set(r.schichten.filter((s) => s.danach === "offen").map((s) => s.schichtId));
@@ -171,7 +171,7 @@ describe("④ les combinaisons", () => {
   });
   it("vergleichen : deux résultats côte à côte", () => {
     const [a, b] = vergleichen([R([{ art: "krank", personId: "p1", von: MO, bis: MO }]), R([{ art: "baustelle_ende", baustelle: "West", ab: DO }])]);
-    expect([a.minutenVerloren, a.minutenGerettet, a.minutenOffenDanach, b.minutenVerloren, b.minutenGerettet]).toEqual([960, 960, 0, 960, 0]);
+    expect([a.minutenVerloren, a.minutenGerettet, a.minutenOffenDanach, b.minutenVerloren, b.minutenGerettet]).toEqual([900, 900, 0, 900, 0]);
   });
 });
 
@@ -204,7 +204,7 @@ describe("⑥ les 46 signaux et les 53 Abläufe", () => {
     expect(r.ereignisse[0].satz.length).toBeGreaterThan(10);
     if (!SIGNALE[code][1]) expect([r.summe.minuten, r.ereignisse[0].wirkt]).toEqual([0, false]);
     else expect(r.ereignisse[0].wirkt).toBe(true);
-    if (SIGNALE[code][1] === "stunden_offen") expect(r.kette[SIGNALE[code][2] - 1].minuten).toBe(960);
+    if (SIGNALE[code][1] === "stunden_offen") expect(r.kette[SIGNALE[code][2] - 1].minuten).toBe(900);
     if (SIGNALE[code][3]) expect(rot(r)).toContain(SIGNALE[code][3]);
   });
   it("53 Abläufe, chacun calculé ou dit ; le Lohn jamais", () => {
@@ -223,5 +223,5 @@ describe("⑦ les refus, en mots", () => {
     [{ art: "krank" }, /Es fehlt: die Person, der Beginn/], [{ art: "krank", personId: "x9", von: MO }, /nicht in den Stammdaten/], [{ art: "krank", personId: "p1", von: DI, bis: MO }, /Ende liegt vor/],
     [{ art: "panne", fahrzeugId: "F9" }, /nicht im Fuhrpark/], [{ art: "unterkunft_weg", hausId: "H9" }, /gibt es nicht/], [{ art: "signal", code: "x" }, /kennt die App nicht/], [{ art: "ablauf", ablaufId: "x" }, /kennt die App nicht/],
     [{ art: "blitz" }, /kennt die Simulation nicht/], [{ ...AUFTRAG, von: "6 Uhr" }, /Uhrzeit/], [null, /kennt die Simulation nicht/],
-  ])("%j", (e, grund) => { const r = stimmt(R([e, { art: "krank", personId: "p1", von: MO, bis: MO }])); expect(r.abgelehnt[0].grund).toMatch(grund); expect(r.summe.minuten).toBe(960); });
+  ])("%j", (e, grund) => { const r = stimmt(R([e, { art: "krank", personId: "p1", von: MO, bis: MO }])); expect(r.abgelehnt[0].grund).toMatch(grund); expect(r.summe.minuten).toBe(900); });
 });
