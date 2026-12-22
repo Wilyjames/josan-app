@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 01:43Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 02:31Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 01:43Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 01:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 02:35Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -90,19 +90,20 @@ Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/
 | h81 | 182 | 36289ec230 | V9OtYQCk | Machbarkeit, Seit-Blick echt | planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221 |
 | h82 | 183 | e11eeda2b2 | CmzFCCl0 | Krise 16:40, jumeau inversé, nouveau chantier A/B, ROUGES p6 (+p5), URGENT p1 | planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, planspiel:konzept_neu_ab_1221 |
 | h83 | 184 | d42f558fd4 | CmzFCCl0 (même) | ROUGES-URGENT p2-p4 (bancs seuls) | — |
-| h84 | 185 | **9be3292e52 = PROD ACTUELLE** | **DLA9c2OR** | VITESSE p1 + **SQL perf_zwilling_satz** (selbststaendigkeit 1538 → 123 ms, einheitlich 528 → 184 ms, md5 identique), ROUGES p9 (schirm allemand) p10 | perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221 |
+| h84 | 185 | 9be3292e52 | DLA9c2OR | VITESSE p1 + **SQL perf_zwilling_satz** (selbststaendigkeit 1538 → 123 ms, einheitlich 528 → 184 ms, md5 identique), ROUGES p9 (schirm allemand) p10 | perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221 |
 
-SQL posées à la main, présentes dans le bus mais PAS dans `supabase/migrations` : `compte2/besoins/20261221090000_autonomie_ohne_deckel.sql` (+ inverse), `supabase/nur-produktion/20261221_draehte_ja_23.sql` (données). C2-VITESSE doit mettre ohne_deckel dans les migrations.
+| h85 | 186 | **59a908adc3 = PROD ACTUELLE** | **CevkasEM** | NICHT-GELESEN p1 (KW juste : GF Planspiel 83 → 21 « nicht gelesen »), KONZEPT rouges-h79-tous (liens, r58, ohne-paie, team-unterkunft, schrift), VITESSE p2 = **SQL ohne_deckel versionnée** 20261221950000 (rejouée staging et prod, md5 identique), pilot-kopie-wort référence régénérée | fix:planspiel_innen_kw_1221 |
+SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja_23.sql` (23 Drähte « ja »). ohne_deckel est maintenant versionnée (20261221950000, h85).
 
 ## 6. Ce qui est EN COURS (fenêtres actives) — leur état détaillé est dans `compte2/etat/<NOM>.md`
 | Fenêtre | Session | Mission | Où elle en est |
 |---|---|---|---|
-| C2-ROUGES-SUITE | session_013TyqLHG8gS4WDiDkgEMNe3 | Relevé COMPLET des rouges (UTC + Berlin) sur h80, puis tout rouge hors des listes des autres fenêtres. Les 4 « Berlin seul » sont dus à la charge. | p1-p10 posés. Relevé h80 en cours (~3 h depuis 23:21Z) : **les chiffres sont à donner au Chef**. |
+| C2-ROUGES-SUITE | session_013TyqLHG8gS4WDiDkgEMNe3 | Relevé COMPLET des rouges (UTC + Berlin) sur h80, puis tout rouge hors des listes des autres fenêtres. Les 4 « Berlin seul » sont dus à la charge. Autorisé (01:50Z) : dlohn-banc, avec lecture des fichiers de paie. p11 en cours (referenzen20, liens ⑦⑧⑨, d5-abdeckung, heute-zuerst-host, nachweis-1219). | p1-p10 posés. Relevé h80 en cours (~3 h depuis 23:21Z) : **les chiffres sont à donner au Chef**. |
 | C2-GARDES-RETRAIT-4 | session_013TyqLF4yQyoQm4kyU5JeBZ | Gardes de paie restantes : pilot-1218, m3-lohn-audit-fix-1208, _kasten-ohne-paie/garde-statique, garde-p015, verw-c-sondes, oublis, voreinstellung-1219, gate-sweep.mjs (+ gesperrt.json, LIENS), reinheit, montages-fremd, épinglages de lignes, verif-pret.sh, niveau4/selbst « Lohn immer Stufe 1 », regeln.js « Lohn jamais », PAIE_NAME, pglite-ausschluss | p1 017f4ec314 poussé, pas encore PRÊT. |
-| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel. Rouges : lauf4/liens ④ (délai), r58-fg-echt-chromium, c2-vsk ohne-paie-1219 ③, design.schrift-einheitlich, n91-euro, team-unterkunft-1219, pilot-kopie-wort ① | Machbarkeit en prod. Capture Chromium Mission 2, puis T7, puis les rouges. **Ne pas poser** c2/rouges-voisins-1221 ni -h79@2a26d37317. |
+| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel | Machbarkeit (h81) et ses rouges (h85) en prod. Reste : capture Chromium Mission 2, puis T7. **Ne pas poser** c2/rouges-voisins-1221 ni -h79, ni c2/planspiel-machbarkeit-1221 (version h72). |
 | C2-PS-KONZEPT-ENTSCHEIDUNG-2 | session_013TyqLJmFR5evGV5Q3RPQxj | Concept ch. 15 (apprentissage) puis ch. 13 (temps et qualité) dans le Planspiel | P3 poussé ; vérifie un écart AUS ≠ prod sur 2 fiches. |
-| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 en prod (h84). À faire : SQL ohne_deckel dans les migrations + banc ; netz_eskalation_lesen (~1 s) et netz_automatik_heute ; démarrage de l'app (16 Mo de JS avant la connexion, 10 appels en double sur la Lage). Relevé : `compte2/VITESSE-1221.md`. |
-| C2-NICHT-GELESEN | session_013TyqLHghoDCWxv8BZbuY5p | Recenser tous les « nicht gelesen » qui restent (4 profils, 390/1280), puis corriger par cause | Recensement → `compte2/NICHT-GELESEN-1221.md` ; P2 en cours de bancs. |
+| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 (h84) et P2 (h85) en prod. ACCORDÉ par COORD2 (01:50Z) : (A) découpage du build pour le démarrage (16 Mo de JS avant la connexion), avec mesure avant/après et tous les bancs Chromium et chunk-plan ; puis (B) mémoire des fonctions de mots pures du juge de paie (netz_eskalation_lesen ~1 s), sous clé perf AUS, AN = AUS à l'octet. Relevé : `compte2/VITESSE-1221.md`. |
+| C2-NICHT-GELESEN | session_013TyqLHghoDCWxv8BZbuY5p | Recenser tous les « nicht gelesen » qui restent (4 profils, 390/1280), puis corriger par cause | Recensement FAIT : `compte2/NICHT-GELESEN-1221.md`, 776 mentions en 112 familles. Causes : KW 45 % (corrigé en P1, h85), lecteurs absents (Tafel Nachweis/Verlust/Reserve/Mehrkosten, PilotPult, ZeitBand, Audit-Probe), Vertretungsplan 403 pour Einsatzleitung/Verwaltung, migration non posée (n3_prognose_ist, I166c). P2 (Tafel Bestätigung sur la Lage) en cours. |
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
 
@@ -127,8 +128,50 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 ---
 
+<!-- source : docs/plan-1217/compte2/etat/C2-GARDES-RETRAIT-4.md -->
+# État C2-GARDES-RETRAIT-4 — 22.12.2026 01:57Z
+
+## Mission reçue
+Remise compte2/REMISE-GARDES-2.md, suite : points 1, 3, 4, 7 ; point 8 suite (niveau4, selbst, pupitre Planspiel) ;
+point 9 suite (filtres PAIE_NAME, scripts morts, pglite-ausschluss) ; bancs de garde (garde-p015, pilot-1218, verw-c-sondes,
+oublis, voreinstellung-1219) ; gate-sweep démonté d'un bloc + LIENS refaits. Puis ordre COORD2 : m3-lohn-audit-fix-1208 et
+_kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 042658976e.
+
+## FAIT (tout CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md)
+| branche | sha | contenu |
+|---|---|---|
+| c2/gardes-retrait4-p1-1221 | 017f4ec314 | pilot-1218 sans contre-épreuve paie, oublis sans surveillant, 39 bancs v2 sans __ohnePaie |
+| c2/gardes-retrait4-p2-1221 | 6103c51636 | gate-sweep sans gardeFs, gesperrt.json/script/banc supprimés, liens.test sans istPaie, LIENS refaits |
+| c2/gardes-retrait4-p3-1221 | d4cfd13a58 | montages-fremd démonté (point 3) |
+| c2/gardes-retrait4-p4-1221 | 853836f1ad | 20 bancs : numéros de ligne → motif (point 4) |
+| c2/gardes-retrait4-p5-1221 | f24b5977f2 | reinheit ne refuse plus rien (point 1) |
+| c2/gardes-retrait4-p6-1221 | a063a61eee | point 8 suite sous fix:autonomie_ohne_deckel_1221 (AUS, clé existante, fiche complétée) |
+| c2/gardes-retrait4-p7-1221 | b2371aecff | scripts morts : bank-wache, paie-garde.wache/vite/hooks, natif-ausschluss ; session-start.sh |
+| c2/gardes-retrait4-p8-1221 | 80ca1a8595 | m3-lohn-audit-fix-1208 (arête Zufuhr V2 nommée), garde-statique supprimé |
+| bus | — | compte3/outils-c3/verif-pret.sh : PROD lue dans PROD-SHA (point 7) |
+Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
+Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
+
+## EN COURS
+Rien (pas de commande lancée, worktrees du scratchpad retirés).
+
+## RESTE (dans l'ordre)
+Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés de paie de fichenIndex/schalterManifest
+(lire la paie change ~120 entrées de fichenIndex.json, livré dans l'app → relevé avant/après) ; pglite-ausschluss
+(1 693 bancs hors suite) ; points 2 et 5 de GARDES-2.
+
+## Décisions et pièges
+- garde-p015 et verw-c-sondes : gardes Supabase/réseau (règle gardée), PAS la paie → non touchés (garde-p015 vert sous lanceur-sur.sh).
+- p6 utilise la clé EXISTANTE fix:autonomie_ohne_deckel_1221 (même concept que P6) plutôt qu'une clé neuve.
+- lauf4/liens ⑨ : la table LIENS-PLAN dépend de l'arbre entier → relancer liens.mjs puis --plan après toute fusion.
+- liens ④ rougit sous charge (STACK_TRACE_ERROR ~20 s) des deux côtés ; seul : vert.
+- pupitre-probe-1218 ① épingle le nombre de lignes de PultRegler : les ajouts de p6 sont posés sur les lignes existantes.
+
+
+---
+
 <!-- source : docs/plan-1217/compte2/etat/C2-VITESSE.md -->
-# État C2-VITESSE — 22.12.2026 01:36Z UTC
+# État C2-VITESSE — 22.12.2026 02:14Z UTC
 
 ## Mission reçue
 Ordre du Chef via COORD2 : « la rapidité du serveur et de l'application ». D'abord mesurer, ensuite corriger, toujours avec des chiffres avant/après.
@@ -145,19 +188,20 @@ Suite de COORD2 (h84) : ① SQL ohne_deckel dans supabase/migrations + banc ; �
 - **P2** c2/vitesse-p2-1221 @ 41f04aad5d (base h84), CONTROLE-OK, PRÊT (02:30Z) : 20261221950000_autonomie_ohne_deckel_1221.sql
   (= besoins/20261221090000 ; renommages gardés par to_regprocedure, rejouable sur la prod) + inverse gardé ; ETAT-CIBLE (prod an) ;
   banc 10 cartes dont ohne_deckel AN, pose ×2 / inverse ×2 ; rechte-matrix-1215 recalé (rouge de h84 : +6 lignes dans 20261222100000).
-- Relevé VITESSE-1221.md §0–§4 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
+- **P3** c2/vitesse-p3-1221 @ 4421d5acb9 (empilé sur P2), CONTROLE-OK, PRÊT (03:40Z) : clé serveur **perf:netz_wort_memo_1221**
+  (AUS, Empfehlung an), migration 20261222110000 + inverse ; netz_eskalation_lesen 716→270 ms (banc), même verdict à l'octet.
+- (A) démarrage mesuré au téléphone simulé : Lage 6,0–6,5 s après le clic ; découpage du build = −0,36 Mo seulement → rien livré ;
+  leviers chiffrés dans VITESSE-1221.md §5.
+- Relevé VITESSE-1221.md §0–§6 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
 
 ## EN COURS
 Rien ne tourne. Pas de worktree ouvert hors de cette mise à jour du bus. Branche locale courante : c2/vitesse-p2-1221.
 
 ## RESTE (dans l'ordre)
-1. netz_eskalation_lesen : mettre en mémoire les 3 fonctions de mots PURES (netz_echt_alles_lohnwort, netz_schutz_wortliste,
-   netz_echt_alles_norm), clé md5(texte du pas) + empreinte de leur code. Cela restructure netz_reglage_schutz (juge de paie) :
-   **attend l'accord de COORD2** (message 02:30Z). Gain estimé ≈ −50 %, non mesuré.
-2. Démarrage de l'app : 16 Mo de JS avant la connexion, qui viennent du découpage du build (scripts/lib/chunk-plan.mjs). Une clé ne
-   peut pas le couper : il faut un lot de découpage, qui change le build pour tous. **Attend l'accord de COORD2.** Les doublons de la
-   Lage valent ≈ 20 ms (2 simultanés sur 10) : pas de gain mesurable.
-3. netz_automatik_heute (STABLE, passe par netz_motor_stufe) et zwilling_regler_lesen (≈ 30 % à gagner) : non traités.
+1. (A) Démarrage, **décision COORD2 attendue** sur les leviers de VITESSE §5 : ① JSON du catalogue V2 (1 Mo) préchargé, appelants
+   rendus asynchrones ; ② écrans importés statiquement par App.jsx (épinglé) en faul() ; ③ CSS-en-JS par écran. Chacun = un lot avec une clé
+   de build AUS et la mesure `scripts/c2-vitesse/app.mjs --drossel 4,9000,60`.
+2. netz_automatik_heute (STABLE, netz_motor_stufe) et zwilling_regler_lesen (≈ 30 %) : non traités.
 
 ## Décisions et pourquoi
 - Correctifs serveur sous clé read_from (convention du dépôt) : clé AUS = corps d'hier à l'octet.

@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 01:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 02:35Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -75,19 +75,20 @@ Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/
 | h81 | 182 | 36289ec230 | V9OtYQCk | Machbarkeit, Seit-Blick echt | planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221 |
 | h82 | 183 | e11eeda2b2 | CmzFCCl0 | Krise 16:40, jumeau inversé, nouveau chantier A/B, ROUGES p6 (+p5), URGENT p1 | planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, planspiel:konzept_neu_ab_1221 |
 | h83 | 184 | d42f558fd4 | CmzFCCl0 (même) | ROUGES-URGENT p2-p4 (bancs seuls) | — |
-| h84 | 185 | **9be3292e52 = PROD ACTUELLE** | **DLA9c2OR** | VITESSE p1 + **SQL perf_zwilling_satz** (selbststaendigkeit 1538 → 123 ms, einheitlich 528 → 184 ms, md5 identique), ROUGES p9 (schirm allemand) p10 | perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221 |
+| h84 | 185 | 9be3292e52 | DLA9c2OR | VITESSE p1 + **SQL perf_zwilling_satz** (selbststaendigkeit 1538 → 123 ms, einheitlich 528 → 184 ms, md5 identique), ROUGES p9 (schirm allemand) p10 | perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221 |
 
-SQL posées à la main, présentes dans le bus mais PAS dans `supabase/migrations` : `compte2/besoins/20261221090000_autonomie_ohne_deckel.sql` (+ inverse), `supabase/nur-produktion/20261221_draehte_ja_23.sql` (données). C2-VITESSE doit mettre ohne_deckel dans les migrations.
+| h85 | 186 | **59a908adc3 = PROD ACTUELLE** | **CevkasEM** | NICHT-GELESEN p1 (KW juste : GF Planspiel 83 → 21 « nicht gelesen »), KONZEPT rouges-h79-tous (liens, r58, ohne-paie, team-unterkunft, schrift), VITESSE p2 = **SQL ohne_deckel versionnée** 20261221950000 (rejouée staging et prod, md5 identique), pilot-kopie-wort référence régénérée | fix:planspiel_innen_kw_1221 |
+SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja_23.sql` (23 Drähte « ja »). ohne_deckel est maintenant versionnée (20261221950000, h85).
 
 ## 6. Ce qui est EN COURS (fenêtres actives) — leur état détaillé est dans `compte2/etat/<NOM>.md`
 | Fenêtre | Session | Mission | Où elle en est |
 |---|---|---|---|
-| C2-ROUGES-SUITE | session_013TyqLHG8gS4WDiDkgEMNe3 | Relevé COMPLET des rouges (UTC + Berlin) sur h80, puis tout rouge hors des listes des autres fenêtres. Les 4 « Berlin seul » sont dus à la charge. | p1-p10 posés. Relevé h80 en cours (~3 h depuis 23:21Z) : **les chiffres sont à donner au Chef**. |
+| C2-ROUGES-SUITE | session_013TyqLHG8gS4WDiDkgEMNe3 | Relevé COMPLET des rouges (UTC + Berlin) sur h80, puis tout rouge hors des listes des autres fenêtres. Les 4 « Berlin seul » sont dus à la charge. Autorisé (01:50Z) : dlohn-banc, avec lecture des fichiers de paie. p11 en cours (referenzen20, liens ⑦⑧⑨, d5-abdeckung, heute-zuerst-host, nachweis-1219). | p1-p10 posés. Relevé h80 en cours (~3 h depuis 23:21Z) : **les chiffres sont à donner au Chef**. |
 | C2-GARDES-RETRAIT-4 | session_013TyqLF4yQyoQm4kyU5JeBZ | Gardes de paie restantes : pilot-1218, m3-lohn-audit-fix-1208, _kasten-ohne-paie/garde-statique, garde-p015, verw-c-sondes, oublis, voreinstellung-1219, gate-sweep.mjs (+ gesperrt.json, LIENS), reinheit, montages-fremd, épinglages de lignes, verif-pret.sh, niveau4/selbst « Lohn immer Stufe 1 », regeln.js « Lohn jamais », PAIE_NAME, pglite-ausschluss | p1 017f4ec314 poussé, pas encore PRÊT. |
-| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel. Rouges : lauf4/liens ④ (délai), r58-fg-echt-chromium, c2-vsk ohne-paie-1219 ③, design.schrift-einheitlich, n91-euro, team-unterkunft-1219, pilot-kopie-wort ① | Machbarkeit en prod. Capture Chromium Mission 2, puis T7, puis les rouges. **Ne pas poser** c2/rouges-voisins-1221 ni -h79@2a26d37317. |
+| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel | Machbarkeit (h81) et ses rouges (h85) en prod. Reste : capture Chromium Mission 2, puis T7. **Ne pas poser** c2/rouges-voisins-1221 ni -h79, ni c2/planspiel-machbarkeit-1221 (version h72). |
 | C2-PS-KONZEPT-ENTSCHEIDUNG-2 | session_013TyqLJmFR5evGV5Q3RPQxj | Concept ch. 15 (apprentissage) puis ch. 13 (temps et qualité) dans le Planspiel | P3 poussé ; vérifie un écart AUS ≠ prod sur 2 fiches. |
-| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 en prod (h84). À faire : SQL ohne_deckel dans les migrations + banc ; netz_eskalation_lesen (~1 s) et netz_automatik_heute ; démarrage de l'app (16 Mo de JS avant la connexion, 10 appels en double sur la Lage). Relevé : `compte2/VITESSE-1221.md`. |
-| C2-NICHT-GELESEN | session_013TyqLHghoDCWxv8BZbuY5p | Recenser tous les « nicht gelesen » qui restent (4 profils, 390/1280), puis corriger par cause | Recensement → `compte2/NICHT-GELESEN-1221.md` ; P2 en cours de bancs. |
+| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 (h84) et P2 (h85) en prod. ACCORDÉ par COORD2 (01:50Z) : (A) découpage du build pour le démarrage (16 Mo de JS avant la connexion), avec mesure avant/après et tous les bancs Chromium et chunk-plan ; puis (B) mémoire des fonctions de mots pures du juge de paie (netz_eskalation_lesen ~1 s), sous clé perf AUS, AN = AUS à l'octet. Relevé : `compte2/VITESSE-1221.md`. |
+| C2-NICHT-GELESEN | session_013TyqLHghoDCWxv8BZbuY5p | Recenser tous les « nicht gelesen » qui restent (4 profils, 390/1280), puis corriger par cause | Recensement FAIT : `compte2/NICHT-GELESEN-1221.md`, 776 mentions en 112 familles. Causes : KW 45 % (corrigé en P1, h85), lecteurs absents (Tafel Nachweis/Verlust/Reserve/Mehrkosten, PilotPult, ZeitBand, Audit-Probe), Vertretungsplan 403 pour Einsatzleitung/Verwaltung, migration non posée (n3_prognose_ist, I166c). P2 (Tafel Bestätigung sur la Lage) en cours. |
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
 
