@@ -2,7 +2,8 @@
 //  PLANSPIEL · PLAN 1222 · profile/kreise.js — les 15 boucles de profil (concept §10, ch. 11) et « Mein Zwilling ».
 //  PUR. Lit l'état commun de PLAN-STUNDE (`stand.profile`, `stand.summe`, `stand.engpass`) : aucun écart n'est recalculé ici.
 //  `ziele` = les objectifs du profil déjà mesurés par l'app (profilZieleVoll) ; absents → « nicht gelesen », jamais « erreicht ».
-//   · poids dans la boucle générale = heures du profil / somme des heures lues ; si des profils ne sont pas lus, c'est dit ;
+//   · poids dans la boucle générale = `gewicht` du contrat (part des heures perdues) ; heures = `summe.organisation.je`, le reste
+//     est nommé par ses raisons ; rien n'est additionné à nouveau ici ;
 //   · « Alles erledigt » : seulement si TOUT est lu, tous les objectifs atteints, rien d'ouvert, aucun écart.
 // ============================================================
 import { PROFILE, NICHT_GELESEN, OHNE_GLIED, haeltVon, nameVon, liste, txt, istZahl, stdText, zahlText, R1 } from "./daten.js";
@@ -24,13 +25,17 @@ export const IST_MODULE = f({
   fahrgemeinschaft: ["fahrgemeinschaft", "maDesign2"], qm: ["audit", "koordination", "arbeitsunfall"], statistiker: ["statistik"],
 });
 
-/** La mesure du profil dans l'état commun ; accepte { profil, …Mesure } ou { profil, mesure }. */
-export function messungVon(stand, profil) {
-  const e = liste(stand && stand.profile).find((x) => [x.profil, x.key, x.id].includes(profil));
-  if (!e) return null;
-  return e.mesure || e.messung || e;
+/** Le profil dans l'état commun (stunde/_vertrag.js) : { key, messung, faelle, gewicht, ziele, totzeit } ou null. */
+export const standProfil = (stand, profil) => liste(stand && stand.profile).find((x) => x.key === profil) || null;
+/** Les heures perdues chez ce profil (summe.organisation.je) ; organisation pas lue → null ; lue et absent de la liste → 0. */
+export function verlustVon(stand, profil) {
+  const o = stand && stand.summe && stand.summe.organisation;
+  if (!o || !Array.isArray(o.je) || !istZahl(stand.summe.verlust)) return null;
+  const e = o.je.find((x) => x && x.profil === profil);
+  return e && istZahl(e.stunden) ? e.stunden : 0;
 }
-const gelesenM = (m) => !!m && !m.nichtGelesen && (istZahl(m.ist) || istZahl(m.abstandStunden));
+const gelesenM = (m) => !!m && !m.nichtGelesen && istZahl(m.ist);
+const inEinheit = (x, einheit) => (!istZahl(x) ? NICHT_GELESEN : !einheit || einheit === "h" ? stdText(x) : `${zahlText(x)} ${einheit === "Fälle" && x === 1 ? "Fall" : einheit}`);
 
 const STAND_WORT = f({ erreicht: "erreicht", abweichung: "Abweichung", nicht_gemessen: NICHT_GELESEN, nicht_messbar: "keine Quelle" });
 export const ZUSTAND_WORT = f({ gruen: "im Ziel", orange: "Abweichung", rot: "bremst das Ganze", nicht_gelesen: NICHT_GELESEN });
@@ -49,45 +54,38 @@ function zieleVon(definition, gemessen) {
 
 /**
  * Les 15 boucles. eingabe : { stand, ziele:{ [profil]: profilZieleVoll }, regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, katalog:Map, autonomie:Map }
- * → { kreise:[15], gelesen:n, summe:{ stunden, gesamt, rest, stimmt }, engpass }
+ * → { kreise:[15], gelesen:n, summe:{ verlust, rest, gruende, stimmt } | null, engpass }
  */
 export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel = {}, katalog = null, autonomie = null } = {}) {
   const engpass = engpassVon(stand);
   const roh = PROFILE.map((p) => {
-    const m = messungVon(stand, p), gelesen = gelesenM(m), haelt = haeltVon(p);
-    const abstand = gelesen && istZahl(m.abstandStunden) ? m.abstandStunden : null;
-    const zl = zieleVon(regelkreise[p], ziele[p]);
+    const e = standProfil(stand, p), m = e && e.messung, gelesen = gelesenM(m), haelt = haeltVon(p), einheit = (m && m.einheit) || "h";
+    const eigene = einheit !== "h", roh1 = gelesen ? (eigene ? m.abstand : m.abstandStunden) : null, abstand = istZahl(roh1) ? roh1 : null;
+    const verlust = verlustVon(stand, p), anteil = e && istZahl(e.gewicht) ? e.gewicht : null;
+    const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null));
     const abw = zl.some((z) => z.stand === "abweichung"), bremst = !!engpass && haelt.some((h) => h.key === engpass);
     const zieleOk = zl.length > 0 && zl.every((z) => z.stand === "erreicht");
-    const zustand = !gelesen && !abw ? "nicht_gelesen" : abw || (abstand != null && abstand > 0) ? (bremst ? "rot" : "orange") : abstand === 0 || zieleOk ? "gruen" : "nicht_gelesen";
+    const schlecht = abw || (abstand != null && abstand > 0);
+    const zustand = schlecht ? (bremst ? "rot" : "orange") : abstand != null || zieleOk ? "gruen" : "nicht_gelesen";
     return {
       profil: p, name: nameVon(p), rolle: txt(regelkreise[p] && regelkreise[p].rolle) || null, haelt, haeltText: haelt.length ? haelt.map((h) => h.label).join(" · ") : OHNE_GLIED[p],
-      soll: { wert: gelesen && istZahl(m.soll) ? m.soll : null, herkunft: (m && m.sollHerkunft) || null }, einheit: (m && m.einheit) || null,
-      ist: { wert: gelesen && istZahl(m.ist) ? m.ist : null, quelle: (m && m.istQuelle) || null, zeit: (m && m.istZeit) || null, geschaetzt: !!(m && m.geschaetzt), nichtGelesen: gelesen ? null : (m && m.nichtGelesen) || "Stand dieses Profils" },
-      abstand, abstandText: abstand != null ? stdText(abstand) : gelesen && m.einheit && m.einheit !== "Std." ? "zählt nicht in Stunden" : NICHT_GELESEN,
+      soll: { wert: gelesen && istZahl(m.soll) ? m.soll : null, text: gelesen ? inEinheit(m.soll, einheit) : NICHT_GELESEN, herkunft: (m && m.sollHerkunft && m.sollHerkunft.text) || null }, einheit,
+      ist: { wert: gelesen ? m.ist : null, text: gelesen ? inEinheit(m.ist, einheit) : NICHT_GELESEN, quelle: (m && m.istQuelle) || null, zeit: (m && m.istZeit) || null, geschaetzt: !!(m && m.geschaetzt), nichtGelesen: gelesen ? null : (m && m.nichtGelesen) || "Stand dieses Profils" },
+      abstand, abstandText: abstand == null ? NICHT_GELESEN : abstand > 0 ? `${inEinheit(abstand, einheit)} ${einheit === "h" && haelt.some((h) => h.art === "glied") ? "fehlen" : "über dem Soll"}` : "im Soll",
+      faelle: e && istZahl(e.faelle) ? e.faelle : null, totzeit: (e && e.totzeit) || null, verlust, verlustText: verlust == null ? NICHT_GELESEN : verlust > 0 ? `${stdText(verlust)} verloren` : "keine Stunde verloren",
+      gewicht: { anteil, text: anteil == null ? NICHT_GELESEN : anteil > 0 ? `${zahlText(R1(anteil * 100))} % der verlorenen Stunden` : p === "chefin" ? "Regelt das Ganze" : "verliert keine Stunde" },
       ziele: zl, bremst, zustand, zustandText: ZUSTAND_WORT[zustand],
       module: IST_MODULE[p].map((id) => MODULE.find((x) => x.id === id)).map((x) => ({ id: x.id, label: x.label, ansicht: x.ansicht })),
       hebel: liste(hebel[p]).map((h) => { const z = katalog && h.katalog ? katalog.get(h.katalog) : null;
         return { text: h.text, zeile: h.katalog || null, imKatalog: katalog ? !!z : null, stufe: z ? stufeVon(z, autonomie) : { stufe: null, text: NICHT_GELESEN } }; }),
     };
   });
-  const mitH = roh.filter((k) => k.abstand != null && k.abstand > 0), summe = R1(mitH.reduce((s, k) => s + k.abstand, 0));
-  const nGelesen = roh.filter((k) => k.abstand != null).length, gesamt = stand && stand.summe && istZahl(stand.summe.abstandStunden) ? stand.summe.abstandStunden : null;
-  const kreise = roh.map((k) => {
-    const anteil = k.abstand == null || !(summe > 0) ? null : Math.max(0, k.abstand) / summe;
-    const text = k.profil === "chefin" && k.abstand == null ? "Regelt das Ganze" : k.abstand == null ? NICHT_GELESEN : !(summe > 0) ? "keine Stunde fehlt"
-      : `${zahlText(R1(anteil * 100))} % der fehlenden Stunden${nGelesen < PROFILE.length ? ` (${nGelesen} von ${PROFILE.length} Profilen gelesen)` : ""}`;
-    return { ...k, gewicht: { anteil, text } };
-  });
-  return { kreise, gelesen: nGelesen, engpass, summe: { stunden: nGelesen ? summe : null, gesamt, rest: nGelesen && gesamt != null ? R1(gesamt - summe) : null, stimmt: nGelesen && gesamt != null ? Math.abs(gesamt - summe) < 0.05 : null } };
+  const o = stand && stand.summe && istZahl(stand.summe.verlust) ? stand.summe.organisation : null;
+  return { kreise: roh, gelesen: roh.filter((k) => !k.ist.nichtGelesen).length, engpass,
+    summe: o ? { verlust: stand.summe.verlust, rest: istZahl(o.rest) ? o.rest : null, gruende: liste(o.gruende), stimmt: stand.summe.stimmt === true } : null };
 }
-/** Le goulot de l'état commun : sa clé (accepte un numéro, une clé, ou { key|nr }). */
-export function engpassVon(stand) {
-  const e = stand && stand.engpass; if (e == null) return null;
-  const k = typeof e === "object" ? e.key ?? e.glied ?? e.nr : e;
-  if (typeof k === "string" && !/^\d+$/.test(k)) return k;
-  return [null, "beauftragt", "geplant", "bestaetigt", "durchgefuehrt", "nachgewiesen", "freigegeben", "bilanz"][Number(k)] || null;
-}
+/** Le goulot de l'état commun : sa clé. */
+export const engpassVon = (stand) => (stand && stand.engpass && stand.engpass.key) || null;
 
 export const MAX_AKTIONEN = 3;
 /** Trois actions au plus, par heures débloquées (inconnues en dernier, dites) ; même heures : l'ordre reçu. */
@@ -119,8 +117,10 @@ export function meinZwilling({ profil, kreise = null, arbeit = null, last = null
   if (!k.ziele.length) offen.push("Die Ziele sind nicht gelesen.");
   if (abw) offen.push(`${abw} ${abw === 1 ? "Ziel ist" : "Ziele sind"} nicht erreicht.`);
   if (nicht) offen.push(`${nicht} ${nicht === 1 ? "Ziel ist" : "Ziele sind"} nicht gemessen.`);
-  if (k.abstand != null && k.abstand > 0) offen.push(`Es fehlen ${stdText(k.abstand)}`);
-  if (k.ist.nichtGelesen) offen.push("Der Stand der Stunden ist nicht gelesen.");
+  if (k.faelle > 0 && !offen.some((x) => x.endsWith(" offen."))) offen.push(`${k.faelle} ${k.faelle === 1 ? "Fall ist" : "Fälle sind"} offen.`);
+  if (k.abstand != null && k.abstand > 0) offen.push(`Der Stand liegt neben dem Soll: ${k.abstandText}`);
+  if (k.verlust > 0) offen.push(`Hier gehen Stunden verloren: ${stdText(k.verlust)}`);
+  if (k.haelt.length && k.ist.nichtGelesen) offen.push("Der Stand der Stunden ist nicht gelesen.");   // sans maillon ni condition : les objectifs suffisent
   const l = last && last[profil];
   return { profil, name: k.name, kreis: k, aktionen: da ? dreiAktionen(arbeit.aktionen) : null, last: l || null,
     uebernimmt: l ? l.von.map((p) => ({ profil: p, name: nameVon(p), zeilen: last[p].abgegeben })) : [],

@@ -12,13 +12,17 @@ import { MODULE, moduleNachDomaene, moduleFuerAnsicht } from "../module.js";
 import { REGELN, regelFuer, empfaenger, wirkung, stufeVon, autonomieNach, vertretungStand, mitAbwesenheit, lastJeProfil, uebergang, zeileFiche, zeilenFiltern } from "../zeilen.js";
 import { profilKreise, meinZwilling, dreiAktionen, IST_MODULE } from "../kreise.js";
 import { FUNKTIONEN, funktionenHeute } from "../funktionen.js";
+import { messung, herkunft } from "../../stunde/_vertrag.js";
+import { probeStand } from "../../stunde/_probe.js";
 import { mechanismen, SCHLUESSEL } from "../mechanismen.js";
 import { profileModell } from "../modell.js";
 
 const Z = JSON.parse(readFileSync("docs/planspiel-1215/katalog-1213.json", "utf8")).zeilen;
 const DA = PROFILE.map((p) => ({ profil: p, abwesend: false, vertretung: p === "einsatzleiter" ? "teamleiter" : p === "statistiker" ? "projektmanager" : null }));
 const S = vertretungStand(DA);
-const standMit = (h, extra = {}) => ({ profile: PROFILE.map((p) => ({ profil: p, soll: 100, ist: 100 - (h[p] || 0), istQuelle: "Probe", abstandStunden: h[p] ?? 0, einheit: "Std." })), engpass: "geplant", ...extra });
+const standMit = (h) => { const v = Object.values(h).reduce((a, b) => a + b, 0);
+  return { profile: PROFILE.map((key) => ({ key, faelle: null, ziele: [], totzeit: null, gewicht: v ? (h[key] || 0) / v : 0, messung: messung({ soll: 100, sollHerkunft: herkunft("leitung"), ist: 100 - (h[key] || 0), istQuelle: "Probe", istZeit: "2026-12-22T05:00:00Z" }) })),
+    engpass: { nr: 2, key: "geplant" }, summe: { verlust: v, stimmt: true, organisation: { je: Object.entries(h).map(([profil, stunden]) => ({ profil, stunden })), rest: 0, gruende: [] } } }; };
 const erreicht = (p) => ({ ziele: PROFIL_REGELKREISE[p].ziele.map((z) => ({ id: z.id, text: z.text, stand: "erreicht", faelle: 0 })) });
 
 describe("die 1535 Zeilen", () => {
@@ -86,16 +90,17 @@ describe("die 15 Kreise und Mein Zwilling", () => {
     for (const k of kreise) { expect(k.ziele.length).toBeGreaterThan(0); expect(k.hebel.length).toBeGreaterThan(0); expect(k.hebel.every((h) => h.imKatalog)).toBe(true); expect(k.module.length).toBe(IST_MODULE[k.profil].length); expect(k.haeltText).toBeTruthy();
       expect(k.zustand).toBe("nicht_gelesen"); expect(k.abstandText).toBe("nicht gelesen"); }
   });
-  it("die Gewichte ergeben zusammen 100 %, die Summe wird mit dem gemeinsamen Stand verglichen", () => {
-    const r = profilKreise({ ...code, stand: standMit({ einsatzleiter: 30, lnb: 10 }, { summe: { abstandStunden: 45 } }) });
-    expect(r.kreise.reduce((s, k) => s + k.gewicht.anteil, 0)).toBeCloseTo(1); expect(r.summe).toEqual({ stunden: 40, gesamt: 45, rest: 5, stimmt: false });
-    const e = r.kreise.find((k) => k.profil === "einsatzleiter"); expect(e).toMatchObject({ zustand: "rot", bremst: true, abstandText: "30 Std." }); expect(e.gewicht.text).toBe("75 % der fehlenden Stunden");
-    expect(r.kreise.find((k) => k.profil === "lnb").zustand).toBe("orange"); expect(r.kreise.find((k) => k.profil === "qm").zustand).toBe("gruen");
+  it("Gewicht, Verlust und Rest kommen aus dem gemeinsamen Stand (Probe von STUNDE), nichts wird neu gerechnet", () => {
+    const stand = probeStand(), r = profilKreise({ ...code, stand }), je = Object.fromEntries(r.kreise.map((k) => [k.profil, k]));
+    for (const p of stand.profile) expect(je[p.key].gewicht.anteil).toBe(p.gewicht);
+    expect(r.kreise.reduce((s, k) => s + k.verlust, 0) + r.summe.rest).toBeCloseTo(stand.summe.verlust); expect(r.summe).toMatchObject({ verlust: stand.summe.verlust, stimmt: true });
+    expect(je.einsatzleiter).toMatchObject({ bremst: true, zustand: "rot" }); expect(je.kraftstoff).toMatchObject({ einheit: "Fälle", abstandText: "2 Fälle über dem Soll", zustand: "orange" });
+    expect(je.master.ist).toMatchObject({ wert: null, text: "nicht gelesen", nichtGelesen: "Konten der App" }); expect(je.verwaltung.soll.herkunft).toBe("Startwert"); expect(je.verwaltung.abstandText).toBe("8 Std. über dem Soll");
   });
-  it("ein nicht gelesenes Profil wird im Gewicht gesagt, nie als 0 gezählt", () => {
-    const s = standMit({ lnb: 10 }); s.profile[0] = { profil: "chefin", ist: null, soll: null, abstandStunden: null, nichtGelesen: "Projekte" };
-    const r = profilKreise({ ...code, stand: s }); expect(r.gelesen).toBe(14); expect(r.kreise.find((k) => k.profil === "lnb").gewicht.text).toContain("14 von 15");
-    expect(r.kreise[0].ist.nichtGelesen).toBe("Projekte");
+  it("Abweichung ist orange, der Engpass rot, im Soll grün; ohne Stand gibt es keine Summe", () => {
+    const r = profilKreise({ ...code, stand: standMit({ einsatzleiter: 30, lnb: 10 }) }), z = (p) => r.kreise.find((k) => k.profil === p);
+    expect(z("einsatzleiter")).toMatchObject({ zustand: "rot", abstandText: "30 Std. fehlen", verlustText: "30 Std. verloren" }); expect(z("einsatzleiter").gewicht.text).toBe("75 % der verlorenen Stunden");
+    expect(z("lnb").zustand).toBe("orange"); expect(z("qm")).toMatchObject({ zustand: "gruen", abstandText: "im Soll" }); expect(profilKreise(code).summe).toBeNull();
   });
   it("höchstens drei Aktionen, nach Stunden; unbekannte Stunden zuletzt", () => {
     const a = dreiAktionen([{ id: 1, text: "a" }, { id: 2, text: "b", stunden: 8 }, { id: 3, text: "c", stunden: 24 }, { id: 4, text: "d", stunden: 16 }]);
@@ -109,7 +114,7 @@ describe("die 15 Kreise und Mein Zwilling", () => {
     expect(wahr({ arbeit: null }).wahr).toBe(false); expect(wahr({ arbeit: { ...arbeit, stumm: [{ regel: "x" }] } }).wahr).toBe(false);
     expect(wahr({ arbeit: { ...arbeit, aktionen: [{ id: 1, text: "a" }] } }).offen).toEqual(["1 Fall ist offen."]);
     expect(wahr({ kreise: profilKreise({ ...code, stand: standMit({}) }) }).wahr).toBe(false);
-    expect(wahr({ kreise: profilKreise({ ...code, stand: standMit({ lnb: 4 }), ziele: { lnb: erreicht("lnb") } }) }).offen).toEqual(["Es fehlen 4 Std."]);
+    expect(wahr({ kreise: profilKreise({ ...code, stand: standMit({ lnb: 4 }), ziele: { lnb: erreicht("lnb") } }) }).offen).toEqual(["Der Stand liegt neben dem Soll: 4 Std. fehlen", "Hier gehen Stunden verloren: 4 Std."]);
     expect(wahr({ kreise: profilKreise({ ...code, ziele: { lnb: erreicht("lnb") } }) }).wahr).toBe(false);
     expect(meinZwilling({ profil: "mitarbeiter", kreise })).toBeNull();
   });
