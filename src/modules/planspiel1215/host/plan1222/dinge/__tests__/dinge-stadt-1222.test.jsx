@@ -7,7 +7,7 @@ import { dingeMerken } from "../halten.js";
 import { bauTafel, namenAmHaus, lichtInDerStadt, konflikteInDerStadt, dingeAmOrt } from "../stadtModell.js";
 import { StadtWoche, StadtBaustelle, StadtOrt } from "../StadtAnsicht.jsx";
 import { dingeInDieStadt } from "../stadt.jsx";
-import { einWort } from "../stadtModell.js";
+import { einWort, einWortFiche } from "../stadtModell.js";
 import { schichtZoom } from "../schicht.js";
 import { handPosten, handObjekt, ersatzAktion } from "../handObjekt.js";
 import { handFuer } from "../../hand/gesten.js";
@@ -66,7 +66,7 @@ describe("le branchement", () => {
   });
   it("un mot par chose : la liste d'hier compte des personnes, elle dit « Einsätze » ; les balises et les nombres ne changent pas", () => {
     expect(einWort('<p title="3 Schichten">6 Baustellen mit Schichten · 58 Schichten · 435 Std. · 1 Schicht nicht bestätigt</p><b>11 Schichten</b><dt>Schichten (geplant)</dt>')).toBe('<p title="3 Schichten">6 Baustellen mit Schichten · 58 Einsätze · 435 Std. · 1 Einsatz nicht bestätigt</p><b>11 Einsätze</b><dt>Einsätze (geplant)</dt>');
-    expect(einWort(null)).toBe("");
+    expect(einWort(null)).toBe(""); expect(einWortFiche({ id: "bau.1", name: "2 Schichten Halle", marke: ["offen", "5 Schichten nicht bestätigt"], keine: false })).toEqual({ id: "bau.1", name: "2 Schichten Halle", marke: ["offen", "5 Einsätze nicht bestätigt"], keine: false });
   });
   it("une lecture pendant qu'une fiche est ouverte ne la ferme plus : la fiche est relue au même onglet, la question quand la fiche se ferme", () => {
     const los = []; vi.stubGlobal("queueMicrotask", (f) => los.push(f)); const st = { frage: "baustellen", karte: "bau.1", zeile: null }, frage = vi.fn(), oeffne = vi.fn(); let reiter = "passiert", zu;

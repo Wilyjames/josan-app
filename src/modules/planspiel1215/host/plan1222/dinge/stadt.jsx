@@ -14,7 +14,7 @@ import { StadtWoche, StadtBaustelle, StadtOrt } from "./StadtAnsicht.jsx";
 import { stundeAnlegen } from "../stunde/anschluss.js";
 import { designSetzen } from "../design/index.js";
 import { dingeStilSetzen } from "./dinge.css.js";
-import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus, einWort } from "./stadtModell.js";
+import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus, einWort, einWortFiche } from "./stadtModell.js";
 import { lichtMaler } from "./stadtLicht.js";
 import { dingeLaden } from "./laden.js";
 import { dingeMerken } from "./halten.js";
@@ -41,14 +41,16 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
   function licht(id, { zeigen = false } = {}) {
     const n = ++runde;
     if (!id && seite().frage !== "baustellen") { maler.setzen(null); return; }
-    laden().then((g) => {
+    const alt = graph, malen = (g) => {
       if (n !== runde) return;
       const l = id ? lichtInDerStadt(g, id, tafel()) : konflikteInDerStadt(g, tafel());
       maler.setzen(l);
       if (id && l) { fokus0(l.orte.concat("bs.B")); if (zeigen && l.haeuser[0]) K.hausZeigen(l.haeuser[0]); } else fokus0(null);
-    }, (e) => { console.error(e); });
+    };
+    if (alt) malen(alt);   // tout de suite avec le dernier calcul ; la lecture nouvelle corrige
+    laden().then((g) => { if (g !== alt) malen(g); }, (e) => { console.error(e); });
   }
-  const bauLicht = (bau) => { const n = ++runde; laden().then((g) => { if (n !== runde) return; const name = namenAmHaus(g, tafel(), bau)[0]; if (!name) { maler.setzen(null); return; } licht(`baustelle:${name}`); }, () => {}); };
+  const bauLicht = (bau) => { const n = ++runde, an = (g) => { if (n !== runde) return; const name = namenAmHaus(g, tafel(), bau)[0]; if (!name) { maler.setzen(null); return; } licht(`baustelle:${name}`); }; if (graph) an(graph); else laden().then(an, () => {}); };
   K.waehlen = (id, z) => {
     waehlen0(id, z); runde += 1; if (id || seite().frage !== "baustellen") maler.setzen(null);   // la question relue garde sa lumière jusqu'à la nouvelle réponse
     const n = runde;   // après la séquence de la ville (waehlen, bezuege, fokus) : elle efface d'abord, nous dessinons ensuite
@@ -102,7 +104,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     const art = /^bau\./.test(id) ? "baustelle" : /^(g[1-7]|bed\.\w+|prof\.\w+)$/.test(id) && id !== "prof.lohn" && id !== "bed.gleis" ? "ort" : null;
     if (!art) return b;
     if (art === "baustelle") zustand.wahl = null;
-    bald(); return anhaengen(art === "baustelle" ? { ...b, inhalt: einWort(b.inhalt) } : b, platz(art, id));
+    bald(); return anhaengen(art === "baustelle" ? einWortFiche(b) : b, platz(art, id));
   };
   PL.app.frage = (f) => {
     const r = frage0(f); if (f !== "baustellen" || !Array.isArray(r)) return r;
