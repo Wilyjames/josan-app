@@ -89,7 +89,9 @@ Source unique : `src/modules/planspiel1215/host/plan1222/belege/wege.js` (53 che
 
 ## 6. Même valeur partout (§13.5)
 
-Encore **rouge** au dernier contrôle d'ABNAHME (h90) : « Beauftragt », même semaine = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui ajoute la semaine passée). C2-PLAN-STUNDE a l'état commun ; pas revérifié ici.
+- Planspiel et Lage : **même calcul, même valeur** pour la même semaine (banc `plan1222/innen/__tests__/gleicher-wert.test.js`, données inventées, UTC et Berlin).
+- Zwilling-Steuerung : semaine passée **plus** semaine en cours. Ce n'est pas une erreur de calcul, l'écran écrit « KW 51–52 ». Un même mot pour deux périodes reste trompeur : au Chef ou à C2-PLAN-STUNDE de choisir une seule période.
+- Tagesübersicht (180 Std. au contrôle h90) : **non expliquée**, reste ouverte.
 
 ## 7. Non vérifié
 

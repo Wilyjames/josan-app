@@ -174,17 +174,17 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | 12.2 | Une simulation n'écrit rien | toutes ; ABNAHME contrôle | en route | vu sur la partie 9 de la crise @ d9cac75dbb : aucune écriture métier pendant le jeu ; les autres simulations restent à voir |
 | 12.3 | Lexoffice jamais automatique | C2-UEBERNEHMEN | en route |  |
 | 12.4 | Droits existants, trace dans le Verlauf | C2-UEBERNEHMEN | en route |  |
-| 12.5 | « nicht gelesen », jamais 0 ; plan, constat et pièce distincts | toutes ; C2-PLAN-QUELLEN | en route |  |
+| 12.5 | « nicht gelesen », jamais 0 ; plan, constat et pièce distincts | toutes ; C2-PLAN-QUELLEN | partie QUELLEN PRÊT (à voir par ABNAHME) | c2/plan-innen-grund-1222 @2e6d63874a, clé fix:planspiel_innen_grund_1222 |
 
 ## §13
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| 13.1 | Chaque chiffre : source et heure ; « nicht gelesen » ; « geschätzt » | C2-PLAN-STUNDE, C2-PLAN-QUELLEN | en route |  |
+| 13.1 | Chaque chiffre : source et heure ; « nicht gelesen » ; « geschätzt » | C2-PLAN-STUNDE, C2-PLAN-QUELLEN | en route | c2/plan-innen-grund-1222 @2e6d63874a : motif et heure par donnée dans les bâtiments ; « geschätzt » reste à STUNDE |
 | 13.2 | Additions exactes sur les deux axes | C2-PLAN-STUNDE | en route | voir 4.6, 4.7 |
 | 13.3 | Chaque point rouge ou orange : cause, responsable, options, bouton ; sinon pas affiché | C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route |  |
 | 13.4 | 73 modules, 53 Abläufe, 15 profils, 17 fonctions, 1535 lignes | C2-PLAN-PROFILE, C2-PLAN-ABLAEUFE | en route | h90 à 1440, noms trouvés dans l'écran d'ensemble : modules 36 / 72, Abläufe 0 / 53, profils 14 / 15 ; 1535 lignes lues. La source de l'app compte **72** modules, pas 73 |
-| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE |
+| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE ; 22.12 : Planspiel = Lage pour la même semaine ; Zwilling-Steuerung = semaine passée + en cours, écrit à côté du chiffre (banc gleicher-wert.test.js, données inventées). Reste : les 180 Std. de la Tagesübersicht, non expliquées |
 | 13.6 | Le schéma change au moment où un fait arrive | C2-PLAN-STUNDE, C2-PLAN-BILD | en route | attribué 08:49Z (T4) ; le pouls existe |
 | 13.7 | Lundi matin rejoué de bout en bout, sans écart | C2-SIM-KERN | en route | voir 6.12 |
 | 13.8 | Allemand simple, cliquable, rapide | C2-PLAN-DESIGN, C2-PLAN-BILD, toutes | en route | h90 au banc avec la semaine complète, deux sessions ensemble : ville prête 4,3 s (1440) et 6,2 s (390), lue 6,6 s et 11,8 s. Seule et base presque vide : 0,8 s et 2,4 s |
@@ -210,7 +210,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.2 | Plus de « Kat · 11 », « Ki · 1 », « Quartier · 1 », « Stoer · 12 » | INTERIEURS-3 / INNEN-W1 à W3 | en route | h90, vu : « Ev · 8 », « Quartier · 1 », « Stoer · 12 » dans Störungen |
 | I.3 | Fiche complète : cause, responsable, délai, heures, conditions, historique | INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
 | I.4 | Gestes selon l'ÉTAT | INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
-| I.5 | Sources : Einweisungen, état live du Zwilling, coûts et Defizit | C2-PLAN-QUELLEN, INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
+| I.5 | Sources : Einweisungen, état live du Zwilling, coûts et Defizit | C2-PLAN-QUELLEN, INTERIEURS-3 / INNEN-W1 à W3 | en route | QUELLEN : Einweisungen et Live-Zustand sont dits « noch nicht in der App » avec c2/plan-innen-grund-1222 @2e6d63874a ; pas encore branchés ; coûts et Defizit non traités |
 | I.6 | Gestes métier faits DANS la ville (pas un lien qui sort) | C2-UEBERNEHMEN, INTERIEURS-3 / INNEN-W1 à W3 | en route | UEBERNEHMEN couvre le retenu d'une simulation ; un geste direct depuis une fiche est à confirmer |
 | I.7 | « Übernehmen » | C2-UEBERNEHMEN | en route | = 6.11 |
 | I.8 | 5 questions, 6 gestes partout | C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | = 3.10, 7.13 |
