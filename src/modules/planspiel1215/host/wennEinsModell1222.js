@@ -7,21 +7,23 @@
 //                 équipe indivisible, retour sur les choix), véhicules, lits, matériel sur le même calendrier ;
 //   · verdict   : v2/anschluss/echt.js `anzeigeEcht` — « vorher » est donc EXACTEMENT ce que l'app affiche déjà ;
 //   · Nachweis  : les juges de la maison sans paie (juges/richter.js, juges/abdeckung.js) sur une copie des pièces ;
-//   · Frist     : v2/resilienz/letzterMoment.js.
+//   · Frist     : début de la Schicht − le Vorlauf choisi (une hypothèse de l'utilisateur, aucune donnée lue).
 //  Pourquoi pas `szenarienEcht/modell.js#ausfall` : son moteur (resilienz/ersatz.js) attend `verfuegbar` rempli et `funktionen` en
 //  liste ; la lecture réelle rend `verfuegbar: []` et `funktionen` en objet → il ne trouve jamais de remplaçant (banc ②).
 //  La copie n'entre dans aucun cache (`laufAbschliessen` n'est jamais appelé) : la Neubewertung 16.8 ne voit pas une Probe.
 //  Ce qui a déjà commencé ne change pas : seules les Schichten qui commencent après `jetzt` sont jouées et comparées.
+//  DROITS : le filtre de la V2 (anschluss/sicht.js), le même que Lage et Wochenplan. Sans droit « plan » : rien n'est calculé ; sans
+//  « fuhrpark » / « unterkunft » / « verwaltung » : la question correspondante reste fermée ; un chantier caché n'est jamais montré.
 //  Non lu → « nicht gelesen », la question reste fermée ; rien n'est supposé. PUR : `jetzt` et `heute` sont passés.
 // ============================================================
 import { laufVorbereiten, anzeigeEcht, wocheWaehlen, montagVon } from "../../v2/anschluss/echt.js";
 import { gesamtPruefen, variante } from "../../v2/szenario/gesamt.js";
-import { letzterMoment } from "../../v2/resilienz/letzterMoment.js";
 import { v2Werkzeuge } from "../../v2/anschluss/werkzeugTor.js";
 import { fahrerAusApp } from "../../v2/ressourcen/lesen/fahrzeugeLesen.js";
 import { hausAktiv } from "../../v2/ressourcen/betten.js";
 import { qualifikationAm } from "../../v2/anschluss/juges/richter.js";
 import { pruefungDeckt } from "../../v2/anschluss/juges/abdeckung.js";
+import { textFuer, verdiktFuerLeser, verweigertText } from "../../v2/anschluss/sicht.js";
 import { namenTafel, namenFuer, EINE_PERSON } from "../../v2/anschluss/namenSicht.js";
 import { mitJahr, funktionText, nichtGelesen, doppelt, ZUSTAND_WORT } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { berlinMinuten, berlinTeile, plusTage, schichtSegment, stundenText, istIsoTag, tagSegment } from "../../v2/kern/zeit.js";
@@ -59,8 +61,11 @@ export function wochenWahl(stand, { ab } = {}) {
   const m = [...new Set(liste(stand && stand.weeks).map((w) => { try { return montagVon(w); } catch { return ""; } }).filter((t) => istIsoTag(t) && tagSegment(plusTage(t, 6)).bis > ab))].sort();
   return m.map((t) => ({ montag: t, name: `${tagText(t).slice(3)} – ${tagText(plusTage(t, 6)).slice(3)}` }));
 }
-/** L'état déposé par l'app → la base de la Probe. `jetzt` : minute epoch ; absent → le début de `heute`. */
-export function basisLesen(stand, { heute = "", jetzt = null, profil = null, selbst = null, montag = null } = {}) {
+/** Le chantier est-il visible pour ce lecteur (concept:v2_sicht_baustelle_1220 ; sans elle : toujours) ? */
+const ortSichtbar = (L) => { const m = new Map(); return (ort) => { if (!m.has(ort)) { const v = verdiktFuerLeser({ id: "ort", baustelle: ort, gruende: [], fehlend: [], zeile: "" }, L); m.set(ort, !!v && !v.verborgen); } return m.get(ort); }; };
+/** L'état déposé par l'app → la base de la Probe. `leser` : sicht.js `aktuellerLeser()` ; absent → refusé. `jetzt` : minute epoch ; absent → le début de `heute`. */
+export function basisLesen(stand, { heute = "", jetzt = null, profil = null, selbst = null, montag = null, leser = null } = {}) {
+  if (!(leser && leser.darf && leser.darf.plan)) return { gelesen: false, verweigert: verweigertText(leser) };
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
   //  La semaine : celle qu'on a choisie, sinon celle que l'app montre ; si elle est finie, la première où il reste des Schichten.
   const jetztAb = Number.isFinite(jetzt) ? jetzt : istIsoTag(heute) ? berlinMinuten(heute, "00:00") : 0, wochen = wochenWahl(stand, { ab: jetztAb });
@@ -72,9 +77,10 @@ export function basisLesen(stand, { heute = "", jetzt = null, profil = null, sel
   if (!w || !w.a || !w.a.eingabe || !w.von) return { gelesen: false };
   const l = { a: w.a, von: w.von, bis: w.bis, gelesen: true, pruef: w.pruef, welt: w.welt, v1: null, g: v.hit ? v.hit.wert.g : null };
   const ab = jetztAb || berlinMinuten(w.von, "00:00");
-  const b = { gelesen: true, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, tafel: namenTafel(stand) };
+  const b = { gelesen: true, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
   b.bedarfe = liste(l.a.eingabe.bedarfe).filter((x) => { const t = berlinTeile(x.segment.von).tag; return t >= b.von && t <= b.bis; });
   b.offeneBedarfe = b.bedarfe.filter((x) => x.segment.von >= ab);
+  b.gezeigt = b.offeneBedarfe.filter((x) => b.sichtbar(x.baustelle));   // ce que ce lecteur peut choisir et lire ; le calcul prend tout
   b.ressource = new Map(liste(l.a.eingabe.ressourcen).map((r) => [r.id, r]));
   return b;
 }
@@ -94,22 +100,25 @@ export function auswahl(b, art) {
   return b.wahl.get(art);
 }
 function auswahlRoh(b, art) {
-  const offen = new Set(b.offeneBedarfe.map((x) => x.engagementId)), e = b.l.a.eingabe;
+  const offen = new Set(b.gezeigt.map((x) => x.engagementId)), e = b.l.a.eingabe, D = b.leser.darf;
+  const zu = (was) => ({ gelesen: false, grund: `${was}: keine Berechtigung.`, eintraege: [] });
   const zut = liste(e.zuteilungen).filter((z) => offen.has(z.engagementId));
   if (art === "person") {
     const n = new Map(); for (const z of zut) if (!z.zweitfunktion) n.set(z.ressourceId, (n.get(z.ressourceId) || 0) + 1);
     return { gelesen: true, eintraege: [...n].map(([id, k]) => ({ id, name: nameVon(b, id), zusatz: `${k} ${k === 1 ? "Schicht" : "Schichten"}` })).sort(nachName), leer: "Ab jetzt ist in dieser Woche niemand mehr eingeplant." };
   }
   if (art === "fahrzeug") {
+    if (!D.fuhrpark) return zu("Fuhrpark");
     const f = b.l.welt.fahrzeug && b.l.welt.fahrzeug.fahrzeuge;
     if (!Array.isArray(f)) return { gelesen: false, grund: `Fuhrpark: ${NG}.`, eintraege: [] };
     return { gelesen: true, eintraege: f.map((x) => ({ id: x.id, name: txt(x.eigenschaften.kennzeichen) && x.eigenschaften.kennzeichen !== x.id ? x.eigenschaften.kennzeichen : "Fahrzeug ohne Kennzeichen" })).sort(nachName), leer: "Im Fuhrpark ist kein Fahrzeug eingetragen." };
   }
   if (art === "baustelle") {
-    const n = new Map(); for (const x of b.offeneBedarfe) n.set(x.baustelle, (n.get(x.baustelle) || 0) + 1);
+    const n = new Map(); for (const x of b.gezeigt) n.set(x.baustelle, (n.get(x.baustelle) || 0) + 1);
     return { gelesen: true, eintraege: [...n].map(([name, k]) => ({ id: name, name, zusatz: `${k} ${k === 1 ? "Schicht" : "Schichten"}` })).sort(nachName), leer: "Ab jetzt hat in dieser Woche keine Baustelle mehr eine Schicht." };
   }
   if (art === "nachweis") {
+    if (!D.verwaltung && !D.personalakte) return zu("Qualifikationen");
     if (!Array.isArray(b.stand.qualis)) return { gelesen: false, grund: `Qualifikationen: ${NG}.`, eintraege: [] };
     const paare = new Map(); for (const z of zut) paare.set(`${z.ressourceId}|${z.rolle}`, z);
     const out = [];
@@ -117,8 +126,9 @@ function auswahlRoh(b, art) {
     return { gelesen: true, eintraege: out.sort(nachName), leer: "Für die eingeplanten Personen ist kein gültiger Nachweis erfasst, der ablaufen könnte." };
   }
   if (art === "bett") {
+    if (!D.unterkunft) return zu("Unterkünfte");
     if (!Array.isArray(b.stand.unterkuenfte)) return { gelesen: false, grund: `Unterkünfte: ${NG}.`, eintraege: [] };
-    const hier = b.stand.unterkuenfte.filter((u) => hausAktiv(u) && u.id != null && txt(u.baustelle) && b.offeneBedarfe.some((x) => gleich(x.baustelle, u.baustelle)));
+    const hier = b.stand.unterkuenfte.filter((u) => hausAktiv(u) && u.id != null && txt(u.baustelle) && b.gezeigt.some((x) => gleich(x.baustelle, u.baustelle)));
     return { gelesen: true, eintraege: hier.map((u) => ({ id: u.id, name: txt(u.name) || "Unterkunft ohne Namen", zusatz: txt(u.baustelle) })).sort(nachName), leer: "Keine Baustelle dieser Woche hat ab jetzt eine eigene Unterkunft." };
   }
   if (art === "frist") return { gelesen: true, eintraege: VORLAUF_STUNDEN.map((h) => ({ id: h, name: `${h} Std. vorher` })), leer: "" };
@@ -129,7 +139,8 @@ function auswahlRoh(b, art) {
 export function auftragVorgaben(b) {
   const tage = []; for (let t = b.von; t <= b.bis; t = plusTage(t, 1)) if (tagSegment(t).bis > b.ab) tage.push({ id: t, name: tagText(t) });
   const f = [...new Set(liste(b.l.a.eingabe.bedarfe).flatMap((x) => liste(x.posten).map((p) => txt(p.funktion))))].filter((c) => /^\d{3}$/.test(c)).sort();
-  return { tage, funktionen: f.map((id) => ({ id, name: funktionText(id) })) };
+  const fahrzeugZu = !b.leser.darf.fuhrpark ? "Fuhrpark: keine Berechtigung." : !Array.isArray(b.stand.fuhrpark && b.stand.fuhrpark.fahrzeuge) ? `Fuhrpark: ${NG}.` : null;
+  return { tage, funktionen: f.map((id) => ({ id, name: funktionText(id) })), fahrzeugZu };
 }
 /** L'Auftrag commence-t-il après `jetzt` ? */
 export const auftragMoeglich = (b, a) => { try { return schichtSegment(a.tag, a.uhr.von, a.uhr.bis).von >= b.ab; } catch { return false; } };
@@ -222,7 +233,7 @@ function fahrerNeu(b, k, g, betroffen) {
 //  ③ LE CALCUL (un générateur : il demande `gesamtPruefen(welt)` à celui qui le conduit — page, Worker ou banc)
 // ------------------------------------------------------------
 const minutenVon = (x) => liste(x.posten).reduce((s, p) => s + (Number(p.anzahl) || 0), 0) * (x.segment.bis - x.segment.von);
-const fehltLesbar = (t) => txt(t).replace(/ × (?:Unterkunft|Material|Fahrzeug): (?:zulässiges )?/, " × ").replace(/^(\d+) × (\d{3})$/, (_, n, c) => `${n} × ${funktionText(c)}`);
+const fehltLesbar = (t) => (/: nicht freigegeben$/.test(t) ? txt(t).replace(/^\d+ × /, "") : txt(t)).replace(/ × (?:Unterkunft|Material|Fahrzeug): (?:zulässiges )?/, " × ").replace(/^(\d+) × (\d{3})$/, (_, n, c) => `${n} × ${funktionText(c)}`);
 
 function* ablauf(b, ereignisse) {
   const E = liste(ereignisse);
@@ -240,17 +251,17 @@ function auswerten(b, E, k, g, planWeg) {
   const vorL = b.l, nachL = { ...b.l, a: k.a, g, pruef: k.pruef, welt: k.welt };
   //  Ce qui manque VRAIMENT (gesamt.js `luecken`) : une place libre dans la maison n'est pas un lit manquant, seulement à attribuer.
   const mangel = (L, x) => { const je = L.g.jeEngagement.find((y) => y.engagementId === x.engagementId), v = verdikt(L, x), bett = je && liste(je.luecken).some((f) => f.domaene === "bett");
-    return v ? [...new Set(v.fehlend.filter((t) => bett || !/ × Unterkunft: Bett$/.test(t)).map(fehltLesbar))] : []; };
+    return v ? [...new Set(v.fehlend.filter((t) => bett || !/ × Unterkunft: Bett$/.test(t)).map((t) => textFuer(t, b.leser)).filter(Boolean).map(fehltLesbar))] : []; };
   //  La réserve du moteur pour chaque remplaçant proposé (« Verfügbarkeit nicht erklärt », « kein Nachweis … erfasst ») : dite, jamais tue.
   const vorbehalt = (id, rid) => { const v = nachL.g.personal.verdikte.find((y) => y.engagementId === id);
-    for (const t of liste(v && v.detail && v.detail.teams)) for (const p of t.posten) if (p.ressourceId === rid && !p.fest) { const k = p.kandidaten.find((y) => y.ressourceId === rid); return k ? txt(k.text).replace(/für (\d{3})\b/g, (_, c) => `für ${funktionText(c)}`) : ""; }
+    for (const t of liste(v && v.detail && v.detail.teams)) for (const p of t.posten) if (p.ressourceId === rid && !p.fest) { const k = p.kandidaten.find((y) => y.ressourceId === rid); return k ? txt(textFuer(k.text, b.leser)).replace(/für (\d{3})\b/g, (_, c) => `für ${funktionText(c)}`) : ""; }
     return ""; };
   const verdikt = (L, x) => { const v = L.g.personal.verdikte.find((y) => y.engagementId === x.engagementId); return v ? anzeigeEcht(v, L.a, x, L) : null; };
   const team = (G, id) => G.personal.zuteilungen.filter((z) => z.engagementId === id);
   const wagen = (G, id) => { const z = G.fahrzeug ? G.fahrzeug.zuteilungen.find((y) => y.engagementId === id) : null; return z ? z.ressourceId : null; };
   const frist = E.find((e) => e.art === "frist") || null, jeArt = (art) => E.filter((e) => e.art === art);
   const zeilen = [];
-  const alle = [...b.offeneBedarfe, ...k.neu];
+  const alle = [...b.gezeigt, ...k.neu], verdeckt = b.offeneBedarfe.length - b.gezeigt.length;
   for (const x of alle) {
     const istNeu = !!x._ereignis, id = x.engagementId, vor = istNeu ? null : verdikt(vorL, x), minuten = minutenVon(x);
     const grund = { id, wo: x.baustelle, wann: mitJahr(x.segment), von: x.segment.von, minuten, vorher: istNeu ? "neu" : vor ? vor.zustand : null };
@@ -262,8 +273,8 @@ function auswerten(b, E, k, g, planWeg) {
     const vw = istNeu ? null : wagen(vorL.g, id), nw = wagen(g, id), wagenNeu = !istNeu && vw !== nw && jeArt("fahrzeug").some((e) => e.ref === vw);
     let entscheidung = null;
     if (frist && (offenerPosten || wagenNeu)) {
-      const m = letzterMoment({ beginn: x.segment.von, stufen: [{ name: "Vorlauf für Ersatz", art: "freigabe", dauerMin: frist.ref * 60 }], jetzt: b.ab });
-      entscheidung = { bis: m.entscheidungBis, text: uhrText(m.entscheidungBis), vorbei: m.zustand === "nicht_moeglich" };
+      const bis = x.segment.von - frist.ref * 60;
+      entscheidung = { bis, text: uhrText(bis), vorbei: bis < b.ab };
       if (entscheidung.vorbei) nachher = "nicht_moeglich";
     }
     const vorFehlt = istNeu ? [] : mangel(vorL, x), mehrFehlt = fehlt.some((t) => !vorFehlt.includes(t));   // un lit perdu laisse « zu bestätigen » : le manque se dit quand même
@@ -286,7 +297,7 @@ function auswerten(b, E, k, g, planWeg) {
   const nachVon = new Map(zeilen.map((z) => [z.id, z.nachher]));
   const summe = (feld) => {
     const s = { schichten: 0, minuten: 0, nichtMoeglich: 0, minutenNichtMoeglich: 0 };
-    for (const x of feld === "vorher" ? b.offeneBedarfe : alle) {
+    for (const x of feld === "vorher" ? b.gezeigt : alle) {
       const v = verdikt(vorL, x), z = feld === "vorher" ? (v ? v.zustand : null) : nachVon.get(x.engagementId) || (v ? v.zustand : null);
       if (z === "entfaellt") continue;
       s.schichten += 1; s.minuten += minutenVon(x);
@@ -297,7 +308,8 @@ function auswerten(b, E, k, g, planWeg) {
   const w = { gelesen: true, von: b.von, bis: b.bis, l: b.l, tafel: b.tafel, profil: b.profil, selbst: b.selbst };
   const hinweise = [];
   if (!g.personal.suche.vollstaendig || !b.l.g.personal.suche.vollstaendig) hinweise.push("Die Suche wurde wegen der Größe abgebrochen: es kann noch bessere Lösungen geben.");
-  const d = doppelt(w); if (d.length) hinweise.push(`Im Plan ist jemand doppelt eingeteilt: ${d.join("; ")}. Nur eine Einteilung zählt.`);
+  if (verdeckt) hinweise.push("Baustellen ohne Berechtigung werden mitgerechnet, aber nicht gezeigt.");
+  const d = doppelt(w).map((t) => textFuer(t, b.leser)).filter(Boolean); if (d.length) hinweise.push(`Im Plan ist jemand doppelt eingeteilt: ${d.join("; ")}. Nur eine Einteilung zählt.`);
   return { ereignisse: E, zeilen, unveraendert: alle.length - zeilen.length, vorher: summe("vorher"), nachher: summe("nachher"), nichtGelesen: nichtGelesen(w), hinweise, schreibt: false, kopie: true };
 }
 

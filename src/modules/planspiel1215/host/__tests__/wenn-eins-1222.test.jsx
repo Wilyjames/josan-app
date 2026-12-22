@@ -24,11 +24,11 @@ import * as M from "../wennEinsModell1222.js";
 import { WENN_EINS_SCHALTER, wennEinsAn, listeOhneLeeres, stadtMarkenEins, gruppenWort } from "../wennEins1222.js";
 import { wennSimAnlegen } from "../wennSimulation1221.js";
 import { WennEins } from "../WennEins1222.jsx";
-import { weltStand, H, P } from "./_wennEinsWelt.js";
+import { weltStand, H, P, LESER, leserMit } from "./_wennEinsWelt.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(__dirname, "../../../../..", p), "utf8");
 const tief = (o) => { Object.freeze(o); Object.values(o).forEach((v) => { if (v && typeof v === "object" && !Object.isFrozen(v)) tief(v); }); return o; };
-const basis = (st = weltStand(), o = {}) => M.basisLesen(st, { heute: H, profil: "chefin", ...o });
+const basis = (st = weltStand(), o = {}) => M.basisLesen(st, { heute: H, profil: "chefin", leser: LESER, ...o });
 const kurz = (r) => r.zeilen.map((z) => [z.wo, z.vorher, z.nachher, z.weg.join("+"), z.ersatz.join("+"), z.fehlt.join("+")]);
 const person = (k) => M.ereignis("person", P[k]);
 const auftrag = (tag, von, bis, posten, fahrzeug = false) => M.ereignis("auftrag", `${tag}|${von}|${JSON.stringify(posten)}`, { tag, uhr: { von, bis }, posten, fahrzeug });
@@ -162,7 +162,7 @@ describe("④ ⑤ ⑥ même vérité que l'app, rien d'écrit, rien d'inventé",
   it("sources absentes : « nicht gelesen », jamais une liste vide qui ferait croire à zéro", () => {
     const st = weltStand(); delete st.fuhrpark; delete st.unterkuenfte; st.qualis = null; const b = basis(st);
     for (const art of ["fahrzeug", "bett", "nachweis"]) { const a = M.auswahl(b, art); expect(a.gelesen, art).toBe(false); expect(a.grund, art).toMatch(/nicht gelesen/); }
-    for (const s of [null, {}, { weeks: [] }]) expect(M.basisLesen(s, { heute: H }).gelesen).toBe(false);
+    for (const s of [null, {}, { weeks: [] }]) expect(M.basisLesen(s, { heute: H, leser: LESER }).gelesen).toBe(false);
   });
   it("mercredi 10:00 : les nuits du mardi sont passées, elles ne sont ni proposées ni jouées", () => {
     const b = basis(weltStand(), { heute: "2026-12-16", jetzt: berlinMinuten("2026-12-16", "10:00") });
@@ -177,13 +177,13 @@ describe("④ ⑤ ⑥ même vérité que l'app, rien d'écrit, rien d'inventé",
     const mi = basis(st, { montag: "2026-12-21" }); expect(mi.von).toBe("2026-12-21"); expect(mi.wochen.length).toBe(2); expect(basis(st).von).toBe("2026-12-14");
   });
   it("une double affectation déjà dans le plan ne bloque plus le calcul : elle est dite", () => {
-    const b = M.basisLesen(echtStand(), { heute: "2026-12-14", profil: "chefin" }), r = M.durchspielen(b, [M.ereignis("person", "e05")]);
+    const b = M.basisLesen(echtStand(), { heute: "2026-12-14", profil: "chefin", leser: LESER }), r = M.durchspielen(b, [M.ereignis("person", "e05")]);
     expect(r.fehler).toBeUndefined(); expect(r.hinweise.join()).toMatch(/doppelt eingeteilt/);
   });
 });
 
 describe("⑦ l'écran", () => {
-  const html = (o = {}) => renderToStaticMarkup(createElement(WennEins, { stand: weltStand(), heute: H, jetzt: berlinMinuten(H), profil: "chefin", ...o }));
+  const html = (o = {}) => renderToStaticMarkup(createElement(WennEins, { stand: weltStand(), heute: H, jetzt: berlinMinuten(H), profil: "chefin", leser: LESER, ...o }));
   const ohneCss = (h) => h.replace(/<style>[\s\S]*?<\/style>/, "");
   it("7 questions d'abord, aucun résultat avant un événement", () => {
     const h = html(); expect((h.match(/data-we-frage=/g) || []).length).toBe(7);
@@ -229,5 +229,29 @@ describe("⑧ la ville", () => {
     const p = lies("docs/planspiel-1215/plan/p1b-app.js");
     expect(p).toContain("A.wennSim && A.wennSim.liste ? A.wennSim.liste(r) : r;");
     expect(lies("src/modules/planspiel1215/host/planspiel.gen.js")).toContain("A.wennSim.liste(r) : r;");
+  });
+});
+
+describe("⑨ les droits : le filtre de la V2 (anschluss/sicht.js), le même que Lage et Wochenplan", () => {
+  it("sans droit « plan » ou sans lecteur : rien n'est calculé, l'écran dit pourquoi", () => {
+    for (const leser of [null, undefined, leserMit(["plan"])]) expect(M.basisLesen(weltStand(), { heute: H, leser }).gelesen).toBe(false);
+    const h = renderToStaticMarkup(createElement(WennEins, { stand: weltStand(), heute: H, jetzt: berlinMinuten(H), profil: "teamleiter", leser: leserMit(["plan"]) }));
+    expect(h).toContain("Keine Berechtigung für den Wochenplan"); expect(h).not.toContain("Nord"); expect(h).not.toContain("data-we-frage");
+  });
+  it("sans Fuhrpark, Unterkunft ou Verwaltung : la question est fermée et le détail ne sort pas", () => {
+    const b = basis(weltStand(), { leser: leserMit(["fuhrpark", "unterkunft", "verwaltung", "personalakte"]) });
+    expect(M.auswahl(b, "fahrzeug")).toEqual({ gelesen: false, grund: "Fuhrpark: keine Berechtigung.", eintraege: [] });
+    expect(M.auswahl(b, "bett").grund).toBe("Unterkünfte: keine Berechtigung."); expect(M.auswahl(b, "nachweis").grund).toBe("Qualifikationen: keine Berechtigung.");
+    expect(M.auftragVorgaben(b).fahrzeugZu).toBe("Fuhrpark: keine Berechtigung.");
+    // le manque d'un véhicule reste compté (l'état est le même), son détail non
+    const st = weltStand(); st.fuhrpark = { ...st.fuhrpark, fahrzeuge: [] };
+    const r = M.durchspielen(basis(st, { leser: leserMit(["fuhrpark"]) }), [M.ereignis("person", P.SA2)]), s = r.zeilen.find((z) => z.wo === "Süd");
+    expect(JSON.stringify(s.fehlt)).not.toMatch(/XX-|Sitz|Schein/);
+  });
+  it("un chantier caché (concept:v2_sicht_baustelle_1220) n'est ni proposé ni montré, mais il est compté et on le dit", () => {
+    const b = basis(); b.sichtbar = (o) => o !== "Süd"; b.gezeigt = b.offeneBedarfe.filter((x) => b.sichtbar(x.baustelle)); b.wahl = null;
+    expect(M.auswahl(b, "baustelle").eintraege.map((x) => x.name)).toEqual(["Nord", "Ost", "West"]);
+    const r = M.durchspielen(b, [M.ereignis("person", P.SA2)]);
+    expect(JSON.stringify(r)).not.toContain("Süd"); expect(r.vorher.stunden).toBe("40 Std."); expect(r.hinweise.join(" ")).toContain("mitgerechnet, aber nicht gezeigt");
   });
 });

@@ -10,6 +10,8 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
+import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
+import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHintergrund.js";
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
@@ -95,7 +97,7 @@ function Auftrag({ b, schalten }) {
   const zeit = M.UHRZEITEN.find((u) => u.id === uhr), posten = v.funktionen.filter((f) => n[f.id] > 0).map((f) => ({ funktion: f.id, anzahl: n[f.id] }));
   if (!v.tage.length) return <p>In dieser Woche ist kein Tag mehr offen.</p>;
   if (!v.funktionen.length) return <p>{`Funktionen dieser Woche: ${NG}.`}</p>;
-  const a = tag ? { tag, uhr: { von: zeit.von, bis: zeit.bis }, posten, fahrzeug: fz } : null, zuSpaet = a && !M.auftragMoeglich(b, a), fahrzeugGelesen = Array.isArray(b.stand.fuhrpark && b.stand.fuhrpark.fahrzeuge);
+  const a = tag ? { tag, uhr: { von: zeit.von, bis: zeit.bis }, posten, fahrzeug: fz } : null, zuSpaet = a && !M.auftragMoeglich(b, a), fahrzeugGelesen = !v.fahrzeugZu;
   const setze = (id, d) => setN((x) => ({ ...x, [id]: Math.max(0, Math.min(POSTEN_MAX, (x[id] || 0) + d)) }));
   const fertig = () => { schalten(M.ereignis("auftrag", `${tag}|${uhr}|${posten.map((p) => `${p.anzahl}x${p.funktion}`).join("+")}|${fz ? 1 : 0}`, a)); setTag(null); setN({}); setFz(false); };
   return (
@@ -104,7 +106,7 @@ function Auftrag({ b, schalten }) {
       <div className="we-gruppe" role="group" aria-label="Uhrzeit"><p>Uhrzeit</p><div className="we-reihe">{M.UHRZEITEN.map((u) => <button key={u.id} type="button" className="we-k" aria-pressed={uhr === u.id} onClick={() => setUhr(u.id)}>{u.text}</button>)}</div></div>
       <div className="we-gruppe" role="group" aria-label="Posten"><p>Posten (Funktionen dieser Woche)</p>
         {v.funktionen.map((f) => <div key={f.id} className="we-posten"><span>{f.name}</span><button type="button" className="we-k" aria-label={`${f.name}: einer weniger`} disabled={!n[f.id]} onClick={() => setze(f.id, -1)}>−</button><b>{n[f.id] || 0}</b><button type="button" className="we-k" aria-label={`${f.name}: einer mehr`} onClick={() => setze(f.id, 1)}>+</button></div>)}</div>
-      {fahrzeugGelesen ? <button type="button" className="we-z" aria-pressed={fz} onClick={() => setFz(!fz)}><span>Das Team braucht ein Fahrzeug</span></button> : <p>{`Fuhrpark: ${NG}. Der Auftrag wird ohne Fahrzeug gerechnet.`}</p>}
+      {fahrzeugGelesen ? <button type="button" className="we-z" aria-pressed={fz} onClick={() => setFz(!fz)}><span>Das Team braucht ein Fahrzeug</span></button> : <p>{`${v.fahrzeugZu} Der Auftrag wird ohne Fahrzeug gerechnet.`}</p>}
       {zuSpaet ? <p>Diese Uhrzeit ist an dem Tag schon vorbei.</p> : null}
       <button type="button" className="we-haupt" disabled={!a || !posten.length || zuSpaet} onClick={fertig}>Auftrag dazunehmen</button>
     </>
@@ -154,22 +156,23 @@ function Ergebnis({ r, namen, rechnet }) {
 
 const imHintergrund = (welt) => (laufWorkerAn() ? gesamtImHintergrund(welt) : new Promise((ok) => setTimeout(ok, 0)).then(() => gesamtPruefen(welt)));
 /** La base, gardée tant que l'état de l'app, le jour et le quart d'heure sont les mêmes. */
-function basisVon(merk, st, tag, profil, jetzt) {
-  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null], alt = merk.basis;
+function basisVon(merk, st, tag, profil, jetzt, leser) {
+  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser], alt = merk.basis;
   if (alt && alt.k.every((x, i) => x === k[i])) return alt.b;
-  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null });
+  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser });
   merk.basis = { k, b };
   return b;
 }
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
+  useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
   const uhr = jetzt === undefined ? minuteJetzt() : jetzt;
   const [, setMontag0] = useState(merk.montag || null), setMontag = (m) => { merk.montag = m; setMontag0(m); };
-  const b = basisVon(merk, st, tag, profil, uhr);
+  const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser);
   const [frage, setFrage0] = useState(merk.frage || null), [E0, setE0] = useState(merk.ereignisse || []);
   const E = useMemo(() => (b.gelesen ? M.nochGueltig(b, E0) : []), [b, E0]);
   const sig = schluessel(E);
@@ -186,7 +189,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const marken = useMemo(() => stadtMarkenEins(aktuell ? r : null, projekte()), [r, aktuell]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { lauf.current += 1; markieren(null); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
-  if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p>{`Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
+  if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p data-we-zu="">{b.verweigert ? b.verweigert : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
   const F = M.FRAGEN.find((f) => f.id === frage) || null, namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
   return (
     <div className="we" data-wenn-eins="" data-gelesen="1">

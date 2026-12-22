@@ -25,6 +25,9 @@ donc la question de `planspiel:baustelle_weg_1222`), qu'elles soient AN ou AUS.
 - Seules les Schichten qui n'ont pas commencé sont jouées ; choix de la semaine s'il y en a plusieurs.
 - Ville : étiquettes en mots sur l'Einsatzleitung, les profils concernés et les Projekte der Woche.
 - La liste dessous ne montre plus les Hebel dont l'effet n'est pas calculé, ni « Machbarkeit … wird hier nicht durchgespielt ».
+- Droits : le filtre de la V2 (`anschluss/sicht.js`), le même que Lage et Wochenplan. Sans droit « plan » : rien n'est calculé, l'écran
+  dit pourquoi ; sans Fuhrpark, Unterkunft ou Verwaltung : la question correspondante reste fermée ; un chantier caché n'est ni proposé
+  ni montré (il est compté, et c'est dit). Lecteur inscrit dans `LAUF_LESER`.
 - Rien n'est écrit ; la copie n'entre pas dans le cache de `lauf`. Source non lue : « nicht gelesen », la question reste fermée.
 
 ## Limites (dites)

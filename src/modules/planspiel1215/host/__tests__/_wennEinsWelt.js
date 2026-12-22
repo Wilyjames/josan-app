@@ -31,3 +31,7 @@ export function weltStand(extra = {}) {
     ...extra,
   };
 }
+
+/** Un lecteur qui a tous les droits de la V2 (forme de anschluss/sicht.js `leserAus`) ; `ohne` : les domaines fermés. */
+export const leserMit = (ohne = []) => Object.freeze({ profil: "chefin", gelesen: true, darf: Object.freeze(Object.fromEntries(["plan", "antraege", "verwaltung", "personalakte", "fuhrpark", "unterkunft", "material"].map((d) => [d, !ohne.includes(d)]))) });
+export const LESER = leserMit();
