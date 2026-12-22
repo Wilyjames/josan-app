@@ -18,7 +18,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   });
   it("absent, refus, deux Schichten en même temps : dits un par un, sans motif", () => {
     const o = S(2, 3);
-    expect(bed(o, "anwesend")).toMatchObject({ zustand: "blockiert", name: "Verfügbar: Cem Celik abwesend" });
+    expect(bed(o, "anwesend")).toMatchObject({ zustand: "blockiert", name: "Abwesend: Cem Celik" });
     expect(bed(o, "bestaetigt").name).toBe("Bestätigt: Cem Celik hat abgelehnt");
     expect(bed(o, "doppelt").name).toBe("Doppelt eingeteilt: Bert Beispiel, gleichzeitig auf Gleis Nord");
     expect(gesten(o)).toEqual(["ersatz"]);
