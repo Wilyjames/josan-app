@@ -33,19 +33,19 @@ export const LETZTE = 6;   // les dernières fois, dites dans la fiche
 function objektVon(k, raum, l, jetzt, vielen) {
   const s = l[0], n = l.length, rot = s.art === "steckt" || s.art === "fehler" || s.gebremst;
   const faelle = new Set(l.map((x) => x.fall)).size, geprueft = l.filter((x) => x.ergebnis && x.ergebnis.geprueft).length, nachJa = l.filter((x) => x.nachJa).length;
-  const kurz = s.art === "wartet" ? (s.bis != null && s.bis > jetzt ? `noch ${dauerDe(s.bis - jetzt)}` : "Frist vorbei") : s.art === "getan" ? (s.ergebnis.offen ? "Ergebnis steht aus" : geprueft === n ? "nachgewiesen" : "ausgeführt") : s.grund.replace(/\.$/, "");
+  const kurz = s.art === "wartet" ? (!s.vorbei && s.bis != null ? `noch ${dauerDe(s.bis - jetzt)}` : s.vorbei ? "Frist vorbei" : "Frist nicht gelesen") : s.art === "getan" ? (s.ergebnis.offen ? "Ergebnis steht aus" : geprueft === n ? "nachgewiesen" : "ausgeführt") : s.grund.replace(/\.$/, "");
   const was = `${s.was}${s.schritt ? `, ${s.schritt}` : ""}`;
   return { id: k, art: "ablauf", name: `${s.name}, ${RAEUME.find((r) => r.id === raum).name}: ${s.was}`, schild: s.name, titel: s.name, stufe: raum, zustand: rot ? "blockiert" : s.art === "getan" && !s.ergebnis.offen ? "ok" : MENSCH.has(s.art) ? "ohne" : "offen",
-    grund: s.art === "getan" ? null : s.grund || (s.art === "wartet" ? `Einspruch ${s.bis == null ? "nicht mehr möglich" : `bis ${zeitDe(s.bis)}`}` : null), kurz: `${n > 1 ? `${mal(n)} · ` : ""}${kurz}`,
+    grund: s.art === "getan" ? null : s.grund || (s.art === "wartet" ? s.bis == null ? "Ende der Frist nicht gelesen" : `Einspruch bis ${zeitDe(s.bis)}` : null), kurz: `${n > 1 ? `${mal(n)} · ` : ""}${kurz}`,
     unter: `${was}${n > 1 ? `, ${mal(n)}${faelle < n ? ` in ${mehrzahl(faelle, "Fall", "Fällen")}` : ""}` : ""}`, verantwortlich: null, frist: s.bis == null ? null : zeitDe(s.bis), stunden: null, links: vielen.filter((x) => x !== k), bedingungen: [],
     punkte: rot || s.art === "offen" ? [{ id: "grund", titel: s.grund.replace(/\.$/, ""), schwere: rot ? "blockiert" : "offen" }] : [], weg: s.weg,
     fragen: [
-      { frage: "Was hat er getan?", antwort: [s.art === "getan" ? `${was}: ${mal(n)} ausgeführt${nachJa ? `, davon ${nachJa} nach einem Ja` : ""}.` : s.art === "offen" ? `Nur vorgeschlagen: ${was}.` : s.art === "wartet" ? `Vorbereitet: ${was}. Noch nichts ausgeführt.` : s.art === "abgelehnt" ? `Nur vorgeschlagen: ${was}. ${s.grund}. Nichts wurde ausgeführt.` : s.art === "korrigiert" ? `${was}. ${s.grund}.` : `Versucht: ${was}. Nicht ausgeführt.`] },
+      { frage: "Was hat er getan?", antwort: [s.art === "getan" ? `${was}: ${mal(n)} ausgeführt${nachJa ? `, davon ${nachJa} nach einem Ja` : ""}.` : s.art === "offen" ? `Nur vorgeschlagen: ${was}.` : s.art === "wartet" ? `Vorbereitet: ${was}. Noch nichts ausgeführt.${s.vorbei ? " Widersprechen geht nicht mehr." : ""}` : s.art === "abgelehnt" ? `Nur vorgeschlagen: ${was}. ${s.grund}. Nichts wurde ausgeführt.` : s.art === "korrigiert" ? `${was}. ${s.grund}.` : `Versucht: ${was}. Nicht ausgeführt.`] },
       { frage: "Warum?", antwort: s.warum },
       { frage: "Mit welchem Ergebnis?", antwort: s.ergebnis ? [`${s.ergebnis.wort}.`, ...(n > 1 ? [`${geprueft} von ${n} mit Nachweis.`] : [])] : s.art === "getan" ? ["nicht gelesen"] : s.art === "steckt" || s.art === "fehler" ? [s.grund.replace(/\.?$/, ".")] : ["Noch keines."] },
       { frage: n > LETZTE ? `Die letzten ${LETZTE} von ${n} Malen` : "Wann?", antwort: l.slice(0, LETZTE).map((x) => `${x.zeit == null ? "Zeit nicht gelesen" : zeitDe(x.zeit)}: ${x.ergebnis ? x.ergebnis.wort : x.grund ? x.grund.replace(/\.$/, "") : "wartet"}`) },
     ],
-    gesten: [s.art === "offen" || s.art === "wartet" ? { id: "entscheiden", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Zwilling“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
+    gesten: [s.art === "offen" || (s.art === "wartet" && !s.vorbei) ? { id: "entscheiden", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Zwilling“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
 }
 
 const wort = (n) => STUFE_WORT[n] || "nicht gelesen";

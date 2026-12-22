@@ -89,15 +89,17 @@ export function laufModell(q = {}, { jetzt } = {}) {
 
   // propose, attend un Ja, attend la fin du délai d'Einspruch : les gestes ouverts du Netz (Leitung lue, sinon son Verlauf)
   const offenNetz = (offeneNetz(q) || { liste: [] }).liste;
-  const schlaegtVor = [], einspruch = [];
+  // `einspruch` : la Frist court ENCORE (fin strictement à venir ; à la fin exacte le serveur la tient pour passée) ; `vorbei` : passée ou non lue, pas encore exécuté
+  const schlaegtVor = [], einspruch = [], vorbei = [], legen = (x) => (x.rest ? einspruch : vorbei).push(x);
   const frist = (z) => ({ bis: z, bisText: z == null ? NICHT_GELESEN : zeitDe(z), rest: z == null ? null : z > jetzt ? dauerDe(z - jetzt) : null, abgelaufen: z == null ? null : z <= jetzt });
   for (const a of offenNetz) {
     if (a.zustand === "vorgeschlagen") schlaegtVor.push(ausNetz(a, zeitMs(a.erstellt_am), { braucht: "dein Ja", schutz: txt(a.schutz) ? schutzWort(a.schutz) : null }));
-    if (a.zustand === "wartet") einspruch.push(ausNetz(a, zeitMs(a.erstellt_am), frist(zeitMs(a.faellig_ab))));
+    if (a.zustand === "wartet") legen(ausNetz(a, zeitMs(a.erstellt_am), frist(zeitMs(a.faellig_ab))));
   }
   for (const a of mein) {
     if (a.status === "vorschlag" || a.status === "wartet_ja") schlaegtVor.push(ausAuftrag(a, zeitMs(a.erstellt_am), { braucht: a.status === "vorschlag" ? "deine Auswahl" : "dein Ja", schutz: null }));
-    if (a.status === "einspruch_frist") einspruch.push(ausAuftrag(a, zeitMs(a.erstellt_am), frist(zeitMs(a.einspruch_bis))));
+    if (a.status === "einspruch_frist") legen(ausAuftrag(a, zeitMs(a.erstellt_am), frist(zeitMs(a.einspruch_bis))));
+    if (a.status === "faellig") vorbei.push(ausAuftrag(a, zeitMs(a.erstellt_am), { ...frist(zeitMs(a.einspruch_bis)), rest: null, abgelaufen: true }));
   }
 
   // freiné : les 7 derniers jours, regroupé par Ablauf et par raison
@@ -126,6 +128,7 @@ export function laufModell(q = {}, { jetzt } = {}) {
     getan: eineQuelle ? getan.sort(neu) : null,
     schlaegtVor: offenQuelle ? schlaegtVor.sort(neu) : null,
     einspruch: offenQuelle ? einspruch.sort((a, b) => (a.bis ?? Infinity) - (b.bis ?? Infinity) || a.id.localeCompare(b.id)) : null,
+    vorbei: offenQuelle ? vorbei.sort((a, b) => (a.bis ?? Infinity) - (b.bis ?? Infinity) || a.id.localeCompare(b.id)) : null,
     gebremst: eineQuelle ? gebremst : null,
     lohnManuell: A ? lohn : null, unvollstaendig: nichtGelesen.length > 0, nichtGelesen,
     fenster: { getanStunden: TAG / STUNDE, gebremstTage: GEBREMST_TAGE },

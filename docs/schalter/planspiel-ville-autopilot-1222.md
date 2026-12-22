@@ -20,6 +20,7 @@
 - une action suspendue par le serveur (`zwilling:aussetzen_1222`) est dite, expliquée et reprise à la main par la Geschäftsführung ;
 - une proposition refusée n'est pas une correction : elle est comptée à part ;
 - ce qui attend un Ja vient de la même liste que la pièce « Vorschläge » du Zwilling (`motor/lauf.js`, `offeneNetz`), sans la paie ;
+- une Einspruchsfrist passée (à la fin exacte aussi, comme au serveur) n'est plus comptée « Einspruch möglich » : « Frist vorbei, noch nicht ausgeführt », partout ; une Frist qui finit pendant qu'on regarde est recomptée à cet instant ;
 - quatre nombres (AU-3.5) : abouti, en attente, corrigé, bloqué, séparés des heures ; un clic donne la règle, l'historique et les exceptions. `zahlen.js` (`zahlenAus`) les donne aussi à d'autres lieux ;
 - « Der Zwilling macht gerade » (AU-5.14) : ce qui part bientôt, la preuve attendue, de qui, et la prochaine relance ;
 - chaque niveau expliqué (AU-9.8) : une phrase, exemples, temps pour s'opposer, limites, dernière erreur, corrections, arrêt.

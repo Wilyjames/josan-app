@@ -116,6 +116,8 @@ export function spurenVon(q = {}, { jetzt, bereich = null } = {}) {
     if (istLohnAuftrag(a)) { lohn += 1; continue; }
     alle.push(auftragSpur(a, q));
   }
+  // la Frist est passée (à la fin exacte aussi, comme au serveur) : plus d'Einspruch, pas encore exécuté
+  for (const s of alle) if (s.art === "wartet" && (s.faellig || (s.bis != null && s.bis <= jetzt))) { s.vorbei = true; s.grund = "Frist vorbei, noch nicht ausgeführt"; s.weg = s.weg.map((w) => (w.name === "Einspruch" ? { ...w, text: s.bis == null ? "Frist ist vorbei" : `war möglich bis ${zeitDe(s.bis)}`, zustand: "ja" } : w.name === "Ausführung" ? { ...w, text: "noch nicht geschehen" } : w)); }
   const spuren = alle.filter((s) => (bereich == null || s.bereich === bereich) && (LAUFEND.has(s.art) || (s.zeit != null && s.zeit <= jetzt && jetzt - s.zeit <= TAGE * TAG)))
     .sort((a, b) => (b.zeit ?? 0) - (a.zeit ?? 0) || a.id.localeCompare(b.id));   // garde:null-ok tri seulement
   return { spuren, lohn, gekuerzt: !!A && A.length >= HOECHSTENS_AUFTRAEGE, nichtGelesen };

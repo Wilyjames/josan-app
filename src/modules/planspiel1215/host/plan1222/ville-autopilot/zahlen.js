@@ -10,7 +10,7 @@ import { spurenVon, TAGE } from "./spuren.js";
 
 export const ZAHLEN = Object.freeze([
   { k: "abgeschlossen", name: "Abgeschlossen", regel: "Er hat es ausgeführt, und das Ergebnis liegt vor.", leer: "Noch nichts abgeschlossen." },
-  { k: "wartet", name: "Wartet", regel: "Er braucht ein Ja, die Zeit zum Widersprechen läuft, oder das Ergebnis steht noch aus.", leer: "Nichts wartet." },
+  { k: "wartet", name: "Wartet", regel: "Er braucht ein Ja, die Zeit zum Widersprechen läuft oder ist gerade vorbei, oder das Ergebnis steht noch aus.", leer: "Nichts wartet." },
   { k: "korrigiert", name: "Korrigiert", regel: "Ein Mensch hat widersprochen oder es zurückgenommen.", leer: "Nichts wurde korrigiert." },
   { k: "blockiert", name: "Blockiert", regel: "Er hat es versucht, und es ging nicht. Es zählt nicht als erledigt.", leer: "Nichts ist blockiert." },
 ]);
