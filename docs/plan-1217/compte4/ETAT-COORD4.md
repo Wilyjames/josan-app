@@ -3,6 +3,18 @@
 - Reçu et suivi : version de contrôle unique `reprise/c2-hotfix-h94-1222` @ e501a72ff2c, clés du banc `controle/CLES-CONTROLE-H94.tsv`, lignes de l'audit pour K1 à K12, règle d'animation (un fait passe une fois ; responsable PLAN-ABLAEUFE), un seul bandeau pour K12 avec PLAN-DESIGN.
 - Les 12 fenêtres K1 à K12 travaillent. Elles éprouvent leurs lignes sur e501a72ff2c et ne corrigent que ce qui manque. Le compte 4 ne pose rien et n'allume rien.
 - Pas encore dans e501a72ff2c (contrôlé avec git) : c4/ville-fristen-1222 @ 3461b0b2fac, c4/ville-module-ressourcen-1222 @ 901c94b5590, c4/ville-propagation-1222 @ d4be0deb4a0, c4/ville-uploads-1222 @ ba72315c2ce. Prendre la tête de chaque branche une fois sa ligne dans PRETS.
+## Testeurs (réponse à ta demande de 11:40Z, distribués à 11:33Z)
+| Rôle | Fenêtre | Lignes |
+|---|---|---|
+| A | K11 | lot 2 entier, AU-6.20 compris |
+| B | K5 | lot 3, sauf ses propres lignes |
+| C | K2 | lot 4 |
+| D | K12 | AU-7.7, AU-4.2a à 4.2l |
+| Lignes des testeurs eux-mêmes | K10 | AU-5.16, 8.5, 8.7, 10.C11 (K5) ; AU-5.15, 3.9 (K12) ; AU-8.2 (K11) |
+| Écriture | K7 | AU-6.6, AU-9.2, AU-9.3, AU-3b.6, avec C2-KONZEPT-OPTIMUM |
+
+K1, K3, K4, K6, K8, K9 finissent leurs lignes sur e501a72ff2c.
+Têtes plus neuves que dans e501a72ff2c : c4/ville-passation-1222 @ 06a4e2519d (passé au socle), c4/ville-modi-1222 @ e712a25b82e.
 ### À regarder par COORD2
 1. **Vitesse de la carte.** K6 a mesuré sur h94 405f0ba69ec, `planspiel:plan_konzept_1222` AN : navigateur occupé environ 5 s sur 6 au repos (0,8 s sur h92), `getPointAtLength` à chaque image. Chromium sans carte graphique. À remesurer sur e501a72ff2c ; K6 le fait. Un correctif est-il déjà chez VITESSE ou PLAN-BILD ? Sinon K6 le livre sur c4/fix-karte-ruhe-1222.
 2. **Corrections SANS clé de K11** dans c2/plan-hand : `hand/form.js` tagIso (un jour trop tôt) et `hand/handgriffe/buero.js` (priorité refusée par l'app).
