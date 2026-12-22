@@ -63,8 +63,10 @@ export function wochenWahl(stand, { ab } = {}) {
 }
 /** Le chantier est-il visible pour ce lecteur (concept:v2_sicht_baustelle_1220 ; sans elle : toujours) ? */
 const ortSichtbar = (L) => { const m = new Map(); return (ort) => { if (!m.has(ort)) { const v = verdiktFuerLeser({ id: "ort", baustelle: ort, gruende: [], fehlend: [], zeile: "" }, L); m.set(ort, !!v && !v.verborgen); } return m.get(ort); }; };
+/** P5 (R45) : « die anderen arbeiten weiter » — chaque poste compte seul (`teilbar` du moteur) ; sur une copie des listes. */
+const teilbarMachen = (l) => ({ welt: { ...l.welt, engagements: l.welt.engagements.map((e) => ({ ...e, teilbar: true })) }, a: { ...l.a, eingabe: { ...l.a.eingabe, bedarfe: liste(l.a.eingabe.bedarfe).map((e) => ({ ...e, teilbar: true })) } } });
 /** L'état déposé par l'app → la base de la Probe. `leser` : sicht.js `aktuellerLeser()` ; absent → refusé. `jetzt` : minute epoch ; absent → le début de `heute`. */
-export function basisLesen(stand, { heute = "", jetzt = null, profil = null, selbst = null, montag = null, leser = null } = {}) {
+export function basisLesen(stand, { heute = "", jetzt = null, profil = null, selbst = null, montag = null, leser = null, teilbar = false } = {}) {
   if (!(leser && leser.darf && leser.darf.plan)) return { gelesen: false, verweigert: verweigertText(leser) };
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
   //  La semaine : celle qu'on a choisie, sinon celle que l'app montre ; si elle est finie, la première où il reste des Schichten.
@@ -76,8 +78,9 @@ export function basisLesen(stand, { heute = "", jetzt = null, profil = null, sel
   const w = v.hit ? v.hit.wert : v;
   if (!w || !w.a || !w.a.eingabe || !w.von) return { gelesen: false };
   const l = { a: w.a, von: w.von, bis: w.bis, gelesen: true, pruef: w.pruef, welt: w.welt, v1: null, g: v.hit ? v.hit.wert.g : null };
+  if (teilbar) Object.assign(l, teilbarMachen(l), { g: null });   // P5 (R45) : une AUTRE hypothèse, donc un autre « vorher » ; jamais le résultat déjà calculé
   const ab = jetztAb || berlinMinuten(w.von, "00:00");
-  const b = { gelesen: true, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
+  const b = { gelesen: true, teilbar, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
   b.bedarfe = liste(l.a.eingabe.bedarfe).filter((x) => { const t = berlinTeile(x.segment.von).tag; return t >= b.von && t <= b.bis; });
   b.offeneBedarfe = b.bedarfe.filter((x) => x.segment.von >= ab);
   b.gezeigt = b.offeneBedarfe.filter((x) => b.sichtbar(x.baustelle));   // ce que ce lecteur peut choisir et lire ; le calcul prend tout
@@ -144,8 +147,10 @@ export function auftragVorgaben(b) {
   const fahrzeugZu = !b.leser.darf.fuhrpark ? "Fuhrpark: keine Berechtigung." : !Array.isArray(b.stand.fuhrpark && b.stand.fuhrpark.fahrzeuge) ? `Fuhrpark: ${NG}.` : null;
   return { tage, funktionen: f.map((id) => ({ id, name: funktionText(id) })), fahrzeugZu };
 }
-/** L'Auftrag commence-t-il après `jetzt` ? */
-export const auftragMoeglich = (b, a) => { try { return schichtSegment(a.tag, a.uhr.von, a.uhr.bis).von >= b.ab; } catch { return false; } };
+/** Les jours d'un Auftrag (P5 : plusieurs ; avant : un seul). */
+export const auftragTage = (e) => (Array.isArray(e.tage) && e.tage.length ? e.tage : [e.tag]);
+/** L'Auftrag commence-t-il après `jetzt`, chaque jour ? */
+export const auftragMoeglich = (b, a) => { try { return auftragTage(a).every((t) => schichtSegment(t, a.uhr.von, a.uhr.bis).von >= b.ab); } catch { return false; } };
 
 /** Les pièces qui prouvent aujourd'hui `funktion` pour la personne : titres du registre et Prüfungen du dossier (juges de la maison). */
 function nachweiseVon(b, rid, funktion) {
@@ -163,7 +168,7 @@ function nachweiseVon(b, rid, funktion) {
 const zahlWort = (n, f) => `${n} × ${funktionText(f)}`;
 /** Le nom lisible d'un événement (jamais un id). */
 export function ereignisText(b, e) {
-  if (e.art === "auftrag") return `Neuer Auftrag: ${tagText(e.tag)}, ${e.uhr.von}–${e.uhr.bis} Uhr, ${e.posten.map((p) => zahlWort(p.anzahl, p.funktion)).join(", ")}${e.fahrzeug ? ", mit Fahrzeug" : ""}`;
+  if (e.art === "auftrag") return `Neuer Auftrag${e.ort ? ` für ${e.ort}` : ""}: ${auftragTage(e).map(tagText).join(", ")}, ${e.uhr.von}–${e.uhr.bis} Uhr, ${e.posten.map((p) => zahlWort(p.anzahl, p.funktion)).join(", ")}${e.fahrzeug ? ", mit Fahrzeug" : ""}`;
   if (e.art === "frist") return `Ersatz braucht ${e.ref} Std. Vorlauf (deine Annahme)`;
   const x = auswahl(b, e.art).eintraege.find((y) => y.id === e.ref), n = x ? x.name : NG;
   return { person: `${n} fällt aus`, fahrzeug: `${n} fällt weg`, baustelle: `${n} fällt weg`, nachweis: `${n}: Nachweis läuft ab`, bett: `Unterkunft ${n} fällt weg` }[e.art] || n;
@@ -194,12 +199,13 @@ export function kopieMit(b, ereignisse, eingriff = null) {
       ...(Array.isArray(b.stand.maDokumente) ? { maDokumente: b.stand.maDokumente.map((x) => (d.has(x) ? { ...x, ablaufAm: gestern } : x)) } : {}) };
     const v = laufVorbereiten(stand, { heute: b.heute });
     quelle = v.hit ? v.hit.wert : v;
+    if (b.teilbar) quelle = { ...quelle, ...teilbarMachen(quelle) };
   }
   const offen = new Map(b.offeneBedarfe.map((x) => [x.engagementId, x]));
   const personen = new Set(je("person").map((e) => e.ref)), wagen = new Set(je("fahrzeug").map((e) => e.ref)), haeuser = new Set(je("bett").map((e) => e.ref)), orte = new Set(je("baustelle").map((e) => e.ref));
   const weg = new Set([...offen.values()].filter((x) => orte.has(x.baustelle) || absagen.has(x.engagementId)).map((x) => x.engagementId));
-  const neu = je("auftrag").map((e, i) => ({ engagementId: `wenn-neu|${i}|0`, baustelle: `Neuer Auftrag${je("auftrag").length > 1 ? ` ${i + 1}` : ""}`, segment: { ...schichtSegment(e.tag, e.uhr.von, e.uhr.bis) },
-    posten: e.posten.map((p) => ({ funktion: p.funktion, anzahl: p.anzahl, pflicht: true })), ...(e.fahrzeug && quelle.welt.fahrzeug ? { fahrzeug: {} } : {}), _ereignis: e.id }));
+  const neu = je("auftrag").flatMap((e, i) => auftragTage(e).map((tag, d) => ({ engagementId: `wenn-neu|${i}|${d}`, baustelle: e.ort || `Neuer Auftrag${je("auftrag").length > 1 ? ` ${i + 1}` : ""}`, segment: { ...schichtSegment(tag, e.uhr.von, e.uhr.bis) }, ...(b.teilbar ? { teilbar: true } : {}),
+    posten: e.posten.map((p) => ({ funktion: p.funktion, anzahl: p.anzahl, pflicht: true })), ...(e.fahrzeug && quelle.welt.fahrzeug ? { fahrzeug: {} } : {}), _ereignis: e.id })));
   for (const n of neu) if (absagen.has(n.engagementId)) weg.add(n.engagementId);
   const ende = tagSegment(plusTage(b.bis, 2)).bis;
   const welt = variante(quelle.welt, { ohneEngagements: [...weg], plusEngagements: neu.filter((n) => !weg.has(n.engagementId)), plusRessourcen: liste(X.verstaerkung), aendern(w) {
@@ -267,6 +273,11 @@ function auswerten(b, E, k, g, planWeg) {
   const team = (G, id) => G.personal.zuteilungen.filter((z) => z.engagementId === id);
   const wagen = (G, id) => { const z = G.fahrzeug ? G.fahrzeug.zuteilungen.find((y) => y.engagementId === id) : null; return z ? z.ressourceId : null; };
   const frist = E.find((e) => e.art === "frist") || null, jeArt = (art) => E.filter((e) => e.art === art);
+  //  Les heures qu'une Schicht impossible perd : toutes (équipe indivisible) ; P5, « die anderen arbeiten weiter » : seulement les postes vides, si rien d'autre ne manque.
+  const ausfallMinuten = (L, x) => {
+    const voll = minutenVon(x), je = b.teilbar && L.g.jeEngagement.find((y) => y.engagementId === x.engagementId); if (!je || je.blockiert.some((d) => d !== "personal")) return voll;
+    const n = liste(je.luecken).filter((f) => f.domaene === "personal").reduce((s, f) => s + (Number(f.anzahl) || 0), 0); return n ? Math.min(voll, n * (x.segment.bis - x.segment.von)) : voll;
+  };
   const zeilen = [], roh = { g, k, je: new Map() };
   const alle = [...b.gezeigt, ...k.neu], verdeckt = b.offeneBedarfe.length - b.gezeigt.length;
   for (const x of alle) {
@@ -304,7 +315,7 @@ function auswerten(b, E, k, g, planWeg) {
     roh.je.set(id, { segment: x.segment, weg, ersatz: zeigtErsatz || nachher !== grund.vorher ? ersatzIds : [], wechselt, frei: [] });
     zeilen.push({ ...grund, nachher, weg: weg.map((r) => nameVon(b, r)), ...(wechselt.length ? { wechselt: wechselt.map((r) => nameVon(b, r)) } : {}), ersatz: zeigtErsatz || nachher !== grund.vorher ? ersatzIds.map((r) => nameVon(b, r)) : [], frei: [],
       vorbehalt: zeigtErsatz ? ersatzIds.map((r) => [nameVon(b, r), vorbehalt(id, r)]).filter((y) => y[1]).map((y) => y.join(": ")) : [],
-      fehlt, ursachen, folge: !ursachen.length, entscheidung, fahrzeug: wagenNeu ? (kz && kz !== nw ? kz : nw ? "ein anderes Fahrzeug" : null) : null });
+      fehlt, ursachen, ...(b.teilbar && nachher === "nicht_moeglich" && !(entscheidung && entscheidung.vorbei) && ausfallMinuten(nachL, x) < minuten ? { teil: { offen: ausfallMinuten(nachL, x), ganz: minuten } } : {}), folge: !ursachen.length, entscheidung, fahrzeug: wagenNeu ? (kz && kz !== nw ? kz : nw ? "ein anderes Fahrzeug" : null) : null });
   }
   zeilen.sort((x, y) => x.von - y.von || x.wo.localeCompare(y.wo, "de"));
   const nachVon = new Map(zeilen.map((z) => [z.id, z.nachher]));
@@ -314,7 +325,7 @@ function auswerten(b, E, k, g, planWeg) {
       const v = verdikt(vorL, x), z = feld === "vorher" ? (v ? v.zustand : null) : nachVon.get(x.engagementId) || (v ? v.zustand : null);
       if (z === "entfaellt") continue;
       s.schichten += 1; s.minuten += minutenVon(x);
-      if (z === "nicht_moeglich") { s.nichtMoeglich += 1; s.minutenNichtMoeglich += minutenVon(x); }
+      if (z === "nicht_moeglich") { s.nichtMoeglich += 1; s.minutenNichtMoeglich += ausfallMinuten(feld === "vorher" ? vorL : nachL, x); }
     }
     return { ...s, stunden: stundenText(s.minuten), stundenNichtMoeglich: stundenText(s.minutenNichtMoeglich) };
   };

@@ -37,7 +37,7 @@ export function gruppenWort(zeilen) {
   const z = liste(zeilen);
   if (!z.length) return WORT.gleich;
   if (z.every((x) => x.nachher === "entfaellt")) return WORT.weg;
-  if (z.some((x) => x.nachher === "nicht_moeglich" && x.vorher !== "nicht_moeglich")) return WORT.schlecht;
+  if (z.some((x) => x.nachher === "nicht_moeglich" && x.vorher !== "nicht_moeglich")) return z.every((x) => x.nachher !== "nicht_moeglich" || x.teil) ? ["Probe: teilweise möglich", "gold"] : WORT.schlecht;
   const da = z.filter((x) => x.nachher !== "entfaellt");
   if (da.length && da.every((x) => (SCHLIMM[x.nachher] ?? 0) < (SCHLIMM[x.vorher] ?? 0))) return WORT.besser;
   return da.some((x) => x.nachher === "nicht_moeglich") ? ["Probe: weiter nicht möglich", "rot"] : WORT.ersatz;
