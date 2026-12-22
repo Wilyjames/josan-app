@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 04:51Z UTC
+# État C2-VITESSE — 22.12.2026 04:58Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-04:51Z UTC — **P6 livré** (`perf:autopilot_heute_1221`, netz_automatik_heute 329 → 174 ms au banc, même octet, CONTROLE-OK e615c83b5e1). Prochain : zwilling_regler_lesen.
+04:58Z UTC — **démarrage à froid, levier (a) compression** : banc gzip-6 / brotli-4 / brotli-11 en cours (décision COORD2 05:0xZ : le serveur passe à C2-VITESSE-SERVEUR).
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -52,13 +52,18 @@
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
 ## 4. En ce moment
-- Rien de non commis dans /home/user/josan-app (branche c2/vitesse-p6-1221 poussée, ls-remote = local).
-- Je commence l'analyse de `zwilling_regler_lesen` (dernière définition dans 20261217200000_fix_profile_sicht.sql) au banc PGlite.
-- Coque d'App : décision du Chef attendue (analyse envoyée vers 04:30Z).
+- Banc `scratchpad/messen-br.sh`, en arrière-plan, sur le build dist-an (P4 AN) :
+  - gz, br4, br11 × 390/1280 × froid (4,9000,60) et rapide (4,1000000,1), 3 passages chacun ;
+  - journaux `mbr-*.log` dans le scratchpad, fin signalée par `mbr-fertig`.
+- Non commis dans /home/user/josan-app : `scripts/c2-vitesse/app.mjs` (option `--br <q>` avec pré-compression sur disque dans `<dist>.br<q>`, plus une ligne `DRAHT` qui donne les octets envoyés sur le fil).
+- Essai br11, 390, froid, 1 passage : Lage 4,17 s, 5,29 Mo sur le fil (37 fichiers).
+- Point ouvert : Cloudflare compresse lui-même en brotli (PERF-BOOT-MESSUNG). Une pré-compression ne compte que si l'hébergeur sert nos .br. Je n'ai pas le droit de toucher l'hôte réel, donc ce point est à vérifier par COORD2.
 
 ## 5. Prochaines étapes
-1. zwilling_regler_lesen : profil au banc (zeit.mjs --sql), trouver la sous-requête chère, correctif sous clé `perf:…_1221`, même octet.
-2. Coque d'App : selon la décision du Chef.
+1. (a) Lire le banc de compression et rapporter les chiffres à COORD2 ; ne livrer un paquet que s'il apporte un gain mesuré.
+2. (b) Ordre de chargement, modulepreload et priorités : relever la cascade avant la Lage (--trace / --initiator).
+3. (c) Découper les arêtes lourdes (f5bAppHosts, MaHeuteTor, WasWaerePanel, ln/index…), chacune avec une clé de build AUS.
+- Le serveur n'est plus à moi (C2-VITESSE-SERVEUR, prévenu ; zwilling_regler_lesen lui revient).
 
 ## 6. Reste
 - P5, P6.

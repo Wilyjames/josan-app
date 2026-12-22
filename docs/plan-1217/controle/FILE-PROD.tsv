@@ -866,3 +866,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T04:47Z	c2/planspiel-versuche-wenn-1222	8e71608d5a	C2-PS-KONZEPT-T5	C2	CONTROLE-OK	-	planspiel:konzept_versuche_wenn_1222	base a638160e5b (3 commits)
 2026-12-22T04:51Z	c2/vitesse-p6-1221	e615c83b5e	COORD2	C2	CONTROLE-OK	20261222120000_perf_autopilot_heute_1221.sql	perf:autopilot_heute_1221	base 88d03b4bd2 (1 commits)
 2026-12-22T04:53Z	c2/css-ressourcen-p2-1222	a84df99595	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	-	base a638160e5b (2 commits)
+2026-12-22T04:59Z	c2/rouges-suite-p13-1221	69ab2b97ac	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base 88d03b4bd2 (1 commits)
+2026-12-22T05:03Z	c2/ps-konzept-lernen-p3-h82-1221	1ea05a4603	COORD2	C2	CONTROLE-OK	-	planspiel:konzept_lernen_1221	base a638160e5b (9 commits)

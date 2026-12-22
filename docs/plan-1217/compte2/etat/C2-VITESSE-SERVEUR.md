@@ -7,22 +7,30 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- en cours : P1 netz_automatik_heute — mesure de base (PGlite, monde grossi, 1 505 clés prod AN).
+- 05:05Z UTC — P1 commis (voisins UTC en cours) ; P2 banc vert UTC + Berlin, fiche et générés en cours.
 
 ## 3. Passé
-- Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute).
+- Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
+- gross.mjs corrigé : sous hotfix:alt_weg_1217, les lignes du moteur prennent les pas de jumeau_katalog_1216 (sinon 84 gestes, 7 Vorschläge).
+- **P1** `perf:netz_automatik_heute_1222`, migration 20261222121000, branche c2/vitesse-serveur-p1-1222 @ 81051e75dc (commis, pas encore poussé) :
+  netz_autopilot_heute_1222 = même corps + offset 0 (netz_motor_stufe une fois par ligne au lieu de ≤ 6).
+  Banc : 603 → 263 ms (zeit.mjs) ; vitest UTC 650 → 309, Berlin 740 → 346 ; AN = AUS à l'octet (7 cartes × 4 jeux).
+- **P2** `perf:zwilling_regler_lesen_1222`, migration 20261222122000 (empilée sur P1) : autonomie_stufen_1222 (Stufe 5 en
+  semi-jointure) + matrice par (profile, stufe). Banc vitest UTC 112 → 37 ms, Berlin 160 → 42 ; AN = AUS (8 cartes × 2 comptes × 3 jeux).
 
 ## 4. En ce moment
-- Branche `c2/vitesse-serveur-p1-1222` (base h87). Mesure AVANT de netz_automatik_heute et zwilling_regler_lesen.
+- Voisins P1 (47 bancs) en UTC ; P2 : fiche, ETAT-CIBLE, liste vertretung, générés ; worktree P2 /tmp/…/p2.
 
 ## 5. Prochaines étapes
-1. P1 : migration + inverse + banc PGlite + fiche ; PRÊT.
-2. P2 zwilling_regler_lesen. 3. Relevé des RPC de la Lage > 150 ms.
+1. P1 : voisins UTC + Berlin, push, lot_fini, PRÊT, message COORD2.
+2. P2 : idem.
+3. Relevé des RPC lues par la Lage au démarrage (> 150 ms) : liste + paquets P3…
 
 ## 6. Reste
 - P1, P2, P3+ (liste à établir).
 
 ## 7. Comment reprendre
-- `git fetch origin c2/vitesse-serveur-p1-1222 && git checkout c2/vitesse-serveur-p1-1222`
+- `git fetch origin c2/vitesse-serveur-p1-1222 c2/vitesse-serveur-p2-1222` (P2 empilée sur P1)
+- Bancs : `TZ=UTC npx vitest run src/__tests__/c2-vitesse-serveur-1222/<fichier> --maxWorkers=1` (puis TZ=Europe/Berlin)
 - Clés prod : `awk -F'\t' '$2=="an"{print $1}' docs/plan-1217/controle/CLES-PROD-1330.tsv > cles.txt` (bus)
 - Mesure : `TZ=UTC node scripts/c2-vitesse/zeit.mjs --cles cles.txt --gross 1 --n 5 --rpc netz_automatik_heute,zwilling_regler_lesen [--sql <migration> --nach-an <clé>]`
