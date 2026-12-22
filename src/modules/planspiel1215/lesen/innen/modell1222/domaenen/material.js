@@ -1,0 +1,263 @@
+// ============================================================
+//  C2-PS-INNEN-W2 · 22.12.2026 — INTÉRIEUR « MATERIAL » (clé planspiel:innen_modell_1222). Module PUR.
+//  LA QUESTION : le matériel est-il là où la semaine en a besoin ? LE PLACEMENT : l'endroit — manque pour un chantier, au Lager, en
+//  route, sur la Baustelle, au retour, hors service. Un article sans rien à dire ne prend pas de place : ils se comptent en un seul objet.
+//  SOURCES (`gelesen`) : uebersicht = materialRepository.uebersicht() (inventar, bewegungen, rueckgaben, nichtErhalten, miete,
+//  verlustMeldungenMa/Entscheid), bedarf = le matériel écrit au Wochenplan (host : materialAusWeeks), verwaltung (PSA, si le droit y est),
+//  schichten, mitarbeiter, baustellen.
+//  JAMAIS LUS : prix, Kaution en euros, Vermieter, standort, notes et motifs libres, la remise de PSA à une personne.
+//  Le compte du dehors et du Lager est celui de material/logic.js#artikelStand (le banc compare les deux).
+//  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
+// ============================================================
+import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
+import {
+  txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, reihe, woche, leser, personen,
+  stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
+} from "./_hilfeW2.js";
+
+export const DOMAENE = "material";
+export const ANSICHTEN = Object.freeze(["material", "matverfolgung", "psakleidung"]);
+export const FRAGE = "Ist das Material da, wo es diese Woche gebraucht wird?";
+export const STUFEN = Object.freeze([
+  { id: "fehlt", name: "Fehlt für eine Baustelle" }, { id: "lager", name: "Im Lager" }, { id: "unterwegs", name: "Übergabe offen" },
+  { id: "baustelle", name: "Auf der Baustelle" }, { id: "rueckgabe", name: "Rückgabe zu prüfen" }, { id: "ausfall", name: "Defekt oder verloren" },
+]);
+/** Dehors depuis plus de 7 jours (logic.js#RADAR_TAGE) ; une location se signale 3 jours avant (miete.js#MIETE_WARN_TAGE). */
+export const RADAR_TAGE = 7;
+export const MIETE_TAGE = 3;
+
+const G = {
+  ausgeben: ["material.bewegungBuchen", "Ausgabe buchen", "matverfolgung"],
+  zurueck: ["material.bewegungBuchen", "Rückgabe buchen", "matverfolgung"],
+  transfer: ["material.transferBuchen", "Auf andere Baustelle umbuchen", "matverfolgung"],
+  verlust: ["material.verlustBuchen", "Verlust oder Schaden buchen", "matverfolgung"],
+  storno: ["material.ausgabeStornieren", "Ausgabe stornieren", "matverfolgung"],
+  nichtDa: ["material.fehlschlagVerbuchen", "Als nicht angekommen buchen", "matverfolgung"],
+  dochDa: ["material.fehlschlagAufheben", "Fehlschlag aufheben", "matverfolgung"],
+  annahme: ["material.annahmeKorrigieren", "Annahme korrigieren", "matverfolgung"],
+  pruefen: ["material.rueckgabeEntscheiden", "Rückgabe freigeben oder ablehnen", "matverfolgung"],
+  neuEntscheiden: ["material.rueckgabeNeuEntscheiden", "Entscheidung ändern", "matverfolgung"],
+  defekt: ["material.defektErledigen", "Reparatur buchen oder verschrotten", "material"],
+  bestand: ["material.inventarFeld", "Bestand anpassen", "material"],
+  verlustEntscheiden: ["material.verlustMaEntscheiden", "Verlustmeldung übernehmen oder ablehnen", "matverfolgung"],
+  meldungZurueck: ["material.nichtErhaltenZuruecknehmen", "Meldung zurückziehen", "material"],
+  mieteZurueck: ["material.mieteRueckgabeBestaetigen", "Rückgabe an den Vermieter bestätigen", "material"],
+  mieteAendern: ["material.mieteSpeichern", "Mietvorgang ändern", "material"],
+  bestellen: ["verwaltung.psaBestellungSpeichern", "Bestellung eintragen", "psakleidung"],
+  geliefert: ["verwaltung.psaBestellungLiefern", "Lieferung eintragen", "psakleidung"],
+};
+const norm = (s) => txt(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
+const rund = (n) => Math.round(n * 100) / 100;
+/** Une quantité écrite (« 2 Rollen » → 2, « 1.250,5 » → 1250,5), comme logic.js#mengeZahl ; sinon null. */
+export function menge(v) {
+  const m = txt(v).replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").replace(/,/g, ".").match(/-?\d+(\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+const ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
+
+/** Où est cet article : { imLager, draussen, defekt, je: Map(clé → { name, menge }) } — la règle d'artikelStand. */
+export function standVon(a, bewegungen) {
+  const je = new Map(), eigene = bewegungen.filter((b) => txt(b.artikelId) === txt(a.id));
+  for (const b of eigene) {
+    if (b.typ === "verbrauch" || b.typ === "defekt_erledigt") continue;
+    const name = txt(b.baustelle) || "ohne Baustelle", k = norm(name), e = je.get(k) || { name, menge: 0 };
+    e.menge += (ABGANG.has(b.typ) ? -1 : 1) * (menge(b.menge) || 0);
+    je.set(k, e);
+  }
+  let aus = 0;
+  const saldo = verbrauchSoldiert(a) && istObj(a[VERBRAUCH_SALDO_FELD]) ? a[VERBRAUCH_SALDO_FELD].jeBaustelle || {} : {};
+  for (const [name, m] of Object.entries(saldo)) {
+    const e = je.get(norm(name)), weg = Math.min(m, Math.max(0, e ? e.menge : 0));
+    if (weg > 0) { e.menge -= weg; aus += weg; }
+  }
+  const bestand = rund(Math.max(0, (menge(a.bestand) || 0) - aus));
+  for (const [k, e] of je) { e.menge = rund(e.menge); if (!(e.menge > 0)) je.delete(k); }
+  const draussen = rund([...je.values()].reduce((s, e) => s + e.menge, 0));
+  let kaputt = 0;
+  for (const b of eigene) {
+    if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt" && !(b.typ === "rueckgabe" && b.quelle === "transfer")) kaputt += menge(b.menge) || 0;
+    else if (b.typ === "defekt_erledigt") kaputt -= menge(b.menge) || 0;
+  }
+  const defekt = rund(Math.min(Math.max(0, kaputt), bestand));
+  return { bestand, draussen, defekt, imLager: rund(Math.max(0, bestand - draussen - defekt)), je };
+}
+/** Depuis quand cette quantité est dehors : la plus ancienne sortie qui la couvre encore (logic.js#seitFuerMenge). */
+function seitWann(ausgaben, m) {
+  let rest = m, seit = null;
+  for (const b of ausgaben.filter((x) => txt(x.ts) && !x.storniert && !x.fehlgeschlagen).sort((x, y) => txt(y.ts).localeCompare(txt(x.ts)))) {
+    seit = tagAus(b.ts); rest = rund(rest - (menge(b.menge) || 0));
+    if (rest <= 0) break;
+  }
+  return seit;
+}
+/** « A-t-on répondu à cette remise ? » (logic.js#uebergabeUnbeantwortet). */
+const unbeantwortet = (b) => b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme && !b.storniert && !b.fehlgeschlagen;
+
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+  if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
+  const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
+  const lager = darfDomaene(rechte, ["material", "matverfolgung"]), psa = darfDomaene(rechte, ["psakleidung"]);
+  const U = lager ? L.objekt("uebersicht", "Lager, Ausgaben und Rückgaben") : null;
+  const BD = lager ? L.reihe("bedarf", "Material im Wochenplan") : null, S = L.reihe("schichten", "Schichten im Wochenplan");
+  const W = psa ? L.objekt("verwaltung", "PSA und Kleidung") : null;
+  if (!Array.isArray(L.q.mitarbeiter)) L.fehlt("Mitarbeiter");
+  if (!Array.isArray(L.q.baustellen)) L.fehlt("Baustellen");
+  if (!tag) L.fehlt("Heutiger Tag");
+  if (!g) L.fehlt("Kalenderwoche");
+  const teil = (n, wort) => (U ? L.teil(U, n, wort) : null);
+  const INV = teil("inventar", "Artikel im Lager"), BW = teil("bewegungen", "Ausgaben und Rückgaben"), RG = teil("rueckgaben", "Rückgaben zur Prüfung"), NE = teil("nichtErhalten", "Meldungen „nicht erhalten“");
+  const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte), bauId = baustellenIndex(L.q.baustellen);
+  const bauName = new Map(liste(L.q.baustellen).filter(istObj).map((b) => [txt(b.id), txt(b.name)]));
+  const bauLink = (n) => { const id = txt(n) && bauId ? bauId(n) : null; return id ? `baustelle:${id}` : null; };
+  const inWoche = (t) => !!(g && t && t >= g.von && t <= g.bis);
+  const artikel = new Map(liste(INV).filter((a) => txt(a.id) && !a.geloescht).map((a) => [txt(a.id), a]));
+  const nameVon = (id, sonst) => txt((artikel.get(txt(id)) || {}).name) || txt(sonst) || "Artikel ohne Namen";
+  const einheit = (id) => txt((artikel.get(txt(id)) || {}).einheit) || "Stück";
+  const viel = (n, id) => `${zahlDe(n)} ${einheit(id)}`;
+  const stand = new Map(BW ? [...artikel].map(([id, a]) => [id, standVon(a, BW)]) : []);
+  const objekte = [], genannt = new Set();
+  let ohneStunden = false;
+
+  // 1 · ce dont la semaine a besoin, chantier par chantier
+  const bedarf = new Map();
+  if (P.team) for (const b of liste(BD)) {
+    const t = tagAus(b.datum), m = menge(b.menge), bid = txt(b.baustelle);
+    if (!inWoche(t) || (tag && t < tag)) continue;
+    const k = `${bid || "unbekannt"}|${txt(b.artikel) || norm(b.text)}`, e = bedarf.get(k) || { bid, artikel: txt(b.artikel) || null, text: txt(b.text), je: new Map() };
+    const d = e.je.get(t) || { menge: 0, unklar: false };
+    if (m == null) d.unklar = true; else d.menge += m;
+    e.je.set(t, d); bedarf.set(k, e);
+  }
+  const lagerRest = new Map([...stand].map(([id, s]) => [id, s.imLager]));
+  const nachTag = [...bedarf].map(([k, e]) => ({ k, ...e, erster: [...e.je.keys()].sort()[0] })).sort((a, b) => a.erster.localeCompare(b.erster) || a.k.localeCompare(b.k));
+  for (const e of nachTag) {
+    const braucht = rund(Math.max(...[...e.je.values()].map((d) => d.menge))), unklar = [...e.je.values()].some((d) => d.unklar);
+    const s = e.artikel ? stand.get(e.artikel) || null : null, bs = bauName.get(e.bid) || "Baustelle ohne Namen", nm = nameVon(e.artikel, e.text);
+    const da = s ? [...s.je.values()].filter((x) => bauId && bauId(x.name) === e.bid && e.bid).reduce((n, x) => n + x.menge, 0) : null;
+    const offen = da == null || unklar ? null : rund(Math.max(0, braucht - da)), frei = s ? lagerRest.get(e.artikel) : null;
+    const fehlt = offen == null ? null : rund(Math.max(0, offen - frei));
+    if (offen > 0) lagerRest.set(e.artikel, rund(Math.max(0, frei - offen)));
+    if (e.artikel) genannt.add(e.artikel);
+    const sch = S ? S.filter((x) => txt(x.baustelle) === e.bid && e.bid && e.je.has(tagAus(x.datum)) && txt(x.ma) && x.abwesend !== true) : null, h = sch && sch.length ? stundenSumme(sch) : null;
+    if (sch && sch.length && h == null) ohneStunden = true;
+    objekte.push(objekt({
+      id: `bedarf:${e.k}`, art: "material", name: `${nm} für ${bs}`, stufe: offen === 0 ? "baustelle" : offen > 0 && !fehlt ? "lager" : "fehlt",
+      zustand: offen === 0 ? "ok" : fehlt > 0 ? "blockiert" : "offen",
+      grund: offen === 0 ? `${viel(da, e.artikel)} sind schon auf der Baustelle.` : fehlt > 0 ? `Es fehlen ${viel(fehlt, e.artikel)}: ${zahlDe(braucht)} gebraucht, ${zahlDe(da)} auf der Baustelle, ${zahlDe(frei)} frei im Lager.`
+        : offen > 0 ? `${viel(offen, e.artikel)} liegen im Lager und sind noch nicht ausgegeben.` : unklar ? "Im Wochenplan steht keine Menge." : !e.artikel ? "Der Eintrag im Wochenplan ist mit keinem Artikel im Lager verbunden." : BW ? "Der Artikel ist im Lager nicht mehr angelegt." : "Der Stand im Lager wurde nicht gelesen.",
+      verantwortlich: offen == null && (unklar || !e.artikel) ? "Einsatzleitung" : "Material", frist: offen === 0 ? null : e.erster, stunden: h, links: [e.bid && `baustelle:${e.bid}`, e.artikel && `artikel:${e.artikel}`],
+      bedingungen: [bed("menge", unklar ? "Menge fehlt im Wochenplan" : "Menge eingetragen", !unklar), bed("artikel", e.artikel ? "Mit Artikel im Lager verbunden" : "Mit keinem Artikel verbunden", !!e.artikel),
+        bed("lager", frei == null ? "Bestand im Lager" : fehlt > 0 ? "Bestand reicht nicht" : "Bestand reicht", fehlt == null ? null : fehlt > 0 ? "blockiert" : "ok"), bed("da", offen === 0 ? "Auf der Baustelle" : "Noch nicht auf der Baustelle", offen == null ? null : offen === 0)],
+      geplant: `${unklar ? "Menge offen" : viel(braucht, e.artikel)} am ${reihe([...e.je.keys()].sort().map((t) => datumDe(t)))}.`, getan: da == null ? null : `${viel(da, e.artikel)} auf der Baustelle.`, beweise: da ? "Die gebuchten Ausgaben." : "Keine Ausgabe gebucht.",
+      fehlt: offen === 0 ? "Nichts." : offen == null ? "Eine klare Angabe im Wochenplan." : fehlt > 0 ? `${viel(fehlt, e.artikel)}.` : "Die Ausgabe aus dem Lager.",
+      gesten: offen > 0 ? geste(frei > 0 ? G.ausgeben : null, fehlt > 0 ? G.transfer : null, fehlt > 0 ? G.bestand : null) : [], ohneGeste: offen == null ? "Den Eintrag im Wochenplan ergänzen." : undefined,
+    }));
+  }
+
+  // 2 · les articles : ce qui passe sous le seuil, ce qui est cassé, ce qui est dehors trop longtemps
+  let ruhig = 0;
+  if (P.team) for (const [id, a] of artikel) {
+    const s = stand.get(id), mindest = menge(a.mindest), bestand = menge(a.bestand), nm = nameVon(id);
+    const knapp = bestand != null && mindest != null && bestand < mindest;
+    if (knapp) objekte.push(objekt({
+      id: `artikel:${id}`, art: "material", name: nm, stufe: "lager", zustand: "offen", grund: `Bestand ${viel(bestand, id)}, mindestens ${zahlDe(mindest)} sollen es sein.`, verantwortlich: "Material",
+      links: nachTag.filter((e) => e.artikel === id).map((e) => `bedarf:${e.k}`), bedingungen: [bed("mindest", "Unter dem Mindestbestand", false), s && bed("frei", s.imLager > 0 ? `${viel(s.imLager, id)} frei im Lager` : "Nichts frei im Lager", s.imLager > 0)],
+      geplant: `Mindestens ${viel(mindest, id)}.`, getan: s ? `${zahlDe(s.imLager)} im Lager, ${zahlDe(s.draussen)} ausgegeben${s.defekt ? `, ${zahlDe(s.defekt)} defekt` : ""}.` : null, beweise: "Der Bestand im Lager.", fehlt: `${viel(rund(mindest - bestand), id)}.`, gesten: geste(G.bestand),
+    }));
+    if (s && s.defekt > 0) objekte.push(objekt({
+      id: `defekt:${id}`, art: "material", name: `${nm} · defekt`, stufe: "ausfall", zustand: "offen", grund: `${viel(s.defekt, id)} defekt, nicht ausgebbar.`, verantwortlich: "Material", links: [`artikel:${id}`],
+      bedingungen: [bed("entschieden", "Reparieren oder verschrotten entschieden", false)], geplant: "Defektes Material wird repariert oder verschrottet.", getan: "Als defekt gebucht.", beweise: "Die Buchung.", fehlt: "Die Entscheidung.", gesten: geste(G.defekt),
+    }));
+    if (s) for (const [k, e] of s.je) {
+      const seit = seitWann(BW.filter((b) => txt(b.artikelId) === id && b.typ === "ausgabe" && norm(b.baustelle || "ohne Baustelle") === k), e.menge), tage = seit && tag ? tageBis(seit, tag) : null, lang = tage != null && tage > RADAR_TAGE;
+      const pruef = liste(RG).filter((r) => txt(r.artikelId) === id && norm(r.baustelle) === k && r.status === "pruefung").reduce((n, r) => n + (menge(r.menge) || 0), 0);
+      if (!lang || pruef >= e.menge) continue;
+      objekte.push(objekt({
+        id: `draussen:${id}:${k}`, art: "material", name: `${nm} auf ${e.name}`, stufe: "baustelle", zustand: "offen", grund: `${viel(e.menge, id)} seit ${mehr(tage, "Tag", "Tagen")} draußen.`, verantwortlich: "Material", frist: plusTage(seit, RADAR_TAGE), links: [`artikel:${id}`, bauLink(e.name)],
+        bedingungen: [bed("frist", `Länger als ${RADAR_TAGE} Tage draußen`, false), bed("rueckgabe", pruef ? "Ein Teil ist in der Rückgabe" : "Keine Rückgabe gemeldet", pruef > 0)],
+        geplant: "Material kommt nach dem Einsatz zurück.", getan: `Ausgegeben am ${datumDe(seit)}.`, beweise: "Die gebuchte Ausgabe.", fehlt: `${viel(rund(e.menge - pruef), id)} zurück im Lager.`, gesten: geste(G.zurueck, G.transfer, G.verlust),
+      }));
+    }
+    if (!knapp && !genannt.has(id) && !(s && s.defekt > 0)) ruhig += 1;
+  }
+  if (P.team && ruhig > 0) objekte.push(objekt({ id: "artikel-ruhig", art: "material", name: `${ruhig} weitere Artikel im Lager`, stufe: "lager", zustand: "ok", grund: "Kein Bestand unter dem Mindestbestand, nichts defekt.", verantwortlich: "Material",
+    geplant: "Diese Woche nicht im Wochenplan.", getan: "Bestand geführt.", beweise: "Der Bestand im Lager.", fehlt: "Nichts." }));
+
+  // 3 · les remises : en attente d'une réponse, refusées ou à moitié prises
+  for (const b of liste(BW)) {
+    if (!txt(b.id) || b.typ !== "ausgabe" || b.storniert || !(P.team || P.sicht(b.empfaengerId))) continue;
+    const wartet = unbeantwortet(b), t = tagAus(b.ts || b.createdAt), an = txt(b.annahme), id = txt(b.artikelId), wer = P.name(b.empfaengerId, b.empfaenger) || "die Person", s = stand.get(id);
+    const nochDa = s ? (s.je.get(norm(b.baustelle || "ohne Baustelle")) || { menge: 0 }).menge : null;
+    if (wartet ? nochDa === 0 : !((an === "teilweise" || an === "abgelehnt" || b.fehlgeschlagen) && inWoche(t))) continue;
+    const tage = t && tag ? tageBis(t, tag) : null;
+    objekte.push(objekt({
+      id: `uebergabe:${txt(b.id)}`, art: "material", name: `${nameVon(id, b.artikel)} an ${wer}`, stufe: "unterwegs", zustand: "offen",
+      grund: wartet ? `${wer === "die Person" ? "Die Person" : wer} hat die Übergabe noch nicht bestätigt${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : b.fehlgeschlagen ? "Das Material ist nicht angekommen." : an === "teilweise" ? "Nur ein Teil wurde angenommen." : "Die Übergabe wurde abgelehnt.",
+      verantwortlich: wartet && wer !== "die Person" ? wer : wartet ? "Empfänger" : "Material", links: [id && `artikel:${id}`, bauLink(b.baustelle), P.link(b.empfaengerId)],
+      bedingungen: [bed("ausgegeben", "Aus dem Lager ausgegeben", "ok"), bed("angenommen", wartet ? "Noch nicht bestätigt" : b.fehlgeschlagen ? "Nicht angekommen" : an === "teilweise" ? "Teilweise angenommen" : "Abgelehnt", wartet ? false : b.fehlgeschlagen || an === "abgelehnt" ? "blockiert" : false)],
+      geplant: `${menge(b.menge) == null ? "Menge nicht eingetragen" : viel(menge(b.menge), id)}${txt(b.baustelle) ? ` für ${txt(b.baustelle)}` : ""}.`, getan: `Ausgegeben${t ? ` am ${datumDe(t)}` : ""}.`, beweise: wartet ? "Noch keine Bestätigung." : "Die Antwort der Person.", fehlt: wartet ? "Die Bestätigung der Person." : "Die Klärung der Menge.",
+      gesten: P.team ? geste(...(wartet ? [G.nichtDa, G.storno] : b.fehlgeschlagen ? [G.dochDa] : [G.annahme, G.storno])) : [],
+    }));
+  }
+
+  // 4 · les retours
+  for (const r of liste(RG)) {
+    const offen = r.status === "pruefung", t = tagAus(r.createdAt), id = txt(r.artikelId), wer = P.name(r.maId, r.maName) || "einer Person", frei = r.status === "akzeptiert";
+    if (!txt(r.id) || !(P.team || P.sicht(r.maId)) || (!offen && !inWoche(tagAus(r.entschiedenAm || r.geprueftAm || r.createdAt)))) continue;
+    const tage = t && tag ? tageBis(t, tag) : null;
+    objekte.push(objekt({
+      id: `rueckgabe:${txt(r.id)}`, art: "material", name: `${nameVon(id)} von ${wer}`, stufe: "rueckgabe", zustand: offen ? "offen" : frei ? "ok" : "ohne", grund: offen ? `Wartet auf die Prüfung${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : frei ? "Freigegeben und zurück im Lager." : "Abgelehnt, das Material bleibt bei der Person.",
+      verantwortlich: "Material", links: [id && `artikel:${id}`, bauLink(r.baustelle), P.link(r.maId)], bedingungen: [bed("foto", txt(r.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(r.fotoId)), bed("geprueft", offen ? "Noch nicht geprüft" : frei ? "Freigegeben" : "Abgelehnt", offen ? false : frei ? "ok" : null)],
+      geplant: `${menge(r.menge) == null ? "Menge nicht eingetragen" : viel(menge(r.menge), id)} zurück ins Lager.`, getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}.`, beweise: txt(r.fotoId) ? "Foto der Rückgabe." : "Kein Foto.", fehlt: offen ? "Die Prüfung im Lager." : "Nichts.", gesten: P.team ? geste(offen ? G.pruefen : G.neuEntscheiden) : [],
+    }));
+  }
+
+  // 5 · ce que le terrain signale : pas reçu, perdu
+  for (const m of liste(NE)) {
+    const mid = txt(m.id || m.schluessel), t = tagAus(m.gemeldetAm);
+    if (!mid || m.zurueckgezogen || !(P.team || P.sicht(m.maId))) continue;
+    if (liste(BW).some((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) && txt(b.artikelId) === txt(m.artikelId) && norm(b.baustelle) === norm(m.baustelle) && txt(b.ts) > txt(m.gemeldetAm))) continue;   // la remise est venue : le cas est clos
+    objekte.push(objekt({
+      id: `nichterhalten:${mid}`, art: "nachricht", name: `${nameVon(m.artikelId, m.artikel)} nicht erhalten`, stufe: "fehlt", zustand: "blockiert", grund: `Auf ${txt(m.baustelle) || "der Baustelle"} fehlt das Material${t ? `, gemeldet am ${datumDe(t)}` : ""}.`, verantwortlich: "Material", frist: m.datum,
+      links: [bauLink(m.baustelle), txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, P.link(m.maId)], bedingungen: [bed("ausgabe", "Ausgabe nach der Meldung gebucht", false)], geplant: `${menge(m.menge) == null ? "Menge nicht angegeben" : viel(menge(m.menge), m.artikelId)}${tagAus(m.datum) ? ` für den ${datumDe(m.datum)}` : ""}.`, getan: "Noch nichts.", beweise: "Die Meldung von der Baustelle.", fehlt: "Die Ausgabe des Materials.", gesten: P.team ? geste(G.ausgeben, G.meldungZurueck) : [],
+    }));
+  }
+  const entschieden = new Set(liste(U && U.verlustMeldungenMaEntscheid).filter(istObj).map((e) => txt(e.meldungId)));
+  for (const m of liste(U && U.verlustMeldungenMa).filter(istObj)) {
+    if (!txt(m.id) || entschieden.has(txt(m.id)) || !(P.team || P.sicht(m.maId))) continue;
+    const t = tagAus(m.gemeldetAm);
+    objekte.push(objekt({
+      id: `verlust:${txt(m.id)}`, art: "nachricht", name: `Verlust gemeldet · ${nameVon(m.artikelId, m.artikel)}`, stufe: "ausfall", zustand: "offen", grund: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}, noch nicht entschieden.`, verantwortlich: "Material", links: [txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, bauLink(m.baustelle), P.link(m.maId)],
+      bedingungen: [bed("foto", txt(m.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(m.fotoId)), bed("entschieden", "Entschieden", false)], geplant: "Jeder Verlust wird geprüft.", getan: "Gemeldet.", beweise: txt(m.fotoId) ? "Die Meldung mit Foto." : "Die Meldung.", fehlt: "Die Entscheidung im Lager.", gesten: P.team ? geste(G.verlustEntscheiden) : [],
+    }));
+  }
+
+  // 6 · le matériel loué (jamais un prix)
+  if (P.team && tag) for (const m of liste(U && U.miete).filter(istObj)) {
+    if (!txt(m.id) || (istObj(m.archiv) && m.archiv.art) || tagAus(m.rueckgabeIst) || m.status === "zurueckgegeben") continue;
+    const bis = tagAus(m.rueckgabeGeplant), rest = bis ? tageBis(tag, bis) : null, beginn = tagAus(m.beginn), spaet = rest != null && rest < 0, bald = rest != null && rest <= MIETE_TAGE;
+    objekte.push(objekt({
+      id: `miete:${txt(m.id)}`, art: "material", name: `${txt(m.bezeichnung) || "Mietmaterial"} · gemietet`, stufe: beginn && beginn > tag ? "unterwegs" : "baustelle", zustand: spaet ? "blockiert" : bald || rest == null ? "offen" : "ok",
+      grund: spaet ? `Die Rückgabe ist seit ${mehr(-rest, "Tag", "Tagen")} überfällig, die Miete läuft weiter.` : rest === 0 ? "Die Rückgabe ist heute fällig." : rest == null ? "Kein Rückgabetag eingetragen." : `Rückgabe in ${mehr(rest, "Tag", "Tagen")}.`,
+      verantwortlich: "Material", frist: bis, links: [bauLink(m.baustelle)], bedingungen: [bed("frist", spaet ? "Rückgabetag vorbei" : bis ? `Rückgabe bis ${datumDe(bis)}` : "Rückgabetag fehlt", spaet ? "blockiert" : bis ? !bald : false), bed("vertrag", txt(m.anhangId) ? "Mietvertrag liegt vor" : "Kein Mietvertrag hinterlegt", !!txt(m.anhangId))],
+      geplant: `Miete${beginn ? ` ab ${datumDe(beginn)}` : ""}${bis ? ` bis ${datumDe(bis)}` : ""}${txt(m.baustelle) ? ` für ${txt(m.baustelle)}` : ""}.`, getan: beginn && beginn > tag ? "Bestellt, noch nicht da." : "Im Einsatz.", beweise: txt(m.anhangId) ? "Der Mietvertrag." : "Kein Mietvertrag.", fehlt: spaet || bald ? "Die Rückgabe an den Vermieter." : rest == null ? "Der Rückgabetag." : "Nichts.",
+      gesten: geste(beginn && beginn > tag ? null : G.mieteZurueck, G.mieteAendern),
+    }));
+  }
+
+  // 7 · PSA & Kleidung : stock et commandes, jamais une personne
+  if (W && P.team) {
+    const best = liste(W.psaBestellungen).filter((b) => istObj(b) && txt(b.id) && !b.geloescht && txt(b.status) !== "geliefert");
+    for (const a of liste(W.psaArtikel).filter((x) => istObj(x) && txt(x.id) && !x.geloescht)) {
+      const id = txt(a.id), n = zahl(a.bestand), mi = zahl(a.mindest), eh = txt(a.einheit) || "Stück", o = best.filter((b) => txt(b.artikelId) === id), knapp = n != null && mi != null && n < mi, bestellt = o.some((b) => txt(b.status) === "bestellt"), nm = `${txt(a.name) || "PSA-Artikel"}${txt(a.groesse) ? ` · Größe ${txt(a.groesse)}` : ""}`;
+      if (!knapp && !o.length) continue;
+      objekte.push(objekt({
+        id: `psa:${id}`, art: "material", name: nm, stufe: "lager", zustand: knapp ? (bestellt ? "offen" : "blockiert") : "offen", grund: `${n == null ? "Der Bestand ist nicht eingetragen" : `Bestand ${zahlDe(n)} ${eh}${mi != null ? `, mindestens ${zahlDe(mi)}` : ""}`}${bestellt ? ", Nachschub ist bestellt" : o.length ? ", eine Bestellung ist vorbereitet" : ", nichts bestellt"}.`, verantwortlich: "Verwaltung",
+        bedingungen: [bed("mindest", knapp ? "Unter dem Mindestbestand" : "Mindestbestand erreicht", n == null || mi == null ? null : !knapp), bed("bestellt", bestellt ? "Bestellt" : "Nicht bestellt", bestellt)],
+        geplant: mi != null ? `Mindestens ${zahlDe(mi)} ${eh}.` : null, getan: o.length ? `${mehr(o.length, "Bestellung", "Bestellungen")} offen.` : "Keine Bestellung.", beweise: "Der geführte Bestand.", fehlt: bestellt ? "Die Lieferung." : "Die Bestellung.", gesten: geste(bestellt ? G.geliefert : G.bestellen),
+      }));
+    }
+  }
+  if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "ort", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+}

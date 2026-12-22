@@ -1,0 +1,93 @@
+// C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Material » (données inventées).
+import { describe, it, expect } from "vitest";
+import { modell, standVon, menge, RADAR_TAGE, MIETE_TAGE } from "../material.js";
+import { artikelStand, mengeZahl, offeneRueckgaben, RADAR_TAGE as APP_RADAR } from "../../../../../../material/logic.js";
+import { MIETE_WARN_TAGE, mieteHinweise } from "../../../../../../material/miete.js";
+import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
+
+const HEUTE = "2026-12-22", JETZT = new Date("2026-12-22T11:00:00Z");
+const O = { heute: HEUTE, rechte: ["material", "matverfolgung", "psakleidung"], profil: "material" };
+const bw = (id, artikelId, typ, m, x = {}) => ({ id, artikelId, typ, menge: m, baustelle: "BS Nord", empfaenger: "Anna Muster", empfaengerId: "m1", ts: "2026-12-20T08:00:00Z", ...x });
+const inv = [{ id: "a1", name: "Warnanlage", einheit: "Stück", bestand: 10, mindest: 3, preis: 987 }, { id: "a2", name: "Leitkegel", einheit: "Stück", bestand: 2, mindest: 20 }, { id: "a3", name: "Lampe", bestand: 5, mindest: 1 }];
+const Q = (x = {}, q = {}) => ({
+  uebersicht: { inventar: inv, bewegungen: [], rueckgaben: [], nichtErhalten: [], miete: [], verlustMeldungenMa: [], verlustMeldungenMaEntscheid: [], ...x },
+  bedarf: [], schichten: [{ ma: "m1", datum: "2026-12-23", baustelle: "bs1", von: "07:00", bis: "15:00" }], verwaltung: { psaArtikel: [], psaBestellungen: [] },
+  baustellen: [{ id: "bs1", name: "BS Nord" }, { id: "bs2", name: "BS Süd" }], mitarbeiter: [{ id: "m1", name: "Anna Muster" }, { id: "m2", name: "Bert Beispiel" }], ...q,
+});
+const m = (x, q, o) => { const r = modell({ gelesen: Q(x, q), ...O, ...o }); haeltVertrag(r); return r; };
+const b = (artikel, n, x = {}) => ({ baustelle: "bs1", datum: "2026-12-23", kasten: 0, artikel, text: "Warnanlage", menge: String(n), einheit: "Stück", ...x });
+
+describe("Material — l'endroit où il est, l'endroit où il manque", () => {
+  it("le besoin de la semaine contre le Lager et la Baustelle", () => {
+    reineQuelle("material.js");
+    const da = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 4)] }, { bedarf: [b("a1", 4)] }), "bedarf:bs1|a1");
+    expect(da).toMatchObject({ stufe: "baustelle", zustand: "ok", frist: null, stunden: 8, gesten: [] });
+    const lager = finde(m({}, { bedarf: [b("a1", 4)] }), "bedarf:bs1|a1");
+    expect(lager).toMatchObject({ stufe: "lager", zustand: "offen", frist: "23.12.2026", grund: "4 Stück liegen im Lager und sind noch nicht ausgegeben." });
+    expect(lager.gesten.map((g) => g.name)).toEqual(["Ausgabe buchen"]);
+    const fehlt = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8, { baustelle: "BS Süd" })] }, { bedarf: [b("a1", 5)] }), "bedarf:bs1|a1");
+    expect(fehlt).toMatchObject({ stufe: "fehlt", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager.");
+  });
+  it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
+    const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });
+    expect(finde(r, "bedarf:bs1|a1").stufe).toBe("lager"); expect(finde(r, "bedarf:bs2|a1").grund).toMatch(/^Es fehlen 3 Stück/);
+  });
+  it("sans quantité, sans article : dit, rien deviné ; un jour passé ne demande plus rien", () => {
+    const r = m({}, { bedarf: [b("a1", ""), b(null, 2, { text: "Zaun" }), b("a3", 1, { datum: "2026-12-21" })] });
+    expect(finde(r, "bedarf:bs1|a1")).toMatchObject({ zustand: "offen", verantwortlich: "Einsatzleitung", gesten: [] });
+    expect(finde(r, "bedarf:bs1|zaun").grund).toMatch(/mit keinem Artikel/); expect(finde(r, "bedarf:bs1|a3")).toBeUndefined();
+  });
+  it("le compte est celui de l'app (dehors, Lager, defekt, Verbrauch)", () => {
+    const bews = [bw("1", "a1", "ausgabe", "6"), bw("2", "a1", "rueckgabe", 1, { zustand: "defekt" }), bw("3", "a1", "ausgabe", 2, { baustelle: "bs  nord" }), bw("4", "a1", "schaden", 1, { zustand: "defekt" }), bw("5", "a1", "defekt_erledigt", 1, { art: "repariert" }), bw("6", "a1", "rueckgabe", 1, { zustand: "defekt", quelle: "transfer" }), bw("7", "a1", "verlust", 1), bw("8", "a1", "rueckgabe", 3, { baustelle: "BS West" })];
+    for (const a of [inv[0], { ...inv[0], verbrauchsart: "verbrauchbar", verbrauchSaldo: { jeBaustelle: { "BS Nord": 2 } } }]) {
+      const app = artikelStand(a, bews), hier = standVon(a, bews);
+      expect({ bestand: hier.bestand, draussen: hier.draussen, defekt: hier.defekt, imLager: hier.imLager }).toEqual({ bestand: app.bestand, draussen: app.draussen, defekt: app.defekt, imLager: app.imLager });
+    }
+    for (const v of ["2 Rollen", "1.250,5", "2.5", "", null, 7]) expect(menge(v)).toBe(mengeZahl(v));
+  });
+  it("trop longtemps dehors : la même frontière que le radar de l'app", () => {
+    expect([RADAR_TAGE, MIETE_TAGE]).toEqual([APP_RADAR, MIETE_WARN_TAGE]);
+    // L'hôte ne donne que le JOUR : le septième jour même, l'app bascule à l'heure de la sortie, le modèle le lendemain (jamais trop tôt).
+    for (const ts of ["2026-12-01T08:00:00Z", "2026-12-14T08:00:00Z", "2026-12-15T13:00:00Z", "2026-12-16T08:00:00Z"]) {
+      const bews = [bw("b", "a1", "ausgabe", 2, { ts, empfangBestaetigt: true })], o = finde(m({ bewegungen: bews }), "draussen:a1:bs nord");
+      expect(!!o, ts).toBe(offeneRueckgaben(inv, bews, [], JETZT)[0].zuLangeDraussen);
+    }
+    expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 2, { ts: "2026-12-01T08:00:00Z" })] }), "draussen:a1:bs nord").gesten.map((g) => g.name)).toEqual(["Rückgabe buchen", "Auf andere Baustelle umbuchen", "Verlust oder Schaden buchen"]);
+  });
+  it("sous le seuil : un objet ; les articles tranquilles : un seul objet pour tous", () => {
+    const r = m();
+    expect(finde(r, "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "lager" }); expect(finde(r, "artikel-ruhig").name).toBe("2 weitere Artikel im Lager"); expect(r.objekte).toHaveLength(2);
+  });
+  it("remise : attend une réponse seulement pour un dépôt sans réponse ; gestes selon la réponse", () => {
+    const u = (x) => finde(m({ bewegungen: [bw("u", "a1", "ausgabe", 2, { ts: "2026-12-21T08:00:00Z", ...x })] }), "uebergabe:u");
+    expect(u({ uebergabeArt: "depot" })).toMatchObject({ stufe: "unterwegs", verantwortlich: "Anna Muster" }); expect(gesten(u({ uebergabeArt: "depot" }))).toEqual(["material.fehlschlagVerbuchen", "material.ausgabeStornieren"]);
+    expect(u({})).toBeUndefined(); expect(u({ uebergabeArt: "depot", annahme: "voll" })).toBeUndefined(); expect(u({ uebergabeArt: "depot", storniert: true })).toBeUndefined();
+    expect(gesten(u({ uebergabeArt: "depot", annahme: "teilweise" }))).toEqual(["material.annahmeKorrigieren", "material.ausgabeStornieren"]);
+    expect(gesten(u({ uebergabeArt: "depot", fehlgeschlagen: true }))).toEqual(["material.fehlschlagAufheben"]);
+  });
+  it("retours, signalements, pertes, location", () => {
+    const r = m({ rueckgaben: [{ id: "r1", artikelId: "a1", baustelle: "BS Nord", menge: 1, maId: "m1", status: "pruefung", fotoId: "f", createdAt: "2026-12-21T08:00:00Z" }, { id: "r2", artikelId: "a1", menge: 1, maId: "m1", status: "akzeptiert", createdAt: "2026-12-21T08:00:00Z" }, { id: "r3", artikelId: "a1", status: "akzeptiert", createdAt: "2026-11-01T08:00:00Z" }],
+      nichtErhalten: [{ id: "n1", artikelId: "a3", artikel: "Lampe", menge: 2, baustelle: "BS Nord", datum: "2026-12-22", gemeldetAm: "2026-12-22T05:00:00Z", gemeldetVon: "geheim" }, { id: "n2", zurueckgezogen: true }, { id: "n3", artikelId: "a1", baustelle: "BS Nord", gemeldetAm: "2026-12-19T05:00:00Z" }], bewegungen: [bw("b", "a1", "ausgabe", 1), bw("d", "a3", "schaden", 1, { zustand: "defekt" })],
+      verlustMeldungenMa: [{ id: "v1", artikelId: "a1", menge: 1, grund: "geheim", gemeldetAm: "2026-12-21T08:00:00Z" }, { id: "v2", artikelId: "a1" }], verlustMeldungenMaEntscheid: [{ meldungId: "v2" }],
+      miete: [{ id: "g1", bezeichnung: "Aggregat", baustelle: "BS Nord", beginn: "2026-12-01", rueckgabeGeplant: "2026-12-20", preis: 987, vermieter: { name: "geheim" } }, { id: "g2", bezeichnung: "Mast", beginn: "2026-12-01", rueckgabeGeplant: "2027-02-01", anhangId: "x" }, { id: "g3", bezeichnung: "Alt", rueckgabeIst: "2026-12-10" }] });
+    expect(gesten(finde(r, "rueckgabe:r1"))).toEqual(["material.rueckgabeEntscheiden"]); expect(gesten(finde(r, "rueckgabe:r2"))).toEqual(["material.rueckgabeNeuEntscheiden"]); expect(finde(r, "rueckgabe:r3")).toBeUndefined();
+    expect(finde(r, "nichterhalten:n1")).toMatchObject({ stufe: "fehlt", zustand: "blockiert" }); expect(finde(r, "nichterhalten:n3"), "remise venue après").toBeUndefined();
+    expect(gesten(finde(r, "defekt:a3"))).toEqual(["material.defektErledigen"]); expect(gesten(finde(r, "verlust:v1"))).toEqual(["material.verlustMaEntscheiden"]); expect(finde(r, "verlust:v2")).toBeUndefined();
+    expect(mieteHinweise({ rueckgabeGeplant: "2026-12-20" }, HEUTE)[0].text).toBe("Rückgabe seit 2 Tagen überfällig");
+    expect(finde(r, "miete:g1").grund).toContain("seit 2 Tagen überfällig"); expect(finde(r, "miete:g2").zustand).toBe("ok"); expect(finde(r, "miete:g3")).toBeUndefined();
+    expect(JSON.stringify(r)).not.toMatch(/geheim|987/);
+  });
+  it("PSA : seulement avec son droit ; commandé se livre, pas commandé se commande", () => {
+    const v = { verwaltung: { psaArtikel: [{ id: "p1", name: "Helm", bestand: 2, mindest: 5 }, { id: "p2", name: "Weste", groesse: "L", bestand: 1, mindest: 5 }, { id: "p3", name: "Ok", bestand: 9, mindest: 5 }], psaBestellungen: [{ id: "x", artikelId: "p1", status: "bestellt" }, { id: "y", artikelId: "p2", status: "geliefert" }] } };
+    const r = m({}, v); expect(gesten(finde(r, "psa:p1"))).toEqual(["verwaltung.psaBestellungLiefern"]); expect(gesten(finde(r, "psa:p2"))).toEqual(["verwaltung.psaBestellungSpeichern"]); expect(finde(r, "psa:p3")).toBeUndefined();
+    const ohne = m({}, v, { rechte: ["material"] }); expect(ohne.objekte.some((o) => o.id.startsWith("psa:"))).toBe(false); expect(ohne.nichtGelesen).toEqual([]);
+  });
+  it("rien lu, sans droit, sans profil, un Mitarbeiter", () => {
+    const leer = modell({ ...O }); haeltVertrag(leer); expect(leer.objekte).toEqual([]);
+    expect(leer.nichtGelesen).toEqual(["Lager, Ausgaben und Rückgaben", "Material im Wochenplan", "Schichten im Wochenplan", "PSA und Kleidung", "Mitarbeiter", "Baustellen"]);
+    expect(modell({ gelesen: Q(), ...O, rechte: ["fuel"] }).verweigert).toBe(true);
+    const x = { bewegungen: [bw("u", "a1", "ausgabe", 2, { uebergabeArt: "depot" }), bw("w", "a1", "ausgabe", 2, { uebergabeArt: "depot", empfaenger: "Bert Beispiel", empfaengerId: "m2" })] };
+    expect(JSON.stringify(m(x, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
+    const ich = m(x, {}, { profil: "mitarbeiter", selbst: "m1" }); expect(ich.objekte.map((o) => o.id)).toEqual(["uebergabe:u"]);
+  });
+});
