@@ -38,8 +38,22 @@
     el.querySelectorAll(".pl-tech, [data-fach=\"technik\"]").forEach((x) => (x.closest(".pl-fach") || x).remove());   // « Für die Technik » : jamais dans l'app
     el.querySelectorAll("dt").forEach((dt) => { if (DEV_LABEL.test((dt.textContent || "").trim())) { const dd = dt.nextElementSibling; if (dd && dd.tagName === "DD") dd.remove(); dt.remove(); } });
   }
-  const wortSauber = (t) => {
-    if (typeof t !== "string" || !t.trim()) return t;
+  // PLAN 1222 (planspiel:plan_konzept_1222, posée par l'hôte dans PL_APP.einfach) : aucun mot de technique à l'écran. Ce qui
+  // dit quelque chose reste (« ist zurzeit aus ») ; ce qui ne parle que des clés disparaît. AUS : le texte d'hier, à l'octet.
+  const SCHALTER_RE = /in der Produktion|Stand Produktion|Schaltern? der App|[Hh]inter (?:einem |\d+ )?(?:Schaltern?|Schlüsseln?)\b/;
+  const NUR_SCHALTER = /Schaltern? der App|[Hh]inter (?:einem |\d+ )?(?:Schaltern?|Schlüsseln?)\b/;
+  const ohneSchalter = (t) => {
+    if (!SCHALTER_RE.test(t)) return t;
+    let s = t.replace(/\s*\([^()]*\)/g, (m) => (SCHALTER_RE.test(m) ? "" : m)).replace(/Stand in der Produktion: nicht gelesen\.?/g, "")
+      .replace(/ihr Schalter ist in der Produktion (an|aus)\b/g, "sie ist zurzeit $1").replace(/\b(ist|sind) in der Produktion (an|aus|leer)\b/g, "$1 zurzeit $2")
+      .replace(/\s*·\s*in der Produktion an\b/g, "").replace(/·\s*in der Produktion aus\b/g, "· zurzeit aus").replace(/in der Produktion eingeschaltet/g, "eingeschaltet")
+      .replace(/ in der Produktion:/g, ":").replace(/Stand (?:in der )?Produktion/g, "Stand").replace(/in der Produktion/g, "in der App");
+    if (NUR_SCHALTER.test(s)) s = s.replace(/([.!?])\s+/g, "$1\n").split("\n").map((x) => (NUR_SCHALTER.test(x) ? x.split(" · ").filter((y) => !NUR_SCHALTER.test(y)).join(" · ") : x)).filter((x) => x.trim()).join(" ");
+    const r = s.trim(); return r ? /^\s*/.exec(t)[0] + r + /\s*$/.exec(t)[0] : /nicht gelesen/.test(t) ? "" : NG;
+  };
+  const wortSauber = (t0) => {
+    if (typeof t0 !== "string" || !t0.trim()) return t0;
+    const t = window.PL_APP && window.PL_APP.einfach ? ohneSchalter(t0) : t0;
     const chef = chefWorte(), v = VOKAB.reduce((x, [re, w], i) => (chef && CHEF_WORT[i] ? x : x.replace(re, w)), t);
     let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
     if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }

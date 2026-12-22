@@ -24,7 +24,8 @@ export const E22_CSS = `
 .e22 .psd-reiter>[role="tab"][aria-selected="true"]{color:var(--psd-tinte)}
 
 /* le tiroir de la ville quand il porte ces réglages : la barre touche le bas, plus haut sur le téléphone */
-.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:1.125rem;padding:0 var(--e22-rand)}
+/* ses marges viennent de plan1222/design/altbau (a3 a4 a5) : la barre les suit sur les côtés, et rien ne passe dessous */
+.ps1215.ps1215.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:var(--psd-a4);--e22-unten:var(--psd-a5)}
 .ps1215 .pl-in-app :is(.pl-blatt,.pl-frage):has(.e22) .pl-blatt-k{padding-bottom:var(--psd-a2)}
 
 /* les buts */
@@ -96,7 +97,7 @@ export const E22_CSS = `
 .e22-alle>summary{min-height:var(--psd-ziel);display:flex;align-items:center;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600;cursor:pointer}
 
 /* la barre : toujours visible, en bas du panneau */
-.e22-leiste{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--psd-a2) var(--psd-a4);margin-inline:calc(-1*var(--e22-rand,0rem));padding:var(--psd-a3) var(--e22-rand,0rem);border-top:1px solid var(--psd-rand);background:var(--psd-flaeche);color:var(--psd-text)}
+.e22-leiste{position:sticky;bottom:calc(-1*var(--e22-unten,0rem));z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--psd-a2) var(--psd-a4);margin-inline:calc(-1*var(--e22-rand,0rem));padding:var(--psd-a3) var(--e22-rand,0rem);border-top:1px solid var(--psd-rand);background:var(--psd-flaeche);color:var(--psd-text)}
 .e22-leiste>p{flex:1 1 12rem;min-width:0;font-variant-numeric:tabular-nums}
 .e22-leiste>p b{color:var(--psd-tinte)}
 .e22-leiste>div:not(.e22-getan){display:flex;gap:var(--psd-a2)}

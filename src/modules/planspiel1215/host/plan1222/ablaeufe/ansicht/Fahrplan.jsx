@@ -6,6 +6,7 @@ import { linksJe } from "../index.js";
 import { tageText } from "../worte.js";
 import { useAblaeufe, PSD } from "./haken.js";
 import "./ablaeufe.css";
+import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";   // les réglages de cet Ablauf, sur place (jamais Lohn)
 
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const ZUSTAND_RANG = { rot: 0, orange: 1, gruen: 2 };
@@ -87,6 +88,7 @@ export default function Fahrplan({ k }) {
             <p className="psd-quelle">Bringt voran: {modell.ort.zeileLabel} (vorgeschlagene Zuordnung).{modell.nieGespielt ? " Lohn: nur sichtbar, wird nie durchgespielt." : ""}{modell.alarm ? " Direkter Alarm an die Geschäftsführung." : ""}</p>
             <Trajekt modell={modell} punkte={punkte} fristen={m.fristen} k={k} />
             {ohneSchritt.length ? <p className="pab-ohne">Auch unterwegs, aber keinem Schritt dieser Vorlage zugeordnet: {ohneSchritt.map((p, i) => <span key={p.id}>{i ? ", " : ""}<button type="button" className="pab-verweis" onClick={() => k.waehlen(`vorgang.${p.id}`)}>{p.name}</button></span>)}</p> : null}
+            {modell.nieGespielt ? null : <Hier key={id} orte={[`abl.${id}`]} titel="Diesen Ablauf einstellen" />}
             <Verbindungen m={m} modell={modell} waehlen={setWahl} />
           </div>
         </div>

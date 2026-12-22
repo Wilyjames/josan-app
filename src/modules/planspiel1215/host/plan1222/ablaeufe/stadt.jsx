@@ -41,7 +41,8 @@ function malen() {
     const neu = v.el.parentNode !== platz; if (neu) platz.appendChild(v.el);
     v.wurzel.render(<Teil k={kontext()} id={id} />);
     const rolle = platz.closest(".pl-blatt-i");
-    if (neu && rolle) { const y = SCROLL.get(s); if (y) requestAnimationFrame(() => { rolle.scrollTop = y; }); rolle.addEventListener("scroll", () => SCROLL.set(s, rolle.scrollTop), { passive: true }); }
+    if (neu && rolle) { const y = SCROLL.get(s); if (y) { rolle.scrollTop = y; requestAnimationFrame(() => { if (rolle.scrollTop !== y) rolle.scrollTop = y; }); }   // tout de suite : la ville se redessine plusieurs fois de suite, et la place raccourcie d'un instant ne doit pas devenir la place retenue
+      rolle.addEventListener("scroll", () => SCROLL.set(s, rolle.scrollTop), { passive: true }); }
   }
 }
 

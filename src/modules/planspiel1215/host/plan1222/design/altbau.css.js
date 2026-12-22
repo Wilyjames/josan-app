@@ -335,6 +335,8 @@ ${R} .pi-leiste>*{flex:none}
 ${R} .pi-pfad{flex:1 1 auto;flex-wrap:nowrap;min-width:max-content}
 ${R} .pli-rumpf{padding:0}
 @media (max-width:47.5rem){${R} .pi-pfad>:not(:last-child),${R} .pi-pfad .pi-sep{display:none!important}}
+/* téléphone : la barre ne sort plus de l'écran (« Einstellen » et la semaine étaient coupés) ; le nom se plie, la semaine passe dessous */
+@media (max-width:47.5rem){${R} .pi-leiste{flex-wrap:wrap;overflow-x:visible}${R} .pi-pfad{flex:1 1 0;min-width:0}${R} .pi-pfad>*{min-width:0}${R} .pi-pfad .pi-krumel{min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.25}${R} .pi-leiste>.pi-kw{flex:1 0 100%;padding-inline:var(--psd-a2)}}
 ${R} .pi-krumel{padding:0 var(--psd-a1);font-size:var(--psd-t-text);white-space:nowrap}
 ${R} :is(.pi-knopf,.pu-reiter button,.pu-fiche button){min-height:var(--psd-ziel);padding:0 var(--psd-a3);background:none;border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-weight:600}
 ${R} .pli-kn{min-height:var(--psd-ziel);padding:0 var(--psd-a3);background:none;border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-weight:600}

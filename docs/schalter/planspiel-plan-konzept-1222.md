@@ -141,4 +141,6 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;
 der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
 Werte, Rechte und Speichern kommen aus plan1222/regler (nur die vorhandenen Funktionen der App). Vier Lesungen mehr, erst wenn jemand Einstellen öffnet. Was noch nicht gerechnet wird, heißt « Wirkung nicht berechenbar ». AUS : nichts geladen, nichts gesetzt.
+Dieselben Regler stehen auch dort, wo man gerade arbeitet: im Inneren eines Ortes (Knopf « Einstellen »), bei einem Vorgang und in der Liste der Abläufe (« Läuft »), nach einem Ergebnis von « Wenn? ». Nichts wird gespeichert, bevor « Übernehmen » gedrückt ist. Lohn erscheint dort nie.
+AN : die Stadt zeigt keine Wörter der Technik mehr (« hinter 3 Schaltern der App », « in der Produktion »). Was etwas sagt, bleibt: « ist zurzeit aus ».
 Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.
