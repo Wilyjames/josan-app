@@ -1,0 +1,84 @@
+// ============================================================
+//  PLANSPIEL 1222 · VILLE-PROPAGATION — d'où viennent les faits. LECTURE SEULE.
+//   · l'état déjà lu par l'app (v2/anschluss/appStand.js) ; quand une sonnette de l'app dit que le plan, une absence, un véhicule, un lit
+//     ou le matériel a changé (ou que rien n'est encore lu), la lecture que l'app sait déjà faire (src/lib/v2Zufuhr.js, porte appTor) ;
+//   · les faits du serveur déjà tenus par la file du Zwilling (v2FaktenLesen), les marques des signaux déjà chargées ;
+//   · la chaîne de l'app, la même que « Meine Signale » : v2Signale → v2/propagation.
+//   · plus un fait que la chaîne des signaux ne dit pas encore : une Schicht à venir dont une personne inscrite au plan est empêchée
+//     (concept §12.1 « Indisponibilité confirmée »), même quand un remplaçant existe : il faut encore le confirmer. Même id, même moteur.
+//  Le gros du calcul passe par laufImHintergrund (Worker, mémorisé). Pas de plan lu → null = « nicht gelesen ».
+// ============================================================
+import { appTorTeil } from "../../../../v2/kern/appTor.js";
+import { appStand, appStandSelbst, appStandTeilMelden } from "../../../../v2/anschluss/appStand.js";
+import { v2Signale } from "../../../../v2/anschluss/signale.js";
+import { v2FaktenLesen } from "../../../../v2/anschluss/signaleTor.js";
+import { laufImHintergrund } from "../../../../v2/anschluss/laufHintergrund.js";
+import { v2SignalZustaendeAn, v2EchteDatenAn } from "../../../../v2/anschluss/schalter.js";
+import { dossiersBilden } from "../../../../v2/propagation/dossier.js";
+import { signaleBilden } from "../../../../v2/propagation/benachrichtigung.js";
+import { markenStand } from "../../../../v2/anschluss/marken.js";
+import { getanAusMarken } from "../../../../v2/anschluss/l1.js";
+import { tagVon } from "../../../../v2/kern/zeit.js";
+
+/** Les clés de l'app qui changent un verdict (plan, personnes, absences, véhicules, lits, matériel). */
+export const PLAN_SCHLUESSEL = /^(plan:|app:stammdaten$|state:(verf|antraege|qualis)$)/, TEIL_SCHLUESSEL = /^state:(fuhrpark|material|unterkunft|verwaltung)$/;
+
+// La dernière lecture fraîche faite à une sonnette ; remplacée dès que le relais du Wochenplan dépose à son tour (il fait foi).
+let FRISCH = null, LETZT = null;
+export function _lesenLeeren() { FRISCH = null; LETZT = null; }
+/** Les parts que d'autres écrans déposent, ou pas : ce qui manque se lit ici, et se dit s'il reste non lu. */
+const TEILE = Object.freeze({ fuhrpark: "Fahrzeuge", material: "Material", unterkuenfte: "Unterkünfte", vertretungsplan: "Vertretungsplan" });
+export const nichtGelesen = (stand) => (stand ? Object.keys(TEILE).filter((k) => stand[k] == null).map((k) => TEILE[k]) : []);
+/** Relire le plan par la porte de l'app (src/lib/v2Zufuhr.js, lecture pure, droits du serveur). Échec → l'état d'avant reste. */
+export async function frischLesen({ plan = true, teile = false, laden = appTorTeil("v2Zufuhr") } = {}) {
+  if (!v2EchteDatenAn() || typeof laden !== "function") return false;
+  const m = await laden(); let ok = false;
+  if (teile) {
+    const [z, v] = await Promise.all([typeof m.v2ZusatzLaden === "function" ? m.v2ZusatzLaden({ an: v2EchteDatenAn, sofort: true }) : null, typeof m.v2VertretungLaden === "function" ? m.v2VertretungLaden() : null]);
+    if (v && typeof v === "object") appStandTeilMelden({ vertretungsplan: v });   // même dépôt que v2/anschluss/wocheSelbst1221.js ; refusé → « nicht gelesen »
+    ok = !!z || !!v;
+  }
+  if (plan && typeof m.v2WocheLaden === "function") { const p = await m.v2WocheLaden(); if (p && Array.isArray(p.weeks)) { FRISCH = { basis: appStandPlan(), p }; ok = true; } }
+  return ok;
+}
+const appStandPlan = () => { const s = appStand(); return s ? s.weeks : null; };
+/** L'état à calculer ; le même objet tant que rien n'a changé (le calcul est mémorisé par références). null = pas lu. */
+export function standJetzt() {
+  if (!v2EchteDatenAn()) return null;
+  const s = appStand(), basis = s || appStandSelbst();
+  if (FRISCH && FRISCH.basis !== (s ? s.weeks : null)) FRISCH = null;
+  if (!FRISCH) return s && Array.isArray(s.weeks) ? s : null;
+  if (LETZT && LETZT.basis === basis && LETZT.p === FRISCH.p) return LETZT.wert;
+  const neu = Object.fromEntries(Object.entries(FRISCH.p).filter(([, v]) => v != null));
+  LETZT = { basis, p: FRISCH.p, wert: Object.freeze({ ...(basis || {}), ...neu }) };
+  return LETZT.wert;
+}
+
+const im = (l, m) => (Array.isArray(l) ? l : []).some((s) => s && s.von <= m && m < s.bis);
+/** Par Schicht : les personnes inscrites au plan qui sont empêchées à ce moment (ids internes, seulement pour réunir ; jamais montrés). */
+export function sperreJeSchicht({ bedarfe = [], zuteilungen = [], ressourcen = [] } = {}) {
+  const R = new Map(ressourcen.map((r) => [r.id, r.eigenschaften || {}])), B = new Map(bedarfe.map((b) => [b.engagementId, b.segment])), aus = {};
+  for (const z of zuteilungen) { const e = R.get(z.ressourceId), s = B.get(z.engagementId); if (e && s && (im(e.sperren, s.von) || im(e.nein, s.von))) (aus[z.engagementId] = aus[z.engagementId] || []).push(z.ressourceId); }
+  return aus;
+}
+
+/** Les Schichten à venir de la semaine dont une personne inscrite est empêchée → événements du moteur (jamais le motif). */
+export function ausfallEreignisse({ bedarfe = [], sperre = {}, woche = null, jetzt }) {
+  return bedarfe.filter((b) => (sperre[b.engagementId] || []).length && b.segment.bis > jetzt && (!woche || woche.has(b.engagementId)))
+    .map((b) => ({ typ: "nicht_verfuegbar", objektArt: "schicht", objektRef: `schicht|${b.engagementId}`, engagementIds: [b.engagementId], segmente: [{ ...b.segment }], frist: b.segment.von, kanal: "plan" }));
+}
+const leuteJeSchicht = (zuteilungen = []) => { const aus = {}; for (const z of zuteilungen) if (z && z.engagementId && z.ressourceId) (aus[z.engagementId] = aus[z.engagementId] || []).push(z.ressourceId); return aus; };
+
+/** → null (pas lu) | l'entrée de modell.js#vorgaengeBilden. `teile` : les portes des bancs. */
+export async function folgenLesen({ jetzt = Math.floor(Date.now() / 60000), stand = standJetzt(), fakten = v2FaktenLesen(), lauf = laufImHintergrund } = {}) {
+  if (!stand) return null;
+  const heute = tagVon(jetzt), l = await lauf(stand, { heute });
+  if (!l || !l.gelesen) return null;
+  const marken = v2SignalZustaendeAn() ? markenStand() : null;
+  const r = v2Signale(stand, { jetzt, heute, fakten, ...(marken ? { marken, getan: getanAusMarken(marken) } : {}) });
+  const E = l.a.eingabe, sperre = sperreJeSchicht(E), da = new Set(r.dossiers.map((d) => d.id));
+  const mehr = dossiersBilden({ ereignisse: ausfallEreignisse({ bedarfe: E.bedarfe, sperre, woche: l.woche, jetzt }), zuteilungen: E.zuteilungen, segmenteJeEngagement: Object.fromEntries(E.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]])) }).dossiers.filter((d) => !da.has(d.id));
+  const verdikt = Object.fromEntries((l.r.verdikte || []).map((v) => [v.engagementId, v.zustand]));
+  return { dossiers: [...r.dossiers, ...mehr], signale: [...r.signale, ...signaleBilden(mehr, { jetzt, marken: marken || {} })], abschluss: r.abschluss || null, woche: l.woche, jetzt, sperre, leute: leuteJeSchicht(E.zuteilungen), verdikt, faktenGelesen: Array.isArray(fakten), fehlt: nichtGelesen(stand),
+    schichten: Object.fromEntries(E.bedarfe.map((b) => [b.engagementId, { baustelle: String(b.baustelle || "").trim() || "—", von: b.segment.von, bis: b.segment.bis }])) };
+}
