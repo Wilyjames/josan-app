@@ -71,7 +71,7 @@ export function WegBild({ weg, kopf = "", t = (s) => s }) {
 }
 
 /** La carte complète : le titre, le dessin, UNE prochaine action, puis ce que la personne voit de sa Schicht (§10.5). */
-export function WegKarte({ weg, kopf = "", knopf = null, titel = true, t = (s) => s, ueber = "Als Nächstes", mitNaechster = true, children = null }) {
+export function WegKarte({ weg, kopf = "", knopf = null, titel = true, t = (s) => s, ueber = "Als Nächstes", mitNaechster = true, ruhe = "Nichts zu tun", children = null }) {
   if (!weg) return null;
   return (
     <section className="vt-weg" data-vt-weg={weg.rolle} data-bereit={weg.bereit ? "ja" : "nein"} aria-label={t(weg.rolle === "sakra" ? "Weg als Sakra" : "Weg zur Schicht")}>
@@ -82,9 +82,10 @@ export function WegKarte({ weg, kopf = "", knopf = null, titel = true, t = (s) =
           <WegBild weg={weg} kopf={kopf} t={t} />
           <div className="vt-rechts">
             {!mitNaechster ? null : weg.naechste ? <div className="vt-naechst" data-vt-naechste=""><small>{t(ueber)}</small><b>{t(weg.naechste.verb)}</b>{weg.naechste.sub ? <p>{t(weg.naechste.sub)}</p> : null}{knopf}</div>
-              : weg.bereit ? <div className="vt-naechst" data-ruhe="" data-vt-naechste="keine"><small>{t(ueber)}</small><b>{t("Nichts zu tun")}</b></div>
-              : <div className="vt-naechst" data-vt-naechste="offen"><small>{t(ueber)}</small><b>{t(weg.halte.some((h) => h.stand !== "ungemessen") ? "Nichts, soweit gelesen" : "Noch nicht zu sagen")}</b><p>{`${t("Nicht gelesen")}: ${weg.halte.filter((h) => h.stand === "ungemessen").map((h) => t(h.wort)).join(", ") || t("Schichten")}`}</p></div>}
+              : weg.bereit ? <div className="vt-naechst" data-ruhe="" data-vt-naechste="keine"><small>{t(ueber)}</small><b>{t(ruhe)}</b></div>
+              : <div className="vt-naechst" data-vt-naechste="offen"><small>{t(ueber)}</small><b>{t(weg.halte.some((h) => h.stand !== "ungemessen") ? "Nichts, soweit gelesen" : "Noch nicht zu sagen")}</b><p>{`${t("Nicht gelesen")}: ${weg.halte.filter((h) => h.stand === "ungemessen").map((h) => t(h.wort)).concat(weg.listeOffen ? [t("Noch offen")] : []).join(", ") || t("Schichten")}`}</p></div>}
             {weg.felder.length ? <dl className="vt-felder">{weg.felder.map(([w, v]) => [<dt key={`${w}-w`}>{t(w)}</dt>, <dd key={w}>{t(v)}</dd>])}</dl> : null}
+            {weg.hinweis ? <p className="vt-unter" data-vt-hinweis="">{t(weg.hinweis)}</p> : null}
             {children}
           </div>
         </div>

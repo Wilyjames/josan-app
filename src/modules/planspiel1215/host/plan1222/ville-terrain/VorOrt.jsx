@@ -35,7 +35,7 @@ export function VorOrt({ rolle = "mitarbeiter", ich = null, jetzt = null, lesen 
     <section className="vt-weg" data-vt-vorort={rolle}>
       <style>{WEG_CSS}</style>
       {person && !weg ? <p>Der Weg wird gelesen …</p> : null}
-      {weg ? <WegKarte weg={weg} kopf={selbst && schluessel(selbst) === schluessel(person) ? "Du" : person.name} ueber={selbst && schluessel(selbst) === schluessel(person) ? "Als Nächstes" : "Als Nächstes für diese Person"}>
+      {weg ? <WegKarte weg={weg} kopf={selbst && schluessel(selbst) === schluessel(person) ? "Du" : person.name} ueber={selbst && schluessel(selbst) === schluessel(person) ? "Als Nächstes" : "Als Nächstes für diese Person"} ruhe={selbst && schluessel(selbst) === schluessel(person) ? undefined : "Nichts offen, soweit das Büro es sieht"}>
         <div className="vt-reihe"><button type="button" className="vt-knopf" data-vt-geste="in-der-stadt" onClick={() => inDerStadt(weg)}>In der Stadt zeigen</button>
           {s.person ? <button type="button" className="vt-knopf" data-vt-geste="person-zu" onClick={() => waehlen(null)}>Andere Person</button> : null}</div>
       </WegKarte> : null}

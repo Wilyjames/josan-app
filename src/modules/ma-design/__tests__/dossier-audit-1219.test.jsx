@@ -230,6 +230,7 @@ const DATEIEN = ["src/modules/ma-design/neuInTeamDaten.js", "src/modules/ma-desi
 // Lignes de ce fichier changées PAR UN AUTRE LOT, sous SA propre clé (R-MA1 ma:sicht_nur_ich_1219 et les lignes voisines de MaHeute.jsx, entrées avec l'essai pose-1218-n) : référence EXACTE,
 // ligne entière. Rien n'est retiré de l'assertion : toute AUTRE ligne changée doit toujours porter la clé de ce lot-ci.
 const FREMDE_ZEILEN = [
+  "  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN",   // 22.12 · K8 (planspiel:ville_terrain_1222), AU-4.2c
   "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
   "        <small data-anker=\"start.ma.woche.zahl\">{kw ? `${kw} · ` : \"\"}{ohneId ? tt(\"nicht gelesen\") : <>{n} {tt(n === 1 ? \"Schicht\" : \"Schichten\")}</>}</small>",
   "            {tt(t.kurz)}<b>{String(t.nr).padStart(2, \"0\")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? \"+\" : \"\") : ohneId ? \"–\" : tt(\"frei\")}</i>",

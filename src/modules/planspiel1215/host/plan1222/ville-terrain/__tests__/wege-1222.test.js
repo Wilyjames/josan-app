@@ -2,12 +2,12 @@
 import { describe, it, expect } from "vitest";
 import { maKette } from "../../../../../maHeute/maKette.js";
 import { mitarbeiterWeg, sakraWeg, wegText, NICHT_GELESEN } from "../wege.js";
-import { fahnen, stationen } from "../karte.js";
+import { fahnen, stationen, platzFuer } from "../karte.js";
 import { zeilen } from "../wege.js";
 import { montieren } from "../teil.js";
 import { LOTS } from "../../compte4/tor.js";
 import * as lot from "../../compte4/lots/ville-terrain.js";
-import { VILLE_TERRAIN_SCHALTER, villeTerrainAn } from "../schalter.js";
+import { VILLE_TERRAIN_SCHALTER, villeTerrainAn, VILLE_TERRAIN_NAMEN_SCHALTER, villeTerrainNamenAn } from "../schalter.js";
 
 const SCHICHT = { datum: "2026-12-23", von: "07:00", ort: "Musterstadt", duFaehrst: false, mit: "Kollege A" };
 const GUT = { schicht: SCHICHT, fahrt: null, fahrzeug: null, fuehrerschein: undefined, unterkunft: { name: "Haus 1", bis: "2026-12-24" }, material: [{ name: "Leuchte", menge: 2 }], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-22" };
@@ -17,6 +17,7 @@ describe("la clé", () => {
   it("AUS par défaut ; seul « an » allume ; AUS : app rendu tel quel, rien de chargé ; le socle du compte 4 connaît le paquet", async () => {
     expect(VILLE_TERRAIN_SCHALTER).toBe("planspiel:ville_terrain_1222");
     expect(villeTerrainAn(() => false)).toBe(false); expect(villeTerrainAn(() => { throw new Error("x"); })).toBe(false);
+    expect(VILLE_TERRAIN_NAMEN_SCHALTER).toBe("planspiel:ville_terrain_namen_1222"); expect(villeTerrainNamenAn(() => false)).toBe(false); expect(villeTerrainNamenAn((x) => x === "planspiel:ville_terrain_1222")).toBe(false);
     let geladen = 0; const app = {}, laden = async () => { geladen += 1; return { stadtMontieren: () => {} }; };
     expect(montieren(app, { an: () => false, laden })).toBe(app); await new Promise((r) => setTimeout(r)); expect(geladen).toBe(0);
     expect(montieren(app, { an: () => true, laden })).toBe(app); await new Promise((r) => setTimeout(r)); expect(geladen).toBe(1);
@@ -79,4 +80,12 @@ describe("sur la carte", () => {
   it("un arrêt par lieu, dans l'ordre", () => { expect(stationen(mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: true })).map((s) => s.ort)).toEqual(["g3", "bed.fahrt", "bed.unterkunft", "bed.material", "bed.person_regel", "g4"]); expect(stationen(null)).toEqual([]); });
   it("le texte tient au lieu ; la phrase dit tout", () => { expect(zeilen("eins zwei drei vier fünf sechs sieben acht neun", 10)).toHaveLength(3); expect(zeilen("a", 10)).toEqual(["a"]);
     const s = wegText(mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: false })); expect(s).toContain("1. Schicht:"); expect(s).toContain("Als Nächstes: Schicht bestätigen."); });
+});
+describe("la plaque de nom", () => {
+  it("à côté de l'icône si c'est libre, ailleurs sinon, nulle part plutôt que sur une étiquette", () => {
+    const um = { l: 100, r: 130, o: 100, u: 130 }, haus = { l: 60, r: 90, o: 100, u: 140 }, frage = (hindernisse, frei) => platzFuer({ w: 60, h: 20, um, haus, hindernisse, frei });
+    expect(frage([um])).toEqual({ l: 134, o: 105, r: 194, u: 125 });
+    const b = frage([um, { l: 131, r: 300, o: 90, u: 140 }]); expect(b.r).toBeLessThan(100);
+    expect(frage([{ l: -999, r: 999, o: -999, u: 999 }])).toBeNull(); expect(frage([], () => false)).toBeNull();
+  });
 });

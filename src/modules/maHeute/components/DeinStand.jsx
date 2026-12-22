@@ -222,7 +222,7 @@ function MeinZwillingSichtbar({ kette, erst, weg = null }) {
 
 const NICHT_BEREIT = Object.freeze({ bereit: false, naechste: null, zeilen: [], anzahl: 0, nichtGelesen: [] });
 /** Le montage dans Heute (clé allumée seulement). */
-export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null }) {
   const S = useBeiDirStand(), meId = (q && q.me && q.me.id) || "";
   const ein = !einStandAn() || nurLesen ? null : S.stand && S.aktiv && S.person === meId ? S.stand : NICHT_BEREIT;
   const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
@@ -230,7 +230,7 @@ export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge
   // PLAN 22.12 (AU-4.2c) : `ein`, la liste commune ; sa première ligne est la prochaine action, la même partout. AUS : null, celle d'hier.
   const glieder = ein ? maKette(d).glieder.filter((g) => g.aktion) : null;
   useEffect(() => { if (glieder) teilSetzen("glieder", glieder); });
-  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} ein={ein} /></Suspense> : null;
+  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} ein={ein} offen={offen} /></Suspense> : null;
   const karte = <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} ein={ein} />;
   return ein ? <>{karte}<BeiDirLeser daten={q && q.data} meId={meId} name={name} /></> : karte;
 }
