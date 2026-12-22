@@ -139,3 +139,47 @@ Sinne (17 von 36 verbunden), Vorausschau (8 von 11), Vorschläge (9 von 28), Pro
 - **Obtenu** : 65 lieux avec fiche (57 avant, tous retrouvés, plus 8 Vorgänge), 62 visibles (55 avant), 6 onglets, 22 boutons (15 avant).
 - **Écarts triés** : 92 libellés différents. 57 viennent de la liste « Alle Einstellungen, nach Ort » qui se referme seule (défaut noté) ; ils sont bien là pendant qu'elle est ouverte. Les autres sont des mots changés (quartiers sans nom technique, « Der Regelkreis » pour « Der Kreislauf », cartes de Baustelle, questions du Sakra). `bs.B`, l'ancienne étiquette « Projekte der Woche », n'est plus dessinée ; « Baustellen · KW 52 » la remplace.
 - **Verdict : pas encore**, à cause de la liste qui se referme. Les autres profils tournent.
+
+## AU-6.1 à AU-6.5 · Les épreuves décisives (testeur A = K11, aucun de ces lots n'est de K11)
+
+**Version** h94 50f7da4be46 avec les deux correctifs de vitesse, c4/banc-h94-rapide-1222 @ e2b479551c4. **Clés** controle/CLES-CONTROLE-H94.tsv, toutes. **Rôle** Geschäftsführung, mouvement réduit. **Semaine** inventée KW 52, 22.12.2026 entre 13:20 et 13:55 Uhr. Les changements ont été écrits dans la base du banc (Wochenplan, Anträge, Nachweise, Fahrgemeinschaften), la ville rouverte ou la sonnette du serveur jouée, puis tout lu à l'écran après de vrais clics. À **390** : seulement l'ouverture du Zwilling, « Probeheim hält », « Schwachstellen suchen » et « Auf der Karte zeigen ».
+
+### AU-6.1 · Depuis le but, ce qui doit changer
+- **Clics** : « Der Zwilling » › « Was müsste passieren, damit … » › « Probeheim Strecke hält ». Puis Arvid Brachfeld, chef d'équipe et conducteur des nuits, malade du 22.12. au 24.12., même question.
+
+| Attendu | Obtenu |
+|---|---|
+| demander trois nuits, avec une échéance, un plafond de coût, des postes protégés | seuls choix : la semaine entière ou un chantier entier |
+| les conditions minimales et leur heure limite | oui : « bis Di 22.12.2026, 22:00 Uhr · Ersatz einteilen (100 SI) ; Bett klären », de même le 23.12. |
+| conducteur retiré : la condition nouvelle | oui : « 100 SI, 300 SAS ». Le véhicule à trouver est dit dans « Was heute rot wird », pas dans la réponse |
+| quelle condition est impossible, et le plus petit assouplissement | en partie : « Nicht ganz erreichbar: 22,5 Std. », « Material fehlt ». Ni la nuit (24.12.), ni l'article, ni la quantité, ni un assouplissement |
+
+### AU-6.2 · Toute l'entreprise en même temps
+- **Même personne** : Alba Testmann, déjà à Musterstadt le 23.12. de 07:00 à 15:00 Uhr, inscrite aussi à Testdorf de 06:00 à 14:00 Uhr à la place de Gesa Platzhalter. Attendu : refusé ensemble. **Obtenu** : heures ouvertes de 180 à 217,5 Std. ; « Alba Testmann steht zweimal zur gleichen Zeit im Plan » avec les deux chantiers et les deux horaires ; Wochenplan : « 2 × Am selben Tag mehrfach eingeplant ».
+- **Le plan proposé** retire pourtant Alba des deux chantiers et l'envoie sur un troisième (Beispielhausen), Gesa prend Musterstadt, Ida Testdorf. Laisser Alba à Musterstadt et rendre Testdorf à Gesa demandait moins de changements.
+- **Même véhicule, affectation** : la base refuse (« Das Fahrzeug ist in diesem Zeitraum schon einem anderen Mitarbeiter zugeordnet »).
+- **Même véhicule, trajets** : XX-UE 100 mis le 23.12. à 07:00 Uhr sur les Fahrgemeinschaften de Musterstadt et de Beispielhausen. **Obtenu** : rien dans la ville ni dans le Wochenplan, et rien ne dit que les Fahrgemeinschaften ne sont pas lues.
+- Premier essai écarté : fait sur Modellingen le 23.12., une Schicht « Storniert » ; il ne prouvait rien.
+
+### AU-6.3 · Une absence et ses suites
+| Étape | Attendu | Obtenu (« Was läuft? ») |
+|---|---|---|
+| avant | | 5 Vorfälle ; Probeheim : « Unterkunft fehlt · Material fehlt », 3 Schichten, 24 Std. |
+| absence d'Arvid enregistrée, ville ouverte | un seul incident, total juste | après 2,7 s « Kommt dazu: Schicht ohne Besetzung », avec les rôles touchés ; toujours 5 Vorfälle et 24 Std. ; « Ein Dossier, 3 Ursachen » |
+| remplaçante inscrite au plan (écrit en base, pas par un geste de la ville) | seul le manque réglé se ferme | après 2,9 s « Erledigt: Schicht ohne Besetzung · noch offen: Unterkunft fehlt · Material fehlt » ; toujours 24 Std. |
+| trajet | le conducteur absent est un manque | la Fahrgemeinschaft est « informiert », mais aucun manque, alors qu'Arvid conduit ces trajets |
+| justificatif | le Nachweis de l'équipe est suivi | absent du dossier, alors que « Geht die ganze Woche auf? » dit « 1 × 100 SI: Nachweis gilt nicht » pour le même chantier |
+
+### AU-6.4 · Le premier choix local ne prive pas le second chantier
+- **Départ** : Ida Fantasius remplace le 22.12. à Beispielhausen (200 HELFER). **Changement** : le SiPo-Schein de tous les autres remplaçants libres est périmé ; Ida reste la seule pour le 100 SI de Probeheim, la nuit du même jour.
+- **Obtenu** : Ida passe à Probeheim le 22.12. et le 23.12., Falk Demowski prend Beispielhausen le 22.12. et Sverre Morgental le 23.12. ; aucun des deux chantiers n'est sacrifié. **Épreuve réussie.**
+- **Reste** : « Warum, wer, was noch » ne nomme personne ; « Möglichkeit 2 » a le même contenu visible que la première. La limite de recherche n'est pas apparue (recherche complète) : pas éprouvée.
+
+### AU-6.5 · Retirer une personne, un véhicule, un logement
+- **Clics** : « Schwachstellen suchen » (réponse en 4 s), « Alle 14 zeigen », « Auf der Karte zeigen ».
+- **Obtenu** : 24 pertes essayées, 7 coûtent des heures (Enno Sandmark 17,5 Std.) ; XX-UE 100, 103, 105, 106 et Haus Übungsblick « nur mit offener Bestätigung ».
+- **Manque** : le nom du remplaçant, la validité de ses Nachweise, le dernier départ viable, un repli.
+- **Carte** : trois marques de 7 px « Einzelpunkt · Probe », puis plus aucun clic ne passe, à 1440 et à 390. Rechargement nécessaire.
+- **Contradiction** dans la même page : « Einzelpunkte suchen » répond « Keine der 15 Personen ist ein Einzelpunkt ».
+
+**Pas joué** : les épreuves 6.2, 6.3 et 6.4 à 390 ; le remplacement par « Übernehmen » jusqu'au bout ; une vraie perte de véhicule ou de logement écrite en base ; un vrai téléphone ; les autres rôles.
