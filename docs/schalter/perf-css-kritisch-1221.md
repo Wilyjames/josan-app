@@ -13,7 +13,7 @@ sur 21 700 règles (≈ 0,7 s en tout avant la Lage) passent avant la Lage ; à 
 ## Ce que fait l'interrupteur
 | valeur au build | effet |
 |---|---|
-| **AUS** (défaut ; variable absente ou autre que `an`) | `cssKritischPlugin()` ne rend **aucun plugin** : dist **octet pour octet identique** (vérifié contre h85, `diff -rq`) |
+| **AUS** (défaut ; variable absente ou autre que `an`) | `cssKritischPlugin()` ne rend **aucun plugin** : même code servi qu'h85 : comparé fichier par fichier (noms sans empreinte), la seule différence est l'entrée `"perf:css_kritisch_1221": true` que cette fiche ajoute à `fichenIndex.json` (et les empreintes qui en découlent) |
 | **AN** (`VITE_PERF_CSS_KRITISCH_1221=an` dans l'environnement du build, ou la ligne dans `build-schalter.json`) | ① `src/styles.js`, pour tout importeur, devient un module virtuel : les **mêmes jetons** (C, FONT_STACK… ré-exportés de `styles/tokens.js` ; un écart arrête le build) et `css` = la **feuille critique** ; ② `hooks/useAppStil.js` devient `hooks/useAppStilKritisch1221.js` ; ③ la feuille entière (le vrai `styles.js`) devient un morceau à part, chargé par `import()` |
 
 La feuille critique : les règles listées dans `scripts/lib/css-kritisch-1221.gen.json`, **dans l'ordre de la feuille**,
@@ -58,7 +58,7 @@ La feuille entière (`styles-*.js`, 2,23 Mo, ≈ 353 Ko gz) n'est plus télécha
 fait ≈ 180 Ko de texte (1 315 règles). Preuve navigateur : 0 différence de style calculé sur 45/45 écrans (15 rôles Büro ×
 390 / 820 / 1280). À froid sur 9 Mbit, la Lage reste au-dessus de 3 s : le reste du JS d'App (≈ 5,5 Mo gz) domine.
 
-**Rückweg** : retirer la variable / la ligne de `build-schalter.json` et rebâtir : clé AUS = app identique (dist octet pour octet, vérifié). Rien ne reste en base : aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : retirer la variable / la ligne de `build-schalter.json` et rebâtir : clé AUS = app identique (même code qu'avant ; seule la liste des fiches connaît cette fiche, vérifié). Rien ne reste en base : aucune donnée, aucun stockage, aucune migration.
 
 **Empfehlung: an** après lecture des mesures — le rendu final est identique ; seul le premier écran change de moment.
 **Profil** : alle Büro-Profile (Lage, Leitstand…) ; Mitarbeiter : kein Unterschied (eigene Feuille).
