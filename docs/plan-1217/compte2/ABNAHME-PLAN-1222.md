@@ -1,14 +1,25 @@
-# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12.2026 08:59Z
+# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12.2026 09:18Z
 
 Référence : `docs/planspiel-1215/konzept/1-KONZEPT.md` §2 à §13 et INVENTAIRE-PLANSPIEL-1222.md (1 à 17).
-**126 lignes : 0 fait, 126 en route, 0 manque.**
+Chaque exigence se vérifie dans le Planspiel ACTUEL amélioré : la refonte est annulée (règle du Chef, 09:02Z).
+
+**130 lignes : 0 fait, 130 en route, 0 manque.**
 
 - **fait** : vu marcher par moi, avec de vrais clics dans l'app montée. Le nom du commit est en preuve.
 - **en route** : une fenêtre du contrat en est chargée. Ce n'est pas une preuve d'avancement.
 - **manque** : aucune fenêtre n'en est chargée dans CONTRAT-PLAN-1222.md. Les 12 lignes sans fenêtre de 08:47Z ont été attribuées par COORD2 à 08:49Z.
 - « h90 » : ce que j'ai vu sur la prod h90 (5f2a75edf24), app montée, base inventée, clés de la prod du 22.12. 08:16Z.
 
-Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank.mjs` (app montée, vrais clics), `woche.mjs` (semaine complète inventée), `recette.mjs` (§13).
+Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank.mjs` (app montée, vrais clics), `woche.mjs` (semaine complète inventée), `recette.mjs` (§13), `bestand.mjs` (rien n'a disparu).
+
+## Règle du Chef, 09:02Z : la ville reste
+
+| N° | Exigence | Fenêtre | État | Preuve ou remarque |
+|---|---|---|---|---|
+| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus |
+| V.2 | La ville est l'écran principal ; le Regelkreis se lit dedans | C2-PLAN-BILD, C2-PLAN-MOTOR | en route | h90 : la chaîne est dessinée en 7 gares ; Soll, Σ, Regler ne se lisent pas |
+| V.3 | Pas de nouvelle scène, pas de schéma à la place de la ville | C2-PLAN-BILD | en route |  |
+| V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z |
 
 ## §2 plan A
 
@@ -160,7 +171,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
 | 12.1 | Paie : jamais modifiée ni lue ; monatsabschluss_lohn et urlaub_antrag visibles, jamais simulés | C2-SIM-KERN, C2-PLAN-ABLAEUFE | en route | contrôle ABNAHME |
-| 12.2 | Une simulation n'écrit rien | toutes ; ABNAHME contrôle | en route | le banc relève chaque écriture HTTP |
+| 12.2 | Une simulation n'écrit rien | toutes ; ABNAHME contrôle | en route | vu sur la partie 9 de la crise @ d9cac75dbb : aucune écriture métier pendant le jeu ; les autres simulations restent à voir |
 | 12.3 | Lexoffice jamais automatique | C2-UEBERNEHMEN | en route |  |
 | 12.4 | Droits existants, trace dans le Verlauf | C2-UEBERNEHMEN | en route |  |
 | 12.5 | « nicht gelesen », jamais 0 ; plan, constat et pièce distincts | toutes ; C2-PLAN-QUELLEN | en route |  |
@@ -215,53 +226,3 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.15d | Prévoir, détecter, optimiser | C2-KONZEPT-OPTIMUM | en route | = 7.4, 7.5, 7.8 |
 | I.16 | Points incertains 3.3, 3.4, 4.1, 5.4, 7.8, 15.2 | C2-KONZEPT-RESTE | en route | 15.2 vu marcher @ 052ca90d2f9 (la leçon lit les trajets), sans taux mesuré ; 7.8 pas essayé à l'écran ; les autres en route |
 | I.17 | Onglet qui recouvre la barre ; noms hors écran sur téléphone | C2-PLAN-BILD, C2-PLAN-DESIGN | en route | h90, vu à 1440 : le bouton « Mein Zwilling / Planspiel » recouvre la barre et coupe l'heure du stand ; « Seit deinem letzten Blick » recouvre la ville. À 390 : 6 noms hors écran, 18 recouvrements ; un intérieur s'ouvre avec son titre 216 px au-dessus de l'écran |
-
-## Grandes lignes des concepts V1 et V2 absentes de cette recette (COORD2, 22.12 09:12Z, relecture des trois concepts)
-
-Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé allumée, à voir marcher DANS la ville par ABNAHME.
-
-| N° | Exigence | Fenêtre | État | Preuve ou remarque |
-|---|---|---|---|---|
-| G.1 | V1 §2 : quatre règles (pas d'objectif sans mesure fraîche, ni sans levier ; temps mort ; le goulot commande) visibles là où l'on règle | C2-PLAN-REGLER, C2-PLAN-EINSTELLEN | en route | |
-| G.2 | V1 §4 : le Zwilling propose de resserrer un Soll tenu 4 semaines, signale un Soll jamais atteint avec sa cause | C2-PLAN-REGLER, C2-PLAN-STUNDE | en route | |
-| G.3 | V1 §4 : Fristen, 3 portées (entreprise, projet ou client, profil), effet rejoué sur 4 semaines | C2-PLAN-REGLER | en route | pas de portée client aujourd'hui (relevé REGLER) |
-| G.4 | V1 §12 : quatre vitesses (Unternehmen/Monat, Projekt/Woche, Profil/Tag, Schicht/Stunde) + la boucle mensuelle qui apprend | C2-PLAN-MOTOR, C2-PLAN-PROFILE | en route | |
-| G.5 | V1 §13 : les 8 événements se propagent en vrai, visibles dans la ville au même instant | C2-PLAN-ABLAEUFE, C2-PLAN-MOTOR | en route | |
-| G.6 | V1 §5 n° 10 et §15 : curseur de temps, rejouer une semaine passée ou voir la prévision | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | |
-| G.7 | V1 §6 terrain : l'employé et le Sakra voient leur propre chaîne et une seule prochaine action | C2-PLAN-PROFILE | en route | |
-| G.8 | V2 §1.2, §7.6 : l'équipe entière est prouvée ; une personne n'est jamais comptée deux fois | C2-SIM-KERN | en route | konzept_engagement_1221 déjà en prod |
-| G.9 | V2 §7.7, §7.9 : nouveau chantier A/B et justificatif de faisabilité remis à la Disposition | C2-PS-WENN-EINS, C2-KONZEPT-RECHTE | en route | konzept_neu_ab_1221 déjà en prod ; justificatif à vérifier |
-| G.10 | V2 §8 : jumeau inversé (« was müsste passieren, damit … »), fragilité, options qui expirent, 30 et 90 jours | C2-KONZEPT-OPTIMUM | en route | konzept_inverse_1221 déjà en prod |
-| G.11 | V2 §9 : crise complète, trois plans comparés, épreuve de résistance, écran de décision | C2-SIM-KERN, C2-PS-WENN-EINS | en route | konzept_krise_1221 et _1640 déjà en prod |
-| G.12 | V2 §11.3 : passation et retour du titulaire, résumé de ce qui reste ouvert | C2-PLAN-PROFILE | en route | |
-| G.13 | V2 §12.2 : un seul dossier pour un incident et toutes ses suites | C2-PLAN-ABLAEUFE | en route | |
-| G.14 | V2 §13.1 : horizons (jetzt, heute, Woche, Folgewochen) ; §13.4 prévision comparée au réel | C2-KONZEPT-OPTIMUM | en route | konzept_zeit_1221 déjà en prod |
-| G.15 | V2 §14.3, §16.8 : relecture juste avant l'exécution ; nouvel accord si quelque chose a changé | C2-UEBERNEHMEN | en route | |
-| G.16 | V2 §14.4 : une opération partielle se reprend sans refaire ce qui est fait | C2-UEBERNEHMEN, C2-LUECKEN-B | en route | |
-| G.17 | V2 §15 : leçons avec résultats favorables et défavorables, rappelées au bon moment | C2-UEBERNEHMEN, C2-KONZEPT-RESTE | en route | konzept_lernen_1221 déjà en prod |
-
-## Les neuf moteurs nommés par le Chef (22.12, ~09:15Z) : chacun doit être visible, jouable et suivi d'« Übernehmen » DANS la ville actuelle
-
-État lu dans le code et les clés de la prod h90 ; pas encore vu marcher à l'écran.
-
-| N° | Moteur | Fenêtre | État | Dans la ville h90 | Ce qui manque |
-|---|---|---|---|---|---|
-| M.1 | Simulation inversée | C2-KONZEPT-OPTIMUM | en route | oui, lieu « Der Zwilling » (konzept_inverse_1221) | accès simple depuis Wenn? et chaque point, « Übernehmen » |
-| M.2 | Faisabilité globale | C2-SIM-KERN | en route | en partie : par Baustelle (machbarkeit_1221), A/B, équipe entière | toute l'entreprise d'un coup, logement + matériel + véhicules ensemble, remplaçants réels |
-| M.3 | Propagation des conséquences | C2-PLAN-ABLAEUFE, C2-PLAN-MOTOR | en route | récits seulement ; v2/propagation (17 événements) n'est pas branché dans la ville | calcul en direct sur l'état réel, traits qui s'allument vers chaque profil touché |
-| M.4 | Optimisation automatique | C2-KONZEPT-OPTIMUM | en route | plans classés dans la crise et l'inversé seulement | meilleure combinaison cherchée seule |
-| M.5 | Résilience | C2-KONZEPT-OPTIMUM, C2-SIM-KERN | en route | oui, lieu « Der Zwilling » (Widerstandskraft) | points fragiles montrés sur la carte, remplaçants réels |
-| M.6 | Prévision temporelle | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | en partie : horizons et Zeitregler (konzept_zeit_1221) | prévision par gare, comparée au réel, 30 et 90 jours |
-| M.7 | Jumeau économique | C2-PLAN-WIRTSCHAFT | en route | coûts des plans seulement (GF) | lieu propre : LV-Volumen, coûts, produits, Defizit par projet, prévu contre réel, effet en euros d'une décision |
-| M.8 | Mémoire décisionnelle | C2-UEBERNEHMEN | en route | en partie : lieux Gedächtnis et Dossier (konzept_lernen, konzept_entscheidung) | décision → acte → effet mesuré → leçon, rappelée quand le cas revient |
-| M.9 | Autopilote évolué | C2-PLAN-MOTOR | en route | réglage par domaine et niveau dans Einstellen (autopilot_netz_1217) | voir ce qu'il a fait et pourquoi, historique, montée de niveau proposée ; Geld et paie inchangés |
-
-## Stand von heute (règle du Chef, ~09:25Z)
-
-| N° | Exigence | Fenêtre | État | Preuve ou remarque |
-|---|---|---|---|---|
-| H.1 | Les 117 signaux d'aujourd'hui sur la carte, dans les intérieurs et dans « Wenn? » | C2-PLAN-QUELLEN, C2-SIM-KERN | en route | h90 : carte dessinée = 46 anciens codes ; intérieurs = 117 |
-| H.2 | Les 700 Abläufe d'aujourd'hui, avec leur trajet | C2-PLAN-QUELLEN, C2-PLAN-ABLAEUFE | en route | h90 : catalogue 700 lu, dessin encore bâti sur 53 |
-| H.3 | Modules, profils, fonctions, chaînes, app Mitarbeiter : comptés dans le code du jour | C2-PLAN-QUELLEN, C2-PLAN-PROFILE | en route | listes figées au 16.12 |
-| H.4 | Uploads, documents, Belege, Fotos : chemins et états d'aujourd'hui, du téléphone au bureau, visibles dans les bâtiments | C2-PLAN-QUELLEN, INNEN-W1 à W3 | en route | relevé à faire |
-| H.5 | Un contrôle automatique rougit si la ville est en retard sur l'app | C2-PLAN-QUELLEN | en route | |
