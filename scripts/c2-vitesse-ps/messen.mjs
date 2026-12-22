@@ -14,7 +14,7 @@ for (let i = 0; i < Number(arg("laeufe", 3)); i++) for (const breite of l(arg("b
   const rtt = Number(arg("rtt", 0)); if (rtt) await p.route(/bank\.supabase\.co/, async (r) => { await new Promise((ok) => setTimeout(ok, rtt)); await r.fallback(); });   // latence réseau simulée, par appel
   const cdp = await s.ctx.newCDPSession(p); const cpu = Number(arg("cpu", 1)); if (cpu > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
   await cdp.send("Performance.enable"); const met = async () => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]));
-  const r0 = s.rufe.length;
+  const r0 = s.rufe.length; const vzl = l(arg("vz")), vz = vzl.length ? Number(vzl[(i + aus.length) % vzl.length]) : null; if (vz) await p.evaluate((v) => { window.__VZ = v; }, vz);
   await p.evaluate(() => { const q = window.__q = { t0: 0, m: {}, lt: [] }; new PerformanceObserver((e) => { for (const x of e.getEntries()) q.lt.push([Math.round(x.startTime - q.t0), Math.round(x.duration)]); }).observe({ entryTypes: ["longtask"] });
     const takt = () => { const t = performance.now() - q.t0; const m = q.m; const n = (k, v) => { if (m[k] == null && v()) m[k] = Math.round(t); };
       n("bereit", () => window.PL_BEREIT === true); n("gemalt", () => document.querySelector(".ps1215 .pl-svg") && document.querySelectorAll(".ps1215 .pl-svg [data-o]").length > 20); n("gelesen", () => window.PL_APP && window.PL_APP.lesen); q.r = requestAnimationFrame(takt); };
@@ -30,7 +30,7 @@ for (let i = 0; i < Number(arg("laeufe", 3)); i++) for (const breite of l(arg("b
   if (arg("netz") === "voll" && i === 0) for (const n of netz) console.log(`   ${breite} ${n.a}-${n.e} ${n.r.method()} ${n.u}`);
   const q = await p.evaluate(() => ({ m: window.__q.m, lt: window.__q.lt, n: document.querySelectorAll(".ps1215 *").length, o: document.querySelectorAll(".ps1215 [data-o]").length }));
   const ltz = q.lt.length ? Math.max(...q.lt.map((x) => x[0] + x[1])) : 0;
-  const z = { breite, i, ...q.m, letzterBlock: ltz, rufe: s.rufe.length - r0, script: Math.round((m1.ScriptDuration - m0.ScriptDuration) * 1000), layout: Math.round((m1.LayoutDuration - m0.LayoutDuration) * 1000), stil: Math.round((m1.RecalcStyleDuration - m0.RecalcStyleDuration) * 1000), n: q.n, o: q.o, bloecke: q.lt.filter((x) => x[1] >= 100), konsole: s.konsole.length };
+  const z = { breite, i, vz, ...q.m, letzterBlock: ltz, rufe: s.rufe.length - r0, script: Math.round((m1.ScriptDuration - m0.ScriptDuration) * 1000), layout: Math.round((m1.LayoutDuration - m0.LayoutDuration) * 1000), stil: Math.round((m1.RecalcStyleDuration - m0.RecalcStyleDuration) * 1000), n: q.n, o: q.o, bloecke: q.lt.filter((x) => x[1] >= 100), konsole: s.konsole.length };
   aus.push(z); console.log(JSON.stringify(z)); await s.zu();
 }
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus));
