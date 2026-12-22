@@ -5,7 +5,7 @@ import { wegeVon } from "../belege/belege.js";
 
 const NAME = { kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", material: "Material", unterkunft: "Unterkunft", berichte: "Berichte und Nachweise", baustelle: "Baustelle", antraege: "Anträge", verwaltung: "Verwaltung", qm: "QM", projekte: "Projekte", finanzen: "Finanzen", kommunikation: "Kommunikation", wochenplan: "Wochenplan", mitarbeiter: "Mitarbeiter" };
 /** Le métier d'un profil est un lieu de la ville ; la direction voit tout. */
-const PROFIL = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark", material: "material", unterkunft: "unterkunft", verwaltung: "verwaltung", qm: "qm", lnb: "berichte", projektmanager: "projekte", mitarbeiter: "mitarbeiter", chefin: "alle", teamleiter: "alle", master: "alle" };
+const PROFIL = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark", material: "material", unterkunft: "unterkunft", verwaltung: "verwaltung", qm: "qm", lnb: "berichte", projektmanager: "projekte", mitarbeiter: "mitarbeiter", einsatzleiter: "einsatz", chefin: "alle", teamleiter: "alle", master: "alle" };
 
 /** Ce que dit la table de la ville (innenEintrag) → la clé de la maison, ou null. */
 export function ortVon(e) {
@@ -15,6 +15,8 @@ export function ortVon(e) {
 }
 export function haus(ort) {
   if (ort === "alle") return { ort, name: "Alle Gebäude", wege: BELEG_WEGE };
+  // le bureau de l'Einsatzleitung : les demandes et les échanges n'ont pas de maison à eux dans la ville, c'est ici qu'on les traite
+  if (ort === "einsatz") return { ort, name: "Anträge und Kommunikation", wege: [...wegeVon("antraege"), ...wegeVon("kommunikation")] };
   if (!NAME[ort]) return null;
   const wege = wegeVon(ort);
   return wege.some((w) => w.bleibt) ? { ort, name: NAME[ort], wege } : null;
