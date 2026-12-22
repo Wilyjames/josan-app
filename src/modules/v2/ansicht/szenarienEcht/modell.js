@@ -22,7 +22,7 @@ import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
 import { entfernen } from "../../resilienz/fragilitaet.js";
 import { berlinTeile } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
-import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
+import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
 export const BAND = "Simulation · keine Änderungen am Einsatzplan";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -111,14 +111,19 @@ export function doppelt(w) {
 const fehltText = (fehlend) => liste(fehlend).map((f) => `${Number.isInteger(f.anzahl) ? f.anzahl : 1} × ${funktionText(f.funktion)}`).join(", ");
 
 /** « Jemand fällt aus » : la personne retirée de la COPIE du plan réel ; → { zeilen, unberuehrt, nichtGelesen } ou null. */
-export function ausfall(w, schluessel, { rechnen = entfernen } = {}) {   // `rechnen` : le moteur (banc : un moteur témoin)
+export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallFensterAn } = {}) {   // `rechnen` : le moteur (banc : un moteur témoin) ; `fenster` : la clé fix:szenarien_ausfall_fenster_1222
   if (!w || !w.gelesen || !schluessel) return null;
   const e = w.l.a.eingabe;
   const bedarf = new Map(liste(e.bedarfe).map((b) => [b.engagementId, b]));
   const m = anzeigeVon(w);
   let r;
   try {
-    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: e.zuteilungen }, { ohne: [schluessel] });
+    //  fix:szenarien_ausfall_fenster_1222 AN (22.12.2026, capture Chromium de la ville) : la lecture garde les affectations de la
+    //  semaine d'AVANT (« 14.12-20.12.26|0|0 ») sans leur besoin ; le moteur n'y trouvait aucun segment et levait (« segment
+    //  ungültig ») → « kann nicht rechnen » pour TOUTES les personnes. AN : seules les affectations d'un engagement lu partent au
+    //  moteur — le résultat ne montrait déjà que celles-là (filtre `bedarf.has` plus bas). AUS : à l'octet d'hier.
+    const zut = fenster() ? liste(e.zuteilungen).filter((x) => x && bedarf.has(x.engagementId)) : e.zuteilungen;
+    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut }, { ohne: [schluessel] });
   } catch {
     //  Le moteur refuse de rendre un repli quand le plan réel contient déjà une double affectation (constat du banc :
     //  « Doppelbelegung im Ergebnis ») : on le DIT, avec les personnes concernées ; rien n'est calculé à sa place.
