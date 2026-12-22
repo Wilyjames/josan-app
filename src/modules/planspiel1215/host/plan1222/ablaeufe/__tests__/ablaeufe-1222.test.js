@@ -117,6 +117,7 @@ describe("(2) jeder Vorgang ist ein Punkt auf seinem Schritt", () => {
 describe("(3) Vergleich mit dem Modell", () => {
   it("übersprungen, zu spät fertig, offen in Verzug", () => {
     const r = alles();
+    for (const x of r.punkte.filter((y) => y.id !== "v8")) expect(x.vergleich.uebersprungen, x.id).toEqual([]);   // l'étape en cours, bloquée ou à approuver, n'est jamais « sautée »
     expect(p(r, "v8").vergleich.uebersprungen).toEqual([{ nr: 2, titel: "Übergabe", storniert: true }]);
     expect(p(r, "v3").vergleich.spaet).toEqual([{ nr: 1, titel: "LN beim Kunden anfordern", tage: 1, offen: false }]);
     expect(p(r, "v1").vergleich.spaet[0]).toMatchObject({ nr: 2, offen: true });

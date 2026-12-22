@@ -31,11 +31,12 @@ export function fristVon(tag, heute) {
 const motiv = (key, text) => ({ key, titel: MOTIV_TEXT[key], text });
 
 /** La comparaison d'un dossier à son modèle : étapes sautées, étapes tenues ou non. */
-export function dossierVergleich(schritte, heute) {
-  const aktiv = (s) => s.stand === "erledigt" || s.stand === "offen";
+const NICHT_BEGONNEN = new Set([null, "storniert", "spaeter", "wartet"]);
+export function dossierVergleich(schritte, heute, jetzt = -1) {
+  const aktiv = (s) => !NICHT_BEGONNEN.has(s.stand) && !(s.vonKette && s.stand === "offen");   // dans une chaîne, « offen » = pas encore commencé
   let letzte = -1;
   schritte.forEach((s, i) => { if (aktiv(s)) letzte = i; });
-  const uebersprungen = schritte.filter((s, i) => i < letzte && !aktiv(s)).map((s) => ({ nr: s.nr, titel: s.titel, storniert: s.stand === "storniert" }));
+  const uebersprungen = schritte.filter((s, i) => i < letzte && i !== jetzt && !aktiv(s)).map((s) => ({ nr: s.nr, titel: s.titel, storniert: s.stand === "storniert" }));
   const spaet = schritte.filter((s) => s.frist && ((s.stand === "erledigt" && s.erledigt && s.erledigt > s.frist) || (s.stand === "offen" && heute && s.frist < heute)))
     .map((s) => ({ nr: s.nr, titel: s.titel, tage: werktageZwischen(s.frist, s.stand === "erledigt" ? s.erledigt : heute), offen: s.stand === "offen" }));
   return { uebersprungen, spaet };
@@ -74,7 +75,7 @@ function punkt(d, umfeld) {
     schritt: { nr: s.nr, position: i + 1, von: schritte.length, titel: s.titel, funktion, profile, ende, stand: s.stand },
     traeger: { ...tr, text: traegerText(tr) }, frist, zustand: rot.length ? "rot" : orange.length ? "orange" : "gruen", motive,
     fertig: schritte.filter((x) => DURCH.has(x.stand)).length, seit: s.seit, alarm: ALARM.includes(zu.ablauf), lohn,
-    stunden: stundenAmOrt(ort, bezugVon(d.kontext, stand)), vergleich: dossierVergleich(schritte, heute),
+    stunden: stundenAmOrt(ort, bezugVon(d.kontext, stand)), vergleich: dossierVergleich(schritte, heute, i),
     duBistDran: !!profil && profile.includes(profil), schritte,
     ...(umfeld.freitext && s.blockGrund ? { blockGrund: s.blockGrund } : {}),
   };
