@@ -4,6 +4,7 @@ import { falscheWelt, AKTIONEN as A, ZELLE } from "../../hand/__tests__/_falsch.
 import { aenderungenVon, accordVon, haengtAb, wasGeht, accordSatz } from "../accord.js";
 import { tagIso } from "../../hand/form.js";
 import { alternativen } from "../alternative.js";
+import { todoFehler } from "../../../../../koordination/logic.js";
 
 const plan = (w, l, mehr = {}) => handPlan(l, { porten: w.p, accord: true, ...mehr });
 const ja = (w, p, mehr = {}) => handAusfuehren(p, { ja: true, porten: w.p, accord: true, ...mehr });
@@ -58,6 +59,11 @@ describe("ville-fristen · relecture juste avant et nouvel accord (14.3, 16.8, G
     const f = async (a) => (await alternativen({ art: a.art, aktion: a, lage: {} }, w.p)).map((x) => [x.name, x.werte.fahrzeugId || x.werte.unterkunftId || x.werte.ersatz]);
     expect(await f(A.fahrzeug)).toEqual([["B-XX 2", "f2"]]); expect(await f(A.belegen)).toEqual([["Haus Süd", "u2"]]);
     expect(await f({ art: "plan.ersatz", werte: { ...ZELLE, abwesender: "Anton Beispiel", ersatz: "Carl Probe", ersatzMaId: "m3" } })).toEqual([["Berta Muster", "Berta Muster"]]); expect(w.namen()).toEqual([]);
+  });
+  it("« Aufgabe zuweisen » envoie une priorité que la règle de l'app accepte (avant : « normal », refusée)", async () => {
+    const w = falscheWelt(), rufe = [], k = await w.p.koordination(); w.p.koordination = async () => ({ ...k, todoSpeichern: async (t) => { rufe.push(t); return k.todoSpeichern(t); } });
+    expect((await ja(w, await plan(w, [A.aufgabe]))).stand).toBe("ganz"); expect(rufe).toHaveLength(1);
+    expect(todoFehler(rufe[0])).toBeFalsy(); expect(todoFehler({ ...rufe[0], prioritaet: "normal" })).toBeTruthy();
   });
   it("le jour du geste est celui de Berlin, été comme hiver, quelle que soit l'écriture du lundi", () => { expect(["2026-12-20T23:00:00.000Z", "2026-12-21", "21.12.2026"].map((m) => tagIso(m, 2))).toEqual(["2026-12-23", "2026-12-23", "2026-12-23"]); expect(tagIso("2026-07-05T22:00:00.000Z", 0)).toBe("2026-07-06"); });
   it("AUS : le résultat d'avant, sans nouveau plan", async () => { const w = falscheWelt(), p = await handPlan([A.fahrzeug], { porten: w.p }); w.welt.fz[0].mitarbeiterId = "m3"; const e = await handAusfuehren(p, { ja: true, porten: w.p }); expect(e.neuerPlan).toBeUndefined(); expect(e.schritte[0].stand).toBe("veraltet"); });

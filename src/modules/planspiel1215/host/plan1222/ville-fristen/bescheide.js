@@ -39,9 +39,9 @@ export function bescheidVon(z, { marken = null, todos = null } = {}) {
     hinweis: alteAntwort ? "Eine Antwort gilt noch dem alten Stand. Diese Anfrage bleibt offen." : aktuell && ["erledigt", "geprueft"].includes(aktuell.status) ? "Die Aufgabe ist als erledigt gemeldet, die Lösung fehlt aber noch. Diese Anfrage bleibt offen." : "" };
 }
 
-/** Les Bescheide encore ouverts dont l'affaire n'existe plus (réglée ou passée) : à retirer. Seulement si tout a été lu. */
+/** Les Bescheide encore ouverts dont l'affaire n'existe plus (réglée ou passée) : à retirer. Seulement si tout a été lu et si le profil voit tout : ce qu'on ne voit pas n'est pas réglé. */
 export function ueberfluessig(optionen, todos) {
-  if (!optionen || !optionen.gelesen || optionen.nichtGelesen.length || !Array.isArray(todos)) return [];
+  if (!optionen || !optionen.gelesen || optionen.nichtGelesen.length || liste(optionen.verborgen).length || !Array.isArray(todos)) return [];
   const da = new Set([...optionen.zeilen, ...optionen.abgelaufen, ...optionen.ohneUhrzeit].map(kern));
   return todos.filter((t) => { const p = teilen(t); return p && !ENDE.has(t.status) && !da.has(p[0]); });
 }

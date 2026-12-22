@@ -28,6 +28,8 @@ Aucune des deux : ce qui n'est pas lu est écrit « nicht gelesen ».
 - **« Übernehmen » (14.3, 16.8, G.15)** : tout est relu juste avant, droits compris. Rien changé ou simple libellé : le Ja tient. Sinon
   rien ne part : la carte montre vorher → jetzt, demande un nouveau Ja pour ce pas seulement, garde les autres, fait attendre les
   pas qui en dépendent et cherche une autre solution si le véhicule, le lit, la place ou la personne est pris.
+- **Droits de voir** : lits, véhicules et Nachweise ne sont montrés qu'aux profils qui ont ces écrans dans l'app (`ansicht.…`,
+  role_permissions) ; sinon la liste le dit. « … öffnen » mène au premier écran que le profil a, sinon pas de bouton.
 - Les gestes sont ceux de l'app (`plan1222/hand/`, « Übernehmen »). La liste elle-même n'écrit rien.
 
 ## Empfehlung

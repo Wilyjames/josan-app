@@ -16,6 +16,7 @@ import { vertragsZeitraum, kuendigungsDeadline } from "../../../../unterkunft/lo
 import { handFenster } from "../hand/fenster.js";
 import { echtePorten } from "../hand/porten.js";
 import { namenNachRecht } from "../../namenRecht.js";
+import { verborgenFuer } from "./rechte.js";
 import { PLANSPIEL_PROFILE } from "../../schalter.js";
 import { txt, liste, minute, plusTage, tagVon, UHR } from "./zeit.js";
 import { HORIZONT_TAGE } from "./optionen.js";
@@ -92,13 +93,14 @@ export async function registerLesen(porten = echtePorten()) {
 export const darfNamen = (profil) => namenNachRecht(profil, { an: schalterAn }) ?? PLANSPIEL_PROFILE.includes(profil);
 
 /** Assemble l'état ; pur sauf les relais déjà déposés (injectables). */
-export function standBauen(app, register, { jetzt = jetztMinute(), annahmen, fenster = handFenster(), stand = appStand() || appStandSelbst() } = {}) {
+export function standBauen(app, register, { jetzt = jetztMinute(), annahmen, fenster = handFenster(), stand = appStand() || appStandSelbst(), verborgen = verborgenFuer(app && (app._profil || app.profil)) } = {}) {
+  const zu = (k) => verborgen.includes(k);   // pas l'écran dans l'app : la source n'est pas montrée ici non plus
   const f = fenster || {}, s = stand || {}, L = (app && app._q && app._q.leitstand) || {}, r = register || {}, heute = tagVon(jetzt);
   const weeks = [f.weeks, L.weeks, s.weeks].find((x) => Array.isArray(x) && x.length) || null;
   const antraege = [f.antraege, s.antraege].find(Array.isArray) || null;
-  const dienste = weeks ? diensteAus(weeks, { jetzt, antraege }) : [], nachweise = weeks ? nachweiseAus(dienste, s.qualis) : null;
-  const haeuser = r.unterkunft ? haeuserAus(r.unterkunft.unterkuenfte, r.unterkunft.vertraege, heute) : null;
-  const fahrzeuge = Array.isArray(r.fahrzeuge) ? r.fahrzeuge.filter((x) => x && !x.geloescht && !x.deletedAt).map((x) => ({ id: x.id, name: [x.kennzeichen, x.name].map(txt).filter(Boolean).join(" · "), tuevBis: txt(x.tuevBis).slice(0, 10), maId: txt(x.mitarbeiterId) })) : null;
-  return { jetzt, annahmen, namen: darfNamen(app && (app._profil || app.profil)) === true, dienste, fahrten: r.fahrten || null, haeuser, nachweise, fahrzeuge, gelesenAm: r.um ?? null, todos: Array.isArray(r.todos) ? r.todos : null,
+  const dienste = weeks ? diensteAus(weeks, { jetzt, antraege }) : [], nachweise = weeks && !zu("nachweise") ? nachweiseAus(dienste, s.qualis) : null;
+  const haeuser = r.unterkunft && !zu("unterkunft") ? haeuserAus(r.unterkunft.unterkuenfte, r.unterkunft.vertraege, heute) : null;
+  const fahrzeuge = Array.isArray(r.fahrzeuge) && !zu("fuhrpark") ? r.fahrzeuge.filter((x) => x && !x.geloescht && !x.deletedAt).map((x) => ({ id: x.id, name: [x.kennzeichen, x.name].map(txt).filter(Boolean).join(" · "), tuevBis: txt(x.tuevBis).slice(0, 10), maId: txt(x.mitarbeiterId) })) : null;
+  return { jetzt, annahmen, verborgen, namen: darfNamen(app && (app._profil || app.profil)) === true, dienste, fahrten: r.fahrten || null, haeuser, nachweise, fahrzeuge, gelesenAm: r.um ?? null, todos: Array.isArray(r.todos) ? r.todos : null,
     gelesen: { plan: !!weeks, abwesenheit: !!antraege, fahrten: Array.isArray(r.fahrten), unterkunft: !!haeuser, nachweise: Array.isArray(nachweise), fuhrpark: !!fahrzeuge } };
 }
