@@ -45,12 +45,15 @@ const klient = async () => (await import("../supabase.js")).supabase;
 const wennFrei = (f) => (typeof requestIdleCallback === "function" ? requestIdleCallback(f, { timeout: 5000 }) : f());
 
 /** Note l'ouverture (clé AN seulement). `wer` : le compte de l'onglet ; un autre compte ne reprend jamais la file du précédent. */
-export function lesejournalMelden(pfad, { wer = "", jetzt = Date.now(), senden = lesejournalSenden, verzug = VERZUG_MS } = {}) {
+export function lesejournalMelden(pfad, { wer = "", ...rest } = {}) {
   if (!lesejournalAn()) return null;
   if (WER !== wer) { WER = wer; FILE = []; ZULETZT = new Map(); STUMM = false; }
-  if (STUMM) return null;
-  const e = eintragAus(pfad);
-  if (!e) return null;
+  return lesejournalNotieren(eintragAus(pfad), rest);
+}
+
+/** La même chose pour une ouverture sans adresse (un bâtiment de la ville, plan1222/rechte/stadtJournal1222.js) : { ansicht, art, objekt }, le compte déjà connu. */
+export function lesejournalNotieren(e, { jetzt = Date.now(), senden = lesejournalSenden, verzug = VERZUG_MS } = {}) {
+  if (!e || !lesejournalAn() || STUMM) return null;
   const k = `${e.ansicht}|${e.art || ""}|${e.objekt || ""}`;
   if (jetzt - (ZULETZT.get(k) ?? -Infinity) < DOPPELT_MS) return null;
   ZULETZT.set(k, jetzt);

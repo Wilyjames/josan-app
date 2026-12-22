@@ -47,5 +47,6 @@ lignes). Sans elle : le premier envoi se tait pour la session, l'écran dit « n
 ## Dans la ville du Planspiel (ligne I.15b)
 Bâtiment « Verwaltung » (`prof.verwaltung`) › sous l'intérieur : « Wer hat was geöffnet », le même écran que sous le Verlauf, avec la durée.
 Fichiers : `host/pied1221/lesejournal.js`, `host/plan1222/rechte/JournalOrt.jsx`. Banc : `…/rechte/__tests__/journal-ort-1222.test.jsx`.
-Limite : l'ouverture d'un bâtiment DANS la ville n'est pas notée (l'adresse de l'app ne change pas).
+Ouvrir un bâtiment sensible dans la ville est noté comme l'écran d'où viennent ses données (`host/plan1222/rechte/stadtJournal1222.js`) :
+Finanzen, Anträge, Verwaltung, les bureaux Geschäftsführung, Statistik et Administrator, et chaque Personne ouverte. Un bâtiment refusé n'est pas noté.
 La branche est empilée sur `c2/konzept-rechte-p1-1222` (habillage commun `ortCss.js`).

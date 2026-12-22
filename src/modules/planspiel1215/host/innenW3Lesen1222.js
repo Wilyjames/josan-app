@@ -43,9 +43,9 @@ const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 /** Les lectures réelles (celles des écrans). Injectables, une à une, pour les bancs. */
 export const W3_LESER = Object.freeze({
   schluessel,
-  // la même lecture que l'écran « Kosten & Erlöse » (le livre de la Statistik la rejoue à l'identique)
+  // la lecture de l'écran « Kosten & Erlöse », sans la paie (AU-8.8) : ni taux, ni Konfig, ni Sonderfälle ; la somme déposée par Baustelle seulement
   async statistik(spanne) {
-    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne);
+    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne, { ohnePaie: true });
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:finanzen", "state:rechnreg", "app:stammdaten"]) ? null : w;
   },

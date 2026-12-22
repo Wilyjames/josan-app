@@ -22,7 +22,7 @@ import { assistentStimmeWas, assistentStimmeLesen, ASSISTENT_STIMME_DOMAENE } fr
 import { zeitOrtWas, zeitOrtLesen, ZEIT_ORT_DOMAENE, ZEIT_ORT_ELEMENT, ZEIT_ORT_OBJEKTE, ZEIT_ORT_ANSICHT } from "./zeitOrt1221.js";   // L3 P-V2-ZEIT-ORT 1221 (planspiel:v2_zeit_ort_1221 ; AUS : null, le clic d'hier)
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
-import { piedFuer, piedsStadtOffen } from "./innenPied1221.js";   // PLANSPIEL 1221 (ordre n°138) : un pied sous l'intérieur d'un lieu, un fichier par lot (host/pied1221/*.js) ; clés AUS : rien chargé, aucun pied
+import { piedFuer, piedsStadtOffen } from "./innenPied1221.js"; import { stadtNotieren } from "./plan1222/rechte/stadtJournal1222.js";   // PLANSPIEL 1221 (ordre n°138) : un pied sous l'intérieur d'un lieu, un fichier par lot (host/pied1221/*.js) ; clés AUS : rien chargé, aucun pied
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 import { wennR3Was, wennR3Lesen, WENN_R3_DOMAENE, WENN_R3_ELEMENT, WENN_R3_OBJEKTE } from "./wennR31221.js";   // L5 P-V2-WENN-R3 1221 (planspiel:v2_wenn_r3_1221 ; AUS : null, le clic d'hier)
 import { ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID } from "../lesen/entscheidung1221.js"; import { schalterAn as entscheidungSchalterAn } from "../../../lib/schalterKarte.js";   // KONZEPT P2 21.12 (constantes pures seulement)
@@ -187,13 +187,13 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       if (!(app.zeit && app.zeit.jetzt === false)) { try { const L = await montageLeser.pult(); roh = await L.roh({ profil }); } catch { roh = null; } }
       const quellen = { ...(app._innenQ || {}) };
       if (roh) for (const [k, v] of [["ablaufStufen", roh.ablaufStufen], ["autopilotStufen", roh.autopilot], ["auftraege", roh.auftraege], ["netzVerlauf", roh.netzVerlauf]]) if (v != null) quellen[k] = v;
-      return gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an }));
+      return stadtNotieren(gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an })));
     }
     if (r && typeof r === "object" && r.domaene === ASSISTENT_STIMME_DOMAENE) {   // L10 1221 : l'intérieur d'hier du lieu, tel quel, + le bloc de l'Assistent (clé AUS : was() ne rend jamais ce domaine)
       const basisLesen = (z) => { const w = innenWas(z, optWas()); return w && w.art === "innen" ? innenLesen(w.ref, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an }) : w; };
       return assistentStimmeLesen(r, { profil, basisLesen });
     }
-    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) });   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
+    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) }).then(stadtNotieren);   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
   };
   const standZusatz = (modell) => {
     try {
