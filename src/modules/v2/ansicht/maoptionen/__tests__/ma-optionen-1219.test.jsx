@@ -18,6 +18,7 @@ import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -165,6 +166,11 @@ describe("concept 10.5 · ④ gardes", () => {
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
       // latéral d'une fusion, est inattribuable (autre lot ? lot ? ligne sans nom ?) → NON PROUVÉ. Voulu : une fusion honnête qui apporte
       // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
+      // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
+      // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
+      const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return git("diff", "--name-only", x[0], c, "--", "src/modules/ma-design/MaHeute.jsx").trim() === ""
+        && ohneReiterEmoji(git("show", `${c}:${A}`), A) === ohneReiterEmoji(git("show", `${x[0]}:${A}`), A) && git("show", `${c}:${A}`) !== git("show", `${x[0]}:${A}`); } catch { return false; } };
+      if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {
