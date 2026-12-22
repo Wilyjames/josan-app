@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 05:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 05:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -120,6 +120,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 05:35Z Pour h90 aussi : NICHT-GELESEN P4 376dc8cf91 (migration 20261219506321 n3_prognose_ist, 3 colonnes). Décisions : « keine Quelle » pour textes sans données (Stand des Loses, Art des Auftrags, Vertragspriorität = données du concept qui n'existent pas) ; vier_daten : migration à empaqueter par NICHT-GELESEN P5 puis clé concept:v2_vier_daten_basis_1220. VITESSE : prod sert br-4 (358 252 o) ; P7 modulepreload au repos de la connexion en essai ; P8 brotli-11 via notre pose (staging d'abord). KONZEPT fix PRÊT ~05:45Z.
 
 - 05:45Z Pour h90 aussi : GARDES q7 db76f3c2d7, q9 486786db18, q10 37c0553b04. VITESSE-SERVEUR P1 ABANDONNÉ (= P6, ne pas poser c2/vitesse-serveur-p1-1222) ; P2 0921c957d5 (zwilling_regler_lesen 112→37 ms) et P3 b651821887 (plan_wochen_lesen 141→14 ms) en voisins.
+
+- 05:55Z Pour h90 aussi : KONZEPT c2/planspiel-wenn-mb-fix-1222 86877845bb (Machbarkeit lundi Berlin sous clé déjà AN ; Ausfall sous fix:szenarien_ausfall_fenster_1222 à allumer). KONZEPT → T7.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
