@@ -293,4 +293,17 @@ describe("retours de SIM-KERN (22.12) : le permis perdu, le lit rendu", () => {
     const e = s({ bett: { naechte: [DI, MI], ort: "Süd" } }), w = welt([e], leute(), plan, { betten: { unterkuenfte: [haus], quellen: {} } });
     expect(besteKombination(w, krank(e), {}).optionen[0].wahl[0].besetzung.find((x) => x.neu).unterkunft.art).toBe("suchen");
   });
+  it("une voiture sert deux Schichten qui se suivent, même quand une troisième les chevauche toutes les deux", () => {
+    const l = [["A", "06:00", "12:00"], ["B", "12:00", "18:00"], ["C", "08:00", "16:00"]].map(([id, von, bis]) => schicht(id, MI, von, bis, { SIPO: 1 }, { fahrzeug: {} }));
+    const p = ["a", "b", "c", "x", "y", "z"], w = welt(l, p.map((id) => person(id, ["SIPO"])), { A: [["a", "SIPO"]], B: [["b", "SIPO"]], C: [["c", "SIPO"]] },
+      { fahrzeug: { fahrzeuge: [auto("F1"), auto("F2")], belegt: [], quellen: { Fuhrpark: "gelesen" } } });
+    const frage = (welt1) => besteKombination(welt1, { ohnePersonen: ["a", "b", "c"] }, { fuehrerscheine: Object.fromEntries(p.map((id) => [id, "gueltig"])) }).optionen[0];
+    const o = frage(w), fz = Object.fromEntries(o.wahl.map((x) => [x.engagementId, x.fahrzeug.fahrzeugId]));
+    expect(o.wahl.map((x) => x.zustand)).toEqual(["bereit", "bereit", "bereit"]);
+    expect([fz.A, fz.C !== fz.A]).toEqual([fz.B, true]);
+    expect(o.minuten).toMatchObject({ entsperrt: 1200, verloren: 0 });
+    // une seule voiture : jamais A et C ensemble
+    const eine = frage({ ...w, fahrzeug: { ...w.fahrzeug, fahrzeuge: [auto("F1")] } });
+    expect(eine.wahl.map((x) => x.engagementId).sort()).toEqual(["A", "B"]);
+  });
 });

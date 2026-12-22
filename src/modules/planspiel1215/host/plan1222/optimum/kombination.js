@@ -605,9 +605,14 @@ function optionBauen(l, rang, K) {
   const o = { wahl };
   const danach = optionAnwenden(K.welt, stoerungRoh(K), o, { fuehrerschein: K.scheinVon });
   const nur = new Set(wahl.map((x) => x.engagementId));
-  const urteil = nur.size ? gesamtPruefen({ ...danach, engagements: danach.engagements.filter((e) => nur.has(e.engagementId)) }) : { jeEngagement: [] };
+  const richten = (welche) => gesamtPruefen({ ...danach, engagements: danach.engagements.filter((e) => welche.has(e.engagementId)) });
+  const urteil = nur.size ? richten(nur) : { jeEngagement: [] };
   for (const x of wahl) {
-    const j = urteil.jeEngagement.find((y) => y.engagementId === x.engagementId);
+    let j = urteil.jeEngagement.find((y) => y.engagementId === x.engagementId);
+    // le juge ne donne un véhicule qu'une fois par CHAÎNE de Schichten qui se chevauchent (A–C–B), même si A et B se suivent sans se
+    // chevaucher. Le véhicule étant déjà choisi, cette Schicht est rejugée seule : les autres usages restent dans `belegt`.
+    if (j && j.zustand === "nicht_moeglich" && x.fahrzeug && x.fahrzeug.fahrzeugId && j.luecken.length && j.luecken.every((f) => f.domaene === "fahrzeug"))
+      j = richten(new Set([x.engagementId])).jeEngagement[0] || j;
     const unsicher = x._unsicher || x.besetzung.some((b) => !b.sicher || (b.unterkunft && ["frei", "suchen", "nicht_gelesen"].includes(b.unterkunft.art))) || (x.fahrzeug && !x.fahrzeug.sicher);
     x.zustand = j && j.zustand === "nicht_moeglich" ? "nicht_moeglich" : unsicher || !j || j.zustand !== "bereit" ? "zu_bestaetigen" : "bereit";
     if (x.zustand === "nicht_moeglich") { x.minutenEntsperrt = 0; x.gruende = j.luecken.map((f) => ({ code: "RICHTER", text: `Der gemeinsame Richter lehnt ab: ${f.funktion || f.typ || f.domaene} fehlt` })); }
@@ -648,6 +653,7 @@ function nebenwirkungen(option, K) {
     const [pid, w] = k.split("|"), n = K.lastVon(pid, w) + xs.reduce((s, x) => s + arbeitsMinuten(dauer(x.segment)), 0);
     if (n > K.regeln.wocheMaxMinuten * 0.8) sag("WOCHE_VOLL", `Kommt damit auf ${std(n)} von höchstens ${std(K.regeln.wocheMaxMinuten)} in dieser Woche`, xs, [pid], n);
   }
+  if (K.opt.nebenwirkungen === false) return out;                // une question « et sans lui ? » répétée cent fois : seul le verdict compte
   // une Schicht déjà ouverte ailleurs que cette personne aurait pu sauver
   const belegt = neue.map(({ x, b }) => ({ pid: b.personId, seg: x.segment }));
   if (belegt.length) {

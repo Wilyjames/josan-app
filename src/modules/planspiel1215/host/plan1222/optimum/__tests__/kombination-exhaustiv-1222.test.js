@@ -53,6 +53,11 @@ function szenePlus(samen) {
   const s = szene(samen), z = zufall(samen + 77777), ja = (p) => z() < p;
   s.krank = s.krank.filter(() => ja(0.5));
   if (s.w.betten) for (const u of s.w.betten.unterkuenfte) for (const id of s.krank) if (u.belegungen.length < u.plaetze && ja(0.6)) u.belegungen.push({ id: `k${id}`, maId: id, bett: `B${u.belegungen.length + 1}x`, von: MO, bis: plusTage(MO, 3) });
+  // la moitié des semaines : presque toutes les Schichten demandent un lit, les maisons sont petites, quelques candidats ont déjà le leur
+  if (s.w.betten && ja(0.5)) {
+    for (const e of s.w.engagements) if (e.engagementId.startsWith("S") && ja(0.8)) e.bett = { naechte: [tagVon(e.segment.von)] };
+    for (const u of s.w.betten.unterkuenfte) { u.plaetze = 1 + (ja(0.5) ? 1 : 0); u.belegungen = u.belegungen.slice(0, 1); if (u.plaetze > u.belegungen.length && ja(0.6)) u.belegungen.push({ id: `n${u.id}`, maId: ja(0.5) ? "neu0" : "neu1", bett: "B9", von: MO, bis: plusTage(MO, 3) }); }
+  }
   s.ohneSchein = s.w.personal.ressourcen.filter((r) => r.id.startsWith("alt") && !s.krank.includes(r.id) && ja(0.6)).map((r) => r.id);
   return s;
 }
@@ -180,7 +185,7 @@ describe("le moteur = la recherche exhaustive", () => {
   }, 60000);
   it("75 semaines avec des permis perdus et des lits rendus", () => {
     let n = 0, mitSchein = 0;
-    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i, szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
+    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i + (Number(process.env.OPTIMUM_AB) || 0), szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
     expect(n).toBeGreaterThan(40); expect(mitSchein).toBeGreaterThan(10);
   }, 600000);
 });

@@ -33,6 +33,7 @@
 //          fuehrerscheine = null,   (personId) => "gueltig"|"ungueltig"|"unbekannt", ou { [personId]: … } (sinon : ce que `welt` en dit)
 //          huellen = null,           { [baustelle]: { restMinuten, quelle } } : le reste de l'enveloppe LV
 //          regeln = {},              { wocheMaxMinuten = 3600, pendelnMaxMinuten = 180 }  (repos : welt.personal.regeln)
+//          nebenwirkungen = true,   false : sans chercher ce que l’option coûte ailleurs (rapide ; schwach.js)
 //          grenzeKnoten = 50000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
 //
 //  → { schreibt: false, kopie: true,

@@ -7,6 +7,7 @@
 //          stoerung        la perturbation déjà connue (forme de P1) : la Krankmeldung de ce matin
 //          bestaetigungen  [{ engagementId, personId, stand: "offen"|"ja"|"nein", bis? (minute) }] | null = non lu
 //          fristen         [{ id, was, faellig (minute), erledigt, rolle, geste, engagementIds?, quelle }] | null = non lu
+//          funktionText    (code) => « 200 HELFER » : le nom de la fonction dans les phrases (défaut : le code)
 //          wege, gruppen, fuehrerscheine, beweglich, regeln, grenzeKnoten   comme dans besteKombination }
 //  → { schreibt: false, jetzt, bis,
 //      punkte: [{ id, art: "SCHICHT"|"BESTAETIGUNG"|"BETT"|"NACHWEIS"|"FRIST", titel, text, gruende: [{ code, text }],
@@ -29,7 +30,7 @@ const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const plaetze = (e) => liste(e.posten).reduce((n, p) => n + Math.max(0, Math.trunc(Number(p && p.anzahl)) || 0), 0);
 
 export function heuteRot(welt = {}, opt = {}) {
-  const { jetzt } = opt;
+  const { jetzt } = opt, fn = typeof opt.funktionText === "function" ? opt.funktionText : (f) => f;
   if (!Number.isInteger(jetzt)) throw new TypeError("heuteRot: `jetzt` fehlt (Minute)");
   const bis = Number.isInteger(opt.bis) ? opt.bis : tagSegment(tagVon(jetzt)).bis;
   const S = stoerungLesen(opt.stoerung), nach = stoerungAnwenden(welt, opt.stoerung);
@@ -65,9 +66,9 @@ export function heuteRot(welt = {}, opt = {}) {
     const weg = Math.max(0, ...neu.map((y) => (y.fahrt && y.fahrt.minuten) || 0)), offenWeg = neu.some((y) => !y.fahrt || y.fahrt.minuten == null);
     const o = plan.offen.find((y) => y.engagementId === b.engagementId);
     const fz = x && x.fahrzeug && ["uebergabe", "neu"].includes(x.fahrzeug.art);
-    const zuTun = [neu.length ? `Ersatz einteilen (${neu.map((y) => y.funktion).join(", ")})` : null, fz ? x.fahrzeug.text : null, neu.some((y) => y.unterkunft && ["frei", "suchen"].includes(y.unterkunft.art)) ? "Bett klären" : null].filter(Boolean);
+    const zuTun = [neu.length ? `Ersatz einteilen (${neu.map((y) => fn(y.funktion)).join(", ")})` : null, fz ? x.fahrzeug.text : null, neu.some((y) => y.unterkunft && ["frei", "suchen"].includes(y.unterkunft.art)) ? "Bett klären" : null].filter(Boolean);
     punkt({ id: `SCHICHT|${b.engagementId}`, art: "SCHICHT", titel: e.segment.von <= jetzt ? "Schicht läuft ohne vollständiges Team" : "Schicht beginnt ohne vollständiges Team",
-      text: `${b.offen.length ? `Es fehlt: ${b.offen.map((y) => y.funktion).join(", ")}` : b.ursachen.map((u) => u.text).join("; ")}. Ohne Handeln gehen ab ${wann(Math.max(jetzt, e.segment.von))} ${stundenText(rest(e))} verloren.`,
+      text: `${b.offen.length ? `Es fehlt: ${b.offen.map((y) => fn(y.funktion)).join(", ")}` : b.ursachen.map((u) => u.text).join("; ")}. Ohne Handeln gehen ab ${wann(Math.max(jetzt, e.segment.von))} ${stundenText(rest(e))} verloren.`,
       gruende: b.ursachen, rotUm: e.segment.von, handelnBis: x ? Math.max(jetzt, e.segment.von - weg) : null, minuten: rest(e), engagementIds: [b.engagementId], personIds: neu.map((y) => y.personId), quelle: "Wochenplan",
       geste: x ? { code: "KOMBINATION", rolle: "einsatzleiter", option: 1, text: `${zuTun.join("; ")}${x.beginn > e.segment.von ? `; Beginn dann um ${uhr(x.beginn)} Uhr` : ""}${offenWeg ? " (Fahrzeit nicht gelesen)" : ""}` }
         : { code: "OHNE_LOESUNG", rolle: "teamleiter", text: `Keine Lösung im Haus: ${o ? o.gruende.map((g) => g.text).join(" ") : "bitte entscheiden"}` } });
@@ -94,7 +95,7 @@ export function heuteRot(welt = {}, opt = {}) {
         const p = liste(x.naechte).flatMap((n) => n.personen).filter((y) => y.art !== "nachgewiesen");
         if (!p.length) continue;
         const ohne = p.filter((y) => y.art === "fehlt"), frei = p.length - ohne.length;
-        punkt({ id: `BETT|${x.engagementId}`, art: "BETT", titel: ohne.length ? "Heute Nacht fehlt ein Bett" : "Bett für heute Nacht noch nicht belegt", text: `${p.length} ${p.length === 1 ? "Person hat" : "Personen haben"} für heute Nacht kein Bett auf den Namen${frei ? `; ${frei} freie ${frei === 1 ? "Bett ist" : "Betten sind"} im Haus` : ""}.`,
+        punkt({ id: `BETT|${x.engagementId}`, art: "BETT", titel: ohne.length ? "Heute Nacht fehlt ein Bett" : "Bett für heute Nacht noch nicht belegt", text: `${p.length} ${p.length === 1 ? "Person hat" : "Personen haben"} für heute Nacht kein Bett auf den Namen${frei ? `; ${frei === 1 ? "1 freies Bett ist" : `${frei} freie Betten sind`} im Haus` : ""}.`,
           gruende: [{ code: ohne.length ? "BETT_FEHLT" : "BETT_FREI", text: ohne.length ? "kein Bett in den erfassten Unterkünften" : "freies Bett ohne Namen" }], rotUm: beginn, handelnBis: Math.max(jetzt, beginn), engagementIds: [x.engagementId], personIds: p.map((y) => y.person), quelle: "Unterkünfte",
           geste: { code: ohne.length ? "BETT_SUCHEN" : "BETT_BELEGEN", rolle: "unterkunft", text: ohne.length ? `Unterkunft für ${ohne.length} ${ohne.length === 1 ? "Person" : "Personen"} suchen` : "Freies Bett auf die Person belegen" } });
       }
@@ -102,12 +103,12 @@ export function heuteRot(welt = {}, opt = {}) {
   }
 
   // ---- ⑤ un Nachweis qui finit aujourd'hui, avec des Schichten déjà prévues après ----------------------------------------
-  for (const r of liste(nach.personal && nach.personal.ressourcen)) for (const [fn, q] of Object.entries((r && r.eigenschaften && r.eigenschaften.funktionen) || {})) {
+  for (const r of liste(nach.personal && nach.personal.ressourcen)) for (const [f, q] of Object.entries((r && r.eigenschaften && r.eigenschaften.funktionen) || {})) {
     const l = liste(q && q.gueltig).filter(istSegment), ende = l.length ? Math.max(...l.map((s) => s.bis)) : null;
     if (ende == null || ende <= jetzt || ende > bis) continue;
-    const danach = liste(nach.personal.zuteilungen).filter((z) => z.ressourceId === r.id && z.rolle === fn && z.segment.bis > ende);
+    const danach = liste(nach.personal.zuteilungen).filter((z) => z.ressourceId === r.id && z.rolle === f && z.segment.bis > ende);
     if (!danach.length) continue;                                   // personne n'en a besoin : pas un point d'aujourd'hui
-    punkt({ id: `NACHWEIS|${r.id}|${fn}`, art: "NACHWEIS", titel: "Nachweis läuft heute ab", text: `Der Nachweis für ${fn} endet um ${wann(ende)}. Danach ${danach.length === 1 ? "ist 1 Schicht" : `sind ${danach.length} Schichten`} damit geplant.`, gruende: [{ code: "NACHWEIS_ENDE", text: "keine Gültigkeit danach gelesen" }],
+    punkt({ id: `NACHWEIS|${r.id}|${f}`, art: "NACHWEIS", titel: "Nachweis läuft heute ab", text: `Der Nachweis für ${fn(f)} endet um ${wann(ende)}. Danach ${danach.length === 1 ? "ist 1 Schicht" : `sind ${danach.length} Schichten`} damit geplant.`, gruende: [{ code: "NACHWEIS_ENDE", text: "keine Gültigkeit danach gelesen" }],
       rotUm: ende, handelnBis: ende, engagementIds: [...new Set(danach.map((z) => z.engagementId))], minuten: danach.reduce((n, z) => { const e = alle.find((x) => x.engagementId === z.engagementId); return n + (e ? plaetze(e) * (e.segment.bis - e.segment.von) : 0); }, 0), personIds: [r.id], quelle: "Qualifikationen",
       geste: { code: "NACHWEIS_ERNEUERN", rolle: "verwaltung", text: "Neuen Nachweis eintragen oder die Schichten umplanen" } });
   }
