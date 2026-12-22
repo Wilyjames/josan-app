@@ -25,12 +25,15 @@ Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 éc
 Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
 FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsStreng → node:fs).
 FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
-EN COURS : (1) suite — ~128 bancs à filtre propre (PAIE_NAME local, istPaie, pathspecs) ; 57 scripts/sources
-(dont src/lib/schichtKern.js et planspiel innen/* : code d'app → clé AUS). Worktrees scratchpad q1, b86 (base h86).
+EN COURS (04:15Z) : q3 c2/gardes-retrait4-q3-1222 — 55 bancs à filtre local PAIE_NAME/istPaie/pathspecs neutralisés,
+contre-épreuves de paie retirées ; course base/branche UTC+Berlin en cours. 8 bancs mixtes remis à la main ensuite.
+PRÉPARÉ : q4 c2/gardes-retrait4-q4-1222 — point (2) : instantanés GESPERRT de fichenIndex et schalterManifest supprimés,
+2 renouveleurs scripts/c2-paie/*-sperre-erneuern.mjs supprimés, bancGarde SKRIPTE_VERBOTEN vidé. Mesuré sur a638160e5b :
+en lisant toute la paie, fichenIndex.json ET schalterManifest.json sortent IDENTIQUES à l'octet (rien ne change dans l'app ;
+les « ~120 entrées » d'avant étaient une erreur de mesure). Les deux --pruefen passent. Course de voisins à suivre.
 
 ## RESTE (dans l'ordre)
-Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés de paie de fichenIndex/schalterManifest
-(lire la paie change ~120 entrées de fichenIndex.json, livré dans l'app → relevé avant/après) ; pglite-ausschluss
+Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
 (1 693 bancs hors suite) ; points 2 et 5 de GARDES-2.
 
 ## Décisions et pièges
