@@ -36,7 +36,8 @@ async function eine(breite, [id, q, tun]) {
     const zu = await p.$(".pl-start:not([hidden]) .pl-zu"); if (zu) await zu.click();
     if (ARG.sag) console.log(await p.evaluate(async (c) => { try { return String(await eval(c)); } catch (e) { return String(e.stack); } }, ARG.sag));
     if (tun) await tun(p); await p.waitForTimeout(500);
-    r = await p.evaluate(pruefen); await p.screenshot({ path: path.join(AUS, `${name}.png`) });
+    r = await p.evaluate(pruefen); for (let i = 0; i < 20 && r.fehler.length && id !== "vorher"; i++) { await p.waitForTimeout(200); r = await p.evaluate(pruefen); }   // machine chargée : le vol de la caméra finit d'abord (4 s au plus)
+    await p.screenshot({ path: path.join(AUS, `${name}.png`) });
   } catch (e) { fehler.push(String(e.message).slice(0, 400)); await p.screenshot({ path: path.join(AUS, `${name}-fehler.png`) }).catch(() => {}); }
   bericht[name] = { ...(r || {}), fehler: [...fehler, ...(r ? r.fehler : [])] }; if (bericht[name].fehler.length && id !== "vorher") rot++; await ctx.close();
 }

@@ -83,6 +83,7 @@ ${R} .pl-fragen.pl-fragen{gap:0;padding:0}
 ${R} .pl-fragen.pl-fragen button{flex:1 0 auto;min-width:0!important;justify-content:center;font-size:var(--psd-t-klein);letter-spacing:-.01em}
 ${R} .pl-fragen.pl-fragen button+button{border-left:1px solid var(--psd-linie)}
 }
+@container (min-width:23rem) and (max-width:26rem){${R} .pl-fragen.pl-fragen button{min-width:var(--psd-ziel)!important}}
 @container (max-width:22rem){
 ${R} .pl-titel b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 ${R} .pl-zeitleiste .zqz-woche{flex-wrap:nowrap;white-space:nowrap}
@@ -243,6 +244,13 @@ ${R} .pl-nein{background:none;border:0;padding:0;color:var(--psd-blockiert)}
 
 /* légende, mot de départ, lecteur, recherche */
 ${R} :is(.pl-zeichen,.pl-start,.pl-spiel,.pl-dialog,.pl-sagen,.pl-tipp){background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);box-shadow:var(--psd-schatten);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* de loin, l'écriture au sol passe sous les étiquettes : elle attend qu'on approche (la règle de la ville pour ses petits textes) */
+${R} .pl-svg[data-lod="a"] .t-boden{display:none}
+/* « Zeichen » ouvert : une colonne étroite, un domaine par ligne, au lieu d'un tiers de la ville */
+${R} .pl-zeichen[open]{width:20rem;max-width:calc(100% - 1rem)}
+${R} .pl-zeichen .pl-sinn-wahl{display:block}
+${R} .pl-zeichen .pl-sinn-wahl .pl-fluss-dim{display:flex;width:100%;min-height:var(--psd-ziel);align-items:center;padding:0;background:none;border:0;border-bottom:1px solid var(--psd-linie);border-radius:0;font-size:var(--psd-t-neben)}
+${R} .pl-zeichen .pl-sinn-wahl .pl-fluss-dim span{flex:1;justify-content:space-between;gap:var(--psd-a2)}
 ${R} .pl-zeichen summary{min-height:var(--psd-ziel);text-transform:none;letter-spacing:0;font-size:var(--psd-t-neben);font-weight:600;color:var(--psd-text)}
 ${R} .pl-ich-k{background:none;border-color:var(--psd-linie);border-radius:var(--psd-r-knopf)}
 ${R} .pl-ich-k span{font-size:var(--psd-t-klein)}

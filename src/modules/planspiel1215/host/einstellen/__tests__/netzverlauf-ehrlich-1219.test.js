@@ -100,7 +100,8 @@ describe("fix:planspiel_netzverlauf_ehrlich_1219", () => {
     const vorher = execFileSync("git", ["show", `${BASIS}:${datei}`], { cwd: WURZEL, encoding: "utf8" });
     expect(jetzt.split("\n").length).toBe(vorher.split("\n").length);
     const FR = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',
-      ' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);"];   // + T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin
+      ' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);",
+      ' import { bedingungZiel } from "../../gesten/soll.js";', ' if (bedingungZiel(k)) return { id: "soll", eingabe: { ziel: bedingungZiel(k), geste: "ersetzen", wert: zahl(wert) } };', ' if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };'];   // + C2-PLAN-REGLER 22.12 (fix:soll_bedingung_1222) ;   // + T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin
     let x = jetzt; for (const f of FR) { expect(x.includes(f), f).toBe(true); x = x.split(f).join(""); }
     expect(x).toBe(vorher);
     const code = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/einstellen/netzEhrlich1219.js"), "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");

@@ -14911,6 +14911,8 @@ window.PL_KORREKTUR = (() => {
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
     [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
     [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  // PLAN 22.12 (planspiel:plan_konzept_1222, posé par l'hôte : PL_APP.plan1222) : le Chef dit « Regelkreis », « Soll », « Engpass » — ces mots restent ; AUS : traduits comme hier
+  const CHEF_WORT = VOKAB.map(([re]) => /Regelkreis|Soll|Engp/.test(re.source)), chefWorte = () => { const A = APP(); return !!A && A.plan1222 === true; };
   const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
   // KORREKTUR 16.12 (audit 4 §3.1) : les notes du chantier — chapitres de l'étude, numéros d'inventaire et de registre, « RPC »,
   // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
@@ -14929,7 +14931,7 @@ window.PL_KORREKTUR = (() => {
   }
   const wortSauber = (t) => {
     if (typeof t !== "string" || !t.trim()) return t;
-    const v = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    const chef = chefWorte(), v = VOKAB.reduce((x, [re, w], i) => (chef && CHEF_WORT[i] ? x : x.replace(re, w)), t);
     let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
     if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }
     if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
@@ -15011,6 +15013,8 @@ window.PL_KORREKTUR = (() => {
     }
     I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
     if (I.name) I.name = worte(I.name);
+    // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment ; clés AUS : A.villeModul absent → rien
+    if (I.name && typeof A.villeModul === "function") { const v = A.villeModul(id); if (v) I.zeilen.push([v.text, v.klasse]); }
     if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
   }
 
@@ -15245,6 +15249,7 @@ window.PL_KORREKTUR = (() => {
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };
   // deux choses ne se règlent ni ne se jouent jamais sur le dessin : la paie, et la faisabilité d'un Auftrag
   const BED_SOLL_SATZ = "Für eine Bedingung setzt die App kein Ziel: der Server lehnt es ab („Diese Bedingung wird nicht gemessen“). Erlaubt ist nur „Zurück zum Startwert“.";
+  const bedAn = () => ((PL.schluessel("fix:soll_bedingung_1222") || [])[0] || {}).z === "an";   // C2-PLAN-REGLER 22.12. : AN, le serveur accepte le Ziel d'une Bedingung (migration 20261222171000)
   const KORR_PROD = { 7: "hotfix:abdeckung_nenner_1215", 8: "hotfix:lesbar_1215", 10: "hotfix:hebel_beleg_1215", 13: "hotfix:pruefen_statt_verlust_1215", 14: "hotfix:periode_jeton_1215", 15: "hotfix:ruhe_wochengrenze_1215" };
   const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.", MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
   const optSperre = (x) => { if (!x) return ""; const w = String(x.w == null ? "" : x.w), n = String(x.n == null ? "" : x.n);
@@ -15262,7 +15267,7 @@ window.PL_KORREKTUR = (() => {
       // jamais de faisabilité jouée ici : ces réglages restent visibles, mais fermés (un humain décide dans l'app)
       if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
       // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
-      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
+      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre" && (e.art === "geste" || !bedAn())) { e.zu = true; e.reg = [bedAn() ? "Den Wert übernimmst du direkt in der Zeile." : BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
       // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
       { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; const H = LV.herkunft; if (H && typeof H === "object" && typeof H[e.k] === "string") e.herkunft = H[e.k]; }   /* C2-PS-EING 1b (planspiel:eingestellt_1221) : Standard / Automatisch / Manuell ; AUS : LV.herkunft absent */ else if (window.PL_APP && LV && LV.herkunft && roh.s != null) { e.s = roh.s; e.live = true; e.herkunft = "Standard"; }   /* 1b-2 (clé AN) : lu mais jamais réglé → la valeur du code (relevé stell-bauen), origine « Standard » ; lecture ratée : « nicht gelesen » */ else if (window.PL_APP) { e.s = null; e.live = false; } }   // dans l'app : une valeur non lue = « nicht gelesen », jamais la valeur de la maquette
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
@@ -15884,7 +15889,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // Chaque étiquette a plusieurs formes (tout · l'essentiel · le nom · la valeur · le signe) et plusieurs places autour de son
   // bâtiment ; p3a-platz.js choisit, la plus importante d'abord. Les panneaux posés sur la ville et les bords de l'écran sont des
   // obstacles. Pendant un geste rien ne saute : on replace quand la caméra s'arrête. Clé AUS : PLAN_AN reste faux, rien ici ne tourne.
-  let PLAN_AN = false, stellNoetig = false, stellRuhe = 0, gPlan = null, messCtx = null;
+  let PLAN_AN = false, stellNoetig = false, stellRuhe = 0, stellK = 0, stellZeit = 0, gPlan = null, messCtx = null;
   const P_GN = 15, P_GZ = 13, P_ZH = 17, P_RAND = 40;
   const planBreite = (s, gr, dick) => { const t = String(s); if (!messCtx) { messCtx = document.createElement("canvas").getContext("2d"); messCtx.__f = getComputedStyle(svg).fontFamily || "sans-serif"; } messCtx.font = `${dick} ${gr * 4}px ${messCtx.__f}`; return Math.max(messCtx.measureText(t).width / 4, t.length * gr * 0.5); };
   const planMass = (f) => (f.name || f.zeilen.length ? { w: Math.ceil(P_RAND + Math.max(f.name ? planBreite(f.name, P_GN, 700) : 0, ...f.zeilen.map((z) => planBreite(z[0], P_GZ, 600))) + 8), h: (f.name ? 31 : 13) + f.zeilen.length * P_ZH } : { w: 34, h: 31 });
@@ -15906,13 +15911,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng") return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
   function planStellen() {
-    entzerrNoetig = false; stellNoetig = false; if (!SCHIRM || !host) return;
+    entzerrNoetig = false; stellNoetig = false; stellK = cam.k; stellZeit = performance.now(); if (!SCHIRM || !host) return;
     const [sx0, sy0, k] = SCHIRM, f = frei(), wx = (x) => (x - sx0) / k, wy = (y) => (y - sy0) / k;
-    const schirm = { l: wx(5), o: wy(5), r: wx(f.W - 5), u: wy(f.H - 5) }, hart = DECKEN.map((d) => ({ l: wx(d.l), r: wx(d.r), o: wy(d.o), u: wy(d.u) }));
+    const schmal = f.W < 600, schirm = { l: wx(5), o: wy(5), r: wx(f.W - 5), u: wy(f.H - 5) }, hart = DECKEN.map((d) => ({ l: wx(d.l), r: wx(d.r), o: wy(d.o), u: wy(d.u) }));
     const drin = (o) => o.x > schirm.l && o.x < schirm.r && o.y > schirm.o && o.y - o.hh < schirm.u, L = [];
     CHIP.forEach((c, id) => { const o = ORT[id]; if (!c.formen || !drin(o)) return; const erst = o.lage || "o", seiten = [erst, ...["o", "u", "r", "l"].filter((s) => s !== erst)];
-      const rang = planRang(id); c.stellen = [0, 1, 2].flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
-      L.push({ id, rang, y: o.y, muss: rang <= 4, stellen: c.stellen, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
+      const rang = planRang(id); c.stellen = (schmal && rang > 6 ? [0, 1] : [0, 1, 2]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
+      L.push({ id, rang, y: o.y, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
     L.sort((p, q) => p.rang - q.rang || p.y - q.y);
     const weich = Object.keys(ORT).filter((id) => CHIP.has(id) && CHIP.get(id).formen && drin(ORT[id]) && ORT[id].art !== "bedingung").map((id) => { const o = ORT[id], q = o.art === "bahnhof" ? 34 : o.aa * 0.9; return { id, n: o.art === "bahnhof" ? 3 : 1, l: o.x - q, r: o.x + q, o: o.y - o.hh - 6, u: o.y + q / 2 }; });
     const wahl = PL.platzWaehlen(L, { schirm, hart, weich, luft: 5 / k });
@@ -15940,9 +15945,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       s += `<path d="M${f1(x + dx * 13)} ${f1(y + dy * 13)}L${f1(x - dx * 10 - dy * 10)} ${f1(y - dy * 10 + dx * 10)}L${f1(x - dx * 10 + dy * 10)} ${f1(y - dy * 10 - dx * 10)}z" fill="#E9FBFF" stroke="#06141D" stroke-width="2"/>`; });
     gPlan.innerHTML = s;
   }
+  const planSkal = () => Math.min(4.4, 0.94 / cam.k);
   function planMalen() {   // appelé par neuZeichnen : le premier état lu allume les étiquettes du plan ; les ponts suivent les heures bloquées
     if (!PLAN()) return;
-    if (!PLAN_AN) { PLAN_AN = true; svg.classList.add("plan1222"); KNAPP.clear(); WEG.clear(); CHIP.forEach((c) => { c.g.classList.remove("pl-unter"); c.stiel.classList.remove("pl-unter"); }); planRing(); CHIP.forEach((c) => gChip.insertBefore(c.stiel, gChip.firstChild)); /* les tiges sous les étiquettes, jamais devant un texte */ if (flussLeg && flussLeg.parentElement === host) { flussLeg.remove(); flussLeg = null; } /* la légende des Flüsse dans le tiroir « Zeichen », hors de la carte */ if (PL.designPlan) PL.designPlan(); setzen(); }
+    if (!PLAN_AN) { PLAN_AN = true; svg.classList.add("plan1222"); KNAPP.clear(); WEG.clear(); CHIP.forEach((c) => { c.g.classList.remove("pl-unter"); c.stiel.classList.remove("pl-unter"); }); planRing(); CHIP.forEach((c) => gChip.insertBefore(c.stiel, gChip.firstChild)); /* les tiges sous les étiquettes, jamais devant un texte */ if (flussLeg && flussLeg.parentElement === host) { flussLeg.remove(); flussLeg = null; } /* la légende des Flüsse dans le tiroir « Zeichen », hors de la carte */ SKAL = planSkal(); requestAnimationFrame(() => { if (PL.designPlan) PL.designPlan(); }); }
     Object.values(ORT).forEach((o) => { if (o.art === "bedingung") bereitOrt.get(o.id)[0].innerHTML = `${brueckeStr(o)}${trefferOrt(o)}`; });
   }
   const chipsStellen = () => CHIP.forEach((c) => c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`));
@@ -16015,8 +16021,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
     welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`); SCHIRM = [txx, tyy, cam.k];
     const lod = cam.k < (svg.closest(".pl-in-app") ? 0.25 : 0.3) /* O12 : la scène de l'app est plus basse que la page validée, les noms restent jusqu'à 0,25 */ ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
-    const s = PLAN_AN ? Math.min(4.4, 0.94 / cam.k) : Math.max(PL.design ? 0.2 : 1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k));   /* DESIGN PREMIUM 1218 : de près, les étiquettes gardent leur taille à l'écran */ if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); if (!PLAN_AN || neu) entzerren(); bezuegeStellen(); }
-    if (PLAN_AN) { stellNoetig = true; stellRuhe = 0; }   // PLAN 1222 : les étiquettes se replacent quand la caméra s'arrête
+    const s = PLAN_AN ? planSkal() : Math.max(PL.design ? 0.2 : 1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k));   /* DESIGN PREMIUM 1218 : de près, les étiquettes gardent leur taille à l'écran */ if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); if (!PLAN_AN || neu) entzerren(); bezuegeStellen(); }
+    if (PLAN_AN) { if (cam.k < stellK * 0.985) entzerren(); else { stellNoetig = true; stellRuhe = 0; } }   // PLAN 1222 : replacées quand la caméra s'arrête ; en s'éloignant, tout de suite (elles se toucheraient)
     if (BAU_AN && Math.abs(cam.k - BAU_K) > 0.002) bauNamenStellen();   // BAUSTELLEN 1218 : les noms gardent leur taille à l'écran
     if (DECKEN.length) deckenPruefen();   // DESIGN PREMIUM 1218
     schmutz = true; ruf("kamera", cam); wecken();
@@ -16025,7 +16031,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // « rahmenArt » : la caméra montre la ville entière ("ganz"), ou le cadrage d'ouverture ("anfang") ; dès qu'on bouge, zoome ou vole vers un lieu : null.
   // Tant qu'il est posé, la ville se recadre toute seule quand la place libre change (une fiche s'ouvre, le lecteur apparaît, la fenêtre change).
   let rahmenArt = "anfang";
-  function fliegen(c, ms) { rahmenArt = null; wecken(); const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
+  function fliegen(c, ms) { rahmenArt = null; wecken(); const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); if (PLAN_AN) entzerren(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
   const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
   const istGanz = () => !!rahmenArt;
   // l'ouverture : sur un écran étroit on règle la ville sur la hauteur (le centre : Zwilling, île, gare 4), sinon on montre tout
@@ -16482,7 +16488,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function takt(t) {
     const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
     if (!host || !host.isConnected || host.offsetParent === null || document.hidden) { laeuft = false; still(true); return; }
-    if (entzerrNoetig) entzerren(); else if (stellNoetig && !ziel) { stellRuhe += dt; if (stellRuhe > 0.12) entzerren(); }
+    if (entzerrNoetig) entzerren(); else if (stellNoetig && !ziel) { stellRuhe += dt; if (stellRuhe > 0.12) entzerren(); } else if (stellNoetig && t - stellZeit > 250) entzerren();   // PLAN 1222 : pendant un vol, quatre fois par seconde (téléphone lent : le vol dure)
     if (ziel) { ziel.t += dt; const q = Math.min(1, ziel.t / ziel.dauer), e = 1 - Math.pow(1 - q, 3), lk = Math.log(ziel.von.k) + (Math.log(ziel.nach.k) - Math.log(ziel.von.k)) * e; cam = { x: ziel.von.x + (ziel.nach.x - ziel.von.x) * e, y: ziel.von.y + (ziel.nach.y - ziel.von.y) * e, k: Math.exp(lk) }; if (q >= 1) { cam = ziel.nach; ziel = null; } setzen(); }
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
@@ -16503,7 +16509,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const defs = el("defs", null, svg); defs.innerHTML = '<filter id="k-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="k-strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BFF1FF" stop-opacity=".34"/><stop offset="1" stop-color="#BFF1FF" stop-opacity="0"/></linearGradient><linearGradient id="k-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient><linearGradient id="k-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>';
     welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gBezug = el("g", { class: "bezuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
     planen(); wegeAnlegen(); viertelBauen(); if (SCHNELL_1219()) cacheSpaeter(); else cacheBauen(); malen(); gesten(); anfang();
-    new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } wecken(); }).observe(host);
+    new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } if (PLAN_AN) entzerren(); wecken(); }).observe(host);
     ["pointerdown", "pointermove", "wheel", "keydown", "focusin"].forEach((n) => host.addEventListener(n, wecken, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wecken(); });
     wecken();
@@ -16511,9 +16517,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 
   PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
-      const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
+      const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); if (PLAN_AN && !ziel) entzerren(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
-    decken: (l) => { const neu = Array.isArray(l) ? l : []; if (PLAN_AN && JSON.stringify(neu) !== JSON.stringify(DECKEN)) { entzerrNoetig = true; wecken(); } DECKEN = neu; deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
+    decken: (l) => { const neu = Array.isArray(l) ? l : []; const anders = PLAN_AN && JSON.stringify(neu) !== JSON.stringify(DECKEN); DECKEN = neu; if (anders) entzerren(); /* tout de suite : un panneau qui grandit ne couvre jamais une étiquette, même une image */ deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
@@ -16531,6 +16537,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 //  liste (la plus importante d'abord) : [{ id, stellen: [{ lg, ax, ay }], formen: [{ w, h }], muss }]
 //    stellen : les places possibles autour du bâtiment, la préférée d'abord ; preis = son éloignement (0 = tout près) ; lg = le côté (o oben, u unten, l links, r rechts), v = décalée le long de ce côté (part de la largeur)
 //    formen  : les tailles possibles, la plus complète d'abord (la dernière : le signe seul)
+//    ab      : la première forme essayée (téléphone : les gares commencent par l'essentiel, chacune garde sa valeur)
 //    muss    : jamais retirée tant qu'une place existe, même sur un bâtiment voisin
 //  o : { schirm: { l, o, r, u }, hart: [boîtes interdites], weich: [{ id, n, l, o, r, u }] bâtiments à laisser voir (n = leur poids : une gare pèse plus), luft }
 //  → Map id → { stelle, form } ou null (aucune place : l'étiquette attend qu'on approche). Deux étiquettes ne se touchent jamais.
@@ -16544,7 +16551,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const gesetzt = [], aus = new Map();
     for (const e of liste) {
       let wahl = null;
-      for (let f = 0; f < e.formen.length && !wahl; f += 1) {
+      for (let f = e.ab || 0; f < e.formen.length && !wahl; f += 1) { // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
         let best = null;
         for (let s = 0; s < e.stellen.length; s += 1) {
           const b = kasten(e.stellen[s], e.formen[f]);
@@ -16579,6 +16586,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const PL = window.PL, A = PL.A, M = PL.motor, K = PL.karte, esc = PL.esc;
   let wurzel = null, ID = null, ZEILE = null, REITER = "was", OFFEN = new Set(), PROBE = null, SUCHE = "", GEMERKT = null;
   const ic = (n, g) => K.bild(n, g || 18);
+  const EINFACH = () => !!(window.PL_APP && window.PL_APP.einfach);   // PLAN 1222 (planspiel:plan_konzept_1222) : aucun texte de technique à l'écran ; AUS : absent, les textes d'hier
   const WER = { zwilling: ["hand", "Hier handelt der Zwilling"], mensch: ["person", "Hier handelst du"], beide: ["hand", "Der Zwilling schlägt vor, du entscheidest"] };
   const Z_KLASSE = { ok: "gut", zb: "wartet", eng: "hakt", nm: "grau", blau: "stoer" };
   const pille = (t, k) => `<span class="pl-pille ${k || ""}">${esc(t)}</span>`;
@@ -16604,7 +16612,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const gebaut = i.programmiert === false ? ["Noch nicht gebaut (im Konzept vorgesehen)", "grau"] : i.programmiert === "teil" ? ["Teilweise gebaut", "wartet"] : ["Gebaut und in der App", "gut"];
     const sch = PL.schluessel(i.schluessel) || [], alle = (i.fakten || []).filter((x) => !/Fenster|^Organ$/.test(x[0])), f = alle.slice(0, OFFEN.has("fakten") ? 40 : 6);
     const sw = sch.length ? [...new Set(sch.map((x) => PL.schluesselWort(x.z)))] : [];
-    teile.push(dl([["Stand", gebaut[0]], ...(sch.length ? [["Schalter", `hinter ${sch.length === 1 ? "einem Schalter" : `${sch.length} Schaltern`} der App · in der Produktion ${sw.length === 1 ? sw[0] : "teils an, teils aus"}`]] : []), ...f]));
+    teile.push(dl([["Stand", gebaut[0]], ...(sch.length && !EINFACH() ? [["Schalter", `hinter ${sch.length === 1 ? "einem Schalter" : `${sch.length} Schaltern`} der App · in der Produktion ${sw.length === 1 ? sw[0] : "teils an, teils aus"}`]] : []), ...f]));
     if (alle.length > 6 && !OFFEN.has("fakten")) teile.push(knopf("Mehr zeigen", { fach: "fakten" }, "leise"));
     const tech = [...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ...(i.technik || [])];
     if (tech.length) teile.push(technik(tech));
@@ -16773,13 +16781,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (s.art === "schalter") c = `<button class="pl-schalter${v === true ? " an" : ""}${offen ? " probe" : ""}" data-schalt="${esc(s.k)}" role="switch" aria-checked="${v === true}" aria-label="${esc(s.n)}"><i></i><span>${esc(v == null ? "nicht gelesen" : v === true ? "an" : "aus")}</span></button>`;
     else if (s.art === "stufe" || s.art === "wahl") { const opt = s.opt.filter((x) => x.w !== ""); c = `<div class="pl-wahl${opt.length > 5 ? " viele" : ""}" role="radiogroup" aria-label="${esc(s.n)}">${opt.map((x) => { const zu = M.optSperre(x); return zu ? `<button role="radio" aria-checked="false" aria-disabled="true" class="zu" disabled title="${esc(zu)}">${ic("schloss", 13)} ${esc(PL.kurz(PL.klar(x.n), 28))}</button>` : `<button role="radio" aria-checked="${String(x.w) === String(v)}" class="${String(x.w) === String(v) ? (offen ? "an probe" : "an") : ""}" data-wahl="${esc(s.k)}" data-w="${esc(x.w)}">${esc(PL.kurz(PL.klar(x.n), 30))}</button>`; }).join("")}</div>`; }
     else if (s.art === "geste") c = `<button class="pl-kn geste" data-geste="${esc(s.k)}">${ic("hand", 15)} Ausführen (Übung)</button>`;
-    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
+    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? (EINFACH() ? (ist == null ? "nicht gelesen" : "") : `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}`) : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
     return `<div class="pl-st${s.live ? " pl-echt" : ""}${sperre ? " fest" : ""}${lesen ? " lesen" : ""}${np ? " leer" : ""}${M.hat(s) ? " geaendert" : ""}" data-st="${esc(s.k)}"><div class="pl-st-k"><b>${esc(PL.klar(s.n))}</b>${M.hat(s) ? `<em class="neu">von dir eingestellt</em>` : s.herkunft ? `<em class="pl-herkunft">${esc(s.herkunft)}</em>` : ""}<button class="pl-info" data-stinfo="${esc(s.k)}" aria-label="Erklärung">i</button></div>${c}${hin ? `<p class="pl-st-h">${esc(hin)}</p>` : ""}${OFFEN.has(`si:${s.k}`) ? stInfo(s) : ""}${offen ? probeBlock(s) : ""}</div>`;
   }
   // « derrière une clé » : dit simplement (allumée, éteinte, non lue en production) ; les noms des clés sont dans le « i »
-  const schalterWort = (s) => { const l = s.sch ? PL.schluessel(s.sch) || [] : []; if (!l.length) return ""; const w = [...new Set(l.map((x) => PL.schluesselWort(x.z)))]; return `hinter ${l.length === 1 ? "einem Schalter" : `${l.length} Schaltern`} der App · in der Produktion ${w.length === 1 ? w[0] : "teils an, teils aus"}`; };
+  const schalterWort = (s) => { if (EINFACH()) return ""; const l = s.sch ? PL.schluessel(s.sch) || [] : []; if (!l.length) return ""; const w = [...new Set(l.map((x) => PL.schluesselWort(x.z)))]; return `hinter ${l.length === 1 ? "einem Schalter" : `${l.length} Schaltern`} der App · in der Produktion ${w.length === 1 ? w[0] : "teils an, teils aus"}`; };
   const stInfo = (s) => { const sch = s.sch ? PL.schluessel(s.sch) || [] : [];
-    return `<div class="pl-st-i">${s.reg.slice(0, 5).map((r) => `<p>${esc(PL.klar(r))}</p>`).join("")}${dl([["Wer darf", s.wer.length ? s.wer.map(PL.pname).join(", ") : "nach den Rechten der App"], ["In der App", PL.klar(s.fen)], ["Wirkt auf", s.wg.length ? s.wg.map((n) => `Bahnhof ${n}`).join(", ") : ""]])}${sch.length || s.code ? `<div class="pl-tech"><p class="pl-hinweis">Für die Technik:</p>${dl([...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ["Name im Code", s.k]])}</div>` : ""}</div>`; };
+    return `<div class="pl-st-i">${s.reg.slice(0, 5).map((r) => `<p>${esc(PL.klar(r))}</p>`).join("")}${dl([["Wer darf", s.wer.length ? s.wer.map(PL.pname).join(", ") : "nach den Rechten der App"], ["In der App", PL.klar(s.fen)], ["Wirkt auf", s.wg.length ? s.wg.map((n) => `Bahnhof ${n}`).join(", ") : ""]])}${(sch.length || s.code) && !EINFACH() ? `<div class="pl-tech"><p class="pl-hinweis">Für die Technik:</p>${dl([...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ["Name im Code", s.k]])}</div>` : ""}</div>`; };
   // l'essai : avant → après, le refus du moteur s'il y en a un, l'effet calculé par le vrai moteur
   function probeBlock(s) {
     const v = PROBE.v, nein = M.pruefen(s, v), vor = M.wert(s), T = [`<div class="pl-probe"><p class="pl-probe-k">Probe · nichts wird gespeichert</p><p class="pl-vn"><span>${esc(M.text(s, vor))}</span><i>→</i><b>${esc(M.text(s, v))}</b></p>`];
@@ -18132,7 +18140,16 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   } else window.addEventListener("resize", messen);
   pl.addEventListener("transitionend", (e) => { if (e.target && e.target.matches && e.target.matches(DECKEN.join(","))) decken(); });
   // PLAN 1222 (p3-karte.js, clé AN seulement) : le journal et la semaine grandissent après leur lecture — suivis eux aussi
-  PL.designPlan = () => { if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-zeit").forEach((n) => ro.observe(n)); messen(); };
+  // Le journal peut arriver bien après la ville : l'en-tête, puis sa place, sont observés dès qu'ils existent.
+  PL.designPlan = () => {
+    const gesehen = new WeakSet(), k = pl.querySelector(".pl-kopf"), mo = typeof MutationObserver === "function" ? new MutationObserver(() => folgen()) : null;
+    const folgen = () => {
+      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit").forEach((n) => ro.observe(n));
+      [k, ...pl.querySelectorAll(".pl-seit-platz")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
+      messen();
+    };
+    folgen();
+  };
   PL.designMessen = messen; PL.designDecken = decken;
 })();
 

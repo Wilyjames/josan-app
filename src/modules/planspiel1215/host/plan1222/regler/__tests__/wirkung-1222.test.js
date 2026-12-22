@@ -70,6 +70,12 @@ describe("les autres sortes", () => {
     expect(x.saetze.at(-1)).toContain("bringt keine Stunden");
     ohneZahl(await w("soll.glied.5", 95, {}, { stand: null }));
   });
+  it("le Soll d'une Bedingung : contre la mesure de la semaine ; pas mesurée : sans chiffre", async () => {
+    const b = stand.bedingungen.find((x) => x.messung.ist > 0 && x.messung.einheit === "h");
+    expect((await w(`soll.bedingung.${b.key}`, 999)).satz).toContain("Das wäre in Ordnung.");
+    expect((await w(`soll.bedingung.${b.key}`, b.messung.ist / 2)).satz).toContain("mehr als erlaubt.");
+    ohneZahl(await w("soll.bedingung.system", 1, {}, { stand: { ...stand, bedingungen: [] } }));
+  });
   it("sans calcul : Träger, Verteilung, Bereich ; Lohn et valeur hors bornes", async () => {
     ohneZahl(await w("traeger.qm", ["k2"]));
     ohneZahl(await w("verteilung.z1", ["teamleiter"]));

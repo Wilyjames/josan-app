@@ -4,7 +4,7 @@ import { vertrag, von, gesten, leer, ein } from "./_w3Pruefen.js";
 
 const N = (id, mehr = {}) => ({ id, art: "nachricht", kollege: "Bernd Beispiel", ts: "2026-12-21T08:00:00Z", dringend: false, vonMir: false, gelesen: true, frage: null, aufgabe: null, ...mehr });
 describe("Kommunikation : welche Nachricht wartet auf mich?", () => {
-  it("source absente", () => leer(modell, ["Nachrichten"]));
+  it("source absente", () => leer(modell, ["Nachrichten", "Eingegangene Dateien"]));
   it("ce que chaque Nachricht demande encore", () => {
     const m = vertrag(modell(ein({ post: [N("1", { gelesen: false }), N("2", { gelesen: false, dringend: true }), N("3", { art: "frage", frage: { offen: true } }), N("4", { art: "aufgabe", aufgabe: { titel: "Schlüssel abholen", faellig: "2026-12-20", erledigt: false } }),
       N("5", { art: "frage", vonMir: true, frage: { offen: true } }), N("6"), N("7", { ts: "2026-11-01T08:00:00Z" })] })));

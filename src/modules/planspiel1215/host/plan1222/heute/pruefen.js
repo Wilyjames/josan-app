@@ -10,6 +10,7 @@ import { MODUL_KARTE } from "../../../../zwillingRegler/etape5/modulKarte.js";
 import MODELLE from "../../../../../lib/zwilling/katalogModelle-1204.gen.json";
 import { KETTEN_DEFINITIONEN } from "../../../../../lib/ketten/repository.js";
 import { heuteBauen } from "./einbauen.js";
+import { BELEG_WEGE, NICHT_GEZEIGT } from "../belege/wege.js";
 
 const paar = (was, code, stadt, aus) => {
   const c = new Set(code), s = new Set(stadt), fehlt = [...c].filter((x) => !s.has(x)), zuviel = [...s].filter((x) => !c.has(x));
@@ -31,4 +32,10 @@ export function stadtPruefen(daten) {
   paar("Chaînes", Object.keys(KETTEN_DEFINITIONEN), L.ketten.map((k) => k.code), aus);
   return aus;
 }
-export const zahlenJetzt = () => ({ ...heuteBauen({ karte: null, kat: KAT }).zahlen, module: Object.keys(MODUL_KARTE).length, profile: Object.keys(DROLE_LABEL).length, funktionen: MODELLE.funktionen.length, ketten: Object.keys(KETTEN_DEFINITIONEN).length });
+/** Les champs de fichier du code (`felder` : chemins src/…, sans les bancs) contre la table des chemins (plan1222/belege/wege.js). */
+export function belegePruefen(felder) {
+  const aus = [], kurz = (d) => d.replace(/^src\/modules\//, "");
+  paar("Champs de fichier (belege/wege.js)", felder.map(kurz), [...BELEG_WEGE.flatMap((w) => w.dateien), ...Object.keys(NICHT_GEZEIGT)], aus);
+  return aus;
+}
+export const zahlenJetzt = () => ({ ...heuteBauen({ karte: null, kat: KAT }).zahlen, module: Object.keys(MODUL_KARTE).length, profile: Object.keys(DROLE_LABEL).length, funktionen: MODELLE.funktionen.length, ketten: Object.keys(KETTEN_DEFINITIONEN).length, belegWege: BELEG_WEGE.length });
