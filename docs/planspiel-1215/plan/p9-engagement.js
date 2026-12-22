@@ -112,8 +112,10 @@
       ...(g.ueberfaellig ? [[`${std(g.ueberfaellig)} überfällig`, ""]] : g.frist ? [[`fällig ab ${g.frist}`, ""]] : [])];
     const S = PL.appStunde ? PL.appStunde() : null, sg = S && S.glieder[g.nr - 1];   // PLAN 1222 : l'état commun (jours comptés, Ziel en heures) ; clé AUS : null
     if (sg) {
-      if (g.wert != null && S.fenster.text) I.zeilen[1] = [`${I.zeilen[1][0]} · ${S.fenster.text}`, ""];
-      if (sg.nochNichtFaellig) I.zeilen.push(["Ziel noch nicht fällig", ""]); else if (g.nr > 1 && sg.messung.soll != null) I.zeilen.push([`Ziel ${std(sg.messung.soll)}`, ""]);
+      // deux lignes comme hier, à peine plus larges : une étiquette trop large ferait disparaître le nom de la gare voisine
+      const ziel = sg.nochNichtFaellig ? "noch nicht fällig" : g.nr > 1 && sg.messung.soll != null ? `Ziel ${std(sg.messung.soll)}` : "";
+      if (g.wert != null && S.fenster.text) I.zeilen[0] = [`${I.zeilen[0][0]} · ${S.fenster.text}`, ""];
+      if (ziel) I.zeilen[1] = [g.wert == null ? ziel : `${g.art === "gezaehlt" ? "gezählt" : I.zeilen[1][0]} · ${ziel}`, ""];
     }
   };
   const blatt0 = PL.app.blatt;
