@@ -64,3 +64,11 @@ Un verdict « vu » ne se donne que sur la version de contrôle réunie. Les fic
 ## AU-2.1 · Rejoué avec les clés de contrôle (22.12 11:55Z)
 
 e501a72ff2c, une ligne fautive retirée dans ma copie. Tagesübersicht : « 7,5 Std. fehlen, Engpass: Bestätigt, 82,5 Std. beauftragt (21.12.–22.12.) ». Lage : 75 von 82,5. Zwilling-Steuerung : 82,5 beauftragt, 7,5 verloren, Engpass « Bestätigt ». **Les trois disent la même chose.** À confirmer une fois sur la tête corrigée, puis « vu ». La semaine entière (300 contre 360, 450 contre 435) reste ouverte, prise par PLAN-STUNDE.
+
+## AU-2.9 · Rien n'a disparu, profil Geschäftsführung (22.12 12:35Z)
+
+- **Version** 2d23b56d891, CLES-CONTROLE-H94.tsv, 1440, semaine inventée KW 52. **Référence** : relevé h90 avec les clés de la prod.
+- **Clics** : les 6 onglets, puis chaque lieu ouvert, « Alle bisherigen Angaben » compris. Script `scripts/planspiel-abnahme-1222/bestand.mjs`.
+- **Obtenu** : 65 lieux avec fiche (57 avant, tous retrouvés, plus 8 Vorgänge), 62 visibles (55 avant), 6 onglets, 22 boutons (15 avant).
+- **Écarts triés** : 92 libellés différents. 57 viennent de la liste « Alle Einstellungen, nach Ort » qui se referme seule (défaut noté) ; ils sont bien là pendant qu'elle est ouverte. Les autres sont des mots changés (quartiers sans nom technique, « Der Regelkreis » pour « Der Kreislauf », cartes de Baustelle, questions du Sakra). `bs.B`, l'ancienne étiquette « Projekte der Woche », n'est plus dessinée ; « Baustellen · KW 52 » la remplace.
+- **Verdict : pas encore**, à cause de la liste qui se referme. Les autres profils tournent.
