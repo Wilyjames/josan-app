@@ -20,7 +20,7 @@
 - **Tous les chemins** : les 17 événements du code, chacun montrable sur la carte même sans cas ouvert.
 - **Ce qui se règle** : « Erledigt: … » quand la cause a disparu de la lecture ; si d'autres causes du même dossier restent, elles sont nommées (« noch offen: … »).
 - **Les ponts** : l'étiquette d'une condition dit « 2 Vorfälle offen » au lieu de « in Ordnung » ou « frei » quand un incident y est ouvert.
-- **Les 10 chaînes de l'app** (`src/lib/ketten`, ligne 5.6) : leur trajet numéroté d'un porteur au suivant ; celles qui courent, avec l'étape en attente et qui elle attend ; quand une étape est faite, le trait part vers le suivant (« Kette geht weiter »). Les suites à fonctions (`funktion_folge`) restent à leur place dans « Was läuft? ».
+- **Les 10 chaînes de l'app** (`src/lib/ketten`, ligne 5.6) : leur trajet numéroté d'un porteur au suivant ; celles qui courent, avec l'étape en attente et qui elle attend ; quand une étape est faite, le trait part vers le suivant (« Kette geht weiter »). Un incident annoncé depuis moins de 20 secondes passe avant ; ensuite la chaîne s'annonce, puis le blocage encore ouvert revient. Les suites à fonctions (`funktion_folge`) restent à leur place dans « Was läuft? ».
 - **La fiche d'un bâtiment** touché montre ce qui y arrive en ce moment.
 
 Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelque chose à contrôler dans son module ; rouge = une autre cause du même dossier.
@@ -31,7 +31,7 @@ Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelqu
 - Seule la semaine en cours est calculée (celle du moteur). Aucun motif d'absence, aucun nom de personne. Seul le geste « Ersatz », ouvert par la personne, montre des noms, avec ses propres droits. Le Lohn n'est jamais tracé.
 - « Prüft mit » : le moteur dit QUOI contrôler (`pruefen`) ; le profil est celui du module concerné (`orte.js`, table `PRUEFEN`).
 - Faits du serveur : chaque métier voit ceux qui lui sont adressés ; Geschäftsführung, Administrator und Teamleitung ceux de tout le bureau (lecture existante `zwilling_buero_offen_lesen`, sans paie, clé `concept:v2_zwilling_echt_1218`). « Aufnahme » est adressée par le serveur au Lohn et au Material seulement : le bureau la voit comme chaîne (« Neue Person kommt »).
-- Krankmeldung et Arbeitsunfall : le serveur ne les recopie pas (décision du 13.12, santé). Une absence se voit seulement comme « Schicht ohne Besetzung », sans motif ; un Arbeitsunfall ne se voit pas ici.
+- Krankmeldung et Arbeitsunfall : le serveur ne les recopie pas (décision du 13.12, santé). Une absence se voit seulement comme « Schicht ohne Besetzung », sans motif ; un Arbeitsunfall ne se voit pas ici, et la liste des chemins le dit (« hier nicht gezählt: Ein Arbeitsunfall geht direkt an die Geschäftsführung ») : l'Alarmkanal de `plan1222/motor` le montre.
 - Chaînes : la réponse d'un remplaçant est relue par la porte de l'app pour 12 dossiers au plus ; non lue, elle est dite « Antwort nicht gelesen ». Aucun nom de personne : l'identifiant de l'app, qui peut en porter un, devient une empreinte.
 - Une source pas lue (Fahrzeuge, Material, Unterkünfte, Vertretungsplan) est nommée ; lue pour la première fois, elle n'est pas annoncée comme un fait qui arrive.
 - Dans les premières secondes après l'ouverture, un fait qui arrive avant la fin de la première lecture entre dans l'état de départ : il est dans la liste, sans être annoncé.
