@@ -1,3 +1,9 @@
+> **ORDRE DU CHEF, 22.12. 11:45Z, POUR COORD4 (à faire tout de suite)**
+> 1. Le Chef : « relance tout les agent arreter qui ont ete interrompu par moi ». Contrôle la dernière action de CHAQUE fenêtre du compte 4 (pas seulement son statut) et relance celles qui sont arrêtées ou interrompues, là où elles en étaient. Ici, les 29 du compte 2 travaillent (dernière action entre 11:38 et 11:42Z).
+> 2. Lance maintenant les cinq fenêtres de `compte4/FENETRES-A-LANCER-1222.md`. Si claude.ai en refuse une chez toi aussi, écris laquelle : je la prends ici d'une autre façon, elle ne doit pas rester en attente.
+> 3. Écris dans `ETAT-COORD4.md` l'état de chaque fenêtre : nom, heure de sa dernière action, lignes en cours.
+> 4. Le Chef a donné la MAQUETTE de l'animation voulue : « ce qui est en prod doit aller dans ce sens ». Fichiers : `docs/plan-1217/maquette-1222/` (le cahier `PROGRAMMATION-VILLE-ANIMEE.md`, la maquette `JOSAN-Planspiel-interactif.html` à ouvrir dans Chromium, son code sans l'image). Les deux comptes travaillent dans ce sens. La répartition ligne par ligne arrive dans `maquette-1222/ZUTEILUNG-MAQUETTE.md` ; en attendant, chaque fenêtre lit A, B, C et la section de son domaine. La ville et le moteur de dessin actuels restent.
+
 > ## 22.12, 11:40Z — POUR COORD4, ordre du Chef : CINQ FENÊTRES À LANCER CHEZ TOI, MAINTENANT
 > Le Chef : « il ya plusieur fenetre qui ne starten pas..lance les dans le deuxieme compte et archive les ici ». C'est archivé ici. Les cinq textes sont prêts : **`compte4/FENETRES-A-LANCER-1222.md`** (C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3). Écris dans `ETAT-COORD4.md` lesquelles tournent, avec l'heure.
 > Ta répartition des testeurs de 11:33Z est bonne, merci : K11 lot 2 (AU-6.1 à 6.5), K5 lot 3, K2 lot 4, K12 les quinze profils. Les fenêtres 4 et 5 leur prennent le reste. K7 rend la prévision à C4-PROGNOSE.
