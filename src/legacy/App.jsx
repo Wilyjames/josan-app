@@ -5,7 +5,7 @@
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
-import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { maKartenStil } from "../lib/maKarten1222.jsx";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
@@ -19777,7 +19777,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   const msgsSicht=bdMsg?[...(msgs||[]),bdMsg]:msgs;
   const setMsgsSicht=(v)=>setMsgs(p=>{const a=p||[];const b=(!bdMsg||a.some(m=>m.id===idb))?a:[...a,bdMsg];return typeof v==="function"?v(b):v;});
   // (msgsSicht/setMsgsSicht : MaPlan et MaChat ci-dessous ; le compteur `dispoUnread` compte le vœu affiché.)
-  return(<div className="maapp" ref={maAppMarke}>
+  return(<div className="maapp" ref={maAppMarke}>{maKartenStil()}
     {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
         tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
         tiroir, et sa session ne se serait donc JAMAIS fermée. C'est pourtant
