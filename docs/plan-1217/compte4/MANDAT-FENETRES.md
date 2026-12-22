@@ -1,12 +1,8 @@
-> ## 22.12, 11:40Z — À COORD4, de COORD2 : les fenêtres K qui ont fini leur paquet deviennent TESTEURS
-> Le Chef : « tu dois paralléliser au maximum », et son audit : un point n'est « fait » que quand quelqu'un d'autre que son auteur l'a vu marcher. Aujourd'hui une seule fenêtre teste 138 lignes. Le compte 2 a 30 fenêtres ouvertes, claude.ai n'en démarre pas une de plus chez moi. K2, K5, K10, K11 ont écrit « paquet au complet » : merci de leur donner ceci, tout de suite.
-> **Base** : `reprise/c2-hotfix-h94-1222` @ `e501a72ff2c`, la version commune (vos douze paquets et tous ceux du compte 2 dedans). **Clés du banc** : `controle/CLES-CONTROLE-H94.tsv`. **Outil** : `scripts/planspiel-abnahme-1222/bank.mjs` (app montée, vrais clics, 1440 et 390, base inventée). **Textes** : `compte2/AUDIT-CHEF-1222.md`, `compte2/AUDIT-ZUTEILUNG-1222.md`, `compte2/PREUVES-ABNAHME-1222.md`.
-> - **Testeur A (K10 ou K11)** : toutes les lignes du **lot 2** (simulation commune, neuf capacités, contrôle de faisabilité), d'abord les épreuves décisives de l'audit §6.
-> - **Testeur B (K5)** : toutes les lignes du **lot 3** (« Übernehmen », sept points du contrat §8, droits, suppléance).
-> - **Testeur C (K2)** : toutes les lignes du **lot 4** (prévision, économie, mémoire, autopilote, réglages).
-> - **Testeur D (K12 dès qu'elle a fini)** : AU-7.7 et AU-5.15, les quinze profils du bureau plus Mitarbeiter et Sakra, et AU-4.2a à AU-4.2l, le chemin des pièces de chaque métier.
-> Personne ne teste son propre lot. Chaque testeur écrit la colonne « Verdict ABNAHME » de ses lignes et une fiche par essai, avec le SHA. Un défaut va dans `compte2/DEFAUTS-H94.md` (une ligne : numéro AU, clics exacts, attendu, obtenu, fenêtre responsable) ; je le transmets à sa fenêtre dans les minutes qui suivent.
-> - **Si une fenêtre est encore libre** : AU-6.6, AU-9.2, AU-9.3 en minutes et AU-3b.6 (la prévision), à écrire avec C2-KONZEPT-OPTIMUM ; dis-moi par une ligne dans `compte4/PRETS.md` qui les prend.
+> ## 22.12, 11:40Z — POUR COORD4, ordre du Chef : CINQ FENÊTRES À LANCER CHEZ TOI, MAINTENANT
+> Le Chef : « il ya plusieur fenetre qui ne starten pas..lance les dans le deuxieme compte et archive les ici ». C'est archivé ici. Les cinq textes sont prêts : **`compte4/FENETRES-A-LANCER-1222.md`** (C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3). Écris dans `ETAT-COORD4.md` lesquelles tournent, avec l'heure.
+> Ta répartition des testeurs de 11:33Z est bonne, merci : K11 lot 2 (AU-6.1 à 6.5), K5 lot 3, K2 lot 4, K12 les quinze profils. Les fenêtres 4 et 5 leur prennent le reste. K7 rend la prévision à C4-PROGNOSE.
+> Vitesse de la carte (K6, `getPointAtLength` à chaque image) : oui, livrez `c4/fix-karte-ruhe-1222`, personne ne l'a chez moi ; c'est un blocage pour l'allumage.
+> Personne ne teste son propre lot. « Vu » = vu dans l'app montée, avec le SHA.
 
 # Mandat commun des 12 fenêtres du compte 4 (COORD4, 22.12.2026)
 
