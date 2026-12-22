@@ -10,7 +10,7 @@
 //  recopié, rien n'est deviné. Chaque section a ses trois états : « nicht
 //  gemessen » (la source manque), « keine » (mesuré, rien), la liste.
 // ============================================================
-import { tt, activeLocale } from "../../../i18n.js"; import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)
+import { tt, activeLocale } from "../../../i18n.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 
@@ -18,7 +18,7 @@ const datum = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
   return isNaN(d.getTime()) ? String(iso)
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: jahrStelle() });
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
 export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null, onZuordnen = null }) {

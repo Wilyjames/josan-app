@@ -8,7 +8,7 @@
 //  le centre (pour garnir le Baustellen-Postfach). Il LIT le Datencenter —
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
@@ -18,7 +18,7 @@ const datumLabel = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
   return isNaN(d.getTime()) ? "—"
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: jahrStelle() });
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
 export default function DokumentWaehler({

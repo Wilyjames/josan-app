@@ -6,8 +6,7 @@ plus une fois par seconde (comme `fix:dates_berlin_cache_1220`). Lot C2-CSS-RESS
 COORD2 (« dates Mo 21.12.26 dans Material : année sur 4 chiffres, TT.MM.JJJJ, règle de la maison, dans tous les écrans »).
 
 **Profil** : alle Profile, alle Seiten, die `dateLabel()` zeigen (Material « Baustellen-Tage » und Tageswahl,
-Wochenplan, Kraftstoff, Fuhrpark, LN, Verwaltung …),
-Datencenter (Dokumentliste, Dokument-Fiche, Dokumentwähler) und Dispo-Posteingang. Kein neues Recht, kein Lohn, kein Betrag.
+Wochenplan, Kraftstoff, Fuhrpark, LN, Verwaltung …). Kein neues Recht, kein Lohn, kein Betrag.
 
 **Empfehlung: an**
 
@@ -16,7 +15,6 @@ Datencenter (Dokumentliste, Dokument-Fiche, Dokumentwähler) und Dispo-Posteinga
 | Vorher | AN |
 |---|---|
 | `dateLabel()` : « 21.12.26 » (Material : « Mo 21.12.26 · Di 22.12.26 ») | « 21.12.2026 » (« Mo 21.12.2026 · Di 22.12.2026 ») |
-| Datencenter, Dispo-Posteingang : `year: "2-digit"` | `year: jahrStelle()` → vierstellig |
 
 **Unverändert** : `weekLabel()` (« KW 52 · 21.12-27.12.26 », Bereich im Wochenwähler) — gemessen bei 390 : mit vierstelligem
 Jahr wird er abgeschnitten (« 27.12.20… ») ; die KW nennt die Woche eindeutig. Ebenso `weekTagFor()` — die gespeicherte Wochenkennung (« 21.12-27.12.26 ») ist ein DATENschlüssel, keine Anzeige ;
@@ -34,13 +32,15 @@ Seule. Indépendante des clés CSS `css:v2_*_1222`.
 
 ## Fichiers
 - `src/lib/dates.js` — clé, `jahrStelle()`, `dateLabel()` (deux formateurs gardés : « dateLabel » et « dateLabelJJJJ »).
-- `src/modules/datencenter/components/{DokumentFiche,DatencenterView,DokumentWaehler}.jsx`, `src/modules/chat/components/DispoPosteingang.jsx`
-  — `year: "2-digit"` → `year: jahrStelle()` (une ligne d'import complétée chacun).
+- Non touchés (signalé) : `src/modules/datencenter/components/{DokumentFiche,DatencenterView,DokumentWaehler}.jsx` et
+  `src/modules/chat/components/DispoPosteingang.jsx` écrivent leur propre `year: "2-digit"` ; `DatencenterView.jsx` et
+  `DispoPosteingang.jsx` sont figés par les gardes de `fix:dossier_audit_3_1219` (chaque ligne changée doit porter cette clé).
+  `jahrStelle()` est exportée pour eux : un lot qui lève ces gardes peut les brancher en une ligne chacun.
 
 ## Bancs
 - `src/lib/__tests__/datum-jjjj-1222.test.js` : ① AUS (absente, « aus », « AN », true, vide, lecteur qui lève) = hier, sur une
   série de dates, UTC et Berlin ; ② AN = TT.MM.JJJJ (dateLabel, Intl via jahrStelle ; weekLabel inchangé) ; ③ `weekTagFor` inchangé ;
-  ④ les 4 sites passent par `jahrStelle()`, aucun autre `year: "2-digit"` dans src.
+  ④ `jahrStelle()` suit la clé.
 - Vraie app (scripts/c2-css-ressourcen/releve.mjs, banc PGlite, données inventées) : Material, Kraftstoff, Unterkunft, Wochenplan
   à 390 / 1280 AN : 0 erreur, 0 défilement en largeur.
 
