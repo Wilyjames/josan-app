@@ -33,3 +33,6 @@ Ordre du Chef : toutes les fenêtres sont orientées vers les manques du Planspi
 | VITESSE | 13.8 : ouverture du Planspiel sous 3 s | mesuré à 1440 et 390 |
 | VITESSE-SERVEUR | lectures serveur de la ville : netz_zwilling_verlauf 5,0 s, netz_eskalation_lesen 4,4 s, zwilling_selbststaendigkeit_lesen 4,0 s, autonomie_einheitlich 3,7 s | mesuré en prod après pose |
 | CSS-RESSOURCEN | textes et mots de la ville : allemand simple, abréviations, titres coupés, thème clair et sombre, 390 et 1440 | aucun texte coupé dans la ville |
+
+## Passé au compte 4 (22.12 ~09:30Z)
+Voir AUFTRAG-ANDERES-KONTO-1222.md, paquets K1 à K12. Dès que le compte 4 a poussé un paquet, la fenêtre du compte 2 qui l'avait dans sa case le lui laisse et prend sa ligne suivante ; ce qui est déjà écrit se pousse et se signale.
