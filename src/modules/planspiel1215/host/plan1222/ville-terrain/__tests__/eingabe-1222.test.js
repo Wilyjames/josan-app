@@ -1,6 +1,6 @@
 // PLANSPIEL 1222 · ville-terrain (K8) — des lectures de l'app au chemin d'une personne : ses données seulement, les règles de l'app (inventé).
 import { describe, it, expect, beforeAll } from "vitest";
-import { rechnerLaden, allesLesen, fuhrparkFuer, papiereFuer, LESUNGEN } from "../lesen.js";
+import { rechnerLaden, allesLesen, fuhrparkFuer, papiereFuer, LESUNGEN, ohneZugang } from "../lesen.js";
 import { ansichtenVon } from "../../../../../../lib/roles.js";
 import { einsaetzeAus, wegMitarbeiter, wegSakra, knotenLage } from "../eingabe.js";
 import { meineWege } from "../eingabe.js";
@@ -52,8 +52,16 @@ describe("ses pièces, vues du bureau", () => {
   const weg = (papiere) => halt(wegMitarbeiter({ person: B, q: Q(papiere ? { papiere } : {}), k, jetzt: JETZT }), "dokumente");
   it("expire bientôt : dit et devient l'action ; rien : dit ce qui n'est pas lu ; pas lu ou une source manque : nicht gelesen", () => {
     expect(weg(P([dok("t1", "2026-12-22")])).wert).toContain("SAKRA-Lehrgang läuft am"); expect(weg(P([dok("t1", "2026-12-22", "m1")])).wert).not.toContain("SAKRA-Lehrgang");
-    expect(weg(P([dok("t1", "2028-01-01")])).wert).toBe("Kein Ablauf vor einer Schicht · Unterschrift nicht gelesen"); expect(weg(P([dok("t1", "2028-01-01")])).stand).toBe("ungemessen");
+    expect(weg(P([dok("t1", "2028-01-01")])).wert).toBe("Unterschriften, Aushänge nicht gelesen, sonst nichts offen"); expect(weg(P([dok("t1", "2028-01-01")])).stand).toBe("ungemessen");
     expect(weg(null).wert).toBe("nicht gelesen"); expect(weg(P([], ["dokumente"], null)).wert).toBe("nicht gelesen");
+  });
+  it("signatures et Aushänge : comptés avec les règles de l'app ; tout lu et rien : Alles erledigt ; sans l'écran : la raison", () => {
+    const w = (m) => wegMitarbeiter({ person: B, q: Q({ papiere: P([dok("t1", "2028-01-01")]), bst: { conf: {}, conf2: {} }, ...m }), k, jetzt: JETZT }), zu = (n) => () => n;
+    expect(halt(w({ unterschriften: zu(0), aushaenge: zu(0) }), "dokumente")).toMatchObject({ wert: "Alles erledigt", stand: "ok" });
+    expect(halt(w({ unterschriften: zu(2), aushaenge: zu(1) }), "dokumente")).toMatchObject({ wert: "2 zum Unterschreiben · 1 Aushang zu lesen", stand: "offen" });
+    expect(halt(w({ aushaenge: zu(0), unterschriften: () => { throw new Error("x"); } }), "dokumente").wert).toBe("Unterschriften nicht gelesen, sonst nichts offen");
+    expect(w({ ohne: ohneZugang(["plan", "fzliste"]) }).hinweis).toBe("Dein Profil öffnet nicht: Fahrgemeinschaft, Unterkunft, Nachweise, Unterschriften, Führerschein."); expect(ohneZugang(ansichtenVon("chefin"))).toEqual([]);
+    let s = null; w({ aushaenge: (x) => { s = x; return 0; } }); expect(s).toMatchObject({ person: B, sakra: false });
   });
   it("une pièce médicale reste sans nom, un Führerschein absent, sans leur écran", () => {
     expect(weg(P([dok("t2", "2026-12-22")])).wert).toMatch(/^Nachweis läuft/); expect(weg(P([dok("t2", "2026-12-22")], ["dokumente", "medizinisch"])).wert).toMatch(/^G25 läuft/);
@@ -65,7 +73,7 @@ describe("les droits", () => {
   const lesungen = { fuhrpark: ["fuhrpark", async () => ({ fahrzeuge: [] })], ln: ["ln", async () => { throw new Error("42501"); }] }, kk = { appStand: () => ({ weeks: [WOCHE], antraege: [] }), bestaetigungenLesen: async () => null };
   it("une source seulement avec son écran ; refusée : absente ; sans l'écran du plan : rien", async () => {
     let n = 0; const L = { ...lesungen, fuhrpark: ["fuhrpark", async () => { n += 1; return { fahrzeuge: [] }; }] };
-    expect(await allesLesen({ profil: "x", k: kk, lesungen: L, sichten: () => ["plan", "ln"] })).toEqual({ weeks: [WOCHE], antraege: [] }); expect(n).toBe(0);
+    expect(await allesLesen({ profil: "x", k: kk, lesungen: L, sichten: () => ["plan", "ln"] })).toMatchObject({ weeks: [WOCHE], antraege: [] }); expect(n).toBe(0);
     expect(await allesLesen({ profil: "x", k: kk, lesungen: L, sichten: () => ["plan", "fuhrpark"] })).toHaveProperty("fuhrpark"); expect(await allesLesen({ profil: "x", k: kk, lesungen: L, sichten: () => ["fuhrpark"] })).toEqual({ weeks: null, antraege: null }); expect(n).toBe(1);
   });
 });

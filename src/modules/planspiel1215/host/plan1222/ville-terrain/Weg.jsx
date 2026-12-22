@@ -85,6 +85,7 @@ export function WegKarte({ weg, kopf = "", knopf = null, titel = true, t = (s) =
               : weg.bereit ? <div className="vt-naechst" data-ruhe="" data-vt-naechste="keine"><small>{t(ueber)}</small><b>{t("Nichts zu tun")}</b></div>
               : <div className="vt-naechst" data-vt-naechste="offen"><small>{t(ueber)}</small><b>{t(weg.halte.some((h) => h.stand !== "ungemessen") ? "Nichts, soweit gelesen" : "Noch nicht zu sagen")}</b><p>{`${t("Nicht gelesen")}: ${weg.halte.filter((h) => h.stand === "ungemessen").map((h) => t(h.wort)).join(", ") || t("Schichten")}`}</p></div>}
             {weg.felder.length ? <dl className="vt-felder">{weg.felder.map(([w, v]) => [<dt key={`${w}-w`}>{t(w)}</dt>, <dd key={w}>{t(v)}</dd>])}</dl> : null}
+            {weg.hinweis ? <p className="vt-unter" data-vt-hinweis="">{t(weg.hinweis)}</p> : null}
             {children}
           </div>
         </div>

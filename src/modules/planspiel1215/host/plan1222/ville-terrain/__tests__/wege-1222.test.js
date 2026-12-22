@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { maKette } from "../../../../../maHeute/maKette.js";
 import { mitarbeiterWeg, sakraWeg, wegText, NICHT_GELESEN } from "../wege.js";
-import { fahnen, stationen } from "../karte.js";
+import { fahnen, stationen, platzFuer } from "../karte.js";
 import { zeilen } from "../wege.js";
 import { montieren } from "../teil.js";
 import { LOTS } from "../../compte4/tor.js";
@@ -79,4 +79,12 @@ describe("sur la carte", () => {
   it("un arrêt par lieu, dans l'ordre", () => { expect(stationen(mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: true })).map((s) => s.ort)).toEqual(["g3", "bed.fahrt", "bed.unterkunft", "bed.material", "bed.person_regel", "g4"]); expect(stationen(null)).toEqual([]); });
   it("le texte tient au lieu ; la phrase dit tout", () => { expect(zeilen("eins zwei drei vier fünf sechs sieben acht neun", 10)).toHaveLength(3); expect(zeilen("a", 10)).toEqual(["a"]);
     const s = wegText(mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: false })); expect(s).toContain("1. Schicht:"); expect(s).toContain("Als Nächstes: Schicht bestätigen."); });
+});
+describe("la plaque de nom", () => {
+  it("à côté de l'icône si c'est libre, ailleurs sinon, nulle part plutôt que sur une étiquette", () => {
+    const um = { l: 100, r: 130, o: 100, u: 130 }, haus = { l: 60, r: 90, o: 100, u: 140 }, frage = (hindernisse, frei) => platzFuer({ w: 60, h: 20, um, haus, hindernisse, frei });
+    expect(frage([um])).toEqual({ l: 134, o: 105, r: 194, u: 125 });
+    const b = frage([um, { l: 131, r: 300, o: 90, u: 140 }]); expect(b.r).toBeLessThan(100);
+    expect(frage([{ l: -999, r: 999, o: -999, u: 999 }])).toBeNull(); expect(frage([], () => false)).toBeNull();
+  });
 });

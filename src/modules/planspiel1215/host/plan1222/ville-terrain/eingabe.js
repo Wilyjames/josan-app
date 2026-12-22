@@ -46,6 +46,8 @@ export function ablaufVon({ person, q, k, jetzt }) {
   const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean) }));
   return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
 }
+/** Pourquoi quelque chose n'est pas lu : l'écran que ce profil n'a pas. */
+const ohneZugangSatz = (q) => (Array.isArray(q.ohne) && q.ohne.length ? `Dein Profil öffnet nicht: ${q.ohne.join(", ")}.` : "");
 /** Le chemin d'un employé. Anträge non lus → un jour d'absence pourrait être montré : la chaîne ne l'est pas (comme la vue réelle, L9). */
 export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const eins = alle === undefined ? einsaetzeAus(q.weeks, k) : alle;
@@ -61,14 +63,17 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const fs = fp && fp.fuehrerscheine ? k.fuehrerscheinStatus(fp.fuehrerscheine[maId], new Date(`${datum}T12:00:00`)) : undefined;
   const uk = Array.isArray(q.unterkuenfte) ? k.maUnterkunftAm(q.unterkuenfte, maId || name, datum) : undefined;
   const ablauf = ablaufVon({ person: { name, maId }, q, k, jetzt }), blk = e ? ((e.woche.blocks || [])[e.block] || {}) : {};
+  const wer = { person: { name, maId }, weeks: q.weeks, sd: q.sd || null, jetzt }, frage = (f, x) => { try { return typeof f === "function" ? f(x) : undefined; } catch { return undefined; } };
+  const unterschreiben = frage(q.unterschriften, wer), aushaenge = frage(q.aushaenge, { ...wer, sakra: sakraEinsaetze(eins, person).length > 0 });
   const kette = maKette({ schicht, fahrt, heute,
     fahrzeug: fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null, fuehrerschein: fs,
     unterkunft: uk === undefined ? undefined : uk ? { name: (uk.unterkunft && uk.unterkunft.name) || "", bis: uk.belegung && uk.belegung.bis } : null,
     material: e ? (Array.isArray(blk.mat) ? blk.mat : []).filter((m) => m && +m.tag === e.tag && txt(m.name)).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : [],
-    dokumente: { ablauf } });
-  // du bureau, ce qui est à signer et à lire n'est pas lu : on dit ce qui l'est
-  if (ablauf && !ablauf.length) for (const g of kette.glieder) if (g.id === "dokumente") g.wert = "Kein Ablauf vor einer Schicht · Unterschrift nicht gelesen";
-  return mitarbeiterWeg({ kette, ...schichtLage({ person, q, k, jetzt, e, team }) });
+    dokumente: { ablauf, unterschreiben, aushaenge } });
+  // rien d'ouvert, mais une des trois lectures manque : on nomme celle qui manque
+  const fehlt = [[ablauf, "Nachweise"], [unterschreiben, "Unterschriften"], [aushaenge, "Aushänge"]].filter(([x]) => x === undefined).map(([, w]) => w);
+  if (fehlt.length && fehlt.length < 3) for (const g of kette.glieder) if (g.id === "dokumente" && g.stand === "ungemessen") g.wert = `${fehlt.join(", ")} nicht gelesen, sonst nichts offen`;
+  return { ...mitarbeiterWeg({ kette, ...schichtLage({ person, q, k, jetzt, e, team }) }), hinweis: ohneZugangSatz(q) };
 }
 /** Ce que la Schicht `e` porte en plus de la chaîne : sa confirmation (la règle de la vue réelle, V2 terrain) et les mots du §10.5. */
 export function schichtLage({ person, q, k, jetzt, e, team = [], lokal = false, ich = false }) {
