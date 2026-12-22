@@ -47,7 +47,8 @@ export function deckelVon(gen, ablauf, geste) {
   const a = gen && gen.ablaeufe && ablauf ? gen.ablaeufe[ablauf] : null;
   const s = a ? liste(a.s).find((x) => Array.isArray(x) && x[0] === geste) : null;
   if (!s || !Number.isInteger(s[2])) return { deckel: null, grund: "nicht im Katalog" };
-  const g = Number.isInteger(s[3]) && s[3] >= 0 ? txt(liste(gen.gruende)[s[3]]) : "";
+  //  la raison du catalogue, sans ses renvois au code entre parenthèses (« (App.jsx: setFin, …) » : l'app les efface à l'écran)
+  const g = Number.isInteger(s[3]) && s[3] >= 0 ? txt(liste(gen.gruende)[s[3]]).replace(/\s*\([^)]*\)/g, "") : "";
   return { deckel: s[2], grund: g };
 }
 

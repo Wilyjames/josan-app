@@ -54,7 +54,7 @@ describe("③ les niveaux viennent du catalogue réel", () => {
   it("plafonds et raisons du catalogue : zuordnen 4 ; verfolgen 1 ; Zahlung 1 (« Fakt des Kontos ») ; Storno sans geste", () => {
     expect(deckelVon(GEN, "D2.ln.rechnungBestaetigen", "ln.rechnungBestaetigenMitPlan").deckel).toBe(4);
     expect(deckelVon(GEN, "D2.ln.zahlungseingang", "ln.zahlungseingangSetzen")).toEqual({ deckel: 1, grund: "Ob Geld eingegangen ist, ist ein Fakt des Kontos: nur wer es sieht, trägt es ein: höchstens Stufe 1" });
-    expect(deckelVon(GEN, "D1.app.manuelleRechnung", "app.manuelleRechnungBezahltUmschalten").deckel).toBe(1);
+    expect(deckelVon(GEN, "D1.app.manuelleRechnung", "app.manuelleRechnungBezahltUmschalten")).toEqual({ deckel: 1, grund: "Wird über einen Zustand des offenen Fensters geschrieben: kein Schreibweg außerhalb: höchstens Stufe 1" });   // sans « (App.jsx: …) »
     expect(deckelVon(GEN, "gibt.es.nicht", "x")).toEqual({ deckel: null, grund: "nicht im Katalog" });
     const st = Object.fromEntries(SCHRITTE.map((s) => [s.key, stufeFuer(GEN, s)]));
     expect([st.zuordnen.wirksam, st.verfolgen.wirksam, st.storno.wirksam, st.zahlung.wirksam]).toEqual([4, 1, null, 1]);
