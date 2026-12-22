@@ -60,7 +60,7 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
   const leer = { stunden: null, rest: null, gruende: [] };
   return {
     vertrag: VERTRAG, gelesenAm, kw: null, fenster: null,
-    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, totzeit: null })),
+    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, nochNichtFaellig: false, totzeit: null })),
     bedingungen: BEDINGUNGEN.map((b) => ({ ...b, messung: m(), faelle: null, totzeit: null })),
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
@@ -113,7 +113,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const ausBeobachter = z.ist == null && schaetzung;   // aucune mesure du Leitstand : l'observateur, dit « geschätzt » ; il n'entre ni dans la perte ni dans le goulot
     if (z.gemessen) vorher = g.wirksam;
     if (z.ist == null) fehlt(QUELLE_FEHLT[g.nr], `„${g.label}“ ${schaetzung ? "nur geschätzt" : "nicht gelesen"}`);
-    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, totzeit: totzeitVon(schleifen, g.nr),
+    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, nochNichtFaellig: g.nr > 1 && basis > 0 && sollStunden(g.nr) === 0, totzeit: totzeitVon(schleifen, g.nr),
       verlustStunden: g.gemessen ? g.verlust : 0, offenStunden: z.gemessen ? offen : null, ...(schaetzung ? { schaetzung } : {}),
       messung: messung({ soll: sollStunden(g.nr), sollHerkunft: sollHerkunft(g.nr), offen,
         ist: ausBeobachter ? schaetzung.ist : z.ist, istQuelle: ausBeobachter ? "Beobachter" : g.quelle || QUELLE_FEHLT[g.nr], istZeit: (ausBeobachter ? null : g.stand) || zeit,
@@ -239,6 +239,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zuordenbar"));
 
   // ── le goulot du moment, et pourquoi ──
+  const ursacheProfil = (regel, halter) => { const f = fl.find((x) => x && x.regel === regel && x.verantwortlich), b = BEDINGUNGEN.find((x) => regeln(x).includes(regel)); return f ? f.verantwortlich : b ? b.profil : halter; };   // la même attribution que verlustAn (verlusteJeGlied)
   let engpass = null;
   if (k.engpass) {
     const g = GLIEDER[k.engpass - 1];
@@ -249,7 +250,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
       stunden: e ? e.stunden : nachSoll ? k.engpassLuecke : k.glieder[g.nr - 1].verlust,
       satz: nachSoll ? `„${g.label}“ liegt am weitesten unter seinem Ziel.` : `„${g.label}“ verliert die meisten Stunden.`,
       wege: glieder.filter((x) => x.nr <= g.nr && x.verlustStunden > 0).map((x) => ({ nr: x.nr, label: x.label, stunden: x.verlustStunden })),
-      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? "Kein Fall in der Liste" : (rg && rg.text) || "Offener Fall", profil: (rg && rg.besitzer) || g.profil, stunden: x.stunden }; }) : null };
+      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? "Kein Fall in der Liste" : (rg && rg.text) || "Offener Fall", profil: ursacheProfil(x.regel, g.profil), stunden: x.stunden }; }) : null };
   }
 
   // ── les 15 profils : leur dernier maillon ou leur condition (jamais une somme de maillons), leur poids du Leitstand ──

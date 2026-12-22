@@ -6,7 +6,8 @@
 //
 //  stand = {
 //    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau },
-//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, totzeit, schaetzung? }
+//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, schaetzung? }
+//                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }
 //    profile[15]     Profil     = { key, label, glieder[nr], bedingung, messung, faelle, gewicht (0..1 | null), ziele[], totzeit }

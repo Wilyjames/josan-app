@@ -168,6 +168,10 @@ describe("le goulot expliqué, l'origine, les garde-fous", () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
     expect(s.engpass.wege.length).toBeGreaterThan(0); expect(Array.isArray(s.engpass.ursachen)).toBe(true);
     expect(s.glieder.filter((g) => g.engpass)).toHaveLength(1);
+    const an = {}; for (const x of s.schichten.filter((x) => x.gezaehlt && x.verlorenAn === s.engpass.nr)) for (const v of x.verlustAn) an[v.profil] = (an[v.profil] || 0) + v.stunden;
+    const aus = {}; for (const u of s.engpass.ursachen) aus[u.profil] = (aus[u.profil] || 0) + u.stunden;
+    expect(aus).toEqual(an);   // la cause et la Schicht nomment le même profil
+    expect(s.glieder.filter((g) => g.nochNichtFaellig).every((g) => g.messung.soll === 0)).toBe(true); expect(s.glieder[4].nochNichtFaellig).toBe(true);
     expect(JSON.stringify(s)).not.toContain("Mitarbeiter ");
   });
   it("Lohn : jamais un chiffre par projet ni par Schicht", async () => {
