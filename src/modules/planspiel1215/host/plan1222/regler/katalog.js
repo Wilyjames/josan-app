@@ -6,12 +6,13 @@
 //  Les 1535 lignes (Verteilung, Selbstständigkeit) sont construites à la demande : reglerNach, reglerFuer("kat.<id>"), reglerSuchen.
 // ============================================================
 import { ARTEN, HERKUNFT_TEXT, STUFEN_TEXT, TEXT } from "./_vertrag.js";
-import { FRIST, fristName, GLIED, dauerText, einheitText, prozentText } from "./namen.js";
+import { BED_NAME, FRIST, fristName, GLIED, dauerText, einheitText, prozentText } from "./namen.js";
 import { reglerRechte } from "./lesen.js";
 import { gemessenAus } from "../../../gesten/soll.js";
 import { sollQuellen, AUTOPILOT_BEREICH } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
-import { STARTWERTE } from "../../../../zwillingRegler/stundenKette.js";
+import { STARTWERTE, BEDINGUNGEN } from "../../../../zwillingRegler/stundenKette.js";
+import { bedingungSollKarte } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
@@ -79,6 +80,20 @@ function sollRegler(k) {
   aus.push(bauen({ id: "soll.glied.6", art: "soll", name: GLIED[6].name, satz: GLIED[6].satz, form: "zahl", grenzen, rang: 16, fest: { satz: TEXT.lohn },
     heute: voll[6] ? gelesen(R1(voll[6].wert * 100), prozentText(voll[6].wert), her(voll[6].quelle)) : nicht("Ziel dieser Stufe"), wirktAuf: ["g6"], orte: ["g6", "prof.lohn"] }));
   return aus;
+}
+
+// ---------- ① ZIELE : le Soll de chaque Bedingung (heures bloquées admises par semaine ; Kraftstoff : ses cas) ----------
+function bedingungRegler(k) {
+  const da = !!(k.q.soll && Array.isArray(k.q.soll.soll)), karte = bedingungSollKarte(k.q.soll), darf = darfVon(k, "sollRegeln");
+  return BEDINGUNGEN.map((b) => {
+    const s = karte[b.key], inFaellen = b.stunden === false, text = (n) => (n === 0 ? (inFaellen ? "kein offener Fall" : "keine blockierte Stunde") : inFaellen ? `höchstens ${n} ${n === 1 ? "offener Fall" : "offene Fälle"}` : `höchstens ${String(n).replace(".", ",")} blockierte Std.`);
+    return bauen({ id: `soll.bedingung.${b.key}`, art: "soll", name: `Ziel: ${BED_NAME[b.key]}`, form: "zahl", rang: 18, darf,
+      satz: inFaellen ? "So viele offene Fälle sind in einer Woche noch in Ordnung." : "So viele Stunden dürfen deshalb in einer Woche blockiert sein.",
+      grenzen: { min: 0, max: 999, schritt: 1, einheit: inFaellen ? "faelle" : "stunden", einheitText: inFaellen ? "offene Fälle" : "Std.", optionen: null },
+      heute: !da ? nicht("Ziele der Stunden") : s ? gelesen(s.wert, text(s.wert), her("leitung"), s.stand) : gelesen(0, text(0), her("start")),
+      empfohlen: s && s.wert > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: Alle Bedingungen sind in Ordnung." } : null,
+      zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: [`bed.${b.key}`], orte: [`bed.${b.key}`, `prof.${b.profil}`] });
+  });
 }
 
 // ---------- ① ZIELE : les objectifs de chaque profil (cas encore ouverts admis) ----------
@@ -257,7 +272,7 @@ const QUELLEN = { soll: "Ziele der Stunden", regler: "Fristen und Vertretungen",
 /** Le catalogue. `ohne` les 1535 lignes : elles viennent par reglerNach / reglerFuer("kat.…") / reglerSuchen. */
 export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {}) {
   const k = { q: quellen || {}, profil, rechte: rechte || reglerRechte(quellen || {}, profil) };
-  const regler = [sollRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
+  const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
   const nach = new Map(); for (const r of regler) if (!nach.has(r.id)) nach.set(r.id, r);
   const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
   Object.defineProperty(katalog, "_", { value: { k, nach } });

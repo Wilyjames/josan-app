@@ -92,6 +92,15 @@ describe("chaque sorte : Übernehmen, relu chez le serveur, Rückgängig, relu",
   };
   const V = "zwilling_regler_verlauf";
   it("Soll d'un maillon", () => hin("soll.glied.3", 91, "zwilling_soll_verlauf"), 60000);
+  it("Soll d'une Bedingung : refusé sans mesure ou clé AUS, accepté avec la file fraîche, repris", async () => {
+    const id = "soll.bedingung.unterkunft", versuch = async () => { const { k, quellen } = await katalog(); return reglerUebernehmen(reglerNach(k, id), 8, { ...O(), quellen }); };
+    const plan = (v) => W.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ "planspiel:plan_konzept_1222": v })]);
+    expect(await versuch()).toMatchObject({ ok: false, code: "23514", text: expect.stringContaining("noch keine Messung") });
+    await plan("an"); expect(await versuch()).toMatchObject({ ok: false, code: "23514" });
+    await W.query("insert into public.zwilling_fakten (id, quelle, herkunft, titel) values ('kompass:banc_bed', 'kompass', 'banc', 'Banc')");
+    await hin(id, 8, "zwilling_soll_verlauf");
+    await plan("aus"); expect(await versuch()).toMatchObject({ ok: false, code: "23514" });
+  }, 90000);
   it("Frist : Betrieb, Baustelle, profil", async () => {
     await hin("frist.objektiv.ln_3t", 4, V);
     await hin("Baustelle", 2, V, (k) => reglerNurFuer(k, reglerNach(k, "frist.objektiv.ln_3t"), { projekt: "Banc-Baustelle" }));

@@ -79,4 +79,15 @@ describe("zwilling_frist_wirkung", () => {
     await W.exec(lies("migrations/20261222170000_plan_regler_frist_wirkung_1222.sql"));
     expect(await da()).toBe(1);
   });
+  it("Soll d'une Bedingung (20261222171000) : l'inverse rend le corps d'avant, à l'octet ; la migration se repose", async () => {
+    const lies = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8");
+    const koerper = async () => (await W.query("select prosrc p from pg_proc where proname = 'zwilling_soll_setzen'")).rows.map((x) => x.p);
+    const neu = await koerper();
+    expect(neu).toHaveLength(1); expect(neu[0]).toContain("plan_konzept_1222");
+    for (let i = 0; i < 2; i += 1) await W.exec(lies("rollback/20261222171000_plan_regler_bedingung_soll_1222_inverse.sql"));
+    const alt = await koerper();
+    expect(lies("migrations/20261213740200_zwilling_q1_soll_garde.sql")).toContain(alt[0]);
+    await W.exec(lies("migrations/20261222171000_plan_regler_bedingung_soll_1222.sql"));
+    expect(await koerper()).toEqual(neu);
+  });
 });

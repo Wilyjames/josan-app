@@ -1,6 +1,6 @@
 // PLAN 1222 · REGLER — enregistrer et revenir : la fonction de l'app, ses arguments, ses refus. Aucun réseau. DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
-import { reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck } from "../index.js";
+import { reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, kundenListe, reglerFuerKunde, kundeUebernehmen, kundeZurueck } from "../index.js";
 import { probeQuellen } from "../_probe.js";
 
 /** Un petit serveur d'essai : les portes modifient `q`, les lectures le relisent. */
@@ -13,6 +13,7 @@ function welt() {
       autonomieSetzen: ruf("autonomie", ({ id, stufe }) => { const z = q.autonomie.zeilen.find((x) => x.id === id), vorher = z.stufe; Object.assign(z, { stufe, gesetzt: true }); return { vorher }; }) },
     selbst: { setzen: ruf("selbst", ({ stufe, bereich }) => { if (bereich) { const b = q.selbst.bereiche.find((x) => x.bereich === bereich); b.stufe = stufe; b.wirksam = stufe ?? q.selbst.global; } else q.selbst.global = stufe; }) },
     vertretungSetzen: ruf("vertretung", ({ profil, vertretung }) => { q.regler.matrix.find((m) => m.profil === profil).vertretung = vertretung; }),
+    bedingungSetzen: ruf("bedingung", ({ key, wert }) => { const ziel = `bedingung:${key}`; q.soll.soll = q.soll.soll.filter((z) => z.ziel !== ziel); if (wert != null) q.soll.soll.push({ ziel, wert, einheit: key === "kraftstoff" ? "faelle" : "stunden" }); }),
     traegerSetzen: ruf("traeger", ({ profil, konten }) => { const p = q.traeger.profile.find((x) => x.profil === profil); p.gewaehlt = konten.map((konto) => ({ konto })); p.konten = konten; }),
     zeileSetzen: ruf("verteilung", ({ id, profile }) => { q.katalog.zeilen.find((z) => z.id === id).v = profile; }),
     profilSetzen: ruf("profilziel", ({ profil, ziel, wert }) => { q.profilziel.soll = q.profilziel.soll.filter((s) => !(s.profil === profil && s.ziel === ziel)); if (wert != null) q.profilziel.soll.push({ profil, ziel, wert }); }),
@@ -26,6 +27,7 @@ const FAELLE = [
   ["frist.objektiv.ln_3t", 3, "frist", { art: "objektiv", element: "ln_3t", portee: "firma", ref: "", wert: 3, einheit: "werktage" }], ["frist.objektiv.ruecklauf_2t", 1, "frist", { wert: 1 }],
   ["vertretung.lnb", "projektmanager", "vertretung", { profil: "lnb", vertretung: "projektmanager" }], ["vertretung.qm", "keine", "vertretung", { vertretung: null }],
   ["traeger.fuhrpark", ["k2"], "traeger", { profil: "fuhrpark", konten: ["k2"] }], ["verteilung.z1", ["einsatzleiter"], "verteilung", { id: "z1", profile: ["einsatzleiter"] }],
+  ["soll.bedingung.unterkunft", 8, "bedingung", { key: "unterkunft", wert: 8 }], ["soll.bedingung.kraftstoff", 2, "bedingung", { key: "kraftstoff", wert: 2 }],
   ["selbst.global", 4, "selbst", { stufe: 4 }], ["selbst.bereich.terrain", "wie_ueberall", "selbst", { stufe: null, bereich: "terrain" }], ["autonomie.z1", 3, "autonomie", { id: "z1", stufe: 3 }],
   ["soll.profil.lnb.ln_3t", 0, "profilziel", { profil: "lnb", ziel: "ln_3t", wert: 0 }], ["soll.profil.qm.nk_5t", 1, "profilziel", { wert: 1 }],
   ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Planspiel eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
@@ -77,5 +79,27 @@ describe("ce qui ne part pas", () => {
     expect((await reglerZurueck(a.beleg, w.o)).text).toMatch(/seitdem geändert/); expect(w.rufe).toHaveLength(1);
     const v = welt(); v.porten.regler.fristSetzen = async () => ({ fehler: true, code: "42501" });
     expect(await reglerUebernehmen(reglerNach(v.katalog(), "frist.objektiv.ln_3t"), 3, v.o)).toMatchObject({ ok: false, code: "42501", text: expect.stringMatching(/Recht/) });
+  });
+});
+
+describe("une Frist pour un client : la même sur chacune de ses Baustellen", () => {
+  const tag = (baustelle, kunde) => ({ titles: [baustelle], days: [{ baustelle, kunde, uhrzeit: "06:00-14:30" }], pers: [{ perDay: [{ gemeldet: "Probe" }] }] });
+  const mit = () => { const w = welt(); w.q.leitstand.weeks = [{ tag: "KW51", monday: "2026-12-14", blocks: [tag("Baustelle A", "Kunde X"), tag("Baustelle B", "Kunde X"), tag("Baustelle C", "Kunde Y")] }]; const k = w.katalog(); return { ...w, g: reglerFuerKunde(k, reglerNach(k, "frist.objektiv.ln_3t"), "Kunde X"), k }; };
+  const projekte = (w) => w.q.regler.fristen.filter((f) => f.portee === "projekt").map((f) => [f.portee_ref, f.wert]).sort();
+  it("les clients et leurs Baustellen ; pas lu = null", () => {
+    const w = mit();
+    expect(kundenListe(w.q)).toEqual([{ kunde: "Kunde X", baustellen: ["Baustelle A", "Baustelle B"] }, { kunde: "Kunde Y", baustellen: ["Baustelle C"] }]);
+    expect(kundenListe({})).toBeNull(); expect(w.g).toMatchObject({ heuteText: "je Baustelle verschieden", baustellen: ["Baustelle A", "Baustelle B"] });
+    expect(reglerFuerKunde(w.k, reglerNach(w.k, "frist.objektiv.ln_3t"), "Fremd")).toBeNull(); expect(reglerFuerKunde(w.k, reglerNach(w.k, "soll.glied.3"), "Kunde X")).toBeNull();
+  });
+  it("posée, puis remise : chaque Baustelle retrouve SA valeur", async () => {
+    const w = mit(), a = await kundeUebernehmen(w.g, 4, w.o);
+    expect(a).toMatchObject({ ok: true, text: "Übernommen für 2 Baustellen. Es steht im Verlauf." }); expect(projekte(w)).toEqual([["Baustelle A", 4], ["Baustelle B", 4]]);
+    expect(await kundeZurueck(a.belege, { ...w.o, quellen: a.quellen })).toMatchObject({ ok: true, belege: [] }); expect(projekte(w)).toEqual([["Baustelle B", 2]]);
+  });
+  it("là où la valeur vaut déjà, rien ne part", async () => { const w = mit(); expect((await kundeUebernehmen(w.g, 2, w.o)).belege).toHaveLength(1); expect(w.rufe).toHaveLength(1); });
+  it("refus à la deuxième : la première est remise, et c'est dit", async () => {
+    const w = mit(), setzen = w.porten.regler.fristSetzen; w.porten.regler.fristSetzen = async (a) => (a.ref === "Baustelle B" ? { fehler: true, code: "42501" } : setzen(a));
+    const a = await kundeUebernehmen(w.g, 4, w.o); expect(a).toMatchObject({ ok: false, belege: [] }); expect(a.text).toContain("Es wurde nichts geändert."); expect(projekte(w)).toEqual([["Baustelle B", 2]]);
   });
 });

@@ -5,3 +5,4 @@ export { reglerKatalog, reglerNach, reglerNurFuer, reglerFuer, reglerSuchen } fr
 export { reglerUebernehmen, reglerZurueck, wertPruefen } from "./schreiben.js";
 export { reglerWirkung } from "./wirkung.js";
 export { zieleListe, wegeZumZiel } from "./wege.js";
+export { kundenListe, reglerFuerKunde, kundeUebernehmen, kundeZurueck } from "./kunde.js";
