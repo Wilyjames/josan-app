@@ -827,3 +827,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T23:20Z	reprise/c2-hotfix-h81-1221	36289ec230	COORD2	C2	CONTROLE-OK	-	fix:planspiel_seit_blick_echt_1221,planspiel:machbarkeit_1221	base 042658976e (5 commits)
 2026-12-21T23:44Z	c2/rouges-urgent-p1-1221	58a886139b	COORD2	C2	CONTROLE-OK	-	fix:planspiel_seit_blick_echt_1221,planspiel:machbarkeit_1221	base 042658976e (6 commits)
 2026-12-21T23:51Z	c2/rouges-urgent-p2-1221	c8587e6ebb	COORD2	C2	CONTROLE-OK	-	-	base 36289ec230 (1 commits)
+2026-12-22T00:05Z	c2/rouges-urgent-p3-1221	225ea922fd	COORD2	C2	CONTROLE-OK	-	-	base 36289ec230 (1 commits)
