@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:40Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:47Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -97,6 +97,9 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p12 9f6e52a758 (contient p11) + KONZEPT c2/rouges-h81-1222 3776b81df3 (fusionnée avant de lire qu'elle est remplacée par rouges-h85-1222 ; conflits LIENS et pilot-kopie-wort pris côté prod, LIENS relancés ; Planspiel + pilot-kopie-wort 2364/2364). Worktrees `$S/wt-h87` (tête 88d03b4bd25) et `$S/wt-p87`. Bancs `$S/banc87.sh` relancés après redémarrage du conteneur (03:31Z), liste `$S/h87T.txt` (1129). Ensuite : push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
 - 03:36Z clés allumées staging+prod (smoke 4/4, chk 0) : concept:v2_erstes_bild_1219 (§19 premier écran, prérequis echte_daten + qcm_p1_schirm AN), autopilot:ln_1214 (niveau 4 LN).
 - Clés « aus » restantes en prod (14), laissées pour raison écrite, à présenter au Chef : netz:testmodus_1201 (supprime des données, Chef seul), verlauf:kv / tagesbericht:datenschutz (aufbewahrung), autopilot:geld_1214 (incident Lexoffice 14.12), planung:arbzg_streng et josan.arbzg_tor (règle ArbZG dure sur le plan), ln_ma_digital (bloque les vieilles PWA), ui:responsive_gesamt (clé interdite, remplacée), hotfix:entlasten_1215 (Empfehlung aus), plan:treffpunkt_nur_uk_kraft (retire un droit), planung:woche_archivieren, netz:qe_saisie_1202, notifications:kv.
+
+- 03:38Z PRÊT GARDES-4 q1 c2/gardes-retrait4-q1-1222 bb3c634488 (186 bancs sans gardeFsStreng, 0 fichier d'app, base h86) → pour h88.
+- 03:47Z états > 10 min relancés : KONZEPT (03:26), ENTSCHEIDUNG-2 (03:19), VITESSE (03:10) ; NICHT-GELESEN toujours sans fichier (3e rappel) ; CSS-RESSOURCEN vient de démarrer.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
