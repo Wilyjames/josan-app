@@ -129,7 +129,7 @@ describe("⑥b relevé par la recette (ABNAHME, 22.12.)", () => {
   it("à heures égales, « Absagen » n'est jamais recommandé", async () => {
     for (const E of [[person("SI1"), person("SA1")], [person("SI2"), M.ereignis("fahrzeug", "F1"), M.ereignis("fahrzeug", "F2")], [person("SI3"), person("SA3")]]) {
       const { x } = await spiel(E), e = x.optionen.find((o) => o.empfohlen) || x.optionen[0], min = Math.min(...x.optionen.map((o) => o.k.verlust));
-      expect(e.k.verlust).toBe(min); if (x.optionen.some((o) => o.k.verlust === min && !o.k.abgesagt)) expect(e.k.abgesagt).toBe(0);
+      expect(e.k.verlust).toBe(min); for (const o of x.optionen) if (o.k.abgesagt) { expect(o).toBe(x.optionen.at(-1)); expect(o.satz).toMatch(/Verloren gehen [\d,]+ Std\./); } if (x.optionen.some((o) => o.k.verlust === min && !o.k.abgesagt)) expect(e.k.abgesagt).toBe(0);
     }
   });
 });

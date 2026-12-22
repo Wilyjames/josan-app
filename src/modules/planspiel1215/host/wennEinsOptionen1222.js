@@ -94,8 +94,9 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
     if (weiter()) {
       const neu = r0.roh.k.neu.map((n) => n.engagementId), nurNeu = neu.length > 0;
       const r = await spiel({ absagen: nurNeu ? neu : verloren.map((z) => z.id) });
-      if (nurNeu) dazu("ablehnen", "Ablehnen", neu.length === 1 ? "Der neue Auftrag wird nicht angenommen." : "Die neuen Aufträge werden nicht angenommen.", r);
-      else dazu("absagen", "Absagen", `Abgesagt: ${verloren.map((z) => `${z.wo} ${z.wann}`).slice(0, 3).join("; ")}${verloren.length > 3 ? ` und ${verloren.length - 3} weitere` : ""}.`, r);
+      const weg = r && !r.fehler ? kennzahlen(b, r).abgesagt : 0, verlust = weg ? ` Verloren gehen ${stundenText(weg)}.` : "";   // une annulation est une perte, dite comme telle
+      if (nurNeu) dazu("ablehnen", "Ablehnen", neu.length === 1 ? `Der neue Auftrag wird nicht angenommen.${verlust}` : `Die neuen Aufträge werden nicht angenommen.${verlust}`, r);
+      else dazu("absagen", "Absagen", `Abgesagt: ${verloren.map((z) => `${z.wo} ${z.wann}`).slice(0, 3).join("; ")}${verloren.length > 3 ? ` und ${verloren.length - 3} weitere` : ""}.${verlust}`, r);
     }
   } else if (ersatz0.length) {
     // tout tient : d'autres remplaçants — d'abord sans aucun de ceux proposés, sinon sans l'un d'eux
