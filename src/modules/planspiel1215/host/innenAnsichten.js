@@ -33,7 +33,10 @@ export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3An
  *  C2-PS-INNEN-W3 1222 : Stimme, Gedächtnis, Probe et Zeit ouvrent aussi leur bâtiment ; leur outil, entier, est derrière le bouton du haut. */
 export async function ansichtFuer(domaene, opt) {
   const A = await ansichtGestern(domaene, opt);
-  if (!A || opt || EIGENE_VUE.has(domaene) || !innenModellAn()) return A;
+  return !A || opt || EIGENE_VUE.has(domaene) || !innenModellAn() ? A : mitHuelle(A, domaene);
+}
+/** Une vue d'hier dans son bâtiment ; chargement tombé : la vue d'hier. */
+export async function mitHuelle(A, domaene) {
   if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); GEBAEUDE.set(A, m.gebaeudeHuelle(A, WERKZEUG[domaene] || null)); } catch { return A; } }
   return GEBAEUDE.get(A);
 }

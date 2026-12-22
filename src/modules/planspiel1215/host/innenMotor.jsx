@@ -249,7 +249,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     return W;
   };
   const ansichtMitAblauf = async (domaene) => {
-    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(); return (m && m.default) || null; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
+    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(), Z = (m && m.default) || null; return Z && innenModellAn(an) ? (await import("./innenAnsichten.js")).mitHuelle(Z, domaene) : Z; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
     const A = await ansichtLaden(domaene);
     if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
     const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;
