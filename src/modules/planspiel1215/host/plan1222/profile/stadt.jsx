@@ -72,7 +72,12 @@ function schirmeNachladen(app) {
 /** app.planStadt() (bild/) + l'étiquette de la personne et les ponts prouvés ; recalculé seulement quand l'un des deux a changé. */
 export function chipsAnlegen(app) {
   const basis = app.planStadt; if (typeof basis !== "function" || basis.mein1222) return;
-  const Z = {}, neu = () => {
+  // un redessin demande la ville une fois par étiquette : tout ce qui est demandé d'un trait reçoit la même réponse
+  const Z = { trait: false }, neu = () => {
+    if (Z.trait) return Z.antwort;
+    Z.antwort = rechnen(); Z.trait = true; queueMicrotask(() => { Z.trait = false; });
+    return Z.antwort;
+  }, rechnen = () => {
     schirmeNachladen(app);
     const b = basis(), stand = b ? standSammeln(app) : null, profil = app._profil || app.profil || null;
     if (!b || !PROFILE.includes(profil)) return b;
