@@ -6,6 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
+import { lesungVollstaendigAn, lesungFertig, ohneHalbeNachweise } from "../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
@@ -137,10 +138,12 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         ]);
         r = { weeks, lnState, soll: soll && !soll.fehler ? soll : null, stand: new Date().toISOString() };
         if (wahrheitAn()) Object.assign(r, await wahrLesen(mo, heute));   // HF1 (fix:stundenkette_wahrheit_1213) : les magasins du constat et le plan à venir, lus explicitement
+        if (lesungVollstaendigAn()) { const v = ohneHalbeNachweise(await lesungFertig(wahrheitAn() ? { ...r, wahr: { durch: r.durch, ist: r.ist, anwesen: r.anwesen } } : r, { heute })); if (v.wochenGefallen && v.wochenGefallen.some((x) => x === mo || x === vor.toISOString().slice(0, 10))) v.weeks = null; if (v.wahr) { Object.assign(v, v.wahr); delete v.wahr; } delete v.gefallen; r = v; }
       }
       if (lebt && (!j || kasse.gilt(j, heute))) setD(j ? periodeStand(j, r) : r);   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })();
     return () => { lebt = false; };
   }, [an, heute, lesen, n, pj]);
-  return { daten: periodeWert(d, heute), neu: () => setN((x) => x + 1) };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
+  const neu = () => setN((x) => x + 1);
+  return { daten: useLesungVollstaendig(periodeWert(d, heute), neu), neu };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
 }

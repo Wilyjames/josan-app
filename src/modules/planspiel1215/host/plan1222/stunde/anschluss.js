@@ -18,6 +18,7 @@ import { standBauen } from "./stand.js";
 import { zieleAnhaengen } from "./ziele.js";
 import { bestaetigungsTorLesen } from "../../../../../lib/woche.js";
 import { einsatzWeltStand, einsatzWeltAbonnieren } from "../../../../../lib/einsatzWelt.js";
+import { lesungVollstaendigAn, weltFehlt } from "../../../../../lib/lesungVollstaendig1222.js";   // un repli vide posé sur une lecture tombée n'est pas une porte lue
 import { planKonzeptAn } from "../tor.js";
 
 /** Une entrée qui n'arrive pas : « wird gelesen » ce temps-là, puis « nicht gelesen ». */
@@ -44,7 +45,7 @@ export function regelStandVon(alle, gemessen = gemesseneRegeln()) {
 }
 
 /** La porte de confirmation est-elle là ? Elle n'est PAS dans q.leitstand : lib/woche.js la garde, l'app la pose après le plan. */
-const torDa = () => { try { return bestaetigungsTorLesen() != null; } catch { return false; } };
+const torDa = () => { try { return bestaetigungsTorLesen() != null && !(lesungVollstaendigAn() && weltFehlt().length); } catch { return false; } };
 /** L'app ne l'a pas encore posée : le chemin de l'app (lecture seule), une fois. */
 const torHolen = async (weekTag) => { const { v2BestaetigungLaden } = await import("../../../../../lib/v2Zufuhr.js"); return v2BestaetigungLaden(weekTag); };
 

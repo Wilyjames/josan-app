@@ -12,6 +12,7 @@
 //  des Stammdaten) ne fait pas bouger le compteur : la comparaison se fait
 //  par source, sur une signature (identité d'objet ou texte).
 // ============================================================
+import { weltGueteMerken } from "./weltGuete1222.js";
 let STAND = 0;
 const LETZTE = new Map(); const HOERER = new Set();
 
@@ -24,11 +25,14 @@ export function einsatzWeltGeaendert(quelle, signatur) {
   if (arguments.length >= 2) {
     if (LETZTE.has(quelle) && Object.is(LETZTE.get(quelle), signatur)) return STAND;
     LETZTE.set(quelle, signatur);
+    weltGueteMerken(quelle);
   }
   STAND += 1;
   for (const f of [...HOERER]) { try { f(STAND); } catch { /* un écouteur en erreur ne bloque aucun setter */ } }
   return STAND;
 }
+/** C2-PLAN-QUELLEN 1222 : la dernière valeur posée par `quelle` (undefined : jamais posée). */
+export function einsatzWeltWert(quelle) { return LETZTE.get(quelle); }
 /** PLAN 1222 — être prévenu quand un de ces réglages change (la porte de confirmation arrive après le plan) ; rend la fonction d'arrêt.
  *  Appelé PENDANT le setter : l'écouteur remet son travail à plus tard (microtâche). */
 export function einsatzWeltAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
