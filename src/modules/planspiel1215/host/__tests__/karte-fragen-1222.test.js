@@ -130,7 +130,7 @@ describe("la porte et le chemin", () => {
   it("sans écran : rien ne bouge", () => { const f = fenster(); expect(karteWeg(null, { fenster: f })).toBe(false); expect(karteWeg({ view: "" }, { fenster: f })).toBe(false); expect(f.gelesen).toEqual([]); });
   it("la ville : p9-fragen dans le module généré, la porte dans spaet.js, aucune écriture ni <select>", () => {
     const lies = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
-    expect(lies("../planspiel.gen.js")).toMatch(/PL_KARTE_FRAGEN/); expect(lies("../spaet.js")).toMatch(/import "\.\/karteFragen1222\.js"/);
+    expect(lies("../planspiel.gen.js")).toMatch(/PL_KARTE_FRAGEN/); expect(lies("../spaet.js").replace(/ \/\/.*$/gm, "")).toMatch(/import "\.\/karteFragen1222\.js";/);   // du code, pas un commentaire
     for (const p of ["../karteFragen1222.js", "../../lesen/karteFragen1222.js", "../../../../../docs/planspiel-1215/plan/p9-fragen.js"]) expect(lies(p)).not.toMatch(/supabase|\.rpc\(|upsert|localStorage|sessionStorage|<select/);
   });
 });

@@ -8,7 +8,7 @@
 
 **Retour / Rückweg** : « aus » ou absente → la ville d'hier : un clic sur un lieu ouvre son intérieur ou sa fiche d'hier, aucun
 style posé, aucune navigation. Retrait complet : supprimer `plan/p9-fragen.js`, `host/karteFragen1222.js`,
-`lesen/karteFragen1222.js`, le banc, cette fiche, la dernière ligne de `host/spaet.js` et `aufKarte` dans `plan/p6-seite.js`,
+`lesen/karteFragen1222.js`, le banc, cette fiche, l'import ajouté à la ligne 7 de `host/spaet.js` et `aufKarte` dans `plan/p6-seite.js`,
 puis régénérer `host/planspiel.gen.js`.
 
 **Sources** : le Leitstand et le Wochenplan déjà lus par la ville, aucune lecture neuve. Les Schichten : toute la semaine en cours,
