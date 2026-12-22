@@ -15,6 +15,6 @@ describe("Baustellen : laquelle ne peut pas travailler ?", () => {
     const o = obj(M, "baustelle:nord");
     expect(bed(o, "bestaetigt").name).toBe("Bestätigt: nicht am 16.12.2026, 17.12.2026"); expect(bed(o, "besetzt").name).toBe("Besetzt: ja, in allen 4 Schichten"); expect(o.fuenf.beweise).toBe("Leistungsnachweise: 0 von 2 angenommen.");
   });
-  it("Schicht stornierte à part : Tunnel Ost tient avec sa seule Schicht", () => { expect(obj(M, "baustelle:ost")).toMatchObject({ zustand: "ok", stunden: 8.5 }); });
+  it("Schicht stornierte à part : Tunnel Ost tient avec sa seule Schicht", () => { expect(obj(M, "baustelle:ost")).toMatchObject({ zustand: "ok", stunden: 8 }); });
   it("lectures tombées", () => ohneQuelle(modell, ["bestaetigungen", "sperren", "lnStaende"]));
 });

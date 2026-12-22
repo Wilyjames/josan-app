@@ -8,6 +8,7 @@
 //  (zwilling_soll_setzen, table zwilling_soll de l'étape 3). Aucune porte neuve, aucune table neuve.
 //  Aucun <select>, aucun champ date ; refus en allemand simple, jamais le message brut.
 // ============================================================
+import { wochenEinFenster, montagDer } from "../../../lib/einFenster1222.js";   // PLAN 1222 (fix:ein_fenster_1222 ; AUS : toutes les semaines lues)
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, ketteSumme, wochenMessen, frische, frischeText, SOLL_QUELLEN, stundenKetteAn } from "../stundenKette.js";
@@ -23,7 +24,7 @@ const ton = (ist, soll) => (ist == null || soll == null ? null : ist >= soll ? n
 /** Le calcul pur (bancs) : { basis, ziele: [{ nr, key, label, ist, stunden, gemessen, soll }] } ou null sans plan. */
 export function kettenZieleRechnen(daten, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
-  const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
+  const m = wochenMessen(wochenEinFenster(daten.weeks, heute, montagDer), { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
   const kette = ketteSumme(m.jeProjekt);
   const basis = kette.glieder[0].wirksam;
   const soll = sollJeGlieder(daten.soll ? daten.soll.soll : []);

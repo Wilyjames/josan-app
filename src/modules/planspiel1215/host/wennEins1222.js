@@ -11,6 +11,12 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const WENN_EINS_SCHALTER = "planspiel:wenn_eins_1222";
+/** P2 : l'ergebnis, les options et la propagation dans la ville (fiche docs/schalter/planspiel-wenn-eins-optionen-1222.md). */
+export const WENN_EINS_OPTIONEN = "planspiel:wenn_eins_optionen_1222";
+export const optionenAn = (an = schalterAn) => { try { return an(WENN_EINS_OPTIONEN) === true; } catch { return false; } };
+/** P4 : le lundi 05:40 → 05:52 rejoué, et la liste de ce qui n'est pas calculé (fiche docs/schalter/planspiel-wenn-eins-montag-1222.md). */
+export const WENN_EINS_MONTAG = "planspiel:wenn_eins_montag_1222";
+export const montagAn = (an = schalterAn) => { try { return an(WENN_EINS_MONTAG) === true; } catch { return false; } };
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
 export const wennEinsAn = (an = schalterAn) => { try { return an(WENN_EINS_SCHALTER) === true; } catch { return false; } };
 
@@ -31,13 +37,13 @@ export function gruppenWort(zeilen) {
   const z = liste(zeilen);
   if (!z.length) return WORT.gleich;
   if (z.every((x) => x.nachher === "entfaellt")) return WORT.weg;
-  if (z.some((x) => x.nachher === "nicht_moeglich" && x.vorher !== "nicht_moeglich")) return WORT.schlecht;
+  if (z.some((x) => x.nachher === "nicht_moeglich" && x.vorher !== "nicht_moeglich")) return z.every((x) => x.nachher !== "nicht_moeglich" || x.teil) ? ["Probe: teilweise möglich", "gold"] : WORT.schlecht;
   const da = z.filter((x) => x.nachher !== "entfaellt");
   if (da.length && da.every((x) => (SCHLIMM[x.nachher] ?? 0) < (SCHLIMM[x.vorher] ?? 0))) return WORT.besser;
   return da.some((x) => x.nachher === "nicht_moeglich") ? ["Probe: weiter nicht möglich", "rot"] : WORT.ersatz;
 }
 
-const PROFIL_JE_ART = Object.freeze({ person: ["prof.teamleiter"], fahrzeug: ["prof.fuhrpark"], bett: ["prof.unterkunft"], nachweis: ["prof.verwaltung"], auftrag: ["prof.projektmanager"], baustelle: ["prof.projektmanager"], frist: [] });
+export const PROFIL_JE_ART = Object.freeze({ person: ["prof.teamleiter"], fahrzeug: ["prof.fuhrpark"], bett: ["prof.unterkunft"], nachweis: ["prof.verwaltung"], auftrag: ["prof.projektmanager"], baustelle: ["prof.projektmanager"], frist: [] });
 
 /** Les étiquettes de la ville pour un résultat (pur) : Einsatzleitung, les profils que chaque événement concerne, les Projekte der Woche. */
 export function stadtMarkenEins(r, projekte = null) {

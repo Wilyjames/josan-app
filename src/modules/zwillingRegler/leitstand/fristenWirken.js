@@ -184,11 +184,20 @@ export const Q1_FRISTEN = Object.freeze([
   { art: "veraltet", element: "messung", einheit: "stunden", hier: 24, wo: "Zwilling: Messung gilt als veraltet" },
 ]);
 
+/** C2-NICHT-GELESEN P9 (22.12.2026) — l'échéance d'un Leistungsnachweis après la Schicht (Tafel der Lage, « Nachweis im Zeitraum »),
+ *  montrée et réglable ici sous la clé fix:v2_tafel_nachweis_1221 (AUS : absente du catalogue). Lue par src/lib/v2Zufuhr.js#v2LnNachweisLaden. */
+export const LN_NACHWEIS_SCHALTER = "fix:v2_tafel_nachweis_1221";
+export const LN_NACHWEIS_TAGE = 7;
+export const LN_FRISTEN = Object.freeze([
+  { art: "relance", element: "ln_nachweis", einheit: "tage", hier: LN_NACHWEIS_TAGE, wo: "Lage: Leistungsnachweis fällig nach der Schicht (Nachweis im Zeitraum)" },
+]);
+export const lnFristAn = () => { try { return schalterAn(LN_NACHWEIS_SCHALTER) === true; } catch { return false; } };
+
 /** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de F2B et de Q1, chacune sous sa clé (toutes
  *  éteintes : FRISTEN_KATALOG lui-même). */
 export const fristenKatalog = () => {
-  const f2b = f2bFristenAn(), q1 = q1KonzeptAn();
-  return f2b || q1 ? [...FRISTEN_KATALOG, ...(f2b ? F2B_FRISTEN : []), ...(q1 ? Q1_FRISTEN : [])] : FRISTEN_KATALOG;
+  const f2b = f2bFristenAn(), q1 = q1KonzeptAn(), ln = lnFristAn();
+  return f2b || q1 || ln ? [...FRISTEN_KATALOG, ...(f2b ? F2B_FRISTEN : []), ...(q1 ? Q1_FRISTEN : []), ...(ln ? LN_FRISTEN : [])] : FRISTEN_KATALOG;
 };
 
 /** fristWirkt, seulement sous la clé Q1 (les lecteurs ajoutés par Q1) : AUS, la valeur d'hier telle quelle. */
