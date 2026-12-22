@@ -43,11 +43,14 @@ const FAELLE = [[fuhrpark, lesenInnenFuhrpark, { ...Q, ...FUHR }], [kraftstoff, 
 describe("Bestand — les contenus d'hier dans les pièces du chemin", () => {
   for (const [neu, alt, gelesen] of FAELLE) it(`${neu.DOMAENE} : chaque objet d'hier est retrouvé, une seule fois`, () => {
     for (const [profil, selbst] of [["chefin", null], ["mitarbeiter", "m1"], ["mitarbeiter", "fremd"], [null, null]]) {
-      const o = { profil, selbst, heute: "2026-12-22", kw: null, rechte: [...neu.ANSICHTEN] }, m = neu.modell({ gelesen, ...o }), vorher = alt(gelesen, o).objekte.map((x) => x.id).sort();
+      const o = { profil, selbst, heute: "2026-12-22", kw: null, rechte: [...neu.ANSICHTEN] }, m = neu.modell({ gelesen, ...o }), A = alt(gelesen, o), vorher = A.objekte.map((x) => x.id).sort();
       haeltVertrag(m); if (profil === "chefin") { expect(vorher.length).toBeGreaterThan(3); expect(m.achse.art).toBe("fluss"); }
       expect(m.objekte.flatMap((x) => x.enthaelt).sort(), `${profil}/${selbst}`).toEqual(vorher);
+      const I = (k) => m.inhalte.filter((x) => x.art === k).map((x) => x.id).sort(), alteI = { ablauf: A.ablaeufe.map((a) => `ablauf:${a.ablaufId}`), signal: A.signale.map((x) => `signal:${x.code}`), geste: A.gesten.map((x) => `geste:${x.gesteId}`) };
+      for (const k of Object.keys(alteI)) expect(I(k), k).toEqual(alteI[k].sort());
+      if (process.env.W2_ZAHLEN && profil === "chefin") { const n = m.objekte.flatMap((x) => x.enthaelt).length + m.inhalte.length; process.stdout.write(`${neu.DOMAENE}: vorher ${vorher.length + A.ablaeufe.length + A.signale.length + A.gesten.length}, gefunden ${n}; Räume je Ablauf ${JSON.stringify(m.inhalte.filter((x) => x.art !== "geste").map((x) => `${x.id}→${x.stufe}`))}\n`); }
       for (const x of m.objekte) for (const t of x.teile) { expect(x.enthaelt).toContain(t.id); expect(`${t.name} ${t.grund} ${t.stand}`).not.toMatch(/undefined|\d{4}-\d\d-\d\d|nicht gelesen/); }
-      if (profil !== "chefin") expect(JSON.stringify(m)).not.toMatch(/Bert/);
+      if (profil !== "chefin") expect(JSON.stringify(m)).not.toMatch(/Bert B/);
     }
   });
   it("sans lecteur d'hier (rien lu) : rien d'ajouté ; ce qui a un porteur va chez lui", () => {

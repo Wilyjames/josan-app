@@ -15,15 +15,28 @@ import {
   stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
+import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenMaterial } from "../../material.js";
 
 export const DOMAENE = "material";
 export const ANSICHTEN = Object.freeze(["material", "matverfolgung", "psakleidung"]);
 export const FRAGE = "Ist das Material da, wo es diese Woche gebraucht wird?";
-export const STUFEN = Object.freeze([
-  { id: "bedarf", name: "Bedarf klären" }, { id: "beschaffen", name: "Nachbestellen" }, { id: "lager", name: "Im Lager bereit" }, { id: "unterwegs", name: "Übergabe offen" },
-  { id: "baustelle", name: "Auf der Baustelle" }, { id: "rueckgabe", name: "Rückgabe prüfen" }, { id: "ausfall", name: "Defekt oder verloren" },
-]);
+const ALLES = "Lager, Ausgaben und Rückgaben", BEWEGT = "Ausgaben und Rückgaben", INVENTAR = "Artikel im Lager", PSA = "PSA und Kleidung";
+export const PLAN = Object.freeze({
+  raeume: [
+    raum("bedarf", "Bedarf klären", "tafel", "Bedarfstafel", "Diese Woche fehlt kein Material.", ALLES, "Material im Wochenplan", "Meldungen „nicht erhalten“"),
+    raum("beschaffen", "Nachbestellen", "schreibtisch", "Bestelltisch", "Kein Bestand liegt unter dem Mindestbestand.", ALLES, INVENTAR, PSA),
+    raum("lager", "Im Lager bereit", "regal", "Lagerregal", "Im Lager steht nichts bereit.", ALLES, INVENTAR, PSA),
+    raum("unterwegs", "Übergabe offen", "schalter", "Ausgabeschalter", "Keine Übergabe wartet auf eine Antwort.", ALLES, BEWEGT),
+    raum("baustelle", "Auf der Baustelle", "tafel", "Einsatztafel", "Kein Material ist auf einer Baustelle zu verfolgen.", ALLES, BEWEGT),
+    raum("rueckgabe", "Rückgabe prüfen", "pult", "Prüfpult", "Keine Rückgabe wartet auf die Prüfung.", ALLES, "Rückgaben zur Prüfung"),
+    raum("ausfall", "Defekt oder verloren", "regal", "Sperrregal", "Nichts ist defekt oder verloren gemeldet.", ALLES, BEWEGT),
+  ],
+  tuer: { bedarf: "lager" }, zurueck: [["rueckgabe", "lager", "Geprüft: zurück ins Regal"], ["ausfall", "lager", "Nach der Reparatur: zurück ins Regal"]],
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  ablauf: [[/psa_bestand/, "beschaffen"], [/psa_ausgabe/, "lager"], [/rueckgabe|austritt/, "rueckgabe"], [/verlust/, "ausfall"], [/nicht_erhalten|planen|material_woche/, "bedarf"], [/uebergabe|uebernahme|ablauf_ausgabe|selbstbedienung/, "unterwegs"], [/verbrauch|miete|baustellen_qr/, "baustelle"], [/./, "lager"]],
+  signal: [[/rueckgabe/, "rueckgabe"], [/niedrig|bestell/, "beschaffen"], [/uebergabe|fehlgeschlagen/, "unterwegs"], [/verlust|defekt|schaden/, "ausfall"], [/./, "bedarf"]],
+});
 const RAEUME = {
   sonst: ["lager", "material", "weiterer Eintrag", "weitere Einträge"], artikel: ["lager", "material", "weiterer Artikel", "weitere Artikel"], ausgabe: ["baustelle", "material", "weitere Ausgabe", "weitere Ausgaben"],
   verlust: ["ausfall", "material", "gebuchter Verlust", "gebuchte Verluste"], schaden: ["ausfall", "material", "gebuchter Schaden", "gebuchte Schäden"], einheit: ["baustelle", "material", "Stück mit Inventar-Nummer", "Stücke mit Inventar-Nummer"],
@@ -102,7 +115,7 @@ function seitWann(ausgaben, m) {
 /** « A-t-on répondu à cette remise ? » (logic.js#uebergabeUnbeantwortet). */
 const unbeantwortet = (b) => b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme && !b.storniert && !b.fehlgeschlagen;
 
-export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const lager = darfDomaene(rechte, ["material", "matverfolgung"]), psa = darfDomaene(rechte, ["psakleidung"]);
@@ -269,5 +282,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenMaterial(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen };
+  const heutig = alt || lesenInnenMaterial(L.q, { profil, heute, kw, rechte, selbst });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] });
 }

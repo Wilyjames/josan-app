@@ -13,15 +13,27 @@ import {
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
+import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenKraftstoff } from "../../kraftstoff.js";
 
 export const DOMAENE = "kraftstoff";
 export const ANSICHTEN = Object.freeze(["fuel"]);
 export const FRAGE = "Wer wartet auf Tankgeld, und wo fehlt der Beleg?";
-export const STUFEN = Object.freeze([
-  { id: "angefragt", name: "Angefragt" }, { id: "freigegeben", name: "Geld freigegeben, Fahrt steht an" }, { id: "beleg", name: "Tankbeleg fehlt" },
-  { id: "pruefung", name: "Tankbeleg zu prüfen" }, { id: "rueckzahlung", name: "Rückzahlung offen" }, { id: "fertig", name: "Abgeschlossen" },
-]);
+const ALLES = "Tankanfragen und Belege";
+export const PLAN = Object.freeze({
+  raeume: [
+    raum("angefragt", "Angefragt", "schalter", "Anfrageschalter", "Keine Anfrage wartet auf eine Entscheidung.", ALLES),
+    raum("freigegeben", "Geld freigegeben, Fahrt steht an", "tresor", "Kasse", "Keine freigegebene Fahrt steht an.", ALLES),
+    raum("beleg", "Tankbeleg fehlt", "postfach", "Belegkasten", "Kein Tankbeleg fehlt.", ALLES),
+    raum("pruefung", "Tankbeleg zu prüfen", "schreibtisch", "Prüftisch", "Kein Tankbeleg wartet auf die Prüfung.", ALLES),
+    raum("rueckzahlung", "Rückzahlung offen", "tresor", "Rückzahlungskasse", "Keine Rückzahlung ist offen.", ALLES),
+    raum("fertig", "Abgeschlossen", "regal", "Belegordner", "Diese Woche ist noch keine Anfrage abgeschlossen.", ALLES),
+  ],
+  tuer: { pruefung: "fertig" }, zurueck: [["pruefung", "beleg", "Bei Ablehnung: neuer Beleg"]],
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "finanzen", name: "Finanzen" },
+  ablauf: [[/rueckforderung/, "rueckzahlung"], [/pruefung|papierkorb|postfach|ln_tankbeleg/, "pruefung"], [/beleg/, "beleg"], [/lexoffice|auswertung/, "fertig"], [/./, "angefragt"]],
+  signal: [[/rueck/, "rueckzahlung"], [/eingereicht|doppelt|pruef/, "pruefung"], [/beleg/, "beleg"], [/./, "angefragt"]],
+});
 const RAEUME = {
   sonst: ["fertig", "beleg", "weiterer Eintrag", "weitere Einträge"], anfrage: ["fertig", "antrag", "frühere Anfrage", "frühere Anfragen"], beleg: ["fertig", "beleg", "früherer Tankbeleg", "frühere Tankbelege"],
   rueckzahlung: ["fertig", "beleg", "frühere Rückzahlung", "frühere Rückzahlungen"], papierkorb: ["pruefung", "beleg", "Tankbeleg im Papierkorb", "Tankbelege im Papierkorb"], fahrzeug: ["freigegeben", "fahrzeug", "Fahrzeug", "Fahrzeuge"],
@@ -49,7 +61,7 @@ const G = {
   herstellen: ["kraftstoff.tankbelegWiederherstellen", "Tankbeleg wiederherstellen", V],
 };
 
-export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const K = L.objekt("leitstand", "Tankanfragen und Belege");
@@ -142,5 +154,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenKraftstoff(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen };
+  const heutig = alt || lesenInnenKraftstoff(L.q, { profil, heute, kw, rechte, selbst });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

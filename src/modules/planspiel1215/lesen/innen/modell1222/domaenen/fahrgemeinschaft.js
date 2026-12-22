@@ -13,15 +13,27 @@ import {
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
+import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFahrgemeinschaft } from "../../fahrgemeinschaft.js";
 
 export const DOMAENE = "fahrgemeinschaft";
 export const ANSICHTEN = Object.freeze(["fahrgemeinschaft"]);
 export const FRAGE = "Kommt diese Woche jede und jeder zur Baustelle?";
-export const STUFEN = Object.freeze([
-  { id: "bedarf", name: "Ohne Fahrt" }, { id: "vorschlag", name: "Vorschlag entscheiden" }, { id: "anpassen", name: "Fahrt anpassen" },
-  { id: "zusage", name: "Zusagen holen" }, { id: "abfahrt", name: "Bereit zur Abfahrt" }, { id: "gefahren", name: "Gefahren" },
-]);
+const FG = "Fahrgemeinschaften", SCHICHT = "Schichten im Wochenplan", HAND = "Von Hand eingetragene Fahrten";
+export const PLAN = Object.freeze({
+  raeume: [
+    raum("bedarf", "Ohne Fahrt", "tafel", "Fahrtafel", "Für jede eingeplante Person ist eine Fahrt eingetragen.", FG, HAND, SCHICHT),
+    raum("vorschlag", "Vorschlag entscheiden", "schreibtisch", "Planungstisch", "Kein Vorschlag wartet auf die Entscheidung.", "Vorschläge", FG),
+    raum("anpassen", "Fahrt anpassen", "pult", "Klärungspult", "Keine Fahrt muss angepasst werden.", FG, "Gemeldete Probleme"),
+    raum("zusage", "Zusagen holen", "pult", "Telefontisch", "Keine Zusage fehlt.", FG),
+    raum("abfahrt", "Bereit zur Abfahrt", "parkplatz", "Abfahrtsplatz", "Keine Fahrt steht bereit.", FG, HAND),
+    raum("gefahren", "Gefahren", "regal", "Fahrtenbuch", "Diese Woche ist noch keine Fahrt vorbei.", FG, HAND),
+  ],
+  tuer: { bedarf: "zusage", vorschlag: "zusage" }, zurueck: [["zusage", "anpassen", "Bei Absage: Fahrt anpassen"]],
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  ablauf: [[/probleme/, "anpassen"], [/pflege/, "zusage"], [/ablauf_fahrten/, "abfahrt"], [/einstellungen/, "bedarf"], [/./, "vorschlag"]],
+  signal: [[/./, "anpassen"]],
+});
 const RAEUME = {
   sonst: ["gefahren", "fahrzeug", "weiterer Eintrag", "weitere Einträge"], fahrgemeinschaft: ["gefahren", "fahrzeug", "weitere Fahrt", "weitere Fahrten"],
   vorschlag: ["vorschlag", "fahrzeug", "weiterer Vorschlag", "weitere Vorschläge"], problem: ["anpassen", "nachricht", "weiteres Problem", "weitere Probleme"],
@@ -50,7 +62,7 @@ const G = {
 const PROBLEM = Object.freeze({ sonstiges: "Problem gemeldet", adresse_pruefen: "Treffpunkt prüfen", passagier_offen: "Mitfahrer offen", fahrer_ausgefallen: "Fahrer fällt aus", fahrzeug_problem: "Fahrzeug nicht nutzbar" });
 const ZU = Object.freeze({ werkstatt: "in der Werkstatt", stillgelegt: "stillgelegt" });
 
-export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const FG = L.reihe("fahrgemeinschaften", "Fahrgemeinschaften"), VS = L.reihe("vorschlaege", "Vorschläge"), PR = L.reihe("probleme", "Gemeldete Probleme");
@@ -182,7 +194,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenFahrgemeinschaft(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME }), nichtGelesen: L.nichtGelesen };
+  const heutig = alt || lesenInnenFahrgemeinschaft(L.q, { profil, heute, kw, rechte, selbst });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }
 
 function fahrerVon(f) {

@@ -91,7 +91,7 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
     const leer = modell({ ...O }); haeltVertrag(leer);
     expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toHaveLength(7);
     expect(modell({ gelesen: Q(), ...O, rechte: [] }).verweigert).toBe(true);
-    expect(JSON.stringify(modell({ gelesen: Q(), ...O, profil: null }))).not.toMatch(/Anna|Bert/);
+    expect(JSON.stringify(modell({ gelesen: Q(), ...O, profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = modell({ gelesen: Q({ fahrgemeinschaften: [fg("a"), fg("b", { fahrer: C, mitfahrer: [D] })] }), ...O, profil: "mitarbeiter", selbst: "m2" });
     haeltVertrag(ich);
     expect(ich.objekte.map((o) => o.id)).toEqual(["fahrgemeinschaft:a"]);

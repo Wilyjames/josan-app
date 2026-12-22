@@ -14,15 +14,27 @@ import {
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
+import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFuhrpark } from "../../fuhrpark.js";
 
 export const DOMAENE = "fuhrpark";
 export const ANSICHTEN = Object.freeze(["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzereignis", "fzwartung", "fzfahrten"]);
 export const FRAGE = "Welches Fahrzeug kann fahren, welches steht, und warum?";
-export const STUFEN = Object.freeze([
-  { id: "anfrage", name: "Anfrage beantworten" }, { id: "frei", name: "Bereit zur Übergabe" }, { id: "vergeben", name: "Im Einsatz" },
-  { id: "pruefen", name: "Prüfen und verlängern" }, { id: "werkstatt", name: "Panne und Werkstatt" }, { id: "stillgelegt", name: "Außer Dienst" },
-]);
+const ALLES = "Fahrzeuge, Zuordnungen und Pannen", FZ = "Fahrzeuge";
+export const PLAN = Object.freeze({
+  raeume: [
+    raum("anfrage", "Anfrage beantworten", "schalter", "Ausgabeschalter", "Keine Anfrage wartet auf ein Fahrzeug.", ALLES, "Fahrzeug-Anfragen"),
+    raum("frei", "Bereit zur Übergabe", "parkplatz", "Stellplatz", "Kein Fahrzeug steht frei bereit.", ALLES, FZ),
+    raum("vergeben", "Im Einsatz", "tafel", "Schlüsselbrett", "Kein Fahrzeug ist mit Fahrer unterwegs.", ALLES, FZ),
+    raum("pruefen", "Prüfen und verlängern", "schreibtisch", "Prüftisch", "Keine Frist läuft ab.", ALLES, FZ, "Versicherungen"),
+    raum("werkstatt", "Panne und Werkstatt", "pult", "Werkbank", "Keine Panne und kein Fahrzeug in der Werkstatt.", ALLES, FZ, "Pannen und Unfälle"),
+    raum("stillgelegt", "Außer Dienst", "parkplatz", "Abstellplatz", "Kein Fahrzeug ist stillgelegt.", ALLES, FZ),
+  ],
+  tuer: { pruefen: "vergeben", werkstatt: "frei" }, zurueck: [["pruefen", "frei", "Nach der Prüfung: wieder bereit"], ["werkstatt", "frei", "Nach der Reparatur: wieder bereit"]],
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  ablauf: [[/anfrage|ma_fahrzeug|profil_fahrzeug/, "anfrage"], [/schaden|reparatur/, "werkstatt"], [/austritt/, "stillgelegt"], [/einstellungen/, "pruefen"], [/./, "frei"]],
+  signal: [[/bedarf|anfrage/, "anfrage"], [/panne|schaden|reparatur/, "werkstatt"], [/./, "pruefen"]],
+});
 /** Où va ce que le lecteur d'hier montre et qui n'a pas de véhicule à l'écran. */
 const RAEUME = {
   sonst: ["stillgelegt", "dokument", "weiterer Eintrag", "weitere Einträge"], fahrzeug: ["frei", "fahrzeug", "weiteres Fahrzeug", "weitere Fahrzeuge"], zuordnung: ["vergeben", "dokument", "Zuordnung", "Zuordnungen"],
@@ -60,7 +72,7 @@ function schein(fs, tag) {
   return bis && tag && bis < tag ? "blockiert" : true;
 }
 
-export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const U = L.objekt("uebersicht", "Fahrzeuge, Zuordnungen und Pannen");
@@ -179,5 +191,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenFuhrpark(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen };
+  const heutig = alt || lesenInnenFuhrpark(L.q, { profil, heute, kw, rechte, selbst });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

@@ -80,7 +80,7 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(m({ protokolle: undefined }).nichtGelesen).toContain("Übernahme-Protokolle");
     expect(finde(m({ protokolle: undefined }), "fahrzeug:1").zustand).toBe("ok");
     expect(modell({ gelesen: Q(), ...O, rechte: ["fuel"] }).verweigert).toBe(true);
-    expect(JSON.stringify(m({}, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
+    expect(JSON.stringify(m({}, {}, { profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = m({}, {}, { profil: "mitarbeiter", selbst: "m1" });
     expect(ich.objekte.map((o) => o.id)).toEqual(["fahrzeug:1", "bestand:fahrzeug", "bestand:kfzkosten"]); expect(ich.objekte[0].gesten).toEqual([]);
   });

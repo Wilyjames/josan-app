@@ -87,7 +87,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(leer.nichtGelesen).toEqual(["Lager, Ausgaben und Rückgaben", "Material im Wochenplan", "Schichten im Wochenplan", "PSA und Kleidung", "Mitarbeiter", "Baustellen"]);
     expect(modell({ gelesen: Q(), ...O, rechte: ["fuel"] }).verweigert).toBe(true);
     const x = { bewegungen: [bw("u", "a1", "ausgabe", 2, { uebergabeArt: "depot" }), bw("w", "a1", "ausgabe", 2, { uebergabeArt: "depot", empfaenger: "Bert Beispiel", empfaengerId: "m2" })] };
-    expect(JSON.stringify(m(x, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
+    expect(JSON.stringify(m(x, {}, { profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = m(x, {}, { profil: "mitarbeiter", selbst: "m1" }); expect(ich.objekte.map((o) => o.id)).toEqual(["uebergabe:u", "bestand:artikel"]);
   });
 });

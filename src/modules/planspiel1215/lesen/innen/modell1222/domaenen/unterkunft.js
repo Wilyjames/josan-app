@@ -14,15 +14,27 @@ import {
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
+import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenUnterkunft } from "../../unterkunft.js";
 
 export const DOMAENE = "unterkunft";
 export const ANSICHTEN = Object.freeze(["unterkunft"]);
 export const FRAGE = "Hat jede und jeder diese Woche für jede Nacht ein Bett?";
-export const STUFEN = Object.freeze([
-  { id: "bedarf", name: "Bedarf klären" }, { id: "zuweisen", name: "Bett zuweisen" }, { id: "bewohnt", name: "Bewohnt" },
-  { id: "bestaetigen", name: "Aufenthalt bestätigen" }, { id: "klaeren", name: "Problem klären" }, { id: "auszug", name: "Auszug und Vertragsende" },
-]);
+const HAUS = "Unterkünfte";
+export const PLAN = Object.freeze({
+  raeume: [
+    raum("bedarf", "Bedarf klären", "tafel", "Bedarfstafel", "Kein offener Bedarf an Betten.", HAUS, "Zuordnung der Häuser zu Baustellen", "Schichten im Wochenplan"),
+    raum("zuweisen", "Bett zuweisen", "schalter", "Empfang", "Kein Bett ist frei oder zu klären.", HAUS),
+    raum("bewohnt", "Bewohnt", "bett", "Schlafraum", "Diese Woche schläft niemand hier.", HAUS),
+    raum("bestaetigen", "Aufenthalt bestätigen", "pult", "Telefontisch", "Kein Aufenthalt ist zu bestätigen.", HAUS),
+    raum("klaeren", "Problem klären", "schreibtisch", "Hausmeistertisch", "Kein Problem ist offen.", "Gemeldete Probleme"),
+    raum("auszug", "Auszug und Vertragsende", "postfach", "Schlüsselkasten", "Kein Haus schließt und kein Vertrag endet.", HAUS, "Verträge der Unterkünfte"),
+  ],
+  tuer: { bedarf: "zuweisen" }, zurueck: [["bestaetigen", "bewohnt", "Bestätigt: wohnt weiter"], ["klaeren", "bewohnt", "Nach der Klärung: wohnt weiter"]],
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  ablauf: [[/problem/, "klaeren"], [/vertrag|kaution/, "auszug"], [/belegung|entscheidung/, "zuweisen"], [/einstellungen|ablauf_haus/, "bewohnt"], [/./, "bedarf"]],
+  signal: [[/problem/, "klaeren"], [/./, "bedarf"]],
+});
 const RAEUME = { sonst: ["bewohnt", "bett", "weiterer Eintrag", "weitere Einträge"], haus: ["bewohnt", "bett", "Haus", "Häuser"], belegung: ["bewohnt", "bett", "weiterer Aufenthalt", "weitere Aufenthalte"] };
 /** La relance « Noch aktuell » du module : 7 jours après l'entrée ou la dernière confirmation (logic.js#NACHFASS_TAGE). */
 export const NACHFASS_TAGE = 7;
@@ -60,7 +72,7 @@ function bettNamen(u) {
 const deckt = (b, t) => { const v = tagAus(b.von), e = tagAus(b.bis); return !!v && t >= v && (!e || t <= e); };
 const zeitraum = (b) => `${datumDe(b.von) || "Beginn nicht eingetragen"} bis ${datumDe(b.bis) || "offen"}`;
 
-export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const U = L.reihe("unterkuenfte", "Unterkünfte");
@@ -284,5 +296,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenUnterkunft(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME }), nichtGelesen: L.nichtGelesen };
+  const heutig = alt || lesenInnenUnterkunft(L.q, { profil, heute, kw, rechte, selbst });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

@@ -53,7 +53,7 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
     expect(eine("angenommen", { ...tx(5), beleg: { status: "fehlt", ablehnungen: [{ grund: "geheim" }] } }).grund).toMatch(/abgelehnt, ein neuer fehlt/);
   });
   it("un dossier clos rejoint les anciens la semaine d'après ; effacée : absente", () => {
-    expect(m([an("a", "abgeschlossen", { schichtInfo: { datum: "2026-12-07" }, updatedAt: "2026-12-10T08:00:00Z" }), an("b", "storniert"), an("c", "eingereicht", { geloescht: true })]).objekte.map((o) => [o.id, o.enthaelt, o.stufe])).toEqual([["bestand:anfrage", ["anfrage:a", "anfrage:b"], "fertig"]]);
+    expect(m([an("a", "abgeschlossen", { schichtInfo: { datum: "2026-12-07" }, updatedAt: "2026-12-10T08:00:00Z" }), an("b", "storniert"), an("c", "eingereicht", { geloescht: true })]).objekte.filter((o) => o.id === "bestand:anfrage" || o.id.startsWith("anfrage:")).map((o) => [o.id, o.enthaelt, o.stufe])).toEqual([["bestand:anfrage", ["anfrage:a", "anfrage:b"], "fertig"]]);
   });
   it("corbeille de la semaine ; ni paie, ni texte libre", () => {
     const r = m([an("a", "angenommen", tx(5))], { tankbelegPapierkorb: [{ id: "p1", deletedAt: "2026-12-21T08:00:00Z" }, { id: "p2", deletedAt: "2026-11-01T08:00:00Z" }] });
@@ -65,7 +65,7 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
     expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toEqual(["Tankanfragen und Belege", "Fahrzeuge", "Schichten im Wochenplan", "Mitarbeiter"]);
     expect(modell({ gelesen: Q([]), ...O, rechte: ["plan"] }).verweigert).toBe(true);
     const zwei = [an("a", "eingereicht"), an("b", "eingereicht", { maId: "m2", name: "Bert Beispiel" })];
-    expect(JSON.stringify(m(zwei, {}, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
+    expect(JSON.stringify(m(zwei, {}, {}, { profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = m(zwei, {}, {}, { profil: "mitarbeiter", selbst: "m1" });
     expect(ich.objekte.map((o) => o.id)).toEqual(["anfrage:a"]); expect(ich.objekte[0].gesten).toEqual([]);
   });

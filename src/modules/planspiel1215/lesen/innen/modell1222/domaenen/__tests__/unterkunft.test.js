@@ -1,6 +1,6 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Unterkunft » (données inventées).
 import { describe, it, expect } from "vitest";
-import { modell, STUFEN, NACHFASS_TAGE, VERTRAG_TAGE } from "../unterkunft.js";
+import { modell, PLAN, NACHFASS_TAGE, VERTRAG_TAGE } from "../unterkunft.js";
 import { NACHFASS_TAGE as APP_NACHFASS, VERTRAG_WARNUNG_TAGE, nachfassLage, bettenNamen, kuendigungsDeadline } from "../../../../../../unterkunft/logic.js";
 import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 
@@ -27,7 +27,7 @@ describe("Unterkunft — les nuits et les lits", () => {
   const m = modell({ gelesen: Q, ...O });
   it("tient le contrat ; sept nuits du lundi au dimanche", () => {
     haeltVertrag(m); reineQuelle("unterkunft.js"); reineQuelle("_hilfeW2.js");
-    expect(m.achse).toEqual({ art: "fluss", stufen: STUFEN });
+    expect(m.achse.stufen.map((s) => s.id)).toEqual(PLAN.raeume.map((r) => r.id));
     expect(finde(m, "bett:u1:B2").naechte).toHaveLength(7);
     expect(finde(m, "bett:u1:B2").naechte[1].tag).toBe("2026-12-22");
   });
