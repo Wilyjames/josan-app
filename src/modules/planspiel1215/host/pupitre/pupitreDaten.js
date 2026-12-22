@@ -11,7 +11,7 @@
 import { tor } from "../../../zwillingRegler/leitstand/laden.js";
 import { AUFTRAG_PORTEN } from "../../../../lib/vernetzung/ausfuehren.js";
 import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
-import { readFromKarte } from "../../../../lib/schalterKarte.js"; import { teilen, werLiest } from "../schnell1222.js";
+import { readFromKarte } from "../../../../lib/schalterKarte.js"; import { teilen, werLiest, nachStadt } from "../schnell1222.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
 import { PLANSPIEL_LEITUNG } from "../schalter.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { pupitreLesen, schluesselAus } from "../../lesen/pupitre.js";
@@ -31,7 +31,7 @@ export const PULT_LESER = Object.freeze({
   stufen: () => tor(PULT_RPC.stufenLesen, {}),
   autopilot: () => tor(PULT_RPC.autopilotLesen, {}),
   auftraege: () => AUFTRAG_PORTEN.lesen({}),
-  netzVerlauf: () => teilen("netzVerlauf28", werLiest(), () => steuerungRepository.verlauf(28)),
+  netzVerlauf: () => nachStadt(teilen("netzVerlauf28", werLiest(), () => steuerungRepository.verlauf(28))),
 });
 
 /** Tout lire, puis le lecteur pur. → le Steuerpult (voir lesen/pupitre.js). */

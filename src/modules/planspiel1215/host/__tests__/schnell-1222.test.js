@@ -6,7 +6,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { ohneSchnell1222 } from "./_komplemente-schnell-1222.js";
-import { PLANSPIEL_SCHNELL_SCHALTER, schnellSetzen, schnellAn, vorabStarten, vorabNehmen, leitstandVorziehen, moduleVorwaermen, teilen } from "../schnell1222.js";
+import { nachStadt, NACH_STADT_MS, PLANSPIEL_SCHNELL_SCHALTER, schnellSetzen, schnellAn, vorabStarten, vorabNehmen, leitstandVorziehen, moduleVorwaermen, teilen } from "../schnell1222.js";
 
 const ruhe = () => new Promise((ok) => setTimeout(ok, 0));
 const spaeter = () => { let ok, nein; const p = new Promise((a, b) => { ok = a; nein = b; }); return { p, ok, nein }; };
@@ -76,6 +76,19 @@ describe("moduleVorwaermen", () => {
     schnellSetzen(false); expect(leitstandVorziehen.module()).toBeNull();
     schnellSetzen(true); await moduleVorwaermen({ a: f, b: async () => { throw new Error("weg"); } }); expect(leitstandVorziehen.module()).toBeNull();
   });
+});
+
+describe("nachStadt : la ville d'abord, puis le Steuerpult", () => {
+  const lauf = async (an, stadt, bis = Infinity) => {
+    schnellSetzen(an); let t = 0; const w = { a: 1 };
+    const r = await nachStadt(Promise.resolve(w), { app: () => (t >= bis && stadt ? { ...stadt, lesen: {} } : stadt), warten: async (ms) => { t += ms; }, jetzt: () => t });
+    expect(r).toBe(w); return t;
+  };
+  it("AUS, sans ville ou ville déjà lue : tout de suite ; AN : après la ville, au plus NACH_STADT_MS", async () => {
+    expect(await lauf(false, {})).toBe(0); expect(await lauf(true, undefined)).toBe(0); expect(await lauf(true, { lesen: {} })).toBe(0);
+    expect(await lauf(true, {}, 300)).toBe(300); expect(await lauf(true, {})).toBe(NACH_STADT_MS);
+  });
+  it("une erreur arrive au demandeur sans attendre", async () => { schnellSetzen(true); await expect(nachStadt(Promise.reject(new Error("weg")), { app: () => ({}) })).rejects.toThrow("weg"); });
 });
 
 describe("liste fermée des fragments d'appDaten.jsx", () => {
