@@ -12,6 +12,8 @@
 - **Carte** : l'étiquette des deux nœuds dit combien aujourd'hui et la prochaine chose à faire, sans nom ; quand la ville replie ou retire l'une des deux étiquettes, une petite plaque garde son nom (« Sakra », « Mitarbeiter ») à la place libre la plus proche, jamais sur une autre étiquette ; si la ville estompe le nœud, la plaque s'efface. Une personne choisie : son chemin numéroté, tracé de lieu en lieu dans la ville.
 - **Fiche et intérieur** des deux nœuds : le chemin dessiné de la personne (Schicht, Fahrt, Unterkunft, Material, Dokumente, Arbeit ; pour le Sakra : Team, Arbeit, Leistungsnachweis, Prüfung), une seule prochaine action, puis Treffpunkt, Mitbringen, Ansprechpartner, Änderungen. « In der Stadt zeigen » mène à la carte. L'intérieur garde dessous « Terrain und Telefon » et les autres sections du lieu (h94 : plusieurs pieds) ; avec `planspiel:innen_modell_1222`, le Sakra a son intérieur et le chemin s'y pose.
 - **App Mitarbeiter › Heute › « Mein digitaler Zwilling »** : le même chemin, dessiné, de ses propres données ; un Sakra voit aussi le sien.
+- **Une seule source sur « Heute »** (AU-4.2c) : la ligne « Dringend » de « Noch offen » passe devant le chemin, sinon le chemin, sinon la première ligne de la liste ; avec la porte de cette ligne et « danach N weitere ». Jamais « Nichts zu tun » tant que la liste n'est pas vide ou pas toute lue.
+- **Du téléphone au bureau** : sous le chemin, « Schicht jetzt » ou « Letzte Schicht » (Anwesenheit, puis Nachweis) et, pour le Sakra, « Letzter Nachweis » (im Büro, angenommen). Le bureau et le téléphone montrent la même Schicht ; au bureau aussi, un membre du Team pas encore gemeldet aujourd'hui est la première action du Sakra. Au retour sur Heute, les Nachweise sont relus.
 - Schicht refusée : « abgelehnt », on attend la Planung ; modifiée ou à confirmer : la barrière est devant la Schicht.
 - Une source non lue se dit « nicht gelesen » ; un nom de pièce médicale seulement avec l'écran Medizinisch, un Führerschein seulement avec son écran. Les Aushänge viennent de la lecture du Wochenplan (« Lesebestätigung fehlt »), les signatures de l'écran Leistungsnachweise ; ce que le profil n'ouvre pas est nommé : « Dein Profil öffnet nicht: … ».
 
@@ -21,7 +23,7 @@
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : le dossier `plan1222/ville-terrain/`, `host/pied1221/ortVorOrt1222.js`, le fichier `plan1222/compte4/lots/ville-terrain.js`, la ligne de `maHeute/components/DeinStand.jsx`, cette fiche.
+Clé à « aus » : effet immédiat. Retrait complet : le dossier `plan1222/ville-terrain/`, `host/pied1221/ortVorOrt1222.js`, le fichier `plan1222/compte4/lots/ville-terrain.js`, la ligne de `maHeute/components/DeinStand.jsx`, le prop `offen` dans `ma-design/MaHeute.jsx`, cette fiche.
 
 ## Standardwerte
 

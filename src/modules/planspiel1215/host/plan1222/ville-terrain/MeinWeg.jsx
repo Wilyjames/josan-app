@@ -5,14 +5,14 @@
 //  Tout ce que la liste d'hier disait reste, dans « Als Text ». Une erreur ici rend la carte d'hier.
 // ============================================================
 import { Component, useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../../../i18n.js";
 import { ausstehendeSchreibungen, sGet } from "../../../../../lib/storage.js";
 import { bestaetigungRepository } from "../../../../bestaetigung/repository.js";
 import { lnRepository } from "../../../../ln/repository.js";
 import { antwortWartet } from "../../../../v2/ansicht/terrain/maEcht.js";
 import { rechnerLaden } from "./lesen.js";
-import { meineWege } from "./eingabe.js";
+import { meineWege, mitOffen } from "./eingabe.js";
 import { WegKarte } from "./Weg.jsx";
 
 class Sicher extends Component {
@@ -25,25 +25,29 @@ const wartetHier = () => { try { return antwortWartet(ausstehendeSchreibungen())
 const LEER = Object.freeze([]);
 function tuerFuer(w, { q, tueren, ziel }) {
   const n = w && w.naechste; if (!n || !q) return null;
+  if (n.quelle === "liste") return n.tuer ? ["Öffnen", n.tuer] : null;   // la porte de la ligne elle-même
   if (w.rolle === "sakra") return q.onTab ? ["Im Plan öffnen", () => q.onTab("plan")] : null;
   if (n.quelle === "kette") return n.halt === "dokumente" ? (tueren.profil ? ["Nachweise öffnen", () => tueren.profil("mitarbeiter-nachweise")] : null) : tueren.chat ? ["Im Team melden", tueren.chat] : null;
   if (n.halt === "schicht" && n.verb !== "Auf Senden warten" && !n.warten) return ziel && q.onSchicht ? ["Schicht öffnen", () => q.onSchicht(ziel)] : q.onTab ? ["Plan öffnen", () => q.onTab("plan")] : null;
   return null;   // à signer, à lire : la ligne avec son bouton est juste dessous, sur Heute
 }
-function Inhalt({ q, name, zeit, kette, tueren, gestern, liste }) {
+function Inhalt({ q, name, zeit, kette, tueren, gestern, liste, offen = null }) {
   const [k, setK] = useState(null), weeks = q && q.data && Array.isArray(q.data.weeks) ? q.data.weeks : null;
   useEffect(() => { let lebt = true; rechnerLaden().then((x) => { if (lebt) setK(x); }, () => {}); return () => { lebt = false; }; }, []);
   const [w0, w1] = useMemo(() => (k && weeks ? k.wochenUmHeute(weeks, zeit) : LEER), [k, weeks, zeit]);
   const b0 = useQuery({ queryKey: ["bestaetigung", (w0 && w0.tag) || "?"], queryFn: () => bestaetigungRepository.list(w0.tag), enabled: !!w0 });
   const b1 = useQuery({ queryKey: ["bestaetigung", (w1 && w1.tag) || "?"], queryFn: () => bestaetigungRepository.list(w1.tag), enabled: !!w1 });
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
+  // Au retour sur Heute, un Nachweis envoyé depuis le Plan doit déjà être parti — la même règle que la Unterweisung (aufgabenQuellen.js, n°39).
+  const qc = useQueryClient(); useEffect(() => { qc.invalidateQueries({ queryKey: ["ln", "state"] }, { cancelRefetch: false }); }, [qc]);
   const anQ = useQuery({ queryKey: ["zwilling-ma", "antraege"], queryFn: () => sGet("state:antraege", []) });
   const person = useMemo(() => ({ name, maId: (q && q.me && q.me.id) || "" }), [name, q && q.me && q.me.id]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const wege = useMemo(() => {
+  const roh = useMemo(() => {
     if (!k || !weeks || !anQ.isSuccess) return null;
     const bst = b0.isSuccess && (!w1 || b1.isSuccess) ? { conf: { ...b0.data.conf, ...((b1.data || {}).conf || {}) }, conf2: { ...b0.data.conf2, ...((b1.data || {}).conf2 || {}) } } : undefined;
     return meineWege({ k, person, kette, jetzt: zeit, lokal: wartetHier(), q: { weeks, antraege: Array.isArray(anQ.data) ? anQ.data : [], bst, ln: lnQ.isSuccess ? lnQ.data || {} : undefined, anwesen: q.anwesen || undefined } });
   }, [k, weeks, person, kette, zeit, b0.data, b0.status, b1.data, b1.status, lnQ.data, lnQ.status, anQ.data, anQ.status, w1, q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const wege = useMemo(() => mitOffen(roh, offen), [roh, offen && offen.liste, offen && offen.gelesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!wege || !wege.ich) return gestern;
   const knopf = (w) => { const x = tuerFuer(w, { q, tueren, ziel: wege.ziel }); return x ? <button type="button" className="vt-knopf" data-haupt="" data-geste="mein-weg.naechste" onClick={x[1]}>{tt(x[0])}</button> : null; };
   return (

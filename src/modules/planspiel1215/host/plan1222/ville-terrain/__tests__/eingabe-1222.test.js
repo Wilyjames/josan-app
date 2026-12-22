@@ -3,7 +3,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { rechnerLaden, allesLesen, fuhrparkFuer, papiereFuer, LESUNGEN, ohneZugang } from "../lesen.js";
 import { ansichtenVon } from "../../../../../../lib/roles.js";
 import { einsaetzeAus, wegMitarbeiter, wegSakra, knotenLage } from "../eingabe.js";
-import { meineWege } from "../eingabe.js";
+import { meineWege, mitOffen } from "../eingabe.js";
 import { maKette } from "../../../../../maHeute/maKette.js";
 
 const tag = (uhrzeit, mehr = {}) => ({ uhrzeit, tp: "Treffpunkt Tor 2 https://maps.example/x", ap: "Bauleitung X", ...mehr });
@@ -44,6 +44,51 @@ describe("l'app Mitarbeiter : une seule prochaine action pour les deux rôles", 
   it("la sienne d'abord ; confirmée : celle du Sakra ; rien : aucune", () => {
     const offen = meineWege({ k, person: A, kette, jetzt: JETZT, q: Q({ ln: {}, bst: { conf: {}, conf2: {} } }) }); expect(offen.erste).toBe("ich"); expect(Object.fromEntries(offen.ich.felder).Ansprechpartner).toContain("du bist der Sakra"); expect(Object.fromEntries(wegMitarbeiter({ person: A, q: Q(), k, jetzt: JETZT }).felder).Ansprechpartner).toContain("ist selbst der Sakra"); expect(offen.sakra.naechste).not.toBeNull(); expect(offen.ziel).toMatchObject({ weekTag: "KW52", block: 0, tag: 2 });
     expect(meineWege({ k, person: B, kette, jetzt: JETZT, q: Q({ ln: {} }) }).sakra).toBeNull();
+  });
+});
+describe("AU-4.2c : le chemin et « Noch offen » disent la même chose", () => {
+  const kette = maKette({ schicht: { datum: "2026-12-23", von: "07:00", ort: "Musterstadt Gbf", duFaehrst: false, mit: "X" }, fahrt: null, unterkunft: null, material: [], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-22" });
+  const basis = (naechste = null) => ({ ich: { rolle: "mitarbeiter", tag: "Mi 23.12.", bereit: !naechste, titel: "Alles bereit für Mi 23.12.", naechste, halte: [{ id: "schicht", stand: "ok" }, { id: "fahrt", stand: "ok" }, { id: "dokumente", stand: "ok" }] }, sakra: { rolle: "sakra", tag: "Di 22.12.", bereit: true, titel: "Bereit für Di 22.12.", naechste: null, halte: [{ id: "team" }, { id: "vorort" }, { id: "nachweis" }] }, erste: naechste ? "ich" : null });
+  const tuer = () => 1, praes = { id: "praesenz-s1", g: 0, verb: "Präsenz deines Teams melden", sub: "1 von 2", tuer }, psa = { id: "psa-s1", g: 1, verb: "PSA & Kleidung bestätigen", tuer }, spaet = { id: "verfuegbarkeit", g: 2, verb: "Verfügbarkeit pflegen", tuer };
+  it("trois ouvertes : jamais « Nichts zu tun », la pressante devient LA prochaine action du bon rôle, avec sa propre porte et le reste compté", () => {
+    const w = mitOffen(basis(), { liste: [psa, praes, spaet], gelesen: true });
+    expect(w.erste).toBe("sakra"); expect(w.sakra).toMatchObject({ bereit: false, titel: "Stand für Di 22.12.", naechste: { verb: "Präsenz deines Teams melden", halt: "vorort", sub: "Heute · 1 von 2 · danach 2 weitere" } }); expect(w.sakra.naechste.tuer).toBe(tuer);
+    expect(mitOffen(basis(), { liste: [psa], gelesen: true }).ich.naechste).toMatchObject({ halt: "schicht", sub: "Heute" });
+  });
+  it("son chemin passe devant ce qui n'est pas pressant, pas devant « Dringend » ; une simple attente cède la place", () => {
+    const eigen = { verb: "Schicht bestätigen", halt: "schicht" };
+    expect(mitOffen(basis(eigen), { liste: [psa], gelesen: true }).ich.naechste).toBe(eigen); expect(mitOffen(basis(eigen), { liste: [praes], gelesen: true }).erste).toBe("sakra");
+    expect(mitOffen(basis({ ...eigen, warten: true }), { liste: [spaet], gelesen: true }).ich.naechste.verb).toBe("Verfügbarkeit pflegen");
+  });
+  it("liste vide : tout lu, rien ne change ; pas tout lu, jamais « bereit » ; aucun montant ; sans liste, le chemin tel quel", () => {
+    const b = basis(); expect(mitOffen(b, { liste: [], gelesen: true })).toBe(b); expect(mitOffen(b, null)).toBe(b); expect(mitOffen(null, { liste: [] })).toBeNull();
+    expect(mitOffen(b, { liste: [], gelesen: false }).ich).toMatchObject({ bereit: false, listeOffen: true });
+    expect(mitOffen(b, { liste: [{ id: "tankbeleg", g: 0, verb: "Tankbeleg fehlt", sub: "KA-1 · 68,40 € gesendet" }], gelesen: true }).ich.naechste).toMatchObject({ halt: "fahrt", sub: "KA-1" });
+    const w = mitOffen(meineWege({ k, person: B, kette, jetzt: JETZT, q: Q({ ln: {} }) }), { liste: [praes], gelesen: true }); expect(w.ich.naechste.verb).toBe("Präsenz deines Teams melden");
+  });
+});
+describe("du téléphone au bureau : la même Schicht, et la suite de celle d'avant", () => {
+  const eins = () => einsaetzeAus([WOCHE], k), feld = (w, n) => Object.fromEntries(w.felder)[n], wegB = (m, jetzt = JETZT) => wegMitarbeiter({ person: B, q: Q({ bst: { conf: {}, conf2: {} }, ...m }), k, jetzt });
+  it("à 13:06 (commencée à 07:00) les deux montrent celle de demain ; à 12:00 encore celle d'aujourd'hui, comme le téléphone", () => {
+    expect(halt(wegB({}, new Date(2026, 11, 22, 13, 6)), "schicht").wert).toContain("Mi 23.12."); expect(halt(wegB({}, new Date(2026, 11, 22, 12, 0)), "schicht").wert).toContain("Di 22.12.");
+    expect(feld(wegB({ anwesen: {} }, new Date(2026, 11, 22, 13, 6)), "Schicht jetzt")).toBe("Di 22.12. · Musterstadt Gbf · läuft · Anwesenheit noch nicht gemeldet");
+  });
+  it("la confirmation d'un autre jour n'est jamais prêtée à la Schicht du téléphone", () => {
+    const kette = maKette({ schicht: { datum: "2026-12-24", von: "07:00", ort: "Woanders", duFaehrst: false, mit: "X" }, fahrt: null, unterkunft: null, material: [], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-22" });
+    const w = meineWege({ k, person: B, kette, jetzt: JETZT, q: Q({ bst: { conf: {}, conf2: {} } }) }); expect(halt(w.ich, "schicht").wert).toContain("Bestätigung nicht gelesen"); expect(w.ziel).toBeNull();
+  });
+  it("Anwesenheit puis Nachweis : manque, au bureau, accepté, refusé, pas lu ; jamais un faux « fertig »", () => {
+    const di = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), key = "KW52|0|1", f = (m) => feld(wegB(m), "Letzte Schicht");
+    expect(f({})).toBe("Di 22.12. · Musterstadt Gbf · Anwesenheit nicht gelesen · Nachweis nicht gelesen");
+    expect(f({ anwesen: { [di.id]: { st: "vorort" } }, ln: { [key]: { st: "hochgeladen" } } })).toBe("Di 22.12. · Musterstadt Gbf · Anwesenheit gemeldet · Nachweis im Büro, wird geprüft");
+    expect(f({ anwesen: {}, ln: { [key]: { st: "geprueft" } } })).toContain("Nachweis angenommen"); expect(f({ anwesen: {}, ln: { [key]: { st: "abgelehnt", motiv: "erfunden" } } })).toMatch(/noch nicht gemeldet · Nachweis abgelehnt$/);
+  });
+  it("quelqu'un de l'équipe n'est pas gemeldet aujourd'hui : la même première action au bureau qu'au téléphone ; tous gemeldet ou pas lu : rien d'inventé", () => {
+    const b = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (anwesen) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": { st: "geprueft" } }, anwesen }), k, jetzt: JETZT });
+    expect(f({})).toMatchObject({ bereit: false, naechste: { verb: "Präsenz deines Teams melden", sub: "Heute · 0 von 1", halt: "vorort" } }); expect(f({ [b.id]: { st: "vorort" } }).naechste).toBeNull(); expect(f(undefined).naechste).toBeNull();
+  });
+  it("le Sakra garde sous les yeux le Nachweis qu'il a envoyé", () => {
+    const w = wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "hochgeladen" }, "KW52|0|1": { st: "hochgeladen" } } }), k, jetzt: JETZT }); expect(feld(w, "Letzter Nachweis")).toBe("Di 22.12. · Musterstadt Gbf · im Büro, wird geprüft"); expect(feld(wegSakra({ person: A, q: Q(), k, jetzt: JETZT }), "Letzter Nachweis")).toBeUndefined();
   });
 });
 describe("ses pièces, vues du bureau", () => {

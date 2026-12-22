@@ -12,7 +12,7 @@ const NG = "nicht gelesen", zahl = (n, e, v) => `${n} ${n === 1 ? e : v}`;
 /** Les deux lignes que l'étiquette de chaque nœud porte. PUR. Une personne choisie remplace les nombres par SON état et SA prochaine action. */
 export function fahnen(lage, wege = {}) {
   const m = lage && lage.mitarbeiter, s = lage && lage.sakra;
-  const eine = (w, sonst) => (w ? { titel: w.titel, zeile: w.naechste ? w.naechste.verb : w.bereit ? "nichts zu tun" : `ein Teil ${NG}`, art: w.naechste ? "offen" : w.bereit ? "ok" : "ungemessen" } : sonst);
+  const eine = (w, sonst) => (w ? { titel: w.titel, zeile: w.naechste ? w.naechste.verb : w.bereit ? "nichts offen" : `ein Teil ${NG}`, art: w.naechste ? "offen" : w.bereit ? "ok" : "ungemessen" } : sonst);
   return {
     mitarbeiter: eine(wege.mitarbeiter, m ? { titel: `heute ${zahl(m.heute, "Person", "Personen")}`, zeile: m.offen == null ? `Bestätigung ${NG}` : m.offen ? `${zahl(m.offen, "Schicht", "Schichten")} bestätigen` : "alles bestätigt", art: m.offen == null ? "ungemessen" : m.offen ? "offen" : "ok" } : { titel: "", zeile: `Wochenplan ${NG}`, art: "ungemessen" }),
     sakra: eine(wege.sakra, s ? { titel: `heute ${s.heute} vor Ort`, zeile: s.offen == null ? `Nachweise ${NG}` : s.offen ? `${zahl(s.offen, "Nachweis", "Nachweise")} hochladen` : "kein Nachweis offen", art: s.offen == null ? "ungemessen" : s.offen ? "offen" : "ok" } : { titel: "", zeile: `Wochenplan ${NG}`, art: "ungemessen" }),

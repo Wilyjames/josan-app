@@ -221,10 +221,10 @@ function MeinZwillingSichtbar({ kette, erst, weg = null }) {
 }
 
 /** Le montage dans Heute (clé allumée seulement). */
-export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null }) {
   const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
   const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
-  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} /></Suspense> : null;
+  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} offen={offen} /></Suspense> : null;
   return <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} />;
 }
 export { NICHT_BEKANNT };
