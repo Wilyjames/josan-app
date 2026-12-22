@@ -28,7 +28,7 @@ function Profile({ k, m }) {
       </div>
       <Liste name="Die 15 Profile">
         {kreise.map((x) => <Zeile key={x.profil} data-profil={x.profil} zustand={farbeVon(x.zustand)} name={x.name} wert={x.verlust == null ? NICHT_GELESEN : stdText(x.verlust)}
-          neben={<>{x.haeltText}{" · "}{x.ist.nichtGelesen ? (x.zustand === "nicht_gelesen" ? `Stand ${NICHT_GELESEN}` : x.zieleText) : `Soll ${x.soll.text} · Ist ${x.ist.text}${x.unterwegs ? ` · ${stdText(x.unterwegs)} unterwegs` : ""}${x.abstand == null ? "" : ` · ${x.abstandText}`}`}{x.verlust > 0 ? ` · ${x.gewicht.text}` : ""}</>}
+          neben={<>{x.haeltText}{x.ist.nichtGelesen ? (x.zustand === "nicht_gelesen" || !x.zieleText ? "" : ` · ${x.zieleText}`) : ` · Soll ${x.soll.text} · Ist ${x.ist.text}${x.unterwegs ? ` · ${stdText(x.unterwegs)} unterwegs` : ""}${x.abstand == null ? "" : ` · ${x.abstandText}`}`}{x.verlust > 0 ? ` · ${x.gewicht.text}` : ""}</>}
           onClick={() => k.zoomen("profil", x.profil)} />)}
       </Liste>
       {summe && summe.rest ? <Fuss>Ohne Profil: {stdText(summe.rest)}{summe.gruende.length ? ` (${summe.gruende.map((g) => `${g.text} ${stdText(g.stunden)}`).join(", ")})` : ""}</Fuss> : null}

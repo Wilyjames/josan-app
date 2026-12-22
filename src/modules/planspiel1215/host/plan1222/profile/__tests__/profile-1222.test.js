@@ -100,7 +100,7 @@ describe("die 15 Kreise und Mein Zwilling", () => {
   it("Abweichung ist orange, der Engpass rot, im Soll grün; ohne Stand gibt es keine Summe", () => {
     const r = profilKreise({ ...code, stand: standMit({ einsatzleiter: 30, lnb: 10 }) }), z = (p) => r.kreise.find((k) => k.profil === p);
     expect(z("einsatzleiter")).toMatchObject({ zustand: "rot", abstandText: "30 Std. fehlen", verlustText: "30 Std. verloren" }); expect(z("einsatzleiter").gewicht.text).toBe("75 % der verlorenen Stunden");
-    expect(z("lnb").zustand).toBe("orange"); expect(z("qm")).toMatchObject({ zustand: "gruen", abstandText: "im Soll" }); expect(profilKreise(code).summe).toBeNull();
+    expect(z("lnb").zustand).toBe("orange"); expect(z("lohn")).toMatchObject({ zustand: "gruen", abstandText: "im Soll" }); expect(z("qm")).toMatchObject({ zustand: "teils", abstandText: "im Soll" }); expect(profilKreise(code).summe).toBeNull();
     const z2 = profilKreise({ ...code, ziele: { lnb: erreicht("lnb"), chefin: erreicht("chefin") } }).kreise; expect(z2.find((k) => k.profil === "lnb").zustand).toBe("nicht_gelesen"); expect(z2.find((k) => k.profil === "chefin").zustand).toBe("gruen");   // un maillon sans stand lu n'est jamais vert
   });
   it("höchstens drei Aktionen, nach Stunden; unbekannte Stunden zuletzt", () => {

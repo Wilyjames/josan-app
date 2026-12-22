@@ -13,7 +13,7 @@ export const SCHICHTEN = [
   { baustelle: "b1", baustelleName: "Probebaustelle Nord", datum: "2026-12-23", von: "07:00", bis: null, kasten: 0, ma: "m2" },
 ];
 export const basis = { mitarbeiter: MA, baustellen: BAU, schichten: SCHICHTEN };
-export const ALLE_RECHTE = ["antr", "abwesenheiten", "finanzen", "rentab", "defizit", "statzuord", "ln", "showroom", "msgs", "dokumente", "schulungen", "stamm", "abweichungen", "auditmappe", "plan", "projekte", "lage", "unterkunft"];
+export const ALLE_RECHTE = ["antr", "abwesenheiten", "finanzen", "rentab", "defizit", "statzuord", "ln", "showroom", "msgs", "dokumente", "schulungen", "stamm", "abweichungen", "auditmappe", "plan", "projekte", "lage", "unterkunft", "datencenter"];
 export const ein = (gelesen, mehr = {}) => ({ gelesen: { ...basis, ...gelesen }, heute: HEUTE, kw: KW, rechte: ALLE_RECHTE, profil: "chefin", ...mehr });
 
 const ARTEN = ["person", "schicht", "baustelle", "fahrzeug", "bett", "material", "beleg", "dokument", "antrag", "nachricht", "rechnung", "signal", "pruefung", "projekt"];
@@ -24,7 +24,7 @@ const MOEBEL = ["schalter", "schreibtisch", "besprechung", "tafel", "regal", "tr
 const TECHNIK = /undefined|\bnull\b|NaN|\[object|_|\bKat\b|\bKi\b|Verteilung|state:|\bid\b|Spiegel|true|false|\d{4}-\d{2}-\d{2}/;
 
 export function vertrag(m) {
-  expect(Object.keys(m).sort()).toEqual(["achse", "ausgang", "frage", "inhalte", "nichtGelesen", "objekte"]);
+  expect(Object.keys(m).filter((x) => x !== "kw" && x !== "ort").sort()).toEqual(["achse", "ausgang", "frage", "inhalte", "nichtGelesen", "objekte"]);   // `kw` et `ort` : posés par l'hôte (innenModell1222.js)
   expect(m.frage).toMatch(/\?$/);
   expect(m.achse.art).toBe("fluss");
   for (const s of m.achse.stufen) { expect(s.raum.name).toBeTruthy(); expect(MOEBEL).toContain(s.raum.moebel); }

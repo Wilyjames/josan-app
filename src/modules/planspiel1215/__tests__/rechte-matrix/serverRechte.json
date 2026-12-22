@@ -59,9 +59,9 @@
           "text": "create or replace function public.zwilling_leitstand_soll_setzen(",
           "garde": { "zeile": 146, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
           "helfer": "zwilling_darf_regeln" },
-        { "funktion": "zwilling_soll_setzen", "intern": true, "datei": "20261213740200_zwilling_q1_soll_garde.sql", "zeile": 18,
+        { "funktion": "zwilling_soll_setzen", "intern": true, "datei": "20261222171000_plan_regler_bedingung_soll_1222.sql", "zeile": 10,
           "text": "create or replace function public.zwilling_soll_setzen(",
-          "garde": { "zeile": 27, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "garde": { "zeile": 19, "text": "if not public.zwilling_darf_regeln(ich) then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
           "helfer": "zwilling_darf_regeln" }
       ],
       "serverProfile": ["chefin", "master"]
