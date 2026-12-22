@@ -76,7 +76,7 @@ export function Wirkung({ w, quelle = true }) {
       {(w.proben || []).some((p) => p.text === w.satz) ? null : <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>}
       {(w.proben || []).length ? <dl className="e22-proben">{w.proben.map((p) => <div key={p.zeit} data-e22-probe={p.zeit} data-e22-gemessen={p.gemessen ? "" : undefined}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl> : null}
       {(w.saetze || []).filter((t) => t !== w.satz).slice(0, 4).map((t, i) => <p key={`s${i}`} className="e22-neben">{t}</p>)}
-      {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">Auch betroffen: {a.text}</p>)}
+      {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">{String(a.text).startsWith("Das ") ? "" : "Auch betroffen: "}{a.text}</p>)}
       {quelle && w.stunden && w.stunden.quelle ? <p className="e22-neben">{ART[w.stunden.art] || "Gerechnet"} · {w.stunden.quelle}</p> : null}
       {w.proben && w.gilt ? <p className="e22-neben" data-e22-gilt="">{w.gilt}</p> : null}
     </div>
