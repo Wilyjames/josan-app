@@ -6,9 +6,11 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { berlinTeile } from "../../../../../lib/dates.js";
+import { minuten } from "./_vertrag.js";
 
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
+const F2 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
 const std = (x) => `${F.format(x)} Std.`, pz = (x) => `${F.format(x * 100)} %`, zwei = (n) => String(n).padStart(2, "0");
 const tag = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : null);
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -57,15 +59,25 @@ export function zielZeilen(stand, x) {
   return Z;
 }
 
-/** → { zahl: [[mot, valeur]…], ziel: [[mot, valeur]…] } pour un maillon ({ nr }) ou une condition ({ key }) ; null : état pas lu ou inconnu. */
+/** AU-5.5 : les heures perdues à ce maillon par les deux chemins, à la minute : Schicht → Baustelle → Unternehmen, et Abteilung → Unternehmen. Le reste est toujours dit. null : rien de perdu ou pas mesuré. */
+export function wegeZeilen(stand, x) {
+  const ganz = minuten(x.verlustStunden); if (zahl(x.verlustStunden) == null || !ganz) return null;
+  const l = (stand.schichten || []).filter((s) => s.gezaehlt !== false && s.verlorenAn === x.nr), h = (m) => `${F2.format(m / 60)} Std.`;
+  const weg = (teile, wort) => { const je = new Map(); for (const [k, st] of teile) je.set(k, (je.get(k) || 0) + minuten(st)); const da = [...je.values()].reduce((a, b) => a + b, 0), n = [...je].filter((e) => e[1]).sort((a, b) => b[1] - a[1]);
+    return `${n.length ? `${wort(n)}, ` : ""}nicht zugeordnet ${h(ganz - da)} Zusammen ${h(ganz)}`; };
+  return [["Fehlt hier", h(ganz)], ["Über die Baustellen", weg(l.map((s) => [s.baustelle || s.projekt || "ohne", s.stunden]), (n) => `${l.length} ${l.length === 1 ? "Schicht" : "Schichten"} auf ${n.length} ${n.length === 1 ? "Baustelle" : "Baustellen"} ${h(n.reduce((a, e) => a + e[1], 0))}`)],
+    ["Über die Abteilungen", weg(l.flatMap((s) => (s.verlustAn || []).map((v) => [v.profil, v.stunden])), (n) => n.map(([p, m]) => `${DROLE_LABEL[p] || p} ${h(m)}`).join(", "))]];
+}
+
+/** → { zahl: [[mot, valeur]…], ziel: [[mot, valeur]…], wege? } pour un maillon ({ nr }) ou une condition ({ key }) ; null : état pas lu ou inconnu. */
 export function nachweisVon(stand, { nr = null, key = null } = {}) {
   if (!stand || !stand.fenster) return null;
   const x = nr != null ? (stand.glieder || []).find((g) => g.nr === nr) : (stand.bedingungen || []).find((b) => b.key === key);
   if (!x || !x.messung) return null;
   const m = x.messung, n = (stand.schichten || []).filter((s) => s.gezaehlt).length, w = nr != null ? GEZAEHLT[nr] : ["Offene Fälle dieser Bedingung und die Schichten, die sie treffen", "Fall ist offen"];
   const quelle = m.ist != null ? `${m.istQuelle}${m.geschaetzt ? " (geschätzt)" : ""}` : x.nichtErfasstStunden ? "gelesen, aber noch nicht erfasst" : `nicht gelesen: ${m.nichtGelesen}`;
-  const t = x.totzeit;
+  const t = x.totzeit, wege = nr != null ? wegeZeilen(stand, x) : null;
   return { zahl: [["Gelesen aus", quelle], ["Gezählt", `${w[0]}${nr != null ? `. ${n} ${n === 1 ? "Schicht" : "Schichten"} im Zeitraum, jede einmal` : ""}`], ["Nötiger Stand", w[1]], ...gemeinsam(stand, m, x.profil),
     ...(nr > 1 ? [["Dauer bis zur Messung", t && zahl(t.medianStunden) != null ? `meist ${std(t.medianStunden)}` : x.totzeitFehlt || "Noch kein Fall gemessen."]] : [])],
-    ziel: zielZeilen(stand, x) };
+    ziel: zielZeilen(stand, x), ...(wege ? { wege } : {}) };
 }

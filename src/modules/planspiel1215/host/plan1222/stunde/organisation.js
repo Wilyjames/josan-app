@@ -66,7 +66,7 @@ export function organisationBaum(stand, { vorgaenge = null, funktionen = [], nam
   liste(S.organisation && S.organisation.ohneSchicht).forEach((x, i) => legen(minuten(x.stunden), [abt(x.profil), [`rest:${i}`, "rest", x.text]]));
   // ce qui n'est à personne (arrondi au dixième du Leitstand) reste visible sous l'entreprise
   const rest = minuten(S.verlust) - wurzel.min;
-  if (rest) legen(rest, [["rest:unternehmen", "rest", Math.abs(rest) === Math.abs(minuten(S.organisation.rest)) && S.organisation.gruende[0] ? S.organisation.gruende[0].text : "nicht zuordenbar"]]);
+  if (rest) legen(rest, [["rest:unternehmen", "rest", Math.abs(rest) === Math.abs(minuten(S.organisation.rest)) && S.organisation.gruende[0] ? S.organisation.gruende[0].text : "nicht zugeordnet"]]);
   // les signaux sans Ablauf : chez l'Abteilung qui les reçoit, dits tels quels
   if (signale) for (const [p, k] of wurzel.je) if (k.art === "abteilung") k.signale = liste(signale).filter((s) => s && !s.ablauf && liste(s.profile || s.an).includes(p)).map((s) => signalAus(s, offen));
   const aus = (k) => ({ key: k.key, art: k.art, label: k.label, stunden: stundenAus(k.min), kinder: [...k.je.values()].filter((x) => x.min || x.je.size).sort((a, b) => (a.art === "rest") - (b.art === "rest") || b.min - a.min || a.key.localeCompare(b.key)).map(aus), ...(k.signale ? { signale: k.signale } : {}), ...(k.auch ? { auchBetroffen: [...k.auch] } : {}) });

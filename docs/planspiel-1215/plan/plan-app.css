@@ -274,6 +274,13 @@
 .pl-in-app .pl-sinn-technik{margin-top:.5rem;padding-top:.375rem;border-top:1px solid rgba(111,227,255,.2);color:#A9C6D4;font-size:var(--fs-xxs)}
 .pl-in-app .pl-sinn-technik summary{cursor:pointer;color:#C9DDE7}
 .pl-in-app .pl-sinn-technik ul{margin:.25rem 0 0;padding-left:1rem}
+/* PLAN 1222 · STUNDE (audit du Chef § 5) : « Woher kommt diese Zahl? » sous la valeur ; replié au repos, 2,75rem à toucher */
+.pl-in-app .pl-herkunft{margin:0 0 .875rem;padding:0 .75rem;border:1px solid #1B3144;border-radius:.75rem;background:#0E1D29}
+.pl-in-app .pl-herkunft>summary{display:flex;align-items:center;min-height:2.75rem;cursor:pointer;color:#8FDFF5;font-weight:600;list-style:none}
+.pl-in-app .pl-herkunft>summary::-webkit-details-marker{display:none}
+.pl-in-app .pl-herkunft>summary::after{content:"+";margin-left:auto;font-size:1.125rem}
+.pl-in-app .pl-herkunft[open]>summary::after{content:"−"}
+.pl-in-app .pl-herkunft>summary:focus-visible{outline:.125rem solid #8FDFF5;outline-offset:.125rem;border-radius:.75rem}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
@@ -342,10 +349,3 @@
 @media (max-width:47.5rem){.pl.pl-in-app[data-pl-design] .pl-wk.quartiere{position:absolute;top:calc(3.125rem + .5rem);right:0}
 .pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem);min-height:2.75rem;justify-content:center}}
 @media (max-width:72rem){.pl.pl-in-app.pl-voll[data-pl-design] .pl-kopf>.pl-titel{margin-top:calc(3.125rem + .5rem)}}
-/* PLAN 1222 · STUNDE (audit du Chef § 5) : « Woher kommt diese Zahl? » sous la valeur ; replié au repos, 2,75rem à toucher */
-.pl-in-app .pl-herkunft{margin:0 0 .875rem;padding:0 .75rem;border:1px solid #1B3144;border-radius:.75rem;background:#0E1D29}
-.pl-in-app .pl-herkunft>summary{display:flex;align-items:center;min-height:2.75rem;cursor:pointer;color:#8FDFF5;font-weight:600;list-style:none}
-.pl-in-app .pl-herkunft>summary::-webkit-details-marker{display:none}
-.pl-in-app .pl-herkunft>summary::after{content:"+";margin-left:auto;font-size:1.125rem}
-.pl-in-app .pl-herkunft[open]>summary::after{content:"−"}
-.pl-in-app .pl-herkunft>summary:focus-visible{outline:.125rem solid #8FDFF5;outline-offset:.125rem;border-radius:.75rem}

@@ -116,12 +116,12 @@ export function messung({ soll = null, sollHerkunft = null, ist = null, istQuell
 export const minuten = (stunden) => Math.round((zahl(stunden) || 0) * 60);
 export const stundenAus = (min) => Math.round((min / 60) * 100) / 100;
 
-/** Une case d'addition : le tout, ses parties, et le reste TOUJOURS visible. `gruende` : [{ text, stunden }] ; ce qui n'est pas expliqué s'appelle « nicht zuordenbar ». */
+/** Une case d'addition : le tout, ses parties, et le reste TOUJOURS visible. `gruende` : [{ text, stunden }] ; ce qui n'est pas expliqué s'appelle « nicht zugeordnet ». */
 export function addition(ganzes, teile, gruende = [], toleranz = 3) {   // toleranz : minutes qu'un arrondi au dixième peut expliquer (3 par valeur arrondie)
   const g = minuten(ganzes), t = teile.reduce((s, x) => s + minuten(x), 0), rest = g - t;
   const nennt = gruende.map((x) => ({ text: x.text, min: minuten(x.stunden) })).filter((x) => x.min);
   const unerklaert = rest - nennt.reduce((s, x) => s + x.min, 0);
-  if (unerklaert) nennt.push({ text: Math.abs(unerklaert) <= toleranz ? "Rundung" : "nicht zuordenbar", min: unerklaert });
+  if (unerklaert) nennt.push({ text: Math.abs(unerklaert) <= toleranz ? "Rundung" : "nicht zugeordnet", min: unerklaert });
   return { stunden: stundenAus(t), rest: stundenAus(rest), gruende: nennt.map((x) => ({ text: x.text, stunden: stundenAus(x.min) })) };
 }
 

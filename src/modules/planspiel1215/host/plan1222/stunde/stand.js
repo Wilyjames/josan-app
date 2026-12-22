@@ -267,7 +267,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     schichten: addition(verlust, verloren.map((s) => s.stunden), gruendeSchicht((nr) => glieder[nr - 1].verlustStunden, verloren, tol), tol),
     organisation: { je: orgJe, ohneSchicht, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
   };
-  S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zuordenbar"));
+  S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zugeordnet"));
 
   // ── le goulot du moment, et pourquoi ──
   const ursacheProfil = (regel, halter) => { const f = fl.find((x) => x && x.regel === regel && x.verantwortlich), b = BEDINGUNGEN.find((x) => regeln(x).includes(regel)); return f ? f.verantwortlich : b ? b.profil : halter; };   // la même attribution que verlustAn (verlusteJeGlied)

@@ -43,7 +43,7 @@ describe("le contrôleur", () => {
     expect(V.messung({ soll: 5, sollHerkunft: V.herkunft("start"), ist: 7, offen: 400 }).abstandStunden).toBe(-2);
   });
   it("addition : le reste est toujours nommé", () => {
-    expect(V.addition(10, [4, 4])).toEqual({ stunden: 8, rest: 2, gruende: [{ text: "nicht zuordenbar", stunden: 2 }] });
+    expect(V.addition(10, [4, 4])).toEqual({ stunden: 8, rest: 2, gruende: [{ text: "nicht zugeordnet", stunden: 2 }] });
     expect(V.addition(10, [4, 4], [{ text: "Bilanz je Projekt", stunden: 2 }]).gruende).toEqual([{ text: "Bilanz je Projekt", stunden: 2 }]);
     expect(V.addition(7.8, [7.75]).gruende[0].text).toBe("Rundung");
   });

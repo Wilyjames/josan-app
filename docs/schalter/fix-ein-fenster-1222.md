@@ -28,12 +28,19 @@ La même semaine donnait trois « Beauftragt » : 82,5 Std. au Planspiel (jusqu'
 | Mein Zwilling (objectifs) | `leitstand/ProfilZieleVoll.jsx` |
 | Josan (réponses) | `lib/assistent/wissen/gruppe-zwilling.js`, `gruppe-zwilling-kette.js`, `szenario.js` |
 
+## Ce que la clé aligne aussi (lot 0 de l'audit, AU-2.1 et 5.2 à 5.8)
+
+- **Ziel et écart** : Regler, Zwilling-Steuerung et Planspiel lisent le Ziel du Leitstand (`quelle/sollGemeinsam1222.js`) ; le Ziel est arrondi une fois, puis l'écart est calculé (5,9 Std. partout).
+- **Josan** répond avec les sept maillons du Leitstand (`assistent/wissen/ketteGemeinsam1222.js`), la période écrite dans la réponse.
+- **« 45 Std. (30 Std. offen) »** : ce qui n'est pas encore échu est écrit à côté du chiffre.
+- **Minuit, dimanche à lundi, changement d'heure** : une Schicht appartient en entier au jour où elle commence, partout ; la nuit du dimanche compte dès lundi matin dans la semaine close.
+- **Une autre semaine porte ses dates** : la prévision écrit « KW 53, 28.12.–03.01., ganze Woche » ; la Tagesübersicht explique que « Netto-h Woche » compte la semaine entière, confirmée seulement.
+
 ## Ce que la clé ne change pas
 
-- Josan garde son calcul des maillons 4 et 5 (`stundenKette.js`, sans la « Wahrheit ») : « Beauftragt » est le même, « Durchgeführt » et « Nachgewiesen » peuvent encore différer dans ses réponses.
 - Les conditions du Leitstand restent comptées sur la fenêtre d'hier.
 
-Banc : `src/modules/planspiel1215/host/plan1222/stunde/__tests__/ein-fenster-1222.test.js`.
+Banc : `src/modules/planspiel1215/host/plan1222/stunde/__tests__/ein-fenster-1222.test.js`, `neun-schirme-1222.test.js`, `mitternacht-1222.test.js`.
 
 ## Empfehlung
 

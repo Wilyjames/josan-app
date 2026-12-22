@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { probeStand } from "../_probe.js";
 import { herkunft, HERKUNFT, GLIEDER, BEDINGUNGEN } from "../_vertrag.js";
-import { nachweisVon, zielZeilen, zeitText, GEZAEHLT } from "../nachweis.js";
+import { nachweisVon, wegeZeilen, zielZeilen, zeitText, GEZAEHLT } from "../nachweis.js";
 import { stadtModell } from "../../bild/stadt.js";
 const map = (z) => Object.fromEntries(z);
 const S = () => probeStand();
@@ -35,5 +35,20 @@ describe("l'objectif, au clic", () => {
   });
   it("le contrat reste dit même si le plan ne l'atteint pas, et même si la Leitung a fixé autre chose", () => {
     const z = map(zielZeilen(S(), g({ ...herkunft("leitung"), anteil: 0.9 }, { vertragsZiel: { stunden: 480, woche: true, geplant: 435 } }))); expect(z.Woher).toContain("Leitung"); expect(z["Vertrag, ganze Woche"]).toBe("480 Std. Geplant sind 435 Std., es fehlen 45 Std.");
+  });
+});
+
+describe("les deux chemins de remontée (AU-5.5)", () => {
+  const h = (t, w) => [...t.matchAll(w)].map((m) => Math.round(Number(m[1].replace(",", ".")) * 60));
+  it("chaque maillon : les deux chemins donnent le même total à la minute, le reste est dit", () => {
+    const s = S(); let n = 0;
+    for (const g of s.glieder) { const w = wegeZeilen(s, g); if (!w) { expect(g.verlustStunden || 0).toBe(0); continue; } n += 1;
+      for (const [, t] of w.slice(1)) { expect(t).toContain("nicht zugeordnet "); expect(h(t, /Zusammen ([\d,]+) Std/g)).toEqual([Math.round(g.verlustStunden * 60)]); } }
+    expect(n).toBeGreaterThan(0);
+  });
+  it("une perte sans Schicht reste visible comme « nicht zugeordnet », jamais répartie", () => {
+    const w = map(wegeZeilen({ schichten: [{ baustelle: "b1", verlorenAn: 3, stunden: 7.5, verlustAn: [{ profil: "einsatzleiter", stunden: 7.5 }] }] }, { nr: 3, verlustStunden: 9.25 }));
+    expect(w["Über die Baustellen"]).toBe("1 Schicht auf 1 Baustelle 7,5 Std., nicht zugeordnet 1,75 Std. Zusammen 9,25 Std."); expect(w["Über die Abteilungen"]).toBe("Einsatzleitung 7,5 Std., nicht zugeordnet 1,75 Std. Zusammen 9,25 Std.");
+    expect(wegeZeilen({ schichten: [] }, { nr: 3, verlustStunden: 0 })).toBe(null); expect(wegeZeilen({ schichten: [] }, { nr: 3, verlustStunden: null })).toBe(null);
   });
 });
