@@ -191,7 +191,7 @@ describe("le chemin innenLesen et la clé", () => {
     try {
       const A = await ansichtFuer("profil"); expect(A).not.toBe(G); expect(await ansichtFuer("profil")).toBe(A);
       expect(renderToStaticMarkup(<A {...p(r.modell)} />)).toContain("data-einsatzmodell"); expect(renderToStaticMarkup(<A {...p(aus.modell)} />)).toBe(renderToStaticMarkup(<G {...p(aus.modell)} />));
-      schalterLeserSetzen(null); const Z = await ansichtFuer("ablauf"); schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" })); expect(await ansichtFuer("ablauf")).toBe(Z);
+      schalterLeserSetzen(null); const Z = await ansichtFuer("wennr3"); schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" })); expect(await ansichtFuer("wennr3")).toBe(Z);
     } finally { schalterLeserSetzen(null); }
   });
   it("un autre profil visité : le bâtiment de son métier, sinon celui de ses Abläufe ; le modèle d'hier reste entier", async () => {
