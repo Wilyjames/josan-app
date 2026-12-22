@@ -24,16 +24,16 @@ export const FRAGE = "Ist das Material da, wo es diese Woche gebraucht wird?";
 const ALLES = "Lager, Ausgaben und Rückgaben", BEWEGT = "Ausgaben und Rückgaben", INVENTAR = "Artikel im Lager", PSA = "PSA und Kleidung";
 export const PLAN = Object.freeze({
   raeume: [
-    raum("bedarf", "Bedarf klären", "tafel", "Bedarfstafel", "Diese Woche fehlt kein Material.", ALLES, "Material im Wochenplan", "Meldungen „nicht erhalten“"),
-    raum("beschaffen", "Nachbestellen", "schreibtisch", "Bestelltisch", "Kein Bestand liegt unter dem Mindestbestand.", ALLES, INVENTAR, PSA),
-    raum("lager", "Im Lager bereit", "regal", "Lagerregal", "Im Lager steht nichts bereit.", ALLES, INVENTAR, PSA),
-    raum("unterwegs", "Übergabe offen", "schalter", "Ausgabeschalter", "Keine Übergabe wartet auf eine Antwort.", ALLES, BEWEGT),
-    raum("baustelle", "Auf der Baustelle", "tafel", "Einsatztafel", "Kein Material ist auf einer Baustelle zu verfolgen.", ALLES, BEWEGT),
-    raum("rueckgabe", "Rückgabe prüfen", "pult", "Prüfpult", "Keine Rückgabe wartet auf die Prüfung.", ALLES, "Rückgaben zur Prüfung"),
-    raum("ausfall", "Defekt oder verloren", "regal", "Sperrregal", "Nichts ist defekt oder verloren gemeldet.", ALLES, BEWEGT),
+    raum("bedarf", "Bedarf klären", "tafel", "Bedarfstafel", "Hier steht, was die Baustellen diese Woche brauchen und noch nicht haben.", "Diese Woche fehlt kein Material.", ALLES, "Material im Wochenplan", "Meldungen „nicht erhalten“"),
+    raum("beschaffen", "Nachbestellen", "schreibtisch", "Bestelltisch", "Hier wird bestellt, was unter dem Mindestbestand liegt.", "Kein Bestand liegt unter dem Mindestbestand.", ALLES, INVENTAR, PSA),
+    raum("lager", "Im Lager bereit", "regal", "Lagerregal", "Hier liegt, was ausgegeben werden kann.", "Im Lager steht nichts bereit.", ALLES, INVENTAR, PSA),
+    raum("unterwegs", "Übergabe offen", "schalter", "Ausgabeschalter", "Hier warten Übergaben auf die Bestätigung der Person.", "Keine Übergabe wartet auf eine Antwort.", ALLES, BEWEGT),
+    raum("baustelle", "Auf der Baustelle", "tafel", "Einsatztafel", "Hier steht, was auf den Baustellen ist, auch gemietetes Material.", "Kein Material ist auf einer Baustelle zu verfolgen.", ALLES, BEWEGT),
+    raum("rueckgabe", "Rückgabe prüfen", "pult", "Prüfpult", "Hier wird zurückgegebenes Material geprüft.", "Keine Rückgabe wartet auf die Prüfung.", ALLES, "Rückgaben zur Prüfung"),
+    raum("ausfall", "Defekt oder verloren", "regal", "Sperrregal", "Hier liegt, was defekt oder verloren ist.", "Nichts ist defekt oder verloren gemeldet.", ALLES, BEWEGT),
   ],
   tuer: { bedarf: "lager" }, zurueck: [["rueckgabe", "lager", "Geprüft: zurück ins Regal"], ["ausfall", "lager", "Nach der Reparatur: zurück ins Regal"]],
-  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "profil/einsatzleiter", name: "Einsatzleitung" },
   ablauf: [[/psa_bestand/, "beschaffen"], [/psa_ausgabe/, "lager"], [/rueckgabe|austritt/, "rueckgabe"], [/verlust/, "ausfall"], [/nicht_erhalten|planen|material_woche/, "bedarf"], [/uebergabe|uebernahme|ablauf_ausgabe|selbstbedienung/, "unterwegs"], [/verbrauch|miete|baustellen_qr/, "baustelle"], [/./, "lager"]],
   signal: [[/rueckgabe/, "rueckgabe"], [/niedrig|bestell/, "beschaffen"], [/uebergabe|fehlgeschlagen/, "unterwegs"], [/verlust|defekt|schaden/, "ausfall"], [/./, "bedarf"]],
 });
@@ -188,7 +188,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
     if (s && s.defekt > 0) objekte.push(objekt({
       id: `defekt:${id}`, art: "material", name: `${nm} · defekt`, stufe: "ausfall", zustand: "offen", grund: `${viel(s.defekt, id)} defekt, nicht ausgebbar.`, verantwortlich: "Material", links: [`artikel:${id}`],
-      bedingungen: [bed("entschieden", "Reparieren oder verschrotten entschieden", false)], geplant: "Defektes Material wird repariert oder verschrottet.", getan: "Als defekt gebucht.", beweise: "Die Buchung.", fehlt: "Die Entscheidung.", gesten: geste(G.defekt),
+      bedingungen: [bed("entschieden", "Noch nicht entschieden", false)], geplant: "Defektes Material wird repariert oder verschrottet.", getan: "Als defekt gebucht.", beweise: "Die Buchung.", fehlt: "Die Entscheidung.", gesten: geste(G.defekt),
     }));
     if (s) for (const [k, e] of s.je) {
       const seit = seitWann(BW.filter((b) => txt(b.artikelId) === id && b.typ === "ausgabe" && norm(b.baustelle || "ohne Baustelle") === k), e.menge), tage = seit && tag ? tageBis(seit, tag) : null, lang = tage != null && tage > RADAR_TAGE;
@@ -241,8 +241,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (!mid || m.zurueckgezogen || !(P.team || P.sicht(m.maId))) continue;
     if (liste(BW).some((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) && txt(b.artikelId) === txt(m.artikelId) && norm(b.baustelle) === norm(m.baustelle) && txt(b.ts) > txt(m.gemeldetAm))) continue;   // la remise est venue : le cas est clos
     objekte.push(objekt({
-      id: `nichterhalten:${mid}`, art: "nachricht", name: `${nameVon(m.artikelId, m.artikel)} nicht erhalten`, stufe: "bedarf", zustand: "blockiert", grund: `Auf ${txt(m.baustelle) || "der Baustelle"} fehlt das Material${t ? `, gemeldet am ${datumDe(t)}` : ""}.`, verantwortlich: "Material", frist: m.datum,
-      links: [bauLink(m.baustelle), txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, P.link(m.maId)], bedingungen: [bed("ausgabe", "Ausgabe nach der Meldung gebucht", false)], geplant: `${menge(m.menge) == null ? "Menge nicht angegeben" : viel(menge(m.menge), m.artikelId)}${tagAus(m.datum) ? ` für den ${datumDe(m.datum)}` : ""}.`, getan: "Noch nichts.", beweise: "Die Meldung von der Baustelle.", fehlt: "Die Ausgabe des Materials.", gesten: P.team ? geste(G.ausgeben, G.meldungZurueck) : [],
+      id: `nichterhalten:${mid}`, art: "nachricht", name: `${nameVon(m.artikelId, m.artikel)} nicht erhalten`, stufe: "bedarf", zustand: "blockiert", grund: `Auf der Baustelle${txt(m.baustelle) ? ` ${txt(m.baustelle)}` : ""} fehlt das Material${t ? `, gemeldet am ${datumDe(t)}` : ""}.`, verantwortlich: "Material", frist: m.datum,
+      links: [bauLink(m.baustelle), txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, P.link(m.maId)], bedingungen: [bed("ausgabe", "Noch keine Ausgabe gebucht", "blockiert")], geplant: `${menge(m.menge) == null ? "Menge nicht angegeben" : viel(menge(m.menge), m.artikelId)}${tagAus(m.datum) ? ` für den ${datumDe(m.datum)}` : ""}.`, getan: "Noch nichts.", beweise: "Die Meldung von der Baustelle.", fehlt: "Die Ausgabe des Materials.", gesten: P.team ? geste(G.ausgeben, G.meldungZurueck) : [],
     }));
   }
   const entschieden = new Set(liste(U && U.verlustMeldungenMaEntscheid).filter(istObj).map((e) => txt(e.meldungId)));
@@ -251,7 +251,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const t = tagAus(m.gemeldetAm);
     objekte.push(objekt({
       id: `verlust:${txt(m.id)}`, art: "nachricht", name: `Verlust gemeldet · ${nameVon(m.artikelId, m.artikel)}`, stufe: "ausfall", zustand: "offen", grund: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}, noch nicht entschieden.`, verantwortlich: "Material", links: [txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, bauLink(m.baustelle), P.link(m.maId)],
-      bedingungen: [bed("foto", txt(m.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(m.fotoId)), bed("entschieden", "Entschieden", false)], geplant: "Jeder Verlust wird geprüft.", getan: "Gemeldet.", beweise: txt(m.fotoId) ? "Die Meldung mit Foto." : "Die Meldung.", fehlt: "Die Entscheidung im Lager.", gesten: P.team ? geste(G.verlustEntscheiden) : [],
+      bedingungen: [bed("foto", txt(m.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(m.fotoId)), bed("entschieden", "Noch nicht entschieden", false)], geplant: "Jeder Verlust wird geprüft.", getan: "Gemeldet.", beweise: txt(m.fotoId) ? "Die Meldung mit Foto." : "Die Meldung.", fehlt: "Die Entscheidung im Lager.", gesten: P.team ? geste(G.verlustEntscheiden) : [],
     }));
   }
 
@@ -283,5 +283,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenMaterial(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] });
 }

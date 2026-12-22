@@ -23,15 +23,16 @@ export const FRAGE = "Welches Fahrzeug kann fahren, welches steht, und warum?";
 const ALLES = "Fahrzeuge, Zuordnungen und Pannen", FZ = "Fahrzeuge";
 export const PLAN = Object.freeze({
   raeume: [
-    raum("anfrage", "Anfrage beantworten", "schalter", "Ausgabeschalter", "Keine Anfrage wartet auf ein Fahrzeug.", ALLES, "Fahrzeug-Anfragen"),
-    raum("frei", "Bereit zur Übergabe", "parkplatz", "Stellplatz", "Kein Fahrzeug steht frei bereit.", ALLES, FZ),
-    raum("vergeben", "Im Einsatz", "tafel", "Schlüsselbrett", "Kein Fahrzeug ist mit Fahrer unterwegs.", ALLES, FZ),
-    raum("pruefen", "Prüfen und verlängern", "schreibtisch", "Prüftisch", "Keine Frist läuft ab.", ALLES, FZ, "Versicherungen"),
-    raum("werkstatt", "Panne und Werkstatt", "pult", "Werkbank", "Keine Panne und kein Fahrzeug in der Werkstatt.", ALLES, FZ, "Pannen und Unfälle"),
-    raum("stillgelegt", "Außer Dienst", "parkplatz", "Abstellplatz", "Kein Fahrzeug ist stillgelegt.", ALLES, FZ),
+    raum("anfrage", "Anfrage beantworten", "schalter", "Ausgabeschalter", "Hier wird jede Anfrage nach einem Fahrzeug beantwortet.", "Keine Anfrage wartet auf ein Fahrzeug.", ALLES, "Fahrzeug-Anfragen"),
+    raum("frei", "Bereit zur Übergabe", "parkplatz", "Stellplatz", "Hier stehen Fahrzeuge, die ohne Fahrer bereit sind.", "Kein Fahrzeug steht frei bereit.", ALLES, FZ),
+    raum("vergeben", "Im Einsatz", "tafel", "Schlüsselbrett", "Hier hängen die Schlüssel der Fahrzeuge, die mit Fahrer unterwegs sind.", "Kein Fahrzeug ist mit Fahrer unterwegs.", ALLES, FZ),
+    raum("pruefen", "Prüfen und verlängern", "schreibtisch", "Prüftisch", "Hier werden TÜV, Versicherung und Führerschein geprüft und verlängert.", "Keine Frist läuft ab.", ALLES, FZ, "Versicherungen"),
+    raum("werkstatt", "Panne und Werkstatt", "pult", "Werkbank", "Hier werden Pannen geklärt und Fahrzeuge repariert.", "Keine Panne und kein Fahrzeug in der Werkstatt.", ALLES, FZ, "Pannen und Unfälle"),
+    raum("stillgelegt", "Außer Dienst", "parkplatz", "Abstellplatz", "Hier stehen Fahrzeuge, die nicht mehr eingesetzt werden.", "Kein Fahrzeug ist stillgelegt.", ALLES, FZ),
   ],
+  kurz: { anfrage: "Noch nicht beantwortet" },
   tuer: { pruefen: "vergeben", werkstatt: "frei" }, zurueck: [["pruefen", "frei", "Nach der Prüfung: wieder bereit"], ["werkstatt", "frei", "Nach der Reparatur: wieder bereit"]],
-  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "fahrgemeinschaft", name: "Fahrgemeinschaft" },
   ablauf: [[/anfrage|ma_fahrzeug|profil_fahrzeug/, "anfrage"], [/schaden|reparatur/, "werkstatt"], [/austritt/, "stillgelegt"], [/einstellungen/, "pruefen"], [/./, "frei"]],
   signal: [[/bedarf|anfrage/, "anfrage"], [/panne|schaden|reparatur/, "werkstatt"], [/./, "pruefen"]],
 });
@@ -130,7 +131,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       id: `fahrzeug:${fid}`, art: "fahrzeug", name: [txt(f.kennzeichen) || "Ohne Kennzeichen", txt(f.name)].filter(Boolean).join(" · "), stufe, zustand, grund,
       verantwortlich: wer, frist, stunden: h, links: [jetzt && P.link(jetzt), ...offen.map((e) => `panne:${txt(e.id)}`)],
       bedingungen: [
-        bed("tuev", !tuev ? "TÜV-Datum fehlt" : `TÜV bis ${datumDe(tuev)}`, rest == null ? null : tuevWeg ? "blockiert" : rest > TUEV_BALD_TAGE),
+        bed("tuev", !tuev ? "TÜV-Datum fehlt" : tuevWeg ? `TÜV abgelaufen am ${datumDe(tuev)}` : `TÜV bis ${datumDe(tuev)}`, rest == null ? null : tuevWeg ? "blockiert" : rest > TUEV_BALD_TAGE),
         bed("bereit", st === "werkstatt" ? "In der Werkstatt" : st === "stillgelegt" ? "Stillgelegt" : "Nicht in der Werkstatt", st === "werkstatt" || st === "stillgelegt" ? "blockiert" : "ok"),
         bed("versicherung", versichert == null ? "Versicherung nicht eingetragen" : versichert ? "Versicherung läuft" : "Versicherung abgelaufen", versichert === false ? "blockiert" : versichert),
         E && bed("panne", offen.length ? "Offene Panne" : "Keine offene Panne", !offen.length),
@@ -165,7 +166,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       id: `panne:${txt(e.id)}`, art: "signal", name: `Panne · ${kz(e.fahrzeugId)}`, stufe: "werkstatt", zustand: ps === "abgelehnt" ? "blockiert" : "offen",
       grund: `${PANNE[ps] || "Der Stand der Panne ist nicht eingetragen."}${alt > 0 ? ` Offen seit ${mehr(alt, "Tag", "Tagen")}.` : ""}`,
       verantwortlich: beiLeitung ? "Leitung" : "Fuhrpark", links: [txt(e.fahrzeugId) && `fahrzeug:${txt(e.fahrzeugId)}`, P.link(e.meldungMaId)],
-      bedingungen: [bed("geschaetzt", "Kosten geschätzt", pos >= 1), bed("leitung", "Rechnung bei der Leitung", pos >= 2), freigabe !== false && bed("frei", ps === "abgelehnt" ? "Von der Leitung abgelehnt" : "Von der Leitung freigegeben", ps === "abgelehnt" ? "blockiert" : ps === "freigegeben"), bed("erledigt", "Reparatur erledigt", false)],
+      bedingungen: [bed("geschaetzt", pos >= 1 ? "Kosten geschätzt" : "Kosten noch nicht geschätzt", pos >= 1), bed("leitung", pos >= 2 ? "Rechnung bei der Leitung" : "Rechnung noch nicht bei der Leitung", pos >= 2), freigabe !== false && bed("frei", ps === "abgelehnt" ? "Von der Leitung abgelehnt" : "Von der Leitung freigegeben", ps === "abgelehnt" ? "blockiert" : ps === "freigegeben"), bed("erledigt", "Reparatur noch nicht erledigt", false)],
       geplant: "Kosten schätzen, Rechnung an die Leitung, Reparatur, erledigt.", getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}${von ? ` von ${von}` : ""}.`,
       beweise: txt(e.fotoId) || txt(e.rechnungDateiId) ? [txt(e.fotoId) && "Foto", txt(e.rechnungDateiId) && "Rechnung"].filter(Boolean).join(" und ") + " liegt vor." : "Kein Foto und keine Rechnung.",
       fehlt: ps === "gemeldet" ? "Die Schätzung der Kosten." : beiLeitung ? "Die Entscheidung der Leitung." : ps === "freigegeben" ? "Der Abschluss der Reparatur." : "Die Rechnung bei der Leitung.",
@@ -185,12 +186,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       grund: `Noch keine Antwort${alt == null ? "" : alt > 0 ? ` seit ${mehr(alt, "Tag", "Tagen")}` : ", heute gestellt"}.`, verantwortlich: "Fuhrpark", stunden: h,
       links: [P.link(a.maId), ziel && ziel.id],
       bedingungen: [bed("frei", !P.team ? "Freies Fahrzeug" : ziel ? (ziel.stufe === "frei" ? "Gewünschtes Fahrzeug ist frei" : "Gewünschtes Fahrzeug ist nicht frei") : freie ? `${mehr(freie, "Fahrzeug", "Fahrzeuge")} frei` : "Kein Fahrzeug frei", !P.team || !F ? null : ziel ? ziel.stufe === "frei" : freie > 0),
-        P.team && bed("schein", "Führerschein der Person", !FS || !txt(a.maId) ? null : schein(FS[txt(a.maId)], tag)), bed("antwort", "Beantwortet", false)],
+        P.team && ((r) => bed("schein", r === false ? "Kein Führerschein eingetragen" : r === "blockiert" ? "Führerschein abgelaufen" : "Führerschein der Person", r))(!FS || !txt(a.maId) ? null : schein(FS[txt(a.maId)], tag)), bed("antwort", "Noch nicht beantwortet", false)],
       geplant: "Jede Anfrage bekommt eine Antwort.", getan: `Angefragt${t ? ` am ${datumDe(t)}` : ""}.`, beweise: "Die Anfrage der Person.", fehlt: "Die Antwort.",
       gesten: P.team ? geste(ziel ? (ziel.stufe === "frei" ? G.anfrageZuordnen : null) : freie ? G.anfrageZuordnen : null, G.anfrageAntwort) : [],
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenFuhrpark(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

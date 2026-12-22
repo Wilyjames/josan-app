@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
-import { INNEN_MODELL_SCHALTER, innenModellAn, jeModellW2, jeModellW2Bauen, registerLesen, JE_MODELL_W2 } from "../innenModellW2Lesen1222.js";
+import { INNEN_MODELL_SCHALTER, innenModellAn } from "../../../../lib/planspielInnenModell1222.js";
+import { jeModellW2, jeModellW2Bauen, registerLesen, JE_MODELL_W2 } from "../innenModellW2Lesen1222.js";
 import { modell as unterkunft } from "../../lesen/innen/modell1222/domaenen/unterkunft.js";
 import { modell as fahrgemeinschaft } from "../../lesen/innen/modell1222/domaenen/fahrgemeinschaft.js";
 

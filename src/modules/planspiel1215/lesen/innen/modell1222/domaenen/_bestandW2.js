@@ -11,6 +11,8 @@ import { txt, liste, datumDe, mehr, objekt } from "./_hilfeW2.js";
 
 /** Les codes que le lecteur d'hier laisse passer, en mots (fuhrpark/logic.js). */
 const WORT = Object.freeze({ verfuegbar: "verfügbar", werkstatt: "in der Werkstatt", stillgelegt: "stillgelegt" });
+/** Un état qui n'attend plus rien. */
+const ZU = /^(erledigt|beantwortet|abgelegt|geliefert|angenommen|vorrätig|bestätigt|unterschrieben|zurückgezogen|abgeschlossen|abgelehnt|geklärt|laufend|storniert|akzeptiert|verfügbar|belegt)/i;
 const lesbar = (v) => { const s = (WORT[txt(v)] || txt(v)).replace(/\d{4}-\d{2}-\d{2}(T\S*)?/g, (d) => datumDe(d) || ""); return !s || s === "nicht gelesen" ? null : s; };
 
 /**
@@ -39,7 +41,7 @@ export function mitBestand(objekte, alt, { raeume, gleich = () => null }) {
     const [stufe, form, eins, viele] = raeume[art] || raeume.sonst;
     const je = new Map(); for (const t of teile) { const k = t.grund || "ohne Angabe"; je.set(k, (je.get(k) || 0) + 1); }
     const grund = `${[...je].map(([k, n]) => `${n} × ${k}`).join(", ")}.`;
-    aus.push({ ...objekt({ id: `bestand:${art}`, art: form, name: mehr(teile.length, eins, viele), stufe, zustand: "ohne", grund, links: [...new Set(teile.flatMap((t) => t.links))],
+    aus.push({ ...objekt({ id: `bestand:${art}`, art: form, name: mehr(teile.length, eins, viele), stufe, zustand: teile.every((t) => ZU.test(t.grund || "")) ? "ok" : "ohne", grund, links: [...new Set(teile.flatMap((t) => t.links))],
       getan: grund, fehlt: "Hier ist nichts als offen eingetragen." }), enthaelt: teile.map((t) => t.id), teile });
   }
   return aus;
