@@ -35,6 +35,13 @@ expect(lage.porten.verlauf().slice(0, 2).map((x) => [x.name, x.nachherText, !!x.
     expect(lage.nach(f.id).heute.wert).toBe(5); expect(niemand(lage.nach(v.id).heute.wert)).toBe(true);
     const l = lage.porten.verlauf(); expect(l).toHaveLength(4); expect(l.slice(2).every((x) => !x.beleg && x.zurueckWarum)).toBe(true);
   });
+  it("une lecture partie avant l'enregistrement et finie après ne remet pas l'ancienne valeur ; un vrai changement d'ailleurs passe", async () => {
+    const { app, lage, geladen } = await bauen(), davor = structuredClone(app._q);
+    const f = lage.nach("frist.objektiv.ln_3t"), v = lage.nach("vertretung.lnb"); lage.waehlen(f, 3); lage.waehlen(v, v.empfohlen.wert); await lage.uebernehmen();
+    const n = geladen.length; app._q = davor; expect(lage.nach(f.id).heute.wert).toBe(3); expect(lage.nach(v.id).heute.wert).toBe(v.empfohlen.wert);
+    await new Promise((ok) => setTimeout(ok, 0)); expect(geladen).toHaveLength(n + 1);   // la ville reprend aussi la bonne valeur, une fois
+    const fremd = structuredClone(app._q); fremd.regler.fristen.find((x) => x.element === "ln_3t" && x.portee === "firma").wert = 7; app._q = fremd; expect(lage.nach(f.id).heute.wert).toBe(7);
+  });
   it("journal pas lu : la lacune est dite, le geste de cette visite reste visible", async () => {
     const { w, porten, lage } = await bauen({ offen: false }); w.q.dossier = null; await porten.oeffnen();
     const f = lage.nach("frist.objektiv.ln_3t"); lage.waehlen(f, 3); await lage.uebernehmen();

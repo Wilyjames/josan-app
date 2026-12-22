@@ -7,25 +7,39 @@
 // ============================================================
 
 export const EXTRA_MS = 5 * 60 * 1000;
+export const HALTEN_MS = 2 * 60 * 1000;
 const EXTRA = ["traeger", "profilziel", "stufe5", "pult", "dossier"];
 const gelesen = (q) => Object.fromEntries(Object.entries(q || {}).filter(([, v]) => v != null));
 
 /** `R` : le module du catalogue ; `neuLaden(quellen)` : la ville reprend ces lectures ; `geaendert()` : redessiner. */
 export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jetzt = () => Date.now() } = {}) {
-  let extra = {}, extraAm = 0, laedt = null, kat = null, katQ = null, katE = null, katS = null, eigene = [], frisch = false, journale = new Set();
+  let extra = {}, extraAm = 0, laedt = null, kat = null, katQ = null, katE = null, katS = null, eigene = [], frisch = false, haende = [], gesehen = null, journale = new Set();
   const kontext = () => ({ profil: app._profil || app.profil || null, heute: app._heute || "" });
   const quellen = () => ({ ...extra, ...gelesen(app._q) });
+  // Une lecture de la ville partie AVANT l'enregistrement peut finir APRÈS et remettre l'ancienne valeur à côté de « Übernommen » :
+  // pendant deux minutes, si le réglage est revenu exactement à sa valeur d'avant, les lectures d'après l'enregistrement restent.
+  const wertVon = (q, id) => { const r = R.reglerNach(R.reglerKatalog({ quellen: { bekannt: [], ...extra, ...gelesen(q) }, ...kontext(), stand: app.stunde || null }), id); return r && !r.heute.nichtGelesen ? JSON.stringify(r.heute.wert ?? null) : undefined; };
+  const halten = () => {
+    if (!haende.length || !app._q || gesehen === app._q) return;
+    haende = haende.filter((h) => jetzt() <= h.bis); let neu = app._q;
+    for (const h of haende) if (wertVon(neu, h.id) === h.alt) neu = { ...neu, ...h.werte };
+    const veraltet = neu !== app._q; app._q = gesehen = neu;
+    if (veraltet && neuLaden) Promise.resolve().then(() => neuLaden({ ...app._q })).catch(() => {});
+  };
   const katalog = () => {
+    halten();
     if (!app._q) return { regler: [], nichtGelesen: [] };
     const stand = app.stunde || null;
     if (!kat || katQ !== app._q || katE !== extra || katS !== stand) { kat = R.reglerKatalog({ quellen: { bekannt: [], ...quellen() }, ...kontext(), stand }); katQ = app._q; katE = extra; katS = stand; }
     return kat;
   };
   const basis = () => ({ ...kontext(), quellen: quellen(), stand: app.stunde || null });
-  const merken = (r) => {   // les lectures d'après l'enregistrement : l'écran et la ville montrent la même valeur
+  const merken = (r, id) => {   // les lectures d'après l'enregistrement : l'écran et la ville montrent la même valeur
     if (!r || !r.quellen) return r;
-    const neu = Object.entries(gelesen(r.quellen)), stadt = app._q || {};
+    const neu = Object.entries(gelesen(r.quellen)), stadt = app._q || {}, alt = r.ok ? wertVon(stadt, id) : undefined;
     extra = { ...extra, ...Object.fromEntries(neu.filter(([n]) => !(n in stadt))) }; app._q = { ...stadt, ...Object.fromEntries(neu.filter(([n]) => n in stadt)) }; frisch = true;
+    haende = haende.filter((h) => h.id !== id); gesehen = app._q;
+    if (alt !== undefined && alt !== wertVon(app._q, id)) haende.push({ id, alt, bis: jetzt() + HALTEN_MS, werte: Object.fromEntries(neu.filter(([n]) => n in stadt)) });
     return r;
   };
   return {
@@ -43,12 +57,12 @@ export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jet
       return laedt;
     },
     async uebernehmen(regler, wert, { grund } = {}) {
-      const r = merken(await R.reglerUebernehmen(regler, wert, { ...basis(), grund }));
+      const r = merken(await R.reglerUebernehmen(regler, wert, { ...basis(), grund }), regler.id);
       if (r && r.ok) { journale.add(regler.art === "vertretung" || regler.art === "verteilung" ? "katalog" : "dossier"); eigene = [{ id: regler.id, am: r.beleg && r.beleg.am, wer: "du", name: regler.name, vorherText: (r.beleg && r.beleg.vorherText) || regler.heute.text, nachherText: (r.beleg && r.beleg.nachherText) || "", wirkung: null, beleg: r.beleg && r.beleg.moeglich !== false ? r.beleg : null }, ...eigene]; }
       return r;
     },
     async zurueck(beleg) {
-      const r = merken(await R.reglerZurueck(beleg, basis()));
+      const r = merken(await R.reglerZurueck(beleg, basis()), beleg && beleg.id);
       if (r && r.ok) { journale.add("dossier").add("katalog"); eigene = eigene.filter((x) => x.beleg !== beleg); }
       return r;
     },
