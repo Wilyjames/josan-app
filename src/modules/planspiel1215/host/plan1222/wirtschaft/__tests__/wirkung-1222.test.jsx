@@ -5,6 +5,7 @@ import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BEFUND_KEY } from "../../../../../statistik/befunde.js";
+import { ENTSCHEIDUNG_KEY } from "../../../../../statistik/entscheidungen.js";
 import { wirkungTabelle } from "../wirkung.js";
 import { Wirkung } from "../Wirkung.jsx";
 import { geldwegLesen } from "../geldwegLesen.js";
@@ -45,7 +46,8 @@ describe("l'écran et la lecture", () => {
   });
   it("vide et non lu ne se confondent pas", () => { expect(h(T([]))).toContain("Noch kein Befund und keine Entscheidung erfasst."); const n = h(wirkungTabelle({})); expect(n).toContain("Nicht gelesen: Befunde, Entscheidungen."); expect(n).not.toContain("Noch kein Befund"); });
   it("geldwegLesen lit la vraie clé des Befunde ; tombée → « nicht gelesen »", async () => {
-    const k = [], tueren = { wirtschaft: async () => ({ bild: bildProbe(), regeln: null }), material: async () => ({}), entscheidungen: async () => [ent({ erreicht: 5 })], kv: async (x, leer) => { k.push(x); return x === BEFUND_KEY ? null : leer; } }, r = await geldwegLesen({ heute: "2026-12-22" }, { tueren });
+    const k = [], tueren = { wirtschaft: async () => ({ bild: bildProbe(), regeln: null }), material: async () => ({}), kv: async (x, leer) => { k.push(x); return x === BEFUND_KEY ? null : x === ENTSCHEIDUNG_KEY ? { entscheidungen: [ent({ erreicht: 5 })] } : leer; } }, r = await geldwegLesen({ heute: "2026-12-22" }, { tueren });
     expect(k).toContain(BEFUND_KEY); expect(r.wirkung.nichtGelesen).toEqual(["Befunde"]); expect(r.wirkung.zeilen[0].wirkung.gemessen).toBe(5);
+    const leer = await geldwegLesen({ heute: "2026-12-22" }, { tueren: { ...tueren, kv: async (x, l) => (x === ENTSCHEIDUNG_KEY ? null : l) } }); expect(leer.wirkung.nichtGelesen).toEqual(["Entscheidungen"]);
   });
 });
