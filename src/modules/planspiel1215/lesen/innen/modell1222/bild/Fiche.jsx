@@ -17,17 +17,23 @@ function Gesten({ gesten, vorher, oeffnen }) {
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
 
+/** Des personnes sous un titre, les premières d'abord ; toucher l'une d'elles la montre. */
+function Leute({ titel, l, max = 6, kann, hin }) {
+  const [alle, setAlle] = useState(false); if (!l.length) return null;
+  const text = (p) => <><b>{p.name}</b><span>{p.text}</span></>;
+  return <><h5>{titel}</h5><ul className="el-wahl">{(alle ? l : l.slice(0, max)).map((p) => <li key={p.id}>{kann(p) ? <button type="button" onClick={() => hin(p)}>{text(p)}</button> : <p>{text(p)}</p>}</li>)}</ul>
+    {!alle && l.length > max && <button type="button" className="gb-gestern" onClick={() => setAlle(true)}>{`Alle ${l.length.toLocaleString("de-DE")} zeigen`}</button>}</>;
+}
 /** Chercher un remplaçant depuis la Schicht : qui peut tout de suite, qui après une clarification ; ce que chacun a répondu ; ce qui manque encore. */
 function Ersatz({ F, je, suchen, onWahl, onZiel }) {
   const [stand, setStand] = useState(null), E = F.ersatz;   // null | "sucht" | { posten } | "ng"
   const los = () => { setStand("sucht"); Promise.resolve().then(() => suchen(F)).then((r) => setStand(r && r.posten.some((p) => p.gelesen) ? r : "ng"), () => setStand("ng")); };
-  const auf = stand !== null, wer = (p, neben) => (je.has(p.id) || typeof onZiel === "function" ? <button type="button" onClick={() => (je.has(p.id) ? onWahl(p.id) : onZiel(p.id))}><b>{p.name}</b><span>{neben}</span></button> : <p><b>{p.name}</b><span>{neben}</span></p>);
+  const auf = stand !== null, hin = (p) => (je.has(p.id) ? onWahl(p.id) : onZiel(p.id)), kann = (p) => je.has(p.id) || typeof onZiel === "function";
   const rest = F.bedingungen.filter((b) => (b.zustand === "blockiert" || b.zustand === "offen") && b.id !== "ersatz");
-  const L = ({ titel, l, max = 6 }) => { const [alle, setAlle] = useState(false); return l.length ? <><h5>{titel}</h5><ul className="el-wahl">{(alle ? l : l.slice(0, max)).map((p) => <li key={p.id}>{wer(p, p.text)}</li>)}</ul>{!alle && l.length > max && <button type="button" className="gb-gestern" onClick={() => setAlle(true)}>{`Alle ${l.length.toLocaleString("de-DE")} zeigen`}</button>}</> : null; };
   if (!auf) return <button type="button" className="el-geste" data-ersatz={E.noetig ? "noetig" : ""} data-neben={E.noetig ? undefined : ""} onClick={() => (suchen ? los() : setStand("ng"))}>Ersatz suchen</button>;
   return <section className="el-ersatz" aria-live="polite"><h4>Wer kann einspringen?</h4>
-    {stand === "sucht" ? <p>Wird gesucht …</p> : stand === "ng" ? (E.frei ? <><L titel={E.frei.length ? `Laut Plan frei: ${E.frei.length.toLocaleString("de-DE")}` : ""} l={E.frei} />{!E.frei.length && <p>Laut Plan ist an diesem Tag niemand frei.</p>}<p className="el-wer">Papiere und Ruhezeit prüft der Wochenplan beim Einteilen.</p></> : <p>Die möglichen Personen sind hier nicht gelesen. Der Wochenplan zeigt sie beim Einteilen.</p>)
-      : stand.posten.map((p) => <div key={p.nr}><p><b>{p.funktion}</b><br />{p.text}</p><L titel="Sofort möglich" l={p.sofort.map((x) => ({ ...x, text: "in Regel und frei" }))} /><L titel="Nach Klärung" l={p.klaeren.map((x) => ({ ...x, text: x.grund }))} max={3} /></div>)}
+    {stand === "sucht" ? <p>Wird gesucht …</p> : stand === "ng" ? (E.frei ? <><Leute hin={hin} kann={kann} titel={E.frei.length ? `Laut Plan frei: ${E.frei.length.toLocaleString("de-DE")}` : ""} l={E.frei} />{!E.frei.length && <p>Laut Plan ist an diesem Tag niemand frei.</p>}<p className="el-wer">Papiere und Ruhezeit prüft der Wochenplan beim Einteilen.</p></> : <p>Die möglichen Personen sind hier nicht gelesen. Der Wochenplan zeigt sie beim Einteilen.</p>)
+      : stand.posten.map((p) => <div key={p.nr}><p><b>{p.funktion}</b><br />{p.text}</p><Leute hin={hin} kann={kann} titel="Sofort möglich" l={p.sofort.map((x) => ({ ...x, text: "in Regel und frei" }))} /><Leute hin={hin} kann={kann} titel="Nach Klärung" l={p.klaeren.map((x) => ({ ...x, text: x.grund }))} max={3} /></div>)}
     <h4>Bisherige Antworten</h4>{E.antworten.length ? <ul className="el-bed">{E.antworten.map((a, i) => <li key={a.id || i} data-z={a.zustand}><i aria-hidden="true">{ZEICHEN[a.zustand]}</i><b>{a.name}</b><span>{a.text}</span></li>)}</ul> : <p>Niemand ist eingeteilt, also ist noch niemand gefragt.</p>}
     <h4>Danach noch offen</h4>{rest.length ? <ul className="el-bed">{rest.map((b) => <li key={b.id} data-z={b.zustand}><i aria-hidden="true">{ZEICHEN[b.zustand]}</i><b>{b.titel || b.name}</b>{b.text && <span>{b.text}{b.wer ? ` · ${b.wer}` : ""}</span>}</li>)}</ul> : <p>Sonst ist nichts offen.</p>}
   </section>;
