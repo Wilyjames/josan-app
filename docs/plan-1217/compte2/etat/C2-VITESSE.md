@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:08Z UTC — **Lage d'abord, voie (i) par étapes (choix COORD2 07:05Z).** P0 en question : une dizaine de gardes figent le texte du chargeur dans App.jsx, alors j'ai proposé de commencer par le partage des lectures au démarrage (App.jsx intact). J'attends la réponse de COORD2.
+07:17Z UTC — **P0 partage des lectures VALIDÉ par COORD2 (07:08Z), en cours.** Module `src/lib/lesungTeilen1222.js` écrit et branché dans `src/supabase.js` (clé VITE_PERF_LESUNG_TEILEN_1222 AUS ; App.jsx intact), sur la branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755), pas encore commité. Ensuite : tests, banc AUS/AN, voisins, fiche, PRÊT.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -59,14 +59,13 @@
 - **Prototype « Lage d'abord »** c2/vitesse-proto-lage-1221 @ d5db87a5fd8 (jamais livré). Plafond, froid avec frappe : 390 3,37 → 0,42 s ; 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s ; réseau rapide 2,72 → 0,57 s (ETUDE-COQUE §5).
 
 ## 4. En ce moment
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755). Rien de non commis.
-- Relectures au démarrage (h89, Chefin, 390, une session) :
-  - 256 lectures de clés app_state pour 173 clés, soit 83 relectures (32 %), dont 12 avant la Lage ;
-  - 10 requêtes sont des doublons exacts (plan_wochen_lesen ×2, index ×2, eventlog_stand ×3…) ;
-  - pires clés : notifv2 ×8 ; antraege, ln, les 4 semaines, verwaltung, personalakte, eventlog ×4.
-  - Données : `scratchpad/h89-keys.json`.
-- Gardes qui figent le chargeur d'App : `scratchpad/p0-gardes.txt` (19 bancs, dont ≈ 10 avec du texte exact d'App.jsx).
-- Où poser le partage proposé : `SUPABASE_SPEICHER.get` / `getViele` (src/supabase.js), sous les enveloppes liesZeile et dateienSpeicher, plus une liste blanche des RPC de lecture du client Supabase.
+P0 `perf:lesung_teilen_1222`. Règles écrites dans l'en-tête du module :
+- fenêtre de 15 s au démarrage (rouverte seulement quand un compte arrive) ;
+- âge maximal de 2 s, ou lecture encore en vol ;
+- le partage est effacé par : `set`, `sitzungBeenden`, `functions.invoke`, tout `rest.fetch` en écriture, le temps réel app_state et tout événement d'authentification ;
+- la clé de partage est compte|rôle ;
+- les erreurs et les abandons (signal) ne sont jamais partagés ;
+- une lecture fraîche (`get(k, true)`) n'est jamais servie depuis le partage.
 
 ## 5. Prochaines étapes
 1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
