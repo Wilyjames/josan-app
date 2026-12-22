@@ -11,6 +11,7 @@ import { mehrzahl, uhrDe, datumDe } from "./_form.js";
 import { autonomieFiltern } from "./autonomie.js";
 import { VERBINDUNG_WORT } from "./organe.js";
 import { MOTOR_CSS } from "./stil.js";
+import { stadtGehen } from "./stadt.js";
 
 const NG = "nicht gelesen";
 const std = (n, geschaetzt) => (n == null ? null : `${String(n).replace(".", ",")} Std.${geschaetzt ? " (geschätzt)" : ""}`);
@@ -83,6 +84,27 @@ function Stoerungen({ s }) {
   </Teil>;
 }
 
+function Motoren({ m }) {
+  const [fehlt, setFehlt] = useState(null);
+  return <Teil id="motoren" titel="Die neun Motoren" satz={m.satz}><ul className="pm-motoren">{m.zeilen.map((z) => <li key={z.id} data-motor={z.id} data-zustand={z.zustand}><b>{tt(z.name)}</b><span className="pm-stand">{tt(z.wort)}</span>
+    <span className="pm-unter">{tt(z.macht)}{z.gerade ? ` ${tt(z.gerade)}` : ""}</span>
+    {z.ziel ? z.ziel.schirm ? <a className="pm-tun" href={linkAdresse(`/${z.ziel.schirm}`)} data-geste="motor-oeffnen">{tt(z.knopf)}</a> : <button type="button" className="pm-tun" data-geste="motor-oeffnen" onClick={() => setFehlt(stadtGehen(z.ziel) ? null : z.id)}>{tt(z.knopf)}</button> : null}
+    {fehlt === z.id ? <span className="pm-hinweis" role="status">{tt("Dieser Teil ist noch nicht geladen. Bitte gleich noch einmal versuchen.")}</span> : null}</li>)}</ul>{m.quelle ? <p className="pm-unter" data-motor-quelle="">{tt(m.quelle)}</p> : null}</Teil>;
+}
+function Autopilot({ a, darf }) {
+  return <Teil id="autopilot" titel="Was der Zwilling selbst macht" satz={a.satz}>
+    <h5>{tt("Was er gemacht hat und warum")}</h5>
+    <Liste name="taten" zeilen={a.taten} leer="In den letzten 28 Tagen nichts." zeile={(t) => <li key={t.id} data-ergebnis={t.ergebnis}><b>{t.titel}</b><span className="pm-neben">{t.zeitText}</span><span className="pm-unter">{tt("Warum")}: {tt(t.warum)}</span><span className="pm-unter">{tt("Ergebnis")}: {tt(t.ergebnisText)}</span></li>} />
+    {a.wochen && a.taten.length ? <><h5>{tt("Woche für Woche")}</h5><ul className="pm-liste">{a.wochen.map((w) => <li key={w.id}><b>{w.text}</b><span className="pm-neben">{mehrzahl(w.anzahl, "Schritt", "Schritte")}{w.fehler ? `, ${w.fehler} ${tt("nicht gelungen")}` : ""}</span></li>)}</ul></> : null}
+    <h5>{tt("Was er mehr machen könnte")}</h5>
+    <Liste name="mehr-selbst" zeilen={a.vorschlaege} leer="Zurzeit schlägt er nichts vor. Dafür braucht er mehr Ausführungen ohne Korrektur." zeile={(v) => <li key={v.id}><b>{v.titel}</b><span className="pm-unter">{tt("Heute")}: {tt(v.heute)}. {tt("Möglich")}: {tt(v.dann)}.</span><span className="pm-unter">{tt(v.beleg)}</span></li>} />
+    {a.vorschlaege && a.vorschlaege.length && darf ? <Link zu="/zwilling_regler">{tt("Entscheiden, was er darf")}</Link> : null}
+    <h5>{tt("Was er in jedem Bereich darf")}</h5>
+    {a.bereiche ? <ul className="pm-liste">{a.bereiche.map((b) => <li key={b.id} data-bereich={b.id}><b>{tt(b.name)}</b><span className="pm-neben">{tt(b.wort)}</span>{b.fest ? <span className="pm-unter">{tt("Geld bleibt, wie du es eingestellt hast. Der Zwilling schlägt hier nichts vor.")}</span> : <button type="button" className="pm-mehr" data-geste="motor-bereich" onClick={() => stadtGehen({ fiche: b.id, reiter: "stellen" })}>{tt("Ändern")}<span className="pm-nur-hoeren"> {tt(b.name)}</span></button>}</li>)}
+      <li><b>{tt("Lohn")}</b><span className="pm-neben">{tt("macht immer ein Mensch")}</span></li></ul> : <p className="pm-leer">{tt(NG)}</p>}
+  </Teil>;
+}
+
 function Stufen({ a }) {
   const [stufe, setStufe] = useState(null), [suche, setSuche] = useState("");
   if (!a.gelesen) return <Teil id="stufen" titel="Wie selbstständig ist der Zwilling?" satz={a.satz} />;
@@ -143,7 +165,7 @@ const Sicht = ({ s }) => <Teil id="sicht" titel="Was in Sicht ist"><Liste name="
 export function MotorTeile({ modell: m, ort, teile, onNeu = null }) {
   const organ = m.organe.organe.find((x) => x.element === ort) || null;
   const B = {
-    alarm: () => <AlarmKanal a={m.alarm} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
+    alarm: () => <AlarmKanal a={m.alarm} />, motoren: () => <Motoren m={m.motoren} />, autopilot: () => <Autopilot a={m.autopilot} darf={m.autonomie.darf === true} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
     stufen: () => <Stufen a={m.autonomie} />, organe: () => <Organe o={m.organe} assistenten={m.assistenten} />, organ: () => (organ ? <Organ o={organ} assistenten={m.assistenten} /> : null),
     anschluesse: () => <Anschluesse a={m.anschluesse} />, platz: () => <Platz s={m.stoerungen} id={ort} />, sicht: () => <Sicht s={m.stoerungen} />,
   };

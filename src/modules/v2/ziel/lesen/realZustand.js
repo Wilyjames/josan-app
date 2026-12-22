@@ -26,7 +26,18 @@ function funktionenAusPlan(ressourcen, zuteilungen, horizont) {
   const je = new Map();
   for (const z of zuteilungen) { const s = je.get(z.ressourceId) || new Set(); s.add(txt(z.rolle)); je.set(z.ressourceId, s); }
   return ressourcen.map((r) => {
-    if (r.eigenschaften && r.eigenschaften.funktionen) return r;
+    const reg = r.eigenschaften && r.eigenschaften.funktionen;
+    //  KRISE-RESERVE (22.12) : le registre est lu (`echt`) — il décide ; une fonction TENUE au plan sans titre saisi reste « offen »
+    //  (à confirmer), un titre périmé ou une fonction bloquée ne redevient jamais « offen » par le plan.
+    if (reg) {
+      const g = {};
+      for (const c of new Set([...Object.keys(reg), ...(je.get(r.id) || [])])) {
+        const q = reg[c] || { gueltig: [], offen: [], abgelaufen: [], gesperrt: [] };
+        if (q.gueltig.length || q.offen.length || q.abgelaufen.length || q.gesperrt.length) g[c] = q;
+        else if ((je.get(r.id) || new Set()).has(c)) g[c] = { ...q, offen: [{ ...horizont }] };
+      }
+      return { ...r, eigenschaften: { ...r.eigenschaften, funktionen: g } };
+    }
     const f = {};
     for (const c of je.get(r.id) || []) f[c] = { gueltig: [], offen: [{ ...horizont }], abgelaufen: [], gesperrt: [] };
     return { ...r, eigenschaften: { ...r.eigenschaften, funktionen: f } };
@@ -39,11 +50,13 @@ function funktionenAusPlan(ressourcen, zuteilungen, horizont) {
  * @param o.verf          `state:verf` ; null = non lu
  * @param o.von, o.bis    « AAAA-MM-JJ » : l'horizon (4 semaines)
  * @param o.fremdPreise   { code: € je Schicht } lu d'une demande Machbarkeit ; null = non lu
+ * @param o.echt          { antraege, qualis, schulungen, richter, abdeckungAn, serverSperreAn } : les sources et les juges sans paie de
+ *                        l'appelant (KRISE-RESERVE, fix:krise_reserve_echt_1222) ; null = comme hier (registre et absences non lus)
  * @param o.mitRichter    false : pas de juge R-B (mesure du moteur seul)
  */
-export function realZustand({ wochen = [], stammdaten = null, verf = null, von = "", bis = "", fremdPreise = null, mitRichter = true } = {}) {
+export function realZustand({ wochen = [], stammdaten = null, verf = null, von = "", bis = "", fremdPreise = null, mitRichter = true, echt = null } = {}) {
   const weeks = (Array.isArray(wochen) ? wochen : []).map(wocheEntpacken).filter(Boolean);
-  const pe = personalEingabeAusApp({ weeks: weeks.length ? weeks : null, sd: stammdaten, verf, von, bis });
+  const pe = personalEingabeAusApp({ weeks: weeks.length ? weeks : null, sd: stammdaten, verf, von, bis, ...(echt || {}) });
   const bedarfe = pe.bedarfe.filter((b) => b.posten.some((p) => p.anzahl > 0));
   const horizont = bedarfe.length ? { von: Math.min(...bedarfe.map((b) => b.segment.von)) - 1440, bis: Math.max(...bedarfe.map((b) => b.segment.bis)) + 1440 } : { von: 0, bis: 1 };
   const personen = funktionenAusPlan(pe.ressourcen, pe.zuteilungen, horizont);

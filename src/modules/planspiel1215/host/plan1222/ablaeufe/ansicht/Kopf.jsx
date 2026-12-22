@@ -18,7 +18,7 @@ export default function Kopf({ k }) {
   const p = K.probleme, z = K.zwilling;
   const teile = [
     ["laeuft", "Läuft gerade", K.laeuft.anzahl, null],
-    ["wartet", "Wartet auf dich", K.wartet.anzahl, null],
+    ["wartet", "Wartet auf dich", K.wartet.anzahl, "Deine Schritte in laufenden Abläufen"],
     ["probleme", "Probleme", p.anzahl, p.motive && p.anzahl ? Object.entries(p.motive).sort((a, b) => b[1] - a[1]).map(([key, n]) => `${n} × ${MOTIV_TEXT[key]}`).join(", ") : null],
     ["zwilling", "Der Zwilling macht gerade", z.anzahl, z.jetzt && z.jetzt[0] ? `${z.jetzt[0].text}: ${z.jetzt[0].name}` : z.heute && z.heute[0] ? `Zuletzt: ${z.heute[0].text}` : null],
   ];
@@ -47,7 +47,7 @@ function inhalt(offen, K, k) {
   if (offen === "wartet") {
     const w = K.wartet;
     if (w.anzahl == null) return <Leer titel="Nicht gelesen"><p>Deine offenen Schritte konnten nicht gelesen werden.</p></Leer>;
-    if (!w.anzahl) return <Leer titel="Nichts wartet auf dich." />;
+    if (!w.anzahl) return <Leer titel="Kein Schritt eines laufenden Ablaufs liegt bei dir."><p>Vorschläge des Zwillings, die auf ein Ja warten, zählen hier nicht. Sie stehen im Steuerpult.</p></Leer>;
     return <ul className="pab-liste">{w.liste.map((x, i) => (x.punkt ? <Vorgang key={`${x.id}-${i}`} punkt={x.punkt} k={k} /> : <Zeile key={`${x.id}-${i}`} zustand="offen" name={x.name} neben={`Schritt ${x.nr}: ${x.titel}`} wert={datumText(x.frist)} />))}</ul>;
   }
   const t = offen === "laeuft" ? K.laeuft : K.probleme;

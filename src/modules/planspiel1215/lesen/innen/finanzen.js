@@ -19,7 +19,7 @@
 //  Aucun Mitarbeiter, aucun nom de personne : une facture n'en porte pas ici.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, baustellenIndex,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
@@ -72,6 +72,7 @@ function lesenInnenFinanzenOhneKw(quellen = {}, { profil = null, heute = null, r
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   void profil;
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   const R = istObj(q.rechnreg) && !istFehler(q.rechnreg) && Array.isArray(q.rechnreg.rows) ? q.rechnreg : null;
   const nichtGelesen = [];
@@ -97,10 +98,10 @@ function lesenInnenFinanzenOhneKw(quellen = {}, { profil = null, heute = null, r
     objekte.push({ id, art: "rechnung", titel: `Rechnung ${nr}`, zustand: z,
       zustandText: (ZUSTAND_TEXT[z] || z) + (row.nichtMehrImRegister ? " · nicht mehr im Register" : "") + (istStorno(row.status) && txt(row.ersatzNr) ? ` (Ersatz ${txt(row.ersatzNr)})` : ""),
       stand: isoTag(row.datum) || NICHT_GELESEN,
-      werte: { datum: isoTag(row.datum) || NICHT_GELESEN, faellig: isoTag(row.faellig) || NICHT_GELESEN,
-        leistungszeitraum: txt(row.zeitraumText) || (von || bis ? [von, bis].filter(Boolean).join(" – ") : NICHT_GELESEN),
-        netto: betrag(row.netto), brutto: betrag(row.brutto), eingegangen: betrag(row.eingB), offen: betrag(row.offen),
-        kunde: txt(row.kunde) || NICHT_GELESEN },
+      werte: { datum: leer(isoTag(row.datum), row, "datum"), faellig: leer(isoTag(row.faellig), row, "faellig"),
+        leistungszeitraum: txt(row.zeitraumText) || (von || bis ? [von, bis].filter(Boolean).join(" – ") : leer("", row, "zeitraumText")),
+        netto: leer(betrag(row.netto), row, "netto"), brutto: leer(betrag(row.brutto), row, "brutto"), eingegangen: leer(betrag(row.eingB), row, "eingB"), offen: leer(betrag(row.offen), row, "offen"),
+        kunde: leer(txt(row.kunde), row, "kunde") },
       innen: null });
     const b = txt(row.baustelle) && bauId ? bauId(row.baustelle) : null;
     if (b) links.push({ von: id, nach: `baustelle:${b}`, art: "fuer_baustelle" });

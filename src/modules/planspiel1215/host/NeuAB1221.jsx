@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { appStand } from "../../v2/anschluss/appStand.js";
 import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { teamEcranModell, MAX_TAGE_NOETIG } from "../../v2/ansicht/teamEcran1219/modell.js";
-import { kartenLeser, ohneBetrag } from "./konzeptNeuAB1221.js";
+import { kartenLeser, ohneBetrag } from "./konzeptNeuAB1221.js"; import NeuesProjektKnopf from "./plan1222/projekt/NeuesProjektKnopf.jsx";   // C2-KONZEPT-RECHTE P3 (planspiel:wenn_neues_projekt_1222 ; AUS : null)
 
 const NG = "nicht gelesen";
 export function Variante({ name, stand, L, an }) {
@@ -38,12 +38,13 @@ export function Variante({ name, stand, L, an }) {
       </div>
       {z.zustand === "keine_eingabe" ? <span>Wähle das Team: dann zeigt jeder Tag, ob das ganze Team kann.</span> : <>
         <ul data-tage-liste="">{z.tage.map((t) => (
-          <li key={t.iso}>{t.tag}: {z.quellen.Abwesenheiten === "gelesen" ? (t.gemeinsam ? "ganzes Team frei" : "nicht das ganze Team") : `Abwesenheiten ${NG}`}{t.frei == null ? "" : ` · ${t.frei} / ${z.personen} frei`}{t.ersterMangel ? ` · ${t.ersterMangel}` : ""}</li>
+          <li key={t.iso}>{t.tag}: {t.frei != null ? (t.gemeinsam ? "ganzes Team frei" : "nicht das ganze Team") : `${z.quellen.Abwesenheiten === "gelesen" ? "Verfügbarkeit" : "Abwesenheiten"} ${NG}`}{t.frei == null ? "" : ` · ${t.frei} / ${z.personen} frei`}{t.ersterMangel ? ` · ${t.ersterMangel}` : ""}</li>
         ))}</ul>
         <span data-std-bereit="">{z.stundenBereit == null ? `Std. bereit: ${NG} (${z.stundenGefragt} Std. angefragt)` : `${z.stundenBereit} von ${z.stundenGefragt} Std. bereit`}</span>
         <span data-naechte="">Nächte: {m.naechte.length ? m.naechte.map((n) => `${n.tag} ${n.nachgewiesen == null ? NG : n.nachgewiesen} / ${n.soll}`).join(" · ") : "keine"}</span>
       </>}
       {ohneBetrag(m.texte).map((t) => <span key={t}>{t}</span>)}
+      <NeuesProjektKnopf modell={m} name={name} />
     </div>
   );
 }

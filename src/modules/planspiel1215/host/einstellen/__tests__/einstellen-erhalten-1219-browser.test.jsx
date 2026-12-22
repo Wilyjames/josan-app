@@ -13,6 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs, { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { ohneSchnell1222 } from "../../__tests__/_komplemente-schnell-1222.js";   // C2-VITESSE perf:planspiel_schnell_1222 : liste fermée
 import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
@@ -22,6 +23,10 @@ const APP_DATEN = "src/modules/planspiel1215/host/appDaten.jsx";
 // chacun trouvé EXACTEMENT 1 fois et retiré AVANT le compte (K-CONCEPT-LOTS, rouges K-TOUT-36 partie b, prod 10e8515737).
 const FREMD_APP_DATEN = Object.freeze([
   ['teil && q.einstellenStamm ? q.einstellenStamm : await stammHalten("einstellenStamm", lesbarStammLesen);', 'await lesbarStammLesen();', "C2-PLAN-QUELLEN 1222 : les noms des fonctions relus après une panne (fix:planspiel_quellen_halten_1222)"],
+  ["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from \"./baustelleSicht1222.js\";   /* C2-KONZEPT-RECHTE P1 (§16.5) */", "import { neuMalen } from \"./neuMalen.js\";", "C2-KONZEPT-RECHTE P1"],
+  ["const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */", "const q = quellen || {};", "C2-KONZEPT-RECHTE P1"],
+  ["q.baustellenNamen = namenNachSicht(await stammHalten(\"baustellenNamen\", baustellenNamenLesen));", "q.baustellenNamen = await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "C2-KONZEPT-RECHTE P1"],
+  ["q.innenStamm = innenStammNachSicht(await stammHalten(\"innenStamm\", innenStammdatenLesen));", "q.innenStamm = await stammHalten(\"innenStamm\", innenStammdatenLesen);", "C2-KONZEPT-RECHTE P1"],
   [", ohneFakezahlenAn }", " }", "3adafd4851 fix:planspiel_keine_fakezahlen_1219"],
   [" import { ficheSaeubernPlanen } from \"./saeubernSpaet1219.js\";", "", "225123b4ff / 1ba839b791 perf:planspiel_saeubern_spaet_1219"],
   [" import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from \"./einstellen/lesbar1219.js\";", "", "97f0d08590 fix:planspiel_einstellen_lesbar_1219"],
@@ -144,7 +149,7 @@ describe("fix:planspiel_einstellen_erhalten_1219 · Chromium", () => {
 describe("fix:planspiel_einstellen_erhalten_1219 · source et gardes", () => {
   it("② appDaten.jsx : même nombre de lignes que l'essai, 3 lignes complétées, les instructions d'avant dedans", () => {
     const alt = execFileSync("git", ["show", `${BASIS}:${APP_DATEN}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
-    const neu = FREMD_APP_DATEN.reduce((t, [a, b, w]) => { expect(t.split(a).length - 1, w).toBe(1); return t.replace(a, () => b); }, fs.readFileSync(path.join(WURZEL, APP_DATEN), "utf8")).split("\n");
+    const neu = FREMD_APP_DATEN.reduce((t, [a, b, w]) => { expect(t.split(a).length - 1, w).toBe(1); return t.replace(a, () => b); }, ohneSchnell1222(fs.readFileSync(path.join(WURZEL, APP_DATEN), "utf8"))).split("\n");
     expect(neu.length).toBe(alt.length);
     const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
     expect(g).toHaveLength(3);

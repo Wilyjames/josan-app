@@ -7,7 +7,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   it("tient le contrat, chaque Schicht à son jour", () => {
     vertragPruefen(M); expect(M.objekte).toHaveLength(10);   // 8 Schichten, 2 absences approuvées
    
-    expect(S(0, 2)).toMatchObject({ stufe: "bestaetigung", name: "Gleis Nord, 16.12.2026, 07:00–15:30" }); expect(M.achse.stufen[2].name).toBe("Bestätigung");
+    expect(S(0, 2)).toMatchObject({ stufe: "bestaetigung", name: "Gleis Nord", unter: "16.12.2026, 07:00–15:30", kurz: "Mi · Zusage offen", bild: { nacht: false, steht: false, leute: ["da", "offen"] } }); expect(M.achse.stufen[2].name).toBe("Bestätigung");
     expect(M.antwort).toMatch(/^Nein: \d+ Schichten können/);
   });
   it("une Schicht vide : bloquée, sa cause, son responsable, son délai, ses heures, les personnes libres, et la geste pour la remplir", () => {
@@ -18,7 +18,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   });
   it("absent, refus, deux Schichten en même temps : dits un par un, sans motif", () => {
     const o = S(2, 3);
-    expect(bed(o, "anwesend")).toMatchObject({ zustand: "blockiert", name: "Verfügbar: Cem Celik abwesend" });
+    expect(bed(o, "anwesend")).toMatchObject({ zustand: "blockiert", name: "Abwesend: Cem Celik" });
     expect(bed(o, "bestaetigt").name).toBe("Bestätigt: Cem Celik hat abgelehnt");
     expect(bed(o, "doppelt").name).toBe("Doppelt eingeteilt: Bert Beispiel, gleichzeitig auf Gleis Nord");
     expect(gesten(o)).toEqual(["ersatz"]);
@@ -41,7 +41,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   it("Sollbesetzung : ce qui manque est nommé et compté en heures", () => {
     const weeks = structuredClone(GELESEN.weeks); weeks[1].blocks[3].soll = [{ funktion: "150 SA", anzahl: 1 }, { funktion: "100 SI", anzahl: 2 }];
     const o = obj(modell(opt({ gelesen: { ...GELESEN, weeks } })), "schicht:2026-12-14:3-5");
-    expect(o.zustand).toBe("blockiert"); expect(o.grund).toMatch(/es fehlt 2 × 100 SI/); expect(o.stunden).toBe(25.5); expect(gesten(o)).toEqual(["besetzen"]);
+    expect(o.zustand).toBe("blockiert"); expect(o.grund).toMatch(/es fehlt 2 × 100 SI/); expect(o.stunden).toBe(24); expect(gesten(o)).toEqual(["besetzen"]);
   });
   it("une lecture tombée n'est jamais « ok »", () => {
     ohneQuelle(modell, ["bestaetigungen", "sperren", "durchfuehrung", "lnStaende", "lnDigital", "mitarbeiter"]);
