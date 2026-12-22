@@ -7,7 +7,7 @@ import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
 import { koordinationRepository } from "../../koordination/repository.js";
 import { kennzahlenQuellen } from "../../audit/parcours.js";
 import KennzahlenSchirm, { KennzahlenAnsicht } from "../KennzahlenSchirm.jsx";
-import { AUDIT_KENNZAHLEN_QUELLEN as K, quellenAn, seiteMitQuellen, vorschlaegeAus } from "../quellen1221.jsx";
+import { AUDIT_KENNZAHLEN_QUELLEN as K, quellenAn, seiteMitQuellen, vorschlaegeAus, lnDeckungAus, OHNE_QUELLE } from "../quellen1221.jsx";
 
 afterEach(() => { schalterLeserSetzen(null); vi.restoreAllMocks(); });
 const JETZT = "2026-11-12T08:00:00.000Z";
@@ -37,7 +37,29 @@ describe("les deux sources", () => {
     expect(nichts.kennzahlen.every((x) => x.nichtGemessen && x.wert === null && !x.zusatz)).toBe(true);
     expect(renderToStaticMarkup(<KennzahlenAnsicht seite={nichts} />)).not.toMatch(/data-wert="0"/);
   });
-  it("les quatre autres restent « nicht gemessen » ; aucun motif ni id à l'écran", () => {
+  const LN = { "16.11-22.11.26|0|0": { st: "geprueft", pruefTs: "2026-11-20T09:00:00Z", ts: "2026-11-17T09:00:00Z", fileId: "f1" },   // lundi 16 → 20 : 4 jours
+    "16.11-22.11.26|0|6": { st: "whatsapp", ts: "2026-11-24T09:00:00Z", fileId: "f2" },                                               // dimanche 22 → 24 : 2 jours
+    "28.12-03.01.27|1|4": { st: "geprueft", pruefTs: "2027-01-05T09:00:00Z", fileId: "f3" },                                           // vendredi 01.01.2027 → 05 : 4 jours
+    "16.11-22.11.26|1|1": { st: "geprueft", ts: "2026-11-18T09:00:00Z", fileId: "f4" },                                                 // accepté sans date : non mesuré
+    "16.11-22.11.26|1|2": { st: "abgelehnt", pruefTs: "2026-11-19T09:00:00Z", fileId: "f5" }, "16.11-22.11.26|1|3": { st: "hochgeladen", ts: "2026-11-19T09:00:00Z", fileId: "f6" },
+    "16.11-22.11.26|0|box": { bestaetigt: true }, fremd: { st: "geprueft" } };
+  it("LN : du jour de la Schicht à l'acceptation ; accepté sans date, refusé, en attente : jamais 0 jour", () => {
+    const d = lnDeckungAus(LN);
+    expect(d.map((x) => x.festgestelltAm)).toEqual(["2026-11-16", "2026-11-22", "2027-01-01", "2026-11-17", "2026-11-18", "2026-11-19"]);
+    expect(d.slice(4).every((x) => x.akzeptiertAm === null)).toBe(true);
+    const z = k(seiteMitQuellen({ ln: LN, jetzt: JETZT }), "ln_annahme");
+    expect(z).toMatchObject({ nichtGemessen: false, wert: 4, schlechtester: 4, gemessen: 3, gesamt: 6 });
+    for (const x of [null, undefined, []]) expect(lnDeckungAus(x)).toBe(null);
+    const leer = k(seiteMitQuellen({ ln: {}, jetzt: JETZT }), "ln_annahme");   // lu, aucun LN : pas de délai, pas de 0
+    expect(leer.wert).toBe(null); expect(leer.gesamt).toBe(0);
+  });
+  it("sans source : « keine Quelle » et ce qu'il faudrait saisir ; non lu reste « Quelle nicht gelesen »", () => {
+    const html = renderToStaticMarkup(<KennzahlenAnsicht seite={seiteMitQuellen({ jetzt: JETZT })} />);
+    expect((html.match(/keine Quelle — zu erfassen wäre/g) || []).length).toBe(3);
+    expect((html.match(/Quelle nicht gelesen/g) || []).length).toBe(4);   // LN, in Verzug, Vorschläge, Wirksamkeit : non lus
+    expect(Object.keys(OHNE_QUELLE)).toEqual(["vorlauf", "paket_dauer", "ergebnisse"]);
+  });
+  it("les autres restent « nicht gemessen » ; aucun motif ni id à l'écran", () => {
     const s = seiteMitQuellen({ nks: NKS, uebersicht: U, jetzt: JETZT });
     expect(s.kennzahlen.filter((x) => x.nichtGemessen).map((x) => x.schluessel)).toEqual(["ln_annahme", "vorlauf", "paket_dauer", "ergebnisse"]);
     expect(renderToStaticMarkup(<KennzahlenAnsicht seite={s} />)).not.toMatch(/\bg[123]\b|\bnk1\b/);
@@ -49,7 +71,7 @@ describe("la clé", () => {
     schalterLeserSetzen(() => karte);
     const lesen = vi.spyOn(koordinationRepository, "uebersicht").mockResolvedValue(U);
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    qc.setQueryData(NK_QK, NKS); qc.setQueryData(["koordination", "kennzahlen1221", "chefin"], U);
+    qc.setQueryData(NK_QK, NKS); qc.setQueryData(["koordination", "kennzahlen1221", "chefin"], U); qc.setQueryData(["ln", "kennzahlen1221"], {});
     return { html: renderToStaticMarkup(<QueryClientProvider client={qc}><KennzahlenSchirm drole="chefin" an /></QueryClientProvider>), lesen, qc };
   };
   it("AUS (absente, « AN », « aus ») : l'écran d'hier à l'octet, la Koordination n'est pas lue", () => {
@@ -58,9 +80,9 @@ describe("la clé", () => {
     for (const w of ["AN", "aus", true]) { const x = rendu({ [K]: w }); expect(quellenAn()).toBe(false); expect(x.html).toBe(basis.html); }
     expect(basis.lesen).not.toHaveBeenCalled();
   });
-  it("AN : six « Quelle nicht gelesen » deviennent quatre ; autre profil : rien", () => {
+  it("AN : les six « Quelle nicht gelesen » disparaissent ; autre profil : rien", () => {
     const x = rendu({ [K]: "an" });
-    expect((x.html.match(/Quelle nicht gelesen/g) || []).length).toBe(4);
+    expect(x.html).not.toContain("nicht gelesen"); expect((x.html.match(/keine Quelle — zu erfassen/g) || []).length).toBe(3);
     expect(x.html).toContain("vertagt 1 · abgelehnt 1");
     expect(renderToStaticMarkup(<KennzahlenSchirm drole="qm" an />)).toBe("");
   });

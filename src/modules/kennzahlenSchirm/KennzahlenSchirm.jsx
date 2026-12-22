@@ -27,7 +27,7 @@ export function KennzahlenAnsicht({ seite }) {
             <div className="kpi-row"><div className="kv">{k.nichtGemessen ? "—" : zahl(k.wert)}{!k.nichtGemessen && EINHEIT[k.einheit] ? ` ${tt(EINHEIT[k.einheit])}` : ""}</div></div>
             <div className="kl">{tt(k.bezeichnung)}</div>
             <span className="kpi-sub">{k.nichtGemessen
-              ? tt("Nicht gemessen — Quelle nicht gelesen")
+              ? tt(k.ohneQuelle || "Nicht gemessen — Quelle nicht gelesen")
               : k.einheit === "anzahl"
                 ? `${tt("Grundgesamtheit")}: ${zahl(k.gesamt)}${k.zusatz ? ` · ${tt(k.zusatz)}` : ""}`
                 : `${tt("Median")} · ${tt("Mittel")} ${zahl(k.mittel)} · ${tt("Schlechtester")} ${zahl(k.schlechtester)} · ${zahl(k.gemessen)}/${zahl(k.gesamt)}`}</span>
