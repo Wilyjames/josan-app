@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import process from "node:process";
+import process from "node:process"; import { tt } from "../i18n.js"; import { TITEL_V2 } from "../lib/titelV2_1222.js";   // css:v2_titel_normal_1222 (n°14)
 import { revDate, weekTagFor, dateLabel } from "../lib/dates.js";
 import { clean, gleicherName } from "../lib/format.js";
 import { maByName } from "../lib/lohn.js";
@@ -279,7 +279,11 @@ describe("lectures de la source (AUS = expression d'hier)", () => {
   it("n°14 · aria-label passé par tt (identité aujourd'hui)", () => {
     expect(NEU).toContain('aria-label={tt("Menü schließen")}');
     const i18n = readFileSync(path.join(process.cwd(), "src", "i18n.js"), "utf8");
-    expect(i18n).toMatch(/function tt\(str\) \{ return str; \}/);
+    // 22.12 (css:v2_titel_normal_1222, AUS) : tt passe par normalTitel, qui rend `str` tel quel hors de sa table de titres
+    // en MAJUSCULES et, clé AUS, toujours. L'identité se vérifie donc par le comportement (clé AUS : aucune carte posée ici).
+    expect(i18n).toMatch(/function tt\(str\) \{ return (str|normalTitel\(str\)); \}/);
+    expect(tt("Menü schließen")).toBe("Menü schließen");
+    for (const t of TITEL_V2.keys()) expect(tt(t)).toBe(t);
   });
   it("n°20 · le compteur Nachrichten suit themenVon sous AN ; la ligne ancrée de topics est intacte", () => {
     expect(NEU).toContain("const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);");
