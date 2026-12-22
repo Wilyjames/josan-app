@@ -12,7 +12,7 @@ import { DOMAENEN as BETRIEB } from "./gruppe-betrieb.js";
 import { DOMAENEN as RESSOURCEN } from "./gruppe-ressourcen.js";
 import { DOMAENEN as KAUFMAENNISCH } from "./gruppe-kaufmaennisch.js";
 import { DOMAENEN as ZWILLING } from "./gruppe-zwilling.js";
-import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen } from "./gruppe-zwilling-kette.js"; import { v2DomaeneDazu } from "../../../modules/v2/anschluss/assistent.js"; import { v2AssistentAn } from "../../../modules/v2/anschluss/schalter.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
+import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen, gliedErkennen } from "./gruppe-zwilling-kette.js"; import { kettenFrage } from "./ketteGemeinsam1222.js"; import { v2DomaeneDazu } from "../../../modules/v2/anschluss/assistent.js"; import { v2AssistentAn } from "../../../modules/v2/anschluss/schalter.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
 import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
 import { zeitAus } from "../grammatik.js";
 import { schalterAn } from "../../schalterKarte.js";   // R-MA3 (fix:assistent_ma_abwesend_1219, lue ici : MA_ABWESEND_SCHALTER de gruppe-betrieb.js)
@@ -98,7 +98,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
   const kette = ketteWissenAn();
   // J2 : « Warum ist X rot? » va à son lecteur, quel que soit X (maillon, condition, objectif) ; sinon le domaine nommé ;
   // sinon un objectif de départ du profil nommé par ses mots (ch. 11) va à « Mein Regelkreis ».
-  let d = kette && istWarumRot(text) ? KETTE_DOMAENEN.find((x) => x.id === "kette_warum") : domainErkennen(text);
+  let d = kette && istWarumRot(text) ? KETTE_DOMAENEN.find((x) => x.id === "kette_warum") : (kette && kettenFrage(woerter(text), gliedErkennen(text)) && domaenenFuer(kontext).find((x) => x.id === "kette_glieder")) || domainErkennen(text);
   // Un domaine refusé à ce profil, quand la phrase nomme un de SES objectifs : sa boucle répond (pas le Relais).
   const zielId = kette && (!d || !darfDomain(d, kontext)) ? zielErkennen(text, kontext && kontext.drole) : null;
   if (zielId) d = KETTE_DOMAENEN.find((x) => x.id === "mein_regelkreis");
