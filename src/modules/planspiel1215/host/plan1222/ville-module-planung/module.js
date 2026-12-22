@@ -260,7 +260,7 @@ export function darf(m, k = {}) {
 }
 
 function fertig(m, bereich) {
-  return f({ bereich, wege: f([]), befund: vonTeilen, ...m,
+  return f({ bereich, wege: f([]), befund: vonTeilen, ...m, orte: f([...m.orte, ...m.ansichten.map((v) => `mod.${v}`)]), // la rue est aussi dans le bâtiment de son propre écran (comme K2)
     lesen: async (k = {}) => { const kk = { ...k, heute: k.heute || berlinTag(new Date()) }; if (!darf(m, kk)) throw new NichtGelesen(m.name, "recht"); return m.lesen(kk); } });
 }
 export const MODULE_PLANUNG = f(PLANUNG.map((m) => fertig(m, "Planung")));

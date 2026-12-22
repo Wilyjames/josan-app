@@ -71,3 +71,12 @@ describe("Kommunikation und Smart", () => {
     expect((await lauf("diagnose", w, "chefin")).s.stand).toBe("kein_recht");
   });
 });
+
+describe("Dokumentation", () => {
+  const sd = { mitarbeiter: [{ id: "a", name: "Alba Testmann" }] }, s = (nummer, fokus) => ({ id: nummer, nummer, version: 1, art: "monat", fokus, erstelltAm: "2026-12-01T10:00:00Z" });
+  it("un Fokus inconnu attend ; véhicules pas lus : dit ; archive vide : calme, au pluriel des Abteilungen", async () => {
+    const b = await je("dokumentation").rechne({ archiv: [s("D-1", "Alba Testmann"), s("D-2", "Nirgendwo"), s("D-3", "")], stammdaten: sd, fuhrpark: null });
+    expect(b.zeilen.map((z) => z.ton)).toEqual(["orange", "info", "ok"]); expect(b.zeilen[0].grund).toContain("Fahrzeuge nicht gelesen");
+    expect((await je("dokumentation").rechne({ archiv: [], stammdaten: sd, fuhrpark: { fahrzeuge: [] } })).ruhigText).toBe("Noch keine archivierte Dokumentation in deinen Abteilungen");
+  });
+});
