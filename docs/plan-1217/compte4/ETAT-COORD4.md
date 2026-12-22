@@ -4,6 +4,7 @@
 - **Les cinq fenêtres neuves travaillent** : SOFORT (suites v2, zwillingRegler, lib lancées), WIRTSCHAFT et PROGNOSE (lecture du code), ABNAHME-2 (banc en marche), ABNAHME-3 (installation).
 - **Base 50f7da4be46 transmise à tous.** À ignorer : 3e3bbdee1ca, 8342fc59895, et maintenant c4/fix-wenn-uebernehmen-1222 (la même correction est dans ta base).
 - **Lenteur** : trois travaux. c2/fix-ville-lente-1222 @ dc9ba795ab5 (3183 → 56 ms par peinture, à prendre ; 1 conflit avec 50f7da4be46, `stunde/anschluss.js` : garder la version de 50f7da4be46) ; K5 c4/fix-profil-tempo-1222 @ c6ba7c79ee1 (mémoire dans quellen1222.js, K5 vérifie si elle sert encore) ; K6 c4/fix-karte-ruhe-1222 (getPointAtLength seulement, à image identique).
+- K8 lot 3 (c4/ville-terrain-1222 @ a1bab5fc1c2) contient aussi une chose VISIBLE, faite avant l'ordre d'attente à ma demande : une plaque avec le nom du Sakra sur la carte (clé planspiel:ville_terrain_1222). À toi de voir si elle attend la validation ; K8 peut la séparer du reste (signatures et Aushänge lus au bureau).
 - À décider par toi : deux défauts de TOUCHER changent un peu l'image (pastille de K3 à 390 ; cinq boutons des modes, dont « Organisation », impossibles à toucher, AU-3.9). K3 corrige au plus petit ; AU-3.9 attend la validation.
 
 ## 11:48Z — réponse à l'ordre de 11:45Z
