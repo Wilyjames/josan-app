@@ -17,7 +17,7 @@
 //  pas lisibles dans l'app → « zu_bestaetigen » si elle seule comblerait le manque (R49).
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js"; import { lagerZahl, BESTAND_NICHT_GELESEN } from "./bestand1219/ungelesen.js"; import { doppelabzugAn, reservierungenAbziehen, ABGLEICH_TEXT } from "./doppelabzug1222.js";   /* 7.8 : fix:v2_material_doppelabzug_1222 (AUS : le retrait d'avant) */   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js"; import { lagerZahl, BESTAND_NICHT_GELESEN } from "./bestand1219/ungelesen.js"; import { doppelabzugAn, reservierungenAbziehen, ABGLEICH_TEXT } from "./doppelabzug1222.js";   /* 7.8 : fix:v2_material_doppelabzug_1222 (AUS : le retrait d'avant) */   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */ import { transferMin, reihenfolge, TRANSFER_TEXT } from "./transfer1222.js";
 
 export const DOMAENE_MATERIAL = "material";
 export const LAGER = "Lager";
@@ -74,7 +74,7 @@ export function postenGruppieren(posten, artikel) {
  * @param {object} a.quellen
  * → { verdikte: Verdikt[], zuteilungen: Zuteilung[] }
  */
-export function materialPruefen({ bedarfe = [], artikel = null, reservierungen = [], quellen = {} } = {}) {
+export function materialPruefen({ bedarfe = [], artikel = null, reservierungen = [], quellen = {} } = {}, nach = transferMin()) {   // R49 : `nach` = minutes de transfert vers une autre Baustelle (0 : clé AUS, le calcul d'avant)
   const gelesen = Array.isArray(artikel);
   const q = { ...quellen, artikel: gelesen ? GELESEN : NICHT_GELESEN };
   const liste = (Array.isArray(bedarfe) ? bedarfe : []).filter((b) => b && b.engagementId && segGueltig(b.segment));
@@ -90,7 +90,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       if (!meine.length) continue; if (lagerZahl(art.imLager) == null) { for (const x of meine) x.ungelesen = true; continue; }   /* HOTFIX AN : stock inconnu */
       const fremd = (reservierungen || []).filter((r) => r && r.artikelId === art.id && segGueltig(r.segment)
         && !meine.some((x) => x.b.engagementId === r.engagementId));
-      const grenzen = [...new Set([...meine.flatMap((x) => [x.b.segment.von, x.b.segment.bis]), ...fremd.flatMap((r) => [r.segment.von, r.segment.bis])])].sort((a, b) => a - b);
+      const grenzen = [...new Set([...meine.flatMap((x) => nach ? [x.b.segment.von, x.b.segment.bis, x.b.segment.bis + nach] : [x.b.segment.von, x.b.segment.bis]), ...fremd.flatMap((r) => [r.segment.von, r.segment.bis])])].sort((a, b) => a - b);
       for (let i = 0; i + 1 < grenzen.length; i += 1) {
         const stueck = { von: grenzen[i], bis: grenzen[i + 1] };
         const aktiv = meine.filter((x) => ueberlappt(x.b.segment, stueck));
@@ -99,9 +99,9 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
         const einmalig = doppelabzugAn(); if (!einmalig) for (const r of fremd) if (ueberlappt(r.segment, stueck)) lager -= Number(r.menge) || 0;
         lager = Math.max(0, R2(lager));
         const vorOrt = new Map(Object.entries(art.jeBaustelle || {}).map(([k, v]) => [norm(k), Number(v) || 0])); if (einmalig) { const a = reservierungenAbziehen({ lager, vorOrt, reservierungen: fremd.filter((r) => ueberlappt(r.segment, stueck)) }); lager = a.lager; for (const x of aktiv) x.abgleich = Math.max(x.abgleich || 0, a.offen); }   // 7.8 : AN → une réservation prend d'abord les pièces déjà sorties sur SA Baustelle
-        for (const x of aktiv) {
+        for (const { x, menge } of reihenfolge({ meine, aktiv, stueck, nach, norm })) {
           const k = norm(x.b.baustelle);
-          let rest = x.p.menge;
+          let rest = menge;
           const hier = Math.min(rest, vorOrt.get(k) || 0);
           if (hier) { vorOrt.set(k, R2((vorOrt.get(k) || 0) - hier)); rest = R2(rest - hier); }
           const ausLager = Math.min(rest, lager);
@@ -119,6 +119,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       }
     }
   }
+  const ohneNach = nach && anfragen.some((x) => x.fehltMax > 0) ? materialPruefen({ bedarfe, artikel, reservierungen, quellen }, 0).verdikte : null;   // R49 : ce qui manquerait même sans transfert
   const verdikte = [];
   for (const b of liste) {
     const gruende = [], fehlend = [];
@@ -147,6 +148,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       if (fehlt > 0) {
         fehlend.push({ typ: "artikel", artikelId: p.artikelId, segment: { ...b.segment }, anzahl: Math.ceil(fehlt) });
         gruende.push({ code: "MAT_FEHLT", text: `${p.name}: ${p.menge} gebraucht, ${R2(p.menge - fehlt)} frei — ${fehlt} ${fehlt === 1 ? "fehlt" : "fehlen"}`, quelle: "artikel" });
+        if (ohneNach && !(ohneNach[verdikte.length].positionen[positionen.length].fehlt > 0)) gruende.push({ code: "MAT_TRANSFER", text: `${p.name}: ${TRANSFER_TEXT}`, quelle: "artikel" });
         // le manque vient-il seulement des lignes en double ? (une seule ligne, la plus grande, tiendrait-elle ?)
         const nurDoppelt = doppelt && Math.max(...p.einzeln) <= R2(p.menge - fehlt);
         const nurTransfer = x && x.ausAndererBaustelle >= fehlt;
