@@ -7,7 +7,7 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 05:05Z UTC — P1 commis (voisins UTC en cours) ; P2 banc vert UTC + Berlin, fiche et générés en cours.
+- 05:07Z UTC — P1 et P2 commis (P2 empilée sur P1), voisins P1 UTC à 36/47 (0 rouge) ; relevé Lage fait ; P3 plan_wochen_lesen commencé.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -18,13 +18,18 @@
 - **P2** `perf:zwilling_regler_lesen_1222`, migration 20261222122000 (empilée sur P1) : autonomie_stufen_1222 (Stufe 5 en
   semi-jointure) + matrice par (profile, stufe). Banc vitest UTC 112 → 37 ms, Berlin 160 → 42 ; AN = AUS (8 cartes × 2 comptes × 3 jeux).
 
+- P2 commis : c2/vitesse-serveur-p2-1222 @ db207f545b (serverRechte.json suit la dernière définition ; rechte-matrix 16/16).
+- **Relevé des RPC de la Lage** (app.mjs, Chefin, Berlin, clés prod, 1280 et 390 ; puis mesure isolée PGlite) :
+  plan_wochen_lesen 1er appel ≈ 273–309 ms au banc (≈ 12 ms par semaine : 4 sem. 17 ms, 25 sem. 302 ms) — **seule > 150** ;
+  dokumente_koepfe_stand_seit 56 ms isolée (réponse 8,4 Mo, après la Lage) ; app_state_eigen_viele_lesen ≤ 33 ; tout le reste ≤ 25 ms.
+  netz_automatik_heute et zwilling_regler_lesen ne sont PAS lues au démarrage de la Lage (Netz-Cockpit, Planspiel, Selbstständigkeit).
+
 ## 4. En ce moment
-- Voisins P1 (47 bancs) en UTC ; P2 : fiche, ETAT-CIBLE, liste vertretung, générés ; worktree P2 /tmp/…/p2.
+- Voisins P1 (UTC) en fond ; P3 : cause de plan_wochen_lesen (12 ms / semaine) en PGlite.
 
 ## 5. Prochaines étapes
-1. P1 : voisins UTC + Berlin, push, lot_fini, PRÊT, message COORD2.
-2. P2 : idem.
-3. Relevé des RPC lues par la Lage au démarrage (> 150 ms) : liste + paquets P3…
+1. P1 puis P2 : voisins UTC + Berlin, push, lot_fini, PRÊT, message COORD2.
+2. P3 plan_wochen_lesen (`perf:plan_wochen_lesen_1222`).
 
 ## 6. Reste
 - P1, P2, P3+ (liste à établir).
@@ -33,4 +38,5 @@
 - `git fetch origin c2/vitesse-serveur-p1-1222 c2/vitesse-serveur-p2-1222` (P2 empilée sur P1)
 - Bancs : `TZ=UTC npx vitest run src/__tests__/c2-vitesse-serveur-1222/<fichier> --maxWorkers=1` (puis TZ=Europe/Berlin)
 - Clés prod : `awk -F'\t' '$2=="an"{print $1}' docs/plan-1217/controle/CLES-PROD-1330.tsv > cles.txt` (bus)
+- Build de banc : `VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 npx vite build --outDir <d>` puis `node scripts/c2-vitesse/app.mjs --dist <d> --cles cles.txt --rollen chefin --breiten 1280,390 --tz Europe/Berlin --json app.json`
 - Mesure : `TZ=UTC node scripts/c2-vitesse/zeit.mjs --cles cles.txt --gross 1 --n 5 --rpc netz_automatik_heute,zwilling_regler_lesen [--sql <migration> --nach-an <clé>]`
