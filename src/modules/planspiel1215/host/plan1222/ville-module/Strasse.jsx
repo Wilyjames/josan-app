@@ -49,8 +49,8 @@ function Schranke({ x, y, lage }) {
 const Gruppe = ({ x, y, n, onWahl }) => (
   <Knopf label={`${n} weitere zeigen`} onWahl={onWahl} wahl={{ art: "gruppe" }}>
     <Quader x={x} y={y} w={15} h={30} t={FARBE.STAHL} saat={n} licht={0.7} />
-    <Wort x={x} y={y - 40} farbe="#F2F7FA">{`+${n}`}</Wort>
-    <rect className="pu-fokus" x={x - 17} y={y - 54} width="34" height="64" rx="4" />
+    <Wort x={x} y={y + 20} farbe="#F2F7FA">{`+${n}`}</Wort>
+    <rect className="pu-fokus" x={x - 17} y={y - 40} width="34" height="64" rx="4" />
   </Knopf>
 );
 
@@ -77,7 +77,7 @@ function Szene({ s, breit, seite, onWahl }) {
   const durch = s.durch.slice(0, JE_DURCH), durchMehr = s.durch.length - durch.length;
   const reihen = Math.max(1, Math.ceil((faelle.length + (mehr ? 1 : 0)) / (breit ? 5 : 6)));
   const haus = da && s.ton ? TON_FARBE[TON[s.ton]] : FARBE.STAHL;
-  const vor = !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : "nichts hält an";
+  const vor = s.stand === "kein_recht" ? "kein Zugang" : s.stand === "nicht_gelesen" ? "nicht gelesen" : !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : "nichts hält an";
   const schirm = s.ansicht && s.stand !== "kein_recht";
   const schritt = s.wartet ? "Nächster Schritt" : "Zum Modul";
   const label = `${s.name}: ${s.titel}`;
@@ -86,9 +86,9 @@ function Szene({ s, breit, seite, onWahl }) {
     return (
       <svg className="pu-breit" viewBox={`0 0 960 ${h}`} role="group" aria-label={label}>
         <Strecke d={`M70 ${y}H900`} />
-        <Sol x={90} y={y} la={66} lb={33} /><Quader x={90} y={y + 6} w={30} h={52} t={haus} saat={7} licht={0.7} /><Wort x={90} y={34}>{s.name}</Wort>
-        <Sol x={215} y={y} la={40} lb={20} /><Gelesenes x={186} y={y + 34} liste={stat} n={s.pruefungen.length ? 34 : 18} /><Quader x={215} y={y + 4} w={14} h={18} t={FARBE.BLAU} saat={3} /><Wort x={215} y={y - 40}>Gelesen</Wort>
-        <Sol x={360} y={y} la={40} lb={20} /><Quader x={360} y={y + 4} w={14} h={34} t={da ? FARBE.MINT : FARBE.STAHL} saat={5} licht={0.8} /><Wort x={360} y={y - 56}>{da ? "Geprüft" : "Noch nicht geprüft"}</Wort>
+        <Sol x={90} y={y} la={66} lb={33} /><Quader x={90} y={y + 6} w={30} h={52} t={haus} saat={7} licht={0.7} />{s.name.length > 20 ? <Wort x={14} y={34} anker="start">{s.name}</Wort> : <Wort x={90} y={34}>{s.name}</Wort>}
+        <Sol x={215} y={y} la={40} lb={20} /><Gelesenes x={186} y={y + 34} liste={stat} n={s.pruefungen.length ? 30 : 18} /><Quader x={215} y={y + 4} w={14} h={18} t={FARBE.BLAU} saat={3} /><Wort x={215} y={y - 40}>Gelesen</Wort>
+        <Sol x={360} y={y} la={40} lb={20} /><Quader x={360} y={y + 4} w={14} h={34} t={da ? FARBE.MINT : FARBE.STAHL} saat={5} licht={0.8} /><Wort x={360} y={y - 56}>{da ? "Geprüft" : (s.stand === "kein_recht" ? "Nicht geprüft" : "Noch nicht geprüft")}</Wort>
         {s.um ? <Wort x={360} y={y - 74} k="vm-k">{`um ${s.um} Uhr`}</Wort> : null}
         <path d={`M462 ${y - 40}H672L${648 - (reihen - 1) * 18} ${y + 36 + (reihen - 1) * 44}H${438 - (reihen - 1) * 18}z`} fill="#1B2A33" stroke="#33475A" />
         <Wort x={544} y={34} farbe={lage === "zu" ? haus : null}>{vor}</Wort>
@@ -107,7 +107,7 @@ function Szene({ s, breit, seite, onWahl }) {
   return (
     <svg className="pu-schmal" viewBox={`0 0 360 ${zh + s.zahlen.length * 34}`} role="group" aria-label={label}>
       <Strecke d={`M70 78V${ende + 100}`} />
-      <Sol x={70} y={78} la={54} lb={27} /><Quader x={70} y={84} w={24} h={44} t={haus} saat={7} licht={0.7} /><Wort x={136} y={40} anker="start">{da ? (s.um ? `Geprüft um ${s.um} Uhr` : "Geprüft") : "Noch nicht geprüft"}</Wort>{stat.length ? <Wort x={136} y={64} k="vm-k" anker="start">{s.pruefungen.length ? "Regeln:" : "Gelesen:"}</Wort> : null}
+      <Sol x={70} y={78} la={54} lb={27} /><Quader x={70} y={84} w={24} h={44} t={haus} saat={7} licht={0.7} /><Wort x={136} y={40} anker="start">{da ? (s.um ? `Geprüft um ${s.um} Uhr` : "Geprüft") : (s.stand === "kein_recht" ? "Nicht geprüft" : "Noch nicht geprüft")}</Wort>{stat.length ? <Wort x={136} y={64} k="vm-k" anker="start">{s.pruefungen.length ? "Regeln:" : "Gelesen:"}</Wort> : null}
       <Gelesenes x={146} y={82} liste={stat} n={26} />
       <path d={`M112 ${p - 34}H352L342 ${ende - 12}H98z`} fill="#1B2A33" stroke="#33475A" />
       <Wort x={112} y={p - 42} anker="start" farbe={lage === "zu" ? haus : null}>{vor}</Wort>
@@ -146,7 +146,7 @@ export function ModulStrasse({ s, schirm = zuSchirm, wahl0 = null, seite0 = 1 })
       <p>{s.tut}</p>
       <p className="vm-satz">{s.titel}</p>
       <div className="pu-bild"><Szene s={s} breit seite={seite} onWahl={beruehrt} /><Szene s={s} breit={false} seite={seite} onWahl={beruehrt} /></div>
-      {s.wege.map((w) => <p key={w.was}>{w.was}</p>)}
+      {s.wege.map((w) => <p key={w.was}>{`Beim Arbeiten im Modul: ${w.was}.`}</p>)}
       {f ? <Fall f={f} name={s.name} oeffnen={auf} zu={() => setWahl(null)} /> : null}
     </section>
   );
