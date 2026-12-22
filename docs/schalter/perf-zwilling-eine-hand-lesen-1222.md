@@ -6,7 +6,7 @@ Empfehlung: an (C2-VITESSE-SERVEUR, 22.12 ; ordre COORD2 ; même sortie à l'oct
 
 C2-VITESSE-SERVEUR (compte 2), 22.12.2026. Clé serveur `read_from["perf:zwilling_eine_hand_lesen_1222"]`, lue par
 `public.perf_zwilling_eine_hand_lesen_1222_an()`. Seul « an » allume ; toute autre valeur = AUS. Migration
-`supabase/migrations/20261222125000_perf_zwilling_eine_hand_lesen_1222.sql`, **écrite seulement** (COORD2 la pose en staging,
+`supabase/migrations/20261222125100_perf_zwilling_eine_hand_lesen_1222.sql`, **écrite seulement** (COORD2 la pose en staging,
 compare les md5, puis la prod). Elle lit `zwilling_katalog_satz_1221()` (20261222100000, déjà en prod).
 Lohn/Projekte : manuell, auf Wunsch des Chefs — la clé ne change AUCUN niveau ni plafond (paie, Projekte, Stopp-Deckel, ohne_deckel).
 
@@ -24,7 +24,7 @@ Mesure (PGlite, monde inventé grossi, clés de prod, Chefin, médiane de 5) : U
 (relevé : 127–133 ms). Même sortie à l'octet. En prod : nicht gemessen.
 
 Allumer : `read_from["perf:zwilling_eine_hand_lesen_1222"] = "an"` (après la migration). Retour : « aus » (effet immédiat) ;
-inverse SQL `supabase/rollback/20261222125000_perf_zwilling_eine_hand_lesen_1222_inverse.sql`.
+inverse SQL `supabase/rollback/20261222125100_perf_zwilling_eine_hand_lesen_1222_inverse.sql`.
 
 Banc : `src/__tests__/c2-vitesse-serveur-1222/zwilling-eine-hand-lesen-1222-pglite.test.js` (12 cartes de clés — autopilote,
 Stufe 5, eigene, Stopp-Deckel, Regler, ohne_deckel, alle_sinne — × 2 comptes × 3 jeux ; mesure ; pose ×2 / inverse ×2). UTC et Europe/Berlin.

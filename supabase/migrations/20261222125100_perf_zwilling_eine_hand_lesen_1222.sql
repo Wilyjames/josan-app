@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261222125000 · C2-VITESSE-SERVEUR (22.12.2026, compte 2, ordre COORD2) — zwilling_eine_hand_lesen : les niveaux des ancres en une passe.
+-- 20261222125100 · C2-VITESSE-SERVEUR (22.12.2026, compte 2, ordre COORD2) — zwilling_eine_hand_lesen : les niveaux des ancres en une passe.
 -- Clé NEUVE read_from["perf:zwilling_eine_hand_lesen_1222"] = "an" (AUS par défaut). Fiche : docs/schalter/perf-zwilling-eine-hand-lesen-1222.md.
 -- ÉCRITE SEULEMENT : COORD2 la pose en staging, compare les md5, puis la prod. DÉPEND de 20261222100000 (zwilling_katalog_satz_1221, en prod).
 --
@@ -10,7 +10,7 @@
 --   ligne à ligne aux deux fonctions, ohne_deckel compris), zwilling_selbst_wert une fois par Bereich, les clés une fois ; puis recompose
 --   zwilling_eine_hand_stufe → zwilling_autonomie_stufe → zwilling_selbst_stufe_mit avec LEURS expressions, recopiées. Même JSON.
 -- AUS : zwilling_eine_hand_lesen = le corps de 20261213740400 + UNE ligne en tête (l'aiguillage de la clé).
--- ROLLBACK : supabase/rollback/20261222125000_perf_zwilling_eine_hand_lesen_1222_inverse.sql.
+-- ROLLBACK : supabase/rollback/20261222125100_perf_zwilling_eine_hand_lesen_1222_inverse.sql.
 -- BANC : src/__tests__/c2-vitesse-serveur-1222/zwilling-eine-hand-lesen-1222-pglite.test.js
 -- =============================================================================
 

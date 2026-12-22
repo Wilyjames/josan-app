@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261222125000_perf_zwilling_eine_hand_lesen_1222 (C2-VITESSE-SERVEUR, 22.12.2026) : zwilling_eine_hand_lesen reprend le
+-- INVERSE de 20261222125100_perf_zwilling_eine_hand_lesen_1222 (C2-VITESSE-SERVEUR, 22.12.2026) : zwilling_eine_hand_lesen reprend le
 -- corps de 20261213740400 à l'octet ; les deux fonctions neuves sont retirées. Idempotent.
 -- Plus simple : laisser la migration et remettre read_from["perf:zwilling_eine_hand_lesen_1222"] à « aus » (effet immédiat).
 -- =============================================================================
