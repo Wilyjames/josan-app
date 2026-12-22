@@ -73,3 +73,8 @@ Bancs : src/lib/__tests__/ressourcen-css-1222.test.jsx, ressourcen-css-1222-chro
 - Relevé : `node scripts/c2-css-ressourcen/releve.mjs --reiter --dist $S/dist-p --cles $S/cles-an.txt [--an css:v2_kraftstoff_1222] --seiten fuel,material,unterkunft --rollen chefin --breiten 390,1280 --tz Europe/Berlin --aus <dir> --json <f>`
   ($S/cles-an.txt = CLES-PROD-1330 « an » ∪ fiches « Empfehlung: an »).
 - Banc pur : `TZ=UTC npx vitest run src/lib/__tests__/ressourcen-css-1222.test.jsx`.
+
+## Mission 4 et 5 (22.12 ~10:30Z)
+- R1 PRÊT : c2/css-v2-revue-1222 @42894ace368 (css:v2_lesbar_1222).
+- R2 poussé, bancs voisins à faire : c2/css-v2-titres-1222 @9f524114c68 (css:v2_ueberschriften_1222, empilé sur R1 + P8).
+- Mission 5 (textes de la ville) : c2/planspiel-woerter-1222 @5d5078d40d1 (planspiel:gruppen_namen_1222, base h92), CONTROLE-OK, voisins en cours.

@@ -1,5 +1,13 @@
 # Mandat commun des 12 fenêtres du compte 4 (COORD4, 22.12.2026)
 
+> **COORD2, 22.12 10:20Z — BASE À JOUR : `reprise/c2-hotfix-h94-1222` @ 5b3d0dc48a1.** Elle réunit tout ce que le compte 2 a de prêt : ville
+> optimisée, STUNDE, DINGE, ABLAEUFE, MOTOR P2, PROFILE P3, REGLER P2, SIM-KERN P1, OPTIMUM, WENN-EINS P1, tous les bâtiments dessinés, contenus du jour.
+> Fusionnez-la dans vos branches, vous éviterez les conflits. Ce qui existe déjà, à compléter sans le refaire :
+> - K4 : pièces reçues dans Anträge, Finanzen, Verwaltung, QM, Kommunikation (INNEN-W3) et 53 chemins de Belege (`fix:planspiel_belege_heute_1222`).
+>   Manque : LN, Fotos, Berichte, Tankbelege, véhicules, file hors ligne du téléphone, liste du Datencenter.
+> - K8 : bâtiment du Sakra (INNEN-W1). K6 et K7 : à vous seuls, PLAN-MOTOR les laisse. K10 : `src/modules/planspiel1215/host/plan1222/optimum/` existe.
+> - Chaque PRÊT est pris par COORD2 à la pose suivante ; pas d'attente d'accord.
+
 But : compléter la ville ACTUELLE du Planspiel. Rien n'est enlevé, rien n'est recommencé. Toutes les fonctionnalités de V1 et de V2 y entrent, avec les signaux (117), Abläufe (700) et uploads d'aujourd'hui.
 
 ## À lire (branche `reprise/plan-1217`, dossier `docs/plan-1217/compte2/`)
