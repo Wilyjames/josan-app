@@ -6,8 +6,6 @@
 import { schalterAn } from "./schalterKarte.js";
 
 export const INNEN_MODELL_SCHALTER = "planspiel:innen_modell_1222";
-/** Le domaine sous lequel l'hôte rend un bâtiment dessiné (sa vue : host/innenAnsichten.js#ZUSATZ_ANSICHTEN). */
-export const INNEN_MODELL_DOMAENE = "modell1222";
 
 export function innenModellAn(an = schalterAn) {
   try { return typeof an === "function" && an(INNEN_MODELL_SCHALTER) === true; } catch { return false; }

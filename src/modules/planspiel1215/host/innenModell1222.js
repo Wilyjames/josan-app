@@ -1,12 +1,14 @@
-// C2-PS-INTERIEURS-3 · 22.12.2026 — L'HÔTE des bâtiments dessinés (clé planspiel:innen_modell_1222, AUS : jamais chargé). Un lieu →
-// { modell1222: le contrat rempli (lesen/innen/modell1222/_vertrag.js), ort1222: son nom et ses voisins, gestern1222: la vue d'hier } ;
-// null = ce lieu n'a pas de bâtiment, ou rien n'est lisible : l'intérieur d'hier. LECTURE SEULE. L'Einsatzleitung a ses propres lectures.
+// C2-PS-INTERIEURS-3 · 22.12.2026 — L'HÔTE des bâtiments dessinés (clé planspiel:innen_modell_1222, AUS : jamais chargé). Le modèle d'un lieu
+// (celui d'aujourd'hui, entier) → le même avec `modell1222` (le contrat, lesen/innen/modell1222/_vertrag.js) et, dedans, `ort` : la clé du
+// lieu, son nom, ses voisins. L'Einsatzleitung a ses propres lectures ; les autres lieux ont déjà reçu leur bâtiment de innenW1/W2/W3Modell1222.
+// Pas de bâtiment, ou rien de lisible : le modèle reçu lui-même, donc l'intérieur d'hier. LECTURE SEULE.
 import { einsatzleitungModell } from "../lesen/innen/modell1222/einsatzleitung.js";
-import { nachbarn, ortSchluessel } from "../lesen/innen/modell1222/register.js";
+import { ortVon } from "../lesen/innen/modell1222/uebernehmen.js";
 import { einsatzModellLesen } from "./innenModellEinsatz1222.js";
 
-export async function modell1222Lesen(e, quellen, opt) {
-  if (e.domaene !== "profil" || e.ziel !== "einsatzleiter" || !opt.rechte.includes("plan")) return null;
-  const m = einsatzleitungModell(await einsatzModellLesen(quellen, opt)); if (!m) return null;
-  return { modell1222: m, ort1222: { schluessel: ortSchluessel(e.domaene, e.ziel), titel: "Einsatzleitung", ...nachbarn(e.domaene, e.ziel) }, gestern1222: e.domaene };
+export async function modell1222Fertig(e, modell, quellen, opt) {
+  let M = modell.modell1222 || null;
+  if (!M && e.domaene === "profil" && e.ziel === "einsatzleiter" && opt.rechte.includes("plan")) { M = einsatzleitungModell(await einsatzModellLesen(quellen, opt)); if (M) M = { ...M, titel: "Einsatzleitung" }; }
+  if (!M || M.verweigert) return modell;
+  return { ...modell, modell1222: { ...M, kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel) } };
 }

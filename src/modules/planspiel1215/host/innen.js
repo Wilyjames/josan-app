@@ -15,7 +15,7 @@
 //     Stammdaten ; jamais de paie, de motif d'absence, ni de ville pour un Mitarbeiter.
 //  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie — sauf, clé planspiel:innen_quellen_1218 AN, les lectures d'écran de innenQuellenJe.js à l'ouverture d'un intérieur.
 // ============================================================
-import { innenModellAn, INNEN_MODELL_DOMAENE, ohneGebaeude } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INTERIEURS-3 1222
+import { innenModellAn, ohneGebaeude } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INTERIEURS-3 1222
 import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { innenKwAn } from "../lesen/innen/_kw.js"; import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";   // C2-NICHT-GELESEN P1 (fix:planspiel_innen_kw_1221 AUS : rien)
@@ -262,11 +262,10 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   }
   // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
   modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an });
-  // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment dessiné, EN PLUS du modèle d'hier (que la vue garde
-  // sous « Alle bisherigen Angaben ») ; pas de bâtiment pour ce lieu ou lecture illisible → l'intérieur d'hier
+  // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment de l'Einsatzleitung, et pour chaque bâtiment son nom et
+  // ses voisins ; le modèle d'hier reste entier (la vue le garde sous « Alle bisherigen Angaben »). Lecture illisible : l'intérieur d'hier
   if (modell.verweigert !== true && innenModellAn(an)) {
-    let m; try { m = await (await import("./innenModell1222.js")).modell1222Lesen(e, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, ...(jeLaden === innenQuellenJe ? {} : { jeLaden }) }); } catch { m = null; }
-    if (m) return { art: "innen", domaene: INNEN_MODELL_DOMAENE, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: { ...modell, ...m } };
+    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, ...(jeLaden === innenQuellenJe ? {} : { jeLaden }) }); } catch { /* l'intérieur d'hier */ }
   }
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }

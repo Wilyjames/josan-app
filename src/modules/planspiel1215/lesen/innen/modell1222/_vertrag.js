@@ -13,7 +13,7 @@
 export const ARTEN = Object.freeze({ person: ["Person", "Personen"], schicht: ["Schicht", "Schichten"], baustelle: ["Baustelle", "Baustellen"], fahrzeug: ["Fahrzeug", "Fahrzeuge"], bett: ["Unterkunft", "Unterkünfte"], material: ["Material", "Materialien"],
   beleg: ["Beleg", "Belege"], dokument: ["Dokument", "Dokumente"], antrag: ["Antrag", "Anträge"], nachricht: ["Nachricht", "Nachrichten"], rechnung: ["Rechnung", "Rechnungen"], signal: ["Signal", "Signale"], pruefung: ["Prüfung", "Prüfungen"], projekt: ["Projekt", "Projekte"] });
 export const ZUSTAENDE = Object.freeze(["blockiert", "offen", "ohne", "ok"]);
-export const MOEBEL = Object.freeze(["tafel", "buero", "telefon", "hof", "gleis", "akten", "betten", "regal", "bank", "schalter"]);
+export const MOEBEL = Object.freeze(["tafel", "buero", "telefon", "hof", "gleis", "akten", "betten", "regal", "bank", "schalter", "runde", "tresor", "fach", "pult"]);
 export const ZUSTAND_WORT = Object.freeze({ blockiert: "kommt nicht weiter", offen: "noch offen", ohne: "ohne Stand", ok: "in Ordnung" });
 export const zahlWort = (n, art) => { const w = ARTEN[art] || ["Eintrag", "Einträge"]; return `${n.toLocaleString("de-DE")} ${n === 1 ? w[0] : w[1]}`; };
 const NACH_ART = { schicht: "gleis", baustelle: "gleis", fahrzeug: "hof", bett: "betten", material: "regal", person: "bank", nachricht: "telefon", signal: "tafel", projekt: "tafel", antrag: "schalter" };
@@ -52,6 +52,8 @@ export function raeumeVon(m) {
       zu: objekte.some((o) => o.zustand === "blockiert") };
   });
 }
+/** La deuxième ligne d'une pièce : son étape et le nombre d'objets ; vide : pourquoi. */
+export const zeileText = (r) => (r.schritt ? `${r.schritt}: ${r.objekte.length ? r.objekte.length.toLocaleString("de-DE") : r.leer || "gerade leer"}` : inhaltText(r));
 /** « 7 Schichten, 2 Fahrzeuge » ; vide : pourquoi. */
 export const inhaltText = (r) => (r.objekte.length ? Object.entries(r.je).map(([a, n]) => zahlWort(n, a)).join(", ") : r.leer || "gerade leer");
 export const nichtGelesenText = (m) => (m.nichtGelesen || []).map((x) => (typeof x === "string" ? x : x && x.name)).filter(Boolean);

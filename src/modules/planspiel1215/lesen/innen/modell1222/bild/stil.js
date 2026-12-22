@@ -82,6 +82,8 @@ button.el-geste{width:100%;cursor:pointer}
 .el [data-oid][aria-pressed=true]{border-color:var(--el-cy);box-shadow:0 0 0 .125rem var(--el-cy);z-index:4}
 .el[data-klein] .gb-schild{padding:.125rem .375rem}.el[data-klein] .gb-schild b{display:none}.el[data-klein] .gb-schild span{color:transparent;max-width:1rem}.el[data-klein] .gb-schild i{margin:0;font-size:var(--fs-xs,.75rem)}.el[data-klein] .gb-gruppe b{display:block}
 .el[data-klein] .gb-raum span{display:none}.el[data-klein] .gb-raum b{font-size:var(--fs-xs,.75rem)}.el[data-klein] .gb-tor small{display:none}
+.el .gb-inhalte li{padding:.3125rem 0;border-top:1px solid var(--ps-rand,#1D3549)}.el .gb-inhalte b{font-weight:600}.el .gb-inhalte li>span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
+.el .gb-inhalte a{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;font-weight:600;text-decoration:none;color:var(--tinte,#F2F7FA)}
 .el .gb-weglein li{position:relative;padding:0 0 .5rem 1.5rem}
 .el .gb-weglein li::before{content:"";position:absolute;left:.375rem;top:.5rem;bottom:-.5rem;width:.1875rem;background:var(--el-rand)}.el .gb-weglein li:last-child::before{display:none}
 .el .gb-weglein li::after{content:"";position:absolute;left:0;top:.1875rem;width:.9375rem;height:.9375rem;border-radius:50%;background:var(--ps-nacht,#08121B);border:.1875rem solid var(--el-leise)}
