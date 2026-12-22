@@ -106,6 +106,8 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+- `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
+  rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
   Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 
@@ -117,13 +119,24 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 ## Morceaux
 - `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
   aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
-- `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
-  rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `profile/` (C2-PLAN-PROFILE) : DANS les panneaux de la ville d'aujourd'hui (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*), rien n'y est retiré :
   les 15 boucles de profil, « Mein Zwilling », les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. LECTURE SEULE : une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+## Design (c2/plan-design-1222)
+
+**Clé** : `read_from["planspiel:plan_konzept_1222"] = "an"` — **livrée AUS** (absente). UNE clé pour tous les morceaux de
+`src/modules/planspiel1215/host/plan1222/<morceau>/` (contrat : docs/plan-1217/compte2/CONTRAT-PLAN-1222.md, sur le bus).
+
+**Retour / Rückweg** : « aus » ou absente → aucun morceau ne se pose, la ville d'avant à l'octet. Retrait complet : supprimer
+`host/plan1222/` et le branchement de `host/spaet.js`.
+
+**Empfehlung** : an, quand tous les morceaux du contrat sont posés et contrôlés.
+
+## Morceaux
+- `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
+  aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
 
 ## Einstellen (c2/plan-einstellen-1222)
 AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;

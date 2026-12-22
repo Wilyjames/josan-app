@@ -3,7 +3,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as D from "../index.js";
 import * as B from "../Bauteile.jsx";
-import { platzUnten, hoeheRem, raender, stadtAnpassen } from "../anpassen.js";
+import { platzUnten, hoeheRem, raender, naechstes, stadtAnpassen } from "../anpassen.js";
 import { ALTBAU_CSS } from "../altbau.css.js";
 import { JETONS_CSS, BAUTEILE_CSS } from "../bauteile.css.js";
 
@@ -11,6 +11,12 @@ const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice
 const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 describe("Plan 1222 · anpassen", () => {
+  it("doigt : le lieu le plus proche à portée, le plus petit à égalité, sinon rien", () => {
+    const ziele = [{ id: "gross", l: 0, r: 100, o: 0, u: 100 }, { id: "klein", l: 40, r: 60, o: 40, u: 60 }, { id: "bau", l: 200, r: 209, o: 50, u: 65 }];
+    expect([[50, 50], [212, 70], [230, 60], [10, 10]].map(([x, y]) => naechstes({ x, y, ziele }))).toEqual(["klein", "bau", null, "gross"]);
+    expect(naechstes({ x: 1, y: 1 })).toBe(null);
+  });
+
   it("bords : seul ce qui dépasse touche un bord ; sans mesure, aucun bord", () => {
     const R = raender({ breite: 390, hoehe: 500 }), trifft = (l, o, r, u) => R.some((d) => Math.min(r, d.r) - Math.max(l, d.l) > 0 && Math.min(u, d.u) - Math.max(o, d.o) > 0);
     expect([trifft(0, 0, 390, 500), trifft(100, 100, 180, 130), trifft(-5, 100, 60, 130), trifft(350, 100, 391, 130), trifft(100, -1, 180, 20), trifft(100, 490, 180, 501)]).toEqual([false, false, true, true, true, true]);
