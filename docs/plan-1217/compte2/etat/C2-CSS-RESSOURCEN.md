@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromium verts (18/18), bancs voisins (419 fichiers) UTC puis Berlin en cours — 22.12.2026 ~05:10Z
+en cours — P1 commitée et poussée (c2/css-ressourcen-p1-1222 @8e7f3cf9618), voisins UTC 5828/0 rouge, Berlin en cours ; P2 Unterkunft prête localement ($S/wt-p2), captures AN/AUS en cours — 22.12.2026 ~05:40Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -27,6 +27,10 @@ en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromiu
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
+- P1 : commit 8e7f3cf9618 sur c2/css-ressourcen-p1-1222 (poussée). PAS ENCORE PRÊT : attend voisins Berlin + lot_fini.
+- P2 : worktree $S/wt-p2, branche c2/css-ressourcen-p2-1222 (depuis P1), NON commitée : ressourcenCss1222.jsx (paquet unterkunft,
+  spalte "" = racine), docs/schalter/css-v2-unterkunft-1222.md, fichenIndex.json. Bancs purs 27/27. Build $S/dist-p2 (0 hôte réel).
+- Captures AN/AUS fuel+unterkunft (build dist-p2) → $S/c-an, $S/c-aus.
 - Worktree /home/user/josan-app, branche locale c2/css-ressourcen-p1-1222 (depuis a638160e5ba), NON commitée :
   src/lib/ressourcenCss1222.jsx (nouveau : PAKETE, regelnFuer, ressourcenStil), src/modules/gemeinsam/ZentraleBand.jsx
   (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
