@@ -13,6 +13,12 @@ import { PgRest } from "../r33/boot-bank/pgrest.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
 const flag = (n) => process.argv.includes("--" + n);
 const log = (s) => console.error(s);
+/** La personne qui tombe est-elle proposée comme SON remplaçant ? « … statt <elle> » dit qui est remplacé : ce n'est pas une proposition. */
+export const selbstErsatz = (t) => { const n = (/: (.+?) fällt aus\./.exec(t || "") || [])[1]; return !!n && String(t).split("Ersatz möglich: ").slice(1).some((x) => x.split(" · ")[0].split(`statt ${n}`).join("").includes(n)); };
+if (process.argv.includes("--selbsttest")) {
+  const f = "Fall 1 von 3: Enno S fällt aus. ", soll = [[f + "Ersatz möglich: Enno S (100 SI)", true], [f + "Ersatz möglich: Enno S statt Enno S (100 SI) · x", true], [f + "Ersatz möglich: Arvid B, Enno S", true], [f + "Ersatz möglich: Arvid B (offen) statt Enno S (100 SI) 0 von 1 richtig", false], [f + "es fehlt: 1 × 100 SI", false]];
+  const falsch = soll.filter(([t, w]) => selbstErsatz(t) !== w); log(falsch.length ? `SELBSTTEST ROUGE ${JSON.stringify(falsch)}` : "SELBSTTEST VERT 5/5"); process.exit(falsch.length ? 1 : 0);
+}
 const WURZEL = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const KARTE_TSV = arg("karte", ""); if (!KARTE_TSV) { log("--karte <CLES-PROD….tsv> manque"); process.exit(2); }
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-karte-fragen-dist")));
@@ -115,7 +121,7 @@ for (const an of [false, true]) {
   await karte(an);
   const R = await Promise.all((an ? BREITEN : BREITEN.slice(0, 1)).map((b) => sitzung(arg("rolle", "chefin"), b, an).then((r) => [b, r], (e) => [b, { griff: "erreur : " + String(e).slice(0, 300) }])));
   for (const [b, r] of R) {
-    const O = r.O || {}, gut = r.griff === "ok" && O.wenn && (an ? /Fall 1 von/.test(O.fall) && O.n > 0 && O.nachWechsel === O.n && / von \d+ richtig/.test(O.loesung) && O.ende === O.start && ![O.loesung, O.weiter].some((t) => { const n = (/: (.+?) fällt aus\./.exec(t || "") || [])[1]; return n && new RegExp(`Ersatz möglich: [^·]*${n}`).test(t); }) && !(r.schreiben || []).some((x) => !/praesenz|\/rpc\//.test(x)) : O.start === null);
+    const O = r.O || {}, gut = r.griff === "ok" && O.wenn && (an ? /Fall 1 von/.test(O.fall) && O.n > 0 && O.nachWechsel === O.n && / von \d+ richtig/.test(O.loesung) && O.ende === O.start && ![O.loesung, O.weiter].some(selbstErsatz) && !(r.schreiben || []).some((x) => !/praesenz|\/rpc\//.test(x)) : O.start === null);
     if (!gut) rot += 1;
     log(`${b} · ${an ? "AN" : "AUS"} : ${gut ? "VERT" : "ROUGE"} · ${r.griff} · écritures hors rpc ${JSON.stringify([...new Set((r.schreiben || []).filter((x) => !/\/rpc\//.test(x)))])} · console ${JSON.stringify(r.konsole)}`); log(JSON.stringify(O, null, 1));
   }
