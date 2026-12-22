@@ -892,3 +892,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T06:36Z	c2/nicht-gelesen-p5-1221	6006e36c92	COORD2	C2	CONTROLE-OK	20261219506321_n3_prognose_ist_ist_felder.sql	fix:v2_zeit_fakten_echt_1221	base 82e1cc1b6d (2 commits)
 2026-12-22T06:38Z	c2/gardes-retrait4-q13-1222	be9f1dc698	COORD2	C2	CONTROLE-OK	-	-	base 96f4924f75 (1 commits)
 2026-12-22T06:43Z	c2/css-ressourcen-p4b-1222	65889f6fc7	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	fix:datum_jjjj_1222	base dbfa2a166c (3 commits)
+2026-12-22T07:20Z	c2/vitesse-serveur-p4-1222	60cf984aa6	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261222122000_perf_zwilling_regler_lesen_1222.sql,20261222123000_perf_plan_wochen_lesen_1222.sql,20261222124000_perf_zwilling_autonomie_lesen_1222.sql	perf:plan_wochen_lesen_1222,perf:zwilling_autonomie_lesen_1222,perf:zwilling_regler_lesen_1222	base dbfa2a166c (3 commits)
