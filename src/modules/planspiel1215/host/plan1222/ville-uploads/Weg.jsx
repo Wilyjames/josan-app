@@ -84,13 +84,16 @@ export function WegBild({ modell: M, name }) {
   );
 }
 
+/** Ce qui vient de bouger, avec l'heure de cette lecture (heure allemande). */
+const gesagt = (alt, m, ort) => { const H = haus(ort), t = H && neuAngekommen(alt, m, H.wege); return t ? `${new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })} Uhr · ${t}` : null; };
+
 /** Le pied : lit les pièces du bâtiment à l'ouverture, les dessine, et les relit quand une d'elles arrive (hoeren.js), sans vider l'écran. */
 export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = null, profil = null, heute = null, stand = 0, lesen = belegeHausLesen, hoeren = belegeHoeren }) {
   const [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
   const da = gelesen && gelesen.fuer === stempel ? gelesen : null, M = da ? da.modell : null;
   useEffect(() => {
     let lebt = true;
-    const setzen = (m) => { if (lebt) setGelesen((alt) => { const vor = alt && alt.fuer === stempel ? alt : null; return { fuer: stempel, modell: m || false, neu: (haus(ort) && neuAngekommen(vor && vor.modell, m, haus(ort).wege)) || (vor && vor.neu) || null }; }); };
+    const setzen = (m) => { if (lebt) setGelesen((alt) => { const vor = alt && alt.fuer === stempel ? alt : null; return { fuer: stempel, modell: m || false, neu: gesagt(vor && vor.modell, m, ort) || (vor && vor.neu) || null }; }); };
     Promise.resolve().then(() => lesen(ort, { profil, heute, baustelle, weeks })).then(setzen, () => setzen(null));
     return () => { lebt = false; };
   }, [stempel, stand, runde]);   // eslint-disable-line react-hooks/exhaustive-deps
