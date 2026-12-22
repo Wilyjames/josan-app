@@ -13,6 +13,7 @@ import { innenSperren1220 } from "./innenSperrenLesen1220.js";
 import { innenQuellenJe } from "./innenQuellenJe.js";
 import { tankanfragenFlach } from "./innenQuellen1220.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
+import { schichtIdentitaet } from "./innenSchichtIdentitaet1222.js";   // C2-LUECKEN-A 1222 (concept 5.4)
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import { isoTag } from "../lesen/innen/_innen.js";
 
@@ -59,7 +60,8 @@ export async function einsatzModellLesen(basis, { profil = null, heute = null, k
   let E; try { E = P ? einsaetzeAus(woche, P) : null; } catch { E = null; }
   if (woche && !E) return null;   // les règles de l'app n'ont pas répondu : jamais une semaine « vide » à la place
   let mat; try { mat = materialAusWeeks(q.weeks, { baustellen: q.baustellen }); } catch { mat = null; }
+  const identitaet = await schichtIdentitaet(woche, { weeks: q.weeks, projekte: q.projekteZeichen, rechte });
   const U = istObj(fu.uebersicht) ? fu.uebersicht : null;
-  return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
+  return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), identitaet, sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
     fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, kw, rechte });
 }

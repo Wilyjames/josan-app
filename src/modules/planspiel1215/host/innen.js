@@ -30,6 +30,7 @@ import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuel
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
 import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
 import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
+import { projekteZeichen } from "./innenSchichtIdentitaet1222.js";   // C2-LUECKEN-A 1222
 import { innenReal1220 } from "./innenReal1220.js";   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { innenW2Modell1222 } from "./innenW2Modell1222.js";   // C2-PS-INNEN-W2 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien chargé)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
@@ -189,6 +190,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
   if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) out.lnState = x.leitstand.lnState;   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
+  if (innenModellAn(an) && x.leitstand && Array.isArray(x.leitstand.projekte)) out.projekteZeichen = projekteZeichen(x.leitstand.projekte);   // C2-LUECKEN-A 1222 : quel projet réclame une Schicht (AUS : champ absent)
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
   const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
     projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement

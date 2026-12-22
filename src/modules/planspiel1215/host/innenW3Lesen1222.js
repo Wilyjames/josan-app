@@ -20,7 +20,7 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten"], finanzen: ["rechnreg", "ergebnisse"], kommunikation: ["post"], verwaltung: ["verwaltung", "personen"],
+  antraege: ["antraege", "abwesenheiten"], finanzen: ["rechnreg", "ergebnisse"], kommunikation: ["post", "meldungen"], verwaltung: ["verwaltung", "personen"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
