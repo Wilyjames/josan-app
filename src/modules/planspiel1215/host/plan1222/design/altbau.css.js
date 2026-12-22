@@ -228,6 +228,11 @@ ${ZL} .pl-kopf::after{height:0}
 ${ZL} .pl-kopf .pl-seit-platz{flex:0 0 13.5rem}
 ${ZL} .pl-kopf:has(.ps-seit [aria-expanded="true"]) .pl-seit-platz{flex:0 0 24rem}
 }
+/* très large : les outils tiennent dans la ligne même */
+@container (min-width:84rem){
+${ZL}:not(:has(.psz-sicht>*)) .pl-kopf::after{order:7}
+${ZL}:not(:has(.psz-sicht>*)) .pl-kopf .pl-werk{order:6;margin:0 0 0 auto;border-width:0 0 0 1px;border-radius:0;background:none}
+}
 @container (min-width:64rem){${ZL} .psz-sicht{order:4;flex:0 0 auto;margin-left:auto;padding:0}}`;
 
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
