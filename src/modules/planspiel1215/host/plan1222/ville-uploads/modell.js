@@ -4,7 +4,7 @@
 //  Une pièce déposée se tient là où elle ATTEND : au guichet tant qu'elle n'est rattachée à rien, à la table de contrôle tant que personne
 //  n'a décidé. L'étape atteinte vient du moteur de l'app (par sa porte belegSicht, concept:v2_beleg_stand_1220) ; il ne saute aucune étape.
 //  Peu de pièces d'un chemin : une à une. Beaucoup : un paquet avec son nombre. Jamais de nom de personne, ni montant, ni nom de fichier.
-//  stueck = { id, weg, am, zugeordnet: true|false|null, geprueft: true|false|null, angenommen: true|null, an?: "Baustelle …", geraet? }
+//  stueck = { id, weg, am, zugeordnet: true|false|null, geprueft: true|false|null, angenommen: true|null, an?: "Baustelle …", geraet?, korrektur?: refus d'avant cette pièce (l'app les compte) }
 //  gelesen = { <weg>: [stueck] | null (nicht gelesen) } ; un chemin absent de la carte : l'app ne sait pas le compter.
 // ============================================================
 import { belegSicht } from "../../../../v2/ansicht/ressourcen/belegSicht.js";
@@ -45,6 +45,7 @@ export function lageVon(w, s) {
     : { raum: "ablage", zustand: "ok", kurz: "Geprüft", grund: "Geprüft. Mehr Schritte hat dieser Beleg in der App nicht.", fehlt: null, wer: null };
   // zugeordnet : quelqu'un doit-il décider ? sinon la pièce est au bout de son chemin
   if (hat("p") || hat("a")) return s.geprueft === undefined ? { raum: "zuordnung", zustand: "ohne", kurz: "Prüfstand nicht gelesen", grund: "Zugeordnet, Prüfstand nicht gelesen", fehlt: null, wer: null }
+    : s.korrektur > 0 ? { raum: "zuordnung", zustand: "offen", kurz: "Neu nach Ablehnung", grund: `Neue Datei nach ${s.korrektur === 1 ? "1 Ablehnung" : `${zahl(s.korrektur)} Ablehnungen`}, Prüfung fehlt`, fehlt: "Prüfung", wer: pruefer }
     : { raum: "zuordnung", zustand: "offen", kurz: "Prüfung fehlt", grund: "Zugeordnet, Prüfung fehlt", fehlt: "Prüfung", wer: pruefer };
   return { raum: "ablage", zustand: "ok", kurz: "Abgelegt", grund: pruefer ? "Abgelegt. Die App hält für diese Datei kein eigenes Prüfergebnis fest." : "Abgelegt. Niemand prüft diese Datei in der App.", fehlt: null, wer: null };
 }

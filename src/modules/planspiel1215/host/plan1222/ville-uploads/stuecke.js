@@ -38,7 +38,7 @@ const lnStuecke = (q, buero) => {
   const je = new Map(), plan = planBau(q.weeks);
   for (const [key, r] of Object.entries(istObj(q.ln) ? q.ln : {})) {
     if (!istObj(r) || !hatId(r.fileId) || (txt(r.quelle) === "ln_manager") !== buero || je.has(txt(r.fileId))) continue;
-    je.set(txt(r.fileId), S(key, r.ts, { ...urteil(r.st, ["geprueft", "akzeptiert", "whatsapp", "excel"], ["abgelehnt"]), ...bau(r.baustelle || plan(key)) }));
+    je.set(txt(r.fileId), S(key, r.ts, { ...urteil(r.st, ["geprueft", "akzeptiert", "whatsapp", "excel"], ["abgelehnt"]), ...bau(r.baustelle || plan(key)), korrektur: Number(r.anzahlAblehnungen) || 0 }));
   }
   return [...je.values()];
 };
