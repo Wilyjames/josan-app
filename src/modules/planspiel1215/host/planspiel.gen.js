@@ -17993,14 +17993,14 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const B = r.baustelle;
     if (!B || !B.gelesen) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ng">Wochenplan: ${NG}.</p>${wo}`;
     if (!B.zeilen.length) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="voll">Kein offener Posten auf dieser Baustelle in dieser KW.</p>${wo}`;
-    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen == null ? `offene Posten: ${NG}` : `${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}`}${B.luecken ? ` · ${B.luecken} nicht gedeckt` : " · alle deckbar"}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
+    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen == null ? `offene Posten: ${NG}` : `${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}`}${B.luecken ? ` · ${B.fehlen > 0 ? `${B.fehlen} Posten` : B.luecken} nicht gedeckt` : B.unklar ? "" : " · alle deckbar"}${B.unklar ? ` · ${B.unklar} nicht beurteilbar` : ""}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
   }
   function machbarkeitKurz(w) {
     const m = MB(); if (!m) return "";
     const r = m.fuer(w.montag);
     if (r.stand !== "ok" || !r.kurz || !r.kurz.gelesen) return `<p class="pl-hinweis" data-bau-machbarkeit-kw="${esc(r.stand)}">Machbarkeit dieser KW: ${esc(MB_STAND[r.stand] || NG)}.</p>`;
     const k = r.kurz;
-    return `<p class="pl-satz" data-bau-machbarkeit-kw="ok">${esc(`Machbarkeit dieser KW: ${k.posten} ${k.posten === 1 ? "offener Posten" : "offene Posten"}, ${k.luecken ? `${k.luecken} nicht gedeckt auf ${k.baustellenMitLuecke} ${k.baustellenMitLuecke === 1 ? "Baustelle" : "Baustellen"}` : "alle deckbar"} (wie in ${m.wo}).`)}</p>`;
+    return `<p class="pl-satz" data-bau-machbarkeit-kw="ok">${esc(`Machbarkeit dieser KW: ${k.posten} ${k.posten === 1 ? "offener Posten" : "offene Posten"}, ${k.luecken ? `${k.fehlen > 0 ? `${k.fehlen} Posten` : k.luecken} nicht gedeckt auf ${k.baustellenMitLuecke} ${k.baustellenMitLuecke === 1 ? "Baustelle" : "Baustellen"}` : k.unklar ? "" : "alle deckbar"}${k.unklar ? `${k.luecken ? ", " : ""}${k.unklar} nicht beurteilbar` : ""} (wie in ${m.wo}).`)}</p>`;
   }
   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la Baustelle a son univers (lesenInnenBaustelle, la règle des noms
   // namenRegel) — la fiche n'en recopie pas les personnes, elle y mène. AUS : PL_APP.innen n'existe pas, « Wer arbeitet hier » reste.
