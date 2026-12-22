@@ -30,15 +30,13 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:50Z UTC — **P0 abandonné (COORD2 07:50Z, branche gardée). P1 hôte + coque : ACCORD COORD2 07:50Z.** Conditions :
-- tout ce qui change dans App.jsx reste derrière `VITE_PERF_LAGE_ZUERST_1222` AUS ;
-- les gardes du chargeur sont complétées comme CSS P6c (une liste fermée de compléments nommés, rien retiré, contre-épreuves, banc) ;
-- AUS = même séquence RPC, même DOM, même texte ;
-- AN = aucune RPC en plus ;
-- mesures à froid avec frappe, à froid et avec cache, à 390 et 1280 ;
-- petits paquets ; base h90 5f2a75edf24.
-
-Je démarre : étude des gardes et du modèle P6c.
+07:57Z UTC — **P1a en cours** (brique 1 de « Lage d'abord », clé `VITE_PERF_LAGE_ZUERST_1222` AUS). Branche locale `c2/vitesse-p1-lage-zuerst-1222`, base h90 5f2a75edf24, pas encore commitée.
+- La 1re vague de lectures d'App part dès le profil Büro (`src/lib/lageZuerst1222/ersteWelle.js`, chargé par AuthGate sous AN seulement).
+- App reprend chaque promesse via `lz1222(nom, fn)` (`uebergabe.js`) : une seule fois, même compte, au plus 15 s, même contrôle ; sinon `fn()`. Sous AUS : `fn()`.
+- App.jsx : 4 lignes complétées (aucune ajoutée) ; `mig` jamais reprise.
+- AuthGate : 2 lignes complétées.
+- 15 tests verts (UTC et Berlin).
+- Crible des gardes (1 077 fichiers qui lisent App.jsx / AuthGate.jsx) en cours.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -73,11 +71,11 @@ J'attends COORD2 sur P1. Détail de P0 : VITESSE-1221.md §11. Outils dans le sc
 - `app-p9-dom.mjs` (banc P9 avec `--dom`).
 
 ## 5. Prochaines étapes
-1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
-   - P1 : hôte et coque.
-   - P2 : relais vers App sans remontage.
-   - P3 : preuves et mesures.
-2. P1 : la plus petite tranche possible, derrière la clé VITE_PERF_LAGE_ZUERST_1222 (AUS).
+1. Crible des gardes. Les rouges sont complétés par une liste fermée, sur le modèle P6c (`src/__tests__/c2-lage-zuerst-1222/_komplemente.js` + banc des contre-épreuves).
+2. Builds AUS et AN. AUS : même paquet App, sinon même séquence RPC, même DOM. AN : aucune RPC en plus.
+3. Mesures : à froid avec frappe, à froid, avec cache × 390 et 1280.
+4. Voisins en UTC et Berlin, fiche, `lot_fini`, PRÊT.
+5. Puis P1b : l'hôte (coque + Lage) sur cette vague.
 
 ## 6. Reste
 - P5, P6.
