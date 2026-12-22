@@ -29,10 +29,19 @@ const norm = (s) => txt(s).toLowerCase().replace(/\s+/g, " ");
 /** Les pas de l'Ablauf « Krise · bis zum Ergebnis », dans l'ordre ; `ablauf`/`geste` = le catalogue réel (null : aucun geste). */
 export const SCHRITTE = Object.freeze([
   Object.freeze({ key: "zuordnen", titel: "Rechnung der Baustelle zuordnen", ablauf: "D2.ln.rechnungBestaetigen", geste: "ln.rechnungBestaetigenMitPlan" }),
-  Object.freeze({ key: "verfolgen", titel: "Rechnung verfolgen: offen, überfällig", ablauf: "D1.app.manuelleRechnung", geste: "app.manuelleRechnungBezahltUmschalten" }),
+  Object.freeze({ key: "verfolgen", titel: "Rechnung verfolgen: offen, überfällig", ablauf: "D1.app.manuelleRechnung", geste: "app.manuelleRechnungBezahltUmschalten", warum: "Bezahlt oder offen setzt nur ein Mensch, im geöffneten Rechnungsfenster." }),
   Object.freeze({ key: "storno", titel: "Storno: Rechnung aus dem Kreis", ablauf: null, geste: null }),
-  Object.freeze({ key: "zahlung", titel: "Zahlungseingang erfassen", ablauf: "D2.ln.zahlungseingang", geste: "ln.zahlungseingangSetzen" }),
+  Object.freeze({ key: "zahlung", titel: "Zahlungseingang erfassen", ablauf: "D2.ln.zahlungseingang", geste: "ln.zahlungseingangSetzen", warum: "Ob das Geld da ist, weiß nur, wer das Konto sieht." }),
 ]);
+
+/** La date d'une lecture, à l'heure de Berlin (« 22.12.2026, 05:00 Uhr ») ; un texte déjà écrit reste ; vide → « nicht gelesen ». */
+const UHR = (() => { try { return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return null; } })();
+export function standText(v) {
+  const s = txt(v); if (!s) return NICHT_GELESEN;
+  const tag = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (tag) return `${tag[3]}.${tag[2]}.${tag[1]}`;
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+  const d = new Date(s); return UHR && !Number.isNaN(d.getTime()) ? `${UHR.format(d)} Uhr` : NICHT_GELESEN;
+}
 
 const WER = Object.freeze({
   4: "Josan macht es selbst, du kannst widersprechen.",
@@ -58,7 +67,7 @@ export function stufeFuer(gen, schritt) {
   const { deckel, grund } = deckelVon(gen, schritt.ablauf, schritt.geste);
   if (deckel == null) return { gewuenscht: GEWUENSCHT, wirksam: null, stufeName: NICHT_GELESEN, wer: `Stufe: ${NICHT_GELESEN} (Katalog).`, grund: "" };
   const w = Math.max(0, Math.min(GEWUENSCHT, deckel, STUFE_HART));
-  return { gewuenscht: GEWUENSCHT, wirksam: w, stufeName: STUFE_NAME[w] || String(w), wer: WER[w] || "", grund: w < GEWUENSCHT ? grund : "" };
+  return { gewuenscht: GEWUENSCHT, wirksam: w, stufeName: STUFE_NAME[w] || String(w), wer: WER[w] || "", grund: w < GEWUENSCHT ? grund : "", warum: w < GEWUENSCHT ? schritt.warum || "" : "" };
 }
 
 /**
@@ -93,7 +102,7 @@ export function finanzende({ rechnreg = null, baustellen = [], gen = null, recht
   const ergebnis = !n ? "Ergebnis: keine Rechnung zu diesen Baustellen im Register — die Krise hat finanziell noch kein Ergebnis."
     : abgeschlossen ? `Ergebnis: alle ${n} ${n === 1 ? "Rechnung ist" : "Rechnungen sind"} bezahlt oder storniert — das Ergebnis steht fest.`
       : `Ergebnis: ${summe.bezahlt} bezahlt, ${summe.offen} offen, ${summe.ueberfaellig} überfällig, ${summe.storniert} storniert${summe.unbekannt ? `, ${summe.unbekannt} ${NICHT_GELESEN}` : ""}. Bis alles bezahlt oder storniert ist, bleibt das Ergebnis eine Prognose.`;
-  return { gelesen: true, registerStand: txt(rechnreg.stand) || NICHT_GELESEN, rechnungen, summe, schritte, ergebnis, nichtGelesen: liste(lesen.nichtGelesen).filter((x) => /rechnreg/.test(JSON.stringify(x))) };
+  return { gelesen: true, registerStand: standText(rechnreg.stand), rechnungen, summe, schritte, ergebnis, nichtGelesen: liste(lesen.nichtGelesen).filter((x) => /rechnreg/.test(JSON.stringify(x))) };
 }
 
 /** Au geste seulement : le registre (lecture par sGet, aucune écriture), le catalogue des plafonds et les sichten du profil. */

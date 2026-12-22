@@ -3844,6 +3844,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:abwesenheit_einmal_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-abwesenheit-einmal-1222.md",
+   "migration": "20261222125300_perf_abwesenheit_einmal_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P7) : garde lue par 20261222125300_perf_abwesenheit_einmal_1222.sql (perf_abwesenheit_einmal_1222_an) ; buero_abwesend_am lit les périodes approuvées une fois par instruction. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:netz_schutz_wort_1222",
    "prod": null,
    "staging": null,
