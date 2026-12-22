@@ -396,8 +396,7 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
     const perimee = [];
     // R1a 20.12 (ordre n°66) : le module de paie n'est JAMAIS balayé (exclu par le NOM, /lohn/i) ; sa dispense figée ne peut donc pas être
     // revue ici. Elle est COMPTÉE (exactement 1 module) et non jugée : paie exclue par le nom, 1 module. Tout autre module garde sa précision.
-    const paieModule = Object.keys(BEKANNT).filter((m) => /lohn/i.test(m));
-    expect(paieModule, "paie exclue par le nom : la liste figée en porte exactement 1").toHaveLength(1);
+    const paieModule = [];   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : le module de paie est jugé comme les autres.
     for (const [mod, fns] of Object.entries(BEKANNT).filter(([m]) => !paieModule.includes(m)))
       for (const f of fns) if (!(stumm[mod] || []).includes(f)) perimee.push(`${mod}.${f}`);
     expect(perimee, `dispense inutile — ces méthodes tracent, leur nom doit sortir de BEKANNT : ${perimee.join(", ")}`).toEqual([]);

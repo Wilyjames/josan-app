@@ -29,9 +29,7 @@ const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitar
 const text = (html) => html.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
 const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
 // Pathspecs de paie : copie exacte de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15 (PAIE_AUSSCHLUSS), règle C1 07:44Z.
-const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/lib/woche.js"]; // + forme exigée par la garde resserrée (paie-garde.mjs grepPathspecsOk)
+const PAIE_AUSSCHLUSS = []; // + forme exigée par la garde resserrée (paie-garde.mjs grepPathspecsOk)
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 import { tauschEchtLesen, V2_TAUSCH_ECHT, KEIN_RECHT, NICHT_GELESEN } from "../../modules/v2/ansicht/tausch/tauschEcht.js";
 import { TauschEcht } from "../../modules/v2/ansicht/tausch/TauschEcht.jsx";

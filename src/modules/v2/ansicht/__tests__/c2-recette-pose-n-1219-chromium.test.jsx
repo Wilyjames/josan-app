@@ -29,7 +29,7 @@ import { NAMEN as KRISE_NAMEN } from "./_c2-recette-an-namen.js";
 
 // ── 1. La carte : TOUTES les clés c2 du compte 2 (fiches docs/schalter/*-1219.md) + prérequis ──────────────────────
 // A7 (compte 3) : pathspec de paie 12:06Z (noms seulement, aucune fiche lue) ; seules les fiches concept-/zwilling- (les fix-… n'ont pas cette forme)
-const C2_FICHEN = execSync("git ls-files -- docs/schalter ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**'", { encoding: "utf8" }).split("\n").filter((f) => /-1219\.md$/.test(f) && !/lohn/i.test(f) && /^docs\/schalter\/(concept|zwilling)-/.test(f));
+const C2_FICHEN = execSync("git ls-files -- docs/schalter", { encoding: "utf8" }).split("\n").filter((f) => /-1219\.md$/.test(f) && !/lohn/i.test(f) && /^docs\/schalter\/(concept|zwilling)-/.test(f));
 export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
   const n = f.replace(/^docs\/schalter\//, "").replace(/\.md$/, "");
   const m = n.match(/^(concept|zwilling)-(.+)$/);

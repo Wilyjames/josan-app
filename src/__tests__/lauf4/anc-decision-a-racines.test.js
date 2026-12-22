@@ -34,9 +34,7 @@ const lire = (f) => readFileSync(resolve(process.cwd(), f), "utf8");
 
 describe("ANC · décision A : aucune racine d'écran posée par le lot", () => {
   // C3 K-BANCS-ATTRAPE 19.12 : un fichier de PAIE (par son NOM) n'est jamais lu — son cas est NON PROUVÉ, déclaré au rapport.
-  it("paie : un seul cas écarté par le nom (lohn-verlauf-exports), aucun autre", () => {
-    expect(CAS.filter((c) => istPaieName(c.datei)).map((c) => c.anker)).toEqual(["lohn-verlauf-exports"]);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : sa contre-épreuve (« un seul cas écarté par le nom ») supprimée ; tous les cas sont lus.
   for (const c of CAS.filter((x) => !istPaieName(x.datei))) {
     it(`${c.anker} : ${c.fois} fois dans ${c.datei.split("/").pop()}`, () => {
       const n = lire(c.datei).split(`data-anker="${c.anker}"`).length - 1;
