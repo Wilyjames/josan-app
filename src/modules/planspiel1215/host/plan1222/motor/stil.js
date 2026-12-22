@@ -5,7 +5,7 @@ export const MOTOR_CSS = `
 .ps-motor :is(h3,h4,h5,p,ul,ol){margin:0;padding:0}.ps-motor :is(ul,ol){list-style:none}
 .ps-motor h3{font-size:var(--fs-lg,1.125rem)}.ps-motor h4{font-size:var(--fs-md,1rem)}.ps-motor h5{font-size:var(--fs-sm,.875rem);margin:.75rem 0 .375rem;color:var(--tx-body,#B9CEDC)}
 .ps-motor .pm-kopf{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin:0 0 .75rem}
-.ps-motor .pm-gitter{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.ps-motor .pm-gitter{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:.75rem}
 .ps-motor .pm-teil{min-width:0;background:var(--ps-nacht2,#0B1722);border:1px solid #1C3345;border-radius:.75rem;padding:1rem}
 .ps-motor .pm-satz{margin:.25rem 0 .5rem}
 .ps-motor .pm-unter,.ps-motor .pm-leer{color:var(--tx-body,#B9CEDC);overflow-wrap:anywhere}
