@@ -47,14 +47,15 @@ function kandidatenAus(slot) {
 }
 
 /** « Person in Regel » : ce que le moteur dit des personnes INSCRITES, poste par poste. */
-function personRegel(team, slots, quellen) {
+/** `zugesagt` : qui a confirmé CETTE Schicht — une disponibilité non déclarée n'est alors plus une question. */
+function personRegel(team, slots, quellen, zugesagt = new Set()) {
   if (!team.length) return ohne("niemand eingeteilt");
   let rot = [], offen = [], gesehen = 0;
   for (const z of team) {
     const slot = slots.find((s) => s.funktion === z.rolle), k = slot && liste(slot.kandidaten).find((x) => x.ressourceId === z.ressourceId);
     if (!k) continue;
     gesehen += 1;
-    for (const c of liste(k.gruende)) { if (STILL.has(c)) continue; const w = GRUND_WORT[c] || ["offen", "bitte klären"]; (w[0] === "rot" ? rot : offen).push(w[1]); }
+    for (const c of liste(k.gruende)) { if (STILL.has(c) || (c === "VERFUEGBARKEIT_OFFEN" && zugesagt.has(String(z.ressourceId)))) continue; const w = GRUND_WORT[c] || ["offen", "bitte klären"]; (w[0] === "rot" ? rot : offen).push(w[1]); }
   }
   const sagen = (l) => [...new Set(l)].join(", ");
   if (rot.length) return { zustand: "rot", text: sagen(rot) };
@@ -176,6 +177,12 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
       }
       for (const z of frei) posten.push({ funktion: txt(z.rolle), person: String(z.ressourceId), kandidaten: null });   // inscrit au-delà du besoin : montré, jamais perdu
     } else for (const x of eins) posten.push({ funktion: txt(x.e.funktion), person: x.stufen[2] ? txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}` : null, kandidaten: null });
+    // inscrit au plan mais plus compté (malade, absent) : le poste est vide ET on sait qui remplacer ; une fois par personne
+    const wessen = (x) => txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, da = new Set(posten.map((p) => p.person).filter(Boolean));
+    for (const x of eins) {
+      if (!txt(x.e.name) || /^(storniert|ausfall)/i.test(txt(x.e.wirk)) || da.has(wessen(x))) continue;   // une Schicht annulée n'a personne à remplacer
+      const p = posten.find((y) => !y.person && !y.fehlt && txt(y.funktion).split(/\s+/)[0] === txt(x.e.funktion).split(/\s+/)[0]); if (p) { p.fehlt = wessen(x); da.add(p.fehlt); }
+    }
     for (const x of eins) { const id = txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`; if (!personen.has(id)) personen.set(id, { id, name: nameVon(id, x.e.name) }); }
     for (const p of posten) if (p.person) { if (!personen.has(p.person)) personen.set(p.person, { id: p.person, name: nameVon(p.person) }); }
     for (const p of posten) for (const c of liste(p.kandidaten)) if (!personen.has(c.person)) personen.set(c.person, { id: c.person, name: nameVon(c.person), nurKandidat: true });
@@ -188,7 +195,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     for (const x of mat) if (!genutzteMat.has(x.id)) genutzteMat.set(x.id, x.name);
 
     const bed = {
-      person_regel: j ? personRegel(team, slots, E.quellen) : ng(),
+      person_regel: j ? personRegel(team, slots, E.quellen, new Set(eins.filter((x) => wegVon(x.e)[3] === "ja").map((x) => txt(x.e.maId)))) : ng(),
       einweisung: ng(), fahrt: ng(), kraftstoff: ng(), system: ng(),
       fahrzeug: ausDomaene(dom.fahrzeug, pr && pr.fahrzeug, fz.length ? anzahl(fz.length, "Fahrzeug zugeordnet", "Fahrzeuge zugeordnet") : "Fahrzeug möglich", rein),
       unterkunft: ausDomaene(dom.bett, pr && pr.bett, "Betten reichen", rein), material: ausDomaene(dom.material, pr && pr.material, "Material reicht", rein),
@@ -202,7 +209,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     const pk = g0 && g0.projekt != null ? String(g0.projekt) : eins.length ? projektId.get(eins[0].projekt) || `baustelle:${txt(eins[0].projekt) || baustelle}` : ortProjekt(baustelle);
     const e0 = eins.length ? eins[0].e : null, zeit = e0 && txt(e0.von) && txt(e0.bis) ? `${txt(e0.von)}–${txt(e0.bis)}` : null;
     schichten.push({ id: k, baustelle, projekt: pk || null, datum, von: seg ? seg.von : null, bis: seg ? seg.bis : null, zeit,
-      einsaetze: eins.map((x) => ({ id: String(x.e.id), funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e) })),
+      einsaetze: eins.map((x) => ({ id: String(x.e.id), person: txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, zelle: { weekTag: week.tag || x.e.weekTag, block: x.e.block, tag: x.e.tag, pi: x.e.pi }, funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e) })),
       posten, bedingungen: bed, fahrzeuge: fz, unterkuenfte: hs, material: mat.map(({ id, menge }) => ({ id, menge })), ln: lnVon(lnState, k, eins, datum, heute) });
   }
 
@@ -226,8 +233,9 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   const artikel = new Map(liste(M && M.artikel).map((a) => [txt(a.id), a]));
   const qualis = app && Array.isArray(app.qualis) ? app.qualis : null, tage = (iso) => Math.round((Date.parse(`${iso}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`)) / 864e5);
   const imEinsatz = new Set(schichten.flatMap((s) => s.posten.map((p) => p.person).filter(Boolean)));
+  const fenster = stand && stand.fenster && stand.fenster.bis ? stand.fenster : null;   // jusqu'à quel jour l'Ist de l'état commun compte
   return {
-    ...kopf,
+    ...kopf, istBis: fenster ? txt(fenster.bis) : null, istText: fenster ? txt(fenster.text) : null,
     gelesen: { ...gelesen0, projekte: projekteGelesen || standProjekt.size > 0, lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
     projekte, schichten, personen: [...personen.values()].map((p) => (p.nurKandidat && imEinsatz.has(p.id) ? { id: p.id, name: p.name } : p)),   // vue d'abord comme Ersatz, inscrite ailleurs : la même personne
     fahrzeuge: [...liste(F && F.fahrzeuge)].filter((f) => f && f.id != null).map((f) => { const e = f.eigenschaften || {}, st = txt(e.status); const z = e.sperre || st === "stillgelegt" ? ["rot", "gesperrt"] : st === "werkstatt" ? ["rot", "in der Werkstatt"] : ["ok", null];

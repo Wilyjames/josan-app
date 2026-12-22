@@ -37,6 +37,12 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   Frist, motif de blocage nommé), son retard en heures à son Glied ou sa Bedingung, la comparaison au modèle, les 10 Ketten et les
   liens startet / meldet / ergänzt. Où : en tête de l'onglet « Läuft » (l'existant reste dessous), dans l'intérieur
   d'un Ablauf, et sur les pastilles de la ville (couleur et motif ; un clic ouvre le Vorgang). Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
+- `dinge/` (C2-PLAN-DINGE) : la semaine des objets réels (projets, LV, Schichten, personnes, véhicules, logements, matériel, Nachweise, LN).
+  Où : question « Baustellen » (la liste d'hier reste dessous), fiche d'une Baustelle, d'une gare, d'une condition, d'un profil. Toucher une Schicht
+  ou une Baustelle allume ses gares, conditions, profils et conflits sur la carte. Remplacer une personne et les gestes de l'objet touché
+  passent par `hand/` : liste, Ja, puis le chemin existant de l'app. Sans Ja, rien n'est écrit. Une lecture ne ferme plus la fiche ouverte.
+- `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
+  Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 
 ## Empfehlung
 

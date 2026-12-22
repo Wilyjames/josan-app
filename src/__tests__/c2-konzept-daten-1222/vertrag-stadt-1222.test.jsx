@@ -18,7 +18,7 @@ import { WennEinsOptionen } from "../../modules/planspiel1215/host/WennEinsOptio
 import { weltStand, H, P, LESER } from "../../modules/planspiel1215/host/__tests__/_wennEinsWelt.js";
 import { rechnen as kernRechnen, EREIGNIS } from "../../modules/planspiel1215/host/plan1222/simkern/index.js";
 import { eingangAusApp } from "../../modules/planspiel1215/host/plan1222/simkern/eingang.js";
-import { VertragImProjekt, VertragTeil, LoseTeil, vertragTeilAn } from "../../modules/planspiel1215/host/plan1222/dinge/VertragTeil.jsx";
+import { VertragImProjekt, VertragTeil, LoseTeil, vertragTeilAn, zeileFuer } from "../../modules/planspiel1215/host/plan1222/dinge/VertragTeil.jsx";
 import { handPlan, handAusfuehren, handZurueck } from "../../modules/planspiel1215/host/plan1222/hand/index.js";
 import { falscheWelt } from "../../modules/planspiel1215/host/plan1222/hand/__tests__/_falsch.js";
 
@@ -103,6 +103,10 @@ describe("④ la fiche Projekt", () => {
     schalterLeserSetzen(() => ({ [K]: "an" }));
     expect(r(h(VertragImProjekt, { projekt, profil: "chefin" }))).toMatch(/Vertrag.*Stand der Lose/); expect(r(h(VertragImProjekt, { projekt, profil: "teamleiter" }))).not.toContain("Lose");
     expect(r(h(VertragImProjekt, { projekt: { id: "baustelle:x", ohneProjekt: true }, profil: "teamleiter" }))).toContain("ohne Projekt kein Vertrag");
+  });
+  it("un profil sans les projets : la Baustelle mène au projet, seulement s'il n'y en a qu'un", () => {
+    const l = [zeile("a", "Ost", "fest", 1), zeile("b", "Hafen", null, null), zeile("c", "Hafen", null, null)];
+    expect(zeileFuer(l, "a").projekt_kv_id).toBe("a"); expect(zeileFuer(l, "baustelle:Ost").projekt_kv_id).toBe("a"); for (const x of ["baustelle:Hafen", "baustelle:Nord", "x"]) expect(zeileFuer(l, x)).toBe(null); expect(zeileFuer(null, "a")).toBe(null);
   });
   it("avant la lecture : « wird gelesen », jamais « nicht hinterlegt »", () => { for (const t of [r(h(VertragTeil, { projektId: "p1", profil: "chefin", lesen: async () => null })), r(h(LoseTeil, { lesen: async () => null }))]) { expect(t).toContain("wird gelesen"); expect(t).not.toContain("nicht hinterlegt"); } });
 });

@@ -6,13 +6,17 @@
 //  Clé planspiel:konzept_auftrag_daten_1222 : AUS → rien n'est rendu ni lu, la fiche d'hier. Rien de saisi = « nicht hinterlegt » ;
 //  lecture refusée = « nicht gelesen ». Le Stand der Lose n'est lu que par la Geschäftsführung (la base le garde) : pas de bloc pour les autres.
 // ============================================================
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Knopf, Gesten, Liste, Zeile, Teil, Laden, Fehler } from "../design/Bauteile.jsx";
-import HandUebernehmen from "../hand/HandUebernehmen.jsx";
 import { AUFTRAGSARTEN, PRIORITAETEN, NICHT_HINTERLEGT, auftragAusZeile, auftragDatenAn, darfVertragsdaten } from "../../../../projekte/vertragsdaten.js";
+import { projekteFuerEinsatz } from "../../../../v2/ansicht/lage/auftragArt1222.js";
 import { auftragArtLesen } from "../../../../v2/anschluss/auftragLesen1222.js";
 import { losStandLesen, LOS_TEXT } from "../../pupitre/losStandLesen1222.js";
 import { NG } from "./_form.js";
+
+// la seule main qui écrit : chargée au moment d'un choix, jamais avant
+const HandLazy = lazy(() => import("../hand/HandUebernehmen.jsx"));
+const HandUebernehmen = (x) => <Suspense fallback={<Laden>Wird geöffnet …</Laden>}><HandLazy {...x} /></Suspense>;
 
 export const vertragTeilAn = auftragDatenAn;
 export const LOSE = Object.freeze(["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7"]);
@@ -32,13 +36,22 @@ const Wahl = ({ name, liste, an, onWahl, daten }) => (
   <div role="group" aria-label={name}><Gesten>{liste.map(([wert, text]) => <Knopf key={wert} aria-pressed={an === wert} onClick={() => { if (an !== wert) onWahl(wert); }} {...{ [daten]: wert }}>{an === wert ? "✓ " : ""}{text}</Knopf>)}</Gesten></div>
 );
 
+/** La ligne d'un projet. Un profil qui ne lit pas les projets de la ville y voit la Baustelle à la place (« baustelle:<nom> ») : son projet
+ *  se trouve par le nom de la Baustelle, comme dans l'app ; aucun ou plusieurs → null (jamais deviné). */
+export function zeileFuer(zeilen, projektId) {
+  const id = String(projektId), l = Array.isArray(zeilen) ? zeilen.filter(Boolean) : [], eins = l.find((x) => String(x.projekt_kv_id) === id);
+  if (eins || !id.startsWith("baustelle:")) return eins || null;
+  const g = projekteFuerEinsatz({ pnr: "", anr: "", baustelle: id.slice(10).trim().toLowerCase() }, l);
+  return g.length === 1 ? g[0] : null;
+}
+
 const zeilenLesen = async () => { const r = await auftragArtLesen(); return r && r.gelesen === true ? r.zeilen : null; };
 
 export function VertragTeil({ projektId, profil, lesen = zeilenLesen, porten = null }) {
   const [zeilen, neu] = useLesung(lesen), [hand, setHand] = useState(null);
   useEffect(() => { setHand(null); }, [projektId]);
-  const z = Array.isArray(zeilen) ? zeilen.find((x) => x && String(x.projekt_kv_id) === String(projektId)) || null : null, w = z ? auftragAusZeile(z) : null, darf = darfVertragsdaten(profil);
-  const stellen = (feld) => (wert) => setHand({ id: `${feld}|${wert}`, aktionen: [{ art: "projekt.auftrag", werte: { projektId: String(projektId), feld, wert } }] });
+  const z = zeileFuer(zeilen, projektId), w = z ? auftragAusZeile(z) : null, darf = darfVertragsdaten(profil);
+  const stellen = (feld) => (wert) => setHand({ id: `${feld}|${wert}`, aktionen: [{ art: "projekt.auftrag", werte: { projektId: String(z.projekt_kv_id), feld, wert } }] });
   return (
     <Teil titel="Vertrag"><div data-vertrag={zeilen === undefined ? "liest" : w ? "gelesen" : "nicht-gelesen"}>
       {zeilen === undefined ? <Laden>Vertrag wird gelesen …</Laden> : !w ? (

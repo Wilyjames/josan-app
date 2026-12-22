@@ -22,7 +22,7 @@ async function lauf(wo, o, was) {
   const s = await bank.sitzung({ skala: Number(arg("skala") || 1), ...o }), p = s.page;
   s.b = (n) => s.bild(path.join(aus, `vertrag-${n}-${o.breite}.png`));
   s.t = async (sel) => { const e = p.locator(sel).first(); return (await e.count()) ? (await e.innerText()).replace(/\s+/g, " ") : ""; };
-  s.projekt = async () => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 40000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: "Projekt Übung Eins" }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 20000 }); await s.ruhig(); await p.waitForTimeout(300); };
+  s.projekt = async (name = "Projekt Übung Eins") => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 40000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: name }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 20000 }); await s.ruhig(); await p.waitForTimeout(300); };
   s.ja = async () => { await p.waitForSelector('[data-hand="liste"]', { timeout: 20000 }); await p.waitForTimeout(200); const satz = await s.t("[data-hand-pas]"); await p.click("[data-hand-ja]"); await p.waitForSelector('[data-hand="ganz"], [data-hand="nichts"], [data-hand="teilweise"]', { timeout: 20000 }); await s.ruhig(); await p.waitForTimeout(400); return satz; };
   try { if (s.griff) throw new Error(s.griff); await was(s, p); } catch (e) { sagt(wo, "interrompu", false, e && e.stack); await s.b(`abbruch-${o.drole}`).catch(() => {}); }
   const fehler = s.konsole.filter((x) => /pageerror/.test(x)); sagt(wo, "aucune erreur de page", !fehler.length, fehler.join(" | "));
@@ -64,6 +64,6 @@ await lauf("Geschäftsführung 1440", { drole: "chefin", breite: 1440 }, async (
 });
 if (!nur) {
   await lauf("Geschäftsführung 390", { drole: "chefin", breite: 390 }, async (s, p) => { await s.projekt(); await p.waitForSelector('[data-vertrag="gelesen"]'); sagt("Geschäftsführung 390", "relu de la base", /feste Bestellung.*Priorität 1/.test(await s.t("[data-vertrag]")), await s.t("[data-vertrag]")); await p.locator("[data-vertrag]").scrollIntoViewIfNeeded(); await s.b("5-fiche"); });
-  await lauf("Teamleiter 1440", { drole: "teamleiter", breite: 1440 }, async (s, p) => { await s.projekt(); await p.waitForSelector('[data-vertrag="gelesen"]'); sagt("Teamleiter 1440", "voit, sans bouton ni Lose", /feste Bestellung/.test(await s.t("[data-vertrag]")) && !(await p.locator("[data-vertrag] button, [data-lose]").count()), await s.t("[data-vertrag]")); });
+  await lauf("Teamleiter 1440", { drole: "teamleiter", breite: 1440 }, async (s, p) => { await s.projekt("Beispielhausen Bf"); await p.waitForSelector('[data-vertrag="gelesen"]'); sagt("Teamleiter 1440", "voit, sans bouton ni Lose", /feste Bestellung/.test(await s.t("[data-vertrag]")) && !(await p.locator("[data-vertrag] button, [data-lose]").count()), await s.t("[data-vertrag]")); });
 }
 await bank.zu(); fs.writeFileSync(path.join(aus, "stadt-vertrag.txt"), ZEILEN.join("\n") + "\n"); console.log(rot ? `ROUGE : ${rot}` : "VERT"); process.exit(rot ? 1 : 0);

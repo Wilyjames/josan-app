@@ -38,6 +38,12 @@ describe("weltAusApp", () => {
     expect(z.gedeckt).toMatchObject({ zustand: "rot", besetzt: 1, soll: 2 }); expect(z.ersatz[0].offen).toBe(true); expect(z.ersatz[0].gelesen).toBe(true);
     expect(z.ersatz[0].sofort.map((x) => x.name)).toContain("Person MA-02");
   });
+  it("la personne absente garde sa case : on sait qui remplacer, elle n'est jamais son propre Ersatz, son motif reste dehors", () => {
+    const s = voll({ antraege: [{ id: "a1", typ: "krank", status: "genehmigt", maId: "e04", name: "MA-04", von: "2026-12-16", bis: "2026-12-16" }] });
+    const g = graphBauen(bauen(s)), id = "schicht:KW51-2026|2|2", p = g.dinge.get(id).roh.posten.find((x) => x.funktion === "100 SI"), z = schichtZoom(g, id).ersatz.find((x) => x.funktion === "100 SI");
+    expect(p.person || p.fehlt).toBe("e04"); expect(z.hand).toMatchObject({ typ: "schicht", weekTag: "KW51-2026", block: 2, tag: 2, pi: 0 });
+    expect(z.sofort.map((x) => x.person)).toEqual(["e01", "e05"]); expect([...z.sofort, ...z.klaeren].map((x) => x.person)).not.toContain("e04"); expect(JSON.stringify(z)).not.toMatch(/krank/i);
+  });
   it("la personne et son véhicule demandés à Nord et Süd la même nuit se voient", () => {
     const g = graphBauen(bauen());
     expect(geteiltSicht(g).konflikte.map((k) => k.ding).sort()).toEqual(["fahrzeug:F1", "material:A1", "person:e01"]);
@@ -60,6 +66,11 @@ describe("weltAusApp", () => {
     const s = voll(), id = "KW51-2026_0_0_0", stand = { fenster: { montag: MO }, projekte: [{ id: "P7", name: "Musterprojekt Nord", glieder: [] }], schichten: [{ id, projekt: "P7", stunden: 6, stufen: { 1: "ja", 2: "ja", 3: "nein", 4: null, 5: null, 6: null, 7: null }, bedingungen: { fahrt: "blockiert", kraftstoff: "frei" } }] };
     const x = bauen(s, datenVon(s), { stand, lauf: null }).schichten.find((y) => y.id === "KW51-2026|0|0");
     expect(x.einsaetze.find((e) => e.id === id)).toMatchObject({ stunden: 6, stufen: { 3: "nein" } }); expect(x.bedingungen.fahrt.zustand).toBe("rot"); expect(x.projekt).toBe("P7"); expect(x.posten).toHaveLength(2);
+  });
+  it("qui a confirmé n'a plus à déclarer sa disponibilité ; sans confirmation, la question reste", () => {
+    const s = voll({ verf: {} }), w = bauen(s), x = w.schichten.find((y) => y.id === "KW51-2026|3|3"); expect(x.einsaetze.every((e) => e.stufen[3] === "ja")).toBe(true); expect(x.bedingungen.person_regel.text).not.toMatch(/Verfügbarkeit/);
+    const offen = { fenster: { montag: MO, bis: MO, text: "bis heute" }, projekte: [], schichten: x.einsaetze.map((e) => ({ id: e.id, projekt: null, stunden: e.stunden, stufen: { ...e.stufen, 3: "offen" }, bedingungen: {} })) }, w2 = bauen(s, datenVon(s), { stand: offen });
+    expect(w2.schichten.find((y) => y.id === x.id).bedingungen.person_regel.text).toMatch(/Verfügbarkeit nicht gemeldet/); expect(w2).toMatchObject({ istBis: MO, istText: "bis heute" });
   });
   it("aucun identifiant technique ni motif d'absence dans les textes ; hors bureau : « eine Person »", () => {
     const s = voll(), g = graphBauen(bauen(s)), t = JSON.stringify([...g.dinge.values()].flatMap((d) => [d.name, ...d.gruende.map((x) => x.text)]).concat([...g.dinge.keys()].filter((i) => i.startsWith("schicht:")).flatMap((i) => schichtZoom(g, i).bedingungen.map((b) => b.text))));

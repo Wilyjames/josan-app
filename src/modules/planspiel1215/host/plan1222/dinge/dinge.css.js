@@ -36,6 +36,7 @@ export const DINGE_CSS = `
 .pdg .pdg-zelle:empty{background:linear-gradient(var(--psd-linie),var(--psd-linie)) center/.75rem 1px no-repeat}
 .pdg .pdg-kachel{appearance:none;position:relative;display:grid;justify-items:center;align-content:center;gap:.125rem;min-width:0;min-height:var(--psd-ziel);padding:var(--psd-a1);border:1px solid var(--psd-z,var(--psd-rand));border-radius:var(--psd-r-klein);background:var(--psd-zfl,var(--psd-hoch));color:var(--psd-tinte);font:600 var(--psd-t-neben)/1.2 var(--jf);font-variant-numeric:tabular-nums;cursor:pointer;transition:opacity var(--psd-schnell) var(--psd-kurve)}
 .pdg .pdg-kachel>b{display:flex;align-items:center;gap:.25rem}
+.pdg .pdg-kachel>b[data-uhr]{flex-wrap:wrap;justify-content:center;gap:0 .25rem;font-size:var(--psd-t-klein);font-variant-numeric:tabular-nums}
 .pdg .pdg-kachel .pdg-bis,.pdg .pdg-kachel .pdg-lang{display:none}
 .pdg .pdg-kachel[data-licht="nein"],.pdg .pdg-zeile[data-licht="nein"]>.pdg-name{opacity:.34}
 .pdg .pdg-kachel[data-licht="ja"]{outline:.125rem solid var(--psd-wahl);outline-offset:1px}
@@ -47,6 +48,15 @@ export const DINGE_CSS = `
 .pdg .pdg-doppelt{position:absolute;top:-.4375rem;right:-.4375rem;width:1rem;height:1rem;border-radius:50%;background:var(--psd-blockiert);color:var(--psd-grund);font:700 var(--psd-t-klein)/1rem var(--jf);text-align:center}
 .pdg :is(.pdg-kachel,.pdg-leiste button,.pdg-konflikt>button,.pdg-name,.pdg-arten button,.pdg-weg button,.pdg-glied):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 @media (hover:hover){.pdg .pdg-kachel:hover{border-color:var(--psd-wahl)}.pdg button.pdg-name:hover{text-decoration:underline;text-underline-offset:.2em}.pdg .pdg-arten button:hover{background:var(--psd-hoch)}}
+
+/* la ville remet tout bouton à nu (.ps1215 .pl :where(button), deux classes) : dans nos panneaux, ceux de design/ et hand/ gardent leur forme */
+.pdg .psd-knopf{border:1px solid var(--psd-rand);padding:var(--psd-a2) var(--psd-a4)}
+.pdg .psd-knopf[data-art="haupt"]{background:var(--psd-haupt);border-color:var(--psd-haupt);color:var(--psd-haupttx)}
+.pdg .psd-knopf[data-art="still"]{border-color:transparent;padding-inline:var(--psd-a2)}
+.pdg .psd-knopf[aria-pressed="true"]{border-color:var(--psd-wahl);background:var(--psd-wahlfl);color:var(--psd-wahl)}
+.pdg .psd-knopf[aria-disabled="true"]{background:var(--psd-hoch);border-color:var(--psd-linie);color:var(--psd-leise)}
+.pdg button.psd-zeile{padding:var(--psd-a3) 0}
+.pdg .psd-zeile[aria-current="true"]{background:var(--psd-wahlfl)}
 
 .pdg-bezug path{fill:none;vector-effect:non-scaling-stroke}
 .pdg-bezug .pdg-l{stroke-width:.1875rem;stroke-linecap:round}
