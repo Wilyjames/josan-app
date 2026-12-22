@@ -74,7 +74,7 @@ export function empfaenger(zeile, stand = null) {
 
 /** Les ancres d'une ligne : ce que son module fait avancer, puis ce que ses autres destinataires tiennent. */
 const EREIGNIS = f([   // concept ch. 13 : un geste de ce type touche aussi ces maillons et conditions
-  { wort: /krank/i, name: "Krankmeldung", trifft: ["geplant", "freigegeben", "fahrt", "unterkunft", "nachgewiesen"] },
+  { wort: /krank/i, name: "Ausfall", trifft: ["geplant", "freigegeben", "fahrt", "unterkunft", "nachgewiesen"] },
   { wort: /ersatz|ersetzen/i, name: "Ersatz", trifft: ["geplant", "unterkunft", "fahrt", "bilanz"] },
   { wort: /plan (senden|ändern)|umplanen|verschieben/i, name: "Planänderung", trifft: ["geplant", "unterkunft", "material", "fahrt", "fahrzeug", "bilanz"] },
   { wort: /baustellenende|baustelle (beenden|abschließen)/i, name: "Baustellenende", trifft: ["material", "unterkunft", "nachgewiesen", "beauftragt"] },
@@ -88,7 +88,7 @@ const EREIGNIS = f([   // concept ch. 13 : un geste de ce type touche aussi ces 
 const PUNKT = new Map([...GLIEDER.map((g) => [g.key, { art: "glied", key: g.key, label: g.label, nr: g.nr }]), ...BEDINGUNGEN.map((b) => [b.key, { art: "bedingung", key: b.key, label: b.label }])]);
 /**
  * Les effets : { eigen:[point], kreuz:[{ …point, grund }], herkunft }. `eigen` = ce que le métier de la ligne tient ;
- * `kreuz` = les autres, avec leur raison (« Konzept: Krankmeldung » ou « bekommt die Zeile: Unterkunft »).
+ * `kreuz` = les autres, avec leur raison (« Konzept: Ausfall », jamais le motif ou « bekommt die Zeile: Unterkunft »).
  */
 export function wirkung(zeile) {
   const v = (Array.isArray(zeile && zeile.v) ? zeile.v : []).filter((p) => p !== COCKPIT);
