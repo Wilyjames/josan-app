@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~08:00Z (horloge machine) — P1–P5 PRÊTS ; P6a fb55e87388 : UTC vert, Berlin planspiel1215 vert (sauf ablaeufe ①②), v2/ansicht Berlin en cours ; P6b 36957259e0 commité.**
+**22.12.2026 ~08:20Z (horloge machine) — P1–P5 PRÊTS ; P6a fb55e87388 : voisins Berlin presque finis (v2/ansicht 2787 verts) ; P6b 36957259e0 commité.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
