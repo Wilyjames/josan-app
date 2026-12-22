@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE — 22.12.2026 08:01Z
+# État C2-ROUGES-SUITE — 22.12.2026 09:20Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -17,7 +17,8 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-08:01Z — p14 (4709fdffb8) et p14-sql (6dd5efdf26, +124200 P6) PRÊTS. p15 (baustellen/motiv VITESSE-SERVEUR, clés fix AUS) écrit, banc 8/8, voisins en cours, non commité. Relevé h88 en cours.
+09:20Z — p15 PRÊT (5bd51717be). Ordre COORD2 09:15Z : chasse aux vieux rouges EN PAUSE ; mission Planspiel G.4 (quatre vitesses,
+boucle mensuelle) et G.6 (curseur de temps) dans la ville, clé planspiel:tempo_1222 AUS, branche c2/planspiel-tempo-1222 (base h92).
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -34,7 +35,8 @@
 | p12 | 9f6e52a758 | h85+p11 | dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), recette60, inventar-outils | prod h87 |
 | p13 | 69ab2b97ac | h87 | schutz-regler --check (générateur garde le beleg posé), d5-abdeckung (d5bis/reancrer-1222b.py), d2-alt-zuordnung, KATALOG, VERNETZUNG | PRÊT |
 | p14 | 4709fdffb8 | h87+p13 | D1 réassemblé sous fix:planspiel_katalog_d1_1222 (AUS) ; lots V6/V8 gelés ; 6 gestes Wirkung à 1 ; 1216 gelé ; 600000 figée | PRÊT, CONTROLE-OK |
-| p14-sql | 2aebff7d35 | p14 | deltas 20261222124000 (vernetzung) + 124100 (auto-max), inverses ; 4 posées régénérées (ne pas rejouer) | PRÊT, CONTROLE-OK |
+| p15 | 5bd51717be | h88 | fix:dokument_baustellen_1222 + fix:statistik_motiv_1222 (AUS) | PRÊT, CONTROLE-OK |
+| p14-sql | 6dd5efdf26 | p14 | deltas 20261222124000 (vernetzung) + 124100 + 124200 (auto-max), inverses ; 4 posées régénérées (ne pas rejouer) | PRÊT, CONTROLE-OK |
 
 Décisions et raisons :
 - p9 : sous clé AUS, l'export `KATALOG_1217` reste l'objet d'hier (schirm en français, même référence) → montagen-1218 garde son sens.
@@ -50,19 +52,19 @@ Décisions et raisons :
   en Berlin sur h87 : charge, rien à corriger.
 
 ## 4. EN CE MOMENT
-- p15 : worktree scratchpad/w15, branche c2/rouges-suite-p15-1222 (base h88 dbfa2a166c), NON commité ; voisins scratchpad/v15.sh
-  (437 fichiers, UTC puis Berlin → mes/v15-*.json), à comparer au relevé h88 (même base). Puis commit, push, lot_fini, PRÊT, COORD2.
-- Relevé h88 : scratchpad/h88.sh (mes/h88-{utc,ber}-N.json, 16 tranches chacun ; relancer s'il s'arrête, les tranches faites sont sautées).
+- Planspiel tempo : worktree scratchpad/w16, branche c2/planspiel-tempo-1222 (base h92 0599f68796), lecture de l'existant finie.
+- Rejeux courts sur h90 (rouges connus) : finissent en arrière-plan.
 
 ## 5. PROCHAINES ÉTAPES
-1. Fin du relevé h88 (UTC + Berlin) → TSV section h88 (scratchpad/tsv.py) → total à COORD2.
-2. Rouges de h88 hors URGENT / GARDES-RETRAIT-4 / KONZEPT / autres fenêtres → paquets p15+ (garde-p015 et verw-c-sondes : GARDÉS, ne pas toucher).
-3. Battement d'état toutes les 10 min (scratchpad/battement.sh en arrière-plan).
+1. G.4 + G.6 : modèle pur, hôte, bloc dans la ville, bancs UTC + Berlin, captures 390 / 1440, lot_fini, PRÊT.
+2. Quand COORD2 le redit : reprendre le relevé h88 (scratchpad/h88.sh saute les tranches faites) et les rouges sans fenêtre.
 
-## 6. RESTE
-- p14 (D1 sous clé AUS).
-- garde-p015 / verw-c-sondes : seulement si COORD2 me les donne (GARDES-RETRAIT-4 les laisse : gardes réseau).
-- Rouges des autres lots (URGENT : n301 ④, selbst-lesen-ecran, ablaeufe-v2-1216 ①②, fn-assistent ; KONZEPT ; GARDES-4) : pas à moi.
+## 6. RESTE (rouges, en pause)
+- Relevé h88 : UTC tranches 1 à 6 sur 16 ; Berlin pas commencé. Rouges vus : tranche 5 off-c-01 ⑥, register-spalten ⑦,
+  lohnmonat-feiertage-kontrast-1280, garde-p015 (gardé) ; tranche 6 nachprod-r2 (« Target crashed »), monat-zu-antraege-pglite
+  (délai). Mémoire débordée pendant ces tranches : à rejouer seuls avant de conclure.
+- Les 7 rouges cités par COORD2 à 08:33Z, seuls sur h90 en UTC : 6 verts ; seiten-1221-chromium 40/43 (« Target crashed »).
+- tafel-quellen-frische-1219 ⑤ : à C2-CSS-RESSOURCEN. Lots hors suite 02–13 : à C2-GARDES-RETRAIT-4.
 
 ## 7. COMMENT REPRENDRE
 - `cd /home/user/josan-app && git fetch origin && git worktree add /tmp/w -b c2/rouges-suite-p14-1221 origin/c2/rouges-suite-p13-1221`
