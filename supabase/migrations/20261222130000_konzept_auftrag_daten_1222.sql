@@ -107,13 +107,16 @@ create policy v2_los_stand_setzen on public.v2_los_stand for all to authenticate
 
 -- ①② LUS PAR CHANTIER : la Lage et le Planspiel voient des Einsätze (un nom de Baustelle), pas des projets. Le lien est
 -- celui de l'écran Projekte : `baustellen` (noms) de chaque projet de state:projekte. Une ligne par (Baustelle, projet).
--- Clé AUS ou sans projekte.select → tableau vide. Aucune écriture. Seulement des codes et des noms de chantier.
+-- Clé AUS → tableau vide ; sans projekte.select → refus 42501 (l'écran dit « nicht gelesen »). Aucune écriture. Seulement des codes et des noms de chantier.
 create or replace function public.konzept_auftrag_je_baustelle()
 returns table (baustelle text, projekt_kv_id text, auftragsart text, vertragsprioritaet integer)
 language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare v jsonb; p jsonb; x jsonb;
 begin
-  if not (public.konzept_auftrag_daten_an() and coalesce(public.authorize('projekte.select'), false)) then return; end if;
+  if not public.konzept_auftrag_daten_an() then return; end if;
+  if not coalesce(public.authorize('projekte.select'), false) then
+    raise exception 'Projekte nicht lesbar für dieses Profil' using errcode = '42501';   -- « nicht gelesen », jamais « keine Projekte »
+  end if;
   select s.value::jsonb into v from public.app_state s where s.key = 'state:projekte';
   if v is null or jsonb_typeof(v) <> 'array' then return; end if;
   for p in select * from jsonb_array_elements(v) loop

@@ -148,7 +148,7 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
     expect(r.l).toEqual({ v: KONTEN.chefin.sub, neu: true });
   });
 
-  it("⑥ konzept_auftrag_je_baustelle : (chantier, projet) de state:projekte, null si rien saisi ; sans projekte.select : vide", async () => {
+  it("⑥ konzept_auftrag_je_baustelle : (chantier, projet) de state:projekte, null si rien saisi ; sans projekte.select : refus 42501", async () => {
     await schalter("an");
     await q("insert into public.projekt_auftrag (projekt_kv_id, auftragsart, vertragsprioritaet) values ('probe-a', 'fest', 1)");
     const chef = await als(W, "chefin", async () => (await W.query("select * from public.konzept_auftrag_je_baustelle() order by baustelle, projekt_kv_id")).rows);
@@ -157,8 +157,9 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
       { baustelle: "Musterstraße 2", projekt_kv_id: "probe-a", auftragsart: "fest", vertragsprioritaet: 1 },
       { baustelle: "Musterstraße 2", projekt_kv_id: "probe-b", auftragsart: null, vertragsprioritaet: null },
     ]);
-    const ohne = await als(W, "verwaltung", async () => (await W.query("select public.authorize('projekte.select') s, (select count(*)::int from public.konzept_auftrag_je_baustelle()) n")).rows[0]);
-    expect(ohne).toEqual({ s: false, n: 0 });
+    const ohne = await als(W, "verwaltung", async () => ({ s: (await W.query("select public.authorize('projekte.select') s")).rows[0].s,
+      n: await W.query("select * from public.konzept_auftrag_je_baustelle()").then(() => "ok", (e) => e.code) }));
+    expect(ohne).toEqual({ s: false, n: "42501" });   // « nicht gelesen », jamais « keine Projekte »
     const anon = await als(W, "anon", async () => code(() => W.query("select * from public.konzept_auftrag_je_baustelle()")));
     expect(anon).not.toBe("ok");
     await q("delete from public.projekt_auftrag");

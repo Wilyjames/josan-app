@@ -8,6 +8,9 @@
 //          [--dist <dir>] [--basis-dist <dir prod>] [--neu-bauen] [--tz Europe/Berlin] [--json sortie.json] [--dazu clé1,clé2]
 //   --pruefung : module qui exporte `async function pruefen(page, { an, drole, breite })` → { ok, zeilen[] } (le contenu du paquet).
 //   --basis-dist : un build de la PROD ; clé AUS, le texte de chaque fiche et de chaque question doit être le même qu'en prod.
+//   --seed : (C2 22.12) un fichier SQL joué une fois sur le monde après sa construction (données INVENTÉES du paquet).
+//   `pruefen` reçoit aussi `planspielVerlassen()` / `planspielZurueck()` : une vérification hors du Planspiel (un autre écran de
+//   l'app) ne compte pas comme une écriture DU Planspiel ; `zurueck` rouvre l'onglet Planspiel avant le relevé des fiches.
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
@@ -55,6 +58,7 @@ const serve = async (dir) => {
 
 const { db } = await weltBauen({ log: (s) => log("[welt] " + s), lesetuer: LESETUER_STAGING });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+if (arg("seed", "")) { await db.exec(fs.readFileSync(path.resolve(arg("seed", "")), "utf8")); log("seed : " + arg("seed", "")); }
 const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
 const PROD = fs.readFileSync(CLES, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 const DAZU = String(arg("dazu", "")).split(",").map((k) => k.trim()).filter(Boolean);   // clés allumées avec le paquet (AUS comme AN : la base du paquet)
@@ -110,7 +114,16 @@ async function sitzung(APP, drole, breite, an) {
     if (!(await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).then(() => true, () => false))) return { griff: "ville non prête", konsole };
     await page.waitForTimeout(1200); await ruhig();
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
-    const p = await pruefen(page, { an, drole, breite });
+    const planspielVerlassen = () => { imPlanspiel = false; };
+    const planspielZurueck = async () => {
+      await page.evaluate(() => { window.history.pushState({}, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); });
+      await page.waitForTimeout(300); await ruhig();
+      await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 30000 });
+      imPlanspiel = true; await page.click('[data-geste="planspiel-reiter-planspiel"]');
+      await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }); await page.waitForTimeout(1200); await ruhig();
+      const st = await page.$(".pl-start:not([hidden]) .pl-zu"); if (st) { await st.click().catch(() => {}); await page.waitForTimeout(200); }
+    };
+    const p = await pruefen(page, { an, drole, breite, planspielVerlassen, planspielZurueck, ruhig });
     const texte = await texteLesen(page);
     const regeln = await page.evaluate(() => { const s = document.querySelector(".ps1215"); return { select: s ? s.querySelectorAll("select").length : -1 }; });
     return { griff: "ok", ...p, texte, regeln, schreib, konsole };
