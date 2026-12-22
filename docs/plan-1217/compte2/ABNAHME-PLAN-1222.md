@@ -1,4 +1,4 @@
-# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12.2026 09:18Z
+# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12. 10:07Z
 
 Référence : `docs/planspiel-1215/konzept/1-KONZEPT.md` §2 à §13 et INVENTAIRE-PLANSPIEL-1222.md (1 à 17).
 Chaque exigence se vérifie dans le Planspiel ACTUEL amélioré : la refonte est annulée (règle du Chef, 09:02Z).
@@ -16,7 +16,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus |
+| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. Autres branches et profils à faire |
 | V.2 | La ville est l'écran principal ; le Regelkreis se lit dedans | C2-PLAN-BILD, C2-PLAN-MOTOR | en route | h90 : la chaîne est dessinée en 7 gares ; Soll, Σ, Regler ne se lisent pas |
 | V.3 | Pas de nouvelle scène, pas de schéma à la place de la ville | C2-PLAN-BILD | en route |  |
 | V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z |
@@ -71,7 +71,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | 4.1 | Zoom Unternehmen | C2-PLAN-BILD, C2-PLAN-STUNDE | en route |  |
 | 4.2 | Zoom Projekt : chaîne du projet, enveloppe LV, preuve à temps, Nachtrag nécessaire ou non | C2-PLAN-DINGE | en route |  |
 | 4.3 | Zoom Profil : boucle, poids, 3 actions au plus triées par heures | C2-PLAN-PROFILE | en route |  |
-| 4.4 | Zoom Schicht : couverte, confirmée, conditions, remplaçants possibles tout de suite | C2-PLAN-DINGE | en route | h90, vu : `zwilling_ersatz_offene` rend 0 option (`zelle_unbekannt`) pour une Schicht sans personne ; signalé à SIM-KERN |
+| 4.4 | Zoom Schicht : couverte, confirmée, conditions, remplaçants possibles tout de suite | C2-PLAN-DINGE | en route | h90, vu : `zwilling_ersatz_offene` rend 0 option (`zelle_unbekannt`) pour une Schicht sans personne ; signalé à SIM-KERN ; DINGE @ 14f6f205bc9, vu : la Schicht rouge dit quoi, combien et chez qui, 1440 et 390 ; remplaçants pas dedans. SIM-KERN @ 20c3c5ac1c, vu : remplaçant nommé avec la personne remplacée |
 | 4.5 | Axe organisation : Unternehmen → Abteilung → Funktion → Ablauf → Schritt → Aufgabe / Signal | C2-PLAN-PROFILE, C2-PLAN-STUNDE | en route | PROFILE a les fonctions, ABLAEUFE les étapes ; attribué 08:49Z (T5) |
 | 4.6 | Écarts additionnés exactement, axe des heures | C2-PLAN-STUNDE | en route | `standPruefen` lu : égalité en minutes, reste nommé |
 | 4.7 | Écarts additionnés exactement, axe de l'organisation | C2-PLAN-STUNDE | en route | seulement par profil ; Abteilung / Funktion / Ablauf manquent |
@@ -105,7 +105,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | 6.9 | 2 ou 3 options classées par heures, effets croisés ; Schichten confirmées intactes | C2-SIM-KERN, C2-KONZEPT-OPTIMUM, C2-PS-WENN-EINS | en route |  |
 | 6.10 | Scénarios côte à côte | C2-PS-WENN-EINS | en route |  |
 | 6.11 | « Übernehmen » exécute les mêmes actions, dans les droits, trace Verlauf + dossier de décision (inv. 7) | C2-UEBERNEHMEN | en route | signature poussée ; rien d'exécutable encore |
-| 6.12 | Lundi matin 05:40 → 05:52 sur l'état présent (inv. 13) | C2-SIM-KERN, C2-PS-WENN-EINS | en route | h90 : récit de 6 pas |
+| 6.12 | Lundi matin 05:40 → 05:52 sur l'état présent (inv. 13) | C2-SIM-KERN, C2-PS-WENN-EINS | en route | h90 : récit de 6 pas ; WENN-EINS P4 @ af8acf4110b, vu à 1440 et 390 : les 6 pas marchent, mais dans un monde d'exercice fixe, sans LN ni trajet. **Le concept demande l'état présent et ces deux impacts** |
 
 ## §7
 
@@ -174,17 +174,17 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | 12.2 | Une simulation n'écrit rien | toutes ; ABNAHME contrôle | en route | vu sur la partie 9 de la crise @ d9cac75dbb : aucune écriture métier pendant le jeu ; les autres simulations restent à voir |
 | 12.3 | Lexoffice jamais automatique | C2-UEBERNEHMEN | en route |  |
 | 12.4 | Droits existants, trace dans le Verlauf | C2-UEBERNEHMEN | en route |  |
-| 12.5 | « nicht gelesen », jamais 0 ; plan, constat et pièce distincts | toutes ; C2-PLAN-QUELLEN | en route |  |
+| 12.5 | « nicht gelesen », jamais 0 ; plan, constat et pièce distincts | toutes ; C2-PLAN-QUELLEN | partie QUELLEN PRÊT (à voir par ABNAHME) | c2/plan-innen-grund-1222 @2e6d63874a, clé fix:planspiel_innen_grund_1222 |
 
 ## §13
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| 13.1 | Chaque chiffre : source et heure ; « nicht gelesen » ; « geschätzt » | C2-PLAN-STUNDE, C2-PLAN-QUELLEN | en route |  |
+| 13.1 | Chaque chiffre : source et heure ; « nicht gelesen » ; « geschätzt » | C2-PLAN-STUNDE, C2-PLAN-QUELLEN | en route | c2/plan-innen-grund-1222 @2e6d63874a : motif et heure par donnée dans les bâtiments ; « geschätzt » reste à STUNDE |
 | 13.2 | Additions exactes sur les deux axes | C2-PLAN-STUNDE | en route | voir 4.6, 4.7 |
 | 13.3 | Chaque point rouge ou orange : cause, responsable, options, bouton ; sinon pas affiché | C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route |  |
-| 13.4 | 73 modules, 53 Abläufe, 15 profils, 17 fonctions, 1535 lignes | C2-PLAN-PROFILE, C2-PLAN-ABLAEUFE | en route | h90 à 1440, noms trouvés dans l'écran d'ensemble : modules 36 / 72, Abläufe 0 / 53, profils 14 / 15 ; 1535 lignes lues. La source de l'app compte **72** modules, pas 73 |
-| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE |
+| 13.4 | 73 modules, 53 Abläufe, 15 profils, 17 fonctions, 1535 lignes | C2-PLAN-PROFILE, C2-PLAN-ABLAEUFE | en route | h90 à 1440, noms trouvés dans l'écran d'ensemble : modules 36 / 72, Abläufe 0 / 53, profils 14 / 15 ; 1535 lignes lues. La liste de h90 compte 72 modules ; PROFILE c0860a05f07 en annonce 73, 9 domaines, 1.535 lignes ; les 17 fonctions pas comptées |
+| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE ; 22.12 : Planspiel = Lage pour la même semaine ; Zwilling-Steuerung = semaine passée + en cours, écrit à côté du chiffre (banc gleicher-wert.test.js, données inventées). Tagesübersicht : ce n'est pas « Beauftragt » mais « Netto-h Woche (zählend) », le plan de la semaine entière, jours à venir compris (lu dans le code). Reste à décider : une seule période pour « Beauftragt » |
 | 13.6 | Le schéma change au moment où un fait arrive | C2-PLAN-STUNDE, C2-PLAN-BILD | en route | attribué 08:49Z (T4) ; le pouls existe |
 | 13.7 | Lundi matin rejoué de bout en bout, sans écart | C2-SIM-KERN | en route | voir 6.12 |
 | 13.8 | Allemand simple, cliquable, rapide | C2-PLAN-DESIGN, C2-PLAN-BILD, toutes | en route | h90 au banc avec la semaine complète, deux sessions ensemble : ville prête 4,3 s (1440) et 6,2 s (390), lue 6,6 s et 11,8 s. Seule et base presque vide : 0,8 s et 2,4 s |
@@ -210,7 +210,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.2 | Plus de « Kat · 11 », « Ki · 1 », « Quartier · 1 », « Stoer · 12 » | INTERIEURS-3 / INNEN-W1 à W3 | en route | h90, vu : « Ev · 8 », « Quartier · 1 », « Stoer · 12 » dans Störungen |
 | I.3 | Fiche complète : cause, responsable, délai, heures, conditions, historique | INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
 | I.4 | Gestes selon l'ÉTAT | INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
-| I.5 | Sources : Einweisungen, état live du Zwilling, coûts et Defizit | C2-PLAN-QUELLEN, INTERIEURS-3 / INNEN-W1 à W3 | en route |  |
+| I.5 | Sources : Einweisungen, état live du Zwilling, coûts et Defizit | C2-PLAN-QUELLEN, INTERIEURS-3 / INNEN-W1 à W3 | en route | QUELLEN : Live-Zustand du Zwilling branché, c2/plan-innen-live-1222 @3bb1b44178 ; Einweisungen dites « noch nicht in der App » ; coûts et Defizit non traités |
 | I.6 | Gestes métier faits DANS la ville (pas un lien qui sort) | C2-UEBERNEHMEN, INTERIEURS-3 / INNEN-W1 à W3 | en route | UEBERNEHMEN couvre le retenu d'une simulation ; un geste direct depuis une fiche est à confirmer |
 | I.7 | « Übernehmen » | C2-UEBERNEHMEN | en route | = 6.11 |
 | I.8 | 5 questions, 6 gestes partout | C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | = 3.10, 7.13 |
@@ -225,8 +225,25 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.15c | Stand du Los, Art des Auftrags, Vertragspriorität | C2-PS-KONZEPT-ENTSCHEIDUNG-2 | en route |  |
 | I.15d | Prévoir, détecter, optimiser | C2-KONZEPT-OPTIMUM | en route | = 7.4, 7.5, 7.8 |
 | I.16 | Points incertains 3.3, 3.4, 4.1, 5.4, 7.8, 15.2 | C2-KONZEPT-RESTE | en route | 15.2 vu marcher @ 052ca90d2f9 (la leçon lit les trajets), sans taux mesuré ; 7.8 pas essayé à l'écran ; les autres en route |
-| I.17 | Onglet qui recouvre la barre ; noms hors écran sur téléphone | C2-PLAN-BILD, C2-PLAN-DESIGN | en route | h90, vu à 1440 : le bouton « Mein Zwilling / Planspiel » recouvre la barre et coupe l'heure du stand ; « Seit deinem letzten Blick » recouvre la ville. À 390 : 6 noms hors écran, 18 recouvrements ; un intérieur s'ouvre avec son titre 216 px au-dessus de l'écran |
+| I.17 | Onglet qui recouvre la barre ; noms hors écran sur téléphone | C2-PLAN-BILD, C2-PLAN-DESIGN | en route | h90, vu à 1440 : le bouton « Mein Zwilling / Planspiel » recouvre la barre et coupe l'heure du stand ; « Seit deinem letzten Blick » recouvre la ville. À 390 : 6 noms hors écran, 18 recouvrements ; un intérieur s'ouvre avec son titre 216 px au-dessus de l'écran ; DESIGN @ 50f664bf3ff, vu à 390 : barre entière, heure lisible, 3 noms hors écran et 1 recouvrement au lieu de 6 et 18 |
 
-## Suite
+## Essais des branches PRÊT (app montée, semaine inventée)
 
-G.1–G.17, M.1–M.9, H.1–H.5 : ABNAHME-V1-V2-1222.md (31 lignes, à compter dans le total).
+Un essai ne vaut pas « fait » : il reste un défaut ouvert, ou des profils et largeurs non essayés.
+
+| Branche | Commit | Vu marcher | Reste |
+|---|---|---|---|
+| QUELLEN P1 | 2e51c1eb809 | les lectures en panne reviennent | `einstellenStamm` ne revient pas |
+| SIM-KERN | 20c3c5ac1c | les 4 remarques levées | véhicule et autres profils pas essayés |
+| STUNDE | 6ab1a71ff40 | sommes exactes, égales aux valeurs posées | conditions à « 0 » faux ; Ziel d'une semaine contre Ist de deux jours. Essayé avec une porte modifiée dans mon arbre |
+| PROFILE P1+P2 | c0860a05f07 | 15 profils ; 73 modules annoncés en 9 domaines ; 1.535 lignes ; Vertretung exacte | mêmes 3 actions pour tous les profils ; « im Ziel » malgré une panne. Essayé avec une porte modifiée dans mon arbre |
+| MOTOR P2 | 2572f22614 | un Arbeitsunfall s'affiche au-dessus de la ville, GF seule | seulement si le Verlauf est lu en « tables » ; valeur en prod à confirmer. À 390 la page s'ouvre plus bas que l'alarme (app ou outil : à vérifier) |
+| ABLAEUFE P1–P4 | 1a4008fe88 | 4 comptes, 8 Vorgänge, 53 Abläufe, 10 Ketten | « Wartet auf dich 0 » à côté de « 15 warten auf Ja » |
+| DINGE P1 | 14f6f205bc9 | semaine des objets, liens allumés sur la carte, conflit de lits trouvé | 450 et 435 Std. sur le même panneau ; ne contient pas ABLAEUFE 1a4008fe88 |
+| WENN-EINS P2 | 4a4cf85b03a | événements combinés, options côte à côte, propagation dans la ville | **recommande d'annuler 72 Std. chez le client** à heures égales ; 390 pas essayé |
+| WENN-EINS P4 | af8acf4110b | 05:40 → 05:52 en 6 pas | monde d'exercice, pas l'état présent ; LN et trajet absents |
+| DESIGN P2 | 50f664bf3ff | téléphone lisible, vitesse inchangée | lieux de la ville trop petits pour le doigt |
+| KONZEPT finanzende | d9cac75dbb | marche | textes ; correction 18af337ee7c pas essayée |
+| KONZEPT-RESTE P6b | 052ca90d2f9 | marche | aucun taux mesuré vu |
+
+REGLER : sans écran, attend EINSTELLEN. Correction de mon banc à e1ea47a146c : avant, les Führerscheine étaient mal posés et toute la semaine sortait « kein Fahrer ».
