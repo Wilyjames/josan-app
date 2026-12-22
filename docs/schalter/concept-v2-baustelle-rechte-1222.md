@@ -43,3 +43,8 @@ lignes). Sans elle : l'onglet dit « nicht gelesen », les écrans restent ouver
 
 ## Bancs (UTC et Europe/Berlin)
 `src/__tests__/c2-konzept-rechte-1222/baustelle-rechte.test.jsx` ; `…/baustelle-rechte-pglite.test.js`.
+
+## Dans la ville du Planspiel (ligne I.15b)
+Bâtiment « Administrator » (`prof.master`) › sous l'intérieur : « Wer sieht welche Baustelle », le même écran que Stammdaten › Alle Rechte ›
+Baustellen, pour qui règle les droits. Fichiers : `host/pied1221/baustellenRechte.js`, `host/plan1222/rechte/{RechteOrt.jsx,ortCss.js}`.
+Banc : `host/plan1222/rechte/__tests__/rechte-ort-1222.test.jsx`.
