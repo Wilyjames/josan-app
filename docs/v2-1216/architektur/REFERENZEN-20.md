@@ -77,7 +77,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S34 | `docs/schalter/zwilling-concept-reste-1213.md` | vorhanden |  |
 | S35 | `src/modules/zwillingRegler/q6/planUebernehmen.js` · L1-L33 | vorhanden | an derselben Stelle · 26/26 Ankerzeilen |
 | S36 | `docs/autopilot/INTERFACE-1214.md` | vorhanden |  |
-| S37 | `src/lib/autopilot/autopilot.js` · L1-L59 | vorhanden | heute ~L2-L60 (+1) · 45/45 Ankerzeilen |
+| S37 | `src/lib/autopilot/autopilot.js` · L1-L59 | vorhanden | heute ~L5-L63 (+4) · 45/45 Ankerzeilen |
 
 ## 20.4 · Raccordements entre les métiers
 

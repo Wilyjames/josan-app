@@ -47,7 +47,7 @@ describe("V2 · PILOT · clé AUS", () => {
     for (const n of ["src/lib/woche.js", "src/modules/lohn"]) { expect(PAIE_NAME.test(n) || PAIE_NAME.test(n + "/x.js"), n).toBe(true); expect(fs.existsSync(path.join(WURZEL, n)), n).toBe(true); }   // il y a bien de la paie sous src/ (existsSync sur des noms connus : la garde de suite tait la paie dans ls-files — COORD 09:16Z (b)) …
     expect(geprueft.filter((f) => PAIE_NAME.test(f))).toEqual([]);              // … et le parcours n'en voit aucune
     expect(geprueft).toContain("src/modules/v2/pilot/branche.js");               // le reste est toujours parcouru
-    expect(geprueft.length).toBe(alle.length - alle.filter((f) => PAIE_NAME.test(f)).length);
+    expect(geprueft.length).toBe(alle.length - alle.filter((f) => PAIE_NAME.test(f) || /(^|\/)[^/]*lohn[^/]*\//i.test(f)).length);   // C2 22.12 : + les dossiers « …lohn…/ » à toute profondeur (src/__tests__/vt-lns/lohn/), que le filtre « **/*lohn*/** » exclut aussi
   });
   it("AN : le bilan est rendu", () => {
     const s = pilotStand({ zeilen: [{ id: "A", v1: "gedeckt", v2: "bereit" }], befunde: {} }, { an: () => true });
