@@ -5,7 +5,7 @@
 //  Übernehmen) prend la suite.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { heuteSpielen, quellenLesen, schichtenWahl, vorschlag } from "./wennEinsHeute1222.js";
+import { heuteSpielen, quellenLesen, schichtenWahl, vorschlag, mitGesamt } from "./wennEinsHeute1222.js"; import { durchspielenAsync, ereignis } from "./wennEinsModell1222.js";
 
 const CSS = `
 .we.we .wt{display:grid;gap:.625rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
@@ -17,7 +17,7 @@ const CSS = `
 `;
 const MEHR = 4;
 
-export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen, markieren = () => {}, weiter }) {
+export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen, rechnen = null, markieren = () => {}, weiter }) {
   const S = useMemo(() => schichtenWahl(b), [b]);
   const [wahl, setWahl0] = useState(null), [alle, setAlle] = useState(false), [lauf, setLauf] = useState(null), [i, setI] = useState(-1), [laeuft, setLaeuft] = useState(false);
   const v = wahl && S.some((s) => s.id === wahl.schichtId && s.team.some((p) => p.id === wahl.personId)) ? wahl : vorschlag(S), gilt = lauf && lauf.b === b ? lauf.x : null;
@@ -28,7 +28,7 @@ export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen,
   if (!v) return <div className="wt" data-wt="leer"><style>{CSS}</style><b>05:40 bis 05:52 mit deinem Plan</b><p>In dieser Woche kommt keine besetzte Schicht mehr.</p></div>;
   const start = async () => {
     setLaeuft(true);
-    let x; try { const Q = await lesen({ ln }); x = heuteSpielen(b, v, Q, { jetzt }); } catch { x = { fehler: "Dieser Ablauf konnte nicht gerechnet werden." }; }
+    let x; try { const Q = await lesen({ ln }); x = heuteSpielen(b, v, Q, { jetzt }); if (rechnen && x.wege && x.wege.length) x = mitGesamt(x, await durchspielenAsync(b, [ereignis("person", v.personId, { tag: schicht.tag })], rechnen, { setzen: [x.wege[0]] }), v.schichtId); } catch { x = { fehler: "Dieser Ablauf konnte nicht gerechnet werden." }; }
     setLauf({ b, x }); setI(0); setLaeuft(false);
   };
   const sicht = alle ? S : [...new Set([schicht, ...S.slice(0, MEHR)])].sort((a, c) => a.von - c.von), letzter = gilt && gilt.schritte ? i === gilt.schritte.length - 1 : false;
@@ -49,7 +49,7 @@ export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen,
             {s.folgen ? <dl data-wt-folgen="">{s.folgen.map((f) => <div key={f.was}><dt>{f.was}</dt><dd>{f.text}</dd></div>)}</dl> : null}
             {s.zeilen.map((z) => <p key={z} className="we-grund">{z}</p>)}</div>
           <div className="we-reihe wt-fuss"><button type="button" className="we-k" onClick={() => setI(i - 1)}>Zurück</button>{letzter ? null : <button type="button" className="we-k" data-wt-weiter="" onClick={() => setI(i + 1)}>Weiter</button>}</div>
-          {letzter ? <><p>{`Im Plan ist noch nichts geändert. Rechne mit diesem Ausfall weiter: dort vergleichst du alle Möglichkeiten und kannst sie übernehmen.`}</p><button type="button" className="we-haupt" data-wt-uebernehmen="" onClick={() => weiter(v.personId, schicht.tag)}>Damit weiterrechnen</button></> : null}</>}
+          {letzter ? <><p>{`Im Plan ist noch nichts geändert. Rechne mit diesem Ausfall weiter: dort vergleichst du alle Möglichkeiten und kannst sie übernehmen.`}</p><button type="button" className="we-haupt" data-wt-uebernehmen="" onClick={() => weiter(v.personId, schicht.tag, gilt.wege)}>Damit weiterrechnen</button></> : null}</>}
     </div>
   );
 }
