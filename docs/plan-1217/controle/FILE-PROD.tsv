@@ -857,3 +857,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T03:38Z	c2/gardes-retrait4-q1-1222	bb3c634488	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
 2026-12-22T04:04Z	c2/vitesse-p4-1221	761f28d271	COORD2	C2	CONTROLE-OK	-	-	base 59a908adc3 (2 commits)
 2026-12-22T04:03Z	c2/gardes-retrait4-q2-1222	6b431d1bc2	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
+2026-12-22T04:09Z	c2/vitesse-p4-1221	186839d377	COORD2	C2	CONTROLE-OK	-	perf:css_kritisch_1221	base 59a908adc3 (3 commits)
