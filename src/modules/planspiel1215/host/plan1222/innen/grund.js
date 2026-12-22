@@ -18,6 +18,9 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { quellenStand, GRUND_TEXT, FRIST_MS, GLEICH_NOCHMAL_MS } from "../quellen/halten.js";
 import { quelleWort } from "../../../lesen/innen/quelleWort.js";
 import { leerKurz } from "./leer.js";
+import { liveSatz } from "./live.js";
+import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
+import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 export { leerKurz };
 
 export const INNEN_GRUND_SCHALTER = "fix:planspiel_innen_grund_1222";
@@ -44,11 +47,10 @@ export const INNEN_QUELLEN = Object.freeze({
   baustelle: { fahrzeuge: s(["fzliste"], ["state:fuhrpark"]), tagesberichte: s(["berichte", "stamm"], [], true), ln: s(["ln"], ["state:ln"]), unterkunft: s(["unterkunft"], ["state:unterkunft", "state:unterkunft_zuordnungen"]) },
 });
 /** Les sources communes, lues par la ville : leur motif est celui de la ville (quellen/halten.js). */
-const VON_STADT = Object.freeze({ weeks: "leitstand", schichten: "leitstand", material: "leitstand", lager: "leitstand", plan: "leitstand", baustellen: "baustellenNamen", mitarbeiter: "innenStamm", dossiers: "dossiers" });
+const VON_STADT = Object.freeze({ weeks: "leitstand", schichten: "leitstand", material: "leitstand", lager: "leitstand", plan: "leitstand", baustellen: "baustellenNamen", mitarbeiter: "innenStamm", dossiers: "dossiers", live: "netzVerlauf" });
 /** Aucune lecture de l'app ne la rend à un intérieur : dite telle quelle, avec ce qui la réparerait (pour le relevé, pas pour l'écran). */
 export const OHNE_QUELLE = Object.freeze({
   "qm.einweisungen": { text: "Dafür gibt es noch keine eigene Liste.", reparatur: "Eine eigene Liste der Einweisungen (Person, Datum, Baustelle, gültig bis) ; aujourd'hui elles ne se déduisent que du Wochenplan." },
-  "zwilling.live": { text: "Der Live-Zustand steht nur in der Zwilling-Steuerung.", reparatur: "Lire l'état du Zwilling (netz_zwilling_verlauf) à l'ouverture du lieu ; 5 s en moyenne en prod aujourd'hui." },
 });
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -112,6 +114,8 @@ export async function innenHalten(domaene, kette, { basis = {}, rechte = null, p
     if (alt) { q[n] = alt.wert; am[n] = alt.am; grund[n] = { zustand: "gehalten", grund: m.grund, gelesenAm: alt.am }; }
     else { delete q[n]; delete am[n]; grund[n] = { zustand: m.zustand, grund: m.grund, gelesenAm: null }; }
   }
+  // l'état live du Zwilling est lu par la ville pour la Leitung seulement (même règle que host/quellen.js)
+  if (domaene === "zwilling" && !rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) { delete q.netzVerlauf; grund.live = { zustand: "kein_recht", grund: "recht", gelesenAm: null }; }
   // un profil dit ses écrans (ansichtenVon, la même règle que le menu de l'app) : l'hôte ne passait jamais cette fonction au lecteur
   if (domaene === "profil" && typeof q.ansichtenVon !== "function") q.ansichtenVon = ansichtenVon;
   q.quellenAm = am; q.quellenGrund = grund;
@@ -144,7 +148,9 @@ export function innenGrundDazu(domaene, modell, quellen, { an = schalterAn } = {
   const G = istObj(quellen) && istObj(quellen.quellenGrund) ? quellen.quellenGrund : {};
   const quellenGrund = {}, texte = [];
   const alt = Array.isArray(modell.nichtGelesen) ? modell.nichtGelesen : [];
-  const nichtGelesen = alt.map((n) => {
+  const live = domaene === "zwilling" && istObj(quellen) ? liveSatz(quellen.netzVerlauf) : null;
+  if (live) texte.push(live);
+  const nichtGelesen = alt.filter((n) => !(live && istObj(n) && n.id === "live")).map((n) => {
     const id = istObj(n) ? n.id : null;
     if (!id || n.text !== `${quelleWort(id)}: nicht gelesen.`) { if (id && id !== "kw" && txt(n.text)) texte.push(txt(n.text)); return n; }   // une phrase déjà écrite par le lecteur reste
     const z = zustandVon(domaene, id, G[id]);

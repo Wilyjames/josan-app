@@ -13,6 +13,7 @@ Et une clé du magasin tombée rendait une liste vide : « Keine Einträge. » a
 - une source tombée garde la dernière valeur de ce compte, ce profil et ce jour, avec son heure : « Stand von 10:00 Uhr » ;
 - rien n'est gardé sans compte connu, ni quand le serveur répond « rien » sans motif (le droit a pu être retiré) ;
 - au milieu du dessin : « Noch nichts erfasst. », « Nicht alles gelesen. », « Kein Recht für dein Profil. », « Noch nicht in der App. » ou « Nicht gelesen. » ;
+- le bâtiment du Zwilling dit son état live (28 jours, tout le réseau) avec ce que la ville a déjà lu, pour la Leitung seulement ;
 - sous le dessin, « Hinweise zu den Daten » : une phrase par source, avec son motif ;
 - un profil montre enfin ses écrans (l’hôte ne passait pas la règle du menu) ; un domaine dont la source n'est pas lue dit « nicht gelesen », plus jamais « 0 Einträge ».
 

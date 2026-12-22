@@ -27,7 +27,7 @@ import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { innenSperren1220, sperrenModell1220 } from "./innenSperrenLesen1220.js";   import { innenBauMaterial1220 } from "./innenBauMaterial1220.js";   // L4 1220 (fix:planspiel_innen_sperren_1220, AUS : rien n'est lu, modèle tel quel) ; L5 1220 (fix:planspiel_innen_bau_material_1220, AUS : rien d'ajouté)
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
-import { innenReal1220 } from "./innenReal1220.js";   import { innenHalten, innenGrundDazu, innenBereiche } from "./plan1222/innen/grund.js"; import { belegeDazu } from "./plan1222/belege/belege.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222, AUS : la même chaîne, les mêmes objets)   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
+import { innenReal1220 } from "./innenReal1220.js";   import { innenHalten, innenGrundDazu, innenBereiche, innenGrundAn } from "./plan1222/innen/grund.js"; import { belegeDazu } from "./plan1222/belege/belege.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222, AUS : la même chaîne, les mêmes objets)   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -189,6 +189,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
   if (out.weeks) { try { const s = schichtenAusWeeks(out.weeks, { sperren: null, baustellen: out.baustellen || null, mitarbeiter: out.mitarbeiter || null }); if (Array.isArray(s)) out.schichten = s; } catch { /* nicht gelesen */ } }
+  if (innenGrundAn(an) && istObj(x.netzVerlauf) && !x.netzVerlauf.fehler) out.netzVerlauf = x.netzVerlauf;   // C2-PLAN-QUELLEN 1222 : déjà lu par la ville ; AUS : champ absent
   if (katalog1217An(an)) out.katalog1217 = true;   // D1b 1218 (planspiel:katalog_1217_1218) : les intérieurs et les profils lisent le 1217 ; AUS : champ absent
   return out;
 }
