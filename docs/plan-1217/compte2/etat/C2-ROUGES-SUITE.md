@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE — 22.12.2026 07:46Z
+# État C2-ROUGES-SUITE — 22.12.2026 07:56Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -55,7 +55,7 @@ Décisions et raisons :
 - Ensuite : section h88 de controle/ROUGES-SUITE-1221.tsv (comme h80), total à COORD2, puis les rouges sans fenêtre.
 - En attente de COORD2 : décision sur les 7 Abläufe dont P6 a changé le plafond depuis le gel 600000 (aucun delta écrit).
 
-- Battement 07:46Z : mesures finies — voisins p14 : v14-w10-Berlin v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
+- Battement 07:56Z : mesures finies — voisins p14 : v14-w10-Berlin v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 1/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin du relevé h88 (UTC + Berlin) → TSV section h88 (scratchpad/tsv.py) → total à COORD2.
