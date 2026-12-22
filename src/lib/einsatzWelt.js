@@ -12,8 +12,9 @@
 //  des Stammdaten) ne fait pas bouger le compteur : la comparaison se fait
 //  par source, sur une signature (identité d'objet ou texte).
 // ============================================================
+import { weltGueteMerken } from "./weltGuete1222.js";
 let STAND = 0;
-const LETZTE = new Map();
+const LETZTE = new Map(); const HOERER = new Set();
 
 /** Le stand courant : il ne fait que croître. */
 export function einsatzWeltStand() { return STAND; }
@@ -24,7 +25,13 @@ export function einsatzWeltGeaendert(quelle, signatur) {
   if (arguments.length >= 2) {
     if (LETZTE.has(quelle) && Object.is(LETZTE.get(quelle), signatur)) return STAND;
     LETZTE.set(quelle, signatur);
+    weltGueteMerken(quelle);
   }
   STAND += 1;
+  for (const f of HOERER) { try { f(quelle); } catch { /* un auditeur ne casse pas un réglage */ } }
   return STAND;
 }
+
+/** C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222) : la dernière valeur posée par `quelle` (undefined : jamais posée), et être prévenu. */
+export function einsatzWeltWert(quelle) { return LETZTE.get(quelle); }
+export function einsatzWeltAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }

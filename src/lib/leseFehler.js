@@ -19,6 +19,7 @@
 //  über `leseFehlerLeserSetzen` herein.
 // ============================================================
 import { quelleFehltMelden, quelleWiederDa } from "./kvEigen.js";
+import { weltFehlerFrageSetzen } from "./weltGuete1222.js";   // C2-PLAN-QUELLEN 1222 : une valeur posée sur une lecture tombée est reconnue (feuille, aucun cercle)
 import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
 
 const FEHLER = new Map();          // key → { key, am, status, roh }
@@ -184,6 +185,8 @@ export function leseFehlerFuer(keys) {
     if (liste.some((k) => (k.endsWith("*") ? f.key.startsWith(k.slice(0, -1)) : f.key === k))) return f;
   return null;
 }
+
+weltFehlerFrageSetzen((k) => leseFehlerFuer([k]));
 
 /** Hört auf Änderungen ; gibt die Abmeldung zurück. */
 export function aufLeseFehler(f) { HOERER.add(f); return () => HOERER.delete(f); }
