@@ -115,6 +115,7 @@ describe("concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
     expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")))).map((f) => f.slice(resolve(SRC, "..").length + 1).split("\\").join("/")).sort()).toEqual([
+      "src/modules/planspiel1215/host/plan1222/ville-passation/fach.js",   // K5, 22.12 : planspiel:ville_passation_1222 (AUS : non chargé) ; belegStand, tankTransferStand en lecture
       "src/modules/v2/ansicht/ausfuehrung/nachweisAnzeige.js",   // 54f6551b5a4 (train 6) : concept:v2_geste_nachweis_1220 AUS, concept 14.7 — LISTE EXACTE
     ]);
   });

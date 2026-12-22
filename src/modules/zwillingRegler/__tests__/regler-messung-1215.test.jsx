@@ -81,7 +81,10 @@ describe("③ dans leitstandLesen : seule la lecture de la messung change", () =
   });
   it("le reste de la lecture garde « regler » : aucune écriture d'historique, pas de lecture de Leitung (code)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/leitstand/laden.js"), "utf8");
-    expect(src.match(/messungProfil\(profil\)/g)).toHaveLength(2);   // les deux formes de l'appel de la messung, et elles seules
+    // 22.12 (perf:planspiel_schnell_1222) : la même lecture, partie plus tôt (`vorziehen`, absent : rien) — nommée mot pour mot
+    const FRUEH = 'messung: messungAn() && !messungLeser ? () => import("../messung/laden.js").then((m) => m.messungPorten().lesen(messungProfil(profil) || null)) : null';
+    expect(src.split(FRUEH)).toHaveLength(2);
+    expect(src.replace(FRUEH, "").match(/messungProfil\(profil\)/g)).toHaveLength(2);   // les deux formes de l'appel de la messung, et elles seules
     expect(src).toMatch(/const leitung = profil == null \|\| profil === "chefin" \|\| profil === "master";/);
     expect(src).toMatch(/if \(\(profil === "chefin" \|\| profil === "master"\) && leitstandSchnellAn\(\)\)/);
   });

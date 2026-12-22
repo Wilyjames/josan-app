@@ -38,6 +38,24 @@ export function ohneHand(text, pfad) {
   if (a !== 1 || b !== 1) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (import ×${a}, appel ×${b})`);
   return t.replace(HAND_APP.imp, "").replace(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>");
 }
+// ------------------------------------------------------------
+//  PLAN 22.12 (T11, planspiel:plan_konzept_1222 ; AUS : planLinkAn rend faux, la bande d'hier) — les TROIS compléments de « Im Planspiel
+//  zeigen » dans etape5/ZwillingModulBand.jsx, mot pour mot : l'import, l'ancienne fonction renommée, l'enveloppe en fin de fichier.
+//  Les trois ou aucun ; un mot changé reste dans le texte → la garde tombe.
+// ------------------------------------------------------------
+export const BAND_PLAN = Object.freeze([
+  ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
+  ["\nfunction Band({ view = ", "\nexport default function ZwillingModulBand({ view = "],
+  ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  return link ? <><Band {...p} /><PlanLink view={p.view} /></> : <Band {...p} />;\n}\n", ""],
+].map((p) => Object.freeze(p)));
+export function ohneBandPlan(text, pfad) {
+  const t = String(text);
+  if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return t;
+  const n = BAND_PLAN.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
+  return BAND_PLAN.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+}
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {
@@ -49,7 +67,7 @@ export function reiterHost(pfad) {
  *  Compléments présents mais pas EXACTEMENT ceux de la liste (nombre, ordre, emoji, import) → lève. */
 export function ohneReiterEmoji(text, pfad) {
   const h = reiterHost(pfad);
-  const t = ohneHand(text, pfad);
+  const t = ohneBandPlan(ohneHand(text, pfad), pfad);
   if (!h) return t;
   const rufe = [...t.matchAll(RUF)].map((m) => m[1]);
   const imp = t.split(h.imp).length - 1;

@@ -27,8 +27,11 @@ describe("Pureté de v2/ausfuehrung (CONTRAT §1)", () => {
     });
     // Registre exact (K-CORR-PREEX-C, 20.12) : pglite-ausschluss-1219 (0bb2c6ed1e, n°48 K-REVUE-3 D2) CITE le chemin du banc
     // ein-ausfuehrer-r6-1219 comme donnée (liste des écartés) ; il ne l'importe pas — vérifié juste en dessous.
+    // 22.12 (K5, planspiel:ville_passation_1222, AUS : non chargé) : la passation de la ville LIT les états (aucun geste) — LISTE EXACTE
+    const PASSATION = ["dossiers.js", "fach.js", "schranken.js"].map((n) => `modules/planspiel1215/host/plan1222/ville-passation/${n}`);
     const CITE = "__tests__/pglite-ausschluss-1219.test.js";
-    expect(alle(SRC).filter((p) => /v2\/ausfuehrung/.test(readFileSync(p, "utf8"))).map((p) => p.slice(SRC.length))).toEqual([CITE]);
+    expect(alle(SRC).filter((p) => /v2\/ausfuehrung/.test(readFileSync(p, "utf8"))).map((p) => p.slice(SRC.length)).sort()).toEqual([CITE, ...PASSATION].sort());
+    for (const f of PASSATION) for (const [, n] of readFileSync(join(SRC, f), "utf8").matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*v2\/ausfuehrung/g)) expect(n, f).not.toMatch(/\b(ausfuehren|verzichten|menschAntwort|wasRueckgaengig)\b/);
     expect(readFileSync(join(SRC, CITE), "utf8")).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)["'`][^"'`]*v2\/ausfuehrung/);
   });
 });
