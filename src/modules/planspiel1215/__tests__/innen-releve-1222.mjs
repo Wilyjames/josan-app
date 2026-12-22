@@ -47,7 +47,7 @@ async function lauf(rolle, breite, an) {
   const rest = new PgRest(db, nutzer), tel = breite < 600, wo = `${rolle} ${breite} ·`;
   const ctx = await browser.newContext({ viewport: { width: breite, height: tel ? 844 : 900 }, serviceWorkers: "block", deviceScaleFactor: 2, isMobile: tel, hasTouch: tel, timezoneId: "Europe/Berlin", locale: "de-DE" });
   const page = await ctx.newPage(); const fehler = [], schreibt = []; let imFlug = 0, letzte = performance.now(), wacht = false;
-  page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 160)));
+  let geladen = 0; page.on("domcontentloaded", () => { geladen++; }); page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 160)));
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m), [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (r) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: r }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: r } }));
@@ -97,6 +97,7 @@ async function lauf(rolle, breite, an) {
       await page.keyboard.press("Escape"); await warten(250); for (let i = 0; i < 3 && await page.$(".pl-innen .pi-innen, .pl-innen .el"); i++) { await page.click(".pl-innen .pi-zurueck, .pl-innen .pi-leiste button").catch(() => {}); await warten(250); }
     }
     alles.push({ rolle, breite, daten }); const z = {}; for (const d of daten) z[d.art] = (z[d.art] || 0) + 1; punkt(`${wo} ${orte.length} Orte`, true, JSON.stringify(z));
+    punkt(`${wo} die App hat sich nicht neu geladen`, geladen === 1, `${geladen} Mal geladen`);
     punkt(`${wo} kein Seitenfehler`, !fehler.length, fehler.join(" | ")); punkte.push({ name: `${wo} Anfragen ausser GET (zur Durchsicht)`, ok: true, was: [...new Set(schreibt)].join(" | ").slice(0, 1500) });
   } catch (e) { punkt(`${wo} Ablauf`, false, String(e && e.message)); await bild("rot"); } finally { await ctx.close(); }
 }

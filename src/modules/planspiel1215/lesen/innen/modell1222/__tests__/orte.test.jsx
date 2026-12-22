@@ -32,7 +32,7 @@ describe("Teamleiter, Zwilling, Werkstatt : les Abläufe lus", () => {
   it("un Ablauf en retard est devant la porte, un pas à venir et un pas fait ont leur pièce ; le Ablauf d'un autre profil n'y est pas", () => {
     const T = ORTE.teamleiter(), je = Object.fromEntries(T.objekte.map((o) => [o.id, [o.stufe, o.zustand]]));
     expect(je).toEqual({ "ablauf:bald:k3:1": ["kommt", "ok"], "ablauf:k1:2": ["dran", "blockiert"], "ablauf:k2:1": ["dran", "offen"] }); expect(T.antwort).toBe("2 Abläufe warten, 1 mit abgelaufener Frist");
-    const Z = ORTE.zwilling(), n = (s) => Z.objekte.filter((o) => o.stufe === s && (s === "sinne" || o.id.startsWith("ablauf:"))).length; expect([n("haende"), n("vorausschau"), n("gedaechtnis")]).toEqual([3, 3, 1]); expect(n("sinne")).toBeGreaterThan(0); expect(Z.start).toBe("sinne");
+    const Z = ORTE.zwilling(), n = (s) => Z.objekte.filter((o) => o.stufe === s).length; expect([n("haende"), n("vorausschau"), n("gedaechtnis")]).toEqual([5, 4, 1]); expect(n("sinne")).toBeGreaterThan(0); expect(Z.start).toBe("sinne");
     expect(Z.inhalte.length).toBeGreaterThan(400); expect(ORTE.werkstatt().start).toBe("netz");
   });
   it("rien de lu : « nicht gelesen », aucun objet, aucun zéro ; refus : aucun bâtiment ; un Mitarbeiter ne voit aucun Ablauf d'un autre", () => {

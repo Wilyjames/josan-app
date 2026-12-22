@@ -7,10 +7,11 @@
 //  Kachel = { id, ids[], art, zustand, zahl, zaehler, stunden, text, konflikt, licht (true | false | null) }
 // ============================================================
 import { ART, ZUSTAND, liste, cmp, did, minuten, std, tagPlus, tagText, wochentag, datum, schlechtester, anzahl, txt } from "./_form.js";
-import { dingeDerArt, nachbarnVon, zaehlen } from "./graph.js";
+import { dingeDerArt, nachbarnVon, zaehlen, einsatzZahl } from "./graph.js";
 
 export const MAX_ZEILEN = 12, MAX_KACHELN = 4;
 const OHNE = "projekt:";   // les Schichten sans projet : une ligne à elles, jamais perdues
+const std0 = (l) => einsatzZahl(l.map((s) => s.roh)).stunden;
 const rang = (z) => ZUSTAND[z].rang;
 const schwere = (d) => d.reduce((n, x) => n + (x.zustand === "rot" ? 1e6 : x.zustand === "offen" ? 1e3 : 1), 0);
 
@@ -35,7 +36,7 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, baus
   const hell = (ids) => (licht ? ids.some((x) => licht.has(x)) : null);
   const kachel = (l) => ({
     id: l.length === 1 ? l[0].id : null, ids: l.map((s) => s.id), art: "schicht", zustand: schlechtester(l.map((s) => s.zustand)), zahl: l.length, zaehler: zaehlen(l),
-    stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, konflikt: l.some((s) => imKonflikt.has(s.id)), licht: hell(l.map((s) => s.id)),
+    stunden: std0(l), konflikt: l.some((s) => imKonflikt.has(s.id)), licht: hell(l.map((s) => s.id)),
     zeit: l.length === 1 ? l[0].roh.zeit || null : null,
     text: l.length === 1 ? `${l[0].name}: ${ZUSTAND[l[0].zustand].wort}` : `${anzahl(l.length, "Schicht", "Schichten")}: ${["rot", "offen", "unbekannt", "ok"].map((z) => [z, l.filter((s) => s.zustand === z).length]).filter(([, n]) => n).map(([z, n]) => `${n} ${ZUSTAND[z].wort}`).join(", ")}`,
   });
@@ -49,17 +50,17 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, baus
       const passt = h.length <= maxKacheln, einzeln = passt ? h : h.slice(0, maxKacheln - 1), rest = passt ? [] : h.slice(maxKacheln - 1);
       return { iso: t.iso, kacheln: [...einzeln.map((s) => kachel([s])), ...(rest.length ? [kachel(rest)] : [])], mehr: rest.length };
     });
-    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null };
+    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: std0(l), einsaetze: einsatzZahl(l.map((s) => s.roh)).einsaetze, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null };
   }).sort((a, b) => ernst.get(b.id) - ernst.get(a.id) || b.stunden - a.stunden || cmp(a.name, b.name));
   // une ligne allumée n'est jamais cachée par la limite
   const oben = zeilen.slice(0, maxZeilen), unten = zeilen.slice(maxZeilen), gerettet = licht ? unten.filter((z) => z.licht).slice(0, 4) : [];
   const versteckt = unten.filter((z) => !gerettet.includes(z));
-  const min = sch.reduce((n, s) => n + minuten(s.stunden), 0);
+  const z = einsatzZahl(sch.map((s) => s.roh));
   return {
     zoom: amProjekt ? "projekt" : "unternehmen", titel: baustellen ? baustellen[0] || "Baustelle" : amProjekt ? (graph.dinge.get(projekt) ? graph.dinge.get(projekt).name : "Ohne Projekt") : "Alle Projekte",
     tage, zeilen: [...oben, ...gerettet],
     weitere: versteckt.length ? { zeilen: versteckt.length, schichten: versteckt.reduce((n, z) => n + z.schichten, 0), stunden: versteckt.reduce((n, z) => n + minuten(z.stunden), 0) / 60, liste: versteckt.map((z) => ({ id: z.id, name: z.name, zustand: z.zustand, schichten: z.schichten })) } : null,
-    summe: { schichten: sch.length, stunden: min / 60, zaehler: zaehlen(sch), text: sch.length ? `${anzahl(sch.length, "Schicht", "Schichten")} · ${std(min / 60)}` : "Keine Schicht in dieser Woche" },
+    summe: { schichten: sch.length, stunden: z.stunden, einsaetze: z.einsaetze, ausfall: z.ausfall, zaehler: zaehlen(sch), text: sch.length ? `${anzahl(sch.length, "Schicht", "Schichten")} mit ${anzahl(z.einsaetze, "Einsatz", "Einsätzen")} · ${std(z.stunden)}${z.ausfall ? ` · dazu ${anzahl(z.ausfall, "Einsatz fällt aus", "Einsätze fallen aus")} (${std(z.ausfallStunden)})` : ""}` : "Keine Schicht in dieser Woche" },
     ausserhalb: dingeDerArt(graph, "schicht").length - dingeDerArt(graph, "schicht").filter((s) => inWoche.has(s.roh.datum)).length,
   };
 }
@@ -69,17 +70,17 @@ export function artenLeiste(graph, { licht = null } = {}) {
   const g = graph.welt.gelesen || {};
   const quelle = { projekt: "projekte", lv: "lv", fahrzeug: "fahrzeuge", unterkunft: "unterkuenfte", material: "material", nachweis: "nachweise", ln: "ln" };
   const je = new Map(Object.keys(ART).map((a) => [a, []]));
-  for (const d of graph.dinge.values()) if (!d.roh.ohneProjekt) je.get(d.art).push(d);   // une Baustelle sans projet n'est pas un projet
+  for (const d of graph.dinge.values()) if (!d.roh.nurOrt && !d.roh.ohneProjekt) je.get(d.art).push(d);   // une Baustelle sans projet n'est pas un projet
   return [...je].map(([a, l]) => {
-    const gelesen = !quelle[a] || g[quelle[a]] !== false;
-    return { art: a, label: ART[a].viele, pfad: ART[a].pfad, gelesen, zahl: gelesen ? l.length : null, zaehler: zaehlen(l), zustand: gelesen ? schlechtester(l.map((d) => d.zustand)) : "unbekannt", licht: licht ? l.some((d) => licht.has(d.id)) : null };
+    const ohneRecht = liste(graph.welt.ohneRecht).includes(a), gelesen = !ohneRecht && (!quelle[a] || g[quelle[a]] !== false);
+    return { art: a, ohneRecht, label: ART[a].viele, pfad: ART[a].pfad, gelesen, zahl: gelesen ? l.length : null, zaehler: zaehlen(l), zustand: gelesen ? schlechtester(l.map((d) => d.zustand)) : "unbekannt", licht: licht ? l.some((d) => licht.has(d.id)) : null };
   });
 }
 
 /** Les objets d'une sorte, les plus graves d'abord ; `max` borne la liste, `mehr` dit le reste. */
 export function artListe(graph, art, { max = 40, suche = "" } = {}) {
   const q = txt(suche).toLowerCase();
-  const l = dingeDerArt(graph, art).filter((d) => !d.roh.ohneProjekt && (!q || d.name.toLowerCase().includes(q)))
+  const l = dingeDerArt(graph, art).filter((d) => !d.roh.nurOrt && !d.roh.ohneProjekt && (!q || d.name.toLowerCase().includes(q)))
     .map((d) => ({ id: d.id, name: d.name, zustand: d.zustand, wort: ZUSTAND[d.zustand].wort, grund: d.gruende.length ? d.gruende[0].text : null, schichten: d.art === "schicht" ? 1 : nachbarnVon(graph, d.id).filter((x) => x.startsWith("schicht:")).length }))
     .sort((a, b) => rang(b.zustand) - rang(a.zustand) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de") || cmp(a.id, b.id));
   return { art, label: ART[art] ? ART[art].viele : "", eintraege: l.slice(0, max), mehr: Math.max(0, l.length - max), gesamt: l.length };

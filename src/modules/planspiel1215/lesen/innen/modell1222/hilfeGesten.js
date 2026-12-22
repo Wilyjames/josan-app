@@ -27,6 +27,16 @@ export function fensterDazu(M, { domaene, ziel = null } = {}, rechte = null) {
   return neu ? { ...M, objekte } : M;
 }
 
+/** « System » : les erreurs répétées de l'app (Diagnose, 14 jours) dans la pièce Umsetzung de la Werkstatt ; pas lues : rien d'inventé, la pièce reste telle quelle. */
+export function systemDazu(M, fehler, rechte = null) {
+  if (!M || !M.achse || !Number.isInteger(fehler) || !M.achse.stufen.some((s) => s.id === "umsetzung") || M.objekte.some((o) => o.id === "system:fehler")) return M;
+  const zahl = `${fehler.toLocaleString("de-DE")} ${fehler === 1 ? "wiederholter Fehler" : "wiederholte Fehler"}`, grund = fehler ? `${zahl} in 14 Tagen` : "Keine wiederholten Fehler in 14 Tagen";
+  const system = { id: "system:fehler", art: "pruefung", name: "System", stufe: "umsetzung", zustand: fehler ? "offen" : "ok", grund, kurz: grund, unter: "Läuft die App?", verantwortlich: fehler ? "Administrator" : null, frist: null, stunden: null, links: [], bedingungen: [], bild: {},
+    fuenf: { geplant: "Die App läuft ohne wiederkehrende Fehler", getan: null, beweise: "Diagnose der letzten 14 Tage", fehlt: fehler ? "Klärung der Fehler" : "Nichts" },
+    gesten: fehler && Array.isArray(rechte) && rechte.includes("diagnose") ? [{ id: "fenster", name: "Diagnose öffnen", ziel: linkAdresse("/diagnose") }] : [] };
+  return { ...M, objekte: [system, ...M.objekte] };
+}
+
 const ZAHL = /^\d{1,3}$/;   // un numéro de rang, pas un identifiant
 const DIREKT = Object.freeze({ fahrzeug: "fahrzeug", haus: "unterkunft", ueberbelegt: "unterkunft", mitarbeiter: "person", ohnebett: "person", projekt: "projekt", artikel: "material" });
 /** L'objet de la main unique ; null = rien à faire (en ordre, sans lecture, une pièce). */

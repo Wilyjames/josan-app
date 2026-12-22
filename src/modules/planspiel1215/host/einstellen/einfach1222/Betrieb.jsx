@@ -74,6 +74,20 @@ function Gewirkt({ lage }) {
   );
 }
 
+// Le Steuerpult reste en bas de la page, sous la ville (Chef 22.12) ; d'ici on y descend d'un geste. Pas à l'écran : pas de bouton.
+const pultFinden = () => (typeof document === "undefined" ? null : document.querySelector(".ps-pult"));
+export function zumPult(pult = pultFinden(), ruhig = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion:reduce)").matches) {
+  if (!pult) return false;
+  const ziel = pult.querySelector("h3") || pult;
+  ziel.setAttribute("tabindex", "-1"); pult.scrollIntoView({ block: "start", behavior: ruhig ? "auto" : "smooth" }); ziel.focus({ preventScroll: true });
+  return true;
+}
+function PultWeg() {
+  const [da, setDa] = useState(false);
+  useEffect(() => { setDa(!!pultFinden()); }, []);
+  return da ? <div className="e22-pult"><Knopf data-e22-pult="" onClick={() => zumPult()}>Steuerpult des Zwillings</Knopf><p className="e22-neben">Jeden Ablauf einzeln regeln, einen Bereich stoppen. Es steht unter der Stadt.</p></div> : null;
+}
+
 export function Betrieb({ lage }) {
   const [an, setAn] = useState("ziele"), [ziel, setZiel] = useState(null), [zusammen, setZusammen] = useState(null);
   useEffect(() => { lage.porten.oeffnen?.(); }, [lage]);
@@ -83,6 +97,7 @@ export function Betrieb({ lage }) {
       <div className="e22-inhalt" role={an === "ziele" && ziel ? undefined : "tabpanel"}>
         {an === "ziele" ? (ziel ? <Ziel lage={lage} ziel={ziel} zusammenSetzen={setZusammen} onZurueck={() => setZiel(null)} /> : <Ziele lage={lage} onWahl={setZiel} />) : an === "leute" ? <Leute lage={lage} /> : an === "darf" ? <Darf lage={lage} /> : <Gewirkt lage={lage} />}
       </div>
+      {an === "ziele" && ziel ? null : <PultWeg />}
       <Leiste lage={lage} zusammen={zusammen} />
     </section>
   );

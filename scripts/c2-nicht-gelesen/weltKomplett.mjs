@@ -9,7 +9,7 @@
 const iso = (d) => d.toISOString().slice(0, 10);
 const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 
-export async function weltErgaenzen(db, { log = () => {} } = {}) {
+export async function weltErgaenzen(db, { log = () => {}, planGesendet = false } = {}) {
   const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
   const ma = (sd.mitarbeiter || []).map((m) => m.id).filter(Boolean);
   const v = Number((await db.query("select coalesce(max(version), 0)::int n from public.app_state")).rows[0].n) + 1;
@@ -35,6 +35,15 @@ export async function weltErgaenzen(db, { log = () => {} } = {}) {
   const dokumentTypen = [{ id: "typ-fuehrerschein", name: "Führerschein", pflicht: false }, { id: "typ-unterweisung", name: "Unterweisung", pflicht: true }];
   const schulungen = ma.slice(0, 5).map((id, i) => ({ id: `sch-bank-${i + 1}`, mitarbeiterId: id, titel: "Sicherungsunterweisung", datum: plus(-100), gueltigBis: plus(265) }));
   await kv("state:verwaltung", { dokumentTypen, maDokumente: [], schulungen, kostenPositionen: [] });
+  // P6 : --plan-gesendet — « Plan senden » INVENTÉ : chaque Mitarbeiter du monde a reçu les semaines autour d'aujourd'hui, dans une heure
+  // (donc après toute modification du monde) ; sans l'option, le monde n'a aucun envoi.
+  if (planGesendet) {
+    const tags = JSON.parse((await db.query("select value from public.app_state where key = 'plan:index'")).rows[0].value);
+    const am = new Date(Date.now() + 3600000).toISOString(), wa = {};
+    for (const t of tags) for (const m of sd.mitarbeiter || []) if (m && m.name) wa[`${t}_${String(m.name).trim().toLowerCase()}`] = am;
+    await kv("state:wa", wa); await kv("state:wa_ohne", {});
+    log(`plan envoyé : ${tags.length} semaines, ${(sd.mitarbeiter || []).length} personnes`);
+  }
   log(`complément : ${fahrzeuge.length} véhicules, ${zuordnungen.length} attributions, ${Object.keys(fuehrerscheine).length} permis, ${inventar.length} articles, ${bewegungen.length} mouvements, ${unterkuenfte.length} logements, ${schulungen.length} formations (inventés)`);
 }
 

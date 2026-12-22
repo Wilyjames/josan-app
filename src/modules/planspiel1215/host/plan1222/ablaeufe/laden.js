@@ -7,8 +7,8 @@
 import { leseFehlerFuer } from "../../../../../lib/leseFehler.js";
 
 export const LESER_ABLAEUFE = Object.freeze({
-  messung: ({ leitung }) => (leitung ? import("../../../../tagesbericht/netzVorschlaege.js").then((m) => m.messungRepository.lesen(30)) : null),
-  kettenDossiers: () => import("../../../../../lib/ketten/repository.js").then((m) => m.kettenRepository.liste()).then((l) => (leseFehlerFuer(["state:ketten"]) || !Array.isArray(l) ? null : l.filter((k) => k && k.kette !== "funktion_folge"))),
+  messung: async ({ leitung }) => { if (!leitung) return null; const { messungRepository } = await import("../../../../tagesbericht/netzVorschlaege.js"); return messungRepository.lesen(30); },
+  kettenDossiers: async () => { const { kettenRepository } = await import("../../../../../lib/ketten/repository.js"); const l = await kettenRepository.liste(); return leseFehlerFuer(["state:ketten"]) || !Array.isArray(l) ? null : l.filter((k) => k && k.kette !== "funktion_folge"); },
 });
 export async function ablaeufeQuellen({ leitung = false, leser = LESER_ABLAEUFE } = {}) {
   const n = Object.keys(leser);

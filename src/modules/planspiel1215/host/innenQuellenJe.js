@@ -104,7 +104,7 @@ export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null
   const j1220roh = je1220 === JE_QUELLEN_1220 && je !== JE_DOMAENE ? null : je1220;
   const j1220 = j1220roh === JE_QUELLEN_1220 ? jeMaLn1220(jeBau1220(jeQuellen1220(an), an), an) : j1220roh;   // P-INNEN-MA-LN 1220 (fix:planspiel_innen_ma_ln_1220, AUS : le même objet)   // P-INNEN-LIEN-MA : clé fix:planspiel_innen_lien_ma_1220 AUS → le même objet JE_QUELLEN_1220   // P-INNEN-QUELLEN 1220 : une table injectée (banc) sans je1220 → pas le point d'accroche réel
   if (quellen1220An(an) && istObj(j1220) && istObj(j1220[domaene])) Object.assign(zusatz, j1220[domaene]);   // P-INNEN-QUELLEN 1220 : remplace l'entrée du même nom
-  Object.assign(zusatz, jeModellW2(domaene, an, jeW2));   // C2-PS-INNEN-W2 : clé AUS → null, rien d'ajouté
+  Object.assign(zusatz, jeModellW2(domaene, an, jeW2 === JE_MODELL_W2 && je !== JE_DOMAENE ? null : jeW2));   // C2-PS-INNEN-W2 : clé AUS → null, rien d'ajouté ; une table de banc sans jeW2 : pas les lectures réelles
   const hatZusatz = Object.keys(zusatz).length > 0;
   let plan0 = je[domaene];
   if (!istObj(plan0) && domaene === "finanzen" && je === JE_DOMAENE && finanzenLesenAn(an)) plan0 = JE_FINANZEN_1220;   // PS-C2 (fix:planspiel_innen_finanzen_lesen_1220, AUS : plan absent, comme hier)

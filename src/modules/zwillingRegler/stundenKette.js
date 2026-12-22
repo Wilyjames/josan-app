@@ -20,7 +20,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { offenPruefer } from "../../lib/einFenster1222.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { q1KonzeptAn, SYSTEM_REGELN } from "./q1Konzept/q1Konzept.js";   // Q1 #42
 import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // HF1 ligne 12
@@ -199,12 +199,12 @@ export function wocheMessen(week, { lnState = null, bis = null, stand = null, du
   const lnGelesen = !!(lnState && typeof lnState === "object");
   // La Durchführung vient d'un état que l'app charge (lib/woche.js) : sans lui, `durchgefuehrt` vaut false partout —
   // une fausse perte. Lue si l'appelant le dit, ou si une Schicht porte un constat (durchgefuehrt / konstatOffen).
-  let durchGelesen = durchfuehrungGelesen === true;
+  let durchGelesen = durchfuehrungGelesen === true; const nochOffen = offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) ; AUS : null
   for (const e of weekEinsaetze(week)) {
     if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
     const d = dayDate(week.monday, e.tag);
     const iso = d ? isoDay(d) : null;
-    if (!iso || (bis && iso > bis)) continue;
+    if (!iso || (bis && iso > bis) || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
     const stunden = (Number(e.net) || 0) / 60;
     if (stunden <= 0) continue;
     const bst = txt(e.baustelle) || "—";

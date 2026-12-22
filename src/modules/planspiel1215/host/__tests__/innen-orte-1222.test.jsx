@@ -1,5 +1,5 @@
 // C2-PS-INNEN-W3 — « System » a son bâtiment, un lieu à outil (Probe, Zeit, Stimme, Gedächtnis) ouvre le bâtiment et garde l'outil derrière un bouton ; AUS : hier.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { innenEintrag } from "../innen.js";
@@ -25,8 +25,13 @@ describe("les lieux qui n'avaient pas de bâtiment", () => {
 
 // Vite prend tout `import(…).then((m) => m.depot.lire())` pour l'import : une lecture REFUSÉE y devenait un module manquant, et l'app se rechargeait (vu chez le QM, Verbandbuch).
 describe("une lecture refusée ne recharge pas l'app", () => {
-  it.each(["innenQuellenJe.js", "innenListenBaustelle1220.js", "innenListen1220.js", "qmLesen1220.js", "innenW3Lesen1222.js"])("%s : la lecture se fait après l'import, pas dedans", (f) => {
-    const code = readFileSync(new URL(`../${f}`, import.meta.url), "utf8").split("\n").filter((z) => !/^\s*(\/\/|\*)/.test(z)).join("\n");
-    expect(code.match(/import\("[^"]+"\)\.then\(\(\w+\) => \w+\.\w+Repository\.\w+\(/g)).toBeNull();
+  it("dans tout le Planspiel : la lecture d'un dépôt se fait après l'import, pas dedans", () => {
+    const wurzel = new URL("../../", import.meta.url), schuld = [];
+    for (const f of readdirSync(wurzel, { recursive: true })) {
+      if (!/\.jsx?$/.test(f) || /__tests__/.test(f)) continue;
+      const code = readFileSync(new URL(f.replaceAll("\\", "/"), wurzel), "utf8").split("\n").filter((z) => !/^\s*(\/\/|\*)/.test(z)).join("\n");
+      if (/import\("[^"]+"\)\.then\(\((\w+)\) => \1\.\w+Repository\.\w+\(/.test(code)) schuld.push(f);
+    }
+    expect(schuld).toEqual([]);
   });
 });

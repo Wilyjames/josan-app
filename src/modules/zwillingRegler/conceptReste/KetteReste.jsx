@@ -8,6 +8,7 @@
 //     la boucle s'appuie sur l'observateur.
 //  Jetons du design (tb-modul[data-design] de la chaîne), clair et sombre, 390 à 1440 px. Aucune donnée de paie.
 // ============================================================
+import { wochenEinFenster, montagDer } from "../../../lib/einFenster1222.js";   // PLAN 1222 (fix:ein_fenster_1222 ; AUS : toutes les semaines lues)
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -108,7 +109,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
   const [projekt, setProjekt] = useState(projektStart);
   const rechnung = useMemo(() => {
     if (!daten || !Array.isArray(daten.weeks)) return null;
-    const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
+    const m = wochenMessen(wochenEinFenster(daten.weeks, heute, montagDer), { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
     const kette = ketteSumme(m.jeProjekt);
     const schichten = planSchichten(daten.weeks, { lnState: daten.lnState, durchState: durch });
     return { kette, schichten, ampel: ketteAmpel(kette, soll), trend: lueckenTrend(daten.weeks, { lnState: daten.lnState, bis: heute }),
