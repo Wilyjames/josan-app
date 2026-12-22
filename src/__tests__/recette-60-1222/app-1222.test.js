@@ -106,8 +106,10 @@ describe("temps, argent, moyens (R05, R07–R09, R22, R23, R42, R43, R48, R49)",
   const auftrag = (bis) => machbarkeit({ auftrag: { baustelle: "A", von: "2027-01-04", bis, uhrzeit: "22:00-06:00", funktionen: [{ code: "100", anzahl: 1 }], wirtschaft: { entfernungKm: 100, preisProNachtEuro: 50, kostenOhneMobilitaetEuro: 0 } },
     weeks: [], sd: { mitarbeiter: [] }, verf: {}, antraege: [], dokumente: null, unterkuenfte: { entscheidungen: [], regeln: {} } });
   it("R07 : témoin, 60 nuits à 50 € → 60 nuits comptées", () => { expect(auftrag("2027-03-04").wirtschaft.naechteJeKopf).toBe(60); });
-  // unterkunft/entscheidung.js:1159-1164 `tageZwischen` coupe à 62 jours, sans le dire ; appelée par machbarkeit.js:812
-  defekt("R07 · 90 nuits à 50 € → 4 500 €, ou une limite dite", () => { const r = auftrag("2027-04-03"); const z = r.wirtschaft.spalten.unterkunft.zeilen.map((x) => x.formel).filter(Boolean).join(" "); return [r.wirtschaft.naechteJeKopf, /62 × 50,00/.test(z), r.stand.grenzen.some((g) => /62|gekürzt|begrenzt/.test(JSON.stringify(g)))]; }, { ist: [62, true, false], soll: [90, false, false] });
+  // D1, corrigé sous fix:naechte_voll_1222 (livrée AUS) : la borne muette de 62 jours d'unterkunft/entscheidung.js
+  const r07 = () => { const r = auftrag("2027-04-03"); const z = r.wirtschaft.spalten.unterkunft.zeilen.map((x) => x.formel).filter(Boolean).join(" "); return [r.wirtschaft.naechteJeKopf, r.wirtschaft.spalten.unterkunft.zeilen.find((x) => x.feld === "uebernachtung").posten.wert, /62 × 50,00/.test(z)]; };
+  it("R07 · 90 nuits à 50 € → 4 500 €, clé AN", () => { prodAn({ "fix:naechte_voll_1222": "an" }); expect(r07()).toEqual([90, 4500, false]); });
+  it("R07 · clé AUS : hier, 62 nuits et 3 100 €", () => { expect(r07()).toEqual([62, 3100, true]); });
 
   const FZ = (zu, extra) => ({ fuhrpark: { fahrzeuge: [{ id: "F1", kennzeichen: "XX-1", status: "verfuegbar", sitze: 5, ...extra }], zuordnungen: zu } });
   const Z = (id, ma, von = H, bis = von) => ({ id, fahrzeugId: "F1", mitarbeiterId: ma, von, bis });

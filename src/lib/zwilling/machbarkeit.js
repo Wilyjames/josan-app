@@ -84,11 +84,12 @@ import { preisVon } from "../../modules/projekte/logic.js";
 import { materialVerlauf, artikelStand, normName, mengeZahl } from "../../modules/material/logic.js";
 import {
   naechteRechnen, tageInFolge, istNachtschicht, fahrtKosten, unterkunftKosten,
-  ersparnisRechnen, regelMitKraftstoff, kandidatPruefen, entfernungLesen, tageZwischen,
+  ersparnisRechnen, regelMitKraftstoff, kandidatPruefen, entfernungLesen, tageAnzahl,
 } from "../../modules/unterkunft/entscheidung.js";
 import { preisProNachtAus, bekannteUnterkuenfte } from "../../modules/unterkunft/erfahrung.js";
 import { betragPosten } from "../../modules/statistik/wirtschaft.js";
 import { PLAN_UNVERAENDERT } from "./variante.js"; import { formelStunden } from "../hotfixChiffresC51217.js";   // B 18.12 C5
+import { naechteVollAn, KEIN_PREIS_GEKUERZT } from "../naechteVoll1222.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -540,7 +541,7 @@ export function machbarkeit({
 
   // ⑥ LA WIRTSCHAFT.
   const wirtschaft = wirtschaftRechnen({ auftrag: a, funktionen, naechte, preise, unterkuenfte,
-    uk, zeitLesbar, vonZeit, bisZeit, uhrzeit, optionen });
+    uk, zeitLesbar, vonZeit, bisZeit, uhrzeit, optionen, gekuerzt });
   zeilen.push(wirtschaft.zeile);
 
   return { ...leer, zeilen, optionen, wirtschaft };
@@ -778,7 +779,9 @@ function erloesRechnen({ funktionen, naechteAnzahl, preise, zeitLesbar, vonZeit,
 //  ⑥ LE COMPARATIF TRAJETS CONTRE UNTERKUNFT.
 // ------------------------------------------------------------
 function wirtschaftRechnen({ auftrag, funktionen, naechte, preise, unterkuenfte, uk, zeitLesbar,
-  vonZeit, bisZeit, uhrzeit, optionen }) {
+  vonZeit, bisZeit, uhrzeit, optionen, gekuerzt = 0 }) {
+  // fix:naechte_voll_1222 : des nuits demandées n'ont pas été lues → aucun montant qui en dépend.
+  const ohnePreis = gekuerzt > 0 && naechteVollAn();
   const W = auftrag.wirtschaft && typeof auftrag.wirtschaft === "object" ? auftrag.wirtschaft : null;
   const koepfe = funktionen.reduce((s, f) => s + f.anzahl, 0);
   const U = unterkuenfte && typeof unterkuenfte === "object" ? unterkuenfte : null;
@@ -787,7 +790,8 @@ function wirtschaftRechnen({ auftrag, funktionen, naechte, preise, unterkuenfte,
   const km = W ? zahlOderNull(W.entfernungKm) : null;
   const annahmen = [];
 
-  const erloes = erloesRechnen({ funktionen, naechteAnzahl: naechte.length, preise, zeitLesbar, vonZeit, bisZeit });
+  const erloes = ohnePreis ? betragPosten({ wert: null, art: "erloes", label: "Erlös", grund: KEIN_PREIS_GEKUERZT })
+    : erloesRechnen({ funktionen, naechteAnzahl: naechte.length, preise, zeitLesbar, vonZeit, bisZeit });
   const kostenRoh = W ? zahlOderNull(W.kostenOhneMobilitaetEuro) : null;
   const kosten = kostenRoh != null && kostenRoh >= 0
     ? betragPosten({ wert: kostenRoh, art: "kosten", label: "Kosten ohne Mobilität", quelle: "angegeben" })
@@ -797,19 +801,20 @@ function wirtschaftRechnen({ auftrag, funktionen, naechte, preise, unterkuenfte,
     if (!regeln) return { betrag: null, grund: "regeln_nicht_gelesen", formel: "Regeln nicht gelesen", annahmen: [] };
     return fahrtKosten({ distanzKm: km, fahrten, regeln });
   };
-  const pendeln = fahrt(koepfe * naechte.length);
+  const pendeln = ohnePreis ? { betrag: null, grund: "zeitraum_gekuerzt", formel: KEIN_PREIS_GEKUERZT, annahmen: [] }
+    : fahrt(koepfe * naechte.length);
   const anAbreise = fahrt(koepfe);
   if (km != null) annahmen.push(`${koepfe} × ${km} km`);
 
   // Les nuits nécessaires : bloc par bloc de nuits qui se suivent.
-  const nacht = zeitLesbar ? istNachtschicht(uhrzeit) : null;
-  let naechteJeKopf = null, naechteFormel = "Uhrzeit unbekannt";
+  const nacht = zeitLesbar && !ohnePreis ? istNachtschicht(uhrzeit) : null;
+  let naechteJeKopf = null, naechteFormel = ohnePreis ? KEIN_PREIS_GEKUERZT : "Uhrzeit unbekannt";
   if (nacht !== null) {
     const bloecke = tageInFolge(naechte).bloecke;
     let n = 0;
     const f = [];
     for (const b of bloecke) {
-      const tage = tageZwischen(b.von, b.bis).length;
+      const tage = tageAnzahl(b.von, b.bis);
       const r = naechteRechnen({ tage, nachtSchicht: nacht });
       n += r.naechte; f.push(r.formel);
     }
@@ -819,7 +824,7 @@ function wirtschaftRechnen({ auftrag, funktionen, naechte, preise, unterkuenfte,
   const preisProNacht = preisManuell != null && preisManuell > 0 ? preisManuell : uk.preisProNacht;
   const preisQuelle = preisManuell != null && preisManuell > 0 ? "angegeben" : uk.preisQuelle;
   const uebernachtung = naechteJeKopf == null
-    ? { betrag: null, grund: "uhrzeit_unbekannt", formel: naechteFormel }
+    ? { betrag: null, grund: ohnePreis ? "zeitraum_gekuerzt" : "uhrzeit_unbekannt", formel: naechteFormel }
     : unterkunftKosten({ naechte: naechteJeKopf * koepfe, preisProNachtEuro: preisProNacht, regeln });
 
   const posten = (b, label, grund) => (b != null
