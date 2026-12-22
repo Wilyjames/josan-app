@@ -36,6 +36,7 @@ export async function pruefen(page, { an, drole, planspielVerlassen, planspielZu
     : projekte ? /im Kundenvertrag \(Projekte\) für einen Teil der Projekte hinterlegt, sonst nicht hinterlegt/.test(fiche) : /^Vertragspriorität:? nicht gelesen/.test(fiche));
   // ③ hors Planspiel : Lage › Fünf Fragen 1
   planspielVerlassen();
+  await geh(page, "/plan", ruhig); await page.waitForTimeout(4000); await ruhig();   // la V2 reçoit le Wochenplan de l'écran Wochenplan (appStand)
   await geh(page, "/lage", ruhig); await page.waitForTimeout(3000); await ruhig();
   const fragen = await LESEN(page, "[data-v2l-fragen] dd[data-frage]"), f1 = fragen[0] || "(keine Fünf Fragen)";
   if (drole === "verwaltung" && !fragen.length) sagt("Lage Frage 1", "profil sans la Lage V2", true);
@@ -45,18 +46,21 @@ export async function pruefen(page, { an, drole, planspielVerlassen, planspielZu
   await geh(page, "/projekte", ruhig); await page.waitForTimeout(2000); await ruhig();
   const offen = await page.evaluate(() => { const k = document.querySelector('[data-such-key="projekt:probe-a"]'); if (!k) return false; k.click(); return true; });
   await page.waitForTimeout(2000); await ruhig();
-  const panel = await LESEN(page, "[data-projekt-auftrag]"), knoepfe = await page.evaluate(() => document.querySelectorAll("[data-projekt-auftrag] button").length);
+  const werte = () => page.evaluate(() => { const e = document.querySelector("[data-projekt-auftrag]"), t = (q) => { const x = e && e.querySelector(q); return x ? x.textContent.trim() : ""; }; return `${t("[data-auftrag-art]")} | ${t("[data-auftrag-prioritaet]")} | ${t("[role=status]")}`; });
+  const panel = await LESEN(page, "[data-projekt-auftrag]"), w0 = await werte(), knoepfe = await page.evaluate(() => document.querySelectorAll("[data-projekt-auftrag] button").length);
   if (!projekte) sagt("Projekte", `vue refusée au profil : ouvert=${offen}, panneau ${panel.length}`, !offen && panel.length === 0);
-  else sagt("Projekte › Probe A", `ouvert=${offen} · boutons ${knoepfe} · « ${(panel[0] || "").slice(0, 260)} »`, offen && (an
-    ? panel.length === 1 && /Art des Auftrags: (feste Bestellung|Hypothese)/.test(panel[0]) && /Vertragspriorität: Priorität (1 \(höchste\)|2)/.test(panel[0]) && knoepfe === (gf ? 11 : 0)
+  else sagt("Projekte › Probe A", `ouvert=${offen} · boutons ${knoepfe} · « ${w0} »`, offen && (an
+    ? panel.length === 1 && /^(feste Bestellung \| Priorität 1 \(höchste\)|Hypothese \| Priorität 2) \|/.test(w0) && knoepfe === (gf ? 11 : 0)
     : panel.length === 0));
   if (an && gf && panel.length === 1) {
     await page.click('[data-projekt-auftrag] [data-art-knopf="hypothese"]'); await page.waitForTimeout(1500); await ruhig();
     await page.click('[data-projekt-auftrag] [data-prio-knopf="2"]'); await page.waitForTimeout(1500); await ruhig();
-    const t = (await LESEN(page, "[data-projekt-auftrag]"))[0] || "";
+    const t = await werte();
+    if (process.env.BILD) await page.locator("[data-projekt-auftrag]").screenshot({ path: `${process.env.BILD}-projekt-${page.viewportSize().width}.png` }).catch(() => {});
     await geh(page, "/lage", ruhig); await page.waitForTimeout(3000); await ruhig();   // relu DEPUIS LA BASE par un autre écran
     const l = (await LESEN(page, "[data-v2l-fragen] dd[data-frage]"))[0] || "";
-    sagt("geste Hypothese + priorité 2", `« ${t.slice(0, 40)} … ${t.slice(-14)} » · Lage relue « ${l.slice(-90)} »`, /Art des Auftrags: Hypothese/.test(t) && /Vertragspriorität: Priorität 2/.test(t) && /Gespeichert/.test(t) && /\d+ Hypothese|keine Einsätze/.test(l) && !/feste Bestellung/.test(l));
+    if (process.env.BILD) await page.locator("[data-v2l-fragen]").screenshot({ path: `${process.env.BILD}-lage-${page.viewportSize().width}.png` }).catch(() => {});
+    sagt("geste Hypothese + priorité 2", `« ${t} » · Lage relue « ${l.slice(-90)} »`, /^Hypothese \| Priorität 2 \| Gespeichert\.$/.test(t) && /\d+ Hypothese|keine Einsätze/.test(l) && !/feste Bestellung/.test(l));
   }
   const unsere = anfragen.filter((x) => /projekt_auftrag|v2_los_stand|konzept_auftrag_je_projekt/.test(x));
   const schreib = unsere.filter((x) => !/^GET|\/rpc\/|^OPTIONS/.test(x));

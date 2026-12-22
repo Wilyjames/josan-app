@@ -37,7 +37,7 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
     } finally { setLaeuft(false); }
   };
   const knopf = (aktiv, text, onClick, key, data) => (
-    <button key={key} type="button" className="btn-ghost sm" aria-pressed={aktiv} disabled={!darf || laeuft} onClick={onClick} {...data}>{tt(text)}</button>
+    <button key={key} type="button" className={aktiv ? "btn-dark sm" : "btn-ghost sm"} aria-pressed={aktiv} disabled={!darf || laeuft} onClick={onClick} {...data}>{aktiv ? "✓ " : ""}{tt(text)}</button>
   );
   return (
     <section className="sec" data-projekt-auftrag="">
@@ -48,14 +48,14 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
           : (
             <>
               <p className="pa2-hinweis">{tt("Was der Kunde zugesagt hat: so unterscheidet der Zwilling, was geschützt wird und was noch zu prüfen ist.")}</p>
-              <div className="pj-ln-feld"><span className="lbl">{tt("Art des Auftrags")}: <b data-auftrag-art={w.art || ""}>{tt(w.artText)}</b></span></div>
+              <div style={{ margin: ".6rem 0 .35rem" }}><span className="lbl">{tt("Art des Auftrags")}</span> <b data-auftrag-art={w.art || ""}>{tt(w.artText)}</b></div>
               {darf && (
                 <div className="no-print" role="group" aria-label={tt("Art des Auftrags")} style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}>
                   {AUFTRAGSARTEN.map((a) => knopf(w.art === a.key, a.text, () => setzen({ art: a.key }), a.key, { "data-art-knopf": a.key, title: tt(a.hilfe) }))}
                   {knopf(w.art == null, NICHT_HINTERLEGT, () => setzen({ art: null }), "leer", { "data-art-knopf": "" })}
                 </div>
               )}
-              <div className="pj-ln-feld" style={{ marginTop: ".6rem" }}><span className="lbl">{tt("Vertragspriorität")}: <b data-auftrag-prioritaet={w.prioritaet || ""}>{tt(w.prioritaetText)}</b></span></div>
+              <div style={{ margin: ".9rem 0 .35rem" }}><span className="lbl">{tt("Vertragspriorität")}</span> <b data-auftrag-prioritaet={w.prioritaet || ""}>{tt(w.prioritaetText)}</b></div>
               {darf && (
                 <div className="no-print" role="group" aria-label={tt("Vertragspriorität")} style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}>
                   {PRIORITAETEN.map((p) => knopf(w.prioritaet === p, p === 1 ? "1 (höchste)" : String(p), () => setzen({ prioritaet: p }), `p${p}`, { "data-prio-knopf": String(p) }))}
