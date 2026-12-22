@@ -18270,7 +18270,8 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (!da()) return;
     const t = e.target && e.target.closest ? e.target.closest("[data-pl-lern-ort]") : null; if (!t) return;
     const ort = t.getAttribute("data-pl-lern-ort");
-    if ((ort === ORTE.gedaechtnis || ort === ORTE.assistent) && window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen(ort);
+    const S = window.PL_SEITE; if ((ort !== ORTE.gedaechtnis && ort !== ORTE.assistent) || !S) return;
+    if (!(S.innen && S.innen(ort)) && S.oeffne) S.oeffne(ort);   // l'intérieur du lieu ; s'il n'est pas ouvrable (moteur d'intérieur AUS) : la fiche du lieu
   });
 })();
 

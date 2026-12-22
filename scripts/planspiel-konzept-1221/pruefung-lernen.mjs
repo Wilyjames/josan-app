@@ -20,8 +20,8 @@ export async function pruefen(page, { an }) {
     // le bouton « Gedächtnis öffnen » ouvre le lieu EXISTANT
     window.PL_SEITE.frage("ueberblick", true); await ruhe(); await ruhe();
     const k = document.querySelector('[data-pl-lern-ort="org.gedaechtnis"]'); let ort = "kein Knopf";
-    if (k) { k.click(); await new Promise((res) => setTimeout(res, 2500)); const el = document.querySelector(".pl-innen"); ort = el ? (el.innerText || "").replace(/\s+/g, " ").slice(0, 200) : "kein Inneres"; }
+    if (k) { k.click(); await new Promise((res) => setTimeout(res, 2500)); const el = document.querySelector(".pl-innen"); ort = el ? `Inneres: ${(el.innerText || "").replace(/\s+/g, " ").slice(0, 200)}` : `Blatt: ${seite().replace(/\s+/g, " ").slice(0, 200)}`; }
     Z.push(`dates TT.MM.JJJJ=${okD} · Gedächtnis : ${ort}`);
-    return { ok: !enum_ && !!M && okU && okG && okD && /Gedächtnis|Zwilling|nicht gelesen|Ergebnis/.test(ort), zeilen: Z };
+    return { ok: !enum_ && !!M && okU && okG && okD && /^Inneres: .*(Gedächtnis|Zwilling|nicht gelesen|Ergebnis)|^Blatt: .*Gedächtnis/.test(ort), zeilen: Z };
   }, an);
 }
