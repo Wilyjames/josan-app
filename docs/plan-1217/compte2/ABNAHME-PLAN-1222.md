@@ -215,3 +215,27 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.15d | Prévoir, détecter, optimiser | C2-KONZEPT-OPTIMUM | en route | = 7.4, 7.5, 7.8 |
 | I.16 | Points incertains 3.3, 3.4, 4.1, 5.4, 7.8, 15.2 | C2-KONZEPT-RESTE | en route | 15.2 vu marcher @ 052ca90d2f9 (la leçon lit les trajets), sans taux mesuré ; 7.8 pas essayé à l'écran ; les autres en route |
 | I.17 | Onglet qui recouvre la barre ; noms hors écran sur téléphone | C2-PLAN-BILD, C2-PLAN-DESIGN | en route | h90, vu à 1440 : le bouton « Mein Zwilling / Planspiel » recouvre la barre et coupe l'heure du stand ; « Seit deinem letzten Blick » recouvre la ville. À 390 : 6 noms hors écran, 18 recouvrements ; un intérieur s'ouvre avec son titre 216 px au-dessus de l'écran |
+
+## Grandes lignes des concepts V1 et V2 absentes de cette recette (COORD2, 22.12 09:12Z, relecture des trois concepts)
+
+Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé allumée, à voir marcher DANS la ville par ABNAHME.
+
+| N° | Exigence | Fenêtre | État | Preuve ou remarque |
+|---|---|---|---|---|
+| G.1 | V1 §2 : quatre règles (pas d'objectif sans mesure fraîche, ni sans levier ; temps mort ; le goulot commande) visibles là où l'on règle | C2-PLAN-REGLER, C2-PLAN-EINSTELLEN | en route | |
+| G.2 | V1 §4 : le Zwilling propose de resserrer un Soll tenu 4 semaines, signale un Soll jamais atteint avec sa cause | C2-PLAN-REGLER, C2-PLAN-STUNDE | en route | |
+| G.3 | V1 §4 : Fristen, 3 portées (entreprise, projet ou client, profil), effet rejoué sur 4 semaines | C2-PLAN-REGLER | en route | pas de portée client aujourd'hui (relevé REGLER) |
+| G.4 | V1 §12 : quatre vitesses (Unternehmen/Monat, Projekt/Woche, Profil/Tag, Schicht/Stunde) + la boucle mensuelle qui apprend | C2-PLAN-MOTOR, C2-PLAN-PROFILE | en route | |
+| G.5 | V1 §13 : les 8 événements se propagent en vrai, visibles dans la ville au même instant | C2-PLAN-ABLAEUFE, C2-PLAN-MOTOR | en route | |
+| G.6 | V1 §5 n° 10 et §15 : curseur de temps, rejouer une semaine passée ou voir la prévision | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | |
+| G.7 | V1 §6 terrain : l'employé et le Sakra voient leur propre chaîne et une seule prochaine action | C2-PLAN-PROFILE | en route | |
+| G.8 | V2 §1.2, §7.6 : l'équipe entière est prouvée ; une personne n'est jamais comptée deux fois | C2-SIM-KERN | en route | konzept_engagement_1221 déjà en prod |
+| G.9 | V2 §7.7, §7.9 : nouveau chantier A/B et justificatif de faisabilité remis à la Disposition | C2-PS-WENN-EINS, C2-KONZEPT-RECHTE | en route | konzept_neu_ab_1221 déjà en prod ; justificatif à vérifier |
+| G.10 | V2 §8 : jumeau inversé (« was müsste passieren, damit … »), fragilité, options qui expirent, 30 et 90 jours | C2-KONZEPT-OPTIMUM | en route | konzept_inverse_1221 déjà en prod |
+| G.11 | V2 §9 : crise complète, trois plans comparés, épreuve de résistance, écran de décision | C2-SIM-KERN, C2-PS-WENN-EINS | en route | konzept_krise_1221 et _1640 déjà en prod |
+| G.12 | V2 §11.3 : passation et retour du titulaire, résumé de ce qui reste ouvert | C2-PLAN-PROFILE | en route | |
+| G.13 | V2 §12.2 : un seul dossier pour un incident et toutes ses suites | C2-PLAN-ABLAEUFE | en route | |
+| G.14 | V2 §13.1 : horizons (jetzt, heute, Woche, Folgewochen) ; §13.4 prévision comparée au réel | C2-KONZEPT-OPTIMUM | en route | konzept_zeit_1221 déjà en prod |
+| G.15 | V2 §14.3, §16.8 : relecture juste avant l'exécution ; nouvel accord si quelque chose a changé | C2-UEBERNEHMEN | en route | |
+| G.16 | V2 §14.4 : une opération partielle se reprend sans refaire ce qui est fait | C2-UEBERNEHMEN, C2-LUECKEN-B | en route | |
+| G.17 | V2 §15 : leçons avec résultats favorables et défavorables, rappelées au bon moment | C2-UEBERNEHMEN, C2-KONZEPT-RESTE | en route | konzept_lernen_1221 déjà en prod |
