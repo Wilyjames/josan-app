@@ -8,7 +8,7 @@
 //  client l'exécute (faelligeAusfuehren, à l'ouverture de « Mein Zwilling ») et le marque ausgefuehrt / fehler.
 //  Clé AUS : stufeHandeln ne lit rien, n'appelle rien et rend { lief: false, grund: "aus" } — l'appelant fait comme hier.
 // ============================================================
-import { stufeFuer } from "./stufe.js";
+import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
@@ -25,8 +25,8 @@ async function rpc(name, args) {
 }
 /** Les portes du serveur (bancs : un objet de même forme). */
 export const AUFTRAG_PORTEN = Object.freeze({
-  anlegen: (a) => rpc("zwilling_auftrag_anlegen", a),
-  lesen: (a = {}) => rpc("zwilling_auftraege_lesen", a),
+  anlegen: (a) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftrag_anlegen", a)),
+  lesen: (a = {}) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_lesen", a)),
   ja: (a) => rpc("zwilling_auftrag_ja", a),
   nein: (a) => rpc("zwilling_auftrag_nein", a),
   erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
