@@ -21,11 +21,9 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
-import { montagVon } from "../../anschluss/echt.js";
 import { wocheEntpacken } from "../../ziel/lesen/wocheEntpacken.js";
 import { schichtenAusWochen } from "../../personal/lesen/wocheLesen.js";
 import { berlinMinuten, plusTage, tagVon } from "../../kern/zeit.js";
-import { zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
 
 export const ZEIT_LISTE_VERSAND_SCHALTER = "fix:v2_zeit_liste_versand_1221";
 /** AN : la clé « an » strict ET les données réelles (toute erreur → AUS). */
@@ -64,15 +62,18 @@ export function versandEintraege({ weeks = null, versand = null } = {}) {
 export function versandWochen({ weeks = null, versand = null } = {}) {
   return entpackt(weeks).filter((w) => versand && versand[w.tag] && Array.isArray(versand[w.tag].offen)).map((w) => montagVon(w)).filter(Boolean);
 }
+/** Le lundi (jour de Berlin) d'une semaine lue ; illisible → "". */
+const montagVon = (w) => { const t = Date.parse((w && w.monday) || ""); return Number.isFinite(t) ? tagVon(Math.floor(t / 60000)) : ""; };
 const montagDes = (tag) => plusTage(tag, -((new Date(tag + "T12:00:00Z").getUTCDay() + 6) % 7));
 
 /**
  * Le modèle de la liste en données réelles (même forme que schnittModell de V2ZeitBand). PUR.
  * Bezugszeit dans une semaine non jugée → null : « 0 Zeilen » y serait un faux 0. La veille compte aussi (Schicht de nuit).
+ * Les deux calculs de audit13.js arrivent de l'hôte V2ZeitBand (son seul importeur, garde zeit-audit13-1219).
  * @param echt { eintraege (versandEintraege), wochen (versandWochen) }
  * @returns null (rester sur « Liste: nicht gelesen ») | { liste, fehler }
  */
-export function echtSchnitt(echt, bezug, jetzt) {
+export function echtSchnitt(echt, bezug, jetzt, { zeitSchnitt, fehlerJeHorizont }) {
   const { eintraege = null, wochen = [] } = echt || {};
   if (!Array.isArray(eintraege) || !Number.isInteger(bezug) || !Number.isInteger(jetzt)) return null;
   const s = zeitSchnitt(eintraege, bezug, jetzt);

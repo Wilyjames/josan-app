@@ -73,7 +73,7 @@ const CSS_SCHNITT = `
 
 /** C2-SEUL-ZEITBAND · 13.1 + 13.4 (pur) : la liste à la Bezugszeit et l'erreur par horizon ; données réelles → rien d'inventé. */
 export function schnittModell({ jetzt, bezug, kopie = true, echt = null }) {
-  if (!kopie) return (echt ? echtSchnitt(echt, bezug, jetzt) : null) || { liste: null, fehler: fehlerJeHorizont([]) };
+  if (!kopie) return (echt ? echtSchnitt(echt, bezug, jetzt, { zeitSchnitt, fehlerJeHorizont }) : null) || { liste: null, fehler: fehlerJeHorizont([]) };
   const zeilen = kopieSchnitt(), titel = new Map(zeilen.map((e) => [e.id, e.titel]));
   const s = zeitSchnitt(zeilen, bezug, jetzt);
   return {
