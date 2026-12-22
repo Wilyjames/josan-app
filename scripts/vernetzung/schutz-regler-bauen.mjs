@@ -44,8 +44,19 @@ function ersetzen(body, paare) {
   return out;
 }
 
+// C2-ROUGES p13 (22.12) : la migration est POSÉE (staging + prod depuis le 17.12) — ses renvois « fichier:ligne » restent
+// (règle COORD 18.12, comme d5bis/reancrer-1220.py#POSEE). Le catalogue peut suivre le code (ex. DL.garde.bestaetigungsTor :
+// woche.js:928 → schichtKern.js:289 après L9/L9b) ; la ligne d'une migration posée garde le beleg qu'elle porte.
+function posierteBelege() {
+  const m = new Map();
+  if (!fs.existsSync(path.join(RACINE, MIG))) return m;
+  for (const mo of lies(MIG).matchAll(/^  \('((?:[^']|'')+)', '(?:stufe|heute|[^']*)', '[^']*', '[^']*', '[^']*', '((?:[^']|'')*)', /gm)) m.set(mo[1].replace(/''/g, "'"), mo[2].replace(/''/g, "'"));
+  return m;
+}
+
 export function bauen() {
   const z = JSON.parse(lies("docs/ablaeufe-1217/VERNETZUNG-ZUORDNUNG.json"));
+  const POSIERT = posierteBelege();
   const inventar = z.schutz;
   if (inventar.length !== 388) throw new Error(`schutz : ${inventar.length} lignes, attendu 388`);
   const ids = new Set();
@@ -55,7 +66,7 @@ export function bauen() {
     ids.add(s.id);
     const standard = s.art === "stufe" ? String(Number.parseInt(s.standard, 10)) : "heute";
     if (s.art === "stufe" && !/^[0-5]$/.test(standard)) throw new Error(`${s.id} : standard ${s.standard}`);
-    zeilen.push(`  (${sq(s.id)}, ${sq(s.art)}, ${sq(standard)}, ${sq(standard)}, ${sq(s.quelle)}, ${sq(s.beleg)}, ${s.paie ? "true" : "false"}, null, ${sq(s.was)})`);
+    zeilen.push(`  (${sq(s.id)}, ${sq(s.art)}, ${sq(standard)}, ${sq(standard)}, ${sq(s.quelle)}, ${sq(POSIERT.has(s.id) ? POSIERT.get(s.id) : s.beleg)}, ${s.paie ? "true" : "false"}, null, ${sq(s.was)})`);
   }
   for (const p of PLAFONDS) {
     if (ids.has(p.id)) throw new Error(`id en double : ${p.id}`);

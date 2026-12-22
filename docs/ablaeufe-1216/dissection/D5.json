@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93314
+  "lignes": 93326
  },
  "gestes": [
   {
@@ -326,9 +326,9 @@
    "wo": [
     "src/modules/planspiel1215/gesten/selbst.js:56",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
-    "src/modules/zwillingRegler/selbst/selbst.js:70"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:118",
+    "src/modules/zwillingRegler/selbst/selbst.js:81"
    ]
   },
   {
@@ -4954,7 +4954,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Geschäftsführung (d.darf)",
-   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:98",
+   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:99",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4962,7 +4962,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109"
    ]
   },
   {
@@ -24941,7 +24941,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:70",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
    "lot": 8
   },

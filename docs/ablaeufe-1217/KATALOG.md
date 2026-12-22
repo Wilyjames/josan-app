@@ -133,7 +133,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `ausschreibung_angebot` — 39 Datei(en)
+### `ausschreibung_angebot` — 41 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -164,6 +164,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -174,6 +175,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ### `eingangsrechnung` — 17 Datei(en)
 
@@ -198,7 +200,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 ### `inventur` — 0 Datei(en)
 
 
-### `jahresabschluss` — 41 Datei(en)
+### `jahresabschluss` — 43 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -231,6 +233,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -241,6 +244,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/demo.js`
 
 ### `projekt_wochenstatus` — 16 Datei(en)
@@ -299,7 +303,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `rechnung_verfolgung` — 40 Datei(en)
+### `rechnung_verfolgung` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -331,6 +335,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -341,8 +346,9 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
-### `steuer_finanzamt` — 40 Datei(en)
+### `steuer_finanzamt` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -374,6 +380,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -384,6 +391,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ### `storno_ausgangsrechnung` — 18 Datei(en)
 
@@ -451,7 +459,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 40 Datei(en)
+### `ust_bwa` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -483,6 +491,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -493,6 +502,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ## Gesten ohne Ablauf (meist Einstellungen → Regler, B4)
 
