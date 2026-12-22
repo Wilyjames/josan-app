@@ -8,21 +8,24 @@
 //  CHOISIR  reglerFuer(katalog, ort, { hoechstens: 3 })         → { zuerst: Regler[≤3], mehr: Regler[] }                      PUR
 //             ort = les ids du socle : "g1".."g7" · "bed.<key>" · "prof.<key>" · "soll" · "regler" · "proj.<name>" · "abl.<modell>" · "kat.<id>"
 //           reglerNach(katalog, id) → Regler | null ; reglerSuchen(katalog, wort) → Regler[]
-//           reglerNurFuer(katalog, regler, { projekt } | { profil }) → la même Frist « nur hier anders » | null
+//           reglerNurFuer(katalog, regler, { projekt } | { profil } | { kunde }) → la même Frist « nur hier anders » | null
 //  EFFET    reglerWirkung(regler, wert, { quellen, stand, porten? }) → Promise<Wirkung>   (n'écrit RIEN)
+//           reglerProben(…) : la même, plus proben: [{ zeit: "heute" | "vier_wochen", name, gemessen, text }] (toujours les deux phrases)
 //  ÉCRIRE   reglerUebernehmen(regler, wert, { quellen, profil, rechte?, grund?, porten? }) → Promise<{ ok, text, beleg? }>
 //           reglerZurueck(beleg, { quellen, profil, rechte?, porten? })                    → Promise<{ ok, text }>
 //             Seulement par les fonctions existantes de l'app (leurs droits, leur Verlauf). Refus : ok false, le texte de l'app.
 //  CLIENT   kundenListe(quellen) → [{ kunde, baustellen: [name] }] | null (pas lu) ; reglerFuerKunde(katalog, regler, kunde) → Gruppe | null
 //           kundeUebernehmen(gruppe, wert, opt) → { ok, text, belege[], quellen } ; kundeZurueck(belege, opt) → { ok, text, belege (restants) }
 //             Une Frist « für alle Baustellen von … » = la même Frist posée sur chaque Baustelle connue du client. Une nouvelle n'est pas comprise : dit.
+//             Clé fix:frist_kunde_1222 AN : une seule Frist, au nom du client ; une nouvelle Baustelle est comprise.
 //  VERLAUF  reglerVerlauf({ quellen, katalog, hoechstens? }) → [{ am, wer (profil), id, name, vorherText, nachherText, wirkung: { satz } | null, beleg | null, zurueckWarum }]
 //             le plus récent d'abord. wirkung : la part mesurée avant et après (jamais « grâce à ») ; pas encore mesurable : null.
+//             wirkung.versprechen : la promesse face au résultat ; wirkung.korrektur { id, wert, text, warum } : seulement après quatre semaines pleines.
 //             Pas lus par l'app : Träger et limites du Netz (elles n'y figurent pas).
 //  BUTS     zieleListe({ stand, quellen }) → Ziel[] ; wegeZumZiel(zielId, { katalog, quellen, stand, porten? }) → Promise<Wege>
 //
 //  Regler = {
-//    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.bedingung.<key>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
+//    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.bedingung.<key>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>|@kunde:<k>]" ·
 //                  "vertretung.<profil>" · "traeger.<profil>" · "verteilung.<katalogId>" · "selbst.global" · "selbst.bereich.<b>" ·
 //                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "netz.<feld>"
 //    art           une clé de ARTEN ; gruppe : une clé de GRUPPEN (les quatre choix du concept V2 §10.6)
@@ -35,6 +38,9 @@
 //    grundNoetig   true : une raison (3 à 300 signes) est demandée ; grundVorschlag : la phrase déjà remplie
 //    zurueck       { moeglich, text }             ce que fait « Rückgängig »
 //    wirktAuf      [ort…]                         où ce réglage agit ; orte : [ort…] où il s'affiche
+//    auskunft      [phrase…]                      l'origine, sa date ; un maillon : aussi l'atteignable et le délai habituel de la mesure
+//    erreichbar    { wert, text } | null          maillons seulement ; regeln : [{ id, ok, text }] quand le Zwilling propose un nouvel objectif
+//    reichweite    [{ id, text }] | absent        une Frist d'une Baustelle dont le client est lu : les trois portées à choisir
 //    rang          nombre (petit = d'abord dans reglerFuer)
 //    fest          { satz } | absent              visible, jamais réglé ici (Lohn, Lexoffice)
 //  }
@@ -44,6 +50,7 @@
 //    faelle        { vorher: { anzahl, spaet }, nachher: { anzahl, spaet }, tage: 28, quelle } | null    rejeu sur les faits réels
 //    stunden       { vorher, nachher, differenz, einheit: "h", art: "gemessen" | "geschaetzt", quelle } | null    + = mieux
 //    andere        [{ ort, text, art: "gemessen" | "angenommen" | "gerechnet", stunden: nombre | null }]          effets croisés
+//    gilt          la phrase « il ne s'est rien passé, … vaut toujours »
 //    gerechnetAm   ISO
 //  }
 //  Ziel = { id: "ziel.g3", ort, satz ("Mehr Schichten rechtzeitig bestätigt"), abstandStunden, nichtGelesen? }

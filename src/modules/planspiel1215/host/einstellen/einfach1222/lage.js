@@ -74,7 +74,7 @@ export function lageBauen(porten) {
       const fehler = ohne(Z.fehler, regler.id);
       if (gleich(wert, regler.heute.wert)) { setzen({ entwurf: ohne(Z.entwurf, regler.id), wirkung: ohne(Z.wirkung, regler.id), fehler, meldung: null }); return; }
       setzen({ entwurf: { ...Z.entwurf, [regler.id]: wert }, wirkung: wirkung ? { ...Z.wirkung, [regler.id]: wirkung } : ohne(Z.wirkung, regler.id), fehler, letzte: null, meldung: null });
-      if (!wirkung) rechnen(regler, wert);
+      if (!wirkung || !wirkung.proben) rechnen(regler, wert);   // déjà rempli par le Zwilling : l'essai complet (maintenant, quatre semaines) arrive juste après
     },
     grundSetzen(id, text) { setzen({ grund: { ...Z.grund, [id]: String(text).slice(0, GRUND_MAX) }, fehler: ohne(Z.fehler, id) }); },
     verwerfen(ids = null) {

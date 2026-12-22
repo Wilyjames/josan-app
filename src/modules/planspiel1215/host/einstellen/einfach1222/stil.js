@@ -24,8 +24,9 @@ export const E22_CSS = `
 .e22 .psd-reiter>[role="tab"][aria-selected="true"]{color:var(--psd-tinte)}
 
 /* le tiroir de la ville quand il porte ces réglages : la barre touche le bas, plus haut sur le téléphone */
-/* ses marges viennent de plan1222/design/altbau (a3 a4 a5) : la barre les suit sur les côtés, et rien ne passe dessous */
-.ps1215.ps1215.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:var(--psd-a4);--e22-unten:var(--psd-a5)}
+/* mêmes côtés que plan1222/design/altbau (a3 a4) ; en bas rien : la barre touche le bord, l'espace est sous le dernier bloc */
+.ps1215.ps1215.ps1215 .pl-in-app .pl-blatt-i:has(.e22){--e22-rand:var(--psd-a4);padding:var(--psd-a3) var(--e22-rand) 0!important}
+.ps1215 .pl-in-app .pl-blatt-i:has(.e22)>:last-child{margin-bottom:var(--psd-a5)}
 .ps1215 .pl-in-app :is(.pl-blatt,.pl-frage):has(.e22) .pl-blatt-k{padding-bottom:var(--psd-a2)}
 
 /* les buts */
@@ -97,6 +98,18 @@ export const E22_CSS = `
 .e22-grund input{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
 .e22-verlauf>li{display:grid;gap:var(--psd-a1);justify-items:start;padding:var(--psd-a4) 0}
 .e22-verlauf b,.e22-gemessen{color:var(--psd-tinte)}
+.e22 .e22-proben{display:grid;gap:var(--psd-a2);margin:var(--psd-a2) 0;padding:var(--psd-a3);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
+.e22-proben dt{color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600}
+.e22 .e22-proben dd{margin:0;color:var(--psd-tinte)}
+.e22-proben>div:not([data-e22-gemessen]) dd{color:var(--psd-leise)}
+.e22-weite{display:flex;flex-wrap:wrap;gap:var(--psd-a2)}
+.e22 .e22-weite button{appearance:none;min-height:var(--psd-ziel);padding:var(--psd-a2) var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-text);font:inherit;font-size:var(--psd-t-neben);text-align:start;overflow-wrap:anywhere;cursor:pointer}
+.e22 .e22-weite button[aria-pressed="true"]{border-color:var(--psd-wahl);background:var(--psd-wahlfl);color:var(--psd-tinte);font-weight:600}
+.e22-alle.e22-woher{margin-top:0;border-top:0}
+.e22-regeln{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
+.e22 .e22-regeln>li{position:relative;padding-inline-start:1.25rem}
+.e22-regeln>li::before{content:"–";position:absolute;inset-inline-start:0;color:var(--psd-leise)}
+.e22-regeln>li[data-e22-ok="ja"]::before{content:"✓"}
 .e22-verlauf .psd-knopf{margin-top:var(--psd-a2)}
 
 /* les réglages d'avant, repliés */
@@ -104,7 +117,7 @@ export const E22_CSS = `
 .e22-alle>summary{min-height:var(--psd-ziel);display:flex;align-items:center;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600;cursor:pointer}
 
 /* la barre : toujours visible, en bas du panneau */
-.e22-leiste{position:sticky;bottom:calc(-1*var(--e22-unten,0rem));z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--psd-a2) var(--psd-a4);margin-inline:calc(-1*var(--e22-rand,0rem));padding:var(--psd-a3) var(--e22-rand,0rem);border-top:1px solid var(--psd-rand);background:var(--psd-flaeche);color:var(--psd-text)}
+.e22-leiste{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--psd-a2) var(--psd-a4);margin-inline:calc(-1*var(--e22-rand,0rem));padding:var(--psd-a3) var(--e22-rand,0rem);border-top:1px solid var(--psd-rand);background:var(--psd-flaeche);color:var(--psd-text)}
 .e22-leiste>p{flex:1 1 12rem;min-width:0;font-variant-numeric:tabular-nums}
 .e22-leiste>p b{color:var(--psd-tinte)}
 .e22-leiste>div:not(.e22-getan){display:flex;gap:var(--psd-a2)}

@@ -10,7 +10,7 @@ const FEHLER = { fehler: true, code: "55000" };
 const seite = (anzahl, spaet, stunden, o = {}) => ({ anzahl, spaet, stunden, ohne_stunden: 0, geschaetzt: 0, ...o });
 /** Vingt cas inventés, de 1 à 20 jours de retard, 5 heures chacun. */
 const rejeu = ({ wert }, hier = 5) => { const sp = (w) => Math.max(0, 12 - w); return { heute: seite(20, sp(hier), sp(hier) * 5), simuliert: seite(20, sp(wert), sp(wert) * 5) }; };
-const zu = { fristWirkung: async () => FEHLER, rejeu: async () => FEHLER, ziel: async () => FEHLER };
+const zu = { fristWirkung: async () => FEHLER, rejeu: async () => FEHLER, ziel: async () => FEHLER, faelle: async () => FEHLER };
 const w = (id, wert, porten = {}, o = {}) => reglerWirkung(typeof id === "string" ? R(id) : id, wert, { quellen, stand, porten: { ...zu, ...porten }, ...o });
 const ohneZahl = (x) => { expect(x).toMatchObject({ berechenbar: false, satz: TEXT.nichtBerechenbar, faelle: null, stunden: null, andere: [], saetze: [] }); expect(x.grund).toBeTruthy(); };
 
@@ -115,6 +115,11 @@ describe("le chemin inverse", () => {
     const r = await weg({ fristWirkung: async ({ wert }) => ({ heute: seite(10, 1, 5), simuliert: seite(10, wert < 5 ? 9 : 1, 45) }) });
     expect(r.beste).toBeNull();
     expect(r.wege.find((x) => x.regler.id === "frist.objektiv.ln_3t")).toMatchObject({ wert: null, stunden: null });
+  });
+  it("« Tage vor Wochenbeginn » : plus tôt = un nombre plus grand (AU-9.4), jamais au-delà de la borne", async () => {
+    const gefragt = [], r = await wegeZumZiel("ziel.g3", { katalog, quellen, stand, porten: { ...zu, fristWirkung: async (a) => { if (a.element === "plan_bestaetigt") gefragt.push(a.wert); return { heute: seite(10, 2, 15), simuliert: seite(10, a.wert > 2 ? 4 : 1, a.wert > 2 ? 30 : 7.5) }; } } });
+    const w = r.wege.find((x) => x.regler.id === "frist.objektiv.plan_bestaetigt"); expect(w).toMatchObject({ wert: 3, stunden: 15 });
+    expect(gefragt.length).toBeGreaterThan(0); for (const x of gefragt) { expect(x).toBeGreaterThan(w.regler.heute.wert); expect(x).toBeLessThanOrEqual(w.regler.grenzen.max); }
   });
   it("rien ne se calcule : la liste reste, aucune combinaison ; un compte sans droit : aucune non plus", async () => {
     expect(await weg()).toMatchObject({ beste: null });

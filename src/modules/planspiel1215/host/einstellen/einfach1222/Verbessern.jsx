@@ -12,7 +12,7 @@ function Weg({ lage, weg, still }) {
   const zu = r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum, rat = weg.wert != null;
   if (rat && !an && gleich(r.heute.wert, weg.wert)) return <li className="e22-weg" data-e22-weg={r.id} data-e22-fertig=""><Zustand zustand="ok" wort="eingestellt" /><p><b>{r.name}</b>: {r.heute.text}</p></li>;
   const kopf = <span><b>{r.name}</b><span className="e22-vonzu">{r.heute.text}{an || rat ? ` → ${wertText(r, an ? Z.entwurf[r.id] : weg.wert)}` : ""}</span></span>;
-  const w = an && !gleich(Z.entwurf[r.id], weg.wert) ? Z.wirkung[r.id] : rat ? weg.wirkung : null;
+  const w = an ? Z.wirkung[r.id] || (gleich(Z.entwurf[r.id], weg.wert) ? weg.wirkung : null) : rat ? weg.wirkung : null;
   return (
     <li className="e22-weg" data-e22-weg={r.id} data-e22-an={an ? "" : undefined}>
       {rat || an ? <label><input type="checkbox" checked={an} disabled={!!zu || Z.laeuft} onChange={() => (an ? lage.verwerfen([r.id]) : lage.waehlen(r, weg.wert, weg.wirkung))} />{kopf}</label> : <p className="e22-ohne">{kopf}</p>}

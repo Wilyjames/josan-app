@@ -22,17 +22,20 @@ export function zieleListe({ stand = null } = {}) {
   return aus.map((x, i) => ({ x, i })).sort((p, q) => (q.x.abstandStunden ?? -Infinity) - (p.x.abstandStunden ?? -Infinity) || p.i - q.i).map((y) => y.x);
 }
 
-const strenger = (r) => { const h = fin(Number(r.heute.wert)), s = r.grenzen.schritt || 1; if (r.heute.wert == null || h == null) return [];
-  return [...new Set([h - s, h - 2 * s, Math.round(h / 2 / s) * s])].filter((w) => w >= r.grenzen.min && w >= s && w < h).sort((a, b) => b - a); };
+/** « So viele Tage VOR … » : plus grand = prévenu plus tôt. Partout ailleurs (« so lange darf … ») : plus petit = plus strict. */
+export const vorher = (r) => !!r.frist && (r.frist.art === "vorwarnung" || r.frist.element === "plan_bestaetigt");
+const strenger = (r) => { const h = fin(Number(r.heute.wert)), g = r.grenzen, s = g.schritt || 1; if (r.heute.wert == null || h == null) return [];
+  if (vorher(r)) return [...new Set([h + s, h + 2 * s, Math.round((h * 1.5) / s) * s])].filter((w) => w > h && (g.max == null || w <= g.max)).sort((a, b) => a - b);
+  return [...new Set([h - s, h - 2 * s, Math.round(h / 2 / s) * s])].filter((w) => w >= g.min && w >= s && w < h).sort((a, b) => b - a); };
 const bemerkt = (w) => (w && w.berechenbar && w.stunden && w.stunden.sinn === "frueher_bemerkt" ? w.stunden.differenz : null);
 const mehrFaelle = (w) => (w && w.berechenbar && w.faelle ? w.faelle.nachher.spaet - w.faelle.vorher.spaet : 0);
 const zuViel = (w) => !!(w.faelle && w.faelle.nachher.spaet * 2 > w.faelle.nachher.anzahl);
 
 async function fristWeg(r, o) {
-  const versuche = [];
+  const versuche = [], wort = vorher(r) ? "Früher" : "Kürzer";
   for (const wert of strenger(r)) { const wirkung = await reglerWirkung(r, wert, o); if (!wirkung.berechenbar) return { regler: r, wert: null, wirkung, stunden: null }; versuche.push({ regler: r, wert, wirkung, stunden: bemerkt(wirkung) }); }
   const ok = versuche.filter((v) => !zuViel(v.wirkung) && ((v.stunden || 0) > 0 || mehrFaelle(v.wirkung) > 0));
-  if (!ok.length) return versuche.length ? { ...versuche[0], wert: null, stunden: null, hinweis: versuche.some((v) => zuViel(v.wirkung)) ? "Kürzer hilft nicht: Dann wäre mehr als die Hälfte der Fälle zu spät." : "Kürzer ändert nichts." } : { regler: r, wert: null, wirkung: null, stunden: null, hinweis: "Kürzer geht es nicht." };
+  if (!ok.length) return versuche.length ? { ...versuche[0], wert: null, stunden: null, hinweis: versuche.some((v) => zuViel(v.wirkung)) ? `${wort} hilft nicht: Dann wäre mehr als die Hälfte der Fälle zu spät.` : `${wort} ändert nichts.` } : { regler: r, wert: null, wirkung: null, stunden: null, hinweis: `${wort} geht es nicht.` };
   const mass = (v) => (v.stunden != null ? v.stunden : mehrFaelle(v.wirkung)), beste = Math.max(...ok.map(mass));
   return ok.find((v) => mass(v) >= beste * 0.8);
 }

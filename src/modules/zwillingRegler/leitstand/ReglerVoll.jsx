@@ -94,7 +94,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
                   <b style={{ whiteSpace: "nowrap", fontSize: "var(--tbd-t-lg)", fontVariantNumeric: "tabular-nums", color: eigene.length ? "var(--tbd-gold-tief)" : "var(--tbd-ink)" }}>
                     {eigene.length ? `${zahl(Number(eigene[0].wert))} ${einheitText(eigene[0].wert, eigene[0].einheit)}` : f.hier == null ? tt("wie im Modell") : `${zahl(f.hier)} ${einheitText(f.hier, f.einheit)}`}</b>
                 </div>
-                <span className="zrg-meta">{eigene.length ? eigene.map((x) => `${tt("eingestellt")} · ${tt(PORTEES.find(([k]) => k === x.portee)[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(profilName(x.portee_ref)) : x.portee_ref}` : ""}: ${zahl(Number(x.wert))} ${einheitText(x.wert, x.einheit)}`).join(" · ") + (f.hier != null ? ` · ${tt("Standard")} ${zahl(f.hier)} ${einheitText(f.hier, f.einheit)}` : "") : tt("Standard — noch nichts eingestellt")}</span>
+                <span className="zrg-meta">{eigene.length ? eigene.map((x) => `${tt("eingestellt")} · ${tt((PORTEES.find(([k]) => k === x.portee) || [0, "Kunde"])[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(profilName(x.portee_ref)) : x.portee_ref}` : ""}: ${zahl(Number(x.wert))} ${einheitText(x.wert, x.einheit)}`).join(" · ") + (f.hier != null ? ` · ${tt("Standard")} ${zahl(f.hier)} ${einheitText(f.hier, f.einheit)}` : "") : tt("Standard — noch nichts eingestellt")}</span>
                 {!f.element.includes("<") ? <div className="zrg-reihe"><button type="button" className="zrg-knopf" onClick={() => { setArt(f.art); setElement(f.element); setEinheit(f.einheit); }}>{tt("Einstellen")}</button></div> : null}
               </li>
             );

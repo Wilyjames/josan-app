@@ -11,7 +11,7 @@
 import { reglerPorten, refusText } from "../../zwillingRegler/etape7/stand.js";
 import { fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
 import { zielOhneHebelGrund } from "../../zwillingRegler/leitstand/ziele.js";
-import { darfRegeln, lokalNein } from "./rechte.js";
+import { darfRegeln, lokalNein } from "./rechte.js"; import { fristKundeAn } from "../../../lib/fristKunde1222.js";
 
 export const ID = "fristen";
 export const RECHT = "reglerRegeln";
@@ -29,7 +29,7 @@ const norm = ({ art, element = "", portee = "firma", ref = "", wert = null, einh
 export function pruefen(eingabe = {}) {
   const e = norm(eingabe);
   if (/lohn|paie/i.test(e.element)) return "Lohn bleibt außen: hier wird nichts eingestellt.";
-  if (!ARTEN.includes(e.art) || !PORTEES.includes(e.portee) || !EINHEITEN.includes(e.einheit)) return "Diese Angabe ist nicht gültig — bitte die Auswahl prüfen.";
+  if (!ARTEN.includes(e.art) || !(PORTEES.includes(e.portee) || (e.portee === "kunde" && (e.wert == null || fristKundeAn()))) || !EINHEITEN.includes(e.einheit)) return "Diese Angabe ist nicht gültig — bitte die Auswahl prüfen.";
   if (!/^[A-Za-z0-9_#:.-]{1,120}$/.test(e.element)) return "Zuerst ein Element wählen oder eingeben.";
   if (e.portee !== "firma" && !e.ref) return "Zuerst Profil oder Projekt wählen.";
   if (e.wert == null) return "";
@@ -59,7 +59,7 @@ export function probe(eingabe = {}, quellen = {}) {
   if (nein) return { ok: false, geschrieben: false, nein, satz: nein };
   const e = norm(eingabe);
   const liste = Array.isArray(quellen.fristen) ? quellen.fristen : [];
-  const ort = e.portee === "profil" ? { profil: e.ref } : e.portee === "projekt" ? { projekt: e.ref } : {};
+  const ort = e.portee === "profil" ? { profil: e.ref } : e.portee === "projekt" ? { projekt: e.ref } : e.portee === "kunde" ? { kunde: e.ref } : {};
   const vorher = fristGefunden(e.art, e.element, ort, liste);
   const nachher = fristGefunden(e.art, e.element, ort, listeNach(liste, e));
   return { ok: true, geschrieben: false, vorher, nachher, satz: `Probe · nichts wird gespeichert: ${fristText(vorher)} → ${fristText(nachher)}` };

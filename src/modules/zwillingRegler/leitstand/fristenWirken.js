@@ -10,7 +10,7 @@
 //  le départ d'une Schicht : sorte « vorwarnung », élément « abfahrt », heures). Les objectifs du ch. 11 lisent les
 //  Fristen « objektiv » (leitstand/ziele.js).
 // ============================================================
-import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
+import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
 
 export const FRISTEN_HALTEN_MS = 10 * 60 * 1000;
 let FRISTEN = null;
@@ -50,12 +50,12 @@ export function fristenAuffrischen(jetzt = Date.now()) {
 }
 
 /** La Frist réglée qui vaut, ou null. */
-export function fristGefunden(art, element, { projekt = null, profil = null } = {}, liste = FRISTEN) {
+export function fristGefunden(art, element, { projekt = null, profil = null, kunde = null } = {}, liste = FRISTEN) {
   const l = (Array.isArray(liste) ? liste : []).filter((f) => f.art === art && f.element === element && f.aktiv !== false);
   // Q1 #67 : `projekt` peut être une liste de clés (id, titre, Baustelle) — la Frist du projet est posée en texte libre
   const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
   return (profil && l.find((f) => f.portee === "profil" && f.portee_ref === profil))
-    || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref)))
+    || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || ((pk.length || kunde) && fristDesKunden(l, pk, kunde))
     || l.find((f) => f.portee === "firma") || null;
 }
 

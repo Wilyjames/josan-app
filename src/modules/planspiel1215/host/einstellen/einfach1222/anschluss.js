@@ -15,12 +15,13 @@ const gelesen = (q) => Object.fromEntries(Object.entries(q || {}).filter(([, v])
 
 /** `R` : le module du catalogue ; `neuLaden(quellen)` : la ville reprend ces lectures ; `geaendert()` : redessiner. */
 export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jetzt = () => Date.now() } = {}) {
-  let extra = {}, extraAm = 0, laedt = null, kat = null, katQ = null, katE = null, eigene = [], frisch = false, journale = new Set();
+  let extra = {}, extraAm = 0, laedt = null, kat = null, katQ = null, katE = null, katS = null, eigene = [], frisch = false, journale = new Set();
   const kontext = () => ({ profil: app._profil || app.profil || null, heute: app._heute || "" });
   const quellen = () => ({ ...extra, ...gelesen(app._q) });
   const katalog = () => {
     if (!app._q) return { regler: [], nichtGelesen: [] };
-    if (!kat || katQ !== app._q || katE !== extra) { kat = R.reglerKatalog({ quellen: { bekannt: [], ...quellen() }, profil: kontext().profil, stand: app.stunde || null }); katQ = app._q; katE = extra; }
+    const stand = app.stunde || null;
+    if (!kat || katQ !== app._q || katE !== extra || katS !== stand) { kat = R.reglerKatalog({ quellen: { bekannt: [], ...quellen() }, ...kontext(), stand }); katQ = app._q; katE = extra; katS = stand; }
     return kat;
   };
   const basis = () => ({ ...kontext(), quellen: quellen(), stand: app.stunde || null });
@@ -32,7 +33,7 @@ export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jet
   };
   return {
     katalog, stand: () => app.stunde || null,
-    wirkung: (regler, wert) => R.reglerWirkung(regler, wert, basis()),
+    wirkung: (regler, wert) => (R.reglerProben || R.reglerWirkung)(regler, wert, basis()),
     nach: (id) => (app._q ? R.reglerNach(katalog(), id) : null),
     fuer: (ort, hoechstens) => (app._q ? R.reglerFuer(katalog(), ort, { hoechstens }) : { zuerst: [], mehr: [] }),
     /** La même Frist ailleurs : une Baustelle, un profil, ou toutes les Baustellen d'un client (lues dans les semaines). */

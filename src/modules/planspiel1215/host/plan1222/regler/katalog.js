@@ -19,11 +19,15 @@ import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorsc
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 import { reglerDeckel } from "../../../lesen/pupitre.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
+import { fristKundeAn } from "../../../../../lib/fristKunde1222.js";
+import { herkunftSatz, sollAusStand, zielAuskunft, zielRegeln } from "./auskunft.js";
+import { kundenListe } from "./kundenListe.js";
 
 const LOHN_RE = /lohn|paie|vorschuss/i;
 const LEITUNG = ["chefin", "master"];
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
+const ohneCode = (v) => txt(v).replace(/ ?\([a-z0-9]+(_[a-z0-9]+)+\)/g, "");   // « LN fehlt (ln_fehlt) » → « LN fehlt »
 const liste = (x) => (Array.isArray(x) ? x : []);
 const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
@@ -43,6 +47,7 @@ function bauen(o) {
   const r = { gruppe: ARTEN[o.art], grundNoetig: false, grundVorschlag: GRUND, empfohlen: null, zurueck: JA_ZURUECK, wirktAuf: [], orte: [], rang: 50, ...o };
   if (r.fest) { r.darf = { ja: false, warum: r.fest.satz }; r.empfohlen = null; }
   else if (r.heute.nichtGelesen && r.darf.ja) r.darf = { ja: false, warum: "Der heutige Wert ist gerade nicht lesbar." };
+  if (!r.auskunft) { const h = herkunftSatz(r.heute); r.auskunft = h ? [h] : []; }
   return r;
 }
 const stufenOptionen = (max, { von = 1, fuenf = false } = {}) => [0, 1, 2, 3, 4, 5].filter((n) => n >= von)
@@ -61,11 +66,15 @@ function sollRegler(k) {
     empfohlen: zeilen && !g ? { wert: R1(start * 100), text: prozentText(start), warum: "Das ist der Startwert. Danach leitet der Zwilling die Ziele jeder Stufe selbst ab." } : null,
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
-  const voll = zeilen ? sollJeGliederVoll(zeilen, anteileAusHistorie(s.historie), { ...(s.optionen || {}), ...(gem ? { gemessen: gem } : {}) }) : {};
+  const anteile = anteileAusHistorie(s.historie), voll = zeilen ? sollJeGliederVoll(zeilen, anteile, { ...(s.optionen || {}), ...(gem ? { gemessen: gem } : {}) }) : {};
+  const letzteWoche = (nr) => s.historie.filter((x) => x && Number(x.glied) === nr && x.stunden != null).map((x) => String(x.montag)).sort().at(-1) || null;
   for (const nr of [2, 3, 4, 5, 7]) {
-    const v = voll[nr], n = GLIED[nr], gemessen = gem ? gem.has(nr) : null, prof = { 2: "einsatzleiter", 3: "einsatzleiter", 4: "einsatzleiter", 5: "lnb", 7: "projektmanager" }[nr];
+    // rang 2 et 3 (contrat, Fristen connues) : l'état commun les a déjà calculés pour cette semaine ; la Leitung reste devant
+    const roh = voll[nr], ausStand = roh && roh.quelle !== "leitung" ? sollAusStand(k.stand, nr) : null, v = ausStand ? { ...roh, ...ausStand, gedeckelt: null, vorschlag: null, gehalten: liste(anteile[nr]).length >= 4 && anteile[nr].slice(-4).every((x) => x >= ausStand.wert) } : roh, n = GLIED[nr], gemessen = gem ? gem.has(nr) : null, prof = { 2: "einsatzleiter", 3: "einsatzleiter", 4: "einsatzleiter", 5: "lnb", 7: "projektmanager" }[nr];
+    const wann = { nr, v, stand: k.stand, letzte: letzteWoche(nr) }, info = zielAuskunft(wann);
+    const { darfVorschlagen, regeln } = zielRegeln({ ...wann, gemessen, anteile: anteile[nr], geaendert: v && v.quelle === "leitung" ? v.stand : null, heute: k.heute || s.montagHeute || "" });
     let e = null;
-    if (v && gemessen) {
+    if (v && darfVorschlagen && !ausStand) {   // un objectif du contrat ou d'une Frist connue n'est jamais proposé plus bas
       if (v.vorschlag != null) e = { wert: R1(v.vorschlag * 100), warum: "Das Ziel wurde vier Wochen in Folge gehalten. Es darf etwas höher sein." };
       else if (v.nieErreicht && v.erreichbar != null) e = { wert: R1(v.erreichbar * 100), warum: "Das heutige Ziel wurde noch nie erreicht. Dieser Wert wurde schon gehalten." };
       else if (v.quelle !== "leitung") e = { wert: R1(v.wert * 100), warum: `${HERKUNFT_TEXT[v.quelle] || "Abgeleitet"}. Mit „Übernehmen“ gilt er als dein Ziel.` };
@@ -75,7 +84,7 @@ function sollRegler(k) {
       darf: darf.ja && gemessen === false ? { ja: false, warum: "Diese Stufe wurde in den letzten 5 Wochen nicht gemessen. Ohne Messung gibt es kein Ziel." } : darf,
       heute: !zeilen ? nicht("Ziele der Stunden") : v ? gelesen(R1(v.wert * 100), prozentText(v.wert), her(v.quelle), v.stand || null) : nicht("Ziel dieser Stufe"),
       empfohlen: e, zurueck: { moeglich: true, text: v && v.quelle === "leitung" ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der abgeleitete Wert." },
-      wirktAuf: [`g${nr}`], orte: [`g${nr}`, `prof.${prof}`], abgeleitet: v ? { wert: v.wert, quelle: v.quelle } : null }));
+      wirktAuf: [`g${nr}`], orte: [`g${nr}`, `prof.${prof}`], erreichbar: info.erreichbar, auskunft: info.saetze, regeln, abgeleitet: v ? { wert: v.wert, quelle: v.quelle } : null }));
   }
   aus.push(bauen({ id: "soll.glied.6", art: "soll", name: GLIED[6].name, satz: GLIED[6].satz, form: "zahl", grenzen, rang: 16, fest: { satz: TEXT.lohn },
     heute: voll[6] ? gelesen(R1(voll[6].wert * 100), prozentText(voll[6].wert), her(voll[6].quelle)) : nicht("Ziel dieser Stufe"), wirktAuf: ["g6"], orte: ["g6", "prof.lohn"] }));
@@ -121,29 +130,38 @@ function profilzielRegler(k) {
 
 // ---------- ③ REGELN : une Frist, à une portée (firma, projekt, profil) ----------
 const PORTEE_TEXT = { firma: "für den ganzen Betrieb", projekt: "nur für diese Baustelle", profil: "nur für dieses Profil" };
-const ortVon = (p, ref) => (p === "projekt" ? `proj.${ref}` : `prof.${ref}`);
+const porteeText = (p, ref) => (p === "kunde" ? `für alle Baustellen von ${ref}, auch für neue` : PORTEE_TEXT[p]);
+const ortVon = (p, ref) => (p === "projekt" ? `proj.${ref}` : p === "kunde" ? `kunde.${ref}` : `prof.${ref}`);
+/** Le client d'une Baustelle dans les semaines lues ; null : pas lu, sans client, ou clé fix:frist_kunde_1222 AUS. */
+function kundeVonBaustelle(k, name) {
+  if (!fristKundeAn()) return null;
+  if (!k.kunden) k.kunden = new Map((kundenListe(k.q) || []).flatMap((x) => x.baustellen.map((b) => [b.toLowerCase(), x.kunde])));
+  return k.kunden.get(txt(name).toLowerCase()) || null;
+}
 /** La ligne exacte d'une portée ; null : rien n'est réglé là. */
 const fristZeile = (k, art, element, portee, ref) => liste(k.q.regler && k.q.regler.fristen)
   .find((f) => f && f.art === art && f.element === element && (f.portee || "firma") === portee && txt(f.portee_ref) === txt(ref)) || null;
 
 function fristRegler(k, { art, element, einheit, hier, portee = "firma", ref = "", titel = null, modell = null, fest = null }) {
   const n = fristName(art, element), da = !!(k.q.regler && Array.isArray(k.q.regler.fristen)), firma = portee === "firma";
-  const zeile = fristZeile(k, art, element, portee, ref), oben = firma ? null : fristZeile(k, art, element, "firma", "");
+  const zeile = fristZeile(k, art, element, portee, ref), kunde = portee === "projekt" ? kundeVonBaustelle(k, ref) : null;
+  const vomKunden = kunde ? fristZeile(k, art, element, "kunde", kunde) : null, oben = firma ? null : vomKunden || fristZeile(k, art, element, "firma", "");
   const e = (zeile && zeile.einheit) || einheit, std = Number.isFinite(Number(hier)) && hier != null ? Number(hier) : null;
   const heute = !da ? nicht("Fristen") : zeile ? gelesen(Number(zeile.wert), dauerText(zeile.wert, zeile.einheit), her(zeile.herkunft === "abgeleitet" ? "zwilling" : "leitung"), zeile.geaendert_am || null)
-    : oben ? gelesen(Number(oben.wert), dauerText(oben.wert, oben.einheit), her("firma", "Wie im ganzen Betrieb"), oben.geaendert_am || null)
+    : oben ? gelesen(Number(oben.wert), dauerText(oben.wert, oben.einheit), (vomKunden ? her("kunde", `Wie bei allen Baustellen von ${kunde}`) : her("firma", "Wie im ganzen Betrieb")), oben.geaendert_am || null)
       : std != null ? gelesen(std, dauerText(std, einheit), her("standard", art === "schritt" ? "Aus dem Ablauf" : HERKUNFT_TEXT.standard)) : gelesen(null, "ohne Frist", her("standard"));
   const orte = [], wirktAuf = [...(n ? n.wirkt.map((g) => `g${g}`) : []), ...(n ? n.bed.map((b) => `bed.${b}`) : [])];
   if (!firma) orte.push(ortVon(portee, ref));
   else { if (n) orte.push(...n.glieder.map((g) => `g${g}`), ...n.bed.map((b) => `bed.${b}`), ...(n.profil ? [`prof.${n.profil}`] : [])); if (modell) orte.push(`abl.${modell}`); }
   const lohn = LOHN_RE.test(element) || (n && n.profil === "lohn");
   return bauen({ id: `frist.${art}.${element}${firma ? "" : `@${portee}:${ref}`}`, art: "frist", form: "zahl",
-    name: n ? n.name : titel ? `Frist: ${titel}` : "Eigene Frist", satz: `${n ? n.satz : "So viele Werktage hat dieser Schritt."}${firma ? "" : ` Gilt ${PORTEE_TEXT[portee]}.`}`,
+    name: n ? n.name : titel ? `Frist: ${titel}` : "Eigene Frist", satz: `${n ? n.satz : "So viele Werktage hat dieser Schritt."}${firma ? "" : ` Gilt ${porteeText(portee, ref)}.`}`,
     grenzen: { min: 1, max: (n && n.max) || 30, schritt: e === "stunden" && Number(heute.wert) >= 24 ? 12 : 1, einheit: e, einheitText: einheitText(e), optionen: null },
     darf: darfVon(k, "reglerRegeln"), heute, rang: firma ? (n && n.glieder.length ? 20 : 25) : 22, frist: { art, element, portee, ref, einheit: e, zeile: zeile ? { wert: Number(zeile.wert), einheit: zeile.einheit } : null, hier: std },
     empfohlen: std != null && heute.wert != null && (heute.wert !== std || e !== einheit) && firma && e === einheit
       ? { wert: std, text: dauerText(std, einheit), warum: art === "schritt" ? "So steht es im Ablauf." : "Das ist der Startwert aus dem Konzept." } : null,
-    zurueck: { moeglich: true, text: zeile ? "Der Wert von vorher kommt zurück." : firma ? "Danach gilt wieder der Standard." : "Danach gilt wieder der Wert des ganzen Betriebs." },
+    zurueck: { moeglich: true, text: zeile ? "Der Wert von vorher kommt zurück." : firma ? "Danach gilt wieder der Standard." : vomKunden ? "Danach gilt wieder der Wert dieses Kunden." : "Danach gilt wieder der Wert des ganzen Betriebs." },
+    ...(kunde ? { reichweite: [{ id: `frist.${art}.${element}@projekt:${ref}`, text: "Nur diese Baustelle" }, { id: `frist.${art}.${element}@kunde:${kunde}`, text: `Alle von ${kunde}` }, { id: `frist.${art}.${element}`, text: "Ganzer Betrieb" }] } : {}),
     wirktAuf: wirktAuf.length || !modell ? wirktAuf : ["bed.system"], orte, ...(lohn || fest ? { fest: fest || { satz: TEXT.lohn } } : {}) });
 }
 const modelle = (k) => liste(Array.isArray(k.q.modelle) ? k.q.modelle : k.q.modelle && k.q.modelle.ablaeufe).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
@@ -153,7 +171,7 @@ function fristenRegler(k) {
   const aus = liste(k.q.bekannt).map((f) => fristRegler(k, f));
   for (const m of modelle(k)) aus.push(...schritteVon(k, m));
   // ce que la Leitung a déjà réglé pour une Baustelle ou un profil
-  for (const f of liste(k.q.regler && k.q.regler.fristen)) if (f && f.portee && f.portee !== "firma" && txt(f.portee_ref)) aus.push(fristOrtRegler(k, f.art, f.element, f.portee, txt(f.portee_ref)));
+  for (const f of liste(k.q.regler && k.q.regler.fristen)) if (f && f.portee && f.portee !== "firma" && (f.portee !== "kunde" || fristKundeAn()) && txt(f.portee_ref)) aus.push(fristOrtRegler(k, f.art, f.element, f.portee, txt(f.portee_ref)));
   return aus.filter(Boolean);
 }
 /** Une Frist connue, posée pour une Baustelle ou un profil ; null si elle n'a pas de sens là. */
@@ -241,7 +259,7 @@ function verteilungRegler(k, id) {
   if (!z) return null;
   const v = liste(z.v), rat = liste(z.vorschlag), gleich = v.length === rat.length && v.every((p) => rat.includes(p)), nurGf = z.herkunft === "inhaberin";
   const namen = (x) => x.map(profilName).join(", ") || "niemand";
-  return bauen({ id: `verteilung.${id}`, art: "verteilung", name: `Wer bekommt „${txt(z.e)}“?`, satz: "Diese Profile sehen die Aufgabe und können sie erledigen.", form: "profile", rang: 6,
+  return bauen({ id: `verteilung.${id}`, art: "verteilung", name: `Wer bekommt „${ohneCode(z.e)}“?`, satz: "Diese Profile sehen die Aufgabe und können sie erledigen.", form: "profile", rang: 6,
     grenzen: { min: 1, max: null, schritt: null, einheit: null, einheitText: "", optionen: Object.keys(PROFIL_REGELKREISE).map((p) => ({ wert: p, text: profilName(p) })) },
     darf: darfVon(k, "verteilungRegeln", nurGf), heute: gelesen(v, namen(v), her(z.herkunft === "inhaberin" || z.herkunft === "administrator" ? "leitung" : "start"), z.geaendert_am || null),
     empfohlen: !gleich && rat.length && !nurGf ? { wert: rat, text: namen(rat), warum: "So schlägt es das Konzept vor." } : null, wirktAuf: v.map((p) => `prof.${p}`), orte: [`kat.${id}`], ...(lohnZeile(z) ? { fest: { satz: TEXT.lohn } } : {}) });
@@ -250,7 +268,7 @@ function autonomieRegler(k, id) {
   const l = k.q.autonomie, z = l && liste(l.zeilen).find((x) => x && x.id === id);
   if (!z) return null;
   const max = Math.min(4, Number.isInteger(z.grenze) ? z.grenze : 4), erlaubt = z.verlauf && Number.isInteger(z.verlauf.erlaubt) ? z.verlauf.erlaubt : 2, rat = Math.min(max, erlaubt);
-  return bauen({ id: `autonomie.${id}`, art: "autonomie", name: `„${txt(z.e)}“: wie viel allein?`, satz: "Wie weit geht der Zwilling bei dieser einen Sache ohne dich?", form: "stufe", rang: 7,
+  return bauen({ id: `autonomie.${id}`, art: "autonomie", name: `„${ohneCode(z.e)}“: wie viel allein?`, satz: "Wie weit geht der Zwilling bei dieser einen Sache ohne dich?", form: "stufe", rang: 7,
     grenzen: { min: 1, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max) }, darf: darfVon(k, "autonomieDarf", true),
     heute: Number.isInteger(z.stufe) ? gelesen(z.stufe, STUFEN_TEXT[z.stufe], her(z.gesetzt ? "leitung" : "bereich")) : nicht("Selbstständigkeit"),
     empfohlen: Number.isInteger(z.stufe) && z.stufe < rat ? { wert: rat, text: STUFEN_TEXT[rat], warum: rat > 2 ? `In vier Wochen ${z.verlauf.ausgefuehrt} Mal gelaufen, ${z.verlauf.korrigiert} Mal korrigiert.` : "Vorschlagen kostet nichts: du entscheidest weiter selbst." } : null,
@@ -271,8 +289,8 @@ const QUELLEN = { soll: "Ziele der Stunden", regler: "Fristen und Vertretungen",
   traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
 
 /** Le catalogue. `ohne` les 1535 lignes : elles viennent par reglerNach / reglerFuer("kat.…") / reglerSuchen. */
-export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {}) {
-  const k = { q: quellen || {}, profil, rechte: rechte || reglerRechte(quellen || {}, profil) };
+export function reglerKatalog({ quellen = {}, profil = null, rechte = null, stand = null, heute = "" } = {}) {
+  const k = { q: quellen || {}, profil, stand, heute, rechte: rechte || reglerRechte(quellen || {}, profil) };
   const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
   const nach = new Map(); for (const r of regler) if (!nach.has(r.id)) nach.set(r.id, r);
   const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
@@ -280,7 +298,7 @@ export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {
   return katalog;
 }
 
-const FRIST_ID = /^frist\.([a-z]+)\.(.+?)(?:@(projekt|profil):(.+))?$/;
+const FRIST_ID = /^frist\.([a-z]+)\.(.+?)(?:@(projekt|profil|kunde):(.+))?$/;
 export function reglerNach(katalog, id) {
   if (!katalog || !katalog._) return null;
   const { k, nach } = katalog._, da = nach.get(id);
@@ -288,17 +306,17 @@ export function reglerNach(katalog, id) {
   let m, r = null;
   if ((m = /^verteilung\.(.+)$/.exec(id))) r = verteilungRegler(k, m[1]);
   else if ((m = /^autonomie\.(.+)$/.exec(id))) r = autonomieRegler(k, m[1]);
-  else if ((m = FRIST_ID.exec(id)) && m[3] && txt(m[4])) r = fristOrtRegler(k, m[1], m[2], m[3], txt(m[4]));
+  else if ((m = FRIST_ID.exec(id)) && m[3] && txt(m[4]) && (m[3] !== "kunde" || fristKundeAn())) r = fristOrtRegler(k, m[1], m[2], m[3], txt(m[4]));
   if (r) nach.set(id, r);
   return r;
 }
 /** La même Frist pour une Baustelle ou un profil (« nur hier anders ») ; null si elle n'agit pas à cette portée. */
-export function reglerNurFuer(katalog, regler, { projekt = null, profil = null } = {}) {
-  if (!regler || regler.art !== "frist" || !(projekt || profil)) return null;
+export function reglerNurFuer(katalog, regler, { projekt = null, profil = null, kunde = null } = {}) {
+  if (!regler || regler.art !== "frist" || !(projekt || profil || kunde) || (kunde && !fristKundeAn())) return null;
   const n = FRIST[`${regler.frist.art}:${regler.frist.element}`], schritt = regler.frist.art === "schritt";
-  if (projekt && !schritt && !(n && n.projekt)) return null;
+  if ((projekt || kunde) && !schritt && !(n && n.projekt)) return null;
   if (profil && !schritt && !["objektiv", "vorwarnung"].includes(regler.frist.art)) return null;
-  return reglerNach(katalog, `frist.${regler.frist.art}.${regler.frist.element}@${projekt ? `projekt:${txt(projekt)}` : `profil:${profil}`}`);
+  return reglerNach(katalog, `frist.${regler.frist.art}.${regler.frist.element}@${projekt ? `projekt:${txt(projekt)}` : kunde ? `kunde:${txt(kunde)}` : `profil:${profil}`}`);
 }
 
 /** Ce qui se règle à un lieu : trois d'abord, le reste derrière « Mehr ». D'abord ce qui a un conseil et que ce compte peut faire. */
