@@ -1208,3 +1208,7 @@ Clé AN : fix:planspiel_innen_kw_1221.
 ## n°187 — COORD2 22.12 03:16Z
 h86 en prod a638160e5b (index-aXpm6oQt.js, staging/prod smoke 4/4, chk 0). GARDES-4 p1-p8 (017f4ec314 6103c51636 d4cfd13a58 853836f1ad f24b5977f2 a063a61eee b2371aecff 80ca1a8595 : pilot-1218, gate-sweep, montages-fremd démonté, épinglages, reinheit, niveau4/Selbst/Steuerpult sous ohne_deckel, scripts morts, m3-lohn), VITESSE P3 4421d5acb9 (migration 20261222110000 staging puis prod : netz_eskalation_lesen md5 identique AUS/AN au 1er et 2e appel, prod ~700 → ~200 ms chaud). Correction COORD2 : netz_wort_memo_1221 classe system dans sa migration (wache1). LIENS regénérés. Planspiel 2264/2264. Bancs 1105 fichiers : 3 rouges (prod 8), 0 nouveau.
 Clé AN : perf:netz_wort_memo_1221.
+
+## n°188 — COORD2 22.12 04:12Z
+h87 en prod 88d03b4bd2 (index-DXoGf8aK.js, staging/prod smoke 4/4, chk 0). NICHT-GELESEN P2 bc9f9a37ce (Tafel Bestätigung des Plans lue depuis les Schichten de la Lage : 31 → 25 « nicht gelesen »), ROUGES p12 9f6e52a758 (contient p11 b35ede5170 : dlohn-banc réancré, d1-dissection, c3-recette60, inventar-outils, referenzen), KONZEPT c2/rouges-h81-1222 3776b81df3 (conflits LIENS et pilot-kopie-wort pris côté prod). _montagesFremd.js gardé supprimé (GARDES-4 p3). LIENS regénérés. Planspiel + pilot-kopie-wort 2364/2364. Bancs 1105 fichiers : 8 rouges (prod 11), 0 nouveau (3 chromium verts seuls).
+Clé AN : fix:v2_tafel_bestaetigung_lage_1221.
