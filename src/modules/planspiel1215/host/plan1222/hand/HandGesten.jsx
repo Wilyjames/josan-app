@@ -8,15 +8,16 @@ import HandUebernehmen from "./HandUebernehmen.jsx";
 import { handFuer } from "./gesten.js";
 import { handAn } from "./fenster.js";
 import { echtePorten } from "./porten.js";
-import { isoVon, txt } from "./form.js";
+import { isoVon } from "./form.js";
+import { werteAus } from "./gestenForm.js";
 import { handStilSetzen } from "./stil.js";
-import { villeFristenAn } from "../ville-fristen/schalter.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la fiche d'avant)
 
 const ZEIGEN = 8;
 function Auswahl({ feld, werte, wert, onWahl, porten }) {
-  const id = useId(), [liste, setListe] = useState(undefined), [such, setSuch] = useState("");
+  const id = useId(), [gelesen, setGelesen] = useState(null), [such, setSuch] = useState("");
   const sig = feld.k === "ersatz" || (feld.k === "name" && werte.weekTag) ? [werte.weekTag, werte.block, werte.tag, werte.pi].join("|") : "";
-  useEffect(() => { let da = true; setListe(undefined); feld.laden({ heute: () => isoVon(porten.jetzt()), ...porten }, werte).then((l) => da && setListe(l), () => da && setListe(null)); return () => { da = false; }; }, [feld.k, sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const liste = gelesen && gelesen.k === feld.k && gelesen.sig === sig && gelesen.porten === porten ? gelesen.liste : undefined;   // une autre question : « wird gelesen », jamais la liste d'avant
+  useEffect(() => { let da = true; const setListe = (l) => setGelesen({ k: feld.k, sig, porten, liste: l }); feld.laden({ heute: () => isoVon(porten.jetzt()), ...porten }, werte).then((l) => da && setListe(l), () => da && setListe(null)); return () => { da = false; }; }, [feld.k, sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (wert) return <div className="hd-feld"><span className="hd-neben">{feld.name}</span><Gesten><strong>{wert.name}</strong><Knopf onClick={() => onWahl(null)}>Ändern</Knopf></Gesten></div>;
   const s = such.trim().toLowerCase(), treffer = (liste || []).filter((o) => !s || o.name.toLowerCase().includes(s)), nah = treffer.slice(0, ZEIGEN);
   return (
@@ -39,39 +40,39 @@ function Feld({ feld, werte, wert, onWahl, porten }) {
         onChange={(e) => onWahl(e.target.value === "" ? null : { id: e.target.value })} /></div>
   );
 }
-const zahl = (v) => { const t = txt(v), n = Number(/,/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t); return t !== "" && Number.isFinite(n) ? n : null; };
-/** « 5.1.2027 » ou « 05.01.2027 » → 2027-01-05 ; null : pas une date. */
-export const datumLesen = (v) => { const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(txt(v)); if (!m) return null; const d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[1] ? d.toISOString().slice(0, 10) : null; };
-/** La saisie → les werte du geste ; `fehlt` : le premier champ obligatoire sans valeur valable. */
-export function werteAus(geste, wahl) {
-  const w = { ...geste.werte }; let fehlt = "";
-  for (const f of geste.felder) {
-    const o = wahl[f.k] || null, v = o && f.art === "zahl" ? { ...o, id: zahl(o.id) } : o && f.art === "datum" ? { ...o, id: datumLesen(o.id) } : o;
-    if (!v || v.id === null || txt(v.id) === "") { if (!fehlt && (f.pflicht || (o && txt(o.id) !== ""))) fehlt = f.art === "datum" ? `${f.name} (TT.MM.JJJJ)` : f.name; continue; }
-    Object.assign(w, f.setzt(typeof v.id === "string" ? { ...v, id: v.id.trim() } : v));
-  }
-  return { werte: w, fehlt };
-}
 
-export default function HandGesten({ objekt, onFertig = null, porten: gegeben = null, an = handAn }) {
+const ruhig = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } };
+/** Seulement la feuille qui défile, jamais la page : la carte de la ville reste en place. */
+function hinrollen(el) {
+  let r = el && el.parentElement;
+  while (r && !(r.scrollHeight > r.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(r).overflowY))) r = r.parentElement;
+  if (r && r !== document.body && r !== document.documentElement && r.scrollTo) r.scrollTo({ top: r.scrollTop + el.getBoundingClientRect().top - r.getBoundingClientRect().top - 12, behavior: ruhig() ? "auto" : "smooth" });
+}
+const werIst = (o) => (o ? `${o.typ}|${o.id}` : "");
+export default function HandGesten({ objekt: jetzt, dringend = false, onFertig = null, porten: gegeben = null, an = handAn }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
+  // un geste ouvert garde SON objet : la ville relue entre-temps (la place porte déjà le nouveau nom, le véhicule un autre conducteur) n'efface
+  // ni la saisie, ni le résultat et son « Rückgängig » ; un AUTRE objet ferme la carte
+  const [offen, setOffen] = useState(null), [wahl, setWahl] = useState({}), [aktionen, setAktionen] = useState(null), [melden, setMelden] = useState(""), [name, setName] = useState(""), kopf = useRef(null);
+  const [objekt, setObjekt] = useState(jetzt), anderer = werIst(objekt) !== werIst(jetzt);
+  if (anderer || (!offen && JSON.stringify(objekt || null) !== JSON.stringify(jetzt || null))) { setObjekt(jetzt); if (anderer) { setOffen(null); setAktionen(null); } }
   const sig = JSON.stringify(objekt || null), gesten = useMemo(() => handFuer(objekt), [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const [offen, setOffen] = useState(null), [wahl, setWahl] = useState({}), [aktionen, setAktionen] = useState(null), [melden, setMelden] = useState(""), kopf = useRef(null);
-  // une relecture change l'objet (le véhicule a un autre conducteur) : la carte ouverte garde son résultat et « Rückgängig » ; un AUTRE objet la ferme
-  const wer = villeFristenAn() && objekt ? `${objekt.typ}|${objekt.id}` : sig, [name, setName] = useState("");
-  useEffect(() => { handStilSetzen(); setOffen(null); setAktionen(null); }, [wer]);
+  useEffect(() => { handStilSetzen(); }, []);
   useEffect(() => { if (offen && kopf.current) kopf.current.focus(); }, [offen]);
+  // la liste s'ouvre sous le bouton touché, souvent tout en bas d'une feuille de téléphone : on la fait venir, puis plus rien ne bouge
+  const karte = useRef(null), inSicht = !!aktionen || !!offen;
+  useEffect(() => { if (inSicht) hinrollen(karte.current); }, [inSicht]);
   const zu = () => { setOffen(null); setAktionen(null); };
-  if (an() && aktionen) return <div data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
+  if (an() && aktionen) return <div ref={karte} data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
   if (!an() || !gesten.length) return null;
   const g = gesten.find((x) => x.id === offen) || null;
   const starten = (geste, w) => { setName(geste.name); setAktionen([{ id: "geste", art: geste.art, objekt: { typ: objekt.typ, id: objekt.id }, werte: w }]); };
   const auf = (geste) => { setMelden(""); setWahl(Object.fromEntries(geste.felder.filter((f) => f.vorgabe).map((f) => [f.k, { id: f.vorgabe }]))); setOffen(geste.id); if (geste.felder.length) setAktionen(null); else starten(geste, geste.werte); };
-  if (!g) return <div data-hand-gesten={objekt.typ}><Gesten>{gesten.map((x) => <Knopf key={x.id} onClick={() => auf(x)} data-hand-geste={x.id}>{x.name}</Knopf>)}</Gesten></div>;
+  if (!g) return <div data-hand-gesten={objekt.typ}><Gesten>{gesten.map((x, i) => <Knopf key={x.id} art={dringend && !i ? "haupt" : undefined} onClick={() => auf(x)} data-hand-geste={x.id}>{x.name}</Knopf>)}</Gesten></div>;
   const { werte, fehlt } = werteAus(g, wahl);
   const weiter = (e) => { e.preventDefault(); if (fehlt) setMelden(`Bitte noch angeben: ${fehlt}.`); else starten(g, werte); };
   return (
-    <form className="hd-form" data-hand-gesten={objekt.typ} onSubmit={weiter} noValidate>
+    <form ref={karte} className="hd-form" data-hand-gesten={objekt.typ} onSubmit={weiter} noValidate>
       <strong ref={kopf} tabIndex={-1}>{g.name}</strong>
       {g.felder.map((f) => <Feld key={f.k} feld={f} werte={werte} wert={wahl[f.k] || null} porten={porten} onWahl={(o) => { setMelden(""); setWahl((x) => ({ ...x, [f.k]: o })); }} />)}
       <p className="hd-grund" role="status" aria-live="polite">{melden}</p>

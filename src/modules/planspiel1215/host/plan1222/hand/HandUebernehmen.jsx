@@ -9,10 +9,10 @@ import { echtePorten } from "./porten.js";
 import { handStilSetzen } from "./stil.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { wasGeht, accordSatz } from "../ville-fristen/accord.js"; import AccordTeil from "../ville-fristen/AccordTeil.jsx";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la carte d'avant)
 import { lehreAus, messungJetzt } from "./tagebuch.js";
-import { tagebuchNeu } from "./HandTagebuch.jsx";
+import { tagebuchNeu } from "./tagebuchNeu.js";
 
 const S = STAND;
-export const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
+const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
   [S.schirm]: ["spaet", "nur im Schirm"], [S.nichtGelesen]: ["ungelesen", "nicht gelesen"], [S.gesperrt]: ["blockiert", "geht so nicht"], [S.unbekannt]: ["ungelesen", "unbekannt"], [S.laeuft]: ["neutral", "läuft …"],
   [S.erledigt]: ["ok", "erledigt"], [S.teil]: ["spaet", "nur zum Teil"], [S.wartet]: ["spaet", "wartet auf Netz"], [S.unklar]: ["spaet", "nicht bestätigt"], [S.fehler]: ["blockiert", "nicht gegangen"], [S.ausgelassen]: ["neutral", "nicht gemacht"], [S.zurueck]: ["neutral", "zurückgenommen"] });
 const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "nicht gelesen" : `${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}, ${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}`; };
@@ -48,7 +48,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
 export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn() }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
-  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false), [zugestimmt, setZugestimmt] = useState([]), [lehre, setLehre] = useState(null);
+  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false), [zugestimmt, setZugestimmt] = useState([]), [gelernt, setGelernt] = useState(null);
   const lauf = useRef(0), lebt = useRef(true), sperre = useRef(false);
   useEffect(() => { handStilSetzen(); lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = useCallback(async (akt, wann) => {
@@ -58,14 +58,16 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
     catch (e) { console.warn("[hand]", e); if (lebt.current && nr === lauf.current) setFehler("Die Liste konnte nicht gelesen werden."); }
   }, [porten, titel, erwartetStunden, accordAn]);
   const sig = JSON.stringify(aktionen || []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- d'autres gestes : la carte se vide avant de relire, jamais l'ancienne liste sous le nouveau titre
   useEffect(() => { setListe(aktionen); setSeit(simuliertAm); lesen(aktionen, simuliertAm); }, [sig, simuliertAm, lesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   // la mémoire : ce que les mêmes gestes ont donné avant ; pas lue → rien n'est affirmé, et la liste n'attend pas
-  useEffect(() => { let da = true; setLehre(null); if (porten.tagebuch) Promise.resolve().then(() => porten.tagebuch()).then((l) => { if (da) setLehre(lehreAus(l, (aktionen || []).map((a) => a && a.art), messungJetzt())); }, () => {}); return () => { da = false; }; }, [sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const lehre = gelernt && gelernt.sig === sig && gelernt.porten === porten ? gelernt.lehre : null;
+  useEffect(() => { let da = true; if (porten.tagebuch) Promise.resolve().then(() => porten.tagebuch()).then((l) => { if (da) setGelernt({ sig, porten, lehre: lehreAus(l, (aktionen || []).map((a) => a && a.art), messungJetzt()) }); }, () => {}); return () => { da = false; }; }, [sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   const neuLesen = (akt = liste) => { const ohneBasis = akt.map((a) => ({ ...a, basis: undefined })); setListe(ohneBasis); setSeit(null); return lesen(ohneBasis, null); };
   const tun = async (f) => { if (sperre.current) return; sperre.current = true; setLaeuft(true); try { await f(); } catch (e) { console.warn("[hand]", e); if (lebt.current) setFehler("Das hat nicht geklappt. Bitte den Stand neu lesen."); } finally { sperre.current = false; if (lebt.current) setLaeuft(false); } };
   const setzePas = (setter) => (s) => { if (lebt.current) setter((x) => (x ? { ...x, schritte: x.schritte.map((y) => (y.id === s.id ? s : y)) } : x)); };
-  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) }); if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); tagebuchNeu(); if (onFertig) onFertig(e); });
-  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(); if (onFertig) onFertig(e); });
+  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) }); if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
+  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
 
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.unklar, S.zurueck].includes(s.stand)) : [];

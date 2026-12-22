@@ -7,7 +7,7 @@
 //   Abhaengigkeiten   qui est demandé à deux endroits, et ce qui tombe si un objet manque
 //   DingeLicht        l'objet touché : ce qu'il allume
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { Zeichen, Zustand, Knopf, Gesten, Liste, Zeile, Teil, Leer, Fehler, Laden } from "../design/Bauteile.jsx";
@@ -21,6 +21,10 @@ import { dingeLaden } from "./laden.js";
 import { dingeJetzt, dingeMerken } from "./halten.js";
 import { dingeStilSetzen } from "./dinge.css.js";
 import { WennTuer } from "../wenn/Tuer.jsx";   // C2-PS-WENN-EINS P9 : la simulation commune, depuis chaque objet
+import { handObjekt, ersatzAktion } from "./handObjekt.js";
+
+// la seule main qui écrit : chargée au moment où un geste est possible, jamais avant
+const HandGesten = lazy(() => import("../hand/HandGesten.jsx")), HandUebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
 
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {
@@ -204,12 +208,17 @@ export const ProjektZoom = ({ k }) => <Rahmen k={k} was="Das Projekt">{(g) => <P
 //  ZOOM SCHICHT
 // ------------------------------------------------------------
 function Ersatz({ e, k }) {
+  // le geste est figé au moment du choix : après le Ja le poste porte déjà la nouvelle personne, le résultat et « Rückgängig » restent à l'écran
+  const [geste, setGeste] = useState(null), wer = geste && geste.wer, aktionen = geste && geste.aktionen;
+  const tippen = (p) => { const a = e.hand && ersatzAktion(e.hand, p); if (!a) { k.waehlen(`person:${p.person}`); return; } setGeste(wer && wer.person === p.person ? null : { wer: p, aktionen: [a] }); };   // un poste vide n'a pas de geste dans l'app : la personne se montre seulement
   const titel = e.offen ? `${e.funktion}: unbesetzt` : `${e.funktion}: ${e.jetzt}`;
-  const inhalt = <><p className="psd-satz">{e.text}</p>
-    {e.sofort.length ? <Liste name={`Sofort möglich für ${e.funktion}`}>{e.sofort.slice(0, 8).map((p) => <Zeile key={p.person} name={p.name} neben="in Regel und frei" zustand="ok" onClick={() => k.waehlen(`person:${p.person}`)} />)}</Liste> : null}
+  const inhalt = <>{e.fehlt ? <p className="psd-satz">{e.fehlt} steht im Plan, zählt hier aber nicht.</p> : null}<p className="psd-satz">{e.text}</p>
+    {e.sofort.length ? <Liste name={`Sofort möglich für ${e.funktion}`}>{e.sofort.slice(0, 8).map((p) => <Zeile key={p.person} name={p.name} neben="in Regel und frei" zustand="ok" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste> : null}
     {e.sofort.length > 8 ? <Wert>{anzahl(e.sofort.length - 8, "weitere Person", "weitere Personen")} sofort möglich</Wert> : null}
-    {e.klaeren.length ? <details><summary>Nach Klärung: {anzahl(e.klaeren.length, "Person", "Personen")}</summary><Liste name={`Nach Klärung für ${e.funktion}`}>{e.klaeren.slice(0, 12).map((p) => <Zeile key={p.person} name={p.name} neben={p.gruende.join(", ") || "bitte klären"} zustand="spaet" onClick={() => k.waehlen(`person:${p.person}`)} />)}</Liste></details> : null}</>;
-  return e.offen ? <Teil titel={titel}>{inhalt}</Teil> : <details><summary>{titel}, Ersatz zeigen</summary>{inhalt}</details>;
+    {e.klaeren.length ? <details><summary>Nach Klärung: {anzahl(e.klaeren.length, "Person", "Personen")}</summary><Liste name={`Nach Klärung für ${e.funktion}`}>{e.klaeren.slice(0, 12).map((p) => <Zeile key={p.person} name={p.name} neben={p.gruende.join(", ") || "bitte klären"} zustand="spaet" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste>{e.klaeren.length > 12 ? <Wert>{anzahl(e.klaeren.length - 12, "weitere Person", "weitere Personen")} nach Klärung möglich</Wert> : null}</details> : null}
+    {aktionen && wer.gruende.length ? <p className="psd-satz" role="status">Vorher klären mit {wer.name}: {wer.gruende.join(", ")}</p> : null}
+    {aktionen ? <Suspense fallback={<Laden />}><HandUebernehmen eingebettet titel={`${wer.name} springt ein`} aktionen={aktionen} onZu={() => setGeste(null)} /></Suspense> : e.hand ? <Suspense fallback={null}><HandGesten objekt={e.hand} /></Suspense> : null}</>;
+  return e.offen ? <Teil titel={titel}>{inhalt}</Teil> : <details className="pdg-ersatz"><summary>{titel}, Ersatz zeigen</summary>{inhalt}</details>;
 }
 
 function SchichtInnen({ graph, k }) {
@@ -276,6 +285,7 @@ export const Abhaengigkeiten = ({ k }) => <Rahmen k={k} was="Die Abhängigkeiten
 //  DINGELICHT — en tête de la fiche : ce que l'objet touché allume
 // ------------------------------------------------------------
 export function LichtInnen({ graph, k }) {
+  const hand = useMemo(() => handObjekt(graph, k.wahl), [graph, k.wahl]);
   const a = useMemo(() => anleuchten(graph, k.wahl), [graph, k.wahl]), d = a ? graph.dinge.get(a.id) : null;
   if (!a) return null;
   const an = new Map(a.glieder.map((g) => [g.nr, g.wie])), bed = new Map(a.bedingungen.map((b) => [b.key, b]));
@@ -291,6 +301,7 @@ export function LichtInnen({ graph, k }) {
     <Gesten>{ziel && !(k.zoom && k.zoom.stufe === ziel[0] && k.zoom.id === ziel[1]) ? <Knopf art="haupt" onClick={() => k.zoomen(ziel[0], ziel[1])}>{ziel[2]}</Knopf> : null}
       {k.sicht !== "abhaengigkeiten" ? <Knopf onClick={() => k.sichtSetzen("abhaengigkeiten")}>Was hängt daran?</Knopf> : null}
       <WennTuer app={k.app} id={k.wahl} wort /></Gesten>
+    {hand ? <Teil titel="Hier erledigen"><Suspense fallback={<Laden />}><HandGesten objekt={hand} /></Suspense></Teil> : null}
   </>;
 }
 /** Un point qui n'est pas un objet (un maillon, un profil) : rien à dire ici, sa fiche est à une autre fenêtre. */

@@ -232,7 +232,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} {...(Sitzung && Sitzung.Varianten ? { Varianten: Sitzung.Varianten, was: E.map((e) => namen.get(e.id)).join(" · "), name: (id) => M.nameVon(b, id) } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
       {r && aktuell ? <AuftragNachweis b={b} E={E} r={r} merk={merk} rechnen={rechnen} /> : null}
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /> : null}
-      {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
+      {aktuell && r && !r.fehler ? <Hier key={`hier ${sig}`} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
       {Heute && !E.length ? <Heute key={merk.schicht || ""} schicht={merk.schicht || null} b={b} jetzt={uhr} ln={ln} rechnen={rechnen} markieren={markieren} weiter={(id, t, wege) => { setFrage(null); setE([M.ereignis("person", id, { tag: t, ...(wege && wege.length ? { wege } : {}) })]); }} /> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>

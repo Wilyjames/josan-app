@@ -10,7 +10,8 @@ import { stadtAnbinden } from "../stadt.jsx";
 import ImHaus from "../ansicht/ImHaus.jsx";
 import AblaufAnsicht from "../../../../lesen/innen/ansicht/AblaufAnsicht.jsx";
 import { pastillen } from "../pastillen.js";
-import { gesteFuer } from "../gesten.js";
+import { gesteFuer, handVorgang } from "../gesten.js";
+import { handFuer } from "../../hand/gesten.js";
 import { ereignisse } from "../ereignisse.js";
 import { ablaufInnenId } from "../../../../lesen/innen/ablauf.js";
 import Kopf from "../ansicht/Kopf.jsx";
@@ -79,6 +80,25 @@ describe("die Ansichten", () => {
     const app = await appNeu(), k = kon(app);
     for (const p of ablaeufeAus(k).punkte) { const h = html(Fiche, { ...k, wahl: `vorgang.${p.id}` }); expect(gesteFuer(p).text).toBeTruthy(); expect(h, p.id).toMatch(/<button/); expect(text(h)).toContain(p.traeger.text); }
     expect(html(Fiche, { ...k, wahl: "g3" })).toBe(""); expect(html(Fiche, { ...k, wahl: "abl.nachtrag" })).toContain("pab-fahrplan");
+  });
+});
+
+describe("die Hand am Vorgang", () => {
+  const p = (stand, mehr = {}) => ({ id: "v1", name: "Krankmeldung", schritt: { nr: 2, stand }, duBistDran: false, lohn: false, kettenCode: null, ...mehr });
+  const namen = (x, l = true) => { const o = handVorgang(x, l); return o ? handFuer(o).map((g) => g.name) : null; };
+  it("weitergeben, wenn der Schritt wartet oder mir gehört; sonst eine Aufgabe zuweisen", () => {
+    expect(namen(p("wartet"))).toEqual(["Weitergeben", "Aufgabe zuweisen"]); expect(namen(p("wartet"), false)).toEqual(["Aufgabe zuweisen"]);
+    expect(namen(p("offen", { duBistDran: true }))).toEqual(["Erledigt, weitergeben", "Aufgabe zuweisen"]);
+    expect(namen(p("offen"))).toEqual(["Aufgabe zuweisen"]); expect(namen(p("blockiert"))).toEqual(["Aufgabe zuweisen"]);
+    expect(handFuer(handVorgang(p("wartet"), true))[0].werte).toEqual({ ketteId: "v1", nr: 2 });
+  });
+  it("keine Hand für Lohn und für die Ketten des Kompasses", () => { expect(namen(p("wartet", { lohn: true }))).toBe(null); expect(namen(p("zu_genehmigen", { kettenCode: "abwesenheit" }))).toBe(null); });
+  it("Schlüssel an: die Fiche gibt weiter, ohne einen anderen Schirm; aus: der Knopf von vorher", async () => {
+    const k = kon(await appNeu()), w = ablaeufeAus(k).punkte.find((x) => x.schritt.stand === "wartet" && !x.lohn && !x.kettenCode);
+    const aus = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(aus).not.toContain("data-hand-geste"); expect(aus).toContain(gesteFuer(w).text);
+    schalterLeserSetzen(() => ({ "zwilling:katalog_1204": "an", "netz:profil_teile_1206": "an", "planspiel:plan_konzept_1222": "an" }));
+    const e = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(e).not.toContain('data-hand-geste="ablauf.weitergeben"'); expect(e).toContain("nur die Geschäftsführung"); expect(e).toContain("Aufgabe zuweisen");
+    const h = html(Fiche, { ...k, profil: "chefin", wahl: `vorgang.${w.id}` }); expect(h).toContain('data-hand-geste="ablauf.weitergeben"'); expect(h).not.toContain(gesteFuer(w).text);
   });
 });
 

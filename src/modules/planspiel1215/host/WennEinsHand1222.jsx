@@ -6,14 +6,14 @@
 //  La carte est montée par WennEins1222.jsx À LA PLACE du résultat : écrire change l'état de l'app, donc le résultat ; la carte,
 //  elle, reste — sinon « Rückgängig » disparaîtrait juste après le Ja.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import HandUebernehmen from "./plan1222/hand/HandUebernehmen.jsx";
 import { aktionenVon } from "./wennEinsHand1222.js";
 
 const CSS = `
 .we.we .wh{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--akzent);border-radius:.875rem;background:var(--flaeche-hoch)}
 .we.we .wh b{font-size:.875rem}.we.we .wh .we-haupt{justify-self:stretch;text-align:center}
-.we.we .wh-hand{display:grid;gap:.5rem}.we.we .wh ul{display:grid;gap:.375rem;margin:0;padding-left:1.125rem;font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}
+.we.we .wh-hand{display:grid;gap:.5rem;scroll-margin-top:1rem;outline:none}.we.we .wh ul{display:grid;gap:.375rem;margin:0;padding-left:1.125rem;font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}
 `;
 const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -35,7 +35,10 @@ export function Angebot({ b, r, name = "", am, starten }) {
 export function Blatt({ hand, zu, neu, fertig = null, porten = null }) {
   //  la main ne montre que le titre d'une tâche : son contenu se lit ici, avant le Ja
   const inhalt = hand.aktionen.filter((a) => a.werte && a.werte.beschreibung);
-  return <div className="wh-hand" data-wh-hand=""><style>{CSS}</style>
+  //  AU-8.1 : la carte remplace un long résultat ; sans ceci le volet reste en bas et la liste s'ouvre hors de l'écran
+  const oben = useRef(null);
+  useEffect(() => { const el = oben.current; if (!el) return; el.scrollIntoView({ block: "start" }); el.focus({ preventScroll: true }); }, []);
+  return <div className="wh-hand" data-wh-hand="" ref={oben} tabIndex={-1} role="region" aria-label={hand.titel}><style>{CSS}</style>
     <HandUebernehmen titel={hand.titel} aktionen={hand.aktionen} simuliertAm={hand.am} erwartetStunden={hand.stunden} onNeuRechnen={neu} onZu={zu} onFertig={fertig} {...(porten ? { porten } : {})} />
     {inhalt.map((a) => <section key={a.id} className="wh" data-wh-inhalt={a.werte.besitzerRolle}><b>{`Das steht in der Aufgabe: ${a.werte.titel}`}</b><ul>{a.werte.beschreibung.split("\n").filter((t) => t.startsWith("- ")).map((t) => <li key={t}>{t.slice(2)}</li>)}</ul></section>)}</div>;
 }
