@@ -15,5 +15,5 @@ export const SZENARIEN_AUSFALL_FENSTER = "fix:szenarien_ausfall_fenster_1222";
 export const ausfallFensterAn = () => { try { return schalterAn(SZENARIEN_AUSFALL_FENSTER) === true; } catch { return false; } };
 //  C2-KONZEPT (22.12.2026, recette 60, D12) — clé fix:szenarien_ausfall_fahrt_1222, livrée AUS (fiche docs/schalter/fix-szenarien-ausfall-fahrt-1222.md).
 //  AN : « Jemand fällt aus » dit aussi le véhicule affecté à la personne ce jour-là et le reste de l'équipe (fahrt1222.js).
-export const SZENARIEN_AUSFALL_FAHRT = "fix:szenarien_ausfall_fahrt_1222";
-export const ausfallFahrtAn = () => { try { return schalterAn(SZENARIEN_AUSFALL_FAHRT) === true; } catch { return false; } };
+export const AUSFALL_FAHRT_SCHALTER = "fix:szenarien_ausfall_fahrt_1222";
+export const ausfallFahrtAn = () => { try { return schalterAn(AUSFALL_FAHRT_SCHALTER) === true; } catch { return false; } };
