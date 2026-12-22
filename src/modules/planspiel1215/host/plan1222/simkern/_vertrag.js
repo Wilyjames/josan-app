@@ -57,6 +57,8 @@
 //  }
 //  Personnes : AUCUN nom dans un texte ; `personId` seulement, l'écran applique sa règle des noms. (Les aktionen portent le nom que la main exige.)
 //  Lohn : visible comme profil touché, jamais un calcul ni un montant.
+//  DROITS : ce moteur calcule sur tout ce que `stand` contient et ne filtre RIEN. L'écran applique le filtre de la V2 (anschluss/sicht.js :
+//  sans droit « plan » rien n'est calculé, une Baustelle ou une source cachée n'est pas montrée), comme Lage et Wochenplan.
 //
 //  Comparer deux scénarios : rechnen(…) deux fois, puis vergleichen([ergebnisA, ergebnisB]) → [{ index, minutenOffen, minutenGerettet, … }].
 //  Prognose gegen Ist : prognoseMerken(ergebnis) → objet à garder ; prognosePruefen(prognose, standSpaeter, { jetzt?, ist? }) (prognose.js) → { zeilen, treffer, abweichungMinuten }.
