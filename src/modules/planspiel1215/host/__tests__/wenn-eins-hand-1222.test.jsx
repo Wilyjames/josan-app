@@ -17,7 +17,10 @@ import { aktionenVon, reglerOrte, leereZelle, BESETZEN, handKennt } from "../wen
 import { Angebot, Blatt } from "../WennEinsHand1222.jsx";
 import { WennEins } from "../WennEins1222.jsx";
 import { WennEinsOptionen } from "../WennEinsOptionen1222.jsx";
-import { handPlan, handAusfuehren, handZurueck } from "../plan1222/hand/index.js";
+import { handPlan, handAusfuehren, handZurueck, abweichung } from "../plan1222/hand/index.js";
+import { besetzen } from "../plan1222/hand/handgriffe/besetzen.js";
+import { planLage } from "../../../../lib/ketten/planErsatz.js";
+import { wocheEntpacken } from "../../../v2/ziel/lesen/wocheEntpacken.js";
 import { pflichtVon } from "../plan1222/hand/_vertrag.js";
 import { falscheWelt } from "../plan1222/hand/__tests__/_falsch.js";
 import { weltStand, H, P, LESER } from "./_wennEinsWelt.js";
@@ -56,6 +59,14 @@ describe("② les actions, à la main", () => {
     const a = aktionenVon(b, r, { kennt: ALLES }), e = a.aktionen.find((y) => y.art === BESETZEN);
     expect(e.werte).toEqual({ weekTag: "KW51-2026", block: 1, tag: 1, pi: 1, name: "Carla SA-3", maId: P.SA3, statt: "Britta SA-2" });
     expect(arten(a)).not.toContain("plan.ersatz");
+  });
+  it("plan.besetzen : plan inchangé → la main ne voit aucun changement ; quelqu'un d'autre dans la case → elle le voit", async () => {
+    const stand = weltStand(), { b, r } = await spiel([person("SA2")], stand), e = aktionenVon(b, r, { kennt: ALLES }).aktionen.find((y) => y.art === BESETZEN);
+    const woche = wocheEntpacken(stand.weeks.find((w) => w.tag === e.werte.weekTag)), porten = (w) => ({ plan: async () => ({ lage: planLage }), woche: async () => w });
+    woche.blocks[1].pers[1].perDay[1].gemeldet = "Britta SA-2";   // le banc écrit des sigles dans le plan ; l'app y écrit le nom de la Stammdatei
+    expect(abweichung(e.basis, await besetzen.lesen(e.werte, porten(woche)))).toEqual([]);
+    const anders = structuredClone(woche); Object.assign(anders.blocks[1].pers[1].perDay[1], { gemeldet: "Emil Andere", abgerechnet: "" });
+    expect(abweichung(e.basis, await besetzen.lesen(e.werte, porten(anders)))).toEqual(["person"]);
   });
   it("lit libéré ? la maison a deux lits, tous deux au nom de quelqu'un : tâche pour l'Unterkunft, sans nom", async () => {
     const { b, r } = await spiel([person("SA2")]);

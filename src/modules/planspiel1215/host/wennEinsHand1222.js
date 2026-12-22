@@ -86,7 +86,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
       const { weekTag, block, tag: t, pi } = zelle, ort = { weekTag, block, tag: t, pi }, objekt = { typ: "schicht", id: eid, name: z.wo };
       const ok = weg && abwesendGemeldet(b, weg.name, tag)
         ? tun({ art: ART.ersatz, objekt, werte: { ...ort, abwesender: weg.name, ersatz: neu.name, ...(neu.maId ? { ersatzMaId: neu.maId } : {}) }, basis: { abwesender: weg.name } })
-        : tun({ art: BESETZEN, objekt, werte: { ...ort, name: neu.name, ...(neu.maId ? { maId: neu.maId } : {}), ...(weg ? { statt: weg.name } : {}) }, basis: { abwesender: weg ? weg.name : "" } });
+        : tun({ art: BESETZEN, objekt, werte: { ...ort, name: neu.name, ...(neu.maId ? { maId: neu.maId } : {}), ...(weg ? { statt: weg.name } : {}) }, basis: { person: weg ? weg.name : "" } });   // le champ que `plan.besetzen` relit (hand/handgriffe/besetzen.js) : sous un autre nom, la main disait toujours « Der Stand hat sich seit der Probe geändert »
       if (ok) { wochen.add(weekTag); minuten += dauerVon(b, x.segment); } else nochTun("einsatzleiter", satz);
     }
     //  qui quitte la Schicht sans que personne ne prenne sa case
