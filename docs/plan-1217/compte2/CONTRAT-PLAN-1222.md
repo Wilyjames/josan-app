@@ -67,3 +67,5 @@ Principes : 1. On part d'un BUT en mots simples (« Mehr Schichten rechtzeitig b
 4. CHAQUE PROFIL a son jumeau adapté : sa boucle, son Ziel, son Ist, ses Störungen, ses Maßnahmen.
 5. GESTION DE CRISE pour la Geschäftsführung : état, temps restant, plans comparés, décision, suivi de l'exécution.
 6. Tout nombre a une unité, une source et une heure ; toute couleur a un seul sens.
+## DÉCISION DU CHEF (09:00Z), prime : LA VILLE EST L'ÉCRAN PRINCIPAL
+Le Regelkreis est l'anneau de la ville, la chaîne de l'heure sa grande artère à l'échelle, les 8 conditions les lieux qui l'alimentent, chaque bâtiment un profil ou une Baustelle réels (taille = heures, couleur = état). Le schéma plat reste comme seconde vue (« Stadt » / « Schema »). Mots : Regelkreis, Der Zwilling schlägt vor, Maßnahmen, Engpass.
