@@ -17,6 +17,7 @@ import { stilSetzen } from "./stil.js";
 import Modi, { Leiste } from "./Modi.jsx";
 import Platz from "./Platz.jsx";
 import { meinLesen, platzBild } from "./mein.js";
+import { hatFall, fallIn, fallOeffnen, fallAdresse, simulationLesen } from "./faelle.js";
 
 export const frageVon = (modus) => (modus === "szenarien" ? "wenn" : modus ? "ueberblick" : null);
 const VORHER = { profil: null, wert: undefined };
@@ -28,12 +29,12 @@ function besuch(profil, dienste) {
   Object.assign(VORHER, { profil, wert: v }); return v;
 }
 
-let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false, MEIN = null;
+let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false, MEIN = null, LIEST = false, LINK = null, SEIT = { q: null, wert: null };
 const seite = () => window.PL_SEITE;
 const stand = () => { try { return seite().stand(); } catch { return null; } };
 
 const T = {
-  wahl: (w) => { const oben = HAUS && HAUS.parentElement; setzen(w); if (oben && ("auswahl" in w) && w.auswahl) requestAnimationFrame(() => { const f = HAUS.querySelector("[data-vm-fall]"); if (f) f.scrollIntoView({ block: "nearest" }); }); },
+  wahl: (w) => { const oben = HAUS && HAUS.parentElement; setzen({ hinweis: null, ...w }); if (oben && ("auswahl" in w) && w.auswahl) requestAnimationFrame(() => { const f = HAUS.querySelector("[data-vm-fall]"); if (f) f.scrollIntoView({ block: "nearest" }); }); },
   modus: (m) => { modusSetzen(m); const P = seite(); if (P) P.frage(m ? frageVon(m) : null, true); planen(); },
   oeffne: (id) => seite().oeffne(id),
   darf: (v) => darfAnsicht(APP._profil, v),
@@ -42,11 +43,13 @@ const T = {
   ansicht: (v) => { obenMerken(); merken(APP._profil); zuSchirm(v, null, { aktuelleView: "mein_zwilling" }); },
   // 10.4 · « Mein Platz » : une action choisie se voit dans la ville ; son verbe ouvre l'écran existant avec le cas (mz/modulWeg.js)
   platz: (a) => { setzen({ auswahl: a ? a.key : null }); if (!a) seite().frage("platz", true); },
-  tun: (a) => { setzen({ frage: "platz" }); obenMerken(); merken(APP._profil); if (!a.fall) { T.meinZwilling(); return; }
+  tun: (a) => { setzen({ frage: "platz", fall: a.fall ? a.fall.fallLink : null }); LINK = null; obenMerken(); merken(APP._profil); if (!a.fall) { T.meinZwilling(); return; }
     import("../../../../v2/ansicht/mz/modulWeg.js").then((M) => { if (!M.modulWeg(a.fall)) { const m = M.VERB_MODUL[a.verb]; if (m) zuSchirm(m.view, null, { aktuelleView: "mein_zwilling" }); } }); },
   zurLage: (id) => { T.modus("lage"); setzen({ auswahl: id }); },
   meinZwilling: () => { const k = document.querySelector('[data-geste="planspiel-reiter-zwilling"]'); if (k) k.click(); },
-  neu: () => { EXTRA = null; MEIN = null; const f = APP.quellenNeuLesen || APP._relesen; if (typeof f === "function") Promise.resolve(f.call(APP)).then(planen, planen); },
+  neu: () => { EXTRA = null; MEIN = null; const f = APP.quellenNeuLesen || APP._relesen; if (typeof f !== "function") return; LIEST = true; planen(); const fertig = () => { LIEST = false; planen(); }; Promise.resolve(f.call(APP)).then(fertig, fertig); },
+  link: (d) => fallAdresse(d, S.heute).then((a) => (a ? navigator.clipboard.writeText(a).then(() => "Link kopiert: er öffnet Tag, Baustelle und Schicht.") : "Für diesen Dienst gibt es keinen Link: er liegt nicht im geöffneten Wochenplan.")).catch(() => "Der Link konnte nicht kopiert werden.").then((text) => setzen({ hinweis: { text, zeilen: [] } })),
+  simNeu: () => simulationLesen(S.heute, { neu: true }).then(() => { SEIT.wert = null; planen(); }),
   weg: (f) => { if (f.weg.innen) T.innen(f.weg.innen); else if (f.weg.ansicht) T.ansicht(f.weg.ansicht); else if (f.weg.frage === frageVon("szenarien")) { const n = HAUS.nextElementSibling; if (n) n.scrollIntoView({ block: "start", behavior: "smooth" }); } else seite().frage(f.weg.frage, true); },
 };
 
@@ -59,6 +62,13 @@ function lesen() {
   if (["unternehmen", "karte"].includes(zustand().modus) && S.heute && (!EXTRA || EXTRA.q !== APP._q)) {
     const e = (EXTRA = { q: APP._q, k, wert: EXTRA ? EXTRA.wert : null });
     zwillingLesen(S).then((w) => { e.wert = w; }, (f) => { console.error(f); e.wert = {}; }).then(planen);
+  }
+  S.liest = LIEST; S.seitSim = SEIT.wert;
+  if (zustand().modus === "szenarien" && S.heute && SEIT.q !== APP._q) { SEIT.q = APP._q; simulationLesen(S.heute).then((w) => { SEIT.wert = w; planen(); }, (f) => console.error(f)); }
+  // un lien ?v2fall= : à l'arrivée, ou pendant que la ville est ouverte ; revenir d'un écran rend d'abord l'état gardé
+  const suche = window.location.search; if (/mein_zwilling/.test(window.location.pathname) && hatFall(suche) && fallIn(suche) !== zustand().fall && (!LINK || LINK.suche !== suche)) LINK = { suche, offen: true, q: null };
+  if (LINK && LINK.offen && b.gelesen && LINK.q !== APP._q) {
+    LINK.q = APP._q; fallOeffnen(LINK.suche, b.alle, S.heute).then((r) => { if (!r) return; LINK = null; T.modus("lage"); setzen({ auswahl: r.auswahl, hinweis: r.hinweis, horizont: r.vorbei ? "rueck" : zustand().horizont }); }, (f) => { if (LINK) LINK.offen = false; console.error(f); });
   }
   const daten = APP._q ? APP._q.meinZwilling : null;
   if (amPlatz() && S.heute && (!MEIN || MEIN.q !== APP._q)) {
@@ -173,10 +183,11 @@ export function stadtMontieren(app, dok = document, versuch = 0) {
     SIM = dok.createElement("div"); SIM.className = "vm-simband"; pl.appendChild(SIM);
     HAUS = dok.createElement("div"); HAUS.className = "vm-platz"; WURZEL = createRoot(HAUS);
     WACHE = new MutationObserver((l) => { if (l.some((m) => !HAUS.contains(m.target))) planen(); }); WACHE.observe(blatt, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    const alt = zurueckholen(app._profil);
+    const gemerkt = zurueckholen(app._profil); const imOrt = fallIn(window.location.search), alt = imOrt && gemerkt && gemerkt.fall !== imOrt ? null : gemerkt; LINK = alt ? { suche: window.location.search, offen: false } : null;   // un lien d'ailleurs passe avant l'état gardé ; le cas d'où l'on revient, non
     modusSetzen(null);
     if (alt && istModus(alt.modus)) { setzen(alt); seite().frage(frageVon(alt.modus), true); } else if (alt) { setzen(alt); seite().frage("platz", true); }
   }
   planen(); return stadt;
 }
 abonnieren(planen);
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { if (STADT && STADT.isConnected) planen(); });
