@@ -44,6 +44,12 @@ ${T} .pm-alarm{margin:0;padding:var(--psd-a2) var(--psd-a4);background:var(--psd
 ${T} .pm-alarm[data-zustand="alarm"]{background:var(--psd-blockiertfl);border-bottom-color:var(--psd-blockiert);color:var(--psd-tinte)}
 ${T} .pm-alarm .pm-alarm-kopf{display:flex;flex-wrap:wrap;gap:0 var(--psd-a2);margin:0}
 ${T} .pm-alarm .pm-alarm-kopf b{color:var(--psd-tinte)}
+/* au bureau, « nicht gelesen » tient dans la rangée des onglets ; une vraie alarme garde sa ligne entière */
+@media (min-width:90rem){
+${T} .ps1215-platz>div>.ps-motor[data-motor-kopf="ungelesen"]{position:absolute;z-index:2;top:.375rem;left:15rem;width:calc(100% - 39rem);min-height:var(--psd-ziel);display:grid;align-items:center}
+${T} .ps-motor[data-motor-kopf="ungelesen"] .pm-alarm{padding:0;border:0;background:none;color:var(--psd-leise);line-height:1.3}
+${T} .ps-motor[data-motor-kopf="ungelesen"] .pm-alarm-kopf b{display:none}
+}
 @media (max-width:47.5rem){${T} .ps-liste-tor:not(:has([data-art="simulation"])) .ps-liste-band{display:none}${T} .ps-liste-tor:has([data-art="simulation"]) .ps-liste-band{flex:1 0 100%;order:4;display:flex;flex-wrap:nowrap;align-items:center;gap:.375rem;min-height:2rem;padding:0;justify-content:flex-start;letter-spacing:-.01em;white-space:nowrap;font-size:var(--psd-t-klein)}}
 @media (max-width:23rem){${T}>.seg2{width:12rem}${T} .ps-liste-tor::before{width:12rem}${T} .ps-liste-wahl button{padding:0 var(--psd-a2)}}`;
 
