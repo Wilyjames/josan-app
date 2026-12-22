@@ -32382,7 +32382,7 @@
    "quelle": "DL",
    "id": "DL.garde.bestaetigungsTor",
    "was": "Nicht bestätigte zusagepflichtige Schicht ab 04.08.2026 erhält NICHT_BESTAETIGT (kein Lohn, kein LN).",
-   "beleg": "src/lib/schichtKern.js:178",
+   "beleg": "src/lib/schichtKern.js:289",
    "art": "stufe",
    "standard": 0,
    "paie": true,
