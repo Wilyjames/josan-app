@@ -15,10 +15,10 @@ export function gesteFuer(p) {
   return { text: "Vorgang öffnen", schirm: TEAM };
 }
 
-/** Le même Vorgang pour la main : l'étape qui attend (la Leitung la passe) ou la mienne (faite et passée). Les chaînes du code et la paie : null. */
-export function handVorgang(p) {
+/** Le même Vorgang pour la main : l'étape qui attend (la Leitung la passe, `leitung`) ou la mienne (faite et passée). Les chaînes du code et la paie : null. */
+export function handVorgang(p, leitung = false) {
   if (!p || p.kettenCode || p.lohn) return null;
-  const s = p.schritt.stand, dran = s === "wartet" || (s === "offen" && p.duBistDran);
+  const s = p.schritt.stand, dran = (s === "wartet" && leitung) || (s === "offen" && p.duBistDran);
   return { typ: "ablauf", id: p.id, name: p.name, nr: p.schritt.nr, status: dran ? s : "" };
 }
 

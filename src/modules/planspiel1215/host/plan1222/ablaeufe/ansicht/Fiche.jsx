@@ -5,6 +5,7 @@ import { useAblaeufe, PSD, stundenText } from "./haken.js";
 import { gesteFuer, handVorgang, schirmOeffnen } from "../gesten.js";
 import HandGesten from "../../hand/HandGesten.jsx";
 import { handAn } from "../../hand/fenster.js";
+import { darfWeitergeben } from "../../hand/ablaufRecht.js";
 import { tageText } from "../worte.js";
 import { Trajekt } from "./Fahrplan.jsx";
 import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";
@@ -19,7 +20,7 @@ export default function Fiche({ k }) {
   }
   const p = w.startsWith("vorgang.") ? (m.punkte || []).find((x) => `vorgang.${x.id}` === w) : null;
   if (!p) return null;
-  const h = handAn() ? handVorgang(p) : null, g = h && h.status ? null : gesteFuer(p), v = p.vergleich, std = stundenText(p.stunden.wert);
+  const h = handAn() ? handVorgang(p, darfWeitergeben(k.profil)) : null, nurLeitung = !!h && !h.status && p.schritt.stand === "wartet", g = h && (h.status || nurLeitung) ? null : gesteFuer(p), v = p.vergleich, std = stundenText(p.stunden.wert);
   return (
     <div className="pab-fiche">
       <h3>{p.name}</h3>
@@ -41,6 +42,7 @@ export default function Fiche({ k }) {
         </ul> : <p className="psd-satz">Bis hier wie vorgesehen.</p>}
       </Teil>
       {h ? <HandGesten key={`${p.id}|hand`} objekt={h} /> : null}
+      {nurLeitung ? <p className="psd-satz">Weitergeben kann diesen Schritt nur die Geschäftsführung.</p> : null}
       {g ? <Gesten><Knopf art={h || p.zustand === "gruen" ? "neben" : "haupt"} onClick={() => schirmOeffnen(g.schirm)}>{g.text}</Knopf></Gesten> : null}
       {p.modell.ablauf ? <Hier key={p.modell.ablauf} orte={[`abl.${p.modell.ablauf}`]} titel="Für alle Vorgänge dieser Art einstellen" /> : null}
     </div>

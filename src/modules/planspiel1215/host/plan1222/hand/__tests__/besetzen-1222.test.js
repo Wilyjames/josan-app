@@ -90,6 +90,11 @@ describe("Vorgang weitergeben", () => {
     const x = falscheWelt(), { plan, erg } = await los(x, w, "ablauf.weitergeben");
     expect(plan.schritte[0]).toMatchObject({ satz: "« Krankmeldung »: der Schritt « Ersatz suchen » geht an Einsatzleitung.", zurueck: { moeglich: false } }); expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["leitungWeitergeben"]);
   });
+  it("ohne Leitung : der wartende Schritt bleibt liegen, der Grund steht da, nichts wird gerufen ; mein eigener geht", async () => {
+    const x = falscheWelt({ drole: "einsatzleiter" }), { plan } = await los(x, w, "ablauf.weitergeben");
+    expect(plan.schritte[0]).toMatchObject({ stand: "ohne_recht", grund: "Diesen Schritt gibt nur die Geschäftsführung weiter." }); expect(x.namen()).toEqual([]);
+    const y = falscheWelt({ drole: "einsatzleiter", lage: [{ nr: 1, titel: "Prüfen", stand: "offen", aufgabe: { id: "t" } }] }); expect((await los(y, { ketteId: "v1", nr: 1 }, "ablauf.weitergeben")).erg.stand).toBe("ganz");
+  });
   it("mein offener Schritt → erledigt und weiter", async () => {
     const x = falscheWelt({ lage: [{ nr: 1, titel: "Prüfen", stand: "offen", aufgabe: { id: "t" } }, { nr: 2, titel: "Ersatz", stand: "spaeter", funktion_name: "Einsatzleitung" }] }), { erg } = await los(x, { ketteId: "v1", nr: 1 }, "ablauf.weitergeben");
     expect(erg.stand).toBe("ganz"); expect(x.ruf[0][1]).toMatchObject({ aufgabeId: "t", mitWeitergabe: true });

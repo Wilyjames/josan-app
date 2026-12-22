@@ -85,19 +85,20 @@ describe("die Ansichten", () => {
 
 describe("die Hand am Vorgang", () => {
   const p = (stand, mehr = {}) => ({ id: "v1", name: "Krankmeldung", schritt: { nr: 2, stand }, duBistDran: false, lohn: false, kettenCode: null, ...mehr });
-  const namen = (x) => { const o = handVorgang(x); return o ? handFuer(o).map((g) => g.name) : null; };
+  const namen = (x, l = true) => { const o = handVorgang(x, l); return o ? handFuer(o).map((g) => g.name) : null; };
   it("weitergeben, wenn der Schritt wartet oder mir gehört; sonst eine Aufgabe zuweisen", () => {
-    expect(namen(p("wartet"))).toEqual(["Weitergeben", "Aufgabe zuweisen"]);
+    expect(namen(p("wartet"))).toEqual(["Weitergeben", "Aufgabe zuweisen"]); expect(namen(p("wartet"), false)).toEqual(["Aufgabe zuweisen"]);
     expect(namen(p("offen", { duBistDran: true }))).toEqual(["Erledigt, weitergeben", "Aufgabe zuweisen"]);
     expect(namen(p("offen"))).toEqual(["Aufgabe zuweisen"]); expect(namen(p("blockiert"))).toEqual(["Aufgabe zuweisen"]);
-    expect(handFuer(handVorgang(p("wartet")))[0].werte).toEqual({ ketteId: "v1", nr: 2 });
+    expect(handFuer(handVorgang(p("wartet"), true))[0].werte).toEqual({ ketteId: "v1", nr: 2 });
   });
   it("keine Hand für Lohn und für die Ketten des Kompasses", () => { expect(namen(p("wartet", { lohn: true }))).toBe(null); expect(namen(p("zu_genehmigen", { kettenCode: "abwesenheit" }))).toBe(null); });
   it("Schlüssel an: die Fiche gibt weiter, ohne einen anderen Schirm; aus: der Knopf von vorher", async () => {
     const k = kon(await appNeu()), w = ablaeufeAus(k).punkte.find((x) => x.schritt.stand === "wartet" && !x.lohn && !x.kettenCode);
     const aus = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(aus).not.toContain("data-hand-geste"); expect(aus).toContain(gesteFuer(w).text);
     schalterLeserSetzen(() => ({ "zwilling:katalog_1204": "an", "netz:profil_teile_1206": "an", "planspiel:plan_konzept_1222": "an" }));
-    const h = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(h).toContain('data-hand-geste="ablauf.weitergeben"'); expect(h).not.toContain(gesteFuer(w).text);
+    const e = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(e).not.toContain('data-hand-geste="ablauf.weitergeben"'); expect(e).toContain("nur die Geschäftsführung"); expect(e).toContain("Aufgabe zuweisen");
+    const h = html(Fiche, { ...k, profil: "chefin", wahl: `vorgang.${w.id}` }); expect(h).toContain('data-hand-geste="ablauf.weitergeben"'); expect(h).not.toContain(gesteFuer(w).text);
   });
 });
 
