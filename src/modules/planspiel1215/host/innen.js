@@ -28,7 +28,8 @@ import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { innenSperren1220, sperrenModell1220 } from "./innenSperrenLesen1220.js";   import { innenBauMaterial1220 } from "./innenBauMaterial1220.js";   // L4 1220 (fix:planspiel_innen_sperren_1220, AUS : rien n'est lu, modèle tel quel) ; L5 1220 (fix:planspiel_innen_bau_material_1220, AUS : rien d'ajouté)
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
-import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js"; import { innenModellAn } from "./innenW1Lesen1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
+import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
+import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
 import { innenReal1220 } from "./innenReal1220.js";   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
@@ -258,6 +259,8 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
     }
     modell = { ...modell, bild1221: profilBild1221(teile) };
   }
+  // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
+  modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an });
   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment dessiné, EN PLUS du modèle d'hier (que la vue garde
   // sous « Alle bisherigen Angaben ») ; pas de bâtiment pour ce lieu ou lecture illisible → l'intérieur d'hier
   if (modell.verweigert !== true && innenModellAn(an)) {
