@@ -171,3 +171,9 @@ die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die 
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 
+
+## Leben (c2/plan-leben-1222)
+AN : in „Jetzt" bewegt sich die Karte nur bei einer NEUEN Tatsache (Laufende Abläufe, Verlauf der App) : ein Zeichen, einmal, mit Uhrzeit, unter den Namen ; mehr als drei auf einmal sind ein Zeichen mit genauer Zahl.
+Nichts läuft im Kreis : gelesene Dossiers, die Hand des Autopiloten und die Wiederholung des Verlaufs starten nicht mehr von selbst. Die Kamera geht nur beim Öffnen einer Fiche dorthin, nie beim Nachlesen.
+Nach einer Unterbrechung oder aus einer anderen Woche zurück : das Verpasste läuft nicht als neu über die Karte. Keine neue Lesung, nichts wird geschrieben. AUS : die Bewegungen von gestern.
+Code : `host/plan1222/leben/`, Haken in `docs/planspiel-1215/plan/` p1b-app.js, p3-karte.js, p6-seite.js. Prüfung in der App : `scripts/planspiel-plan-1222/leben-bank.mjs`.

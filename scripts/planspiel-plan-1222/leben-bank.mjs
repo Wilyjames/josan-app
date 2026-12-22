@@ -14,7 +14,7 @@ const spaeher = () => {
   const W = window; if (W.__leben) return;
   const L = (W.__leben = { ding: [], text: [], fern: 0, laenge: 0 });
   new MutationObserver((l) => { for (const m of l) for (const n of m.addedNodes) if (n.classList) {
-    if (n.classList.contains("fx-ding")) L.ding.push({ unten: !!n.closest(".fx-unten") }); } else if (n.nodeName === "#text" && n.parentNode && n.parentNode.closest && n.parentNode.closest(".fakt")) L.text.push(n.data); }).observe(document.querySelector(".ps1215 .pl-svg"), { childList: true, subtree: true });
+    if (["fx-ding", "fx-hand"].some((k) => n.classList.contains(k))) L.ding.push({ unten: !!n.closest(".fx-unten") }); } else if (n.nodeName === "#text" && n.parentNode && n.parentNode.closest && n.parentNode.closest(".fakt")) L.text.push(n.data); }).observe(document.querySelector(".ps1215 .pl-svg"), { childList: true, subtree: true });
   new PerformanceObserver((l) => { for (const e of l.getEntries()) L.laenge += e.duration; }).observe({ entryTypes: ["longtask"] });
   const alt = SVGPathElement.prototype.getPointAtLength; SVGPathElement.prototype.getPointAtLength = function (x) { L.fern += 1; return alt.call(this, x); };
 };
@@ -87,6 +87,25 @@ export async function pruefen(bank, breite) {
       const n = await p.evaluate(() => window.PL_APP.planLeben.lage().nachgeholt);
       sag("A5", "coupure : le direct est dit interrompu avec l'heure du dernier état ; au retour rien ne défile comme si c'était maintenant", { ...r, aus: aus.replace(/\s+/g, " "), nachgeholt: n && n.anzahl }, /(Offline|unterbrochen).*\d\d:\d\d/i.test(aus) && !r.signes && !r.textes.length && n && n.anzahl === 2);
     } finally { await s.zu(); await w.zurueck(); }
+  }
+  if (an("AUS")) {   // clé éteinte : la ville d'hier, ses mouvements compris
+    const K = "planspiel:plan_konzept_1222"; await bank.kartePosen([], [K]); const s = await bank.sitzung({ breite }), p = s.page;
+    try {
+      await s.ruhig(); await p.evaluate(spaeher); for (let i = 0; i < 8; i++) { await p.evaluate(() => window.PL.karte.wecken()); await p.waitForTimeout(2000); } const r = await p.evaluate(stand), h = await p.evaluate(() => ({ leben: !!document.querySelector("[data-leben],#ps1222-leben,.fx-unten") || !!window.PL_APP.planLeben, plan: !!document.querySelector("[data-plan1222]") }));
+      sag("AUS", "clé AUS : rien de leben/ n'est posé, les mouvements d'hier continuent", { ...h, signes: r.signes }, !h.leben && !h.plan && r.signes > 0);
+    } finally { await s.zu(); await bank.kartePosen([K], []); }
+  }
+  if (an("V")) {   // AU-5.13, AU-5.14 : trois dossiers, vrais clics
+    const s = await auf(), p = s.page;
+    try {
+      await p.click('.pl-fragen [data-frage="laeuft"]'); await p.waitForTimeout(1500);
+      for (let i = 0; i < 3; i++) {
+        const z = p.locator(".pab-vorgang").nth(i * 2), name = (await z.innerText()).split("\n")[0]; await z.click(); await p.waitForTimeout(700);
+        const t = (await s.text(".pab-fiche")).replace(/\s+/g, " "), oben = await p.evaluate(() => { const f = document.querySelector(".pab-fiche").getBoundingClientRect(), b = document.querySelector(".pab-fiche").closest(".pl-blatt-i").getBoundingClientRect(); return Math.round(f.top - b.top); }); await bild(s, `vorgang${i + 1}`);
+        sag("V", "la fiche dit : étape, titulaire, remplaçant, délai prévu et observé, condition de fin, liens ; une attente dit sa relance", { name, oben, fiche: t.slice(0, 700) }, oben >= 0 && oben < 160 && ["Schritt", "Zuständig heute", "Vertretung", "Dauer des Schritts", "Fertig, wenn", "Wird gestartet durch", "Am Ende meldet er", "Ergänzt die Kette"].every((x) => t.includes(x)) && (/Läuft/.test(t.slice(0, 200)) || t.includes("Nächste Erinnerung")));
+        const zu = p.locator(".pab-zurueck").first(); await zu.click(); await p.waitForTimeout(500);
+      }
+    } finally { await s.zu(); }
   }
   if (an("A7")) {
     const s = await auf(), p = s.page;

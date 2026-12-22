@@ -47,13 +47,20 @@ function folgenHolen() {
 function stand(app) { const q = app._q || null; if (STAND.q !== q) STAND = { q, wert: q ? standSammeln(app) : null }; return STAND.wert; }
 const kontext = () => ({ app: APP, stand: stand(APP), profil: APP._profil || null, wahl: WAHL, waehlen, neu: malen, schmal: true, folgen: FOLGEN });
 
+let LISTE_Y = 0;
+/** Où faire défiler pour que `teil` commence juste sous le bord de `rolle`. */
+export const rollZiel = (jetzt, rolleOben, teilOben) => Math.round(jetzt + teilOben - rolleOben - 8);
 export function waehlen(id) {
   const PL = plan();
   if (id && id.startsWith("abl.")) { if (PL && PL.ruf && PL.info && PL.info(id)) { PL.ruf("geh", id, "was"); return; } }   // dans l'app ces fiches n'existent pas : le trajet s'ouvre dans « Läuft »
   const vorher = WAHL; WAHL = id || null;
   if (WAHL && PL && PL.ruf && !document.querySelector(`.ps1215 [${PLATZ}="laeuft"]`)) PL.ruf("frage", "laeuft");
-  SCROLL.set("laeuft|", 0); malen();
-  if (WAHL) { const v = VUE.get("laeuft"), el = v && v.el.closest(".pl-blatt-i"); if (el) el.scrollTop = 0; }
+  const rolle = () => { const v = VUE.get("laeuft"); return v ? { v, el: v.el.closest(".pl-blatt-i") } : {}; };
+  if (WAHL && !vorher) { const { el } = rolle(); LISTE_Y = el ? el.scrollTop : 0; }
+  malen();
+  // d'autres blocs peuvent être au-dessus du nôtre : la fiche vient sous les yeux, et le retour rend la place dans la liste
+  const stellen = () => { const { v, el } = rolle(); if (!el || !v.el.isConnected) return; const y = WAHL ? Math.max(0, rollZiel(el.scrollTop, el.getBoundingClientRect().top, v.el.getBoundingClientRect().top)) : LISTE_Y; el.scrollTop = y; SCROLL.set("laeuft|", y); };
+  stellen(); requestAnimationFrame(() => requestAnimationFrame(stellen));
   if ([vorher, WAHL].some((x) => x && x.startsWith("folge."))) leuchten(true);
 }
 

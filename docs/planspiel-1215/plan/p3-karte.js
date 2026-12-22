@@ -1071,7 +1071,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const nach = f.nachOrt || (f.nach ? `prof.${f.nach}` : "org.gedaechtnis"), von = f.vonOrt || (f.von ? `prof.${f.von}` : "org.haende"), p = wo(von), q = wo(nach); if (!q) return;
     const farbe = ZUSTAND_FARBE()[(f.z && f.z.zustand) || "ok"] || MINT, weg = p && p !== q ? gleisWeg(von, nach) || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60) : null;
     if (weg && !(Z && PL.ruhig())) lauf(weg, (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: farbe, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.4, ebene: Z ? ebeneUnten() : null });
-    const s = String(f.text || ""), w = breite(s, 13) + 20, g = el("g", { class: "fx-frist fakt" }, gFx); el("rect", { x: q.x + q.w / 2 - 6, y: q.y - q.h / 2 - 30, width: w, height: 22, rx: 11 }, g); tx(g, q.x + q.w / 2 + 4, q.y - q.h / 2 - 14.5, s, "t-zst", 13);
+    const s = String(f.text || ""), w = breite(s, 13) + 20, ax = q.x + q.w / 2 - 6, ay = q.y - q.h / 2 - 8, g = el("g", { class: "fx-frist fakt", transform: Z ? `translate(${f1(ax)} ${f1(ay)}) scale(${SKAL.toFixed(3)}) translate(${f1(-ax)} ${f1(-ay)})` : null }, gFx); el("rect", { x: q.x + q.w / 2 - 6, y: q.y - q.h / 2 - 30, width: w, height: 22, rx: 11 }, g); tx(g, q.x + q.w / 2 + 4, q.y - q.h / 2 - 14.5, s, "t-zst", 13);
     setTimeout(() => { g.style.transition = "opacity .8s"; g.style.opacity = 0; setTimeout(() => g.remove(), 900); }, 9000);   // l'heure reste lisible 9 s, sans image calculée
   }
   let laeuft = false, wach = 0, dekorDt = 0;

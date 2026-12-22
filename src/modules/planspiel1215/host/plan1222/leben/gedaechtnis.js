@@ -6,27 +6,32 @@
 // ============================================================
 import { ausJournal, ausVorgaengen, buendeln, speicherNeu, uhrText } from "./fakten.js";
 
+export const NACHHOL_MS = 15000;   // après une coupure, tout ne se relit pas d'un coup : ce qui apparaît encore pendant ce temps est du rattrapage
 export const MAX_LISTE = 200, ANSAGE_MS = 60000;   // si longtemps, le rattrapage reste annoncé
 /** Un fait complété par la lecture suivante : le paquet montre l'état complet (le total et l'identité ne changent pas). */
 const auffrischen = (b) => { const { zustand, grund, text } = b.teile[b.teile.length - 1]; return b.anzahl === 1 ? { ...b, zustand, grund, text } : { ...b, zustand, grund }; };
 export function gedaechtnisNeu() {
   const sp = speicherNeu(), S = { liste: [], letzte: null, wartend: 0, nachgeholt: null, gelesenAm: null, unterbrochen: null, folge: null, punkte: null };
-  let nachholen = false, nachholenSeit = null;
+  let nachholen = false, nachholenBis = 0, nachholenSeit = null;
   const ansagen = (n, seit, jetzt) => { S.nachgeholt = { anzahl: (S.nachgeholt ? S.nachgeholt.anzahl : 0) + n, seit: S.nachgeholt ? S.nachgeholt.seit : seit, am: jetzt }; };
   return {
     lage: () => S,
+    /** Une fin attend d'être confirmée : relire la mémoire même si rien n'a changé. */
+    offen: () => sp.fort.size > 0,
     /** Une lecture est arrivée → les paquets à montrer maintenant sur la carte ([] : rien ne bouge). `frisch` = les données ont vraiment été relues. */
     lesen({ punkte = null, lesung, betrieb = null, jetzt, ruhe = true, frisch = true }) {
       const f = [...ausVorgaengen(sp, punkte, { jetzt, lesung }), ...ausJournal(sp, betrieb, { jetzt })];
       if (punkte) S.punkte = punkte;
       if (sp.ergaenzt) { sp.ergaenzt = false; S.liste = S.liste.map(auffrischen); if (S.letzte) S.letzte = auffrischen(S.letzte); }
       if (frisch) S.gelesenAm = jetzt;
-      const rueck = nachholen && frisch && !S.unterbrochen;
-      if (!f.length) { if (rueck) { nachholen = false; nachholenSeit = null; } return []; }
+      if (nachholen && frisch && !S.unterbrochen && !nachholenBis) nachholenBis = jetzt + NACHHOL_MS;
+      if (nachholenBis && jetzt > nachholenBis) { nachholen = false; nachholenBis = 0; nachholenSeit = null; }
+      const rueck = nachholen && !S.unterbrochen;
+      if (!f.length) return [];
       const b = buendeln(f);
       S.liste = [...b.slice().reverse(), ...S.liste].slice(0, MAX_LISTE);
       S.letzte = b.find((x) => x.kritisch) || (b.some((x) => x.anzahl > 1) ? b[0] : b[b.length - 1]);   // regroupé : le plus important d'abord
-      if (S.unterbrochen || rueck) { ansagen(f.length, nachholenSeit, jetzt); if (rueck) { nachholen = false; nachholenSeit = null; } return []; }
+      if (S.unterbrochen || rueck) { ansagen(f.length, nachholenSeit, jetzt); return []; }
       S.nachgeholt = null;
       if (!ruhe) { S.wartend += f.length; return []; }
       return b;
@@ -35,7 +40,7 @@ export function gedaechtnisNeu() {
     kanal(art) {
       const aus = art === "unterbrochen" || art === "offline";
       if (aus && !S.unterbrochen) { S.unterbrochen = { art, stand: S.gelesenAm }; nachholenSeit = S.gelesenAm; return true; }
-      if (!aus && S.unterbrochen) { S.unterbrochen = null; nachholen = true; return true; }
+      if (!aus && S.unterbrochen) { S.unterbrochen = null; nachholen = true; nachholenBis = 0; return true; }
       return false;
     },
     /** Retour à « Jetzt » : ce qui est arrivé entre-temps est annoncé, la liste le détaille. → le nombre. */

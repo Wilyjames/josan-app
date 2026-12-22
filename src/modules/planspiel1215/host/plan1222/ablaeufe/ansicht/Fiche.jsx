@@ -4,7 +4,8 @@ import { Strecke } from "./gemeinsam.jsx";
 import { useAblaeufe, PSD, stundenText } from "./haken.js";
 import { gesteFuer, schirmOeffnen } from "../gesten.js";
 import { tageText } from "../worte.js";
-import { Trajekt } from "./Fahrplan.jsx";
+import { vorgangWerte } from "../vorgangWerte.js";
+import { Trajekt, Verbindungen } from "./Fahrplan.jsx";
 import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";
 
 const WORT = { gruen: "Läuft", orange: "In Verzug", rot: "Blockiert" };
@@ -17,7 +18,7 @@ export default function Fiche({ k }) {
   }
   const p = w.startsWith("vorgang.") ? (m.punkte || []).find((x) => `vorgang.${x.id}` === w) : null;
   if (!p) return null;
-  const g = gesteFuer(p), v = p.vergleich, std = stundenText(p.stunden.wert);
+  const modell = m.modelle.find((x) => x.id === p.modell.ablauf), g = gesteFuer(p), v = p.vergleich, std = stundenText(p.stunden.wert);
   return (
     <div className="pab-fiche">
       <h3>{p.name}</h3>
@@ -28,6 +29,7 @@ export default function Fiche({ k }) {
         ["Schritt", `${p.schritt.position} von ${p.schritt.von}: ${p.schritt.titel}`],
         ["Zuständig heute", p.traeger.text],
         ["Frist", p.frist.text],
+        ...vorgangWerte(p, m),
         ["Fertig, wenn", p.schritt.ende.text],
         ["Bringt voran", p.ort ? p.ort.zeileLabel : "Ohne Platz in der Kette"],
         ["Stunden daran", std ? `${std}${p.stunden.name ? ` (${p.stunden.name})` : ""}` : p.stunden.grund],
@@ -38,6 +40,7 @@ export default function Fiche({ k }) {
           {v.spaet.map((x) => <li key={`s${x.nr}`}><b>{x.offen ? "In Verzug" : "Zu spät fertig"}</b> Schritt {x.nr}: {x.titel}, {tageText(Math.max(1, x.tage || 0))}</li>)}
         </ul> : <p className="psd-satz">Bis hier wie vorgesehen.</p>}
       </Teil>
+      {modell ? <Teil titel="Verbindungen"><Verbindungen m={m} modell={modell} waehlen={(id) => k.waehlen(`abl.${id}`)} /></Teil> : null}
       {g ? <Gesten><Knopf art={p.zustand === "gruen" ? "neben" : "haupt"} onClick={() => schirmOeffnen(g.schirm)}>{g.text}</Knopf></Gesten> : null}
       {p.modell.ablauf ? <Hier key={p.modell.ablauf} orte={[`abl.${p.modell.ablauf}`]} titel="Für alle Vorgänge dieser Art einstellen" /> : null}
     </div>

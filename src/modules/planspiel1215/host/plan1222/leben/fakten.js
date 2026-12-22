@@ -22,8 +22,9 @@ export const NACHTRAG_MS = 10 * 60000;   // un fait plus vieux que cela à son a
 const haus = (p) => (p && p.schritt.profile.find((x) => x !== "lohn")) || null;
 const quelle = (p) => (p.kettenCode ? "ketten" : "dossiers");
 
-export const speicherNeu = () => ({ da: new Map(), weg: new Map(), gelesen: new Set(), journal: null, nr: 0, letzt: new Map() });
-export const NACHLESEN_MS = 90000;   // Vorgang et tâche sont deux lectures : l'une peut arriver une lecture après l'autre
+export const speicherNeu = () => ({ da: new Map(), weg: new Map(), gelesen: new Set(), journal: null, nr: 0, letzt: new Map(), fort: new Map() });
+export const ENDE_MS = 8000;   // deux lectures peuvent se croiser, l'ancienne arrive après la nouvelle : une fin n'est dite que si elle tient
+export const NACHLESEN_MS = 15000;   // Vorgang et tâche sont deux lectures : l'une peut arriver une lecture après l'autre
 
 /** Les Vorgänge lus maintenant contre ceux qu'on connaissait. Change `sp`. `lesung` = { dossiers, ketten } : quelle source est lue. */
 export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ketten: true } }) {
@@ -31,15 +32,20 @@ export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ke
   const aus = [];
   for (const q of ["dossiers", "ketten"]) {
     if (!lesung[q]) continue;
-    const neu = punkte.filter((p) => quelle(p) === q && !p.lohn), alt = [...sp.da.values()].filter((p) => quelle(p) === q), erst = !sp.gelesen.has(q);
+    const alt = [...sp.da.values()].filter((p) => quelle(p) === q), erst = !sp.gelesen.has(q);
+    // une étape qui recule juste après avoir avancé : la lecture d'avant, arrivée en retard → on garde ce qu'on savait
+    const neu = punkte.filter((p) => quelle(p) === q && !p.lohn).map((p) => { const l = sp.letzt.get(p.id), v = sp.da.get(p.id); return l && v && p.schritt.nr < l.nr && jetzt - l.fakt.gesehen < NACHLESEN_MS ? v : p; });
+    const hier = new Set(neu.map((p) => p.id));
+    for (const p of neu) sp.fort.delete(p.id);
+    if (!erst) for (const p of alt) if (!hier.has(p.id)) { if (!sp.fort.has(p.id)) sp.fort.set(p.id, jetzt); if (jetzt - sp.fort.get(p.id) < ENDE_MS) neu.push(p); else sp.fort.delete(p.id); }
     sp.gelesen.add(q);
     if (!erst) {
       const je = new Map(neu.map((p) => [p.id, p])), vor = new Map(alt.map((p) => [p.id, p]));
       for (const e of ereignisse(alt, neu)) {
         const p = je.get(e.id) || null, v = vor.get(e.id) || null, w = sp.weg.get(e.id);
         if (e.art === "neu" && w && w.schritt.nr === p.schritt.nr) continue;   // disparu d'une lecture puis revenu tel quel : ce n'est pas un départ
-        if (e.art === "frei" || (e.art === "haengt" && !p.alarm)) {   // la suite de la même lecture : le fait déjà montré est complété, pas un deuxième
-          const l = sp.letzt.get(e.id); if (l && l.nr === p.schritt.nr && jetzt - l.fakt.gesehen < NACHLESEN_MS) { Object.assign(l.fakt, { zustand: p.zustand, grund: grund(l.fakt.form, p, v, l.grund), text: l.fakt.form === "weiter" ? `${p.name}: weiter an ${p.traeger.name}` : l.fakt.form === "start" ? `${p.name}: gestartet, jetzt bei ${p.traeger.name}` : l.fakt.text }); sp.ergaenzt = true; continue; }
+        if (e.art === "frei" || e.art === "weiter" || (e.art === "haengt" && !p.alarm)) {   // la suite de la même lecture : le fait déjà montré est complété, pas un deuxième
+          const l = sp.letzt.get(e.id); if (l && (l.nr === p.schritt.nr || l.fakt.form === "start") && jetzt - l.fakt.gesehen < NACHLESEN_MS) { l.nr = p.schritt.nr; Object.assign(l.fakt, { schritt: p.schritt.nr, zustand: p.zustand, grund: grund(l.fakt.form, p, v, l.grund), text: l.fakt.form === "weiter" ? `${p.name}: weiter an ${p.traeger.name}` : l.fakt.form === "start" ? `${p.name}: gestartet, jetzt bei ${p.traeger.name}` : l.fakt.text }); sp.ergaenzt = true; continue; }
         }
         const form = { neu: "start", weiter: "weiter", frei: "frei", fertig: "ende" }[e.art] || (p.motive[0].key === "wartet_fakt" || p.motive[0].key === "verspaetet" ? "uhr" : "schranke");
         const neuF = fakt(sp, { form, vorgang: e.id, name: e.name, schritt: p ? p.schritt.nr : null, von: v ? haus(v) : null, nach: p ? haus(p) : null, zustand: p ? p.zustand : "gruen", kritisch: !!(p || v).alarm, zeit: null, jetzt,

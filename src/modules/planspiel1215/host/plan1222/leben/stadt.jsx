@@ -20,7 +20,7 @@ function lesen() {
   modusZeit(app.zeit || null, () => { try { app.zeitSetzen(app.zeit.start); } catch (e) { console.error(e); } });
   let betrieb; try { betrieb = (app.fluss && app.fluss.betrieb) || null; } catch { betrieb = null; }
   const m = app._q ? ablaeufeAus(k) : null, punkte = m ? m.punkte : null, frisch = !!app._q && app._q !== Q;
-  if (!frisch && punkte === PUNKTE && betrieb === B) return;
+  if (!G.offen() && !frisch && punkte === PUNKTE && betrieb === B) return;
   Q = app._q; B = betrieb; PUNKTE = punkte;
   const fehlt = new Set((m ? m.nichtGelesen : []).map((x) => x.quelle));
   const neu = G.lesen({ punkte, lesung: { dossiers: !fehlt.has("Laufende Abläufe"), ketten: !fehlt.has("Ketten") }, betrieb, jetzt: Date.now(), ruhe: modusLage().ruhe && !document.hidden, frisch });

@@ -10,6 +10,8 @@ const lies = (x) => ablaeufeLesen({ dossiers: probeDossiers(x), netzVerlauf: pro
 const A = lies(), DOS = A.filter((p) => !p.kettenCode && !p.lohn), eins = DOS[0];
 const ohne = (id) => A.filter((p) => p.id !== id);
 const klon = (n) => Array.from({ length: n }, (_, i) => ({ ...eins, id: `x${i}`, name: `Probe ${i}`, alarm: null }));
+/** Une fin tient : lue deux fois, à plus de ENDE_MS. */
+const endet = (g, punkte) => { expect(lesen(g, punkte)).toEqual([]); expect(g.offen()).toBe(true); return lesen(g, punkte, { jetzt: T + 9000 }); };
 const lesen = (g, punkte, mehr = {}) => g.lesen({ punkte, lesung: LESUNG, jetzt: T, ...mehr });
 
 describe("LEBEN · ce qui est nouveau", () => {
@@ -36,10 +38,18 @@ describe("LEBEN · ce qui est nouveau", () => {
     const gut = A.map((p) => (p.id === halb.id ? fertig : p));
     expect(lesen(g, gut, { jetzt: T + 5000 })).toEqual([]); expect(g.lage().liste).toHaveLength(1); expect(g.lage().letzte).toMatchObject({ form: "start", zustand: "gruen" }); expect(g.lage().letzte.grund).not.toBe(vorher);
     expect(lesen(g, A, { jetzt: T + 200000 }).map((f) => f.vorgang)).toEqual([halb.id]);   // plus tard : un vrai arrêt
+    const h = gedaechtnisNeu(), zwei = klon(1).map((p) => ({ ...p, schritt: { ...p.schritt, nr: p.schritt.nr + 1 } })); lesen(h, A); expect(lesen(h, [...A, ...klon(1)])).toHaveLength(1);
+    expect(lesen(h, [...A, ...zwei], { jetzt: T + 4000 })).toEqual([]); expect(h.lage().liste[0].teile[0].schritt).toBe(eins.schritt.nr + 1);   // l'étape lue un instant après : le même départ
+  });
+  it("deux lectures croisées : l'ancienne après la nouvelle ne fait ni fin ni retour en arrière", () => {
+    const g = gedaechtnisNeu(); lesen(g, A); expect(lesen(g, [...A, ...klon(100)])).toHaveLength(1); expect(lesen(g, A, { jetzt: T + 1000 })).toEqual([]); expect(lesen(g, [...A, ...klon(100)], { jetzt: T + 3000 })).toEqual([]); expect(g.offen()).toBe(false);
+    const p = DOS.find((x) => x.zustand === "gruen"), vor = A.map((x) => (x.id === p.id ? { ...p, schritt: { ...p.schritt, nr: p.schritt.nr + 1 } } : x));
+    expect(lesen(g, vor, { jetzt: T + 20000 }).filter((f) => f.vorgang === p.id).map((f) => f.form)).toEqual(["weiter"]);
+    expect(lesen(g, A, { jetzt: T + 21000 }).filter((f) => f.vorgang === p.id)).toEqual([]); expect(lesen(g, vor, { jetzt: T + 22000 }).filter((f) => f.vorgang === p.id)).toEqual([]);
   });
   it("fermé puis revenu tel quel : la fin passe, le retour n'est pas un départ", () => {
     const g = gedaechtnisNeu(); lesen(g, A);
-    const e = lesen(g, ohne(eins.id)); expect(e.map((f) => f.form)).toEqual(["ende"]); expect(e[0].grund).toMatch(/Fertig, wenn/);
+    const e = endet(g, ohne(eins.id)); expect(g.offen()).toBe(false); expect(e.map((f) => f.form)).toEqual(["ende"]); expect(e[0].grund).toMatch(/Fertig, wenn/);
     expect(lesen(g, A)).toEqual([]);
   });
   it("une échéance corrigée montre l'ancienne et la nouvelle valeur (AU-3b.7)", () => {
@@ -51,7 +61,7 @@ describe("LEBEN · ce qui est nouveau", () => {
     const g = gedaechtnisNeu(); lesen(g, ohne(eins.id)); const [b] = lesen(g, A), s = signal(b, (x) => `prof.${x}`);
     expect(s.text).toBe(`${eins.name} · Schritt ${eins.schritt.nr} · erkannt um 11:00 Uhr`); expect(s.nachOrt).toBe(b.nach ? `prof.${b.nach}` : "netz"); expect(s.vonOrt).toBe("org.haende"); expect(s.leben).toBe(true);
     const [n] = lesen(g, [...A, ...klon(12)]); expect(signal(n).text).toBe("12 × Ablauf gestartet · erkannt um 11:00 Uhr");
-    const [e] = lesen(g, A.filter((p) => p.id !== eins.id).concat(klon(12))); expect(signal(e, (x) => `prof.${x}`).nachOrt).toBe("org.gedaechtnis");
+    const [e] = endet(g, A.filter((p) => p.id !== eins.id).concat(klon(12))); expect(signal(e, (x) => `prof.${x}`).nachOrt).toBe("org.gedaechtnis");
   });
   it("le Lohn ne passe jamais sur la carte", () => {
     const g = gedaechtnisNeu(); lesen(g, A); expect(lesen(g, [...A, { ...eins, id: "geheim", lohn: true }])).toEqual([]);
@@ -90,16 +100,16 @@ describe("LEBEN · beaucoup d'un coup, coupure, autre mode", () => {
     const g = gedaechtnisNeu(); lesen(g, A); expect(g.kanal("live")).toBe(false);
     expect(g.kanal("offline")).toBe(true); expect(g.lage().unterbrochen).toEqual({ art: "offline", stand: T });
     expect(g.kanal("live")).toBe(true);
-    const spaeter = T + 600000; expect(lesen(g, [...A, ...klon(2)], { jetzt: spaeter })).toEqual([]);
+    const spaeter = T + 600000; expect(lesen(g, A, { jetzt: spaeter - 4000 })).toEqual([]); expect(lesen(g, [...A, ...klon(2)], { jetzt: spaeter })).toEqual([]);   // la première relecture ne disait encore rien
     expect(nachgeholtText(g.lage().nachgeholt)).toBe("Nachgeholt: 2 Änderungen seit 11:00 Uhr"); expect(g.lage().liste).toHaveLength(2);
     g.altern(spaeter + ANSAGE_MS + 1); expect(g.lage().nachgeholt).toBeNull();
-    expect(lesen(g, [...A, ...klon(3)], { jetzt: spaeter })).toHaveLength(1);   // de nouveau en direct
+    expect(lesen(g, [...A, ...klon(3)], { jetzt: spaeter + 20000 })).toHaveLength(1);   // de nouveau en direct
   });
   it("hors « Jetzt » : compté, rien ne bouge ; au retour, annoncé (A3, A6)", () => {
     const g = gedaechtnisNeu(); lesen(g, A); expect(lesen(g, [...A, ...klon(1)], { ruhe: false })).toEqual([]); expect(g.lage().wartend).toBe(1);
     expect(g.zurueck(T)).toBe(1); expect(g.lage().wartend).toBe(0); expect(nachgeholtText(g.lage().nachgeholt)).toBe("Nachgeholt: 1 Änderung");
   });
   it("suivre un Vorgang : là où il est, puis « fertig »", () => {
-    const g = gedaechtnisNeu(); lesen(g, A); g.folgen(eins.id); expect(g.gefolgt().punkt.id).toBe(eins.id); lesen(g, ohne(eins.id)); expect(g.gefolgt()).toMatchObject({ punkt: null, fertig: { id: eins.id } }); g.folgen(null); expect(g.gefolgt()).toBeNull();
+    const g = gedaechtnisNeu(); lesen(g, A); g.folgen(eins.id); expect(g.gefolgt().punkt.id).toBe(eins.id); endet(g, ohne(eins.id)); expect(g.gefolgt()).toMatchObject({ punkt: null, fertig: { id: eins.id } }); g.folgen(null); expect(g.gefolgt()).toBeNull();
   });
 });
