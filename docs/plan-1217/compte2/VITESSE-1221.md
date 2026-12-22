@@ -177,3 +177,40 @@ partie « mots » du juge `netz_reglage_schutz` (3 fonctions pures) est lue dans
 40 titres pièges + les titres de la revue M3 ; mémoire froide et chaude = AUS à l'octet ; netz_eskalation_lesen identique ;
 lecture seule (rien écrit, même verdict) ; empreinte (code changé → ancienne mémoire ignorée) ; inverse au caractère.
 **netz_eskalation_lesen (médiane de 5, mémoire chaude) : UTC 716 → 270 ms, Berlin 838 → 276 ms (≈ −65 %).** Prod : nicht gemessen.
+
+## 7. (A) P4 — `perf:css_kritisch_1221` (③ CSS-en-JS, livré)
+`c2/vitesse-p4-1221` @ 761f28d271 (base h85, 2 commits), CONTROLE-OK. Interrupteur de BUILD `VITE_PERF_CSS_KRITISCH_1221`
+(AUS = dist identique à h85, `diff -rq`). Fiche `docs/schalter/perf-css-kritisch-1221.md`.
+
+**Le diagnostic (trace Chromium, 390, CPU×4, 9000 kbit)**
+- À froid, la Lage est limitée par le réseau : ≈ 5,9 Mo gz de JS avant elle.
+- Précharger les morceaux tardifs dès le clic est PIRE (7,0–8,1 s contre 5,5–6,8 s).
+- Avec cache, le fil principal passe ≈ 0,3 s à analyser la feuille de l'app (2,44 Mo, 21 700 règles) et ≈ 0,7 s à recalculer les styles, avant la Lage.
+- Le premier écran Büro n'emploie que ≈ 5 % des règles.
+
+**Le correctif (sous AN)**
+- `styles.js` devient un module virtuel : mêmes jetons + feuille critique (1 315 règles, ≈ 180 Ko, `scripts/lib/css-kritisch-1221.gen.json`).
+- Cette liste est générée par `scripts/c2-vitesse/css-kritisch.mjs` à partir de deux sources : les règles qui touchent un élément (Lage et calme, :hover/:focus compris) et la couverture Chromium (boot).
+- La feuille entière est un morceau à part. Elle remplace la critique dans le MÊME `<style>` au premier de ces moments : écran + creux, premier geste, ou au plus tard 2,5 s.
+- Empreinte des sources : si la feuille change sans `--erneuern`, le plugin ne fait rien (= AUS).
+
+**Preuve**
+- Navigateur : styles calculés de chaque élément (et de ses ::before/::after), feuille critique = feuille entière. **0 différence sur 45/45 écrans** (15 rôles Büro × 390/820/1280).
+- Bancs :
+  - vitest 18/18 UTC+Berlin ;
+  - voisins 32 fichiers UTC+Berlin (vite.config, chunk-plan, css-kommentare, garde fermeture R9, c2-garde-hotes, sw, faul) verts, sauf verw-c-sondes.rouge, déjà rouge sur h85 (il exige SONDES_DIST).
+
+**Mesures** (Lage après le clic, médiane de 3 passages, Chefin, Berlin, clés de prod, gzip)
+
+| téléphone | largeur | AUS | AN |
+|---|---|---|---|
+| à froid (CPU×4, 9000 kbit, 60 ms) | 390 | 5,96 s | **4,81 s** (−1,15) |
+| à froid | 1280 | 5,34 s | **4,40 s** (−0,94) |
+| avec cache (CPU×4) | 390 | 2,80 s | **2,43 s** (−0,37) |
+| avec cache | 1280 | 3,23 s | **2,49 s** (−0,74) |
+
+Avec cache, la Lage passe sous 3 s aux deux largeurs. À froid sur 9 Mbit, elle reste au-dessus de 3 s : le reste du JS d'App (≈ 5,5 Mo gz) domine.
+
+**Limites**
+- Un élément absent du monde de banc peut manquer de style pendant ≤ 2,5 s.
+- Hors ligne, si l'app n'est jamais restée 2,5 s en ligne, elle garde la feuille critique.
