@@ -1,5 +1,4 @@
 // PLANSPIEL 1222 · profile/ (C2-PLAN-PROFILE) — plan B du concept : boucles de profil, fonctions, modules, lignes, charge.
-import { lazy } from "react";
 import { PROFILE, haeltVon } from "./daten.js";
 import { modellFuer } from "./quellen1222.js";
 import { spielStand } from "./spiel.js";
@@ -17,4 +16,6 @@ export function modell(k) {
   }
   return { punkte, linien };
 }
-export default { id: "profile", modell, plaetze: { profil: lazy(() => import("./MeinZwilling.jsx")), unten: lazy(() => import("./PlanB.jsx")) } };
+/** Pose le plan B dans les panneaux de la ville (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*) ; appelé à chaque lecture. */
+export const montieren = (app) => import("./stadt.jsx").then((m) => m.stadtMontieren(app)).catch((e) => { console.error(e); });
+export default { id: "profile", modell, montieren };

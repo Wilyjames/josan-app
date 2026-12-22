@@ -1,24 +1,16 @@
 // ============================================================
-//  PLANSPIEL · PLAN 1222 · profile/PlanB.jsx — le plan B du concept, en bas de la scène : profils, fonctions, modules, lignes, charge.
+//  PLANSPIEL · PLAN 1222 · profile/PlanB.jsx — le plan B du concept, en suite de « Mein Platz » : profils, fonctions, modules, lignes, charge.
 //  Composants communs de design/Bauteile.jsx ; ce fichier ne calcule rien, il montre profileModell(). Rien n'est écrit.
 // ============================================================
-import { useEffect, useMemo } from "react";
-import { Teil, Liste, Zeile, Werte, Zahl, Knopf, Gesten, Reiter, Etikett, Leer, Laden } from "../design/Bauteile.jsx";
-import { zuSchirm } from "../../../../suche/ziel.js";
+import { useMemo } from "react";
+import { Teil, Liste, Zeile, Zahl, Knopf, Gesten, Reiter, Etikett, Leer, Laden } from "../design/Bauteile.jsx";
 import { PROFILE, NICHT_GELESEN, nameVon, stdText, zahlText } from "./daten.js";
 import { MODULE } from "./module.js";
 import { zeilenFiltern } from "./zeilen.js";
-import { fensterVon, istLeitung, funktionenLesen } from "./quellen1222.js";
 import { spielSetzen, abwesendUmschalten } from "./spiel.js";
-import { anzahlText as n, zeilenText, farbeVon, useModell } from "./ansicht.js";
+import { zeilenText, farbeVon, useModell, useFunktionen } from "./ansicht.js";
+import { Fuss, FunktionZeile, ModulDetail, ZeileFiche } from "./Teile.jsx";
 import PlanBStil from "./PlanBStil.jsx";
-
-/** Un bouton vers un écran de l'app ; le profil n'y a pas droit → la raison, pas un clic mort. */
-function FensterKnopf({ k, ansicht, text = "Fenster öffnen", art }) {
-  const darf = fensterVon(k.profil).has(ansicht);
-  return <Knopf art={art} gesperrt={darf ? "" : "Dieses Fenster gehört nicht zu deinem Profil."} onClick={() => zuSchirm(ansicht, "")}>{text}</Knopf>;
-}
-const Fuss = ({ children }) => <p className="psd-quelle">{children}</p>;
 
 /** Une liste de choix : des boutons, jamais un menu déroulant. */
 function Wahl({ name, liste, an, onWahl }) {
@@ -46,25 +38,15 @@ function Profile({ k, m }) {
 }
 
 // ---------- 2 · les 17 fonctions ----------
-const F_FARBE = { gedeckt: "ok", vertreten: "spaet", ungedeckt: "blockiert", konflikt: "blockiert", frei: "neutral", ausser_kraft: "neutral", fehlt: "neutral", nicht_gelesen: "ungelesen" };
-const personen = (l) => (l == null ? NICHT_GELESEN : !l.length ? "niemand" : l.map((p) => `${p.name}${p.text ? ` (${p.text})` : p.kannNicht ? " (kann heute nicht)" : ""}`).join(", "));
 function Funktionen({ k, m, s }) {
-  const heute = m.heute, leitung = istLeitung(k.profil), geladen = s.funktionen && s.funktionen.heute === heute;
-  useEffect(() => {
-    if (!leitung || geladen) return undefined;
-    let da = true;
-    funktionenLesen({ profil: k.profil, heute }).then((r) => { if (da) spielSetzen({ funktionen: Object.freeze({ ...r, heute }) }); });
-    return () => { da = false; };
-  }, [leitung, geladen, heute, k.profil]);
-  const f = m.funktionen;
-  if (leitung && !geladen) return <Laden>Der Vertretungsplan wird gelesen …</Laden>;
+  const { laedt } = useFunktionen(k, s, m.heute), f = m.funktionen;
+  if (laedt) return <Laden>Der Vertretungsplan wird gelesen …</Laden>;
   return (
     <>
       {f.gelesen ? <div className="p22b-zahlen"><Zahl name="Heute ohne Träger" wert={zahlText(f.ungedeckt)} zustand={f.ungedeckt ? "blockiert" : "ok"} /><Zahl name="Heute vertreten" wert={zahlText(f.vertreten)} /></div>
         : <Leer titel={f.grund}><p>Die Funktionen und ihre Abteilung stehen fest. Wer heute trägt, fehlt hier.</p></Leer>}
       <Liste name="Die Funktionen">
-        {f.funktionen.map((x) => <Zeile key={x.id} data-funktion={x.id} zustand={F_FARBE[x.zustand]} name={x.label} wert={f.gelesen && x.traeger ? x.traeger.name : null}
-          neben={f.gelesen ? <><span className="p22b-block">{x.zustandText} · {x.abteilungText}</span><span className="p22b-block">Träger: {personen(x.titular)}</span><span className="p22b-block">Vertretung: {personen(x.vertretung)}</span>{x.naechsteLuecke ? <span className="p22b-block">Nächster Tag ohne Träger: {x.naechsteLuecke}</span> : null}</> : x.abteilungText} />)}
+        {f.funktionen.map((x) => <FunktionZeile key={x.id} x={x} gelesen={f.gelesen} />)}
       </Liste>
     </>
   );
@@ -73,22 +55,7 @@ function Funktionen({ k, m, s }) {
 // ---------- 3 · les 73 modules ----------
 function Module({ k, m, s }) {
   const d = m.module.domaenen, id = s.modul, x = id && d.flatMap((y) => y.module.map((z) => ({ ...z, dom: y }))).find((z) => z.id === id);
-  if (x) {
-    return (
-      <div data-modul={x.id}>
-        <Gesten><Knopf art="still" onClick={() => spielSetzen({ modul: null })}>Alle Module</Knopf></Gesten>
-        <h3 className="p22b-titel">{x.label}</h3>
-        <p className="psd-satz">{x.tut}</p>
-        <Werte paare={[["Bereich", x.dom.label], ["Zeilen des Zwillings", x.technisch ? "Technik, ohne eigene Zeile" : x.zeilen == null ? null : `${zahlText(x.zeilen)}: ${n(x.nachArt.aktion, "Aktion", "Aktionen")}, ${n(x.nachArt.entscheidung, "Entscheidung", "Entscheidungen")}, ${n(x.nachArt.meldung, "Meldung", "Meldungen")}`],
-          ["Bekommen von hier", x.technisch ? "niemand" : x.profile == null ? null : x.profile.map((p) => `${p.name} ${p.zeilen}`).join(", ")]]} />
-        <Gesten>
-          {x.ansicht ? <FensterKnopf k={k} ansicht={x.ansicht} art="haupt" /> : null}
-          {x.zeilen ? <Knopf onClick={() => spielSetzen({ reiter: "zeilen", suche: "", nurModul: x.id, nurProfil: null, mehr: 1, zeile: null })}>Zeilen ansehen</Knopf> : null}
-        </Gesten>
-        {!x.ansicht ? <Fuss>Dieses Modul hat kein eigenes Fenster im Büro.</Fuss> : null}
-      </div>
-    );
-  }
+  if (x) return <><Gesten><Knopf art="still" onClick={() => spielSetzen({ modul: null })}>Alle Module</Knopf></Gesten><ModulDetail k={k} x={x} /></>;
   const dom = d.find((y) => y.id === s.domaene) || d[0];
   return (
     <>
@@ -101,28 +68,6 @@ function Module({ k, m, s }) {
 }
 
 // ---------- 4 · les lignes à toucher ----------
-const E_WORT = { bekommt: "bekommt die Zeile", vertritt: "vertritt heute", abwesend: "abwesend", ohne_vertretung: "abwesend, ohne Vertretung", unbekannt: `Anwesenheit ${NICHT_GELESEN}` };
-const E_FARBE = { bekommt: "ok", vertritt: "ok", abwesend: "spaet", ohne_vertretung: "blockiert", unbekannt: "ungelesen" };
-function ZeileFiche({ k, z }) {
-  const kr = (l) => l.map((x) => x.label).join(", ");
-  return (
-    <div data-zeile={z.id}>
-      <h3 className="p22b-titel">{z.titel}</h3>
-      <p className="psd-satz">{z.wo}</p>
-      <Werte paare={[["Art", z.art], ["Modul", z.modul.label], ["Selbstständigkeit", z.stufe.stufe == null ? null : z.stufe.text], ["Hält", z.wirkung.eigen.length ? kr(z.wirkung.eigen) : "kein Glied der Kette"]]} />
-      {z.lohn ? <Fuss>Lohn: sichtbar, wird nie gespielt.</Fuss> : null}
-      <Teil titel="Wer sie bekommt">
-        <Liste name="Empfänger">{z.empfaenger.map((e) => <Zeile key={e.profil} data-empfaenger={e.profil} zustand={E_FARBE[e.stand]} name={e.name}
-          neben={<><span className="p22b-block">{e.fuer.length ? `Vertritt ${e.fuer.map(nameVon).join(", ")}` : E_WORT[e.stand]}</span>{e.warum.map((r) => <span key={r.nr} className="p22b-block">Regel {r.nr}, {r.label}: {r.satz}</span>)}</>}
-          onClick={PROFILE.includes(e.profil) ? () => k.zoomen("profil", e.profil) : undefined} />)}</Liste>
-      </Teil>
-      <Teil titel="Was sie noch berührt">
-        {z.wirkung.kreuz.length ? <Liste name="Kreuzwirkung">{z.wirkung.kreuz.map((x) => <Zeile key={x.key} name={x.label} neben={x.grund} />)}</Liste> : <p className="psd-satz">Nichts außerhalb des eigenen Glieds.</p>}
-      </Teil>
-      <Gesten>{z.modul.ansicht ? <FensterKnopf k={k} ansicht={z.modul.ansicht} art="haupt" /> : null}{z.modul.id ? <Knopf onClick={() => spielSetzen({ reiter: "module", modul: z.modul.id })}>Modul ansehen</Knopf> : null}</Gesten>
-    </div>
-  );
-}
 const SEITE = 25;
 function Zeilen({ k, m, s }) {
   const l = useMemo(() => zeilenFiltern(m.zeilen, { profil: s.nurProfil, modul: s.nurModul || null, suche: s.suche }), [m.zeilen, s.nurProfil, s.nurModul, s.suche]);
@@ -178,11 +123,11 @@ const INHALT = { profile: Profile, funktionen: Funktionen, module: Module, zeile
 export default function PlanB({ k }) {
   const { s, m } = useModell(k), Inhalt = INHALT[s.reiter] || Profile;
   return (
-    <section className="p22b" data-plan1222-profile="" aria-label="Organisation">
+    <section className="p22b" data-plan1222-profile="" aria-label="Organisation" data-eingebettet={k.eingebettet ? "" : undefined}>
       <PlanBStil />
       <h2 className="p22b-kopf">Organisation</h2>
       <Reiter name="Organisation" liste={REITER} an={s.reiter} onWahl={(id) => spielSetzen({ reiter: id })} />
-      <div className="p22b-inhalt" data-reiter={s.reiter}><Inhalt k={k} m={m} s={s} /></div>
+      <div className="p22b-inhalt" data-p22-reiter={s.reiter}><Inhalt k={k} m={m} s={s} /></div>
     </section>
   );
 }

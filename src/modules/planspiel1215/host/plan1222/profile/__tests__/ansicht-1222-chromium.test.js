@@ -38,10 +38,25 @@ describe("die Organisation", () => {
 
 describe("Mein Zwilling", () => {
   it("höchstens drei Aktionen; ein fremdes Profil zeigt keine Aufgaben; ohne Lesung nie „Alles erledigt“", async () => {
-    await malen("mein", { id: "lnb", profil: "lnb" }); expect(await zahl("[data-aktion]")).toBe(3); expect(await text()).toContain("5 Fälle sind offen.");
+    await malen("mein", { id: "lnb", profil: "lnb" }); expect(await zahl("[data-aktion]")).toBe(3); expect(await text()).toContain("3 oder mehr Fälle sind offen.");
     await malen("mein", { id: "lnb", profil: "lnb", fakten: false }); expect(await text()).toContain("Aufgaben nicht gelesen.");
     for (const p of PROFILE) { await malen("mein", { id: p, leer: p === "qm" }); const t = await text(); expect(t).not.toMatch(/undefined|NaN|\[object/); expect(t).not.toContain("Alles erledigt"); }
     expect(await text()).toContain("Die Aufgaben sieht nur das Profil selbst.");
+  });
+});
+
+describe("in der Stadt von heute", () => {
+  const warte = () => page.waitForTimeout(60);
+  it("„Mein Platz“: der Block kommt dazu, der Text der Stadt bleibt; ein Neuzeichnen nimmt weder Stelle noch Feld weg", async () => {
+    await page.evaluate(() => window.stadt({ frage: "platz" }).className); await page.waitForSelector(".pl-frage .p22-stadt .p22b"); const t = await text(); expect(t).toContain("Satz der Stadt"); expect(t).toContain("Rest der Stadt"); expect(t).toContain("Mein Zwilling"); expect(t).toContain("Organisation");
+    await reiter("Zeilen"); await page.getByRole("searchbox").fill("Plan"); const vorher = await page.evaluate(() => { const e = document.querySelector(".pl-blatt-i"); return new Promise((r) => { e.scrollTop = 300; requestAnimationFrame(() => requestAnimationFrame(() => r(e.scrollTop))); }); }); expect(vorher).toBeGreaterThan(200);
+    await page.evaluate(() => window.repeindre()); await warte(); expect(await zahl(".p22-stadt")).toBe(1); expect(await page.evaluate(() => [document.querySelector(".pl-blatt-i").scrollTop, document.activeElement.type, document.activeElement.value])).toEqual([vorher, "search", "Plan"]);
+  });
+  it("die Gebäude: Profil, Funktion, Fenster und Zeile bekommen ihren Block, ein anderer Reiter und ein Bahnhof nicht", async () => {
+    for (const [st, erwartet] of [[{ karte: "prof.qm" }, "Sein Regelkreis"], [{ karte: "fn.qm" }, "Wer trägt sie heute"], [{ karte: "mod.ln" }, "Was der Zwilling hier tut"], [{ zeile: 0 }, "Regel 1, Fachprofil"], [{ karte: "g3" }, null]]) {
+      await page.evaluate((x) => { window.stadt(x); }, st); await warte(); const t = await text(); expect(t).toContain("Satz der Stadt"); if (erwartet) expect(t).toContain(erwartet); else expect(await zahl(".p22-stadt")).toBe(0);
+    }
+    await page.evaluate(() => { window.stadt({ karte: "prof.qm" }); }); await warte(); await page.evaluate(() => { document.querySelector(".pl-reiter button").dataset.reiter = "stellen"; document.querySelector(".pl-blatt-i").innerHTML = "x"; }); await warte(); expect(await zahl(".p22-stadt")).toBe(0);
   });
 });
 

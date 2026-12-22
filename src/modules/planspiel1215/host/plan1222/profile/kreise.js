@@ -115,7 +115,7 @@ export function meinZwilling({ profil, kreise = null, arbeit = null, last = null
   if (!da) offen.push("Die Liste der Aufgaben ist nicht gelesen.");
   else {
     const n = istZahl(arbeit.faelle) ? Math.max(arbeit.faelle, arbeit.aktionen.length) : arbeit.aktionen.length;
-    if (n) offen.push(`${n} ${n === 1 ? "Fall ist" : "Fälle sind"} offen.`);
+    if (n) offen.push(n === MAX_AKTIONEN && !istZahl(arbeit.faelle) ? "3 oder mehr Fälle sind offen." : `${n} ${n === 1 ? "Fall ist" : "Fälle sind"} offen.`);   // l'état commun en garde trois au plus
     if (liste(arbeit.stumm).length) offen.push(`${arbeit.stumm.length} ${arbeit.stumm.length === 1 ? "Quelle ist" : "Quellen sind"} nicht gelesen.`);
   }
   const nicht = k.ziele.filter((z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar").length, abw = k.ziele.filter((z) => z.stand === "abweichung").length;
@@ -126,6 +126,7 @@ export function meinZwilling({ profil, kreise = null, arbeit = null, last = null
   if (k.abstand != null && k.abstand > 0) offen.push(`Der Stand liegt neben dem Soll: ${k.abstandText}`);
   if (k.verlust > 0) offen.push(`Hier gehen Stunden verloren: ${stdText(k.verlust)}`);
   if (k.haelt.length && k.ist.nichtGelesen) offen.push("Der Stand der Stunden ist nicht gelesen.");   // sans maillon ni condition : les objectifs suffisent
+  if (da && arbeit.alleWahr === false && !offen.length) offen.push("Noch ist nicht alles gemessen.");
   const l = last && last[profil];
   return { profil, name: k.name, kreis: k, aktionen: da ? dreiAktionen(arbeit.aktionen) : null, last: l || null,
     uebernimmt: l ? l.von.map((p) => ({ profil: p, name: nameVon(p), zeilen: last[p].abgegeben })) : [],
