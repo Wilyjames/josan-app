@@ -26,6 +26,7 @@
 // la fait seulement ATTENDRE.
 import { nachDerEingabe } from "./updateOhneKlick.js";
 import { eingabeGehtVerloren, zuletztNeuGeladen, neuladenBeginnt } from "./neuLadenNachDeploy.js";   // HOTFIX NEU-LADEN 11.11.
+import { istAntwortDerApp } from "./chunkFehler.js";
 import { hartNeuLaden } from "./hartNeuLaden.js";   // 03.11. (Inhaber, Safari) : nach einem Deploy sicher vom Netz
 
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
@@ -75,6 +76,7 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     try { const nav = fenster.navigator || (typeof navigator !== "undefined" ? navigator : null); return !!nav && nav.onLine === false; } catch { return false; }
   };
   const beimFehler = (e) => {
+    if (istAntwortDerApp(e && e.payload)) return;   // 22.12. (AU-7.7) : un refus du serveur derrière import().then(…) n'est pas un fichier manquant ; l'appelant le reçoit
     if (offline()) {
       if (!wartetNetz) {
         wartetNetz = () => { wartetNetz = null; beimFehler({}); };
