@@ -144,3 +144,22 @@ Mêmes clés (CLES-CONTROLE-H94). Les animations CSS sont coupées dans mes sess
 - **Date changée** : « Ab » 23.12.2026 → « Ja » → « Erledigt ». Base relue : le séjour va maintenant du 23.12. au 25.12. **Les nuits du 18. au 22.12., déjà passées, ont disparu du registre**, et la vérification ne l'annonce pas. Dans la même fiche, « Welche Nächte? » montre encore 21. et 22.12. occupées.
 - **« Rückgängig »** → « Zurückgenommen. ». Base relue : 18.12. au 25.12., exactement comme au départ.
 - **Verdict** : vu en partie.
+
+---
+Quatrième groupe, 22.12.2026, 14:05 à 14:20. **Version C** = 38a12c17804175d1f1b83989b63ecd12e3ccc194 (c4/banc-h94-rapide-1222). Geschäftsführung, semaine inventée KW 52, base relue après chaque « Ja ».
+
+## E19 · AU-4.2a, AU-4.2i · Les trois états d'un LN dans l'Einsatzleitung (1440)
+- **Départ** : 21.12.2026 : Musterstadt accepté, Modellingen seulement envoyé, Beispielhausen sans LN (retiré par moi de la base inventée).
+- **Obtenu, juste** : Musterstadt « akzeptiert », plus de demande ; Modellingen « Leistungsnachweis nicht geprüft », LN-Management, geste « Nachweis prüfen » ; Beispielhausen « Leistungsnachweis fehlt. Für diese Schicht liegt keiner vor », avec aussi « Durchführung nicht eingetragen ».
+- **Registre illisible** (mon erreur d'écriture, puis réparée) : l'app a dit « Leistungsnachweis: nicht gelesen », jamais « fehlt » : juste. Mais elle montrait alors la Schicht « erledigt », en vert.
+- **Verdict** : correction c4/fix-ln-geprueft-1222 vue.
+
+## E20 · AU-4.2h, AU-4.2e, AU-4.2b · Écritures des métiers dans la fiche (1440)
+- **Material**, Handlampe, stock 1 : « Material ausgeben » 3 pièces → « So kann nichts übernommen werden. Im Lager sind nur 1 Stück. », bouton fermé. 1 pièce pour une personne non planifiée → motif demandé. Avec motif → « Erledigt », une seule sortie dans la base. « Rückgängig » → sortie marquée annulée. **Pas bon** : à côté de « Erledigt », la fiche dit encore « 1 Stück frei im Lager », « 1 im Lager, 0 ausgegeben ».
+- **Véhicule** XX-UE 101, TÜV expiré le 16.12. : « Fahrer zuordnen » à une personne sans permis enregistré → refus ; à une personne qui conduit déjà → motif demandé ; avec motif → « bereit », puis après le « Ja » seulement : « TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden ». Rien n'est écrit dans les trois cas : bonne protection, dite trop tard.
+- **Nachtrag**, Projekt Übung Drei : « Nachtrag erfassen » → « Erledigt … beim Kunden kommt noch nichts an ». Bâtiment rouvert : pièce « Nachtrag vorbereiten », « Nachtrag N-001, erfasst ». Annulation offerte, pas essayée.
+- **Kraftstoff** : aucun geste sur place dans les fiches ouvertes ; dépôt d'un Tankbeleg non fait.
+- **Verdict** : trois écritures vues ; retours et contrôles restants non faits.
+
+## E21 · AU-4.1 · Geschäftsführung après la correction du style
+- 390 : « Übergabe », « Dossiers », « Was Josan darf », « Getan oder geschafft » mis en forme, puis le bâtiment ; page pas plus large que l'écran. Dessin après 24 s (session seule à cliquer, une autre ouverte) : trop long. 1440 : même mise en forme, le bâtiment et ses huit pièces visibles dès l'ouverture ; dessin après 26 s. À droite, les cinq questions disent toutes « nicht gelesen », alors que le bâtiment écrit « 4 von 10 Einträgen kommen nicht weiter ». Captures non jointes (elles montrent des montants, inventés).
