@@ -27,3 +27,17 @@ Zwilling-Steuerung › Szenarien, `zwillingRegler/q6`) : période préremplie, e
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/planspiel1215/host/plan1222/projekt/__tests__/neues-projekt-1222.test.jsx`.
+
+## Justificatif de faisabilité (concept V2 §7.7, §7.9 ; ligne G.9)
+Dans l'entrée unique « Wenn? » (`planspiel:wenn_eins_1222`, dont cette branche contient le lot P1), sous le résultat d'un « Neuer Auftrag » :
+- **Machbarkeit** : résultat, équipe trouvée sur demandée, réserves par personne, qui resterait libre (admissible, 11 Std. de repos), ce qui
+  manque, quelles Schichten deviennent plus difficiles, la première à régler, l'heure du contrôle.
+- **« Andere Tage prüfen »** : la même demande, avec tes autres événements, rejouée chaque autre jour encore possible de la semaine.
+- **« An die Disposition geben »** : une Mitteilung (Glocke) à l'Einsatzleitung, avec l'heure du contrôle, **sans aucun nom**. C'est la seule
+  écriture, au geste. Si le résultat change ensuite : « Der abgegebene Stand gilt nicht mehr », et on peut donner le nouvel état.
+- **« Als neues Projekt vorbereiten »** : le formulaire « Neues Projekt », ce jour prérempli.
+Le même bouton existe sous « Störungen › Krise durchspielen › Variante A und B ».
+
+Fichiers : `host/plan1222/projekt/{auftragNachweis1222.js,AuftragNachweis.jsx}` ; `WennEins1222.jsx` (2 lignes) ; `wennEinsModell1222.js` (la
+réserve d'un nouvel Auftrag). Banc : `…/projekt/__tests__/auftrag-nachweis-1222.test.jsx` (valeurs à la main).
+Limite : ce qui a été remis est retenu dans l'onglet ouvert seulement ; la Mitteilung, elle, reste chez l'Einsatzleitung.
