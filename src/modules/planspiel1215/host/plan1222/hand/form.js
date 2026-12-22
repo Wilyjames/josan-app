@@ -1,4 +1,5 @@
 // PLAN 1222 · HAND — petites formes communes (pur). « nicht gelesen » se dit, jamais un faux 0 ; dates TT.MM.JJJJ.
+import { dayDate, isoDay } from "../../../../../lib/dates.js";
 export const txt = (v) => String(v == null ? "" : v).trim();
 export const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
 export const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : txt(iso) || "offen"; };
@@ -8,6 +9,7 @@ export const isoVon = (d) => (d instanceof Date && !Number.isNaN(d.getTime()) ? 
 export function tagIso(monday, tag) {
   const t = txt(monday), m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t), j = /^(\d{4})-(\d{2})-(\d{2})/.exec(t), n = Number(tag);
   if ((!m && !j) || !Number.isInteger(n)) return "";
+  if (/T\d/.test(t)) return isoDay(dayDate(t, n));   // l'app écrit minuit LOCAL en ISO : à Berlin, la chaîne porte déjà la veille
   const d = m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1] + n)) : new Date(Date.UTC(+j[1], +j[2] - 1, +j[3] + n));
   return d.toISOString().slice(0, 10);
 }
