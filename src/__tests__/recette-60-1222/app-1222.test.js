@@ -106,10 +106,11 @@ describe("temps, argent, moyens (R05, R07–R09, R22, R23, R42, R43, R48, R49)",
     const min = ([m, t]) => { const b = lauf(nacht(m, t), { heute: t }).a.eingabe.bedarfe[0]; return b.segment.bis - b.segment.von; };
     expect([min(SOMMER), min(WINTER)]).toEqual([420, 540]);
   });
-  // lib/woche.js weekEinsaetze → netMinutes calcule dans le fuseau de l'APPAREIL (pause de 30 min déduite) : juste en Allemagne, faux ailleurs
+  // La carte de la recette exclut les clés « lohn: ». Deux d'entre elles, AN en prod, décident ces heures : elles sont posées ici (D5 levé).
+  const BERLIN = { "lohn:minuten_seit_basis_berlin": "an" }, UHRZEIT = { "lohn:entscheide_1111_uhrzeit": "an" };
   const netto = () => [SOMMER, WINTER].map(([m, t]) => weekEinsaetze(nacht(m, t).weeks[0])[0].net);
-  if (Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/Berlin") it("R05 : Wochenplan sur un appareil réglé sur Berlin → 6,5 h et 8,5 h nettes", () => { expect(netto()).toEqual([390, 510]); });
-  else defekt("R05 · Wochenplan sur un appareil hors fuseau de Berlin : 6,5 h et 8,5 h nettes", netto, { ist: [450, 450], soll: [390, 510] });
+  it("R05 : Wochenplan, heure de Berlin sur tout appareil → 6,5 h et 8,5 h nettes vécues", () => { prodAn(BERLIN); expect(netto()).toEqual([390, 510]); });
+  it("R05 : Wochenplan comme en prod → 7,5 h nettes les deux nuits, sur tout appareil (décision du propriétaire : l'heure affichée compte)", () => { prodAn({ ...BERLIN, ...UHRZEIT }); expect(netto()).toEqual([450, 450]); });
 
   const auftrag = (bis) => machbarkeit({ auftrag: { baustelle: "A", von: "2027-01-04", bis, uhrzeit: "22:00-06:00", funktionen: [{ code: "100", anzahl: 1 }], wirtschaft: { entfernungKm: 100, preisProNachtEuro: 50, kostenOhneMobilitaetEuro: 0 } },
     weeks: [], sd: { mitarbeiter: [] }, verf: {}, antraege: [], dokumente: null, unterkuenfte: { entscheidungen: [], regeln: {} } });

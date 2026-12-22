@@ -5,6 +5,7 @@
 
 - Révision testée : `0599f68796e` (h92, `reprise/c2-hotfix-h92-1221`). La prod tournait en h90 (`5f2a75edf24`) au moment du relevé des clés.
 - Clés : les nouveaux tests utilisent la carte de la prod du 22.12 (1 593 clés « an »). Les anciens bancs posent leurs propres clés.
+- D5 levé le 22.12.2026 : ce n'était pas un défaut de l'app. La carte de la recette exclut les clés de paie ; or `lohn:minuten_seit_basis_berlin` et `lohn:entscheide_1111_uhrzeit`, AN en prod, donnent 7,5 Std. nettes les deux nuits sur tout appareil. Le test R05 pose maintenant ces deux clés.
 - Fuseaux : UTC et Europe/Berlin. Données inventées ; aucune base lue ni écrite.
 - L'app n'est pas corrigée ici et aucun test existant n'est modifié.
 
@@ -20,7 +21,7 @@
 | R02 | même minimum, quel que soit l'ordre | 13 verts dans 6 bancs (`motor`, `ziel`…) ; neuf : app | passe | **non** | aucune saisie d'un besoin (fonction, nombre, site) |  |
 | R03 | 4 postes le même jour : 1 seule affectation | 9 verts dans 2 bancs (`motor`, `echt-r-serie-1219`) ; neuf : app | passe | oui | Baustelle › Machbarkeit |  |
 | R04 | même repos dimanche–lundi qu'en semaine | 22 verts dans 6 bancs (`modul`, `echt-r-serie-1219`…) ; neuf : app | **échoue** | oui, résultat faux | Neuer Auftrag A/B | D4 |
-| R05 | 7 h la nuit d'été, 9 h la nuit d'hiver | 31 verts dans 6 bancs (`modul`, `vsk-b-echt`…) ; neuf : app + ville | passe | oui, résultat faux | Zeit (la nuit est signalée) ; Einsatzzusagen (heures fausses pour un poste ouvert) | D5, D14 |
+| R05 | 7 h la nuit d'été, 9 h la nuit d'hiver | 31 verts dans 6 bancs (`modul`, `vsk-b-echt`…) ; neuf : app + ville | passe | oui, résultat faux | Zeit (la nuit est signalée) ; Einsatzzusagen (heures fausses pour un poste ouvert) | D14 |
 | R06 | 20 nuits, 1 prouvée, 19 à traiter | 20 verts dans 8 bancs (`r-c-ressourcen`, `sechs-versuche`…) ; neuf : app + ville | passe | oui | Neuer Auftrag A/B |  |
 | R07 | 90 nuits à 50 € : 4 500 € ou limite dite | 19 verts dans 7 bancs (`aufenthalt-grenze-1219`, `audit-18-20`…) ; neuf : app + ville | **échoue** | **non** | 7 jours au plus, prix effacé | D1 |
 | R08 | même véhicule ou article : simultané refusé | 8 verts dans 5 bancs (`echt-r33-i160d-1219`, `stoerung09`…) ; neuf : app + ville | passe | oui | Quartier (Bett, Material, Fahrzeug) ; « Ein Fahrzeug fällt weg » |  |
@@ -93,7 +94,6 @@
 
 | N° | Cas | Constat | Où |
 |---|---|---|---|
-| D5 | R05 | Nuits du changement d'heure, sur un appareil ou un serveur qui n'est pas réglé sur Berlin : 7,5 Std. nettes en mars comme en octobre, au lieu de 6,5 et 8,5. Sur un appareil réglé sur Berlin, le Wochenplan est juste. | src/lib/woche.js:782 (`weekEinsaetze` → `netMinutes`) |
 | D7 | R49 | Matériel : une radio rendue à 6 h sur A est donnée « bereit » à 6 h sur B. Retour, contrôle et trajet ne comptent pas entre deux Schichten du plan (pour un véhicule, si). | src/modules/v2/ressourcen/material.js:96-99 |
 | D8 | R39, R50 (ville) | Machbarkeit de la ville : toujours « Nicht beurteilbar » pour un poste couvrable, alors que toutes les sources sont chargées. Le Wochenplan dit « gedeckt ». | src/modules/planspiel1215/host/machbarkeit1221.js:79 (`dokumente: { qualis }` seulement) |
 | D9 | R38, R01 (ville) | « Krise durchspielen » ignore le registre des qualifications : une personne libre et qualifiée n'est pas en réserve. | src/modules/v2/ansicht/inverse/reelWelt.js:74 (sans `qualis`) |
