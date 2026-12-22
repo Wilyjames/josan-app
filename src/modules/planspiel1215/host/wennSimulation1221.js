@@ -61,14 +61,33 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn } = {}
     } catch { /* ville pas prête */ }
   };
   const projekte = () => { try { const PL = window.PL; return PL && PL.appProjekte ? PL.appProjekte() || null : null; } catch { return null; } };
+  // WENN-EINS : la ville repeint le tiroir (innerHTML) régulièrement ; notre nœud est DÉPLACÉ, jamais recréé — la saisie, l'endroit lu
+  // et la touche active restent. Il n'est démonté qu'à la fermeture, ou si le profil ou le jour de l'app change.
+  let knoten = null, gilt = "", gerollt = 0, fokus = null;
+  const einsMontieren = (el) => {
+    const jetzt = `${app._heute || ""}|${app._profil || ""}`;
+    if (knoten && (!el || jetzt !== gilt)) { if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } } knoten.remove(); wurzel = null; knoten = null; fokus = null; if (!el) gerollt = 0; }
+    if (!el) { markieren(null); return; }
+    if (knoten && knoten.parentNode === el) return;
+    const neu = !knoten, rolle = el.closest(".pl-blatt-i");
+    if (neu) {
+      knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
+      k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
+      einsLaden().then((M) => { if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
+    }
+    const war = fokus; el.appendChild(knoten);
+    if (rolle) { if (!neu) rolle.scrollTop = gerollt; rolle.addEventListener("scroll", () => { if (rolle.isConnected) gerollt = rolle.scrollTop; }, { passive: true }); }
+    if (!neu && war && war.isConnected && document.activeElement !== war) war.focus({ preventScroll: true });
+  };
   const wennSim = {
     merk,
     montieren(el) {
+      if (eins) { einsMontieren(el); return; }
       if (el && el === ort && wurzel) return;
       if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } wurzel = null; ort = null; }
       if (!el) { markieren(null); return; }
       ort = el;
-      (eins ? einsLaden : modulLaden)().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
+      modulLaden().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
     },
   };
   if (eins) wennSim.liste = listeOhneLeeres;   // la ville (p1b-app.js) ne montre plus les entrées sans effet ; AUS : absent
