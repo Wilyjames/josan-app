@@ -1,4 +1,7 @@
-// PLANSPIEL 1222 · design/ — la ligne du registre (contrat : ../register.js). `stand` est appelé à chaque lecture, clé AN
-// seulement : la feuille y est posée (une fois), et rien n'est ajouté à l'état commun.
+// PLANSPIEL 1222 · design/ — la ligne du registre (contrat : ../register.js). Le registre n'est chargé que clé AN : la feuille
+// est posée dès l'import (pas d'éclair d'ancien rendu), puis revue à chaque lecture (`stand`). Rien n'entre dans l'état commun.
 import { designSetzen } from "./stil.js";
-export default { id: "design", stand: () => { designSetzen(); return null; } };
+import { stadtAnpassen } from "./anpassen.js";
+const los = () => { if (designSetzen()) stadtAnpassen(); };
+los();
+export default { id: "design", stand: () => { los(); return null; } };

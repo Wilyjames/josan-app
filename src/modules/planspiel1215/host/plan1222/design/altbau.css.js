@@ -19,6 +19,7 @@ ${T},${T} .ps1215,${R}{--ps-nacht:var(--psd-grund);--ps-nacht2:var(--psd-flaeche
 // 2. la porte : une rangée (écran, puis Karte / Liste, puis l'état des données) — plus rien n'est posé par-dessus
 const TOR = `
 ${T}{padding:0;border-color:var(--psd-linie);border-radius:var(--psd-r-blatt);background:var(--psd-grund)}
+${T}:not(:has(.ps-liste-tor)){padding-top:3.5rem;background:var(--psd-flaeche)}
 ${T}>.seg2{top:.375rem;left:.375rem;display:flex;width:13rem;padding:0;gap:0;border-radius:var(--psd-r-knopf);background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 ${T}>.seg2 button,${T}>.seg2 button.on{flex:1 1 auto;min-height:var(--psd-ziel);padding:0 var(--psd-a2);border-radius:var(--psd-r-knopf);background:transparent;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600;white-space:nowrap;box-shadow:none}
 ${T}>.seg2 button.on{color:var(--psd-tinte);background:var(--psd-druck)}
@@ -38,16 +39,17 @@ ${T} .ps-liste-wahl button[aria-pressed="true"]{background:var(--psd-wahlfl);col
 
 // 3. la ville : sa hauteur tient dans la fenêtre, la barre des questions est toujours visible
 const STADT = `
-${R}{container-type:inline-size;height:clamp(26rem,calc(100dvh - 12.25rem),76rem)}
-@media (min-width:47.5625rem){${R}{height:clamp(30rem,calc(100dvh - 9.5rem),76rem)}}
+${R}{container-type:inline-size;height:var(--psd-stadt-h,clamp(26rem,calc(100dvh - 12.25rem),76rem))}
+@media (min-width:47.5625rem){${R}{height:var(--psd-stadt-h,clamp(26rem,calc(100dvh - 9.5rem),76rem))}}
 ${R}.pl-voll{height:100dvh}
 ${R} .pl-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--psd-a1) var(--psd-a2);left:.5rem;right:.5rem;top:3.25rem;padding:0;background:none;border:0}
-${R} .pl-titel{grid-column:1;grid-row:1;display:block;max-width:none;min-height:0;margin:0;padding:0;background:none;box-shadow:none}
-${R} .pl-titel b{display:block;font-size:var(--psd-t-text);font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:normal}
+${R} .pl-titel{grid-column:1;grid-row:1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 var(--psd-a3);align-content:center;justify-self:start;max-width:100%;min-height:calc(var(--psd-ziel) + .125rem);margin:0;padding:0 var(--psd-a3);background:var(--psd-flaeche);border:1px solid var(--psd-linie);border-radius:var(--psd-r-knopf);box-shadow:none}
+${R} .pl-titel b{flex:0 0 100%;font-size:var(--psd-t-text);font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:normal}
+@media (max-width:47.5rem){${R} .pl-titel{padding:0 var(--psd-a2)}${R} .pl-titel b{font-size:var(--psd-t-neben)}}
 ${R} .pl-titel .pl-du{display:none}
 ${R} .pl-titel .pl-live{margin:0;padding:0;border:0;background:none;font-size:var(--psd-t-klein);line-height:1.4;color:var(--psd-text)}
 ${R} .pl-werk{position:static;grid-column:2;grid-row:1;display:flex;gap:0;padding:0;background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);box-shadow:none}
-${R} .pl-werk :is(.pl-wk,.pl-wk.finden,.pl-wk.voll,.pl-wk.quartiere,.pl-wk-g){position:static;height:var(--psd-ziel);min-width:var(--psd-ziel);width:auto;margin:0;padding:0 var(--psd-a3);border:0;border-radius:0;background:transparent;color:var(--psd-text);font-size:var(--psd-t-neben);font-weight:600;box-shadow:none}
+${R} .pl-werk :is(.pl-wk,.pl-wk.finden,.pl-wk.voll,.pl-wk.quartiere,.pl-wk-g){position:static;height:var(--psd-ziel);min-width:var(--psd-ziel);width:auto;margin:0;padding:0 var(--psd-a3);border:0;border-radius:0;background:transparent;color:var(--psd-text);font-size:var(--psd-t-neben);font-weight:600;white-space:nowrap;box-shadow:none}
 ${R} .pl-werk .pl-wk-g{display:none;padding:0;gap:0}
 ${R} .pl-werk :is(.finden,.voll){padding:0;justify-content:center}
 ${R} .pl-werk :is(.finden,.voll) span{display:none}
@@ -69,8 +71,8 @@ ${R} .ps-seit .ps-seit-zahl{color:var(--psd-leise);white-space:normal;text-align
 ${R} .ps-seit .ps-seit-gebaeude button{border-radius:var(--psd-r-knopf)}
 
 /* les six questions : des onglets en tête au téléphone (le bouton de l'assistant couvre le bas), une barre en bas ailleurs */
-${R} .pl-fragen.pl-fragen{left:0;right:0;top:0;bottom:auto;transform:none;width:auto;max-width:none;display:flex;justify-content:space-between;gap:.375rem;padding:0 .375rem;overflow-x:auto;scrollbar-width:none;background:var(--psd-flaeche);border:0;border-bottom:1px solid var(--psd-linie);border-radius:0;box-shadow:none}
-${R} .pl-fragen.pl-fragen button{flex:none;flex-direction:row;height:var(--psd-ziel);min-width:0;padding:0 .125rem;border-radius:0;background:none;box-shadow:inset 0 -.125rem 0 transparent;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600;letter-spacing:0;transition:color var(--psd-schnell) var(--psd-kurve)}
+${R} .pl-fragen.pl-fragen{left:0;right:0;top:0;bottom:auto;transform:none;width:auto;max-width:none;display:flex;justify-content:space-between;gap:.25rem;padding:0 .375rem;overflow-x:auto;scrollbar-width:none;background:var(--psd-flaeche);border:0;border-bottom:1px solid var(--psd-linie);border-radius:0;box-shadow:none}
+${R} .pl-fragen.pl-fragen button{flex:none;flex-direction:row;height:var(--psd-ziel);min-width:0;padding:0;border-radius:0;background:none;box-shadow:inset 0 -.125rem 0 transparent;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600;letter-spacing:0;transition:color var(--psd-schnell) var(--psd-kurve)}
 ${R} .pl-fragen.pl-fragen button:is(.an,[aria-pressed="true"]){background:none;color:var(--psd-tinte);box-shadow:inset 0 -.125rem 0 var(--psd-wahl)}
 ${R} .pl-fragen.pl-fragen button svg{display:none}
 @media (hover:hover){${R} .pl-fragen.pl-fragen button:hover{color:var(--psd-tinte)}}
@@ -79,12 +81,13 @@ ${R} .pl-fragen.pl-fragen button svg{display:none}
 ${R} .pl-kopf{top:.5rem;grid-template-columns:minmax(0,1fr) auto}
 ${R} .pl-zeit{grid-column:2;grid-row:1;width:auto}
 ${R} .pl-zeitleiste .zqz{width:auto}
-${R} .pl-werk{grid-column:1/-1;grid-row:2;justify-self:start}
+${R} .pl-werk{grid-row:2;justify-self:start}
 ${R} .pl-werk .pl-wk-g{display:flex}
 ${R} .pl-werk .finden{padding:0 var(--psd-a3);min-width:9rem;justify-content:flex-start}
 ${R} .pl-werk .finden span{display:inline}
 ${R} .pl-werk>*+*{border-left:1px solid var(--psd-linie)}
-${R} .pl-seit-platz{position:absolute;left:0;top:calc(100% + .5rem);width:13.5rem}
+${R} .pl-seit-platz{grid-column:2;grid-row:2;width:13.5rem;justify-self:end}
+${R} .pl-werk{grid-column:1}
 ${R} .pl-seit-platz:has([aria-expanded="true"]){width:min(24rem,60%)}
 ${R} .ps-seit .ps-seit-kopf:not([aria-expanded="true"]){flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 ${R} .ps-seit .ps-seit-kopf:not([aria-expanded="true"]) .ps-seit-zahl{text-align:left}
@@ -94,18 +97,19 @@ ${R} .pl-fragen.pl-fragen button:first-child{border-radius:var(--psd-r-knopf) 0 
 ${R} .pl-fragen.pl-fragen button:last-child{border-radius:0 var(--psd-r-knopf) var(--psd-r-knopf) 0}
 ${R} .pl-fragen.pl-fragen button:is(.an,[aria-pressed="true"]){background:var(--psd-wahlfl);color:var(--psd-wahl);box-shadow:none}
 ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen{left:.5rem;transform:none;max-width:calc(100% - min(30rem,46%) - 1.5rem);overflow-x:auto}
-${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button{padding:0 var(--psd-a2)}
+${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button{padding:0 .1875rem}
 }
 @container (min-width:62rem){
 ${R} .pl-kopf{grid-template-columns:minmax(11rem,1fr) auto auto;gap:var(--psd-a3)}
 ${R} .pl-werk{grid-column:2;grid-row:1}
 ${R} .pl-zeit{grid-column:3}
+${R} .pl-seit-platz{position:absolute;grid-column:1/-1;grid-row:1/-1;justify-self:start;left:0;top:calc(100% + .5rem)}
 ${R} .pl-fragen.pl-fragen button{padding:0 var(--psd-a4);font-size:var(--psd-t-text)}
 ${R} .pl-fragen.pl-fragen button svg{display:block}
 ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button{padding:0 var(--psd-a3);font-size:var(--psd-t-neben)}
 ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button svg{display:none}
 }
-@container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;font-size:var(--psd-t-klein);color:var(--psd-leise);margin-left:var(--psd-a2)}${R} .pl-titel .pl-live{display:inline-flex}}`;
+@container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;order:3;font-size:var(--psd-t-klein);color:var(--psd-leise)}}`;
 
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
 const BLATT = `
@@ -314,9 +318,16 @@ ${R} .pi-leiste{flex-wrap:nowrap;gap:var(--psd-a2);padding:var(--psd-a1) var(--p
 ${R} .pi-leiste>*{flex:none}
 ${R} .pi-pfad{flex:1 1 auto;flex-wrap:nowrap;min-width:max-content}
 ${R} .pli-rumpf{padding:0}
-@media (max-width:47.5rem){${R} .pi-pfad li:not(:last-child){display:none}}
+@media (max-width:47.5rem){${R} .pi-pfad>:not(:last-child),${R} .pi-pfad .pi-sep{display:none!important}}
 ${R} .pi-krumel{padding:0 var(--psd-a1);font-size:var(--psd-t-text);white-space:nowrap}
 ${R} :is(.pi-knopf,.pu-reiter button,.pu-fiche button){min-height:var(--psd-ziel);padding:0 var(--psd-a3);background:none;border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-weight:600}
+${R} .pli-kn{min-height:var(--psd-ziel);padding:0 var(--psd-a3);background:none;border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-weight:600}
+${R} .ps-as{margin:0;padding:var(--psd-a4);border:0;border-top:1px solid var(--psd-linie);border-radius:0}
+${R} .ps-as :is(h2,h3){font-size:var(--psd-t-text)}
+${R} .ps-as :is(p,ul,label,b){font-size:var(--psd-t-neben);line-height:1.5}
+${R} .ps-as :is(.ps-as-reihe button,.ps-as-form button,.ps-as-form input){border-radius:var(--psd-r-knopf);border-color:var(--psd-rand);font-size:var(--psd-t-neben)}
+${R} .ps-as .ps-as-form input{font-size:max(1rem,var(--psd-t-text))}
+${R} :is(.ps-as-antwort,.ps-as-aus){padding:var(--psd-a3) 0 0;border:0;border-top:1px solid var(--psd-linie);border-radius:0}
 ${R} .pi-kw{padding:0;border:0;font-family:var(--jf);font-size:var(--psd-t-neben);color:var(--psd-leise);font-variant-numeric:tabular-nums}
 ${R} .pu-real{margin:0;padding:var(--psd-a3) var(--psd-a4);background:none;border:0;border-bottom:1px solid var(--psd-linie);border-radius:0;font-size:var(--psd-t-neben);color:var(--psd-leise)}
 ${R} .pu-bild{margin:0;border:0;border-radius:0}
