@@ -8,7 +8,7 @@
 //  ③ les hôtes : ProfilMaquette.jsx et MaKopfTor.jsx, 2 lignes complétées chacun contre h90 ; legacy/App.jsx et
 //    DatencenterView.jsx intouchés.
 // ============================================================
-import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
+import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -81,7 +81,7 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {
-    let t = ohneReiterEmoji(readFileSync(join(WURZEL, p), "utf8"), p);
+    let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
     for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
     return t;
   };
