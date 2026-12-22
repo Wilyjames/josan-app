@@ -1,0 +1,66 @@
+// PLAN 1222 · DINGE — dans la ville : quels lieux et quels traits s'allument, ce que les fiches reçoivent, ce que la ville garde.
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { graphBauen } from "../graph.js";
+import { probeWelt, grosseWelt } from "../_probe.js";
+import { dingeMerken } from "../halten.js";
+import { bauTafel, namenAmHaus, lichtInDerStadt, konflikteInDerStadt, dingeAmOrt } from "../stadtModell.js";
+import { StadtWoche, StadtBaustelle, StadtOrt } from "../StadtAnsicht.jsx";
+import { dingeInDieStadt } from "../stadt.jsx";
+
+const STADT = { wochen: [{ mit: [1, 2, 3].map((n) => ({ id: `bau.${n}`, name: `Musterbaustelle ${n}` })), ohne: [{ id: "bau.4", name: "Musterbaustelle  4" }] }] };
+const G = () => graphBauen(probeWelt()), T = bauTafel(STADT);
+
+describe("quels lieux, quels traits", () => {
+  it("un nom du plan retrouve sa maison ; un nom inconnu n'en invente pas ; sans nom : la maison « Ohne Baustellenname »", () => {
+    expect([T.id("Musterbaustelle 1"), T.id("musterbaustelle 4"), T.id("Woanders"), T.id("—"), bauTafel(null).id("x")]).toEqual(["bau.1", "bau.4", null, "bau.ohne-name", null]);
+    expect(namenAmHaus(G(), T, "bau.2")).toEqual(["Musterbaustelle 2"]);
+  });
+  it("une Schicht : sa maison, ses gares, ses conditions, ses profils ; la cause en rouge ; la dispute relie deux maisons", () => {
+    const l = lichtInDerStadt(G(), "schicht:s2", T);
+    expect(l.haeuser).toEqual(expect.arrayContaining(["bau.1", "bau.2"])); expect(l.orte).toEqual(expect.arrayContaining(["g2", "g3", "g4", "bed.fahrzeug", "prof.einsatzleiter"]));
+    expect(l.linien).toContainEqual({ von: "bed.fahrzeug", nach: "bau.1", zustand: "rot", text: "doppelt verlangt" });
+    expect(l.linien.find((x) => x.von.startsWith("bau.") && x.nach.startsWith("bau."))).toMatchObject({ zustand: "rot", text: "2 Dinge doppelt verlangt" });
+    expect(l.linien.find((x) => x.von === "bed.system")).toMatchObject({ zustand: "unbekannt" });   // pas lu : gris, jamais vert
+    expect(l.linien.at(-1).zustand).toBe("rot"); expect(JSON.stringify(l)).not.toMatch(/Person \d|prof\.lohn/);
+  });
+  it("une Baustelle et la question « Baustellen » : les disputes seulement, bornées ; 600 Schichten restent rapides", () => {
+    expect(lichtInDerStadt(G(), "baustelle:Musterbaustelle 2", T).haeuser).toContain("bau.2"); expect(konflikteInDerStadt(G(), T).linien).toHaveLength(1);
+    const g = graphBauen(grosseWelt(600)), t = bauTafel({ wochen: [{ mit: [...new Set(g.welt.schichten.map((s) => s.baustelle))].map((name, i) => ({ id: `bau.${i}`, name })) }] });
+    const t0 = performance.now(), k = konflikteInDerStadt(g, t); lichtInDerStadt(g, g.welt.schichten[0].baustelle && `baustelle:${g.welt.schichten[0].baustelle}`, t);
+    expect(k.linien.length).toBeLessThanOrEqual(12); expect(k.mehr).toBeGreaterThan(0); expect(performance.now() - t0).toBeLessThan(500);
+  });
+  it("à un lieu : les Schichten arrêtées là, la plus grave d'abord", () => {
+    expect(dingeAmOrt(G(), "g3").map((x) => x.id)).toEqual(["schicht:s4"]); expect(dingeAmOrt(G(), "bed.material")[0]).toMatchObject({ id: "schicht:s3", zustand: "rot" });
+    expect(dingeAmOrt(G(), "prof.lnb").every((x) => x.id.startsWith("schicht:"))).toBe(true); expect(dingeAmOrt(G(), "zw.tuerme")).toBe(null);
+  });
+});
+
+describe("les panneaux", () => {
+  const zeigen = (Vue, id, zustand = {}) => { const app = {}; dingeMerken(app, G()); return renderToStaticMarkup(<Vue id={id} stadt={{ app, profil: "chefin", zustand: { zoom: { stufe: "unternehmen", id: null }, wahl: null, sicht: "netz", ...zustand }, tafel: () => T, montag: () => null, stand: () => null, licht() {}, oeffnen() {}, woche() {} }} />).replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); };
+  it("la semaine, la Baustelle, la gare", () => {
+    expect(zeigen(StadtWoche)).toContain("Die Dinge der Woche"); expect(zeigen(StadtWoche, null, { wahl: "schicht:s2" })).toContain("Auswahl aufheben"); expect(zeigen(StadtWoche, null, { sicht: "abhaengigkeiten" })).toContain("Doppelt verlangt");
+    const b = zeigen(StadtBaustelle, "bau.2"); expect(b).toContain("2 Schichten · 22,5 Std."); expect(b).toContain("Musterprojekt Süd"); expect(b).not.toContain("Musterbaustelle 1"); expect(zeigen(StadtBaustelle, "bau.99")).toContain("keine Schicht auf dieser Baustelle");
+    expect(zeigen(StadtOrt, "g3")).toContain("1 Schicht mit 7,5 Std."); expect(zeigen(StadtOrt, "g1")).toContain("hier wartet keine Schicht");
+  });
+});
+
+describe("le branchement", () => {
+  let F;
+  beforeEach(() => {
+    vi.stubGlobal("queueMicrotask", () => {});
+    F = { PL_WURZEL: { querySelectorAll: () => [] }, PL: { karte: { waehlen: vi.fn(), fokus: vi.fn(), neuZeichnen: vi.fn(() => 7), bauNeu: vi.fn(), svg: () => null }, app: { blatt: (id) => (id === "leer" ? null : { name: id, inhalt: "<p>gestern</p>" }), frage: (f) => (f === "platz" ? null : ["T", "U", "<p>Liste</p>"]) } } };
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  it("la fiche et la question d'hier restent entières ; une place est ajoutée où elle a un sens", () => {
+    expect(dingeInDieStadt({}, { fenster: F })).toBe(true); const A = F.PL.app;
+    expect(A.blatt("bau.1", "was").inhalt).toMatch(/^<p>gestern<\/p><div class="pl-echt" data-p22-dinge="baustelle"/); expect(A.blatt("g3").inhalt).toContain('data-p22-dinge="ort"');
+    for (const id of ["prof.lohn", "zw.tuerme", "bed.gleis"]) expect(A.blatt(id).inhalt).toBe("<p>gestern</p>");
+    expect(A.blatt("bau.1", "passiert").inhalt).toBe("<p>gestern</p>"); expect(A.blatt("leer")).toBe(null);
+    expect(A.frage("baustellen")[2]).toMatch(/data-p22-dinge="woche".*<p>Liste<\/p>$/); expect(A.frage("wenn")[2]).toBe("<p>Liste</p>"); expect(A.frage("platz")).toBe(null);
+  });
+  it("relue, la ville n'est pas enveloppée deux fois ; pas encore démarrée : rien", () => {
+    dingeInDieStadt({}, { fenster: F }); const b = F.PL.app.blatt; expect(dingeInDieStadt({ n: 2 }, { fenster: F })).toBe(true); expect(F.PL.app.blatt).toBe(b);
+    expect(F.PL.karte.neuZeichnen()).toBe(7); expect(dingeInDieStadt({}, { fenster: {} })).toBe(false); expect(dingeInDieStadt({}, { fenster: null })).toBe(false);
+  });
+});

@@ -16,7 +16,7 @@ import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import GEN from "../../lesen/pupitre.gen.json";
-import { KRISE_FINANZENDE_SCHALTER, kriseFinanzendeAn, deckelVon, stufeFuer, SCHRITTE, finanzende } from "../kriseFinanzende1222.js";
+import { standText, KRISE_FINANZENDE_SCHALTER, kriseFinanzendeAn, deckelVon, stufeFuer, SCHRITTE, finanzende } from "../kriseFinanzende1222.js";
 import { KonzeptKrise } from "../KonzeptKrise1221.jsx";
 import KriseFinanzende from "../KriseFinanzende1222.jsx";
 
@@ -104,7 +104,22 @@ describe("⑤ nicht gelesen, refus", () => {
     const html = renderToStaticMarkup(createElement(KriseFinanzende, { baustellen: ["Nord"], laden: () => new Promise(() => {}) }));
     expect(html).toContain("9 · Bis zum Ergebnis: Rechnung, Storno, Zahlung");
     expect(html).toContain('data-geste="krise-finanzende"');
-    expect(html).toContain("Von allein abspielen (bis Stufe 4)");
+    expect(html).toContain("Von allein abspielen");
+  });
+});
+
+describe("l'écran parle simplement (recette C2-PLAN-ABNAHME)", () => {
+  it("la date de lecture : TT.MM.JJJJ et l'heure de Berlin, été comme hiver", () => {
+    expect(standText("2026-12-22T04:00:49.649Z")).toMatch(/^22\.12\.2026, 05:00 Uhr$/);
+    expect(standText("2026-07-01T22:30:00Z")).toMatch(/^02\.07\.2026, 00:30 Uhr$/);
+    expect([standText("2026-12-22"), standText("21.12.2026"), standText(""), standText(null), standText("2026-99-99Tx")]).toEqual(["22.12.2026", "21.12.2026", "nicht gelesen", "nicht gelesen", "nicht gelesen"]);
+    expect(lauf({ rechnreg: { ...REG(), stand: "2026-12-22T04:00:49.649Z" } }).registerStand).toBe("22.12.2026, 05:00 Uhr");
+  });
+  it("un pas plafonné dit pourquoi en mots simples ; ni numéro de niveau ni mot technique à l'écran", () => {
+    const st = Object.fromEntries(lauf().schritte.map((x) => [x.key, x]));
+    expect(st.zuordnen.warum).toBe(""); expect(st.verfolgen.warum).toMatch(/nur ein Mensch/); expect(st.zahlung.warum).toMatch(/wer das Konto sieht/);
+    for (const x of Object.values(st)) expect(`${x.wer} ${x.warum || ""}`).not.toMatch(/Stufe \d|Signal|Zustand des offenen Fensters|Schreibweg/);
+    expect(lies("src/modules/planspiel1215/host/KriseFinanzende1222.jsx")).not.toMatch(/verlangt Stufe|s\.grund|s\.stufeName/);
   });
 });
 
