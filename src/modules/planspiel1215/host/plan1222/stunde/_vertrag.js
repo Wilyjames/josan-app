@@ -134,12 +134,13 @@ function messungFehler(m, wo) {
 }
 
 /** La plage de jours que mesurent les Ist, en mots : deux écrans qui s'arrêtent à deux jours différents doivent se voir. */
-export function fensterText(fenster, heute = "") {
+export function fensterText(fenster, heute = "", bisJetzt = false) {
   if (!fenster || !fenster.montag) return null;
   if (fenster.vorschau) return "ganze Woche, Vorschau";
   const { montag, bis } = fenster, tag = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   if (!bis) return null;
   if (bis < montag) return "noch kein Tag abgeschlossen";
+  if (bisJetzt && bis === heute) return "bis jetzt";   // fix:ein_fenster_1222 : les Schichten finies de la journée comptent
   if (bis >= tag(montag, 6)) return "ganze Woche";
   if (heute && bis === heute) return "bis heute";
   if (heute && bis === tag(heute, -1)) return "bis gestern";

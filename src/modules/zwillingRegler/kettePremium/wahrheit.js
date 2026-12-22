@@ -31,6 +31,7 @@ import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedi
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { einFenster, einFensterAn, offenPruefer, tageText, wochenEinFenster } from "../../../lib/einFenster1222.js";   // PLAN 1222 (recette 13.5)
 import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { heuteFensterAn, fensterGrenzen } from "../../../lib/hotfixHeuteFenster1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4, G6/G11
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
@@ -122,13 +123,13 @@ export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = nu
   const leer = () => Object.fromEntries(GLIEDER.map((g) => [g.nr, { ja: 0, offen: 0, nein: 0 }]));
   const summe = leer();
   const jeBaustelle = {};
-  let schichten = 0, abgeschlossen = 0;
+  let schichten = 0, abgeschlossen = 0; const nochOffen = offenPruefer(bis);   // PLAN 1222 ; AUS : null
   for (const week of weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     for (const e of weekEinsaetze(week)) {
       const d = dayDate(week.monday, e.tag);
       const iso = d ? isoDay(d) : null;
-      if (!iso || (bis && iso > bis) || (von && iso < von)) continue;
+      if (!iso || (bis && iso > bis) || (von && iso < von) || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
       schichten += 1;
@@ -174,12 +175,13 @@ export function bilanzEinrechnen(mess, weeks = [], projekte = [], { von = null, 
   if (!abruf.size) return mess;
   // les heures nachgewiesen (ja) et encore en route (offen) au maillon 5, par projet puis par Baustelle
   const jeProjekt = new Map();   // p -> { ja, bst: Map(bst -> ja) }
+  const nochOffen = offenPruefer(bis);
   for (const week of weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     for (const e of weekEinsaetze(week)) {
       const d = dayDate(week.monday, e.tag);
       const iso = d ? isoDay(d) : null;
-      if (!iso || iso > bis || iso < von) continue;
+      if (!iso || iso > bis || iso < von || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
       const p = [...abruf.keys()].find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } });
@@ -233,13 +235,13 @@ export const LN_STUFEN_QUELLE = "LN-Dokumente (Freigabe, Versand, Rücklauf, Pr�
 export function lnStufenMessen(weeks = [], lnStufen = null, { von = null, bis = null, q = {} } = {}) {
   if (!lnStufen || !istObjekt(lnStufen.sids) || !von || !bis) return null;
   const je = Object.fromEntries(LN_STUFEN.map((x) => [x.key, 0]));
-  let summe = 0;
+  let summe = 0; const nochOffen = offenPruefer(bis);
   for (const week of weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     for (const e of weekEinsaetze(week)) {
       const d = dayDate(week.monday, e.tag);
       const iso = d ? isoDay(d) : null;
-      if (!iso || iso > bis || iso < von) continue;
+      if (!iso || iso > bis || iso < von || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
       const weg = schichtWeg(e, week.tag, q);
@@ -332,12 +334,13 @@ export function montagIso(tag) {
 export function zeitraum(heute) {
   const h = String(heute || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h)) return null;
-  const von = berlinTagPlus(montagIso(h), -7);
+  const ef = einFenster(h);   // PLAN 1222 : la fenêtre commune (semaine en cours jusqu'à maintenant) ; AUS : null
+  const von = ef ? ef.montag : berlinTagPlus(montagIso(h), -7);
   const tage = bedingungVorlauf();   // HF1 ligne 12 : la Frist « bedingung_vorlauf » (clé AUS : 28 = ZUKUNFT_TAGE)
-  const fg = heuteFensterAn() ? fensterGrenzen(h) : null; const hb = fg ? fg.bis : h;   /* FIX-CHIFFRES 16.12 G6/G11 (hotfix:heute_fenster_1216) : passé = jours clos, à venir = dès aujourd'hui, comme la Lage ; AUS : hb = h */ const zVon = fg ? fg.zukunftVon : berlinTagPlus(h, 1), zBis = berlinTagPlus(h, tage);
+  const fg = heuteFensterAn() ? fensterGrenzen(h) : null; const hb = ef ? ef.bis : fg ? fg.bis : h;   /* FIX-CHIFFRES 16.12 G6/G11 (hotfix:heute_fenster_1216) : passé = jours clos, à venir = dès aujourd'hui, comme la Lage ; AUS : hb = h */ const zVon = fg ? fg.zukunftVon : berlinTagPlus(h, 1), zBis = berlinTagPlus(h, tage);
   const kw = kwSpanne(von, hb), zkw = kwSpanne(zVon, zBis);
   return {
-    von, bis: hb, kw, text: `${kw} · ${dm(von)}–${dmy(hb)}`,
+    von, bis: hb, kw, text: ef ? `${kw} · ${tageText(h)}` : `${kw} · ${dm(von)}–${dmy(hb)}`, ...(ef ? { bisText: tageText(h) } : {}),
     zukunft: { von: zVon, bis: zBis, kw: zkw, tage, text: `${zkw} · ${dm(zVon)}–${dmy(zBis)}` },
   };
 }
@@ -414,16 +417,17 @@ export function bedingungenOrdnen(bed = []) {
 // ------------------------------------------------------------
 export function ketteBerechnen(daten, faelle, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
+  if (einFensterAn() && !wahrheitAn()) daten = { ...daten, alleWochen: daten.weeks, weeks: wochenEinFenster(daten.weeks, heute) };
   if (!wahrheitAn()) {
     const m = wochenMessen(daten.weeks, { lnState: daten.lnState, bis: heute, stand: daten.stand || null });
-    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null })) };   // fix1 (13.12) : les conditions sur les 4 semaines à venir
+    return { kette: ketteSumme(m.jeProjekt), bed: bedingungenMessen(faelle, bedingungsEinsaetze(daten.alleWochen || daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null })) };   // fix1 (13.12) : les conditions sur les 4 semaines à venir
   }
-  const z = zeitraum(heute);
+  const z = zeitraum(heute), eng = heuteFensterAn() || einFensterAn();   // eng : le passé finit à z.bis (PLAN 1222 : la fenêtre commune)
   const q = { durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
     anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null };
-  const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: (z && heuteFensterAn() ? z.bis : heute) || null, ...q,   /* G6 : clé AUS = heute */
+  const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: (z && eng ? z.bis : heute) || null, ...q,   /* G6 : clé AUS = heute */
     abschluss: istObjekt(daten.abschluss) ? daten.abschluss : null, mitFreigabe: true });   // ligne 31 : le maillon 6 lu, comme le Leitstand
-  if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: heuteFensterAn() ? z.bis : heute, q });   // MESURE · ligne 32
+  if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: eng ? z.bis : heute, q });   // MESURE · ligne 32
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
   const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
   // MESURE · 44-bis (demande de la propriétaire ; clé zwilling:messung_alles_1213) : le maillon 1 = le plan des Einsätze pour
@@ -437,11 +441,11 @@ export function ketteBerechnen(daten, faelle, heute) {
       projekte: vp.map((p) => ({ projekt: p.projekt, baustelle: p.baustelle, soll: R1(p.soll), plan: R1(p.plan) })) } };
   }
   if (z && Array.isArray(daten.fakten)) {   // ligne 161 : les faits LN-Prüfscore / Postfach-Radar au maillon 5, en heures
-    const lnF = lnFaktenMessen(daten.weeks, (e, week) => schichtWeg(e, week.tag, q), daten.fakten, { von: z.von, bis: heute || null });
+    const lnF = lnFaktenMessen(daten.weeks, (e, week) => schichtWeg(e, week.tag, q), daten.fakten, { von: z.von, bis: (einFensterAn() ? z.bis : heute) || null });
     if (lnF) kette.glieder[4] = { ...kette.glieder[4], lnFakten: lnF };
   }
   if (z && messungAn() && istObjekt(daten.lnStufen)) {   // MESURE · ligne 30 : les sous-étapes du maillon 5
-    const st = lnStufenMessen(daten.weeks, daten.lnStufen, { von: z.von, bis: heute, q });
+    const st = lnStufenMessen(daten.weeks, daten.lnStufen, { von: z.von, bis: einFensterAn() ? z.bis : heute, q });
     const g5 = kette.glieder.find((g) => g.nr === 5);
     if (st && g5) kette.glieder[4] = { ...g5, stufen: st };
   }

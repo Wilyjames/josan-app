@@ -12,6 +12,7 @@ import { dayDate, isoDay } from "../../../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { zeitraumHotfix } from "../../../../../lib/hotfixAnzeige1214.js";
+import { einFensterAn } from "../../../../../lib/einFenster1222.js";
 import { wocheQuelle } from "../../../../zwillingRegler/quelle/zahlenQuelle1216.js";
 import { ketteVoll, wochenMessenVoll, verlusteJeGlied } from "../../../../zwillingRegler/leitstand/kette.js";
 import { BEDINGUNGEN as BED_REGELN, faktTrifft } from "../../../../zwillingRegler/stundenKette.js";
@@ -84,7 +85,7 @@ function halt(key) {
 export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null } = {}) {
   if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null });
   const fl = Array.isArray(faelle) ? faelle : null;
-  const zr = zeitraum || zeitraumHotfix("woche", heute);
+  const zr = zeitraum || zeitraumHotfix("woche", heute), jetztBis = einFensterAn();   // fix:ein_fenster_1222 : jusqu'à maintenant (Schichten finies) ; AUS : jours clos
   const w = wocheQuelle(daten, fl || [], heute, zr);
   if (!w) return leererStand({ gelesenAm: daten.stand || null });
   const r = w.modell, k = r.kette, fenster = r.fenster, zeit = daten.stand || null;
@@ -183,7 +184,8 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
       stufen, verlorenAn, offenAn, verlustAn: [], bedingungen: Object.fromEntries(jeBed.map((b) => [b.key, !b.gelesen ? null : b.f.some((f) => faktTrifft(f, x)) ? "blockiert" : "frei"])) };
   };
   const schichten = r.einsaetze.map((x) => schichtAus(x, true));
-  if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute) schichten.push(schichtAus(x, false));
+  const platz = (e) => `${e.weekTag}_${e.block}_${e.tag}_${e.pi}`, schon = new Set(r.einsaetze.map((x) => platz(x.e)));
+  if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute || (jetztBis && !schon.has(platz(x.e)))) schichten.push(schichtAus(x, false));   // les Schichten du jour pas encore finies : montrées, pas comptées
   const jeId = new Map(projekte.map((p) => [p.id, p]));
   for (const s of schichten) { const p = jeId.get(s.projekt); if (p) p.schichten.push(s.id); }
 
@@ -265,5 +267,5 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     return { key, label: DROLE_LABEL[key] || key, ...h, messung: m, faelle: faelleZahl, gewicht: fl ? (gw ? gw.gewicht : 0) : null, verlustStunden: fl ? je.get(key) || 0 : null, ziele: [], totzeit: tz };
   });
   if (!fl) fehlt(FAELLE, "Offene Fälle nicht gelesen");
-  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
+  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute, jetztBis) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
 }

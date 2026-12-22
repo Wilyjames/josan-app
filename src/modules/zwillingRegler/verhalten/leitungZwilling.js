@@ -16,6 +16,7 @@
 //   · la chaîne Beauftragt → … → Bilanz, sa lücke et son goulot ; un maillon non mesuré est dit « nicht gemessen » ;
 //   · les AUSNAHMEN : chaque perte d'un chantier à un maillon, puis chaque condition de la file qui bloque des heures.
 // ============================================================
+import { tageText } from "../../../lib/einFenster1222.js";
 import { ketteSumme, wocheMessen, bedingungenMessen, GLIEDER } from "../stundenKette.js";
 import { istUeberfaellig, massgeblicheFrist, istArchiviert, berichtStatus } from "../../koordination/logic.js";
 
@@ -87,7 +88,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   if (!week || !Array.isArray(week.blocks)) {
     return { titel: "Kette der Stunde: nicht gemessen", ruhig: true, ruhigText: "Kette der Stunde: nicht gemessen", ruhigSub: "Für diese Woche liegt kein Plan vor — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }
-  const m = wocheMessen(week, { lnState, bis: heute, stand });
+  const m = wocheMessen(week, { lnState, bis: heute, stand }), tage = tageText(heute);   // PLAN 1222 (fix:ein_fenster_1222) : les jours comptés, écrits ; AUS : ""
   const k = ketteSumme(m.jeProjekt);
   const zeilen = [];
   for (const g of k.glieder) {
@@ -95,7 +96,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
     const vor = [...k.glieder.slice(0, g.nr - 1)].reverse().find((x) => x.gemessen);
     for (const p of g.jeProjekt) {
       zeilen.push({ key: `g${g.nr}|${p.projekt}`, tag: g.label, klein: `Glied ${g.nr}/7`, wer: p.projekt, grund: `−${fmtH(p.verlust)} Std. zwischen ${vor ? vor.label : "Start"} und ${g.label}`,
-        warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${g.profil}`, "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
+        warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${g.profil}`, tage ? `Gezählt: ${tage}. Eine Schicht zählt, sobald sie beendet ist.` : "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
         ton: k.engpass === g.nr ? "rot" : "orange", rang: k.engpass === g.nr ? 0 : 1, verlust: p.verlust });
     }
   }
@@ -110,7 +111,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   const basis = k.glieder.find((g) => g.gemessen);
   return {
     titel: k.luecke ? `${fmtH(k.luecke)} Std. fehlen in der Kette dieser Woche${engpass ? ` — Engpass: ${engpass.label}` : ""}` : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",
-    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt auf den vergangenen Tagen.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}`,
+    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt${tage ? ` (${tage})` : " auf den vergangenen Tagen"}.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}`,
     ruhig: !zeilen.length,
     ruhigText: basis ? "Die Kette dieser Woche hält, keine Ausnahme" : "Kette der Stunde: noch kein vergangener Tag in dieser Woche",
     ruhigSub: ungemessen.length ? `Nicht gemessen: ${ungemessen.join(", ")}.` : "",
