@@ -1,14 +1,9 @@
-// PLANSPIEL 1222 · ablaeufe/ — l'inscription au registre (contrat : ../register.js). Les vues arrivent par import(), clé AN seulement.
-import { lazy } from "react";
+// PLANSPIEL 1222 · ablaeufe/ — l'inscription au registre (contrat : ../register.js). Ce fichier n'est chargé que clé AN.
 import { ablaeufeAus, szenenModell } from "./daten.js";
+import { stadtAnbinden } from "./stadt.jsx";
 
 export default {
   id: "ablaeufe",
   modell: (k) => szenenModell(ablaeufeAus(k)),
-  plaetze: {
-    kopf: lazy(() => import("./ansicht/Kopf.jsx")),
-    unter_kette: lazy(() => import("./ansicht/Strecken.jsx")),
-    abhaengigkeiten: lazy(() => import("./ansicht/Fahrplan.jsx")),
-    fiche: lazy(() => import("./ansicht/Fiche.jsx")),
-  },
+  stadt: stadtAnbinden,   // « Läuft », la fiche d'un Ablauf, les pastilles en route
 };

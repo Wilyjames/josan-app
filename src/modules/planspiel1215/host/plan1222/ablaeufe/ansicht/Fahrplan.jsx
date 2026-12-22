@@ -42,7 +42,7 @@ export function Trajekt({ modell, punkte, fristen, k }) {
   );
 }
 
-function Verbindungen({ m, modell, waehlen }) {
+export function Verbindungen({ m, modell, waehlen }) {
   const l = linksJe(m.links, modell.id), name = (id) => (m.modelle.find((x) => x.id === id) || {}).name || id;
   const knopf = (id, wenn) => <li key={id}><button type="button" className="pab-verweis" onClick={() => waehlen(id)}>{name(id)}</button>{wenn ? <small> {wenn}</small> : null}</li>;
   return (

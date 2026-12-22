@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 import teil from "../teil.js";
 import { ablaeufeAus, nachladen, szenenModell } from "../daten.js";
+import { pastillen } from "../pastillen.js";
 import { gesteFuer } from "../gesten.js";
 import { ereignisse } from "../ereignisse.js";
 import Kopf from "../ansicht/Kopf.jsx";
@@ -24,8 +25,8 @@ beforeEach(() => schalterLeserSetzen(() => ({ "zwilling:katalog_1204": "an", "ne
 afterEach(() => schalterLeserSetzen(null));
 
 describe("Eintrag im Register", () => {
-  it("vier Plätze, und Punkte nur an Orten, die das Bild kennt", async () => {
-    expect(Object.keys(teil.plaetze).sort()).toEqual(["abhaengigkeiten", "fiche", "kopf", "unter_kette"]);
+  it("kein Platz in einer neuen Szene, sondern die Stadt; Punkte nur an Orten, die es gibt", async () => {
+    expect(teil.plaetze).toBeUndefined(); expect(typeof teil.stadt).toBe("function");
     const m = teil.modell(kon(await appNeu()));
     expect(m.punkte.length).toBeGreaterThan(5);
     for (const p of m.punkte) { expect(p.an).toMatch(/^(g[1-7]|bed\.[a-z_]+)$/); expect(["gut", "achtung", "rot"]).toContain(p.zustand); expect(p.text).toBeTruthy(); }
@@ -74,6 +75,20 @@ describe("die Ansichten", () => {
     const app = await appNeu(), k = kon(app);
     for (const p of ablaeufeAus(k).punkte) { const h = html(Fiche, { ...k, wahl: `vorgang.${p.id}` }); expect(gesteFuer(p).text).toBeTruthy(); expect(h, p.id).toMatch(/<button/); expect(text(h)).toContain(p.traeger.text); }
     expect(html(Fiche, { ...k, wahl: "g3" })).toBe(""); expect(html(Fiche, { ...k, wahl: "abl.nachtrag" })).toContain("pab-fahrplan");
+  });
+});
+
+describe("Pastillen der Stadt", () => {
+  const hat = (o) => ["prof.einsatzleiter", "prof.disponentin"].includes(o);
+  it("nicht gelesen: die Stadt bleibt, wie sie ist", () => { const alt = { gelesen: true, zuege: [] }; expect(pastillen(alt, null, hat)).toBe(alt); expect(pastillen(null, [], hat)).toBe(null); });
+  it("Farbe und Wort kommen aus dem Modell; Lohn und unbekannte Häuser fehlen", async () => {
+    const P0 = ablaeufeAus(kon(await appNeu())).punkte, v7 = P0.find((p) => p.id === "v7"), v1 = { ...P0.find((p) => p.id === "v1") };
+    v1.schritt = { ...v1.schritt, profile: ["disponentin"] };
+    const alt = { gelesen: true, autopilot: true, zuege: [{ key: "v7", nr: 1, seit: "x", von: "einsatzleiter", nach: null, zustand: "eng", text: "überfällig", name: "Woche anlegen" }] };
+    const r = pastillen(alt, [v1, v7, { ...v7, id: "l", lohn: true }, { ...v7, id: "u", schritt: { ...v7.schritt, profile: ["nirgends"] } }], hat);
+    expect(r.autopilot).toBe(true);
+    expect(r.zuege.map((z) => [z.id, z.ort, z.zustand, z.text])).toEqual([["vorgang.v1", "prof.disponentin", "zb", "In Verzug"], ["vorgang.v7", "prof.einsatzleiter", "ok", "läuft"]]);
+    expect(r.zuege[1].seit).toBe("x");
   });
 });
 

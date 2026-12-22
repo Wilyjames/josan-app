@@ -12,6 +12,7 @@
 //                        "soll" "summe" "regler" "stell" "stoerung" "voraus" "beobachter"
 //                        zustand : "gut" | "achtung" | "rot" | "offen" | null (nicht gelesen) ; ziel : id ouvert au clic
 //              linien : [{ von, nach, text, art, gestrichelt }]             von / nach : les mêmes ids que `an`
+//    stadt:  (app) => { … }              se brancher dans la ville d'aujourd'hui (stadt.js) : panneaux, fiches, pastilles ; idempotent
 //    plaetze: { <place>: ComposantReact }  reçoit { k } ; React.lazy permis (Suspense et garde d'erreur posés par le socle)
 //              kopf         sous les 4 tuiles (canal d'alarme, ligne « Läuft gerade »)
 //              unter_kette  sous la scène, niveau Unternehmen

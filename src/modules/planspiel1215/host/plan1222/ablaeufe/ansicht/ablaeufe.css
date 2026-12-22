@@ -87,7 +87,10 @@
 
 :is(.pab-kopf-zeile>button,.pab-vorgang,.pab-wahl,.pab-zug,.pab-verweis):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:-.125rem}
 @media (hover:hover){:is(.pab-kopf-zeile>button,.pab-wahl):hover{background:var(--psd-hoch)}.pab-vorgang:hover .pab-name{text-decoration:underline;text-underline-offset:.2em}}
-@media (max-width:48rem){
+.pab-wurzel{container:pab/inline-size;margin-bottom:var(--psd-a5)}
+.pab-wurzel>*+*{margin-top:var(--psd-a5)}
+.pab-mehr>summary{display:flex;align-items:center;min-height:var(--psd-ziel);color:var(--psd-wahl);cursor:pointer}
+@container pab (max-width:44rem){
 .pab-kopf-zeile{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pab-kopf-zeile>button{padding:var(--psd-a2) var(--psd-a3)}
 .pab-kopf-zeile>button:nth-child(odd){border-inline-start:0}
