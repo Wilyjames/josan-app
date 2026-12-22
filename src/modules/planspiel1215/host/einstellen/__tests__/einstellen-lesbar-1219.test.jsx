@@ -58,6 +58,8 @@ const FRAGMENTE = [' import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js
 const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);"];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
 // C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : les fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
 const QUELLEN_1222 = Object.freeze([
+  [" import { lesungStadtAnlegen } from \"./plan1222/quellen/lesungStadt.js\";", ""],
+  [" lesungStadtAnlegen(app, { profil, laden, leser: LESER, nachladen: appDatenLaden });", ""],
   ["import { tor, quellenHaltenAnlegen, stammHalten } from \"./plan1222/quellen/anlegen.js\";", "import { tor } from \"../../zwillingRegler/leitstand/laden.js\";"],
   [" quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });", ""],
   ["await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "await baustellenNamenLesen();"],

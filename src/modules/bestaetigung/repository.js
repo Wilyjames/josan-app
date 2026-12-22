@@ -30,7 +30,7 @@ const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
   return d ? `${SCHICHT_TAGE[Number(tag)] || ""} ${dateLabel(d)}`.trim() : ""; };
 import { clean, gleicherName, schluesselKarteNormalisieren } from "../../lib/format.js";
-import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js"; import { appTorSetzen } from "../../modules/v2/kern/appTor.js";   /* C2 I161b (besoin C1) : la porte chargée, déposée comme RÉSULTAT pour la V2 */
+import { lesungVollstaendigAn } from "../../lib/lesungVollstaendig1222.js"; import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js"; import { appTorSetzen } from "../../modules/v2/kern/appTor.js";   /* C2 I161b (besoin C1) : la porte chargée, déposée comme RÉSULTAT pour la V2 */
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
@@ -1052,6 +1052,7 @@ const _rueckRepositoryRoh = {
     }
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
     await sSet(CONF2_KEY, neuConf2);
+    if (lesungVollstaendigAn()) { try { setBestaetigungsTor({ conf2: schluesselKarteNormalisieren(neuConf2) }); } catch { /* hors app */ } }   // C2-PLAN-QUELLEN 1222 : la porte voit ce que l'app vient d'écrire (sans cela : l'ancien « bestätigt » jusqu'à la prochaine lecture)
     await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
     // Changement de statut AUTOMATIQUE (vert → pendeln) : tracé comme tel.
     await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",

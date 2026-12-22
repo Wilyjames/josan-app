@@ -3,7 +3,7 @@
 //  ketteVoll, bedingungenMessen, sollJeGliederVoll, ausnahmen, profilSollAusGesamt, zustandKacheln — ici réunis en une
 //  fonction, plus la phrase du héros et l'âge de chaque exception (jamais inventé : sans date, rien).
 // ============================================================
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay } from "../../../lib/dates.js"; import { ohneHalbeNachweise } from "../../../lib/lesungVollstaendig1222.js";
 import { bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { zahlenAn } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 */
 import { katalogProfileFuerRegel } from "../stand.js";
@@ -16,11 +16,11 @@ import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { chiffresC1217An } 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
 /** Le Leitstand d'une période : null sans plan lu. */
-export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") {
-  if (!daten || !Array.isArray(daten.weeks)) return null;
+export function leitstandRechnen(datenRoh, faelle = [], heute, zeitraum = "woche") {
+  const daten = ohneHalbeNachweise(datenRoh);   /* C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet) */ if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = fensterFrei(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-  const v = chiffresV(ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie }));   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
+  if (!w.length && Array.isArray(daten.wochenGefallen) && daten.wochenGefallen.includes(fenster.montag)) return null; /* la semaine est tombée : « nicht gelesen », pas « 0 Std. » */  const v = chiffresV(ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie }));   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
   const q1 = q1Rechnen(daten, faelle, v, heute);
   const fq = q1 ? q1.faelle : faelle;
   // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
