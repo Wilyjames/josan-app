@@ -41,7 +41,9 @@ const KARTEN = {
   eigene_deckel: { "fix:selbst_eigene_1219": "an", "fix:selbst_stopp_deckel_1219": "an" },
   ohne_ensemble: { "zwilling:einheitlich_ensemble_1217": "aus" },
   ohne_schnell: { "zwilling:einheitlich_ensemble_1217": "aus", "zwilling:regler_schnell_1216": "aus" },
-  alles: { "concept:vernetzung_1217": "an", "vernetzung:schutz_regler_1217": "an", "fix:selbst_eigene_1219": "an", "fix:selbst_stopp_deckel_1219": "an", "zwilling:eingestellt_real_1221": "an" },
+  ohne_deckel: { "fix:autonomie_ohne_deckel_1221": "an" },   // P2 : AN en prod depuis le 21.12 (20261221950000)
+  ohne_deckel_ohne_autopilot_s5: { "fix:autonomie_ohne_deckel_1221": "an", "zwilling:stufe5_1213": "aus", "zwilling:autopilot_1214": "aus" },
+  alles: { "concept:vernetzung_1217": "an", "vernetzung:schutz_regler_1217": "an", "fix:selbst_eigene_1219": "an", "fix:selbst_stopp_deckel_1219": "an", "zwilling:eingestellt_real_1221": "an", "fix:autonomie_ohne_deckel_1221": "an" },
 };
 const RPCS = ["zwilling_selbststaendigkeit_lesen", "zwilling_autonomie_einheitlich"];
 
@@ -54,14 +56,14 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close(); });
 
 describe("perf:zwilling_satz_1221", () => {
-  it("① même sortie à l'octet, 8 cartes ; le satz = les trois fonctions ligne par ligne", async () => {
+  it("① même sortie à l'octet, 10 cartes ; le satz = les trois fonctions ligne par ligne", async () => {
     for (const [name, o] of Object.entries(KARTEN)) {
       await karte({ ...o, [NEU]: "aus" });
       const aus = {}; for (const r of RPCS) aus[r] = (await rpc(r)).r;
       await karte({ ...o, [NEU]: "an" });
       for (const r of RPCS) {
         const an = (await rpc(r)).r;
-        if (!(name === "ohne_autopilot" && r === "zwilling_selbststaendigkeit_lesen")) expect(aus[r], `${name} ${r}`).not.toMatch(/^fehler/);   // sans autopilote : 55000 des deux côtés
+        if (!(o["zwilling:autopilot_1214"] === "aus" && r === "zwilling_selbststaendigkeit_lesen")) expect(aus[r], `${name} ${r}`).not.toMatch(/^fehler/);   // sans autopilote : 55000 des deux côtés
         expect(an, `${name} ${r}`).toBe(aus[r]);
       }
       const diff = await q(`select count(*)::int n from public.zwilling_katalog k join public.zwilling_katalog_satz_1221() s on s.id = k.id
@@ -79,6 +81,24 @@ describe("perf:zwilling_satz_1221", () => {
     for (const r of RPCS) m[r] = { aus: await zeit({ [NEU]: "aus" }, r), an: await zeit({ [NEU]: "an" }, r) };
     if (process.env.C2_VITESSE_MESSUNG) fs.writeFileSync(process.env.C2_VITESSE_MESSUNG, J(m));
     for (const r of RPCS) expect(m[r].an, r).toBeLessThan(m[r].aus);
+  }, 900000);
+  it("④ 20261221950000 (ohne_deckel) : pose rejouée sans erreur, grenze sans plafond sous la clé ; inverse rejoué, corps d'avant", async () => {
+    const lies = (f) => __anwenden(() => fs.readFileSync(f, "utf8"));
+    const lohn = (await q("select k.id from public.zwilling_katalog k where k.modul = 'lohn' limit 1"))[0].id;
+    const grenze = async () => (await q("select public.zwilling_autonomie_grenze($1) g", [lohn]))[0].g;
+    await karte({ "fix:autonomie_ohne_deckel_1221": "an" });
+    await W.exec(lies("supabase/migrations/20261221950000_autonomie_ohne_deckel_1221.sql"));   // déjà posée par le monde : 2e passage
+    expect(await grenze()).toBeGreaterThanOrEqual(4);
+    await karte({ "fix:autonomie_ohne_deckel_1221": "aus" });
+    const mit = await grenze();
+    expect(mit).toBeLessThanOrEqual(2);
+    for (let i = 0; i < 2; i++) await W.exec(lies("supabase/rollback/20261221950000_autonomie_ohne_deckel_1221_inverse.sql"));
+    await karte({ "fix:autonomie_ohne_deckel_1221": "an" });
+    expect(await grenze()).toBe(mit);   // la clé n'a plus d'effet
+    expect((await q("select count(*)::int n from pg_proc where proname like '%\\_deckel\\_1221' or proname = 'autonomie_ohne_deckel_tx'"))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc where proname in ('geld_lexoffice_gewarnt_am', 'geld_lexoffice_freigabe_um', 'geld_lexoffice_auto_freigeben', 'geld_autopilot_heute')"))[0].n).toBe(4);
+    await W.exec(lies("supabase/migrations/20261221950000_autonomie_ohne_deckel_1221.sql"));   // et reposée
+    expect(await grenze()).toBeGreaterThanOrEqual(4);
   }, 900000);
   it("③ l'inverse : corps d'hier, fonctions neuves retirées", async () => {
     const korpus = (datei, kopf) => { const src = fs.readFileSync(datei, "utf8"); const i = src.indexOf(kopf); const a = src.indexOf("$$", i) + 2; return src.slice(a, src.indexOf("$$", a)); };
