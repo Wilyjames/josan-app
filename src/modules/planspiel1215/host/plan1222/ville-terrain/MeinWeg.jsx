@@ -14,6 +14,7 @@ import { antwortWartet } from "../../../../v2/ansicht/terrain/maEcht.js";
 import { rechnerLaden } from "./lesen.js";
 import { meineWege } from "./eingabe.js";
 import { WegKarte } from "./Weg.jsx";
+import { ZpErst, ZpAktion } from "../../../../zwillingRegler/premium/Teile.jsx";
 import { teilSetzen } from "../../../../zwillingMa/beiDir1222.js";
 
 class Sicher extends Component {
@@ -52,7 +53,9 @@ function Inhalt({ q, name, zeit, kette, tueren, gestern, liste, ein = null }) {
   if (ein) { const n = ein.naechste, w = !ein.bereit ? { ...wege.ich, naechste: null, bereit: false } : n ? { ...wege.ich, bereit: false, titel: wege.ich.bereit && kette.tag ? `Stand für ${kette.tag}` : wege.ich.titel, naechste: { verb: `${n.zahl ? `${n.zahl} ` : ""}${tt(n.verb)}`, sub: n.sub || "", halt: n.halt } } : wege.ich;
     return (
       <div data-anker="mein-weg" data-ein-stand={ein.anzahl} style={{ display: "grid", gap: "var(--sp-3, .75rem)" }}>
-        <WegKarte weg={w} kopf={tt("Du")} t={tt} mitNaechster={ein.bereit} knopf={n && n.tuer ? <button type="button" className="vt-knopf" data-haupt="" data-geste="mein-weg.naechste" onClick={n.tuer}>{tt(n.knopf || "Jetzt erledigen")}</button> : null} />
+        {!ein.bereit ? null : <ZpErst anker="mein-weg.naechste" ueber="Als Nächstes" titel={n ? `${n.zahl ? `${n.zahl} ` : ""}${tt(n.verb)}` : tt(ein.nichtGelesen.length ? "Nichts offen, soweit gelesen." : "Nichts zu tun")} grund={n ? n.sub || "" : ""}
+          knopf={n && n.tuer ? <ZpAktion onClick={n.tuer} data-geste="mein-weg.naechste">{tt(n.knopf || "Jetzt erledigen")}</ZpAktion> : null} />}
+        <WegKarte weg={w} kopf={tt("Du")} t={tt} mitNaechster={false} />
         {wege.sakra ? <WegKarte weg={wege.sakra} kopf={tt("Du")} t={tt} mitNaechster={false} /> : null}
         <details data-anker="mein-weg.text"><summary style={{ minHeight: "2.75rem", display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 700 }}>{tt("Als Text")}</summary>{liste}</details>
       </div>); }
