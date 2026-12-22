@@ -27,6 +27,7 @@ import { PULT_FEHLER } from "../../pupitre/regeln.js";
 export const PORTEN = Object.freeze({
   leser: REGLER_LESER, soll: null, selbst: null, regler: null, vertretungSetzen: null, netz: undefined,
   profilSetzen: async (a) => { const r = await sollZielePorten().profilSetzen(a); profilSollNeu(); return r; },
+  bedingungSetzen: (a) => sollZielePorten().bedingungSetzen(a),
   traegerSetzen, zeileSetzen,
   schwelleSetzen: (a) => stufe5Porten().setzen(a),
   schwelleAus: (a) => reglerPorten().autonomieSetzen(a),
@@ -62,6 +63,7 @@ export function wertPruefen(r, wert) {
 // ---------- une sorte → la fonction de l'app. `vorher` : le réglage relu juste avant ; `zurueck` : on remet sa valeur ----------
 const TUN = {
   soll: (r, w, o) => {
+    if (r.id.startsWith("soll.bedingung.")) return o.P.bedingungSetzen({ key: teil(r.id, 2), wert: w });
     const ziel = r.id.slice(5).replace(".", ":"), a = r.abgeleitet && r.abgeleitet.quelle !== "leitung" ? r.abgeleitet : null;
     const da = { profil: o.profil, rechte: o.rechte, porten: o.P.soll };
     if (w === null) return soll.ja({ ziel, geste: "zuruecksetzen" }, da);
@@ -85,12 +87,13 @@ const TUN = {
 };
 const NEIN = { soll: soll.neinText, frist: fristen.neinText, vertretung: vertretung.neinText, selbst: selbst.neinText, autonomie: autonomie.neinText, netz: netz.neinText,
   traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => PULT_FEHLER[r && r.code] || TEXT.nichtGespeichert };
+const BED_NEIN = "Für diese Bedingung gibt es noch keine Messung. Ohne Messung gibt es kein Ziel.";
 const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art](r) || TEXT.nichtGespeichert; } catch { return TEXT.nichtGespeichert; } };
 
 /** Relire la source du réglage, et le réglage tel qu'il est maintenant. */
 async function frisch(r, { quellen, profil, rechte, P, heute }) {
   // le Soll dérivé dépend du Verlauf des semaines : lu seulement si l'écran ne l'avait pas
-  const nur = r.art === "soll" && !(quellen && quellen.leitstand) ? [...QUELLE.soll, "leitstand"] : QUELLE[r.art];
+  const nur = r.art === "soll" && !r.id.startsWith("soll.bedingung.") && !(quellen && quellen.leitstand) ? [...QUELLE.soll, "leitstand"] : QUELLE[r.art];
   const q = await reglerLesen({ profil, heute, quellen, leser: P.leser, nur });
   if (q[QUELLE[r.art][0]] == null) return { q, r: null };
   // les droits : ceux de la relecture ; `rechte` ne peut qu'en RETIRER, jamais en ajouter
@@ -108,14 +111,14 @@ async function tun(art, r, wert, o) {
     const f = await frisch(r, { quellen: o.quellen, profil: o.profil, P: o.P, heute: o.heute });
     if (f.r && !f.r.heute.nichtGelesen && steht(f.r, r, wert)) return { a: {} };
   }
-  return { nein: nein(neinText(art, a), code) };
+  return { nein: nein(code === "23514" && r.id.startsWith("soll.bedingung.") ? BED_NEIN : neinText(art, a), code) };
 }
 /** Le réglage relu porte-t-il la valeur demandée ? (null = plus rien de réglé à cet endroit) */
 function steht(neu, alt, wert) {
   if (neu.art === "frist") return wert === null ? neu.frist.zeile === null && alt.frist.zeile !== null : !!neu.frist.zeile && gleich(neu.frist.zeile.wert, typeof wert === "object" ? wert.wert : wert);
   return wert !== null && gleich(neu.heute.wert, wert) && !gleich(alt.heute.wert, wert);
 }
-const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: QUELLE[r.art] }); } catch { return o.quellen; } };
+const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: [...QUELLE[r.art], "dossier"] }); } catch { return o.quellen; } };
 
 /**
  * « Übernehmen ». → { ok, text, beleg, quellen } ; `quellen` = les lectures à jour (l'écran reconstruit son catalogue avec).

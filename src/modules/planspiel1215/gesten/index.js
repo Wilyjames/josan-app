@@ -79,6 +79,7 @@ export function zuordnen(key) {
   if (/machbar/i.test(k)) return { grau: GRAU[1] };
   if (/lexoffice|autopilot\.domaene\.geld/i.test(k)) return { grau: GRAU[2] };
   if (k === "soll.glied.6") return { grau: GRAU[0] };   // Glied 6 : statut de la Freigabe, proche de la paie
+  if (soll.bedingungZiel(k)) return { geste: NACH_ID.get("soll") };   // C2-PLAN-REGLER 22.12. (fix:soll_bedingung_1222, AUS : null, comme hier)
   if (k === "soll.glied.1") return null;                  // Glied 1 : vient du contrat, rien à régler
   if (/^profil\.[a-z]+\.vertretung$/.test(k) || k === "profil.vertretung.alle_vorschlaege") return { geste: NACH_ID.get("vertretung") };
   if (/^frist\.(objektiv|schritt|relance|vorwarnung|veraltet)\./.test(k)) return { geste: NACH_ID.get("fristen") };   // REPRISE 15.12. (constat O10) : une Frist de la ville → le geste fristen

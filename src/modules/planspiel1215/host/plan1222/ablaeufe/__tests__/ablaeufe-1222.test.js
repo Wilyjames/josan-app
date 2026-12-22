@@ -76,7 +76,7 @@ describe("(2) jeder Vorgang ist ein Punkt auf seinem Schritt", () => {
     expect(z("v2")).toEqual(["gruen"]);
     expect(p(r, "v2").frist.text).toBe("Noch 1 Werktag (Frist 23.12.2026)");
     expect(z("v3")).toEqual(["rot", "wartet_mensch"]);
-    expect(p(r, "v3").frist.text).toMatch(/ab der Weitergabe \(3 Werktage\)/);
+    expect(p(r, "v3").motive[0].text).toMatch(/^Schritt \d+ ist fertig\. .+ muss an .+ weitergeben\.$/); expect(p(r, "v3").frist.text).toMatch(/ab der Weitergabe \(3 Werktage\)/);
     expect(z("v4")).toEqual(["rot", "wartet_mensch"]);
     expect(z("v5")).toEqual(["rot", "kein_traeger"]);
     expect(z("k1")).toEqual(["rot", "wartet_mensch"]);

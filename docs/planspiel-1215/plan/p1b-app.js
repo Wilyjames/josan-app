@@ -20,6 +20,8 @@
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
     [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
     [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  // PLAN 22.12 (planspiel:plan_konzept_1222, posé par l'hôte : PL_APP.plan1222) : le Chef dit « Regelkreis », « Soll », « Engpass » — ces mots restent ; AUS : traduits comme hier
+  const CHEF_WORT = VOKAB.map(([re]) => /Regelkreis|Soll|Engp/.test(re.source)), chefWorte = () => { const A = APP(); return !!A && A.plan1222 === true; };
   const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
   // KORREKTUR 16.12 (audit 4 §3.1) : les notes du chantier — chapitres de l'étude, numéros d'inventaire et de registre, « RPC »,
   // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
@@ -38,7 +40,7 @@
   }
   const wortSauber = (t) => {
     if (typeof t !== "string" || !t.trim()) return t;
-    const v = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    const chef = chefWorte(), v = VOKAB.reduce((x, [re, w], i) => (chef && CHEF_WORT[i] ? x : x.replace(re, w)), t);
     let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
     if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }
     if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
@@ -106,7 +108,7 @@
     const A = APP(); if (!A) return;
     // PLAN 1222 : l'étiquette vient de l'état commun (host/plan1222/bild/stadt.js) ; AUS : planStadt = null, rien ne change
     const P = PL.planStadt(), c = P && P.chips[id];
-    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; return; }
+    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; if (c.mein) I.mein = true; return; }
     const m = /^g(\d)$/.exec(id);
     if (m) {
       // VISUEL 1219 (audit 390) : une gare montrée SANS nom (vue lointaine, ou serrée par ses voisines) n'a que son numéro —
@@ -120,6 +122,8 @@
     }
     I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
     if (I.name) I.name = worte(I.name);
+    // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment ; clés AUS : A.villeModul absent → rien
+    if (I.name && typeof A.villeModul === "function") { const v = A.villeModul(id); if (v) I.zeilen.push([v.text, v.klasse]); }
     if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
   }
 
@@ -245,6 +249,9 @@
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'état commun (host/plan1222/stunde, app.stunde) — la plage de jours, le Ziel en heures avec
+  //  son origine, « noch nicht fällig », le temps mort. Clé AUS : app.stunde n'existe pas → null, la ville d'hier à l'octet.
+  PL.appStunde = () => { try { const A = APP(), s = A && A.stunde; return s && Array.isArray(s.glieder) && s.fenster ? s : null; } catch (e) { return null; } };
   // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille

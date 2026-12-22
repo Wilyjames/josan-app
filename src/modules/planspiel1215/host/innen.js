@@ -15,7 +15,7 @@
 //     Stammdaten ; jamais de paie, de motif d'absence, ni de ville pour un Mitarbeiter.
 //  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie — sauf, clé planspiel:innen_quellen_1218 AN, les lectures d'écran de innenQuellenJe.js à l'ouverture d'un intérieur.
 // ============================================================
-import { innenModellAn, INNEN_MODELL_DOMAENE } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INTERIEURS-3 1222
+import { innenModellAn, ohneGebaeude } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INTERIEURS-3 1222
 import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { innenKwAn } from "../lesen/innen/_kw.js"; import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";   // C2-NICHT-GELESEN P1 (fix:planspiel_innen_kw_1221 AUS : rien)
@@ -30,7 +30,9 @@ import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuel
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
 import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
 import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
-import { innenReal1220 } from "./innenReal1220.js";   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
+import { projekteZeichen } from "./innenSchichtIdentitaet1222.js";   // C2-LUECKEN-A 1222
+import { innenReal1220 } from "./innenReal1220.js";   import { innenHalten, innenGrundDazu, innenBereiche, innenGrundAn } from "./plan1222/innen/grund.js"; import { belegeDazu } from "./plan1222/belege/belege.js"; import { tagesberichteDazu } from "./plan1222/berichte/summe.js"; import { hinweiseImHaus } from "./plan1222/innen/haus.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222, AUS : la même chaîne, les mêmes objets)   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
+import { innenW2Modell1222 } from "./innenW2Modell1222.js";   // C2-PS-INNEN-W2 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien chargé)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -187,7 +189,8 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   if (x.dossiers && !x.dossiers.fehler) out.dossiers = x.dossiers;
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
-  if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) out.lnState = x.leitstand.lnState;   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
+  if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) { out.lnState = x.leitstand.lnState; if (istObj(x.leitstand.quellen) && Array.isArray(x.leitstand.quellen.diagnose)) out.diagnose = x.leitstand.quellen.diagnose; }   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
+  if (innenModellAn(an) && x.leitstand && Array.isArray(x.leitstand.projekte)) out.projekteZeichen = projekteZeichen(x.leitstand.projekte);   // C2-LUECKEN-A 1222 : quel projet réclame une Schicht (AUS : champ absent)
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
   const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
     projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
@@ -195,6 +198,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
   if (out.weeks) { try { const s = schichtenAusWeeks(out.weeks, { sperren: null, baustellen: out.baustellen || null, mitarbeiter: out.mitarbeiter || null }); if (Array.isArray(s)) out.schichten = s; } catch { /* nicht gelesen */ } }
+  if (innenGrundAn(an) && istObj(x.netzVerlauf) && !x.netzVerlauf.fehler) out.netzVerlauf = x.netzVerlauf;   // C2-PLAN-QUELLEN 1222 : déjà lu par la ville ; AUS : champ absent
   if (katalog1217An(an)) out.katalog1217 = true;   // D1b 1218 (planspiel:katalog_1217_1218) : les intérieurs et les profils lisent le 1217 ; AUS : champ absent
   return out;
 }
@@ -247,25 +251,24 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   const opt = { profil, heute, rechte, namen: namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
-  try { const qq = innenSignaleQuellen(e.domaene, await innenSperren1220(e.domaene, innenBauMaterial1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, await innenMeldungenDazu(e.domaene, quellen || innenQuellen(q || {}), { an, wer: meldungenWer }), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }), { rechte, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }), qq, { an, ma: opt.ma }); modell = await innenReal1220(e.domaene, e.ziel, modell, qq, { an, rechte, profil, heute, kw }); modell = await innenW1Modell1222(e, modell, qq, { an, rechte, profil, heute, kw, selbst: opt.selbst }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)   // + L4 P-INNEN-SPERREN (fix:planspiel_innen_sperren_1220) — fusion COORD2 + L5 P-INNEN-BAU-MATERIAL (fix:planspiel_innen_bau_material_1220)   // + P-INNEN-MELDUNGEN (fix:planspiel_innen_meldungen_1220), fusion prod e01dc77734
+  try { const qq = innenSignaleQuellen(e.domaene, await innenHalten(e.domaene, async () => innenSperren1220(e.domaene, innenBauMaterial1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, await innenMeldungenDazu(e.domaene, quellen || innenQuellen(q || {}), { an, wer: meldungenWer }), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }), { rechte, an }), { basis: quellen || innenQuellen(q || {}), rechte, profil, heute, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }), qq, { an, ma: opt.ma }); modell = innenGrundDazu(e.domaene, await innenReal1220(e.domaene, e.ziel, modell, qq, { an, rechte, profil, heute, kw }), qq, { an }); modell = await innenW1Modell1222(e, modell, qq, { an, rechte, profil, heute, kw, selbst: opt.selbst }); modell = await innenW2Modell1222(e, modell, qq, { rechte, profil, heute, kw, selbst: opt.selbst, an }); modell = tagesberichteDazu(e.domaene, belegeDazu(e.domaene, modell, qq, { an, ziel: e.ziel }), qq, { an, rechte }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)   // + L4 P-INNEN-SPERREN (fix:planspiel_innen_sperren_1220) — fusion COORD2 + L5 P-INNEN-BAU-MATERIAL (fix:planspiel_innen_bau_material_1220)   // + P-INNEN-MELDUNGEN (fix:planspiel_innen_meldungen_1220), fusion prod e01dc77734
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene }; if (modell.verweigert === true && innenKwAn() && !(istObj(modell.stand) && modell.stand.kw)) { const kwW = (typeof kw === "string" && kwGrenzen(kw) ? kwGrenzen(kw).kw : null) || (typeof heute === "string" && kwVon(heute)) || null; if (kwW) modell = { ...modell, stand: { ...(istObj(modell.stand) ? modell.stand : {}), kw: kwW } }; }   // C2-NICHT-GELESEN P1 : tiroir refusé — la KW de la semaine regardée (vraie), pas « nicht gelesen » ; aucun contenu
   // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221, AUS : le modèle d'hier) : un profil montre les OBJETS LUS de ses domaines
   // (les mêmes intérieurs, par ce même chemin, avec les droits de celui qui regarde), plus le tableau du catalogue
   if (e.domaene === "profil" && modell.verweigert !== true && bildQuellenAn(an) && Object.prototype.hasOwnProperty.call(PROFIL_DOMAENEN, e.ziel)) {
     const teile = [];
     for (const d of PROFIL_DOMAENEN[e.ziel]) {
-      let r = null; try { r = await innenLesen({ domaene: d }, { profil, heute, q, kw, quellen, an, module, tabelle, jeLaden, meldungenWer }); } catch { r = null; }
+      let r = null; try { r = await innenLesen({ domaene: d }, { profil, heute, q, kw, quellen, an: ohneGebaeude(an), module, tabelle, jeLaden, meldungenWer }); } catch { r = null; }
       teile.push({ domaene: d, r });
     }
-    modell = { ...modell, bild1221: profilBild1221(teile) };
+    modell = innenBereiche({ ...modell, bild1221: profilBild1221(teile) }, teile, { an });
   }
   // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
   modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an });
-  // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment dessiné, EN PLUS du modèle d'hier (que la vue garde
-  // sous « Alle bisherigen Angaben ») ; pas de bâtiment pour ce lieu ou lecture illisible → l'intérieur d'hier
+  // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment de l'Einsatzleitung, et pour chaque bâtiment son nom et
+  // ses voisins ; le modèle d'hier reste entier (la vue le garde sous « Alle bisherigen Angaben »). Lecture illisible : l'intérieur d'hier
   if (modell.verweigert !== true && innenModellAn(an)) {
-    let m; try { m = await (await import("./innenModell1222.js")).modell1222Lesen(e, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, ...(jeLaden === innenQuellenJe ? {} : { jeLaden }) }); } catch { m = null; }
-    if (m) return { art: "innen", domaene: INNEN_MODELL_DOMAENE, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: { ...modell, ...m } };
+    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, selbst: opt.selbst, offen: (d) => innenDomaeneAn(d, an), ...(jeLaden === innenQuellenJe ? {} : { jeLaden }), lesen: (d, an2 = an) => innenLesen(d, { profil, heute, q, kw, quellen, an: an2, module, tabelle, jeLaden, meldungenWer }), stadt: q }); } catch { /* l'intérieur d'hier */ }
   }
-  return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
+  return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: hinweiseImHaus(modell) };
 }

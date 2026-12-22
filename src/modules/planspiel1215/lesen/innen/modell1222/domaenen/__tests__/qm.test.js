@@ -6,7 +6,7 @@ const alles = { abweichungen: [], einweisungen: [], schulungen: [], unfaelle: []
 const NK = (id, status, fehlt, mehr = {}) => ({ id, titel: "Absperrung fehlt", baustelle: "Probebaustelle Nord", status, fehlt, schwere: "hoch", erfasstAm: "2026-12-15", massnahmen: [], alleGemeldet: false, ...mehr });
 const E = (id, datum, status, mehr = {}) => ({ id, baustelle: "Probebaustelle Nord", datum, von: "07:00", bis: "15:00", leute: 3, status, montag: "2026-12-21", kasten: 0, ...mehr });
 describe("QM : wird richtig gearbeitet, und ist jede Abweichung behoben?", () => {
-  it("sources absentes", () => leer(modell, ["Abweichungen", "Einweisungen", "Schulungen", "Unfälle", "Audit-Mappen"]));
+  it("sources absentes", () => leer(modell, ["Abweichungen", "Einweisungen", "Schulungen", "Unfälle", "Audit-Mappen", "Eingegangene Dateien"]));
   it("Einweisungen de la semaine : passée ou du jour sans Einweisung = bloqué, signature à part", () => {
     const m = vertrag(modell(ein({ ...alles, einweisungen: [E("e1", "2026-12-21", "zu_tun"), E("e2", "2026-12-23", "geplant"), E("e3", "2026-12-23", "unterschrift_ausstehend"), E("e4", "2026-12-24", "nachweis_erhalten"), E("e5", "2026-12-30", "zu_tun")] })));
     expect(m.objekte.map((o) => [o.id, o.zustand])).toEqual([["einweisung:e1", "blockiert"], ["einweisung:e2", "offen"], ["einweisung:e3", "offen"], ["einweisung:e4", "ok"]]);

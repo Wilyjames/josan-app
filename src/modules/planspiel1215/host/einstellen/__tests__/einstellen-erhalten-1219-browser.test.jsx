@@ -22,6 +22,11 @@ const APP_DATEN = "src/modules/planspiel1215/host/appDaten.jsx";
 // LISTE FERMÉE des compléments d'AUTRES lots posés depuis l'essai 1872d2782d dans appDaten.jsx : [aujourd'hui, avant, cause],
 // chacun trouvé EXACTEMENT 1 fois et retiré AVANT le compte (K-CONCEPT-LOTS, rouges K-TOUT-36 partie b, prod 10e8515737).
 const FREMD_APP_DATEN = Object.freeze([
+  ['teil && q.einstellenStamm ? q.einstellenStamm : await stammHalten("einstellenStamm", lesbarStammLesen);', 'await lesbarStammLesen();', "C2-PLAN-QUELLEN 1222 : les noms des fonctions relus après une panne (fix:planspiel_quellen_halten_1222)"],
+  ["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from \"./baustelleSicht1222.js\";   /* C2-KONZEPT-RECHTE P1 (§16.5) */", "import { neuMalen } from \"./neuMalen.js\";", "C2-KONZEPT-RECHTE P1"],
+  ["const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */", "const q = quellen || {};", "C2-KONZEPT-RECHTE P1"],
+  ["q.baustellenNamen = namenNachSicht(await stammHalten(\"baustellenNamen\", baustellenNamenLesen));", "q.baustellenNamen = await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "C2-KONZEPT-RECHTE P1"],
+  ["q.innenStamm = innenStammNachSicht(await stammHalten(\"innenStamm\", innenStammdatenLesen));", "q.innenStamm = await stammHalten(\"innenStamm\", innenStammdatenLesen);", "C2-KONZEPT-RECHTE P1"],
   [", ohneFakezahlenAn }", " }", "3adafd4851 fix:planspiel_keine_fakezahlen_1219"],
   [" import { ficheSaeubernPlanen } from \"./saeubernSpaet1219.js\";", "", "225123b4ff / 1ba839b791 perf:planspiel_saeubern_spaet_1219"],
   [" import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from \"./einstellen/lesbar1219.js\";", "", "97f0d08590 fix:planspiel_einstellen_lesbar_1219"],

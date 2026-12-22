@@ -15,7 +15,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
-import { REGEL_ANKER } from "../anker.js";
+import { REGEL_ANKER } from "../anker.js"; import GliedHerkunft from "../leitstand/GliedHerkunft.jsx"; import { parcoursAn } from "../../../lib/parcours1222.js";   // V2 §4.2 [T11] concept:v2_parcours_1222 (AUS : rien)
 import { verlusteJeGlied } from "../leitstand/kette.js"; import { ProjektFaden, fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
@@ -172,7 +172,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                 </li>
               );
             })}
-          </ol>
+          </ol>{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: "anderer Zeitraum" }).label} /> : null}
         </section> : null}
 
         <section className="zpl-karte zls-aus-karte" aria-label={tt("Ausnahmen")} data-anker="zwilling.leitstand.ausnahmen">

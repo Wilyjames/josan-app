@@ -4,6 +4,7 @@
 //  Pour SA file seulement : la file d'un profil ne dit rien des objectifs d'un autre (il paraîtrait « erreicht » à tort).
 //  Le texte des cas (il peut nommer une personne) ne sort pas : seul le texte général de la règle.
 // ============================================================
+import { startZeitraum } from "../../../../../lib/einFenster1222.js";
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { ketteVoll } from "../../../../zwillingRegler/leitstand/kette.js";
 import { profilZieleVoll } from "../../../../zwillingRegler/leitstand/ziele.js";
@@ -19,7 +20,7 @@ export function zieleDesProfils({ profil, daten = null, faelle = null, heute = "
   const kompass = { gelesen: !!alle, aufgaben: (alle || []).filter((f) => f && !f.nichtGemessen), stumm: (alle || []).filter((f) => f && f.nichtGemessen) };
   const d = daten && Array.isArray(daten.weeks) ? daten : null;
   const v = d ? ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr || null }) : null;
-  const w = d ? wocheQuelle(d, kompass.aufgaben, heute, "woche") : null;
+  const w = d ? wocheQuelle(d, kompass.aufgaben, heute, startZeitraum(heute)) : null;
   const verteilung = verteilungStand();
   const r = profilZieleVoll(profil, kompass, { heute, jetzt: jetzt.toISOString(), fristen: d ? d.fristen : null, quellen: d ? d.quellen || {} : {}, ...(messungAn() && d && d.messung ? { messung: d.messung } : {}),
     einsaetze: v ? v.einsaetze : [], katalogGibt: (regel) => !verteilung || katalogProfileFuerRegel(regel, verteilung) == null || katalogGibt(profil, regel, verteilung),

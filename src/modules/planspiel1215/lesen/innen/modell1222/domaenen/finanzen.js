@@ -2,10 +2,13 @@
 // Placement : le chemin du geld — d'abord les Baustellen qui perdent, puis de la prestation non facturée à l'argent reçu.
 // Les montants sont ceux du Rechnungsausgang et de l'écran « Kosten & Erlöse » ; ce que l'écran ne sait pas calculer reste « unbekannt ».
 // La paie n'est jamais nommée : un coût qui manque s'appelle « Kosten unvollständig ».
-import { txt, liste, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
+import { betragFuer } from "../../../../host/wirtschaftGeld1222.js";
+import { txt, liste, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
+  { id: "vertrag", name: "Vertrag und Verbrauch", raum: { name: "Vertragsraum", moebel: "besprechung" } },
   { id: "ohne_rechnung", name: "Rechnung fehlt", raum: { name: "Rechnungsbüro", moebel: "schreibtisch" } },
   { id: "offen", name: "Zahlung erwartet", raum: { name: "Posteingang", moebel: "postfach" } },
   { id: "ueberfaellig", name: "Zahlung überfällig", raum: { name: "Mahnbüro", moebel: "schalter" } },
@@ -16,7 +19,7 @@ export const STUFEN = Object.freeze([
 /** Le bâtiment suivant. */
 export const AUSGANG = Object.freeze({ name: "Statistik und Rechnung", domaene: "profil/statistiker" });
 /** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
-export const INHALT_ORT = Object.freeze([[/zahlungseingang/i, "offen"], [/[üu]berf[äa]llig|mahn/i, "ueberfaellig"], [/bezahlt/i, "bezahlt"], [/storn|gutschrift/i, "abgeschlossen"], [/erl[öo]s|statistik|zeitraum|defizit/i, "defizit"], [/./, "ohne_rechnung"]]);
+export const INHALT_ORT = Object.freeze([[/nachtrag|projekt|leistungsverz/i, "vertrag"], [/zahlungseingang/i, "offen"], [/[üu]berf[äa]llig|mahn/i, "ueberfaellig"], [/bezahlt/i, "bezahlt"], [/storn|gutschrift/i, "abgeschlossen"], [/erl[öo]s|statistik|zeitraum|defizit/i, "defizit"], [/./, "ohne_rechnung"]]);
 
 const istStorno = (r) => /^storn/i.test(txt(r.status));
 const istGutschrift = (r) => /gutschr|avoir|gut\.?\s|storno-?gut/i.test(txt(r.status)) || Number(r.netto) < 0 || Number(r.eingNetto) < 0 || Number(r.brutto) < 0;
@@ -63,17 +66,48 @@ export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   });
 }
 
+/** Les montants du jumeau économique : la règle de l'app (betraegeFuer). Les autres profils lisent l'état, les heures et les parts. */
+const prozent = (q) => (typeof q === "number" ? `${Math.round(q * 100)} %` : null);
+
+/** M.7 — un projet : contrat contre consommé, temps contre consommé, coûts contre recettes, et ce qu'une décision change. */
+export function wirtschaftObjekt(k, p) {
+  const v = p.vertrag || {}, e = (x) => euro(betragFuer(x, k.profil)), minus = p.urteil === "defizit" || p.urteil === "defizit_vermutet", ueber = v.stufe === "ueber", nt = p.nachtragOffen;
+  const n = nt ? nt.anzahl : 0, vor = v.prognoseUeber === true /* la prévision d'heures de l'écran Projekte (projektPremium.js#stundenStand) */, ohneWert = v.gesamt === 0;
+  const zustand = p.urteil === "defizit" || (ueber && !n) ? "blockiert" : minus || ueber || vor || p.erloesFehlt || p.kostenFehlen || ohneWert || p.geteilt ? "offen" : p.urteil === "kein_defizit" && v.quote != null ? "ok" : "ohne";
+  return objekt({
+    id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt", stufe: minus ? "defizit" : "vertrag", zustand,
+    grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn)].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
+      vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && "Kosten unvollständig"],
+    verantwortlich: zustand === "ok" ? null : minus ? "Geschäftsführung" : "Projektleitung", frist: isoTag(p.bis) || null, stunden: typeof v.stundenIst === "number" ? v.stundenIst : null, links: liste(p.baustellen).map((b) => k.bau(b)),
+    bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Voraussichtliche Stunden im Rahmen", v.prognose == null ? null : !(v.prognose > v.stundenSoll)),
+      bedingung("stunden", "Stunden im geplanten Rahmen", v.stundenSoll > 0 && v.stundenIst != null ? v.stundenIst <= v.stundenSoll : null), bedingung("rechnung", "Rechnung vorhanden", p.gebucht ? !p.erloesFehlt : null), bedingung("kosten", "Kosten vollständig", p.gebucht ? !p.kostenFehlen && !p.geteilt : null),
+      bedingung("ergebnis", "Ergebnis nicht im Minus", p.urteil === "kein_defizit" ? true : p.urteil === "defizit" ? "blockiert" : minus ? false : null)],
+    fuenf: { geplant: [e(v.lv) && `Leistungsverzeichnis ${e(v.lv)}`, v.gesamt > 0 && e(v.gesamt) && `Vertrag ${e(v.gesamt)}`, v.stundenSoll > 0 && `${stundenText(v.stundenSoll)} geplant`],
+      getan: [e(v.verbraucht) && `Verbraucht ${e(v.verbraucht)}`, typeof v.stundenIst === "number" && `${stundenText(v.stundenIst)} geleistet`, e(p.kosten) && `Kosten ${e(p.kosten)}${p.jahr ? ` (${p.jahr})` : ""}`, e(p.erloes) && `Erlös ${e(p.erloes)}${p.jahr ? ` (${p.jahr})` : ""}`],
+      beweise: p.gebucht ? ["Wochenplan, Rechnungen und Kosten", p.jahr].filter(Boolean).join(" ") : typeof v.stundenIst === "number" ? "Wochenplan" : null,
+      fehlt: [ueber && !n && "Nachtrag", n > 0 && (e(nt.betrag) ? `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}: der Vertrag wächst dann um ${e(nt.betrag)}` : `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}`), ohneWert && "Vertragswert", p.erloesFehlt && "Rechnung", p.kostenFehlen && "vollständige Kosten"].filter(Boolean) },
+    gesten: [minus && k.geste("defizit", "Defizit ansehen und entscheiden", "defizit"), ueber && !n && k.geste("nachtrag", "Nachtrag erfassen", "projekte", { bereich: "nachtrag" }), n > 0 && k.geste("entscheiden", "Nachtrag entscheiden", "projekte", { bereich: "nachtrag_entscheiden" }),
+      p.erloesFehlt && k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), zustand !== "ok" && k.geste("projekt", "Projekt öffnen", "projekte")],
+  });
+}
+const stundenText = (n) => `${String(Math.round(n * 10) / 10).replace(".", ",")} Std.`;
+
 export function modell(ein = {}) {
-  const k = kontext(ein);
+  const k = kontext(ein), W = k.lies("wirtschaft");
   const R = k.lies("rechnreg", "objekt"), E = k.lies("ergebnisse");
   if (R && !Array.isArray(R.rows)) k.fehlt("Rechnungsausgang");
   const vu = new Set();
   const rechnungen = liste(R && R.rows).filter((r) => r && txt(r.nr) && !vu.has(txt(r.nr)) && vu.add(txt(r.nr)));
   // ce qui est réglé : seulement la semaine montrée (facture ou échéance) ; ce qui est dû : toujours
   const inWoche = (r) => { const d = isoTag(r.datum), f = isoTag(r.faellig), w = k.woche; return !!w && [d, f].some((x) => x && x >= w.von && x <= w.bis); };
+  const nrWort = (v) => txt(v).toLowerCase().replace(/\s+/g, ""), nummern = new Set(rechnungen.map((r) => nrWort(r.nr))), B = quelle(k.q, "belege", "objekt");
+  const dateien = new Map(liste(B && B.zeilen).filter((z) => z && z.kategorie === "rechnung" && txt(z.schluessel)).map((z) => [nrWort(z.schluessel), z.datei === true || z.freigegeben === true]));
   const objekte = [
     ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
+    ...liste(W).filter((p) => txt(p.id)).map((p) => wirtschaftObjekt(k, p)),
     ...liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)),
-  ].filter(Boolean);
+    // la datei d'une Rechnung du registre est dite dans sa Rechnung ; une datei sans ligne au registre attend dans le Posteingang
+    ...belegObjekte(k, { neu: "offen", pruefung: "offen", fertig: "offen" }, { nimm: (z) => !R || !nummern.has(nrWort(z.schluessel)), mit: (z) => (R ? { ...z, luecke: "Steht nicht im Rechnungsausgang" } : z) }),
+  ].filter(Boolean).map((o) => (o.id.startsWith("rechnung:") && dateien.has(nrWort(o.id.slice(9))) ? { ...o, bedingungen: [...o.bedingungen, bedingung("datei", "Rechnungsdatei erhalten", dateien.get(nrWort(o.id.slice(9))))] } : o));
   return modellBauen(k, { frage: "Welches Geld fehlt noch, und wo verlieren wir?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

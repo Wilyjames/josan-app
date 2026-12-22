@@ -1,9 +1,8 @@
 // C2-PS-INTERIEURS-3 · la semaine INVENTÉE des bancs et des captures (KW 51/2026, « heute » = mercredi 16.12.2026). Aucun vrai nom,
 // aucune vraie plaque, aucun montant. Elle passe par le VRAI hôte (host/innenModellEinsatz1222.js) et par lib/woche.js#weekEinsaetze.
 import * as W from "../../../../../../lib/woche.js";
-import { sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
 import { dwKey } from "../../../../../durchfuehrung/logic.js";
-import { einsatzModellLesen } from "../../../../host/innenModellEinsatz1222.js";
+import { einsatzModellLesen, REGELN } from "../../../../host/innenModellEinsatz1222.js";
 
 export const HEUTE = "2026-12-16", KW = "2026-W51";
 export const NAMEN = { m1: "Anna Muster", m2: "Bert Beispiel", m3: "Carla Probe", m4: "Dario Demo", m5: "Eva Entwurf", m6: "Franz Fiktiv", m7: "Greta Vorlage", m8: "Hugo Modell", m9: "Ida Skizze", m10: "Jan Schablone", m11: "Kira Umriss" };
@@ -19,6 +18,11 @@ export const woche = () => ({ tag: "KW51", monday: "2026-12-14", blocks: [
   kasten("Strecke Beispielhausen", "06:00-14:30", { 2: ["m6"], 3: [], 4: ["m6", "m7"] }),
   kasten("Tunnel Probeberg", "08:00-16:00", { 0: ["m8"], 4: ["m8"], 5: ["m8"] }, { status: { 5: "Storniert" }, ohneAuftrag: true }),
 ] });
+/** Mardi : Einweisung faite à Musterstadt ; jeudi : vorgeschrieben et pas encore faite. */
+export const mitEinweisung = (w = woche()) => { w.blocks[0].days[0].z = { einweisung: { pflicht: true, status: "erfolgt" } }; w.blocks[2].days[2].z = { einweisung: { pflicht: true, status: "zu_tun" } }; return w; };
+/** La Freigabe des temps (statut seul) de lundi, et un projet dont le LV compte des heures : lundi appelé, mardi pas encore. */
+export const freigabe = async () => ({ ist: Object.fromEntries(W.weekEinsaetze(woche()).filter((e) => e.tag === 0 && e.block === 0).map((e) => [e.id, { st: "ok" }])),
+  projekte: [{ id: "p1", titel: "Bahnhof", nummer: "T-1", baustellen: ["Bahnhof Musterstadt"], lose: [{ positionen: [{ nr: "1", einheit: "h" }], abrufe: [{ datum: "2026-12-14", mengen: { 1: 16 } }] }] }] });
 const zu = (fahrzeugId, mitarbeiterId) => ({ id: `z${fahrzeugId}`, fahrzeugId, mitarbeiterId, von: "2026-11-01", bis: null });
 const belegt = (id, maId, von, bis) => ({ id, maId, name: NAMEN[maId], von, bis });
 
@@ -45,7 +49,7 @@ export function durchfuehrung() {
   return st;
 }
 /** Zusage : Franz (Do, Fr) et Greta (Fr) n'ont pas répondu ; tous les autres ont dit oui. */
-export const regeln = async () => ({ weekEinsaetze: W.weekEinsaetze, sollNormalisieren, bestaetigungsTorLesen: () => ({}), bestaetigungsStand: (e) => !((e.maId === "m7" || e.maId === "m6") && e.tag === 4) });
+export const regeln = async () => ({ ...await REGELN(), bestaetigungsTorLesen: () => ({}), bestaetigungsStand: (e) => !((e.maId === "m7" || e.maId === "m6") && e.tag === 4) });
 export async function modell({ basisWert = basis(), quellen = QUELLEN, profil = "einsatzleiter", rechte = RECHTE, heute = HEUTE, kw = null, sperren = [{ maId: "m5", datum: "2026-12-17" }, { maId: "m9", datum: "2026-12-16" }], ...o } = {}) {
   W.setDurchfuehrung(durchfuehrung());
   return einsatzModellLesen(basisWert, { profil, heute, kw, rechte, an: () => true, regeln, jeLaden: async (d, b) => ({ ...b, ...(quellen[d] || {}) }), sperrenLaden: async (d, b) => (sperren ? { ...b, sperren } : b), ...o });

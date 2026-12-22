@@ -35,11 +35,17 @@ export const UNIVERS_BILD_CSS = `
 .pu-bild .pu-fokus{fill:none;stroke:none}
 `;
 
+const QUELLEN_CSS = `.pu-bild .pu-quellen{padding:.5rem 1rem .75rem;font-size:var(--fs-sm,.8125rem);color:#DDEBF3}
+.pu-bild .pu-quellen summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:650}
+.pu-bild .pu-quellen summary::before{content:"▸";margin-right:.5rem}.pu-bild .pu-quellen[open] summary::before{content:"▾"}
+.pu-bild .pu-quellen summary:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.125rem}
+.pu-bild .pu-quellen ul{margin:0;padding:0 0 0 1.25rem;display:grid;gap:.375rem;line-height:1.45}`;   // C2-PLAN-QUELLEN 1222
+
 const f1 = (n) => (Math.round(n * 10) / 10).toString();
 const hash = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
 
 /** Un bâtiment isométrique (géométrie de quader, p3-karte.js) : empreinte en losange de demi-largeur w, hauteur h. */
-function Quader({ x, y, w, h, l = "#1F3D52", r = "#132A3B", t = "#2F5870", saat = 1, licht = 0.55, kante = null }) {
+export function Quader({ x, y, w, h, l = "#1F3D52", r = "#132A3B", t = "#2F5870", saat = 1, licht = 0.55, kante = null }) {
   const b = w / 2;
   const P1 = [x - w, y], P2 = [x, y + b], P3 = [x + w, y], P4 = [x, y - b];
   const fen = [];
@@ -215,6 +221,8 @@ export default function UniversBild({ modell, onWahl, nurBild = false }) {
       <style>{UNIVERS_BILD_CSS}</style>
       <Szene modell={modell} breit onWahl={onWahl} nurBild={nurBild} />
       <Szene modell={modell} breit={false} onWahl={onWahl} nurBild={nurBild} />
+      {Array.isArray(modell.belege1222) && <details className="pu-quellen"><style>{QUELLEN_CSS}</style><summary>{`Belege, Fotos und Dokumente (${modell.belege1222.length.toLocaleString("de-DE")})`}</summary><ul>{modell.belege1222.map((w) => <li key={w.id}><b>{w.name}</b>{`: ${w.zahlText}. ${w.satz}`}</li>)}</ul></details>}
+      {Array.isArray(modell.quellenTexte) && <details className="pu-quellen"><style>{QUELLEN_CSS}</style><summary>{`Hinweise zu den Daten (${modell.quellenTexte.length.toLocaleString("de-DE")})`}</summary><ul>{modell.quellenTexte.map((t) => <li key={t}>{t}</li>)}</ul></details>}
     </div>
   );
 }

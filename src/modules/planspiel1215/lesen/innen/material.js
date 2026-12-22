@@ -19,7 +19,7 @@
 //  Aucune adresse, aucune ville.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, baustellenIndex,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
@@ -78,6 +78,7 @@ function ausgabeZustand(b) {
 function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   const lagerRecht = darfInnen(rechte, LAGER_SICHTEN), psaRecht = darfInnen(rechte, ["psakleidung"]);
   const U = lagerRecht && istObj(q.uebersicht) && !istFehler(q.uebersicht) ? q.uebersicht : null;
@@ -110,9 +111,9 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     const niedrig = typeof bestand === "number" && typeof mindest === "number" && bestand < mindest;
     objekte.push({ id, art: "artikel", titel: txt(a.name) || "Artikel",
       zustand: niedrig ? "niedrig" : typeof bestand === "number" ? "vorhanden" : NICHT_GELESEN,
-      zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : NICHT_GELESEN,
+      zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : leer(bestand, a, "bestand"),
       stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN,
-      werte: { kategorie: txt(a.kategorie) || NICHT_GELESEN, bestand, mindest, einheit: txt(a.einheit) || NICHT_GELESEN },
+      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), bestand: leer(bestand, a, "bestand"), mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit") },
       innen: null });
     if (niedrig) unterMindest.push(id);
   }
@@ -128,7 +129,7 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     if (typ === "ausgabe") {
       const [z, zt] = ausgabeZustand(b);
       objekte.push({ id, art: "ausgabe", titel: "Ausgabe", zustand: z, zustandText: zt, stand: txt(b.ts || b.createdAt) || NICHT_GELESEN,
-        werte: { menge: zahl(b.menge), einheitNr: b.einheitNr == null ? NICHT_GELESEN : b.einheitNr }, innen: null });
+        werte: { menge: leer(zahl(b.menge), b, "menge"), einheitNr: leer(b.einheitNr, b, "einheitNr") }, innen: null });
       if (txt(b.artikelId)) links.push({ von: id, nach: `artikel:${txt(b.artikelId)}`, art: "artikel" });
       zuBaustelle(id, b.baustelle, "fuer_baustelle");
       zuMa(id, b.empfaengerId, "empfaenger", b.empfaenger);
@@ -137,7 +138,7 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     } else if (typ === "verlust" || typ === "schaden") {
       objekte.push({ id, art: typ, titel: typ === "verlust" ? "Verlust" : "Schaden", zustand: b.storniert ? "storniert" : typ === "verlust" ? "verloren" : "defekt",
         zustandText: b.storniert ? "storniert" : typ === "verlust" ? "verloren" : "defekt", stand: txt(b.ts || b.createdAt) || NICHT_GELESEN,
-        werte: { menge: zahl(b.menge), einheitNr: b.einheitNr == null ? NICHT_GELESEN : b.einheitNr }, innen: null });
+        werte: { menge: leer(zahl(b.menge), b, "menge"), einheitNr: leer(b.einheitNr, b, "einheitNr") }, innen: null });
       if (txt(b.artikelId)) links.push({ von: id, nach: `artikel:${txt(b.artikelId)}`, art: "artikel" });
       zuBaustelle(id, b.baustelle, "auf_baustelle");
       zuMa(id, b.empfaengerId, "traeger", b.empfaenger);
@@ -155,7 +156,7 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     if (!istObj(r) || !txt(r.id) || (!team && !sicht(r.maId))) continue;
     const id = `rueckgabe:${txt(r.id)}`, st = txt(r.status) || NICHT_GELESEN;
     objekte.push({ id, art: "rueckgabe", titel: "Rückgabe", zustand: st, zustandText: RUECKGABE_TEXT[st] || st,
-      stand: txt(r.createdAt) || NICHT_GELESEN, werte: { menge: zahl(r.menge), zustand: txt(r.zustand) || NICHT_GELESEN }, innen: null });
+      stand: txt(r.createdAt) || NICHT_GELESEN, werte: { menge: leer(zahl(r.menge), r, "menge"), zustand: leer(txt(r.zustand), r, "zustand") }, innen: null });
     if (txt(r.artikelId)) links.push({ von: id, nach: `artikel:${txt(r.artikelId)}`, art: "artikel" });
     zuBaustelle(id, r.baustelle, "von_baustelle");
     zuMa(id, r.maId, "zurueckgegeben_von", r.maName);
@@ -167,7 +168,7 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     const id = `nichterhalten:${txt(m.id || m.schluessel)}`;
     objekte.push({ id, art: "nichterhalten", titel: "Material nicht erhalten", zustand: m.zurueckgezogen ? "zurueckgezogen" : "gemeldet",
       zustandText: m.zurueckgezogen ? "zurückgezogen" : "gemeldet", stand: txt(m.zurueckAm || m.gemeldetAm) || NICHT_GELESEN,
-      werte: { datum: isoTag(m.datum) || NICHT_GELESEN, menge: zahl(m.menge) }, innen: null });
+      werte: { datum: leer(isoTag(m.datum), m, "datum"), menge: leer(zahl(m.menge), m, "menge") }, innen: null });
     if (txt(m.artikelId)) links.push({ von: id, nach: `artikel:${txt(m.artikelId)}`, art: "artikel" });
     zuBaustelle(id, m.baustelle, "auf_baustelle");
     if (!m.zurueckgezogen) { add("material_ablauf_verbrauch", id); add("d1_app_ma_material_nicht_erhalten", id); }
@@ -177,8 +178,8 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     if (!istObj(v) || !txt(v.id) || v.storniert || (!team && !sicht(v.maId))) continue;
     const id = `verbrauch:${txt(v.id)}`;
     objekte.push({ id, art: "verbrauch", titel: `Verbrauch${txt(v.name) ? ` · ${txt(v.name)}` : ""}`, zustand: "bestaetigt", zustandText: "bestätigt",
-      stand: txt(v.ts) || NICHT_GELESEN, werte: { menge: zahl(v.menge), einheit: txt(v.einheit) || NICHT_GELESEN,
-        tag: isoTag(v.schicht && v.schicht.tag) || NICHT_GELESEN }, innen: null });
+      stand: txt(v.ts) || NICHT_GELESEN, werte: { menge: leer(zahl(v.menge), v, "menge"), einheit: leer(txt(v.einheit), v, "einheit"),
+        tag: leer(isoTag(v.schicht && v.schicht.tag), v.schicht, "tag") }, innen: null });
     if (txt(v.artikelId)) links.push({ von: id, nach: `artikel:${txt(v.artikelId)}`, art: "artikel" });
     zuBaustelle(id, v.schicht && v.schicht.baustelle, "auf_baustelle");
   }
@@ -201,9 +202,9 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     if (g && typeof bestand === "number") psaGroessen[g] = g in psaGroessen ? psaGroessen[g] + bestand : bestand;
     objekte.push({ id, art: "psaartikel", titel: txt(a.name) || "PSA-Artikel",
       zustand: niedrig ? "niedrig" : typeof bestand === "number" ? "vorhanden" : NICHT_GELESEN,
-      zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : NICHT_GELESEN,
+      zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : leer(bestand, a, "bestand"),
       stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN,
-      werte: { kategorie: txt(a.kategorie) || NICHT_GELESEN, groesse: g || NICHT_GELESEN, bestand, mindest, einheit: txt(a.einheit) || NICHT_GELESEN,
+      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), groesse: leer(g, a, "groesse"), bestand: leer(bestand, a, "bestand"), mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit"),
         ausgaben: buchungen.length, ausgegebeneMenge: ausgegeben, zurueckgebucht: zurueck },
       innen: null });
     if (niedrig) add("d4_verwaltung_psa_bestand", id);
@@ -212,7 +213,7 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
     if (!istObj(b) || !txt(b.id) || b.geloescht) continue;
     const id = `psabestellung:${txt(b.id)}`, st = txt(b.status) || NICHT_GELESEN;
     objekte.push({ id, art: "psabestellung", titel: "PSA-Bestellung", zustand: st, zustandText: st,
-      stand: isoTag(b.datum) || NICHT_GELESEN, werte: { menge: zahl(b.menge), datum: isoTag(b.datum) || NICHT_GELESEN }, innen: null });
+      stand: isoTag(b.datum) || NICHT_GELESEN, werte: { menge: leer(zahl(b.menge), b, "menge"), datum: leer(isoTag(b.datum), b, "datum") }, innen: null });
     if (txt(b.artikelId)) links.push({ von: id, nach: `psaartikel:${txt(b.artikelId)}`, art: "artikel" });
     if (st === "bestellt" || st === "offen") add("d4_verwaltung_psa_bestand", id);
   }

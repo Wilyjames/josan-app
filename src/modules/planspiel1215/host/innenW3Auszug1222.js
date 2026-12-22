@@ -54,7 +54,7 @@ export function antraegeAuszug(roh) {
   return liste(roh.antraege).filter((a) => txt(a.id) && !a.geloescht && !PAIE_ANTRAG.test(txt(a.typ))).map((a) => {
     const r = istObj(a.schichtRef) ? a.schichtRef : null;
     return { id: txt(a.id), mitarbeiterId: txt(a.mitarbeiterId) || null, name: txt(a.name) || null, typ: txt(a.typ), status: txt(a.status), zielMitarbeiterId: txt(a.zielMitarbeiterId) || null, zielName: txt(a.zielName) || null,
-      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), einweisungBestaetigt: !!a.einweisungBestaetigt,
+      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
       schichtRef: r ? { weekTag: r.weekTag, block: r.block, tag: r.tag, pi: r.pi, datum: tag(r.datum) } : null };
   });
 }
@@ -80,9 +80,17 @@ export function ergebnisseAuszug(rent, rechnungen, { stufen, luecken, vollstaend
   return liste(rent.zeilen).filter((z) => txt(z.baustelle) && txt(z.baustelle) !== "—").map((z) => {
     const kostenFehlen = !!(z.lohnkostenFehlen || z.kosten == null), v = vollstaendigkeit({ luecken: luecken({ zeile: z, stufen: stufen({ zeile: z, forderungen }) }) });
     const u = urteil({ ergebnis: zahl(z.gewinn), vollstaendig: v }), minus = zahl(z.gewinn) != null && zahl(z.gewinn) < 0;
-    return { baustelle: txt(z.baustelle), monat, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen,
+    return { baustelle: txt(z.baustelle), monat, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen, sicher: v.darfDefizitHeissen === true && !kostenFehlen,
       urteil: u.urteil === "unbekannt" ? "unbekannt" : !minus ? (kostenFehlen ? "unbekannt" : "kein_defizit") : u.darfDefizitHeissen && !kostenFehlen ? "defizit" : "defizit_vermutet" };
   });
+}
+/** M.7 — le jumeau économique, par projet : les cartes de wirtschaftModell1222.js (aucun calcul ici), sous la forme que lit le domaine. */
+export function wirtschaftAuszug(bild) {
+  if (!istObj(bild) || !Array.isArray(bild.projekte)) return null;
+  const U = { defizit_bestaetigt: "defizit", defizit_vermutet: "defizit_vermutet", kein_defizit: "kein_defizit" }, J = bild.jahre || [], jahr = J.length > 1 ? `${J[0]} bis ${J[J.length - 1]}` : J[0] || null;
+  return bild.projekte.filter((k) => txt(k.projektId)).map((k) => ({ id: txt(k.projektId), titel: k.titel, baustellen: k.projektBaustellen, von: tag(k.zeitraum && k.zeitraum.von), bis: tag(k.zeitraum && k.zeitraum.bis), jahr, vertrag: k.vertrag, geteilt: k.geteilt.length > 0,
+    gebucht: J.length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && k.kosten.betrag == null,
+    nachtragOffen: k.nachtraege ? { anzahl: k.nachtraege.nOffen, betrag: k.nachtraege.offen > 0 ? k.nachtraege.offen : null } : null, urteil: (k.urteil && U[k.urteil.urteil]) || "unbekannt" }));
 }
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
 export function kostenOffenAuszug(roh) {
@@ -116,7 +124,7 @@ export function postAuszug(roh, ich, jetzt, H) {
   const adressen = (m) => [...(Array.isArray(m.to) ? m.to : []), ...(Array.isArray(m.toIds) ? m.toIds : []), ...(Array.isArray(m.cc) ? m.cc : [])].map(H.em).filter(Boolean);
   return liste(roh).filter((m) => txt(m.id) && m.zurueckgezogen !== true && !m.event && !m.poll && (H.istVon(m, ich) || adressen(m).some((x) => me.includes(x))) && H.sichtbarFuer(m, ich, jetzt)).map((m) => {
     const vonMir = H.istVon(m, ich), an = [...new Set((Array.isArray(m.to) ? m.to : []).map(H.em).filter(Boolean))], a = istObj(m.aufgabe) ? m.aufgabe : null;
-    return { id: txt(m.id), art: txt(m.art) || "nachricht", kollege: !vonMir ? H.absenderName(m) : an.length > 1 ? `${an.length} Kollegen` : H.nameAusEmail(an[0]) || "Kollege", ts: tag(m.ts), dringend: m.dringend === true, vonMir, gelesen: vonMir ? true : !H.istUngelesen(m, ich, jetzt),
+    return { id: txt(m.id), art: txt(m.art) || "nachricht", kollege: !vonMir ? H.absenderName(m) : an.length > 1 ? `${an.length} Kollegen` : H.nameAusEmail(an[0]) || "Kollege", ts: tag(m.ts), dringend: m.dringend === true, vonMir, gelesen: vonMir ? true : !H.istUngelesen(m, ich, jetzt), anhang: !!txt(m.dateiId),
       frage: txt(m.art) === "frage" ? { offen: !istObj(m.antwort) } : null,
       aufgabe: a ? { titel: txt(m.titel) || null, faellig: tag(m.faellig) || tag(a.faellig), erledigt: a.status === "erledigt", erledigtAm: tag(a.erledigtAm) } : null };
   });
@@ -145,5 +153,5 @@ export function projekteAuszug(roh, stand) {
 export function nachtraegeAuszug(roh, projekte) {
   if (!Array.isArray(roh)) return null;
   const namen = new Map((projekte || []).map((p) => [p.id, p.titel]));
-  return liste(roh).filter((n) => txt(n.id)).map((n) => ({ id: txt(n.id), projektId: txt(n.projektId) || null, projekt: namen.get(txt(n.projektId)) || null, betreff: txt(n.betreff) || null, betrag: zahl(n.betrag), status: txt(n.status), ts: tag(n.ts) || tag(n.createdAt) }));
+  return liste(roh).filter((n) => txt(n.id)).map((n) => ({ id: txt(n.id), projektId: txt(n.projektId) || null, projekt: namen.get(txt(n.projektId)) || null, betreff: txt(n.betreff) || null, betrag: zahl(n.betrag), status: txt(n.status), ts: tag(n.ts) || tag(n.createdAt), dateien: Array.isArray(n.dateien) ? n.dateien.filter(Boolean).length : 0 }));
 }

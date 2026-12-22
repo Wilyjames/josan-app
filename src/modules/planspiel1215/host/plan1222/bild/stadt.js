@@ -14,13 +14,16 @@ const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const GELB = "#FFB547", MINT = "#3FE0B0";   // les couleurs de la ville (p3-karte.js)
 const minus = (x) => `−${std(x)}`;
 
-function bahnhof(g) {
+function bahnhof(g, tage = null) {
   const m = g.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), Z = [];
-  if (ist == null) Z.push([`Ist ${NICHT}`, "z-leer"]);
+  const wartet = ist == null ? zahl(g.nichtErfasstStunden) : null;   // lu, mais aucune heure encore jugée : pas « nicht gelesen »
+  if (wartet) Z.push(["noch nicht erfasst", "z-leer"], [`${std(wartet)} warten`, "z-leise"]);
+  else if (ist == null) Z.push([`Ist ${NICHT}`, "z-leer"]);
   else Z.push([soll != null && !g.nochNichtFaellig ? `${m.geschaetzt ? "geschätzt " : ""}${F.format(ist)} von ${std(soll)}` : `${m.geschaetzt ? "geschätzt " : ""}${std(ist)}`, "z-wert"]);
   if (g.nochNichtFaellig) Z.push(["noch nicht fällig", "z-leise"]);
   if (verlust) Z.push([`${minus(verlust)} ${g.engpass ? "· hier hakt es" : "verloren"}`, g.engpass ? "z-rot" : "z-gelb"]);
   if (offen) Z.push([`${std(offen)} noch offen`, "z-leise"]);
+  if (ist != null && tage) Z.push([tage, "z-leise"]);
   if (g.nr === 6) Z.push(["Lohn · nur sichtbar", "z-leer"]);
   return { name: g.label, zeilen: Z, kurz: verlust ? minus(verlust) : ist != null ? std(ist) : "", art: g.engpass ? "eng" : verlust ? "rot" : ist != null ? "wert" : "" };
 }
@@ -34,13 +37,13 @@ function bruecke(b) {
   return { name: b.label, zeilen: [["frei", "z-ok"]], kurz: "", art: "" };
 }
 
-const ERSETZT = ["Ist", "Ziel", "Fehlt hier"];
+const ERSETZT = ["Ist", "Ziel", "Fehlt hier", "Offen", "Stunden"];
 /** Les lignes de la fiche : Ziel avec son origine, Gemessen avec sa source et son heure, Abstand ; puis ce qui se perd et pourquoi. */
 function ficheVon(x, zeilen) {
   const m = x.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), ab = zahl(m.abstandStunden) ?? zahl(m.abstand), zeit = uhr(m.istZeit);
   return { ersetzt: ERSETZT, zeilen, kreis: {
     ziel: x.nochNichtFaellig ? "noch nicht fällig" : soll == null ? "noch keins eingestellt" : `${wert(soll, m.einheit)}${m.sollHerkunft && m.sollHerkunft.text ? ` · ${m.sollHerkunft.text}` : ""}`,
-    gemessen: ist == null ? `${NICHT}${m.nichtGelesen ? ` (${m.nichtGelesen})` : ""}` : `${m.geschaetzt ? "geschätzt " : ""}${wert(ist, m.einheit)}${m.istQuelle ? ` · ${m.istQuelle}` : ""}${zeit ? ` · ${zeit} Uhr` : ""}`,
+    gemessen: ist == null && zahl(x.nichtErfasstStunden) ? `noch nicht erfasst · ${std(x.nichtErfasstStunden)} warten` : ist == null ? `${NICHT}${m.nichtGelesen ? ` (${m.nichtGelesen})` : ""}` : `${m.geschaetzt ? "geschätzt " : ""}${wert(ist, m.einheit)}${m.istQuelle ? ` · ${m.istQuelle}` : ""}${zeit ? ` · ${zeit} Uhr` : ""}`,
     abstand: ab == null ? null : ab > 0 ? `${wert(ab, m.einheit)} ${soll === 0 ? "zu viel" : "fehlen"}` : "keiner" } };
 }
 
@@ -51,12 +54,20 @@ export function ergebnisVon(glieder) {
 }
 
 /** La ville vue par l'état commun ; `stand` null (pas encore lu) → null : la ville garde ses étiquettes d'hier. */
+const WIRD = "wird gelesen";
+const inWorten = (x) => (typeof x === "string" ? x.replaceAll(NICHT, WIRD) : Array.isArray(x) ? x.map(inWorten) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, inWorten(v)])) : x);
+/** Une entrée est encore en route : ses « nicht gelesen » deviennent « wird gelesen » (plan ou confirmations : la chaîne et les ponts ; la file : les ponts). */
 export function stadtModell(stand) {
+  const M = stadtBauen(stand), l = (stand && stand.wirdGelesen) || []; if (!M || !l.length) return M;
+  const alle = l.some((x) => x !== "Offene Fälle"), nimm = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^bed\./.test(k) || (alle && /^g\d$|^zw\.tuerme$|^org\.sinne$/.test(k)) ? inWorten(v) : v]));
+  return { ...M, chips: nimm(M.chips), fiche: nimm(M.fiche) };
+}
+function stadtBauen(stand) {
   if (!stand) return null;
   const M = szeneModell(stand), S = stand.summe || {}, Z = stand.zwilling || {}, E = ergebnisVon(M.glieder), chips = {}, bed = {}, fiche = {};
   for (const g of M.glieder) {
     const verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), ursachen = g.engpass && stand.engpass ? stand.engpass.ursachen : null;
-    chips[g.id] = bahnhof(g);
+    chips[g.id] = bahnhof(g, stand.fenster ? stand.fenster.text : null);
     fiche[g.id] = ficheVon(g, [["Hier verloren", verlust == null ? NICHT : verlust ? std(verlust) : "nichts"], ...(offen ? [["Noch offen", std(offen)]] : []), ...(g.engpass ? [["Hier hakt es", (stand.engpass && stand.engpass.satz) || "die größte Lücke der Woche"]] : []),
       ...(ursachen || []).map((u) => ["Grund", `${u.text}${zahl(u.stunden) ? ` · ${std(u.stunden)}` : ""}`])]);
   }

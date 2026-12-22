@@ -30,6 +30,7 @@ export function planMontieren(app, dok = document) {
     } });
   }
   pl.setAttribute("data-plan1222", "");
+  const tor = pl.closest(".ps1215-tor"); if (tor) tor.setAttribute("data-plan1222", "");   // l'en-tête de la porte (stil.js), sans :has()
   if (!dok.getElementById("ps1222-plan")) { const s = dok.createElement("style"); s.id = "ps1222-plan"; s.textContent = STIL; dok.head.appendChild(s); }
   lesungBeobachten(app);
   if (AB) AB(); AB = beiLesung(neuMalen);

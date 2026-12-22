@@ -28,7 +28,7 @@ function Profile({ k, m }) {
       </div>
       <Liste name="Die 15 Profile">
         {kreise.map((x) => <Zeile key={x.profil} data-profil={x.profil} zustand={farbeVon(x.zustand)} name={x.name} wert={x.verlust == null ? NICHT_GELESEN : stdText(x.verlust)}
-          neben={<>{x.haeltText}{" · "}{x.ist.nichtGelesen ? (x.zustand === "nicht_gelesen" ? `Stand ${NICHT_GELESEN}` : x.zieleText) : `Soll ${x.soll.text} · Ist ${x.ist.text}${x.unterwegs ? ` · ${stdText(x.unterwegs)} unterwegs` : ""}${x.abstand == null ? "" : ` · ${x.abstandText}`}`}{x.verlust > 0 ? ` · ${x.gewicht.text}` : ""}</>}
+          neben={<>{x.haeltText}{x.ist.nichtGelesen ? (x.zustand === "nicht_gelesen" || !x.zieleText ? "" : ` · ${x.zieleText}`) : ` · Soll ${x.soll.text} · Ist ${x.ist.text}${x.unterwegs ? ` · ${stdText(x.unterwegs)} unterwegs` : ""}${x.abstand == null ? "" : ` · ${x.abstandText}`}`}{x.verlust > 0 ? ` · ${x.gewicht.text}` : ""}</>}
           onClick={() => k.zoomen("profil", x.profil)} />)}
       </Liste>
       {summe && summe.rest ? <Fuss>Ohne Profil: {stdText(summe.rest)}{summe.gruende.length ? ` (${summe.gruende.map((g) => `${g.text} ${stdText(g.stunden)}`).join(", ")})` : ""}</Fuss> : null}
@@ -100,7 +100,7 @@ function Last({ k, m, s }) {
           <ul className="psd-liste p22b-last" aria-label="Last je Profil">
             {PROFILE.map((p) => { const x = last[p], fehlt = weg.includes(p);
               const text = x.stand === "abwesend" ? `${zeilenText(x.abgegeben)} bei ${nameVon(x.an)}` : x.stand === "ohne_vertretung" ? "fehlt, keine Vertretung: die Zeilen bleiben liegen" : x.uebernommen ? `davon ${zahlText(x.uebernommen)} übernommen von ${x.von.map(nameVon).join(", ")}` : x.stand === "unbekannt" ? `Anwesenheit ${NICHT_GELESEN}` : x.von.length ? `vertritt ${x.von.map(nameVon).join(", ")}, keine Zeile mehr` : "da";
-              return <li key={p}><button type="button" className="psd-zeile" data-last={p} aria-pressed={fehlt} disabled={x.stand === "unbekannt"} onClick={() => { abwesendUmschalten(p); neu(); }}>
+              return <li key={p}><button type="button" className="psd-zeile" data-last={p} aria-pressed={fehlt} disabled={x.stand === "unbekannt"} title={x.stand === "unbekannt" ? "Die Anwesenheit dieses Profils ist nicht gelesen." : ""} onClick={() => { abwesendUmschalten(p); neu(); }}>
                 <span className="psd-zeile-text"><span className="psd-zeile-name">{x.name}{fehlt ? <> <Etikett zustand="probe">gespielt: fehlt</Etikett></> : null}</span><span className="psd-zeile-neben">{text}</span>
                   <span className="p22b-balken" aria-hidden="true"><i style={{ "--w": (x.heute - x.uebernommen) / max }} /><b style={{ "--w": x.uebernommen / max }} /></span></span>
                 <span className="psd-zeile-wert">{zahlText(x.heute)}</span></button></li>; })}

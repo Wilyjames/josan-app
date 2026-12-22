@@ -55,3 +55,7 @@ export const BED_ZIEL = Object.freeze({
   person_regel: "Weniger Ausfälle wegen fehlender Nachweise", einweisung: "Jeder ist rechtzeitig eingewiesen", fahrzeug: "Fahrzeug und Fahrer immer bereit",
   fahrt: "Jeder hat eine Fahrt", unterkunft: "Jeder hat eine Unterkunft", material: "Material rechtzeitig da", kraftstoff: "Tankbelege schneller geprüft", system: "Zugänge und Daten in Ordnung",
 });
+export const BED_NAME = Object.freeze({
+  person_regel: "gültige Nachweise", einweisung: "alle eingewiesen", fahrzeug: "Fahrzeug und Fahrer", fahrt: "Fahrt für alle", unterkunft: "Unterkunft für alle",
+  material: "Material bereit", kraftstoff: "Tankbelege geprüft", system: "Zugänge in Ordnung",
+});
