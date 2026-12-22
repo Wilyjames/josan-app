@@ -71,7 +71,7 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
-    ohneProjekte: ohneProjekte === true,
+    ohneProjekte: ohneProjekte === true, lohnFrei: !!(pult && pult.lohn && Array.isArray(pult.lohn.ablaeufe) && pult.lohn.ablaeufe.some((a) => a && a.paie === false)),   // fix:autonomie_ohne_deckel_1221 AN : Abläufe de paie réglables un par un → plus de « Lohn bleibt manuell »
     einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
@@ -88,17 +88,17 @@ function rueckPlanRest(letzte, zurueck) {
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
   if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
-  const busy = !!r.laeuft;
+  const busy = !!r.laeuft, lohnFrei = r.lohnFrei === true, allesTitel = r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)";   // « … auf Maximum » ne parcourt que les 10 domaines : Lohn reste à part, même clé AN
   const bereichRegelbar = gruppe && BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot);
   return (
     <div className="pp-regeln" data-anker="planspiel-pupitre.regeln" role="group" aria-label={tt("Einstellen")}>
       <h4>{tt("Einstellen")}</h4>
-      <p className="pp-unter">{tt("Jede Änderung braucht einen Grund und lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
+      <p className="pp-unter">{tt(lohnFrei ? "Jede Änderung braucht einen Grund und lässt sich rückgängig machen." : "Jede Änderung braucht einen Grund und lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
       <div className="pp-zeile2">
         <input className="pp-grund" type="text" value={r.grund} maxLength={300} onChange={(e) => r.setGrund(e.target.value)} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
       <div className="pp-zeile2">
-        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)"))}>{tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)")}</button>
+        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(allesTitel))}>{tt(allesTitel)}</button>
         {gruppe && !(r.einzeln && gruppe.id === PROJEKTE_DOMAENE) ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
         {r.letzte ? <button type="button" className="pp-knopf" data-geste="pupitre-rueckgaengig" disabled={busy} onClick={r.rueckgaengig}>{`${tt("Rückgängig")} (${r.letzte.gemacht.length})`}</button> : null}
       </div>

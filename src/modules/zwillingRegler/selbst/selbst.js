@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn, autopilotNachReglung } from "../../../lib/autopilot/autopilot.js"; import { leserAn } from "../../../lib/vernetzung/leser.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import { automatikAlleAn, heuteAlleLesen } from "../../../lib/hotfixAutomatikAlle1216.js"; import { selbstRueckVersionAn } from "../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
+import { autopilotMeisterAn, autopilotNachReglung } from "../../../lib/autopilot/autopilot.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { leserAn } from "../../../lib/vernetzung/leser.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import { automatikAlleAn, heuteAlleLesen } from "../../../lib/hotfixAutomatikAlle1216.js"; import { selbstRueckVersionAn } from "../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -38,6 +38,17 @@ export const SELBST_TEXT = Object.freeze({
   gespeichert: "Eingestellt.",
   nurGf: "Nur die Geschäftsführung stellt das ein.",
 });
+
+// fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-4, point 8, 22.12) : AN → Lohn n'est plus « immer Stufe 1 » : il suit
+// « für alle Bereiche » ou son Bereich « lohn » (accepté par zwilling_selbststaendigkeit_setzen sous la même clé, migration 20261221090000).
+// AUS : textes et liste d'hier, à l'octet.
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+export const selbstOhneDeckelAn = () => { try { return schalterAn(OHNE_DECKEL_SCHLUESSEL) === true; } catch { return false; } };
+export const SELBST_TEXT_OHNE_DECKEL = Object.freeze({ satz: "Ein Schritt genügt: wähle die Stufe und sag Ja.", lohnFest: "wie überall, oder im eigenen Bereich" });
+/** Les bereiche réglables : clé AN → Lohn en plus. */
+export const selbstBereiche = () => (selbstOhneDeckelAn() ? { ...SELBST_BEREICHE, lohn: "Lohn" } : SELBST_BEREICHE);
+/** Les textes de la page : clé AN → satz et lohnFest sans « immer Stufe 1 ». */
+export const selbstText = () => (selbstOhneDeckelAn() ? { ...SELBST_TEXT, ...SELBST_TEXT_OHNE_DECKEL } : SELBST_TEXT);
 
 const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeilen: "einzeln eingestellte Zeilen", bereich: "Bereiche", stufe: "deine Stufe" };
 
