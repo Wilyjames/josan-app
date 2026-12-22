@@ -312,7 +312,14 @@ export function schichtObjekt(K, s, { stufe = null, name = null } = {}) {
   const zeit = `${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}`, tot = s.storniert || s.ausfall;
   const leer = s.sollFehlt.reduce((n, f) => n + f.fehlt, 0) || (s.personen.length ? 0 : 1);
   return { id: s.id, art: "schicht", name: name || s.baustelle, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links, unter: `${datum(s.datum)}, ${zeit}${s.spur ? `, ${s.spur}` : ""}`, kurz: `${tagKurz(s)} · ${tot ? (s.storniert ? "storniert" : "Ausfall") : kurzVon(u.bedingungen, u.zustand, { vorbei: s.vorbei, sonst: s.von || "Zeit fehlt" })}`,
-    bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }) };
+    bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }), ersatz: tot || s.vorbei ? null : ersatzVon(u, s) };
+}
+/** Ce qu'il faut pour chercher un remplaçant : qui manque, ce que chacun a répondu ; `frei` : laissé au lieu qui connaît tout le monde (wochenplan.js). */
+const ANTWORT = { bestaetigt: ["ok", "zugesagt"], abgelehnt: ["blockiert", "abgelehnt"], geaendert: ["offen", "nach einer Änderung neu zu bestätigen"] };
+function ersatzVon(u, s) {
+  const B = new Map(u.bedingungen.map((b) => [b.id, b.zustand]));
+  return { fuer: s.personen.filter((p) => p.abwesend === true || p.doppelt || p.bestaetigt === "abgelehnt").map((p) => p.maId).filter(Boolean), noetig: ["besetzt", "anwesend", "doppelt"].some((k) => B.get(k) === "blockiert") || s.personen.some((p) => p.bestaetigt === "abgelehnt"), frei: null,
+    antworten: s.personen.map((p) => { const [zustand, text] = p.abwesend === true ? ["blockiert", "abwesend"] : ANTWORT[p.bestaetigt] || (p.bestaetigt == null ? ["ohne", NG] : ["offen", "noch keine Antwort"]); return { id: p.maId ? `mitarbeiter:${p.maId}` : null, name: p.anzeige, zustand, text }; }) };
 }
 
 export const RANG = Object.freeze({ blockiert: 0, offen: 1, ohne: 2, ok: 3 });

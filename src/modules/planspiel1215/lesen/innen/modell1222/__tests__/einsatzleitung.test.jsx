@@ -131,9 +131,9 @@ describe("le contrat et le plan du bâtiment", () => {
   });
   it("les pièces se suivent sans se couper ; ce qui est bloqué est devant la porte fermée ; le trop-plein est un groupe compté", async () => {
     const R = raeumeVon(einsatzleitungModell(await modell())), P = grundriss(R);
-    P.raeume.forEach((r, i) => { expect(r.x1).toBeGreaterThan(r.x0); if (i) expect(r.x0).toBeGreaterThan(P.raeume[i - 1].x1); expect(r.sichtbar.length + (r.gruppe ? r.gruppe.objekte.length : 0)).toBe(r.objekte.length); expect(r.sichtbar.length + (r.gruppe ? 1 : 0)).toBeLessThanOrEqual(HOECHSTENS);
+    P.raeume.forEach((r, i) => { expect(r.x1).toBeGreaterThan(r.x0); if (i) expect(r.x0).toBeGreaterThan(P.raeume[i - 1].x1); expect(r.sichtbar.length + r.gruppen.reduce((n, g) => n + g.objekte.length, 0)).toBe(r.objekte.length); expect(r.sichtbar.length + r.gruppen.length).toBeLessThanOrEqual(HOECHSTENS + 2);
       const z = r.sichtbar.filter((s) => s.o.zustand === "blockiert"), n = r.sichtbar.filter((s) => s.o.zustand !== "blockiert"); expect(r.zu).toBe(z.length > 0); if (z.length && n.length) expect(Math.max(...z.map((s) => s.x))).toBeGreaterThanOrEqual(Math.max(...n.map((s) => s.x))); });
-    const G = grundriss(R, "bereitstellung").raeume.find((r) => r.id === "bereitstellung"); expect(G.gruppe).toBeNull(); expect(G.sichtbar).toHaveLength(8);
+    const G = grundriss(R, "bereitstellung").raeume.find((r) => r.id === "bereitstellung"); expect(G.gruppen).toEqual([]); expect(G.sichtbar).toHaveLength(8);
   });
   it("les places : deux étiquettes voisines ont toujours leur largeur ou leur hauteur, quel que soit le nombre", () => {
     for (const n of [1, 2, 3, 4, 9, 40]) {
@@ -154,7 +154,7 @@ describe("le contrat et le plan du bâtiment", () => {
 describe("la vue", () => {
   it("six pièces nommées dans l'ordre, l'entrée, la sortie, la question et sa réponse ; ni liste ni tableau", async () => {
     const h = html(await modell()), t = wort(h), stellen = STUFEN.map((s) => t.indexOf(` ${s.name} `));
-    for (const x of ["Steht die Woche?", "3 von 13 Schichten kommen nicht weiter", "Eingang, kommt aus Projekte", "Ausgang, weiter zu Berichte und Nachweise", "Do · Person abwesend", "TÜV abgelaufen", "Zum ersten Halt", "+ 5 weitere"]) expect(t).toContain(x);
+    for (const x of ["Steht die Woche?", "3 von 13 Schichten kommen nicht weiter", "Eingang, kommt aus Projekte", "Ausgang, weiter zu Berichte und Nachweise", "Do · Person abwesend", "TÜV abgelaufen", "Zum ersten Halt", "+ 3 Fahrzeuge", "Tür zu: Do · Person abwesend", "öffnet: Einsatzleitung", "öffnet: Fuhrpark"]) expect(t).toContain(x);
     expect([...stellen].sort((a, b) => a - b)).toEqual(stellen); expect(stellen[0]).toBeGreaterThan(0);
     expect(h).not.toMatch(/<(table|select|ul)\b/); expect(t.match(/Stadt › Einsatzleitung/g)).toHaveLength(1);
   });

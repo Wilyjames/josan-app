@@ -6,6 +6,7 @@
 //  dans la pièce Besetzung, les véhicules et les logements sont dans la pièce Bereitstellung.
 // ============================================================
 import { ficheVon, NG } from "./einsatzWoche.js";
+import { nichtGelesenText } from "./_vertrag.js";
 
 export const FRAGE = "Steht die Woche?";
 export const STUFEN = Object.freeze([
@@ -30,6 +31,16 @@ export function stufeVon(s) {
 const ZUSTAND = { blockiert: "blockiert", offen: "offen", bereit: "ok", storniert: "ohne" };
 const BED = { ja: "ok", offen: "offen", fehlt: "blockiert", kein: "ohne", ng: "ohne" };
 
+/** Ce qu'il faut pour chercher un remplaçant : qui manque, ce que chacun a répondu, qui est libre ce jour-là d'après le plan. */
+const ANTWORT = { true: ["ok", "zugesagt"], false: ["offen", "noch keine Antwort"] };
+export function ersatzVon(M, s) {
+  const je = new Map(M.personen.map((p) => [p.id, p])), std = (p) => Math.round(p.schichten.reduce((n, x) => n + ((M.schichten.find((y) => y.id === x) || {}).netto || 0), 0) * 10) / 10;   // garde:null-ok seulement pour l'ordre et la phrase « mindestens »
+  const antworten = s.leute.map((l) => { const [zustand, text] = l.abwesend ? ["blockiert", "abwesend"] : ANTWORT[l.bestaetigt] || (nichtGelesenText(M).includes("Zusagen") ? ["ohne", NG] : ["ok", "keine Zusage nötig"]); return { id: l.id, name: (je.get(l.id) || {}).titel || "Mitarbeiter", zustand, text }; });
+  const frei = nichtGelesenText(M).some((x) => x === "Mitarbeiter" || x === "Abwesenheiten") ? null : M.personen.filter((p) => p.maId && !p.abwesend.includes(s.tag) && !p.schichten.some((x) => { const y = M.schichten.find((z) => z.id === x); return y && y.tag === s.tag && !y.storniert; }))
+    .map((p) => ({ id: p.id, name: p.titel, stunden: std(p) })).sort((a, b) => a.stunden - b.stunden || a.name.localeCompare(b.name, "de")).map(({ id, name, stunden }) => ({ id, name, text: stunden ? `diese Woche ${stunden.toLocaleString("de-DE")} Std. eingeteilt` : "diese Woche noch ohne Schicht" }));
+  return { fuer: s.leute.filter((l) => l.abwesend).map((l) => l.maId).filter(Boolean), noetig: s.befunde.some((b) => ["luecke", "unterbesetzt", "abwesend"].includes(b.art)), antworten, frei };
+}
+
 export function einsatzleitungModell(M) {
   if (!M) return null;
   const stufen = STUFEN.map((s) => ({ ...s })), S = new Map(M.schichten.map((s) => [s.id, s]));
@@ -47,6 +58,7 @@ export function einsatzleitungModell(M) {
   const objekte = [
     ...M.schichten.map((s) => { const t = M.tage[s.tag].kurz, h = s.befunde.find((b) => b.schwere === "blockiert") || s.befunde[0];
       return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle],
+        ersatz: s.vergangen || s.storniert ? null : ersatzVon(M, s),
         bild: { nacht: s.nacht, steht: s.storniert, leute: s.leute.length ? [...s.leute.map((l) => (l.abwesend ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: Math.max(0, (s.soll || 0) - s.leute.length) }, () => "leer")] : Array.from({ length: Math.min(4, s.soll || 2) }, () => "leer") } }); }),
     ...M.personen.map((p) => obj(p, "person", p.schichten.length ? null : "besetzung", p.schichten.length ? {} : { zustand: p.abwesend.length ? "ohne" : "ok", grund: p.abwesend.length ? "abwesend" : null, kurz: p.abwesend.length ? `abwesend: ${p.abwesend.map((i) => M.tage[i].kurz).join(", ")}` : "frei", bild: { art: p.abwesend.length ? "weg" : "da" } })),
     ...(M.fahrzeuge || []).map((f) => obj(f, "fahrzeug", "bereitstellung", { kurz: f.befunde.length ? (f.tuevVorbei ? "TÜV abgelaufen" : f.tuevBald ? "TÜV läuft bald ab" : "steht nicht bereit") : f.schichten.length ? "im Einsatz" : "frei" })),
@@ -54,7 +66,9 @@ export function einsatzleitungModell(M) {
     ...M.baustellen.map((b) => obj(b, "baustelle", null)),
   ];
   const leer = { bedarf: "jede Schicht hat Personen", besetzung: "keine Lücke, niemand frei", bestaetigung: "keine Zusage offen", bereitstellung: M.fahrzeuge || M.haeuser ? "nichts vorgesehen" : NG, durchfuehrung: "keine Schicht unterwegs", nachweis: "noch nichts zu belegen" };
-  for (const s of stufen) s.leer = leer[s.id];
+  // vide : faite (la semaine a des Schichten, elles sont plus loin), rien d'attendu, ou la source n'est pas lue
+  const blind = { besetzung: ["Mitarbeiter", "Abwesenheiten"], bestaetigung: ["Zusagen"], nachweis: ["Leistungsnachweise"] }, ng = nichtGelesenText(M);
+  for (const s of stufen) { const f = (blind[s.id] || []).filter((x) => ng.includes(x)); s.leer = f.length ? `${NG}: ${f.join(", ")}` : leer[s.id]; s.leerArt = f.length || s.leer === NG ? "quelle" : ["bedarf", "besetzung", "bestaetigung"].includes(s.id) && M.zahl.schichten ? "erledigt" : "nichts"; }
   const Z = M.zahl, eins = (n) => (n === 1 ? "Schicht" : "Schichten");
   return { frage: FRAGE, kw: M.kw, kwText: M.kwText, zeitraum: M.zeitraum, achse: { art: "fluss", stufen }, objekte,
     antwort: !M.gelesen ? "Der Wochenplan ist nicht gelesen" : !M.woche ? `Für ${M.kwText.split(" · ")[0]} ist noch kein Wochenplan angelegt` : !Z.schichten ? "In dieser Woche ist keine Schicht geplant"

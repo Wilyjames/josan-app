@@ -25,7 +25,7 @@ const MOEBEL = { blockiert: "schalter", offen: "buero", ohne: "fach", ok: "regal
 function objekt(o, stufe, da) {
   const w = wort(o), z = zustandVon(w), werte = Object.entries(istObj(o.werte) ? o.werte : {}).filter(([, v]) => v != null && v !== "").map(([k, v]) => ({ id: k, name: `${label(WERT_TEXT, k)}: ${wertText(k, v)}`, zustand: v === NG ? "ohne" : "ok" }));
   const frist = istObj(o.werte) && /^\d{4}-\d{2}-\d{2}$/.test(txt(o.werte.einspruchBis)) ? wertText("tag", o.werte.einspruchBis) : null;
-  return { id: txt(o.id), art: ART[o.art] || "pruefung", name: txt(o.titel) || "Eintrag", stufe, zustand: z, grund: gross(w), kurz: w, unter: null, bild: {}, verantwortlich: istObj(o.werte) && o.werte.traeger && o.werte.traeger !== NG ? wertText("traeger", o.werte.traeger) : null, frist, stunden: null, links: liste(o.nachbarn).filter((x) => da.has(x)), bedingungen: werte, gesten: [],
+  return { id: txt(o.id), art: ART[o.art] || "pruefung", name: txt(o.titel) || "Eintrag", stufe, zustand: z, grund: gross(w), kurz: w, unter: null, bild: {}, verantwortlich: istObj(o.werte) && o.werte.traeger && o.werte.traeger !== NG ? wertText("traeger", o.werte.traeger) : ART[o.art] === "bereich" ? "Geschäftsführung" : null, frist, stunden: null, links: liste(o.nachbarn).filter((x) => da.has(x)), bedingungen: werte, gesten: [],
     fuenf: { geplant: null, getan: o.stand && o.stand !== NG ? `Stand: ${wertText("tag", o.stand)}` : null, beweise: null, fehlt: z === "ok" ? "Nichts" : gross(w) } };
 }
 const mitNachbarn = (innen) => { const m = new Map(); for (const l of liste(innen.links)) if (istObj(l)) for (const [a, b] of [[l.von, l.nach], [l.nach, l.von]]) m.set(a, [...(m.get(a) || []), b]); return liste(innen.objekte).filter((o) => istObj(o) && txt(o.id)).map((o) => ({ ...o, nachbarn: m.get(o.id) || [] })); };
@@ -38,7 +38,7 @@ function ablaufWeg(innen) {
   const alle = mitNachbarn(innen), S = alle.filter((o) => o.art === "schritt"); if (!S.length) return null;
   const da = new Set(alle.map((o) => o.id)), gehoert = new Map(liste(innen.links).filter((l) => l && l.art === "schritt").map((l) => [l.von, l.nach]));
   const stufen = S.map((s, i) => ({ id: `raum:${s.id}`, name: s.titel.replace(/^\d+\. /, ""), moebel: ["buero", "schalter", "runde", "akten"][i % 4], leer: s.zustand === NG ? "Stand nicht gelesen" : "kein Auftrag offen", text: istObj(s.werte) && s.werte.traeger && s.werte.traeger !== NG ? `Macht: ${wertText("traeger", s.werte.traeger)}.` : null }));
-  const objekte = alle.filter((o) => o.art !== "woche" && o.art !== "ablauf").map((o) => { const x = objekt(o.art === "schritt" ? { ...o, titel: o.titel.replace(/^\d+\. /, "") } : o, `raum:${o.art === "schritt" ? o.id : gehoert.get(o.id) || S[0].id}`, da); return x; });
+  const objekte = alle.filter((o) => o.art !== "woche" && o.art !== "ablauf").map((o) => { const x = objekt(o.art === "schritt" ? { ...o, titel: o.titel.replace(/^\d+\. /, "") } : o, `raum:${o.art === "schritt" ? o.id : gehoert.get(o.id) || S[0].id}`, da), s = S.find((y) => `raum:${y.id}` === x.stufe); return x.verantwortlich || !s || !istObj(s.werte) || !s.werte.traeger || s.werte.traeger === NG ? x : { ...x, verantwortlich: wertText("traeger", s.werte.traeger) }; });
   return bauen(txt(innen.titel) || "Ablauf", "Wo steht dieser Ablauf?", stufen, objekte, inhalteVon(innen, stufen[0].id), innen);
 }
 /** Un lieu quelconque : une pièce par état, de l'arrêté au bon ; trop d'états : une pièce par sorte d'état. */
