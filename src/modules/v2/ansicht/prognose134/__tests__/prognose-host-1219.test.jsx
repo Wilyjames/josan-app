@@ -26,7 +26,7 @@ import { prognoseHostLesen, NOCH_NICHT } from "../hostLesen.js";
 import { PrognoseEcht } from "../PrognoseEcht.jsx";
 import { V2_PROGNOSE_ECHT, KEIN_RECHT } from "../prognoseEcht.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const ECHT = "concept:v2_echte_daten_1217";
 const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
 const JETZT = new Date("2026-12-19T10:00:00Z");
@@ -152,28 +152,3 @@ describe("I166b · ⑤ la lecture de l'hôte", () => {
   });
 });
 
-describe("I166b · ⑥ graphe d'import sans paie (noms seulement, la paie n'est jamais ouverte)", () => {
-  it("V2ZeitBand + prognose134 : 0 fichier de paie atteint ; PAIE_NAME = celle de C", () => {
-    const racine = process.cwd(), rel = (f) => path.relative(racine, f).split(path.sep).join("/");
-    const ext = (b) => [b, `${b}.js`, `${b}.jsx`, `${b}.mjs`, path.join(b, "index.js"), path.join(b, "index.jsx")].find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
-    const gesehen = new Set(), paie = [];
-    const offen = ["src/modules/v2/ansicht/zeit/V2ZeitBand.jsx", "src/modules/v2/ansicht/prognose134/dazu.js", "src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx"].map((f) => path.join(racine, f));
-    while (offen.length) {
-      const f = offen.pop();
-      if (gesehen.has(f)) continue;
-      gesehen.add(f);
-      if (PAIE_NAME.test(rel(f))) { paie.push(rel(f)); continue; }   // écarté par le NOM, avant toute lecture
-      const src = fs.readFileSync(f, "utf8");
-      for (const m of src.matchAll(/(?:import|export)\s[^"'`;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
-        const s = m[1] || m[2];
-        if (!s.startsWith(".")) continue;
-        const z = ext(path.resolve(path.dirname(f), s));
-        if (z) offen.push(z);
-      }
-    }
-    expect(gesehen.size).toBeGreaterThan(20);
-    expect(paie).toEqual([]);
-    expect(fs.readFileSync(path.join(racine, "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-    expect([...gesehen].map(rel).filter((x) => /(^|\/)supabase\.js$|backendFlag\.js$/.test(x))).toEqual([]);
-  });
-});

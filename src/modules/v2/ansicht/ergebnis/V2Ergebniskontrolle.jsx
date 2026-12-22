@@ -16,7 +16,7 @@ import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { ERGEBNIS_CSS } from "./stil.js";
 import { ergebnisInhalt } from "./beispiel.js";
-import { ERGEBNIS_ANKER, v2ErgebnisEchtAn } from "./schalter.js";
+import { ERGEBNIS_ANKER, v2ErgebnisEchtAn, klartextAn } from "./schalter.js"; import { verlagertDazu } from "./VerlagertKarte1222.jsx";
 import { ergebnisEchtInhalt, ergebnisLesen } from "./echt.js";
 import { dossierLesen, messungenLesen } from "../../dossier/speicher.js";
 
@@ -102,7 +102,7 @@ function Kette({ kette, versatz }) {
     <div className="v2e-karte" data-block="kette">
       <p className="v2e-ueber">{tt("Wochenkette")} · {kette.version.wochen} {tt("Wochen")}</p>
       <h3>{tt("Frühere Aussagen prüfen")}</h3>
-      <p className="v2e-leise">{tt("Methode")}: {kette.version.methode} · {tt("früher")}: {kette.version.methodeAlt}</p>
+      <p className="v2e-leise">{klartextAn() ? tt("Methode: gleiche Kalenderwochen werden paarweise verglichen, unvollständige Paare zählen nicht · früher: ohne Datum verglichen") : <>{tt("Methode")}: {kette.version.methode} · {tt("früher")}: {kette.version.methodeAlt}</>}</p>
       <ul className="v2e-eg-liste" data-zu-pruefen="">
         {kette.zuPruefen.length ? kette.zuPruefen.map((z) => <li key={z.nr} data-glied={z.nr}><Warn />{tt(z.text)}</li>)
           : <li><Haken />{tt("Keine frühere Aussage widerspricht der ausgerichteten Methode")}</li>}
@@ -123,6 +123,9 @@ function Kette({ kette, versatz }) {
     </div>
   );
 }
+
+/** Combien de trajets écartés, raison par raison (constat ABNAHME 22.12 : la raison seule ne disait pas le nombre). */
+const gruendeGezaehlt = (l) => { const n = new Map(); for (const x of l) n.set(x.grund, (n.get(x.grund) || 0) + 1); return [...n].map(([g, z]) => `${z} ${tt(g)}`); };
 
 function Lektion({ lektion, last, regel }) {
   return (
@@ -145,12 +148,13 @@ function Lektion({ lektion, last, regel }) {
                 );
               })}
               {[...g.frueh.ausgeschlossen, ...g.spaet.ausgeschlossen].length || g.ohneBestaetigung.length ? (
-                <p className="v2e-leise">{tt("Nicht gezählt")}: {[...g.frueh.ausgeschlossen, ...g.spaet.ausgeschlossen].map((x) => tt(x.grund)).concat(g.ohneBestaetigung.length ? [`${g.ohneBestaetigung.length} ${tt("ohne Bestätigungszeit")}`] : []).join(" · ")}</p>
+                <p className="v2e-leise">{tt("Nicht gezählt")}: {gruendeGezaehlt([...g.frueh.ausgeschlossen, ...g.spaet.ausgeschlossen]).concat(g.ohneBestaetigung.length ? [`${g.ohneBestaetigung.length} ${tt("ohne Bestätigungszeit")}`] : []).join(" · ")}</p>
               ) : null}
             </div>
           ))}
         </div>
       )}
+      {lektion.gruppen.length && Array.isArray(lektion.zusatz) ? <p className="v2e-leise" data-zusatz="">{lektion.zusatz.map((z) => tt(z)).join(" · ")}</p> : null}
       <p className="v2e-eg-regel" data-last={last.zustand}>{last.zustand === "vergleichbar" ? <Haken /> : <Warn />}{tt(last.text)}</p>
       <p className="v2e-eg-regel" data-regel=""><Regel />{tt(regel)}</p>
       <p className="v2e-eg-regel"><Regel />{tt("Zusammenhang, kein Beleg für eine Wirkung · ein Mensch entscheidet, nichts wird automatisch übernommen.")}</p>
@@ -198,7 +202,7 @@ export function V2Ergebniskontrolle({ onGehZu = null, lesen = standardLesen, anf
       <div className="v2e-eg-gitter">
         <Beweis beweis={d.beweis} stufen={d.stufen} />
         <Kette kette={d.kette} versatz={d.versatz} />
-        <Lektion lektion={d.lektion} last={d.last} regel={d.regel} />
+        <Lektion lektion={d.lektion} last={d.last} regel={d.regel} />{verlagertDazu(gelesen ? gelesen.dossiers : null)}{/* concept 1.3 (concept:v2_verlagert_echt_1222 ; AUS : null) */}
       </div>
     </section>
   );

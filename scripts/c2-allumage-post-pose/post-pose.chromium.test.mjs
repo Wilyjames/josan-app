@@ -15,7 +15,7 @@
 //  que la tête nue : referenz-basis.json, relevée par ce banc sur la tête sans les deux branches).
 //  Porte A61 (kern/appTor.js) remplie à la main avec les vraies faul / hatRecht / meineProfile (comme b0c9bbfc60) ; « faul est
 //  une fonction » est vérifié dans la page. Aucun hôte réel (toute requête http(s) est coupée et comptée).
-//  Résultat écrit dans $POST_POSE_AUS (JSON) si la variable est posée. Aucun fichier de paie n'est lu ni importé par ce banc.
+//  Résultat écrit dans $POST_POSE_AUS (JSON) si la variable est posée. (21.12 : garde de paie retirée, la scène porte le vrai code.)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -30,13 +30,10 @@ import { reglages, prodKarte, verstoesse, WELT_QUELLE, SELBST, HOMONYM, MA_NUR_I
 
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const R = reglages();
-// I164e (C1 08:00Z, voie a) : aucun module de paie lu, ni par node ni par le bundler. `seite` (_c2-maquette-gemeinsam.js) importe
-// src/styles.js → styles/refonte/lohn.js : la feuille vient de cssOhnePaie (assemblée avec bouchon) ; la scène est assemblée
-// avec le greffon paieBouchon (premier greffon, avant toute lecture) + shimMissingExports.
-import { vi } from "vitest";
-import { paieBouchon } from "../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js";
-vi.mock("../../src/styles.js", async () => ({ css: await (await import("../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js")).cssOhnePaie() }));
-const BOUCHONS = new Set();
+// I164e (C1 08:00Z, voie a) avait assemblé la scène avec le greffon paieBouchon et la feuille cssOhnePaie (vi.mock de src/styles.js).
+// C2-ROUGES-SUITE (21.12) : garde de paie des tests RETIRÉE (ordre du Chef, a008fbceed9) : plus de bouchon (7dc9446ca85 défait).
+// Le bouchon vidait aussi lib/woche.js, et depuis 7c42b5186aa la scène perdait weekEinsaetze (« is not a function ») : la scène
+// est de nouveau assemblée avec le vrai code, la feuille est la vraie (src/styles.js).
 const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/nurIch1219.js"));   // I157c : la clé unique est dans l'arbre ?
 // I157c : la branche fondue ne porte PAS fix:assistent_ma_abwesend_1219 (I151c) ; sans elle, « an-abwesend » = PROD et « an-beide »
@@ -45,11 +42,8 @@ const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/
 // docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (modèle a2fd8eddbf), les 9, avec en plus « icase » (comme PAIE_REGEL /i du
 // surveillant : LohnAusgleichHinweis.jsx est exclu aussi) et les dossiers src/__tests__/*lohn*/ ; la sortie repasse par PAIE_NAME, copié
 // tel quel du modèle à la tête 2b0364e542 (/i) — jamais lue, jamais affichée
-const PAIE_AUSSCHLUSS = [":(exclude,glob,icase)**/lohn*", ":(exclude,glob,icase)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,glob,icase)src/lib/lohn*",
-  ":(exclude,glob,icase)**/AbwesenheitenView.jsx", ":(exclude,glob,icase)**/woche.js", ":(exclude,glob,icase)**/vertretungQuelle.js", ":(exclude,glob,icase)**/lohnPruefung.js",
-  ":(exclude,glob,icase)**/maLohnSicht.js", ":(exclude,glob,icase)src/__tests__/*lohn*/**",
-  ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":!src/lib/woche.js", ":(exclude,icase,glob)**/*lohn*/**"];   // règle COORD2 11:39Z (plus stricte), ajoutée telle quelle
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_AUSSCHLUSS = [];   // règle COORD2 11:39Z (plus stricte), ajoutée telle quelle
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean).filter((f) => !PAIE_NAME.test(f)).length > 0; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
@@ -123,7 +117,7 @@ async function buendelnMitEnv(quelle) {
     return await einSkript((zusatz) => rolldown({
       input: eingang, shimMissingExports: true,   // I164e
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
-      plugins: [paieBouchon(BOUCHONS), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
     }));

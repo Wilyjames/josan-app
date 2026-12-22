@@ -17,6 +17,7 @@ import { bestandGemeinsam } from "../bestandGemeinsam.js";
 import { lagerZahl, gelesenZahl, ungelesenAn, V2_BESTAND_UNGELESEN_1219 } from "../ungelesen.js";
 import { BestandKarte } from "../../../anschluss/BestandGemeinsam.jsx";
 import { schichtSegment } from "../../../kern/index.js";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -29,13 +30,14 @@ const KOPIEN = [
   ["src/modules/v2/ressourcen/bestand1219/bestandGemeinsam.js", R48, "src/modules/v2/ressourcen/bestand1219/_basis_bn_gemeinsam_tmp.js"],
 ];
 const B = {};
+const KOPIEN_ORDNER = basisOrdner(WURZEL);
 beforeAll(async () => {
-  for (const [q, ref, k] of KOPIEN) fs.writeFileSync(path.join(WURZEL, k), git(ref, q));
-  B.material = (await import(/* @vite-ignore */ path.join(WURZEL, KOPIEN[0][2]))).materialPruefen;
-  B.lesen = (await import(/* @vite-ignore */ path.join(WURZEL, KOPIEN[1][2]))).materialAusApp;
-  B.gemeinsam = (await import(/* @vite-ignore */ path.join(WURZEL, KOPIEN[2][2]))).bestandGemeinsam;
+  const real = KOPIEN.map(([q, ref, k]) => KOPIEN_ORDNER.datei(k, git(ref, q)));
+  B.material = (await import(/* @vite-ignore */ real[0])).materialPruefen;
+  B.lesen = (await import(/* @vite-ignore */ real[1])).materialAusApp;
+  B.gemeinsam = (await import(/* @vite-ignore */ real[2])).bestandGemeinsam;
 });
-afterAll(() => { for (const [, , k] of KOPIEN) { try { fs.unlinkSync(path.join(WURZEL, k)); } catch { /* déjà retiré */ } } });
+afterAll(() => KOPIEN_ORDNER.weg());
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const J = (x) => JSON.parse(JSON.stringify(x));

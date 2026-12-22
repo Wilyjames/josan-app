@@ -18,7 +18,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | Réf. | Section | Chemin | Statut | Indice |
 |---|---|---|---|---|
 | N08 | 20.6 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | Auszug teilweise | an derselben Stelle · 5/11 Ankerzeilen |
-| N16 | 20.6 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | an derselben Stelle · 4/9 Ankerzeilen |
+| N16 | 20.6 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | heute ~L53-L62 (+11) · 4/9 Ankerzeilen |
 
 ## 20.1 · Photographie de travail
 
@@ -41,8 +41,8 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S03 | `docs/schalter/zwilling-ein-zustand-1213.md` | vorhanden |  |
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
 | S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 29/32 Ankerzeilen |
-| S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 68/68 Ankerzeilen |
-| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 30/31 Ankerzeilen |
+| S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 66/68 Ankerzeilen |
+| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 29/31 Ankerzeilen |
 | S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 24/31 Ankerzeilen |
 | S09 | `src/modules/zwillingRegler/leitstand/ausnahmen.js` · L101-L128 | vorhanden | an derselben Stelle · 24/27 Ankerzeilen |
 | S10 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L105-L161 | vorhanden | an derselben Stelle · 45/47 Ankerzeilen |
@@ -77,7 +77,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S34 | `docs/schalter/zwilling-concept-reste-1213.md` | vorhanden |  |
 | S35 | `src/modules/zwillingRegler/q6/planUebernehmen.js` · L1-L33 | vorhanden | an derselben Stelle · 26/26 Ankerzeilen |
 | S36 | `docs/autopilot/INTERFACE-1214.md` | vorhanden |  |
-| S37 | `src/lib/autopilot/autopilot.js` · L1-L59 | vorhanden | heute ~L2-L60 (+1) · 45/45 Ankerzeilen |
+| S37 | `src/lib/autopilot/autopilot.js` · L1-L59 | vorhanden | heute ~L5-L63 (+4) · 45/45 Ankerzeilen |
 
 ## 20.4 · Raccordements entre les métiers
 
@@ -147,7 +147,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | N13 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L210-L222 | vorhanden | an derselben Stelle · 11/11 Ankerzeilen |
 | N14 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L95-L161 | vorhanden | an derselben Stelle · 54/56 Ankerzeilen |
 | N15 | `docs/autopilot/AUTO-1214-INVENTAR.md` · L47-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |
-| N16 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | an derselben Stelle · 4/9 Ankerzeilen |
+| N16 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | heute ~L53-L62 (+11) · 4/9 Ankerzeilen |
 | N17 | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx` | vorhanden |  |
 | N18 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L80-L86 | vorhanden | an derselben Stelle · 7/7 Ankerzeilen |
 | N19 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L211-L213 | vorhanden | an derselben Stelle · 3/3 Ankerzeilen |

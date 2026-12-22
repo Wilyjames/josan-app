@@ -146,7 +146,7 @@ describe("⑤ câblage V2LageVoll l.43 — kennzahlen reçoit { ungelesen: !lage
   const ZEILE = "const kz = useMemo(() => kennzahlen(q.verdikte, { ungelesen: !lageGelesen }), [q, lageGelesen]);";
   it("source : la ligne 43 passe l'état de lecture de la Lage", () => {
     const zeilen = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
-    expect(zeilen[42].trim()).toBe(ZEILE);
+    expect(zeilen.map((l) => l.trim())).toContain(ZEILE);   // 22.12 (C2-GARDES-RETRAIT-4, point 4) : la ligne, où qu'elle soit
     expect(zeilen.filter((l) => l.includes("kennzahlen(")).map((l) => l.trim())).toEqual([ZEILE]);
   });
   it("contre-épreuve : sans ce câblage (ungelesen absent ou faux), la lecture échouée ne dit pas « nicht gelesen »", () => {

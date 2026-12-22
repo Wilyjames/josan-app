@@ -8,12 +8,11 @@
 //  DONNÉES INVENTÉES, aucun nom.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import Pupitre from "../Pupitre.jsx";
-import { REGELN_CSS } from "../PultRegler.jsx";
 import { BEREICH_VON, BEREICH_MAX, PULT_FEHLER, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "../regeln.js";
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { pupitreLesen, DOMAENEN, reglerDeckel } from "../../../lesen/pupitre.js";
@@ -184,9 +183,5 @@ describe("⑤ les portes", () => {
     expect(src).not.toMatch(/\.from\(/);
     expect(src).not.toMatch(/from\s+["'][^"']*lohn/i);
   });
-  it("écran : aucun <select>, aucun px sauf 1px", () => {
-    expect([...REGELN_CSS.matchAll(/(\d*\.?\d+)px/g)].filter((m) => Number(m[1]) !== 1)).toEqual([]);
-    const jsx = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/pupitre/PultRegler.jsx"), "utf8");
-    expect(jsx).not.toMatch(/<select/i);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });

@@ -17,15 +17,15 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 3653 |
-| fonctions qui écrivent | 736 |
-| gestes (atteints par un écran) = Schritte | 455 |
-| tâches du système (aucun écran) | 281 |
-| gestes couverts par un Ablauf | 455 / 455 = 100 % |
-| Abläufe | 135 |
+| fichiers lus | 4723 |
+| fonctions qui écrivent | 742 |
+| gestes (atteints par un écran) = Schritte | 456 |
+| tâches du système (aucun écran) | 286 |
+| gestes couverts par un Ablauf | 456 / 456 = 100 % |
+| Abläufe | 136 |
 | Schritte en titre seul (paie) | 1 |
 
-**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 17, écran Administrator 5, module 365, écran du Mitarbeiter 2.
+**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 17, écran Administrator 5, module 365, écran du Mitarbeiter 2, aucun 1.
 
 **Schritte par profil**
 
@@ -48,6 +48,7 @@
 | qm | 5 |
 | mitarbeiter | 22 |
 | jedes | 103 |
+| — | 1 |
 
 ## Module abschluss
 
@@ -99,15 +100,15 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 |  bestaetigung Namen Roh | 1. Umhaengen | `src/modules/bestaetigung/namenUmhaengen.js:54` | `src/legacy/App.jsx:3050` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  bestaetigung Repository Roh | 1. Bloecke Verschieben | `src/modules/bestaetigung/repository.js:510` | `src/legacy/App.jsx:8556` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  bestaetigung Repository Roh | 2. Zeile Entfernt | `src/modules/bestaetigung/repository.js:596` | `src/legacy/App.jsx:9483` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  bestaetigung Repository Roh | 3. Zuruecknehmen | `src/modules/bestaetigung/repository.js:454` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 1. Erfassen | `src/modules/bestaetigung/repository.js:679` | `src/legacy/App.jsx:13314` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 2. Verwerfen | `src/modules/bestaetigung/repository.js:919` | `src/legacy/App.jsx:3946` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:947` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 4. Zuruecknehmen | `src/modules/bestaetigung/repository.js:798` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-| Kv | 1. List | `src/modules/bestaetigung/repository.js:158` | `src/legacy/App.jsx:9006` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-| Bestaetigung | 1. Vor | `src/modules/bestaetigung/repository.js:1108` | `src/legacy/App.jsx:14614` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  bestaetigung Repository Roh | 1. Bloecke Verschieben | `src/modules/bestaetigung/repository.js:515` | `src/legacy/App.jsx:8556` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  bestaetigung Repository Roh | 2. Zeile Entfernt | `src/modules/bestaetigung/repository.js:601` | `src/legacy/App.jsx:9483` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  bestaetigung Repository Roh | 3. Zuruecknehmen | `src/modules/bestaetigung/repository.js:459` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 1. Erfassen | `src/modules/bestaetigung/repository.js:684` | `src/legacy/App.jsx:13314` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 2. Verwerfen | `src/modules/bestaetigung/repository.js:924` | `src/legacy/App.jsx:3946` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:952` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 4. Zuruecknehmen | `src/modules/bestaetigung/repository.js:803` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+| Kv | 1. List | `src/modules/bestaetigung/repository.js:159` | `src/legacy/App.jsx:9006` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+| Bestaetigung | 1. Vor | `src/modules/bestaetigung/repository.js:1113` | `src/legacy/App.jsx:14614` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 
 ## Module chat
 
@@ -463,9 +464,9 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 | Kv | 1. Letzte Lesemarkierung Zuruecknehmen | `src/modules/notifications/repository.js:577` | `src/modules/notifications/components/NotificationBell.jsx:258` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
-| Kv | 2. Schreiben | `src/modules/notifications/repository.js:899` | `src/modules/stammdaten/StammdatenSchirm.jsx:373` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
-| Kv | 3. Schreiben | `src/modules/notifications/repository.js:977` | `src/modules/stammdaten/StammdatenSchirm.jsx:373` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
-| Kv | 4. Schreiben | `src/modules/notifications/repository.js:1038` | `src/modules/stammdaten/StammdatenSchirm.jsx:373` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
+| Kv | 2. Schreiben | `src/modules/notifications/repository.js:899` | `src/modules/stammdaten/StammdatenSchirm.jsx:312` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
+| Kv | 3. Schreiben | `src/modules/notifications/repository.js:977` | `src/modules/stammdaten/StammdatenSchirm.jsx:312` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
+| Kv | 4. Schreiben | `src/modules/notifications/repository.js:1038` | `src/modules/stammdaten/StammdatenSchirm.jsx:312` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Kv | 5. Entfernen | `src/modules/notifications/repository.js:853` | `src/legacy/App.jsx:16066` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Nicht Stoeren | 1. Nicht Stoeren Setzen | `src/modules/notifications/nichtStoeren.js:27` | `src/modules/ma-profil/ProfilMaquette.jsx:374` | mitarbeiter | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Notifications | 1. Glocken Nachholen | `src/modules/notifications/repository.js:43` | `src/legacy/App.jsx:1797` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
@@ -563,7 +564,7 @@
 | Anhang | 1. Archivieren | `src/modules/tagesbericht/anhangRepository.js:138` | `src/modules/tagesbericht/components/AnhaengeBlock.jsx:92` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Dialog | 1. Lesen | `src/modules/tagesbericht/dialogRepository.js:49` | `src/modules/tagesbericht/components/MeinTagesbericht.jsx:283` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Dialog | 2. Punkte Offen | `src/modules/tagesbericht/dialogRepository.js:93` | `src/modules/tagesbericht/components/NurLesen.jsx:19` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Einstufung | 1. Einstufen | `src/modules/tagesbericht/netzVorschlaege.js:490` | `src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Einstufung | 1. Einstufen | `src/modules/tagesbericht/netzVorschlaege.js:491` | `src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Fristen | 1. Schreiben | `src/modules/tagesbericht/fristenRepository.js:145` | `src/modules/tagesbericht/components/Fristen.jsx:123` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Fristen | 2. Erledigen | `src/modules/tagesbericht/fristenRepository.js:134` | `src/modules/tagesbericht/components/Fristen.jsx:40` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Funktion Last | 1. Anwenden | `src/modules/tagesbericht/zwillingFunktionRegler.js:53` | `src/modules/tagesbericht/components/FunktionReglerKarte.jsx:113` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
@@ -572,9 +573,9 @@
 | Kanal | 2. Zurueck | `src/modules/tagesbericht/zwillingSignalKanal.js:57` | `src/modules/tagesbericht/components/NetzCockpit.jsx:267` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Kette | 1. Anwenden | `src/modules/tagesbericht/zwillingEskalation.js:50` | `src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Kette | 2. Zurueck | `src/modules/tagesbericht/zwillingEskalation.js:55` | `src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Leitung | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:521` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Lernen | 1. Annehmen | `src/modules/tagesbericht/repository.js:450` | `src/modules/tagesbericht/components/NetzCockpit.jsx:226` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Lernen | 2. Ablehnen | `src/modules/tagesbericht/repository.js:474` | `src/modules/tagesbericht/components/PersonLeser.jsx:77` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Leitung | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:522` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Lernen | 1. Annehmen | `src/modules/tagesbericht/repository.js:453` | `src/modules/tagesbericht/components/NetzCockpit.jsx:226` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Lernen | 2. Ablehnen | `src/modules/tagesbericht/repository.js:477` | `src/modules/tagesbericht/components/PersonLeser.jsx:77` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Netz | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:62` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Quittung | 1. Quittieren | `src/modules/tagesbericht/uebergabeQuittung.js:79` | `src/modules/tagesbericht/components/UebergabeNotiz.jsx:47` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Reglage | 1. Anwenden | `src/modules/tagesbericht/rejeuReglageDienst.js:53` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:247` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
@@ -588,23 +589,23 @@
 | Schwelle | 1. Anwenden | `src/modules/tagesbericht/zwillingSignalSchwelle.js:51` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:247` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Schwelle | 2. Zurueck | `src/modules/tagesbericht/zwillingSignalSchwelle.js:56` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:275` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Steuerung | 1. Verlauf | `src/modules/tagesbericht/netzVorschlaege.js:437` | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Steuerung | 2. Simulation Melden | `src/modules/tagesbericht/netzVorschlaege.js:445` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:251` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Steuerung | 3. Anwenden | `src/modules/tagesbericht/netzVorschlaege.js:450` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Steuerung | 4. Zurueck | `src/modules/tagesbericht/netzVorschlaege.js:456` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Steuerung | 2. Simulation Melden | `src/modules/tagesbericht/netzVorschlaege.js:446` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:251` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Steuerung | 3. Anwenden | `src/modules/tagesbericht/netzVorschlaege.js:451` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Steuerung | 4. Zurueck | `src/modules/tagesbericht/netzVorschlaege.js:457` | `src/modules/planspiel1215/host/pupitre/MotorPult.jsx:25` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Stufe3 | 1. Uebernehmen | `src/modules/tagesbericht/stufe3Vorschlag.js:105` | `src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:110` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Stufe3 | 2. Zuruecksetzen | `src/modules/tagesbericht/stufe3Vorschlag.js:111` | `src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:122` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 1. Stamm Schreiben | `src/modules/tagesbericht/repository.js:235` | `src/modules/tagesbericht/components/StammEditor.jsx:165` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 2. Erinnern | `src/modules/tagesbericht/repository.js:247` | `src/modules/tagesbericht/components/ErfassungsStand.jsx:63` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 3. Zahl | `src/modules/tagesbericht/repository.js:295` | `src/modules/tagesbericht/components/NetzCockpit.jsx:370` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 4. Auftrag Abteilung Setzen | `src/modules/tagesbericht/repository.js:333` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 5. Auftrag Anlegen | `src/modules/tagesbericht/repository.js:339` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 6. Mein Zwilling Profil Lesen | `src/modules/tagesbericht/repository.js:356` | `src/modules/tagesbericht/components/MeinZwilling.jsx:74` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 7. Auftrag Uebernehmen | `src/modules/tagesbericht/repository.js:366` | `src/modules/tagesbericht/components/MeinZwilling.jsx:122` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 1. Stamm Schreiben | `src/modules/tagesbericht/repository.js:236` | `src/modules/tagesbericht/components/StammEditor.jsx:165` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 2. Erinnern | `src/modules/tagesbericht/repository.js:248` | `src/modules/tagesbericht/components/ErfassungsStand.jsx:63` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 3. Zahl | `src/modules/tagesbericht/repository.js:296` | `src/modules/tagesbericht/components/NetzCockpit.jsx:370` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 4. Auftrag Abteilung Setzen | `src/modules/tagesbericht/repository.js:334` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 5. Auftrag Anlegen | `src/modules/tagesbericht/repository.js:340` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 6. Mein Zwilling Profil Lesen | `src/modules/tagesbericht/repository.js:359` | `src/modules/tagesbericht/components/MeinZwilling.jsx:74` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 7. Auftrag Uebernehmen | `src/modules/tagesbericht/repository.js:369` | `src/modules/tagesbericht/components/MeinZwilling.jsx:123` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Uebergabe | 1. Schreiben | `src/modules/tagesbericht/uebergabe.js:80` | `src/modules/tagesbericht/components/UebergabeNotiz.jsx:84` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verantwortung | 1. Anwenden | `src/modules/tagesbericht/zwillingEskalationVerantwortung.js:51` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verantwortung | 2. Zurueck | `src/modules/tagesbericht/zwillingEskalationVerantwortung.js:56` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verbindungen | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:406` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Vertretung Rpc | 1. Kann Nicht | `src/modules/tagesbericht/repository.js:528` | `src/modules/tagesbericht/components/MeineVertretung.jsx:292` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Vertretung Rpc | 1. Kann Nicht | `src/modules/tagesbericht/repository.js:531` | `src/modules/tagesbericht/components/MeineVertretung.jsx:292` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Zielgespraech Termin | 1. Termin Vorschlagen | `src/modules/tagesbericht/zielgespraechTermin.js:82` | `src/modules/tagesbericht/components/ZielgespraechTermin.jsx:41` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 
 ## Module unterkunft
@@ -637,6 +638,12 @@
 |  zuordnungen | 4. Beenden | `src/modules/unterkunft/repository.js:1372` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 | Unterkunft | 1. Unterkunft Problem Uebernehmen | `src/modules/unterkunft/repository.js:2654` | `src/modules/unterkunft/components/UkProbleme.jsx:40` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2655`) |
 | Unterkunft | 2. Unterkunft Problem Erledigen | `src/modules/unterkunft/repository.js:2673` | `src/modules/unterkunft/components/UkProbleme.jsx:30` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2674`) |
+
+## Module v2
+
+| Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
+|---|---|---|---|---|---|---|
+| Lernen Karte | 1. Entscheiden | `src/modules/v2/anschluss/LernenKarte.jsx:41` | `src/modules/v2/anschluss/LernenKarte.jsx:41` | — | — | — |
 
 ## Module verwaltung
 

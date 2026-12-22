@@ -17,7 +17,7 @@
    ]
   },
   "scripts/ablaeufe-1216/rassembler.mjs": {
-   "lignes": 341,
+   "lignes": 350,
    "tranches": [
     [
      1,
@@ -66,13 +66,13 @@
     ],
     [
      326,
-     341,
+     350,
      "exécution : écriture ou --check des deux fichiers générés, résumé chiffré sur la console (aucune variable d'environnement lue)"
     ]
    ]
   },
   "scripts/ablaeufe-1216/code-scannen.mjs": {
-   "lignes": 337,
+   "lignes": 344,
    "tranches": [
     [
      1,
@@ -116,7 +116,7 @@
     ],
     [
      318,
-     337,
+     344,
      "exécution : n'écrit plus que docs/ablaeufe-1216/CATALOGUE-CODE.md (le catalogue est au rassembleur)"
     ]
    ]
@@ -167,7 +167,7 @@
    ]
   },
   "src/modules/planspiel1215/lesen/signale.js": {
-   "lignes": 432,
+   "lignes": 438,
    "tranches": [
     [
      1,
@@ -201,13 +201,13 @@
     ],
     [
      369,
-     432,
+     438,
      "lesenSignale : plan ou REGEL_ANKER, événements, nichtGemessen, stand"
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/laeuft.js": {
-   "lignes": 348,
+   "lignes": 354,
    "tranches": [
     [
      1,
@@ -241,13 +241,13 @@
     ],
     [
      261,
-     348,
+     354,
      "lesenLaeuft : lectures, crans, Zusehen, Mein Platz, index, compteurs ; nicht gemessen si absent"
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/geschichten.js": {
-   "lignes": 604,
+   "lignes": 608,
    "tranches": [
     [
      1,
@@ -296,13 +296,13 @@
     ],
     [
      553,
-     604,
+     608,
      "assemblage, Zusehen, compteurs ; durchspielen (banc de la maquette)"
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/fiche.js": {
-   "lignes": 409,
+   "lignes": 430,
    "tranches": [
     [
      1,
@@ -346,13 +346,13 @@
     ],
     [
      386,
-     409,
+     430,
      "lesenFiche : toutes les fiches ou une seule, nichtGemessen"
     ]
    ]
   },
   "src/modules/planspiel1215/host/quellenLeser.js": {
-   "lignes": 144,
+   "lignes": 192,
    "tranches": [
     [
      1,
@@ -371,13 +371,13 @@
     ],
     [
      110,
-     144,
+     192,
      "quellenFuer : KAT = V2_1216 seulement si concept:ablaeufe_v2_1216 « an », sinon V2 à l'octet ; signalPlan = V2_1216.signale (absent du format 1)"
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js": {
-   "lignes": 224,
+   "lignes": 230,
    "tranches": [
     [
      1,
@@ -411,7 +411,7 @@
     ],
     [
      181,
-     224,
+     230,
      "⑥ Mein Zwilling : chaque profil ses Schritte sans doublon ; Fuhrpark… ont du travail ; Überblick ; v2 inchangée ; Geschichten lit le catalogue"
     ]
    ]

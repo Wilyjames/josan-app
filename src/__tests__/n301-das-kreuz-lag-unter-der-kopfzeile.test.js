@@ -63,7 +63,7 @@
 //  au registre, pas une règle que ce banc s'autoriserait à inventer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, readdirSync, statSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { join } from "node:path";
 // La feuille RÉELLE, telle que l'app la sert — pas le texte du fichier.
 import { css } from "../styles.js";
@@ -501,9 +501,22 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(wu, "wochenplanUnten1220.jsx : le portail vise le conteneur sous le planning, sinon sur place").toContain("{ort ? createPortal(sektion, ort) : ort === null ? sektion : null}");
       expect(wu, "wochenplanUnten1220.jsx : et il dit pourquoi").toContain("section « Analyse der Woche » (portail React) dans un conteneur placé juste APRÈS la racine du planning");
     }
+    //  21.12.2026 · C2-QUELLEN-UNTEN (f319c651f8b, clé css:v2_quellen_unten_1221, AUS ; fiche docs/schalter/css-v2-quellen-unten-1221.md).
+    //  `modules/v2/ansicht/quellenUnten1221.jsx` : le bandeau des sources V2 descend en FIN DE PAGE, replié. Le portail vise un
+    //  emplacement posé après la dernière section `.v2e` du conteneur de page — une PLACE dans la page, pas un voile, PAS le corps,
+    //  aucun `position: fixed`. Sans section V2 autour, le contenu reste sur place. Clé AUS : `quellenUnten(el)` rend `el` lui-même,
+    //  le composant n'est pas monté, AUCUN portail. Vérifié ici : un seul appel, la cible est l'emplacement, la raison est écrite.
+    {
+      const qu = readFileSync(join(RACINE, "modules", "v2", "ansicht", "quellenUnten1221.jsx"), "utf8");
+      expect((qu.match(/createPortal\(/g) || []).length, "quellenUnten1221.jsx : un seul appel").toBe(1);
+      expect(qu, "quellenUnten1221.jsx : le portail vise l'emplacement de fin de page, sinon sur place").toContain("{!ort ? null : ort.vorOrt ? falte : ort.eigen ? createPortal(falte, ort.host) : null}");
+      expect(qu, "quellenUnten1221.jsx : et il dit pourquoi").toContain("monté (portail React) dans un emplacement posé APRÈS la dernière");
+      const punkt = readFileSync(join(RACINE, "modules", "v2", "ansicht", "quellenUnten1221Punkt.js"), "utf8");
+      expect(punkt, "quellenUnten1221Punkt.js : AUS → l'élément tel quel, aucun portail").toContain("export const quellenUnten = (el) => (quellenUntenAn() ? createElement(QuellenUnten, { band: el }) : el);");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

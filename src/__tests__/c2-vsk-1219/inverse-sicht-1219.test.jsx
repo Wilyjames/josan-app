@@ -8,7 +8,6 @@
 //  ③ AN : chefin / einsatzleiter / master / statistiker / projektmanager (droit plan) → le même HTML qu'AUS.
 //  Scène : ./_scene.jsx, copie de _buehne.jsx (vrais écrans, appStandMelden, setRechteZeilen(standardZeilen())). Aucun fichier de paie.
 // ============================================================
-import "./_ohnePaie.js";   // EN PREMIER : la paie ni lue ni chargée (règle C1 07:44Z)
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";

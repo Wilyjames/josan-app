@@ -23,7 +23,7 @@
 //  désormais EXPORTÉE. « Qui est prévenu » est une règle métier — elle se lit
 //  et s'éprouve, elle ne se devine pas au milieu d'une boucle.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";

@@ -108,6 +108,10 @@ export const appStandSelbst = () => {
     { nachher: "  const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)\n", vorher: "" },
     { nachher: "quellen: (selbst && selbstQuellen(selbst, leser, { heute: tag })) || l.quellen || {},", vorher: "quellen: l.quellen || {}," },
     { nachher: "}).daten, [an, stand, leser, selbst]);", vorher: "}).daten, [an, stand, leser]);" },
+    // C2-ROUGES-URGENT (21.12) : C2-WOCHE d816a64da40 (fix:v2_wochenplan_selbst_1221) lit `stand` AVANT `r` et l'ajoute aux
+    // dépendances de `r` ; son commentaire nomme le lot voisin. Comme pour QuellenBand : l'avant = sans les deux lots (lignes d'avant d816a64da40^).
+    { nachher: "  const stand = useAppStand();   // (fix:v2_wochenplan_selbst_1221 : lu AVANT r — un nouveau relais relit la porte de confirmation ; AUS : même r)\n  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage, stand]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n",
+      vorher: "  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n  const stand = useAppStand();\n" },
   ],
 });
 /** L'arbre moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
@@ -145,7 +149,7 @@ describe("0 · l'avant : l'arbre moins la liste fermée", () => {
     for (const rel of LOT) {
       const q = fs.readFileSync(path.join(WURZEL, rel), "utf8");
       for (const b of BLOECKE[rel]) expect(q.split(b.nachher).length - 1, rel).toBe(1);
-      expect(ohneBloecke(q, BLOECKE[rel], rel), rel).not.toMatch(/selbst|SELBST/i);
+      expect(ohneBloecke(q, BLOECKE[rel], rel).replace(/fix:v2_wochenplan_selbst_1221/g, ""), rel).not.toMatch(/selbst|SELBST/i);   // C2 22.12 : le nom de la clé d'un AUTRE lot (C2-WOCHE 3, V2LageVoll.jsx) n'est pas le lot selbst-lesen
     }
   });
   it("contre-épreuve : un bloc DOUBLÉ ou ABSENT → NON PROUVÉ", () => {

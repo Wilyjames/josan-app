@@ -56,7 +56,7 @@ bauen_wenn_noetig() {
   if env -u VITE_SUPABASE_URL -u VITE_SUPABASE_KEY \
        VITE_SUPABASE_URL_PRODUKTION="$DIST_FAUX_URL" VITE_SUPABASE_KEY_PRODUKTION="$DIST_FAUX_KEY" \
        VITE_SUPABASE_URL_STAGING="$DIST_FAUX_URL" VITE_SUPABASE_KEY_STAGING="$DIST_FAUX_KEY" \
-       NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import $PWD/scripts/paie-garde.wache.mjs" npm run build --silent; then   # C 1219e (COORD2 13:17Z) : vite build, ocr-assets et sw-version SOUS le surveillant de paie
+       npm run build --silent; then   # 22.12 (C2-GARDES-RETRAIT-4) : le surveillant de paie est supprimé, build direct
     echo "session-start : dist/ pose (adresses factices)."
   else
     echo "session-start : build en ECHEC — dist/ reste absent, les trois essais du sol seront rouges SANS etre un defaut d'app."

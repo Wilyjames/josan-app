@@ -125,13 +125,7 @@ describe("AN : les parties", () => {
     expect(html).toContain(SPRUNG);
     expect(renderToStaticMarkup(<TeamDazu team={q.team1221} laden={async () => ({})} />)).toBe("");   // rien tant que le morceau n'est pas là
   });
-  it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>", () => {
-    for (const f of ["../QuartiereTeamBlock1221.jsx", "../quartiereTeamTor1221.jsx", "../quartiereTeam1221.js"]) {
-      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
-      expect(src.replace(/1px/g, ""), f).not.toMatch(/\d+px/);
-      expect(src, f).not.toMatch(/<select/);
-    }
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("HÔTES : écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {

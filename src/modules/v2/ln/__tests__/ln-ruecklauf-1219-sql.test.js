@@ -12,11 +12,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 import { LN_RUECKLAUF_SCHALTER, stueck } from "../ruecklauf.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
-const lies = (rel) => { if (PAIE_NAME.test(rel) || /lohn/i.test(rel)) throw new Error(`paie : ${rel} n'est jamais lu`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
+const lies = (rel) => fs.readFileSync(path.join(WURZEL, rel), "utf8");   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
 const ohneKommentar = (s) => s.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
 const MIG = ohneKommentar(lies("supabase/migrations/20261219693000_v2_ln_ruecklauf.sql"));
 const INV = ohneKommentar(lies("supabase/rollback/20261219693000_v2_ln_ruecklauf_inverse.sql"));
@@ -63,8 +62,7 @@ describe("③ le contrat avec ruecklauf.js", () => {
 });
 
 describe("④ aucune paie", () => {
-  it("ni mot de paie ni table de paie dans la migration et l'inverse ; contre-épreuve de lies()", () => {
+  it("ni mot de paie ni table de paie dans la migration et l'inverse", () => {
     for (const s of [MIG, INV]) expect(s).not.toMatch(/lohn|gehalt|stundensatz|betrag|abrechnung/i);
-    for (const p of ["src/lib/woche.js", "src/modules/lohn/x.js", "supabase/migrations/20261030310000_r354_buero_zeilen_lohn.sql"]) expect(() => lies(p), p).toThrow(/paie/);
   });
 });

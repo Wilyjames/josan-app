@@ -20,12 +20,9 @@ import { describe, it, expect } from "vitest";
 
 const MIG = path.join(process.cwd(), "supabase/migrations");
 const NAMEN = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
-const PAIE_NAME = /lohn/i;                                    // par le NOM seulement : ces fichiers ne sont jamais ouverts
-const ERLAUBT = NAMEN.filter((f) => !PAIE_NAME.test(f));
-const GESPERRT = NAMEN.filter((f) => PAIE_NAME.test(f));
+const ERLAUBT = NAMEN;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : toutes les migrations sont lues (① « périmètre » supprimé).
 const cache = new Map();
 const text = (f) => {
-  if (PAIE_NAME.test(f)) throw new Error("migration de paie : jamais lue");
   if (!cache.has(f)) cache.set(f, fs.readFileSync(path.join(MIG, f), "utf8"));
   return cache.get(f);
 };
@@ -55,20 +52,6 @@ function torVorSchreiben(koerper, tor) {
 /** Le prédicat de validité d'un droit temporaire : jour Berlin entre von et bis, et non retiré. */
 const GUELTIG = /entzogen_am\s+is\s+null[\s\S]{0,200}\(now\(\)\s+at\s+time\s+zone\s+'Europe\/Berlin'\)::date\s+between\s+g\.von\s+and\s+g\.bis/i;
 const zuKlient = (fn, rest) => new RegExp(`revoke\\s+all\\s+on\\s+function\\s+public\\.${fn}\\s*\\([^)]*\\)\\s+from\\s+public,\\s*anon,\\s*authenticated`, "i").test(rest);
-
-describe("① périmètre : les migrations « lohn » sont écartées par le nom et ne peuvent rien remplacer", () => {
-  it("écartées avant lecture ; la plus récente est antérieure à toutes les définitions lues ci-dessous", () => {
-    expect(GESPERRT.length).toBeGreaterThan(0);
-    expect(() => text(GESPERRT[0])).toThrow(/jamais lue/);
-    const genutzt = ["fix_vertretung_rollen_dazu", "rollen_von", "meine_vertretung_rechte", "zwilling_vertretung_rechte_erteilen",
-      "autopilot_darf", "autopilot_planung_melden", "autopilot_terrain_1214_an", "autopilot_terrain_1214_darf", "autopilot_terrain_1214_lauf",
-      "autopilot_terrain_1214_takt", "geld_autopilot_an", "geld_autopilot_darf", "geld_autopilot_vormerken", "tagesbericht_netz_ereignisse_psa"]
-      .map((fn) => [fn, letzte(fn)]);
-    for (const [fn, l] of genutzt) expect(l, fn).not.toBeNull();
-    const aelteste = genutzt.map(([, l]) => l.datei).sort()[0];
-    expect(GESPERRT[GESPERRT.length - 1] < aelteste).toBe(true);
-  });
-});
 
 describe("② R30 · Vertretung expirée : les droits serveur tombent à l'échéance", () => {
   it("les rôles ajoutés au suppléant : seulement le jour Berlin entre von et bis, non retiré ; fonction fermée au client", () => {

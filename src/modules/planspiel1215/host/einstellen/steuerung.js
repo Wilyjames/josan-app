@@ -6,8 +6,8 @@
 //  Droits : geste.darf(profil, rechte) — master ou chefin ET le droit du geste lu chez le serveur. Sinon lecture seule.
 // ============================================================
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
-import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
-import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js";
+import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js"; import { bedingungZiel } from "../../gesten/soll.js";
+import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js"; import { versuchMelden } from "./versuchMelden1222.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
@@ -78,7 +78,7 @@ const zahl = (v) => (v == null || v === "" ? null : Number(v));
 export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
   const k = String(key || "");
   let m;
-  if (k === "soll.gesamt") return { id: "soll", eingabe: { ziel: "gesamt", geste: "ersetzen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
+  if (k === "soll.gesamt") return { id: "soll", eingabe: { ziel: "gesamt", geste: "ersetzen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } }; if (bedingungZiel(k)) return { id: "soll", eingabe: { ziel: bedingungZiel(k), geste: "ersetzen", wert: zahl(wert) } };
   if ((m = /^soll\.glied\.([2-7])$/.exec(k))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "ersetzen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
   // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217) : lignes ajoutées par l'hôte seulement si la clé est AN
   if ((m = /^soll\.bestaetigen\.glied\.([2-57])$/.exec(k))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "bestaetigen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
@@ -104,7 +104,7 @@ export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
 export function zuruecknehmenEingabe(id, eingabe = {}, vorher = undefined) {
   if (id === "soll") {
     if (eingabe.geste === "zuruecksetzen") return null;   // A2 : « Abgeleiteten Wert nehmen » se défait par « Übernehmen » ou « Ersetzen »
-    if (eingabe.ziel === "alle") return Array.isArray(eingabe.liste) && eingabe.liste.length ? { ziel: "alle", geste: "zuruecksetzen", liste: eingabe.liste } : null;
+    if (eingabe.ziel === "alle") return Array.isArray(eingabe.liste) && eingabe.liste.length ? { ziel: "alle", geste: "zuruecksetzen", liste: eingabe.liste } : null; if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };
     if (eingabe.ziel && eingabe.ziel !== "gesamt") return { ziel: eingabe.ziel, geste: "zuruecksetzen" };
     return typeof vorher === "number" && vorher > 0 ? { ziel: "gesamt", geste: "ersetzen", wert: vorher / 100 } : null;   // vorher en % (comme l'écran)
   }
@@ -178,7 +178,7 @@ export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {})
   const g = gesteNach(e.id);
   let r;
   try { r = await g.probe(e.eingabe, quellenFuer(porten, e.id)); }
-  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; }
+  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; } versuchMelden(zeile, r, e);
   return { ...r, geschrieben: false, satz: r && (r.satz || r.nein) ? r.satz || r.nein : "", id: e.id, eingabe: e.eingabe, wert };
 }
 

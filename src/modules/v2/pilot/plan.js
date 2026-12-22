@@ -117,7 +117,14 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_signale_buendeln_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Meine Signale: Hinweise gebündelt (eine Zeile)" },
+  { key: "concept:v2_erinnerung_antwort_1222", phase: "vorbereitung", sieht: Object.freeze([]), was: "Server: eine Antwort nimmt überflüssige Erinnerungen sofort zurück" },   // C2-KONZEPT-RESTE 22.12 (concept 4.1)
+  { key: "concept:v2_nicht_zugeordnet_1222", phase: "vorbereitung", sieht: Object.freeze(["chefin"]), was: "Lage unten: Stunden ohne sicheres Projekt, Personen ohne Personalnummer" },   // C2-KONZEPT-RESTE 22.12 (concept 5.4)
+  { key: "concept:v2_lv_ursache_reichweite_1222", phase: "vorbereitung", sieht: Object.freeze(["projektmanager", "chefin"]), was: "LV-Alarme: eine Ursache, ein Fall, mit den betroffenen geplanten Schichten" },   // C2-KONZEPT-RESTE 22.12 (concept 4.2)
+  { key: "concept:v2_verlagert_echt_1222", phase: "vorbereitung", sieht: Object.freeze(["chefin"]), was: "Ergebniskontrolle: der Monat danach, verbessert oder nur verlagert" },   // C2-KONZEPT-RESTE 22.12 (concept 1.3)
+  { key: "concept:v2_nachtabfahrt_echt_1222", phase: "vorbereitung", sieht: Object.freeze(["chefin"]), was: "Ergebniskontrolle: Lektion Nachtabfahrten aus den echten Fahrten" },   // C2-KONZEPT-RESTE 22.12 (concept 15.2)
+  { key: "concept:v2_erinnerung_empfaenger_1222", phase: "vorbereitung", sieht: Object.freeze([]), was: "Server: jede Erinnerung beim richtigen Empfänger (Schicht geändert, Sakra gewechselt, Vertretung)" },   // C2-LUECKEN-A 22.12 (concept 4.1)
   { key: "concept:v2_lv_ursache_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "projektmanager"]), was: "Entscheidungen: LV-Alarme einer Ursache (ein Los) als ein Fall, mit Reichweite auf das Projekt" },   // C3 20.12 (lot 20, concept 4.2 [T12])
+  { key: "concept:v2_identitaet_1222", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "projektmanager"]), was: "Wochenplan: eine Kopie nennt ihr Original; eine Schicht, die zwei Projekte beanspruchen, zählt zu keinem, bis jemand klärt" },   // 22.12 (concept §5.4)
   { key: "concept:v2_dossier_vier_sichten_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Akte gemeinsamen Ursprungs, jeder Fakt mit seinem Stand, jedes Profil sieht seinen Teil" },   // lot c3 20.12 (12.2 l. 906)
   { key: "concept:v2_verdikt_rolle_1220", phase: "vorbereitung", sieht: PLAN, was: "Lage: derselbe Fall, je Rolle im erlaubten Detail" },   // lot c3 20.12 (17.1 L3, l. 1304)
   { key: "concept:v2_sicht_baustelle_1220", phase: "vorbereitung", sieht: PLAN, was: "Rechte je Baustelle: verborgene Baustelle nur „nicht verfügbar“" },   // c3 lot 18 (20.12, §16.5 ; décision du Chef 21:22Z)
@@ -220,6 +227,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
   { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Planspiel-Schicht" },
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
+  { key: "planspiel:konzept_neu_ab_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort Störungen eine neue Baustelle als Variante A und B durchspielen (Team, Termin, Tage, bereite Stunden)" },   // C2-PS-KONZEPT-KRISE P4 21.12 (concept 7.7)
+  { key: "planspiel:konzept_inverse_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort Der Zwilling vom Ziel her rechnen (Ziel suchen, Reihenfolge, Einzelpunkte, Fristen, Strategie), Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P3 21.12 (concept ch. 8)
+  { key: "planspiel:konzept_krise_1640_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: in der Krise einen Plan wählen, Entscheidung um 16:40 und Chronik der Probe, echtes Dossier lesen" },   // C2-PS-KONZEPT-KRISE P2 21.12 (concept 9.5, 9.6)
   { key: "planspiel:konzept_krise_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort Störungen eine Krise durchspielen, drei Pläne im Vergleich, Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P1 21.12 (concept ch. 9)
   { key: "planspiel:v2_terrain_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort des Mitarbeiters das Terrain-Bild der V2 (heute auf den Baustellen, Telefon als Beispiel)" },   // C3 21.12 (ordre n°138, L9 P-V2-TERRAIN-ORT)
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },

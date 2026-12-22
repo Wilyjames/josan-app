@@ -38,21 +38,22 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js";
 import { kettenZeilen, istProjekteAblauf as motorIst } from "../../../planspiel1215/host/pupitre/motor.js";
 import GEN from "../../../planspiel1215/lesen/pupitre.gen.json";
+import { basisOrdner } from "../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 vi.setConfig({ testTimeout: 120000 });
 const BASIS_SHA = "499e94f188";   // le fichier de référence de l'écran Regler (hotfix du Steuerpult) ; sa lecture est faite à l'exécution
 const REL = "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx";
-const BASIS_DATEI = "KettenRegler.basis1220.tmp.jsx";
-const BASIS_PFAD = new URL(`../${BASIS_DATEI}`, import.meta.url);
+const KOPIEN_ORDNER = basisOrdner();
+let BASIS_QUELLE = null, BASIS_PFAD = null;   // la source d'avant (git show) et le chemin de sa copie (hors de src/)
 let Basis;
 beforeAll(async () => {
   const quelle = execFileSync("git", ["show", `${BASIS_SHA}:${REL}`], { encoding: "utf8", maxBuffer: 1 << 24 });
   expect(quelle.length).toBeGreaterThan(1000);
-  fs.writeFileSync(BASIS_PFAD, quelle);
-  const pfad = `../${BASIS_DATEI}`;
-  Basis = (await import(/* @vite-ignore */ pfad)).default;
+  BASIS_QUELLE = quelle;
+  BASIS_PFAD = KOPIEN_ORDNER.datei("src/modules/zwillingRegler/vernetzung/KettenRegler.basis1220.tmp.jsx", quelle);
+  Basis = (await import(/* @vite-ignore */ BASIS_PFAD)).default;
 });
-afterAll(() => { try { fs.unlinkSync(BASIS_PFAD); } catch { /* déjà effacé */ } });
+afterAll(() => KOPIEN_ORDNER.weg());
 afterEach(() => { schalterLeserSetzen(null); PRE.d = null; PRE.offen = null; PRE.direkt = false; });
 
 const AN = () => true, AUS = () => false;
@@ -285,7 +286,8 @@ describe("⑦ clé AUS = l'écran de 499e94f188, À L'OCTET (référence calcul�
     return { ref, neu };
   }
   it("la référence existe et n'est PAS le fichier de la branche (sinon la preuve serait vide)", () => {
-    expect(fs.readFileSync(BASIS_PFAD, "utf8")).not.toBe(fs.readFileSync(new URL("../KettenRegler.jsx", import.meta.url), "utf8"));
+    expect(fs.existsSync(BASIS_PFAD)).toBe(true);
+    expect(BASIS_QUELLE).not.toBe(fs.readFileSync(new URL("../KettenRegler.jsx", import.meta.url), "utf8"));   // la source d'avant elle-même (la copie a ses imports réécrits)
     expect(typeof Basis).toBe("function");
   });
   for (const [nom, [d]] of Object.entries(motive)) {

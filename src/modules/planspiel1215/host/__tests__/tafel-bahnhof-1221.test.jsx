@@ -20,7 +20,7 @@ import * as SK from "../../../../lib/schalterKarte.js";
 import { TAFEL_BAHNHOF_SCHALTER, tafelBahnhofAn, bahnhofNr, TEILE, NUR_SICHTBAR, teilZustand } from "../tafelBahnhof1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
 import { InnenSchicht } from "../innenSchicht.jsx";
-import { TafelBahnhof, TAFEL_BAHNHOF_CSS, NICHT_VERFUEGBAR, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand, ZusatzHinweis, datumTT, STAND_WAHL } from "../TafelBahnhof1221.jsx";
+import { TafelBahnhof, NICHT_VERFUEGBAR, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand, ZusatzHinweis, datumTT, STAND_WAHL } from "../TafelBahnhof1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/tafelBahnhof.js";
@@ -225,11 +225,9 @@ describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)",
 });
 
 describe("⑤ règles d'écran", () => {
-  it("pas de <select>, px seulement 1px, polices var(--fs-*)", () => {
+  it("pas de lookbehind", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const src = ["tafelBahnhof1221.js", "TafelBahnhof1221.jsx"].map((f) => readFileSync(resolve(__dirname, "..", f), "utf8")).join("\n");
-    expect(src).not.toMatch(/<select/);
-    expect(TAFEL_BAHNHOF_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
-    for (const m of TAFEL_BAHNHOF_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
     expect(src).not.toMatch(/\(\?<[=!]/);
   });
 });

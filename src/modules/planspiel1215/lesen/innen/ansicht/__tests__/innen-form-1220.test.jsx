@@ -34,5 +34,5 @@ describe("fix:planspiel_innen_form_1220", () => {
     const m = renderToStaticMarkup(<InnenAnsicht titel="Kraftstoff" innen={{ gesten: [{ gesteId: "tank_beleg_pruefen" }] }} />);
     expect(m).not.toContain("tank_beleg_pruefen");
   });
-  it("pas de px sauf 1px", () => expect(INNEN_FORM_1220_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\dpx/));
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });

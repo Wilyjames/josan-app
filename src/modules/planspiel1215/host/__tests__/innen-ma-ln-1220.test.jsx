@@ -3,7 +3,6 @@
 // innenQuellenJe("mitarbeiter") et la vraie vue Mitarbeiter (renderToStaticMarkup). DONNÉES INVENTÉES ; aucune écriture, aucun réseau.
 // AUS : sources et rendu identiques (toEqual / octet) à la référence (clé absente). AN : ln lue → plus « nicht gelesen », l'état montré.
 // PIÈGE : un montant, des heures, un taux, un motif et un nom inventés dans le rec state:ln ne sortent JAMAIS (HTML et attributs).
-import "../../../../__tests__/c2-vsk-1219/_ohnePaie.js";   // EN PREMIER — la paie remplacée par des attrappes, jamais lue
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

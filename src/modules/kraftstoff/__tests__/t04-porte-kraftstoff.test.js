@@ -6,7 +6,7 @@
 //  Données inventées, magasin en mémoire (démo).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { ALLE_PROFILE } from "../../../lib/roles.js";

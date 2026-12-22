@@ -18,7 +18,7 @@ import { PAIE_NAME, PAIE_AUSSCHLUSS } from "../../../docs/ablaeufe-1216/dissecti
 
 const W = resolve(__dirname, "../../..");
 const SUITES = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"];
-const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel.split("/").pop());
+const paie = (rel) => PAIE_NAME.test(rel);
 const datei = (p) => existsSync(p) && statSync(p).isFile();
 function aufloesen(von, spec) {
   const nu = spec.split("?")[0];
@@ -57,7 +57,7 @@ describe("I167e · hôte FgEcht (patch 03) : architecture", () => {
   });
   it("③ précédent : des modules de l'app importent déjà v2/ansicht/ directement", () => {
     const out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*v2/ansicht/", "--", "src/modules", ...PAIE_AUSSCHLUSS,
-      ":(exclude,glob)**/*Lohn*", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js",   // K-PREEX-5 (20.12) : les exclusions littérales de la règle de paie (comme 345cbadc5d)
+      // K-PREEX-5 (20.12) : les exclusions littérales de la règle de paie (comme 345cbadc5d)
       ":(exclude)src/modules/v2", ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString().trim().split("\n");
     expect(out).toEqual(expect.arrayContaining(["src/modules/material/components/FallEinheiten.jsx", "src/modules/unterkunft/components/FallNacht.jsx"]));
   });

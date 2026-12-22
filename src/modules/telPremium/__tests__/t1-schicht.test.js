@@ -124,7 +124,7 @@ describe("⑤ branchement et fichiers épinglés", () => {
   it("main.jsx appelle la couche sur une ligne existante (238 lignes)", () => {
     const m = liesW("src/main.jsx");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(m.split("\n")[58]).toContain('import "./lib/iphone17Start.js"; import "./modules/telPremium/index.js";');
+    expect(m).toContain('import "./lib/iphone17Start.js"; import "./modules/telPremium/index.js";');
   });
   it("App.jsx : 22520 lignes, aucune mention de la couche", () => {
     const a = liesW("src/legacy/App.jsx");

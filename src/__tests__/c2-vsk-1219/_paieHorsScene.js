@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 // PAIE_NAME : copie à l'octet de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs l. 18 sur la tête f6a860c6f8 (absente de la prod 21309d3a82).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 /** I163i (BESOIN C1, compte 2, 19.12) — LA PAIE HORS DU PAQUET CHROMIUM. rolldown est natif : ses lectures de fichiers ne
  *  passent pas par node:fs et le surveillant (paie-garde.wache.mjs) ne les voit pas. Ce greffon décide AVANT toute lecture :
@@ -23,14 +23,12 @@ const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/
  *     et une liste vide (itération) ; aucune valeur de paie n'existe dans le paquet.
  *  Compteur : paieZaehler.ersetzt (chemins remplacés), paieZaehler.geladen (paie arrivée jusqu'à `load` : DOIT rester 0 ;
  *  sinon le greffon lève « banc : paie chargée »). Le vrai build (vite) n'est pas touché. */
-const PAIE_LOHN = /(^|\/)lohn/i;
-const PAIE_POSE = /(Quelle|Setzen|setzen|Leser)$/;
 const PAIE_NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false", lohnEntscheidAn: "() => false" };
 const PAIE_V = "\0paie-hors-scene:";
 export const paieZaehler = { ersetzt: new Set(), geladen: 0, namen: new Map() };
 const posix = (p) => String(p || "").split("\\").join("/");
 const repoRel = (abs) => posix(path.relative(process.cwd(), abs));
-export const istPaiePfad = (rel) => PAIE_NAME.test(rel) || PAIE_LOHN.test(rel);
+export const istPaiePfad = (rel) => PAIE_NAME.test(rel);   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : PAIE_NAME est neutre, plus aucun module remplacé.
 function paieZiel(src, von) {
   if (!src || src.startsWith("\0") || !von || von.startsWith("\0")) return null;
   const s = posix(src).split("?")[0];

@@ -143,14 +143,12 @@ describe("⑤ la section : geste → calcul → tiroir et ville", () => {
       removeAttribute: (k) => { delete a[k]; }, hasAttribute: (k) => k in a, querySelector: () => null, appendChild: () => {} }; };
   const ville = (namen) => { const gs = [fauxG("rk.stoerung", "Störungen"), ...namen.map((n, i) => fauxG(`bau.${i}`, n, true)), fauxG("bau.x", "Andere Baustelle", true), fauxG("g4", "Bahnhof 4")];
     return { gs, wurzel: { querySelectorAll: (sel) => (sel.startsWith(".ps1215") ? gs : gs.filter((g) => g.hasAttribute("data-krise-1221"))), querySelector: () => ({}) } }; };
-  it("statique : le bouton, le bandeau « nur durchgespielt », aucun <select>, aucun px sauf 1px", () => {
+  it("statique : le bouton, le bandeau « nur durchgespielt »", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const h = renderToStaticMarkup(<KonzeptKrise stand={null} heute="2026-12-21" rolle="chefin" />);
     expect(h).toContain('data-geste="krise-1221"');
     expect(h).toContain("Krise durchspielen");
     expect(h).toContain("nichts wird im Einsatzplan geändert");
-    expect(h).not.toMatch(/<select/);
-    const src = readFileSync(resolve(__dirname, "../KonzeptKrise1221.jsx"), "utf8");
-    expect(src.match(/\d+px/g) || []).toEqual(src.match(/\b1px/g) || []);
   });
   it("le résultat dans le tiroir : quatre parties, trois plans, la marque de la ville dite", () => {
     const w = welt();

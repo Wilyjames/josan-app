@@ -136,7 +136,7 @@ describe("Wochenplan 390 · scène réelle (150 personnes, 40 Baustellen)", () =
         for (const k of ["heute", "verdikt", "hinweise"]) {
           const t0 = await page.evaluate(() => performance.now());
           await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.kopf"]`).click();
-          await page.waitForFunction((kk) => { const b = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.koerper"]`); return b && b.childElementCount >= 0; }, k);
+          await page.waitForFunction((kk) => { const b = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.koerper"]`); const z = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.zahl"]`); return b && z && !/nicht berechnet/.test(z.textContent || ""); }, k, { timeout: 15000 }).catch(() => {});   // C2 22.12 : attendre le calcul (sous charge, « hinweise » était lu avant) ; jamais calculé → l'expect ci-dessous le dit
           oeffnen.push({ block: k, ms: Math.round((await page.evaluate(() => performance.now())) - t0), zahl: await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.zahl"]`).innerText() });
         }
         expect(oeffnen.every((o) => !/nicht berechnet/.test(o.zahl)), JSON.stringify(oeffnen)).toBe(true);

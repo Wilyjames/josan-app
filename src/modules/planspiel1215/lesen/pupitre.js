@@ -14,6 +14,10 @@
 // ============================================================
 import { eingestelltAn, STUFE_STANDARD, stufeHerkunft } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 import { stufeFuer, QUELLE_TEXT } from "../../../lib/vernetzung/stufe.js";
+/** fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-4, point 8, 22.12) : AN → un Ablauf de paie n'est plus « Lohn: manuell » ;
+ *  il a sa Stufe lue, son plafond, et « … auf Maximum » le monte comme les autres (le serveur décide, migration 20261221090000).
+ *  AUS : à l'octet. */
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
 
 export const PUPITRE_SCHALTER = "planspiel:pupitre_1217";
 export const DOMAENEN = Object.freeze(["verw", "plan", "terrain", "res", "komm", "netz", "geld", "ln", "projekte", "notation"]);
@@ -123,7 +127,7 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     if (!d || !gruppen[d]) continue;
     const schritte = (r.s || []).map((x) => schrittAus(x, gruende, !!(s && s.tueren)));
     const deckel = schritte.length ? Math.max(...schritte.map((x) => x.deckel)) : 1;
-    const paie = !!r.p || d === "lohn";
+    const paie = (!!r.p || d === "lohn") && !(istObj(karte) && karte[OHNE_DECKEL_SCHLUESSEL] === "an");   // fix:autonomie_ohne_deckel_1221 AN : la paie se lit et se règle comme les autres
     // niveau : le lecteur unique ; sans la lecture des niveaux propres alors que les chaînes sont AN → « nicht gemessen »
     let stufe = null;
     if (!paie && s && (!kette || stufenGelesen)) {
@@ -170,7 +174,7 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     gelesen: { stufen: stufenGelesen, autopilot: apGelesen, auftraege: !!jeAblauf, netz: !!netz },
     darf: stufenGelesen ? ablaufStufen.darf === true : null,
     domaenen,
-    lohn: { id: "lohn", name: DOMAENE_NAME.lohn, ablaeufe: gruppen.lohn, text: "Lohn: manuell" },
+    lohn: { id: "lohn", name: DOMAENE_NAME.lohn, ablaeufe: gruppen.lohn, text: istObj(karte) && karte[OHNE_DECKEL_SCHLUESSEL] === "an" ? "Lohn: Ablauf für Ablauf einstellbar" : "Lohn: manuell" },
     summe: zaehle(alle),
   };
 }

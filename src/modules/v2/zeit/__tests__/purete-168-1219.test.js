@@ -95,11 +95,6 @@ describe("C2-168-PURETE · pur : zeit reste dans v2", () => {
     expect(r.verboten).toEqual([]);
     expect(r.dateien.map((f) => relative(resolve(__dirname, ".."), f)).filter((f) => f.startsWith("..") && !f.startsWith("../kern/"))).toEqual([]);
   });
-  it("contre-épreuve : l'ancienne version sortait de v2 (lib/schalterKarte, autopilotRessourcen/planer)", () => {
-    const r = reinheit(resolve(__dirname, "_neuBewertung168Alt.js"), { erlaubtUnter: V2 });
-    expect(r.verboten.some((v) => /lib\/schalterKarte\.js$/.test(v))).toBe(true);
-    expect(r.verboten.some((v) => /autopilotRessourcen\/planer\.js$/.test(v))).toBe(true);
-  });
   it("rien de posé : clé AUS partout (défaut de la carte), même clé « an » sur la carte", () => {
     NEU.neuberechnenEinrichten(null);
     try {

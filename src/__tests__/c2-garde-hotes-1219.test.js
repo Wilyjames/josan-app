@@ -138,27 +138,13 @@ describe("C2-GARDE-HOTES · ① build factice : 0 hôte Supabase réel", () => {
     geh(basis.out);
     expect(vu).toBe(true);
   });
-  it("③ les chunks écartés par le filtre de paie portent chacun au moins un module de paie (noms seulement)", () => {
-    const graph = JSON.parse(fs.readFileSync(basis.graphe, "utf8"));
-    expect(Object.keys(graph).length).toBeGreaterThan(0);
-    expect(ecartes(graph).length).toBeGreaterThan(0);
-    expect(ecartesSansPaie(graph)).toEqual([]);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("③ les modules NON-paie de ces chunks : sources lues, 0 hôte Supabase hors faux et bank", () => {
     const graph = JSON.parse(fs.readFileSync(basis.graphe, "utf8"));
     for (const m of nonPaieEcartes(graph)) expect(fs.existsSync(m)).toBe(true);
     expect(hotesNonPaieEcartes(graph)).toEqual([]);
   });
-  it("③ contre-épreuve : un hôte dans un module non-paie d'un chunk Lohn* → rouge ; la paie n'est jamais lue ; chunk Lohn* sans paie → signalé", () => {
-    const g = { "assets/LohnFaux-x.js": ["/f/src/modules/lohn/a.js", "/f/src/lib/lohnFaux.js", "/f/src/lib/frei.js", "\0virtuel"],
-      "assets/App-x.js": ["/f/src/lib/anders.js"] };
-    const gelesen = [];
-    const lesen = (m) => { gelesen.push(m); if (istPaie(m)) throw new Error("paie lue"); return m.endsWith("frei.js") ? `"https://${FAKE20}"` : ""; };
-    expect(hotesNonPaieEcartes(g, lesen)).toEqual([empreinte(FAKE20)]);
-    expect(gelesen).toEqual(["/f/src/lib/frei.js"]);
-    expect(ecartesSansPaie(g)).toEqual([]);
-    expect(ecartesSansPaie({ "assets/LohnLeer-x.js": ["/f/src/lib/frei.js"] })).toEqual(["assets/LohnLeer-x.js"]);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("contre-épreuve : un hôte factice à 20 caractères écrit en dur dans le point d'entrée → rouge", () => {
     const r = bauen(`globalThis.__c2GardeHotes = "https://${FAKE20}/rest/v1";`);
     try {
@@ -187,6 +173,6 @@ describe("C2-GARDE-HOTES · ② src sans nom d'hôte Supabase en dur", () => {
 
 // I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
 // scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
-const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const PAIE_REGEL = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
 const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };

@@ -12,7 +12,7 @@
 //  et reelSchalter.js, derrière concept:v2_inverse_reel_1219) → ① prouvé par « personne ne la lit ».
 //  Paie : jamais ouverte (aucun fichier lohn*, aucune fiche lohn-*).
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { SIGNALE } from "../../signale1216/signalPlan.js";

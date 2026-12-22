@@ -2,7 +2,6 @@
 //  A. fix:planspiel_innen_bau_tagesberichte_1220   B. fix:planspiel_innen_bau_ln_1220   C. fix:planspiel_innen_ablaeufe_zahl_1220
 // DONNÉES INVENTÉES. Les dépôts sont des doublures sans aucune écriture ; aucune requête réseau. Clés AUS : rendu identique à l'octet à la
 // référence (clé absente) dans le même processus ; clés AN : lu et vide → « Keine Einträge. », source absente → « nicht gelesen », objet montré.
-import "../../../../__tests__/c2-vsk-1219/_ohnePaie.js";   // EN PREMIER — la paie remplacée par des attrappes, jamais lue
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

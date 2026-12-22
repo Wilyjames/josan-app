@@ -11,12 +11,30 @@
 // ============================================================
 import { leitstandPorten, refusText } from "../../zwillingRegler/leitstand/laden.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
+import { BEDINGUNGEN } from "../../zwillingRegler/stundenKette.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfRegeln, lokalNein, NUR_LESEN } from "./rechte.js";
 
 export const ID = "soll";
 export const RECHT = "sollRegeln";
 export const GESTEN_ARTEN = Object.freeze(["ersetzen", "bestaetigen", "zuruecksetzen"]);
 const ZIEL_RE = /^(gesamt|glied:[2-7])$/;
+// C2-PLAN-REGLER 22.12. (clé fix:soll_bedingung_1222, AUS : rien de ce bloc n'est atteint) — le Ziel d'une Bedingung, par le même
+//  setter ; le serveur juge (mesure fraîche, 23514). Unité : celle de l'écran « Soll je Regelkreis » (heures ; sans heures : ses cas).
+export const BEDINGUNG_SOLL_SCHALTER = "fix:soll_bedingung_1222";
+export const bedingungSollAn = () => { try { return schalterAn(BEDINGUNG_SOLL_SCHALTER) === true; } catch { return false; } };
+const bedingungVon = (ziel) => { const m = /^bedingung:([a-z_]+)$/.exec(String(ziel || "")); return (m && BEDINGUNGEN.find((b) => b.key === m[1])) || null; };
+const bedingungEinheit = (b) => (b.stunden === false ? "faelle" : "stunden");
+/** « soll.bedingung.<key> » de la ville → « bedingung:<key> » ; null : clé AUS ou pas une des huit Bedingungen. */
+export const bedingungZiel = (k) => { const m = /^soll\.bedingung\.([a-z_]+)$/.exec(String(k || "")); return m && bedingungSollAn() && bedingungVon(`bedingung:${m[1]}`) ? `bedingung:${m[1]}` : null; };
+const bedingungNein = ({ geste, wert }) => (geste === "zuruecksetzen" ? "" : geste !== "ersetzen" ? "Diese Geste kennt die App nicht."
+  : wert == null || wert === "" || !(Number(wert) >= 0 && Number(wert) <= 999) ? "Bitte einen Wert von 0 bis 999 eingeben." : "");
+function bedingungProbe({ ziel, geste, wert }, quellen) {
+  const b = bedingungVon(ziel), z = (Array.isArray(quellen.soll) ? quellen.soll : []).find((x) => x && x.ziel === ziel);
+  const t = (n) => (b.stunden === false ? `${n} ${n === 1 ? "offener Fall" : "offene Fälle"}` : `${String(n).replace(".", ",")} Std.`), vor = z ? Number(z.wert) : 0, nach = geste === "zuruecksetzen" ? 0 : Number(wert);
+  return { ok: true, geschrieben: false, glieder: [], satz: vor === nach ? "Probe · nichts wird gespeichert: das Ziel bleibt gleich." : `Probe · nichts wird gespeichert: erlaubt sind ${t(nach)} statt ${t(vor)}` };
+}
+
 const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Bahnhof 1 kommt aus dem Vertrag: hier wird es nicht eingestellt.",
   "glied:6": "Bahnhof 6 liest nur den Status der Freigabe. Lohn bleibt außen: hier wird nichts eingestellt." });
 
@@ -78,6 +96,7 @@ function alleNein({ geste, liste } = {}) {
 export function pruefen({ ziel, geste, wert = null, liste = null } = {}) {
   if (ziel === ALLE) return alleNein({ geste, liste });
   if (GESPERRT[ziel]) return GESPERRT[ziel];
+  if (bedingungSollAn() && bedingungVon(ziel)) return bedingungNein({ geste, wert });
   if (!ZIEL_RE.test(String(ziel || ""))) return "Dieses Ziel kennt die App nicht.";
   if (!GESTEN_ARTEN.includes(geste)) return "Diese Geste kennt die App nicht.";
   if (geste === "zuruecksetzen") return ziel === "gesamt" ? "Das Gesamt-Ziel wird nur ersetzt." : "";
@@ -103,6 +122,7 @@ export function probe(eingabe = {}, quellen = {}) {
   const nein = pruefen(eingabe);
   if (nein) return { ok: false, geschrieben: false, nein, glieder: [], satz: nein };
   if (eingabe.ziel === ALLE) return alleProbe(eingabe, quellen);
+  if (bedingungVon(eingabe.ziel)) return bedingungProbe(eingabe, quellen);
   const zeilen = Array.isArray(quellen.soll) ? quellen.soll : [];
   const anteile = anteileAusHistorie(Array.isArray(quellen.historie) ? quellen.historie : []);
   const opt = Array.isArray(quellen.gemessen) ? { gemessen: new Set(quellen.gemessen) } : {};
@@ -158,7 +178,7 @@ export async function ja(eingabe = {}, { profil, rechte, porten = null } = {}) {
   if (eingabe.ziel === ALLE) return alleJa(eingabe, porten);
   const { ziel, geste, wert = null, abgeleitet = null } = eingabe;
   const w = geste === "zuruecksetzen" ? null : wert;
-  return (porten || leitstandPorten()).sollSetzen({ ziel, geste, wert: w, einheit: w == null ? null : "anteil", abgeleitet: abgeleitet ? { wert: abgeleitet.wert, quelle: abgeleitet.quelle } : null });
+  return (porten || leitstandPorten()).sollSetzen({ ziel, geste, wert: w, einheit: w == null ? null : bedingungVon(ziel) ? bedingungEinheit(bedingungVon(ziel)) : "anteil", abgeleitet: abgeleitet ? { wert: abgeleitet.wert, quelle: abgeleitet.quelle } : null });
 }
 
 /** Le texte d'un refus du serveur (celui de l'écran d'aujourd'hui). */

@@ -145,13 +145,12 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
     expect(st.slice(1).every((x) => x.an === false)).toBe(true);
     expect(schalterStand(TEILE[0], () => { throw new Error("x"); }).every((x) => x.an === false)).toBe(true);
   });
-  it("règles d'écran : pas de <select>, pas de px sauf 1px, tailles var(--fs-*), pas de lookbehind", async () => {
-    const h = await malen(alle({ [ECHT]: "an" }));
-    expect(h).not.toContain("<select");
+  it("pas de lookbehind", async () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
+    await malen(alle({ [ECHT]: "an" }));
     const fs = await import("node:fs");
     for (const f of ["../WennR3Ansicht1221.jsx", "../wennR31221.js", "../wennR3Modell1221.js"]) {
       const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
-      expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
     }
   });

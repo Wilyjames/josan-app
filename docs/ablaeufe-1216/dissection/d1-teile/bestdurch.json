@@ -1470,7 +1470,7 @@
           "geste": "bestaetigung.schichtBeantworten",
           "profil": "mitarbeiter",
           "ecran": "SchichtBestaetigung",
-          "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:105) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
+          "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:107) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
           "teile": [
             [
               "bestaetigung.schichtBeantworten"
@@ -1495,7 +1495,7 @@
           "geste": "bestaetigung.wocheBestaetigen",
           "profil": "mitarbeiter",
           "ecran": "GanzeWocheLeiste",
-          "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:140)"
+          "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:142)"
         }
       ],
       "weiter": [
@@ -1743,7 +1743,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:608",
+        "src/modules/bestaetigung/logic.js:494",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"

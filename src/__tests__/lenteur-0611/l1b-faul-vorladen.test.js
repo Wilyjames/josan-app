@@ -39,9 +39,9 @@ describe("lenteur B-1 / B-1bis · préchargement des écrans faul", () => {
     expect(FAUL_ZIELE.slice(0, 14).slice().sort()).toEqual(appZieleL1.slice().sort());            // les 14 du point 1 restent, en tête
     expect(FAUL_ZIELE.slice(14)).toEqual(["modules/dispoteam/components/TeamChat.jsx"]);
     expect(APP).not.toMatch(/import TeamChat from /);                                              // plus d'import statique : sinon l'écran reviendrait au démarrage
-    expect(APP.split("\n")[387]).toContain('const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx"));');
+    expect(APP).toContain('const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx"));');
     // ses feuilles restent dans la feuille du démarrage, dans l'ordre d'avant : chargées avec l'écran, elles passeraient APRÈS <style id="josan-app-stil"> et la cascade de Team changerait
-    expect(APP.split("\n")[387]).toContain(["dispoteam/komm/kommRahmen.css", "dispoteam/komm/kommAudio.css", "dispoteam/komm/kommAnhang.css", "chat/components/geburtstagKarte.css", "dispoteam/komm/kommRubriken.css", "dispoteam/komm/kommZiele.css", "dispoteam/komm/blasenMenue.css"].map((c) => ` import "../modules/${c}";`).join(""));
+    expect(APP).toContain(["dispoteam/komm/kommRahmen.css", "dispoteam/komm/kommAudio.css", "dispoteam/komm/kommAnhang.css", "chat/components/geburtstagKarte.css", "dispoteam/komm/kommRubriken.css", "dispoteam/komm/kommZiele.css", "dispoteam/komm/blasenMenue.css"].map((c) => ` import "../modules/${c}";`).join(""));
     expect([...FAUL_ZIELE].sort()).toEqual(appZiele);
     expect(zieleAus(VOR).sort()).toEqual(appZiele);
   });

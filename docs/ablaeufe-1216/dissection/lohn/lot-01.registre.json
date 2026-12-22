@@ -321,86 +321,86 @@
    ]
   },
   "src/lib/woche.js": {
-   "lignes": 1482,
+   "lignes": 1333,
    "tranches": [
     [
      1,
-     36,
-     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon."
+     37,
+     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change."
     ],
     [
-     37,
-     60,
+     38,
+     61,
      "Durchführungs-Modulzustand: setDurchfuehrung (state:durchfuehrung, meldet einsatzWelt), durchfuehrungStatus je Woche/Name/Block/Tag/Person, NICHT_DURCHGEFUEHRT-Wirkung (kein Lohn); reine Speicherung im Modul, kein DB-Schreiben."
     ],
     [
-     61,
-     148,
-     "Bestätigungs-Tor: BESTAETIGUNG_PFLICHT_AB 2026-08-04, TOR-Zustand mit bestaetigungsTorLesen/setBestaetigungsTor, schnappschuss/fingerprint (escaped), normZeit/normOrt/normFeld, gleicherFingerprint ignoriert Uhrzeit, NICHT_BESTAETIGT; Schalter lohn:bestaetigt_ein_richter mit Quelle und Bank, istBestandGeschuetzt."
+     62,
+     98,
+     "Bestätigungs-Tor: BESTAETIGUNG_PFLICHT_AB 2026-08-04, TOR-Zustand mit bestaetigungsTorLesen/setBestaetigungsTor, schnappschuss/fingerprint (escaped), normZeit/normOrt/normFeld, gleicherFingerprint ignoriert Uhrzeit, NICHT_BESTAETIGT; Schalter lohn:bestaetigt_ein_richter mit Quelle und Bank, istBestandGeschuetzt. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change."
     ],
     [
-     149,
-     213,
+     99,
+     163,
      "torBestaetigt: liest conf/conf2 (Wochen-Eintrag, A22 maId, zellname-Fiche), tri-state je Schicht vor v1-Woche, Version gegen Fingerprint, aktuelleVersion unter bestaetigtEinRichter; bestaetigungsStand für Entscheidungsschirme (true/false/null)."
     ],
     [
-     214,
-     305,
+     164,
+     255,
      "Re-Export Funktionskatalog, STATUS-Liste, STATUS_LABEL/statusLabel, MAT_STATUS, Kommentar Zusatz einer Tageszelle und Kataloge ZUSATZ_KONTAKT_ARTEN/KATEGORIEN/GELTUNG/QUELLEN/EIGENTUM/EINWEISUNG_STATUS/KLASSIFIZIERUNG; reine Konstanten."
     ],
     [
-     306,
-     455,
+     256,
+     405,
      "Zusatz-Normalisierung: zRoh/zAus/zBool/zSetzen, kontakt-/hinweis-/bemerkung-/eigentum-/einweisungNormalisieren, zusatzNormalisieren (inkl. betra, sipla, lnw), zusatzLeer, zusatzZusammenfassen (Badges kritisch/wichtig/normal); rein, kein Lohnbezug außer Plananzeige."
     ],
     [
-     456,
-     568,
+     406,
+     518,
      "packWeek: kompakte Serialisierung der Woche (Tageszellen mit sid, z, marken, stand, gesendet; Personen mit maId, Zweitfunktion, lnwBuchstabe; Material mit Boxen/Regel; Nachweis, Eigentum, Zeile, Spur, Soll, Reihenfolge); reihenfolgeNormalisieren; rein."
     ],
     [
-     569,
-     691,
+     519,
+     641,
      "Kommentar S60, leererTag mit neuer sid, sieben (auffüllen auf 7), unpackWeek (Rücklesen aller Indizes ohne Erfinden), emptyBlock; reine Formfunktionen ohne Schreiben."
     ],
     [
-     692,
-     828,
-     "blockHatEinsatz, aktiveBaustellenNamen, Kommentare n°326/n°400, tagHatDaten, tagAmBoard (Hotfix planung:tag_mit_personen_sichtbar_1119 nur Anzeige), istLetzteSchicht, UNVOLLSTAENDIG_TEXT, zeileUnvollstaendig, effektiveZelle (abgerechnet vor gemeldet)."
+     642,
+     771,
+     "blockHatEinsatz, aktiveBaustellenNamen, Kommentare n°326/n°400, tagHatDaten, tagAmBoard (Hotfix planung:tag_mit_personen_sichtbar_1119 nur Anzeige), istLetzteSchicht, UNVOLLSTAENDIG_TEXT, zeileUnvollstaendig, effektiveZelle (abgerechnet vor gemeldet). · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé."
     ],
     [
-     829,
-     931,
-     "weekEinsaetze: flacht Woche zu Einsätzen ab (Name effektiv, maId, Funktion, net über netMinutes mit Planpause, Baustelle, Status), Durchführungsstatus, konstatOffen-Markierung für lohn.konstatOffen, bestandGeschuetzt, Ausfall bezahlt ohne Zusagepflicht, zusagePflicht und Tor: unbestätigt => wirk NICHT_BESTAETIGT (kein Lohn); reine Ableitung, Quelle der Lohnliste."
+     772,
+     782,
+     "weekEinsaetze: flacht Woche zu Einsätzen ab (Name effektiv, maId, Funktion, net über netMinutes mit Planpause, Baustelle, Status), Durchführungsstatus, konstatOffen-Markierung für lohn.konstatOffen, bestandGeschuetzt, Ausfall bezahlt ohne Zusagepflicht, zusagePflicht und Tor: unbestätigt => wirk NICHT_BESTAETIGT (kein Lohn); reine Ableitung, Quelle der Lohnliste. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé."
     ],
     [
-     932,
-     1029,
+     783,
+     880,
      "weekEinsaetzeSichtbar (Anzeige-Erweiterung unter Hotfix 1119), blockDays, problemSchichten, computeWeek (perMA/perFn/Status, Basis zaehlend oder geplant, Abwesenheitsausnahme, Doppelschicht, offene LN/RE, abgeleitete LN); reine Kennzahlen."
     ],
     [
-     1030,
-     1088,
+     881,
+     939,
      "allEinsaetze und allEinsaetzeGemerkt (Cache weekEinsaetzeGemerkt), einsaetzeImZeitraum (Einsätze einer Person im Zeitraum mit bestaetigungsStand für Urlaubs-Arbitrage); reine Lesefunktionen."
     ],
     [
-     1089,
-     1179,
+     940,
+     1030,
      "weekIndexForDate nach Berliner Tag, sakraOf, weekAuslastung (geplante Minuten je Person), AUSLASTUNG_SEUIL_H 48, auslastungStufe, noteStufe, geplanteSchicht, niemandVorOrt (Storniert/Ausfall); reine Planungsregeln ohne Lohnschreiben."
     ],
     [
-     1180,
-     1327,
+     1031,
+     1178,
      "ruheVerstoesse (unter 11 h Ruhe je Person, Überschneidung benannt, letzte Endzeit), absKey/absKeyNorm, buildAbsences aus genehmigten Urlaub/Krank/abwesend-Anträgen (WeakMap-Index), isAbsent, teamHatSakra mit Abwesenheit und ohne leere Zeilen; rein."
     ],
     [
-     1328,
-     1458,
+     1179,
+     1309,
      "nextShifts (geplante Schichten einer Person, optional abgesagte), abZeit, icsStamp/icsText/icsStampUTC, buildICS (Kalender mit CANCELLED für Ausfall, Infos nur für volle Funktionen, PSA/Sicherheit, Alarme), buildICSAltBereinigung, Schalter ics:alt_uid_bereinigung_1122 und buildICSWecker; erzeugt Text, schreibt nichts."
     ],
     [
-     1459,
-     1482,
+     1310,
+     1333,
      "Hinweis-Schlüssel stabil (tag|bi): hinweisSchluessel, hinweisFuer mit Rückfall auf wi_bi, hinweiseStabilisieren ergänzt stabile Schlüssel; reine Funktionen."
     ]
    ]

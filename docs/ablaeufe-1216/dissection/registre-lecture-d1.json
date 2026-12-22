@@ -546,6 +546,21 @@
     ]
    ]
   },
+  "src/modules/abwesenheit/aenderungMaId.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     12,
+     "En-tête ROUGES 1218 « abwesenheit maId » : la demande d'Änderung (T06, abwesenheitAenderungTor.aenderungBeantragen de repository.js) était gardée « fremd » par le NOM seul — deux fiches au même nom, l'une pouvait demander la réduction ou l'annulation de l'Urlaub accordé de l'autre. Clé fix:abwesenheit_fremd_maid_1218 (AUS) ; sous AN, en plus de la garde du nom et seulement si la ligne porte un maId ; le serveur juge pareil (migration 20261218470000)."
+    ],
+    [
+     13,
+     34,
+     "Code : imports schalterAn (data/backendFlag.js), sGet (lib/storage.js), fichenDesNamens (zurueckziehenMaId.js) ; AENDERUNG_MAID_SCHALTER et aenderungMaIdAn (« an » strict, erreur → false). aenderungFicheFremd({ antrag, maId }) : AUS, pas d'antrag ou ligne sans maId → false (la porte d'hier) ; sinon « ich » = le maId de la session, à défaut la fiche UNIQUE du nom lue dans app:stammdaten (sGet, lecture seule ; homonymes sans maId de session → ich vide) ; rend true (refus « fremd ») si ich est vide ou ≠ antrag.maId. Profil mitarbeiter (sa propre demande). Aucune écriture."
+    ]
+   ]
+  },
   "src/modules/bestaetigung/absenz.js": {
    "lignes": 136,
    "tranches": [
@@ -822,27 +837,27 @@
    ]
   },
   "src/modules/bestaetigung/logic.js": {
-   "lignes": 690,
+   "lignes": 576,
    "tranches": [
     [
      1,
-     180,
-     "Modèle conf v1 / conf2 tri-état versionné ; imports. wKey (namensSchluessel), sKey, fingerprintVon ; schichtEnde (arithmétique calendrier, minuit), selbstAntwortErlaubt (sous clé F4 la règle serveur), schichtEndeAusSnap, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige, RUECKWIRKEND_TEXT, vergleicheSchnappschuss (diff via bestaetigungErneutNoetig), leseLegacyConf ; début de statusFuer. Logique pure, aucune écriture."
+     159,
+     "Modèle conf v1 / conf2 tri-état versionné ; imports. wKey (namensSchluessel), sKey, fingerprintVon ; schichtEnde (arithmétique calendrier, minuit), selbstAntwortErlaubt (sous clé F4 la règle serveur), schichtEndeAusSnap, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige, RUECKWIRKEND_TEXT, vergleicheSchnappschuss (diff via bestaetigungErneutNoetig), leseLegacyConf ; début de statusFuer. Logique pure, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change."
     ],
     [
-     181,
-     350,
-     "statusFuer : Schicht ajoutée après confirmation de semaine → offen ; last-write-wins v1/conf2 avec emprunt d'empreinte (S-005) ; règle verte → geaendert ; heure changée gardée bestätigt avec uhrzeitAlt ; refus/pendeln avec empreinte repart offen si la Schicht change (PS-02). wochenStatus (A22, zellEintrag/mitFicheEintrag), altesNeinNeuGefragt (copie envoyée, planAm). FARBE/farbeFuer (commentaire l.310 cite UnbestaetigtBoard.jsx:737, périmé), gehoertZu, zellNamen, wochenAuftraege, zaehlende, legacyProjektion. Pur."
+     160,
+     230,
+     "statusFuer : Schicht ajoutée après confirmation de semaine → offen ; last-write-wins v1/conf2 avec emprunt d'empreinte (S-005) ; règle verte → geaendert ; heure changée gardée bestätigt avec uhrzeitAlt ; refus/pendeln avec empreinte repart offen si la Schicht change (PS-02). wochenStatus (A22, zellEintrag/mitFicheEintrag), altesNeinNeuGefragt (copie envoyée, planAm). FARBE/farbeFuer (commentaire l.310 cite UnbestaetigtBoard.jsx:737, périmé), gehoertZu, zellNamen, wochenAuftraege, zaehlende, legacyProjektion. Pur. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change."
     ],
     [
-     351,
-     520,
-     "nurLesen, offeneVon, geaenderteVon, abgelehnteVon, faelligeVon, nichtBestaetigbareTage (vorbei / zaehlt_nicht nommés), neueSeitBestaetigung (gedeckt.am, bestaetigungDeckt, variante par maId), alleSchichtenVon (filtre homonyme d'autre maId), wochenBilanz (par namensSchluessel, minutes du vert), bestaetigteVon, unbestaetigteVon, zaehlungVon. Pur, aucune écriture."
+     231,
+     406,
+     "nurLesen, offeneVon, geaenderteVon, abgelehnteVon, faelligeVon, nichtBestaetigbareTage (vorbei / zaehlt_nicht nommés), neueSeitBestaetigung (gedeckt.am, bestaetigungDeckt, variante par maId), alleSchichtenVon (filtre homonyme d'autre maId), wochenBilanz (par namensSchluessel, minutes du vert), bestaetigteVon, unbestaetigteVon, zaehlungVon. Pur, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture."
     ],
     [
-     521,
-     690,
-     "standProPerson (juge unique n/m, exclut istKeinName), STAND_WORT, optimistischeAntwort (projection de cache ; dépliage legacy par alleSchichtenVon(week, e.name) SANS maId, peut couvrir un homonyme), uhrzeitMarke (clé josan:bestaetigung:uz-gesehen), uhrzeitMarkeGesehen, ÉCRITURE l.608 uhrzeitMarkeQuittieren (localStorage), wocheAnMaIdGesendet (state:wa <tag>#<maId>), clé F4 bestaetigung:schicht_ohne_ende_1201 : f4SchichtEndeWieServer (règle conf2_schicht_ende_plan, Berlin, J+2, jamais répondable si minutes > 59), f4UhrzeitText, f4NieAntwortbar, f4TextWieServer, f4JsonbText, f4ZahlText."
+     407,
+     576,
+     "standProPerson (juge unique n/m, exclut istKeinName), STAND_WORT, optimistischeAntwort (projection de cache ; dépliage legacy par alleSchichtenVon(week, e.name) SANS maId, peut couvrir un homonyme), uhrzeitMarke (clé josan:bestaetigung:uz-gesehen), uhrzeitMarkeGesehen, ÉCRITURE l.608 uhrzeitMarkeQuittieren (localStorage), wocheAnMaIdGesendet (state:wa <tag>#<maId>), clé F4 bestaetigung:schicht_ohne_ende_1201 : f4SchichtEndeWieServer (règle conf2_schicht_ende_plan, Berlin, J+2, jamais répondable si minutes > 59), f4UhrzeitText, f4NieAntwortbar, f4TextWieServer, f4JsonbText, f4ZahlText. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture."
     ]
    ]
   },
@@ -1966,6 +1981,26 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/assistentOben1220.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     13,
+     "En-tête HOTFIX 21.12 (ordre n°137) : clé client fix:wochenplan_assistent_oben_1220 ; AN au téléphone en portrait, la ligne du Planungsassistent (titre, compteur, tiroir) est montée par un portail React dans un conteneur posé juste après la barre des jours (.wm-tage-leiste), avant les Baustellen ; les autres dépliants restent en bas ; App.jsx et la grille ne sont pas touchés ; au bureau rien ne bouge ; AUS : rien appelé. Affichage seul."
+    ],
+    [
+     14,
+     35,
+     "Imports useLayoutEffect/useState, createPortal, schalterAn (lib/schalterKarte.js) ; ASSISTENT_OBEN_SCHALTER ; assistentObenAn (« an » strict, erreur → false) ; tageLeiste(doc) : querySelector('[data-anker=\"plan\"] .wm-tage-leiste') ou null, ne lève pas ; nachDerLeiste(host, doc) : insertBefore du conteneur juste après la barre (seulement s'il n'y est pas déjà), true si la barre existe. DOM seulement, aucune donnée lue ni écrite."
+    ],
+    [
+     36,
+     53,
+     "Composant AssistentOben({ telefon, children }) : au téléphone, useLayoutEffect crée un div « dispo-falten no-print » (data-anker wochenplan.assistent-oben), le pose sous la barre des jours, et un MutationObserver sur document.body le repose quand la grille se remonte (semaine, densité) ; nettoyage : disconnect et retrait du nœud. Rend createPortal(children, conteneur) ou, sans barre trouvée / au bureau, children sur place. Aucune écriture de données."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/auditFix1208.js": {
    "lignes": 21,
    "tranches": [
@@ -2532,12 +2567,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/meineSchicht.js": {
-   "lignes": 62,
+   "lignes": 64,
    "tranches": [
     [
      1,
-     62,
-     "D3/mi-6 : à qui est cette Schicht. ficheMehrdeutig (deux fiches au même nom sans maId qui tranche), istMeineSchicht (maId cellule vs id fiche d'abord, sinon gleicherName), meineFiche (maId de session d'abord ; si l'interrupteur mae:fiche_mehrdeutig_streng est allumé et le nom ambigu → null ; sinon maByName = premier homonyme). Lecture pure, aucune écriture, aucun signal, profil mitarbeiter (MaPlan). Remarque : à AUS (défaut) le second homonyme sans maId voit encore les Schichten du premier (fuite connue, assumée)."
+     64,
+     "D3/mi-6 : à qui est cette Schicht. ficheMehrdeutig (deux fiches au même nom sans maId qui tranche), istMeineSchicht (maId cellule vs id fiche d'abord, sinon gleicherName), meineFiche (maId de session d'abord ; si l'interrupteur mae:fiche_mehrdeutig_streng est allumé et le nom ambigu → null ; sinon maByName = premier homonyme). Lecture pure, aucune écriture, aucun signal, profil mitarbeiter (MaPlan). Remarque : à AUS (défaut) le second homonyme sans maId voit encore les Schichten du premier (fuite connue, assumée). · Nachgelesen 21.12 (Diff seit 68910c1afe): I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219) : import nurIchAn ; istMeineSchicht : quand la case et la fiche ne portent pas toutes deux un maId, AN rend false (plus de repli au nom), AUS le nom comme hier. Pur, aucune écriture."
     ]
    ]
   },
@@ -2713,6 +2748,21 @@
      1,
      142,
      "Logique pure de l'effet d'un geste du Wochenplan : betroffeneZellen (Map Kasten -> jours depuis les chemins de modification), stundenWirkung (weekAuslastung avant/après), arbzgWirkung (arbzgMap : neu/behoben), abdeckungWirkung (sollAbgleich des Kästen touchés, seulement avec soll), lvWirkung (heures par projet/fonction LV via gehoertZuProjekt/fnCode), wirkungRechnen, stundenText (« +1,5 h »). Aucune écriture, aucun montant, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planungsPanel1218.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     11,
+     "En-tête REPRISE 18.12 (lot DÉFAUTS) : clé client fix:planungspanel_1218 (fiche docs/schalter/fix-planungspanel-1218.md), issue des constats de lecture D1 (V2-MZ) sur le Planungsassistent : ① « Alle übernehmen » s'arrête au premier refus de l'hôte et le dit ; ② la porte du Zwilling enregistrée une fois. AUS : l'app d'hier. Pur, ne lève jamais."
+    ],
+    [
+     12,
+     32,
+     "Code : schalterAn (lib/schalterKarte.js) ; PLANUNGSPANEL_SCHALTER ; planungsPanelFixAn (« an » strict, erreur → false) ; alleBisZumErstenNein(zeilen, uebernehmen) : boucle SÉQUENTIELLE (await ligne par ligne), une ligne passe seulement si uebernehmen rend exactement true (exception = refus) ; au premier refus rend { uebernommen, gesamt, abgelehnt: z } et les suivantes ne partent pas ; sinon abgelehnt null. Pur : l'écriture est celle du uebernehmen de l'appelant (PlanungsPanel → onUebernehmen de l'hôte, profil einsatzleiter)."
     ]
    ]
   },
@@ -3226,6 +3276,16 @@
     ]
    ]
   },
+  "src/modules/koordination/gfCockpitSchnell1220.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "LENTEUR ACCUEIL 20.12 : clé fix:gf_cockpit_schnell_1220 (fiche docs/schalter/fix-gf-cockpit-schnell-1220.md) — le chiffre de l'année du GF-Cockpit calculé une fois par jeu de sources. Le fichier ne porte que GF_COCKPIT_SCHNELL_SCHALTER et gfCockpitSchnellAn (schalterAn de data/backendFlag.js, « an » strict, erreur → false) ; le calcul lui-même vit chez l'appelant. Aucune lecture de données, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/koordination/gfKontrolle.js": {
    "lignes": 222,
    "tranches": [
@@ -3402,7 +3462,7 @@
    ]
   },
   "src/modules/koordination/repository.js": {
-   "lignes": 2238,
+   "lignes": 2242,
    "tranches": [
     [
      1,
@@ -3456,8 +3516,8 @@
     ],
     [
      2000,
-     2238,
-     "Fin de la façade _koordinationRepositoryRoh (27 portes déléguées à kv). koordinationRepository = seriellesRepository(state:koordination) : écritures sérialisées, uebersicht en lecture seule, torWache domaine koordination avec surcharges zielSpeichern/zielLoeschen → ziele, berichtAlsGelesen/berichtAnlageNachreichen → berichte_lesen, berichtGelesen sans garde propre (droit = SCHREIB_BEREICHE via torWache, profil de session). seedeDemoKoordination : semis démo (7 todos des 3 sources, 4 ziele, 4 berichte), ÉCRITURE sSet l. 2163 (écrase entscheidungen/aufschuebe/faktenVerlauf), invalidateQueries l. 2166. zielAnAlleSchreiben (HOTFIX Nr. 3) : refuse un Ziel existant, plan pur zielAnAllePlan, UNE écriture sSet l. 2189, UNE spure ziel_angelegt l. 2190, lot de cloches notificationsRepository.sendeAlle l. 2200. faktenGesehenLauf (interrupteur koordination:befund_wiederkehr, AUS = rien) : sSet faktenVerlauf l. 2221, création de tâches de récurrence via kv.todoSpeichern l. 2231, invalidateQueries l. 2236. Bugs/doutes : l. 2236 invalidateQueries hors try (contrairement au semis l. 2165) ; l. 2227 une tâche erledigt non encore geprüft n est pas comptée ouverte → une seconde tâche de récurrence peut naître ; faktenGesehen n est pas en nurLesen, donc un profil sans droit koordination qui ouvre le digest voit cette écriture refusée par torWache."
+     2242,
+     "Fin de la façade _koordinationRepositoryRoh (27 portes déléguées à kv). koordinationRepository = seriellesRepository(state:koordination) : écritures sérialisées, uebersicht en lecture seule, torWache domaine koordination avec surcharges zielSpeichern/zielLoeschen → ziele, berichtAlsGelesen/berichtAnlageNachreichen → berichte_lesen, berichtGelesen sans garde propre (droit = SCHREIB_BEREICHE via torWache, profil de session). seedeDemoKoordination : semis démo (7 todos des 3 sources, 4 ziele, 4 berichte), ÉCRITURE sSet l. 2163 (écrase entscheidungen/aufschuebe/faktenVerlauf), invalidateQueries l. 2166. zielAnAlleSchreiben (HOTFIX Nr. 3) : refuse un Ziel existant, plan pur zielAnAllePlan, UNE écriture sSet l. 2189, UNE spure ziel_angelegt l. 2190, lot de cloches notificationsRepository.sendeAlle l. 2200. faktenGesehenLauf (interrupteur koordination:befund_wiederkehr, AUS = rien) : sSet faktenVerlauf l. 2221, création de tâches de récurrence via kv.todoSpeichern l. 2231, invalidateQueries l. 2236. Bugs/doutes : l. 2236 invalidateQueries hors try (contrairement au semis l. 2165) ; l. 2227 une tâche erledigt non encore geprüft n est pas comptée ouverte → une seconde tâche de récurrence peut naître ; faktenGesehen n est pas en nurLesen, donc un profil sans droit koordination qui ouvre le digest voit cette écriture refusée par torWache. · Nachgelesen 21.12 (Diff seit 3aab8f456e): RACCORD 19.12 (01c42051d0, ziele-pglite ⑨) : en fin de module, import zieleQuellePorteSetzen (tagesbericht/zieleQuelle.js) et pose de la porte (drole) => koordinationRepository.uebersicht({ drole }) au chargement : Tagesbericht lit les Ziele par elle sans nommer Koordination. Lecture seule, aucune écriture."
     ]
    ]
   },
@@ -4827,12 +4887,12 @@
    ]
   },
   "src/modules/maHeute/components/DeinStand.jsx": {
-   "lignes": 224,
+   "lignes": 226,
    "tranches": [
     [
      1,
-     224,
-     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture."
+     226,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter."
     ]
    ]
   },
@@ -4977,17 +5037,17 @@
    ]
   },
   "src/modules/maHeute/logic.js": {
-   "lignes": 275,
+   "lignes": 283,
    "tranches": [
     [
      1,
-     140,
-     "Logique pure de Heute : abZeit (« ab 09:00 » → 09:00), teamUngelesenSumme, aktuelleWoche, heuteSchichten (inclut la nuit commencée hier, vortag), schichtEndeMin, meineSchicht (maId sous maheute:homonym_maid_1121 + mae:client, sinon nom), ohneHomonymSchichten, tagesSchichten (équipe, Sakra via sakraOf/sakraBinIch, ref checkinRef, startIso), schichtPhase (vor/laeuft/nach, minutes réelles malgré changement d'heure), wocheMoSo, AUFGABEN_GRUPPEN, aufgabenGruppieren, aufgabenRing. Aucune écriture. L.11 : déclaration exportée et commentaire JSDoc placés après le code sur la même ligne (lisibilité)."
+     147,
+     "Logique pure de Heute : abZeit (« ab 09:00 » → 09:00), teamUngelesenSumme, aktuelleWoche, heuteSchichten (inclut la nuit commencée hier, vortag), schichtEndeMin, meineSchicht (maId sous maheute:homonym_maid_1121 + mae:client, sinon nom), ohneHomonymSchichten, tagesSchichten (équipe, Sakra via sakraOf/sakraBinIch, ref checkinRef, startIso), schichtPhase (vor/laeuft/nach, minutes réelles malgré changement d'heure), wocheMoSo, AUFGABEN_GRUPPEN, aufgabenGruppieren, aufgabenRing. Aucune écriture. L.11 : déclaration exportée et commentaire JSDoc placés après le code sur la même ligne (lisibilité). · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture."
     ],
     [
-     141,
-     275,
-     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom."
+     148,
+     283,
+     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture."
     ]
    ]
   },
@@ -4998,6 +5058,31 @@
      1,
      155,
      "Chaîne pure du Mitarbeiter (ma:zwilling_einfach_1213) : tagKurz, maKette construit les maillons Schicht, Fahrt (permis abgelaufen/fehlt/läuft ab, véhicule manquant, Mitfahrt abgesagt), Unterkunft, Material, Dokumente (pièce qui expire et Schicht perdue, à signer, Aushänge), avec undefined = « noch nicht bekannt » ; STAND_WORT ; naechsterSchritt choisit le maillon gefahr puis warn, sinon la tâche Für dich, et mappe ziel chat/profil vers les portes. Aucune lecture ni écriture."
+    ]
+   ]
+  },
+  "src/modules/maHeute/nurIch1219.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     18,
+     "En-tête I156 (19.12) « un Mitarbeiter ne voit que lui-même, aussi quand un collègue porte son nom » : clé ma:sicht_nur_ich_1219 (AUS) ; constat du banc sicht-ma-hors-v2 (un homonyme prêtait sa Schicht, ses confirmations, son Unterkunft, sa Fahrgemeinschaft — MaZwilling, zwillingMa/quellen, DeinStand, Tank) ; règle C1 : une ligne n'est au compte que si elle porte un id ET que c'est le sien, jamais par le nom. AUS : chaque fonction rend son entrée (même référence). Pur, sans lecture, aucune paie."
+    ],
+    [
+     19,
+     39,
+     "Imports schalterAn (lib/schalterKarte.js), gleicherName ; NUR_ICH_SCHALTER, nurIchAn (« an » strict, erreur → false) ; txt (trim, null → \"\") ; meineId(zeileId, meId) : vrai seulement si les deux ids sont non vides et égaux ; fremdeId = son contraire (sans id d'un côté : pas au compte)."
+    ],
+    [
+     40,
+     51,
+     "fremderEinsatz(e, meId, an) : AN et e présent et fremdeId(e.maId, meId). ficheDesEinsatzes(mitarbeiter, e, an) : AN et case avec id → la fiche à cet id seul ; sinon la règle d'avant (id égal OU gleicherName). Constat : la branche d'avant lit e.maId sans garde — appelée avec e null (AUS, ou AN sans e) elle lève TypeError ; les appelants actuels passent un Einsatz."
+    ],
+    [
+     52,
+     82,
+     "eigeneEinsaetze(liste, meId, an, maIdVon) : AUS ou non-tableau → la liste telle quelle ; AN → seulement les lignes dont maIdVon(e) est le maId du compte (compte sans id : aucune), même référence si rien n'est retiré. eigeneUnterkuenfte : AN, retire de chaque Unterkunft les Belegungen sans id ou d'une autre fiche (copie de l'objet seulement si besoin). eigeneFahrgemeinschaften : AN, garde les Fahrgemeinschaften où le compte est fahrer ou mitfahrer par l'id seul (le nom n'est plus lu). eigenesFahrzeug(treffer, meId, an) : AN, compte sans id → null ; grund « zugeordnet » → gardé ; sinon gardé seulement si le protocole porte le maId du compte. Pur, aucune écriture."
     ]
    ]
   },

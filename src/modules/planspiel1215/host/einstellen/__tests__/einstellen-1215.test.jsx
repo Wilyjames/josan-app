@@ -214,12 +214,7 @@ describe("⑤ Netz : Grund → Simulieren → Übernehmen", () => {
 describe("⑥ les règles du source", () => {
   const dir = path.resolve(__dirname, "..");
   const src = ["Einstellen.jsx", "steuerung.js"].map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
-  it("pas de <select>, pas de type date/time, pas de px sauf 1px, pas de #000", () => {
-    expect(src).not.toMatch(/<select/i);
-    expect(src).not.toMatch(/type=["'](date|time|datetime-local)["']/);
-    expect(src.match(/\d+px/g) || []).toEqual((src.match(/\d+px/g) || []).filter((x) => x === "1px"));
-    expect(src).not.toMatch(/#000\b|#000000/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
   it("aucun appel direct en base ni réseau", () => {
     expect(src).not.toMatch(/supabase|fetch\(|\.rpc\(/);
   });

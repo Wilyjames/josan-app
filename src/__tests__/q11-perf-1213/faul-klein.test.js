@@ -12,7 +12,7 @@
 //  Les mutants : un import à effet, un appel au niveau supérieur, une feuille importée → refusés.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import path from "node:path"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const fs = gardeFsStreng(__fsRoh);   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs"; import path from "node:path";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { parse } from "@babel/parser";
 import { FAUL_KLEIN, HUELLE_DAZU, MA_DAZU, MA_EIGEN, START_DAZU, chunkPlan } from "../../../scripts/lib/chunk-plan.mjs";
 

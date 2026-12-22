@@ -1,0 +1,4629 @@
+{
+ "diag": {
+  "url": "?p=chefin&alle=1&stufe=4&an=zwilling:autopilot_1214",
+  "spiel": "undefined",
+  "anzahl": 0,
+  "eigen": [
+   "profil",
+   "leitung",
+   "ohneFakezahlen",
+   "zuMeinZwilling",
+   "blick",
+   "ohneAlt",
+   "fluss",
+   "bruecken",
+   "spiegelZeilen",
+   "_seit",
+   "_seitZeigen",
+   "werte",
+   "meineSchritte",
+   "projekte",
+   "baustellen",
+   "lesen",
+   "fiche",
+   "rechte",
+   "_q",
+   "_profil",
+   "_heute",
+   "_relesen",
+   "pulsRelesen",
+   "einstellen",
+   "einstellenZusatz",
+   "einstellenMontieren",
+   "_innenQ",
+   "_innenMinute",
+   "innen",
+   "_liste",
+   "_jetzt",
+   "zeitSetzen",
+   "zeitMontag",
+   "zeit",
+   "_zeitWurzel",
+   "_zeitPlatz"
+  ]
+ },
+ "netz": {
+  "stufe": 4,
+  "art": "aus"
+ },
+ "zahl": 301,
+ "R": [
+  {
+   "k": "kette:abwesenheit",
+   "art": "kette",
+   "name": "Abwesenheit · Ersatz",
+   "n": 7,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Abwesenheit · Ersatz“",
+    "Schritt 1 · Einsatzleitung",
+    "Schritt 2 · Einsatzleitung",
+    "Schritt 3 · Einsatzleitung",
+    "Schritt 4 · Einsatzleitung",
+    "Schritt 5 · Unterkunft",
+    "Schritt 6 · Teamleiter"
+   ]
+  },
+  {
+   "k": "kette:baustellenende",
+   "art": "kette",
+   "name": "Baustellenende",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Baustellenende“",
+    "Schritt 1 · LN-Management",
+    "Schritt 2 · Materialwirtschaft",
+    "Schritt 3 · Unterkunft",
+    "Schritt 4 · Verwaltung",
+    "Schritt 5 · Teamleiter"
+   ]
+  },
+  {
+   "k": "kette:neuer_auftrag",
+   "art": "kette",
+   "name": "Neuer Auftrag",
+   "n": 7,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Neuer Auftrag“",
+    "Schritt 1 · Einsatzleitung",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · Einsatzleitung",
+    "Schritt 4 · Materialwirtschaft",
+    "Schritt 5 · Unterkunft",
+    "Schritt 6 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:aufnahme",
+   "art": "kette",
+   "name": "Aufnahme",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Aufnahme“",
+    "Schritt 1 · Verwaltung",
+    "Schritt 2 · Verwaltung",
+    "Schritt 3 · Verwaltung",
+    "Schritt 4 · Administrator",
+    "Schritt 5 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:audit_probe",
+   "art": "kette",
+   "name": "Audit-Probe",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Audit-Probe“",
+    "Schritt 1 · Qualitätsmanagement",
+    "Schritt 2 · Verwaltung",
+    "Schritt 3 · Qualitätsmanagement",
+    "Schritt 4 · Qualitätsmanagement"
+   ]
+  },
+  {
+   "k": "kette:erneuerung_nachweis",
+   "art": "kette",
+   "name": "Erneuerung Nachweis",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Nachweis“",
+    "Schritt 1 · Verwaltung",
+    "Schritt 2 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:erneuerung_tuev",
+   "art": "kette",
+   "name": "Erneuerung TÜV",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung TÜV“",
+    "Schritt 1 · Fuhrpark",
+    "Schritt 2 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:erneuerung_fuehrerschein",
+   "art": "kette",
+   "name": "Erneuerung Führerschein",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Führerschein“",
+    "Schritt 1 · Fuhrpark",
+    "Schritt 2 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:erneuerung_material",
+   "art": "kette",
+   "name": "Erneuerung Material",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Material“",
+    "Schritt 1 · Materialwirtschaft",
+    "Schritt 2 · Einsatzleitung"
+   ]
+  },
+  {
+   "k": "kette:ersatz_schichten",
+   "art": "kette",
+   "name": "Ersatz für Schichten",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Ersatz für Schichten“",
+    "Schritt 1 · Einsatzleitung",
+    "Schritt 2 · Verwaltung"
+   ]
+  },
+  {
+   "k": "dr:S01",
+   "art": "dr",
+   "name": "Jede Woche: Wochenplan Bestätigung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jede Woche: Wochenplan Bestätigung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S02",
+   "art": "dr",
+   "name": "Schichttausch wartet auf Entscheidung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schichttausch wartet auf Entscheidung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S03",
+   "art": "dr",
+   "name": "Absage einer Schicht",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Absage einer Schicht",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S04",
+   "art": "dr",
+   "name": "Handlungskette „Abwesenheit · Ersatz“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Abwesenheit · Ersatz“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S05",
+   "art": "dr",
+   "name": "Krankmeldung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Krankmeldung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S06",
+   "art": "dr",
+   "name": "Krank aus Durchführung",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Krank aus Durchführung",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "dr:S07",
+   "art": "dr",
+   "name": "Arbeitsunfall gemeldet",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Arbeitsunfall gemeldet",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S08",
+   "art": "dr",
+   "name": "Urlaubsantrag",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Urlaubsantrag",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S09",
+   "art": "dr",
+   "name": "Antrag auf Vorschuss",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Antrag auf Vorschuss",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S10",
+   "art": "dr",
+   "name": "Gespräch oder sonstiger Antrag",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Gespräch oder sonstiger Antrag",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S11",
+   "art": "dr",
+   "name": "Auslagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Auslagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S12",
+   "art": "dr",
+   "name": "Handlungskette „Aufnahme“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Aufnahme“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S13",
+   "art": "dr",
+   "name": "Austritt-Geste der letzten 30 Tage",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Austritt-Geste der letzten 30 Tage",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S14",
+   "art": "dr",
+   "name": "Nachweis läuft vor einer geplanten Schicht ab",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Nachweis läuft vor einer geplanten Schicht ab",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S15",
+   "art": "dr",
+   "name": "Pflicht nicht gedeckt vor dem Einsatz",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Pflicht nicht gedeckt vor dem Einsatz",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S16",
+   "art": "dr",
+   "name": "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S17",
+   "art": "dr",
+   "name": "Handlungskette „Erneuerung Nachweis“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Nachweis“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S18",
+   "art": "dr",
+   "name": "14 / 3 / 0 Tage vor Ablauf",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "14 / 3 / 0 Tage vor Ablauf",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S21",
+   "art": "dr",
+   "name": "Handlungskette „Neuer Auftrag“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Neuer Auftrag“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S22",
+   "art": "dr",
+   "name": "Schicht auf Problem-Status — Ursache klären",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schicht auf Problem-Status — Ursache klären",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S23",
+   "art": "dr",
+   "name": "Problem auf der Baustelle",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Problem auf der Baustelle",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S24",
+   "art": "dr",
+   "name": "Notfall-Standort",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Notfall-Standort",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S25",
+   "art": "dr",
+   "name": "Behinderung: <Art>",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Behinderung: <Art>",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S26",
+   "art": "dr",
+   "name": "Kontrolle zu vervollständigen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Kontrolle zu vervollständigen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S27",
+   "art": "dr",
+   "name": "Neue Abweichung — bewerten",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Neue Abweichung — bewerten",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S28",
+   "art": "dr",
+   "name": "Neue Abweichung — bitte bewerten",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Neue Abweichung — bitte bewerten",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S29",
+   "art": "dr",
+   "name": "Handlungskette „Audit-Probe“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Audit-Probe“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S30",
+   "art": "dr",
+   "name": "Handlungskette „Baustellenende“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Baustellenende“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S31",
+   "art": "dr",
+   "name": "Baustelle auf « abgeschlossen » gesetzt, in den letzten 30 Tagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Baustelle auf « abgeschlossen » gesetzt, in den letzten 30 Tagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S32",
+   "art": "dr",
+   "name": "Jedes Jahr: Audit Probe",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jedes Jahr: Audit Probe",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S40",
+   "art": "dr",
+   "name": "LN fehlt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "LN fehlt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S41",
+   "art": "dr",
+   "name": "LN akzeptiert",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "LN akzeptiert",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S42",
+   "art": "dr",
+   "name": "LV-Budget fast ausgeschöpft — Nachtrag prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "LV-Budget fast ausgeschöpft — Nachtrag prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S43",
+   "art": "dr",
+   "name": "Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S44",
+   "art": "dr",
+   "name": "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S45",
+   "art": "dr",
+   "name": "Rechnung ohne eigenes Ablauf",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung ohne eigenes Ablauf",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S46",
+   "art": "dr",
+   "name": "Jeden Monat: Projekt Controlling",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jeden Monat: Projekt Controlling",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S47",
+   "art": "dr",
+   "name": "Jeden Monat: Monatsabschluss Lohn",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jeden Monat: Monatsabschluss Lohn",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S48",
+   "art": "dr",
+   "name": "Jeden Monat: Ust Bwa",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jeden Monat: Ust Bwa",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S49",
+   "art": "dr",
+   "name": "Jedes Jahr: Jahresabschluss",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jedes Jahr: Jahresabschluss",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S50",
+   "art": "dr",
+   "name": "TÜV eines Fahrzeugs läuft ab",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "TÜV eines Fahrzeugs läuft ab",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S51",
+   "art": "dr",
+   "name": "Handlungskette „Erneuerung TÜV“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung TÜV“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S52",
+   "art": "dr",
+   "name": "geplante Wartung in den nächsten 30 Tagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "geplante Wartung in den nächsten 30 Tagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S53",
+   "art": "dr",
+   "name": "aktive Police endet in 60 Tagen, ohne Folgepolice",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "aktive Police endet in 60 Tagen, ohne Folgepolice",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S96",
+   "art": "dr",
+   "name": "HU/TÜV des Fahrzeugs fällig in den nächsten 30 Tagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "HU/TÜV des Fahrzeugs fällig in den nächsten 30 Tagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S54",
+   "art": "dr",
+   "name": "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S55",
+   "art": "dr",
+   "name": "Handlungskette „Erneuerung Führerschein“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Führerschein“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S56",
+   "art": "dr",
+   "name": "Jedes halbe Jahr: Führerschein Kontrolle",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jedes halbe Jahr: Führerschein Kontrolle",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S57",
+   "art": "dr",
+   "name": "Fahrzeug benötigt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrzeug benötigt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S58",
+   "art": "dr",
+   "name": "Fahrzeug-Anfrage",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrzeug-Anfrage",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S59",
+   "art": "dr",
+   "name": "Fahrzeug Entzogen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrzeug Entzogen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S60",
+   "art": "dr",
+   "name": "Panne gemeldet / Reparatur freigeben",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Panne gemeldet / Reparatur freigeben",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S61",
+   "art": "dr",
+   "name": "Fahrzeug-Problem in Fahrgemeinschaft",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrzeug-Problem in Fahrgemeinschaft",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S62",
+   "art": "dr",
+   "name": "Rückgabe-Protokoll mit Mangel",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rückgabe-Protokoll mit Mangel",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S97",
+   "art": "dr",
+   "name": "Rückgabe-Protokoll mit neuem Mangel",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rückgabe-Protokoll mit neuem Mangel",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S63",
+   "art": "dr",
+   "name": "Bußgeld-Ereignis der letzten 30 Tage",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Bußgeld-Ereignis der letzten 30 Tage",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S64",
+   "art": "dr",
+   "name": "Kraftstoff-Anfrage offen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Kraftstoff-Anfrage offen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S65",
+   "art": "dr",
+   "name": "Tankbeleg fehlt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tankbeleg fehlt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S66",
+   "art": "dr",
+   "name": "Beleg verloren gemeldet — bitte entscheiden",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Beleg verloren gemeldet — bitte entscheiden",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S67",
+   "art": "dr",
+   "name": "Jeden Monat: Tank Kontrolle",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jeden Monat: Tank Kontrolle",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S68",
+   "art": "dr",
+   "name": "Fahrgemeinschaft Fahrer Ausgefallen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrgemeinschaft Fahrer Ausgefallen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S69",
+   "art": "dr",
+   "name": "Fahrer fehlt — Schicht nicht durchgeführt / Mitarbeiter entfernt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrer fehlt — Schicht nicht durchgeführt / Mitarbeiter entfernt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S70",
+   "art": "dr",
+   "name": "Fahrgemeinschaft nach Planänderung prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrgemeinschaft nach Planänderung prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S80",
+   "art": "dr",
+   "name": "Material nicht bereit",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material nicht bereit",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S81",
+   "art": "dr",
+   "name": "Verlust gemeldet (MA)",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Verlust gemeldet (MA)",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S82",
+   "art": "dr",
+   "name": "Verlust nachträglich",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Verlust nachträglich",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S83",
+   "art": "dr",
+   "name": "Übergabe fehlgeschlagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Übergabe fehlgeschlagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S84",
+   "art": "dr",
+   "name": "Bestand unter Mindestmenge — nachbestellen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Bestand unter Mindestmenge — nachbestellen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S85",
+   "art": "dr",
+   "name": "Handlungskette „Erneuerung Material“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Handlungskette „Erneuerung Material“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S86",
+   "art": "dr",
+   "name": "per QR genommen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "per QR genommen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S87",
+   "art": "dr",
+   "name": "Material-Rückgabe prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material-Rückgabe prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S88",
+   "art": "dr",
+   "name": "Mietmaterial im geprüften Plan",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Mietmaterial im geprüften Plan",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S90",
+   "art": "dr",
+   "name": "Unterkunft nicht gebucht",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft nicht gebucht",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S91",
+   "art": "dr",
+   "name": "60 Tage vor Vertragsende",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "60 Tage vor Vertragsende",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S92",
+   "art": "dr",
+   "name": "Leerstand: Haus ohne Belegung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Leerstand: Haus ohne Belegung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S93",
+   "art": "dr",
+   "name": "Unterkunft-Problem gemeldet",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft-Problem gemeldet",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S95",
+   "art": "dr",
+   "name": "QM Nachfass",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "QM Nachfass",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U01",
+   "art": "dr",
+   "name": "Schritt 2 von „Neue Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 2 von „Neue Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U02",
+   "art": "dr",
+   "name": "Schritt 3 von „Neue Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 3 von „Neue Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U03",
+   "art": "dr",
+   "name": "Schritt 4 von „Neue Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 4 von „Neue Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U04",
+   "art": "dr",
+   "name": "Schritt 5 von „Neue Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 5 von „Neue Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U05",
+   "art": "dr",
+   "name": "Schritt 4 von „Arbeitsunfall“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 4 von „Arbeitsunfall“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U06",
+   "art": "dr",
+   "name": "Schritt 3 von „Austritt“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 3 von „Austritt“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U07",
+   "art": "dr",
+   "name": "Schritt 5 von „Austritt“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 5 von „Austritt“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U08",
+   "art": "dr",
+   "name": "Schritt 2 von „Baustellenende“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 2 von „Baustellenende“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U09",
+   "art": "dr",
+   "name": "Schritt 5 von „Material Verlust“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 5 von „Material Verlust“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U10",
+   "art": "dr",
+   "name": "Schritt 3 von „Neueinstellung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 3 von „Neueinstellung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U11",
+   "art": "dr",
+   "name": "Schritt 5 von „Neueinstellung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 5 von „Neueinstellung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U12",
+   "art": "dr",
+   "name": "Schritt 3 von „Wochenplan Bestätigung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 3 von „Wochenplan Bestätigung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U13",
+   "art": "dr",
+   "name": "Schritt 2 von „Wochenplan Bestätigung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 2 von „Wochenplan Bestätigung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U14",
+   "art": "dr",
+   "name": "Schritt 5 von „Nachtrag“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 5 von „Nachtrag“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U15",
+   "art": "dr",
+   "name": "Schritt 4 von „Qualität Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 4 von „Qualität Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U16",
+   "art": "dr",
+   "name": "Schritt 4 von „Projekt Controlling“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 4 von „Projekt Controlling“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:U17",
+   "art": "dr",
+   "name": "Schritt 2 von „Unterkunft“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schritt 2 von „Unterkunft“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F01",
+   "art": "dr",
+   "name": "Ende von „Arbeitsunfall“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Arbeitsunfall“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F02",
+   "art": "dr",
+   "name": "Ende von „Urlaub Antrag“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Urlaub Antrag“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F03",
+   "art": "dr",
+   "name": "Ende von „Abwesenheit Ersatz“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Abwesenheit Ersatz“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F04",
+   "art": "dr",
+   "name": "Ende von „Abwesenheit Ersatz“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Abwesenheit Ersatz“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F05",
+   "art": "dr",
+   "name": "Ende von „Neueinstellung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Neueinstellung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F06",
+   "art": "dr",
+   "name": "Ende von „Baustellenende“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Baustellenende“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F07",
+   "art": "dr",
+   "name": "Ende von „Baustellenende“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Baustellenende“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F08",
+   "art": "dr",
+   "name": "Ende von „Einsatz zur Rechnung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Einsatz zur Rechnung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F09",
+   "art": "dr",
+   "name": "Ende von „Storno Ausgangsrechnung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Storno Ausgangsrechnung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F10",
+   "art": "dr",
+   "name": "Ende von „Qualität Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Qualität Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F11",
+   "art": "dr",
+   "name": "Ende von „Problem Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Problem Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F12",
+   "art": "dr",
+   "name": "Ende von „Unterkunft Problem“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Unterkunft Problem“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F13",
+   "art": "dr",
+   "name": "Ende von „Nichtkonformität“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Nichtkonformität“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F14",
+   "art": "dr",
+   "name": "Ende von „Nichtkonformität“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Nichtkonformität“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F15",
+   "art": "dr",
+   "name": "Ende von „Nichtkonformität“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Nichtkonformität“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F16",
+   "art": "dr",
+   "name": "Ende von „Schicht Tausch“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Schicht Tausch“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F17",
+   "art": "dr",
+   "name": "Ende von „Führerschein Kontrolle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Führerschein Kontrolle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F18",
+   "art": "dr",
+   "name": "Ende von „Fahrzeug Schaden“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Fahrzeug Schaden“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F19",
+   "art": "dr",
+   "name": "Ende von „Monatsabschluss Lohn“",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Monatsabschluss Lohn“",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "dr:F20",
+   "art": "dr",
+   "name": "Ende von „Tank Kontrolle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Tank Kontrolle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F21",
+   "art": "dr",
+   "name": "Ende von „Neue Baustelle“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Neue Baustelle“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R01",
+   "art": "dr",
+   "name": "Leistungsnachweis angefordert / Erinnerung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Leistungsnachweis angefordert / Erinnerung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R02",
+   "art": "dr",
+   "name": "Leistungsnachweis: Unterschrift fehlt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Leistungsnachweis: Unterschrift fehlt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R03",
+   "art": "dr",
+   "name": "LN eingereicht",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "LN eingereicht",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R04",
+   "art": "dr",
+   "name": "Leistungsnachweis abgelehnt — Korrigieren & neu hochladen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Leistungsnachweis abgelehnt — Korrigieren & neu hochladen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R05",
+   "art": "dr",
+   "name": "Klärung zur Schicht <Baustelle>",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Klärung zur Schicht <Baustelle>",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R06",
+   "art": "dr",
+   "name": "Rechnung fehlt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung fehlt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R07",
+   "art": "dr",
+   "name": "Rechnung Zuordnung Vorschlag",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung Zuordnung Vorschlag",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R08",
+   "art": "dr",
+   "name": "Rechnung Zugeordnet",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung Zugeordnet",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R09",
+   "art": "dr",
+   "name": "Nachtrag eingereicht: <Nr>",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Nachtrag eingereicht: <Nr>",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R10",
+   "art": "dr",
+   "name": "Nachtrag Entschieden",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Nachtrag Entschieden",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R11",
+   "art": "dr",
+   "name": "Nachtrag <Nr> genehmigt — abrechenbar",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Nachtrag <Nr> genehmigt — abrechenbar",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R12",
+   "art": "dr",
+   "name": "Tankbeleg eingereicht — bitte prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tankbeleg eingereicht — bitte prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R13",
+   "art": "dr",
+   "name": "Doppelter Tankbeleg abgewiesen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Doppelter Tankbeleg abgewiesen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R14",
+   "art": "dr",
+   "name": "Tankbeleg-Mahnung / seit zwei Wochen offen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tankbeleg-Mahnung / seit zwei Wochen offen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R15",
+   "art": "dr",
+   "name": "Kraftstoff zurückzahlen / Rückzahlung offen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Kraftstoff zurückzahlen / Rückzahlung offen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R16",
+   "art": "dr",
+   "name": "Kraftstoff über der Wochenschätzung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Kraftstoff über der Wochenschätzung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R17",
+   "art": "dr",
+   "name": "Übernahme",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Übernahme",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R18",
+   "art": "dr",
+   "name": "Rückgabe",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rückgabe",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R19",
+   "art": "dr",
+   "name": "blockiert: kein Protokoll",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "blockiert: kein Protokoll",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R20",
+   "art": "dr",
+   "name": "letzter Kündigungstag",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "letzter Kündigungstag",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R21",
+   "art": "dr",
+   "name": "Unterkunft zugewiesen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft zugewiesen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R22",
+   "art": "dr",
+   "name": "Miete überfällig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Miete überfällig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R23",
+   "art": "dr",
+   "name": "Unterkunft Kaution",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft Kaution",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R24",
+   "art": "dr",
+   "name": "Unterkunft Problem Status",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft Problem Status",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R25",
+   "art": "dr",
+   "name": "Material Ausgegeben",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material Ausgegeben",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R26",
+   "art": "dr",
+   "name": "Material-Rückgabe fällig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material-Rückgabe fällig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R27",
+   "art": "dr",
+   "name": "Deine Erklärung ist gefragt / Dir wurde eine Maßnahme übertragen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Deine Erklärung ist gefragt / Dir wurde eine Maßnahme übertragen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R28",
+   "art": "dr",
+   "name": "QM Freigabe",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "QM Freigabe",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R29",
+   "art": "dr",
+   "name": "Projektierung: Erinnerung / Besetzungsabgleich",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Projektierung: Erinnerung / Besetzungsabgleich",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R30",
+   "art": "dr",
+   "name": "Dokument angefordert (Karte)",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Dokument angefordert (Karte)",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R31",
+   "art": "dr",
+   "name": "Dokument freigegeben",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Dokument freigegeben",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R32",
+   "art": "dr",
+   "name": "Schulung Angekündigt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schulung Angekündigt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R33",
+   "art": "dr",
+   "name": "Tag 1 danach / Tag 3 danach",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tag 1 danach / Tag 3 danach",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R34",
+   "art": "dr",
+   "name": "Tausch Kollege",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tausch Kollege",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R35",
+   "art": "dr",
+   "name": "blockiert: Präsenz rot",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "blockiert: Präsenz rot",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R36",
+   "art": "dr",
+   "name": "Fahrgemeinschaft Empfang",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrgemeinschaft Empfang",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R37",
+   "art": "dr",
+   "name": "AU eingegangen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "AU eingegangen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R38",
+   "art": "dr",
+   "name": "Einsatz Freigabe angefordert",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Einsatz Freigabe angefordert",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B01",
+   "art": "dr",
+   "name": "Tausch Zurückgezogen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tausch Zurückgezogen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B02",
+   "art": "dr",
+   "name": "Tausch Umgesetzt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tausch Umgesetzt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B03",
+   "art": "dr",
+   "name": "Unterkunft Problem Erledigt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterkunft Problem Erledigt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B04",
+   "art": "dr",
+   "name": "Material nicht erhalten Zurückgezogen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material nicht erhalten Zurückgezogen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B05",
+   "art": "dr",
+   "name": "Urlaub storniert",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Urlaub storniert",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B06",
+   "art": "dr",
+   "name": "Fahrgemeinschaft neu ordnen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrgemeinschaft neu ordnen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B07",
+   "art": "dr",
+   "name": "Kraftstoff Anfrage abgelehnt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Kraftstoff Anfrage abgelehnt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:B08",
+   "art": "dr",
+   "name": "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S98",
+   "art": "dr",
+   "name": "Jedes Jahr: QM Jahresbewertung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jedes Jahr: QM Jahresbewertung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S99",
+   "art": "dr",
+   "name": "Jede Woche: Projekt Wochenstatus",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jede Woche: Projekt Wochenstatus",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F22",
+   "art": "dr",
+   "name": "Ende von „QM Jahresbewertung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „QM Jahresbewertung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F23",
+   "art": "dr",
+   "name": "Ende von „Projekt Wochenstatus“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Projekt Wochenstatus“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:F24",
+   "art": "dr",
+   "name": "Ende von „Altfall Klärung“",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ende von „Altfall Klärung“",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S100",
+   "art": "dr",
+   "name": "ADAC-Schutz des Fahrzeugs endet in den nächsten 30 Tagen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "ADAC-Schutz des Fahrzeugs endet in den nächsten 30 Tagen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S101",
+   "art": "dr",
+   "name": "Rückgabe von Mietmaterial an den Vermieter in den nächsten 3 Tagen fällig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Rückgabe von Mietmaterial an den Vermieter in den nächsten 3 Tagen fällig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S102",
+   "art": "dr",
+   "name": "Lagerbestand eines Artikels unter dem Mindestbestand",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Lagerbestand eines Artikels unter dem Mindestbestand",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S103",
+   "art": "dr",
+   "name": "Führerschein eines Mitarbeiters läuft in den nächsten 30 Tagen ab",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Führerschein eines Mitarbeiters läuft in den nächsten 30 Tagen ab",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S104",
+   "art": "dr",
+   "name": "Schicht der laufenden Woche steht auf Problem-Status",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Schicht der laufenden Woche steht auf Problem-Status",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S105",
+   "art": "dr",
+   "name": "Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S106",
+   "art": "dr",
+   "name": "Für die geplante Schicht ist das Bett auf einer anderen Baustelle",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Für die geplante Schicht ist das Bett auf einer anderen Baustelle",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S107",
+   "art": "dr",
+   "name": "Fahrer betroffen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fahrer betroffen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S108",
+   "art": "dr",
+   "name": "Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder ",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Ei",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R39",
+   "art": "dr",
+   "name": "Unterschriebener Rücklauf eines Büro-LN",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterschriebener Rücklauf eines Büro-LN",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S109",
+   "art": "dr",
+   "name": "Unterschriebener Rücklauf bestätigt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Unterschriebener Rücklauf bestätigt",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R40",
+   "art": "dr",
+   "name": "Maßnahme zu einem Mangel ist überfällig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Maßnahme zu einem Mangel ist überfällig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:R41",
+   "art": "dr",
+   "name": "Korrektur gemeldet — Wirksamkeit prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Korrektur gemeldet — Wirksamkeit prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S110",
+   "art": "dr",
+   "name": "Maßnahme zu einem Mangel ist überfällig",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Maßnahme zu einem Mangel ist überfällig",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S111",
+   "art": "dr",
+   "name": "Korrektur gemeldet — Wirksamkeit prüfen",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Korrektur gemeldet — Wirksamkeit prüfen",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "dr:S112",
+   "art": "dr",
+   "name": "PSA-Artikel unter dem Mindestbestand, ohne offene Bestellung",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "PSA-Artikel unter dem Mindestbestand, ohne offene Bestellung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "ev:krank",
+   "art": "ev",
+   "name": "Ausfall (aus Krankmeldung)",
+   "n": 12,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Störung: Ausfall (aus Krankmeldung)",
+    "Alarm direkt an die Geschäftsführung",
+    "2 Profile erfahren es zugleich",
+    "Handlungskette „Abwesenheit · Ersatz“",
+    "Schritt 1 · Einsatzleitung",
+    "Schritt 2 · Einsatzleitung",
+    "Schritt 3 · Einsatzleitung",
+    "Schritt 4 · Einsatzleitung",
+    "Schritt 5 · Unterkunft",
+    "Schritt 6 · Teamleiter",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:planaenderung",
+   "art": "ev",
+   "name": "Planänderung",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Störung: Planänderung",
+    "5 Profile erfahren es zugleich",
+    "Keine Handlungskette",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:auftrag",
+   "art": "ev",
+   "name": "Neuer Auftrag",
+   "n": 11,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Störung: Neuer Auftrag",
+    "3 Profile erfahren es zugleich",
+    "Handlungskette „Neuer Auftrag“",
+    "Schritt 1 · Einsatzleitung",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · Einsatzleitung",
+    "Schritt 4 · Materialwirtschaft",
+    "Schritt 5 · Unterkunft",
+    "Schritt 6 · Einsatzleitung",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:baustellenende",
+   "art": "ev",
+   "name": "Baustellenende",
+   "n": 10,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Störung: Baustellenende",
+    "2 Profile erfahren es zugleich",
+    "Handlungskette „Baustellenende“",
+    "Schritt 1 · LN-Management",
+    "Schritt 2 · Materialwirtschaft",
+    "Schritt 3 · Unterkunft",
+    "Schritt 4 · Verwaltung",
+    "Schritt 5 · Teamleiter",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:aufnahme",
+   "art": "ev",
+   "name": "Neue Person",
+   "n": 10,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja",
+    "ja",
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Störung: Neue Person",
+    "1 Profile erfahren es zugleich",
+    "Handlungskette „Aufnahme“",
+    "Schritt 1 · Verwaltung",
+    "Schritt 2 · Verwaltung",
+    "Schritt 3 · Verwaltung",
+    "Schritt 4 · Administrator",
+    "Schritt 5 · Einsatzleitung",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:ablauf",
+   "art": "ev",
+   "name": "Nachweis läuft ab",
+   "n": 7,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja",
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Störung: Nachweis läuft ab",
+    "1 Profile erfahren es zugleich",
+    "Handlungskette „Erneuerung Nachweis“",
+    "Schritt 1 · Verwaltung",
+    "Schritt 2 · Einsatzleitung",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:ln_abgelehnt",
+   "art": "ev",
+   "name": "LN abgelehnt",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Störung: LN abgelehnt",
+    "1 Profile erfahren es zugleich",
+    "Keine Handlungskette",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "ev:unfall",
+   "art": "ev",
+   "name": "Arbeitsunfall",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Störung: Arbeitsunfall",
+    "Alarm direkt an die Geschäftsführung",
+    "5 Profile erfahren es zugleich",
+    "Keine Handlungskette",
+    "Der Zwilling erkennt es",
+    "Neue Messung"
+   ]
+  },
+  {
+   "k": "sig:schicht_problem",
+   "art": "sig",
+   "name": "Schicht auf Problem-Status — Ursache klären",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Schicht auf Problem-Status — Ursache klären",
+    "Die Karte geht an: Einsatzleitung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:ln_fehlt",
+   "art": "sig",
+   "name": "LN fehlt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: LN fehlt",
+    "Die Karte geht an: LN-Management",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:ln_abgelehnt",
+   "art": "sig",
+   "name": "LN abgelehnt — Eskalation (Sakra nachfassen)",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: LN abgelehnt — Eskalation (Sakra nachfassen)",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:schicht_unbestaetigt",
+   "art": "sig",
+   "name": "Schicht nicht bestätigt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Schicht nicht bestätigt",
+    "Die Karte geht an: Einsatzleitung",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:kraftstoff_offen",
+   "art": "sig",
+   "name": "Kraftstoff-Anfrage offen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Kraftstoff-Anfrage offen",
+    "Die Karte geht an: LN-Management",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:beleg_fehlt",
+   "art": "sig",
+   "name": "Tankbeleg fehlt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Tankbeleg fehlt",
+    "Die Karte geht an: LN-Management",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:ma_nicht_planbar",
+   "art": "sig",
+   "name": "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontro",
+    "Die Karte geht an: Verwaltung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:aufgabe_ueberfaellig",
+   "art": "sig",
+   "name": "Aufgabe überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Aufgabe überfällig",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:einweisung_fehlt",
+   "art": "sig",
+   "name": "Einweisung fehlt vor Schicht",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Einweisung fehlt vor Schicht",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:kontrolle_offen",
+   "art": "sig",
+   "name": "Kontrolle zu vervollständigen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Kontrolle zu vervollständigen",
+    "Noch nicht zugeordnet",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:abwesenheit_offen",
+   "art": "sig",
+   "name": "Abwesenheit ungeklärt",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Abwesenheit ungeklärt",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "sig:material_nicht_bereit",
+   "art": "sig",
+   "name": "Material nicht bereit",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Material nicht bereit",
+    "Die Karte geht an: Materialwirtschaft",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:unterkunft_fehlt",
+   "art": "sig",
+   "name": "Unterkunft nicht gebucht",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Unterkunft nicht gebucht",
+    "Die Karte geht an: LN-Management",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:lohn_ist_abweichung",
+   "art": "sig",
+   "name": "Ist-Stunden weichen vom Plan ab",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Ist-Stunden weichen vom Plan ab",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "sig:fahrt_nach_planaenderung",
+   "art": "sig",
+   "name": "Fahrgemeinschaft nach Planänderung prüfen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Fahrgemeinschaft nach Planänderung prüfen",
+    "Die Karte geht an: Einsatzleitung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:bericht_kritisch",
+   "art": "sig",
+   "name": "Kritischer Bericht",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Kritischer Bericht",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:aufgabe_blockiert",
+   "art": "sig",
+   "name": "Aufgabe blockiert",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Aufgabe blockiert",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:lohn_abrechnung_ungesehen",
+   "art": "sig",
+   "name": "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "sig:ln_scan_ohne_zuordnung",
+   "art": "sig",
+   "name": "Leistungsnachweis ohne Zuordnung",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Leistungsnachweis ohne Zuordnung",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:ln_freigabe_ohne_empfaenger",
+   "art": "sig",
+   "name": "Freigegebene Fassung ohne Empfänger",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Freigegebene Fassung ohne Empfänger",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:ln_unterschrift_fehlt",
+   "art": "sig",
+   "name": "Unterschrift oder Seite fehlt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Unterschrift oder Seite fehlt",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:ln_ruecklauf_zu_pruefen",
+   "art": "sig",
+   "name": "Rücklauf liegt vor — Prüfung durch den Manager steht aus",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Rücklauf liegt vor — Prüfung durch den Manager steht aus",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:ln_zuordnung_abweichung",
+   "art": "sig",
+   "name": "Abweichende Baustelle oder Fassung — Zuordnung prüfen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Abweichende Baustelle oder Fassung — Zuordnung prüfen",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:pflicht_vor_einsatz",
+   "art": "sig",
+   "name": "Pflicht nicht gedeckt vor dem Einsatz",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Pflicht nicht gedeckt vor dem Einsatz",
+    "Die Karte geht an: Verwaltung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:ln_korrektur_angefordert",
+   "art": "sig",
+   "name": "Korrektur am Leistungsnachweis angefordert",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Korrektur am Leistungsnachweis angefordert",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:nachweis_laeuft_ab",
+   "art": "sig",
+   "name": "Nachweis läuft vor einer geplanten Schicht ab",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Nachweis läuft vor einer geplanten Schicht ab",
+    "Die Karte geht an: Verwaltung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:fahrzeug_tuev_laeuft_ab",
+   "art": "sig",
+   "name": "TÜV eines Fahrzeugs läuft ab",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: TÜV eines Fahrzeugs läuft ab",
+    "Die Karte geht an: Materialwirtschaft",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:fuehrerschein_laeuft_ab",
+   "art": "sig",
+   "name": "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Führerschein eines eingeplanten Fahrers ist nicht gültig",
+    "Die Karte geht an: Fuhrpark",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:material_rueckgabe_ueberfaellig",
+   "art": "sig",
+   "name": "Material-Rückgabe ist überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Material-Rückgabe ist überfällig",
+    "Die Karte geht an: Materialwirtschaft",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:monat_nicht_abschliessbar",
+   "art": "sig",
+   "name": "Monat lässt sich so nicht abschließen",
+   "n": 2,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Monat lässt sich so nicht abschließen",
+    "Lohn bleibt außen"
+   ]
+  },
+  {
+   "k": "sig:nk_wirksamkeit_offen",
+   "art": "sig",
+   "name": "Korrektur gemeldet — Wirksamkeit prüfen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Korrektur gemeldet — Wirksamkeit prüfen",
+    "Die Karte geht an: QM",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:nk_frist_ueberschritten",
+   "art": "sig",
+   "name": "Maßnahme zu einem Mangel ist überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Maßnahme zu einem Mangel ist überfällig",
+    "Die Karte geht an: QM",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:dokument_auffaelligkeit",
+   "art": "sig",
+   "name": "Auffälligkeit in den Dokumenten des Datencenters",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Auffälligkeit in den Dokumenten des Datencenters",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:kette_schritt_wartet",
+   "art": "sig",
+   "name": "Kette wartet auf dich",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Kette wartet auf dich",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:nk_bewertung_offen",
+   "art": "sig",
+   "name": "Neue Abweichung — bewerten",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Neue Abweichung — bewerten",
+    "Die Karte geht an: QM",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_bestaetigung",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Die Karte geht an: Einsatzleitung",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_ln",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_kraftstoff",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Die Karte geht an: LN-Management",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_verfuegbarkeit",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_anschlaege",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 2,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Noch nicht zugeordnet",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:anforderung_ueberfaellig_checkliste",
+   "art": "sig",
+   "name": "Anforderung überfällig",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Anforderung überfällig",
+    "Die Karte geht an: Einsatzleitung",
+    "Kein Ablauf verdrahtet"
+   ]
+  },
+  {
+   "k": "sig:tausch_offen",
+   "art": "sig",
+   "name": "Schichttausch wartet auf Entscheidung",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Schichttausch wartet auf Entscheidung",
+    "Die Karte geht an: Einsatzleitung",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:lv_alarm",
+   "art": "sig",
+   "name": "LV-Budget fast ausgeschöpft — Nachtrag prüfen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: LV-Budget fast ausgeschöpft — Nachtrag prüfen",
+    "Die Karte geht an: Projektmanager",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:bestand_niedrig",
+   "art": "sig",
+   "name": "Bestand unter Mindestmenge — nachbestellen",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Bestand unter Mindestmenge — nachbestellen",
+    "Die Karte geht an: Materialwirtschaft",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:fahrzeug_bedarf",
+   "art": "sig",
+   "name": "Fahrzeug benötigt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Fahrzeug benötigt",
+    "Die Karte geht an: Fuhrpark",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sig:rechnung_fehlt",
+   "art": "sig",
+   "name": "Rechnung fehlt",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal: Rechnung fehlt",
+    "Die Karte geht an: LN-Management",
+    "Der Zwilling erkennt es"
+   ]
+  },
+  {
+   "k": "sz:kette.montag1600",
+   "art": "sz",
+   "name": "Montag 16:00 → 17:00",
+   "n": 8,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "16:00",
+    "16:06",
+    "16:14",
+    "16:22",
+    "16:35",
+    "16:41",
+    "16:50",
+    "17:00"
+   ]
+  },
+  {
+   "k": "sz:kette.vertretung",
+   "art": "sz",
+   "name": "Vertretung eines abwesenden Titulars",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "07:00",
+    "07:01",
+    "Rückkehr"
+   ]
+  },
+  {
+   "k": "sz:kette.wochenplan",
+   "art": "sz",
+   "name": "Wochenplan ⟳ Zwilling",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Wochenplan ⟳ Zwilling",
+    "Wochenplan ⟳ Zwilling",
+    "Wochenplan ⟳ Zwilling"
+   ]
+  },
+  {
+   "k": "sz:warum",
+   "art": "sz",
+   "name": "Warum? und harte Fälle · LN zu spät",
+   "n": 4,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fr 06:10",
+    "Fr 07:00",
+    "Mo 08:00",
+    "Di 09:00"
+   ]
+  },
+  {
+   "k": "sz:zeit.rueckblick4",
+   "art": "sz",
+   "name": "Rückblick 4 Wochen",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "KW 47",
+    "KW 48",
+    "KW 49",
+    "KW 50",
+    "Vergleich",
+    "Monat"
+   ]
+  },
+  {
+   "k": "sz:montag",
+   "art": "sz",
+   "name": "Montag 05:40 → 05:52 (Kap. 16)",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "05:40",
+    "05:40",
+    "05:41",
+    "05:43",
+    "05:44",
+    "05:52"
+   ]
+  },
+  {
+   "k": "sz:blicke",
+   "art": "sz",
+   "name": "Drei Blicke und die Einstellung",
+   "n": 4,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Leitstand",
+    "Mein Zwilling",
+    "Regler",
+    "Einstellung"
+   ]
+  },
+  {
+   "k": "sz:s011",
+   "art": "sz",
+   "name": "Variante ohne Verwaltung",
+   "n": 1,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Etappe 3"
+   ]
+  },
+  {
+   "k": "sz:s015",
+   "art": "sz",
+   "name": "Frist im Regler ändern (Nachweis-Vorwarnung 30 → 45 T)",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Drehrad",
+    "Durchspielen",
+    "Knopf"
+   ]
+  },
+  {
+   "k": "sz:s017",
+   "art": "sz",
+   "name": "2. Testfall: neue Baustelle + 2 Ausfälle + Panne + fehlendes Bett (nur lesen, ohne Machbarkeits-Moto",
+   "n": 1,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "lesen"
+   ]
+  },
+  {
+   "k": "sz:s019",
+   "art": "sz",
+   "name": "Störung melden: Sperrpause entfällt",
+   "n": 2,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Geste",
+    "gemeldet"
+   ]
+  },
+  {
+   "k": "sz:s021",
+   "art": "sz",
+   "name": "Kleine tägliche Flüsse",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Fr 15:00",
+    "Mo 08:00",
+    "3/7/14 T",
+    "60/30/7",
+    "Fahrt",
+    "Krank"
+   ]
+  },
+  {
+   "k": "sz:netz.ereignisse",
+   "art": "sz",
+   "name": "Die 8 Ereignisse",
+   "n": 8,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "1 · Ausfall (aus Krankmeldung)",
+    "2 · Planänderung",
+    "3 · Neuer Auftrag",
+    "4 · Baustellenende",
+    "5 · Neue Person",
+    "6 · Nachweis läuft ab",
+    "7 · LN abgelehnt",
+    "8 · Arbeitsunfall"
+   ]
+  },
+  {
+   "k": "sz:netz.unfall",
+   "art": "sz",
+   "name": "Kaskade Arbeitsunfall im Netz (schlimmster Fall)",
+   "n": 9,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Di 01.12.",
+    "Schritt 2",
+    "Schritt 3",
+    "Schritt 4–5",
+    "Ende → M1",
+    "M3 · M16",
+    "M13 · M14",
+    "09.02.2027",
+    "ohne Verwaltung"
+   ]
+  },
+  {
+   "k": "sz:netz.waswaere",
+   "art": "sz",
+   "name": "‚Was wäre, wenn‘ des Netzes",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Signal",
+    "Funktion fehlt",
+    "Last"
+   ]
+  },
+  {
+   "k": "sz:netz.eskalation",
+   "art": "sz",
+   "name": "Eskalation einer verspäteten Etappe",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Tag 1 danach",
+    "Tag 2 danach",
+    "Tag 3 danach",
+    "Tag 5 danach",
+    "geschützt"
+   ]
+  },
+  {
+   "k": "profil:mitarbeiter",
+   "art": "profil",
+   "name": "Der Mitarbeiter",
+   "n": 7,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Der Mitarbeiter steht in der Mitte",
+    "Er bekommt seinen Plan",
+    "Er bestätigt seine Schicht",
+    "Er arbeitet, der Sakra meldet",
+    "Er meldet, was passiert",
+    "Mit wem er zu tun hat",
+    "Was er braucht"
+   ]
+  },
+  {
+   "k": "ausfall:mitarbeiter",
+   "art": "ausfall",
+   "name": "Mitarbeiter fällt aus",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Mitarbeiter fällt aus",
+    "Kein Ablauf hält an",
+    "Keine Vertretung hinterlegt"
+   ]
+  },
+  {
+   "k": "profil:sakra",
+   "art": "profil",
+   "name": "Mein Platz: Sakra vor Ort",
+   "n": 4,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Sakra vor Ort",
+    "Was du jetzt zuerst ansiehst",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter"
+   ]
+  },
+  {
+   "k": "ausfall:sakra",
+   "art": "ausfall",
+   "name": "Sakra vor Ort fällt aus",
+   "n": 3,
+   "grau": 0,
+   "ohneHalt": 1,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Sakra vor Ort fällt aus",
+    "Kein Ablauf hält an",
+    "Keine Vertretung hinterlegt"
+   ]
+  },
+  {
+   "k": "profil:einsatzleiter",
+   "art": "profil",
+   "name": "Mein Platz: Einsatzleitung",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Einsatzleitung",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 5 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:einsatzleiter",
+   "art": "ausfall",
+   "name": "Einsatzleitung fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Einsatzleitung fällt aus",
+    "42 Abläufe halten an",
+    "Vertretung: Teamleiter",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:verwaltung",
+   "art": "profil",
+   "name": "Mein Platz: Verwaltung",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Verwaltung",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 4 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:verwaltung",
+   "art": "ausfall",
+   "name": "Verwaltung fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Verwaltung fällt aus",
+    "32 Abläufe halten an",
+    "Vertretung: QM",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:qm",
+   "art": "profil",
+   "name": "Mein Platz: QM",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: QM",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 5 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:qm",
+   "art": "ausfall",
+   "name": "QM fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "QM fällt aus",
+    "12 Abläufe halten an",
+    "Vertretung: Verwaltung",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:fuhrpark",
+   "art": "profil",
+   "name": "Mein Platz: Fuhrpark",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Fuhrpark",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:fuhrpark",
+   "art": "ausfall",
+   "name": "Fuhrpark fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Fuhrpark fällt aus",
+    "13 Abläufe halten an",
+    "Vertretung: Kraftstoff",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:fahrgemeinschaft",
+   "art": "profil",
+   "name": "Mein Platz: Fahrgemeinschaft",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Fahrgemeinschaft",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 2 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:fahrgemeinschaft",
+   "art": "ausfall",
+   "name": "Fahrgemeinschaft fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Fahrgemeinschaft fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Unterkunft",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:unterkunft",
+   "art": "profil",
+   "name": "Mein Platz: Unterkunft",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Unterkunft",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:unterkunft",
+   "art": "ausfall",
+   "name": "Unterkunft fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Unterkunft fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Fahrgemeinschaft",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:material",
+   "art": "profil",
+   "name": "Mein Platz: Materialwirtschaft",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Materialwirtschaft",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:material",
+   "art": "ausfall",
+   "name": "Materialwirtschaft fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Materialwirtschaft fällt aus",
+    "14 Abläufe halten an",
+    "Vertretung: Fuhrpark",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:kraftstoff",
+   "art": "profil",
+   "name": "Mein Platz: Kraftstoff",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Kraftstoff",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:kraftstoff",
+   "art": "ausfall",
+   "name": "Kraftstoff fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Kraftstoff fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Fuhrpark",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:master",
+   "art": "profil",
+   "name": "Mein Platz: Administrator",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Administrator",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 5 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:master",
+   "art": "ausfall",
+   "name": "Administrator fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Administrator fällt aus",
+    "23 Abläufe halten an",
+    "Vertretung: Geschäftsführung",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:lnb",
+   "art": "profil",
+   "name": "Mein Platz: LN-Management",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: LN-Management",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:lnb",
+   "art": "ausfall",
+   "name": "LN-Management fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "LN-Management fällt aus",
+    "34 Abläufe halten an",
+    "Vertretung: Projektmanager",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:lohn",
+   "art": "profil",
+   "name": "Lohnbuchhaltung",
+   "n": 1,
+   "grau": 1,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Lohnbuchhaltung"
+   ]
+  },
+  {
+   "k": "ausfall:lohn",
+   "art": "ausfall",
+   "name": "lohn",
+   "leer": true
+  },
+  {
+   "k": "profil:statistiker",
+   "art": "profil",
+   "name": "Mein Platz: Statistiker",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Statistiker",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 2 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:statistiker",
+   "art": "ausfall",
+   "name": "Statistiker fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Statistiker fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Projektmanager",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:projektmanager",
+   "art": "profil",
+   "name": "Mein Platz: Projektmanager",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Projektmanager",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:projektmanager",
+   "art": "ausfall",
+   "name": "Projektmanager fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Projektmanager fällt aus",
+    "8 Abläufe halten an",
+    "Vertretung: LN-Management",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:chefin",
+   "art": "profil",
+   "name": "Mein Platz: Geschäftsführung",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Geschäftsführung",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 4 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:chefin",
+   "art": "ausfall",
+   "name": "Geschäftsführung fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Geschäftsführung fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Teamleiter",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:teamleiter",
+   "art": "profil",
+   "name": "Mein Platz: Teamleiter",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Ich bin: Teamleiter",
+    "Was du jetzt zuerst ansiehst",
+    "Deine 3 Ziele",
+    "Deine Abläufe",
+    "Du und der Mitarbeiter",
+    "Deine Vertretung"
+   ]
+  },
+  {
+   "k": "ausfall:teamleiter",
+   "art": "ausfall",
+   "name": "Teamleiter fällt aus",
+   "n": 5,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "Teamleiter fällt aus",
+    "Kein Ablauf hält an",
+    "Vertretung: Einsatzleitung",
+    "Die Dossiers fahren weiter",
+    "Ohne Vertretung"
+   ]
+  },
+  {
+   "k": "profil:cockpit",
+   "art": "profil",
+   "name": "cockpit",
+   "leer": true
+  },
+  {
+   "k": "ausfall:cockpit",
+   "art": "ausfall",
+   "name": "cockpit",
+   "leer": true
+  },
+  {
+   "k": "kreis",
+   "art": "kreis",
+   "name": "Der Regelkreis",
+   "n": 10,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [
+    "ja"
+   ],
+   "allein": 0,
+   "titel": [
+    "1 · Das Ziel",
+    "2 · Messen",
+    "3 · Vergleichen",
+    "4 · Vorschlagen",
+    "5 · Handeln",
+    "6 · Wirkung messen",
+    "6 · Ohne Start",
+    "Vorwarnen",
+    "Lernen",
+    "Du stellst den Kreis ein"
+   ]
+  },
+  {
+   "k": "stunde",
+   "art": "stunde",
+   "name": "Der Weg der Stunde",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Jede Stunde fährt durch 7 Bahnhöfe",
+    "Was gemessen ist",
+    "Wo es hakt: nicht gelesen",
+    "Der Mitarbeiter macht die Stunde",
+    "Was dafür nötig ist",
+    "Wer den Bahnhof hält"
+   ]
+  },
+  {
+   "k": "tour",
+   "art": "tour",
+   "name": "So liest du die Stadt",
+   "n": 9,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Die Bahn ist der Weg der Stunde",
+    "Wo es hakt: nicht gelesen",
+    "Auf der Insel: der Mitarbeiter",
+    "Die 8 Brücken sind die 8 Bedingungen",
+    "Am Fluss arbeitet das Büro",
+    "Oben denkt der Zwilling",
+    "Jedes Haus ist etwas Echtes",
+    "Tippe ein Gebäude an",
+    "Einstellen: erst Probe, dann Ja"
+   ]
+  }
+ ],
+ "fehler": []
+}

@@ -1,4 +1,3 @@
-import "../c2-ohne-paie-1219/_ohnePaie.js";   // I150r : EN PREMIER — paie du graphe d'import remplacée par des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-ECHT-R-SERIE (I161) — R25 §18.2 « Facture multi-vacations puis avoir », sur les VRAIES tables (lecteur neuf
 //  ansicht/rechnungen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).

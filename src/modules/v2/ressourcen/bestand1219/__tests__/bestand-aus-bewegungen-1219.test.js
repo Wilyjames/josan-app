@@ -11,6 +11,7 @@ import { bestandGemeinsam } from "../bestandGemeinsam.js";
 import { V2_BESTAND_UNGELESEN_1219 } from "../ungelesen.js";
 import { V2_BESTAND_AUS_BEWEGUNGEN_1219, AUS_BEWEGUNGEN_TEXT } from "../ausBewegungen.js";
 import { schichtSegment } from "../../../kern/index.js";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const REF = "origin/reprise/pose-1218-n-essai";
@@ -18,8 +19,8 @@ const git = (p) => execFileSync("git", ["show", `${REF}:${p}`], { cwd: WURZEL, e
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const D = "src/modules/v2/ressourcen";
 const DATEIEN = [`${D}/lesen/materialLesen.js`, `${D}/bestand1219/bestandGemeinsam.js`];
-const TMP = [];
-const schreiben = (rel, inhalt) => { const p = path.join(WURZEL, rel); fs.writeFileSync(p, inhalt); TMP.push(p); return p; };
+const KOPIEN_ORDNER = basisOrdner(WURZEL);
+const schreiben = (rel, inhalt) => KOPIEN_ORDNER.datei(rel, inhalt);   // rel = la place d'avant (imports relatifs résolus depuis elle)
 const einmal = (s, alt, neu) => { expect(s.split(alt).length - 1, `Block ${alt.slice(0, 40)} genau 1×`).toBe(1); return s.replace(alt, () => neu); };
 const B = {}, M = {};
 beforeAll(async () => {
@@ -38,7 +39,7 @@ beforeAll(async () => {
   const gem3 = einmal(lies(DATEIEN[1]), "bewegungAn() && art && art.imLagerQuelle", "art && art.imLagerQuelle");
   M.labelOhneSchalter = (await import(/* @vite-ignore */ schreiben(`${D}/bestand1219/_mut_gem3_tmp.js`, gem3))).bestandGemeinsam;
 });
-afterAll(() => { for (const p of TMP) { try { fs.unlinkSync(p); } catch { /* déjà retiré */ } } });
+afterAll(() => KOPIEN_ORDNER.weg());
 afterEach(() => schalterLeserSetzen(null));
 const J = (x) => JSON.parse(JSON.stringify(x));
 const setzen = (ung, bew) => schalterLeserSetzen(() => ({ ...(ung ? { [V2_BESTAND_UNGELESEN_1219]: "an" } : {}), ...(bew ? { [V2_BESTAND_AUS_BEWEGUNGEN_1219]: "an" } : {}) }));

@@ -860,12 +860,12 @@
    ]
   },
   "src/modules/autopilotPlanung/tauschAuto.js": {
-   "lignes": 67,
+   "lignes": 71,
    "tranches": [
     [
      1,
-     67,
-     "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import)."
+     71,
+     "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import). · Nachgelesen 22.12 (Diff seit 067d50dfc6): C2-GARDES-RETRAIT-2 (fix:autonomie_ohne_deckel_1221, AUS) : useTauschAutoUmsetzen gilt auch mit dem Schlüssel AN (TAUSCH_AUTO_FREIGEGEBEN || ohneDeckelAn()) — Schlüssel AUS : wie gestern, nie automatisch ; dieselben Schreibaufrufe (autopilot_planung_melden, tauschUmsetzen), kein neuer, Zeilen verschoben (+4)."
     ]
    ]
   },
@@ -5740,41 +5740,41 @@
    ]
   },
   "src/modules/zwillingRegler/selbst/SelbstWahl.jsx": {
-   "lignes": 163,
+   "lignes": 164,
    "tranches": [
     [
      1,
      40,
-     "Kopf und Imports (selbst.js, stufe5An, lesbar/katalogSatz unter hotfix chiffres_regler_1215), eager-Glob lädt alle src/modules/*/autopilot*/selbst.js (Zusatzschalter-Registrierung); CSS-String der Karte zsw — Darstellung."
+     "Kopf und Imports (selbst.js, stufe5An, lesbar/katalogSatz unter hotfix chiffres_regler_1215), eager-Glob lädt alle src/modules/*/autopilot*/selbst.js (Zusatzschalter-Registrierung); CSS-String der Karte zsw — Darstellung. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
     ],
     [
      41,
      80,
-     "Wahl: fünf Stufenknöpfe (SELBST_STUFEN), Stufe 5 gesperrt solange stufe5An() falsch ('noch nicht freigegeben'), optional 'Wie überall'-Knopf (null = global folgen); Zusatz: Fenster-Schalter lesen/setzen per s.lesen/s.setzen (Geschäftsführung, ein Klick)."
+     "Wahl: fünf Stufenknöpfe (SELBST_STUFEN), Stufe 5 gesperrt solange stufe5An() falsch ('noch nicht freigegeben'), optional 'Wie überall'-Knopf (null = global folgen); Zusatz: Fenster-Schalter lesen/setzen per s.lesen/s.setzen (Geschäftsführung, ein Klick). · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
     ],
     [
      81,
-     125,
-     "SelbstWahl: nur wenn selbstAn (Hauptschalter zwilling:autopilot_1214); liest P.lesen (zwilling_selbststaendigkeit_lesen), optional P.heute (netz_automatik_heute); darf = d.darf && !nurLesen; ja() schreibt P.setzen({stufe}) globale Stufe; bereichJa schreibt P.setzen({stufe, bereich}) je Bereich über zwilling_selbststaendigkeit_setzen."
+     126,
+     "SelbstWahl: nur wenn selbstAn (Hauptschalter zwilling:autopilot_1214); liest P.lesen (zwilling_selbststaendigkeit_lesen), optional P.heute (netz_automatik_heute); darf = d.darf && !nurLesen; ja() schreibt P.setzen({stufe}) globale Stufe; bereichJa schreibt P.setzen({stufe, bereich}) je Bereich über zwilling_selbststaendigkeit_setzen. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
     ],
     [
-     126,
-     163,
+     127,
+     164,
      "Render: Titel, Stufenwahl, Vorschau-Satz (allein/nach Ja/bleiben bei dir + Katalogsatz), Ja-Knopf nur für darf (sonst 'Nur die Geschäftsführung'), fester Hinweis Lohn immer Stufe 1, Zusatzschalter-Liste, aufklappbare Bereiche mit eigener Stufe ('Wie überall' außer projekte)."
     ]
    ]
   },
   "src/modules/zwillingRegler/selbst/selbst.js": {
-   "lignes": 90,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     52,
-     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A23 : commentaires seuls — vorschauSatz : N, M, K, X comptés par le serveur (zwilling_selbst_vorschau, count(*) zwilling_katalog ; netz_automatik_heute), plus de nombres d'exemple 661/104/765. Code inchangé."
+     63,
+     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A23 : commentaires seuls — vorschauSatz : N, M, K, X comptés par le serveur (zwilling_selbst_vorschau, count(*) zwilling_katalog ; netz_automatik_heute), plus de nombres d'exemple 661/104/765. Code inchangé. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff, fix:autonomie_ohne_deckel_1221 AUS) : Import schalterAn ; OHNE_DECKEL_SCHLUESSEL, selbstOhneDeckelAn, SELBST_TEXT_OHNE_DECKEL, selbstBereiche() (AN : Bereich lohn dazu), selbstText() (AN : satz und lohnFest ohne « immer Stufe 1 ») ; AUS : Texte und Liste wie gestern. Derselbe Schreibaufruf (zwilling_selbststaendigkeit_setzen), kein neuer, Zeilen verschoben (+11)."
     ],
     [
-     53,
-     90,
+     64,
+     101,
      "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht). · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer."
     ]
    ]

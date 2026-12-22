@@ -19,6 +19,8 @@ import { bestaetigungRepository, CONF_KEY } from "../../modules/bestaetigung/rep
 //    doublures avec un comportement sont celles de lib/woche.js que ce banc traverse : weekEinsaetze (une Schicht par case
 //    nommée : block, tag, pi, name, maId, zählt), schnappschuss / fingerprint / gleicherFingerprint (déterministes), normZeit,
 //    setBestaetigungsTor (rien). Tout le reste : une fonction qui ne rend rien.
+//    C2-ROUGES-SUITE (21.12) : depuis 7c42b5186aa (L9), schnappschuss vit dans lib/schichtKern.js (non doublé) : la vraie
+//    fonction tourne ; aus-gold.json a pris ses « snap » réels (d, u, b, t, f), tout le reste de l'or est inchangé.
 const H = vi.hoisted(() => {
   const stub = (n) => { const f = () => undefined; f.toString = () => String(n); return f; };
   const modul = (namen) => { const o = { __paieSimuliert: true }; for (const n of namen) o[n] = n === "default" ? stub("default") : (/^[A-Z0-9_]+$/.test(n) ? n : stub(n)); return o; };

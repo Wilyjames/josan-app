@@ -19,7 +19,7 @@
 // ============================================================
 /* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { r32Base, ok, nein } from "../w4/_r32.js";
 import { setzen, schreiben, lesen } from "../w4/_ma-schreiben.js";

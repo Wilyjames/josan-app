@@ -137,7 +137,7 @@ describe("④ (a) le volet d'impact « Schicht besetzen » : déjà posé (Z1R7,
   it("App.jsx l.10947 porte le montage, aucune ligne ajoutée ; ImpaktVorschau ne suit pas concept_reste", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(app.split("\n")[10946]).toContain('<ImpaktVorschau geste="schicht_besetzung"');
+    expect(app).toContain('<ImpaktVorschau geste="schicht_besetzung"');
     const iv = fs.readFileSync(path.join(process.cwd(), "src", "modules", "zwillingRegler", "etape5", "ImpaktVorschau.jsx"), "utf8");
     expect(iv).not.toMatch(/conceptResteAn/);
     expect(iv).toMatch(/R7_GESTEN\.includes\(geste\) \? raccord7An\(\)/);

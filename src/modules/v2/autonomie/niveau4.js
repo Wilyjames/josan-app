@@ -14,6 +14,15 @@
 // ============================================================
 
 export const NIVEAU4_SCHALTER = "concept:v2_niveau4_1219";
+/** fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-4, point 8, 22.12) : AN → Lohn et Projekte ne restent plus « bei dir » d'office ;
+ *  ils suivent leur Stufe lue comme les neuf familles (deux familles de plus : Lohn, Projekte). AUS : à l'octet. */
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+const ohneDeckelAn = (karte) => { try { return !!karte && typeof karte === "object" && karte[OHNE_DECKEL_SCHLUESSEL] === "an"; } catch { return false; } };
+export const FAMILIEN_OHNE_DECKEL = Object.freeze([
+  Object.freeze({ bereich: "projekte", name: "Projekte", lesart: "Folgt der eingestellten Stufe, wie jeder Bereich." }),
+  Object.freeze({ bereich: "lohn", name: "Lohn", lesart: "Folgt der eingestellten Stufe, wie jeder Bereich." }),
+]);
+export const OHNE_DECKEL_SATZ = "Lohn und Projekte folgen der eingestellten Stufe, wie jeder Bereich";
 /** La clé, lue sur la carte déjà lue par l'appelant. Absente, illisible ou ≠ « an » → false. */
 export function niveau4An(karte) {
   try { return !!karte && typeof karte === "object" && karte[NIVEAU4_SCHALTER] === "an"; } catch { return false; }
@@ -49,9 +58,15 @@ const istLohn = (e) => txt(e.bereich) === "lohn" || /(^|[:_])lohn([:_]|$)/i.test
  *   { platz: "allein"|"bleiben"|"unbekannt", familie?, grund?, stufe, hinweis? }
  * eintrag : { id, bereich, stufe (1..5, effective lue), eigeneRegel?: bool, ausdruecklicheZustimmung?: bool }
  */
-export function eintragPlatz(eintrag = {}) {
+export function eintragPlatz(eintrag = {}, { ohneDeckel = false } = {}) {
   const e = eintrag && typeof eintrag === "object" ? eintrag : {};
   const stufe = Number.isInteger(e.stufe) && e.stufe >= 1 && e.stufe <= 5 ? e.stufe : null;
+  if (ohneDeckel === true && (istLohn(e) || txt(e.bereich) === "projekte")) {   // fix:autonomie_ohne_deckel_1221 AN : plus de plafond
+    const familie = istLohn(e) ? "lohn" : "projekte";
+    if (e.eigeneRegel === true) return { platz: "bleiben", grund: "eigene", stufe };
+    if (stufe == null) return { platz: "unbekannt", stufe };
+    return stufe >= ALLEIN_AB ? { platz: "allein", familie, stufe } : { platz: "vorschlag", familie, stufe };
+  }
   if (istLohn(e)) return { platz: "bleiben", grund: "lohn", stufe: LOHN_STUFE, ...(stufe != null && stufe > LOHN_STUFE ? { hinweis: "Gelesene Stufe für Lohn ignoriert: Lohn bleibt Stufe 1" } : {}) };
   if (txt(e.bereich) === "projekte") return { platz: "bleiben", grund: "projekte", stufe: stufe ?? 2, ...(stufe != null && stufe >= ALLEIN_AB && e.ausdruecklicheZustimmung !== true ? { hinweis: "Projekte-Stufe ohne ausdrückliche Zustimmung: bleibt manuell" } : {}) };
   if (e.eigeneRegel === true) return { platz: "bleiben", grund: "eigene", stufe };
@@ -69,13 +84,15 @@ export function eintragPlatz(eintrag = {}) {
  */
 export function niveau4Bild(karte, katalog, heute = null) {
   if (!niveau4An(karte)) return { aktiv: false };
-  if (!Array.isArray(katalog)) return { aktiv: true, gelesen: false, text: "Katalog nicht gelesen", familien: FAMILIEN.map((f) => ({ ...f, laut_einstellung: "nicht gelesen", heute: "nicht gelesen" })) };
-  const je = Object.fromEntries(FAMILIE_BEREICHE.map((b) => [b, 0]));
+  const ohneDeckel = ohneDeckelAn(karte);
+  const FAM = ohneDeckel ? [...FAMILIEN, ...FAMILIEN_OHNE_DECKEL] : FAMILIEN;
+  if (!Array.isArray(katalog)) return { aktiv: true, gelesen: false, text: "Katalog nicht gelesen", familien: FAM.map((f) => ({ ...f, laut_einstellung: "nicht gelesen", heute: "nicht gelesen" })) };
+  const je = Object.fromEntries(FAM.map((f) => [f.bereich, 0]));
   const bleiben = { projekte: 0, eigene: 0, lohn: 0 };
   let unbekannt = 0, vorschlag = 0;
   const hinweise = [];
   for (const e of katalog) {
-    const p = eintragPlatz(e);
+    const p = eintragPlatz(e, { ohneDeckel });
     if (p.hinweis) hinweise.push(`${txt(e && e.id) || "?"}: ${p.hinweis}`);
     if (p.platz === "allein") je[p.familie] += 1;
     else if (p.platz === "bleiben") bleiben[p.grund] += 1;
@@ -83,7 +100,7 @@ export function niveau4Bild(karte, katalog, heute = null) {
     else unbekannt += 1;
   }
   const h = heute && typeof heute === "object" ? heute : null;
-  const familien = FAMILIEN.map((f) => ({ ...f, laut_einstellung: je[f.bereich], heute: h && ganz(h[f.bereich]) != null ? h[f.bereich] : "nicht gelesen" }));
+  const familien = FAM.map((f) => ({ ...f, laut_einstellung: je[f.bereich], heute: h && ganz(h[f.bereich]) != null ? h[f.bereich] : "nicht gelesen" }));
   const allein = familien.reduce((s, f) => s + f.laut_einstellung, 0);
   const summeBleiben = bleiben.projekte + bleiben.eigene + bleiben.lohn;
   const eintraege = katalog.length;
@@ -97,7 +114,7 @@ export function niveau4Bild(karte, katalog, heute = null) {
     heuteVoll ? `heute ${heuteSumme} ausgeführt` : "heute ausgeführt: nicht gelesen",
   ];
   return { aktiv: true, gelesen: true, eintraege, laut_einstellung: allein, vorschlag, bleiben: { ...bleiben, summe: summeBleiben }, familien, unbekannt, stimmig,
-    hinweise, saetze: [PROJEKTE_SATZ, LOHN_SATZ, "Die Einstellung beschreibt, was laufen darf, nicht was heute gelaufen ist."], text: teile.join(" · ") };
+    hinweise, saetze: [...(ohneDeckel ? [OHNE_DECKEL_SATZ] : [PROJEKTE_SATZ, LOHN_SATZ]), "Die Einstellung beschreibt, was laufen darf, nicht was heute gelaufen ist."], text: teile.join(" · ") };
 }
 
 /**

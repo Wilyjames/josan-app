@@ -24,6 +24,8 @@ export const ZUSTAND_WORT = Object.freeze({ bereit: "bereit", zu_bestaetigen: "z
 const liste = (v) => (Array.isArray(v) ? v : []);
 const txt = (v) => (v == null ? "" : String(v)).trim();
 /** Le texte des coûts du moteur, sans « 0 € » trompeur : « 0 € bekannt · 3 Betrag nicht gemessen » → « nicht gemessen (3 Beträge ohne Preis) ». */
+/** Le texte du moteur sans « 0 € » trompeur quand des prix manquent (P2). */
+export const ohneNullEuro = (t) => txt(t).replace(/0(?:,00)?\s*€\s*bekannt\s*·\s*(\d+)\s*Betr(?:ag|äge)\s*nicht gemessen/g, (_, n) => `nicht gemessen (${n} ${n === "1" ? "Betrag" : "Beträge"} ohne Preis)`);
 export function kostenText(t) {
   const k = txt(t);
   if (!k) return "nicht gemessen";
@@ -60,7 +62,7 @@ export function kriseDurchspielen(stand, { heute, rolle = null, ziel = zielEcht,
   } : { datum: null, text: txt(n.text) || `${NICHT_GELESEN}: keine Nachtschicht in dieser Woche.` };
   const verstehen = a ? liste(a.funktionen).map((f) => ({ funktion: f.funktion, bedarf: f.bedarf, offen: f.offen, reserve: f.reserve, spielraum: f.spielraum,
     text: `${f.funktion}: ${f.bedarf} gebraucht, ${f.offen} offen, ${f.reserve} frei in Reserve → Spielraum ${f.spielraum}.` })) : [];
-  const hinweise = liste(z.hinweise).map(txt).filter(Boolean);
+  const hinweise = liste(z.hinweise).map(ohneNullEuro).filter(Boolean);
   const da = new Map(liste(z.varianten).map((v) => [v.key, v]));
   //  Toujours TROIS cases (concept 9.3) : la variante que le moteur ne rend pas est dite, avec SA raison (ses hinweise), jamais remplie.
   const plaene = ["referenz", "sparsam", "robust"].map((key) => {
@@ -79,7 +81,7 @@ export function kriseDurchspielen(stand, { heute, rolle = null, ziel = zielEcht,
     ausgang, verstehen,
     goulot: a && a.engpass ? `Engpass: ${a.engpass}. Fehlt dort eine Person, kann das ganze Team der Schicht nicht arbeiten.` : null,
     stoerung: n.stoerung ? txt(n.stoerung.text) : null,
-    plaene, satz: txt(z.satz), hinweise,
+    plaene, satz: ohneNullEuro(z.satz), hinweise,
     betraegeVerborgen: !!z.betraegeVerborgen,
     nichtGelesen: [...liste(z.quellenFehlen), ...liste(z.wochen && z.wochen.fehlt).map((d) => `Woche ab ${datumText(d)}`)],
     stadt: { baustellen },

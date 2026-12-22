@@ -147,9 +147,9 @@ describe("④ le moteur réel, sans lecture", () => {
     ohneZiffer(r);
   });
   // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — la cause est écrite dans l'hôte ; aucun import statique de la V2 ; import() …
-  it("règles d'écran : pas de px, pas de lookbehind, aucun ✓", () => {
+  it("pas de lookbehind, aucun ✓", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
-    expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
     expect(src).not.toMatch(/\(\?<[=!]/);
     expect(src).not.toMatch(/✓|✔/);
   });

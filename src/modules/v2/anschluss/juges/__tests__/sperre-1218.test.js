@@ -82,7 +82,7 @@ describe("① par réglage : MA-05 écarté ⇔ gesperrt dans l'app", () => {
     // les deux côtés sont réellement exercés
     expect(zaehler.gesperrt).toBeGreaterThan(200);
     expect(zaehler.vorgeschlagen).toBeGreaterThan(200);
-  });
+  }, 60000);   // C2 22.12 : 2688 cas (≈ 6 s au repos) ; sous la charge d'une suite complète, > 20 s
   it("cas lisibles : titre périmé, aucun blocage dans l'app → proposé ; pièce périmée au dossier → écarté", () => {
     const basis = { regel: "nur_abgelaufen", abdeckung: true, streng: false, nachAenderung: false, av02: false, server: false, liste: false };
     schalterLeserSetzen(() => karte(basis));

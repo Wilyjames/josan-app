@@ -101,7 +101,9 @@ describe("fix:planspiel_probe_fest_1219", () => {
     const alt = execFileSync("git", ["show", `${BASIS}:${STEUERUNG}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     // borné à CE lot : les fragments d'un lot voisin sur les mêmes lignes (fix:planspiel_einstellen_lesbar_1219) sont retirés, à l'octet
     const LESBAR = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',   // + fix:planspiel_netzverlauf_ehrlich_1219 (ROUGES 19.12)
-      ' import { lesbarProbe } from "./lesbar1219.js";', "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
+      ' import { lesbarProbe } from "./lesbar1219.js";', "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; ",
+      ' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);",
+      ' import { bedingungZiel } from "../../gesten/soll.js";', ' if (bedingungZiel(k)) return { id: "soll", eingabe: { ziel: bedingungZiel(k), geste: "ersetzen", wert: zahl(wert) } };', ' if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };'];   // + C2-PLAN-REGLER 22.12 (fix:soll_bedingung_1222) ;   // + T5 22.12 (planspiel:konzept_versuche_wenn_1222)
     const neu = fs.readFileSync(path.join(WURZEL, STEUERUNG), "utf8").split("\n").map((l) => LESBAR.reduce((x, f) => x.split(f).join(""), l).replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, ""));
     expect(neu.length).toBe(alt.length);
     const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);

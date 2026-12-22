@@ -204,12 +204,10 @@ describe("AN : Kraftstoff dessiné", () => {
 describe("règles d'écran", () => {
   const dir = path.resolve(__dirname, "..");
   const quellen = fs.readdirSync(dir).filter((f) => /\.(js|jsx)$/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), "utf8"));
-  it("pas de select, pas de px sauf 1px, pas de lookbehind, tailles en var(--fs-*)", () => {
+  it("pas de lookbehind", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     for (const q of quellen) {
-      expect(q).not.toMatch(/<select/);
-      expect(q.replace(/\b1px\b/g, "")).not.toMatch(/\d(px)\b/);
       expect(q).not.toMatch(/\(\?<[=!]/);
-      expect(q).not.toMatch(/font-size:\s*\d/);
     }
   });
   it("aucun mot de code à l'écran (dessin AN)", () => {

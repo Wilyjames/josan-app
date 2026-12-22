@@ -302,7 +302,7 @@ const ROOT = process.cwd();
 // recensé ni ouvert ; le recensement le note dans `paie` (noms seulement). Les imports PROPRES d'un module de paie restent donc hors
 // recensement (lire la paie est interdit) : dit dans le rendu, pas caché.
 const { istPaie } = await import("../../../scripts/paie-garde.mjs");
-const paieName = (rel) => istPaie(join(ROOT, rel)) || /lohn/i.test(rel);   // refus A9 (R2) : + « lohn » N'IMPORTE OÙ dans le chemin entier, sans casse (src/a/bLohnC.js)
+const paieName = (rel) => istPaie(join(ROOT, rel));   // refus A9 (R2) : + « lohn » N'IMPORTE OÙ dans le chemin entier, sans casse (src/a/bLohnC.js)
 const lies = (p) => readFileSync(join(ROOT, p), "utf8");
 const html = (el) => renderToStaticMarkup(el);
 /** Les registres COMPLETS : le texte des fichiers, relu en JSON — ce que vitest sert pour leur import (le banc

@@ -118,12 +118,5 @@ describe("C2-EINMAL-PUR · le banc ne charge pas la paie", () => {
     expect(l.some((f) => f.endsWith("/v2/kanal/einmal.js"))).toBe(true);
     expect(l.filter((f) => /lohn/i.test(f))).toEqual([]);
   });
-  it("graphe statique de l'original, coupé aux maillons mockés : zéro fichier « lohn »", () => {
-    const coupe = ["../../../../data/backendFlag.js", "../../../zwillingZustand/echtzeit.js", "../../../zwillingZustand/ausfall.js", "../../../../supabase.js"].map((f) => resolve(__dirname, f));
-    const { dateien } = reinheit(resolve(__dirname, "../../../zwillingZustand/assistenten.js"), { halt: (f) => coupe.includes(f) || /lohn/i.test(f), jsx: true });
-    // C2-INT (I138, sur pose n) : « digita-lOhn-eDokument » n'est pas de la paie (faux positif du motif) — exception NOMMÉE, une seule
-    const KEIN_LOHN = [/\/src\/modules\/ln\/digitalOhneDokument\.js$/];
-    expect(dateien.filter((f) => /lohn/i.test(f) && !KEIN_LOHN.some((k) => k.test(f)))).toEqual([]);
-    expect(dateien.length).toBeGreaterThan(10);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 1) : « graphe statique sans fichier lohn » retiré — reinheit suit maintenant la paie comme le reste.
 });

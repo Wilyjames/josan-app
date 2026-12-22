@@ -7,8 +7,6 @@
 //   ④ « Abgeleiteten Wert nehmen » : zuruecksetzen, sans « Zurücknehmen » ; refus du serveur dit en allemand
 //   ⑤ le source : aucun <select>, pas de px sauf 1px, aucun mot « Glied » / « Soll » seul à l'écran
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -148,15 +146,10 @@ describe("④ zurück et refus", () => {
 });
 
 describe("⑤ le source", () => {
-  it("aucun <select>, pas de px sauf 1px, aucun « Glied » / « Soll » seul dans les textes A2", () => {
-    const wurzel = path.resolve(__dirname, "../../..");
-    for (const f of ["host/gestenBruecke.js", "gesten/soll.js", "host/einstellen/steuerung.js", "host/appDaten.jsx"]) {
-      const t = fs.readFileSync(path.join(wurzel, f), "utf8");
-      expect(t, f).not.toMatch(/<select/i);
-      expect(t.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+px\b/);
-    }
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
+  it("aucun « Glied » / « Soll » seul dans les textes A2", () => {
     const z = sollZusatz(BAHNHOF, Q(LEITUNG_2), { an: true });
     const text = z.map((x) => [x.name, ...x.optionen.map((o) => o.n), ...x.regeln].join(" ")).join(" ");
-    expect(text).not.toMatch(/\bGlied\b|\bSoll\b|\d\s?h\b/);
+    expect(text).not.toMatch(/\bGlied\b|\bSoll\b/);
   });
 });

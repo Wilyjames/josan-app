@@ -4,7 +4,6 @@
 // ② AN (+ fix:planspiel_null_1218 AN), intérieurs sans source (tous les domaines, chefin) : plus aucun « 0 laufend ».
 // ③ AN, sources toutes lues : un vrai « 0 laufend » reste 0 ; une ligne avec des objets garde son nombre.
 // ④ gardes : ni paie, ni supabase, ni écriture. DONNÉES INVENTÉES.
-import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

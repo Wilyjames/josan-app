@@ -240,7 +240,7 @@
    "nach": "DL.lohn.lohnRechnen",
    "art": "code",
    "schreibt": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:71",
-   "liest": "src/lib/woche.js:46",
+   "liest": "src/lib/woche.js:47",
    "signal": "setDurchfuehrung → einsatzWeltGeaendert(\"durchfuehrung\") : le Lohn se recalcule"
   },
   {

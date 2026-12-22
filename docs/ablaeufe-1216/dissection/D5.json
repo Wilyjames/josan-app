@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93310
+  "lignes": 93326
  },
  "gestes": [
   {
@@ -326,9 +326,9 @@
    "wo": [
     "src/modules/planspiel1215/gesten/selbst.js:56",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
-    "src/modules/zwillingRegler/selbst/selbst.js:70"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:118",
+    "src/modules/zwillingRegler/selbst/selbst.js:81"
    ]
   },
   {
@@ -1867,8 +1867,8 @@
    "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:40",
-    "src/modules/autopilotPlanung/tauschAuto.js:50"
+    "src/modules/autopilotPlanung/tauschAuto.js:44",
+    "src/modules/autopilotPlanung/tauschAuto.js:54"
    ]
   },
   {
@@ -3454,7 +3454,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "disposition",
-   "recht": "src/modules/autopilotPlanung/tauschAuto.js:60",
+   "recht": "src/modules/autopilotPlanung/tauschAuto.js:64",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3462,7 +3462,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:50"
+    "src/modules/autopilotPlanung/tauschAuto.js:54"
    ]
   },
   {
@@ -3481,7 +3481,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:41"
+    "src/modules/autopilotPlanung/tauschAuto.js:45"
    ]
   },
   {
@@ -4954,7 +4954,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Geschäftsführung (d.darf)",
-   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:98",
+   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:99",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4962,7 +4962,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109"
    ]
   },
   {
@@ -9030,7 +9030,7 @@
    "weiter_soll": [
     {
      "nach": "D5.autopilotPlanung.tauschImPlanEintragen",
-     "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+     "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:34); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
     }
    ],
    "von": [],
@@ -9355,10 +9355,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30"
+    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:34"
    },
    "erkennung": {
-    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:58 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
+    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:62 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
     "fehlt_de": "Serverseitige Erkennung (Trigger/Cron auf genehmigte Tausch-Antraege) fehlt; heute nur wenn der Antrag im Browser angezeigt wird, eine Versuch je Sitzung"
    },
    "signal": {
@@ -9377,10 +9377,10 @@
      "ecran": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
      "nr": 1,
      "titel_de": "Tausch im Plan eintragen (gleicher Weg wie der Knopf, alle Garde-Pruefungen)",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50",
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:54",
      "schreibt": "Wochenplan (sa.tauschUmsetzen -> tauschAnwenden des Hosts)",
      "auch": [],
-     "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:60",
+     "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:64",
      "stufen": {
       "1": "Regler ohne Wirkung: keine eigene Information; der Knopf von gestern bleibt",
       "2": "Regler ohne Wirkung: kein Vorschlag erzeugt; autopilotPlanungAn(noetig 2) wird fuer den Tausch nicht genutzt",
@@ -9409,7 +9409,7 @@
      "ecran": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
      "nr": 2,
      "titel_de": "Spur 'automatisch' in autopilot_planung_spur schreiben",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:41",
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:45",
      "schreibt": "RPC autopilot_planung_melden -> autopilot_planung_spur",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:28",
@@ -9442,7 +9442,7 @@
     {
      "schreibt": "src/modules/antraege/repository.js:752",
      "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
-     "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:50) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
+     "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:54) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     }
    ],
    "weiter_soll": [
@@ -22371,14 +22371,17 @@
   },
   {
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
-   "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
+   "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja) ; 22.12 (C2-ROUGES p11) : + 3 préférences d'affichage locales (FL_SPEICHER filtre du flux, BLICK_SPEICHER durée du regard, BE_SPEICHER choix des métiers), localStorage seul",
    "wo": [
     "src/modules/planspiel1215/host/planspiel.gen.js:4013",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15191",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15269",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16511",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16516",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16984"
+    "src/modules/planspiel1215/host/planspiel.gen.js:15202",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15280",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16177",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16249",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16309",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16773",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16778",
+    "src/modules/planspiel1215/host/planspiel.gen.js:17246"
    ]
   },
   {
@@ -22550,9 +22553,9 @@
    "ablauf": "D5.autopilotPlanung.tauschImPlanEintragen",
    "art": "db_schreiben",
    "text_de": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:34",
    "erkennung": {
-    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:58 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
+    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:62 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
     "fehlt_de": "Serverseitige Erkennung (Trigger/Cron auf genehmigte Tausch-Antraege) fehlt; heute nur wenn der Antrag im Browser angezeigt wird, eine Versuch je Sitzung"
    },
    "signal": {
@@ -24682,7 +24685,7 @@
    "id": "R.autopilot.plan_tausch_4",
    "art": "gelesen_ohne_wirkung",
    "regler": "Autopilot-Stufe Domaene plan (autopilot_stufen_lesen) >= 4",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:59",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:63",
    "anschluss_de": "TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) verhindert die Selbst-Ausfuehrung; Konstante als Regler 'Tausch automatisch' (Default aus) fuehren.",
    "lot": 2
   },
@@ -24938,7 +24941,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:70",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
    "lot": 8
   },
@@ -27268,10 +27271,10 @@
    "id": "schicht_tausch",
    "urteil": "ersetzt",
    "durch": "D5.autopilotPlanung.tauschImPlanEintragen",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:54",
    "lot": 2,
    "belege": [
-    "src/modules/autopilotPlanung/tauschAuto.js:50",
+    "src/modules/autopilotPlanung/tauschAuto.js:54",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:253",
     "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
    ],

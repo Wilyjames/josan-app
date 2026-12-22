@@ -1,0 +1,94 @@
+{
+ "lot": "nachlesen1221",
+ "fichiers": {
+  "src/modules/abwesenheit/aenderungMaId.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     12,
+     "En-tête ROUGES 1218 « abwesenheit maId » : la demande d'Änderung (T06, abwesenheitAenderungTor.aenderungBeantragen de repository.js) était gardée « fremd » par le NOM seul — deux fiches au même nom, l'une pouvait demander la réduction ou l'annulation de l'Urlaub accordé de l'autre. Clé fix:abwesenheit_fremd_maid_1218 (AUS) ; sous AN, en plus de la garde du nom et seulement si la ligne porte un maId ; le serveur juge pareil (migration 20261218470000)."
+    ],
+    [
+     13,
+     34,
+     "Code : imports schalterAn (data/backendFlag.js), sGet (lib/storage.js), fichenDesNamens (zurueckziehenMaId.js) ; AENDERUNG_MAID_SCHALTER et aenderungMaIdAn (« an » strict, erreur → false). aenderungFicheFremd({ antrag, maId }) : AUS, pas d'antrag ou ligne sans maId → false (la porte d'hier) ; sinon « ich » = le maId de la session, à défaut la fiche UNIQUE du nom lue dans app:stammdaten (sGet, lecture seule ; homonymes sans maId de session → ich vide) ; rend true (refus « fremd ») si ich est vide ou ≠ antrag.maId. Profil mitarbeiter (sa propre demande). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/assistentOben1220.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     13,
+     "En-tête HOTFIX 21.12 (ordre n°137) : clé client fix:wochenplan_assistent_oben_1220 ; AN au téléphone en portrait, la ligne du Planungsassistent (titre, compteur, tiroir) est montée par un portail React dans un conteneur posé juste après la barre des jours (.wm-tage-leiste), avant les Baustellen ; les autres dépliants restent en bas ; App.jsx et la grille ne sont pas touchés ; au bureau rien ne bouge ; AUS : rien appelé. Affichage seul."
+    ],
+    [
+     14,
+     35,
+     "Imports useLayoutEffect/useState, createPortal, schalterAn (lib/schalterKarte.js) ; ASSISTENT_OBEN_SCHALTER ; assistentObenAn (« an » strict, erreur → false) ; tageLeiste(doc) : querySelector('[data-anker=\"plan\"] .wm-tage-leiste') ou null, ne lève pas ; nachDerLeiste(host, doc) : insertBefore du conteneur juste après la barre (seulement s'il n'y est pas déjà), true si la barre existe. DOM seulement, aucune donnée lue ni écrite."
+    ],
+    [
+     36,
+     53,
+     "Composant AssistentOben({ telefon, children }) : au téléphone, useLayoutEffect crée un div « dispo-falten no-print » (data-anker wochenplan.assistent-oben), le pose sous la barre des jours, et un MutationObserver sur document.body le repose quand la grille se remonte (semaine, densité) ; nettoyage : disconnect et retrait du nœud. Rend createPortal(children, conteneur) ou, sans barre trouvée / au bureau, children sur place. Aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planungsPanel1218.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     11,
+     "En-tête REPRISE 18.12 (lot DÉFAUTS) : clé client fix:planungspanel_1218 (fiche docs/schalter/fix-planungspanel-1218.md), issue des constats de lecture D1 (V2-MZ) sur le Planungsassistent : ① « Alle übernehmen » s'arrête au premier refus de l'hôte et le dit ; ② la porte du Zwilling enregistrée une fois. AUS : l'app d'hier. Pur, ne lève jamais."
+    ],
+    [
+     12,
+     32,
+     "Code : schalterAn (lib/schalterKarte.js) ; PLANUNGSPANEL_SCHALTER ; planungsPanelFixAn (« an » strict, erreur → false) ; alleBisZumErstenNein(zeilen, uebernehmen) : boucle SÉQUENTIELLE (await ligne par ligne), une ligne passe seulement si uebernehmen rend exactement true (exception = refus) ; au premier refus rend { uebernommen, gesamt, abgelehnt: z } et les suivantes ne partent pas ; sinon abgelehnt null. Pur : l'écriture est celle du uebernehmen de l'appelant (PlanungsPanel → onUebernehmen de l'hôte, profil einsatzleiter)."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfCockpitSchnell1220.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "LENTEUR ACCUEIL 20.12 : clé fix:gf_cockpit_schnell_1220 (fiche docs/schalter/fix-gf-cockpit-schnell-1220.md) — le chiffre de l'année du GF-Cockpit calculé une fois par jeu de sources. Le fichier ne porte que GF_COCKPIT_SCHNELL_SCHALTER et gfCockpitSchnellAn (schalterAn de data/backendFlag.js, « an » strict, erreur → false) ; le calcul lui-même vit chez l'appelant. Aucune lecture de données, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maHeute/nurIch1219.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     18,
+     "En-tête I156 (19.12) « un Mitarbeiter ne voit que lui-même, aussi quand un collègue porte son nom » : clé ma:sicht_nur_ich_1219 (AUS) ; constat du banc sicht-ma-hors-v2 (un homonyme prêtait sa Schicht, ses confirmations, son Unterkunft, sa Fahrgemeinschaft — MaZwilling, zwillingMa/quellen, DeinStand, Tank) ; règle C1 : une ligne n'est au compte que si elle porte un id ET que c'est le sien, jamais par le nom. AUS : chaque fonction rend son entrée (même référence). Pur, sans lecture, aucune paie."
+    ],
+    [
+     19,
+     39,
+     "Imports schalterAn (lib/schalterKarte.js), gleicherName ; NUR_ICH_SCHALTER, nurIchAn (« an » strict, erreur → false) ; txt (trim, null → \"\") ; meineId(zeileId, meId) : vrai seulement si les deux ids sont non vides et égaux ; fremdeId = son contraire (sans id d'un côté : pas au compte)."
+    ],
+    [
+     40,
+     51,
+     "fremderEinsatz(e, meId, an) : AN et e présent et fremdeId(e.maId, meId). ficheDesEinsatzes(mitarbeiter, e, an) : AN et case avec id → la fiche à cet id seul ; sinon la règle d'avant (id égal OU gleicherName). Constat : la branche d'avant lit e.maId sans garde — appelée avec e null (AUS, ou AN sans e) elle lève TypeError ; les appelants actuels passent un Einsatz."
+    ],
+    [
+     52,
+     82,
+     "eigeneEinsaetze(liste, meId, an, maIdVon) : AUS ou non-tableau → la liste telle quelle ; AN → seulement les lignes dont maIdVon(e) est le maId du compte (compte sans id : aucune), même référence si rien n'est retiré. eigeneUnterkuenfte : AN, retire de chaque Unterkunft les Belegungen sans id ou d'une autre fiche (copie de l'objet seulement si besoin). eigeneFahrgemeinschaften : AN, garde les Fahrgemeinschaften où le compte est fahrer ou mitfahrer par l'id seul (le nom n'est plus lu). eigenesFahrzeug(treffer, meId, an) : AN, compte sans id → null ; grund « zugeordnet » → gardé ; sinon gardé seulement si le protocole porte le maId du compte. Pur, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/modules/maHeute/nurIch1219.js:49 ficheDesEinsatzes : la branche d'avant (AUS, ou AN sans id de case) lit e.maId sans garde ; avec e null elle lève TypeError (les appelants actuels passent un Einsatz)."
+ ]
+}

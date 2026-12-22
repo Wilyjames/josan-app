@@ -9,6 +9,10 @@
 //   ④ le lecteur : « an » strict, jamais par négation ; kopieWort rend la même valeur hors AN.
 //  La porte V2 (kern/appTor.js) reçoit un équivalent de hatRecht/meineProfile sur la table STANDARD (rechteKatalog), sans
 //  importer lib/rechte.js (qui tire la paie). Ce banc n'ouvre ni n'importe aucun fichier de paie.
+//  Référence régénérée sur h79 (44d024c73d) par I148I_REFERENZ=1, V2Pilot sans kopieWort en modif. temporaire non commitée
+//  (méthode d082c9ad329) : 10 empreintes (chefin, master × 5 variantes AUS) = dérive VOULUE de pilot/plan.js par 09d22a750c3
+//  (C2-PS-KONZEPT-KRISE P1 : nouvelle ligne SCHLUESSEL planspiel:konzept_krise_1221, listée dans le plan du Pilot) ; vérifié :
+//  plan.js d'avant 09d22a750c3 → 100/100 sur l'ancienne référence.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -23,7 +27,7 @@ vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d == nul
 vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import * as d2 from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 // Copie locale de d2.PAIE_NAME avec /i (règle reprise/c2-seul-paie-name-i-1219 @ 32300e1ecc) ; même source vérifiée plus bas.
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -41,7 +45,7 @@ const WURZEL = process.cwd();
 const REF = new URL("./pilot-kopie-wort-1219.json", import.meta.url);
 const SCHLUESSEL = "fix:pilot_kopie_wort_1219";
 const ECHT = "concept:v2_echte_daten_1217";
-const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return /(^|\/)lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const v2Lesen = () => { const s = new Set(); const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paieName(p)) continue;   // PAIE : exclu par son NOM, AVANT stat et lecture
   if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n) && !/lohn/i.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) s.add(m[1]); } };
   geh(path.join(WURZEL, "src")); return [...s].filter((k) => !/lohn/i.test(k)).sort(); };
@@ -111,15 +115,3 @@ if (process.env.I148I_REFERENZ === "1") {
   });
 }
 
-describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  it("lecture sous fs espionné : 0 fichier de paie lu ; la liste exclut bien de vrais fichiers", () => {
-    const spion = vi.spyOn(fs, "readFileSync");
-    let gelesen;
-    try { v2Lesen(); gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/")); } finally { spion.mockRestore(); }
-    expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
-    for (const f of ["src/lib/WOCHE.JS", "src/modules/zeitbefund/MaLohnSicht.js", "src/modules/abwesenheit/components/abwesenheitenview.jsx", "src/modules/tagesbericht/VertretungQuelle.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
-    expect(PAIE_NAME.source).toBe(d2.PAIE_NAME.source); for (const fl of d2.PAIE_NAME.flags) expect(PAIE_NAME.flags).toContain(fl); expect(PAIE_NAME.flags).toContain("i");
-  });
-});

@@ -56,7 +56,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const PAIE = /(^|[:_\-\s])(lohn|paie|gehalt|lohnsaetze)([:_\-\s]|$)/i;
 // fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, ordre du Chef 21.12) : AN → plus de plafond par geste (paie, Lexoffice, Geld,
 // Tausch eintragen, geste nouveau) : chacun suit sa clé de domaine et son niveau. AUS : inchangé.
-export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";   // C2-ROUGES p11 (22.12) : locale, comme dans zulaessigkeit.js — index.js (export *) garde exactement ses exports d'avant (nachweis-1219)
 const OHNE_DECKEL_FREI = new Set(["tausch_umsetzen", "lexoffice_freigabe"]);
 
 /** La règle des clés et du niveau, PURE (même contrat que autopilot.js:25-29, 51-60) sur une carte et des niveaux injectés. */

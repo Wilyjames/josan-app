@@ -317,7 +317,7 @@ for (const MODUS of ["AUS", "EIN"]) {
 describe("banc congés · nicht erfasst · garde de source (le compte arrive jusqu'à B5 et au Büro)", () => {
   it("LohnBereich passe le compte déjà chargé (vwQ) à B5 ; BueroTab passe abwVwQ au Büro-Personal", () => {
     const LB = lis("../../lohn/components/LohnBereich.jsx");
-    expect(LB.split("\n")[438]).toContain("const vwQ = useQuery(Q_VERWALTUNG);");
+    expect(LB).toContain("const vwQ = useQuery(Q_VERWALTUNG);");
     expect(LB).toContain("<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />");   // B5 13.11 (réécriture déclarée, ligne remplacée) : le profil et le toast vont à l'écran de décision
     expect(LB).toMatch(/const Q_VERWALTUNG = \{ queryKey: \["verwaltung", "uebersicht"\]/);
     const BT = lis("../../lohn/components/BueroTab.jsx");

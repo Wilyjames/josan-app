@@ -138,8 +138,12 @@ export const PFAD_BEREICH = [[/^src\/lib\/(dokument|files)/, "dateien"], [/^src\
 const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
 /** ROUGES 1218 (pose l) : écritures qui ne sont PAS un pas d'Ablauf — les marques d'un signal V2 (lu, übernommen,
  *  ausgeführt, geprüft) que CHAQUE profil pose pour lui-même sur sa cloche (V2-RACCORD R4, table v2_signal_marken).
- *  Scannées, elles donnaient un Ablauf « v2_signalmarken » sans profil ni droit. Liste nommée, fichier par fichier. */
-const KEIN_ABLAUF = /^src\/modules\/v2\/anschluss\/SignalMarken\.jsx$/;
+ *  Scannées, elles donnaient un Ablauf « v2_signalmarken » sans profil ni droit. Liste nommée, fichier par fichier.
+ *  C2-ROUGES-URGENT (21.12, note C2-KONZEPT) : src/modules/v2/pilot/passage1220.js — la validation du PASSAGE du pilote V2
+ *  (« Freigabe je Rolle », clé concept:v2_pilot_passage_1220 livrée AUS) : chaque rôle pose SA case de passage vers V2
+ *  (profil fixé par le point, PUNKT_PROFIL, garanti par RLS). C'est une porte du pilote, pas un pas d'Ablauf métier :
+ *  scannée, elle donnait un Ablauf « Passage1220 » de profil null. */
+const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js)$/;
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */

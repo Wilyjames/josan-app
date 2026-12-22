@@ -124,7 +124,7 @@ describe("hotfix:tank_ma_premium_1214", () => {
     expect(src).toContain("saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}");
     const k = fs.readFileSync(path.join(process.cwd(), "src/modules/maB3/TankBlattKonto.jsx"), "utf8");
     expect(k.split("\n").length - 1, "aucune ligne ajoutée").toBe(96);
-    expect(k.split("\n")[2]).toContain("converti à la main depuis c009632a0d ; ne pas régénérer");
+    expect(k).toContain("converti à la main depuis c009632a0d ; ne pas régénérer");
   });
 
   it("③ les quatre cas : montants, statuts et motifs identiques AUS / AN (affichage seul)", () => {

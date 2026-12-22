@@ -6,7 +6,7 @@
 //  Une heure d'horloge reste « 19:05 Uhr ». Données INVENTÉES, aucune personne réelle.
 //  Rouge si « \d h » (chiffre, espace, h) arrive au rendu, ou si une source de ces écrans l'écrit.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
@@ -90,7 +90,7 @@ describe("balayage des sources de ces écrans (paie exclue)", () => {
   const RACINES = ["src/modules/zwillingRegler", "src/modules/zwillingMa", "src/modules/zwillingZustand", "src/modules/zwillingRechner",
     "src/modules/tagesbericht/components/DigZwLage.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx", "src/modules/tagesbericht/components/MeinZwillingFokus.jsx",
     "src/modules/maHeute/components/MeinZwillingPlatz.jsx"];
-  const PAIE = /(^|\/)(lohn[^/]*|AbwesenheitenView[^/]*)$|\/lohn\//;
+  const PAIE = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
   const fichiers = (p) => {
     const abs = path.join(WURZEL, p);
     if (!fs.existsSync(abs)) return [];
@@ -104,7 +104,6 @@ describe("balayage des sources de ces écrans (paie exclue)", () => {
     expect(SOURCES.length).toBeGreaterThan(50);
     expect(SOURCES.some((f) => f.endsWith("premium/Lage.jsx"))).toBe(true);
     expect(SOURCES.some((f) => f.endsWith("premium/BilanzPremium.jsx"))).toBe(true);
-    expect(SOURCES.some((f) => /lohn/i.test(f))).toBe(false);
   });
   it("aucune source n'écrit « <chiffre> h » (hors commentaires)", () => {
     const fautes = [];

@@ -3775,6 +3775,125 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:autonomie_ohne_deckel_1221",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-autonomie-ohne-deckel-1221.md",
+   "migration": "20261221950000_autonomie_ohne_deckel_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P2, ordre COORD2) : SQL posée à la main en prod le 21.12 (clé AN en prod, message COORD2), remise dans supabase/migrations ; garde lue par autonomie_ohne_deckel_tx() et par zwilling_katalog_satz_1221 (h84)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:netz_wort_memo_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-wort-memo-1221.md",
+   "migration": "20261222110000_perf_netz_wort_memo_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P3) : garde lue par 20261222110000_perf_netz_wort_memo_1221.sql (perf_netz_wort_memo_1221_an) ; netz_reglage_schutz lit sa partie « mots » (pure) dans la mémoire netz_wort_memo_1221. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:autopilot_heute_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-autopilot-heute-1221.md",
+   "migration": "20261222120000_perf_autopilot_heute_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P6) : garde lue par 20261222120000_perf_autopilot_heute_1221.sql (perf_autopilot_heute_1221_an) ; netz_autopilot_heute calcule chaque netz_motor_stufe une fois par ligne (offset 0 dans ses deux sous-requêtes latérales) ; même résultat à l'octet. Rückweg : clé aus, ou inverse supabase/rollback/20261222120000_perf_autopilot_heute_1221_inverse.sql."
+  },
+  {
+   "cle": "perf:zwilling_regler_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-regler-lesen-1222.md",
+   "migration": "20261222122000_perf_zwilling_regler_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P2) : garde lue par 20261222122000_perf_zwilling_regler_lesen_1222.sql (perf_zwilling_regler_lesen_1222_an) ; zwilling_regler_lesen lit zwilling_regler_lesen_1222 (matrice par (profile, stufe), zwilling_autonomie_stufen_1222 avec Stufe 5 en semi-jointure). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:plan_wochen_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-plan-wochen-lesen-1222.md",
+   "migration": "20261222123000_perf_plan_wochen_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P3) : garde lue par 20261222123000_perf_plan_wochen_lesen_1222.sql (perf_plan_wochen_lesen_1222_an) ; plan_wochen_lesen lit plan_wochen_lesen_1222 (même corps, CTE agg « materialized » : les blocs agrégés une fois, pas une fois par semaine). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_autonomie_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-autonomie-lesen-1222.md",
+   "migration": "20261222125000_perf_zwilling_autonomie_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P4) : garde lue par 20261222125000_perf_zwilling_autonomie_lesen_1222.sql (perf_zwilling_autonomie_lesen_1222_an) ; zwilling_autonomie_lesen lit zwilling_autonomie_lesen_1222 (niveaux par zwilling_autonomie_stufen_1222 de P2). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_eine_hand_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-eine-hand-lesen-1222.md",
+   "migration": "20261222125100_perf_zwilling_eine_hand_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P5) : garde lue par 20261222125100_perf_zwilling_eine_hand_lesen_1222.sql (perf_zwilling_eine_hand_lesen_1222_an) ; zwilling_eine_hand_lesen lit zwilling_eine_hand_lesen_1222 (bereich et grenze par zwilling_katalog_satz_1221, niveaux recomposés). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:abwesenheit_einmal_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-abwesenheit-einmal-1222.md",
+   "migration": "20261222125300_perf_abwesenheit_einmal_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P7) : garde lue par 20261222125300_perf_abwesenheit_einmal_1222.sql (perf_abwesenheit_einmal_1222_an) ; buero_abwesend_am lit les périodes approuvées une fois par instruction. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:netz_schutz_wort_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-schutz-wort-1222.md",
+   "migration": "20261222125200_perf_netz_schutz_wort_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P6) : garde lue par 20261222125200_perf_netz_schutz_wort_1222.sql (perf_netz_schutz_wort_1222_an) ; netz_motor_schutz appelle schutz_urteil_kern_1222 (mots purs lus dans netz_wort_memo_1221, verdict recalculé). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_satz_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-satz-1221.md",
+   "migration": "20261222100000_perf_zwilling_satz_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE) : garde lue par 20261222100000_perf_zwilling_satz_1221.sql (perf_zwilling_satz_1221_an) ; selbststaendigkeit_lesen et autonomie_einheitlich lisent Bereich, plafond et Stufe du Netz dans zwilling_katalog_satz_1221(). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:schluessel_einmal_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-schluessel-einmal-1222.md",
+   "migration": "20261222125500_perf_schluessel_einmal_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P9) : garde lue par 20261222125500_perf_schluessel_einmal_1222.sql (perf_schluessel_einmal_1222_an) ; perf_netz_wort_memo_1221_an et fix_eine_abwesenheit_1217_an lues une fois par instruction. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_stufe5_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-stufe5-1222.md",
+   "migration": "20261222125400_perf_zwilling_stufe5_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P8) : garde lue par 20261222125400_perf_zwilling_stufe5_1222.sql (perf_zwilling_stufe5_1222_an) ; zwilling_katalog_satz_1221 et zwilling_autonomie_stufen jugent « Stufe 5 » en semi-jointure. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:einheitlich_ensemble_1217",
    "prod": null,
    "staging": null,

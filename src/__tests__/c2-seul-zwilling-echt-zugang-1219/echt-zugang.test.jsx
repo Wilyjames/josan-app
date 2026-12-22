@@ -40,7 +40,7 @@ import { echtZugangDazu, echtZugangOffen, EchtZugang, V2_ZWILLING_ECHT_ZUGANG } 
 
 const WURZEL = process.cwd();
 // Règle C1 07:44Z : le nom est testé AVANT toute lecture (PAIE_NAME de C, concordance : docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs)
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const lesen = (rel) => { if (PAIE_NAME.test(rel)) throw new Error(`paie : ${rel}`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
 const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx";
 const HOST = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
