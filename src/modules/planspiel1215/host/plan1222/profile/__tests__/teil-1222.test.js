@@ -13,7 +13,7 @@ describe("das Teil profile", () => {
     const m = modell({ app: { _q: { katalog: { zeilen, vertretungen: [] } }, _heute: "2026-12-22" }, profil: "chefin", stand: probeStand() });
     expect(m.punkte.map((p) => p.id)).toEqual(PROFILE.map((p) => `prof.${p}`)); expect(m.linien.some((l) => l.von === "prof.lnb" && l.nach === "g5")).toBe(true); expect(m.punkte.find((p) => p.id === "prof.einsatzleiter").zustand).toBe("rot");
     const leer = modell({ app: {}, profil: "chefin", stand: null }); expect(leer.punkte.every((p) => p.zustand === null && p.stunden === null)).toBe(true);
-    expect(teil).toMatchObject({ id: "profile" }); expect(typeof teil.montieren).toBe("function"); expect(teil.plaetze).toBeUndefined();   // keine eigene Szene
+    expect(teil).toMatchObject({ id: "profile" }); expect(typeof teil.stadt).toBe("function"); expect(teil.plaetze).toBeUndefined();   // keine eigene Szene
   });
   it("Ziele und Aktionen kommen aus dem gemeinsamen Stand; ein Profil ohne Lesung bleibt ohne Aufgaben", () => {
     const stand = probeStand(); expect(quellenAus({ _q: {} }, { stand }).arbeit).toEqual({});
