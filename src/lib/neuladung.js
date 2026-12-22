@@ -26,6 +26,7 @@
 // la fait seulement ATTENDRE.
 import { nachDerEingabe } from "./updateOhneKlick.js";
 import { eingabeGehtVerloren, zuletztNeuGeladen, neuladenBeginnt } from "./neuLadenNachDeploy.js";   // HOTFIX NEU-LADEN 11.11.
+import { istVeralteterChunk } from "./chunkFehler.js";
 import { hartNeuLaden } from "./hartNeuLaden.js";   // 03.11. (Inhaber, Safari) : nach einem Deploy sicher vom Netz
 
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
@@ -39,6 +40,17 @@ export function sollNeuLaden(letzterVersuchTs, jetztTs) {
   const letzte = +letzterVersuchTs || 0;
   const jetzt = +jetztTs || 0;
   return jetzt - letzte >= NEULADUNG_SPERRE_MS;
+}
+
+// 22.12.2026 (K3, AU-5.7) : Vite enveloppe `import("x").then((m) => m.lire())` EN ENTIER. Une lecture refusée
+// (« Nicht freigegeben. ») ou tombée arrive donc ici sous le même nom qu'un fichier disparu, et l'app
+// rechargeait la page : un clic sur une maison de la ville renvoyait au Cockpit. On regarde l'erreur.
+const FICHIER_MANQUANT = /unable to preload css|provide an export named|importing binding name/i;
+
+/** Pur : cette erreur dit-elle qu'un fichier de l'app manque ou a changé ? Sans erreur jointe : oui, comme avant. */
+export function istDateiFehler(fehler) {
+  if (fehler === undefined || fehler === null) return true;
+  return istVeralteterChunk(fehler) || FICHIER_MANQUANT.test(String(fehler.message || fehler));
 }
 
 /** Le brancheur — appelé une fois par `main.jsx`. `sessionStorage` (et non
@@ -111,5 +123,6 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     if (typeof e.preventDefault === "function") e.preventDefault();
     neuLaden();
   };
-  fenster.addEventListener("vite:preloadError", beimFehler);
+  // Une autre erreur : ni rechargement ni preventDefault, Vite la rend à celui qui a demandé.
+  fenster.addEventListener("vite:preloadError", (e) => { if (istDateiFehler(e && e.payload)) beimFehler(e || {}); });
 }
