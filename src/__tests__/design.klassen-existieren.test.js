@@ -101,9 +101,14 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   + lesen("src/modules/v2/ansicht/dossierwarum/stil.js") /* K-DOSSIER-WARUM (19.12, b841ab01ee5) : DOSSIER_WARUM_CSS (v2dw-*), posée en <style> par DossierWarum.jsx et useDossierWarum.jsx — absente de `css`. Une classe qu'elle ne définit pas reste rouge. */;   /* V2 écrans (plan 1217) : V2E_CSS, posée en <style> par <V2Stil/> ; V2-TERRAIN (18.12) : V2T_CSS, posée en <style> par ses cartes ; R9.3 (18.12) : ERGEBNIS_CSS (v2e-eg-*), posée en <style> par V2Ergebniskontrolle.jsx */   // Z1 N3 (13.12) : glockeBuendel1213.css, importée par son composant (glockeBuendel1213.jsx `import "./glockeBuendel1213.css"`) — absente de `css`, lue ici comme les feuilles Team ; une classe `nc-bd-*` qu'elle ne définit pas reste rouge   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx · C23 (17.12, accord de la coordination) : MaZwilling.jsx, sa feuille `mzw-*` (const CSS posée en <style>) sert aussi MaJumeauTeil.jsx, rendu dans ce tiroir   /* PUPITRE 1217 (fenêtre P) : PULT_CSS (Pupitre.jsx) et REGELN_CSS (PultRegler.jsx), posées dans <head> par leur stilSetzen() — les feuilles des classes pp-* de MotorPult / StoppLeiste */   // Z1 N3 (13.12) : glockeBuendel1213.css, importée par son composant (glockeBuendel1213.jsx `import "./glockeBuendel1213.css"`) — absente de `css`, lue ici comme les feuilles Team ; une classe `nc-bd-*` qu'elle ne définit pas reste rouge   // Q6 (13.12) : la feuille <style> du Leitstand (zlv-*), seul parent de q6/Frische.jsx   // B1+B5 (29.11) : importée par BelegAblehnen/BelegTeilannahme · M9 (29.11) : erfahrungWahl.css, importée par ErfahrungAbschnitt.jsx · C23 (17.12, accord de la coordination) : MaZwilling.jsx, sa feuille `mzw-*` (const CSS posée en <style>) sert aussi MaJumeauTeil.jsx, rendu dans ce tiroir
 
 
+// lots 1221/1222 et V2 zeit (22.12) : feuilles posées en <style> par ces fichiers
+const STYLE_1221 = ["host/innenSchicht.jsx", "host/KonzeptKrise1221.jsx", "host/QuartiereTeamBlock1221.jsx", "host/planspiel.gen.js", "host/versucheWenn1222.js"]
+  .map((f) => lesen("src/modules/planspiel1215/" + f)).join("") + lesen("src/modules/v2/ansicht/zeit/V2ZeitBand.jsx");
+
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
+    if (e.name.startsWith(".")) return [];   // fichiers temporaires d'autres bancs (.basis-ruhig-*.jsx), créés puis effacés pendant la suite
     if (istPaieName(path.relative(process.cwd(), f))) return [];   // C3 K-BANCS-ATTRAPE 19.12 : paie (« lohn » n’importe où, casse ignorée) écartée par le NOM, ni parcourue ni lue
     if (e.isDirectory()) return e.name === "__tests__" ? [] : jsx(f);
     return e.name.endsWith(".jsx") ? [f] : [];
@@ -112,7 +117,8 @@ function jsx(dir) {
 
 // Utilitaires de mise en page fournis par le navigateur ou posés par
 // d'autres bibliothèques — hors du CSS maison, donc hors de ce contrôle.
-const FREMD = new Set(["grow", "on", "sm", "big", "wrap"]);
+const FREMD = new Set(["grow", "on", "sm", "big", "wrap",
+  "pu-quartier-bild"]);   // ancre du <svg> : mis en forme par `.pu-quartier .pu-bild svg` (nurBild.jsx)
 
 describe("chaque classe écrite en clair existe dans la feuille de style", () => {
   it("aucun écran n'utilise une classe qui n'a jamais été définie", () => {
@@ -144,13 +150,13 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
         // Certains écrans portent leur propre <style> (AuthGate, fenêtres
         // d'impression) : la définition peut vivre dans le fichier lui-même.
         const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
-        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
+        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(STYLE_1221) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
       }
     }
     expect([...new Set(fehlend)],
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
-  });
+  }, 120000);   // parcourt tout src/ : plus de 20 s sous charge
 
   it("TÉMOIN · le banc lit zwillingRegler/r36/stil.js : sans cette feuille, .z36-kopf est signalée ; retirer sa règle la fait rougir", () => {
     const Z36 = lesen("src/modules/zwillingRegler/r36/stil.js");

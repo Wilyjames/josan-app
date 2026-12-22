@@ -3,3 +3,5 @@ export { GRUPPEN, ARTEN, STUFEN_TEXT, HERKUNFT_TEXT, TEXT, reglerPruefen } from 
 export { reglerLesen, reglerRechte } from "./lesen.js";
 export { reglerKatalog, reglerNach, reglerNurFuer, reglerFuer, reglerSuchen } from "./katalog.js";
 export { reglerUebernehmen, reglerZurueck, wertPruefen } from "./schreiben.js";
+export { reglerWirkung } from "./wirkung.js";
+export { zieleListe, wegeZumZiel } from "./wege.js";

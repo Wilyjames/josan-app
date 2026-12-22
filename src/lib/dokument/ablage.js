@@ -95,7 +95,7 @@ import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTa
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
-import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { folgeLnPlan, ganzeKette } from "./folgeLn.js"; import { lnFolgeLnAn } from "./lnL1Schalter.js"; import { lnAnnehmenNachZuordnungAn, dokFreigabeJeFassungAn } from "./lnL2Schalter.js";   // P75 · QCM D4 (30.10.2026), sous ln:folge_ln ; P76 (T41)
+import { dokumentBaustellenAn } from "./vitesseServeurFix1222.js"; import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { folgeLnPlan, ganzeKette } from "./folgeLn.js"; import { lnFolgeLnAn } from "./lnL1Schalter.js"; import { lnAnnehmenNachZuordnungAn, dokFreigabeJeFassungAn } from "./lnL2Schalter.js";   // P75 · QCM D4 (30.10.2026), sous ln:folge_ln ; P76 (T41)
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -678,7 +678,7 @@ const _ablageRoh = {
     if (!letzte) {
       const dok = neuesDokument({
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
-        zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
+        zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von, ...(dokumentBaustellenAn() && kaesten.size ? { baustellen: [...kaesten].sort() } : {}),   // C2-ROUGES p15 (fix:dokument_baustellen_1222)
       }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon; if (arguments[0] && String(arguments[0].lnProjekt || "").trim()) { dok.lnProjekt = String(arguments[0].lnProjekt).trim(); if (typeof arguments[0].lnSchicht === "string") dok.lnSchicht = arguments[0].lnSchicht.trim(); } if (arguments[0] && typeof arguments[0].lnNummerHolen === "function") { const n = String((await arguments[0].lnNummerHolen()) || "").trim(); if (n) dok.lnNummer = n; } bueroKopfAmDokument(dok);   /* 12.12 (ln:buero_kopf_1212, AUS = rien) : le LN Büro naît avec sa tête — LN-Nr et Projekt-Nr sur chaque Blatt */   /* OF-1 (ln:projekt_buero_1203) : le numéro du LN Büro, attribué au serveur à la NAISSANCE seule ; absent = aujourd'hui */   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste)); if (dok.lnNummer && arguments[0] && typeof arguments[0].lnNummerZuordnen === "function") { const zuordnen = arguments[0].lnNummerZuordnen; void Promise.resolve().then(() => zuordnen(dok)).catch(() => { /* jamais bloquant : le numéro reste « perdu » au journal */ }); }   /* OF-1 (04.12, trous acceptés) : la naissance RÉUSSIE inscrit son LN au journal du numéro — sans l attendre (revue M3 train2 : un RPC lent ne retarde ni le cliché, ni l invalidation, ni la trace) */
       schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
@@ -705,7 +705,7 @@ const _ablageRoh = {
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
-      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) }; const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) { neu.lnNummer = c1Neu.lnNummer; bueroKopfAmDokument(neu); }   /* 12.12 (ln:buero_kopf_1212) */   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}), ...(dokumentBaustellenAn() && kaesten.size ? { baustellen: [...kaesten].sort() } : {}) };   /* C2-ROUGES p15 (fix:dokument_baustellen_1222) : la version neuve porte les Kästen de la grappe d'aujourd'hui */ const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) { neu.lnNummer = c1Neu.lnNummer; bueroKopfAmDokument(neu); }   /* 12.12 (ln:buero_kopf_1212) */   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);

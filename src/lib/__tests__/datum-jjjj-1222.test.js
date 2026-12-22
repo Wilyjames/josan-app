@@ -4,11 +4,15 @@
 //    rendaient hier (« 21.12.26 », « KW 52 · 21.12-27.12.26 », "2-digit"), sur une série de dates, UTC et Berlin ;
 //  ② AN : année sur 4 chiffres (« 21.12.2026 », "numeric") ; weekLabel garde sa plage (exception mesurée à 390) ;
 //  ③ la clé de semaine STOCKÉE (weekTagFor) ne change jamais ;
-//  ④ jahrStelle() suit la clé (prête pour les sites à « year: 2-digit » propres, non touchés ici : voir la fiche).
+//  ④ jahrStelle() suit la clé ; P4b : Datencenter (3) et Dispo-Posteingang l'utilisent, et sans elle reviennent à h88 à l'octet.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { dateLabel, weekLabel, weekTagFor, jahrStelle, DATUM_JJJJ, _datumJjjjZuruecksetzen } from "../dates.js";
+const WURZEL = path.resolve(__dirname, "../../..");
 
 let karte = {};
 const setzen = (k) => { karte = k; schalterLeserSetzen(() => karte); _datumJjjjZuruecksetzen(); };
@@ -61,13 +65,28 @@ describe("③ la clé de semaine stockée ne bouge pas", () => {
   });
 });
 
-describe("④ portée : dates.js seulement", () => {
-  // Datencenter (DokumentFiche, DatencenterView, DokumentWaehler) et Dispo-Posteingang ont leur propre year:"2-digit" ; deux de ces
-  // fichiers sont figés par les gardes de fix:dossier_audit_3_1219 (chaque ligne changée doit porter cette clé) : non touchés,
-  // signalés. jahrStelle() est prête pour eux.
+describe("④ portée : dates.js, Datencenter (3 fichiers) et Dispo-Posteingang (P4b, ordre COORD2 22.12)", () => {
+  // Datencenter (DokumentFiche, DatencenterView, DokumentWaehler) et Dispo-Posteingang écrivent leur propre `year:` : P4b les branche
+  // sur jahrStelle(). DatencenterView et DispoPosteingang sont gardés par fix:dossier_audit_3_1219 : leurs listes fermées
+  // (_hoteKomplemente.js) et la garde ③ portent ces compléments, nommés un à un.
   it("jahrStelle suit la clé", () => {
     expect(jahrStelle()).toBe("2-digit");
     setzen({ [DATUM_JJJJ]: "an" });
     expect(jahrStelle()).toBe("numeric");
   });
+  const DATEIEN = ["src/modules/datencenter/components/DokumentFiche.jsx", "src/modules/datencenter/components/DatencenterView.jsx",
+    "src/modules/datencenter/components/DokumentWaehler.jsx", "src/modules/chat/components/DispoPosteingang.jsx"];
+  const zurueck = (s) => s
+    .replace(/ import \{ jahrStelle \} from "\.\.\/\.\.\/\.\.\/lib\/dates\.js";   \/\/ fix:datum_jjjj_1222 \(AUS : « 2-digit », hier\)/g, "")
+    .replace("import { isoDay, heuteIso, jahrStelle } from", "import { isoDay, heuteIso } from")
+    .replace(/year: jahrStelle\(\)/g, 'year: "2-digit"');
+  for (const p of DATEIEN) {
+    it(`${p.split("/").pop()} : branché sur jahrStelle() ; sans lui, le fichier d'hier (h88) à l'octet`, () => {
+      const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
+      expect(heute).toMatch(/year: jahrStelle\(\)/);
+      expect(heute).not.toMatch(/year: "2-digit"/);
+      const h88 = execFileSync("git", ["show", `dbfa2a166c2:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+      expect(zurueck(heute)).toBe(h88);
+    });
+  }
 });

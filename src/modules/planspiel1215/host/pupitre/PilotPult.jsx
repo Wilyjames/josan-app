@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { REIHENFOLGE, REIHENFOLGE_SATZ } from "./pilotReihenfolge.js";
-import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js"; const standWort = () => { try { return schalterAn("fix:keine_quelle_1221") === true ? "keine Quelle" : "nicht gelesen"; } catch { return "nicht gelesen"; } };   // fix:keine_quelle_1221 (lib/keineQuelle1221.js ; liste d'imports fermée) : AUS « nicht gelesen »
 //  FIX 1221 (K-PS-FIX-PROD, compte 3) : V2_HOSTS ne nomme pas ce fichier, et aucun hôte inscrit ne rend V2Pilot de façon
 //  synchrone (pilotHost.jsx le charge à la demande) → l'import de v2 est retiré. « Phasen und Ablauf » : « nicht verfügbar »
 //  (BLOQUÉ, cause : pas d'hôte inscrit vers ansicht/pilot/V2Pilot.jsx). PILOT_SICHT : la constante pure de V2Pilot.jsx:27, recopiée.
@@ -69,7 +69,7 @@ export default function PilotPult({ profil = null, Pilot = PilotPhasen, start = 
           <ol className="pp-liste">
             {REIHENFOLGE.map((l) => (
               <li key={l.los} className="pp-zeile" data-los={l.los}>
-                <div className="pp-kopf"><b>{`${l.los} · ${tt(l.name)}`}</b><span className="pp-meta">{`${tt("Stand")}: ${tt("nicht gelesen")}`}</span></div>
+                <div className="pp-kopf"><b>{`${l.los} · ${tt(l.name)}`}</b><span className="pp-meta">{`${tt("Stand")}: ${tt(standWort())}`}</span></div>
                 <div className="pp-meta"><span><b>{tt("Lieferung")}:</b> {tt(l.liefert)}</span></div>
                 <div className="pp-meta"><span><b>{tt("Prüfen vor dem Ausweiten")}:</b> {tt(l.pruefen)}</span></div>
               </li>
