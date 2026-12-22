@@ -11,14 +11,14 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { Zeichen, Zustand, Knopf, Gesten, Liste, Zeile, Teil, Leer, Fehler, Laden } from "../design/Bauteile.jsx";
-import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, PSD, NG, NICHT_DEIN, std, menge, anzahl } from "./_form.js";
+import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, PSD, NG, NICHT_DEIN, liste, std, menge, anzahl } from "./_form.js";
 import { anleuchten, dingId, dingeDerArt } from "./graph.js";
 import { kartenModell, artenLeiste, artListe, lichtMenge, lichtAmOrt } from "./karte.js";
 import { projektZoom } from "./projekt.js";
 import { vierZahlen, schichtLage } from "./lage.js";
 import { schichtZoom, bedingungenVon } from "./schicht.js";
 import { abhaengigkeitenVon, geteiltSicht, zeitleiste } from "./abhaengigkeiten.js";
-import { dingeLaden } from "./laden.js";
+import { dingeLaden, dingeSpaeter } from "./laden.js";
 import { dingeJetzt, dingeMerken } from "./halten.js";
 import { dingeStilSetzen } from "./dinge.css.js";
 import { handObjekt, ersatzAktion } from "./handObjekt.js";
@@ -32,20 +32,22 @@ function useGraph(k, laden = dingeLaden) {
   const { app, profil, stand, montag = null } = k, schichten = stand ? stand.schichten : null, plan = app && app._q ? app._q.leitstand : null;
   const [z, setZ] = useState(() => ({ graph: dingeJetzt(app), fehler: false }));
   const [runde, setRunde] = useState(0);
-  useEffect(() => { dingeStilSetzen(); return appStandAbonnieren(() => setRunde((n) => n + 1)); }, []);
+  useEffect(() => { dingeStilSetzen(); const mehr = () => setRunde((n) => n + 1), a = appStandAbonnieren(mehr), b = dingeSpaeter(mehr); return () => { a(); b(); }; }, []);
   useEffect(() => {
     let da = true;
     laden({ app, stand, profil, montag, jetzt: Date.now() }).then((g) => {
       if (!da) return;
       const neu = dingeJetzt(app) !== g;
-      dingeMerken(app, g); setZ({ graph: g, fehler: false });
+      dingeMerken(app, g); setZ({ graph: g, fehler: false, fuer: plan });
       if (neu && typeof k.neu === "function") k.neu();   // la chaîne se redessine avec les points des objets
     }, (e) => { console.error(e); if (da) setZ((alt) => ({ ...alt, fehler: true })); });
     return () => { da = false; };
     // `stand` est un objet neuf à chaque dessin : ses Schichten disent s'il a changé
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [app, profil, schichten, plan, montag, runde, laden]);
-  return { ...z, nochmal: () => setRunde((n) => n + 1) };
+  // un graphe d'avant la lecture dit « nicht gelesen » : tant que la lecture court, c'est « wird gelesen »
+  const wartet = !!z.graph && !!z.graph.welt.gelesen && z.graph.welt.gelesen.plan === false && !z.fehler && (!(app && app._q) || (!!plan && z.fuer !== plan));
+  return { ...z, wartet, nochmal: () => setRunde((n) => n + 1) };
 }
 
 const Form = ({ art }) => <svg className="pdg-form" viewBox="0 0 24 24" aria-hidden="true"><path d={ART[art].pfad} /></svg>;
@@ -55,7 +57,7 @@ const Wert = ({ children }) => <p className="psd-quelle">{children}</p>;
 /** Lecture, erreur, semaine vide : les mêmes trois phrases partout. */
 export function Rahmen({ k, was, children }) {
   const g = useGraph(k);
-  if (!g.graph) return <div className="pdg">{g.fehler ? <Fehler titel={`${was}: ${NG}`}><p>Die Woche konnte nicht gelesen werden.</p><Knopf onClick={g.nochmal}>Noch einmal lesen</Knopf></Fehler> : <Laden>{was} werden gelesen …</Laden>}</div>;
+  if (!g.graph || g.wartet) return <div className="pdg">{g.fehler ? <Fehler titel={`${was}: ${NG}`}><p>Die Woche konnte nicht gelesen werden.</p><Knopf onClick={g.nochmal}>Noch einmal lesen</Knopf></Fehler> : <Laden>{was} werden gelesen …</Laden>}</div>;
   return <div className="pdg">{g.fehler ? <Fehler titel="Nicht aktualisiert"><p>Du siehst den letzten gelesenen Stand.</p><Knopf onClick={g.nochmal}>Noch einmal lesen</Knopf></Fehler> : null}{children(g.graph)}</div>;
 }
 
@@ -145,6 +147,7 @@ function KarteInnen({ graph, k }) {
   if (graph.welt.gelesen && graph.welt.gelesen.plan === false) return <Leer titel={`Wochenplan: ${NG}`}><p>Ohne Wochenplan zeigt die Karte keine Dinge.</p></Leer>;
   return <>
     <header className="pdg-kopf"><h2>Die Dinge der Woche</h2><p>{[graph.welt.kw, m.summe.text].filter(Boolean).join(" · ")}</p></header>
+    {liste(graph.welt.unterwegs).length ? <p className="psd-satz" role="status">Wird noch gelesen: {graph.welt.unterwegs.join(", ")}.</p> : null}
     {licht ? null : <VierZahlen graph={graph} schichten={alle} />}
     <Arten graph={graph} licht={licht} an={art} setAn={setArt} />
     {art ? <ArtListe key={art} graph={graph} k={k} art={art} /> : null}

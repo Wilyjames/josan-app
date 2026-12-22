@@ -50,6 +50,10 @@ export function motorStand(daten, montag, abgelegt = appStand() || appStandSelbs
 
 const MERK = new WeakMap();   // une lecture du Leitstand → { schluessel, p } : le même graphe pour tous les panneaux
 let OHNE = null;
+export const WARTEN_MS = 800;
+const TEIL_WORT = { lauf: "Bedarf und Ersatz", nachtraege: "Nachträge", vorgaenge: "Abläufe", zusagen: "Antworten" }, HOERER = new Set();
+/** Réveillé quand un morceau lent est arrivé après coup ; → fonction pour se retirer. */
+export function dingeSpaeter(f) { HOERER.add(f); return () => HOERER.delete(f); }
 
 /** → Promise<graph>. `porten` : les bancs. */
 export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, montag: gewaehlt = null, jetzt = null } = {}, porten = {}) {
@@ -62,14 +66,26 @@ export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, mont
   const schluessel = [daten, stand && stand.schichten, abgelegt, montag, profil, heute];
   const alt = daten ? MERK.get(daten) : OHNE;
   if (alt && alt.schluessel.every((x, i) => x === schluessel[i])) return alt.p;
+  const eintrag = { schluessel, p: null };
   const p = (async () => {
     const s = motorStand(daten, montag, abgelegt);
     const mitProjekten = !!daten && (Array.isArray(daten.lvMeldungen) || (Array.isArray(daten.projekte) && daten.projekte.length > 0));
-    const [lauf, nachtraege, vorgaenge, zusagen] = await Promise.all([s ? sicher(() => (porten.lauf || laufImHintergrund)(s, { heute })) : null, mitProjekten ? sicher(porten.nachtraege || nachtraegeLesen) : null,
-      sicher(() => (porten.vorgaenge || vorgaengeLesen)({ q, stand, profil, heute })), s ? sicher(() => (porten.zusagen || zusagenLesen)(s.week)) : null]);
-    return graphBauen(weltAusApp({ daten, lauf, app: s || abgelegt, stand, nachtraege, vorgaenge, zusagen }, { jetzt, heute, montag, profil }));
+    const teile = {
+      lauf: s ? () => (porten.lauf || laufImHintergrund)(s, { heute }) : null, nachtraege: mitProjekten ? porten.nachtraege || nachtraegeLesen : null,
+      vorgaenge: () => (porten.vorgaenge || vorgaengeLesen)({ q, stand, profil, heute }), zusagen: s ? () => (porten.zusagen || zusagenLesen)(s.week) : null };
+    const da = {}, bauen = () => graphBauen({ ...weltAusApp({ daten, lauf: da.lauf ?? null, app: s || abgelegt, stand, nachtraege: da.nachtraege ?? null, vorgaenge: da.vorgaenge ?? null, zusagen: da.zusagen ?? null }, { jetzt, heute, montag, profil }), unterwegs: Object.keys(teile).filter((k) => teile[k] && !(k in da)).map((k) => TEIL_WORT[k]) });
+    const lauft = Object.entries(teile).filter(([, f]) => f).map(([k, f]) => sicher(f).then((v) => { da[k] = v; })), alle = Promise.all(lauft);
+    // un morceau lent ne retient pas la carte : elle paraît sans lui (« nicht gelesen ») et se complète quand il arrive
+    let uhr; const warten = new Promise((ok) => { uhr = setTimeout(ok, porten.warten ?? WARTEN_MS, "spaet"); });
+    const wie = await Promise.race([alle, warten]); clearTimeout(uhr);
+    if (wie === "spaet") {
+      const fehlt = Object.keys(teile).filter((k) => teile[k] && !(k in da)), namen = Object.keys(teile).filter((k) => teile[k]);
+      const nachtragen = () => { if ((daten ? MERK.get(daten) : OHNE) !== eintrag) return; const g = bauen(); eintrag.p = Promise.resolve(g); for (const f of [...HOERER]) { try { f(g); } catch (e) { console.error(e); } } };
+      for (const k of fehlt) lauft[namen.indexOf(k)].then(nachtragen).catch((e) => { console.error(e); });
+    }
+    return bauen();
   })();
-  const eintrag = { schluessel, p };
+  eintrag.p = p;
   if (daten) MERK.set(daten, eintrag); else OHNE = eintrag;
   p.catch(() => { if (daten) MERK.delete(daten); else OHNE = null; });
   return p;

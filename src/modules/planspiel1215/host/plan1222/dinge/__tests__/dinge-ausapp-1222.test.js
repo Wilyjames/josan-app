@@ -5,7 +5,7 @@ import { lauf, _laufLeeren } from "../../../../../v2/anschluss/echt.js";
 import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../../v2/anschluss/werkzeugTor.js";
 import { wocheMessenVoll } from "../../../../../zwillingRegler/leitstand/kette.js";
 import { weltAusApp } from "../ausApp.js";
-import { dingeLaden } from "../laden.js";
+import { dingeLaden, dingeSpaeter } from "../laden.js";
 import { graphBauen } from "../graph.js";
 import { artenLeiste, artListe } from "../karte.js";
 import { schichtZoom } from "../schicht.js";
@@ -89,6 +89,13 @@ describe("weltAusApp", () => {
 });
 
 describe("dingeLaden", () => {
+  it("un morceau qui ne revient pas ne retient pas la carte ; arrivé après coup, il la complète", async () => {
+    let los; const lahm = new Promise((ok) => { los = ok; }), leer = datenVon(voll(), { projekte: [], lvMeldungen: null }), app = { _q: { leitstand: leer }, _heute: H };
+    const porten = { warten: 20, appStand: () => null, lauf: () => new Promise(() => {}), vorgaenge: () => lahm, zusagen: async () => null };
+    const g = await dingeLaden({ app, profil: "chefin" }, porten); expect(g.welt.schichten.length).toBeGreaterThan(0); expect(g.welt.unterwegs).toEqual(["Bedarf und Ersatz", "Abläufe"]); expect(g.welt.gelesen.vorgaenge).toBe(false);
+    const da = new Promise((ok) => { const ab = dingeSpaeter((x) => { ab(); ok(x); }); }); los([]);
+    expect((await da).welt.unterwegs).toEqual(["Bedarf und Ersatz"]); expect((await dingeLaden({ app, profil: "chefin" }, porten)).welt.gelesen.vorgaenge).toBe(true);
+  });
   it("une seule construction par lecture ; Nachträge lus seulement si les projets sont lus ; une lecture tombée laisse le reste", async () => {
     const s = voll(), app = { _q: { leitstand: datenVon(s) }, _heute: H }; let n = 0;
     const porten = { appStand: () => s, lauf: (x, o) => lauf(x, o), nachtraege: async () => { n += 1; throw new Error("netz"); } };

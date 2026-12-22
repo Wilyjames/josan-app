@@ -16,7 +16,7 @@ import { designSetzen } from "../design/index.js";
 import { dingeStilSetzen } from "./dinge.css.js";
 import { bauTafel, lichtInDerStadt, lichtAmBahnhof, konflikteInDerStadt, namenAmHaus, einWort, einWortFiche } from "./stadtModell.js";
 import { lichtMaler } from "./stadtLicht.js";
-import { dingeLaden } from "./laden.js";
+import { dingeLaden, dingeSpaeter } from "./laden.js";
 import { dingeMerken } from "./halten.js";
 
 const PLATZ = "data-p22-dinge", VUE = { woche: StadtWoche, baustelle: StadtBaustelle, ort: StadtOrt };
@@ -121,6 +121,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     const r = frage0(f); if (f !== "baustellen" || !Array.isArray(r)) return r;
     bald(); return [r[0], r[1], platz("woche") + einWort(r[2])];
   };
+  dingeSpaeter(() => { laden().then(() => { if (zustand.wahl || seite().frage === "baustellen") licht(zustand.wahl); }, () => {}); });
   laden().catch(() => {});   // calculé dès que la ville est là : le premier « Baustellen » n'attend plus
   PL.p22Dinge = { app: (a) => { APP = a; }, zustand, licht, graph: () => graph };
   return true;
