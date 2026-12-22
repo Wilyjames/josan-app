@@ -26,7 +26,7 @@ export function probeStand() {
   const schichten = ROH.map(([id, projekt, datum, stunden, verlorenAn, offenAn, bed]) => ({
     id, datum, baustelle: `Musterbaustelle ${projekt.slice(1)}`, projekt, stunden, faellig: true, gezaehlt: true, zeit: { von: "06:00", bis: "14:30" }, funktion: "Sipo", besetzt: verlorenAn !== 2,
     stufen: Object.fromEntries(GLIEDER.map((g) => [g.nr, verlorenAn != null && g.nr >= verlorenAn ? (g.nr === verlorenAn ? "nein" : null) : offenAn != null && g.nr >= offenAn ? "offen" : "ja"])),
-    verlorenAn, offenAn, bedingungen: Object.fromEntries(BEDINGUNGEN.map((b) => [b.key, b.key === bed ? "blockiert" : b.key === "system" ? null : "frei"])),
+    verlorenAn, offenAn, verlustAn: [], bedingungen: Object.fromEntries(BEDINGUNGEN.map((b) => [b.key, b.key === bed ? "blockiert" : b.key === "system" ? null : "frei"])),
   }));
   const kette = (l) => {
     const basis = sum(l);
@@ -48,6 +48,7 @@ export function probeStand() {
   const verlust = sum(glieder, (g) => g.verlustStunden);
   const verloren = schichten.filter((x) => x.verlorenAn != null);
   const profilVon = (x) => { const b = BEDINGUNGEN.find((z) => x.bedingungen[z.key] === "blockiert"); return b ? b.profil : GLIEDER[x.verlorenAn - 1].profil; };
+  for (const x of verloren) x.verlustAn = [{ profil: profilVon(x), stunden: x.stunden }];
   const je = PROFILE.map((profil) => ({ profil, stunden: sum(verloren.filter((x) => profilVon(x) === profil)) })).filter((x) => x.stunden);
   const bedingungen = BEDINGUNGEN.map((b) => {
     const l = schichten.filter((x) => x.bedingungen[b.key] === "blockiert");
@@ -69,7 +70,7 @@ export function probeStand() {
       wege: [{ nr: 2, label: "Geplant", stunden: 8 }, { nr: 3, label: "Bestätigt", stunden: 24 }],
       ursachen: [{ regel: "nachweis_laeuft_ab", text: "Nachweis läuft vor einer geplanten Schicht ab", profil: "verwaltung", stunden: 8 }, { regel: "material_nicht_bereit", text: "Material nicht bereit", profil: "material", stunden: 8 }, { regel: "ohne_fall", text: "Kein Fall in der Liste", profil: "einsatzleiter", stunden: 8 }] },
     summe: { stunden: sum(schichten), verlust, offen: sum(schichten.filter((x) => x.offenAn != null)), projekte: addition(verlust, projekte.map((p) => p.verlustStunden)), schichten: addition(verlust, verloren.map((x) => x.stunden)),
-      organisation: { je, ...addition(verlust, je.map((x) => x.stunden)) }, stimmt: true },
+      organisation: { je, ohneSchicht: [], ...addition(verlust, je.map((x) => x.stunden)) }, stimmt: true },
     nichtGelesen: [{ quelle: "LV-Tracker", text: "Bilanz nicht gelesen" }, { quelle: "Konten der App", text: "System nicht gelesen" }],
   };
 }

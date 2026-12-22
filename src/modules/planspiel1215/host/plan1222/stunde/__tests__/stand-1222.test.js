@@ -75,6 +75,18 @@ describe("l'addition exacte", () => {
     for (const g of s.glieder) if (g.messung.soll != null && g.nr !== 6) expect(summe(s.projekte.map((p) => p.glieder[g.nr - 1].messung.soll))).toBe(min(g.messung.soll));
     for (const p of s.projekte) expect(summe(s.schichten.filter((x) => x.gezaehlt && x.verlorenAn && x.projekt === p.id).map((x) => x.stunden)) + summe(p.rest.map((x) => x.stunden))).toBe(min(p.verlustStunden));
   });
+  it("chaque Schicht perdue a sa cause (verlustAn, à la minute), et l'arbre de l'organisation est exact sur l'état réel", async () => {
+    for (const karte of [PROD, ALT]) {
+      const M = await lade(karte); const { organisationBaum, baumPruefen } = await import("../organisation.js"); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+      for (const x of s.schichten) expect(summe(x.verlustAn.map((v) => v.stunden))).toBe(x.gezaehlt && x.verlorenAn ? min(x.stunden) : 0);
+      const b = organisationBaum(s, { vorgaenge: [] }); expect(baumPruefen(b)).toEqual([]); expect(b.stunden).toBe(s.summe.verlust);
+    }
+    const M = await lade(PROD); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+    const { leitstandRechnen } = await import("../../../../../zwillingRegler/leitstandPremium/modell.js"); const { verlusteJeGlied } = await import("../../../../../zwillingRegler/leitstand/kette.js");
+    const r = leitstandRechnen(daten(), FAELLE, HEUTE, "woche"), je = {};   // le détail « Verlust je Profil » du Leitstand
+    for (const g of r.kette.glieder) for (const x of (verlusteJeGlied(g.nr, r.einsaetze, FAELLE, r.gemessen) || { jeProfil: [] }).jeProfil) je[x.profil] = (je[x.profil] || 0) + x.stunden;
+    expect(Object.fromEntries(s.summe.organisation.je.map((x) => [x.profil, x.stunden]))).toEqual(je);
+  });
   it("un reste non attribuable est montré, avec son nom (enveloppe du contrat : clés d'hier)", async () => {
     const M = await lade(ALT); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
     expect(s.summe.schichten.rest).not.toBe(0);

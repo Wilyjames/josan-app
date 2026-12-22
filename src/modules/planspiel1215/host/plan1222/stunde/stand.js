@@ -39,6 +39,14 @@ export function verteilen(gesamt, teile) {
   return aus.map((x) => x / 10);
 }
 
+/** Des minutes entières réparties selon des parts : la somme des morceaux EST le total. */
+export function minutenTeilen(min, anteile) {
+  const s = anteile.reduce((a, x) => a + x, 0); if (!(s > 0)) return anteile.map((_, i) => (i ? 0 : min));
+  const roh = anteile.map((x) => (min * x) / s), aus = roh.map((x) => Math.floor(x + 1e-9)); let rest = min - aus.reduce((a, x) => a + x, 0);
+  for (const { i } of roh.map((x, i) => ({ i, r: x - aus[i] })).sort((a, b) => b.r - a.r || a.i - b.i)) { if (rest <= 0) break; aus[i] += 1; rest -= 1; }
+  return aus;
+}
+
 function totzeitVon(schleifen, nr) {
   const l = schleifen.filter((t) => t.glied === nr && (t.gemessen || t.wartend));
   if (!l.length) return null;
@@ -56,7 +64,7 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
     bedingungen: BEDINGUNGEN.map((b) => ({ ...b, messung: m(), faelle: null, totzeit: null })),
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
-    summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ...leer }, stimmt: null },
+    summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ohneSchicht: [], ...leer }, stimmt: null },
     nichtGelesen: [{ quelle, text: `${quelle} nicht gelesen` }],
   };
 }
@@ -172,7 +180,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const p = jeName.get(x.projekt), name = String(x.e.name || "").trim(), id = String(x.e.id || "");
     return { id: id && !(name && id.includes(name)) ? id : `${x.e.weekTag}_${x.e.block}_${x.e.tag}_${x.e.pi}`, datum: x.iso, baustelle: x.baustelle, projekt: p ? p.id : idVon(x.projekt), stunden: stundenAus(minuten(x.stunden)),
       faellig: gezaehlt && !fenster.vorschau, gezaehlt, zeit: { von: x.e.von || null, bis: x.e.bis || null }, funktion: x.e.funktion || null, besetzt: x.geplant && !!name,
-      stufen, verlorenAn, offenAn, bedingungen: Object.fromEntries(jeBed.map((b) => [b.key, !b.gelesen ? null : b.f.some((f) => faktTrifft(f, x)) ? "blockiert" : "frei"])) };
+      stufen, verlorenAn, offenAn, verlustAn: [], bedingungen: Object.fromEntries(jeBed.map((b) => [b.key, !b.gelesen ? null : b.f.some((f) => faktTrifft(f, x)) ? "blockiert" : "frei"])) };
   };
   const schichten = r.einsaetze.map((x) => schichtAus(x, true));
   if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute) schichten.push(schichtAus(x, false));
@@ -205,22 +213,28 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     if (Math.abs(d) > tol) gruendeProjekt.push({ text: `„${g.label}“: nicht in jedem Projekt gemessen`, stunden: stundenAus(d) });
   }
   // l'organisation : la perte va à la cause (les cas, comme le détail du Leitstand : verlusteJeGlied), sinon au profil qui tient le maillon
+  // chaque Schicht perdue est rangée une fois, à la minute (`verlustAn`) : l'arbre de l'organisation (organisation.js) en descend
+  const einsatz = new Map(r.einsaetze.map((x, i) => [schichten[i].id, x]));
+  for (const s of verloren) {
+    const v = verlusteJeGlied(s.verlorenAn, [einsatz.get(s.id)], fl || [], gemessen), l = v && v.jeProfil.length ? v.jeProfil : [{ profil: GLIEDER[s.verlorenAn - 1].profil, stunden: 1 }];
+    const m = minutenTeilen(minuten(s.stunden), l.map((x) => x.stunden));
+    s.verlustAn = l.map((x, i) => ({ profil: x.profil, stunden: stundenAus(m[i]) })).filter((x) => x.stunden);
+  }
   const je = new Map(); const dazu = (p, h) => { if (h) je.set(p, stundenAus(minuten(je.get(p) || 0) + minuten(h))); };
-  let tolOrg = 0;
+  let tolOrg = 0; const ohneSchicht = [];
   for (const g of glieder) {
     if (!g.verlustStunden) continue;
-    const v = verlusteJeGlied(g.nr, r.einsaetze, fl || [], gemessen);
-    const l = v ? v.jeProfil : [];
-    l.forEach((x) => dazu(x.profil, x.stunden));
-    const d = minuten(g.verlustStunden) - l.reduce((s, x) => s + minuten(x.stunden), 0), t = 3 * (l.length + k.projekte.length);
-    if (Math.abs(d) > t) dazu(g.profil, stundenAus(d)); else tolOrg += t;   // une perte sans Schicht (contrat, Bilanz, Lohn) reste à celui qui tient le maillon
+    const l = verloren.filter((s) => s.verlorenAn === g.nr);
+    l.forEach((s) => s.verlustAn.forEach((x) => dazu(x.profil, x.stunden)));
+    const d = minuten(g.verlustStunden) - l.reduce((s, x) => s + minuten(x.stunden), 0), t = 3 * Math.max(1, k.projekte.filter((p) => p.glieder[g.nr - 1].verlust > 0).length);
+    if (Math.abs(d) > t) { dazu(g.profil, stundenAus(d)); ohneSchicht.push({ profil: g.profil, text: `„${g.label}“: nicht je Schicht gemessen`, stunden: stundenAus(d) }); } else tolOrg += t;   // une perte sans Schicht (contrat, Bilanz, Lohn) reste à celui qui tient le maillon
   }
   const orgJe = [...je].map(([profil, stunden]) => ({ profil, stunden })).sort((a, b) => b.stunden - a.stunden || a.profil.localeCompare(b.profil));
   const S = {
     stunden: basis, verlust, offen: [...glieder].reverse().find((g) => g.offenStunden != null)?.offenStunden ?? null,
     projekte: addition(verlust, projekte.map((p) => p.verlustStunden), gruendeProjekt, tol),
     schichten: addition(verlust, verloren.map((s) => s.stunden), gruendeSchicht((nr) => glieder[nr - 1].verlustStunden, verloren, tol), tol),
-    organisation: { je: orgJe, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
+    organisation: { je: orgJe, ohneSchicht, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
   };
   S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zuordenbar"));
 
