@@ -113,7 +113,7 @@ export function projektZoom(graph, id) {
     id, art: "projekt", titel: d.name, ohneProjekt: p.ohneProjekt === true, ohneRecht: p.ohneRecht === true, zustand: schlechtester([d.zustand, nt.zustand === "unbekannt" ? "ohne" : nt.zustand, ln.zustand === "unbekannt" ? "ohne" : ln.zustand]),
     stunden: sch.length ? min / 60 : null, zaehler: zaehlen(sd), kw: w.kw || null,
     huelle: p.huelle && zahl(p.huelle.stunden) != null ? { stunden: p.huelle.stunden, quelle: txt(p.huelle.quelle), abstand: (minuten(p.huelle.stunden) - min) / 60 } : null,
-    zeitraum: ausStand ? txt(w.istText) || null : "ganze Woche", kette, ketteQuelle: ausStand ? "gemeinsamer Stand" : "aus den Schichten der Woche", engpass: verl ? { nr: verl.nr, label: verl.label, profil: verl.profil, stunden: verl.verlust, text: `„${verl.label}“ verliert hier ${std(verl.verlust)}` } : null,
+    zeitraum: ausStand ? txt(w.istText) || null : "ganze Woche", kette, ketteQuelle: ausStand ? "gemeinsamer Stand" : "aus den Schichten der Woche", engpass: verl ? { nr: verl.nr, label: verl.label, profil: verl.profil, stunden: verl.verlust, text: verl.nr === 3 ? `Noch nicht bestätigt: ${std(verl.verlust)}` : `„${verl.label}“ verliert hier ${std(verl.verlust)}` } : null,
     lv, nachtrag: nt, beleg: ln, baustellen: baustellen.sort((a, b) => b.stunden - a.stunden || cmp(a.name, b.name)),
     schichten: sd.map((s) => ({ id: s.id, name: txt(s.roh.baustelle), datum: s.roh.datum, wann: tagText(s.roh.datum), tag: datum(s.roh.datum), zeit: s.roh.zeit || NG, stunden: s.stunden, zustand: s.zustand, wort: ZUSTAND[s.zustand].wort, grund: s.gruende.length ? s.gruende.reduce((a, b) => (ZUSTAND[b.zustand].rang > ZUSTAND[a.zustand].rang ? b : a)).text : null })),
   };

@@ -8,6 +8,7 @@
 import { adressSchluessel } from "../../../../../lib/baustellen-adresse.js";
 import { ZUSTAND, ART, txt, liste, minuten } from "./_form.js";
 import { anleuchten } from "./graph.js";
+import { istFrei } from "./antwort.js";
 
 export const MAX_HAEUSER = 8, MAX_KONFLIKTE = 12;
 const OHNE_NAME = "bau.ohne-name";
@@ -84,7 +85,7 @@ export function zahlAmGlied(graph, nr) {
   // des heures arrivées juste avant ce maillon, mais que l'état commun n'a pas lues ici : la gare dit « nicht gelesen », nous aussi
   const ng = [...graph.dinge.values()].some((d) => d.art === "schicht" && !!w.istBis && d.roh.datum <= w.istBis && (d.roh.einsaetze || []).some((e) => e.stufen && e.stufen[nr] == null && e.stufen[nr - 1] === "ja"));
   const z = (l) => ({ n: l.length, stunden: l.reduce((n, e) => n + minuten(e.stunden), 0) / 60 });
-  return { text: (w.istBis && w.istText) || null, gelesen: !ng, verloren: z(je.verloren), offen: z(je.offen), danach: z(je.danach) };
+  return { text: (w.istBis && w.istText) || null, gelesen: !ng, verloren: z(je.verloren), offen: z(je.offen), danach: z(je.danach), frei: z([...je.verloren, ...je.offen, ...je.danach].filter((e) => nr === 3 && e.antwort && istFrei(e.antwort.art))) };
 }
 
 /** Les Schichten arrêtées ou en attente à une gare, à une condition ou chez un profil → [{ id, name, zustand, text, stunden }]. */
@@ -96,9 +97,18 @@ export function dingeAmOrt(graph, ort) {
     if (d.art !== "schicht" && d.art !== "ln") continue;
     const l = d.gruende.filter(hier); if (!l.length) continue;
     const s = d.art === "ln" ? graph.dinge.get(`schicht:${d.roh.schicht}`) : d, x = l.reduce((u, v) => (ZUSTAND[v.zustand].rang > ZUSTAND[u.zustand].rang ? v : u)), alt = out.get(s.id);
-    if (!alt || ZUSTAND[x.zustand].rang > ZUSTAND[alt.zustand].rang) out.set(s.id, { id: s.id, name: s.name, zustand: x.zustand, text: x.text, stunden: g ? s.roh.einsaetze.filter((e) => haengt(e, Number(g[1]))).reduce((n, e) => n + minuten(e.stunden), 0) / 60 || null : s.stunden });
+    if (!alt || ZUSTAND[x.zustand].rang > ZUSTAND[alt.zustand].rang) out.set(s.id, { id: s.id, name: s.name, zustand: x.zustand, text: x.text, frueher: !!graph.welt.istBis && s.roh.datum <= graph.welt.istBis, stunden: g ? s.roh.einsaetze.filter((e) => haengt(e, Number(g[1]))).reduce((n, e) => n + minuten(e.stunden), 0) / 60 || null : s.stunden });
   }
   return [...out.values()].sort((u, v) => ZUSTAND[v.zustand].rang - ZUSTAND[u.zustand].rang || (v.stunden || 0) - (u.stunden || 0) || (u.id < v.id ? -1 : 1));
+}
+
+/** Une gare touchée (« 7,5 Std. ») : la ville isole les Baustellen des Schichten qui y sont arrêtées ; d'abord celles que la gare compte déjà. */
+export function lichtAmBahnhof(graph, ort, tafel) {
+  const l = dingeAmOrt(graph, ort) || [], jetzt = l.filter((x) => x.frueher), zeigen = jetzt.length ? jetzt : l, je = new Map();
+  for (const x of zeigen) { const h = tafel.id(graph.dinge.get(x.id).roh.baustelle); if (h && (!je.has(h) || ZUSTAND[x.zustand].rang > ZUSTAND[je.get(h).zustand].rang)) je.set(h, x); }
+  if (!je.size) return null;
+  const haeuser = [...je.keys()].slice(0, MAX_HAEUSER), profile = [...new Set(zeigen.flatMap((x) => graph.dinge.get(x.id).gruende.filter((g) => `g${g.glied}` === ort).map((g) => `prof.${g.profil}`)))].filter((p) => p !== "prof.lohn");
+  return { haeuser, orte: [ort, ...profile], linien: haeuser.map((h) => ({ von: ort, nach: h, zustand: je.get(h).zustand, text: je.get(h).text.split(":")[0] })), mehr: je.size - haeuser.length };
 }
 
 /** Un mot par chose : la liste d'hier appelle « Schicht » l'heure d'UNE personne ; ici une Schicht est une équipe un jour, et cette ligne-là un

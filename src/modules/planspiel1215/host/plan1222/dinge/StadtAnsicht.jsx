@@ -18,8 +18,8 @@ function useK(stadt) {
   const [, neu] = useState(0), S = stadt.zustand, setzen = (x) => { Object.assign(S, x); neu((n) => n + 1); };
   return { app: stadt.app, profil: stadt.profil, stand: stadt.stand(), montag: stadt.montag(), zoom: S.zoom, wahl: S.wahl, sicht: S.sicht, schmal: true, neu: () => stadt.licht(S.wahl),
     waehlen: (id) => { if (id && /^(g[1-7]|bed\.|prof\.)/.test(id)) { stadt.oeffnen(id); return; } setzen({ wahl: id }); stadt.licht(id); },
-    zoomen: (stufe, id) => { setzen({ zoom: { stufe, id }, sicht: "netz", wahl: stufe === "unternehmen" ? null : id }); stadt.licht(stufe === "unternehmen" ? null : id); },
-    sichtSetzen: (sicht) => setzen({ sicht }) };
+    zoomen: (stufe, id) => { stadt.merken(); setzen({ zoom: { stufe, id }, sicht: "netz", wahl: stufe === "unternehmen" ? null : id }); stadt.licht(stufe === "unternehmen" ? null : id); },
+    sichtSetzen: (sicht) => setzen({ sicht }), auffrischen: () => neu((n) => n + 1) };
 }
 const Gewaehlt = ({ k }) => (k.wahl && !(k.zoom.id === k.wahl) ? <Rahmen k={k} was="Die Verbindungen">{(g) => (g.dinge.has(k.wahl) ? <section className="pdg-wahl" aria-label="Gewählt"><LichtInnen graph={g} k={k} /><Gesten><Knopf art="still" onClick={() => k.waehlen(null)}>Auswahl aufheben</Knopf></Gesten></section> : null)}</Rahmen> : null);
 
@@ -33,6 +33,7 @@ export function StadtWoche({ stadt }) {
   const k = useK(stadt), Vue = k.sicht === "abhaengigkeiten" ? Abhaengigkeiten : k.zoom.stufe === "projekt" ? ProjektZoom : k.zoom.stufe === "schicht" ? SchichtZoom : DingeKarte;
   const ref = useAnfang(k.sicht, k.zoom.id, k.wahl);
   return <div ref={ref}>
+    {(stadt.zustand.weg || []).length ? <Gesten><Knopf art="still" onClick={() => { stadt.zurueck(); k.auffrischen(); }}>Zurück</Knopf></Gesten> : null}
     <Reiter name="Ansicht" liste={[{ id: "netz", name: "Karte der Woche" }, { id: "abhaengigkeiten", name: "Was hängt woran?" }]} an={k.sicht} onWahl={k.sichtSetzen} />
     {k.sicht === "netz" ? <Gewaehlt k={k} /> : null}<Vue k={k} />
   </div>;
@@ -49,7 +50,7 @@ function BauInnen({ graph, k, stadt, bau }) {
     {projekte.length ? <Liste name={projekte.every((p) => p.roh.nurOrt) ? "Baustelle" : "Projekt"}>{projekte.map((p) => <Zeile key={p.id} name={p.name} neben={p.roh.ohneRecht ? "Kette dieser Baustelle" : p.roh.ohneProjekt ? "Kein Projekt zugeordnet: Kette dieser Baustelle" : "Ganzes Projekt: Kette, LV, Nachtrag"} wert={std(p.stunden)} zustand={PSD[p.zustand]} onClick={() => k.zoomen("projekt", p.id)} />)}</Liste> : null}</>;
 }
 export function StadtBaustelle({ stadt, id }) {
-  const k0 = useK(stadt), k = { ...k0, zoom: { stufe: "unternehmen", id: null }, zoomen: (stufe, x) => stadt.woche({ zoom: { stufe, id: x }, wahl: x }), sichtSetzen: (sicht) => stadt.woche({ sicht }) };
+  const k0 = useK(stadt), k = { ...k0, zoom: { stufe: "unternehmen", id: null }, zoomen: (stufe, x) => { stadt.merken(); stadt.woche({ zoom: { stufe, id: x }, wahl: x }); }, sichtSetzen: (sicht) => { stadt.merken(); stadt.woche({ sicht }); } };
   return <Teil titel="Schichten und was sie brauchen"><Gewaehlt k={k} /><Rahmen k={k} was="Die Schichten">{(g) => <BauInnen graph={g} k={k} stadt={stadt} bau={id} />}</Rahmen></Teil>;
 }
 
@@ -57,14 +58,16 @@ function OrtInnen({ graph, k, ort }) {
   const [max, setMax] = useState(6), l = useMemo(() => dingeAmOrt(graph, ort), [graph, ort]);
   if (!l || graph.welt.gelesen.plan === false) return <p className="psd-satz">Wochenplan: {NG}.</p>;
   const gl = /^g([2-5])$/.exec(ort), z = gl ? zahlAmGlied(graph, Number(gl[1])) : null, teil = (x, wort) => (x.n ? `${anzahl(x.n, "Einsatz", "Einsätze")} (${std(x.stunden)}) ${wort}` : null);
-  const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || "nichts verloren, nichts offen", teil(z.danach, "hängen noch")] : null;
+  const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, gl[1] === "3" ? "noch nicht bestätigt" : "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || (gl[1] === "3" ? "alles bestätigt" : "nichts verloren, nichts offen"), teil(z.danach, "hängen noch")] : null;
+  if (gl) l.sort((a, b) => (b.frueher ? 1 : 0) - (a.frueher ? 1 : 0));   // d'abord les Schichten que la gare compte
   if (!l.length) return <p className="psd-satz">{graph.welt.kw}: hier wartet keine Schicht.</p>;
   return <>{satz ? <p className="psd-satz">{!z.gelesen ? "" : z.text ? `Wie am Bahnhof, ${z.text}: ` : `${graph.welt.kw}: `}{satz[0]}.{satz[1] ? ` Danach in dieser Woche: ${satz[1]}.` : ""}</p>
     : <p className="psd-satz">Im Plan der ganzen Woche: {anzahl(l.length, "Schicht", "Schichten")} mit {std(l.reduce((n, x) => n + Math.round((x.stunden || 0) * 60), 0) / 60)} nicht in Ordnung.{/^bed/.test(ort) ? " Oben an der Brücke zählen nur gemeldete Fälle." : ""}</p>}
+    {gl && gl[1] === "3" ? <p className="psd-satz">{z.frei.n ? `Ohne Person: ${anzahl(z.frei.n, "Einsatz", "Einsätze")} (${std(z.frei.stunden)}), Ersatz fehlt. ` : ""}Eine späte Antwort ist keine verlorene Stunde: der Posten bleibt besetzt.</p> : null}
     <Liste name="Schichten">{l.slice(0, max).map((x) => <Zeile key={x.id} name={x.name} neben={x.text} wert={x.stunden == null ? null : std(x.stunden)} zustand={PSD[x.zustand]} gewaehlt={k.wahl === x.id} onClick={() => k.zoomen("schicht", x.id)} />)}</Liste>
     {l.length > max ? <Knopf art="still" onClick={() => setMax(max + 30)}>{anzahl(l.length - max, "weitere Schicht", "weitere Schichten")}</Knopf> : null}</>;
 }
 export function StadtOrt({ stadt, id }) {
-  const k0 = useK(stadt), k = { ...k0, zoomen: (stufe, x) => stadt.woche({ zoom: { stufe, id: x }, wahl: x }) };
+  const k0 = useK(stadt), k = { ...k0, zoomen: (stufe, x) => { stadt.merken(); stadt.woche({ zoom: { stufe, id: x }, wahl: x }); } };
   return <Teil titel="Welche Schichten hängen hier?"><Rahmen k={k} was="Die Schichten">{(g) => <OrtInnen graph={g} k={k} ort={id} />}</Rahmen></Teil>;
 }

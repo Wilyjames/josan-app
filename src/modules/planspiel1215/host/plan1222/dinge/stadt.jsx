@@ -14,7 +14,7 @@ import { StadtWoche, StadtBaustelle, StadtOrt } from "./StadtAnsicht.jsx";
 import { stundeAnlegen } from "../stunde/anschluss.js";
 import { designSetzen } from "../design/index.js";
 import { dingeStilSetzen } from "./dinge.css.js";
-import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus, einWort, einWortFiche } from "./stadtModell.js";
+import { bauTafel, lichtInDerStadt, lichtAmBahnhof, konflikteInDerStadt, namenAmHaus, einWort, einWortFiche } from "./stadtModell.js";
 import { lichtMaler } from "./stadtLicht.js";
 import { dingeLaden } from "./laden.js";
 import { dingeMerken } from "./halten.js";
@@ -29,12 +29,12 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
   if (PL.p22Dinge) { PL.p22Dinge.app(app); return true; }   // la ville tourne déjà : la même enveloppe, la nouvelle lecture
   designSetzen(); dingeStilSetzen();
   let APP = app, graph = null, tafelFuer = null, TAFEL = null, runde = 0;
-  const maler = lichtMaler(K), zustand = { zoom: { stufe: "unternehmen", id: null }, wahl: null, sicht: "netz" };
+  const maler = lichtMaler(K), zustand = { zoom: { stufe: "unternehmen", id: null }, wahl: null, sicht: "netz", weg: [] };
   const tafel = () => { const b = APP.baustellen; if (!TAFEL || tafelFuer !== b) { tafelFuer = b; TAFEL = bauTafel(b); } return TAFEL; };
   const montag = () => { try { return (PL.bauWoche && PL.appBaustellen && PL.appBaustellen() && PL.bauWoche()) || null; } catch { return null; } };
   const stand = () => { try { return stundeAnlegen(APP).stunde || null; } catch { return null; } };
   const seite = () => { try { return (fenster.PL_SEITE && fenster.PL_SEITE.stand()) || {}; } catch { return {}; } };
-  const laden = () => dingeLaden({ app: APP, stand: stand(), profil: APP._profil || APP.profil || null, montag: montag() }).then((g) => { graph = dingeMerken(APP, g); return g; });
+  const laden = () => dingeLaden({ app: APP, stand: stand(), profil: APP._profil || APP.profil || null, montag: montag(), jetzt: Date.now() }).then((g) => { graph = dingeMerken(APP, g); return g; });
 
   // ---------- la lumière : un seul choix à la fois ; une réponse en retard ne rallume rien ----------
   const waehlen0 = K.waehlen, fokus0 = K.fokus;
@@ -51,16 +51,27 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     laden().then((g) => { if (g !== alt) malen(g); }, (e) => { console.error(e); });
   }
   const bauLicht = (bau) => { const n = ++runde, an = (g) => { if (n !== runde) return; const name = namenAmHaus(g, tafel(), bau)[0]; if (!name) { maler.setzen(null); return; } licht(`baustelle:${name}`); }; if (graph) an(graph); else laden().then(an, () => {}); };
+  const bahnhofLicht = (ort) => {
+    const n = ++runde, an = (g) => { if (n !== runde) return; const l = lichtAmBahnhof(g, ort, tafel()); maler.setzen(l); if (l) fokus0(l.orte.concat("bs.B")); }, alt = graph;
+    if (alt) an(alt); laden().then((g) => { if (g !== alt) an(g); }, (e) => { console.error(e); });
+  };
   K.waehlen = (id, z) => {
     waehlen0(id, z); runde += 1; if (id || seite().frage !== "baustellen") maler.setzen(null);   // la question relue garde sa lumière jusqu'à la nouvelle réponse
     const n = runde;   // après la séquence de la ville (waehlen, bezuege, fokus) : elle efface d'abord, nous dessinons ensuite
-    queueMicrotask(() => { if (n !== runde) return; if (typeof id === "string" && /^bau\./.test(id)) bauLicht(id); else if (!id && seite().frage === "baustellen") licht(zustand.wahl); });
+    queueMicrotask(() => { if (n !== runde) return; if (typeof id === "string" && /^bau\./.test(id)) bauLicht(id); else if (typeof id === "string" && /^g[2-5]$/.test(id)) bahnhofLicht(id); else if (!id && seite().frage === "baustellen") licht(zustand.wahl); });
   };
   for (const name of ["neuZeichnen", "bauNeu"]) { const alt = K[name]; K[name] = (...x) => { const r = alt(...x); maler.malen(); return r; }; }
 
   // ---------- les panneaux ----------
   const stadt = { get app() { return APP; }, get profil() { return APP._profil || APP.profil || null; }, zustand, tafel, montag, stand, licht,
     oeffnen: (id) => fenster.PL_SEITE && fenster.PL_SEITE.oeffne(id, "was"),
+    // l'aller se souvient de tout ; le retour le rend à l'identique : fiche ou question, zoom, choix, cadrage de la ville
+    merken: () => { const s = seite(), c = K.kamera && K.kamera(); zustand.weg = [...zustand.weg.slice(-11), { zoom: zustand.zoom, wahl: zustand.wahl, sicht: zustand.sicht, karte: s.karte || null, kamera: c ? { x: c.x, y: c.y, k: c.k } : null }]; },
+    zurueck: () => {
+      const z = zustand.weg.at(-1); if (!z) return; Object.assign(zustand, { weg: zustand.weg.slice(0, -1), zoom: z.zoom, wahl: z.wahl, sicht: z.sicht });
+      if (z.karte) fenster.PL_SEITE.oeffne(z.karte, "was"); else { if (frageVorher) frageVorher("baustellen", true); licht(zustand.wahl); }
+      if (z.kamera && K.fliegen) K.fliegen(z.kamera, 220);
+    },
     woche: (x) => { Object.assign(zustand, { sicht: "netz" }, x); if (frageVorher) frageVorher("baustellen", true); licht(zustand.wahl); } };
   // La ville repeint ses panneaux à chaque lecture. Le même panneau garde SON élément : une saisie commencée, un « Ja » en attente et
   // le focus survivent ; un panneau fermé ou remplacé est démonté.

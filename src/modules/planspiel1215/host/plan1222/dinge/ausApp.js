@@ -19,6 +19,8 @@ import { namenTafel, namenFuer, namenErsetzen } from "../../../../v2/anschluss/n
 import { dayDate, isoDay } from "../../../../../lib/dates.js";
 import { LEITSTAND_TEILE } from "../quellen/halten.js";
 import { kwText } from "../../../../../lib/hotfixLesbar1215.js";
+import { deckendeAbwesenheit } from "../../../../abwesenheit/deckung.js";
+import { antwortVon, gesendetAm, berlinMs, uhr } from "./antwort.js";
 import { NG, BEDINGUNGEN, txt, liste, zahl, did, tagPlus, anzahl } from "./_form.js";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -111,13 +113,13 @@ function lvVon(p, nachtraege) {
  * @param q.nachtraege  state:nachtraege ou null ; q.vorgaenge : dossiers en cours ([{ id, ablauf, titel, zustand, bezug }]) ou null
  * @param o { heute, montag, profil, selbst }
  */
-export function weltAusApp({ daten = null, lauf = null, app = null, stand = null, nachtraege = null, vorgaenge = null, lnFristTage = null } = {}, { heute = "", montag = null, profil = null, selbst = null } = {}) {
+export function weltAusApp({ daten = null, lauf = null, app = null, stand = null, nachtraege = null, vorgaenge = null, lnFristTage = null, zusagen = null } = {}, { jetzt = null, heute = "", montag = null, profil = null, selbst = null } = {}) {
   const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : app && Array.isArray(app.weeks) ? app.weeks : null;
   const gelesen0 = { plan: !!weeks, projekte: false, lv: false, nachtraege: Array.isArray(nachtraege), fahrzeuge: false, unterkuenfte: false, material: false, nachweise: false, ln: false, vorgaenge: Array.isArray(vorgaenge) };
   const ziel = montag || (stand && stand.fenster && stand.fenster.montag) || null;
   const week = weeks ? weeks.find((w) => (ziel ? montagVon(w) === ziel : (() => { const m = montagVon(w); return m && m <= heute && heute <= tagPlus(m, 6); })())) : null;
   const von = week ? montagVon(week) : ziel;
-  const kopf = { gelesenAm: (daten && daten.stand) || (stand && stand.gelesenAm) || null, kw: von ? kwText(von) || null : null, von, bis: von ? tagPlus(von, 6) : null, heute, lnFristTage: zahl(lnFristTage) };
+  const kopf = { gelesenAm: (daten && daten.stand) || (stand && stand.gelesenAm) || null, kw: von ? kwText(von) || null : null, von, bis: von ? tagPlus(von, 6) : null, heute, jetzt, lnFristTage: zahl(lnFristTage) };
   if (!week) return { ...kopf, gelesen: { ...gelesen0, plan: false }, projekte: [], schichten: [], personen: [], fahrzeuge: [], unterkuenfte: [], material: [], nachweise: [], vorgaenge: null };
 
   const projekteRoh = daten ? aktiveProjekte(daten.projekte) : [], projekteGelesen = !!daten && (Array.isArray(daten.lvMeldungen) || projekteRoh.length > 0);
@@ -212,8 +214,12 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     // sans projet lu : la Baustelle porte la chaîne, sous le même id que l'état commun (« baustelle:<nom> »)
     const pk = g0 && g0.projekt != null ? String(g0.projekt) : eins.length ? projektId.get(eins[0].projekt) || `baustelle:${txt(eins[0].projekt) || baustelle}` : ortProjekt(baustelle);
     const e0 = eins.length ? eins[0].e : null, zeit = e0 && txt(e0.von) && txt(e0.bis) ? `${txt(e0.von)}–${txt(e0.bis)}` : null;
-    schichten.push({ id: k, baustelle, projekt: pk || null, datum, von: seg ? seg.von : null, bis: seg ? seg.bis : null, zeit,
-      einsaetze: eins.map((x) => ({ id: String(x.e.id), person: txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, zelle: { weekTag: week.tag || x.e.weekTag, block: x.e.block, tag: x.e.tag, pi: x.e.pi }, funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e) })),
+    const a0 = e0 ? uhr(e0.von) : null, z0 = e0 ? uhr(e0.bis) : null, beginnMs = berlinMs(datum, a0), endeMs = a0 == null || z0 == null ? null : berlinMs(datum, z0 <= a0 ? z0 + 1440 : z0);
+    // l'absence accordée qui couvre ce jour (la règle de l'app) ; une Schicht confirmée reste confirmée
+    const weg = (e) => wegVon(e)[3] !== "ja" && !!deckendeAbwesenheit({ antraege: liste(app && app.antraege), maId: e.maId, name: e.name, iso: datum });
+    const antwort = (e) => antwortVon({ abwesend: weg(e), status: zusagen && zusagen.status ? zusagen.status.get(e.id) || null : null, gesendet: zusagen ? gesendetAm(zusagen.wa, week.tag || e.weekTag, e.name, e.maId) : undefined, beginn: beginnMs, ende: endeMs, jetzt, fristH: zusagen ? zusagen.fristH : null });
+    schichten.push({ id: k, baustelle, projekt: pk || null, datum, von: seg ? seg.von : null, bis: seg ? seg.bis : null, zeit, beginnMs, endeMs,
+      einsaetze: eins.map((x) => ({ id: String(x.e.id), person: txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, zelle: { weekTag: week.tag || x.e.weekTag, block: x.e.block, tag: x.e.tag, pi: x.e.pi }, funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e), antwort: antwort(x.e) })),
       posten, bedingungen: bed, fahrzeuge: fz, unterkuenfte: hs, material: mat.map(({ id, menge }) => ({ id, menge })), ln: lnVon(lnState, k, eins, datum, heute) });
   }
 
@@ -240,7 +246,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   const fenster = stand && stand.fenster && stand.fenster.bis ? stand.fenster : null;   // jusqu'à quel jour l'Ist de l'état commun compte
   return {
     ...kopf, ohneRecht: ohneRecht ? ["projekt", "lv"] : [], istBis: fenster ? txt(fenster.bis) : null, istText: fenster ? txt(fenster.text) : null,
-    gelesen: { ...gelesen0, projekte: projekteGelesen || [...standProjekt.keys()].some((x) => !x.startsWith("baustelle:")), lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
+    gelesen: { ...gelesen0, bedarf: !!E, projekte: projekteGelesen || [...standProjekt.keys()].some((x) => !x.startsWith("baustelle:")), lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
     projekte, schichten, personen: [...personen.values()].map((p) => (p.nurKandidat && imEinsatz.has(p.id) ? { id: p.id, name: p.name } : p)),   // vue d'abord comme Ersatz, inscrite ailleurs : la même personne
     fahrzeuge: [...liste(F && F.fahrzeuge)].filter((f) => f && f.id != null).map((f) => { const e = f.eigenschaften || {}, st = txt(e.status); const z = e.sperre || st === "stillgelegt" ? ["rot", "gesperrt"] : st === "werkstatt" ? ["rot", "in der Werkstatt"] : ["ok", null];
       return { id: String(f.id), name: txt(e.kennzeichen) || "Fahrzeug ohne Kennzeichen", zustand: genutzteFz.has(String(f.id)) || z[0] === "ok" ? z[0] : "ohne", text: z[1] }; }),

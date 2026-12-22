@@ -1,5 +1,6 @@
 // ============================================================
-//  PLANSPIEL · PLAN 1222 · DINGE — LA LECTURE : ce que l'app a DÉJÀ chargé, sans une requête de plus sauf deux :
+//  PLANSPIEL · PLAN 1222 · DINGE — LA LECTURE : ce que l'app a DÉJÀ chargé, sans une requête de plus sauf trois :
+//  les réponses à la semaine affichée (state:conf, conf2, wa : la lecture de l'écran Bestätigungen) ;
 //  les Nachträge (state:nachtraege, comme l'écran Projekte ; seulement quand les projets ont été lus pour ce profil) et les dossiers des
 //  chaînes (state:ketten, la même lecture que la fenêtre ABLAEUFE).
 //   · app._q.leitstand        la lecture du Leitstand (Wochenplan, LN, Freigabe, projets)  — host/appDaten.jsx
@@ -31,6 +32,15 @@ export async function nachtraegeLesen() {
   return L.leseFehlerFuer(NACHTRAG_KEY) ? null : Array.isArray(r) ? r : null;
 }
 
+/** Les réponses à la semaine : le statut par Schicht (la règle de l'app, sans la paie), l'heure d'envoi du plan et le délai du board.
+ *  Lecture seule ; une clé tombée → null (« Antwort nicht gelesen »), jamais « keine Antwort ». */
+export async function zusagenLesen(week) {
+  const [S, K, R] = await Promise.all([import("../../../../../lib/storage.js"), import("../../../../../lib/schichtKern.js"), import("../../../../bestaetigung/rueck.js")]);
+  const kv = async (key) => { const r = await S.sGetStand(key, null); if (!r || r.gefallen) return null; const v = r.wert == null ? {} : r.wert; return typeof v === "object" && !Array.isArray(v) ? v : null; };
+  const [conf, conf2, wa] = await Promise.all(["state:conf", "state:conf2", "state:wa"].map(kv));
+  return { status: conf && conf2 ? K.wochenStatusOhnePaie(week, conf, conf2) : null, wa, fristH: R.BESTAETIGUNG_FRIST_H };
+}
+
 /** L'état pour le moteur V2 : celui de l'app ; sans Wochenplan ouvert, les semaines que le Leitstand vient de lire. */
 export function motorStand(daten, montag, abgelegt = appStand() || appStandSelbst()) {
   const weeks = abgelegt && Array.isArray(abgelegt.weeks) && abgelegt.weeks.some((w) => montagVon(w) === montag) ? abgelegt.weeks : daten && Array.isArray(daten.weeks) ? daten.weeks : null;
@@ -42,7 +52,7 @@ const MERK = new WeakMap();   // une lecture du Leitstand → { schluessel, p } 
 let OHNE = null;
 
 /** → Promise<graph>. `porten` : les bancs. */
-export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, montag: gewaehlt = null } = {}, porten = {}) {
+export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, montag: gewaehlt = null, jetzt = null } = {}, porten = {}) {
   const q = app._q || {}, daten = q.leitstand || null, heute = app._heute || "";
   const woche = app.zeit && app.zeit.jetzt === false && /^\d{4}-\d{2}-\d{2}$/.test(String(app.zeit.montag || "")) ? app.zeit.montag : null;
   // une autre semaine que celle de l'état commun (curseur de KW de la ville) : lue dans le plan, jamais mêlée à l'état commun
@@ -55,9 +65,9 @@ export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, mont
   const p = (async () => {
     const s = motorStand(daten, montag, abgelegt);
     const mitProjekten = !!daten && (Array.isArray(daten.lvMeldungen) || (Array.isArray(daten.projekte) && daten.projekte.length > 0));
-    const [lauf, nachtraege, vorgaenge] = await Promise.all([s ? sicher(() => (porten.lauf || laufImHintergrund)(s, { heute })) : null, mitProjekten ? sicher(porten.nachtraege || nachtraegeLesen) : null,
-      sicher(() => (porten.vorgaenge || vorgaengeLesen)({ q, stand, profil, heute }))]);
-    return graphBauen(weltAusApp({ daten, lauf, app: s || abgelegt, stand, nachtraege, vorgaenge }, { heute, montag, profil }));
+    const [lauf, nachtraege, vorgaenge, zusagen] = await Promise.all([s ? sicher(() => (porten.lauf || laufImHintergrund)(s, { heute })) : null, mitProjekten ? sicher(porten.nachtraege || nachtraegeLesen) : null,
+      sicher(() => (porten.vorgaenge || vorgaengeLesen)({ q, stand, profil, heute })), s ? sicher(() => (porten.zusagen || zusagenLesen)(s.week)) : null]);
+    return graphBauen(weltAusApp({ daten, lauf, app: s || abgelegt, stand, nachtraege, vorgaenge, zusagen }, { jetzt, heute, montag, profil }));
   })();
   const eintrag = { schluessel, p };
   if (daten) MERK.set(daten, eintrag); else OHNE = eintrag;

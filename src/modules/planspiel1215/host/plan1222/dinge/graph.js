@@ -24,6 +24,7 @@
 // ============================================================
 import { ART, GLIEDER, BEDINGUNGEN, ABLAEUFE_GLIED, ABLAEUFE_BEDINGUNG, ZUSTAND, NG, txt, liste, zahl, cmp, did, artVon, minuten, schlechtester, zustandGueltig, tagText, datum, anzahl } from "./_form.js";
 import { geteilteRessourcen } from "./geteilt.js";
+import { ANTWORT, istFrei } from "./antwort.js";
 
 export const EINE_PERSON = "eine Person";
 const PROFIL_GLIED = Object.fromEntries(GLIEDER.map((g) => [g.nr, g.profil]));
@@ -50,9 +51,13 @@ function schichtGruende(s) {
   const leer = liste(s.posten).filter((p) => !p.person);
   if (leer.length) g.push({ code: "unbesetzt", zustand: "rot", glied: 2, profil: PROFIL_GLIED[2], text: `Nicht besetzt: ${leer.map((p) => txt(p.funktion) || "Funktion").join(", ")}` });
   const stufe = (nr, wert) => liste(s.einsaetze).filter((e) => e.stufen && e.stufen[nr] === wert).length;
-  const n2 = stufe(2, "nein"), n3 = stufe(3, "nein") + stufe(3, "offen"), n4 = stufe(4, "nein");
+  // la réponse de chacun : un refus libère le poste, un retard non
+  const ohneZusage = liste(s.einsaetze).filter((e) => e.stufen && (e.stufen[3] === "nein" || e.stufen[3] === "offen")), abgesagt = ohneZusage.filter((e) => e.antwort && istFrei(e.antwort.art)).length;
+  const wort = [...new Set(ohneZusage.filter((e) => e.antwort && e.antwort.art !== "ja" && !istFrei(e.antwort.art)).map((e) => ANTWORT[e.antwort.art]))];
+  const n2 = stufe(2, "nein"), n3 = ohneZusage.length - abgesagt, n4 = stufe(4, "nein");
   if (n2) g.push({ code: "ausfall", zustand: "rot", glied: 2, profil: PROFIL_GLIED[2], text: `${anzahl(n2, "Einsatz fällt aus", "Einsätze fallen aus")}` });
-  if (n3) g.push({ code: "unbestaetigt", zustand: "offen", glied: 3, profil: PROFIL_GLIED[3], text: `Nicht bestätigt: ${anzahl(n3, "Einsatz", "Einsätze")}` });
+  if (abgesagt) g.push({ code: "abgesagt", zustand: "rot", glied: 3, profil: PROFIL_GLIED[3], text: `Ersatz fehlt, abgesagt oder abwesend: ${anzahl(abgesagt, "Einsatz", "Einsätze")}` });
+  if (n3) g.push({ code: "unbestaetigt", zustand: "offen", glied: 3, profil: PROFIL_GLIED[3], text: `Noch nicht bestätigt: ${anzahl(n3, "Einsatz", "Einsätze")}${wort.length ? ` (${wort.join(", ")})` : ""}` });
   if (n4) g.push({ code: "nicht_durchgefuehrt", zustand: "rot", glied: 4, profil: PROFIL_GLIED[4], text: `Nicht durchgeführt: ${anzahl(n4, "Einsatz", "Einsätze")}` });
   if (!istGelaufen(s)) for (const b of BEDINGUNGEN) {
     const x = s.bedingungen && s.bedingungen[b.key];
@@ -178,6 +183,7 @@ export function anleuchten(graph, id) {
     const x = graph.dinge.get(s).roh;
     if (d.art !== "lv") for (const nr of ART.schicht.glieder) dazu(glieder, nr);
     if (x.ln) dazu(glieder, 5);
+    if (einzel && nachbarnVon(graph, s, "lv").length) dazu(glieder, 1);   // sa position LV : le contrat qui la paie
     // les conditions une par une : seulement celles que la Schicht demande vraiment
     if (einzel || d.art === "baustelle" || d.art === "projekt") for (const b of BEDINGUNGEN) { const c = x.bedingungen && x.bedingungen[b.key]; if (c && c.zustand !== "ohne") dazu(bedingungen, b.key); }
     if (einzel) for (const n of nachbarnVon(graph, s)) dinge.add(n);

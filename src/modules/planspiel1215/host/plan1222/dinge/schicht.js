@@ -6,7 +6,26 @@
 // ============================================================
 import { GLIEDER, BEDINGUNGEN, ZUSTAND, ART, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, datum, wochentag, zustandGueltig, schlechtester, anzahl } from "./_form.js";
 import { handPosten } from "./handObjekt.js";
+import { schichtLage, postenLage } from "./lage.js";
+import { istFrei } from "./antwort.js";
 import { nachbarnVon, bedingungVon, personName, schichtMinuten } from "./graph.js";
+
+/** Les mots d'une condition pour UNE Schicht (audit §3) : « Bedarf unbekannt » n'est jamais « kein Bedarf ». Trois conditions valent pour
+ *  toute Schicht, le système aussi ; le carburant dès qu'un véhicule roule ; les autres ont un besoin qui doit avoir été lu. */
+const IMMER = new Set(["person_regel", "einweisung", "fahrt", "system"]);
+export function bedingungWort(s, key, zustand) {
+  if (zustand === "ok") return "gesichert";
+  if (zustand === "offen") return "wartet";
+  if (zustand === "rot") return "blockiert";
+  if (zustand === "ohne") return "nicht nötig";
+  return IMMER.has(key) || (key === "kraftstoff" && liste(s && s.fahrzeuge).length > 0) ? `nötig, Stand ${NG}` : "Bedarf unbekannt";
+}
+export function bedingungenVon(d) {
+  return BEDINGUNGEN.map((b) => {
+    const x = bedingungVon(d, b.key), z = zustandGueltig(x.zustand), wort = bedingungWort(d.roh, b.key, z), t = txt(x.text);
+    return { key: b.key, label: b.label, profil: b.profil, zustand: z, zeichen: ZUSTAND[z].zeichen, wort, text: t && t !== NG && t !== ZUSTAND[z].wort ? `${wort}: ${t}` : wort };
+  });
+}
 
 const schneidet = (a, b) => zahl(a.von) != null && zahl(a.bis) != null && zahl(b.von) != null && zahl(b.bis) != null && a.von < b.bis && b.von < a.bis;
 
@@ -43,7 +62,7 @@ export function schichtWeg(s) {
       if (w === "ja" || w === "offen" || w === "nein") { t[w] += m; gelesen += 1; } else if (Object.values(e.stufen || {}).includes("nein")) { t.davor += m; gelesen += 1; }
     }
     const ok = alle != null && gelesen === s.einsaetze.length;
-    const zustand = !ok ? "unbekannt" : t.nein || t.davor ? "rot" : t.offen ? "offen" : "ok";
+    const zustand = !ok ? "unbekannt" : g.nr === 3 && !t.davor && t.nein && !liste(s.einsaetze).some((e) => e.antwort && istFrei(e.antwort.art)) ? "offen" : t.nein || t.davor ? "rot" : t.offen ? "offen" : "ok";
     return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, gelesen: ok, zustand,
       ...(ok ? { jaStunden: t.ja / 60, offenStunden: t.offen / 60, verlustStunden: t.nein / 60, davorStunden: t.davor / 60, text: `${std(t.ja / 60)} von ${std(alle / 60)}` } : { jaStunden: null, offenStunden: null, verlustStunden: null, davorStunden: null, text: NG }) };
   });
@@ -53,17 +72,14 @@ export function schichtZoom(graph, id) {
   const d = graph.dinge.get(id);
   if (!d || d.art !== "schicht") return null;
   const s = d.roh, min = schichtMinuten(s), posten = liste(s.posten);
-  const leer = posten.filter((p) => !p.person);
+  const frei = new Set(postenLage(s).filter((p) => p.art === "leer" || istFrei(p.art)).map((p) => p.nr)), leer = posten.filter((_, i) => frei.has(i));
   const e = liste(s.einsaetze), fest = e.filter((x) => x.stufen && x.stufen[3] === "ja").length, ngConf = e.filter((x) => !x.stufen || (x.stufen[3] !== "ja" && x.stufen[3] !== "offen" && x.stufen[3] !== "nein" && x.stufen[2] !== "nein")).length;
   const gedeckt = !posten.length ? { zustand: "unbekannt", besetzt: null, soll: null, offen: [], text: `Besetzung: ${NG}` }
     : { zustand: leer.length ? "rot" : "ok", besetzt: posten.length - leer.length, soll: posten.length, offen: leer.map((p) => txt(p.funktion) || "Funktion"),
       text: leer.length ? `${posten.length - leer.length} von ${posten.length} besetzt, es fehlt: ${leer.map((p) => txt(p.funktion) || "Funktion").join(", ")}` : `Voll besetzt: ${posten.length} von ${posten.length}` };
   const bestaetigt = !e.length || ngConf ? { zustand: "unbekannt", bestaetigt: null, gesamt: e.length || null, text: `Bestätigung: ${NG}` }
     : { zustand: fest === e.length ? "ok" : "offen", bestaetigt: fest, gesamt: e.length, text: fest === e.length ? "Alle haben bestätigt" : `${fest} von ${e.length} bestätigt` };
-  const bedingungen = BEDINGUNGEN.map((b) => {
-    const x = bedingungVon(d, b.key), z = zustandGueltig(x.zustand);
-    return { key: b.key, label: b.label, profil: b.profil, zustand: z, zeichen: ZUSTAND[z].zeichen, text: txt(x.text) || ZUSTAND[z].wort };
-  });
+  const bedingungen = bedingungenVon(d), lv = nachbarnVon(graph, id, "lv").map((x) => ({ id: x, name: graph.dinge.get(x).name, zustand: graph.dinge.get(x).zustand }));
   const gr = [...d.gruende].sort((a, b) => ZUSTAND[b.zustand].rang - ZUSTAND[a.zustand].rang);
   const zusammen = (art) => nachbarnVon(graph, id).filter((x) => artVon(x) === art).map((x) => { const r = graph.dinge.get(x); return { id: x, art, name: r.name, zustand: r.zustand, wort: ZUSTAND[r.zustand].wort }; });
   const lnDing = graph.dinge.get(did("ln", s.id));
@@ -73,6 +89,7 @@ export function schichtZoom(graph, id) {
     zustand: schlechtester([d.zustand, gedeckt.zustand === "unbekannt" ? "unbekannt" : "ohne"]), stunden: min == null ? null : min / 60,
     // une heure touchée par trois causes reste UNE heure
     stundenImSpiel: min == null ? null : gr.length ? min / 60 : 0,
+    lage: schichtLage(s, { jetzt: graph.welt.jetzt ?? null }), lv, weekTag: (e.find((x) => x.zelle) || { zelle: {} }).zelle.weekTag || txt(s.id).split("|")[0] || null,
     gedeckt, bestaetigt, weg: schichtWeg(s), bedingungen,
     bedingungenGruen: bedingungen.filter((b) => b.zustand === "ok").length, bedingungenGelesen: bedingungen.filter((b) => b.zustand !== "unbekannt" && b.zustand !== "ohne").length,
     // les postes vides d'abord ; pour un poste tenu : qui pourrait remplacer si la personne tombe
