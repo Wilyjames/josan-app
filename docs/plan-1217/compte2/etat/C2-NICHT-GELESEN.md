@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~05:45Z — P3 PRÊT ; P4 (migration I166c) en cours : commit 376dc8cf91, voisins à lancer.**
+**22.12.2026 ~06:05Z — P3 PRÊT ; P4 (migration I166c) en cours : commit 376dc8cf91, voisins (204 bancs qui lisent supabase/migrations) en cours.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -48,9 +48,17 @@ Choix : PilotPult L0–L7 (32 mentions) NON traité comme lecteur : aucune sourc
 brancher un lecteur serait inventer ; à trancher par COORD2 (texte « keine Quelle » au lieu de « nicht gelesen » ?).
 
 ## 5. Prochaines étapes
-1. P4 : voisins UTC+Berlin, push, lot_fini, PRÊT, message. 2. P5 : Vertretungsplan non lu quand le Wochenplan de l'app est ouvert
-d'abord (wocheSelbst). 3. Textes figés à vraie source (« Art des Auftrags », « Frühere Werte » = verlauf des corrections).
-4. Lecteurs Tafel / ZeitBand / Audit-Probe / horizon.
+1. P4 : voisins UTC+Berlin (script ng/p4-voisins.sh, liste ng/p4-liste.txt), push, lot_fini, PRÊT, message.
+2. P5 « Fakten: nicht gelesen » (ZeitBand, 12 mentions) : le vrai lecteur existe (zeitluecken1220/vierDaten.js, clé
+   concept:v2_vier_daten_basis_1220, fiche « aus tant que la migration n'est pas posée » ; le code marche sans : dates « nicht
+   hinterlegt »). Paquet : clé fix:…_1221 qui, quand le bloc réel est monté, retire la ligne vide de la copie ; recommander à
+   COORD2 de passer la clé vier_daten AN (et/ou poser compte3/besoins/concept-v2-vier-daten-basis-1220.sql).
+3. « Liste: nicht gelesen » (ZeitBand, 12) : même examen (liste coupée = copie seulement).
+4. Lecteurs Tafel / Audit-Probe / horizon : vérifier s'il existe une source réelle avant de construire.
+Décisions : PilotPult L0–L7 (32), « Art des Auftrags », « Vertragspriorität » : AUCUNE donnée en base (nature/priorité du contrat
+client non stockées ; la seule Vertragsart est celle du contrat de travail) → hors « là où la donnée existe » ; non traités,
+signalés à COORD2 (option : dire « keine Quelle » au lieu de « nicht gelesen », décision du Chef).
+P5 « Vertretungsplan non lu si le Wochenplan de l'app est ouvert d'abord » abandonné : GF le lit déjà, EL/Verwaltung refusés.
 
 ## 6. Reste (par fréquence)
 Textes figés (44 : PilotPult L0–L7, « Art des Auftrags », « Frühere Werte », priorité du contrat) ; Tafel sans source datée (48) ;
