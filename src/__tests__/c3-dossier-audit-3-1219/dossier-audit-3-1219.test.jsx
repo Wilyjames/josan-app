@@ -108,25 +108,8 @@ describe("③ gardes", () => {
     const out = execFileSync("git", ["diff", "--name-only", "--diff-filter=a", BASIS, "--", "src/modules/smart/components/DossierSchirm.jsx", "src/modules/chat/components/DispoChatFaeden.jsx", "src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*"], { cwd: WURZEL, encoding: "utf8" });
     // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2) : un fichier changé n'est admis que si, ses compléments nommés retirés, il est la base à l'octet
     // 22.12.2026 : `--diff-filter=a` laisse de côté les fichiers NEUFS (plan1222/profile/MeinZwilling.jsx porte par hasard un nom épinglé, il n'existe pas à la base).
-    // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null, rien n'est posé) : LISTE FERMÉE des trois compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
-    // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planKonzeptAn AUS : planZielDa rend false, l'onglet « zwilling » d'avant) : ses deux compléments, nommés aussi.
-    const TOR_HEUTE = [['import { planZielDa } from "./plan1222/profile/planZiel.js"; ', ""],
-      ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d\'un écran ; AUS : toujours « zwilling »', 'useState("zwilling");'],
-      ['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
-      [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
-    const ohneHeute = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_HEUTE.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
-    // Le même lot T11 dans ZwillingModulBand.jsx (planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe en fin de fichier. Rien d'autre.
-    const BAND_LINK = [['import { planLinkAn } from "../../planspiel1215/host/plan1222/profile/planZiel.js"; import PlanLink from "../../planspiel1215/host/plan1222/profile/PlanLink.jsx"; import { MODUL_KARTE } from "./modulKarte.js";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n', ""],
-      ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
-      [`
-/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */
-export default function ZwillingModulBand(p = {}) {
-  const link = !!MODUL_KARTE[p.view] && p.view !== "mein_zwilling" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);
-  return link ? <><Band {...p} /><PlanLink view={p.view} /></> : <Band {...p} />;
-}
-`, ""]];
-    const ohneLink = (t, f) => (f.endsWith("/ZwillingModulBand.jsx") ? BAND_LINK.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
-    expect(out.split("\n").filter(Boolean).filter((f) => ohneLink(ohneHeute(ohneReiterEmoji(vorParcours(f, lies(f)), f), f), f) !== amBasis(f)).join("\n")).toBe("");
+    // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, lies(f)), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);

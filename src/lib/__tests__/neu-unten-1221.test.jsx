@@ -16,6 +16,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { NEU_UNTEN, neuUntenAn, neuUntenStil, neuUntenCss } from "../neuUnten1221.jsx";
 import { seitenDazu } from "../../modules/v2/ansicht/seiten1221.js";
+import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // les compléments nommés du 22.12 (clés AUS), retirés avant de comparer
 import { ohneReiterEmoji, reiterKomplementListe } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -79,7 +80,7 @@ describe("④ le montage", () => {
     expect(a[21]).toMatch(/aria-label=\{tt\("Brotkrumen"\)\}>\{neuUntenStil\(\)\}$/);
   });
   it("App.jsx et les fichiers épinglés : non touchés", () => {
-    for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) expect(ohneReiterEmoji(lies(p), p) === git(p) ? "" : p).toBe("");
+    for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) expect(ohneReiterEmoji(vorParcours(p, lies(p)), p) === git(p) ? "" : p).toBe("");
   });
 });
 

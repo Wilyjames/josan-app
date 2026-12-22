@@ -9,7 +9,7 @@
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
 import fs from "node:fs";
-import { PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { PARCOURS_KOMPLEMENTE, vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -160,20 +160,21 @@ describe("④ gardes", () => {
     const dateien = execFileSync("git", ["ls-files", "--", ...EPINGLES], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !/lohn/i.test(f));
     expect(dateien.length).toBeGreaterThanOrEqual(10);
     expect(dateien.some((f) => f.endsWith("/App.jsx")) && dateien.includes("src/styles.js")).toBe(true);   // App.jsx (src/legacy/) et styles.js bien couverts
-    // 22.12 (C2-PLAN-QUELLEN heute, 77c49ca8f81, fix:planspiel_stand_heute_1222 ; AUS : heuteLaden rend null, rien n'est posé) : LISTE FERMÉE
-    // des compléments de PlanspielTor.jsx — 3 lignes complétées, 0 ajoutée ; tout autre écart reste rouge.
-    const TOR_HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
-      [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
-    // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas au point
-    // de départ (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
+    // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas à la base
+    // du lot (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
     const NEU = "src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx";
-    const start = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
+    const start = "96a863913d";   // la base du lot : fixe. Le point commun avec l'essai avance ; depuis le 22.12 il contient déjà ce fichier neuf.
     expect(execFileSync("git", ["ls-tree", "--name-only", start, "--", NEU], { cwd: WURZEL, encoding: "utf8" }).trim()).toBe("");
     expect(dateien.filter((f) => f !== NEU && f.endsWith("/MeinZwilling.jsx")).length).toBeGreaterThanOrEqual(1);
     for (const f of dateien.filter((x) => x !== NEU)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      // 22.12 : PlanspielTor.jsx et ZwillingModulBand.jsx portent des compléments nommés de plusieurs lignes (clés AUS) : le fichier SANS eux est le point de départ à l'octet.
+      if (d.trim() && /\/(PlanspielTor|ZwillingModulBand)\.jsx$/.test(f)) {
+        const mb = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
+        expect(vorParcours(f, lies(f)) === execFileSync("git", ["show", `${mb}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }), f).toBe(true); continue;
+      }
+      expect(diffFremd(d, [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

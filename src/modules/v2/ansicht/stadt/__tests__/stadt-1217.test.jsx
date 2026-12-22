@@ -4,6 +4,7 @@
 //  la ville générée intouchée. Données INVENTÉES.
 // ============================================================
 import fs from "node:fs";
+import { vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // les compléments nommés du 22.12 (clés AUS), retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -43,7 +44,7 @@ describe("la couche de la ville", () => {
   });
   it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées pour la ville ; planspiel.gen.js identique", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
-    const jetzt = lies(p).split("\n"), vorher = basisP1(p).split("\n");
+    const jetzt = vorParcours(p, lies(p)).split("\n"), vorher = basisP1(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
     for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête (toutes, la ville et les autres lots)

@@ -53,7 +53,9 @@ describe("fix:planspiel_laufend_null_1219", () => {
 
   it("① source : une seule ligne de la vue complétée (+ son import), l'expression de la prod gardée dedans", () => {
     const alt = execFileSync("git", ["show", `${VUE_BASIS}:${VIEW}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
-    const neu = fs.readFileSync(path.join(WURZEL, VIEW), "utf8").split("\n");
+    // planspiel:gruppen_namen_1222 (ecb3792e597, AUS : gruppenName rend null) : son import et SA ligne, nommés, retirés d'abord ; toute autre ligne de plus reste rouge.
+    const GRUPPEN = ['import { gruppenName } from "../../../../../lib/planspielGruppen1222.js";   ', `  const g = tabelle === ART_TEXT ? gruppenName(k) : null; if (g) return g;   // planspiel:gruppen_namen_1222 (AUS : null)\n`];
+    const neu = GRUPPEN.reduce((t, g) => { expect(t.split(g).length, g).toBe(2); return t.replace(g, ""); }, fs.readFileSync(path.join(WURZEL, VIEW), "utf8")).split("\n");
     expect(neu.length).toBe(alt.length);
     const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a) && !/innenTexteAn|zustandKlar|nichtGelesenKlar|form1220|fixPlanspielInnenTexte1219/.test(a) && !/kastenLinks1220|fixPlanspielInnenLiensKasten1220/.test(a) && !/knopfGrundRest\(!zurueck, "Schon auf der obersten Ebene"\)|fixKnopfGrundRest1220/.test(a));   // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220) : ses 2 lignes (import, title de Zurück), nommées   // P-INNEN-LIENS-KASTEN (n°102, L1) : ses 2 lignes (import, linksVon), nommées   // fusion prod → essai (SELBST 19.12) : les lignes du lot TEXTE de la prod (fix:planspiel_texte_1219, 1693844e41/231b359e5f/156991ab7d), nommées
     expect(geaendert).toHaveLength(1);

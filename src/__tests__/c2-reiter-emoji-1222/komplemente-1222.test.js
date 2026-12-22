@@ -10,6 +10,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // les compléments nommés du 22.12 (clés AUS), retirés avant de comparer
 import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -24,9 +25,9 @@ describe("① les hôtes : compléments retirés = h88", () => {
       expect([...t.matchAll(/\{reiterEmoji\("([^"]*)"\)\}/g)].map((m) => m[1])).toEqual([...h.reiter]);
       const b = basis(p);
       if (b === null) return;   // clone sans h88
-      expect(ohneReiterEmoji(t, p) === b).toBe(true);
+      expect(ohneReiterEmoji(vorParcours(p, t), p) === b).toBe(true);
       expect(ohneReiterEmoji(b, p) === b).toBe(true);   // le fichier d'hier passe tel quel
-      expect(ohneReiterEmoji(t, `/abs/chemin/${p}`) === b).toBe(true);   // chemin absolu
+      expect(ohneReiterEmoji(vorParcours(p, t), `/abs/chemin/${p}`) === b).toBe(true);   // chemin absolu
     });
   }
   it("hors hôte : rien n'est retiré, même un appel", () => {

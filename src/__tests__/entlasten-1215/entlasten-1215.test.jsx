@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -272,7 +273,7 @@ describe("④ les règles du dépôt", () => {
     "src/modules/einsatzsteuerung/components/DispoFalten.jsx": 67, "src/modules/smart/components/Lage.jsx": 600, "src/modules/zwillingRegler/leitstand/Leitstand.jsx": 350,
     "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131, "src/modules/ma-design/MaKopfTor.jsx": 154, "src/modules/zwillingRegler/premium/kachelHf1214.jsx": 112 };
   it("fichiers touchés : nombre de lignes de la base, aucune ligne ajoutée", () => {
-    for (const [f, n] of Object.entries(ZEILEN)) expect(lies(f).split("\n").length - 1, f).toBe(n);
+    for (const [f, n] of Object.entries(ZEILEN)) expect(vorParcours(f, lies(f)).split("\n").length - 1, f).toBe(n);   // les compléments nommés du 22.12 retirés mot pour mot
   });
   it("le neuf : aucun <select>, aucun champ date / time, aucun px hors 1px, aucun #000, aucun « h » pour les heures", () => {
     for (const f of ["src/components/EntlastenFalte.jsx", "src/lib/hotfixEntlasten1215.js"]) {

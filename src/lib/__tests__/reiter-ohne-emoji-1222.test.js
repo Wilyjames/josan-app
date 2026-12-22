@@ -10,6 +10,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // les compléments nommés du 22.12 (clés AUS), retirés avant de comparer
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { schalterLeserSetzen } from "../schalterKarte.js";
@@ -54,7 +55,7 @@ describe("② les sites : l'emoji d'hier, rien d'autre", () => {
       let basis;
       try { basis = execFileSync("git", ["show", `${BASIS}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }); }
       catch { return; }   // clone superficiel sans h88 : la contre-épreuve n'est pas jouable
-      const zurueck = ohneHand(jetzt, f).replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
+      const zurueck = ohneHand(vorParcours(f, jetzt), f).replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
       expect(ohneLesejournal(zurueck, f)).toBe(basis);   // concept:v2_lesejournal_1222 : ses quatre compléments nommés
     });
   }
