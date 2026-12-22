@@ -848,3 +848,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T01:33Z	c2/vitesse-p2-1221	41f04aad5d	COORD2	C2	CONTROLE-OK	20261221950000_autonomie_ohne_deckel_1221.sql,20261222100000_perf_zwilling_satz_1221.sql	fix:planspiel_schirm_deutsch_1221,perf:zwilling_satz_1221	base d42f558fd4 (11 commits)
 2026-12-22T01:57Z	c2/gardes-retrait4-p8-1221	80ca1a8595	COORD2	C2	CONTROLE-OK	-	-	base 042658976e (1 commits)
 2026-12-22T02:14Z	c2/vitesse-p3-1221	4421d5acb9	COORD2	C2	CONTROLE-OK	20261221950000_autonomie_ohne_deckel_1221.sql,20261222110000_perf_netz_wort_memo_1221.sql	perf:netz_wort_memo_1221	base bf11e21aad (2 commits)
+2026-12-22T02:16Z	c2/nicht-gelesen-p2-1221	bc9f9a37ce	COORD2	C2	CONTROLE-OK	-	fix:planspiel_innen_kw_1221,fix:v2_tafel_bestaetigung_lage_1221	base 36289ec230 (5 commits)
