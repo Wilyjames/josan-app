@@ -27,3 +27,20 @@ Un verdict « vu » ne se donne que sur la version de contrôle réunie. Les fic
 4. Zwilling-Steuerung : 532,5 est expliqué par sa période écrite (deux semaines). Reste à rapprocher à la minute : 532,5 = 450 + 82,5, ce qui concorde avec la Lage.
 
 **Pas relevé** : Leitstand, Mein Zwilling, réponses de Josan ; 390 ; autres rôles. **Verdict : pas encore.** À rejouer sur la version de contrôle.
+
+## AU-8.2 · Relecture au moment de l'accord (preuve de K11, auteur du lot : verdict à donner par ABNAHME)
+
+- **Version** c4/ville-fristen-1222, code de d83a54bc553 (h94 @50f7da4be46 fusionné). **Clés** controle/CLES-CONTROLE-H94.tsv, toutes. **Rôle** Geschäftsführung, **1440**, mouvement réduit. **Semaine** inventée KW 52.
+- **Départ** (base relue) : Arvid Brachfeld, 13.12. bis 27.12., « Bett 1 ».
+- **Clics** : Überblick, « Alle … zeigen », ligne du lit d'Arvid, « Bett … verlängern ». Carte ouverte, une autre personne met « Zimmer 9 » en base. Puis « Ja, diesen Schritt übernehmen ».
+
+| Étape | Attendu | Obtenu à l'écran | Base relue après |
+|---|---|---|---|
+| premier Ja | rien ne part, le changement est montré | « Bett: Bett 1 → Zimmer 9 », « braucht neues Ja », « Noch ist nichts passiert » | bis 27.12., Zimmer 9 |
+| « Trotzdem zustimmen », Ja | exécuté une fois | « Erledigt » | bis 31.12., Zimmer 9 |
+| Rückgängig | la fin d'avant, sans écraser le changement de l'autre | « Alles ist zurückgenommen » | bis 27.12., Zimmer 9 |
+| carte rouverte, droit « Unterkunft » retiré en base, Ja | rien ne part, le droit est dit | « kein Recht », « Dein Recht: erlaubt → nicht mehr erlaubt » | bis 27.12., Zimmer 9 |
+
+- Mêmes quatre étapes à **1440 et 390** sur 3d75d0b9631 (h94 d'avant), avec les clés de prod plus la clé de K11 seulement. Même tête, mêmes largeurs : véhicule pris par une autre personne (nouvel accord, autre véhicule choisi, écrit, Rückgängig). Horaire changé pendant un Ersatz : 1440 et 390, sur le code juste avant 3d75d0b9631.
+- **Pas joué** : 390 avec toutes les clés h94 ; véhicule et horaire avec toutes les clés h94.
+- **Durée** : 19 à 22 s entre le Ja et la réponse avec toutes les clés, parce que la ville se redessine à ce moment (voir DEFAUTS-H94, AU-11). Sur ma dernière mesure, la lecture des droits attend ce redessin.
