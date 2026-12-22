@@ -15,7 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 vi.mock("react", async (orig) => (await import("../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement as h } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -125,7 +125,7 @@ describe("RALLUMAGE R0 · moteurs sans écran", () => {
       gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/"));
     } finally { spion.mockRestore(); }
     expect(gelesen.length).toBeGreaterThan(40);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f))).toEqual([]);
     expect(treffer).toEqual([]);
   });
   it("contre-épreuve : le même détecteur voit une copie", () => {

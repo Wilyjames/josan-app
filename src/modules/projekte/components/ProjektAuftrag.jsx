@@ -8,11 +8,11 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { AUFTRAGSARTEN, PRIORITAETEN, NICHT_HINTERLEGT, auftragLesen, auftragSchreiben, auftragDatenAn } from "../auftragDaten1222.js";
+import { AUFTRAGSARTEN, PRIORITAETEN, NICHT_HINTERLEGT, auftragLesen, vertragsdatenSpeichern, auftragDatenAn, darfVertragsdaten } from "../vertragsdaten.js";
 
-export { auftragDatenAn };
+export { auftragDatenAn, darfVertragsdaten };
 
-export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragLesen, schreiben = auftragSchreiben }) {
+export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragLesen, schreiben = null }) {
   const id = projekt && projekt.id != null ? String(projekt.id) : "";
   const [stand, setStand] = useState({ geladen: false, ok: false, wert: null });
   const [meldung, setMeldung] = useState("");
@@ -31,7 +31,7 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
     if (!darf || laeuft || !stand.ok) return;
     setLaeuft(true); setMeldung("");
     try {
-      const r = await schreiben(id, w, aenderung);
+      const r = schreiben ? await schreiben(id, w, aenderung) : await vertragsdatenSpeichern(id, w, aenderung);   // `schreiben` : porte du banc ; appel direct = visible au scan des Abläufe
       if (r && r.ok) { setStand({ geladen: true, ok: true, wert: r.wert }); setMeldung(tt("Gespeichert.")); }
       else setMeldung(tt((r && r.text) || "Nicht gespeichert."));
     } finally { setLaeuft(false); }
@@ -62,7 +62,7 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
                   {knopf(w.prioritaet == null, NICHT_HINTERLEGT, () => setzen({ prioritaet: null }), "pleer", { "data-prio-knopf": "" })}
                 </div>
               )}
-              {!darf && <p className="pa2-hinweis">{tt("Nur wer Projekte bearbeiten darf, stellt Art und Priorität ein.")}</p>}
+              {!darf && <p className="pa2-hinweis">{tt("Art und Priorität stellen Geschäftsführung, Administrator und Projektmanager ein.")}</p>}
             </>
           )}
         {meldung && <p className="pa2-hinweis" role="status">{meldung}</p>}

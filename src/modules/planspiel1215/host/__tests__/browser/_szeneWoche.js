@@ -13,7 +13,6 @@
 // ============================================================
 import path from "node:path";
 import process from "node:process";
-import { paieZaehler } from "../../../../../__tests__/c2-vsk-1219/_paieHorsScene.js";
 
 const WOCHE = "src/lib/woche.js";
 const V = "\0szene-woche";
@@ -42,12 +41,10 @@ export const szeneWoche = {
   resolveId(src, von) { if (!ziel(src, von)) return null; szeneZaehler.ersetzt++; return V; },
   load(id) {
     if (id !== V) return null;
-    const namen = new Set([...(paieZaehler.namen.get(WOCHE) || []), ...Object.keys(SZENE)]);
-    const z = ['const __A = (n) => { const f = function () { throw new Error("banc : appel de paie (src/lib/woche.js · " + n + ")"); }; f.toString = () => ""; f[Symbol.iterator] = function* () {}; return f; };'];
-    for (const n of [...namen].sort()) {
-      const w = SZENE[n] || `__A(${JSON.stringify(n)})`;
-      z.push(n === "default" ? `export default ${w};` : `export const ${n} = ${w};`);
-    }
+    // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée — plus d'attrape : le vrai woche.js est réexporté, seules les deux
+    // fonctions de la scène (semaines déjà déballées) le remplacent. L'import vient de \0szene-woche : resolveId le laisse passer.
+    const z = [`export * from ${JSON.stringify(path.resolve(process.cwd(), WOCHE))};`];
+    for (const [n, w] of Object.entries(SZENE)) z.push(`export const ${n} = ${w};`);
     return { code: z.join("\n"), moduleType: "js" };
   },
 };

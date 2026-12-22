@@ -8,7 +8,7 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; import { ressourcenStil } from "../../lib/ressourcenCss1222.jsx"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js"; import { bereichZahl } from "./modulBereiche.js"; const bandGlieder = (mb) => modulBandGlieder(mb).map((g) => { const zahl = mb.zahlen ? bereichZahl(mb.bereiche, g.view, mb.zahlen, null, mb.da || (() => true)) : 0; return zahl > 0 ? { ...g, zahl } : g; });   // M9 C-3 (03.12) : `zahlen` optionnel du Ressort → pastille ; absent → les Glieder d'hier, à l'octet
 import { hfTexteMelden } from "./hfTexte1214.js";   // hotfix 14.12 : « Std. », « Zwilling-Steuerung », pied du menu
 
@@ -69,7 +69,7 @@ export default function ZentraleBand({ view, nav, go, konto = null, mb = undefin
   if (!z) return null;
   return (
     <section className="zentrale no-print" ref={ueberlauf} data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={!mb && EIGENER_KOPF.includes(view) && !(ENTETE_ALLE_VIEWS.includes(view) && enteteAlleAn()) ? "ja" : undefined} data-einzeln={!mb && z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
-      <div className="zentrale-kopf">
+      {konto ? null : ressourcenStil(view)}<div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true" data-kurz={KURZ[z.id]}><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
           <span className="zentrale-ueber">{tt("Ressort")} · {z.glieder.length} {tt(z.wort || "Module")}</span>

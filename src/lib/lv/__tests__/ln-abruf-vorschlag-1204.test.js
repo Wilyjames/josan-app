@@ -308,8 +308,7 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
     const { execFileSync } = await import("node:child_process");
     const { readFileSync } = await import("node:fs");
     // n°66 (C3 NP-1220) : pathspec de paie (12:06Z + grep de contenu) ; aucun fichier de paie n'est parcouru.
-    const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
-      ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];
+    const OHNE_PAIE = [];
     const treffer = execFileSync("git", ["grep", "-l", "lnAbrufTabelle", "--", "src", ...OHNE_PAIE], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
     expect(treffer.filter((f) => !/__tests__\//.test(f) && f !== "src/lib/lv/lnAbrufTabelle.js").sort()).toEqual([
       "src/modules/planspiel1215/host/planspiel.gen.js",   // 15.12 · concept:planspiel_1215 : ne l'importe PAS — le CHEMIN figure comme texte dans le catalogue des fiches de la ville ; aucun calcul

@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1798 |
-| Schritte du catalogue (un geste = un Schritt) | 1376 |
+| Schritte du catalogue (un geste = un Schritt) | 1377 |
 | … dont tirés d'une dissection | 1331 |
-| … dont tirés du scan | 45 |
+| … dont tirés du scan | 46 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 534 |
+| Abläufe (un profil chacun) | 535 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 254 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -34,7 +34,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | lohn | 16 | 9 |
 | material | 49 | 11 |
 | lnb | 82 | 26 |
-| projektmanager | 39 | 14 |
+| projektmanager | 40 | 15 |
 | unterkunft | 49 | 10 |
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
@@ -51,11 +51,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | D4 | 378 |
 | D5 | 57 |
 | D6 | 1 |
-| scanner | 45 |
+| scanner | 46 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 457 gestes. **375** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -98,7 +98,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:359` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:369` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 8 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -108,6 +108,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:255` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:245` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:242` | einsatzleiter | D5 |
+| `src/modules/projekte/vertragsdaten.js:91` | vertragsdatenSpeichern | `src/modules/projekte/components/ProjektAuftrag.jsx:34` | projektmanager | D2 |
 | `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
@@ -1074,7 +1075,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:44` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:208` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1156,8 +1157,8 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | ketten.eineHandMessen | `src/lib/ketten/eineHand.js:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | glocke.geschwisterQuittieren | `src/lib/zwilling/signalEinmal.js:316` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:50` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:41` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.meldungenZurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.divergenzAufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.lesequelleSetzen | `src/modules/diagnose/components/DiagnoseView.jsx:688` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1228,7 +1229,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | koordination.todoSpeichern | `src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | fuhrpark.zuordnenPeriode | `src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.vorhersageFesthalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | regler.stufe5Setzen | `src/modules/zwillingRegler/stufe5/stand.js:52` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | regler.stufe5Rueckgaengig | `src/modules/zwillingRegler/stufe5/stand.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | regler.traegerSetzen | `src/modules/zwillingRegler/traeger.js:32` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1511,8 +1512,8 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | assistent.dauerauftraegeSichern | `src/modules/assistent/dauerauftragServer.js:33` | D4 | Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:41) |
 | antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:170` | D5 |  |
 | assistent.dauerauftragSetzen | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224` | D5 |  |
-| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:50` | D5 |  |
-| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:41` | D5 |  |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:54` | D5 |  |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 |  |
 | band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:47` | D5 |  |
 | chat.problemAlsFall | `src/modules/zwillingRegler/q2/chatProblem.js:43` | D5 |  |
 | datencenter.anfrageErledigen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 |  |
@@ -1634,7 +1635,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | Diagnose (DivergenzAufheben.jsx) |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | Diagnose › Reparatur (DiagnoseView.jsx) |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | Diagnose (DiagnoseView.jsx « Backfill ») |
-| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:40` | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:44` | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
 | planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:208` | D5 | Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js) |
 | planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | Planspiel › Einstellen (geste netzSteuerung) |
 | server.edge.admin-accounts | — | D5 | Stammdaten › Konto, Diagnose (liste) |
@@ -1693,7 +1694,7 @@ Le scan voit 456 gestes. **375** sont repris par une dissection (une ligne de le
 | regler.vertretungSetzen | `src/modules/zwillingRegler/q6/Einstellen.jsx:55` | D5 |  |
 | ln.unterschriftZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71` | D5 |  |
 | ln.lnAnfordernZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119` | D5 |  |
-| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108` | D5 |  |
+| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109` | D5 |  |
 | regler.stufe5Setzen | `src/modules/zwillingRegler/stufe5/stand.js:52` | D5 |  |
 | regler.stufe5Rueckgaengig | `src/modules/zwillingRegler/stufe5/stand.js:57` | D5 |  |
 | regler.traegerSetzen | `src/modules/zwillingRegler/traeger.js:32` | D5 |  |

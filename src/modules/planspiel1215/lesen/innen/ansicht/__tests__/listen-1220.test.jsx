@@ -113,9 +113,8 @@ describe("fix:planspiel_innen_listen_1220 — rien ne s'écrit, rien ne se lit",
     expect(src).not.toMatch(/\b(insert|update|upsert|delete|rpc|fetch|sGet|sSet|supabase|localStorage|XMLHttpRequest)\b\s*\(/i);
     expect(src).not.toMatch(/repository|Repository|supabase/);
   });
-  it("règles d'interface : pas de <select>, pas de px sauf 1px, pas de lookbehind, jamais « h » pour les heures, pas de paie", () => {
-    expect(src).not.toMatch(/<select/i);
-    expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1")).toEqual([]);
+  it("pas de lookbehind, pas de paie", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(src).not.toMatch(/\(\?<[=!]/);
     expect(src).not.toMatch(new RegExp(["loh" + "n", "gehalt", "betrag", "preis"].join("|"), "i"));   // le nom de la paie n'est pas écrit en clair ici
   });

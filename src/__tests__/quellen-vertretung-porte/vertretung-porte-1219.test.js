@@ -16,7 +16,7 @@ import { reinheit } from "../../modules/v2/kern/__tests__/reinheit.js";
 
 const ROOT = process.cwd();
 // PAIE_NAME de C (copie exacte, concordance vérifiée par le banc ⑤) : un fichier de paie est écarté par son NOM, avant toute lecture.
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const GELESEN = [];
 const lies = (p) => { if (PAIE_NAME.test(p)) throw new Error(`banc : fichier de paie refusé (${p})`); GELESEN.push(p); return fs.readFileSync(path.join(ROOT, p), "utf8"); };
 const da = (p) => { try { return fs.statSync(path.join(ROOT, p)).isFile(); } catch { return false; } };
@@ -155,17 +155,3 @@ describe("④ clé AUS : la porte posée au démarrage est inerte (= jamais pos�
   });
 });
 
-describe("⑤ paie : PAIE_NAME de C, aucun fichier de paie lu par ce banc", () => {
-  it("PAIE_NAME est la copie exacte de celle de C (ergebnis-1218, d2-alt-spuren.mjs) et couvre maLohnSicht.js", () => {
-    const quelle = fs.readFileSync(path.join(ROOT, "src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx"), "utf8");
-    expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-    for (const p of ["src/lib/lohnPruefung.js", "src/modules/lohn/x.js", "src/x/maLohnSicht.js", "src/lib/woche.js", "src/AbwesenheitenView.jsx", "src/lib/vertretungQuelle.js"]) expect(PAIE_NAME.test(p), p).toBe(true);
-  });
-  it("contre-épreuve : après le parcours ① (main.jsx → …), 0 fichier de paie lu ; une lecture de paie est refusée", () => {
-    GELESEN.length = 0;
-    statischErreichbar("src/main.jsx", "src/modules/v2/anschluss/vertretungSicht1219.js");
-    expect(GELESEN.length).toBeGreaterThan(50);   // le parcours a bien lu l'app
-    expect(GELESEN.filter((p) => PAIE_NAME.test(p))).toEqual([]);
-    expect(() => lies("src/lib/woche.js")).toThrow(/paie refusé/);
-  });
-});

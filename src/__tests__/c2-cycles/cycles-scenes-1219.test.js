@@ -41,11 +41,14 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
   "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": "compte 1 (data)",
-  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": "compte 1 (einsatzsteuerung)",
+  // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
+  // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
+  // Rien de nouveau dans le code : ces arêtes existaient, la garde les cachait. Aucun appel au chargement (« laden » vide) ;
+  // ① (l'assembleur) reste vert pour les 5 scènes, donc pas d'init appelé avant sa définition (cas init_logic$17 couvert par ③).
+  "src/lib/planungsAssistent.js|src/modules/abschluss/logic.js|src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/einsatzsteuerung/logic.js|src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js|src/modules/ln/management.js|src/modules/lohn/logic.js|src/modules/lohn/nachweis.js|src/modules/verwaltung/logic.js": "compte 1 (einsatzsteuerung / abwesenheit / antraege / verwaltung / kraftstoff / abschluss / ln) + paie (lohn/logic, lohn/nachweis) — contient le cas init_logic$17",
+  "src/lib/weekEinsaetzeCache.js|src/lib/woche.js": "compte 1 (lib : woche ↔ cache des Einsätze, visible depuis que la paie est lue)",
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": "compte 1 (abwesenheit)",
-  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": "compte 1 (abwesenheit / antraege / verwaltung)",
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": "compte 1 (dispoteam)",
-  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": "compte 1 (kraftstoff) — cas init_logic$17",
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": "compte 1 (v2/anschluss)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
@@ -86,7 +89,7 @@ describe("C2-GARDE-CYCLES · ① paquet de chaque scène : aucun init appelé av
   }, 240000);
 });
 
-describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au chargement (paie : chemins seulement)", () => {
+describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au chargement", () => {
   const b = befund([...GEMEINSAM, ...Object.values(SZENEN).flat()]);
   it("chaque cycle atteint est nommé (propriétaire) ; aucun appel au chargement d'un nom venu du cycle", () => {
     const unbekannt = b.zyklen.map((z) => zyklusName(z.glieder)).filter((n) => !ZYKLEN_BEKANNT[n] && !ORDNER_BEKANNT[n]);
@@ -97,23 +100,20 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
     const jetzt = Object.fromEntries(b.zyklen.map((z) => [zyklusName(z.glieder), z.tueren.length]));
     expect(jetzt).toEqual(PORTES);
   });
-  it("la paie n'est jamais ouverte : ses nœuds sont nommés par leur chemin et n'ont aucune arête sortante", () => {
-    expect(b.paie.length).toBeGreaterThan(0);
-    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/i.test(p), p).toBe(true);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, q11) : « la paie n'est jamais ouverte » retiré — la garde de paie n'existe plus.
+
 });
 
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
   "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": 3,
-  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
+  "src/lib/planungsAssistent.js|src/modules/abschluss/logic.js|src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/einsatzsteuerung/logic.js|src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js|src/modules/ln/management.js|src/modules/lohn/logic.js|src/modules/lohn/nachweis.js|src/modules/verwaltung/logic.js": 12,   // q11 : un seul SCC (voir ZYKLEN_BEKANNT)
+  "src/lib/weekEinsaetzeCache.js|src/lib/woche.js": 2,
   // 3e porte (h80, 8da3dd2eca3 « Planspiel eingestellt paquet 4 », clé planspiel:ablaeufe_takt_1221 AUS) : leserRpc.js → laufTakt1221.js
   // ⇢ lauf.js / ausfuehren.js, par import() DYNAMIQUE dans LADEN(), appelé seulement clé AN — jamais au chargement ; « laden » reste [].
   "src/lib/vernetzung/*": 3,
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
-  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
-  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": 3,
   "src/modules/tagesbericht/*": 2,
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
   "src/modules/zwillingZustand/*": 3,

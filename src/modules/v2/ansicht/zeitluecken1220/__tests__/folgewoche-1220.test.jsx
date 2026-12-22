@@ -21,7 +21,7 @@ import { folgewocheDazu } from "../dazu.js";
 import { FolgewocheAnsicht, FolgewocheHost } from "../Folgewoche.jsx";
 import { folgewocheModell, lesungMerken, letzteLesungen, _folgewocheLeeren, V2_FOLGEWOCHE } from "../folgewoche.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const ECHT = "concept:v2_echte_daten_1217";
 const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
 const JETZT = new Date("2026-12-20T11:00:00Z");   // = 12:00 Berlin
@@ -184,7 +184,7 @@ describe("⑥ graphe d'import : 0 paie, 0 fichier du module v2/vergleich", () =>
       const f = offen.pop();
       if (gesehen.has(f)) continue;
       gesehen.add(f);
-      if (PAIE_NAME.test(rel(f)) || /lohn/i.test(rel(f))) { paie.push(rel(f)); continue; }   // écarté par le NOM, avant toute lecture
+      if (PAIE_NAME.test(rel(f))) { paie.push(rel(f)); continue; }   // écarté par le NOM, avant toute lecture
       const src = fs.readFileSync(f, "utf8");
       for (const m of src.matchAll(/(?:import|export)\s[^"'`;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
         const s = m[1] || m[2];

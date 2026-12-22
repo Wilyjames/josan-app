@@ -11,7 +11,7 @@
 // ============================================================
 import { minutenEinmal, dauer, ueberlappt, stundenText, verdikt, GRUND, schlechtester } from "../kern/index.js";
 import { DOMAENE, liste, unbrauchbar, gemeinsameAbhaengigkeit, engagementsVon, hauptSegment, ungelesen } from "./modell.js";
-import { besteZuteilung, postenVon } from "./ersatz.js";
+import { besteZuteilung, postenVon } from "./ersatz.js"; import { ersatzEchtAn, istEchteWelt } from "./ersatzEcht.js";   // ERSATZ-ECHT (fix:ersatz_echte_personen_1222)
 import { zuteilungKonflikte, berlinTeile } from "../kern/index.js"; import { fragilitaetDoppelAn } from "./doppelSchalter.js";   // FRAGILITAET-DOPPEL (c3, fix:fragilitaet_doppel_1219)
 
 const WT_DOPPEL = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];   // FRAGILITAET-DOPPEL
@@ -44,7 +44,11 @@ function engagementMinuten(welt, engagementId) {
  * @param o.ohne ids retirés ; o.geschuetzt engagements protégés ; o.gruppen covoiturages (voir mobilitaet.js)
  */
 export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } = {}) {
-  const z = liste(plan.zuteilungen);
+  const echt = ersatzEchtAn() && istEchteWelt(welt);   // ERSATZ-ECHT : AUS → la suite est celle d'hier, à l'octet
+  const mitBedarf = echt ? new Set(liste(welt.bedarfe).map((b) => b && b.engagementId)) : null;
+  // ERSATZ-ECHT : une affectation d'une autre semaine (sans besoin lu) occupe sa personne (repos), elle n'est jamais « touchée »
+  const z = echt ? liste(plan.zuteilungen).filter((x) => x && mitBedarf.has(x.engagementId)) : liste(plan.zuteilungen);
+  const sonst = echt ? [...liste(plan.zuteilungen).filter((x) => x && !mitBedarf.has(x.engagementId)), ...liste(plan.belegt)] : [];
   const weg = unbrauchbar(welt.ressourcen, ohne);
   // vague 2 : ce qui partage une dépendance avec le retiré n'est JAMAIS un repli (8.3) — exclu de la recherche, listé à part
   const geteilt = gemeinsameAbhaengigkeit(welt.ressourcen, ohne, weg);
@@ -54,11 +58,12 @@ export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } =
   const betroffenIds = [...new Set([...direkt, ...ueberAbh].map((x) => x.engagementId))].sort();
   const unberuehrt = z.filter((x) => !betroffenIds.includes(x.engagementId));
   // repli : les engagements touchés repartent de zéro (équipe indivisible), le reste du plan est figé
-  let rep = betroffenIds.length ? besteZuteilung(welt, { engagements: betroffenIds, geschuetzt, ohne: ohneAlle, fest: unberuehrt }) : null;
+  let rep = betroffenIds.length ? besteZuteilung(welt, { engagements: betroffenIds, geschuetzt, ohne: ohneAlle, fest: echt ? [...unberuehrt, ...sonst] : unberuehrt,
+    ...(echt ? { halten: z.filter((x) => betroffenIds.includes(x.engagementId)), verloren: z.filter((x) => weg.has(x.ressourceId)) } : {}) }) : null;   // ERSATZ-ECHT : les autres gardent leur poste
   // 1er essai : repli SANS toucher aux autres engagements. 2e essai, si un engagement touché reste ouvert : on rejoue tout
   // le plan (retour sur les choix, 7.6) — le repli exige alors de DÉPLACER des affectations ailleurs (umbau, à confirmer).
   let umbau = [];
-  if (rep && rep.offen.length) {
+  if (rep && rep.offen.length && !echt) {   // ERSATZ-ECHT : sur la semaine réelle, les Schichten confirmées ne bougent pas
     const alle = [...new Set(z.map((x) => x.engagementId))].sort();
     const voll = besteZuteilung(welt, { engagements: alle, geschuetzt, ohne: ohneAlle });
     const andereBleiben = alle.filter((e) => !betroffenIds.includes(e)).every((e) => voll.gedeckt.includes(e));
@@ -114,6 +119,11 @@ export function engagementVerdikt(welt, bedarfe, { gedeckt, rep, e }) {
   }
   const unbest = liste(rep && rep.unbestaetigt).filter((rid) => rep.zuteilungen.some((x) => x.engagementId === e && x.ressourceId === rid));
   if (unbest.length) {
+    if (rep.echt) {   // ERSATZ-ECHT : les réserves en mots, jamais un identifiant
+      const warum = [...new Set(rep.zuteilungen.filter((x) => x.engagementId === e).flatMap((x) => liste(x.vorbehalt)))];
+      return verdikt({ engagementId: e, segment: s, domaene: DOMAENE, zustand: "zu_bestaetigen", quellen,
+        gruende: [{ code: "BESTAETIGUNG_OFFEN", text: `Möglich, aber noch zu bestätigen: ${warum.join(", ")}.`, quelle: "resilienz" }] });
+    }
     return verdikt({ engagementId: e, segment: s, domaene: DOMAENE, zustand: "zu_bestaetigen", quellen,
       gruende: [{ code: "BESTAETIGUNG_OFFEN", text: `Möglich, wenn ${unbest.join(", ")} bestätigt. Bis dahin nicht bereit.`, quelle: "resilienz" }] });
   }

@@ -1,6 +1,6 @@
 # planspiel:konzept_auftrag_daten_1222
 
-**Clé** : `read_from["planspiel:konzept_auftrag_daten_1222"]` = "an". AUS par défaut. Lue par le CLIENT (écrans) **et par le SERVEUR** (`public.konzept_auftrag_daten_an()`, migration `20261222130000_konzept_auftrag_daten_1222.sql`) : AUS → les deux tables ne se lisent ni ne s'écrivent (RLS), la lecture par projet rend un tableau vide, aucun écran ne change.
+**Clé** : `read_from["planspiel:konzept_auftrag_daten_1222"]` = "an". AUS par défaut. Lue par le CLIENT (écrans) **et par le SERVEUR** (`public.konzept_auftrag_daten_an()`, migration `20261222126000_konzept_auftrag_daten_1222.sql`) : AUS → les deux tables ne se lisent ni ne s'écrivent (RLS), la lecture par projet rend un tableau vide, aucun écran ne change.
 Retour : clé absente ou différente de "an" → Projekte, Lage, Pilot et Planspiel d'hier, à l'octet (rendu) ; les valeurs saisies restent en base, invisibles.
 
 **Profil** : saisie Art + priorité : qui a `projekte.write` (Geschäftsführung, Administrator, Projektmanager) ; lecture : `projekte.select`. Stand der Lose : Geschäftsführung et Administrator seulement (Vertretung comprise). Lohn / Projekte « manuell » (plan du pilote) : cette clé n'est pas au plan automatique du pilote.
@@ -13,7 +13,7 @@ Retour : clé absente ou différente de "an" → Projekte, Lage, Pilot et Plansp
 - **Stand d'un Los L0–L7** (17.1 livrable et validation avant d'élargir ; 17.4 « la direction arbitre l'ouverture au lot suivant ») → `offen` · `in_arbeit` · `geliefert` · `geprueft` (validation faite), avec un Nachweis facultatif (sans nom).
 Vide = « nicht hinterlegt » partout : jamais de valeur par défaut, aucune donnée posée par la migration.
 
-**Stockage** : `public.projekt_auftrag` (une ligne par projet, `projekt_kv_id` = l'`id` du projet dans `state:projekte` ; RLS `projekte.select` / `projekte.write` comme les tables `projekt_*` ; classe `betrieb`) ; `public.v2_los_stand` (une ligne par Los ; RLS direction ; classe `system`) ; `public.konzept_auftrag_je_projekt()` (lecture seule : une ligne par projet non archivé de `state:projekte`, ses numéros et ses chantiers, Art et priorité ; sans `projekte.select` : refus 42501, l'écran dit « nicht gelesen »). Qui et quand posés par la base. Inverse : `supabase/rollback/20261222130000_konzept_auftrag_daten_1222_inverse.sql`.
+**Stockage** : `public.projekt_auftrag` (une ligne par projet, `projekt_kv_id` = l'`id` du projet dans `state:projekte` ; RLS `projekte.select` / `projekte.write` comme les tables `projekt_*` ; classe `betrieb`) ; `public.v2_los_stand` (une ligne par Los ; RLS direction ; classe `system`) ; `public.konzept_auftrag_je_projekt()` (lecture seule : une ligne par projet non archivé de `state:projekte`, ses numéros et ses chantiers, Art et priorité ; sans `projekte.select` : refus 42501, l'écran dit « nicht gelesen »). Qui et quand posés par la base. Inverse : `supabase/rollback/20261222126000_konzept_auftrag_daten_1222_inverse.sql`.
 
 **Saisie (là où le concept la place)** :
 - Projekte › détail d'un projet › « AUFTRAG — ART UND VERTRAGSPRIORITÄT » (`projekte/components/ProjektAuftrag.jsx`) : des boutons, jamais de `<select>`.
@@ -31,4 +31,4 @@ Vide = « nicht hinterlegt » partout : jamais de valeur par défaut, aucune don
 Empfehlung: an
 
 **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus. Die Werte selbst setzt das Büro (leer = nicht hinterlegt).
-**Rückweg** : `update public.app_config set value = value - 'planspiel:konzept_auftrag_daten_1222' where key = 'read_from';` (Daten bleiben, unsichtbar) ; Struktur entfernen : `supabase/rollback/20261222130000_konzept_auftrag_daten_1222_inverse.sql`.
+**Rückweg** : `update public.app_config set value = value - 'planspiel:konzept_auftrag_daten_1222' where key = 'read_from';` (Daten bleiben, unsichtbar) ; Struktur entfernen : `supabase/rollback/20261222126000_konzept_auftrag_daten_1222_inverse.sql`.

@@ -21,10 +21,8 @@ import { readFileSync } from "node:fs";
 //  Paie JAMAIS lue (règle C1 07:44Z, I146e 19.12) : PAIE_AUSSCHLUSS dans git ls-files, PAIE_NAME testé AVANT readFileSync.
 //  Listes de C recopiées à l'identique (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15-18) ; PAIE_NAME est aussi
 //  appliqué sans casse, comme le surveillant (paie-garde PAIE_REGEL /i : LohnAusgleichHinweis.jsx…).
-export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+export const PAIE_AUSSCHLUSS = [];
+export const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const istPaie = (f) => PAIE_NAME.test(f) || new RegExp(PAIE_NAME.source, "i").test(f);
 
 /** Les lignes qui lisent `.gemeldet` hors forme admise (commentaires et écritures exclus). */
@@ -104,10 +102,7 @@ describe("436 · « gemeldet » ne fonde aucune indication hors Doppelschicht", 
     expect(treffer("const n = pd.abgerechnet || pd.gemeldet;\nzelle.gemeldet = name;\n// pd.gemeldet\n * pd.gemeldet")).toEqual([]);
     expect(treffer("if (z.gemeldet === name) x();")).toEqual([1]);
   });
-  it("⓪ la paie n'est jamais lue : PAIE_NAME filtre avant la lecture (avec et sans casse)", () => {
-    for (const f of ["src/lib/woche.js", "src/lib/lohn.js", "src/modules/lohn/x.js", "src/components/LohnAusgleichHinweis.jsx", "a/AbwesenheitenView.jsx"]) expect(istPaie(f)).toBe(true);
-    for (const f of ["src/lib/kopieTuer.js", "src/modules/planspiel1215/lesen/innen/wochenplan.js"]) expect(istPaie(f)).toBe(false);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("② src/ ne porte que les lectures nommées ici, au même nombre", () => {
     const spec = ["src/*.js", "src/*.jsx", ...PAIE_AUSSCHLUSS].map((x) => `'${x}'`).join(" ");
     const files = execSync(`git ls-files -- ${spec}`, { encoding: "utf8" }).split("\n")

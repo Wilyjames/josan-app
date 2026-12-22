@@ -149,7 +149,7 @@ describe("0 · l'avant : l'arbre moins la liste fermée", () => {
     for (const rel of LOT) {
       const q = fs.readFileSync(path.join(WURZEL, rel), "utf8");
       for (const b of BLOECKE[rel]) expect(q.split(b.nachher).length - 1, rel).toBe(1);
-      expect(ohneBloecke(q, BLOECKE[rel], rel), rel).not.toMatch(/selbst|SELBST/i);
+      expect(ohneBloecke(q, BLOECKE[rel], rel).replace(/fix:v2_wochenplan_selbst_1221/g, ""), rel).not.toMatch(/selbst|SELBST/i);   // C2 22.12 : le nom de la clé d'un AUTRE lot (C2-WOCHE 3, V2LageVoll.jsx) n'est pas le lot selbst-lesen
     }
   });
   it("contre-épreuve : un bloc DOUBLÉ ou ABSENT → NON PROUVÉ", () => {

@@ -36,7 +36,7 @@ describe("clé AUS = app identique", () => {
         if (p.startsWith(DIR)) continue;
         if (statSync(p).isDirectory()) { if (n !== "node_modules" && n !== "__tests__") lauf(p); continue; }   // DOSSIER (19.12) : les bancs ne sont pas l'app (même règle que dossier/reinheit, validée COORD)
         if (!/\.(jsx?|mjs)$/.test(n)) continue;
-        if (/v2\/resilienz/.test(readFileSync(p, "utf8")) && !p.endsWith("planspiel1215/host/konzeptInverseModell1221.js")) treffer.push(p);   // + C2-PS-KONZEPT-KRISE P3 (21.12, clé planspiel:konzept_inverse_1221 AUS) : 8.3 Einzelpunkte dans le Planspiel
+        if (/v2\/resilienz/.test(readFileSync(p, "utf8")) && !p.endsWith("planspiel1215/host/konzeptInverseModell1221.js") && !p.endsWith("planspiel1215/host/baustelleWeg1222.js")) treffer.push(p);   // + T7 (22.12, clé planspiel:baustelle_weg_1222 AUS)   // + C2-PS-KONZEPT-KRISE P3 (21.12, clé planspiel:konzept_inverse_1221 AUS) : 8.3 Einzelpunkte dans le Planspiel
       }
     };
     lauf(src);

@@ -24,7 +24,8 @@ import STAND from "../rundgang/rundgang.gen.json";
 import { FAELLE_DE, katalogDeutsch } from "../rundgang/faelleDe.js";
 import REF from "../rundgang/referenzen20.gen.json";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
-import GEN from "../../../lesen/pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../../../lesen/katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { RUNDGANG_RECETTE_SCHALTER, rundgangRecetteAn } from "../../schalter.js";
 import { ALLE, SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG } from "../../../../v2/recette/katalog.js";
 import { VERWEIS } from "../../../../v2/recette/beweise.js";
@@ -204,11 +205,10 @@ describe("⑥ profil, interface", () => {
     for (const p of ["chefin", "master"]) expect(r(h(Rundgang, { profil: p }))).toContain('data-anker="planspiel-rundgang-recette"');
     for (const p of ["einsatzleiter", "teamleiter", "lohn", "projektmanager", null]) expect(r(h(Rundgang, { profil: p }))).toBe("");
   });
-  it("aucun <select>, aucun px sauf 1px, aucune coche ✓", () => {
+  it("aucune coche ✓", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     for (const start of ["versuche", "historisch", "faelle", "lieferung", "verweise"]) {
       const html = r(h(Rundgang, { profil: "chefin", start }));
-      expect(html).not.toMatch(/<select/);
-      expect(html.replace(/\b1px\b/g, "")).not.toMatch(/\d\s*px/);
       expect(html).not.toMatch(/✓|✔/);
     }
   });

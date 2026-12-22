@@ -21,7 +21,8 @@ import * as SK from "../../../../../lib/schalterKarte.js";
 import PilotPultPlatz from "../PilotPultPlatz.jsx";
 import { REIHENFOLGE } from "../pilotReihenfolge.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
-import GEN from "../../../lesen/pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../../../lesen/katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { V2_PILOT_PULT_SCHALTER, v2PilotPultAn } from "../../schalter.js";
 import { V2Pilot } from "../../../../v2/ansicht/pilot/V2Pilot.jsx";
 import { appTorSetzen, _appTorLeeren } from "../../../../v2/kern/appTor.js";
@@ -102,10 +103,7 @@ describe("③ AN · §17.1 Reihenfolge L0–L7", () => {
     expect(t).not.toMatch(/✓|✔|erledigt/);
     expect(t).not.toMatch(/\bfertig\b(?! ist, steht hier nicht)/);
   });
-  it("interface : aucun <select>, aucune taille en px sauf 1px", () => {
-    expect(html).not.toMatch(/<select/);
-    expect(html.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("④ AN · §17.3 + §17.4 : BLOQUÉ, « nicht verfügbar »", () => {

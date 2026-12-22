@@ -231,12 +231,11 @@ describe("⑫ la couche (rendu serveur)", () => {
     expect(standText(null)).toBe(TEXT.kein);
     expect(standText({ art: "innen" })).toBeNull();
   });
-  it("la feuille : rem seulement (1px pour les traits), focus visible, tout sous .ps1215 ; aucun <select>", () => {
-    expect([...SCHICHT_CSS.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1")).toEqual([]);
+  it("la feuille : focus visible, tout sous .ps1215", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(SCHICHT_CSS).toMatch(/:focus-visible/);
     const sel = SCHICHT_CSS.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes[^{]*\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, "");
     for (const m of sel.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) for (const x of m[1].split(",")) expect(x.trim()).toMatch(/^\.ps1215 /);
-    expect(html({ start: "kat" })).not.toMatch(/<select/i);
   });
 });
 

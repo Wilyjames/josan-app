@@ -9,7 +9,7 @@ import path from "node:path";
 import { describe, it, expect } from "vitest";
 
 const MIG = path.resolve(__dirname, "../../../../../../supabase/migrations");
-const PAIE_NAME = /lohn/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const namen = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql") && !PAIE_NAME.test(path.join(MIG, f))).sort();
 const definition = (fn) => {
   let letzte = null;

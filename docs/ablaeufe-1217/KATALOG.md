@@ -6,16 +6,16 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 
 | | |
 |---|---|
-| Abläufe roh | 728 (D1 185 · D2 111 · D3 66 · D4 172 · D5 127 · DL 67) |
+| Abläufe roh | 733 (D1 190 · D2 111 · D3 66 · D4 172 · D5 127 · DL 67) |
 | zusammengelegt (Doppel) | 28 |
-| **Abläufe im Katalog** | **700** |
-| Schritte | 1559 |
+| **Abläufe im Katalog** | **705** |
+| Schritte | 1565 |
 | mit Folge-Ablauf | 324 |
-| ohne Folge (Lücke notiert) | 376 |
-| isoliert (weder Folge noch Vorgänger) | 266 |
-| Lücken gesamt | 763 |
+| ohne Folge (Lücke notiert) | 381 |
+| isoliert (weder Folge noch Vorgänger) | 271 |
+| Lücken gesamt | 768 |
 | berühren den Lohn | 72 |
-| Ereignis/Endsignal abgeleitet (D1, D3) | 311 |
+| Ereignis/Endsignal abgeleitet (D1, D3) | 316 |
 | Altkatalog | ersetzt 53 · veraltet 14 (widersprüchlich: 2) |
 
 ## Alte Abläufe: alte ID → neu oder veraltet
@@ -133,7 +133,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `ausschreibung_angebot` — 39 Datei(en)
+### `ausschreibung_angebot` — 41 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -164,6 +164,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -174,6 +175,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ### `eingangsrechnung` — 17 Datei(en)
 
@@ -198,7 +200,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 ### `inventur` — 0 Datei(en)
 
 
-### `jahresabschluss` — 41 Datei(en)
+### `jahresabschluss` — 43 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -231,6 +233,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -241,6 +244,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/demo.js`
 
 ### `projekt_wochenstatus` — 16 Datei(en)
@@ -299,7 +303,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `rechnung_verfolgung` — 40 Datei(en)
+### `rechnung_verfolgung` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -331,6 +335,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -341,8 +346,9 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
-### `steuer_finanzamt` — 40 Datei(en)
+### `steuer_finanzamt` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -374,6 +380,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -384,6 +391,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ### `storno_ausgangsrechnung` — 18 Datei(en)
 
@@ -451,7 +459,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 40 Datei(en)
+### `ust_bwa` — 42 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -483,6 +491,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
 - `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
+- `supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -493,6 +502,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
+- `supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql`
 
 ## Gesten ohne Ablauf (meist Einstellungen → Regler, B4)
 
@@ -532,7 +542,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 
 ## Abläufe
 
-### D1 (171)
+### D1 (176)
 
 | ID | Ablauf | Ereignis | Schritte | Endsignal | Folge | Lücke |
 |---|---|---|---|---|---|---|
@@ -555,6 +565,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `D1.app.baustelleLoeschen` | Baustelle / Zeile löschen | eingabe: clic · « 🗑 Zeile » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) —… <sub>src/legacy/App.jsx:8699</sub> | app.baustellenZeileLoeschen (einsatzleiter) | notification baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter <sub>src/legacy/App.jsx:8716</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.app.baustellenAdressen` | Baustellen-Adressen für die km-Berechnung pflegen | eingabe: saisie · « Baustellen-Adresse / Ort » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Baustelle… <sub>src/legacy/App.jsx:8775</sub> | app.baustellenAdresseSetzen (teamleiter) | écriture du dernier geste : repository:planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan) (aucun … <sub>src/legacy/App.jsx:8775</sub> | `D1.app.kraftstoffAuswertung` | — |
 | `D1.app.bestaetigungRuecknahme` | Bestätigung zurücknehmen (Woche oder Tag) | eingabe: clic · « ↩ zurücknehmen » — WhatsAppExport (src/legacy/App.jsx:13104) <sub>src/legacy/App.jsx:12825</sub> | app.waBestaetigungZuruecknehmen (einsatzleiter) | verlauf bestaetigung_zurueckgenommen (spure, avec motif) <sub>src/modules/bestaetigung/repository.js:473</sub> | `D1.ma.wocheBestaetigen` | — |
+| `D1.app.demoLadenModule` | Demo laden — Module säen | signal: geste:app.demo.laden · « OK, Demo laden » — Login / écran « Noch keine Daten » — useDemo (App.jsx:2974) <sub>src/legacy/App.jsx:3001</sub> | app.demoLadenModule (master) | écriture du dernier geste : repository:seedeDemoSakraKanal/seedeDemoChat/seedeDemoAnschlaege/seedeDemoDateien/seedeDemo… <sub>src/legacy/App.jsx:3001</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.app.einsatzplanungEntfernen` | Gesamte Einsatzplanung entfernen | eingabe: clic · « 🗑 Einsatzplanung entfernen » — Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:777 <sub>src/legacy/App.jsx:2949</sub> | app.einsatzplanungEntfernen (einsatzleiter) | écriture du dernier geste : repository:baustelleSidecarsLoeschen (src/lib/baustelleCascade.js:1109 — Material/QR, Rückg… <sub>src/legacy/App.jsx:2949</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.app.erloesZuordnen` | Erlös einer Baustelle zuordnen | eingabe: saisie · « Rechnungs-Nr. (Kasten) » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (vi… <sub>src/legacy/App.jsx:17349</sub> | app.rechnungsNrAmKastenSetzen (chefin) → app.rechnungsVorschlagUebernehmen (chefin) → app.leistungszeitraumSetzen (chefin) → app.leistungszeitraumZuruecksetzen (chefin) | écriture du dernier geste : kv:state:finanzen (regZeit) (aucun signal hors écran) <sub>src/legacy/App.jsx:17470</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.app.ersatzKette` | Ersatz über die Ersatzkette einplanen | signal: geste:ketten.ersatzBestaetigen — PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/componen… <sub>src/legacy/App.jsx:12232</sub> | app.ersatzSchichtUebernehmen (einsatzleiter) | écriture du dernier geste : repository:updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen) (aucun si… <sub>src/legacy/App.jsx:12232</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
@@ -627,11 +638,13 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `D1.bestaetigung.abwesenheitKonflikt` | Abwesenheit kollidiert mit bestätigter Zuweisung | system: chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part) <sub>src/modules/bestaetigung/repository.js:1054</sub> | bestaetigung.abwesenheitAbgleichen (einsatzleiter) → bestaetigung.planungsfallErledigen (einsatzleiter) | verlauf planungs_fall_entschieden <sub>src/modules/bestaetigung/repository.js:967</sub> | `D1.bestaetigung.maAntwortet` | — |
 | `D1.bestaetigung.einsatzleitungNimmtAuf` | Antwort per WhatsApp/Telefon erfassen, validieren, ggf. zurücknehmen | eingabe: clic · « Rückmeldung erfassen → ✓ Ganze Woche bestätigt \| ✕ Ganze Woche abgelehnt \| ✓ \| ✕ » — UnbestaetigtBoard « Wer h… <sub>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:421</sub> | bestaetigung.rueckmeldungErfassen (einsatzleiter) → bestaetigung.rueckmeldungValidieren (einsatzleiter) → bestaetigung.rueckmeldungZuruecknehmen (einsatzleiter) | verlauf whatsapp_rueckmeldung_zurueckgenommen (Grund) <sub>src/modules/bestaetigung/repository.js:824</sub> | `D1.bestaetigung.maAntwortet`, `D1.durchfuehrung.feststellen` | — |
 | `D1.bestaetigung.erinnern` | Unbestätigte erinnern | eingabe: clic · « Alle erinnern » — UnbestaetigtBoard src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:585 <sub>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:344</sub> | bestaetigung.alleErinnern (einsatzleiter) | nachricht Mitteilung in der App (planErinnerung) an jeden erreichbaren MA <sub>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345</sub> | `D1.bestaetigung.maAntwortet` | — |
+| `D1.bestaetigung.erinnerungMitteilungenAblegen` | Erinnerungs-Mitteilungen ablegen (Glocke-Variante) | eingabe: clic · « Alle erinnern » — Bestätigungen (board Unbestätigt) <sub>src/modules/bestaetigung/erinnernGlocke.js:37</sub> | bestaetigung.erinnerungMitteilungenAblegen (einsatzleiter) | écriture du dernier geste : setter persistant setMsgs (Mitteilungen de relance, liste fraîche):setter persistant setMsg… <sub>src/modules/bestaetigung/erinnernGlocke.js:37</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.bestaetigung.istzeitNachholen` 💶 | Bestätigung über die Istzeit nachholen | signal: geste:zeitbefund.istSchritteNachholen — Zeitbefund / Ist-Schritte (src/modules/zeitbefund/istSchritte.js:53) — hors part <sub>src/modules/bestaetigung/istzeitTor.js:25</sub> | bestaetigung.istzeitNachholen (lohn) | verlauf schicht_bestaetigt stellvertretend <sub>src/modules/bestaetigung/repository.js:228</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.bestaetigung.maAntwortet` | Mitarbeiter beantwortet seine Schichten | eingabe: clic · « ✓ Bestätigen \| ✓ Neu bestätigen \| ⏳ Noch unsicher \| ✕ Ablehnen » — SchichtBestaetigung (Schichtkarte, MA-App) … <sub>src/modules/bestaetigung/hooks.js:108</sub> | bestaetigung.schichtBeantworten (mitarbeiter) | cloche zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant <sub>src/modules/bestaetigung/repository.js:408</sub> | `D1.bestaetigung.einsatzleitungNimmtAuf`, `D1.bestaetigung.ablehnungKorrigieren`, `D1.durchfuehrung.feststellen` | — |
 | `D1.bestaetigung.planUmbau` | Bestätigungen folgen dem Umbau des Plans | signal: geste:app.kastenDuplizieren — Wochenplan Dispo (dupB) src/legacy/App.jsx:8568 — hors part <sub>src/modules/bestaetigung/repository.js:560</sub> | bestaetigung.bloeckeVerschieben (einsatzleiter) | verlauf bestaetigungen_verschoben <sub>src/modules/bestaetigung/repository.js:563</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.bestaetigung.umbenennen` | Bestätigungen beim Umbenennen mitnehmen | signal: geste:app.mitarbeiterUmbenennen — Stammdaten › Mitarbeiter umbenennen (hôte src/legacy/App.jsx:3050) — hors part <sub>src/modules/bestaetigung/namenUmhaengen.js:49</sub> | bestaetigung.namenUmhaengen (verwaltung) | verlauf bestaetigungen_umbenannt <sub>src/modules/bestaetigung/namenUmhaengen.js:59</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
-| `D1.bestaetigung.wocheBestaetigen` | Wochenplan als Ganzes bestätigen | eingabe: clic · « ✓✓ Ganze Woche bestätigen » — GanzeWocheLeiste (MA-Plan) src/modules/bestaetigung/components/GanzeWocheLeiste.… <sub>src/modules/bestaetigung/hooks.js:162</sub> | bestaetigung.wocheBestaetigen (mitarbeiter) | cloche zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung <sub>src/modules/bestaetigung/repository.js:443</sub> | `D1.durchfuehrung.feststellen` | — |
+| `D1.bestaetigung.wocheBestaetigen` | Wochenplan als Ganzes bestätigen | eingabe: clic · « ✓✓ Ganze Woche bestätigen » — GanzeWocheLeiste (MA-Plan) src/modules/bestaetigung/components/GanzeWocheLeiste.… <sub>src/modules/bestaetigung/hooks.js:162</sub> | bestaetigung.wocheBestaetigen (mitarbeiter) → bestaetigung.wochenprojektionNachWoche (mitarbeiter) | écriture du dernier geste : kv:state:conf (projection v1 via onLegacy après Ganze Woche) (aucun signal hors écran) <sub>src/modules/bestaetigung/hooks.js:153</sub> | `D1.durchfuehrung.feststellen` | — |
+| `D1.bestaetigung.wochenprojektionSetzen` | Wochen-Projektion (v1) nach Antwort setzen oder entfernen | signal: geste:bestaetigung.schichtBestaetigen · « Bestätigen » — Plan du Mitarbeiter (carte Schicht) <sub>src/modules/bestaetigung/hooks.js:117</sub> | bestaetigung.wochenprojektionSetzen (mitarbeiter) | écriture du dernier geste : kv:state:conf (projection v1 via onLegacy → setConf de l'hôte) (aucun signal hors écran) <sub>src/modules/bestaetigung/hooks.js:117</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.bestaetigung.wocheZuruecknehmen` | Wochenbestätigung zurücknehmen | signal: geste:app.bestaetigungZuruecknehmen — Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12825 — hors part <sub>src/modules/bestaetigung/repository.js:471</sub> | bestaetigung.wocheZuruecknehmen (einsatzleiter) | verlauf bestaetigung_zurueckgenommen (Grund) <sub>src/modules/bestaetigung/repository.js:473</sub> | `D1.bestaetigung.maAntwortet` | — |
 | `D1.dispoteam.alleMitarbeiter` | Fil « Alle Mitarbeiter » | system: chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:7… <sub>src/modules/dispoteam/komm/KommTeam.jsx:804</sub> | dispoteam.alleGelesen (einsatzleiter) → dispoteam.alleSenden (einsatzleiter) → dispoteam.alleGratulieren (einsatzleiter) → dispoteam.alleReagieren (einsatzleiter) → dispoteam.alleErledigt (einsatzleiter) → dispoteam.alleNachrichtLoeschen (einsatzleiter) | écriture du dernier geste : rpc:team_alle_zurueckziehen (teamServer.alleZurueckziehen) (aucun signal hors écran) <sub>src/modules/dispoteam/komm/KommTeam.jsx:895</sub> | `D4.chat.alleModeration` | — |
 | `D1.dispoteam.anfragen` | Anfragen, Anforderungen und Aufgaben aus Team | eingabe: clic · « Archivieren » — Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49 <sub>src/modules/dispoteam/komm/KommTeam.jsx:1120</sub> | dispoteam.postfachArchivieren (einsatzleiter) → dispoteam.anforderungenErinnern (einsatzleiter) → dispoteam.aufgabeUebernehmen (einsatzleiter) | écriture du dernier geste : repository:koordinationRepository.todoSpeichern (useMeineTodos.todoSpeichern) (aucun signal… <sub>src/modules/dispoteam/komm/KommRubriken.jsx:145</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
@@ -707,6 +720,8 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `D1.maTeamB2.gruppe` | In der Gruppe lesen, bestätigen, schreiben | eingabe: clic · « Gelesen & verstanden » — Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56 <sub>src/modules/maTeamB2/useMaGruppe.js:24</sub> | maTeamB2.unterweisungBestaetigen (mitarbeiter) → maTeamB2.gruppeNachrichtSenden (mitarbeiter) | nachricht message dans le groupe <sub>src/modules/maTeamB2/useMaGruppe.js:57</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `D1.maTeamB2.sakraKanal` | Im Sakra-Kanal schreiben | eingabe: clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:20 <sub>src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119</sub> | maTeamB2.sakraKanalSenden (mitarbeiter) | nachricht message au canal Sakra / LN-Management <sub>src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119</sub> | — | aucune suite lancée par le code dans le catalogue ; la dissection nomme : D1.ln.sakraKanalAntworten |
 | `D1.maTeamB2.schwarzesBrett` | Aushänge lesen und bestätigen | eingabe: clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38 <sub>src/modules/maTeamB2/MaTeamUnterSchirm.jsx:142</sub> | maTeamB2.aushangBestaetigen (mitarbeiter) → maTeamB2.aushangBestaetigungZuruecknehmen (mitarbeiter) | écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran) <sub>src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
+| `D1.projekte.planLvGlockeSenden` | Geplante Stunden gegen Rest-LV an den Projektmanager melden | eingabe: evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan send… <sub>src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153</sub> | projekte.planLvGlockeSenden (einsatzleiter) | écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/module… <sub>src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
+| `D1.stammdaten.wochenkontingentSetzen` | Wochenkontingent ohne Vertrag erfassen | eingabe: saisie — Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNac… <sub>src/legacy/App.jsx:6019</sub> | stammdaten.wochenkontingentSetzen (einsatzleiter) | écriture du dernier geste : kv:state:stammdaten (mitarbeiter[].planKontingentH via props.mutiereStammdaten, repli inlin… <sub>src/legacy/App.jsx:6019</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 
 ### D2 (107)
 

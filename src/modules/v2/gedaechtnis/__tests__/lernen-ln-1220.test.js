@@ -46,8 +46,7 @@ describe("① clé AUS : « nicht gelesen », rien n'est touché, à l'octet", (
     expect(lernenLn({ ln: LN })).toEqual({ gelesen: false, text: NICHT_GELESEN, schreibt: false });
   });
   it("aucun fichier de l'app (hors bancs) n'importe le module ni ne nomme la clé — git grep avec la pathspec de paie", () => {
-    const P = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
-      ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];
+    const P = [];
     let aus = "";
     try { aus = execFileSync("git", ["grep", "-lE", "lernenLn1220|v2_lernen_ln_1220", "--", "src", ...P], { encoding: "utf8" }); } catch (e) { aus = e.stdout || ""; }
     const app = aus.split("\n").filter(Boolean).filter((f) => !/__tests__|\.test\./.test(f));

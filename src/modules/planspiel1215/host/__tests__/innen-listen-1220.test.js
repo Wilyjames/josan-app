@@ -110,10 +110,9 @@ describe("③ aucune écriture", () => {
     expect(src).not.toMatch(new RegExp(["loh" + "n", "gehalt", "betrag", "preis"].join("|"), "i"));
     expect(Object.keys(LISTEN_PLAN.mitarbeiter)).toEqual(["unterkunft", "fahrgemeinschaft"]);
   });
-  it("règles d'interface : pas de <select>, pas de px, pas de lookbehind", () => {
-    expect(src).not.toMatch(/<select/i);
+  it("pas de lookbehind", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(src).not.toMatch(/\(\?<[=!]/);
-    expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1")).toEqual([]);
   });
 });
 

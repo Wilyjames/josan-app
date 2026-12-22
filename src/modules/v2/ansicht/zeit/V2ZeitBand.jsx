@@ -25,7 +25,7 @@ import { MS_JE_MINUTE } from "../../kern/zeit.js";
 import { NICHT_GEMESSEN, NICHT_GELESEN } from "../../l0/messung.js";
 import { zeitGenauAn, bezugsLeiste, planStaende, vierDaten, prognoseGerecht } from "../../zeit/genau.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
+import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js"; import { faktenEchtAn, FAKTEN_ECHT_TEXT } from "./faktenEcht1221.js";   // fix:v2_zeit_fakten_echt_1221 (AUS : rien)
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";   import { varianteDazu } from "../zeitluecken1220/dazu.js";   // varianteDazu : lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
 import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu, vierDatenDazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
@@ -95,7 +95,7 @@ export function zeitModell({ jetzt, sicht = "jetzt", kopie = true } = {}) {
 }
 
 /** La vue (pure pour les tests : tout arrive par props). */
-export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt = false }) {
+export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt = false, faktenEcht = false }) {
   const [sicht, setSicht] = useState(startSicht);
   const m = useMemo(() => zeitModell({ jetzt, sicht, kopie }), [jetzt, sicht, kopie]);
   const sm = useMemo(() => (schnitt ? schnittModell({ jetzt, bezug: jetzt + (SICHTEN.find((x) => x.key === m.sicht) || SICHTEN[1]).d, kopie }) : null), [schnitt, jetzt, m.sicht, kopie]);
@@ -127,7 +127,7 @@ export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt
               <b>{tt(f.titel)}</b> <span className="v2e-leise">· {tt(f.wert)}</span>
               <div className="v2z-dl">{f.daten.map((d) => <p key={d.art} data-art={d.art} data-gelesen={d.minute == null ? "nein" : "ja"}>{tt(d.text)}</p>)}</div>
             </div>
-          )) : <p className="v2e-leise" data-v2z-leer="fakten">{tt("Fakten")}: {tt(NICHT_GELESEN)}</p>}
+          )) : faktenEcht && !kopie ? <p className="v2e-leise" data-v2z-leer="fakten" data-v2z-fakten-echt="">{tt(FAKTEN_ECHT_TEXT)}</p> : <p className="v2e-leise" data-v2z-leer="fakten">{tt("Fakten")}: {tt(NICHT_GELESEN)}</p>}
         </div>
         <div data-v2z-prognose="">
           <p className="v2e-ueber">{tt("Prognose gegen Ist · jedes Ziel zu seinem Stichtag, nie addiert")}</p>
@@ -185,5 +185,5 @@ export function v2ZeitDazu(el) {
   if (!v2ZeitAn()) return el;
   const echt = v2EchteDatenAn();
   const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? varianteDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{echt ? vierDatenDazu() : null}{el}</>;
+  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} {...(echt && faktenEchtAn() ? { faktenEcht: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? varianteDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{echt ? vierDatenDazu() : null}{el}</>;
 }

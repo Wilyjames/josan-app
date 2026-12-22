@@ -27,7 +27,7 @@ import PilotPult from "../../modules/planspiel1215/host/pupitre/PilotPult.jsx";
 import { losStandTexte, losStandText, losStandLesen, HINWEIS_AN } from "../../modules/planspiel1215/host/pupitre/losStandLesen1222.js";
 import { losStandDazu, LosStandKarte, losKarte, standText, LOSE } from "../../modules/v2/ansicht/pilot/losStand1222.jsx";
 import ProjektAuftrag from "../../modules/projekte/components/ProjektAuftrag.jsx";
-import { zeileZumSchreiben, auftragAusZeile, refusText, auftragLesen, auftragSchreiben, auftragClientSetzen, artText, prioritaetText } from "../../modules/projekte/auftragDaten1222.js";
+import { zeileZumSchreiben, auftragAusZeile, refusText, auftragLesen, vertragsdatenSpeichern, auftragClientSetzen, artText, prioritaetText } from "../../modules/projekte/vertragsdaten.js";
 
 const K = "planspiel:konzept_auftrag_daten_1222";
 const FF = "concept:v2_fuenf_fragen_1220";
@@ -205,11 +205,11 @@ describe("⑤ Projekte : Art et priorité d'un projet", () => {
     }) });
     auftragClientSetzen(fake({ data: null, error: null }));
     expect(await auftragLesen("probe-a")).toEqual({ ok: true, wert: auftragAusZeile(null) });
-    expect(await auftragSchreiben("probe-a", auftragAusZeile(null), { art: "angefragt" })).toEqual({ ok: true, wert: auftragAusZeile({ auftragsart: "angefragt" }) });
+    expect(await vertragsdatenSpeichern("probe-a", auftragAusZeile(null), { art: "angefragt" })).toEqual({ ok: true, wert: auftragAusZeile({ auftragsart: "angefragt" }) });
     expect(ecrit).toEqual([{ t: "projekt_auftrag", z: { projekt_kv_id: "probe-a", auftragsart: "angefragt", vertragsprioritaet: null }, o: { onConflict: "projekt_kv_id" } }]);
     auftragClientSetzen(fake({ data: null, error: { code: "42501" } }));
     expect((await auftragLesen("probe-a")).ok).toBe(false);
     auftragClientSetzen({ from: () => ({ upsert: async () => ({ error: { code: "42501" } }) }) });
-    expect(await auftragSchreiben("probe-a", null, { art: "fest" })).toEqual({ ok: false, text: refusText({ code: "42501" }) });
+    expect(await vertragsdatenSpeichern("probe-a", null, { art: "fest" })).toEqual({ ok: false, text: refusText({ code: "42501" }) });
   });
 });

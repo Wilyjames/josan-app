@@ -21,7 +21,7 @@ const dossier = (stand) => ({ baustelleKey: "bst-erfunden", zeitraumBestaetigt: 
 
 describe("zq02 · ln:postfach_tafel a des lecteurs vivants", () => {
   it("lnPostfachTafelAn est appelée hors bancs (postfach.js : naechsteAktion et deckungsStandVon)", () => {
-    const l = execFileSync("git", ["grep", "-n", "lnPostfachTafelAn()", "--", "src", ":!src/__tests__", ":!**/__tests__/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { encoding: "utf8" }).trim().split("\n");   // K-TOUT-36 (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d), arguments sans shell
+    const l = execFileSync("git", ["grep", "-n", "lnPostfachTafelAn()", "--", "src", ":!src/__tests__", ":!**/__tests__/**"], { encoding: "utf8" }).trim().split("\n");   // K-TOUT-36 (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d), arguments sans shell
     expect(l.length).toBeGreaterThanOrEqual(3);
     expect(l.every((z) => z.startsWith("src/modules/ln/postfach.js:"))).toBe(true);
   });

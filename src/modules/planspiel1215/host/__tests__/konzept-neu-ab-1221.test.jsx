@@ -47,12 +47,12 @@ describe("② AUS à l'octet · AN : la partie 8", () => {
     expect(renderToStaticMarkup(<KonzeptKrise stand={null} heute="2026-12-14" rolle="chefin" />)).toBe(ohne);
     expect(ohne).not.toContain("data-neu-ab-1221");
   });
-  it("AN : la partie 8 avec son geste ; rien chargé avant le geste ; aucun <select>", () => {
+  it("AN : la partie 8 avec son geste ; rien chargé avant le geste", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     SK.schalterLeserSetzen(() => ({ [KONZEPT_KRISE_SCHALTER]: "an", [NEU_AB_SCHALTER]: "an" }));
     const h = renderToStaticMarkup(<KonzeptKrise stand={null} heute="2026-12-14" rolle="chefin" />);
     expect(h).toContain("8 · Neuer Auftrag: Variante A und B");
     expect(h).toContain('data-geste="neu-ab"');
-    expect(h).not.toMatch(/<select/);
     let n = 0;
     renderToStaticMarkup(<NeuAB laden={() => { n += 1; return Promise.resolve([]); }} />);
     expect(n).toBe(0);

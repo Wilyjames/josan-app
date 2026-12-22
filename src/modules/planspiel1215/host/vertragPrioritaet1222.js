@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — LA LIGNE « Vertragspriorität » DE LA FICHE (ficheVertrag1221.js)
 //  LIT ENFIN LE CONTRAT CLIENT. Concept V2 5.1 / 7.6 (priorité contractuelle). Source : la RPC
-//  public.konzept_auftrag_je_projekt() (migration 20261222130000) : une ligne par projet non archivé de state:projekte,
+//  public.konzept_auftrag_je_projekt() (migration 20261222126000) : une ligne par projet non archivé de state:projekte,
 //  avec la priorité saisie dans l'écran Projekte (table projekt_auftrag).
 //  Clé planspiel:konzept_auftrag_daten_1222, livrée AUS : la fiche garde PRIORITAET_TEXT d'hier, rien n'est lu.
 //  En MOTS seulement (la fiche ne porte aucun chiffre) : pour tous les projets / une partie / aucun ; refus → « nicht gelesen ».

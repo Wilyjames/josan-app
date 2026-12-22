@@ -30,8 +30,8 @@ describe("fix:planspiel_innen_form_1219", () => {
     expect(mit).toContain(".pi-innen .pi-zeile>:is(.pi-t,.pi-k){display:inline-block");
   });
 
-  it("les règles : pas de px sauf 1px, police ≥ .75rem", () => {
-    expect(INNEN_FORM_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d px|\dpx/);
+  it("les règles : police ≥ .75rem", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(INNEN_FORM_CSS).toContain("max(var(--fs-md,.8125rem),.75rem)");
   });
 });

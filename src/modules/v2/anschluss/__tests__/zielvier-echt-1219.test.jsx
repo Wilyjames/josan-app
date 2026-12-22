@@ -24,7 +24,7 @@ const ALLE_V2 = (() => {
   const aus = new Set();
   // Paie intouchable : le chemin est testé AVANT toute lecture (PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs) ;
   // rien dont le chemin contient « lohn » (dossier ou fichier, toute casse) n'est parcouru ni lu. Un fichier de paie n'est donc jamais ouvert par ce banc.
-  const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+  const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
   const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const rel = path.relative(WURZEL, p).split(path.sep).join("/");
     if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && !/lohn/i.test(rel)) geh(p); }
     else if (/\.(js|jsx)$/.test(n) && !PAIE_NAME.test(rel) && !/lohn/i.test(rel)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };

@@ -135,11 +135,11 @@ describe("⑥ ⑦ la ville et la source", () => {
     const gen = lies("src/modules/planspiel1215/host/planspiel.gen.js");
     expect(gen).toContain("A0.wennSim"); expect(gen).toContain("window.PL_APP.wennSim");
   });
-  it("aucun <select>, aucun px sauf 1px, aucun supabase, aucun lookbehind", () => {
+  it("aucun supabase, aucun lookbehind", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     for (const f of ["src/modules/planspiel1215/host/wennSimulation1221.js", "src/modules/planspiel1215/host/WennSimulation1221.jsx"]) {
       const s = lies(f);
-      expect(s, f).not.toMatch(/<select/); expect(s, f).not.toMatch(/supabase/i); expect(s, f).not.toMatch(/\(\?<[=!]/);
-      expect((s.match(/\b(?!1px)\d+px\b/g) || []), f).toEqual([]);
+ expect(s, f).not.toMatch(/supabase/i); expect(s, f).not.toMatch(/\(\?<[=!]/);
     }
     expect(lies("src/modules/planspiel1215/host/wennSimulation1221.js")).not.toMatch(/from "[^"]*\/v2\//);
   });

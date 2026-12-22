@@ -62,7 +62,7 @@ describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
 });
 
 // K-TROUS-FILS : git grep avec la pathspec COMPLÈTE de paie (positif « src » de 1er niveau : les exclusions tiennent).
-const PAIE_PATHSPEC = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];
+const PAIE_PATHSPEC = [];
 describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   const RACINE = process.cwd();
   it("stufe.js n'importe rien (ni I/O, ni horloge)", () => {

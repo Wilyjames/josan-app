@@ -7,13 +7,14 @@
 //     « Wirtschaftliches Ergebnis » restent offen (pas de méthode d'estimation documentée, concept 15.1).
 //   ② Wochenkette : les lignes zwilling_kette_woche (zwilling_kette_woche_lesen : montag, glied, stunden — des agrégats,
 //     aucun nom, aucune paie) dans wochenLauf, et l'hypothèse de décalage calculée à part.
-//   ③ Lektion : aucun lecteur réel des transports → « nicht gelesen » (inchangé).
+//   ③ Lektion : sous concept:v2_nachtabfahrt_echt_1222, les vrais trajets (gedaechtnis/nachtAbfahrtEcht1222.js) ; AUS : « nicht gelesen ».
 //  Une source non lue reste « nicht gelesen », jamais 0. PUR : moteurs V2 seulement.
 // ============================================================
 import { STUFEN } from "../../gedaechtnis/beweis.js";
 import { wochenLauf, versatzHypothese } from "../../gedaechtnis/wochenLauf.js";
 import { reihenAusHistorie } from "../../gedaechtnis/wochen.js";
 import { nachtAbfahrtLektion, lastKontrolle, KEINE_KONTROLLGRUPPE } from "../../gedaechtnis/lektionPruefung.js"; import { kanalSicht, v2SichtKanalAn } from "../../propagation/kanal1220.js";   // concept:v2_sicht_kanal_1220 (feuille pure)
+import { nachtAbfahrtEcht } from "../../gedaechtnis/nachtAbfahrtEcht1222.js"; import { v2NachtabfahrtEchtAn } from "./schalter.js"; import { appTorTeil } from "../../kern/appTor.js";   // concept 15.2 : concept:v2_nachtabfahrt_echt_1222 (AUS : rien lu, la fiche d'avant)
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -47,19 +48,22 @@ export function ketteZeilen(antwort) {
 }
 
 /** Le contenu de l'écran à partir de ce qui a été lu : { dossiers, je, kette } (null = non lu). */
-export function ergebnisEchtInhalt({ dossiers = null, je = null, kette = null } = {}) {
+export function ergebnisEchtInhalt({ dossiers = null, je = null, kette = null, nacht = null } = {}, { jetzt = Math.floor(Date.now() / 60000) } = {}) {
   const zeilen = Array.isArray(kette) ? kette : null;
   return {
     echt: true, stufen: STUFEN,
     beweis: speicherBeweis(dossiers, je),
     kette: wochenLauf({ zeilen }),
     versatz: zeilen && zeilen.length ? versatzHypothese(reihenAusHistorie(zeilen), 3, { wochen: 1 }) : null,
-    lektion: nachtAbfahrtLektion(null), last: lastKontrolle({}), regel: KEINE_KONTROLLGRUPPE,
+    ...(v2NachtabfahrtEchtAn() ? nachtAbfahrtEcht(nacht || {}, jetzt) : { lektion: nachtAbfahrtLektion(null), last: lastKontrolle({}) }), regel: KEINE_KONTROLLGRUPPE,
   };
 }
 
+/** Les trajets et leur Verlauf, par la porte de l'app (src/lib/v2Zufuhr.js, hors V2) ; porte vide ou échec → null (« nicht gelesen »). */
+const nachtLesen = async () => { const f = appTorTeil("v2Zufuhr"); const m = typeof f === "function" ? await f() : null; return m && typeof m.v2NachtfahrtenLaden === "function" ? m.v2NachtfahrtenLaden() : null; };
+
 /** Les lectures (rpc et lecteurs injectables) → { dossiers, je, kette }, chaque source null si elle n'a pas été lue. */
-export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte = undefined, leser = null } = {}) {   // concept:v2_sicht_kanal_1220 : `leser` (bancs) ; sinon le lecteur V2 de la session, chargé seulement clé AN
+export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte = undefined, leser = null, fahrtenLesen = nachtLesen } = {}) {   // concept:v2_sicht_kanal_1220 : `leser` (bancs) ; sinon le lecteur V2 de la session, chargé seulement clé AN
   const out = { dossiers: null, je: null, kette: null };
   try {
     const d = await dossierLesen(null, { rpc, karte });
@@ -72,5 +76,6 @@ export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte =
     } catch { /* nicht gelesen */ }
   }
   try { out.kette = ketteZeilen(await rpc("zwilling_kette_woche_lesen", {})); } catch { out.kette = null; }
+  if (v2NachtabfahrtEchtAn()) { try { out.nacht = (await fahrtenLesen()) || null; } catch { out.nacht = null; } }
   return out;
 }

@@ -11,11 +11,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { lnRuecklauf, lnRuecklaufLesen, lnRuecklaufAn, stueck, kwText, berlinTag, LN_RUECKLAUF_SCHALTER, HORIZONTE } from "../ruecklauf.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
-const istPaie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
+const istPaie = (rel) => PAIE_NAME.test(rel);
 const lies = (rel) => { if (istPaie(rel)) throw new Error(`paie : ${rel}`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
 const AN = (k) => k === LN_RUECKLAUF_SCHALTER;
 const z = (tag, ein, version = 1, status = "eingereicht") => ({ tag, eingereicht_am: ein, version, status, angefordert_am: `${tag}T00:00:00Z` });

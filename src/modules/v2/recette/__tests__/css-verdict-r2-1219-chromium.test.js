@@ -182,7 +182,7 @@ afterAll(async () => { if (B) await B.close(); });
 it("Chromium et assemblage sans paie", () => {
   expect(B, STOER.join(" | ")).toBeTruthy();
   expect(SKRIPT).not.toMatch(/__buendelFehler/);
-  expect([...ZAEHLER.attrapen].length).toBeGreaterThan(0);   // la paie a bien été remplacée par nom
+  // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée — plus d'attrape de paie à compter.
 });
 it("toutes les scènes rendues, aucune erreur de page", () => {
   const n = ZUSTAENDE.length * THEMEN.length * BREITEN.length * Object.keys(PROFILE).reduce((s, p) => s + SZENEN_JE(p).length, 0);

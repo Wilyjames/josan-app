@@ -3,7 +3,7 @@
 //  Concept V2 17.1 (chaque Los : un livrable concret, une validation avant d'élargir) et 17.4 (« la direction arbitre
 //  l'ouverture au lot suivant ») : la Geschäftsführung (chefin, master) pose ici le Stand de chaque Los — offen, in Arbeit,
 //  geliefert, geprüft (= la validation du tableau 17.1 est faite) — avec un Nachweis facultatif (sans nom de personne).
-//  Stockage : public.v2_los_stand (migration 20261222130000) ; la base garde le droit (direction) et la clé.
+//  Stockage : public.v2_los_stand (migration 20261222126000) ; la base garde le droit (direction) et la clé.
 //  Clé planspiel:konzept_auftrag_daten_1222, livrée AUS : `losStandDazu` rend null (l'écran Pilot à l'octet).
 //  Rien n'est allumé ni envoyé ; aucune ligne = « nicht hinterlegt ». Le Planspiel (PilotPult) relit ces lignes.
 //  Des boutons, jamais de <select>. `nurLesen` (l'écran Pilot monté dans le Planspiel, PilotPult.jsx) : les Stände sans aucun

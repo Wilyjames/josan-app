@@ -25,11 +25,11 @@ import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufReposit
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ABLAEUFE_SCHLUESSEL } from "../lesen/ablaeufe.js";
-import { LESER_PLUS, readFromKarte } from "./quellenLeser.js";
+import { LESER_PLUS, readFromKarte } from "./quellenLeser.js"; import { haltendeLeser } from "./plan1222/quellen/halten.js"; import { warumNull } from "./plan1222/quellen/warum.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222, AUS : chaque lecture telle quelle)
 
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !istFehler(r) ? r : null), () => null);
 
-export const LESER = Object.freeze({
+export const LESER = haltendeLeser({
   soll: () => sollLesen(),
   regler: () => reglerPorten().lesen(),
   selbst: () => selbstPorten().lesen(),
@@ -38,7 +38,7 @@ export const LESER = Object.freeze({
   dossiers: () => ablaufGesten.liste(),
   modelle: ({ profil } = {}) => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? ablaufRepository.lesen() : null),
   ...LESER_PLUS,   // O2–O4 : Leitstand, Eskalation, Drähte, Netz-Verlauf, Katalog-Verteilung, Ereignis-Starts
-});
+}, warumNull);
 /** Les clés que les lecteurs demandent (lecture locale de la carte des clés, rien d'autre). */
 export const LESER_SCHALTER = Object.freeze([...ABLAEUFE_SCHLUESSEL]);
 

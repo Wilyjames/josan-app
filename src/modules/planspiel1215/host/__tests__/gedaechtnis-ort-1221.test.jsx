@@ -140,12 +140,7 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8") + fs.readFileSync(path.join(__dirname, "../gedaechtnisOrt1221.js"), "utf8");
     expect(src).not.toMatch(/from\s*["'][^"']*ansicht\/ergebnis/);
   });
-  it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>, aucun nom de personne", () => {
-    const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8");
-    expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
-    expect(src).not.toMatch(/<select/);
-    expect(src).toMatch(/var\(--fs-/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {

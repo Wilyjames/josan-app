@@ -55,6 +55,16 @@ const FRAGMENTE = [' import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js
   ' import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";', " get einstellenStamm() { return (app._q || q).einstellenStamm || null; },",
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
+const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);"];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
+// C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : les fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
+const QUELLEN_1222 = Object.freeze([
+  ["import { tor, quellenHaltenAnlegen, stammHalten } from \"./plan1222/quellen/anlegen.js\";", "import { tor } from \"../../zwillingRegler/leitstand/laden.js\";"],
+  [" quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });", ""],
+  ["await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "await baustellenNamenLesen();"],
+  ["await stammHalten(\"innenStamm\", innenStammdatenLesen);", "await innenStammdatenLesen();"],
+  [" import { heuteBereit } from \"./plan1222/heute/platz.js\"; import { heuteBauen } from \"./plan1222/heute/einbauen.js\"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */", ""],   // fix:planspiel_stand_heute_1222
+]);
+const ohneT5 = (l) => QUELLEN_1222.reduce((x, [a, b]) => x.split(a).join(b), T5.reduce((x, f) => x.split(f).join(""), l));
 const ohneLesbar = (l) => { let x = l; for (const f of FRAGMENTE) x = x.split(f).join("");
   x = x.replace(/   if \(lesbarAn\(\) && (?:PLANSPIEL_LEITUNG\.includes\(profil\)|rechtOderListe1219\("sonder\.vollzugriff", profil, PLANSPIEL_LEITUNG\))\) q\.einstellenStamm = .*$/, "").replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, "");   // fusion essai : la ligne lesbar sous le même droit que autopilotStufen (PLANSPIEL 11:47Z)
   return x.replace("const el2 = lesbarElement(", "const el2 = ").replace(" : element, (app._q || q).einstellenStamm);", " : element;"); };
@@ -143,7 +153,7 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
 
   it("⑥ source : nombre de lignes gardé, lignes complétées seulement", () => {
     for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 7], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
-      const neu = fs.readFileSync(path.join(WURZEL, datei), "utf8").split("\n");
+      const neu = fs.readFileSync(path.join(WURZEL, datei), "utf8").split("\n").map(ohneT5);
       // fusion prod → essai (SELBST 19.12) : dans l'essai, appDaten.jsx porte d'autres lots (O5 erhalten, Ablauf, E3…) → base = l'essai adef2cda20 (sans lesbar) ; 5 lignes lesbar + 2 saeubern (fusion n°3)
       const basis = datei.endsWith("appDaten.jsx") && neu.some((l) => l.includes("o5Gemerkt")) ? "adef2cda20" : BASIS;
       const alt = execFileSync("git", ["show", `${basis}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");

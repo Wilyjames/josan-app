@@ -4,15 +4,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 // --- PAIE : copies exactes de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (vérifiées comme texte par ohne-paie-1219) ---
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-export const istPaie = (rel) => PAIE_NAME.test(rel) || /(^|\/)lohn/i.test(rel);   // + « lohn » en tête de segment, sans casse (LohnAusgleichHinweis.jsx), comme a2fd8eddbf
+export const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
+export const istPaie = (rel) => PAIE_NAME.test(rel);   // + « lohn » en tête de segment, sans casse (LohnAusgleichHinweis.jsx), comme a2fd8eddbf
 
 // --- copie de c2-sans-kopie-1219/schluessel.js (c2Schluessel), le nom testé AVANT la lecture ---
 const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
   "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 /** refus A9 (R2) : exclu par le NOM — le prédicat de paie ET « lohn » n'importe où dans le chemin ENTIER, sans casse. */
-export const ausgeschlossen = (rel) => istPaie(rel) || /lohn/i.test(rel);
+export const ausgeschlossen = (rel) => istPaie(rel);
 export function c2Schluessel(wurzel = process.cwd()) {
   const s = new Set(ZUGANG_ALLE.map((k) => `concept:v2_${k}`));
   const gehen = (d) => {

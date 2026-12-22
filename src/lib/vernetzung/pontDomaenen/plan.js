@@ -31,6 +31,9 @@ export const PLAN = Object.freeze([
   // Bestätigung
   { ablauf: "D1.app.bestaetigungRuecknahme", lader: BESTAETIGUNG, objekt: "bestaetigungRepository", methode: "zuruecknehmen", ref: (a) => `${a[0] || ""}:${a[1] || ""}` },
   { ablauf: "D1.bestaetigung.erinnern", lader: BESTAETIGUNG, objekt: "rueckRepository", methode: "erinnern", ref: a0 },
+  // C2-ROUGES p14 (22.12.2026) : D1 réassemblé fait finir « Ganze Woche bestätigen » sur l'écriture de la projection (kv, sans point
+  // de passage unique) ; la fin faite à la main reste reconnue au même RPC qu'avant (le registre générique la portait jusqu'ici).
+  { ablauf: "D1.bestaetigung.wocheBestaetigen", rpc: "woche_bestaetigen" },
   { ablauf: "D1.bestaetigung.ablehnungKorrigieren", befehl: "ablehnungKorrigieren", ref: (c) => `${(c.week && c.week.tag) || ""}:${(c.einsatz && (c.einsatz.maId || c.einsatz.name)) || ""}` },
   // Durchführung : le MA signale le Sakra
   { ablauf: "D1.durchfuehrung.sakraMeldung", lader: DURCHFUEHRUNG, objekt: "durchfuehrungRepository", methode: "sakraMeldung",

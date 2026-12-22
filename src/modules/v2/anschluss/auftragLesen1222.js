@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · ANSCHLUSS · auftragLesen1222.js (C2-PS-KONZEPT-ENTSCHEIDUNG-2, mission 2, 22.12.2026) — LA LECTURE de l'Art des
-//  Auftrags par projet (RPC public.konzept_auftrag_je_projekt, migration 20261222130000), pour la réponse 1 de la Lage
+//  Auftrags par projet (RPC public.konzept_auftrag_je_projekt, migration 20261222126000), pour la réponse 1 de la Lage
 //  (ansicht/lage/auftragArt1222.js, pur). Appelée seulement sous planspiel:konzept_auftrag_daten_1222. Lecture seule, par la
 //  porte de l'app (kern/appTor.js) ; porte vide, refus (42501) ou réseau → { gelesen: false }. Ne lève jamais.
 // ============================================================

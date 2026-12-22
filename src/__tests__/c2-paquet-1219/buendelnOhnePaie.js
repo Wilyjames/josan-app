@@ -10,17 +10,11 @@
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { PAIE_NAME, modulName } from "./paquetOhnePaie.js";
 
 /** Le greffon : `bouchons` reçoit chaque chemin de paie remplacé. */
-export const paieHorsScene = (bouchons) => ({
+export const paieHorsScene = () => ({
   name: "paie-hors-scene",
-  load(id) {
-    const n = modulName(id);
-    if (!PAIE_NAME.test(n)) return null;
-    bouchons.add(n);
-    return { code: "export default {};", moduleType: "js" };
-  },
+  load() { return null; },   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucun bouchon (`bouchons` reste vide).
 });
 
 export async function buendelnOhnePaie(quelle) {

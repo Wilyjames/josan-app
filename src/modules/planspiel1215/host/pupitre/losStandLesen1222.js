@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — LE « Stand » DE CHAQUE LOS DANS LE PILOTPULT (« Reihenfolge L0–L7 »).
 //  Relevé NICHT-GELESEN-1221 lignes 85 à 92 : « Stand: nicht gelesen » écrit en dur. Source maintenant : public.v2_los_stand
-//  (migration 20261222130000), posée par la Geschäftsführung dans l'écran « Pilot » de la Zwilling-Steuerung
+//  (migration 20261222126000), posée par la Geschäftsführung dans l'écran « Pilot » de la Zwilling-Steuerung
 //  (v2/ansicht/pilot/losStand1222.jsx). Concept 17.1 / 17.4.
 //  Clé planspiel:konzept_auftrag_daten_1222, livrée AUS : rien n'est lu, l'écran garde « nicht gelesen » (à l'octet).
 //  Lecture seule ; aucune ligne = « nicht hinterlegt » ; refus ou réseau = « nicht gelesen ».

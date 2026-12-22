@@ -1,6 +1,6 @@
 // C2-QUELLEN-UNTEN (21.12.2026, hotfix du Chef) — la clé et les repères du bandeau des sources en fin de page (quellenUnten1221.jsx ;
 // fiche docs/schalter/css-v2-quellen-unten-1221.md). PUR : aucune I/O ; import : le lecteur de clés seulement.
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { vertretungErlaubtAn, NICHT_ERLAUBT } from "../anschluss/vertretungErlaubt1221.js";   // fix:v2_vertretung_nicht_erlaubt_1221
 
 export const V2_QUELLEN_UNTEN_SCHALTER = "css:v2_quellen_unten_1221";
 /** « an » strict ; absente, illisible ou autre valeur : AUS. */
@@ -23,6 +23,6 @@ export function letzteSektion(seite) {
 export function zaehlen(wurzel) {
   const z = { gelesen: 0, nicht: 0 };
   if (!wurzel) return z;
-  for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) { if (c.getAttribute("data-gelesen") === "ja") z.gelesen++; else z.nicht++; }
+  for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) { if (c.getAttribute("data-gelesen") === "ja") z.gelesen++; else z.nicht++; } if (vertretungErlaubtAn()) for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) if (c.getAttribute("data-gelesen") !== "ja" && c.getAttribute("data-zustand") === NICHT_ERLAUBT) { z.nicht--; z.erlaubtNicht = (z.erlaubtNicht || 0) + 1; }   // fix:v2_vertretung_nicht_erlaubt_1221 AN : une puce « nicht erlaubt » n'est pas « nicht gelesen » ; AUS : le compte d'avant
   return z;
 }

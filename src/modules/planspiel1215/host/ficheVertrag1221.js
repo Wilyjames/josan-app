@@ -14,7 +14,7 @@
 //  Données réelles seulement (concept:v2_echte_daten_1217 AN) ; sinon « nicht gelesen ». Aucun nom, aucun montant, aucun
 //  identifiant, aucune donnée de paie. Rien n'est écrit.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { ohneQuelle } from "../../../lib/keineQuelle1221.js";   // fix:keine_quelle_1221 (AUS : le texte tel quel)
 import { prioritaetLesenAn, prioritaetLesen } from "./vertragPrioritaet1222.js";   /* C2 22.12 : Vertragspriorität lue (AUS : rien) */
 
 export const FICHE_VERTRAG_SCHALTER = "planspiel:fiche_vertrag_1221";
@@ -91,7 +91,7 @@ const jetztMs = () => (typeof performance !== "undefined" && performance.now ? p
  */
 export async function ficheVertragLesen({ heute = "", an = schalterAn, laden: laden0 = null, uhr = jetztMs, prioritaetLeser = prioritaetLesen } = {}) {
   // C2 22.12 (planspiel:konzept_auftrag_daten_1222) : AN → la priorité lue du contrat client (vertragPrioritaet1222.js) ; AUS → le texte d'hier.
-  const PRIORITAET = prioritaetLesenAn(an) ? await prioritaetLeser() : PRIORITAET_TEXT;
+  const PRIORITAET = prioritaetLesenAn(an) ? await prioritaetLeser() : ohneQuelle(PRIORITAET_TEXT);
   const laden = laden0 || (ecransV2An(an) ? LADEN_V2 : LADEN);
   const leer = (z = NG) => ({ vertrag: z, prioritaet: PRIORITAET, zeit: "nicht gemessen", teil: sicher(an, TEIL) ? NG : AUS_TEXT });
   if (!sicher(an, ECHTE_DATEN)) return leer();

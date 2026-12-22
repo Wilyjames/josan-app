@@ -53019,6 +53019,38 @@
    ]
   },
   {
+   "id": "projekte_vertragsdaten",
+   "name": "Vertragsdaten",
+   "profil": "projektmanager",
+   "ausloeser": "Ein Geste im Schirm ProjektAuftrag.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Vertragsdaten: Vertragsdaten Speichern",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Vertragsdaten: Vertragsdaten Speichern"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/vertragsdaten.js:91",
+     "geste": "src/modules/projekte/vertragsdaten.js:91",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",

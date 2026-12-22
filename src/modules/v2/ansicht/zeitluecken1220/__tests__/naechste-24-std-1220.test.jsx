@@ -29,7 +29,7 @@ import { naechste24Dazu } from "../dazu.js";
 import { naechste24Modell, naechste24An, gelesenesIntervall, schichtenAus, V2_NAECHSTE_24, ABFAHRT_TEXT, VORLAUF_TEXT } from "../naechste24.js";
 import { Naechste24Ansicht, Naechste24Host } from "../Naechste24.jsx";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const ECHT = "concept:v2_echte_daten_1217";
 const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
 const JETZT = new Date("2026-12-15T11:00:00Z");   // = 15.12.2026 12:00 Berlin (dans la semaine inventée 14.–20.12.2026)
@@ -246,7 +246,7 @@ describe("⑥ graphe d'import sans paie (noms seulement, la paie n'est jamais ou
       const f = offen.pop();
       if (gesehen.has(f)) continue;
       gesehen.add(f);
-      if (PAIE_NAME.test(rel(f)) || /lohn/i.test(rel(f))) { paie.push(rel(f)); continue; }
+      if (PAIE_NAME.test(rel(f))) { paie.push(rel(f)); continue; }
       const src = fs.readFileSync(f, "utf8");
       for (const m of src.matchAll(/(?:import|export)\s[^"'`;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
         const s = m[1] || m[2];

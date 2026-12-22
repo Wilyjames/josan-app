@@ -7,9 +7,9 @@
   "alt": "verdict par ancien id = synthèse des dissections ; « ersetzt » si un Ablauf du catalogue le porte, « veraltet » si aucun geste (liste d'effacement avec les fichiers), divergences notées."
  },
  "zaehlung": {
-  "roh": 728,
+  "roh": 733,
   "je_quelle": {
-   "D1": 185,
+   "D1": 190,
    "D2": 111,
    "D3": 66,
    "D4": 172,
@@ -17,22 +17,22 @@
    "DL": 67
   },
   "fusioniert": 28,
-  "ablaeufe": 700,
+  "ablaeufe": 705,
   "je_quelle_nach_fusion": {
-   "D1": 171,
+   "D1": 176,
    "D2": 107,
    "D4": 168,
    "D5": 123,
    "DL": 66,
    "D3": 65
   },
-  "schritte": 1559,
+  "schritte": 1565,
   "mit_suite": 324,
-  "trou_seul": 376,
-  "trous": 763,
-  "isoliert": 266,
+  "trou_seul": 381,
+  "trous": 768,
+  "isoliert": 271,
   "paie": 72,
-  "abgeleitet": 311,
+  "abgeleitet": 316,
   "alt": {
    "ersetzt": 53,
    "veraltet": 14
@@ -788,6 +788,40 @@
    ],
    "suite_hors": [],
    "trous": [],
+   "niveau": {
+    "regler": "aucun relevé (dissection sans champs d'autonomie)"
+   },
+   "paie": false,
+   "von": []
+  },
+  {
+   "id": "D1.app.demoLadenModule",
+   "quelle": "D1",
+   "titel_de": "Demo laden — Module säen",
+   "ereignis": {
+    "art": "signal",
+    "was": "geste:app.demo.laden · « OK, Demo laden » — Login / écran « Noch keine Daten » — useDemo (App.jsx:2974)",
+    "beleg": "src/legacy/App.jsx:3001",
+    "abgeleitet": "premier geste (déclencheur, écran)"
+   },
+   "schritte": [
+    {
+     "geste": "app.demoLadenModule",
+     "profil": "master",
+     "ecran": "Login / écran « Noch keine Daten » — useDemo (App.jsx:2974)",
+     "beleg": "src/legacy/App.jsx:3001"
+    }
+   ],
+   "endSignal": {
+    "was": "écriture du dernier geste : repository:seedeDemoSakraKanal/seedeDemoChat/seedeDemoAnschlaege/seedeDemoDateien/seedeDemoVerwaltung/seedeDemoStatistik/seedeDemoLohn/seedeDemoMaterial/seedeDemoKoordination/seedeDemoNotation/seedeDemoSonstigeAntraege/seedeDemoDiagnose/seedeDemoUnterkunft/seedeDemoFahrgemeinschaft/seedeDemoBuero/seedeDemoLnKlaerung/seedeDemoNotifications/seedeDemoOktober (l.3001-3019,…",
+    "beleg": "src/legacy/App.jsx:3001",
+    "abgeleitet": "écriture du dernier geste"
+   },
+   "weiter": [],
+   "suite_hors": [],
+   "trous": [
+    "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)"
+   ],
    "niveau": {
     "regler": "aucun relevé (dissection sans champs d'autonomie)"
    },
@@ -3881,6 +3915,40 @@
    "von": []
   },
   {
+   "id": "D1.bestaetigung.erinnerungMitteilungenAblegen",
+   "quelle": "D1",
+   "titel_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic · « Alle erinnern » — Bestätigungen (board Unbestätigt)",
+    "beleg": "src/modules/bestaetigung/erinnernGlocke.js:37",
+    "abgeleitet": "premier geste (déclencheur, écran)"
+   },
+   "schritte": [
+    {
+     "geste": "bestaetigung.erinnerungMitteilungenAblegen",
+     "profil": "einsatzleiter",
+     "ecran": "Bestätigungen (board Unbestätigt)",
+     "beleg": "src/modules/bestaetigung/erinnernGlocke.js:37"
+    }
+   ],
+   "endSignal": {
+    "was": "écriture du dernier geste : setter persistant setMsgs (Mitteilungen de relance, liste fraîche):setter persistant setMsgs (Mitteilungen de relance, liste fraîche) (aucun signal hors écran)",
+    "beleg": "src/modules/bestaetigung/erinnernGlocke.js:37",
+    "abgeleitet": "écriture du dernier geste"
+   },
+   "weiter": [],
+   "suite_hors": [],
+   "trous": [
+    "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)"
+   ],
+   "niveau": {
+    "regler": "aucun relevé (dissection sans champs d'autonomie)"
+   },
+   "paie": false,
+   "von": []
+  },
+  {
    "id": "D1.bestaetigung.istzeitNachholen",
    "quelle": "D1",
    "titel_de": "Bestätigung über die Istzeit nachholen",
@@ -4044,18 +4112,58 @@
      "profil": "mitarbeiter",
      "ecran": "GanzeWocheLeiste",
      "beleg": "src/modules/bestaetigung/hooks.js:162"
+    },
+    {
+     "geste": "bestaetigung.wochenprojektionNachWoche",
+     "profil": "mitarbeiter",
+     "ecran": "Plan du Mitarbeiter",
+     "beleg": "src/modules/bestaetigung/hooks.js:153"
     }
    ],
    "endSignal": {
-    "was": "cloche zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung",
-    "beleg": "src/modules/bestaetigung/repository.js:443",
-    "abgeleitet": "signal du dernier geste"
+    "was": "écriture du dernier geste : kv:state:conf (projection v1 via onLegacy après Ganze Woche) (aucun signal hors écran)",
+    "beleg": "src/modules/bestaetigung/hooks.js:153",
+    "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
     "D1.durchfuehrung.feststellen"
    ],
    "suite_hors": [],
    "trous": [],
+   "niveau": {
+    "regler": "aucun relevé (dissection sans champs d'autonomie)"
+   },
+   "paie": false,
+   "von": []
+  },
+  {
+   "id": "D1.bestaetigung.wochenprojektionSetzen",
+   "quelle": "D1",
+   "titel_de": "Wochen-Projektion (v1) nach Antwort setzen oder entfernen",
+   "ereignis": {
+    "art": "signal",
+    "was": "geste:bestaetigung.schichtBestaetigen · « Bestätigen » — Plan du Mitarbeiter (carte Schicht)",
+    "beleg": "src/modules/bestaetigung/hooks.js:117",
+    "abgeleitet": "premier geste (déclencheur, écran)"
+   },
+   "schritte": [
+    {
+     "geste": "bestaetigung.wochenprojektionSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "Plan du Mitarbeiter (carte Schicht)",
+     "beleg": "src/modules/bestaetigung/hooks.js:117"
+    }
+   ],
+   "endSignal": {
+    "was": "écriture du dernier geste : kv:state:conf (projection v1 via onLegacy → setConf de l'hôte) (aucun signal hors écran)",
+    "beleg": "src/modules/bestaetigung/hooks.js:117",
+    "abgeleitet": "écriture du dernier geste"
+   },
+   "weiter": [],
+   "suite_hors": [],
+   "trous": [
+    "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)"
+   ],
    "niveau": {
     "regler": "aucun relevé (dissection sans champs d'autonomie)"
    },
@@ -7303,6 +7411,74 @@
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149",
+    "abgeleitet": "écriture du dernier geste"
+   },
+   "weiter": [],
+   "suite_hors": [],
+   "trous": [
+    "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)"
+   ],
+   "niveau": {
+    "regler": "aucun relevé (dissection sans champs d'autonomie)"
+   },
+   "paie": false,
+   "von": []
+  },
+  {
+   "id": "D1.projekte.planLvGlockeSenden",
+   "quelle": "D1",
+   "titel_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "abgeleitet": "premier geste (déclencheur, écran)"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.planLvGlockeSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    }
+   ],
+   "endSignal": {
+    "was": "écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213) (aucun signal hors écran)",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "abgeleitet": "écriture du dernier geste"
+   },
+   "weiter": [],
+   "suite_hors": [],
+   "trous": [
+    "aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤)"
+   ],
+   "niveau": {
+    "regler": "aucun relevé (dissection sans champs d'autonomie)"
+   },
+   "paie": false,
+   "von": []
+  },
+  {
+   "id": "D1.stammdaten.wochenkontingentSetzen",
+   "quelle": "D1",
+   "titel_de": "Wochenkontingent ohne Vertrag erfassen",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "saisie — Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNachVertrag/WochenKontingentFeld)",
+    "beleg": "src/legacy/App.jsx:6019",
+    "abgeleitet": "premier geste (déclencheur, écran)"
+   },
+   "schritte": [
+    {
+     "geste": "stammdaten.wochenkontingentSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNachVertrag/WochenKontingentFeld)",
+     "beleg": "src/legacy/App.jsx:6019"
+    }
+   ],
+   "endSignal": {
+    "was": "écriture du dernier geste : kv:state:stammdaten (mitarbeiter[].planKontingentH via props.mutiereStammdaten, repli inline props.setStammdaten(mu(data.stammdaten))) (aucun signal hors écran)",
+    "beleg": "src/legacy/App.jsx:6019",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -31125,6 +31301,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -31134,7 +31311,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -31599,6 +31777,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -31608,7 +31787,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32245,6 +32425,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32254,7 +32435,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32364,6 +32546,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32373,7 +32556,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -32751,6 +32935,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32760,7 +32945,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "quellen": [
     {
@@ -33003,6 +33189,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33012,7 +33199,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33075,6 +33263,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33084,7 +33273,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ],
    "nicht_anfassen": [
     "src/modules/tagesbericht/demo.js"
@@ -33185,6 +33375,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33194,7 +33385,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33230,6 +33422,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33239,7 +33432,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   },
   {
@@ -33348,6 +33542,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33357,7 +33552,8 @@
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
     "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
     "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
-    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql",
+    "supabase/rollback/20261222110000_perf_netz_wort_memo_1221_inverse.sql"
    ]
   }
  ],

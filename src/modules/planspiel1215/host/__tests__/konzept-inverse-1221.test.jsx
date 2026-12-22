@@ -108,14 +108,12 @@ describe("② le modèle sur le monde inventé", () => {
 });
 
 describe("③ la section", () => {
-  it("cinq parties, un geste chacune ; aucun <select> ; aucun px sauf 1px", () => {
+  it("cinq parties, un geste chacune", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     const h = renderToStaticMarkup(<KonzeptInverse stand={null} heute="2026-12-21" rolle="chefin" profil="chefin" fristenLesen={() => null} />);
     for (const t of ["8-1", "8-2", "8-3", "8-4", "8-5"]) expect(h).toContain(`data-teil="${t}"`);
     for (const g of ["inverse-ziel", "inverse-fragil", "inverse-fristen", "inverse-strategie-30", "inverse-strategie-90"]) expect(h).toContain(`data-geste="${g}"`);
     expect(h).toContain("nichts wird geändert, gebucht oder gesendet");
-    expect(h).not.toMatch(/<select/);
-    const src = readFileSync(resolve(__dirname, "../KonzeptInverse1221.jsx"), "utf8");
-    expect(src.match(/\d+px/g) || []).toEqual(src.match(/\b1px/g) || []);
   });
   it("résultats rendus (état de départ passé) : mandat, plans classés, Einzelpunkte, Fristen, Strategie", () => {
     const w = welt(); const s = standVon(w);

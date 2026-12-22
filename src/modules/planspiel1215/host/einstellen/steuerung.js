@@ -7,7 +7,7 @@
 // ============================================================
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
-import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js";
+import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js"; import { versuchMelden } from "./versuchMelden1222.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
@@ -178,7 +178,7 @@ export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {})
   const g = gesteNach(e.id);
   let r;
   try { r = await g.probe(e.eingabe, quellenFuer(porten, e.id)); }
-  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; }
+  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; } versuchMelden(zeile, r, e);
   return { ...r, geschrieben: false, satz: r && (r.satz || r.nein) ? r.satz || r.nein : "", id: e.id, eingabe: e.eingabe, wert };
 }
 

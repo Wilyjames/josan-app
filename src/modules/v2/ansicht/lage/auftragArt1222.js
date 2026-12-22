@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · LAGE · auftragArt1222.js (C2-PS-KONZEPT-ENTSCHEIDUNG-2, mission 2, 22.12.2026) — LA RÉPONSE 1 « Was müssen wir
 //  zusichern? » LIT ENFIN L'ART DES AUFTRAGS (concept ch. 2 Q1 : commande ferme, enveloppe contractuelle, besoin demandé,
-//  hypothèse commerciale). Source : la RPC public.konzept_auftrag_je_projekt() (migration 20261222130000), une ligne par
+//  hypothèse commerciale). Source : la RPC public.konzept_auftrag_je_projekt() (migration 20261222126000), une ligne par
 //  projet non archivé de state:projekte (numéros, chantiers) avec l'Art saisie dans l'écran Projekte (table projekt_auftrag).
 //  Clé planspiel:konzept_auftrag_daten_1222, livrée AUS : `auftragArtAn` faux → l'appelant ne change rien (à l'octet).
 //  Rien n'est deviné : Einsatz sans projet ou projet sans Art → « nicht hinterlegt » ; deux projets d'Art différente pour

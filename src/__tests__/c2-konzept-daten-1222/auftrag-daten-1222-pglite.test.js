@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — PREUVE PGlite de 20261222130000_konzept_auftrag_daten_1222.
+//  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — PREUVE PGlite de 20261222126000_konzept_auftrag_daten_1222.
 //  Arbre entier des migrations, droits de production (monde m2-s-droits/_welt.js : 15 profils, Mitarbeiter, compte désactivé,
 //  compte sans profil, anonyme). DONNÉES INVENTÉES (projets « Probe A/B », chantiers « Musterstraße », aucun nom de personne).
 //   ① clé AUS : rien lu, rien écrit (42501), la lecture par projet est vide — pour TOUS les comptes ;
@@ -12,10 +12,11 @@
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { SCHREIB_PROFILE } from "../../modules/projekte/vertragsdaten.js";
 import { weltAufbauen, als, KONTEN, SPALTEN } from "../m2-s-droits/_welt.js";
 
-const MIG = fs.readFileSync("supabase/migrations/20261222130000_konzept_auftrag_daten_1222.sql", "utf8");
-const INV = fs.readFileSync("supabase/rollback/20261222130000_konzept_auftrag_daten_1222_inverse.sql", "utf8");
+const MIG = fs.readFileSync("supabase/migrations/20261222126000_konzept_auftrag_daten_1222.sql", "utf8");
+const INV = fs.readFileSync("supabase/rollback/20261222126000_konzept_auftrag_daten_1222_inverse.sql", "utf8");
 const KEY = "planspiel:konzept_auftrag_daten_1222";
 const J = (x) => JSON.stringify(x);
 const PROJEKTE = [
@@ -47,7 +48,7 @@ beforeAll(async () => {
 }, 900000);
 afterAll(async () => { if (W) await W.close(); });
 
-describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auftrag_daten_1222)", () => {
+describe("20261222126000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auftrag_daten_1222)", () => {
   it("① clé AUS : aucun compte ne lit ni n'écrit ; la lecture par projet est vide", async () => {
     await schalter("aus");
     for (const name of SPALTEN) {
@@ -79,7 +80,7 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
     for (const name of SPALTEN.filter((n) => n !== "anon" && n !== "ohne" && n !== "ma" && n !== "inaktiv")) {
       recht[name] = await als(W, name, async () => (await W.query("select public.authorize('projekte.select') s, public.authorize('projekte.write') w")).rows[0]);
     }
-    expect(Object.values(recht).some((r) => r.w)).toBe(true);
+    expect(Object.keys(recht).filter((n) => recht[n].w).sort()).toEqual([...SCHREIB_PROFILE].sort());   // les boutons de l'écran = ce que la base laisse écrire
     expect(Object.values(recht).some((r) => r.s && !r.w)).toBe(true);
     expect(Object.values(recht).some((r) => !r.s)).toBe(true);
     await q("insert into public.projekt_auftrag (projekt_kv_id, auftragsart, vertragsprioritaet) values ('probe-b', 'rahmen', 2)");

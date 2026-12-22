@@ -3795,6 +3795,75 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:autopilot_heute_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-autopilot-heute-1221.md",
+   "migration": "20261222120000_perf_autopilot_heute_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P6) : garde lue par 20261222120000_perf_autopilot_heute_1221.sql (perf_autopilot_heute_1221_an) ; netz_autopilot_heute calcule chaque netz_motor_stufe une fois par ligne (offset 0 dans ses deux sous-requêtes latérales) ; même résultat à l'octet. Rückweg : clé aus, ou inverse supabase/rollback/20261222120000_perf_autopilot_heute_1221_inverse.sql."
+  },
+  {
+   "cle": "perf:zwilling_regler_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-regler-lesen-1222.md",
+   "migration": "20261222122000_perf_zwilling_regler_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P2) : garde lue par 20261222122000_perf_zwilling_regler_lesen_1222.sql (perf_zwilling_regler_lesen_1222_an) ; zwilling_regler_lesen lit zwilling_regler_lesen_1222 (matrice par (profile, stufe), zwilling_autonomie_stufen_1222 avec Stufe 5 en semi-jointure). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:plan_wochen_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-plan-wochen-lesen-1222.md",
+   "migration": "20261222123000_perf_plan_wochen_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P3) : garde lue par 20261222123000_perf_plan_wochen_lesen_1222.sql (perf_plan_wochen_lesen_1222_an) ; plan_wochen_lesen lit plan_wochen_lesen_1222 (même corps, CTE agg « materialized » : les blocs agrégés une fois, pas une fois par semaine). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_autonomie_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-autonomie-lesen-1222.md",
+   "migration": "20261222125000_perf_zwilling_autonomie_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P4) : garde lue par 20261222125000_perf_zwilling_autonomie_lesen_1222.sql (perf_zwilling_autonomie_lesen_1222_an) ; zwilling_autonomie_lesen lit zwilling_autonomie_lesen_1222 (niveaux par zwilling_autonomie_stufen_1222 de P2). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:zwilling_eine_hand_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-eine-hand-lesen-1222.md",
+   "migration": "20261222125100_perf_zwilling_eine_hand_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P5) : garde lue par 20261222125100_perf_zwilling_eine_hand_lesen_1222.sql (perf_zwilling_eine_hand_lesen_1222_an) ; zwilling_eine_hand_lesen lit zwilling_eine_hand_lesen_1222 (bereich et grenze par zwilling_katalog_satz_1221, niveaux recomposés). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:abwesenheit_einmal_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-abwesenheit-einmal-1222.md",
+   "migration": "20261222125300_perf_abwesenheit_einmal_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P7) : garde lue par 20261222125300_perf_abwesenheit_einmal_1222.sql (perf_abwesenheit_einmal_1222_an) ; buero_abwesend_am lit les périodes approuvées une fois par instruction. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "perf:netz_schutz_wort_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-schutz-wort-1222.md",
+   "migration": "20261222125200_perf_netz_schutz_wort_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P6) : garde lue par 20261222125200_perf_netz_schutz_wort_1222.sql (perf_netz_schutz_wort_1222_an) ; netz_motor_schutz appelle schutz_urteil_kern_1222 (mots purs lus dans netz_wort_memo_1221, verdict recalculé). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,

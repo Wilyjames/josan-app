@@ -12,22 +12,15 @@
 import { execFileSync } from "node:child_process";
 
 export const LOHN_EXAKT = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);   // règle 13:18Z : chemin EXACT, rien d'autre
-export const istPaieName = (p) => {
-  const r = String(p).split("\\").join("/");
-  if (LOHN_EXAKT.includes(r)) return false;
-  return /lohn/i.test(r) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r);
-};
+export const istPaieName = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucun chemin écarté par son nom.
 
 export function geaendertSeit(basisSha, cwd) {
   const out = execFileSync("git", ["diff", "--name-only", basisSha, "HEAD"], { cwd, maxBuffer: 64 * 1024 * 1024 }).toString();
   return new Set(out.split("\n").filter(Boolean));
 }
 
-export const SKRIPTE_VERBOTEN = Object.freeze({
-  "scripts/messung-schalter-manifest.mjs": "il lit des migrations dont le nom contient « lohn » (COORD3 12:00Z)",
-  "scripts/zwilling-fichen-index.mjs": "sa garde /^lohn/i ouvre des fiches « lohn » au milieu du nom (COORD3 12:11Z)",
-  "scripts/echtzeit-karte.mjs": "sa garde (scripts/lib/paie-pfad.mjs) ne voit pas « lohn » au milieu du nom (refus A3 12:24Z)",
-});
+// 22.12 (C2-GARDES-RETRAIT-4) : plus aucun script interdit — les gardes de paie des scripts sont retirées.
+export const SKRIPTE_VERBOTEN = Object.freeze({});
 
 export class NichtBewiesen extends Error {
   constructor(skript, grund) {

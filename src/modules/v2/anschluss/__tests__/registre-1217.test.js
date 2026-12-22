@@ -46,7 +46,7 @@ describe("4.4 · registre de livraison", () => {
     expect(lauf("--aus", AUS, "--read-from", RF, "--check")).toMatch(/à jour/);
     writeFileSync(AUS, `${md}\nà la main\n`);
     expect(() => lauf("--aus", AUS, "--read-from", RF, "--check")).toThrow();
-  });
+  }, 60000);   // C2 22.12 : deux lancements du script (≈ 9 s au repos) ; sous la charge d'une suite complète, > 20 s
   it("l'instantané read_from du dépôt ne garde que des clés citées par la V2 (aucun secret)", () => {
     const j = JSON.parse(readFileSync(join(R, "docs/v2-1216/registre/read_from.json"), "utf8"));
     const cite = alle(join(R, "src/modules/v2")).map((f) => readFileSync(f, "utf8")).join("\n");

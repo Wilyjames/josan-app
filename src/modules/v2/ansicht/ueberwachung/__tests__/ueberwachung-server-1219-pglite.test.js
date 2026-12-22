@@ -14,7 +14,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../../__tests__/m2-s-droits/_welt.js";
-import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { SERVER_JOBS_1219, GRENZE_MINUTEN } from "../server1219.js";
 
 const J = (x) => JSON.stringify(x);

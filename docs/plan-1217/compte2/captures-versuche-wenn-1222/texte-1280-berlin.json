@@ -1,0 +1,38 @@
+{
+  "aus": {
+    "satz": "Probe · nichts wird gespeichert: LN-Management · Projektmanager → Qualitätsmanagement",
+    "tiroir": {
+      "versuche": null,
+      "anzahl": null,
+      "sim": true
+    },
+    "stadt": [],
+    "diag": {
+      "ort": "prof.lnb",
+      "elemente": null,
+      "chip": ""
+    },
+    "querScroll": false,
+    "fehler": []
+  },
+  "an": {
+    "satz": "Probe · nichts wird gespeichert: LN-Management · Projektmanager → Qualitätsmanagement Gemerkt unter „Was wäre, wenn?“.",
+    "tiroir": {
+      "versuche": "Deine Proben aus „Einstellen“\n\nNur durchgespielt: nichts wird gespeichert. „Ja“ gibt es nur im Reiter „Einstellen“.\n\nAlle Proben verwerfen\n1 Probe\nVertretung · LN-Management\n\nProbe · nichts wird gespeichert: LN-Management · Projektmanager → Qualitätsmanagement\n\nWenn du das so einstellst, übernimmt Qualitätsmanagement die Aufgaben, wenn LN-Management fehlt.\n\nLN-Management\n\nProjektmanager\n→\nQualitätsmanagement\n\nDiese Probe verwerfen\ngemerkt 22.12.2026, 05:07",
+      "anzahl": "1",
+      "sim": true
+    },
+    "stadt": [
+      "Probe: durchgespielt · Vertretung"
+    ],
+    "diag": {
+      "ort": "prof.lnb",
+      "elemente": [
+        "prof.lnb"
+      ],
+      "chip": ""
+    },
+    "querScroll": false,
+    "fehler": []
+  }
+}
