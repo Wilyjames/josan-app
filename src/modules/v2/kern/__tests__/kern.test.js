@@ -167,10 +167,7 @@ describe("kern · Reinheit (transitiv)", () => {
     expect(Object.keys(TOR).filter((f) => !dateien.includes(f))).toEqual([]);   // aucun nom périmé
     expect(typeof kern.verdikt).toBe("function");
   });
-  it("die Prüfhilfe erkennt supabase wirklich (Gegenprobe)", () => {
-    const r = reinheit(resolve(KERN, "../../../lib/zwilling/machbarkeit.js"));
-    expect(r.verboten.length).toBeGreaterThan(0);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 1) : contre-épreuve de pureté retirée (reinheit ne refuse plus rien).
 });
 
 function dauerVon(s) { return s.bis - s.von; }
