@@ -21,3 +21,9 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 ## Empfehlung
 
 **Empfehlung: an** — quand les morceaux de la refonte sont fusionnés (recette C2-PLAN-ABNAHME).
+
+## Morceaux
+- `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
+  aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
+- `fragen/` (C2-PLANSPIEL-KONZEPT-ABDECKUNG) : la fiche du point choisi — cinq questions, Ursache, Zuständig, Frist, Stunden im
+  Spiel, les six gestes, « Warum? » (la chaîne des causes, écrite et tracée). Lit SEULEMENT l'état commun (`stunde/`), n'écrit rien.
