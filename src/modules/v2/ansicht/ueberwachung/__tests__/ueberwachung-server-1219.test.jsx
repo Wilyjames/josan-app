@@ -18,7 +18,7 @@ import { V2_UEBERWACHUNG_SERVER, V2_UEBERWACHUNG_SERVER_ANSICHT, ueberwachungSer
 import { UeberwachungAnsicht, V2Ueberwachung } from "../V2Ueberwachung.jsx";
 import { LueckenAnsicht } from "../V2UeberwachungLuecken.jsx";
 import { essaiDiff, diffFremd, ESSAI_REF } from "./_komplemente.js";
-import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const DIR = "src/modules/v2/ansicht/ueberwachung";

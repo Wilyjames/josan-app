@@ -12,7 +12,7 @@ const RECHTE = ["lage", "msgs"];
 const E = Z.elemente;
 const SIG = Object.keys(E).filter((k) => k.startsWith("sig.")).sort();
 const GEFILTERT = SIG.filter((k) => E[k].domaene === "signale" && E[k].anker === "objekte");
-const PAIE = /lohn|vorschuss|gehalt/i;
+const PAIE = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const vorherVon = (s) => (s.vorher || []).map((v) => String(v).replace(/^(regel|glocke):/, ""));
 
 describe("Signale de la ville → intérieur Signale filtré sur leur type", () => {

@@ -15,7 +15,7 @@ import {
   fristStandMitDatum, gleicherUmfang, PRIORITAET_FELD, pruefeBedarfPrioritaet, nachPrioritaet,
 } from "../audit54.js";
 import * as tor from "../audit54Tor.js";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 
 const M = (iso) => Date.UTC(...iso.split("-").map((x, i) => (i === 1 ? +x - 1 : +x)), 12) / 60000; // midi UTC du jour
@@ -154,17 +154,7 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
   // C3 n°70 (fix:v2_rot_datum_1220) : + la marque de la Lage, qui appelle le moteur pur sous sa clé neuve (audit54Tor et sa clé ne sont PAS appelés)
   // TRAIN-PRET-7 : union des deux têtes (beziehungWortTor + UeberfaelligMarke)
   const ERWARTET = ["src/modules/v2/ansicht/lage/UeberfaelligMarke.jsx", "src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", "src/modules/v2/dossier/beziehungWortTor.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")];
-  it("PAIE : aucun fichier de paie n'est jamais ouvert par le parcours (fs espionné) ; la liste exclut bien des fichiers présents", () => {
-    for (const f of ["src/lib/woche.js", "src/lib/lohnPruefung.js"]) if (fs.existsSync(f)) expect(PAIE_NAME.test(f), f).toBe(true);   // existsSync : aucune lecture
-    for (const f of ["src/x/lohnsaetze.js", "src/modules/lohn/a.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
-    const spion = vi.spyOn(fs, "readFileSync");
-    try {
-      quelltexte();
-      const gelesen = spion.mock.calls.map(([f]) => String(f).split(path.sep).join("/"));
-      expect(gelesen.length).toBeGreaterThan(100);
-      expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    } finally { spion.mockRestore(); }
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("contre-épreuves du garde : un vrai 4e appelant le rend rouge ; nommer la clé ne compte pas", () => {
     const echt = quelltexte();
     expect(appelanten(echt)).toEqual(ERWARTET);

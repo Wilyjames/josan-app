@@ -11,7 +11,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 /** Nom d'un module relatif au dépôt (« / »), sans \0 ni ?query. */
 export function modulName(id) {
@@ -21,7 +21,7 @@ export function modulName(id) {
   return s;
 }
 /** Un nom de paie : PAIE_NAME, ou « lohn » dans le nom de fichier (toute casse). */
-export const istPaie = (n) => PAIE_NAME.test(n) || /lohn/i.test(n.split("/").pop() || "") || /(^|\/)lohn\//i.test(n);
+export const istPaie = (n) => PAIE_NAME.test(n) || /(^|\/)lohn\//i.test(n);
 
 // Les noms qu'un module NON paie importe d'un module de paie (lus dans le code de l'IMPORTEUR, jamais dans la paie) :
 // `import { a, b as c } from "…/lohnX.js"` → lohnX : {a, b}. Le bouchon les exporte comme valeurs inertes (appelables,

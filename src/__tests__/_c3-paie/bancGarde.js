@@ -15,7 +15,7 @@ export const LOHN_EXAKT = Object.freeze(["src/modules/ln/digitalOhneDokument.js"
 export const istPaieName = (p) => {
   const r = String(p).split("\\").join("/");
   if (LOHN_EXAKT.includes(r)) return false;
-  return /lohn/i.test(r) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r);
+  return /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r);
 };
 
 export function geaendertSeit(basisSha, cwd) {

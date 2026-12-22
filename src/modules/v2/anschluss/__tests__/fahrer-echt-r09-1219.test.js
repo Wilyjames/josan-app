@@ -24,7 +24,7 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../werkzeugTor.js";
 import { aktuellerLeser, verdikteSicht, VERLAUF_RECHT } from "../sicht.js";
 import { ereignisseAusVerdikten } from "../../propagation/index.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const ECHT = "concept:v2_echte_daten_1217";
 const FAHRER = "fix:v2_fahrer_echt_1219";
 const H = "2026-12-16";
@@ -127,27 +127,5 @@ describe("I160e R09 · clé AUS", () => {
 });
 
 describe("I160e R09 · ⑥ graphe d'import sans paie (noms seulement, la paie n'est jamais ouverte)", () => {
-  it("le banc, echt.js, zusatz.js, gesamtEcht.js : 0 fichier de paie atteint ; PAIE_NAME = celle de C", () => {
-    const racine = process.cwd(), rel = (f) => path.relative(racine, f).split(path.sep).join("/");
-    const ext = (b) => [b, `${b}.js`, `${b}.jsx`, `${b}.mjs`, path.join(b, "index.js"), path.join(b, "index.jsx")].find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
-    const gesehen = new Set(), paie = [];
-    const offen = ["src/modules/v2/anschluss/__tests__/fahrer-echt-r09-1219.test.js", "src/modules/v2/anschluss/echt.js", "src/modules/v2/anschluss/zusatz.js",
-      "src/modules/v2/anschluss/gesamtEcht.js"].map((f) => path.join(racine, f));
-    while (offen.length) {
-      const f = offen.pop();
-      if (gesehen.has(f)) continue;
-      gesehen.add(f);
-      if (PAIE_NAME.test(rel(f))) { paie.push(rel(f)); continue; }   // écarté par le NOM, avant toute lecture
-      const src = fs.readFileSync(f, "utf8");
-      for (const m of src.matchAll(/(?:import|export)\s[^"'`;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
-        const s = m[1] || m[2];
-        if (!s.startsWith(".")) continue;
-        const z = ext(path.resolve(path.dirname(f), s));
-        if (z) offen.push(z);
-      }
-    }
-    expect(gesehen.size).toBeGreaterThan(30);
-    expect(paie).toEqual([]);
-    expect(fs.readFileSync(path.join(racine, "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
 });

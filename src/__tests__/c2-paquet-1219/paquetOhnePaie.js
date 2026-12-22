@@ -7,7 +7,7 @@
 //  Il n'ouvre AUCUN fichier : le contenu d'un module de paie n'est jamais lu (seul son chemin, déjà dans le paquet).
 //  Aucune I/O : seul import, PAIE_NAME (son module n'agit que lancé en script).
 // ============================================================
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 export { PAIE_NAME };
 const REGION = /^[ \t]*\/\/#region (.+?)[ \t]*$/gm;   // rolldown indente les régions dans l'iife

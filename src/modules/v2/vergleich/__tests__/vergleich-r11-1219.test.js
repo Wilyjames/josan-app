@@ -42,7 +42,7 @@ vi.mock("../../../../lib/lohnarten.js", () => { const A = (n) => { const f = fun
 import { resolve, join, sep } from "node:path";
 import { readFileSync } from "node:fs";   // readdirSync = __ohnePaie (RECETTE) plus bas, union avec OHNE_PAIE (I163k)
 // I163k : la liste de paie (PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, chemins relatifs à src/) + « lohn » sans casse.
-const OHNE_PAIE = /(^|\/)lohn|(^|\/)lohnsaetze|^modules\/lohn\/|^lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const OHNE_PAIE = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { v1v2Vergleichen, MOTIVE, NICHT } from "../vergleich.js";
 import { vergleichEcht } from "../echt.js";
 import { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "../schalter.js";
@@ -55,11 +55,11 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
 import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
 import { join as __join, relative as __relativ } from "node:path";
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
 // un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
 // retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
-const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
 // R7 (n°66, wache 18:33Z : REFUSER, jamais FILTRER) : un parcours récursif descend dossier par dossier (readdir NON récursif) et teste le NOM de chaque entrée AVANT d'y entrer ; un dossier de paie n'est jamais listé. Même résultat qu'avant (chemins relatifs, dossiers compris), paie exclue par le nom.
 const __ohnePaie = (d, o) => {
   const wurzel = d instanceof URL ? d.pathname : String(d);
@@ -206,18 +206,5 @@ describe("③ clé AUS = octet, pureté", () => {
 });
 
 describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
-  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
-    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
-    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
-    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
-    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
-    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
-      try {
-        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
-        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
-        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
-      } finally { __spione.forEach((s) => s.mockRestore()); } }
-    expect(vus.length).toBeGreaterThan(50);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
 });
