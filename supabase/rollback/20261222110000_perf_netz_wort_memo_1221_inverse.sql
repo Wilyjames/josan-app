@@ -116,4 +116,5 @@ grant execute on function public.netz_reglage_schutz(text, int) to service_role;
 drop function if exists public.netz_wort_memo_1221(text);
 drop function if exists public.netz_wort_urteil_1221(text);
 drop function if exists public.perf_netz_wort_memo_1221_an();
+delete from public.tabellen_klassen where tabelle = 'netz_wort_memo_1221';
 drop table if exists public.netz_wort_memo_1221;

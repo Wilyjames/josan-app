@@ -33,6 +33,9 @@ create table if not exists public.netz_wort_memo_1221 (
 );
 alter table public.netz_wort_memo_1221 enable row level security;   -- aucune politique : seules les fonctions SECURITY DEFINER y touchent
 revoke all on table public.netz_wort_memo_1221 from public, anon, authenticated;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('netz_wort_memo_1221', 'system', 'Mémoire technique du juge des pas (C2-VITESSE P3, 22.12.2026) : se reconstruit toute seule, peut se vider.', null, 0)
+on conflict (tabelle) do nothing;
 
 -- La partie « mots » de netz_reglage_schutz (20261204100040, lignes 58–63, 76–87, 100–103), recopiée à l'octet.
 create or replace function public.netz_wort_urteil_1221(p_t text)
