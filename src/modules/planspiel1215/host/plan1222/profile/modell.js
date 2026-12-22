@@ -9,7 +9,7 @@ import { vertretungStand, mitAbwesenheit, lastJeProfil, uebergang, autonomieNach
 import { profilKreise, meinZwilling } from "./kreise.js";
 import { funktionenHeute } from "./funktionen.js";
 import { mechanismen } from "./mechanismen.js";
-import { massnahmenVon, regelkreisVon, fremdeZahl } from "./regelkreis.js";
+import { massnahmenVon, ergaenzen, regelkreisVon, fremdeZahl } from "./regelkreis.js";
 import { schirmStand, faelleMit } from "./schirme.js";
 
 export function profileModell({ stand = null, quellen = {}, profil = null, heute = "", spiel = null } = {}) {
@@ -25,6 +25,7 @@ export function profileModell({ stand = null, quellen = {}, profil = null, heute
     mein.massnahmen = massnahmenVon({ profil, aktionen: arbeit && arbeit.gelesen ? arbeit.aktionen : null, faelle, stand, definition: q.regelkreise && q.regelkreise[profil], hebel: q.hebel && q.hebel[profil], zelle: q.zelle, person: q.person, heute });
     mein.fremd = fremdeZahl({ profil, aktionen: arbeit && arbeit.aktionen, faelle, definition: q.regelkreise && q.regelkreise[profil] });
     if (mein.massnahmen && q.zielFuer) mein.massnahmen = mein.massnahmen.map((x) => ({ ...x, ziel: q.zielFuer(x.regel, profil) }));
+    mein.massnahmen = ergaenzen(mein.massnahmen, { profil, befunde: mein.kreis.befunde, ziele: mein.kreis.ziele, definition: q.regelkreise && q.regelkreise[profil], hebel: q.hebel && q.hebel[profil], fenster: (mein.kreis.module.find((x) => x.ansicht) || {}).ansicht || null });
     mein.regelkreis = regelkreisVon({ kreis: mein.kreis, massnahmen: mein.massnahmen, faelle, stand, kreise, schirm });
   }
   return { heute, profil, schirm, zeilen, last, kreise, spielt: gespielt !== echt,
