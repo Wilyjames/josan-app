@@ -1,5 +1,5 @@
 // ============================================================
-//  PLANSPIEL 1222 · K10 — LES QUATRE DÉCISIONS DANS LA VILLE (concept V2 1.2, 7.3 à 7.6). Clé planspiel:ville-entscheidungen_1222
+//  PLANSPIEL 1222 · K10 — LES QUATRE DÉCISIONS DANS LA VILLE (concept V2 1.2, 7.3 à 7.6). Clé planspiel:ville_entscheidungen_1222
 //  (compte4/lots/ville-entscheidungen.js ; AUS : ce fichier n'est jamais chargé). Fiche : docs/schalter/planspiel-ville-entscheidungen-1222.md.
 //  Complète les fiches existantes (« Überblick », la fiche d'une Baustelle, les lieux où l'on décide) ; rien n'est remplacé.
 //  Le calcul se fait après la peinture, une fois par version de l'état ; seul un clic ouvre un écran de l'app, qui garde ses droits.
@@ -10,6 +10,10 @@ import { wocheHolen, standVersion } from "./daten.js";
 import { dienstModell, eingabeVon, std } from "./dienst.js";
 import { auftragGang } from "./auftragGang.js";
 import { auftragBlock } from "./malenAuftrag.js";
+import { lageGang } from "./lageGang.js";
+import { lageBlock } from "./malenLage.js";
+import { verbessernGang } from "./verbessernGang.js";
+import { verbessernBlock } from "./malenVerbessern.js";
 import { dienstBlock, esc, h4, klappe, kopf, satz, STIL } from "./malen.js";
 
 export const ANSICHTEN = Object.freeze(["plan", "unbest", "fuhrpark", "material", "unterkunft"]);
@@ -17,6 +21,8 @@ export const ANSICHTEN = Object.freeze(["plan", "unbest", "fuhrpark", "material"
 export const ENTSCHEIDUNGEN = Object.freeze([
   { id: "auftrag", titel: "Einen Auftrag annehmen", frage: "Schaffen wir ihn zusätzlich, und was sagen wir dem Kunden?", orte: ["prof.projektmanager"] },
   { id: "dienst", titel: "Den Dienst halten", frage: "Welche Teams stehen, welche wackeln, und was hilft?", orte: ["prof.einsatzleiter", "prof.teamleiter"] },
+  { id: "lage", titel: "Die Lage wiederherstellen", frage: "Jemand fällt aus: was geht noch, wie sicher und bis wann?", orte: ["rk.stoerung"] },
+  { id: "verbessern", titel: "Das Unternehmen verbessern", frage: "Was fehlt immer wieder, und welcher Weg bringt am meisten?", orte: ["prof.chefin"] },
 ]);
 
 export function anlegen({ fenster = window, holen = wocheHolen, version = standVersion, spaeter = (f) => setTimeout(f, 30), oeffnen = zuSchirm } = {}) {
@@ -33,7 +39,9 @@ export function anlegen({ fenster = window, holen = wocheHolen, version = standV
     return Z.wert;
   }
   const auftrag = auftragGang({ holen, spaeter, neu: () => neu() });
-  const INHALT = { auftrag: (s) => auftragBlock(auftrag.sicht(s), Z.auf), dienst: (s) => dienstBlock(s.dienst, Z.auf) };
+  const lage = lageGang({ spaeter, neu: () => neu() });
+  const verbessern = verbessernGang({ spaeter, neu: () => neu() });
+  const INHALT = { verbessern: (s) => verbessernBlock(verbessern.sicht(s), Z.auf), lage: (s) => lageBlock(lage.sicht(s), Z.auf), auftrag: (s) => auftragBlock(auftrag.sicht(s), Z.auf), dienst: (s) => dienstBlock(s.dienst, Z.auf) };
   function inhalt(platz) {
     const s = stand(), [art, name] = [platz.split("|")[0], platz.slice(platz.indexOf("|") + 1)];
     const titel = h4(art === "bau" ? "Steht das ganze Team?" : art === "ort" ? "Hier wird entschieden" : "Was entscheidest du?");
@@ -57,7 +65,9 @@ export function anlegen({ fenster = window, holen = wocheHolen, version = standV
     const [was, a, b] = t.split(":");
     if (was === "auf" && ANSICHTEN.includes(a)) oeffnen(a, "");
     else if (was === "antwort") antwort(+a, +b);
-    else if (was === "a") { auftrag.tat(t.split(":").slice(1)); }
+    else if (was === "l") lage.tat(t.split(":").slice(1));
+    else if (was === "v") verbessern.tat(t.split(":").slice(1));
+    else if (was === "a") auftrag.tat(t.split(":").slice(1));
   }
 
   /** Enveloppe les fiches de la ville, une seule fois par ville démarrée. */
@@ -77,7 +87,7 @@ export function anlegen({ fenster = window, holen = wocheHolen, version = standV
     wurzel.addEventListener("toggle", (ev) => { const d = ev.target, k = d && d.getAttribute ? d.getAttribute("data-k10-auf") : null; if (k) Z.auf[d.open ? "add" : "delete"](k); }, true);
     return true;
   }
-  return { einhaengen, neu, inhalt, tat, Z, auftrag };
+  return { einhaengen, neu, inhalt, tat, Z, auftrag, lage, verbessern };
 }
 
 let EINS = null;

@@ -37,7 +37,7 @@ describe("l'équipe entière", () => {
   });
   it("double affectation au plan : dite, et comptée une fois", () => {
     const m = modell([["Nord", 1, "07:00-15:00", [["100 SI", 0]]], ["Süd", 1, "07:00-15:00", [["100 SI", 0]]]], { "100 SI": [0] });
-    expect(m.doppelt[0]).toContain("Alba Probe");
+    expect(m.doppelt[0]).toContain("Alba Probe"); expect(m.kontrolle.gesperrt).toBe(2); expect(bei(m, "Süd").posten[0].planWer).toBe("Alba Probe");
     expect(m.kontrolle.posten).toBe(2); expect(m.kontrolle.imPlan + m.kontrolle.vorgeschlagen).toBeLessThan(2);
   });
   it("un service déjà fini n'est plus à tenir", () => {
