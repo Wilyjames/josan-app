@@ -127,6 +127,24 @@ describe("la même valeur partout", () => {
   });
 });
 
+describe("les objectifs = « Mein Zwilling › Mein Regelkreis »", () => {
+  it("même stand, mêmes cas, mêmes heures que profilZieleVoll ; aucun nom ; calculés seulement à la lecture", async () => {
+    const M = await lade(PROD); const d = daten(); const { zieleDesProfils, zieleAnhaengen } = await import("../ziele.js");
+    const { profilZieleVoll } = await import("../../../../../zwillingRegler/leitstand/ziele.js"); const { ketteVoll } = await import("../../../../../zwillingRegler/leitstand/kette.js");
+    for (const profil of ["einsatzleiter", "unterkunft", "chefin", "lnb"]) {
+      const v = ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr });
+      const soll = profilZieleVoll(profil, { gelesen: true, aufgaben: FAELLE, stumm: [] }, { heute: HEUTE, jetzt: JETZT.toISOString(), fristen: d.fristen, quellen: d.quellen, einsaetze: v.einsaetze });
+      const r = zieleDesProfils({ profil, daten: d, faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+      expect(r.ziele.map((z) => [z.id, z.stand, z.faelle, z.stunden])).toEqual(soll.ziele.map((z) => [z.id, z.stand, z.faelle ?? null, z.stunden ?? null]));
+      expect(JSON.stringify(r)).not.toContain("Mitarbeiter ");
+      expect(zieleDesProfils({ profil, daten: d, faelle: null, heute: HEUTE, jetzt: JETZT }).ziele.some((z) => z.stand === "erreicht")).toBe(false);
+    }
+    const s = M.standBauen({ daten: d, faelle: FAELLE, heute: HEUTE, jetzt: JETZT }); const rechnen = vi.fn(() => ({ ziele: [{ id: "a" }], aktionen: [], alleWahr: false }));
+    zieleAnhaengen(s, { profil: "qm" }, rechnen); expect(rechnen).not.toHaveBeenCalled();
+    const q = s.profile.find((p) => p.key === "qm"); expect(q.ziele).toEqual([{ id: "a" }]); void q.ziele; expect(rechnen).toHaveBeenCalledTimes(1);
+    expect(s.profile.find((p) => p.key === "lnb").ziele).toEqual([]);
+  });
+});
 describe("le goulot expliqué, l'origine, les garde-fous", () => {
   it("chaque Soll dit son rang ; la Leitung passe devant", async () => {
     const M = await lade(PROD);

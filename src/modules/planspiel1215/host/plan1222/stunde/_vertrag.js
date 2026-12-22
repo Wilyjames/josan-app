@@ -10,6 +10,7 @@
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }
 //    profile[15]     Profil     = { key, label, glieder[nr], bedingung, messung, faelle, gewicht (0..1 | null), ziele[], totzeit }
+//                                 ziele, aktionen (≤ 3), alleWahr : mesurés pour le profil du compte seulement (ziele.js) ; ailleurs ziele = [] = pas lu
 //    projekte[]      Projekt    = { id, name, glieder[7], stunden, verlustStunden, offenStunden, schichten[id], rest[] }
 //                                 le maillon 6 (Lohn) n'a jamais de chiffre par projet ni par Schicht : nichtGelesen le dit
 //    schichten[]     Schicht    = { id, datum, baustelle, projekt (id), stunden, stufen { 1..7: "ja"|"offen"|"nein"|null },
