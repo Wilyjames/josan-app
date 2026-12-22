@@ -24,7 +24,7 @@ export function Trajekt({ modell, punkte, fristen, k }) {
             <h4>{s.nr}. {s.titel}</h4>
             <dl className="psd-werte">
               <dt>Zuständig</dt><dd>{s.funktionName}</dd>
-              <dt>Frist</dt><dd>{s.frist == null ? "Nicht hinterlegt" : s.frist === 0 ? "Am selben Tag" : tageText(s.frist)}{f && f.gemessen != null ? `, gemessen ${tageText(f.gemessen)}` : ", noch nicht gemessen"}{f && f.anteil != null ? ` (${f.anteil} % rechtzeitig)` : ""}</dd>
+              <dt>Frist</dt><dd>{s.frist == null ? "Nicht hinterlegt" : s.frist === 0 ? "Am selben Tag" : tageText(s.frist)}{f && f.gemessen != null ? `, gemessen ${tageText(f.gemessen)}` : ", noch nicht gemessen"}{f && f.mitFrist ? `; ${f.inFrist} von ${f.mitFrist} bis zum gesetzten Termin fertig` : ""}</dd>
               <dt>Fertig, wenn</dt><dd>{s.ende.text}</dd>
               <dt>Der Zwilling</dt><dd>{s.lohn ? "Zeigt den Schritt nur. Lohn bleibt beim Menschen." : s.aktion ? `${gross(s.aktion.text)}. Stufe ${s.niveau.wert}: ${s.niveau.text}${s.niveau.quelle === "Vorgabe" ? " (Vorgabe)" : ""}` : "Noch nicht eingestuft"}</dd>
             </dl>

@@ -43,6 +43,12 @@ export function dossierVergleich(schritte, heute, jetzt = -1) {
   return { uebersprungen, spaet };
 }
 
+/** Qui peut relayer (tagesbericht/ablaufRepository.js) : le porteur de l'étape faite, ou la Geschäftsführung. */
+function werGibtWeiter(vorher, traeger, umfeld) {
+  const t = traegerVon(vorher, traeger, umfeld), gf = "Geschäftsführung";
+  return !t.key || t.name.includes(gf) ? `Die ${gf}` : `${t.name} oder die ${gf}`;
+}
+
 function punkt(d, umfeld) {
   const { heute, traeger, stand, profil } = umfeld;
   const { schritte, i } = d;
@@ -59,7 +65,7 @@ function punkt(d, umfeld) {
   const lohn = LOHN_NIE_GESPIELT.includes(zu.ablauf) || funktion === "personal_lohn" || profile.includes("lohn") || !!(ms && ms.lohn);
 
   const rot = [], orange = [];
-  if (s.stand === "wartet") rot.push(motiv(MOTIV.mensch, i > 0 ? `Schritt ${schritte[i - 1].nr} ist fertig, aber noch nicht weitergegeben.` : "Der erste Schritt ist noch niemandem zugeteilt."));
+  if (s.stand === "wartet") rot.push(motiv(MOTIV.mensch, i > 0 ? `Schritt ${schritte[i - 1].nr} ist fertig. ${werGibtWeiter(schritte[i - 1], traeger, umfeld)} muss an ${tr.name} weitergeben.` : "Der erste Schritt ist noch niemandem zugeteilt."));
   else if (s.stand === "storniert") rot.push(motiv(MOTIV.mensch, "Der Schritt wurde storniert: jemand muss entscheiden, wie es weitergeht."));
   else if (s.stand === "zu_genehmigen") rot.push(motiv(MOTIV.mensch, "Das Ja für diesen Schritt fehlt."));
   else if (s.stand === "fehlgeschlagen") rot.push(motiv(MOTIV.mensch, "Der Schritt ist fehlgeschlagen und muss wiederholt werden."));
