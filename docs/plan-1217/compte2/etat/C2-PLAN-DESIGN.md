@@ -1,8 +1,8 @@
 # État C2-PLAN-DESIGN (22.12 UTC)
 1. **Identité et mission** : fenêtre fille de COORD2 ; qualité visuelle de tout le Planspiel, sur les écrans d'aujourd'hui (la ville reste). Dossier `src/modules/planspiel1215/host/plan1222/design/`.
-2. **Statut** : P0 à P4 livrés ; tête c2/plan-design-1222 @ 557b26a3817, PRÊT (h92 fusionnée).
+2. **Statut** : P0 à P5 livrés ; P5 = c2/plan-design-1222 @ 6631d963f6c, PRÊT (h94 405f0ba69ec et PROFILE fusionnés).
 3. **Passé** : jetons, 6 états à un seul sens, composants communs (`Bauteile.jsx`, `html.js`) ; reprise de la porte, de l'en-tête, des panneaux, des fiches, d'Einstellen, de la Liste, du Steuerpult, des intérieurs et de Mein Zwilling (`altbau.css.js`) ; ville qui remplit l'écran (`anpassen.js`).
-4. **En ce moment** : rien d’ouvert, tout est poussé.
-5. **Prochaines étapes** : place du Steuerpult (décision à prendre), menu de gauche replié, mouvement utile ; puis Wenn? et intérieurs quand les autres fenêtres y posent du contenu.
+4. **En ce moment** : P6, audit du Chef AU-3.1, 3.11, 2.7, 11.1 : une ligne fixe en haut (`design/zeile.js` : lieu, semaine, mode du contrat commun, heure, ce qui manque), une seule zone d'outils dessous.
+5. **Prochaines étapes** : ranger la barre de K12 (`[data-platz="sicht"]`) et la ligne de leben/ (`[data-platz="modus"]`) dans la ligne fixe ; finition des intérieurs dessinés avec INTERIEURS-3.
 6. **À savoir** : une seule feuille `<style id="ps1215-plan1222-design">`, posée en dernier, seulement clé AN. `bild/host.jsx` importe `../register.js`, sinon la feuille n'est pas posée. La scène neuve de C2-PLAN-BILD (37a1f45a5a7) est arrêtée : non fusionnée.
 7. **Comment reprendre** : `node scripts/planspiel-plan-1222/buehne.mjs --cles <liste> --dist <build à faux hôte> --port 4600 --an`, puis `curl '127.0.0.1:4600/?szenen=<abs>/scripts/planspiel-plan-1222/form-messen.mjs&breiten=390,1440'` (attendu : `"o": {}`). Paramètre `css=` : essayer une feuille sans refaire le build. Clé AUS : comparer deux passages après chargement complet, « Wenn? » et « Überblick » changent encore pendant le chargement.
