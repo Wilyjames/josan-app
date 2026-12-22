@@ -14792,6 +14792,7 @@ window.PL = (() => {
     IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id) && !(window.PL_APP && entwicklung(id)));
     // KORREKTUR 16.12 (audit 4 §3.1, 6.2) : dans l'app, le « lieu du chantier » parle en mots de la ville, sans phases ni clés
     if (window.PL_APP) { const u = ORT.get("ort.umsetzung"); if (u) Object.assign(u, { name: "Werkstatt", kurz: "was noch gebaut wird", satz: "Hier wird gebaut, was der Zwilling noch lernen soll. Was fertig ist, steht in seinem Viertel." }); }
+    if (window.PL_APP && window.PL_APP.heute) { const u = ORT.get("netz"), z = window.PL_APP.heute.zahlen; if (u) u.kurz = `${zahl(z.ablaeufe)} Abläufe · ${A.funktionen().length} Funktionen`; }   // PLAN 1222 : le nombre du jour (clé AUS : inchangé)
     IDS.forEach((id) => { const m = /^ver\.([a-z_]+)\.([a-z_]+)$/.exec(id); if (m) VERTRETUNG[m[1]] = m[2]; });
     wortBauen(); BEW = null; HEIM.clear();
     BEREIT = true; return true;
@@ -15013,7 +15014,7 @@ window.PL_KORREKTUR = (() => {
   // ---------- la fiche (O7) ----------
   // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
   const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
-  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f0 = A.fiche(id), f = A.heute && typeof A.heute.fiche === "function" ? A.heute.fiche(id, f0) : f0; return f ? sauber(f) : null; } catch { return null; } }
   // PLANSPIEL A5 17.12. : le miroir lu par l'hôte (clé planspiel:spiegel_1217) — envois d'un signal, faits ouverts de la file.
   // Sans miroir (clé AUS) : rien, la fiche d'hier.
   function spiegel(id) {
@@ -15183,6 +15184,19 @@ window.PL_KORREKTUR = (() => {
   PL.bodenFix = () => { try { const A = window.PL_APP, k = A && A._q && A._q.karte, v = k && typeof k === "object" ? k["fix:planspiel_boden_1219"] : null; return v === "an" || v === "ein"; } catch { return false; } };
   PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
+})();
+
+  }
+  // ---- plan/p1c-heute.js
+  {
+// ============================================================
+//  PLANSPIEL 1222 · L'ÉTAT D'AUJOURD'HUI (clé fix:planspiel_stand_heute_1222) — les signaux et les Abläufe de la ville viennent du
+//  code du jour (host/plan1222/heute/), plus du relevé du 16.12. Exécuté avant PL.start() : la ville naît déjà à jour.
+//  Clé AUS ou hors app : PL_APP.heute absent, rien ne se passe.
+// ============================================================
+(() => {
+  const H = window.PL_APP && window.PL_APP.heute;
+  if (H && typeof H.einbauen === "function") { try { H.einbauen({ adapter: window.PlanspielAdapter, gen: window.PL.GEN, zs: window.ZS }); } catch (e) { console.error(e); } }
 })();
 
   }
@@ -16577,6 +16591,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const start = A.starter().filter((s) => s.wirkung === "startet" && /^glocke:antrag_neu/.test(s.quelle));
     T.push(fach("ma1", "Was er meldet, und was der Zwilling daraus macht", start.length + aus.length, `<p class="pl-satz klein">Der Zwilling erkennt die Meldung und startet von allein den passenden Ablauf:</p><div class="pl-liste">${[...new Map([...start.map((s) => [`${s.art}|${s.ablauf}`, [s.art, s.ablauf]]), ...aus.map((d) => [`${d.art || d.typ}|${d.nach}`, [d.art || d.typ, d.nach]])]).values()].map(([art, abl]) => `<button class="pl-z" data-spiel="abl:${esc(abl)}"><span>${esc(MELDUNG[art] || PL.klar(art))}</span><em>→ ${esc(PL.kurz(PL.ablaufName(abl), 34))}</em></button>`).join("")}</div>`, true));
     const mit = PL.PROFILE.map((p) => [p, PL.austausch(p).vomMa.length]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...mit.map((x) => x[1]));
+    if (window.PL_APP && window.PL_APP.heute) { const H = window.PL_APP.heute, la = H.vonProfil("mitarbeiter"), ls = H.signaleFuer("mitarbeiter");   // PLAN 1222 : l'app Mitarbeiter du jour
+      T.push(fach("ma5", "Was er heute in der App tun kann", la.length, `<div class="pl-liste">${la.map((a) => ablaufZeile(a.id, a.schritte.length === 1 ? "1 Schritt" : `${a.schritte.length} Schritte`)).join("")}</div>`), fach("ma6", "Welche Signale er bekommt", ls.length, `<div class="pl-liste">${ls.map((s) => `<button class="pl-z" data-spiel="sig:${esc(s.typ)}"><span>${esc(s.name)}</span><em>${esc(PL.kurz(s.wann || "Signal", 28))}</em></button>`).join("")}</div>`)); }
     T.push(fach("ma2", "Mit welchen Profilen er zu tun hat", mit.length, `<p class="pl-satz klein">So viele Zeilen des Katalogs löst der Mitarbeiter aus, die bei einem Profil ankommen:</p>${mit.map(([p, n]) => `<button class="pl-balken" data-geh="prof.${esc(p)}"><span>${esc(PL.pname(p))}</span><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i><em>${n}</em></button>`).join("")}`, true));
     const KG = {}; an.forEach((z) => { const kk = PL.kanalVon(z).name; (KG[kk] = KG[kk] || []).push(z); });
     T.push(fach("ma3", "Was bei ihm ankommt", an.length, Object.entries(KG).sort((a, b) => b[1].length - a[1].length).map(([kn, l]) => `<h5 class="pl-h5">${esc(kn)} · ${l.length}</h5>${katListe(l, 4)}`).join("")));
@@ -16597,7 +16613,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const T = [], au = M.ausloeser(), q = SUCHE.trim().toLowerCase(), abl = A.ablaeufe().filter((a) => !q || PL.ablaufName(a.id).toLowerCase().includes(q));
     const QW = { glocke: "eine Meldung aus der App", regel: "eine Regel schlägt an", kalender: "ein fester Termin", ereignis: "ein Ereignis in der App", kette: "eine Handlungskette", ende: "das Ende eines anderen Ablaufs", schritt: "ein Schritt eines Ablaufs", frist: "eine Frist läuft ab" };
     if (au.length) { const Q = {}; au.forEach((d) => { Q[d.quelle] = (Q[d.quelle] || 0) + 1; }); T.push(fach("nz0", "Was der Zwilling von allein erkennt", au.length, `<p class="pl-satz klein">${au.length} Auslöser sind verdrahtet. Tritt einer ein, wählt der Zwilling den Ablauf selbst:</p>${dl(Object.entries(Q).sort((a, b) => b[1] - a[1]).map(([k, n]) => [QW[k] || k, `${n} Auslöser`]))}${knopf("Ausprobieren: ein Signal spielen", { frage: "laeuft" }, "leise")}`, true)); } // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-    T.push(fach("nz1", "Die 53 Abläufe", abl.length, `<input class="pl-such" type="search" placeholder="Ablauf suchen …" value="${esc(SUCHE)}" data-such="netz" aria-label="Ablauf suchen"><div class="pl-liste">${abl.map((a) => ablaufZeile(a.id, `${a.schritte.length} Schritte`)).join("")}</div>`, true));
+    T.push(fach("nz1", window.PL_APP && window.PL_APP.heute ? "Die Abläufe von heute" : "Die 53 Abläufe", abl.length, `<input class="pl-such" type="search" placeholder="Ablauf suchen …" value="${esc(SUCHE)}" data-such="netz" aria-label="Ablauf suchen"><div class="pl-liste">${abl.map((a) => ablaufZeile(a.id, `${a.schritte.length} Schritte`)).join("")}</div>`, true));
     T.push(fach("nz2", "Die 17 Funktionen", A.funktionen().length, `<div class="pl-liste">${A.funktionen().map((f) => zeile(`fn.${f.id}`, f.abteilung ? PL.pname(f.abteilung) : "noch ohne Abteilung")).join("")}</div>`), bewohnerFaecher("netz", ["Abläufe", "Funktionen"]));
     return T.join("");
   }
@@ -16813,7 +16829,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
   const hat = (p) => !!p && PL.ORT.has(`prof.${p}`), pn = PL.pname, std = PL.std, zahl = PL.zahl;
   const info = (id) => PL.info(id), nm = (id) => PL.name(id);
   const da = (l) => [...new Set((l || []).filter((x) => x && PL.gibt(x)))];
-  const ablauf = (aid) => A.ablaeufe().find((x) => x.id === aid) || null;
+  const ablauf = (aid) => A.ablaeufe().find((x) => x.id === aid) || (window.PL_APP && window.PL_APP.heute && window.PL_APP.heute.ersatz(aid)) || null;   // PLAN 1222 : clé AN, un ancien id joue son remplaçant ; AUS : comme hier
   const lohnAblauf = (a) => a.lohn === true || /lohn/.test(a.id) || a.schritte.every((s) => PL.abtVon(s.f) === "lohn");   // T5 TROUS 22.12 : a.lohn posé par le catalogue 1217 (bereich lohn) ; les Modelle v1 ne le portent pas
   const sig = (a, b, o) => { const x = K.ortVon(a), y = K.ortVon(b || "zw.tuerme"); if (x && y && x !== y) K.fxSignal(a, b || "zw.tuerme", o); };
   const liste = (l, max) => `${l.slice(0, max).join(" · ")}${l.length > max ? ` und ${l.length - max} weitere` : ""}`;
@@ -16874,6 +16890,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
       const meldet = aus.filter((d) => d.wirkung === "meldet" && d.nach === aid && d.nr === s.nr && !(d.schutz || []).includes("paie")), startet = aus.filter((d) => d.quelle === "schritt" && d.typ === `${aid}#${s.nr}` && d.wirkung === "startet" && ablauf(d.nach));
       const zus = `${meldet.length ? ` Erledigt erkennt die App selbst: ${meldet.map((d) => `„${faktName(d)}“`).join(", ")}.` : ""}${startet.length ? ` Dieser Schritt kann auch starten: ${startet.map((d) => `„${PL.ablaufName(d.nach)}“${d.wenn ? ` (wenn: ${wennKlar(d.wenn)})` : ""}`).join(", ")}.` : ""}`;
       if (s.lohn) { out.push({ titel: `Schritt ${s.nr} · Lohnbuchhaltung`, text: "Dieser Schritt gehört zur Lohnbuchhaltung. Lohn bleibt außen: nur sichtbar, nie gespielt.", licht: ["prof.lohn"], grau: true, nur: nurIdx, fx: () => {} }); return; }
+      if (!s.ort && (a.schritte[n] || {}).jedes) { out.push({ titel: `Schritt ${s.nr} · Jeder für sich`, text: `${was}.`, licht: vor ? [vor] : ["netz"], nur: nurIdx, fx: () => {} }); return; }   // T5/PLAN 1222 : un pas que chaque profil fait lui-même
       if (!s.ort) { out.push({ titel: `Schritt ${s.nr} · ${fname}`, text: `${was || fname}. Diese Funktion gehört noch zu keinem Profil: das Dossier hat hier keinen Halt.`, licht: vor ? [vor] : ["netz"], gestrichelt: true, nur: nurIdx, fx: () => {} }); return; }
       const von = vor; vor = s.ort;
       const ziele = startet.map((d) => { const w = PL.ablaufWeg(ablauf(d.nach)).find((x) => x.ort); return w ? w.ort : null; }).filter(Boolean);
@@ -16952,6 +16969,10 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 
   // ---------- un Signal ----------
   function signalGeschichte(typ) {
+    const H = window.PL_APP && window.PL_APP.heute, h = H && H.signalSchritte ? H.signalSchritte(typ) : null;   // PLAN 1222 : un signal d'aujourd'hui (clé AUS : la suite)
+    if (h) { const z = da(h.ziele), b = A.bedingungen().find((x) => (x.regeln || []).includes(typ)), o = b ? `bed.${b.key}` : "org.sinne";
+      return { titel: h.name, art: "Signal", schritte: h.schritte.map((s) => ({ titel: s.titel, text: s.text, licht: s.art === "sinn" ? da([o, "org.sinne", "zw.tuerme"]) : s.art === "ablauf" ? ["netz", ...z] : z.length ? z : ["org.sinne"], ...(s.art === "karte" && z.length ? { ziel: z[0] } : {}), ...(s.spiel ? { folge: [{ spiel: s.spiel, name: s.name }] } : {}),
+        fx: () => { if (s.art === "sinn") { if (b) K.fxBlitz(o); sig("org.sinne", "zw.tuerme", { spaeter: 0.4 }); } else if (s.art === "karte") z.slice(0, 6).forEach((x) => K.fxKarte(x)); else if (s.art === "ablauf") K.fxHand("netz"); } })) }; }
     const sg = A.signale().find((s) => s.typ === typ), i = info(`sig.${typ}`); if (!sg && !i) return null;
     const name = sigName(typ), abt = sg && sg.funktion_id ? PL.abtVon(sg.funktion_id) : null, id = hat(abt) ? `prof.${abt}` : null, lohn = (sg && sg.stand === "paie") || abt === "lohn", b = A.bedingungen().find((x) => (x.regeln || []).includes(typ)), o = b ? `bed.${b.key}` : "org.sinne", out = [];
     out.push({ titel: `Signal: ${name}`, text: `Die Sinne erkennen: ${name}.${b ? ` Das gehört zur Bedingung „${b.label}“.` : ""}`, licht: [o, "org.sinne", "zw.tuerme"], zustand: { [o]: ["Signal", "blau"] }, fx: () => { if (b) K.fxBlitz(o); sig(o, "org.sinne"); sig("org.sinne", "zw.tuerme", { spaeter: 0.6 }); } });
@@ -17178,7 +17199,7 @@ ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl
     let m; const B = PL.blatt;
     if ((m = /^(?:abl|dossier)\.(.+)$/.exec(id))) { const aid = m[1], a = ablauf(aid); if (!a) return ""; if (lohnAblauf(a)) return `<p class="pl-schutz">${K.bild("schloss", 16)} Ein Ablauf der Lohnbuchhaltung: sichtbar, aber nie gespielt.</p>`;
       const aus = ausloeser(), rein = aus.filter((d) => d.nach === aid && !(d.schutz || []).includes("paie")), raus = aus.filter((d) => (d.quelle === "ende" && d.typ === aid) || (d.quelle === "schritt" && d.typ.startsWith(`${aid}#`))).filter((d) => ablauf(d.nach) && !(d.schutz || []).includes("paie")), texte = PL.ablaufTexte(aid);
-      return `${spielKnopf(`abl:${aid}`, "Ablauf abspielen")}<ol class="pl-schritte">${PL.ablaufWeg(a).map((s, n) => { const roh = texte[n] || "", mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh); return `<li class="${s.lohn ? "lohn" : ""}"><b>${esc(s.lohn ? "Lohnbuchhaltung" : s.p ? pn(s.p) : PL.funktionName(s.f))}</b><span>${esc(s.lohn ? "Lohn · nur sichtbar" : mm ? mm[3] : roh)}</span><em>${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}</em></li>`; }).join("")}</ol>
+      return `${spielKnopf(`abl:${aid}`, "Ablauf abspielen")}<ol class="pl-schritte">${PL.ablaufWeg(a).map((s, n) => { const roh = texte[n] || "", mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh); return `<li class="${s.lohn ? "lohn" : ""}"><b>${esc(s.lohn ? "Lohnbuchhaltung" : s.p ? pn(s.p) : (a.schritte[n] || {}).system ? "Die App selbst" : (a.schritte[n] || {}).jedes ? "Jeder für sich" : PL.funktionName(s.f))}</b><span>${esc(s.lohn ? "Lohn · nur sichtbar" : mm ? mm[3] : roh)}</span><em>${s.frist == null ? "" : `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`}</em></li>`; }).join("")}</ol>
 ${B.fach("zr", "Was diesen Ablauf startet, weiterbringt, beendet", rein.length, rein.length ? `<div class="pl-liste">${rein.map((d) => drahtZeile(d, faktName(d))).join("")}</div>` : `<p class="pl-hinweis">Kein Auslöser verdrahtet: dieser Ablauf wird von Hand gestartet.</p>`, true)}
 ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? `<div class="pl-liste">${raus.map((d) => `<button class="pl-z" data-spiel="abl:${esc(d.nach)}"><span>${esc(PL.ablaufName(d.nach))}</span><em>${esc(d.quelle === "ende" ? "nach dem Ende" : `nach Schritt ${d.typ.split("#")[1]}`)}${d.wenn ? ` · ${esc(PL.kurz(wennKlar(d.wenn), 26))}` : ""}</em></button>`).join("")}</div>` : `<p class="pl-hinweis">Danach startet nichts von allein.</p>`, true)}`; }
     if ((m = /^kette\.([a-z_]+)$/.exec(id)) && A.ketten().some((x) => x.code === m[1])) return spielKnopf(`kette:${m[1]}`, "Handlungskette abspielen");
@@ -17407,7 +17428,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     PL.auf("spielende", () => { DAUER = null; seiteZeigen(); if (offenKarte()) karteFuer(B.id(), B.zeile()); else { if (FRAGE) frageMalen(); fragenKarte(); } });
     PL.auf("spielfertig", () => { setTimeout(() => { if (DAUER && S.aktiv() && S.lauf().dauer) dauerWeiter(); }, 300); });
     function dauerStart() {
-      const st = S.ausloeser().filter((d) => d.wirkung === "startet" && !(d.schutz || []).includes("paie") && A.ablaeufe().some((a) => a.id === d.nach)), jeQ = {}; st.forEach((d) => { (jeQ[d.quelle] = jeQ[d.quelle] || []).push(d); });
+      const st = S.ausloeser().filter((d) => d.wirkung === "startet" && !(d.schutz || []).includes("paie") && (A.ablaeufe().some((a) => a.id === d.nach) || (window.PL_APP && window.PL_APP.heute && window.PL_APP.heute.ersatz(d.nach)))), jeQ = {}; st.forEach((d) => { (jeQ[d.quelle] = jeQ[d.quelle] || []).push(d); });
       const reihen = ["glocke", "regel", "kalender", "ereignis", "kette", "ende", "schritt"].map((q) => jeQ[q] || []), liste = []; for (let n = 0; n < 4; n += 1) reihen.forEach((r) => { if (r[n]) liste.push(r[n].id); });
       if (!liste.length) { sagen("Dafür ist nichts verdrahtet.", "nein"); return; } startAus(); DAUER = { liste, i: 0 }; dauerWeiter();
     }
