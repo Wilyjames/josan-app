@@ -9,7 +9,7 @@ Relevé seul, aucun code d'app. Carte des clés : `controle/CLES-PROD-1222-0816.
 - « Fichier » : un exemple de fichier où la clé est lue (pas forcément tout le morceau) ; « banc » : un par clé ; chemins sous `src/modules/`.
 
 ## a) Concept V2 — les 67 sections qui n'étaient pas « 1 ALLUMÉ » le 20.12
-**47** allumé et prouvé · **5** programmé mais éteint · **1** pas programmé · **14** incertain
+**47** allumé et prouvé · **6** programmé mais éteint · **1** pas programmé · **13** incertain
 
 | § | Titre | Statut | Clés | Fichier | Banc | Reste |
 |---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Relevé seul, aucun code d'app. Carte des clés : `controle/CLES-PROD-1222-0816.
 | 3.3 | Six essais de recette | **incertain** | — | — | — | essai 6 (radios) : ni clé ni banc identifiés |
 | 3.4 | Deux essais historiques | **incertain** | — | — | — | R04/R07 rejoués : bancs « r07 » trouvés mais d'un autre chantier (agenten-*), pas la preuve du concept |
 | 4.1 | Intégré / à vérifier | **programmé mais éteint** | v2_tausch_verlauf_1220, v2_erinnerung_empfaenger_1222, v2_erinnerung_antwort_1222 | v2/ansicht/tausch/TauschVerlauf.jsx | src/c2-i161d-1219/echt-r57-tausch-1219.test.jsx<br>v2/propagation/erinnerung-empfaenger-1222-pglite.test.js | destinataire et retrait du rappel : programmés et prouvés, AUS (C2-LUECKEN-A P1, C2-KONZEPT-RESTE p6d) ; à allumer ; dans la ville : bâtiment Kommunikation (planspiel:innen_modell_1222, AUS) |
-| 4.2 | Parcours à prolonger | **incertain** | v2_beleg_stand_1220, v2_lv_ursache_1220, v2_team_unterkunft_1219 | src/lib/lvUrsache1220.js<br>v2/ansicht/ressourcen/belegSicht.js | src/lib/lv-ursache-1220.test.js<br>planspiel1215/host/quartiere-team-1221.test.jsx<br>v2/ansicht/ressourcen/beleg-stand-1220.test.jsx | clés prouvées ; banc d'essai T08 du concept non identifié |
+| 4.2 | Parcours à prolonger | **programmé mais éteint** | v2_beleg_stand_1220, v2_lv_ursache_1220, v2_team_unterkunft_1219, v2_parcours_1222 | src/lib/lvUrsache1220.js<br>v2/ansicht/ressourcen/belegSicht.js | src/lib/lv-ursache-1220.test.js<br>planspiel1215/host/quartiere-team-1221.test.jsx<br>v2/ansicht/ressourcen/beleg-stand-1220.test.jsx<br>v2/modell/parcours-verlaengert-1222.test.jsx | T09, T10, T11, T14 : programmés et prouvés, AUS (C2-LUECKEN-A P2) ; à allumer. T08 : 17/17 dans Chromium |
 | 5.3 | Relations et validité | **allumé et prouvé** | fix:v2_beziehung_wort_1220 | v2/dossier/beziehungWortTor.js | v2/dossier/beziehung-wort-1220.test.js | — |
 | 5.4 | Identité et continuité | **programmé mais éteint** | v2_identitaet_1222 | voir la fiche | projekte/identitaet-1222.test.jsx | copie avec origine et cas ambigu : programmés et prouvés, AUS (C2-LUECKEN-A P3) ; à allumer. Le budget des projets garde la règle d'hier (manuel) ; dans la ville : fiche de la Schicht, Einsatzleitung (planspiel:innen_modell_1222, AUS) |
 | 6.2 | Deux axes de qualification | **allumé et prouvé** | v2_messwert_art_1220 | v2/ansicht/tafelZusatz/artTafel.js | v2/ansicht/tafelZusatz/tafel-messwert-art-1220.test.jsx | — |
