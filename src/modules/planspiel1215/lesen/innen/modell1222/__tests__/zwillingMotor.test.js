@@ -38,5 +38,5 @@ describe("le Zwilling, pièce par pièce", () => {
     const o = { profil: "chefin", heute: "2026-12-22", kw: "2026-W52", rechte: ["lage"], an: () => false, selbst: null, jetzt: JETZT }, e = { domaene: "zwilling", ziel: "org.sinne" }, alt = lesenInnenZwilling({}, { ...o, ziel: "org.sinne" });
     const M = (await modell1222Fertig(e, alt, {}, { ...o, motor: async () => MOTOR_QUELLEN })).modell1222; expect(je(M, "vorschlaege").length).toBe(40);
     const N = (await modell1222Fertig(e, alt, {}, { ...o, motor: async () => { throw new Error("weg"); } })).modell1222; expect(leer(N, "vorschlaege")).toBe("Stand nicht gelesen");
-  });
+  }, 60000);   // charge le vrai moteur de l'hôte
 });

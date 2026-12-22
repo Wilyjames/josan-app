@@ -79,6 +79,7 @@ async function lauf(breite, an, rundgang = null) {
     await page.evaluate(() => { if (!location.pathname.startsWith("/mein_zwilling")) { history.pushState({ josanOrt: "/mein_zwilling" }, "", "/mein_zwilling"); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: "/mein_zwilling" } })); } });
     await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 60000 }); await page.click('[data-geste="planspiel-reiter-planspiel"]');
     await page.waitForSelector(".ps1215 .pl-svg", { timeout: 60000 }); await ruhe();
+    await page.waitForFunction(() => window.PL_APP && window.PL_APP.innen && window.PL_SEITE && window.PL_SEITE.innen, null, { timeout: 30000 }).catch(() => {});   // la ville pose sa porte des intérieurs un peu après son dessin
     if (rundgang) {   // chaque lieu de la ville, l'un après l'autre : son bâtiment, sans erreur, la vue d'hier au bout du bouton
       for (const [o, name] of rundgang) {
         fehler.length = 0; const da = await page.evaluate((x) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(x)), o);

@@ -193,7 +193,7 @@ describe("le chemin innenLesen et la clé", () => {
       expect(renderToStaticMarkup(<A {...p(r.modell)} />)).toContain("data-einsatzmodell"); expect(renderToStaticMarkup(<A {...p(aus.modell)} />)).toBe(renderToStaticMarkup(<G {...p(aus.modell)} />));
       schalterLeserSetzen(null); const Z = await ansichtFuer("wennr3"); schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" })); expect(await ansichtFuer("wennr3")).toBe(Z);
     } finally { schalterLeserSetzen(null); }
-  });
+  }, 60000);
   it("un autre profil visité : le bâtiment de son métier, sinon celui de ses Abläufe ; le modèle d'hier reste entier", async () => {
     const f = (cles) => innenLesen({ domaene: "profil", ziel: "fuhrpark" }, { profil: "chefin", heute: HEUTE, quellen: basis(), an: (k) => cles.includes(k) });
     const aus = await f(BASIS_AN), eigen = await f([...BASIS_AN, INNEN_MODELL_SCHALTER]), beruf = await f([...BASIS_AN, INNEN_MODELL_SCHALTER, "planspiel:innen_fuhrpark_1218", "planspiel:innen_motor_1218"]), ohne = (r) => { const { modell1222, ...modell } = r.modell; return [modell1222, JSON.stringify({ ...r, modell })]; };

@@ -8,10 +8,10 @@ import { txt, liste, istObj } from "../_innen.js";
 import { WERT_TEXT, label, wertText } from "../ansicht/InnenAnsicht.jsx";
 
 const NG = "nicht gelesen", RAEUME = 9;
-const ART = Object.freeze({ schicht: "schicht", fahrzeug: "fahrzeug", haus: "bett", artikel: "material", auftrag: "ablauf", schritt: "ablauf", ablauf: "ablauf", bereich: "ablauf", katalogzeile: "ablauf", funktion: "pruefung", regler: "pruefung" });
+const ART = Object.freeze({ schicht: "schicht", fahrzeug: "fahrzeug", haus: "bett", artikel: "material", auftrag: "auftrag", schritt: "schritt", ablauf: "ablauf", bereich: "bereich", katalogzeile: "ablauf", funktion: "funktion", regler: "bereich" });
 const ROT = /nicht möglich|abgelaufen|überfällig|fehlt|gesperrt|fehler|defekt|storniert/i, WARTET = /offen|wartet|werkstatt|zu bestätigen|knapp|teilweise|fällig|vorschlag|einspruchsfrist|nicht belegt/i, OHNE = /nicht (gelesen|gemessen)|inaktiv/i;
 /** « Stopp: teilweise gestoppt » → « teilweise gestoppt ». */
-const wort = (o) => txt(o.zustandText || o.zustand).replace(/^[^:]{1,20}: /, "").replace(/ \(.*\)$/, "") || NG;
+const wort = (o) => txt(o.zustandText || o.zustand).replace(/^[^:]{1,20}: /, "").replace(/ \(.*\)$/, "").replace(/^1 Auftrag\/Aufträge/, "1 Auftrag").replace("Auftrag/Aufträge", "Aufträge") || NG;
 const gross = (t) => t.replace(/^./, (c) => c.toUpperCase());
 export function zustandVon(t) {
   if (OHNE.test(t)) return "ohne";
