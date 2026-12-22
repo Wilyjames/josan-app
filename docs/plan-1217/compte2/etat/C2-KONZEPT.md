@@ -1,29 +1,36 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 07:06 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:09 UTC
 
 ## 1. Identité / mission
-Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
-(simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
+Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
+concept par le Planspiel ; (2) boucher les trous (simulations « Wenn? », Machbarkeit par Baustelle, T7 ; T5 → C2-PS-KONZEPT-T5),
+chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés. (4) NOUVEAU 22.12 07:06Z (COORD2) :
+chapitre 09, fin financière (Rechnung verfolgen, storniert, bezahlt) = un Ablauf du Planspiel jouable en automatique jusqu'au
+niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'inventé ; branche c2/planspiel-krise-finanzende-1222,
+base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-PRÊT T7 envoyé — 07:06 UTC.
+EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:09 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
 - P1 wenn_simulation (dfc86192c1, clé planspiel:wenn_simulation_1221) : EN PROD.
 - P2 Machbarkeit (60ef9d4807, clé planspiel:machbarkeit_1221) : EN PROD h81, clé AN.
 - Rouges h79 (aa5a2d59f4) : EN PROD h85 (59a908adc3). c2/rouges-h81-1222 et c2/rouges-h79-tous-1222 : REMPLACÉES, ne pas poser.
-- c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
+- c2/rouges-h85-1222 @ 640981b161 : COUVERTE PAR h87 (COORD2 regénère LIENS à chaque pose).
+- c2/planspiel-wenn-mb-fix-1222 @ 86877845bb : Machbarkeit monday Berlin + fix:szenarien_ausfall_fenster_1222 — PRÊT, part dans h91.
+- T7 c2/planspiel-baustelle-weg-1222 @ fe49c9b926 (contient le fix) : planspiel:baustelle_weg_1222 — PRÊT, part dans h91.
+- Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-Rien en cours. T7 PRÊT (fe49c9b926, contient le fix P1/P2). T5 est à C2-PS-KONZEPT-T5.
+Exploration (agent) : concept ch. 09 fin financière, modèle des Abläufe du Planspiel (niveau 4 automatique), lecteurs de Rechnung sans supabase. Worktree scratchpad/kf (c2/planspiel-krise-finanzende-1222 @ h89 96f4924f75), rien de modifié.
 
 ## 5. Prochaines étapes
-1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
-2. Capture Chromium de la ville P1/P2 AN : script prêt src/modules/planspiel1215/__tests__/flux2-1221/p1p2-cap.mjs (worktree rgh, non commité) ;
-   build dist adresses factices puis node … --dist dist --cles <CLES-AN-PROD.txt> --an --aus <dir>.
+1. Krise-Finanzende (ch. 09) : exploration (concept, modèle des Abläufe, lecteurs de Rechnung) → Ablauf + clé + fiche + banc → générés → voisins UTC+Berlin → lot_fini → PRÊT.
+   Worktree scratchpad/kf (branche c2/planspiel-krise-finanzende-1222, base h89).
+2. Outil de capture Chromium : docs/plan-1217/compte2/outils/p1p2-cap-1222.mjs (+ .md).
 
 ## 6. Reste
-T7 « Baustelle fällt weg » (simulation, clé AUS + fiche) ; T5 brouillons Einstellen → Wenn? (avec C2-PLANSPIEL-EINGESTELLT-2).
+Krise-Finanzende (ch. 09). T5 : chez C2-PS-KONZEPT-T5.
 Rouges restants de prod : à C2-ROUGES-URGENT (n301, ablaeufe), ROUGES-SUITE (post-pose), GARDES-RETRAIT-4 (gardes), p7 — ne pas doubler.
 
 ## 7. Comment reprendre
