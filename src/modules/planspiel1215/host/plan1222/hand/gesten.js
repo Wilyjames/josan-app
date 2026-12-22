@@ -108,5 +108,5 @@ export function handFuer(objekt) {
   const o = objekt || {}, roh = txt(o.typ || o.art).toLowerCase(), typ = roh in GLEICH ? GLEICH[roh] : roh;
   if (!typ || (!o.id && typ !== "schicht")) return [];
   const l = NACH_TYP[typ] ? NACH_TYP[typ](o) : [];
-  return ["schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
+  return ["ablauf", "schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
 }

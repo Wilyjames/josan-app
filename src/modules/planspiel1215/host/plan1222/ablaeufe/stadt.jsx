@@ -68,6 +68,7 @@ function malen() {
     const neu = v.el.parentNode !== platz; if (neu) platz.appendChild(v.el);
     v.wurzel.render(<Teil k={kontext()} id={id} />);
     const rolle = platz.closest(".pl-blatt-i");
+    if (rolle) rolle.style.overflowAnchor = "none";   // la ville vide puis remplit la feuille : l'ancrage du navigateur la faisait sauter 1500 px plus bas (mesuré)
     if (neu && rolle) { const y = SCROLL.get(s); if (y) requestAnimationFrame(() => { rolle.scrollTop = y; }); rolle.addEventListener("scroll", () => SCROLL.set(s, rolle.scrollTop), { passive: true }); }
   }
 }

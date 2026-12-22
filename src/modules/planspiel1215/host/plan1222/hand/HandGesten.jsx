@@ -41,8 +41,15 @@ function Feld({ feld, werte, wert, onWahl, porten }) {
   );
 }
 
+const ruhig = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } };
+/** Seulement la feuille qui défile, jamais la page : la carte de la ville reste en place. */
+function hinrollen(el) {
+  let r = el && el.parentElement;
+  while (r && !(r.scrollHeight > r.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(r).overflowY))) r = r.parentElement;
+  if (r && r !== document.body && r !== document.documentElement && r.scrollTo) r.scrollTo({ top: r.scrollTop + el.getBoundingClientRect().top - r.getBoundingClientRect().top - 12, behavior: ruhig() ? "auto" : "smooth" });
+}
 const werIst = (o) => (o ? `${o.typ}|${o.id}` : "");
-export default function HandGesten({ objekt: jetzt, onFertig = null, porten: gegeben = null, an = handAn }) {
+export default function HandGesten({ objekt: jetzt, dringend = false, onFertig = null, porten: gegeben = null, an = handAn }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   // un geste ouvert garde SON objet : la ville relue entre-temps (la place porte déjà le nouveau nom, le véhicule un autre conducteur) n'efface
   // ni la saisie, ni le résultat et son « Rückgängig » ; un AUTRE objet ferme la carte
@@ -52,17 +59,20 @@ export default function HandGesten({ objekt: jetzt, onFertig = null, porten: geg
   const sig = JSON.stringify(objekt || null), gesten = useMemo(() => handFuer(objekt), [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { handStilSetzen(); }, []);
   useEffect(() => { if (offen && kopf.current) kopf.current.focus(); }, [offen]);
+  // la liste s'ouvre sous le bouton touché, souvent tout en bas d'une feuille de téléphone : on la fait venir, puis plus rien ne bouge
+  const karte = useRef(null), inSicht = !!aktionen || !!offen;
+  useEffect(() => { if (inSicht) hinrollen(karte.current); }, [inSicht]);
   const zu = () => { setOffen(null); setAktionen(null); };
-  if (an() && aktionen) return <div data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
+  if (an() && aktionen) return <div ref={karte} data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
   if (!an() || !gesten.length) return null;
   const g = gesten.find((x) => x.id === offen) || null;
   const starten = (geste, w) => { setName(geste.name); setAktionen([{ id: "geste", art: geste.art, objekt: { typ: objekt.typ, id: objekt.id }, werte: w }]); };
   const auf = (geste) => { setMelden(""); setWahl(Object.fromEntries(geste.felder.filter((f) => f.vorgabe).map((f) => [f.k, { id: f.vorgabe }]))); setOffen(geste.id); if (geste.felder.length) setAktionen(null); else starten(geste, geste.werte); };
-  if (!g) return <div data-hand-gesten={objekt.typ}><Gesten>{gesten.map((x) => <Knopf key={x.id} onClick={() => auf(x)} data-hand-geste={x.id}>{x.name}</Knopf>)}</Gesten></div>;
+  if (!g) return <div data-hand-gesten={objekt.typ}><Gesten>{gesten.map((x, i) => <Knopf key={x.id} art={dringend && !i ? "haupt" : undefined} onClick={() => auf(x)} data-hand-geste={x.id}>{x.name}</Knopf>)}</Gesten></div>;
   const { werte, fehlt } = werteAus(g, wahl);
   const weiter = (e) => { e.preventDefault(); if (fehlt) setMelden(`Bitte noch angeben: ${fehlt}.`); else starten(g, werte); };
   return (
-    <form className="hd-form" data-hand-gesten={objekt.typ} onSubmit={weiter} noValidate>
+    <form ref={karte} className="hd-form" data-hand-gesten={objekt.typ} onSubmit={weiter} noValidate>
       <strong ref={kopf} tabIndex={-1}>{g.name}</strong>
       {g.felder.map((f) => <Feld key={f.k} feld={f} werte={werte} wert={wahl[f.k] || null} porten={porten} onWahl={(o) => { setMelden(""); setWahl((x) => ({ ...x, [f.k]: o })); }} />)}
       <p className="hd-grund" role="status" aria-live="polite">{melden}</p>
