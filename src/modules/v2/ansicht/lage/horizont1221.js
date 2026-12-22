@@ -16,7 +16,6 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
-import { montagVon } from "../../anschluss/echt.js";
 import { wocheEntpacken } from "../../ziel/lesen/wocheEntpacken.js";
 import { schichtenAusWochen } from "../../personal/lesen/wocheLesen.js";
 import { berlinMinuten, berlinTeile, plusTage } from "../../kern/zeit.js";
@@ -27,6 +26,8 @@ export const LAGE_HORIZONT_SCHALTER = "fix:v2_lage_horizont_1221";
 export const lageHorizontAn = () => { try { return schalterAn(LAGE_HORIZONT_SCHALTER) === true && v2EchteDatenAn() === true; } catch { return false; } };
 export const KEIN_PLAN = "kein Wochenplan";
 const KUENFTIG = new Set(HORIZONTE.map((h) => h.key).filter((k) => k !== "vergangen" && k !== "jetzt"));
+/** Le lundi (jour de Berlin) d'une semaine lue ; illisible → "". (Pas echt.js : garde sicht-1218, une seule porte.) */
+const montagVon = (w) => { const t = Date.parse((w && w.monday) || ""); return Number.isFinite(t) ? berlinTeile(Math.floor(t / 60000)).tag : ""; };
 const UHR = /^\d{1,2}:\d{2}$/;
 
 /** Les lundis des semaines qui portent les jours de `von` à `bis` (minutes, bornes comprises). */
