@@ -1,6 +1,8 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — la feuille du bâtiment ouvert. Jetons de la ville (NACHT de host/PlanspielTor.jsx) ; rem seulement,
 // chaque règle porte « .el » devant : la ville remet ses boutons à zéro (.ps1215 button) ; 1px pour les traits ; largeur du CONTENEUR.
 export const BAU_CSS = `
+.ps1215 .pli-mitte:has(.pi-innen[data-einsatzmodell]){display:block;overflow:auto}.ps1215 .pli-mitte:has(.pi-innen[data-einsatzmodell])>.pli-rumpf{overflow:visible}
+.ps1215 .pli-mitte:has(.pi-innen[data-einsatzmodell])>.pli-seite{max-width:none;max-height:none;overflow:visible;border-left:0;border-top:1px solid var(--el-rand,#1D3549)}
 .el{container:el/inline-size;color:var(--tinte,#F2F7FA);font-size:var(--fs-md,.875rem);line-height:1.4;--el-rot:var(--st-gefahr,#FF6B5E);--el-warn:var(--st-warn,#FFB547);--el-ok:var(--st-ok,#3DDC97);--el-cy:var(--ps-cyan,#9FEAFF);--el-tx:var(--tx-body,#B9CEDC);--el-leise:var(--tx-muted,#8FA6B8);--el-rand:var(--ps-rand2,#2A4A61);--el-kn:var(--ps-kn,#13283A)}
 :where(.el) *{box-sizing:border-box}
 :where(.el) :is(button,a){font:inherit;color:inherit}
@@ -69,6 +71,7 @@ export const BAU_CSS = `
 .el .gb-schild b{font-weight:700;font-size:var(--fs-sm,.8125rem);overflow-wrap:anywhere}
 .el .gb-schild span{color:var(--el-tx);font-size:var(--fs-xs,.75rem);overflow-wrap:anywhere}
 .el .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible){padding:0;transform:translate(-50%,calc(-100% - var(--gb-kopf,2.5rem)));width:1.25rem;height:1.25rem;border-radius:50%;place-items:center;overflow:visible}
+.el .gb-schild:is([data-kurz],[data-eng]):is(:hover,:focus-visible){transform:translate(-50%,calc(-100% - var(--gb-kopf,2.5rem)));z-index:9}
 .el .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible) b{display:none}
 .el .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible) span{font-size:0}
 .el .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible) i{margin:0;font-size:var(--fs-xs,.75rem);line-height:1}

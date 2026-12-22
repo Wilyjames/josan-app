@@ -39,8 +39,11 @@ export function vorgemerktGenommen(M) { const v = stadtWahl(); if (v && M.ort) G
 export const rueckwegOffen = () => !!WEG;
 
 const weg = () => { try { const k = document.getElementById(KNOPF_ID); if (k) k.remove(); } catch { /* sans page */ } };
+/** L'action vient d'être faite sur le vrai écran : le bâtiment ouvert se relit tout de suite, sans attendre que toute la ville soit relue
+ *  (sinon l'objet garde plusieurs secondes son ancien état, comme si rien n'avait été fait). */
+const neuLesen = () => { try { const i = window.PL_APP.innen; if (typeof i.neu === "function") i.neu(); } catch { /* sans couche ouverte */ } };
 /** La ville est de nouveau là : plus de bouton, plus d'attente. */
-export function rueckwegDa() { if (!WEG) return false; WEG = null; MERK.zurueck = true; weg(); if (AB) AB(); for (const f of [...HOERER]) f(); return true; }
+export function rueckwegDa() { if (!WEG) return false; WEG = null; MERK.zurueck = true; weg(); if (AB) AB(); neuLesen(); for (const f of [...HOERER]) f(); return true; }
 /** La vue rend l'endroit : `f` tout de suite si le retour a déjà eu lieu, sinon quand il a lieu (la ville peut remonter la vue avant ou
  *  après). L'attente ne finit qu'au premier geste de la personne (rueckkehrFertig) : un second remontage retrouve encore l'endroit. */
 export function beiRueckkehr(f) { HOERER.add(f); if (MERK.zurueck) f(); return () => { HOERER.delete(f); }; }

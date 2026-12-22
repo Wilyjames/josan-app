@@ -138,3 +138,23 @@ describe("vu dans l'app montée (22.12.) : ce que la semaine inventée de la rec
     const o = finde(m, "ohnehaus:bs2"); expect(o.zustand).toBe("ohne"); expect(o.grund).toMatch(/nicht eingetragen/); expect(o.stufe).toBe("bedarf");
   });
 });
+
+describe("Rückgabe : seulement ce que l'app accepte", () => {
+  const AUS = (n, id = "m1", dazu = {}) => ({ id: `w${n}${id}`, artikelId: "r1", typ: "ausgabe", menge: n, baustelle: "Alpha", empfaengerId: id, empfaenger: "x", ts: "2026-12-20T08:00:00Z", ...dazu });
+  const lage = (bewegungen, r = {}) => finde(bau(material, "material", { bedarf: [], uebersicht: { ...WELT.uebersicht, nichtErhalten: [], inventar: [{ id: "r1", name: "Leuchte", einheit: "Stück", bestand: 9 }], bewegungen,
+    rueckgaben: [{ id: "r", artikelId: "r1", baustelle: "Alpha", menge: 2, maId: "m1", maName: "x", status: "pruefung", createdAt: "2026-12-21T08:00:00Z", ...r }] } }), "rueckgabe:r");
+  it("la quantité est encore chez la personne : freigeben oder ablehnen", () => { const o = lage([AUS(2)]); expect(namen(o)).toEqual(["Rückgabe freigeben oder ablehnen"]); expect(stand(o).draussen[0]).toBe("ok"); });
+  it("déjà rentrée, portée par quelqu'un d'autre ou sortie annulée : il ne reste que ablehnen", () => {
+    for (const b of [[], [AUS(1)], [AUS(4, "m4")], [AUS(2, "m1", { storniert: true })], [AUS(2), { id: "z", artikelId: "r1", typ: "rueckgabe", menge: 2, baustelle: "Alpha", ts: "2026-12-21T09:00:00Z" }]]) {
+      const o = lage(b); expect(namen(o)).toEqual(["Rückgabe ablehnen"]); expect(stand(o).draussen).toEqual(["blockiert", "Schon zurückgebucht"]);
+    }
+  });
+  it("refusée hier, plus rien chez la personne : pas de geste sans issue", () => { expect(namen(lage([], { status: "abgelehnt", entschiedenAm: "2026-12-21T09:00:00Z" }))).toEqual([]); });
+});
+describe("Panne : l'étape que l'écran offre vraiment", () => {
+  const panne = (x) => finde(bau(fuhrpark, "fuhrpark", { uebersicht: { ...WELT.fuhrpark, ereignisse: [{ id: "p", typ: "panne", fahrzeugId: "f1", datum: "2026-12-21", createdAt: "2026-12-21T08:00:00Z", ...x }] } }), "panne:p");
+  it("sans Stand : d'abord enregistrer la Meldung ; ensuite seulement estimer", () => {
+    expect(namen(panne({}))).toEqual(["Meldung bearbeiten und speichern"]); expect(panne({}).grund).toMatch(/^Panne ohne Stand/);
+    expect(namen(panne({ panneStatus: "gemeldet" }))).toEqual(["Kosten schätzen"]);
+  });
+});

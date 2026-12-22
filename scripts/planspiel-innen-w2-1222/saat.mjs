@@ -39,6 +39,7 @@ export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEnd
   const m = await holen("state:material");
   m.inventar = m.inventar.filter((x) => x.id !== "w2-funk"); m.inventar.push({ id: "w2-funk", name: "Funkgerät (Übung)", kategorie: "kommunikation", einheit: "Stück", bestand: 1, mindest: 0, preis: 1, standort: "Übungslager", notiz: null, createdAt: `${T(-90)}T08:00:00Z` });
   m.inventar.find((x) => x.id === "pa-m4").bestand = 10;   // les Handlampen de Probeheim suffisent : seul le cas étudié manque
+  for (const b of m.bewegungen) if (!b.empfaengerId) { const p = P.find((x) => x.name === b.empfaenger); if (p) b.empfaengerId = p.id; }   // l'app connaît le porteur par son id : sans lui, elle refuse la Rückgabe
   await kv("state:material", m);
   const fp = await holen("state:fuhrpark"); fp.fahrzeuge.find((x) => x.id === "pa-fz-2").tuevBis = T(200); fp.fuehrerscheine = {}; await kv("state:fuhrpark", fp);
   // les lits de Probeheim : 2, 9 et 10 ont le leur ; le quatrième est au remplaçant jusqu'à la veille, puis à quelqu'un d'autre

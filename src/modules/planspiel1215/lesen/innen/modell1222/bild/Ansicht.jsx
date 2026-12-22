@@ -17,6 +17,8 @@ import { Gebaeude } from "./Gebaeude.jsx";
 import { Fiche } from "./Fiche.jsx";
 import { BAU_CSS } from "./stil.js";
 import { beiRueckkehr, ortGemerkt, ortMerken, rueckkehrFertig, schirmOeffnen, vorgemerktFuer, vorgemerktGenommen } from "../../../../host/rueckweg1222.js";
+import { zielReiterStellen } from "../../../../host/zielReiter1222.js";
+const schirm = (F) => (pfad, g) => { const da = schirmOeffnen(pfad); if (da) zielReiterStellen(pfad, { geste: g && g.id, tag: F && F.tag, id: F && F.id }); return da; };
 
 const K_MIN = 0.12, K_MAX = 1.8;   // à l'arrivée : le bâtiment dans toute sa largeur ; au téléphone, un étage par pièce, le chemin descend
 const ZEICHEN = { blockiert: "!", offen: "○", ohne: "?", ok: "✓" };
@@ -203,7 +205,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
               {halte.length > 0 && <button type="button" className="gb-halt" onClick={() => waehle(halte[(hier + 1) % halte.length].id)}>{hier < 0 ? "Zum ersten Halt" : halte.length > 1 ? `Nächster Halt (${hier + 1} von ${halte.length})` : "Der einzige Halt"}</button>}
               <span className="gb-zoom" role="group" aria-label="Größe"><button type="button" aria-label="Kleiner" onClick={() => zoom(faktor / 1.25)}>−</button><button type="button" aria-pressed={Math.abs(faktor - alles) < 0.005} onClick={() => { setK(hochkant && Math.abs(faktor - alles) < 0.005 ? null : alles); requestAnimationFrame(() => { if (rahmen.current) { rahmen.current.scrollLeft = 0; rahmen.current.scrollTop = 0; } }); }}>Ganz</button><button type="button" aria-label="Größer" onClick={() => zoom(faktor * 1.25)}>+</button></span>
             </div></header>
-          {M.verweigert || M.leer && M.leer.gesten || !raeume.length ? <div className="el-leer">{M.leer && M.leer.gesten ? <Fiche.Gesten gesten={M.leer.gesten} vorher={vorher} oeffnen={schirmOeffnen} /> : <p>{typeof M.leer === "string" ? M.leer : "Diesen Ort darf dein Profil nicht öffnen."}</p>}</div>
+          {M.verweigert || M.leer && M.leer.gesten || !raeume.length ? <div className="el-leer">{M.leer && M.leer.gesten ? <Fiche.Gesten gesten={M.leer.gesten} vorher={vorher} oeffnen={schirm(null)} /> : <p>{typeof M.leer === "string" ? M.leer : "Diesen Ort darf dein Profil nicht öffnen."}</p>}</div>
             : <div className="gb-platz" data-fiche={F ? "" : undefined}>
               <div className="gb-rahmen" ref={rahmen} tabIndex={-1} {...ziehen}>
                 <div className="gb-plan" onClickCapture={schmal ? tippen : undefined} style={{ width: `${voll.b}px`, height: `${voll.h}px`, "--gb-kopf": `${(KOPF * faktor).toFixed(1)}px` }}>
@@ -220,7 +222,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
-              {F && <Fiche key={schmal ? F.id : "fiche"} F={F} je={je} klappbar={schmal} raumName={F.raum ? null : (raeume.find((r) => r.id === F.stufe) || {}).name} ersatzSuchen={typeof M.ersatzSuchen === "function" ? M.ersatzSuchen : null} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: (offen || "").split("|")[0] === F.id, um: () => setOffen((offen || "").split("|")[0] === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
+              {F && <Fiche key={schmal ? F.id : "fiche"} F={F} je={je} klappbar={schmal} raumName={F.raum ? null : (raeume.find((r) => r.id === F.stufe) || {}).name} ersatzSuchen={typeof M.ersatzSuchen === "function" ? M.ersatzSuchen : null} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: (offen || "").split("|")[0] === F.id, um: () => setOffen((offen || "").split("|")[0] === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirm(F)} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
             </div>}
           {!M.verweigert && raeume.length > 0 && (faktor < 0.5 || hochkant && !F) && <div className="gb-namen" role="group" aria-label="Räume">{raeume.map((r) => <button key={r.id} type="button" data-z={r.zu ? "blockiert" : undefined} aria-pressed={wahl === r.id} onClick={() => waehle(r.id)}><i aria-hidden="true">{r.nr}</i>{r.name}</button>)}</div>}
           <div className="el-fuss">

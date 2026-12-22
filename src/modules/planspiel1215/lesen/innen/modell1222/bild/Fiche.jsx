@@ -12,7 +12,7 @@ const GRUPPE = { ablauf: "ablauf", signal: "signal", geste: "geste", haus: "haus
 const pfadVon = (g) => { if (g.pfad) return g.pfad; const m = /[?&]ort=([^&]+)/.exec(g.ziel || ""); return m ? decodeURIComponent(m[1]) : g.ziel; };
 /** Un geste : le vrai écran, sans recharger ; sans le droit de l'ouvrir, le nom de celui qui le tient. `ziel` = le lien « /?ort=… ». */
 function Gesten({ gesten, vorher, oeffnen }) {
-  const tun = (e, g) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; vorher(); if (oeffnen(pfadVon(g))) e.preventDefault(); };
+  const tun = (e, g) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; vorher(); if (oeffnen(pfadVon(g), g)) e.preventDefault(); };
   return gesten.map((g) => (g.ziel ? <a key={g.id + g.name} className="el-geste" href={g.ziel} onClick={(e) => tun(e, g)}>{g.name}<span aria-hidden="true">→</span></a>
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
