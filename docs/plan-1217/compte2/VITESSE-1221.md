@@ -259,3 +259,74 @@ Interrupteur de BUILD `VITE_PERF_APP_FAUL_1221`, AUS par défaut. Fiche `docs/sc
   - ④ migration ×2 et inverse ×2.
 - **Banc `gross.mjs`.** À partir de h85, `hotfix:alt_weg_1217` refuse les lignes moteur des anciens Abläufe. Les lignes moteur (aktionen, vorgänge, vorschläge) prennent donc les pas de `jumeau_katalog_1216`.
 - **Suite.** `zwilling_regler_lesen` (329 ms en prod, 104 ms au banc), même méthode.
+
+## 10. (A) Démarrage à froid après h88 : quatre leviers mesurés, aucun livré (22.12, ordre COORD2 05:0xZ)
+
+**Méthode.** Banc `scripts/c2-vitesse/app.mjs` (Chromium, monde de banc, clés de prod, compte Chefin), Europe/Berlin.
+- Froid : CPU ×4, 9 Mbit/s, RTT 60 ms, cache vide. Temps mesuré : du clic « connexion » à la Lage.
+- Ajouts au banc :
+  - `--tippen 3000` : 3 s de frappe avant le clic, la même des deux côtés ;
+  - `cpu` : ScriptDuration et TaskDuration du fil principal entre le clic et la Lage ;
+  - `verpasst` : un passage où l'app part ailleurs que la Lage est noté, puis refait ;
+  - `--br <q>` et `DRAHT` : octets sur le fil ;
+  - `--wer-laedt <chunk>` : pile JS au moment où le `<link>` du morceau est posé ;
+  - `--vorlade-login`.
+
+**Ce qui coûte (profil CPU, h88).**
+- Après le clic, il y a 1,8 s de compilation V8 d'App et de geteilt (12 Mo bruts) sur le fil principal, puis 0,5 s d'évaluation.
+- Le SW les a téléchargés pendant l'écran de connexion (précache KERN), mais pas compilés.
+- Avec 3 s de frappe, la Lage arrive à ≈ 2,5–2,8 s en froid, et le temps après le clic est presque tout du CPU.
+- Sans frappe (clic immédiat), elle arrive à ≈ 5,1 s : le réseau limite, car ≈ 6,8 Mo gz partent avant la Lage.
+
+**(a) Compression** (dist P4 AN, médiane de 3). Aucun paquet : c'est un réglage de l'hôte.
+
+| Largeur | gzip-6 | brotli-4 | brotli-11 |
+|---|---|---|---|
+| 390 | 4,91 s | 4,74 s | 4,26 s |
+| 1280 | 4,38 s | 4,34 s | 3,45 s |
+| Octets sur le fil | 6,83 Mo | 6,50 Mo | 5,29 Mo |
+
+- En réseau rapide, il n'y a aucune différence.
+- Cloudflare compresse lui-même. Pour savoir si la prod est déjà en brotli-11, il faut une seule requête : `vendor-Dbd1nKM8.js` (même empreinte dans h88) pèse 310 072 octets en br-11, 355 216 en br-4 et 355 899 en gz-6.
+- Le gain (−0,65 à −0,9 s en froid) n'existe que si l'hôte sert nos .br de qualité 11. Cela touche l'infrastructure : décision de COORD2 et du Chef.
+
+**(b) Préchargement pendant l'écran de connexion (modulepreload, essai de banc).** Médiane de 3, froid avec frappe :
+
+| Largeur | AUS | App, geteilt, vendor (compilation en avance) | geteilt-ma, spaet, mz, tagesbericht… (réseau en avance) |
+|---|---|---|---|
+| 390 | 3,04 s | 3,09 s | 3,62 s |
+| 1280 | 2,84 s | 3,59 s | 2,95 s |
+
+- Tout est bien chargé avant le clic, mais la Lage n'arrive pas plus tôt : le reste est du CPU. Non livré.
+
+**P7 `perf:app_kanten_1221` (les arêtes lourdes de la coque d'App en faul()).**
+- Le plugin de build a été écrit. Il prend GlobalSearch, Stammdaten, UnbestaetigtBoard, Plan (importé mais jamais rendu), MsgsView, MaPlan, Stunden, les 8 panneaux `ZwVh.*` et WasWaerePanel. MaHeuteTor est refusé par la garde, car App lit aussi `MaHeuteTor.demoSaatKette`.
+- La coque de démarrage perd 0,55 Mo bruts.
+- Mais la Lage passe de **2,47 à 2,84 s** et le script de 1,27 à 1,44 s (5 passages). Les modules sortis retombent dans geteilt-spaet et geteilt-mz, que la Lage charge après le clic : le code passe du précache à l'après-clic.
+- **Non livré.** Plugin gardé hors dépôt.
+
+**P8 `perf:boot_ohne_spaet_1221` (chunk-plan).**
+- Constat avec `--wer-laedt` : deux petits import() du chemin de la Lage visaient un module rangé dans geteilt-spaet (3,7 Mo), et chacun tirait tout le morceau.
+  - ① App.jsx l.1626 au démarrage : `lohn/einstellungen/repository.js` (P1 P49), la même régression que PR-verw-l-03 ;
+  - ② kennungNamen.js (carte Leitung) : la règle des noms `planspiel1215/lesen/innen/_innen.js`.
+- Correctif AN : ① va dans HUELLE_DAZU, ② et sa coque vont dans un morceau `geteilt-namen` (564 Ko). geteilt-spaet ne part plus avant la Lage. Test de 11 cas écrit.
+- Mesure, AUS (h88) contre AN, 5 passages, médianes :
+
+  | Scénario | AUS | AN |
+  |---|---|---|
+  | Froid avec frappe, 390 | 2,77 s | 2,78 s |
+  | Froid avec frappe, 1280 | 2,73 s | 2,59 s |
+  | Clic immédiat, 390 | 5,15 s | 5,14 s |
+  | Réseau rapide, 390 | 2,69 s | 2,40 s |
+  | Réseau rapide, 1280 | 2,36 s | 2,60 s |
+
+- Les écarts vont dans les deux sens, à l'intérieur du bruit (±0,3 s).
+- Les octets jusqu'au calme sont les mêmes (12,35 Mo de JS) : geteilt-spaet arrive quand même après la Lage, par d'autres chemins.
+- Sous AUS, geteilt-mz partait plus tôt, par accident, avec geteilt-spaet. Sous AN, il part quand tagesbericht le demande : on perd ce préchargement accidentel.
+- **Non livré.** Patch gardé hors dépôt.
+
+**Conclusion.**
+- Avec un temps de frappe réaliste, la Lage froide est déjà ≈ 2,5–2,8 s au banc.
+- Le clic immédiat (≈ 5 s) est limité par le réseau : seul le brotli-11 côté hôte y fait quelque chose de mesuré.
+- Le reste est du CPU : compiler et évaluer ≈ 20 Mo de JS de la coque d'App (847 modules exécutés avant la Lage, 1 531 jamais appelés, 9,8 Mo).
+- Un gain sûr au-delà demande un découpage de fond : une Lage qui se rend sans la coque d'App, ou geteilt (9,8 Mo) coupé selon l'usage réel. C'est la décision du Chef.
