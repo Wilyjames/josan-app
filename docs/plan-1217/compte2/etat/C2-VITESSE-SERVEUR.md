@@ -7,7 +7,7 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 05:07Z UTC — P1 et P2 commis (P2 empilée sur P1), voisins P1 UTC à 36/47 (0 rouge) ; relevé Lage fait ; P3 plan_wochen_lesen commencé.
+- 05:35Z UTC — P1, P2, P3 commis (pile P1 → P2 → P3) ; voisins en cours (pile P3 UTC + Berlin, P1 Berlin) ; puis push, lot_fini, PRÊT.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -24,15 +24,20 @@
   dokumente_koepfe_stand_seit 56 ms isolée (réponse 8,4 Mo, après la Lage) ; app_state_eigen_viele_lesen ≤ 33 ; tout le reste ≤ 25 ms.
   netz_automatik_heute et zwilling_regler_lesen ne sont PAS lues au démarrage de la Lage (Netz-Cockpit, Planspiel, Selbstständigkeit).
 
+- **P3** `perf:plan_wochen_lesen_1222`, migration 20261222123000, c2/vitesse-serveur-p3-1222 @ e279668ed1 :
+  le CTE agg était recalculé pour chaque semaine (coût quadratique). `materialized`. Banc vitest 25 sem. UTC 141 → 14 ms,
+  Berlin 214 → 12 ms ; requête seule 16 sem. 149 → 19 ms ; AN = AUS (12 demandes × 4 comptes × 3 jeux).
+- Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
+
 ## 4. En ce moment
-- Voisins P1 (UTC) en fond ; P3 : cause de plan_wochen_lesen (12 ms / semaine) en PGlite.
+- Voisins : 24 bancs sur la pile P3 (UTC puis Berlin), 15 sur P1 (Berlin). Worktrees : P2 /tmp/…/p2, P3 /tmp/…/p3.
 
 ## 5. Prochaines étapes
-1. P1 puis P2 : voisins UTC + Berlin, push, lot_fini, PRÊT, message COORD2.
-2. P3 plan_wochen_lesen (`perf:plan_wochen_lesen_1222`).
+1. Voisins verts → push des 3 branches → lot_fini ×3 → PRÊT ×3 → message COORD2.
+2. dokumente_koepfe_stand_seit (56 ms au banc, 8,4 Mo de réponse, après la Lage) : sous 150 ms, non traité sauf ordre.
 
 ## 6. Reste
-- P1, P2, P3+ (liste à établir).
+- Livraison P1–P3. Aucune autre RPC de la Lage au-dessus de 150 ms au banc.
 
 ## 7. Comment reprendre
 - `git fetch origin c2/vitesse-serveur-p1-1222 c2/vitesse-serveur-p2-1222` (P2 empilée sur P1)
