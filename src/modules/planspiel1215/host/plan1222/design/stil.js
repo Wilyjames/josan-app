@@ -19,7 +19,7 @@ export function plan1222An(an = schalterAn) {
 
 /** AN : la feuille, une fois, en dernier dans <head>. Rend true si elle est posée. */
 export function designSetzen({ an = plan1222An, dok = typeof document !== "undefined" ? document : null } = {}) {
-  let aktiv = false; try { aktiv = an() === true; } catch { aktiv = false; }
+  let aktiv; try { aktiv = an() === true; } catch { aktiv = false; }
   if (!dok || !dok.head) return false;
   const da = dok.getElementById(STIL_ID);
   if (!aktiv) { if (da) da.remove(); return false; }
