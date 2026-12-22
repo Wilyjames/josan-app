@@ -23,3 +23,24 @@ Ordre du Chef : rien ne reprend avant la validation de la maquette. Pour reprend
 | PLAN-STUNDE | c2/plan-stunde-p2-1222 @ 29652e9ec57 (dernier connu) | semaine entière 300/360, 450/435 |
 | UEBERNEHMEN | c2/plan-hand-1222 @ 7749bad2d98 (PRÊT) | Nachtrag, LN, personne ; Ketten du Kompass |
 | Réunion h94 (COORD2) | reprise/c2-hotfix-h94-1222 @ b9a53bf7539 « EN PAUSE » ; build passe, P1 à P4 = 0 ; ni posé ni allumé | suite entière et app montée pas faites sur ce sha ; LIENS à régénérer ; pas réunis : tout ce qui attend VALIDÉ, RECHTE, K9 c2cb3002d09 (conflit) |
+
+## Complété à 15:55 (Berlin) : derniers états reçus, tout est arrêté
+| Fenêtre | Branche @ sha | Reste |
+|---|---|---|
+| PLAN-REGLER | c2/regler-audit-1222 @ 1e23e7d4643 (tout est poussé) ; c2/plan-regler-1222 | livraison pas terminée |
+| NICHT-GELESEN | c2/nicht-gelesen-p12-1222 @ fe999817da7 | voir sa fiche |
+| UEBERNEHMEN | c2/plan-hand-1222 @ 134006a11be ; dernier PRÊT 7749bad2d98 | voir sa fiche |
+| PS-WENN-EINS | c2/planspiel-wenn-eins-p11-1222 @ 358152be09c ; P8 @ 9c71a4501df PRÊT | voir sa fiche |
+| VITESSE-SERVEUR | c2/vitesse-serveur-p12-1222 @ 3186a85de8f | |
+| VITESSE | reprise/c2-hotfix-css-start-1222 @ 58fa295256e ; c2/vitesse-planspiel-schnell-1222 @ 0be8eeb447f | vraie correction de l'écran de démarrage |
+| SIM-KERN | c2/plan-simkern-1222 @ e9811ca365b | |
+| CSS-RESSOURCEN | c2/planspiel-zugang-1222 @ 854ac657025 ; c2/css-v2-titres-1222 @ 9f524114c68 | |
+| ENTSCHEIDUNG-2 | c2/ps-konzept-daten-stadt-1222 @ ab884546cf6 ; dernier contrôlé a5d6e6c9d16 | |
+| PLAN-BILD | c2/plan-bild-ruhe-1222 @ 6e4aaa5a77b ; c2/plan-bild-lesen-1222 @ b7d66dff516 | |
+| KONZEPT-OPTIMUM | c2/konzept-optimum-1222 @ 0798ea5c4a1 | |
+
+Compte 4 : 17 fenêtres sur 17 arrêtées (`compte4/ETAT-COORD4.md`, 13:58Z).
+
+## Défauts de l'app en service, à poser dès que le Chef dit oui au hotfix
+1. « Ersatz vorbereiten » : l'horaire changé par un collègue revient à l'ancien. c4/fix-ersatzkette-horaire-1222 @ 0eb7b468bd0, à porter sur h93b (de45199782f).
+2. Téléphone des Mitarbeiter, après 13:00 : pour demain il montre le Material d'aujourd'hui. c4/fix-mappe-morgen-h93-1222 @ e818d807ead, un commit sur h93, prêt.

@@ -1,0 +1,1 @@
+const FI = await L("/src/modules/planspiel1215/lesen/fil.js"); const A = await L("/src/modules/verlauf/aktionen.js"); const m = {}; for (const e of VERLAUF.ereignisse) { const a = e.art.split(".")[1]; m[a] = FI.aktionWort(a) + (Object.prototype.hasOwnProperty.call(A.AKTION_LABEL, a) ? "" : "  ← ohne Eintrag in AKTION_LABEL"); } return m;

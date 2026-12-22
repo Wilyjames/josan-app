@@ -1,0 +1,2 @@
+const o = (r) => r && r.schritte ? r.schritte.slice(0, 2).map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 140) : Array.isArray(v) ? "[" + v.length + "]" : v && typeof v === "object" ? "{" + Object.keys(v).slice(0, 14).join(",") + "}" : v]))) : null;
+return leise({ s017: o(SZERG.s017.r), montag: o(SZERG.montag.r), s021: o(SZERG.s021.r), rueck: o(SZERG["zeit.rueckblick4"].r), blicke: o(SZERG.blicke.r), s011: o(SZERG.s011.r), warum: o(SZERG.warum.r), ver: o(SZERG["kette.vertretung"].r) });

@@ -1,0 +1,2 @@
+const P = "/src/modules/planspiel1215/host/plan1222/"; const t0 = Date.now(); const z = ZIELE.ziele; const r = z.slice(0, 1).concat(z.slice(1, 3)).map((x) => { const a = Date.now(); const u = OZ.umkehrenFuer(EIN, x); return { titel: x.titel, off: x.minutenOffen, n: x.engagementIds.length, ms: Date.now() - a, u: kurz(u, 0, 4, 3) }; });
+return leise({ n: z.map((x) => x.titel + ":" + Math.round(x.minutenOffen / 60)), r });

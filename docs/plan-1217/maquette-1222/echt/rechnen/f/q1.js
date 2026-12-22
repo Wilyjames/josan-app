@@ -1,0 +1,1 @@
+const f = MOTTEIL.folgen.ergebnis; const jeOrt = MOTSELBST.ergebnis.jeOrt; return leise({ jeArt: f.jeArt, ereignisse: f.ereignisse, vorg: f.vorgaenge, ung: f.liste.filter((x) => /ungedeckt|Funktion/.test(x.titel || "")).slice(0, 3), satz: MOTTEIL.folgen.satz, laufend: f.laufend, orte: Object.entries(jeOrt).slice(0, 5), verb: f.verbindungen, geh: MOTTEIL.geht.ergebnis.satz });

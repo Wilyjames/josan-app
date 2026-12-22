@@ -1,0 +1,2 @@
+const t0 = Date.now(); globalThis.SZERG ||= {}; const ids = Object.keys(SZ.SZENARIEN); for (const id of ids) { if (SZERG[id]) continue; if (Date.now() - t0 > 40000) break; const a = Date.now(); try { const r = SZ.szenarioRechnen(id, EIN, {}); SZERG[id] = { ms: Date.now() - a, r: r && r.then ? await r : r }; } catch (e) { SZERG[id] = { ms: Date.now() - a, fehler: String(e && e.message || e).slice(0, 160) }; } }
+return leise(Object.fromEntries(Object.entries(SZERG).map(([k, v]) => [k, v.fehler || kurz(v.r, 0, 1, 1)])));

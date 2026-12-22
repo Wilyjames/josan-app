@@ -1,0 +1,3 @@
+import fs from "fs"; const S = "/tmp/claude-0/s/431028195639/scratchpad"; const b = JSON.parse(fs.readFileSync(S + "/final/echt/app/bau.json")); const e = JSON.parse(fs.readFileSync(S + "/final/echt/app/einzel.json")); const st = JSON.parse(fs.readFileSync(S + "/final/echt/app/stamm.json"));
+for (const [k, v] of Object.entries(b)) { const o = v.m && v.m.objekte || []; const arten = {}; for (const x of o) { (arten[x.art] ||= [0, ""]); arten[x.art][0]++; arten[x.art][1] = String(x.id).slice(0, 60); } console.log(k, o.length, JSON.stringify(arten)); }
+console.log("bs", Object.keys(e.bs).slice(0, 3), "ma", Object.keys(e.ma).slice(0, 3), "stamm", JSON.stringify(st.baustellen.slice(0, 2)), st.mitarbeiter.length, Object.keys(st.mitarbeiter[0]));

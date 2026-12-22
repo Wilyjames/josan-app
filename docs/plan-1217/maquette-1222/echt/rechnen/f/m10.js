@@ -1,0 +1,2 @@
+return leise({ autoKeys: Object.keys(AUTO), motmKeys: Object.keys(MOTM), lauf: MOTM.lauf, autoSum: MOTM.autonomie.summe, autoSatz: MOTM.autonomie.satz, jeStufe: MOTM.autonomie.jeStufe, reglerKeys: kurz(AUTO.regler, 0, 3, 2), bereiche: AUTO.faelle?.bereiche, organe: kurz(MOTM.organe, 0, 3, 7), ass: kurz(MOTM.assistenten, 0, 3, 3), ansch: kurz(MOTM.anschluesse, 0, 3, 3), z0: z0() });
+function z0() { return MOTM.autonomie.zeilen.filter((x) => !x.lohn).slice(0, 3); }

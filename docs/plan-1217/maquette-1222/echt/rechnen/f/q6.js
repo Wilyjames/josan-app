@@ -1,0 +1,1 @@
+const MM = await L("/src/modules/planspiel1215/host/plan1222/motor/modell.js"); globalThis.MOTM = MM.motorModell(MOTL, { jetzt: JETZT.getTime(), profil: "chefin", namen: true }); return leise({ l: { ...MOTM.lauf, schlaegtVor: MOTM.lauf.schlaegtVor.length }, st: MOTM.stoerungen.satz });

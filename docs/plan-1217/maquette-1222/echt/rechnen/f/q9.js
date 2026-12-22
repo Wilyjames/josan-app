@@ -1,0 +1,1 @@
+const ZU = await L("/src/modules/zwillingZustand/zustand.js"); const r = await SB.rpc("zwilling_fakten_lesen", {}); if (r.error) return r.error.message; ZU.zustandSetzen({ fakten: r.data.fakten, ich: r.data.ich, gelesenAm: r.data.gelesen_am || null }); const s = ZU.zustandStand(); globalThis.EWIRK = {}; return { ich: s.ich, n: s.fakten.length };

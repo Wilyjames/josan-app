@@ -1,0 +1,2 @@
+const Z = (await L("/src/modules/zwillingZustand/zustand.js")).zustandStand(); const g = {}; for (const f of Z.fakten) { const k = f.regel + "|" + f.quelle; (g[k] ||= [0, null]); g[k][0]++; if (!g[k][1]) g[k][1] = { id: f.id, daten: Object.keys(f.daten || {}), titel: String(f.titel).slice(0, 90), objekt: f.objekt_art + ":" + String(f.objekt_ref).slice(0, 40), frist: f.frist, schwere: f.schwere, erste: f.erste_am && f.erste_am.slice(0, 16), gemeldet: f.gemeldet_am && f.gemeldet_am.slice(0, 16) }; }
+return leise(g);

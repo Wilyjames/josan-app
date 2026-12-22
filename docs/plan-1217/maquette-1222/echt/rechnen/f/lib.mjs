@@ -1,0 +1,2 @@
+import fs from "fs"; export const S = "/tmp/claude-0/s/431028195639/scratchpad"; export const J = (p) => JSON.parse(fs.readFileSync(S + p)); export const B = J("/final/echt/app/bau.json"), E = J("/final/echt/app/einzel.json"), ST = J("/final/echt/app/stamm.json");
+const N = J("/echt94/f/namen.json"); export const leise = (s) => { s = String(s); for (const n of N) s = s.split(n).join("•").split(n.toLowerCase()).join("•"); return s; }; export const zeig = (o, n = 2000) => console.log(leise(JSON.stringify(o)).slice(0, n));

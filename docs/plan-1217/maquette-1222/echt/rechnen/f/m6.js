@@ -1,0 +1,7 @@
+const H = "/src/modules/planspiel1215/host/", P = H + "plan1222/"; const t = {}; let t0 = Date.now(); const mal = (k) => { t[k] = Date.now() - t0; t0 = Date.now(); }; const f = {};
+const sicher = async (k, g) => { try { return await g(); } catch (e) { f[k] = String(e && e.message || e).slice(0, 200); return null; } };
+const WL = await L(H + "wirtschaftLesen1222.js"), WM = await L(H + "wirtschaftModell1222.js"); globalThis.WL = WL; globalThis.WM = WM; globalThis.WIRT = await sicher("wirt", () => WL.wirtschaftLesen({ heute: HEUTE })); mal("wirt");
+const AL = await L(P + "ville-autopilot/lesen.js"), AM = await L(P + "ville-autopilot/modell.js"), AT = await L(P + "ville-autopilot/treppe.js"), AA = await L(P + "ville-autopilot/aufstieg.js"); globalThis.AM = AM; globalThis.AT = AT; globalThis.AA = AA; globalThis.AUTO = await sicher("auto", () => AL.autopilotLesen({ profil: "chefin", schon: Q })); mal("auto");
+const ML = await L(P + "motor/lesen.js"), MM = await L(P + "motor/modell.js"); globalThis.MOTL = await sicher("motl", () => ML.motorLesen({ profil: "chefin", schon: Q })); globalThis.MOTM = await sicher("motm", () => MM.motorModell(MOTL, { jetzt: Date.now(), profil: "chefin", namen: true })); mal("mot");
+const LE = await L("/src/modules/planspiel1215/lesen/lernen1221.js"); globalThis.LERN = LE; mal("lern");
+return leise({ t, f, wirt: kurz(WIRT, 0, 2, 1), auto: kurz(AUTO, 0, 2, 1), motl: kurz(MOTL, 0, 1, 1), motm: kurz(MOTM, 0, 2, 1) });

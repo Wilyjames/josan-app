@@ -1,4 +1,8 @@
-# ATTENTE : le Chef valide d'abord l'image finale (ordre du 22.12., 12:55 Berlin)
+# ATTENTE : maquette aux vraies données envoyée au Chef le 22.12. à 15:41 (Berlin), son oui n'est pas encore là
+
+Code sans données : `maquette-1222/echt/`. **L'ARRÊT de 14:37 prime : personne ne continue, la rubrique « Continue sans attendre » plus bas ne vaut plus.** Reprise seulement quand la première ligne de ce fichier dit « VALIDÉ ».
+
+## Avant : le Chef valide d'abord l'image finale (ordre du 22.12., 12:55 Berlin)
 
 Phrase du Chef : « donne moi dabord a quoi va ressembler notre spielplanfinal..je dois valider avant que u ne commence la programmation »
 
@@ -8,7 +12,7 @@ COORD2 prépare l'image complète du Planspiel final (notre vraie ville, tous le
 Tout ce qui change l'APPARENCE ou l'ANIMATION dans le sens de la maquette : barre des quatre modes, trois valeurs, ligne de temps, panneau du cas, étiquettes courtes, figures (Wagen, Mensch, Blatt…), trajets par les rues, bâtiments en coupe avec toit qui se lève, points numérotés, visite guidée, couleurs de la maquette.
 Du travail déjà commencé dans ce sens : le garder sur sa branche, ne pas le jeter, ne pas le livrer.
 
-## Continue sans attendre
+## Continue sans attendre (ANNULÉ par l'arrêt de 14:37)
 Vrais chiffres et une seule source, lectures manquantes, droits, moteurs (simulation, optimum, prévision, autopilote), application d'un plan et retour en arrière, vitesse, carte sans calcul au repos (K6), défauts de DEFAUTS-H94.md, tests rouges, contrôles des testeurs, lignes de AUDIT-ZUTEILUNG-1222.md qui ne changent pas l'apparence.
 
 ## Quand le Chef a dit oui

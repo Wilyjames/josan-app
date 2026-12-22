@@ -1,0 +1,1 @@
+const r = await SB.rpc("zwilling_regler_lesen", {}); const d = r.data; return leise({ e: r.error && r.error.message, k: d && Object.keys(d), mz: d && d.matrix && d.matrix.map((x) => [x.profil, x.konten, x.abwesend, x.vertretung]) });

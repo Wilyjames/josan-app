@@ -1,0 +1,3 @@
+const AB = await L("/src/modules/planspiel1215/host/plan1222/dinge/abhaengigkeiten.js"), GR = await L("/src/modules/planspiel1215/host/plan1222/dinge/graph.js"); globalThis.AB = AB; globalThis.GR = GR;
+const ids = [...GRAPH.dinge.keys()]; const arten = {}; for (const d of GRAPH.dinge.values()) (arten[d.art] ||= []).push(d.id); const f = arten.fahrzeug || []; const v = f.find((x) => /fbde3fc2/.test(x)); const s = (arten.schicht || []).find((x) => /_8_1|8\|1/.test(x)) || (arten.schicht || [])[3];
+return leise({ arten: Object.fromEntries(Object.entries(arten).map(([k, l]) => [k, [l.length, l[0]]])), abV: kurz(AB.abhaengigkeitenVon(GRAPH, v), 0, 5, 3), abS: s, abSv: kurz(AB.abhaengigkeitenVon(GRAPH, s), 0, 4, 3), anl: kurz(GR.anleuchten(GRAPH, v), 0, 4, 3) });

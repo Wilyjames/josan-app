@@ -1,0 +1,6 @@
+const WK = "21.12-27.12.26"; const kern = (r) => ({ gelesen: r.gelesen, grund: r.grund, ereignisse: (r.ereignisse || []).map((e) => [e.titel, e.satz, e.wirkt, e.grund]), abgelehnt: r.abgelehnt, danach: r.lage && r.lage.danach.stunden, kette: (r.kette || []).filter((k) => k.minuten).map((k) => [k.label, k.text]), bed: (r.bedingungen || []).filter((b) => b.neuRot || b.minuten).map((b) => [b.label, b.vorher, b.danach, b.saetze.slice(0, 2)]), profile: (r.profile || []).map((p) => [p.key, p.rolle, p.grund, p.minuten]), schichten: (r.schichten || []).length, s0: kurz((r.schichten || [])[0], 0, 4, 2), opt: (r.optionen || []).map((o) => [o.titel, o.satz, o.schritte.length, o.aktionen.length, o.handarbeit.length]), ohne: r.ohneOption, alarm: r.alarm, summe: r.summe, marken: (r.marken || []).length, ng: r.nichtGelesen });
+const t0 = Date.now(); const fz = "fbde3fc2-e302-4d83-9e32-e57290a294f0";
+const a = SK.rechnen(EIN, [{ art: "tuev_ab", fahrzeugId: fz, ab: "2026-11-30" }]); const t1 = Date.now();
+const b = SK.rechnen(EIN, [], { umfang: "alle" });
+const p = (AS.appStand().week.blocks[8] || {}); const ln = SK.rechnen(EIN, [{ art: "ln_abgelehnt", baustelle: "Mühlberg" }]);
+return leise({ ms: [t1 - t0, Date.now() - t1], tuev: kern(a), ln: kern(ln), blockKeys: Object.keys(p), tage: kurz(p.days || p.tage, 0, 3, 2) });

@@ -1,0 +1,1 @@
+const r = (await DB.query("select regel, count(*)::int n, sum(case when offen then 1 else 0 end)::int offen, min(erste_am)::text a, max(letzte_am)::text b from zwilling_fakten group by 1 order by 2 desc")).rows; return r.map((x) => [x.regel, x.n, x.offen, String(x.a).slice(0, 10), String(x.b).slice(0, 16)].join(" "));

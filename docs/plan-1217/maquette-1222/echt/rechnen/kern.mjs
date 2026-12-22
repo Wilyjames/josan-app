@@ -1,0 +1,24 @@
+// Die reinen Rechen-Module der App in Node, auf der lokalen Kopie. Kein Browser, kein Netz (nur PGlite im selben Prozess).
+import fs from "node:fs"; import http from "node:http"; import { createRequire } from "node:module";
+const S = "/tmp/claude-0/s/431028195639/scratchpad", WT = S + "/wt-echt"; process.chdir(WT);
+process.env.TZ = "Europe/Berlin"; Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "bidon" });
+const rq = createRequire(WT + "/package.json"); const { PGlite } = await import(rq.resolve("@electric-sql/pglite")); const { pgcrypto } = await import(rq.resolve("@electric-sql/pglite/contrib/pgcrypto"));
+const { KONTEN, PASSWORT } = await import(WT + "/scripts/r33/boot-bank/welt.mjs"); const { PgRest } = await import(WT + "/scripts/r33/boot-bank/pgrest.mjs");
+const tar = fs.readdirSync(S + "/echt94").filter((f) => /^welt-.*\.tar$/.test(f))[0]; const db = new PGlite({ extensions: { pgcrypto }, loadDataDir: new Blob([fs.readFileSync(S + "/echt94/" + tar)]) }); await db.waitReady;
+const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k]))); const http4 = {}, fremd = new Set(); let rufe = 0;
+const echtFetch = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => { const u = typeof url === "string" ? url : url.url || String(url); if (!/^https?:\/\/[^/]+\/(rest|auth)\/v1\//.test(u)) { fremd.add(u.slice(0, 60)); throw new TypeError("kein Netz"); }
+  const h = {}; new Headers(init.headers || (url.headers) || {}).forEach((v, k) => (h[k] = v)); rufe++; let b = init.body; if (b && typeof b !== "string") b = Buffer.from(await new Response(b).arrayBuffer()).toString(); let a; try { a = await rest.behandeln({ method: init.method || "GET", url: u, headers: h, body: b || null }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e.message) }) }; }
+  if (a.status >= 400) { const k = a.status + " " + new URL(u).pathname + " " + String(a.body || "").slice(0, 120); http4[k] = (http4[k] || 0) + 1; }
+  return new Response([204, 304].includes(a.status) ? null : a.body, { status: a.status, headers: { "content-type": "application/json", ...(a.headers || {}) } }); };
+// read_from: Produktion + die Schlüssel der Kontrollfassung
+const { kartelesen } = await import(WT + "/scripts/planspiel-abnahme-1222/bank.mjs").catch(() => ({}));
+const AN = ["planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:wenn_eins_1222", "planspiel:wenn_eins_optionen_1222", "fix:ersatz_echte_personen_1222", "planspiel:baustelle_weg_1222"];
+const welt0 = (await db.query("select value from public.app_config where key='read_from'")).rows[0].value; const karte = { ...welt0, ...(kartelesen ? kartelesen(S + "/bus/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv") : {}), verlauf: "tables" }; for (const k of AN) karte[k] = "an"; await db.query("update public.app_config set value=$1::jsonb where key='read_from'", [JSON.stringify(karte)]);
+const { createServer } = await import(rq.resolve("vite")); const vite = await createServer({ root: WT, logLevel: "error", mode: "development", server: { middlewareMode: true, hmr: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
+await import(S + '/echt94/huelle.mjs');
+const lade = (p) => vite.ssrLoadModule(p); globalThis.L = lade; globalThis.DB = db; const t0 = Date.now();
+const { supabase } = await lade("/src/supabase.js"); const drole = process.argv[2] || "chefin"; const konto = KONTEN.find((k) => k.drole === drole); const an = await supabase.auth.signInWithPassword({ email: konto.email, password: PASSWORT }); console.log("angemeldet", !!(an.data && an.data.session), an.error ? an.error.message : "", Date.now() - t0, "ms", "Schlüssel", Object.keys(karte).length);
+process.on("unhandledRejection", (e) => console.log("UNGEFANGEN", String((e && e.message) || e).slice(0, 200))); process.on("uncaughtException", (e) => console.log("FEHLER", String((e && e.message) || e).slice(0, 200)));
+globalThis.INFO = () => ({ http4, fremd: [...fremd], rufe }); globalThis.S = S; globalThis.FS = fs; globalThis.SB = supabase;
+http.createServer((q, a) => { let b = ""; q.on("data", (d) => (b += d)); q.on("end", async () => { let r; const t = Date.now(); try { const F = Object.getPrototypeOf(async function () {}).constructor; r = await new F("L", "DB", "FS", "S", "INFO", "SB", b)(lade, db, fs, S, globalThis.INFO, supabase); a.setHeader("content-type", "application/json"); a.end(JSON.stringify({ ms: Date.now() - t, r: r === undefined ? null : r })); } catch (e) { a.statusCode = 500; a.end(String((e && e.stack) || e).slice(0, 2500)); } }); }).listen(+process.argv[3] || 8898, "127.0.0.1", () => console.log("bereit"));

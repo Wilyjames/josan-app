@@ -1,0 +1,2 @@
+const W = await L("/src/lib/woche.js"); const vor = W.bestaetigungsTorLesen() != null; const g = (s) => s.glieder.map((x) => [x.nr, x.messung ? [x.messung.soll, x.messung.ist, x.messung.abstandStunden, x.messung.nichtGelesen || ""] : null, x.offenStunden]); const PF = PSTAND.chefin;
+return { vor, stunde: g(STUNDE), chef: g(PF), el: g(PSTAND.einsatzleiter), eng: [STUNDE.engpass, PF.engpass].map((x) => x && [x.key, x.stunden, x.text]), sum: [STUNDE.summe, PF.summe].map((x) => [x.stunden, x.verlust, x.offen]) };
