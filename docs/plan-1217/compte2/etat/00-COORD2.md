@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:37Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 06:47Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -130,6 +130,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 06:37Z h89 EN PROD n°190 96f4924f75 (index-BMFFDGHy ; 6 clés AN ; migration 20261222120000 prod md5 AUS=AN). h90 en bancs ($S/wt-h90, banc90.sh, 1395 fichiers) = h89 + GARDES q6-q10 + CSS P3 P4 P5 + NICHT-GELESEN P4 (migration 20261219506321) + T5-mission2 456bfa0c1d (contient fix KONZEPT 86877845bb) + VITESSE-SERVEUR P2+P3 (122000, 123000) + ENTSCHEIDUNG-2 P4 6a7a423fc5 + ROUGES p13 69ab2b97ac. spaet.js : versuche + ausfall + lernen + zeit. 3 migrations posées en STAGING (md5 AUS=AN), 2 clés perf AN en staging. À allumer à la pose : perf:zwilling_regler_lesen_1222, perf:plan_wochen_lesen_1222, css:v2_material_1222, fix:datum_jjjj_1222, css:v2_titel_normal_1222, planspiel:konzept_versuche_ausfall_1222, fix:szenarien_ausfall_fenster_1222, planspiel:konzept_zeit_1221.
 
 - 06:37Z Pour h91 : VITESSE P9 06e3e0c7f7c (outils banc) + P10 9ecd314d862 brotli-11 (package.json + wrangler ; staging d'abord : curl vendor-Dbd1nKM8.js = 310 072 o br), GARDES q12 9c97721598, NICHT-GELESEN P5 6006e36c92 (fix:v2_zeit_fakten_echt_1221 + allumer concept:v2_vier_daten_basis_1220). VITESSE : étude coque faite (ETUDE-COQUE-1221.md) ; prototype de mesure option A « Lage d'abord » accordé (sans toucher l'app). Bancs h90 en cours.
+
+- 06:47Z 06:47Z — h90 : bancs en cours (début ; registre-1217 rouge aussi en prod, à régénérer). PRÊT pour h91 : CSS P4b, VITESSE P9, P10 (brotli), GARDES q12/q13, NICHT-GELESEN P5. Décisions rendues : plafonds P6 suivis en base 124200, prototype A mesuré sans toucher l'app, règle P6 NICHT-GELESEN acceptée.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
