@@ -47,7 +47,7 @@ describe("aplatir, sans rien inventer", () => {
 
 describe("innenW1Quellen", () => {
   const basis = { weeks: WEEKS, mitarbeiter: [{ id: "m1", name: "Anna Muster" }] };
-  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "kontoMa", "fotos", "rechnungsdateien", "unterschriftsdokumente"].map((n) => [n, vi.fn(async () => [])]));
+  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "kontoMa", "ersatz", "auftraege", "fotos", "rechnungsdateien", "unterschriftsdokumente"].map((n) => [n, vi.fn(async () => [])]));
   const darf = async (p) => Object.fromEntries(BEREICHE.map((b) => [b, darfSchreiben(b, p, null)]));
   it("clé AUS, autre domaine ou aucun écran : le même objet, aucune lecture", async () => {
     for (const [d, o] of [["wochenplan", { an: () => false, rechte: ["plan"] }], ["finanzen", { an, rechte: ["plan"] }], ["wochenplan", { an, rechte: ["home"] }], ["wochenplan", { an: () => { throw new Error("x"); }, rechte: ["plan"] }]]) {
@@ -72,7 +72,7 @@ describe("innenW1Quellen", () => {
     const R = await import("../../../datencenter/logic.js"), { belegeAuszug } = await import("../innenW3Belege1222.js"), tag = WEEKS[0].tag;
     const q = { fotos: { [`${tag}|0`]: [{ id: "f1", fileId: "d1", name: "IMG_geheim.jpg", note: "privat", ts: "2026-12-14T10:00:00Z", von: "Anna Muster" }], "fremd|0": [{ id: "f2", fileId: "d2", name: "x" }] }, rechnungZuordnung: {}, ausgangsdokumente: [] };
     const laden = vi.fn(async (kategorien, o) => belegeAuszug(q, { R, kategorien, ...o, status: {}, kaputt: ["state:rechnungzuordnung"] })), b = { weeks: WEEKS };
-    const l = (n, rechte = ["plan", "datencenter"]) => W1_LESEN[n](b, rechte, "einsatzleiter", laden);
+    const l = (n, rechte = ["plan", "datencenter"]) => W1_LESEN[n](b, rechte, "einsatzleiter", {}, laden);
     const f = await l("fotos"); expect(f).toHaveLength(1); expect(f[0]).toMatchObject({ id: "foto:f1", bi: 0, titel: null, datei: true, stand: "neu", urteil: null }); expect(f[0].montag).toMatch(/^\d{4}-\d\d-\d\d$/); expect(JSON.stringify(f)).not.toMatch(/geheim|privat|Anna/);
     expect(await l("rechnungsdateien")).toBeNull(); expect(await l("unterschriftsdokumente")).toEqual([]); expect(laden).toHaveBeenCalledTimes(1);
     expect(await l("fotos", ["plan"])).toBeNull();

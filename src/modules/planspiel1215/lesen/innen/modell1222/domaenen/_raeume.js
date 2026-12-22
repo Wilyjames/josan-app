@@ -107,7 +107,7 @@ const ZURUECK = Object.freeze({
 
 /** La porte suivante quand ce n'est pas la pièce d'à côté : un Nachweis à venir va à « Nachweis einholen », un Tagesbericht droit au Archiv… */
 const TUER_NACH = Object.freeze({
-  berichte: { kommt: "offen", frueher: "fertig", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
+  berichte: { kommt: "offen", frueher: "pruefung", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
 });
 
 /** Le mot du meuble → sa forme dessinée (_vertrag.js#MOEBEL du socle). */

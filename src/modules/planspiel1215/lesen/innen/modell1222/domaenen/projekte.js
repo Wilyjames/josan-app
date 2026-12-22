@@ -4,12 +4,13 @@
 // L'appartenance d'une Schicht à un projet = projekte/logic.js#gehoertZuProjekt (Projekt-Nr, A-Nummer, nom de Baustelle rattaché).
 import { kontext, schichtenLesen, schichtUrteil, lnFaellig, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, summe, rund, std, zahlWort, datum, isoTag, istObj, txt, liste, NG, nachDringlichkeit, heutiges, inKw } from "./_w1.js";
 import { RAEUME } from "./_raeume.js";
+import { auftragVon, lvBedingungen, postenBedingung, festgestelltBedingung, ausblick } from "./_auftrag1222.js";
 import { lesenInnenProjekte } from "../../projekte.js";
 import { ueberlapptKw } from "../../kw.js";
 
 export const DOMAENE = "projekte";
 export const FRAGE = "Welche Aufträge laufen, und wo arbeiten wir ohne Auftrag?";
-export const QUELLEN = Object.freeze(["projekte", "nachtraege", "weeks", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "baustellen"]);
+export const QUELLEN = Object.freeze(["projekte", "nachtraege", "weeks", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "baustellen", "auftraege"]);
 const FOLGE = RAEUME.projekte.map((r) => r.id);
 const NT_ART = { stunden: "Stunden über dem Vertrag", funktion_fremd: "Funktion außerhalb des Vertrags", material: "Material über dem Vertrag", zeitraum: "Einsatz außerhalb des Zeitraums", ausfall: "Ausfallschicht", budget: "Budgetgrenze erreicht", behinderung: "Behinderung", frei: "frei erfasst" };
 const NT_STAND = { erfasst: ["nt_vorbereiten", "erfasst", "Projektmanager"], pruefung: ["nt_vorbereiten", "in Prüfung", "Projektmanager"], eingereicht: ["nt_kunde", "beim Kunden", "der Kunde"], genehmigt: ["nt_abrechnen", "genehmigt, noch nicht abgerechnet", "Projektmanager"] };
@@ -46,27 +47,31 @@ export function modell(opt = {}) {
     if (p.archiviert && !woche.length) { objekte.push(erledigt(K, { id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt ohne Titel", wort: "archiviert", satz: von && bis ? `Zeitraum ${datum(von)} bis ${datum(bis)}.` : "Zeitraum: nicht eingetragen." })); continue; }
     const zuordbar = !!(txt(p.pnr) || liste(p.anrs).some(txt) || liste(p.baustellen).some(txt)), soll = vertragsStunden(p), geplant = (alle && summe(woche.map(stundenVon))) || null, bisher = alle ? summe(meine.map(stundenVon)) : null;
     const nts = NT ? NT.filter((n) => txt(n.projektId) === txt(p.id) && NT_STAND[txt(n.status)]) : null;
+    const fremd = NT ? NT.filter((n) => txt(n.projektId) === txt(p.id) && !NT_STAND[txt(n.status)] && !NT_ENDE[txt(n.status)]).length : 0;   // un état que l'app ne connaît pas : dit, jamais « keine »
     const ausser = meine.filter((s) => (von && s.datum < von) || (bis && s.datum > bis)), U = woche.map((s) => [s, schichtUrteil(K, s)]), rot = U.filter(([, u]) => u.zustand === "blockiert"), faellig = meine.filter(lnFaellig), belegt = faellig.filter((s) => /^(akzeptiert|unterschrieben)$/.test(s.ln.st || "")).length, unklar = faellig.filter((s) => !s.ln.st).length;
     const ueber = soll != null && soll > 0 && bisher != null && bisher > soll, gedeckt = !!(nts && nts.some((n) => txt(n.typ) === "stunden"));
+    const lv = lvBedingungen(auftragVon(K, p.id), { gedeckt: !!(nts && nts.length) }), FG = alle ? festgestelltBedingung(K, meine) : { B: [] }, vor = ueber || !alle ? null : ausblick({ soll, bisher, woche: geplant, letzter: meine.map((s) => s.datum).sort().at(-1), bis });
     const B = [
       { id: "nummer", name: zuordbar ? `Zuordnung zum Plan: ${txt(p.pnr) ? `Projekt-Nr. ${txt(p.pnr)}` : liste(p.anrs).some(txt) ? `A-Nummer ${liste(p.anrs).map(txt).filter(Boolean).join(", ")}` : "über die Baustelle"}` : "Zuordnung zum Plan: keine Nummer und keine Baustelle", zustand: zuordbar ? "ok" : "offen" },
       { id: "zeitraum", name: von && bis ? `Zeitraum: ${datum(von)} bis ${datum(bis)}` : von || bis ? `Zeitraum unvollständig: ${von ? `ab ${datum(von)}` : `bis ${datum(bis)}`}` : "Zeitraum: fehlt", zustand: von && bis ? "ok" : "offen" },
       { id: "vertrag", name: soll != null && soll > 0 ? `Stunden im Vertrag: ${std(soll)}` : "Stunden im Vertrag: nicht eingetragen", zustand: soll != null && soll > 0 ? "ok" : "offen" },
       ...(!alle ? [{ id: "verbrauch", name: `Geplante Stunden: ${NG}`, zustand: "ohne" }] : soll > 0 ? [{ id: "verbrauch", name: `Geplant in den geladenen Wochen: ${std(bisher || 0)}${ueber ? `, das sind ${std(rund(bisher - soll))} mehr als im Vertrag${gedeckt ? " (Nachtrag läuft)" : ""}` : ""}`, zustand: ueber ? (gedeckt ? "offen" : "blockiert") : "ok" }] : []),
+      ...FG.B, ...(vor ? [{ id: "ausblick", name: vor.name, zustand: vor.mehr > 0 ? "offen" : "ok" }] : []), ...lv, ...postenBedingung(woche),
       ...(ausser.length ? [{ id: "ausserhalb", name: `${zahlWort(ausser.length, "Schicht liegt", "Schichten liegen")} außerhalb des Zeitraums`, zustand: "offen" }] : []),
       ...(woche.length ? [{ id: "schichten", name: rot.length ? `Schichten: ${rot.length} von ${woche.length} können so nicht stattfinden` : `Schichten diese Woche: ${woche.length}, keine blockiert`, zustand: rot.length ? "blockiert" : "ok" }] : []),
       ...(faellig.length ? [{ id: "belegt", name: unklar === faellig.length ? `Leistungsnachweise: ${NG}` : `Leistungsnachweise: ${belegt} von ${faellig.length} angenommen`, zustand: belegt === faellig.length ? "ok" : unklar === faellig.length ? "ohne" : "offen" }] : []),
-      { id: "nachtraege", name: nts ? (nts.length ? `Offene Nachträge: ${nts.length}` : "Offene Nachträge: keine") : `Nachträge: ${NG}`, zustand: !nts ? "ohne" : nts.length ? "offen" : "ok" },
+      { id: "nachtraege", name: nts ? `Offene Nachträge: ${nts.length || (fremd ? "" : "keine")}${fremd ? `${nts.length ? ", dazu " : ""}${fremd} mit unbekanntem Stand` : ""}` : `Nachträge: ${NG}`, zustand: !nts ? "ohne" : nts.length || fremd ? "offen" : "ok" },
     ];
-    const w = ["blockiert", "offen", "ohne"].map((x) => B.find((b) => b.zustand === x)).find(Boolean), zu = (id, name, bereich) => geste(K, id, name, { view: "projekte", bereich });
+    const w = ["blockiert", "offen", "ohne"].map((x) => B.find((b) => b.zustand === x && !(b.id === "lv" && x === "ohne"))).find(Boolean), zu = (id, name, bereich) => geste(K, id, name, { view: "projekte", bereich });
     const z0 = new Map(B.map((b) => [b.id, b.zustand])), gesten = nurEchte([
       ueber && !gedeckt && nts ? zu("nachtrag", "Nachtrag für Mehrstunden erfassen", "nachtrag") : null,
+      nts && !ueber && (z0.get("lv_leer") === "blockiert" || (vor && vor.mehr > 0 && !gedeckt)) ? zu("nachtrag", "Nachtrag vorbereiten", "nachtrag") : null,
       rot.length ? geste(K, "schicht", "Blockierte Schicht im Wochenplan öffnen", { view: "plan", montag: rot[0][0].montag, objekt: { art: "kasten", bi: rot[0][0].bi } }) : null,
       z0.get("nummer") !== "ok" || z0.get("zeitraum") !== "ok" || z0.get("vertrag") !== "ok" ? zu("projekt_ergaenzen", "Projektdaten ergänzen", "projekte") : null,
       z0.get("belegt") === "offen" ? geste(K, "ln", "Offene Leistungsnachweise ansehen", { view: "ln", montag: K.g.von }) : null, zu("projekt_oeffnen", "Projekt ansehen")]);
-    objekte.push({ id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || (txt(p.pnr) ? `Projekt ${txt(p.pnr)}` : "Projekt ohne Titel"), stufe: !zuordbar ? "aufsetzen" : woche.length ? "laeuft" : "ruht", zustand: w ? w.zustand : "ok", grund: w ? `${w.name}.` : null, verantwortlich: w ? (w.id === "schichten" ? "Einsatzleitung" : w.id === "belegt" ? "LN-Management" : "Projektmanager") : null,
+    objekte.push({ id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || (txt(p.pnr) ? `Projekt ${txt(p.pnr)}` : "Projekt ohne Titel"), stufe: !zuordbar ? "aufsetzen" : woche.length ? "laeuft" : "ruht", zustand: w ? w.zustand : "ok", grund: w ? `${w.name}.` : null, verantwortlich: w ? (/^(schichten|posten|gearbeitet)$/.test(w.id) ? "Einsatzleitung" : w.id === "belegt" ? "LN-Management" : "Projektmanager") : null,
       frist: rot.length && w && w.id === "schichten" ? datum(rot[0][0].datum) : null, stunden: geplant, links: [...new Set([...woche.map((s) => s.bauId && `baustelle:${s.bauId}`).filter(Boolean), ...woche.map((s) => s.id), ...(nts || []).map((n) => `nachtrag:${txt(n.id)}`)])], bedingungen: B, gesten,
-      fuenf: { geplant: (txt(p.kunde) ? `Kunde: ${txt(p.kunde)}. ` : "") + (!alle ? `Wochenplan: ${NG}.` : woche.length ? `${zahlWort(woche.length, "Schicht", "Schichten")} diese Woche${geplant != null ? `, ${std(geplant)} ohne die Pause` : ""}.` : "Diese Woche keine Schicht."), getan: faellig.length ? `${zahlWort(faellig.length, "Schicht", "Schichten")} in den geladenen Wochen gearbeitet.` : "In den geladenen Wochen noch nichts gearbeitet.",
+      fuenf: { geplant: (txt(p.kunde) ? `Kunde: ${txt(p.kunde)}. ` : "") + (!alle ? `Wochenplan: ${NG}.` : woche.length ? `${zahlWort(woche.length, "Schicht", "Schichten")} diese Woche${geplant != null ? `, ${std(geplant)} ohne die Pause` : ""}.` : "Diese Woche keine Schicht."), getan: faellig.length ? `${zahlWort(faellig.length, "Schicht", "Schichten")} in den geladenen Wochen gearbeitet${FG.fest != null ? `, ${std(FG.fest)} festgestellt` : ""}.` : "In den geladenen Wochen noch nichts gearbeitet.",
         beweise: !faellig.length ? "Noch kein Nachweis fällig." : unklar === faellig.length ? `Leistungsnachweise: ${NG}.` : `${belegt} von ${faellig.length} Leistungsnachweisen angenommen.`, fehlt: B.filter((b) => b.zustand === "blockiert" || b.zustand === "offen").map((b) => b.name).join(" · ") || (w ? w.name : "Nichts."), geste: gesteSatz(gesten) } });
   }
   const bekannt = new Map(P.map((p) => [txt(p.id), p]));

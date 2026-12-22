@@ -22,7 +22,7 @@ import { quelleWort } from "../../quelleWort.js";
 import { idVonNameEindeutig } from "../../_schichten.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
-import { funktionsCode } from "../../../../../../lib/funktionen.js";
+import { funktionsCode, normFunktion } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
@@ -31,7 +31,7 @@ export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
 export const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
   durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte",
-  fotos: "Fotos der Baustelle", rechnungsdateien: "Rechnungsdateien", unterschriftsdokumente: "Dokumente zur Unterschrift" });
+  ersatz: "Suche nach Ersatz", auftraege: "Aufträge und LV", fotos: "Fotos der Baustelle", rechnungsdateien: "Rechnungsdateien", unterschriftsdokumente: "Dokumente zur Unterschrift" });
 export const quelleName = (n) => WORT[n] || quelleWort(n);
 /** nichtGelesen : le mot simple de chaque source absente (jamais une clé de code). */
 export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
@@ -98,7 +98,7 @@ export function kontext({ gelesen, heute = null, kw = null, rechte = null, profi
     anzeige, sieht: txt(profil) ? nurSelbst(profil, selbst) : () => true,   // sans profil : les droits d'écran (`rechte`) décident, et aucun nom ne sort
     bauId: baustellenIndex(q.baustellen) || (() => null), idVonName: idVonNameEindeutig(q.mitarbeiter),
     sperren: Array.isArray(q.sperren) ? new Set(q.sperren.filter(istObj).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`)) : null,
-    bestaetigungen: idx("bestaetigungen"), durchfuehrung: idx("durchfuehrung"), lnDigital: idx("lnDigital"),
+    bestaetigungen: idx("bestaetigungen"), durchfuehrung: idx("durchfuehrung"), lnDigital: idx("lnDigital"), ersatz: Array.isArray(q.ersatz) ? q.ersatz.filter(istObj) : null,
     lnGelesen: Array.isArray(q.lnStaende), lnListe,
   };
 }
@@ -117,6 +117,12 @@ const LN_REC = { hochgeladen: "eingereicht", digital: "eingereicht", geprueft: "
 const LN_DECKT = new Set(["hochgeladen", "digital", "geprueft", "whatsapp", "excel"]);
 export const LN_TEXT = Object.freeze({ akzeptiert: "angenommen", unterschrieben: "in der App unterschrieben", abgeleitet: "wartet auf die Unterschrift",
   eingereicht: "eingereicht, noch nicht geprüft", abgelehnt: "abgelehnt", fehlt: "fehlt", spaeter: "erst nach der Schicht fällig", entfaellt: "nicht nötig" });
+/** Sans Soll : une ligne du plan avec sa fonction et sans personne est une place ouverte. */
+function leerePosten(b, d) {
+  const je = new Map();
+  for (const r of liste(b.pers)) { const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null; if (p && txt(p.funktion) && !txt(p.gemeldet) && !txt(p.abgerechnet) && !txt(p.maId)) je.set(txt(p.funktion), (je.get(txt(p.funktion)) || 0) + 1); }
+  return [...je].map(([funktion, fehlt]) => ({ funktion, fehlt }));
+}
 /** L'état du Leistungsnachweis d'une Schicht : { st, motiv, am, gedeckt } ; st null = pas lu. */
 function lnVon(K, s) {
   if (s.storniert || s.ausfall) return { st: "entfaellt" };
@@ -170,7 +176,7 @@ export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
         });
         s.personen = personen;
         s.soll = sollNormalisieren(b.soll);
-        s.sollFehlt = s.soll ? sollAbgleich(b, d) : [];
+        s.sollFehlt = s.soll ? sollAbgleich(b, d) : leerePosten(b, d);
         s.material = liste(b.mat).filter((m) => istObj(m) && Number(m.tag ?? 0) === d && (txt(m.name) || txt(m.artikelId)))
           .map((m) => ({ name: txt(m.name) || "Material", menge: txt(m.menge), einheit: txt(m.einheit), status: txt(m.status), offen: MAT_OFFEN.test(txt(m.status)) }));
         const e = istObj(day.z) && istObj(day.z.einweisung) ? day.z.einweisung : null;
@@ -219,13 +225,15 @@ export function schichtUrteil(K, s) {
       dazu("anwesend", weg.length ? `Abwesend: ${namenListe(weg)}` : unklar.length ? `Verfügbar: ${NG}` : "Verfügbar: alle", weg.length ? sperrt : unklar.length ? "ohne" : "ok", "Einsatzleitung");
       const dop = P.filter((p) => p.doppelt);
       if (dop.length) dazu("doppelt", `Doppelt eingeteilt: ${namenListe(dop)}, gleichzeitig auf ${[...new Set(dop.map((p) => p.doppelt))].join(", ")}`, sperrt, "Einsatzleitung");
-      const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null);
-      const warten = P.length - nein.length - neu.length - ja.length - best0.length;
-      dazu("bestaetigt", nein.length ? `Bestätigt: ${namenListe(nein)} hat abgelehnt` : warten || neu.length ? `Bestätigt: ${ja.length} von ${P.length}${neu.length ? `, ${neu.length} nach einer Änderung neu zu bestätigen` : ""}`
-        : best0.length ? `Bestätigt: ${NG}` : P.length === 1 ? "Bestätigt: ja" : `Bestätigt: alle ${P.length}`, nein.length ? sperrt : warten || neu.length ? "offen" : best0.length ? "ohne" : "ok", "Einsatzleitung");
+      const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null && p.abwesend !== true), Z = P.filter((p) => p.abwesend !== true || p.bestaetigt != null);   // qui est absent n'a rien à confirmer : ce n'est pas une lecture qui manque
+      const warten = Z.length - nein.length - neu.length - ja.length - best0.length;
+      dazu("bestaetigt", nein.length ? `Bestätigt: ${namenListe(nein)} hat abgelehnt` : !Z.length ? "Bestätigt: entfällt, alle sind abwesend" : warten || neu.length ? `Bestätigt: ${ja.length} von ${Z.length}${neu.length ? `, ${neu.length} nach einer Änderung neu zu bestätigen` : ""}`
+        : best0.length ? `Bestätigt: ${NG}` : Z.length < P.length ? `Bestätigt: ${ja.length} von ${Z.length}, die übrigen sind abwesend` : P.length === 1 ? "Bestätigt: ja" : `Bestätigt: alle ${P.length}`, nein.length ? sperrt : !Z.length ? "ohne" : warten || neu.length ? "offen" : best0.length ? "ohne" : "ok", "Einsatzleitung");
+      if (!s.vorbei && (weg.length || dop.length || nein.length || s.sollFehlt.length)) ersatzDazu(K, s, dazu, [...weg, ...dop, ...nein, ...s.sollFehlt].map((x) => x.funktion));
       const mitAuto = P.filter((p) => p.auto).length;
       if (mitAuto) dazu("fahrt", `Fahrt: ${zahlWort(mitAuto, "Person", "Personen")} mit Auto`, "ok", "Fuhrpark");
     }
+    if (!P.length && !s.vorbei) ersatzDazu(K, s, dazu);
     if (s.einweisung) dazu("einweisung", `Einweisung: ${EINWEISUNG_TEXT[s.einweisung.status] || "vorgeschrieben, Stand fehlt"}`, /^(erfolgt|nachweis_erhalten)$/.test(s.einweisung.status || "") ? "ok" : "offen", "Einsatzleitung");
     if (s.material.length) { const o = s.material.filter((m) => m.offen); dazu("material", o.length ? `Material: ${o.map((m) => `${m.name} (${m.status})`).join(", ")}` : `Material: ${zahlWort(s.material.length, "Position", "Positionen")} geplant`, o.length ? "offen" : "ok", "Material"); }
     if (s.problem) dazu("problem", "Gemeldetes Problem in der Schicht", "offen", "Einsatzleitung");
@@ -254,10 +262,30 @@ export function schichtUrteil(K, s) {
       getan: P.length ? `${zahlWort(P.length, "Person", "Personen")} eingeteilt: ${namenListe(P)}. Bestätigt: ${K.bestaetigungen ? `${ja} von ${P.length}` : NG}.` : "Niemand ist eingeteilt.",
       beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.`
         : `Bestätigungen in der App: ${K.bestaetigungen ? ja : NG}. Der Leistungsnachweis kommt nach der Schicht.`,
-      fehlt: B.filter((b) => b.zustand === "blockiert" || b.zustand === "offen").map((b) => b.name).join(" · ") || (B.some((b) => b.zustand === "ohne") ? B.filter((b) => b.zustand === "ohne").map((b) => b.name).join(" · ") : "Nichts."),
+      fehlt: B.filter((b) => (b.zustand === "blockiert" || b.zustand === "offen") && !/^ersatz\d*$/.test(b.id)).map((b) => b.name).join(" · ") || (B.some((b) => b.zustand === "ohne") ? B.filter((b) => b.zustand === "ohne").map((b) => b.name).join(" · ") : "Nichts."),
       geste: gesteSatz(gesten),
     },
   };
+}
+
+/** Qui peut remplacer, fonction par fonction : la réponse déjà donnée pour ce jour, puis ce qui reste à éclaircir. « Pas calculé » n'est jamais « personne ». */
+function ersatzDazu(K, s, dazu, funktionen = null) {
+  if (!K.ersatz) return;   // la source est nommée dans « nicht gelesen »
+  const zeilen = K.ersatz.filter((e) => isoTag(e.montag) === s.montag && e.bi === s.bi && e.d === s.d);
+  const F = funktionen ? [...new Set(funktionen.map((f) => normFunktion(f) || txt(f)))] : zeilen.map((e) => e.funktion);
+  if (!zeilen.length || !F.length) return dazu("ersatz", "Ersatz: für diese Schicht nicht gerechnet", "ohne", "Einsatzleitung");
+  F.forEach((f, i) => {
+    const e = zeilen.find((x) => x.funktion === f), id = i ? `ersatz${i + 1}` : "ersatz", wort = `Ersatz${f ? ` für ${f}` : ""}`;
+    if (!e) return dazu(id, `${wort}: nicht gerechnet`, "ohne", "Einsatzleitung");
+    const P = liste(e.personen).filter((p) => K.sieht(p.ma)), nein = e.nein ? `, ${zahlWort(e.nein, "Person hat", "Personen haben")} für den Tag „nein“ gemeldet` : "";
+    if (!P.length) return dazu(id, `${wort}: niemand frei und geeignet${nein}`, "offen", "Einsatzleitung");
+    // la même réserve pour tous se dit une fois
+    const gleich = P.length > 1 && liste(P[0].klaeren).length && P.every((p) => p.frei !== true && liste(p.klaeren).join() === P[0].klaeren.join());
+    const satz = (p) => { const l = [p.frei === true ? "hat sich frei gemeldet" : "", !gleich && liste(p.klaeren).length ? `noch zu klären: ${p.klaeren.join(", ")}` : ""].filter(Boolean); return `${K.anzeige(p.ma)}${l.length ? ` (${l.join("; ")})` : ""}`; };
+    dazu(id, `${wort} möglich: ${P.map(satz).join(gleich ? ", " : " · ")}${gleich ? `. Bei allen noch zu klären: ${P[0].klaeren.join(", ")}` : ""}${e.weitere ? ` · ${e.weitere} weitere` : ""}${nein}`, "offen", "Einsatzleitung");
+  });
+  const rest = [...new Set(zeilen.filter((e) => F.includes(e.funktion)).flatMap((e) => liste(e.rest)))];
+  if (rest.length) dazu("ersatz_rest", `Auch mit Ersatz noch offen: ${rest.join(", ")}`, "offen", "Einsatzleitung");
 }
 
 function schichtGesten(K, s, B) {
@@ -360,9 +388,9 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   if (n) {
     const weg = E.filter(([, p]) => p.abwesend === true), wegNoch = weg.filter(([s]) => !s.vorbei), unklar = E.some(([, p]) => p.abwesend === null);
     dazu("anwesend", weg.length ? `Abwesend am ${tage(weg)}` : unklar ? `Verfügbar: ${NG}` : "Verfügbar: an allen Tagen", wegNoch.length ? "blockiert" : weg.length ? "offen" : unklar ? "ohne" : "ok");
-    const ja = E.filter(([, p]) => p.bestaetigt === "bestaetigt").length, nein = E.filter(([, p]) => p.bestaetigt === "abgelehnt"), leer = E.filter(([, p]) => p.bestaetigt == null).length;
-    dazu("bestaetigt", nein.length ? `Bestätigt: abgelehnt am ${tage(nein)}` : leer === n ? `Bestätigt: ${NG}` : `Bestätigt: ${ja} von ${n}`,
-      nein.some(([s]) => !s.vorbei) ? "blockiert" : nein.length || ja + leer < n ? "offen" : leer ? "ohne" : "ok");
+    const ja = E.filter(([, p]) => p.bestaetigt === "bestaetigt").length, nein = E.filter(([, p]) => p.bestaetigt === "abgelehnt"), frei = E.filter(([, p]) => p.bestaetigt == null && p.abwesend === true).length, m = n - frei, leer = E.filter(([, p]) => p.bestaetigt == null && p.abwesend !== true).length;
+    dazu("bestaetigt", nein.length ? `Bestätigt: abgelehnt am ${tage(nein)}` : !m ? "Bestätigt: entfällt, abwesend" : leer === m ? `Bestätigt: ${NG}` : `Bestätigt: ${ja} von ${m}`,
+      nein.some(([s]) => !s.vorbei) ? "blockiert" : !m ? "ohne" : nein.length || ja + leer < m ? "offen" : leer ? "ohne" : "ok");
     const dop = E.filter(([, p]) => p.doppelt);
     if (dop.length) dazu("doppelt", `Zwei Schichten gleichzeitig am ${tage(dop)}`, dop.some(([s]) => !s.vorbei) ? "blockiert" : "offen");
     if (bett !== undefined) dazu("bett", bett === null ? `Unterkunft: ${NG}` : bett ? `Unterkunft: ${bett}` : "Unterkunft: keine gebucht", bett === null || !bett ? "ohne" : "ok");
@@ -415,7 +443,7 @@ export function lnObjekt(K, s, stufe) {
     fuenf: { geplant: `Ein Nachweis für ${stunden != null ? std(stunden) : "die Schicht"} am ${datum(s.datum)}${wer && st !== "eingereicht" ? `, von: ${wer}` : ""}.`,
       getan: st === "fehlt" ? "Noch nichts eingereicht." : st ? `Der Nachweis ist ${LN_TEXT[st]}.` : `${NG}.`,
       beweise: zustand === "ok" ? "Der angenommene Nachweis liegt vor." : st === "eingereicht" ? "Die eingereichte Datei liegt vor." : "Kein gültiger Nachweis.",
-      fehlt: B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts.", geste: gesteSatz(gesten),
+      fehlt: st === "abgelehnt" ? `Erwartet: ein korrigierter Nachweis${s.ln.motiv ? `. Grund der Ablehnung: ${s.ln.motiv}` : ". Der Grund wurde nicht eingetragen"}.` : B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts.", geste: gesteSatz(gesten),
       ...(warte ? { geplant: s.vorbei || s.storniert || s.ausfall ? "Kein Nachweis nötig." : `Ein Nachweis nach der Schicht am ${datum(s.datum)}.`, getan: "Nichts.", beweise: "Keine.", fehlt: s.vorbei || s.storniert || s.ausfall ? "Nichts." : "Zuerst die Schicht." } : {}) } };
 }
 /** Une Schicht qui doit un Leistungsnachweis maintenant : passée, tenue, avec une équipe. */

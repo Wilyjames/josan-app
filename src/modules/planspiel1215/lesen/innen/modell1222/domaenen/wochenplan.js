@@ -7,7 +7,7 @@ import { lesenInnenWochenplan } from "../../wochenplan.js";
 
 export const DOMAENE = "wochenplan";
 export const FRAGE = "Steht die Woche?";
-export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter"]);
+export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "ersatz"]);
 
 export function modell(opt = {}) {
   const K = kontext(opt);
@@ -20,7 +20,7 @@ export function modell(opt = {}) {
   const alle = Array.isArray(K.q.mitarbeiter) ? K.q.mitarbeiter.filter((m) => istObj(m) && txt(m.id)).map((m) => txt(m.id)) : null;
   const objekte = S.map((s) => {
     const o = schichtObjekt(K, s);
-    if (!s.vorbei && o.zustand === "blockiert" && alle && K.sperren) {
+    if (!s.vorbei && o.zustand === "blockiert" && !K.ersatz && alle && K.sperren) {
       const belegt = new Set(S.filter((x) => x.datum === s.datum && !x.storniert && !x.ausfall).flatMap((x) => x.personen.map((p) => p.maId)));
       const frei = alle.filter((id) => !belegt.has(id) && !K.sperren.has(`${id}|${s.datum}`)).length;
       o.bedingungen = [...o.bedingungen, { id: "ersatz", name: frei ? `Ersatz: ${zahlWort(frei, "Person", "Personen")} an diesem Tag frei (Nachweise hier nicht geprüft)` : "Ersatz: an diesem Tag ist niemand frei", zustand: frei ? "ok" : "blockiert" }];

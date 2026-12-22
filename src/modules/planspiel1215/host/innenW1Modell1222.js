@@ -6,7 +6,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { innenModellAn, innenW1Quellen } from "./innenW1Lesen1222.js";
-import { darfInnen, verweigert } from "../lesen/innen/_innen.js";
+import { darfInnen, standBauen, verweigert } from "../lesen/innen/_innen.js";
 
 export const SAKRA_DOMAENE = "sakra", SAKRA_ELEMENT = "prof.sakra";
 export const W1_MODELLE = Object.freeze({
@@ -27,11 +27,11 @@ export async function innenW1Modell1222(e, modell, quellen, { rechte = null, pro
   const ort = e && e.domaene;
   if (!Object.prototype.hasOwnProperty.call(W1_MODELLE, ort) || !innenModellAn(an) || !modell || modell.verweigert === true) return modell;
   try {
-    const [m, gelesen] = await Promise.all([W1_MODELLE[ort](), innenW1Quellen(ort, quellen, { rechte, profil, an, ...(lesen ? { lesen } : {}), ...(darf ? { darf } : {}), ...(jetzt ? { jetzt } : {}) })]);
+    const [m, gelesen] = await Promise.all([W1_MODELLE[ort](), innenW1Quellen(ort, quellen, { rechte, profil, kw, heute, an, ...(lesen ? { lesen } : {}), ...(darf ? { darf } : {}), ...(jetzt ? { jetzt } : {}) })]);
     const M = m.modell({ gelesen, alt: ort === SAKRA_DOMAENE ? null : modell, heute, kw, rechte, profil, selbst, ziel: e.ziel });
     if (M.verweigert) return modell;
     if (ort !== SAKRA_DOMAENE) return { ...modell, modell1222: M };
     const objekte = M.objekte.map((o) => ({ id: o.id, art: o.art, titel: o.name, zustand: o.zustand, zustandText: o.grund || ZU[o.zustand], stand: "nicht gelesen", werte: {}, innen: null }));
-    return { ...modell, objekte, nichtGelesen: M.nichtGelesen.map((n) => ({ id: n, text: `${n}: nicht gelesen.` })), modell1222: M };
+    return { ...modell, stand: { ...standBauen(gelesen, ["weeks", "mitarbeiter", "baustellen"], heute), kw: M.kw }, objekte, nichtGelesen: M.nichtGelesen.map((n) => ({ id: n, text: `${n}: nicht gelesen.` })), modell1222: M };
   } catch { return modell; }
 }
