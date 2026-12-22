@@ -43,3 +43,10 @@ export function motorPunkte(m) {
     punkt("stell", "Hände", l.getan == null ? "nicht gelesen" : `${mehrzahl(l.getan.length, "Aktion", "Aktionen")} in 24 Stunden${l.einspruch && l.einspruch.length ? `, Einspruch möglich: ${l.einspruch.length}` : ""}`, l.getan == null ? null : l.einspruch && l.einspruch.length ? "offen" : "gut"),
   ] };
 }
+/** Cinq phrases, un nombre chacune, pour la ville (le détail au toucher : `ort`). Non lu : zahl null et « nicht gelesen », jamais 0. */
+export function motorZeilen(m) {
+  if (!m) return [];
+  const s = m.stoerungen, l = m.lauf, z = (id, zahl, text, ort) => ({ id, zahl: zahl ?? null, text: zahl == null ? `${text}: nicht gelesen` : `${text}: ${zahl}`, ort });
+  return [z("da", s.da && s.da.length, "Störungen jetzt da", "rk.stoerung"), z("getan", l.getan && l.getan.length, "Vom Zwilling in 24 Stunden selbst gemacht", "org.haende"), z("vor", l.schlaegtVor && l.schlaegtVor.length, "Vorschläge, die auf euch warten", "org.vorschlag"),
+    z("einspruch", l.einspruch && l.einspruch.length, "Macht er gleich, du kannst widersprechen", "org.haende"), z("voraus", s.voraus && s.voraus.length, "In Sicht", "org.voraus")];
+}

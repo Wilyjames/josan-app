@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { motorModell } from "../modell.js";
+import { motorModell, motorZeilen } from "../modell.js";
 import { MOTOREN } from "../motoren.js";
 import { stadtGehen } from "../stadt.js";
 import { MotorTeile } from "../MotorTafel.jsx";
@@ -30,6 +30,13 @@ describe("M.9 — l'Autopilot", () => {
     const b = M({ autopilotStufen: { plan: 4, ln: 3, geld: 1, netz: 9 } }).autopilot.bereiche; expect(b.map((x) => x.id)).toEqual(["ap.plan", "ap.ln", "ap.res", "ap.terrain", "ap.komm", "ap.verw", "ap.netz", "ap.geld"]);
     expect(b[0]).toMatchObject({ name: "Planung", wort: "Er macht es, du kannst widersprechen" }); expect(b[6].wort).toBe("nicht gelesen"); expect(b[7].fest).toBe(true);
     const t = renderToStaticMarkup(h(MotorTeile, { ort: "zw.tuerme", teile: ["autopilot"], modell: M({ autopilotStufen: { plan: 4, geld: 1 } }) })); expect(t).toMatch(/data-bereich="ap.geld"(?:(?!<\/li>).)*Geld bleibt/); expect(t).not.toMatch(/data-bereich="ap.geld"(?:(?!<\/li>).)*<button/);
+  });
+});
+
+describe("les cinq phrases de la ville", () => {
+  it("un nombre lu chacune ; pas lu : dit, jamais 0 ; chaque lieu existe", () => {
+    const z = motorZeilen(M()); expect(z.map((x) => x.id)).toEqual(["da", "getan", "vor", "einspruch", "voraus"]); expect(z.every((x) => Number.isInteger(x.zahl) && FICHE.elemente[x.ort])).toBe(true); expect(z[1].text).toBe("Vom Zwilling in 24 Stunden selbst gemacht: 3");
+    expect(motorZeilen(motorModell({}, { jetzt: JETZT })).every((x) => x.zahl === null && /nicht gelesen$/.test(x.text))).toBe(true); expect(motorZeilen(null)).toEqual([]);
   });
 });
 

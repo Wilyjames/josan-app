@@ -95,7 +95,7 @@ function Autopilot({ a, darf }) {
   return <Teil id="autopilot" titel="Was der Zwilling selbst macht" satz={a.satz}>
     <h5>{tt("Was er gemacht hat und warum")}</h5>
     <Liste name="taten" zeilen={a.taten} leer="In den letzten 28 Tagen nichts." zeile={(t) => <li key={t.id} data-ergebnis={t.ergebnis}><b>{t.titel}</b><span className="pm-neben">{t.zeitText}</span><span className="pm-unter">{tt("Warum")}: {tt(t.warum)}</span><span className="pm-unter">{tt("Ergebnis")}: {tt(t.ergebnisText)}</span></li>} />
-    {a.wochen ? <><h5>{tt("Woche für Woche")}</h5><ul className="pm-liste">{a.wochen.map((w) => <li key={w.id}><b>{w.text}</b><span className="pm-neben">{mehrzahl(w.anzahl, "Schritt", "Schritte")}{w.fehler ? `, ${w.fehler} ${tt("nicht gelungen")}` : ""}</span></li>)}</ul></> : null}
+    {a.wochen && a.taten.length ? <><h5>{tt("Woche für Woche")}</h5><ul className="pm-liste">{a.wochen.map((w) => <li key={w.id}><b>{w.text}</b><span className="pm-neben">{mehrzahl(w.anzahl, "Schritt", "Schritte")}{w.fehler ? `, ${w.fehler} ${tt("nicht gelungen")}` : ""}</span></li>)}</ul></> : null}
     <h5>{tt("Was er mehr machen könnte")}</h5>
     <Liste name="mehr-selbst" zeilen={a.vorschlaege} leer="Zurzeit schlägt er nichts vor. Dafür braucht er mehr Ausführungen ohne Korrektur." zeile={(v) => <li key={v.id}><b>{v.titel}</b><span className="pm-unter">{tt("Heute")}: {tt(v.heute)}. {tt("Möglich")}: {tt(v.dann)}.</span><span className="pm-unter">{tt(v.beleg)}</span></li>} />
     {a.vorschlaege && a.vorschlaege.length && darf ? <Link zu="/zwilling_regler">{tt("Entscheiden, was er darf")}</Link> : null}
