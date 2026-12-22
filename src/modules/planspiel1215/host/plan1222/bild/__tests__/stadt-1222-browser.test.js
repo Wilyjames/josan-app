@@ -22,6 +22,8 @@ async function stadt(breite, q) {
   await p.goto(`${basis}/scripts/planspiel-plan-1222/szene/plan.html?p=chefin&alle=1${q}`, { timeout: 90000 });
   await p.click('[data-geste="planspiel-reiter-planspiel"]', { timeout: 90000 }); await p.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 });
   if (q.includes(KEY)) await p.waitForFunction(() => document.querySelector(".plan1222 .chip"), null, { timeout: 60000 });
+  // Fusion h94 : avec la clé, la première ouverture arrive sur « Mein Platz » (profile/stadt.jsx#empfangen). Ce banc mesure la VILLE : le panneau est fermé comme à la main.
+  if (q.includes(KEY)) { const zu = p.locator(".ps1215-tor .pl-seite:not([hidden]) .pl-zu").first(); await zu.waitFor({ state: "visible", timeout: 30000 }); await zu.click(); await p.waitForFunction(() => { const s = document.querySelector(".ps1215-tor .pl-seite"); return !s || s.hidden || getComputedStyle(s).display === "none"; }, null, { timeout: 15000 }); }
   const lage = () => p.evaluate(() => [".pl-kopf", ".pl-werk", ".pl-zeit", "#pl-buehne"].map((x) => { const n = document.querySelector(`.ps1215-tor ${x}`), r = n && n.getBoundingClientRect(); return r ? [r.left, r.top, r.right, r.bottom].map(Math.round).join() : "-"; }).join("|"));
   await p.waitForTimeout(1500); for (let i = 0, alt = "", gleich = 0; i < 40 && gleich < 3; i += 1) { const neu = await lage(); gleich = neu === alt ? gleich + 1 : 0; alt = neu; await p.waitForTimeout(500); }   // l'en-tête se remplit pendant les lectures : mesurer quand il ne bouge plus
   return { p, zu: () => ctx.close() };
