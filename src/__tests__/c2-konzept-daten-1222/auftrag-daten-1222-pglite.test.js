@@ -2,12 +2,12 @@
 //  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — PREUVE PGlite de 20261222130000_konzept_auftrag_daten_1222.
 //  Arbre entier des migrations, droits de production (monde m2-s-droits/_welt.js : 15 profils, Mitarbeiter, compte désactivé,
 //  compte sans profil, anonyme). DONNÉES INVENTÉES (projets « Probe A/B », chantiers « Musterstraße », aucun nom de personne).
-//   ① clé AUS : rien lu, rien écrit (42501), la lecture par chantier est vide — pour TOUS les comptes ;
+//   ① clé AUS : rien lu, rien écrit (42501), la lecture par projet est vide — pour TOUS les comptes ;
 //   ② clé AN, projekt_auftrag : lire = projekte.select, écrire = projekte.write (modèle des tables projekt_*) ;
 //   ③ clé AN, v2_los_stand : direction seulement (chefin, master) ; compte désactivé, Mitarbeiter, anonyme : refus ;
 //   ④ valeurs hors concept refusées (Art, priorité, Los, Stand) ; vide = null (« nicht hinterlegt ») accepté ;
 //   ⑤ qui et quand posés par la base, pas par le client ;
-//   ⑥ konzept_auftrag_je_baustelle : une ligne par (chantier, projet) de state:projekte, valeurs nulles si rien saisi ;
+//   ⑥ konzept_auftrag_je_projekt : une ligne par projet non archivé de state:projekte (numéros, chantiers), nulles si rien saisi ;
 //   ⑦ classes dans tabellen_klassen ; migration rejouée sans erreur ; l'inverse retire tout et se rejoue.
 // ============================================================
 import fs from "node:fs";
@@ -19,9 +19,10 @@ const INV = fs.readFileSync("supabase/rollback/20261222130000_konzept_auftrag_da
 const KEY = "planspiel:konzept_auftrag_daten_1222";
 const J = (x) => JSON.stringify(x);
 const PROJEKTE = [
-  { id: "probe-a", titel: "Probe A", baustellen: ["Musterstraße 1", "Musterstraße 2"] },
-  { id: "probe-b", titel: "Probe B", baustellen: ["Musterstraße 2"] },
+  { id: "probe-a", titel: "Probe A", pnr: " P-1 ", anrs: ["A-1", "", "A-2"], baustellen: ["Musterstraße 1", "Musterstraße 2"] },
+  { id: "probe-b", titel: "Probe B", lose: [{ id: "l1", projektNr: "P-9" }, { id: "l2" }], baustellen: ["Musterstraße 2"] },
   { id: "probe-c", titel: "Probe C" },
+  { id: "probe-d", titel: "Probe D", archiviert: "2026-12-01T00:00:00Z", pnr: "P-4" },
   "kaputt",
 ];
 let W;
@@ -47,7 +48,7 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close(); });
 
 describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auftrag_daten_1222)", () => {
-  it("① clé AUS : aucun compte ne lit ni n'écrit ; la lecture par chantier est vide", async () => {
+  it("① clé AUS : aucun compte ne lit ni n'écrit ; la lecture par projet est vide", async () => {
     await schalter("aus");
     for (const name of SPALTEN) {
       const r = await tx(name, async () => ({
@@ -63,7 +64,7 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
       const r = await tx(name, async () => ({
         a: await zahl("select count(*)::int n from public.projekt_auftrag"),
         l: await zahl("select count(*)::int n from public.v2_los_stand"),
-        b: await zahl("select count(*)::int n from public.konzept_auftrag_je_baustelle()"),
+        b: await zahl("select count(*)::int n from public.konzept_auftrag_je_projekt()"),
       }));
       expect([0, "42501"], name).toContain(r.a);
       expect([0, "42501"], name).toContain(r.l);
@@ -148,19 +149,19 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
     expect(r.l).toEqual({ v: KONTEN.chefin.sub, neu: true });
   });
 
-  it("⑥ konzept_auftrag_je_baustelle : (chantier, projet) de state:projekte, null si rien saisi ; sans projekte.select : refus 42501", async () => {
+  it("⑥ konzept_auftrag_je_projekt : chaque projet non archivé de state:projekte et ses numéros, null si rien saisi ; sans projekte.select : refus 42501", async () => {
     await schalter("an");
     await q("insert into public.projekt_auftrag (projekt_kv_id, auftragsart, vertragsprioritaet) values ('probe-a', 'fest', 1)");
-    const chef = await als(W, "chefin", async () => (await W.query("select * from public.konzept_auftrag_je_baustelle() order by baustelle, projekt_kv_id")).rows);
-    expect(chef).toEqual([
-      { baustelle: "Musterstraße 1", projekt_kv_id: "probe-a", auftragsart: "fest", vertragsprioritaet: 1 },
-      { baustelle: "Musterstraße 2", projekt_kv_id: "probe-a", auftragsart: "fest", vertragsprioritaet: 1 },
-      { baustelle: "Musterstraße 2", projekt_kv_id: "probe-b", auftragsart: null, vertragsprioritaet: null },
+    const chef = await als(W, "chefin", async () => (await W.query("select * from public.konzept_auftrag_je_projekt()")).rows);
+    expect(chef).toEqual([   // l'archivé (probe-d) et la ligne cassée n'y sont pas
+      { projekt_kv_id: "probe-a", pnr: "P-1", los_nrn: [], anrs: ["A-1", "A-2"], baustellen: ["Musterstraße 1", "Musterstraße 2"], auftragsart: "fest", vertragsprioritaet: 1 },
+      { projekt_kv_id: "probe-b", pnr: null, los_nrn: ["P-9"], anrs: [], baustellen: ["Musterstraße 2"], auftragsart: null, vertragsprioritaet: null },
+      { projekt_kv_id: "probe-c", pnr: null, los_nrn: [], anrs: [], baustellen: [], auftragsart: null, vertragsprioritaet: null },
     ]);
     const ohne = await als(W, "verwaltung", async () => ({ s: (await W.query("select public.authorize('projekte.select') s")).rows[0].s,
-      n: await W.query("select * from public.konzept_auftrag_je_baustelle()").then(() => "ok", (e) => e.code) }));
+      n: await W.query("select * from public.konzept_auftrag_je_projekt()").then(() => "ok", (e) => e.code) }));
     expect(ohne).toEqual({ s: false, n: "42501" });   // « nicht gelesen », jamais « keine Projekte »
-    const anon = await als(W, "anon", async () => code(() => W.query("select * from public.konzept_auftrag_je_baustelle()")));
+    const anon = await als(W, "anon", async () => code(() => W.query("select * from public.konzept_auftrag_je_projekt()")));
     expect(anon).not.toBe("ok");
     await q("delete from public.projekt_auftrag");
   });
@@ -171,10 +172,11 @@ describe("20261222130000_konzept_auftrag_daten_1222 (clé planspiel:konzept_auft
     await W.exec(MIG);
     await W.exec(INV); await W.exec(INV);
     expect(await q(`select to_regclass('public.projekt_auftrag')::text a, to_regclass('public.v2_los_stand')::text b,
-      to_regprocedure('public.konzept_auftrag_je_baustelle()')::text c, to_regprocedure('public.konzept_auftrag_daten_an()')::text d,
+      to_regprocedure('public.konzept_auftrag_je_projekt()')::text c, to_regprocedure('public.konzept_auftrag_daten_an()')::text d,
       to_regprocedure('public.konzept_los_entscheider()')::text e, to_regprocedure('public.konzept_auftrag_daten_stempel()')::text f,
+      to_regprocedure('public.konzept_auftrag_texte(jsonb)')::text g,
       (select count(*)::int from public.tabellen_klassen where tabelle in ('projekt_auftrag', 'v2_los_stand')) k`))
-      .toEqual([{ a: null, b: null, c: null, d: null, e: null, f: null, k: 0 }]);
+      .toEqual([{ a: null, b: null, c: null, d: null, e: null, f: null, g: null, k: 0 }]);
     await W.exec(MIG);
     expect((await q("select count(*)::int n from public.tabellen_klassen where tabelle in ('projekt_auftrag', 'v2_los_stand')"))[0].n).toBe(2);
   });

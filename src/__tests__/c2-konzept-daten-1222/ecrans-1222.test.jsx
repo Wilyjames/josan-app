@@ -2,7 +2,7 @@
 //  C2-PS-KONZEPT-ENTSCHEIDUNG-2 · mission 2 (22.12.2026) — les ÉCRANS de planspiel:konzept_auftrag_daten_1222.
 //   ① clé AUS (absente, « aus », « AN », « », lecteur qui lève) : Lage « Fünf Fragen », PilotPult, écran Pilot (V2), détail
 //      d'un projet : le rendu de la clé absente À L'OCTET ; rien n'est lu (lecteurs espions jamais appelés) ;
-//   ② Art des Auftrags (Lage, réponse 1) : comptée par Einsatz et par sa Baustelle ; projet absent ou vide → « nicht
+//   ② Art des Auftrags (Lage, réponse 1) : comptée par Einsatz, rattaché comme dans l'app ; projet absent ou vide → « nicht
 //      hinterlegt » ; deux projets d'Art différente → « Projekt nicht eindeutig » ; non lu → « nicht gelesen » ;
 //   ③ Vertragspriorität (fiche du Planspiel) : en MOTS, sans chiffre ; refus → « nicht gelesen » ;
 //   ④ Stand der Lose : PilotPult (lecture) et écran Pilot (saisie) ; aucune ligne → « nicht hinterlegt » ;
@@ -16,8 +16,10 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { kopieVerdikte, KOPIE_JETZT } from "../../modules/v2/ansicht/lage/kopie.js";
 import { LageVollAnsicht } from "../../modules/v2/ansicht/lage/V2LageVoll.jsx";
-import { artZeile, jeBaustelle, artFuerEinsatz, auftragArtLesen, auftragArtLeserSetzen, auftragArtAn } from "../../modules/v2/ansicht/lage/auftragArt1222.js";
+import { artZeile, einsatzNummern, projekteFuerEinsatz, artFuerEinsatz, auftragArtAn } from "../../modules/v2/ansicht/lage/auftragArt1222.js";
+import { auftragArtLesen, auftragArtLeserSetzen } from "../../modules/v2/anschluss/auftragLesen1222.js";
 import { lageFuenfFragen } from "../../modules/v2/ansicht/lage/fuenfFragen1220.js";
+import { einsatzProjektLos } from "../../modules/projekte/einsatzProjekt.js";
 import { einsatzListe } from "../../modules/v2/ansicht/lage/modell.js";
 import { prioritaetWort, prioritaetLesen } from "../../modules/planspiel1215/host/vertragPrioritaet1222.js";
 import { ficheVertragLesen, PRIORITAET_TEXT } from "../../modules/planspiel1215/host/ficheVertrag1221.js";
@@ -82,24 +84,44 @@ describe("① clé AUS : les quatre écrans d'hier, à l'octet, rien de lu", () 
 });
 
 describe("② Art des Auftrags (Lage, réponse 1)", () => {
-  const v = (id, baustelle) => ({ id, baustelle });
-  const liste = { gruppen: [{ eintraege: [v("a", "Musterstraße 1"), v("b", "Musterstraße 2"), v("c", "Musterweg")] }, { eintraege: [v("a", "Musterstraße 1"), v("d", "musterstrasse 9")] }] };
-  it("comptée par Einsatz unique et par sa Baustelle (casse ignorée) ; manques dits, jamais devinés", () => {
-    const zeilen = [{ baustelle: "Musterstraße 1", projekt_kv_id: "p1", auftragsart: "fest" }, { baustelle: "MUSTERSTRASSE 9", projekt_kv_id: "p3", auftragsart: null },
-      { baustelle: "Musterweg", projekt_kv_id: "p1", auftragsart: "fest" }, { baustelle: "Musterweg", projekt_kv_id: "p2", auftragsart: "hypothese" }];
-    expect(artZeile(liste, { gelesen: true, zeilen })).toBe("Art des Auftrags: 1 feste Bestellung, 1 Projekt nicht eindeutig, 2 nicht hinterlegt");
-    expect(artZeile(liste, { gelesen: true, zeilen: [] })).toBe("Art des Auftrags: 4 nicht hinterlegt");
-    expect(artZeile(liste, { gelesen: false })).toBe("Art des Auftrags: nicht gelesen");
+  // Wochenplan inventé : Kasten 0 (décodé) et Kasten 1, 2 (compact : 2 = A-Nr, 10 = Projekt-Nr)
+  const W1 = { tag: "KW-A", blocks: [{ days: [{ anr: "A-1", pnr: "" }, { anr: "", pnr: "P-9" }] }] };
+  const W2 = { tag: "KW-B", blocks: [{ d: [["", "", "A-2", "", "", "", "", "", "", "", ""]] }, { d: [["", "", "", "", "", "", "", "", "", "", "p-1"]] }] };
+  const weeks = [W1, W2];
+  const PROJEKTE = [
+    { id: "p1", pnr: "P-1", anrs: ["A-1"], baustellen: [], lose: [] },
+    { id: "p2", pnr: "", anrs: [], baustellen: ["Musterweg"], lose: [{ id: "l1", projektNr: "P-9" }] },
+    { id: "p3", pnr: "P-9", anrs: ["A-2"], baustellen: ["Musterweg"], lose: [] },
+  ];
+  const zeile = (p, art = null) => ({ projekt_kv_id: p.id, pnr: p.pnr, los_nrn: p.lose.map((l) => l.projektNr), anrs: p.anrs, baustellen: p.baustellen, auftragsart: art });
+  const E = (id, engagementId, baustelle) => ({ id, engagementId, baustelle });
+  const FAELLE = [E("a", "KW-A|0|0", "Irgendwo"), E("b", "KW-A|0|1", "Irgendwo"), E("c", "KW-B|0|0", "Irgendwo"), E("d", "KW-B|1|0", "Irgendwo"), E("e", "KW-X|0|0", "MUSTERWEG"), E("f", "", "Unbekannt"), E("g", "KW-A|0|0", "Musterweg")];
+  it("le rattachement est CELUI de l'app (projekte/einsatzProjekt.js) : Los, Projekt-Nr, A-Nummer, nom de la Baustelle", () => {
+    const zeilen = PROJEKTE.map((p) => zeile(p));
+    for (const e of FAELLE) {
+      const n = einsatzNummern(e.engagementId, weeks) || { pnr: "", anr: "" };
+      const app = einsatzProjektLos({ ...n, baustelle: e.baustelle }, PROJEKTE);
+      const soll = app.projekt ? [app.projekt.id] : (app.kandidaten || []).map((k) => k.projektId);
+      expect(projekteFuerEinsatz({ ...n, baustelle: e.baustelle.toLowerCase() }, zeilen).map((z) => z.projekt_kv_id), e.id).toEqual(soll);
+    }
+    expect(FAELLE.map((e) => projekteFuerEinsatz({ ...(einsatzNummern(e.engagementId, weeks) || {}), baustelle: e.baustelle.toLowerCase() }, zeilen).map((z) => z.projekt_kv_id).join("+")))
+      .toEqual(["p1", "p2", "p3", "p1", "p2+p3", "", "p1+p2+p3"]);
+  });
+  it("comptée par Einsatz unique ; manques dits, jamais devinés", () => {
+    const zeilen = [zeile(PROJEKTE[0], "fest"), zeile(PROJEKTE[1], "hypothese"), zeile(PROJEKTE[2])];
+    const liste = { gruppen: [{ eintraege: FAELLE.slice(0, 5) }, { eintraege: [FAELLE[0], FAELLE[5]] }] };
+    expect(artZeile(liste, { gelesen: true, zeilen }, weeks)).toBe("Art des Auftrags: 2 feste Bestellung, 1 Hypothese, 1 Projekt nicht eindeutig, 2 nicht hinterlegt");
+    expect(artZeile(liste, { gelesen: true, zeilen: [] }, weeks)).toBe("Art des Auftrags: 6 nicht hinterlegt");
+    expect(artZeile(liste, { gelesen: false }, weeks)).toBe("Art des Auftrags: nicht gelesen");
     expect(artZeile(liste, null)).toBe("Art des Auftrags: nicht gelesen");
-    expect(artZeile({ gruppen: [] }, { gelesen: true, zeilen })).toBe("Art des Auftrags: keine Einsätze");
-    expect(artFuerEinsatz(v("x", "Musterweg"), jeBaustelle(zeilen))).toBe("mehrdeutig");
-    expect(artFuerEinsatz(v("x", "Unbekannt"), jeBaustelle([{ baustelle: "Unbekannt", auftragsart: "Festpreis" }]))).toBe("leer");
+    expect(artZeile({ gruppen: [] }, { gelesen: true, zeilen }, weeks)).toBe("Art des Auftrags: keine Einsätze");
+    expect(artFuerEinsatz(E("x", "KW-A|0|0", ""), [zeile(PROJEKTE[0], "Festpreis")], weeks)).toBe("leer");
   });
   it("sur la copie de référence de la Lage : les quatre Arts dans l'ordre du concept, le reste « nicht hinterlegt »", () => {
     const l = einsatzListe(kopieVerdikte(), { modus: "prognose", jetzt: KOPIE_JETZT });
     const orte = [...new Set(kopieVerdikte().map((x) => x.baustelle))];
     expect(orte.length).toBeGreaterThan(1);
-    const zeilen = orte.map((b, i) => ({ baustelle: b, projekt_kv_id: `p${i}`, auftragsart: ["rahmen", "fest", "angefragt", "hypothese"][i % 4] }));
+    const zeilen = orte.map((b, i) => ({ baustellen: [b], projekt_kv_id: `p${i}`, auftragsart: ["rahmen", "fest", "angefragt", "hypothese"][i % 4] }));
     const t = artZeile(l, { gelesen: true, zeilen });
     expect(t).toMatch(/^Art des Auftrags: /);
     const reihen = ["feste Bestellung", "Vertragsrahmen", "angefragt", "Hypothese"].map((w) => t.indexOf(w)).filter((i) => i >= 0);
@@ -110,18 +132,18 @@ describe("② Art des Auftrags (Lage, réponse 1)", () => {
   });
   it("la lecture : lecteur injecté, sinon porte V2 vide → « nicht gelesen » (jamais une exception)", async () => {
     expect(await auftragArtLesen()).toEqual({ gelesen: false });
-    auftragArtLeserSetzen(async () => ({ gelesen: true, zeilen: [{ baustelle: "X", auftragsart: "fest" }] }));
+    auftragArtLeserSetzen(async () => ({ gelesen: true, zeilen: [{ projekt_kv_id: "x", auftragsart: "fest" }] }));
     expect((await auftragArtLesen()).gelesen).toBe(true);
   });
 });
 
 describe("③ Vertragspriorität (fiche du Planspiel)", () => {
   it("en mots, par projet compté une fois, sans chiffre", () => {
-    const z = (id, p) => ({ projekt_kv_id: id, vertragsprioritaet: p, baustelle: `B ${id}` });
+    const z = (id, p) => ({ projekt_kv_id: id, vertragsprioritaet: p });
     expect(prioritaetWort([z("a", 1), z("a", 1), z("b", 3)])).toBe("im Kundenvertrag (Projekte) für alle Projekte hinterlegt");
     expect(prioritaetWort([z("a", 1), z("b", null)])).toBe("im Kundenvertrag (Projekte) für einen Teil der Projekte hinterlegt, sonst nicht hinterlegt");
     expect(prioritaetWort([z("a", null), z("b", 0)])).toBe("im Kundenvertrag (Projekte) nicht hinterlegt");
-    expect(prioritaetWort([])).toBe("keine Projekte mit Baustelle");
+    expect(prioritaetWort([])).toBe("keine Projekte angelegt");
     expect(prioritaetWort(null)).toBe("nicht gelesen");
     for (const t of [prioritaetWort([z("a", 1)]), prioritaetWort([z("a", 1), z("b", null)])]) expect(t).not.toMatch(/\d/);
   });

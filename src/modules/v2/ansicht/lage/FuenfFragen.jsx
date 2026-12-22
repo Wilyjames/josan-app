@@ -6,7 +6,9 @@
 import { tt } from "../../../../i18n.js";
 import { useEffect, useState } from "react";
 import { fuenfFragenAn, lageFuenfFragen, erstesHindernis } from "./fuenfFragen1220.js";
-import { auftragArtAn, auftragArtLesen, artZeile } from "./auftragArt1222.js";   /* C2 22.12 : planspiel:konzept_auftrag_daten_1222 (AUS : rien) */
+import { appStand } from "../../anschluss/appStand.js";
+import { auftragArtLesen } from "../../anschluss/auftragLesen1222.js";
+import { auftragArtAn, artZeile } from "./auftragArt1222.js";   /* C2 22.12 : planspiel:konzept_auftrag_daten_1222 (AUS : rien) */
 
 /** @param o { kopf, liste, glieder, gelesen, entscheidung: (v) => volet } */
 export function fuenfFragenDazu({ kopf, liste, glieder, gelesen, entscheidung }) {
@@ -30,7 +32,7 @@ function fragenKarte(fragen) {
   );
 }
 
-/** La carte avec l'Art des Auftrags lue (RPC konzept_auftrag_je_baustelle) ; le temps de la lecture : « wird gelesen ». */
+/** La carte avec l'Art des Auftrags lue (RPC konzept_auftrag_je_projekt) ; le temps de la lecture : « wird gelesen ». */
 export function FuenfFragenMitArt({ kopf, liste, glieder, gelesen, hindernis }) {
   const [lesung, setLesung] = useState(null);
   useEffect(() => {
@@ -38,6 +40,6 @@ export function FuenfFragenMitArt({ kopf, liste, glieder, gelesen, hindernis }) 
     auftragArtLesen().then((r) => { if (lebt) setLesung(r); }, () => { if (lebt) setLesung({ gelesen: false }); });
     return () => { lebt = false; };
   }, []);
-  const art = lesung ? artZeile(liste, lesung) : "Art des Auftrags: wird gelesen …";
+  const art = lesung ? artZeile(liste, lesung, (appStand() || {}).weeks) : "Art des Auftrags: wird gelesen …";
   return fragenKarte(lageFuenfFragen({ kopf, liste, glieder, gelesen, hindernis, art }));
 }

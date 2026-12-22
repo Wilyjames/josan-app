@@ -84,7 +84,7 @@ async function sitzung(APP, drole, breite, an) {
   const mobil = breite <= 414;
   const ctx = await browser.newContext({ viewport: { width: breite, height: mobil ? 844 : 900 }, serviceWorkers: "block", timezoneId: TZ, locale: "de-DE", hasTouch: mobil, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  const konsole = [], schreib = []; let offen = 0, letzte = performance.now();
+  const konsole = [], schreib = [], anfragen = []; let offen = 0, letzte = performance.now();
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
@@ -94,6 +94,7 @@ async function sitzung(APP, drole, breite, an) {
   await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue(); if (!url.startsWith(FAKE)) return route.abort();
     if (imPlanspiel && r.method() !== "GET" && /\/rest\/v1\/(?!rpc\/)/.test(url)) schreib.push(`${r.method()} ${new URL(url).pathname}`);   // écriture directe en table pendant le Planspiel
+    anfragen.push(`${r.method()} ${new URL(url).pathname}`);   // toutes les requêtes à la base, pour `pruefen`
     offen++; letzte = performance.now(); let a;
     try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     offen--; letzte = performance.now();
@@ -123,7 +124,7 @@ async function sitzung(APP, drole, breite, an) {
       await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }); await page.waitForTimeout(1200); await ruhig();
       const st = await page.$(".pl-start:not([hidden]) .pl-zu"); if (st) { await st.click().catch(() => {}); await page.waitForTimeout(200); }
     };
-    const p = await pruefen(page, { an, drole, breite, planspielVerlassen, planspielZurueck, ruhig });
+    const p = await pruefen(page, { an, drole, breite, planspielVerlassen, planspielZurueck, ruhig, anfragen });
     const texte = await texteLesen(page);
     const regeln = await page.evaluate(() => { const s = document.querySelector(".ps1215"); return { select: s ? s.querySelectorAll("select").length : -1 }; });
     return { griff: "ok", ...p, texte, regeln, schreib, konsole };

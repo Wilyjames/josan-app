@@ -105,37 +105,44 @@ create policy v2_los_stand_setzen on public.v2_los_stand for all to authenticate
   using (public.konzept_auftrag_daten_an() and public.konzept_los_entscheider())
   with check (public.konzept_auftrag_daten_an() and public.konzept_los_entscheider());
 
--- ①② LUS PAR CHANTIER : la Lage et le Planspiel voient des Einsätze (un nom de Baustelle), pas des projets. Le lien est
--- celui de l'écran Projekte : `baustellen` (noms) de chaque projet de state:projekte. Une ligne par (Baustelle, projet).
--- Clé AUS → tableau vide ; sans projekte.select → refus 42501 (l'écran dit « nicht gelesen »). Aucune écriture. Seulement des codes et des noms de chantier.
-create or replace function public.konzept_auftrag_je_baustelle()
-returns table (baustelle text, projekt_kv_id text, auftragsart text, vertragsprioritaet integer)
+-- ①② LUS PAR PROJET, avec ce qui le rattache à un Einsatz : la Lage et le Planspiel voient des Einsätze, pas des projets. Le
+-- rattachement est celui de l'écran Projekte (projekte/einsatzProjekt.js : Projekt-Nr d'un Los, puis Projekt-Nr du projet,
+-- A-Nummer, enfin nom de la Baustelle) ; il se fait à l'écran, ici on rend les numéros et les noms de chaque projet non
+-- archivé de state:projekte (la vérité : 20261203000700). Clé AUS → tableau vide ; sans projekte.select → refus 42501
+-- (l'écran dit « nicht gelesen », jamais « keine Projekte »). Aucune écriture, aucun titre, aucun client, aucun montant.
+create or replace function public.konzept_auftrag_texte(p jsonb)
+returns text[] language sql immutable set search_path = '' as $$
+  select coalesce(array_agg(btrim(x #>> '{}') order by o), '{}'::text[])
+    from jsonb_array_elements(case when jsonb_typeof(p) = 'array' then p else '[]'::jsonb end) with ordinality t(x, o)
+   where jsonb_typeof(x) in ('string', 'number') and btrim(x #>> '{}') <> '';
+$$;
+revoke all on function public.konzept_auftrag_texte(jsonb) from public, anon, authenticated;
+
+create or replace function public.konzept_auftrag_je_projekt()
+returns table (projekt_kv_id text, pnr text, los_nrn text[], anrs text[], baustellen text[], auftragsart text, vertragsprioritaet integer)
 language plpgsql stable security definer set search_path = public, pg_temp as $$
-declare v jsonb; p jsonb; x jsonb;
+declare v jsonb;
 begin
   if not public.konzept_auftrag_daten_an() then return; end if;
   if not coalesce(public.authorize('projekte.select'), false) then
-    raise exception 'Projekte nicht lesbar für dieses Profil' using errcode = '42501';   -- « nicht gelesen », jamais « keine Projekte »
+    raise exception 'Projekte nicht lesbar für dieses Profil' using errcode = '42501';
   end if;
   select s.value::jsonb into v from public.app_state s where s.key = 'state:projekte';
   if v is null or jsonb_typeof(v) <> 'array' then return; end if;
-  for p in select * from jsonb_array_elements(v) loop
-    if jsonb_typeof(p) <> 'object' or nullif(btrim(coalesce(p ->> 'id', '')), '') is null then continue; end if;
-    if jsonb_typeof(p -> 'baustellen') <> 'array' then continue; end if;
-    for x in select * from jsonb_array_elements(p -> 'baustellen') loop
-      if jsonb_typeof(x) <> 'string' or nullif(btrim(x #>> '{}'), '') is null then continue; end if;
-      baustelle := btrim(x #>> '{}');
-      projekt_kv_id := p ->> 'id';
-      select a.auftragsart, a.vertragsprioritaet into auftragsart, vertragsprioritaet
-        from public.projekt_auftrag a where a.projekt_kv_id = p ->> 'id';
-      if not found then auftragsart := null; vertragsprioritaet := null; end if;
-      return next;
-    end loop;
-  end loop;
+  return query
+    select btrim(p ->> 'id'), nullif(btrim(coalesce(p ->> 'pnr', '')), ''),
+           public.konzept_auftrag_texte((select jsonb_agg(l -> 'projektNr') from jsonb_array_elements(case when jsonb_typeof(p -> 'lose') = 'array' then p -> 'lose' else '[]'::jsonb end) l where jsonb_typeof(l) = 'object')),
+           public.konzept_auftrag_texte(p -> 'anrs'), public.konzept_auftrag_texte(p -> 'baustellen'),
+           a.auftragsart, a.vertragsprioritaet
+      from jsonb_array_elements(v) with ordinality t(p, o)
+      left join public.projekt_auftrag a on a.projekt_kv_id = btrim(p ->> 'id')
+     where jsonb_typeof(p) = 'object' and btrim(coalesce(p ->> 'id', '')) <> ''
+       and coalesce(p ->> 'archiviert', '') in ('', 'false')
+     order by o;
 end;
 $$;
-revoke all on function public.konzept_auftrag_je_baustelle() from public, anon;
-grant execute on function public.konzept_auftrag_je_baustelle() to authenticated, service_role;
+revoke all on function public.konzept_auftrag_je_projekt() from public, anon;
+grant execute on function public.konzept_auftrag_je_projekt() to authenticated, service_role;
 
 -- la classe de chaque table, dans la migration qui la crée (garde ① wache1-jede-tabelle-sagt-ihre-klasse)
 do $kl$
