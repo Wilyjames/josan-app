@@ -1013,8 +1013,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
-      for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
-      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } }
+      const lese1222 = typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true, setz1222 = []; for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); if (lese1222) { setz1222.push(l.c, c.x.toFixed(1), c.y.toFixed(1)); continue; } l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
+      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } for (let i = 0; i < setz1222.length; i += 3) { setz1222[i].setAttribute("cx", setz1222[i + 1]); setz1222[i].setAttribute("cy", setz1222[i + 2]); } }   // perf:planspiel_schnell_1222 : lire tout, puis écrire (AUS : l'ordre d'hier)
     if (dekor || ziel || schmutz || scharfNoetig || entzerrNoetig || FX.length) requestAnimationFrame(takt); else laeuft = false;
   }
 
