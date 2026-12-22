@@ -126,7 +126,7 @@
   // ---------- la fiche (O7) ----------
   // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
   const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
-  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f0 = A.fiche(id), f = A.heute && typeof A.heute.fiche === "function" ? A.heute.fiche(id, f0) : f0; return f ? sauber(f) : null; } catch { return null; } }
   // PLANSPIEL A5 17.12. : le miroir lu par l'hôte (clé planspiel:spiegel_1217) — envois d'un signal, faits ouverts de la file.
   // Sans miroir (clé AUS) : rien, la fiche d'hier.
   function spiegel(id) {

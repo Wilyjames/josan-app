@@ -26,14 +26,14 @@ describe("① le lundi matin, de bout en bout", () => {
     const s = szenarioRechnen("montag", E());
     expect(s.schritte.map((x) => x.t)).toEqual(["05:40", "05:40", "05:41", "05:43", "05:44", "05:52"]);
     const [, impact, wege, karte, ja, gruen] = s.schritte;
-    expect(impact.ergebnis.summe.minuten).toBe(960);
+    expect(impact.ergebnis.summe.minuten).toBe(900);
     expect(impact.ergebnis.schichten.map((x) => x.schichtId)).toEqual([NORD_MO]);
     expect(impact.ergebnis.profile.map((p) => p.key)).toEqual(expect.arrayContaining(["einsatzleiter", "lohn", "fahrgemeinschaft", "unterkunft", "lnb"]));
     expect(wege.ergebnis.optionen).toHaveLength(3);
     expect(karte.karte).toEqual({ profil: "einsatzleiter", optionen: ["option-1", "option-2", "option-3"], beste: "option-1" });
     expect(ja.option.aktionen.map((a) => a.art)).toEqual(["plan.ersatz", "plan.senden"]);
     expect(gruen.gruen).toBe(true);
-    expect(gruen.ergebnis.lage.danach).toMatchObject({ minutenGefordert: 3840, minutenOffen: 0 });
+    expect(gruen.ergebnis.lage.danach).toMatchObject({ minutenGefordert: 3600, minutenOffen: 0 });
     expect(gruen.ergebnis.woche).toHaveLength(4);
     expect(gruen.gedaechtnis.erwartet).toHaveLength(4);
   });
@@ -68,12 +68,12 @@ describe("③ les 16 Szenarien recalculent la semaine", () => {
     const gen = readFileSync(resolve(__dirname, "../../../planspiel.gen.js"), "utf8");
     expect([...new Set([...gen.matchAll(/Z\.szenario\(\{ id: "([^"]+)"/g)].map((m) => m[1]))].sort()).toEqual(Object.keys(SZENARIEN).sort());
   });
-  it("s017 : tout à la fois ; s011 : sans Verwaltung rien ne part ; Vertretung : 960 contre 0 ; s015 compte", () => {
+  it("s017 : tout à la fois ; s011 : sans Verwaltung rien ne part ; Vertretung : 900 contre 0 ; s015 compte", () => {
     const t = szenarioRechnen("s017", E());
     expect(t.schritte[0].ergebnis.ereignisse.map((e) => e.art)).toEqual(["auftrag_neu", "krank", "krank", "panne", "unterkunft_weg"]);
-    expect(szenarioRechnen("s011", E()).schritte[1].minutenOffen).toBe(2880);
+    expect(szenarioRechnen("s011", E()).schritte[1].minutenOffen).toBe(2700);
     const g = [{ id: "G", fahrzeugId: "F1", fahrerId: "p3", mitfahrerIds: ["p4"], segment: { von: 0, bis: 1 }, engagementIds: [SUED] }];
-    expect(szenarioRechnen("kette.vertretung", E({ gruppen: g })).schritte.map((x) => x.ergebnis.summe.minuten)).toEqual([960, 0]);
+    expect(szenarioRechnen("kette.vertretung", E({ gruppen: g })).schritte.map((x) => x.ergebnis.summe.minuten)).toEqual([900, 0]);
     const qualis = [{ maId: "p1", name: "a", ablauf: "2027-01-10" }, { maId: "p2", name: "b", ablauf: "2027-02-01" }, { maId: "p3", name: "c", ablauf: "2027-06-01" }];
     expect(szenarioRechnen("s015", E({ stand: voll({ qualis }) })).schritte[0].anzahl).toEqual({ alt: 1, neu: 2 });
   });
@@ -86,19 +86,19 @@ describe("③ les 16 Szenarien recalculent la semaine", () => {
 
 describe("④ Prognose gegen Ist", () => {
   const krank = [{ art: "krank", personId: "p1", von: MO, bis: MO }];
-  it("rien fait : la prévision « niemand tut etwas » est juste à 4 sur 4 ; un remplaçant posé : 960 de plus que prévu", () => {
+  it("rien fait : la prévision « niemand tut etwas » est juste à 4 sur 4 ; un remplaçant posé : 900 de plus que prévu", () => {
     const r = rechnen(E(), krank), p = prognoseMerken(r);
     expect(JSON.stringify(p)).not.toMatch(/Person p/);
     const antraege = [{ id: "a", typ: "krank", status: "genehmigt", mitarbeiterId: "p1", maId: "p1", von: MO, bis: MO }];
     expect(prognosePruefen(p, voll({ antraege }))).toMatchObject({ treffer: 4, geprueft: 4, quote: 1, abweichungMinuten: 0, satz: "4 von 4 Schichten wie vorhergesagt." });
     const besser = nachOption(E(), krank, r, r.optionen[0]).stand;
-    expect(prognosePruefen(p, besser)).toMatchObject({ treffer: 3, geprueft: 4, abweichungMinuten: 960 });
+    expect(prognosePruefen(p, besser)).toMatchObject({ treffer: 3, geprueft: 4, abweichungMinuten: 900 });
     expect(prognosePruefen(prognoseMerken(r, "option-1"), besser)).toMatchObject({ treffer: 4, abweichungMinuten: 0 });
   });
   it("ce qui n'est pas fini ou pas lu n'est jamais compté juste ; les heures faites remplacent le plan", () => {
     const p = prognoseMerken(rechnen(E(), []));
     expect(prognosePruefen(p, voll(), { jetzt: berlinMinuten("2026-12-22", "12:00") })).toMatchObject({ geprueft: 1, treffer: 1 });
-    const q = prognosePruefen(p, voll(), { ist: { [NORD_MO]: 900 } });
+    const q = prognosePruefen(p, voll(), { ist: { [NORD_MO]: 840 } });
     expect([q.geprueft, q.treffer, q.abweichungMinuten]).toEqual([1, 0, -60]);
     expect(prognosePruefen(null, voll()).gelesen).toBe(false);
     expect(prognosePruefen(p, null)).toMatchObject({ gelesen: false, quote: null });
@@ -113,7 +113,7 @@ describe("⑤ l'entrée, un réglage, la pureté", () => {
     expect(g[0]).toMatchObject({ fahrerId: "p3", mitfahrerIds: ["p4"], engagementIds: [SUED] });
     const r = rechnen(E({ gruppen: g }), [{ art: "krank", personId: "p3", von: MI, bis: MI }]);
     expect(r.bedingungen.find((b) => b.key === "fahrt")).toMatchObject({ vorher: "gut", danach: "rot", neuRot: true });
-    expect(r.kette.map((x) => x.minuten)).toEqual([0, 0, 960, 0, 0, 0, 0]);
+    expect(r.kette.map((x) => x.minuten)).toEqual([0, 0, 900, 0, 0, 0, 0]);
   });
   it("reglerRechnen : l'effet au maillon du réglage ; pas calculable, fixe ou en erreur : aucun chiffre", async () => {
     const regler = { id: "frist.x", name: "Frist", wirktAuf: ["g3"] };

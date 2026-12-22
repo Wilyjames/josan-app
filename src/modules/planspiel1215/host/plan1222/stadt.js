@@ -6,13 +6,14 @@
 // ============================================================
 import { TEILE } from "./register.js";
 import { designSetzen } from "./design/index.js";
-import { planMontieren as stadtLesbar } from "./bild/host.js";
+import { planMontieren as bildMontieren } from "./bild/host.js";   // les heures sur les gares, les ponts et l'anneau
 
-export function planMontieren(app, teile = TEILE) {
+/** `app.planTeile` : les morceaux d'essai d'un banc. */
+export function planMontieren(app, teile = (app && app.planTeile) || TEILE, bild = bildMontieren) {
   try { designSetzen(); } catch (e) { console.error(e); }
-  if (teile === TEILE) try { stadtLesbar(app); } catch (e) { console.error(e); }   // bild/ : les valeurs sur les gares, et les places du registre
+  try { bild(app); } catch (e) { console.error(e); }
   for (const t of teile) {
-    const f = typeof t.stadt === "function" ? t.stadt : t.montieren;   // profile/ nomme la même porte « montieren »
-    if (typeof f === "function") Promise.resolve().then(() => f(app)).catch((e) => { console.error(e); });
+    const f = t.stadt || t.montieren; if (typeof f !== "function") continue;
+    try { Promise.resolve(f(app)).catch((e) => { console.error(e); }); } catch (e) { console.error(e); }
   }
 }

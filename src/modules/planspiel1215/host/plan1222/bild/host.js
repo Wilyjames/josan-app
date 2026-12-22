@@ -33,8 +33,7 @@ export function planMontieren(app, dok = document) {
   if (!dok.getElementById("ps1222-plan")) { const s = dok.createElement("style"); s.id = "ps1222-plan"; s.textContent = STIL; dok.head.appendChild(s); }
   lesungBeobachten(app);
   if (AB) AB(); AB = beiLesung(neuMalen);
-  // les morceaux qui se branchent eux-mêmes dans un panneau (ablaeufe/ : « Läuft », pastilles) ; appelés à chaque lecture
-  for (const t of app.planTeile || TEILE) { if (typeof t.stadt !== "function") continue; try { t.stadt(app); } catch (e) { console.error(e); } }
+  // les morceaux qui se branchent eux-mêmes (`stadt`) : appelés par stadt.js, une seule fois par lecture
   neuMalen();
   // les morceaux qui dessinent (register.js) : dans la fiche et en bas de page, seulement s'il y en a
   const teile = (app.planTeile || TEILE).filter((t) => t.plaetze);

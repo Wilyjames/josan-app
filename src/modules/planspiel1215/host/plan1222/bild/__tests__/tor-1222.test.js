@@ -14,7 +14,7 @@ describe("planspiel:plan_konzept_1222 — porte et registre", () => {
   });
   it("AN : chaque morceau se branche dans la ville ; une erreur n'éteint ni la ville ni les autres", async () => {
     const stumm = vi.spyOn(console, "error").mockImplementation(() => {}), stadt = vi.fn(), app = {};
-    expect(planAnlegen(app, { an: () => true, laden: async () => ({ planMontieren: (a) => planMontieren(a, [{ id: "x", stadt: () => { throw new Error("x"); } }, { id: "ohne" }, { id: "dinge", stadt }]) }) })).toBe(app);
+    expect(planAnlegen(app, { an: () => true, laden: async () => ({ planMontieren: (a) => planMontieren(a, [{ id: "x", stadt: () => { throw new Error("x"); } }, { id: "ohne" }, { id: "dinge", stadt }], () => {}) }) })).toBe(app);
     await vi.waitFor(() => expect(stadt).toHaveBeenCalledWith(app)); expect(stumm).toHaveBeenCalledTimes(1);
     expect(planAnlegen(app, { an: () => true, laden: async () => { throw new Error("netz"); } })).toBe(app);
     await vi.waitFor(() => expect(stumm).toHaveBeenCalledTimes(2)); stumm.mockRestore();
