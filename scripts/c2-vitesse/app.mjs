@@ -119,15 +119,102 @@ async function fall(drole, breite, tz) {
   await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
+  let prof = null;
+  if (arg("trace")) await browser.startTracing(page, { path: arg("trace"), categories: ["devtools.timeline", "v8", "v8.execute", "disabled-by-default-devtools.timeline", "blink", "loading"] });
+  if (arg("profil")) { prof = await ctx.newCDPSession(page); await prof.send("Profiler.enable"); await prof.send("Profiler.setSamplingInterval", { interval: 500 }); await prof.send("Profiler.start"); }
+  if (arg("vorlade-klick")) await page.evaluate((muster) => {   // essai : demande ces fichiers dès le clic (modulepreload / preload css)
+    const namen = performance.getEntriesByType("resource").map((e) => e.name);
+    for (const m of muster.split(",")) { const l = document.createElement("link"); const css = m.endsWith(".css"); l.rel = css ? "preload" : "modulepreload"; if (css) l.as = "style"; l.href = "/assets/" + m; document.head.appendChild(l); }
+  }, arg("vorlade-klick"));
+  let cssCdp = null; let cssPruef = null;
+  if (arg("css-ersatz")) {   // essai : la feuille de l'app remplacée par un sous-ensemble (mesure du gain, rien de livré)
+    const ersatz = fs.readFileSync(arg("css-ersatz"), "utf8");
+    await page.evaluate((e) => { const d = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
+      Object.defineProperty(Node.prototype, "textContent", { configurable: true, get: d.get, set(v) { if (this.id === "josan-app-stil" && typeof v === "string" && v.length > 1e6) v = e; return d.set.call(this, v); } }); }, ersatz);
+  }
+  if (arg("css-nutzung")) { cssCdp = await ctx.newCDPSession(page); await cssCdp.send("DOM.enable"); await cssCdp.send("CSS.enable"); await cssCdp.send("CSS.startRuleUsageTracking"); }
   phase = "nach"; const T1 = performance.now();
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
   try { await page.waitForFunction(() => !document.querySelector("input[type=email]") && !document.querySelector(".boot"), null, { timeout: 120000 }); }
   catch (e) { if (arg("bild")) await page.screenshot({ path: arg("bild") }); console.error("[offen] " + rufe.filter((r) => r.ende === undefined).map((r) => r.u).join(" ")); throw e; }
   const tDrin = Math.round(performance.now() - T1);
-  try { await page.waitForSelector('[data-anker="lage.schirm"]', { state: "attached", timeout: 60000 }); }
-  catch (e) { if (arg("bild")) await page.screenshot({ path: arg("bild") }); console.error("[pfad] " + await page.evaluate(() => location.pathname + " " + document.body.innerText.slice(0, 300).replace(/\s+/g, " "))); throw e; }
+  try { await page.waitForSelector('[data-anker="lage.schirm"]', { state: "attached", timeout: (arg("css-nutzung") || arg("css-pruefen")) ? 15000 : 60000 }); }
+  catch (e) { if (arg("css-nutzung") || arg("css-pruefen")) { console.error("[css] pas de Lage pour " + drole + " : premier écran pris au calme"); } else { if (arg("bild")) await page.screenshot({ path: arg("bild") }); console.error("[pfad] " + await page.evaluate(() => location.pathname + " " + document.body.innerText.slice(0, 300).replace(/\s+/g, " "))); throw e; } }
   const tLage = Math.round(performance.now() - T1);
+  // perf:css_kritisch_1221 : les règles de la feuille de l'app qui touchent VRAIMENT un élément (ou son ::before/::after…),
+  // par CSS.getMatchedStylesForNode — la couverture de Chromium (ruleUsage) en oublie. Rend des positions (début du sélecteur).
+  const trefferSammeln = async () => {
+    const tx = await page.evaluate(() => { const el = document.getElementById("josan-app-stil"); return el ? el.textContent : ""; });
+    if (!tx) return [];
+    const postcss = (await import("node:module")).createRequire(import.meta.url)("postcss");
+    const zeilen = [0]; for (let i = 0; i < tx.length; i++) if (tx[i] === "\n") zeilen.push(i + 1);
+    const liste = []; postcss.parse(tx).walkRules((r) => {
+      const kette = []; let sel = r.selector;
+      for (let q = r.parent; q && q.type !== "root"; q = q.parent) { if (q.type === "atrule") kette.unshift([q.name.toLowerCase(), q.params]); else if (q.type === "rule") sel = sel.includes("&") ? sel.replace(/&/g, q.selector) : q.selector + " " + sel; }
+      if (kette.some(([n]) => /keyframes$/.test(n))) return;
+      liste.push([zeilen[r.source.start.line - 1] + r.source.start.column - 1, sel, kette]); });
+    return page.evaluate((liste) => {
+      const PSEUDO_EL = /::?(before|after|first-line|first-letter)\b|::[a-z-]+(\([^)]*\))?/gi;
+      const ZUSTAND = /:(hover|focus-visible|focus-within|focus|active|visited|target)\b/gi;
+      const aus = []; const mq = new Map();
+      const bed = ([n, p]) => { if (n === "media") { if (!mq.has(p)) mq.set(p, matchMedia(p).matches); return mq.get(p); } if (n === "supports") { try { return CSS.supports(p); } catch { return false; } } return true; };
+      for (const [o, sel, kette] of liste) {
+        if (!kette.every(bed)) continue;
+        const s = sel.replace(PSEUDO_EL, "").replace(ZUSTAND, "").split(",").map((t) => t.trim() || "*").join(",");
+        let m = false; try { m = !!document.querySelector(s); } catch { m = false; }
+        if (m) aus.push(o);
+      }
+      return aus;
+    }, liste);
+  };
+  const trefferLage = cssCdp ? await trefferSammeln() : [];
+  if (arg("trace")) await browser.stopTracing();
+  if (prof) { const { profile } = await prof.send("Profiler.stop"); fs.writeFileSync(arg("profil"), JSON.stringify(profile)); }
   await ruhe(3000, 90000);
+  if (arg("css-pruefen")) {   // preuve perf:css_kritisch_1221 : feuille entière vs feuille critique, styles calculés de chaque élément
+    const { teilmenge } = await import("./css-teilmenge.mjs");
+    const gen = JSON.parse(fs.readFileSync(arg("css-pruefen"), "utf8"));
+    const voll = await page.evaluate(() => { const el = document.getElementById("josan-app-stil"); return el ? el.textContent : ""; });
+    const { css: krit } = teilmenge(voll, gen.regeln);
+    const bild = () => page.evaluate(() => { const aus = []; const els = document.querySelectorAll("body *"); let i = 0;
+      for (const el of els) { i++; for (const ps of [null, "::before", "::after"]) { const cs = getComputedStyle(el, ps); let t = ""; for (let k = 0; k < cs.length; k++) { const n = cs[k]; t += n + ":" + cs.getPropertyValue(n) + ";"; } aus.push(t); } }
+      return { n: i, aus }; });
+    const a = await bild();
+    await page.evaluate((k) => { document.getElementById("josan-app-stil").textContent = k; }, krit);
+    const b = await bild();
+    await page.evaluate((v) => { document.getElementById("josan-app-stil").textContent = v; }, voll);
+    let diff = 0; const bsp = [];
+    if (a.n !== b.n) diff = -1; else for (let i = 0; i < a.aus.length; i++) if (a.aus[i] !== b.aus[i]) { diff++; if (bsp.length < 5) { const x = a.aus[i].split(";"), y = b.aus[i].split(";"); bsp.push({ i: Math.floor(i / 3), ps: i % 3, d: x.filter((v, j) => v !== y[j]).slice(0, 4) }); } }
+    // diagnostic : les règles de la feuille entière qui touchent un élément différent et manquent à la critique
+    const { alleSchluessel, regelSchluessel } = await import("./css-teilmenge.mjs");
+    const kritSet = new Set(alleSchluessel(krit));
+    const diffIdx = []; if (diff > 0) for (let i = 0; i < a.aus.length; i++) if (a.aus[i] !== b.aus[i]) diffIdx.push(Math.floor(i / 3));
+    const fehlend = diff > 0 ? await page.evaluate(({ idx }) => {
+      const els = [...document.querySelectorAll("body *")].filter((_, i) => idx.includes(i));
+      const sheet = document.getElementById("josan-app-stil").sheet; const aus = new Set();
+      const lauf = (rules, kette) => { for (const r of rules) {
+        if (r.type === 1) { const sel = r.selectorText; for (const el of els) { let m = false; try { m = el.matches(sel.replace(/::?(before|after|placeholder|marker|selection|-webkit-[a-z-]+)/g, "")); } catch { m = false; } if (m) { aus.add(JSON.stringify([kette, sel])); break; } } if (r.cssRules && r.cssRules.length) lauf(r.cssRules, [...kette, sel]); }
+        else if (r.cssRules && r.type !== 7) { const cond = r.conditionText || r.media && r.media.mediaText || ""; if (r.type === 4 && !matchMedia(cond).matches) continue; lauf(r.cssRules, [...kette, "@" + (r.type === 4 ? "media" : r.type === 12 ? "supports" : "x") + " " + cond]); } } };
+      lauf(sheet.cssRules, []); return [...aus].map((x) => JSON.parse(x)); }, { idx: [...new Set(diffIdx)] }) : [];
+    const postcss = (await import("node:module")).createRequire(import.meta.url)("postcss");
+    const vollRegeln = []; postcss.parse(voll).walkRules((r) => vollRegeln.push({ k: regelSchluessel(r), sel: r.selector }));
+    const norm = (x) => x.replace(/\s+/g, " ").trim();
+    const fehlt = []; for (const [, sel] of fehlend) { const t = vollRegeln.filter((r) => norm(r.sel) === norm(sel) || norm(r.sel).replace(/\s*([>+~,])\s*/g, "$1") === norm(sel).replace(/\s*([>+~,])\s*/g, "$1")); if (!t.some((r) => kritSet.has(r.k))) fehlt.push(sel + (t.length ? "" : "  (non retrouvée dans le texte)")); }
+    cssPruef = { elemente: a.n, diff, krit: krit.length, voll: voll.length, bsp, fehlt };
+    if (fehlt.length) console.error(`[css-pruefen] ${drole}|${breite} règles manquantes (${fehlt.length}) : ` + fehlt.slice(0, 12).join(" ‖ "));
+    console.error(`[css-pruefen] ${drole}|${breite} : ${a.n} éléments × 3 ; différences ${diff} ; critique ${krit.length} car. / entière ${voll.length}` + (bsp.length ? " " + JSON.stringify(bsp).slice(0, 600) : ""));
+  }
+  if (cssCdp) {   // couverture de la feuille de l'app (#josan-app-stil) : règles utilisées à la Lage, au calme
+    const { ruleUsage } = await cssCdp.send("CSS.stopRuleUsageTracking");
+    const tx = await page.evaluate(() => { const el = document.getElementById("josan-app-stil"); return el ? el.textContent : ""; });
+    const ids = new Map(); for (const u of ruleUsage) { const k = u.styleSheetId; if (!ids.has(k)) ids.set(k, []); ids.get(k).push(u); }
+    let best = null; for (const [id, l] of ids) { const { text } = await cssCdp.send("CSS.getStyleSheetText", { styleSheetId: id }).catch(() => ({ text: "" })); if (text.length === tx.length && (!best || l.length > best.l.length)) best = { id, l }; }
+    const l = best ? best.l : []; const benutzt = l.filter((u) => u.used);
+    const treffer = [...new Set([...trefferLage, ...(await trefferSammeln())])];
+    fs.writeFileSync(arg("css-nutzung").replace(/\.json$/, "") + `-${drole}-${breite}.json`, JSON.stringify({ text: tx, laenge: tx.length, regeln: l.length, benutzt: benutzt.map((u) => [u.startOffset, u.endOffset]), treffer }));
+    console.log(`[css] ${drole}|${breite} : règles touchant un élément (Lage + calme) ${treffer.length}`);
+    console.log(`[css] feuille ${tx.length} car. ; règles suivies ${l.length} ; utilisées ${benutzt.length} (${benutzt.reduce((a, u) => a + u.endOffset - u.startOffset, 0)} car.)`);
+  }
   const tRuhe = Math.round(letzte - T1);
   await ctx.close();
   // relatif au clic
@@ -144,7 +231,7 @@ async function fall(drole, breite, tz) {
   const proName = {}; for (const r of nach) { const k = r.u; proName[k] = proName[k] || { n: 0, server: 0 }; proName[k].n++; proName[k].server += r.server || 0; }
   const js = (ph) => assets.filter((a) => a.phase === ph && a.url.endsWith(".js"));
   return {
-    tLogin, tDrin, tLage, tRuhe, fehler, wer,
+    tLogin, tDrin, tLage, tRuhe, fehler, wer, cssPruef,
     vorJs: { n: js("vor").length, bytes: js("vor").reduce((s, a) => s + a.bytes, 0), liste: js("vor").map((a) => `${a.url} ${a.bytes}`) },
     nachJsBisLage: { n: js("nach").filter((a) => a.t <= tLage).length, bytes: js("nach").filter((a) => a.t <= tLage).reduce((s, a) => s + a.bytes, 0) },
     nachJs: { n: js("nach").length, bytes: js("nach").reduce((s, a) => s + a.bytes, 0), liste: js("nach").map((a) => `${a.t} ${a.url} ${a.bytes}`) },
