@@ -50,6 +50,11 @@ describe("weltAusApp", () => {
     const z = projektZoom(graphBauen(w), "projekt:P7");
     expect(z.lv.positionen).toHaveLength(1); expect(z.lv.positionen[0]).toMatchObject({ nr: "01.02.0010", text: "Sicherungspersonal", soll: 100, verbraucht: 90, geplant: 7.5, danach: 2.5, zustand: "offen" });
   });
+  it("un LN accepté par l'app (« geprueft ») est akzeptiert, même quand la croix du plan est posée ; croix seule : aucun LN nötig", () => {
+    const lnVon = (st, kreuz) => { const s = voll(); if (kreuz) s.weeks[0].blocks[0].days[0].ln = "x"; return bauen(s, datenVon(s, { lnState: st ? { "KW51-2026|0|0": { st } } : {} })).schichten.find((x) => x.id === "KW51-2026|0|0").ln; };
+    for (const st of ["geprueft", "whatsapp", "excel", "akzeptiert"]) for (const kreuz of [false, true]) expect(lnVon(st, kreuz)).toMatchObject({ zustand: "ok", text: "akzeptiert" });
+    expect(lnVon(null, true)).toMatchObject({ zustand: "ohne" }); expect(lnVon("hochgeladen", false)).toMatchObject({ zustand: "offen" });
+  });
   it("sources absentes : « nicht gelesen », jamais vert, jamais 0", () => {
     const s = echtStand(), w = weltAusApp({ daten: datenVon(s, { lnState: null, wahr: null, projekte: [], lvMeldungen: null }), lauf: lauf(s, { heute: H }), app: s }, { heute: H, montag: MO, profil: "chefin" });
     expect(w.gelesen).toMatchObject({ plan: true, projekte: false, fahrzeuge: false, unterkuenfte: false, material: false, ln: false, vorgaenge: false, nachtraege: false });

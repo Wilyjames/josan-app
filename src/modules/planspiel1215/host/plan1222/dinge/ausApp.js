@@ -18,6 +18,7 @@ import { hausAktiv } from "../../../../v2/ressourcen/betten.js";
 import { namenTafel, namenFuer, namenErsetzen } from "../../../../v2/anschluss/namenSicht.js";
 import { dayDate, isoDay } from "../../../../../lib/dates.js";
 import { LEITSTAND_TEILE } from "../quellen/halten.js";
+import { lnStand } from "../../../lesen/innen/modell1222/lnStand.js";
 import { kwText } from "../../../../../lib/hotfixLesbar1215.js";
 import { NG, BEDINGUNGEN, txt, liste, zahl, did, tagPlus, anzahl } from "./_form.js";
 
@@ -81,12 +82,12 @@ function ausDomaene(v, p, gut, rein) {
 const LN_BELEGT = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
 function lnVon(lnState, key, eins, datumIso, heute) {
   if (!istObj(lnState)) return null;
-  if (eins.length && eins.every((x) => x.e.ln === true)) return { zustand: "ohne", text: "kein Leistungsnachweis nötig" };
-  const st = istObj(lnState[key]) ? txt(lnState[key].st) : "";
+  const roh = istObj(lnState[key]) ? txt(lnState[key].st) : "", st = lnStand({ st: roh }) === "akzeptiert" ? "akzeptiert" : roh;   // l'app écrit « geprueft » pour un LN accepté, et pose aussi la croix du plan
+  if (!LN_BELEGT.has(st) && eins.length && eins.every((x) => x.e.ln === true)) return { zustand: "ohne", text: "kein Leistungsnachweis nötig" };
   if (LN_BELEGT.has(st)) return ok({ akzeptiert: "akzeptiert", unterschrieben: "unterschrieben", abgeleitet: "aus dem digitalen Nachweis" }[st]);
   if (st === "abgelehnt") return { zustand: "rot", text: "zurückgewiesen, Korrektur nötig" };
   if (datumIso > heute) return null;   // la Schicht n'a pas eu lieu : aucun LN n'est attendu
-  return { zustand: "offen", text: { hochgeladen: "eingegangen, noch nicht geprüft", geprueft: "geprüft, noch nicht akzeptiert", digital: "digital begonnen, noch nicht unterschrieben", angefordert: "angefordert, noch nicht eingegangen" }[st] || "noch nicht eingegangen" };
+  return { zustand: "offen", text: { hochgeladen: "eingegangen, noch nicht geprüft", digital: "digital begonnen, noch nicht unterschrieben", angefordert: "angefordert, noch nicht eingegangen" }[st] || "noch nicht eingegangen" };
 }
 
 function lvVon(p, nachtraege) {
