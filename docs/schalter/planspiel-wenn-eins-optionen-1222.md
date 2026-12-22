@@ -31,6 +31,12 @@ Concept 13 (« on compare deux scénarios côte à côte ») et 16 (« impact, o
 - Fahrgemeinschaft, Leistungsnachweis, Rechnung et Lohn ne sont pas calculés, et l'écran le dit.
 - La ville ne montre que les trois Projekte der Woche ; les autres chantiers sont dans la liste.
 
+## Par Baustelle (audit AU-10.C5, C2-PS-INNEN-W2)
+
+Table « Gewinn je Baustelle » : heures perdues sans solution, perdues avec elle, gain, pour chaque Baustelle touchée. Un poste resté
+sans personne compte comme non couvert et se lit (« noch ohne Person »). Une phrase dit si quelqu'un de déjà planifié est déplacé, et qui.
+Banc : `host/__tests__/wenn-eins-gewinn-1222.test.jsx`.
+
 ## Empfehlung
 
 **Empfehlung: an** — lecture seule, avec `planspiel:wenn_eins_1222`.

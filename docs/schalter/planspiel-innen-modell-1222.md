@@ -35,7 +35,7 @@
 
 **Contenus d'aujourd'hui** (`modell1222/heute.js`) : les 117 signaux de `signalPlan.js` et tous les Abläufe du Katalog 1217 ont leur lieu et leur pièce, dans la fiche de la pièce ; ceux du Mitarbeiter, du serveur (« macht der Server von allein ») et de l'Einsatzleitung n'en avaient pas. Un signal d'avant prend son nom du jour et garde son compte. Les 72 Abläufe de la Lohnabrechnung restent dehors : elle n'a pas de bâtiment dans la ville.
 **Rien d'inventé, rien d'écrit** : une source absente = « nicht gelesen » ; aucune écriture ; aucun motif d'absence, aucun montant.
-**Limites dites** : Le Wochenplan s'ouvre sur la semaine et la ligne de la Baustelle ; les autres écrans n'ont pas d'adresse par objet et s'ouvrent sur leur liste.
+**Limites dites** : Le Wochenplan s'ouvre sur la semaine et la ligne de la Baustelle ; les autres n'ont pas d'adresse par objet, l'hôte y appuie sur l'onglet du geste et pose le jour (`zielReiter1222.js`, partie W2 ci-dessous).
 
 **Fichiers** : `src/lib/planspielInnenModell1222.js` ; `lesen/innen/modell1222/` (`_vertrag.js`, `register.js`, `einsatzWoche.js`, `einsatzleitung.js`, `ablaufWege.js`, `uebernehmen.js`, `heute.js`, `domaenen/_stuecke1222.js`, `schilder.js` (bild/), `domaenen/`, `bild/`) ; `host/innenModell1222.js`, `host/Modell1222Ansicht.jsx`, `host/innenModellEinsatz1222.js`, `host/innenErsatz1222.js`, `host/rueckweg1222.js`, `host/innenW1Modell1222.js`, `host/innenW1Lesen1222.js`, `host/innenW2Modell1222.js`, `host/innenModellW2Lesen1222.js`, `host/innenW3Modell1222.js`, `host/innenW3Lesen1222.js`, `host/innenW3Auszug1222.js`, `host/innenW3Belege1222.js` ; retouches : `host/innen.js`, `host/innenAnsichten.js`, `host/design.js`, `univers/UniversAnsicht.jsx` (export de la barre).
 **Un domaine de plus** : un fichier `modell1222/domaenen/<domaene>.js` qui exporte `modell` ; `uebernehmen.js` le traduit pour le dessin, `vertragFehler` (`_vertrag.js`) le contrôle.
@@ -50,6 +50,17 @@
 - Kommunikation : les Anforderungen ouvertes de la personne connectée, et celles reçues en remplacement (`concept:v2_erinnerung_empfaenger_1222`) ; jamais leur texte.
 
 **Fichiers C2-LUECKEN-A** : `host/innenSchichtIdentitaet1222.js`. **Bancs** : `host/__tests__/schicht-identitaet-1222.test.js`, `domaenen/__tests__/{unterkunft,material,kommunikation}.test.js`.
+
+**Partie C2-PS-INNEN-W2, audit du Chef** (AU-2.4, AU-4.2e à h, AU-10.C4 à C7 ; Fuhrpark, Kraftstoff, Fahrgemeinschaft, Unterkunft, Material) :
+- Un lit occupé montre sa période, chaque nuit de la semaine et le jour où il se libère. Ses gestes sont ceux de cette période et de ce rôle ; jamais deux contraires pour la même personne. Une Baustelle dont les personnes n'ont aucune maison se voit.
+- Fahrgemeinschaft et Fuhrpark : permis et TÜV jugés sur tout le trajet ou toute l'affectation, minuit compris ; deux trajets ou deux véhicules qui se chevauchent sont arrêtés ; un trajet écrit à la main et sa Fahrgemeinschaft comptent une fois.
+- Kraftstoff : un écart (même ticket, montant, véhicule) devient « Zu klären » ; la personne garde les deux décisions.
+- Material : ce qui est réservé puis sorti compte une fois ; un Umbuchen n'est proposé que si l'autre Baustelle n'en a plus besoin. Une Rückgabe dont la quantité n'est plus chez la personne n'offre que « ablehnen », comme l'app. Une panne sans Stand commence par « Meldung bearbeiten und speichern ».
+- Le geste ouvre l'onglet, le jour et, si l'écran marque ses lignes, la ligne de l'objet (`host/zielReiter1222.js`) ; aucun écran n'est modifié ; si la personne touche l'écran avant, plus rien ne bouge.
+- Au retour, le bâtiment ouvert se relit avant la ville (`rueckweg1222.js#innenZuerst`, 6 s au plus) et dit « Wird neu gelesen … » tant qu'il montre l'état d'avant.
+- Ordinateur : le bâtiment prend toute la largeur, la fiche de l'objet s'ouvre à droite ; les « Fünf Fragen » du lieu passent dessous. Une étiquette repliée s'ouvre sur place au survol (elle clignotait sans fin).
+
+**Banc de la partie W2 dans l'app montée** : `scripts/planspiel-innen-w2-1222/wege.mjs` (vrais clics, 1440 et 390, base inventée de `saat.mjs`, état de la base avant et après).
 
 ## Pose — Empfehlung
 
