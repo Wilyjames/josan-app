@@ -1397,6 +1397,12 @@ export const AKTION_LABEL = {
   // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
   // journal du serveur (domaene « system »). Le détail est dans `details`.
   client_fehler: "Fehler auf einem Gerät gemeldet",
+  // PLAN 22.12 (AU-6.8) : une possibilité de « Wenn? » refusée avec un motif ; aucun plan ne change. Le détail est dans `details`.
+  planspiel_geste: "Im Planspiel in der App ausgeführt",
+  planspiel_geste_zurueck: "Im Planspiel zurückgenommen",
+  szenario_uebernommen: "Simulation übernommen",
+  szenario_zurueckgenommen: "Übernommene Simulation zurückgenommen",
+  planspiel_vorschlag_abgelehnt: "Vorschlag im Planspiel abgelehnt",
   // `erneut_abgelehnt` (fahrgemeinschaft/repository.js · rejeuErledigt, rev F2
   // du 11.11.2026) : le MÊME équipage, déjà « Abgelehnt », est refusé une
   // seconde fois avec un AUTRE motif. La pièce refusée reste unique ; le motif

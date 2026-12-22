@@ -7,7 +7,9 @@ import { txt } from "./form.js";
 import { HANDGRIFFE } from "./katalog.js";
 import { ART, STAND } from "./_vertrag.js";
 
-export const TAGEBUCH_AKTIONEN = Object.freeze(["szenario_uebernommen", "szenario_zurueckgenommen", "planspiel_geste", "planspiel_geste_zurueck"]);
+export const TAGEBUCH_AKTIONEN = Object.freeze(["szenario_uebernommen", "szenario_zurueckgenommen", "planspiel_geste", "planspiel_geste_zurueck", "planspiel_vorschlag_abgelehnt"]);
+/** Une possibilité refusée sous « Wenn? » (wennEinsGedaechtnis1222.js, AU-6.8) : une ligne, un motif, aucun geste. */
+export const ABLEHNUNG = "planspiel_vorschlag_abgelehnt";
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 
 let MESSUNG = null, QUELLE = null;
@@ -50,6 +52,7 @@ const AUSGANG = { ganz: ["ok", "übernommen"], teilweise: ["spaet", "nur teilwei
 export function tagebuchAus(eintraege, jetzt = MESSUNG) {
   if (!Array.isArray(eintraege)) return null;
   return eintraege.filter((e) => e && TAGEBUCH_AKTIONEN.includes(e.aktion)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))).map((e) => {
+    if (e.aktion === ABLEHNUNG) return { id: e.id, ts: e.ts, wer: txt(e.akteur) || "nicht gelesen", titel: txt((e.details || {}).titel) || "Vorschlag", zustand: "neutral", wort: "abgelehnt", schritte: "", offen: "", wirkung: null };
     const alleSchritte = ((e.details || {}).schritte || []), rueck = /zurueck/.test(e.aktion), [zustand, wort] = AUSGANG[e.nachher] || ["ungelesen", "nicht gelesen"];
     const s = alleSchritte.filter((x) => (rueck ? x.stand === STAND.zurueck : GEMACHT.has(x.stand))), bleibt = rueck ? alleSchritte.filter((x) => GEMACHT.has(x.stand)).length : 0, offen = rueck ? [] : alleSchritte.filter((x) => !GEMACHT.has(x.stand));
     const n = new Map(); for (const x of s.length ? s : alleSchritte) { const t = TITEL[x.art] || "Unbekannter Schritt"; n.set(t, (n.get(t) || 0) + 1); }

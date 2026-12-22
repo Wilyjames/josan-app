@@ -169,5 +169,7 @@ Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schich
 die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
 « Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
+Dazu (AU-6.8, C2-ENTSCHEIDUNG-2) : unter jeder Möglichkeit « Schon einmal entschieden? » : wie oft sie in ähnlichen Fällen abgelehnt oder übernommen wurde, warum, die Lage von damals gegen heute.
+« Ablehnen » verlangt einen Grund und schreibt EINE Zeile in den Verlauf (Grund, Lage, verglichene Möglichkeiten ; keine Namen). « Übernehmen » merkt sich dieselbe Lage. Keine Regel ändert sich von selbst. Code : `host/wennEinsGedaechtnis1222.js`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 

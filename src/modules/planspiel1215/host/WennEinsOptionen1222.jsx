@@ -116,7 +116,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
         <div {...(n.minutenNichtMoeglich > v.minutenNichtMoeglich ? { "data-schlechter": "" } : n.minutenNichtMoeglich < v.minutenNichtMoeglich ? { "data-besser": "" } : {})}><small>{L.length > 1 ? `nachher, mit ${o.buchstabe}` : "nicht möglich, nachher"}</small><b>{`${n.nichtMoeglich} ${n.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
       {frist ? <p>{`Erste Entscheidung bis ${frist}.`}</p> : null}
-      {Hand && x ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} /> : null}
+      {Hand && x ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} ereignisse={ereignisse} optionen={L} option={oid} /> : null}
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} {...(Hand ? { leise: true } : {})} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
