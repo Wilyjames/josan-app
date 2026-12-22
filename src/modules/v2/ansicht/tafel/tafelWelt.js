@@ -113,7 +113,7 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quell
   // valeur lue il y a 2 Std. reste « aktuell ». Copie : son instant fixe. Réel sans heure de lecture : « nicht gelesen ».
   const gelesenAm = Number.isFinite(quelle.gelesenAm) ? quelle.gelesenAm : quelle.kopie ? jetzt : null;
   const eingabe = tafelEingabe(verdikte); const vk = verlustKorrekturAn() ? verlustKorrekturZeilen(quelle, eingabe) : null;   // 6.4 : clé AUS ou rien lu → null, la ligne d'avant
-  const t = kennzahlenTafel(eingabe, jetzt); if (vk) t.zeilen = t.zeilen.map((z) => (z.key === "verlust" ? vk(z) : z));
+  const t = kennzahlenTafel(eingabe, jetzt); if (vk) t.zeilen = t.zeilen.map((z) => (z.key === "verlust" ? vk(z) : z)); if (Array.isArray(quelle.schichten)) { const b = kennzahlenTafel({ schichten: quelle.schichten }, jetzt).zeilen.find((z) => z.key === "bestaetigung"); t.zeilen = t.zeilen.map((z) => (z.key === "bestaetigung" ? b : z)); t.prozente = t.prozente.map((z) => (z.key === "bestaetigung" ? b : z)); }   // C2-NICHT-GELESEN P2 : sans `schichten`, rien
   if (luecke === true && eingabe.bedarf) {
     const l = bedarfsDeckungLuecke(eingabe.bedarf);
     const text = l.fehlendStunden == null ? "fehlende Deckung: nicht gemessen" : `fehlende Deckung: ${String(l.fehlendStunden).replace(".", ",")} Std.`;

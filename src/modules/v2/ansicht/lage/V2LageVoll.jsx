@@ -16,7 +16,7 @@ import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../gl
 import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { UeberfaelligMarke } from "./UeberfaelligMarke.jsx";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
-import { useLeser } from "../../anschluss/leserHook.js";
+import { useLeser } from "../../anschluss/leserHook.js"; import { lageFuerTafelMelden } from "../tafelBestaetigung1221/relais.js";   /* C2-NICHT-GELESEN P2 : fix:v2_tafel_bestaetigung_lage_1221 (AUS : rien gardé) */
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx"; import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   /* fix:v2_selbst_lesen_1219 */   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */ import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */
@@ -144,7 +144,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 export function V2LageVoll({ lage, heute, onGehZu = null }) {
   const stand = useAppStand();   // (fix:v2_wochenplan_selbst_1221 : lu AVANT r — un nouveau relais relit la porte de confirmation ; AUS : même r)
   const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage, stand]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré
-  const an = v2EchteDatenAn();
+  const an = v2EchteDatenAn(); lageFuerTafelMelden(lage);   // C2-NICHT-GELESEN P2 : la Tafel lit la même semaine (AUS : rien)
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
   const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)
   const quelle = useMemo(() => datenWahl({

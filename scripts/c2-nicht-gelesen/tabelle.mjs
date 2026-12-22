@@ -16,6 +16,10 @@ const norm = (s) => String(s || "").replace(/\d{1,2}\.\d{1,2}\.\d{2,4}( \d{1,2}:
 const fam = new Map();
 function rein(ort, fall, r, art) {
   if (!/nicht gelesen|wird gelesen|werden gelesen/i.test(r.text)) return;   // « 1 ungelesen » = un compteur de messages, pas une lecture
+  // faux positifs : un compteur à 0 (« 0 nicht gelesen »), une QUESTION du catalogue (« Wer hat … noch nicht gelesen? »),
+  // la légende (« steht „nicht gelesen“ »)
+  const ohne = r.text.replace(/\b0 nicht gelesen/g, "").replace(/[^.?!]*nicht gelesen\?/g, "").replace(/„nicht gelesen“/g, "");
+  if (!/nicht gelesen|wird gelesen|werden gelesen/i.test(ohne)) return;
   const [rolle, breite, tz] = fall.split("|");
   const k = ort.replace(/\/kw‹n›.*/, "") + "§" + norm(r.text) + "§" + (r.anker[0] || "");
   if (!fam.has(k)) fam.set(k, { ort, text: r.text.slice(0, 140), roh: r.roh, anker: r.anker.slice(0, 3).join(" › "), rollen: new Set(), breiten: new Set(), zonen: new Set(), bleibt: 0, course: 0, netz: new Set() });
@@ -35,7 +39,7 @@ for (const d of dateien) {
     for (const x of (p.stadt && p.stadt.bleibt) || []) rein("Planspiel › Stadt", fall, x, "bleibt");
     for (const x of (p.stadt && p.stadt.course) || []) rein("Planspiel › Stadt", fall, x, "course");
     for (const [o, s] of Object.entries(p.schubladen || {})) {
-      const ort = `Planspiel › ${s.titel ? s.titel.replace(/^Inneres: /, "") : o} [${o}]`;
+      const ort = s.tiroir === false ? "Planspiel › (hors tiroir : fiche « Einstellen »)" : `Planspiel › ${s.titel ? s.titel.replace(/^Inneres: /, "") : o} [${o}]`;
       for (const x of s.bleibt || []) rein(ort, fall, x, "bleibt");
       for (const x of s.course || []) rein(ort, fall, x, "course");
     }
