@@ -22,7 +22,7 @@ export const ZUSTAND_WORT = Object.freeze({ ok: "läuft", spaet: "in Verzug", bl
 // les mots des autres morceaux (contrats PLAN et INNEN, ville V23) ramenés à ces six états
 const GLEICH = Object.freeze({
   ok: "ok", gut: "ok", laeuft: "ok", gruen: "ok",
-  spaet: "spaet", offen: "spaet", wartet: "spaet", verzug: "spaet", gelb: "spaet", orange: "spaet", zb: "spaet",
+  spaet: "spaet", offen: "spaet", achtung: "spaet", wartet: "spaet", verzug: "spaet", gelb: "spaet", orange: "spaet", zb: "spaet",
   blockiert: "blockiert", hakt: "blockiert", rot: "blockiert", eng: "blockiert", stoer: "blockiert",
   ungelesen: "ungelesen", nichtgelesen: "ungelesen", leer: "ungelesen",
   neutral: "neutral", ohne: "neutral", grau: "neutral", probe: "probe",
@@ -36,7 +36,7 @@ export function zustandVon(wort) {
 /** Le mot à écrire : « offen » reste « offen » (il attend, il n'est pas en retard) ; sinon le mot de l'état. */
 export function zustandWort(wort) {
   const k = String(wort == null ? "" : wort).toLowerCase();
-  return { offen: "offen", wartet: "wartet", stoer: "Störung" }[k] || ZUSTAND_WORT[zustandVon(wort)];
+  return { offen: "offen", achtung: "Achtung", wartet: "wartet", stoer: "Störung" }[k] || ZUSTAND_WORT[zustandVon(wort)];
 }
 
 /** Nuit : la ville et tout ce qui flotte dessus. Surfaces OPAQUES : un texte ne se lit jamais à travers la ville. */
