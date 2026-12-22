@@ -3874,6 +3874,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:schluessel_einmal_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-schluessel-einmal-1222.md",
+   "migration": "20261222125500_perf_schluessel_einmal_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P9) : garde lue par 20261222125500_perf_schluessel_einmal_1222.sql (perf_schluessel_einmal_1222_an) ; perf_netz_wort_memo_1221_an et fix_eine_abwesenheit_1217_an lues une fois par instruction. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_stufe5_1222",
    "prod": null,
    "staging": null,
