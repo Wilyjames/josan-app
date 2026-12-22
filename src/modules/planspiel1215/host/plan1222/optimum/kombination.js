@@ -16,10 +16,11 @@ import { personalPruefen, RUHE_STANDARD } from "../../../../v2/personal/motor.js
 import { fahrzeugEignung, fahrerStand, FZ_TEXT } from "../../../../v2/ressourcen/fahrzeug.js";
 import { bettenPruefen } from "../../../../v2/ressourcen/betten.js";
 import { materialPruefen } from "../../../../v2/ressourcen/material.js";
+import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
 import { gesamtPruefen } from "../../../../v2/szenario/gesamt.js";
 import { ueberlappt, istSegment, stundenText, tagVon, berlinTeile, isoWoche, ohne, tageZwischen } from "../../../../v2/kern/zeit.js";
 import { besteK, verbinden, V, NULL_V, vergleich } from "./suche.js";
-import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich } from "./weltStoerung.js";
+import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich, netto, verlustBei, verlassen } from "./weltStoerung.js";
 import { KRITERIEN } from "./_vertrag.js";
 
 export { optionAnwenden, stoerungAnwenden, KRITERIEN };
@@ -33,8 +34,8 @@ export const GRENZE_KNOTEN = 50000;
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const std = stundenText;
 
-/** Les minutes de travail d'une durée brute : la règle de lib/arbzg.js#arbzgArbeitsMinuten (égalité prouvée par le banc). */
-export const arbeitsMinuten = (brutto) => { const b = Math.max(0, Number(brutto) || 0); return b >= 600 ? b - 60 : b > 540 ? b - 45 : b > 360 ? b - 30 : b; };
+/** Les minutes de travail d'une durée brute (Pause déduite). */
+export const arbeitsMinuten = arbzgArbeitsMinuten;
 const dauer = (s) => s.bis - s.von;
 const plaetzeVon = (e) => liste(e.posten).reduce((n, p) => n + Math.max(0, Math.trunc(Number(p && p.anzahl)) || 0), 0);
 export const uhr = (m) => berlinTeile(m).uhr;
@@ -250,7 +251,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     const id = e.engagementId, plaetze = urteil.get(id) || [], mobil = frei.has(id);
     const fest = plaetze.filter((x) => x.personId);
     const offen = plaetze.filter((x) => !x.personId);
-    const minuten = plaetzeVon(e) * dauer(e.segment);
+    const minuten = plaetzeVon(e) * netto(e.segment);
     const warumNicht = [];
     if (vorbei(e)) warumNicht.push({ code: "VORBEI", text: TEXT.VORBEI });
     if (ohneMaterial.has(id)) warumNicht.push({ code: "MATERIAL_FEHLT", text: TEXT.MATERIAL });
@@ -282,11 +283,11 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
         const w = weg(k.ressourceId, e), min = w ? Math.max(0, Math.round(Number(w.minuten))) : null;
         const schonDa = (mobil && alteTeam.has(k.ressourceId)) || (ohneFahrer.has(id) && ohneFahrer.get(id).has(k.ressourceId));
         const ankunft = jetzt == null || schonDa ? null : jetzt + (min || 0);
-        const spaet = ankunft == null ? 0 : Math.max(0, ankunft - e.segment.von);
-        if (spaet >= dauer(e.segment)) { nein("ZU_SPAET", TEXT.ZU_SPAET); continue; }
+        const uhrSpaet = ankunft == null ? 0 : Math.max(0, ankunft - e.segment.von), spaet = verlustBei(e.segment, uhrSpaet);   // l'horloge ; les heures perdues
+        if (uhrSpaet >= dauer(e.segment)) { nein("ZU_SPAET", TEXT.ZU_SPAET); continue; }
         const fern = !!w && (min > regeln.pendelnMaxMinuten || (w.km != null && Number(w.km) > regeln.pendelnMaxKm));
         const brauchtBett = !schonDa && (fern || (!!e.bett && !w));   // une Fahrzeit lue et courte : pas de lit ; non lue : la règle V2 (un lit par personne)
-        ok.push({ id: k.ressourceId, eintrag, urteilSicher: k.sicher, sicher: k.sicher, spaet, ankunft, umplan: mobil && !schonDa ? 1 : 0, weg: schonDa ? 0 : min || 0, w, wegUngelesen: !schonDa && !w, bettNoetig: brauchtBett, bett: "nein" });
+        ok.push({ id: k.ressourceId, eintrag, urteilSicher: k.sicher, sicher: k.sicher, spaet, uhrSpaet, ankunft, umplan: mobil && !schonDa ? 1 : 0, weg: schonDa ? 0 : min || 0, w, wegUngelesen: !schonDa && !w, bettNoetig: brauchtBett, bett: "nein" });
         moeglichIds.add(k.ressourceId);
       }
       return ok;
@@ -428,7 +429,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   }
   // teilbar : chaque place compte seule
   const zellen = offeneEinheiten.flatMap((u) => (u.e.teilbar === true && u.posten.length
-    ? u.posten.map((p, i) => ({ ...u, id: `${u.id}\u0001${i}`, u, posten: [{ ...p, partner: undefined }], plaetze: 1, minuten: dauer(u.segment), fzBedarf: false }))
+    ? u.posten.map((p, i) => ({ ...u, id: `${u.id}\u0001${i}`, u, posten: [{ ...p, partner: undefined }], plaetze: 1, minuten: netto(u.segment), fzBedarf: false }))
     : [{ ...u, u }]));
 
   // ---- ⑩ les groupes indépendants, puis la recherche ---------------------------------------------------
@@ -512,7 +513,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const gefordert = einheiten.filter((u) => !u.muss);
   const minutenGefordert = gefordert.reduce((n, u) => n + u.minuten, 0);
   const ungetan = (u) => {                                        // si l'on ne fait rien
-    if (u.gesperrt || u.offen.length) return u.e.teilbar === true && !u.gesperrt ? u.offen.length * dauer(u.segment) : u.minuten;
+    if (u.gesperrt || u.offen.length) return u.e.teilbar === true && !u.gesperrt ? u.offen.length * netto(u.segment) : u.minuten;
     if (!u.fzBedarf || !fzGelesen) return 0;
     return fahrzeugeFuer(u, teamGanz(u, [])).gut.some((x) => x.art === "bleibt") ? 0 : u.minuten;
   };
@@ -593,10 +594,10 @@ function optionBauen(l, rang, K) {
           unterkunft: { art: bArt, hausId: bArt === "frei" || bArt === "belegt" ? haus : null, naechte, text: bArt === "frei" && K.geraeumt.has(haus) ? BETT_GERAEUMT : BETT_TEXT_O[bArt] }, _c: c };
       }),
     ].sort((a, b) => cmp(a.platz, b.platz));
-    const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0));
-    const proPlatz = u.e.teilbar === true ? dauer(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
+    const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(0, ...neu.map(({ c }) => c.uhrSpaet || 0));
+    const proPlatz = u.e.teilbar === true ? netto(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
     wahl.push({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, zustand: "bereit", geschuetzt: u.gesch, umgeplant: u.muss,
-      beginn: u.segment.von + spaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
+      beginn: u.segment.von + uhrSpaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
       fahrzeug: !u.fzBedarf ? null : fz && fz.f ? { fahrzeugId: fz.f.id, fahrerId: fz.fahrerId, art: fz.art, sicher: fz.sicher, text: `${fz.art === "uebergabe" && K.ohneFahrer.has(u.id) ? FZ_UEBERGABE_SCHEIN : FZ_ART[fz.art]}${fz.sicher ? "" : `, noch zu bestätigen: ${[...fz.gruende.map((g) => g.text), ...(fz.fahrerId ? [] : [FZ_TEXT.FAHRER_UNSICHER])].join("; ") || "Angaben fehlen"}`}` }
         : { fahrzeugId: null, fahrerId: null, art: "nicht_gelesen", sicher: false, text: FZ_ART.nicht_gelesen },
       _unsicher: u.unsicher });
@@ -605,9 +606,14 @@ function optionBauen(l, rang, K) {
   const o = { wahl };
   const danach = optionAnwenden(K.welt, stoerungRoh(K), o, { fuehrerschein: K.scheinVon });
   const nur = new Set(wahl.map((x) => x.engagementId));
-  const urteil = nur.size ? gesamtPruefen({ ...danach, engagements: danach.engagements.filter((e) => nur.has(e.engagementId)) }) : { jeEngagement: [] };
+  const richten = (welche) => gesamtPruefen({ ...danach, engagements: danach.engagements.filter((e) => welche.has(e.engagementId)) });
+  const urteil = nur.size ? richten(nur) : { jeEngagement: [] };
   for (const x of wahl) {
-    const j = urteil.jeEngagement.find((y) => y.engagementId === x.engagementId);
+    let j = urteil.jeEngagement.find((y) => y.engagementId === x.engagementId);
+    // le juge ne donne un véhicule qu'une fois par CHAÎNE de Schichten qui se chevauchent (A–C–B), même si A et B se suivent sans se
+    // chevaucher. Le véhicule étant déjà choisi, cette Schicht est rejugée seule : les autres usages restent dans `belegt`.
+    if (j && j.zustand === "nicht_moeglich" && x.fahrzeug && x.fahrzeug.fahrzeugId && j.luecken.length && j.luecken.every((f) => f.domaene === "fahrzeug"))
+      j = richten(new Set([x.engagementId])).jeEngagement[0] || j;
     const unsicher = x._unsicher || x.besetzung.some((b) => !b.sicher || (b.unterkunft && ["frei", "suchen", "nicht_gelesen"].includes(b.unterkunft.art))) || (x.fahrzeug && !x.fahrzeug.sicher);
     x.zustand = j && j.zustand === "nicht_moeglich" ? "nicht_moeglich" : unsicher || !j || j.zustand !== "bereit" ? "zu_bestaetigen" : "bereit";
     if (x.zustand === "nicht_moeglich") { x.minutenEntsperrt = 0; x.gruende = j.luecken.map((f) => ({ code: "RICHTER", text: `Der gemeinsame Richter lehnt ab: ${f.funktion || f.typ || f.domaene} fehlt` })); }
@@ -639,6 +645,9 @@ function nebenwirkungen(option, K) {
   const fz = option.wahl.filter((x) => x.fahrzeug && (x.fahrzeug.art === "uebergabe" || x.fahrzeug.art === "neu"));
   for (const x of fz) sag(x.fahrzeug.art === "uebergabe" ? "FAHRZEUG_UEBERGABE" : "FAHRZEUG_NEU", x.fahrzeug.art === "uebergabe" ? (K.ohneFahrer.has(x.engagementId) ? FZ_UEBERGABE_SCHEIN : "Schlüssel und Fahrzeug der ausgefallenen Person übernehmen") : "Ein freies Fahrzeug zuordnen", [x], x.fahrzeug.fahrerId ? [x.fahrzeug.fahrerId] : []);
   for (const x of option.wahl.filter((y) => y.umgeplant)) sag("UMPLANUNG", "Diese nicht bestätigte Schicht wird neu besetzt", [x], x.besetzung.filter((b) => b.neu).map((b) => b.personId));
+  const wahl = new Map(option.wahl.filter((x) => x.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x]));
+  for (const z of liste(K.welt.personal && K.welt.personal.zuteilungen)) if (z && !wahl.has(z.engagementId) && istSegment(z.segment) && !faelltAus(K.S.personen, z.ressourceId, z.segment) && verlassen(z, wahl, K.ruhe))
+    sag("UMPLANUNG", "Diese Person verlässt eine Schicht, die ohne Fahrer ohnehin ausfällt, und hilft hier", [z], [z.ressourceId]);
   const fern = neue.filter((y) => y.b.fahrt && y.b.fahrt.minuten != null && y.b._c && y.b._c.bettNoetig && (y.b.fahrt.minuten > K.regeln.pendelnMaxMinuten || (y.b.fahrt.km || 0) > K.regeln.pendelnMaxKm));
   for (const y of fern) sag("WEITE_ANREISE", `Weite Anreise: ${y.b.fahrt.minuten} Min. Fahrt`, [y.x], [y.b.personId], y.b.fahrt.minuten);
   // la semaine de chaque remplaçant
@@ -648,6 +657,7 @@ function nebenwirkungen(option, K) {
     const [pid, w] = k.split("|"), n = K.lastVon(pid, w) + xs.reduce((s, x) => s + arbeitsMinuten(dauer(x.segment)), 0);
     if (n > K.regeln.wocheMaxMinuten * 0.8) sag("WOCHE_VOLL", `Kommt damit auf ${std(n)} von höchstens ${std(K.regeln.wocheMaxMinuten)} in dieser Woche`, xs, [pid], n);
   }
+  if (K.opt.nebenwirkungen === false) return out;                // une question « et sans lui ? » répétée cent fois : seul le verdict compte
   // une Schicht déjà ouverte ailleurs que cette personne aurait pu sauver
   const belegt = neue.map(({ x, b }) => ({ pid: b.personId, seg: x.segment }));
   if (belegt.length) {
@@ -660,7 +670,7 @@ function nebenwirkungen(option, K) {
       const weg = kann.filter((id) => belegt.some((b) => b.pid === id && stoeren(b.seg, e.segment, K.ruhe)));
       if (!weg.length) continue;
       const bleibt = kann.length - weg.length;
-      sag("FEHLT_ANDERSWO", bleibt ? `Für eine andere offene Schicht (${s.funktion}) bleiben ${bleibt} statt ${kann.length} mögliche Personen` : `Für eine andere offene Schicht (${s.funktion}) bleibt damit niemand mehr`, [{ engagementId: e.engagementId }], weg, bleibt ? null : plaetzeVon(e) * dauer(e.segment));
+      sag("FEHLT_ANDERSWO", bleibt ? `Für eine andere offene Schicht (${s.funktion}) bleiben ${bleibt} statt ${kann.length} mögliche Personen` : `Für eine andere offene Schicht (${s.funktion}) bleibt damit niemand mehr`, [{ engagementId: e.engagementId }], weg, bleibt ? null : plaetzeVon(e) * netto(e.segment));
     }
   }
   // l'enveloppe LV, si l'appelant l'a lue

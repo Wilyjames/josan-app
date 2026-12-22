@@ -7,16 +7,18 @@ import { gesamtPruefen } from "../../../../../v2/szenario/gesamt.js";
 import { plusTage, isoWoche, tagVon } from "../../../../../v2/kern/zeit.js";
 import { MO, min, person, schicht, auto, welt, zugeordnet, zufall } from "./_welt.js";
 
+/** Les heures perdues par un début tardif, minute après minute (la règle des pauses saute : on ne regagne jamais rien en arrivant plus tard). */
+const verlust = (d, spaet) => { let v = 0; for (let m = 1; m <= spaet; m += 1) v = Math.max(v, arbeitsMinuten(d) - arbeitsMinuten(d - m)); return v; };
 const lex = (a, b) => { for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
 
 /** Une petite semaine : 2 à 4 Schichten, 4 à 6 candidats, véhicules, lits, trajets, repos, 60 Std. — tout au hasard. */
 function szene(samen) {
   const z = zufall(samen), w = (n) => Math.floor(z() * n), ja = (p) => z() < p;
-  const F = ["SI", "SA"], ZEIT = [["06:00", "14:00"], ["08:00", "16:00"], ["14:00", "22:00"], ["22:00", "06:00"]];
+  const F = ["SI", "SA"], ZEIT = [["06:00", "14:00"], ["08:00", "16:00"], ["14:00", "22:00"], ["22:00", "06:00"], ["07:00", "13:00"], ["08:00", "18:00"]];
   const n = 2 + w(3), schichten = [], plan = {}, personen = [], belegt = [], fahrzeuge = [];
   const mitFz = ja(0.6), mitBett = ja(0.5);
   for (let i = 0; i < n; i += 1) {
-    const id = `S${i}`, tag = plusTage(MO, w(3)), [von, bis] = ZEIT[w(4)], posten = ja(0.4) ? { SI: 1, SA: 1 } : ja(0.3) ? { SI: 2 } : { [F[w(2)]]: 1 };
+    const id = `S${i}`, tag = plusTage(MO, w(3)), [von, bis] = ZEIT[w(6)], posten = ja(0.4) ? { SI: 1, SA: 1 } : ja(0.3) ? { SI: 2 } : { [F[w(2)]]: 1 };
     schichten.push(schicht(id, tag, von, bis, posten, { baustelle: `Bau ${w(2)}`, ...(ja(0.2) ? { geschuetzt: true } : {}), ...(mitFz && ja(0.7) ? { fahrzeug: {} } : {}), ...(mitBett && ja(0.6) ? { bett: { naechte: [tag] } } : {}) }));
     plan[id] = [];
     for (const [f, a] of Object.entries(posten)) for (let k = 0; k < a; k += 1) {
@@ -53,6 +55,11 @@ function szenePlus(samen) {
   const s = szene(samen), z = zufall(samen + 77777), ja = (p) => z() < p;
   s.krank = s.krank.filter(() => ja(0.5));
   if (s.w.betten) for (const u of s.w.betten.unterkuenfte) for (const id of s.krank) if (u.belegungen.length < u.plaetze && ja(0.6)) u.belegungen.push({ id: `k${id}`, maId: id, bett: `B${u.belegungen.length + 1}x`, von: MO, bis: plusTage(MO, 3) });
+  // la moitié des semaines : presque toutes les Schichten demandent un lit, les maisons sont petites, quelques candidats ont déjà le leur
+  if (s.w.betten && ja(0.5)) {
+    for (const e of s.w.engagements) if (e.engagementId.startsWith("S") && ja(0.8)) e.bett = { naechte: [tagVon(e.segment.von)] };
+    for (const u of s.w.betten.unterkuenfte) { u.plaetze = 1 + (ja(0.5) ? 1 : 0); u.belegungen = u.belegungen.slice(0, 1); if (u.plaetze > u.belegungen.length && ja(0.6)) u.belegungen.push({ id: `n${u.id}`, maId: ja(0.5) ? "neu0" : "neu1", bett: "B9", von: MO, bis: plusTage(MO, 3) }); }
+  }
   s.ohneSchein = s.w.personal.ressourcen.filter((r) => r.id.startsWith("alt") && !s.krank.includes(r.id) && ja(0.6)).map((r) => r.id);
   return s;
 }
@@ -103,7 +110,7 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
         offen = true; brauchen += 1;
       }
       if (e.bett && !w.betten) offen = true;
-      return { e, t, team, n, d, spaet, offen, brauchen, nacht: e.bett ? e.bett.naechte[0] : tagVon(e.segment.von) };
+      return { e, t, team, n, d, spaet, lohn: arbeitsMinuten(d), weg: verlust(d, spaet), offen, brauchen, nacht: e.bett ? e.bett.naechte[0] : tagVon(e.segment.von) };
     });
     if (je.some((x) => x.spaet >= x.d)) return;
     // les lits : par maison et par nuit
@@ -135,11 +142,11 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
     };
     for (const fz of fzWahl(0, [])) {
       const v = Array(9).fill(0);
-      E.forEach((e, i) => { if (!wahl[i]) { const n = e.posten.reduce((s, p) => s + p.anzahl, 0) * (e.segment.bis - e.segment.von); v[1] += n; if (e.geschuetzt) v[0] += n; } });
+      E.forEach((e, i) => { if (!wahl[i]) { const n = e.posten.reduce((s, p) => s + p.anzahl, 0) * arbeitsMinuten(e.segment.bis - e.segment.von); v[1] += n; if (e.geschuetzt) v[0] += n; } });
       for (const x of je) {
         const f = mitFz.includes(x) ? fz[mitFz.indexOf(x)] : null;
-        v[1] += x.spaet * x.n; if (x.e.geschuetzt) v[0] += x.spaet * x.n;
-        if (x.offen || (f && f.offen)) v[3] += (x.d - x.spaet) * x.n;
+        v[1] += x.weg * x.n; if (x.e.geschuetzt) v[0] += x.weg * x.n;
+        if (x.offen || (f && f.offen)) v[3] += (x.lohn - x.weg) * x.n;
         if (f) v[6] += f.wechsel;
         for (const y of x.t) { if (istLos(y.id, x.e.engagementId)) continue; const m = W.get(`${y.id}|${x.e.baustelle}`); if (m == null) v[7] += 1; else v[8] += m; }
       }
@@ -180,7 +187,7 @@ describe("le moteur = la recherche exhaustive", () => {
   }, 60000);
   it("75 semaines avec des permis perdus et des lits rendus", () => {
     let n = 0, mitSchein = 0;
-    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i, szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
+    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i + (Number(process.env.OPTIMUM_AB) || 0), szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
     expect(n).toBeGreaterThan(40); expect(mitSchein).toBeGreaterThan(10);
   }, 600000);
 });
