@@ -52,6 +52,7 @@ export function zeileSetzen(win = window) {
   const quellen = bau('<button type="button" class="psz-quellen" data-geste="planspiel-zeile-quellen" aria-expanded="false" aria-controls="psz-blatt"></button>');
   const sicht = bau('<div class="psz-sicht" data-platz="sicht"></div>');
   const blatt = bau('<section class="psz-blatt" id="psz-blatt" aria-label="Stand der Daten" tabindex="-1" hidden></section>');
+  const kopfzeile = bau('<header><h2>Stand der Daten</h2><button type="button" class="psz-zu" aria-label="Schließen">×</button></header>'), inhalt = bau('<div></div>'); blatt.append(kopfzeile, inhalt);
   kopf.prepend(ort); kopf.append(stand, quellen, sicht); pl.append(blatt); pl.setAttribute("data-zeile", "");
   const knoepfe = [ort, stand.firstChild, quellen];
 
@@ -60,15 +61,15 @@ export function zeileSetzen(win = window) {
   const alarmEl = () => dok.querySelector('.ps1215-platz .ps-motor[data-motor-kopf="ungelesen"] .pm-alarm');
   const innenName = () => { const h = pl.hasAttribute("data-innen") ? pl.querySelector(".pl-innen :is(.pi-pfad,.pli-pfad) [aria-current]") : null; return h ? h.textContent.trim() || null : null; };
   const lage = () => {
-    const st = S.stand() || {}, a = alarmEl();
-    return { ort: ortVon({ innen: innenName(), karte: st.karte, name }), modus: modusVon(modusLage(), app().zeit),
-      stand: standVon(win.PL_PULS && win.PL_PULS.stand ? win.PL_PULS.stand() : null), warten: wartende({ quellen: quellenStand(), alarm: a ? a.textContent.trim() : null, geladen: !!app()._q }) };
+    const st = S.stand() || {}, a = alarmEl(), an = pl.hasAttribute("data-vm") && !pl.hasAttribute("data-innen") ? sicht.querySelector('[aria-pressed="true"]') : null;
+    return { sicht: an ? an.textContent.trim() : null, ort: ortVon({ innen: innenName(), karte: st.karte, name }), modus: modusVon(modusLage(), app().zeit),
+      stand: standVon(win.PL_PULS && win.PL_PULS.stand ? win.PL_PULS.stand() : null), warten: wartende({ quellen: quellenStand(), alarm: a ? [...(a.querySelector(".pm-alarm-kopf") || a).childNodes].filter((n) => n.nodeName !== "B").map((n) => n.textContent).join("").trim() || a.textContent.trim() : null, geladen: !!app()._q }) };
   };
   let bild = "";
   const malen = () => {
     if (!pl.isConnected) return;
     const l = lage(), neu = JSON.stringify([l, (pl.querySelector(".zqz-woche") || {}).textContent]); if (neu === bild) return; bild = neu;
-    ort.dataset.art = l.ort.art; ort.innerHTML = `<span lang="de">${esc(l.ort.text)}</span>`;
+    ort.dataset.art = l.ort.art; ort.innerHTML = `<span lang="de">${esc(l.ort.text)}</span>${l.sicht ? `<small>${esc(l.sicht)}</small>` : ""}`;
     const uhr = l.stand.uhr ? `Stand ${l.stand.uhr}` : "Stand nicht gelesen";
     stand.firstChild.dataset.modus = l.modus.id; stand.firstChild.dataset.unterbrochen = l.stand.wort ? "ja" : "nein";
     stand.firstChild.innerHTML = `<b><i aria-hidden="true">${esc(l.modus.zeichen)}</i>${esc(l.modus.name)}</b><small>${esc(l.stand.wort ? `${l.stand.wort} · ${uhr}` : uhr)}</small>`;
@@ -81,8 +82,7 @@ export function zeileSetzen(win = window) {
     const w = pl.querySelector(".zqz-woche"), du = pl.querySelector(".pl-titel .pl-du"), titel = pl.querySelector(".pl-titel b"), leiste = dok.querySelector('[data-geste="planspiel-quellen-auf"]');
     const woche = w ? [...w.children].map((x) => x.textContent.trim()).filter(Boolean).join(" · ") : "";
     const z = (k, v, satz) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${satz ? `<small>${esc(satz)}</small>` : ""}</dd></div>`;
-    blatt.innerHTML = `<header><h2>Stand der Daten</h2><button type="button" class="psz-zu" aria-label="Schließen">×</button></header>
-<p>${esc([titel && titel.textContent.trim(), du && du.textContent.trim()].filter(Boolean).join(". "))}</p>
+    inhalt.innerHTML = `<p>${esc([titel && titel.textContent.trim(), du && du.textContent.trim()].filter(Boolean).join(". "))}</p>
 <dl>${z("Du siehst", l.ort.text.replace(/\u00AD/g, ""))}${woche ? z("Woche", woche) : ""}${z("Modus", l.modus.name, `${l.modus.satz || ""} ${l.modus.legende || ""}`.trim())}${z("Daten", l.stand.uhr ? `gelesen um ${l.stand.uhr} Uhr` : "nicht gelesen", l.stand.wort || "")}</dl>
 <h3>${esc(l.warten.n ? "Das fehlt noch" : quellenWort(l.warten).replace(/^./, (c) => c.toUpperCase()))}</h3>
 ${l.warten.n ? `<ul>${l.warten.zeilen.map((q) => `<li><b>${esc(q.name)}</b>: ${esc(q.wort)}${q.satz ? `<small>${esc(q.satz)}</small>` : ""}</li>`).join("")}</ul>` : ""}
@@ -102,14 +102,18 @@ ${leiste ? '<button type="button" class="psz-alle" data-geste="planspiel-zeile-a
   pl.addEventListener("pointerdown", (e) => { if (!blatt.hidden && !blatt.contains(e.target) && !knoepfe.some((k) => k.contains(e.target))) zu(); }, true);
 
   const folgen = () => { for (const el of [kopf.querySelector(".pl-titel"), kopf.querySelector(".pl-zeit"), pl.querySelector(".pl-seite")].filter(Boolean)) tief.observe(el, { childList: true, subtree: true, characterData: true }); };   // la semaine arrive après la ville
+  // les ansichten (K12) : dans la ligne quand elle est large ; sinon dans la feuille, un toucher sur le lieu l'ouvre
+  const breite = () => { const rem = parseFloat(win.getComputedStyle(dok.documentElement).fontSize) || 16, ziel = pl.clientWidth / rem >= 64 ? kopf : blatt; if (sicht.parentNode !== ziel) { if (ziel === blatt) inhalt.before(sicht); else kopf.append(sicht); } };
+  if (typeof win.ResizeObserver === "function") new win.ResizeObserver(breite).observe(pl);
+  sicht.addEventListener("click", (e) => { if (e.target.closest("button") && sicht.parentNode === blatt) zu(); });
   // la barre de K12 (Lage, Unternehmen, Karte …) se range ici dès qu'il est posé dans l'en-tête
-  const einraeumen = () => { const v = kopf.querySelector(":scope>.vm-leiste"); if (v) sicht.append(v); folgen(); };
+  const einraeumen = () => { const v = kopf.querySelector(":scope>.vm-leiste"); if (v) sicht.append(v); folgen(); breite(); };
   let geplant = false;
   function planen() { if (geplant) return; geplant = true; win.requestAnimationFrame(() => { geplant = false; malen(); }); }
   modusHoeren(planen); quellenStandAbonnieren(planen);
   const tief = new win.MutationObserver(planen);
   const beob = new win.MutationObserver(() => { einraeumen(); const i = pl.querySelector(".pl-innen"); if (i) tief.observe(i, { childList: true, subtree: true, characterData: true }); planen(); });
-  beob.observe(kopf, { childList: true }); beob.observe(pl, { attributes: true, attributeFilter: ["data-innen", "data-seite"] });
+  beob.observe(kopf, { childList: true }); beob.observe(pl, { attributes: true, attributeFilter: ["data-innen", "data-seite", "data-vm"] });
   // l'alarme est posée à côté de la ville, parfois bien après elle ; la ville elle-même n'est pas observée
   const platz = dok.querySelector(".ps1215-platz"), neben = () => { for (const k of platz.children) if (!k.classList.contains("ps1215")) tief.observe(k, { childList: true, subtree: true }); planen(); };
   if (platz) { new win.MutationObserver(neben).observe(platz, { childList: true }); neben(); }

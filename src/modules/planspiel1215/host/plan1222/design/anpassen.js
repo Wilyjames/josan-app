@@ -26,9 +26,9 @@ export function hoeheRem({ fenster, oben, unten = 0, luft = 16, rem = 16 }) {
 }
 
 /** Les quatre bords de la ville, comme des panneaux juste dehors : un nom que le bord couperait s'efface en entier, il revient quand on glisse. PUR. */
-export function raender({ breite, hoehe, weit = 4000 }) {
+export function raender({ breite, hoehe, oben = 0, weit = 4000 }) {
   if (!(breite > 0) || !(hoehe > 0)) return [];
-  return [{ l: -weit, r: 0, o: -weit, u: hoehe + weit }, { l: breite, r: breite + weit, o: -weit, u: hoehe + weit }, { l: -weit, r: breite + weit, o: -weit, u: 0 }, { l: -weit, r: breite + weit, o: hoehe, u: hoehe + weit }];
+  return [{ l: -weit, r: 0, o: -weit, u: hoehe + weit }, { l: breite, r: breite + weit, o: -weit, u: hoehe + weit }, { l: -weit, r: breite + weit, o: -weit, u: Math.max(0, oben) }, { l: -weit, r: breite + weit, o: hoehe, u: hoehe + weit }];
 }
 
 /** Le lieu le plus proche du doigt, à `weit` près de son cadre ; à égalité le plus petit ; rien à portée : null. PUR. */
@@ -56,8 +56,8 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
   K.einsatz = (e) => einsatz0.call(K, platzUnten({ e, buehne: kasten(q(".pl-buehne")), fragen: kasten(q(".pl-fragen")), unten: win.matchMedia("(max-width:47.5rem)").matches ? [kasten(q(".pl-seite")), kasten(q(".pl-spiel")), kasten(q(".pl-zeichen[open]"))] : [] }));
   if (typeof K.decken === "function") {
     const decken0 = K.decken;
-    K.decken = (liste) => { const b = kasten(q("#pl-buehne")), s = kasten(q(".pl-seit-platz>*")), z = kasten(q(".pl-zeitband")), j = kasten(dok.querySelector(".jd-knopf")); if (!b) return decken0.call(K, liste);
-      return decken0.call(K, [...(liste || []), ...raender({ breite: b.width, hoehe: b.height }), ...[s, z, j].filter(Boolean).map((x) => ({ l: x.left - b.left - 4, r: x.right - b.left + 4, o: x.top - b.top - 4, u: x.bottom - b.top + 4 }))]); };
+    K.decken = (liste) => { const b = kasten(q("#pl-buehne")), s = kasten(q(".pl-seit-platz>*")), z = kasten(q(".pl-zeitband")), j = kasten(dok.querySelector(".jd-knopf")), k = kasten(q(".psz-ort")); if (!b) return decken0.call(K, liste);
+      return decken0.call(K, [...(liste || []), ...raender({ breite: b.width, hoehe: b.height, oben: k ? k.bottom - b.top : 0 }), ...[s, z, j].filter(Boolean).map((x) => ({ l: x.left - b.left - 4, r: x.right - b.left + 4, o: x.top - b.top - 4, u: x.bottom - b.top + 4 }))]); };
   }
   // la fiche déplace la caméra ; refermée, la ville entière revient — sauf si la main a bougé ou zoomé la ville elle-même
   const seite = q(".pl-seite"), karteEl = q("#pl-buehne");

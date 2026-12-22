@@ -172,8 +172,15 @@ ${ZL} .psz-quellen i{font-style:normal;color:var(--psd-ok)}
 ${ZL} .psz-quellen[data-fehlt="ja"] i,${ZL} .psz-quellen[data-fehlt="nein"] span{display:none}
 ${ZL} .psz-quellen span{display:block;max-width:2.75rem;font-size:var(--psd-t-klein);line-height:1.25;text-align:center;color:inherit}
 ${ZL} .psz-quellen[data-fehlt="ja"]{color:var(--psd-spaet)}
-${ZL} .psz-sicht{order:6;flex:0 0 100%;min-width:0;padding:.25rem .5rem 0}
+${ZL} .psz-ort small{display:block;font-size:var(--psd-t-klein);font-weight:600;color:var(--psd-wahl)}
+${ZL} .psz-ort:has(small) span{-webkit-line-clamp:1}
 ${ZL} .psz-sicht:empty{display:none}
+${ZL} .psz-sicht .vm-leiste{flex:none}
+${ZL} .psz-sicht .vm-modi.vm-modi{gap:0;padding:0;border:0;border-radius:0;background:none}
+${ZL} .psz-sicht .vm-modi.vm-modi button{min-height:var(--psd-ziel);padding:0 var(--psd-a2);border-radius:var(--psd-r-knopf);color:var(--psd-text);font-size:var(--psd-t-neben);font-weight:600}
+${ZL} .psz-sicht .vm-modi.vm-modi button[aria-pressed="true"]{background:var(--psd-wahlfl);color:var(--psd-wahl);box-shadow:none}
+${ZL} .psz-blatt>.psz-sicht{margin:0 0 var(--psd-a3);padding-bottom:var(--psd-a2);border-bottom:1px solid var(--psd-linie)}
+${ZL} .psz-blatt>.psz-sicht .vm-modi.vm-modi{flex-wrap:wrap;margin-left:calc(-1 * var(--psd-a2))}
 
 /* le détail de la ligne : une feuille sous elle, fermée au départ */
 ${ZL} .psz-blatt{position:absolute;z-index:11;top:calc(var(--psz-h) + .25rem);left:.5rem;right:.5rem;max-width:28rem;max-height:calc(100% - var(--psz-h) - 1rem);overflow:auto;box-sizing:border-box;padding:var(--psd-a3) var(--psd-a4) var(--psd-a4);background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);box-shadow:var(--psd-schatten);color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.45;outline:0}
@@ -209,7 +216,7 @@ ${ZL}[data-innen] :is(.pl-werk,.pl-seit-platz,.psz-sicht){display:none}
 ${ZL}[data-innen] .pi-kw{display:none}
 /* au téléphone, la fin d'une fiche passe au-dessus du bouton de l'assistant */
 @media (max-width:47.5rem){${ZL} .pl-seite .pl-blatt-i.pl-blatt-i{padding-bottom:5rem}}
-@media (max-width:47.5rem){${ZL}[data-seite] .pl-kopf{top:0}${ZL}[data-seite] :is(.psz-sicht){display:none}}
+@media (max-width:47.5rem){${ZL}[data-seite] .pl-kopf{top:0}}
 
 /* ce que la ligne dit déjà ne se répète pas au-dessus de la carte ; dans la liste, tout reste */
 ${T}:has([data-zeile]) .ps1215-platz:not(:has(.ps1215[style*="none"])) :is(.ps-liste-band[data-art="echt"],.ps-motor[data-motor-kopf="ungelesen"]){display:none}
@@ -230,10 +237,10 @@ ${ZL} .pl-kopf:has(.ps-seit [aria-expanded="true"]) .pl-seit-platz{flex:0 0 24re
 }
 /* très large : les outils tiennent dans la ligne même */
 @container (min-width:84rem){
-${ZL}:not(:has(.psz-sicht>*)) .pl-kopf::after{order:7}
-${ZL}:not(:has(.psz-sicht>*)) .pl-kopf .pl-werk{order:6;margin:0 0 0 auto;border-width:0 0 0 1px;border-radius:0;background:none}
+${ZL}:not(:has(.pl-kopf>.psz-sicht>*)) .pl-kopf::after{order:7}
+${ZL}:not(:has(.pl-kopf>.psz-sicht>*)) .pl-kopf .pl-werk{order:6;margin:0 0 0 auto;border-width:0 0 0 1px;border-radius:0;background:none}
 }
-@container (min-width:64rem){${ZL} .psz-sicht{order:4;flex:0 0 auto;margin-left:auto;padding:0}}`;
+@container (min-width:64rem){${ZL} .pl-kopf>.psz-sicht{order:4;flex:0 0 auto;display:flex;align-items:center;height:var(--psz-h);margin-left:auto;padding:0 .25rem}}`;
 
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
 const BLATT = `
