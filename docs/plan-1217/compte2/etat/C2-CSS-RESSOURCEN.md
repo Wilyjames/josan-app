@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 PRÊT @48ba0b1b6b3, P5 PRÊT @5f911b36a20 (CONTROLE-OK, messages envoyés) ; P6 @207bd4e4836 : voisins en cours ; P7 @db58f4d4fda poussée (2 commits ; Stunden « Bestätigte Bürotage » ajouté ; captures AN/AUS 8 écrans × 390/1280 : $S/p7-an, $S/p7-aus, 0 erreur, mêmes mesures), voisins à suivre ($S/chain7.sh, 525 fichiers) — 22.12.2026 06:19Z (UTC vrai)
+en cours — P4 PRÊT @48ba0b1b6b3, P5 PRÊT @5f911b36a20. P4b (ordre COORD2 06:14Z : année longue aussi dans Datencenter et Posteingang, gardes dossier_audit_3 complétées) c2/css-ressourcen-p4b-1222 @65889f6fc74 poussée, gardes 27/27 + banc 15/15 UTC+Berlin, voisins à faire. P6 @207bd4e4836 et P7 @21baa21e289 : voisins relancés (chain56 coupé par la limite 30 min) via $S/chain76.sh (P7 puis P6, UTC+Berlin) — 22.12.2026 06:30Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -46,7 +46,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P6 : lire voisins ($S/v-p6-*.json) → lot_fini → PRÊT → message. 2. P7 : voisins ($S/v-p7-*.json) → lot_fini → PRÊT → message.
+1. P4b : voisins (Datencenter, Posteingang, dossier-audit) → captures Datencenter AN/AUS → lot_fini → PRÊT → message. 2. P7 puis P6 : lire $S/v-p7-*.json, $S/v-p6-*.json → lot_fini → PRÊT → message.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
