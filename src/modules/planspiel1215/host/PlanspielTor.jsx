@@ -15,7 +15,7 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
-import { planZielDa } from "./plan1222/profile/planZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
+import { planZielDa } from "./plan1222/profile/planZiel.js"; import { stadtFallDa } from "./plan1222/ville-modi/fallZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
 // PUPITRE 1217 · purge des Modelle v1 (K8, « les anciens Abläufe complètement effacés ») : la liste générée
 // (src/lib/altWeg1217.gen.json, déjà dans l'app par netzVorschlaege.js) posée sur app.ohneAlt SEULEMENT clé pupitre AN ;
 // la ville (adapter.js) filtre alors ablaeufe, starter, rattachement, registre et moteur. Clé AUS : rien n'est chargé ni posé.
@@ -162,7 +162,7 @@ function PultPlatz({ profil, pult = null }) {
 }
 
 function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn }) {
-  const [reiter, setReiter] = useState(() => (planZielDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »
+  const [reiter, setReiter] = useState(() => (planZielDa() || stadtFallDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran, ou un cas du Wochenplan (planspiel:ville_modi_1222) ; AUS : toujours « zwilling »
   const [zurueck] = useState(() => () => setReiter("zwilling"));
   const profil = akteur && akteur.drole;
   const buero = PLANSPIEL_PROFILE.includes(profil);

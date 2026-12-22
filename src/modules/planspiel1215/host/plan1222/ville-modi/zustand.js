@@ -4,7 +4,7 @@
 //  l'état dans l'onglet du navigateur (sessionStorage, par profil) ; au retour il est repris UNE fois. Aucune donnée métier :
 //  seulement le mode (ou « Mein Platz »), les filtres et l'identifiant choisi, revérifié contre la lecture du moment.
 // ============================================================
-export const LEER = Object.freeze({ modus: null, frage: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, hinweis: null, fall: null, oben: 0 });
+export const LEER = Object.freeze({ modus: null, frage: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, hinweis: null, fall: null, plan: null, netz: false, teil: null, oben: 0 });
 const FELDER = Object.keys(LEER);
 const schluessel = (profil) => `planspiel:ville_modi_1222:${profil || "ohne"}`;
 const lager = () => { try { return window.sessionStorage; } catch { return null; } };
