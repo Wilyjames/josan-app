@@ -98,3 +98,56 @@ tests/ablaeufe-1216/d1-dissection.test.js	1	1	généré ou registre périmé
 tests/ablaeufe-1216/dlohn-banc.test.mjs	1	1	généré ou registre périmé	
 tests/ablaeufe-1216/katalog-banc.test.mjs	1	1	instantané/générateur sous garde de paie	
 tests/ablaeufe-1216/vernetzung-banc.test.mjs	1	1	instantané/générateur sous garde de paie	
+
+# === MESURE h80 042658976e (prod du 21.12 soir) · 22.12.2026 · même méthode ===
+# TOTAL h80 UTC : 40 fichiers, 76 tests rouges sur 95138 ; Berlin : 48 fichiers, 92 tests rouges sur 95138
+fichier_h80	rouges_UTC	rouges_Berlin	lot / état (22.12)
+scripts/allumage-1218/allumer.test.mjs	1	1	vert sur h82
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs	5	5	vert sur h82 (charge)
+scripts/c2-fichen/__tests__/pruefen.test.js	1	1	vert sur h82
+scripts/c2-sicht-ma-tete/inventar.test.mjs	1	1	C2-ROUGES p10
+scripts/c3-oublis/__tests__/oublis.test.mjs	1	1	GARDES-RETRAIT-4
+src/__tests__/_kasten-ohne-paie/garde-statique.test.js	1	1	GARDES-RETRAIT-4
+src/__tests__/anciens-39/a1-stamm-konten-404.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/c2-cycles/cycles-scenes-1219.test.js	2	2	C2-ROUGES p10
+src/__tests__/c2-gate-sweep-gesperrt-1219.test.js	1	1	GARDES-RETRAIT-4 p2 (banc retiré)
+src/__tests__/c2-inventar-outils-1219.test.js	2	2	C2-ROUGES p12
+src/__tests__/c2-ma-nur-id-1219/i157d-1219.test.js	1	1	vert sur h82
+src/__tests__/c2-nach-vollstaendig-1219/nach-vollstaendig.test.js	2	2	C2-ROUGES p10
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx	10	10	KONZEPT
+src/__tests__/c2-seul-vsk-b-1219/r34-echt-chromium.test.js	0	9	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/c2-seul-vsk-r45-r58-1219/r58-fg-echt-chromium.test.js	1	1	KONZEPT
+src/__tests__/c2-vsk-1219/ohne-paie-1219.test.js	1	1	KONZEPT
+src/__tests__/c2-vsk-1219/vsk-b-1219-chromium.test.js	0	3	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/c3-recette60/pruefen.test.js	1	1	C2-ROUGES p12
+src/__tests__/hf-lesbar-1215/zahlen-1215-chromium.test.js	8	8	vert sur h82 (charge)
+src/__tests__/hint-orange-lesefehler.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/lauf4/leser-anker-poser.test.js	1	1	C2-ROUGES p10
+src/__tests__/lauf4/liens.test.js	3	1	C2-ROUGES p11 (⑦⑧⑨) ; KONZEPT (④)
+src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js	1	1	URGENT
+src/__tests__/p2.phasec-premium.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/__tests__/parcours-015-1111/garde-p015.test.js	1	1	GARDES-RETRAIT-4 (non pris : garde réseau)
+src/__tests__/profils-1111/verw-c-sondes.rouge.test.js	1	1	GARDES-RETRAIT-4 (non pris : garde réseau)
+src/__tests__/quellen-r2-kreuz/r2-kreuz-1219-chromium.test.js	10	10	vert sur h82 (charge)
+src/__tests__/sprache-1218/francais-sichtbar.test.js	1	1	C2-ROUGES p9
+src/__tests__/v10.loi.test.js	1	1	vert sur h82
+src/__tests__/w2-datenschicht.test.js	1	1	vert sur h82
+src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/modules/lohn/__tests__/m3-lohn-audit-fix-1208-an-paie.test.js	1	1	GARDES-RETRAIT-4
+src/modules/ma-design/__tests__/dossier-audit-1219.test.jsx	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js	2	2	URGENT
+src/modules/tagesbericht/__tests__/ziele-porte-1219-chromium.test.js	1	1	C2-ROUGES p11
+src/modules/v2/anschluss/__tests__/selbst-lesen-ecran-1219.test.jsx	1	1	URGENT
+src/modules/v2/ansicht/__tests__/wochenplan-v2-unten-1220-browser.test.js	1	0	vert sur h82 (charge)
+src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js	1	1	C2-ROUGES p11
+src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js	1	1	C2-ROUGES p11
+src/modules/v2/pilot/__tests__/pilot-1218.test.js	1	1	GARDES-RETRAIT-4
+src/modules/v2/referenzen/__tests__/referenzen20.test.js	1	1	C2-ROUGES p11
+src/modules/v2/teamUnterkunft1219/__tests__/team-unterkunft-1219.test.js	1	1	KONZEPT
+src/modules/zwillingRegler/__tests__/freigabe-vorab-1216.test.js	0	1	Berlin seul — vert seul en Berlin sur h87 (charge)
+tests/ablaeufe-1216/d1-dissection.test.js	2	2	C2-ROUGES p12
+tests/ablaeufe-1216/d5-abdeckung.test.mjs	1	1	C2-ROUGES p11 + p13
+tests/ablaeufe-1216/dlohn-banc.test.mjs	1	1	C2-ROUGES p12
+tests/ablaeufe-1216/katalog-banc.test.mjs	1	1	C2-ROUGES p11 (générés)
+tests/ablaeufe-1216/vernetzung-banc.test.mjs	1	1	C2-ROUGES p11 (générés)
