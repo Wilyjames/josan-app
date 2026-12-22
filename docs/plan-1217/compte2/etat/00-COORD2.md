@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:47Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -100,6 +100,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 03:38Z PRÊT GARDES-4 q1 c2/gardes-retrait4-q1-1222 bb3c634488 (186 bancs sans gardeFsStreng, 0 fichier d'app, base h86) → pour h88.
 - 03:47Z états > 10 min relancés : KONZEPT (03:26), ENTSCHEIDUNG-2 (03:19), VITESSE (03:10) ; NICHT-GELESEN toujours sans fichier (3e rappel) ; CSS-RESSOURCEN vient de démarrer.
+
+- 03:55Z NICHT-GELESEN : état poussé (P3 a51a4f75b0 en local). Bancs h87 en cours.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).

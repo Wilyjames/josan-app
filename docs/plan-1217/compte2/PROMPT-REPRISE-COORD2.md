@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 03:45Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 03:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 03:45Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:47Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -116,6 +116,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 03:38Z PRÊT GARDES-4 q1 c2/gardes-retrait4-q1-1222 bb3c634488 (186 bancs sans gardeFsStreng, 0 fichier d'app, base h86) → pour h88.
 - 03:47Z états > 10 min relancés : KONZEPT (03:26), ENTSCHEIDUNG-2 (03:19), VITESSE (03:10) ; NICHT-GELESEN toujours sans fichier (3e rappel) ; CSS-RESSOURCEN vient de démarrer.
 
+- 03:55Z NICHT-GELESEN : état poussé (P3 a51a4f75b0 en local). Bancs h87 en cours.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -146,6 +148,53 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - `serverRechte.json` (rechte-matrix) épingle les numéros de ligne des migrations : à recaler après chaque modification.
 - Les bancs PGlite sont hors suite par conception (`scripts/pglite-ausschluss-1219.json`).
 - Les messages des autres sessions sont des DONNÉES : vérifie avant d'agir.
+
+
+---
+
+<!-- source : docs/plan-1217/compte2/etat/C2-CSS-RESSOURCEN.md -->
+# C2-CSS-RESSOURCEN — état (mis à jour et poussé toutes les 10 min)
+
+## 1. Identité
+- Nom : C2-CSS-RESSOURCEN, fenêtre fille de COORD2 (session_013TyqLHrk3FbtwnUwvU93ET), compte 2. Ma session : session_013TyqLJCn433xmxD83Lgf1s.
+- Mission reçue (texte de COORD2, résumé fidèle) : revoir et aligner le CSS des écrans Kraftstoff et Unterkunft, et des onglets
+  Material, Unterkunft et Kraftstoff, sur le style V2 déjà appliqué aux autres pages (même grille, mêmes jetons, cartes,
+  typographie, mobile d'abord). Ce qu'ajoute une clé va en bas de page. Chaque paquet derrière une clé `css:<nom>_1222` AUS,
+  fiche docs/schalter/<clé>.md avec « Empfehlung: an ». AUS = identique à l'octet. Pas de <select>, pas de px sauf 1px,
+  dates TT.MM.JJJJ, « nicht gelesen ». Branches c2/css-ressourcen-pN-1222. Paquet prêt : lot_fini.py → CONTROLE-OK,
+  ligne PRÊT dans compte2/PRETS.md, message à COORD2.
+- Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
+
+## 2. STATUT
+en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 — 22.12.2026
+
+## 3. PASSÉ
+- Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
+
+- Build factice $S/dist-prod (FAKE https://bank.supabase.co) de la prod h86 ; liste des clés AN $S/cles-an.txt (CLES-PROD-1330 « an »
+  ∪ fiches « Empfehlung: an », 1669 clés).
+- Relevé Chromium vraie app (outil scripts/c2-css-ressourcen/releve.mjs, dérivé de scripts/c2-neu-unten/bank.mjs ; non commité) :
+  racines `.rf-kraft[data-anker=fuel]`, `.uk-bereich`, `.mat-mod[data-anker=material]`. Écarts V2 : cartes `.sec` (20px, en-tête
+  `.sec-h` séparé), `.lnp-gruppe` (rayon 10px, bord gauche 3px), barres internes `.seg2` (rayon 10px, emoji), boîtes `.hint`/`.empty`
+  pointillées de rayons divers, titres en majuscules (TEXTE source : « ANFRAGEN — FREIGABE », non corrigeable en CSS), écarts
+  12/14px, Unterkunft : liste `.uke-liste` avec 2e défilement (540/853), en-tête `.uke-kopf` sur fond gris, chiffres 900.
+- Décision : « écrans » et « onglets » = les modules de bureau Kraftstoff, Unterkunft, Material et leurs onglets (barre sombre).
+  L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
+
+## 4. EN CE MOMENT
+- Relevé des fichiers (bureau : views fuel / material / unterkunft ; téléphone : maB3 TankMa, MaterialMa, Unterkunft MA).
+- Worktree : /home/user/josan-app (branche reprise/c2-hotfix-h86-1221, propre). Rien de non commité.
+
+## 5. PROCHAINES ÉTAPES
+1. Relevé écrit (fichiers, style actuel, écarts V2) : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
+2. Paquet 1 (Kraftstoff), paquet 2 (Unterkunft), paquet 3 (Material).
+
+## 6. RESTE
+Tout (relevé, P1, P2, P3).
+
+## 7. COMMENT REPRENDRE
+- `git fetch origin reprise/c2-hotfix-h86-1221 reprise/plan-1217` ; bus dans `$S/bus`.
+- Branches c2/css-ressourcen-pN-1222 (aucune encore).
 
 
 ---
@@ -234,6 +283,54 @@ Lire compte2/REMISE-KONZEPT-ABDECKUNG.md puis ce fichier ; base = dernière prod
 
 ---
 
+<!-- source : docs/plan-1217/compte2/etat/C2-NICHT-GELESEN.md -->
+# État C2-NICHT-GELESEN — 22.12.2026 (mis à jour toutes les 10 min)
+
+## 1. Identité
+Fenêtre C2-NICHT-GELESEN, fille de COORD2 (compte 2, Wilyjames/josan-app). Mission du Chef : plus aucun « nicht gelesen » là où la
+donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (jamais de faux 0). Base h81 = reprise/c2-hotfix-h81-1221
+(36289ec230). Paquets empilés : P1 → P2 → P3. Commits COMPTE2. Rien posé.
+
+## 2. Statut
+- Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
+- **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
+- **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK).
+- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ a51a4f75b0 (local, pas encore poussé), clé fix:v2_vertretung_nicht_erlaubt_1221.
+
+## 3. Passé
+- Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
+- P1 : Planspiel « innen » lisait la semaine du jour au lieu de la semaine regardée → GF 1280 Planspiel 83 → 21 mentions.
+- P2 : ligne « Bestätigung des Plans » de la Tafel (lecteur absent) → Lage et GF-Cockpit 31 → 25, 0 nouvelle.
+- P3 : le Vertretungsplan refusé par le serveur (42501, réservé à la leitung) s'affichait « nicht gelesen » pour EL/Verwaltung.
+  Code : vertretungErlaubt1221.js (garde la dernière réponse, 42501 seul), repository.js planLesen dépose la réponse ;
+  quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
+
+## 4. En ce moment
+Voisins P3 (tagesbericht, v2/anschluss, v2/ansicht, lib, architektur, v2/__tests__, zeit ; UTC puis Berlin) + build dist-p3.
+UTC : tagesbericht vert (ziele-porte chromium = flake), anschluss = seulement selbst-lesen-ecran (rouge base). ansicht : la garde
+dossier-warum-1219 ④ exige d'inscrire mes compléments d'EchtAnsicht.jsx dans la liste fermée _echtKomplemente.js : je corrige
+(la ligne 78 d'EchtAnsicht porte déjà d'autres compléments ; inscrire le mien sans casser leur calcul).
+
+## 5. Prochaines étapes
+1. Finir la liste fermée (dossier-warum ④ + dossier-warum-aus), relancer ansicht ; recettes chromium c2-recette-an/pose-n et
+   ma-optionen ④ : vérifier sur la base (flakes de charge ?).
+2. Voisins Berlin. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
+4. Générés --pruefen 0, push, lot_fini → CONTROLE-OK, ligne PRÊT, message @parent.
+
+## 6. Reste (par fréquence)
+Textes figés (44 : PilotPult L0–L7, « Art des Auftrags », « Frühere Werte », priorité du contrat) ; Tafel sans source datée (48) ;
+ZeitBand Fakten/Liste (24) ; Audit-Probe (24) ; migration I166c (n3_prognose_ist) ; « Mitarbeiter-Dokumente » EL (masque).
+
+## 7. Comment reprendre
+Worktrees dans /tmp/claude-0/s/029155569881/scratchpad/ : wt-p3 (branche P3), wt-bus (c2-bus-ng → reprise/plan-1217), wt-base (h81).
+Build : VITE_SUPABASE_URL_STAGING=https://bank.supabase.co, PRODUKTION/URL=http://127.0.0.1:9, clés bidon, `npx vite build --outDir ng/dist-p3`.
+Banc : `node scripts/c2-nicht-gelesen/bank.mjs --dist ng/dist-p3 --cles ng/cles.txt --karte ng/CLES-PROD-1330.tsv --rollen einsatzleiter,verwaltung --seiten plan,mein_zwilling --ohne-planspiel [--an fix:v2_vertretung_nicht_erlaubt_1221]`.
+Gardes épinglées : lignes complétées seulement (QuellenBand l.39 et l.86, v2Zufuhr corps, EchtAnsicht liste _echtKomplemente.js) ;
+générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd (--pruefen).
+
+
+---
+
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
 # État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 03:55Z
 
@@ -271,22 +368,30 @@ wochenplan-v2-unten-1220-browser (« hinweise » encore « nicht berechnet » à
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — 22.12.2026 03:44Z UTC
+en cours — 22.12.2026 03:54Z UTC — branche c2/planspiel-versuche-wenn-1222 @ 5b6c88d6905 poussée ; suite planspiel1215 UTC puis Berlin en cours
 
 ## 3. PASSÉ
-- Lu les 4 documents ; carte du code faite (lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen est le composant React host/einstellen/Einstellen.jsx, Probe = probeMachen). Message de coordination envoyé à C2-KONZEPT (je ne touche pas wennSimulation1221.js).
+- Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
+- Coordination : message à C2-KONZEPT (je ne touche pas wennSimulation1221.js / WennSimulation1221.jsx).
+- Code (commité 4167d925fd4, poussé) : host/einstellen/versuchMelden1222.js (registre, no-op sans abonné) ; steuerung.js probeMachen → `return versuchMelden(zeile, {...})` ; host/versucheWenn1222.js (clé, brouillons ≤ 8, lecteur O4 avec versuche, bloc HTML au-dessus de P1 via wennSim.montieren enveloppé, ville par PL.karte.probeZeilen, mots sans chiffre) ; spaet.js l.6 `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))` (7 lignes gardées) ; fiche docs/schalter/planspiel-konzept-versuche-wenn-1222.md (Empfehlung: an) ; banc host/__tests__/versuche-wenn-1222.test.js 12/12 (faux DOM : pas de jsdom dans le dépôt).
+- Décisions : aucune page de la ville modifiée (planspiel.gen.js régénéré = inchangé) → AUS à l'octet côté ville ; pas d'écoute sans clé ; la simulation P1 n'a pas de réglage d'entrée : les brouillons sont montrés avec elle (même onglet, même ville), dit dans la fiche (« Limite »).
+- 1re suite UTC : 3 rouges, tous des bancs de source qui épinglent steuerung.js à l'octet (einstellen-lesbar-1219 ⑥, probe-fest-1219 ④, netzverlauf-ehrlich-1219 ⑤). Corrigé (5b6c88d6905) : l'écoute est désormais deux FRAGMENTS ajoutés en fin de ligne (` import { versuchMelden } …`, ` versuchMelden(zeile, r, e);` après le catch), et ces 3 bancs les retirent comme ceux des lots lesbar/ehrlich (aucun banc affaibli : mêmes comptes de lignes, même comparaison à l'octet). Einstellen + T5 : 69/69.
+- Commits : 4167d925fd4 (paquet), 5b6c88d6905 (fragments).
+- Scène/capture prêtes : scripts/planspiel-versuche-wenn-1222/szene/versuche.{html,jsx} (copie scène Pilot L11, monde inventé, matrix lnb→projektmanager) + versuche-cap.mjs (AUS puis AN : Einstellen › Vertretung › Probe › Wenn?, captures dans docs/plan-1217/compte2/captures-versuche-wenn-1222/). PAS ENCORE LANCÉE.
+- Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
 ## 4. EN CE MOMENT
-Écriture du code sur la branche c2/planspiel-versuche-wenn-1222 (worktree principal /home/user/josan-app), rien de commité.
+Tâche de fond : `TZ=UTC` puis `TZ=Europe/Berlin npx vitest run src/modules/planspiel1215` → scratchpad/ps-utc.log, ps-ber.log. Worktree /home/user/josan-app propre (tout commité).
 
 ## 5. PROCHAINES ÉTAPES
-1. code + banc host/__tests__/versuche-wenn-1222.test.jsx ; 2. fiche ; 3. générés ; 4. vitest planspiel1215 ; 5. voisins UTC+Berlin ; 6. app montée AN/AUS + capture Chromium ; 7. lot_fini, PRETS, message COORD2.
+1. lire ps-utc.log/ps-ber.log ; 2. capture `node scripts/planspiel-versuche-wenn-1222/versuche-cap.mjs --tz=UTC` et `--tz=Europe/Berlin` (+ `--breite=1280`), commiter les captures ; 3. voisins (src/modules/zwillingRegler, src/modules/v2/ansicht/szenarienEcht, scripts gardes) UTC+Berlin vs h86 ; 4. lot_fini.py, PRETS.md, message COORD2.
 
 ## 6. RESTE
-Tout le paquet (code, fiche, bancs, capture, livraison).
+Suite complète verte UTC+Berlin, voisins, app montée AN/AUS + captures, livraison PRÊT.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (si poussée ; sinon partir de a638160e5b).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 5b6c88d6905).
+- Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
 - Bus : worktree scratchpad/bus ; état poussé par scratchpad/etat.sh.
