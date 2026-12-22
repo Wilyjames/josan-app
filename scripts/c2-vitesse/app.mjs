@@ -111,6 +111,8 @@ async function fall(drole, breite, tz) {
   });
   const ruhe = async (stille = 1500, max = 30000) => { const ende = performance.now() + max; await warten(200);
     while (performance.now() < ende) { if (!imFlug && performance.now() - letzte > stille) return; await warten(50); } };
+  let jsCdp = null;
+  if (arg("js-nutzung")) { jsCdp = await ctx.newCDPSession(page); await jsCdp.send("Profiler.enable"); await jsCdp.send("Profiler.startPreciseCoverage", { callCount: true, detailed: false }); }
   T0 = performance.now();
   await page.goto(APP + "lage", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
@@ -168,6 +170,12 @@ async function fall(drole, breite, tz) {
     }, liste);
   };
   const trefferLage = cssCdp ? await trefferSammeln() : [];
+  if (jsCdp) {   // couverture JS jusqu'à la Lage (fonctions appelées au moins une fois), pour savoir ce que la coque d'App charge pour rien
+    const { result } = await jsCdp.send("Profiler.takePreciseCoverage");
+    const aus = result.filter((r) => /\/assets\/[^/]+\.js$/.test(r.url)).map((r) => ({ url: new URL(r.url).pathname, f: r.functions.filter((f) => f.ranges[0].count > 0 && f.ranges[0].startOffset > 0).map((f) => [f.ranges[0].startOffset, f.ranges[0].endOffset]) }));
+    fs.writeFileSync(arg("js-nutzung").replace(/\.json$/, "") + `-${drole}-${breite}.json`, JSON.stringify(aus));
+    console.error(`[js] ${aus.length} scripts, ${aus.reduce((a, x) => a + x.f.length, 0)} fonctions appelées avant la Lage`);
+  }
   if (arg("trace")) await browser.stopTracing();
   if (prof) { const { profile } = await prof.send("Profiler.stop"); fs.writeFileSync(arg("profil"), JSON.stringify(profile)); }
   await ruhe(3000, 90000);
