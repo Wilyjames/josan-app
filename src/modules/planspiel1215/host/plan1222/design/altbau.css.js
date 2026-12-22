@@ -44,12 +44,6 @@ ${T} .pm-alarm{margin:0;padding:var(--psd-a2) var(--psd-a4);background:var(--psd
 ${T} .pm-alarm[data-zustand="alarm"]{background:var(--psd-blockiertfl);border-bottom-color:var(--psd-blockiert);color:var(--psd-tinte)}
 ${T} .pm-alarm .pm-alarm-kopf{display:flex;flex-wrap:wrap;gap:0 var(--psd-a2);margin:0}
 ${T} .pm-alarm .pm-alarm-kopf b{color:var(--psd-tinte)}
-/* au bureau, « nicht gelesen » tient dans la rangée des onglets ; une vraie alarme garde sa ligne entière */
-@media (min-width:90rem){
-${T} .ps1215-platz>div>.ps-motor[data-motor-kopf="ungelesen"]{position:absolute;z-index:2;top:.375rem;left:15rem;width:calc(100% - 39rem);min-height:var(--psd-ziel);display:grid;align-items:center}
-${T} .ps-motor[data-motor-kopf="ungelesen"] .pm-alarm{padding:0;border:0;background:none;color:var(--psd-leise);line-height:1.3}
-${T} .ps-motor[data-motor-kopf="ungelesen"] .pm-alarm-kopf b{display:none}
-}
 @media (max-width:47.5rem){${T} .ps-liste-tor:not(:has([data-art="simulation"])) .ps-liste-band{display:none}${T} .ps-liste-tor:has([data-art="simulation"]) .ps-liste-band{flex:1 0 100%;order:4;display:flex;flex-wrap:nowrap;align-items:center;gap:.375rem;min-height:2rem;padding:0;justify-content:flex-start;letter-spacing:-.01em;white-space:nowrap;font-size:var(--psd-t-klein)}}
 @media (max-width:23rem){${T}>.seg2{width:12rem}${T} .ps-liste-tor::before{width:12rem}${T} .ps-liste-wahl button{padding:0 var(--psd-a2)}}`;
 
@@ -142,6 +136,99 @@ ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button{padding:0 var(--psd-a3)
 ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button svg{display:none}
 }
 @container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;order:3;font-size:var(--psd-t-klein);color:var(--psd-leise)}}`;
+
+
+// 3b. la ligne fixe du haut (zeile.js) : lieu · semaine · mode et heure · sources. Dessous, une seule zone d'outils.
+const ZL = `${R}[data-zeile]`;
+const ZEILE = `
+${ZL}{--psz-h:2.875rem}
+${ZL} .pl-kopf{z-index:10;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;justify-content:flex-start;gap:0;pointer-events:none}
+${ZL} .pl-kopf>*{pointer-events:auto}
+${ZL} .pl-kopf::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:var(--psz-h);background:var(--psd-flaeche);border-bottom:1px solid var(--psd-linie);pointer-events:auto}
+${ZL} .pl-kopf .pl-titel{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+${ZL} :is(.psz-ort,.psz-modus,.psz-quellen){min-height:var(--psd-ziel);margin:0;padding:0 var(--psd-a2);border:0;border-radius:0;background:none;color:var(--psd-tinte);font:inherit;font-size:var(--psd-t-neben);line-height:1.2;text-align:left;cursor:pointer}
+${ZL} :is(.psz-ort,.psz-modus,.psz-quellen):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:-.1875rem}
+${ZL} :is(.psz-ort,.psz-modus,.psz-quellen)[aria-expanded="true"]{background:var(--psd-druck)}
+@media (hover:hover){${ZL} :is(.psz-ort,.psz-modus,.psz-quellen):hover{background:var(--psd-hoch)}}
+${ZL} .psz-ort{order:1;flex:1 1 0;min-width:0;height:var(--psz-h);font-weight:700}
+${ZL} .psz-ort span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+${ZL} .pl-kopf .pl-zeit{order:2;flex:none;width:auto;margin:0}
+${ZL} .pl-kopf .pl-zeitleiste{width:auto}
+${ZL} .pl-kopf .pl-zeitleiste .zqz{width:auto;height:var(--psz-h);background:none;border:0;border-radius:0}
+${ZL} .pl-kopf .pl-zeitleiste .zqz-woche{flex:none;flex-wrap:nowrap;padding:0;white-space:nowrap}
+${ZL} .pl-kopf .pl-zeitband{position:absolute;z-index:2;top:calc(var(--psz-h) + 2 * var(--psd-ziel) + 1.125rem);left:.5rem;right:.5rem;width:auto;max-width:34rem}
+${ZL} .psz-stand{order:3;flex:none;display:flex;align-items:center;height:var(--psz-h)}
+${ZL} .psz-stand:has(>.pl-modus)>.psz-modus{display:none}
+${ZL} .psz-modus :is(b,small){display:block;white-space:nowrap}
+${ZL} .psz-modus b{font-weight:700}
+${ZL} .psz-modus i{margin-right:.25rem;font-style:normal;color:var(--psd-ok)}
+${ZL} .psz-modus:not([data-modus="jetzt"]) :is(b,i){color:var(--psd-probe)}
+${ZL} .psz-modus small{font-size:var(--psd-t-klein);color:var(--psd-leise);font-variant-numeric:tabular-nums}
+${ZL} .psz-modus[data-unterbrochen="ja"] small{color:var(--psd-spaet)}
+${ZL} .psz-quellen{order:4;flex:none;height:var(--psz-h);min-width:var(--psd-ziel);display:flex;align-items:center;justify-content:center;gap:.25rem;color:var(--psd-text)}
+${ZL} .psz-quellen[hidden]{display:none}
+${ZL} .psz-quellen i{font-style:normal;color:var(--psd-ok)}
+
+${ZL} .psz-quellen[data-fehlt="ja"] i,${ZL} .psz-quellen[data-fehlt="nein"] span{display:none}
+${ZL} .psz-quellen span{display:block;max-width:2.75rem;font-size:var(--psd-t-klein);line-height:1.25;text-align:center;color:inherit}
+${ZL} .psz-quellen[data-fehlt="ja"]{color:var(--psd-spaet)}
+${ZL} .psz-sicht{order:6;flex:0 0 100%;min-width:0;padding:.25rem .5rem 0}
+${ZL} .psz-sicht:empty{display:none}
+
+/* le détail de la ligne : une feuille sous elle, fermée au départ */
+${ZL} .psz-blatt{position:absolute;z-index:11;top:calc(var(--psz-h) + .25rem);left:.5rem;right:.5rem;max-width:28rem;max-height:calc(100% - var(--psz-h) - 1rem);overflow:auto;box-sizing:border-box;padding:var(--psd-a3) var(--psd-a4) var(--psd-a4);background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);box-shadow:var(--psd-schatten);color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.45;outline:0}
+${ZL} .psz-blatt[hidden]{display:none}
+${ZL} .psz-blatt header{display:flex;align-items:center;justify-content:space-between;gap:var(--psd-a2)}
+${ZL} .psz-blatt h2{margin:0;font-size:var(--psd-t-titel);color:var(--psd-tinte)}
+${ZL} .psz-blatt h3{margin:var(--psd-a4) 0 0;font-size:var(--psd-t-text);color:var(--psd-tinte)}
+${ZL} .psz-blatt p{margin:0;font-size:var(--psd-t-neben);color:var(--psd-leise)}
+${ZL} .psz-blatt dl{margin:var(--psd-a2) 0 0}
+${ZL} .psz-blatt dl>div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--psd-a3);padding:var(--psd-a2) 0;border-bottom:1px solid var(--psd-linie)}
+${ZL} .psz-blatt dt{color:var(--psd-leise)}
+${ZL} .psz-blatt dd{margin:0;color:var(--psd-tinte)}
+${ZL} .psz-blatt small{display:block;font-size:var(--psd-t-neben);color:var(--psd-leise)}
+${ZL} .psz-blatt ul{list-style:none;margin:0;padding:0}
+${ZL} .psz-blatt li{padding:var(--psd-a2) 0;border-bottom:1px solid var(--psd-linie);overflow-wrap:anywhere}
+${ZL} .psz-blatt li b{color:var(--psd-tinte)}
+${ZL} .psz-zu{width:var(--psd-ziel);height:var(--psd-ziel);margin-right:-.75rem;border:0;background:none;color:var(--psd-text);font-size:1.25rem;cursor:pointer}
+${ZL} .psz-alle{min-height:var(--psd-ziel);margin-top:var(--psd-a3);padding:0 var(--psd-a4);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:none;color:var(--psd-tinte);font:inherit;font-weight:600;cursor:pointer}
+
+/* les outils, une seule zone sous la ligne ; « Seit deinem letzten Blick » y est un bouton, ouvert seulement quand on le touche */
+${ZL} .pl-fragen.pl-fragen{top:var(--psz-h)}
+${ZL} .pl-kopf::after{content:"";order:5;flex:0 0 100%;height:var(--psd-ziel)}
+${ZL} .pl-kopf .pl-werk{order:7;flex:none;margin:.5rem 0 0 .5rem}
+${ZL} .pl-kopf .pl-seit-platz{order:8;flex:1 1 0;position:relative;top:auto;left:auto;width:auto;margin:.5rem .5rem 0;min-height:calc(var(--psd-ziel) + .125rem)}
+${ZL} .pl-kopf .ps-seit{padding:0 var(--psd-a2)}
+${ZL} .ps-seit .ps-seit-kopf:not([aria-expanded="true"]){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;font-size:var(--psd-t-klein);line-height:1.3}
+${ZL} .ps-seit .ps-seit-kopf:not([aria-expanded="true"]) .ps-seit-zahl{text-align:left}
+${ZL} .pl-kopf:has(.ps-seit [aria-expanded="true"]) .pl-seit-platz{flex:0 0 calc(100% - 1rem);margin-top:.25rem}
+
+/* dans un bâtiment et sous une fiche au téléphone, la ligne reste, les outils de la carte se retirent */
+${ZL} .pl-innen{top:calc(var(--psz-h) + 1px)}
+${ZL}[data-innen] :is(.pl-werk,.pl-seit-platz,.psz-sicht){display:none}
+${ZL}[data-innen] .pi-kw{display:none}
+/* au téléphone, la fin d'une fiche passe au-dessus du bouton de l'assistant */
+@media (max-width:47.5rem){${ZL} .pl-seite .pl-blatt-i.pl-blatt-i{padding-bottom:5rem}}
+@media (max-width:47.5rem){${ZL}[data-seite] .pl-kopf{top:0}${ZL}[data-seite] :is(.psz-sicht){display:none}}
+
+/* ce que la ligne dit déjà ne se répète pas au-dessus de la carte ; dans la liste, tout reste */
+${T}:has([data-zeile]) .ps1215-platz:not(:has(.ps1215[style*="none"])) :is(.ps-liste-band[data-art="echt"],.ps-motor[data-motor-kopf="ungelesen"]){display:none}
+@container (max-width:26rem){${ZL} .pl-kopf .pl-zeit .zqz-woche :is(b,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}${ZL} .pl-kopf .pl-zeit .zqz-woche{position:relative}${ZL} .pl-kopf .pl-zeit .zqz-woche::before{content:var(--psz-kw,"");font-size:var(--psd-t-neben);font-weight:700;color:var(--psd-tinte)}${ZL} .ps-seit .ps-seit-kopf:not([aria-expanded="true"]){letter-spacing:-.015em;line-height:1.2}${ZL} .pl-kopf .ps-seit{padding:0 .375rem}${ZL} :is(.psz-modus,.psz-quellen){padding:0 .25rem}${ZL} .psz-ort{padding:0 0 0 .5rem;letter-spacing:-.01em}}
+@container (min-width:44rem){
+${ZL} .pl-fragen.pl-fragen{top:auto}
+${ZL} :is(.psz-ort,.psz-modus,.psz-quellen){padding:0 var(--psd-a4)}
+${ZL} .psz-ort{flex:0 1 auto;max-width:16rem;font-size:var(--psd-t-text)}
+${ZL} .psz-modus{display:flex;align-items:center;gap:var(--psd-a2);height:var(--psz-h)}
+${ZL} .pl-kopf .pl-zeitband{top:calc(var(--psz-h) + var(--psd-ziel) + 1.125rem)}
+${ZL} .psz-modus small{font-size:var(--psd-t-neben)}
+${ZL} .psz-quellen .psz-quellen-w.psz-quellen-w{display:inline;max-width:none;font-size:var(--psd-t-neben)}
+${ZL} .pl-kopf>:is(.pl-zeit,.psz-stand,.psz-quellen){border-left:1px solid var(--psd-linie)}
+${ZL} .psz-blatt{right:auto;width:28rem}
+${ZL} .pl-kopf::after{height:0}
+${ZL} .pl-kopf .pl-seit-platz{flex:0 0 13.5rem}
+${ZL} .pl-kopf:has(.ps-seit [aria-expanded="true"]) .pl-seit-platz{flex:0 0 24rem}
+}
+@container (min-width:64rem){${ZL} .psz-sicht{order:4;flex:0 0 auto;margin-left:auto;padding:0}}`;
 
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
 const BLATT = `
@@ -403,4 +490,4 @@ ${Z}>.seg2 button{min-height:var(--psd-ziel);padding:0 var(--psd-a4);border-radi
 ${Z}>.seg2 button.on{background:var(--psd-druck);color:var(--psd-tinte)}
 ${Z} .tb-mzf-kopf{padding-inline:0}`;
 
-export const ALTBAU_CSS = VARIABLEN + TOR + STADT + BLATT + EINSTELLEN + LISTE + INNEN + ZWILLING;
+export const ALTBAU_CSS = VARIABLEN + TOR + STADT + ZEILE + BLATT + EINSTELLEN + LISTE + INNEN + ZWILLING;

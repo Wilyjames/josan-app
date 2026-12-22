@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as D from "../index.js";
 import * as B from "../Bauteile.jsx";
 import { platzUnten, hoeheRem, raender, naechstes, stadtAnpassen } from "../anpassen.js";
+import { ortVon, modusVon, standVon, wartende, quellenWort } from "../zeile.js";
 import { ALTBAU_CSS } from "../altbau.css.js";
 import { JETONS_CSS, BAUTEILE_CSS } from "../bauteile.css.js";
 
@@ -98,5 +99,33 @@ describe("Plan 1222 · design", () => {
     gleich(h(B.Zahl, { name: "Ist", wert: "12", einheit: "Std.", quelle: "Wochenplan" }), D.zahl({ name: "Ist", wert: "12", einheit: "Std.", quelle: "Wochenplan" }));
     gleich(h(B.Werte, { paare: [["Frist", null], ["Ort", "Halle"]] }), D.werte([["Frist", null], ["Ort", "Halle"]]));
     gleich(h(B.Laden), D.laden());
+  });
+});
+
+describe("la ligne fixe du haut", () => {
+  it("lieu : l'entreprise, la fiche d'une Baustelle, le bâtiment où l'on est entré", () => {
+    expect(ortVon({}).art).toBe("unternehmen");
+    expect(ortVon({ karte: "prof.qm" }).art).toBe("unternehmen");
+    expect(ortVon({ karte: "bau.1", name: () => "Musterstadt" })).toEqual({ art: "baustelle", text: "Musterstadt" });
+    expect(ortVon({ innen: "Einsatzleitung", karte: "bau.1" }).text).toBe("Einsatzleitung");
+  });
+  it("mode : celui du contrat ; au repos, une autre semaine est Verlauf ou Vorschau", () => {
+    expect(modusVon({ id: "simulation", ruhe: false }, { jetzt: false, art: "vergangenheit" }).id).toBe("simulation");
+    expect(modusVon({ ruhe: true }, { jetzt: false, art: "vergangenheit" }).name).toBe("Verlauf");
+    expect(modusVon({ ruhe: true }, { jetzt: false, art: "vorschau" }).name).toBe("Vorschau");
+    expect(modusVon({ ruhe: true }, null).name).toBe("Jetzt");
+  });
+  it("heure : jamais inventée ; le direct interrompu se dit", () => {
+    expect(standVon(null)).toEqual({ uhr: null, wort: null });
+    expect(standVon({ art: "live", wort: "Live", text: "Live · Stand 12:29" })).toEqual({ uhr: "12:29", wort: null });
+    expect(standVon({ art: "offline", wort: "Offline", text: "Offline · Stand 09:05" })).toEqual({ uhr: "09:05", wort: "Offline" });
+  });
+  it("sources : seules celles qui manquent comptent ; rien de mesuré ne vaut jamais « vollständig »", () => {
+    const q = (name, zustand) => ({ quelle: name, name, zustand, grund: "fehler" });
+    const w = wartende({ quellen: [q("A", "gelesen"), q("B", "kein_recht"), q("C", "nicht_gelesen")], alarm: "Arbeitsunfälle" });
+    expect(w.zeilen.map((z) => z.name)).toEqual(["Alarmkanal", "C"]); expect(quellenWort(w)).toBe("2 Teile fehlen");
+    expect(quellenWort(wartende({ quellen: [q("A", "gelesen")] }))).toBe("vollständig gelesen");
+    expect(quellenWort(wartende({ quellen: [] }))).toBe("nicht gemessen");
+    expect(quellenWort(wartende({ quellen: [], geladen: false }))).toBe("wird gelesen …");
   });
 });
