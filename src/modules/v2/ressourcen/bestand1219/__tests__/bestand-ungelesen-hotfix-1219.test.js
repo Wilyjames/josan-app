@@ -12,6 +12,7 @@ import { materialPruefen } from "../../material.js";
 import { materialAusApp } from "../../lesen/materialLesen.js";
 import { lagerZahl, gelesenZahl, ungelesenAn, V2_BESTAND_UNGELESEN_1219 } from "../ungelesen.js";
 import { schichtSegment } from "../../../kern/index.js";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -22,12 +23,13 @@ const KOPIEN = [
   ["src/modules/v2/ressourcen/lesen/materialLesen.js", "src/modules/v2/ressourcen/lesen/_basis_hf_lesen_tmp.js"],
 ];
 const B = {};
+const KOPIEN_ORDNER = basisOrdner(WURZEL);
 beforeAll(async () => {
-  for (const [q, k] of KOPIEN) fs.writeFileSync(path.join(WURZEL, k), git(PROD, q));
-  B.material = (await import(/* @vite-ignore */ path.join(WURZEL, KOPIEN[0][1]))).materialPruefen;
-  B.lesen = (await import(/* @vite-ignore */ path.join(WURZEL, KOPIEN[1][1]))).materialAusApp;
+  const real = KOPIEN.map(([q, k]) => KOPIEN_ORDNER.datei(k, git(PROD, q)));
+  B.material = (await import(/* @vite-ignore */ real[0])).materialPruefen;
+  B.lesen = (await import(/* @vite-ignore */ real[1])).materialAusApp;
 });
-afterAll(() => { for (const [, k] of KOPIEN) { try { fs.unlinkSync(path.join(WURZEL, k)); } catch { /* déjà retiré */ } } });
+afterAll(() => KOPIEN_ORDNER.weg());
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const J = (x) => JSON.parse(JSON.stringify(x));

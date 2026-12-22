@@ -20,12 +20,13 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { ZeitbefundAbgleichPanel } from "../verhalten/PlanIstAbgleich.jsx";
+import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "5ad3b1a410";
 const KLAR = "fix:kein_falsches_gruen_1219";
 const DATEI = "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx";
-const TMP = path.join(WURZEL, "src/modules/zwillingRegler/verhalten/.PlanIstAbgleich-prod-1219.tmp.jsx");
+const B = basisOrdner(WURZEL);
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", ""];
@@ -40,10 +41,10 @@ const P = { an: true, zeilen: [zl("Person A (erfunden)", "m1")], darf: true, onF
 
 let alt;
 beforeAll(async () => {
-  fs.writeFileSync(TMP, execFileSync("git", ["show", `${PROD}:${DATEI}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+  const TMP = B.datei("src/modules/zwillingRegler/verhalten/.PlanIstAbgleich-prod-1219.tmp.jsx", execFileSync("git", ["show", `${PROD}:${DATEI}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
   alt = await import(/* @vite-ignore */ TMP);
 });
-afterAll(() => fs.rmSync(TMP, { force: true }));
+afterAll(() => B.weg());
 
 describe("① AN : check-in / LN non lus → jamais « Keine Abweichung », jamais ✓", () => {
   it("le panneau dit ce qui manque et ferme la Freigabe", () => {

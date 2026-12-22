@@ -19,12 +19,13 @@ import { queryClient } from "../../../data/queryClient.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { ERLOES_SCHICHT_QK } from "../erloesSchicht.js";
 import ErloesSchirm from "../components/ErloesSchirm.jsx";
+import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "42dc6dfa54";
 const KLAR = "fix:kein_falsches_gruen_1219";
 const DATEI = "src/modules/ln/components/ErloesSchirm.jsx";
-const TMP = path.join(WURZEL, "src/modules/ln/components/.ErloesSchirm-prod-1219.tmp.jsx");
+const B = basisOrdner(WURZEL);
 const AUS_WERTE = [undefined, "aus", "AN", "true", ""];
 const karte = (w) => schalterLeserSetzen(() => (w === undefined ? {} : { [KLAR]: w }));
 const ausProd = () => execFileSync("git", ["show", `${PROD}:${DATEI}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
@@ -32,8 +33,8 @@ const P = { data: { weeks: [] }, fin: null, drole: "chefin", toast: () => {} };
 const mit = (C, x = {}) => r(h(QueryClientProvider, { client: queryClient }, h(C, { ...P, ...x })));
 
 let Alt;
-beforeAll(async () => { fs.writeFileSync(TMP, ausProd()); Alt = (await import(/* @vite-ignore */ TMP)).default; });
-afterAll(() => fs.rmSync(TMP, { force: true }));
+beforeAll(async () => { const TMP = B.datei("src/modules/ln/components/.ErloesSchirm-prod-1219.tmp.jsx", ausProd()); Alt = (await import(/* @vite-ignore */ TMP)).default; });
+afterAll(() => B.weg());
 beforeEach(() => queryClient.clear());
 afterEach(() => schalterLeserSetzen(null));
 
