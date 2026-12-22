@@ -1,6 +1,7 @@
 // C2-PS-INNEN-W1 · 22.12.2026 — le monde INVENTÉ des bancs des sept domaines (KW 51/2026, « heute » = mercredi 16.12.2026).
 // Aucun vrai nom. Pièges : motif d'absence, montant, contenu, adresse : aucun ne doit sortir.
 import { expect } from "vitest";
+import { quelleName } from "../_w1.js";
 export const HEUTE = "2026-12-16", MO = "2026-12-14", VORHER = "2026-12-07";
 export const BUERO_SICHTEN = ["plan", "ln", "berichte", "projekte", "unbest", "durchfuehrung", "material", "unterkunft", "fahrgemeinschaft", "fzliste", "antr", "fuel", "msgs", "bestaetigungen", "wa"];
 const leer7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -79,7 +80,7 @@ export function vertragPruefen(M) {
     for (const g of o.gesten) { expect(g.ziel, o.id).toMatch(/^\/\?ort=%2F/); expect(g.name).toBeTruthy(); }
     expect(o.fuenf.geste).toBe(o.gesten.length ? o.gesten[0].name : "Nichts zu tun.");
   }
-  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.map((s) => s.name), ...M.nichtGelesen.map((n) => n.name), ...M.objekte.flatMap((o) => [o.name, o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
+  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.map((s) => s.name), ...M.nichtGelesen, ...M.objekte.flatMap((o) => [o.name, o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
   expect(sicht).not.toMatch(/undefined|NaN|\bnull\b|\[object|\d{4}-\d{2}-\d{2}/);
   expect(sicht, "un mot de code à l'écran").not.toMatch(/bestaetigt|geaendert|hochgeladen|akzeptiert|abgeleitet|durchgefuehrt|lnStaende|weeks|tbStand|_/);
   expect(sicht, "un piège est sorti").not.toMatch(/Grippe|krank|Pension|geheim|777|Vorschuss|example\.org|Urlaub/i);
@@ -90,7 +91,7 @@ export const bed = (o, id) => o.bedingungen.find((b) => b.id === id);
 export const gesten = (o) => o.gesten.map((g) => g.id);
 /** Une source qui manque : jamais « ok » sur ce qu'elle porte, et elle est nommée. */
 export function ohneQuelle(modell, namen, extra = {}) {
-  for (const n of namen) { const M = modell(opt({ gelesen: ohne(n), ...extra })); vertragPruefen(M); expect(M.nichtGelesen.map((x) => x.id), n).toContain(n); }
+  for (const n of namen) { const M = modell(opt({ gelesen: ohne(n), ...extra })); vertragPruefen(M); expect(M.nichtGelesen, n).toContain(quelleName(n)); }
   const M = modell({ gelesen: null, heute: HEUTE, rechte: BUERO_SICHTEN, ...extra }); vertragPruefen(M); expect(M.objekte).toEqual([]); expect(M.leer).toMatch(/nicht gelesen/);
   const N = modell({ ...extra }); expect(N.verweigert).toBe(true); expect(N.objekte).toEqual([]);
 }

@@ -74,6 +74,6 @@ describe("innenW1Quellen", () => {
     const g = await innenW1Quellen("wochenplan", basis, { an, rechte: ["plan"], profil: "chefin", lesen, darf });
     const M = wochenplan({ gelesen: g, heute: "2026-12-14", rechte: ["plan"], profil: "chefin" });
     expect(M.objekte).toHaveLength(2);
-    expect(M.nichtGelesen.map((x) => x.id)).not.toContain("bestaetigungen");
+    expect(M.nichtGelesen).not.toContain("Bestätigungen");
   });
 });

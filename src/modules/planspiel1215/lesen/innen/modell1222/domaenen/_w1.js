@@ -27,10 +27,11 @@ import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
-const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
+export const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
   durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte" });
+export const quelleName = (n) => WORT[n] || quelleWort(n);
 /** nichtGelesen : le mot simple de chaque source absente (jamais une clé de code). */
-export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: WORT[n] || quelleWort(n) }));
+export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
 export const istGelesen = (q, n) => {
   const v = istObj(q) ? q[n] : null;
   if (n === "tbStand") return istObj(v) && Array.isArray(v.personen);
@@ -302,7 +303,7 @@ export const schlimmster = (l) => l.reduce((a, z) => (RANG[z] < RANG[a] ? z : a)
 export const nachDringlichkeit = (a, b) => RANG[a.zustand] - RANG[b.zustand] || (b.stunden || 0) - (a.stunden || 0) || a.name.localeCompare(b.name, "de");
 export const TAG_STUFEN = (g) => TAGE.map((t, d) => ({ id: `tag-${d}`, name: g ? `${t} ${datum(g.tage[d])}` : t }));
 /** La sortie du contrat ; `leer` = la phrase d'un lieu sans objet. */
-export const modellBauen = ({ frage, achse, objekte = [], nichtGelesen = [], ...rest }) => ({ frage, achse, objekte, nichtGelesen, ...rest });
+export const modellBauen = ({ frage, achse, objekte = [], nichtGelesen = [], ...rest }) => ({ frage, achse, objekte, nichtGelesen: [...new Set(nichtGelesen.map((n) => n.name))], ...rest });   // des mots simples (contrat)
 export const verweigertModell = (frage) => modellBauen({ frage, achse: { art: "zustand", stufen: [] }, verweigert: true, leer: "Diesen Ort darf dein Profil nicht öffnen." });
 export { txt, liste, istObj, isoTag, inKw, kwGrenzen, kwVon, namenListe };
 
