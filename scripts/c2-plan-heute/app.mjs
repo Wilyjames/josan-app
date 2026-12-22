@@ -104,6 +104,12 @@ async function fall(drole, breite, tz) {
     let a;
     const ziel = new URL(url).pathname + decodeURIComponent(new URL(url).search);
     if (panne.rx && panne.rx.test(ziel) && !/client_fehler|auth/.test(ziel)) { panne.n += 1; if (panne.ms) await warten(panne.ms); else { await route.fulfill({ status: 503, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: '{"message":"Service Unavailable"}' }).catch(() => {}); imFlug--; return; } }
+    if (flag("tagesberichte") && /rpc\/tagesbericht_stand/.test(ziel)) {   // R53 : trois comptes inventés, deux en retard
+      const p = JSON.parse(rq.postData() || "{}"), von = Object.entries(p).find(([k]) => /von/.test(k))?.[1], heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+      const alle = []; for (let d = new Date(`${von}T12:00:00Z`); d.toISOString().slice(0, 10) <= heute; d.setUTCDate(d.getUTCDate() + 1)) if (![0, 6].includes(d.getUTCDay())) alle.push(d.toISOString().slice(0, 10));
+      const personen = KONTEN.slice(0, 3).map((k, i) => ({ profil_id: k.id, email: k.email, soll: alle.length, erfasst: alle.length - i * 4, offen: i ? alle.slice(-i * 4) : [], letzter_tag: alle[alle.length - 1 - i * 4], letzte_erinnerung: null, heute_erinnert: false }));
+      await route.fulfill({ status: 200, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ heute, von, bis: heute, personen }) }); imFlug--; letzte = performance.now(); return;
+    }
     try { a = await rest.behandeln({ method: rq.method(), url, headers: rq.headers(), body: rq.postData() }); }
     catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     const pf = new URL(url).pathname;
@@ -159,14 +165,15 @@ async function fall(drole, breite, tz) {
       const ok = await page.evaluate((x) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(x)}"]`); if (!g) return "Objekt fehlt"; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id); if (ok !== true) { o[id] = ok; continue; }
       const z0 = Date.now(); await page.waitForFunction(() => { const w = document.querySelector(".pli"); return w && !/Wird gelesen/.test(w.textContent); }, null, { timeout: 40000 }).catch(() => {}); const ms = Date.now() - z0; await warten(300);
       o[id] = await page.evaluate(() => { const w = document.querySelector(".pli"); if (!w) return "pas ouvert"; w.querySelectorAll("details.pu-quellen").forEach((d) => { d.open = true; });
-        return { leer: [...new Set([...w.querySelectorAll(".pu-leer")].map((x) => x.textContent))], haeuser: w.querySelectorAll(".pu-breit [role=button]").length, hinweise: [...w.querySelectorAll("details.pu-quellen")].map((d) => [d.querySelector("summary").textContent, ...[...d.querySelectorAll("li")].map((l) => l.textContent)]), ng: (w.innerText.match(/[^\n]*nicht gelesen[^\n]*/g) || []).slice(0, 12), bereiche: (w.innerText.match(/Aus den Bereichen:[^\n]*/) || [""])[0], breit: w.scrollWidth - w.clientWidth }; }); if (typeof o[id] === "object") o[id].ms = ms;
+        return { leer: [...new Set([...w.querySelectorAll(".pu-leer")].map((x) => x.textContent))], haeuser: w.querySelectorAll(".pu-breit [role=button]").length, hinweise: [...w.querySelectorAll("details.pu-quellen")].map((d) => [d.querySelector("summary").textContent, ...[...d.querySelectorAll("li")].map((l) => l.textContent)]), ng: (w.innerText.match(/[^\n]*nicht gelesen[^\n]*/g) || []).slice(0, 12), haus: [...w.querySelectorAll(".el-kopf h2,.el-fuss p")].map((x) => x.textContent), bereiche: (w.innerText.match(/Aus den Bereichen:[^\n]*/) || [""])[0], breit: w.scrollWidth - w.clientWidth }; }); if (typeof o[id] === "object") o[id].ms = ms;
       await bild(`innen-${titel}-${id.replace(/\W/g, "-")}`);
-      const d = (await page.$$(".pli details.pu-quellen li")).pop(); if (d) { await d.scrollIntoViewIfNeeded().catch(() => {}); await bild(`innen-${titel}-${id.replace(/\W/g, "-")}-quellen`); }
+      const d = (await page.$$(".pli details.pu-quellen li, .pli .el-fuss p")).pop(); if (d) { await d.scrollIntoViewIfNeeded().catch(() => {}); await bild(`innen-${titel}-${id.replace(/\W/g, "-")}-quellen`); }
       for (let i = 0; i < 4 && (await page.$(".pli[role=dialog]")); i++) { await page.evaluate(() => { const d = document.querySelector(".pli[role=dialog]"); if (d) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }); await warten(300); }
     } return o; };
     aus.innen = await lies("gut");
     if (arg("panne", null)) { panne = { rx: new RegExp(arg("panne")), ms: 0, n: 0 }; aus.innenPanne = await lies("panne"); aus.panneAntworten = panne.n; }
   }
+  aus.quellen = await page.evaluate(() => { const z = window.PL_APP && window.PL_APP.zeitKonzept; return z && z.quellen ? [z.quellen.gesamt.text, ...z.quellen.eintraege.map((e) => `${e.titel}: ${e.zustand} · ${e.stand}`)] : null; }).catch(() => null);   // R23
   aus.fehler = fehler;
   await ctx.close();
   return aus;
