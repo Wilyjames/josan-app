@@ -33,11 +33,12 @@ function Stoerungen({ l, eigen }) {
     {ohne ? <p className="psd-quelle">Zählt die App noch nicht: {ohne}</p> : null}</Teil>;
 }
 function Braucht({ l, k }) {
-  const da = l.filter((x) => x.zustand === "spaet" || x.zustand === "blockiert"), gut = l.filter((x) => x.zustand === "ok" || x.zustand === "neutral"), weg = l.filter((x) => x.zustand === "ungelesen");
+  const da = l.filter((x) => x.zustand === "spaet" || x.zustand === "blockiert"), gut = l.filter((x) => x.zustand === "ok"), still = l.filter((x) => x.zustand === "neutral"), weg = l.filter((x) => x.zustand === "ungelesen");
   return <Teil titel={k.profilHier === "chefin" ? "Wo es abweicht" : "Was es von anderen braucht"}>
     {!l.length ? <p className="psd-satz">{k.profilHier === "chefin" ? "Kein Regelkreis weicht ab." : "Dieser Regelkreis hängt von keinem anderen ab."}</p> : null}
     {da.length ? <Liste name="Bedingungen">{da.map((x) => <Zeile key={x.id} data-braucht={x.id} zustand={x.zustand} name={x.label} neben={x.name && x.name !== x.label ? `${x.text} · ${x.name}` : x.text} onClick={x.profil ? () => k.zoomen("profil", x.profil) : undefined} />)}</Liste> : null}
     {gut.length ? <p className="psd-quelle">Kein Problem: {gut.map((x) => x.label).join(" · ")}</p> : null}
+    {still.length ? <p className="psd-quelle">Kein Fall in deiner Liste: {still.map((x) => x.label).join(" · ")}</p> : null}
     {weg.length ? <p className="psd-quelle">Nicht gelesen: {weg.map((x) => x.label).join(" · ")}</p> : null}</Teil>;
 }
 
@@ -64,7 +65,7 @@ export default function MeinZwilling({ k }) {
       </div>
       {r.totzeit ? <p className="psd-quelle">{r.totzeit}</p> : null}
       <details><summary>Mehr: Hebel, Last, Fenster</summary>
-        <Teil titel="Hebel"><Liste name="Hebel">{x.hebel.map((y) => <Zeile key={y.text} name={y.text} neben={y.zeile ? (y.stufe.stufe == null ? `Selbstständigkeit ${NICHT_GELESEN}` : y.stufe.text) : "ohne eigene Zeile im Katalog"} onClick={y.zeile && y.imKatalog ? () => zeile(y.zeile) : undefined} />)}</Liste></Teil>
+        <Teil titel="Hebel"><Liste name="Hebel">{x.hebel.map((y) => <Zeile key={y.text} name={y.text} neben={y.zeile ? (y.stufe.stufe == null ? istLeitung(k.profil) ? `Selbstständigkeit ${NICHT_GELESEN}` : "Selbstständigkeit: das sieht nur die Leitung" : y.stufe.text) : "ohne eigene Zeile im Katalog"} onClick={y.zeile && y.imKatalog ? () => zeile(y.zeile) : undefined} />)}</Liste></Teil>
         <Teil titel="Last">
           <Werte paare={[["Bekommt heute", l ? zeilenText(l.heute) : null], ["Übernimmt", !l ? null : z.uebernimmt.length ? z.uebernimmt.map((u) => `${zeilenText(u.zeilen)} von ${u.name}`).join(", ") : "nichts"], ["Fehlt", !l || l.stand === "unbekannt" ? null : l.stand === "da" ? "nein" : l.an ? `ja, ${nameVon(l.an)} vertritt` : "ja, ohne Vertretung"]]} />
           <Gesten><Knopf onClick={() => planBZeigen({ reiter: "zeilen", nurProfil: z.profil, nurModul: null, suche: "", zeile: null, mehr: 1 })}>{l ? `${zahlText(l.eigen + l.alle)} Zeilen ansehen` : "Zeilen ansehen"}</Knopf><Knopf onClick={() => planBZeigen({ reiter: "last" })}>Abwesenheit spielen</Knopf></Gesten>

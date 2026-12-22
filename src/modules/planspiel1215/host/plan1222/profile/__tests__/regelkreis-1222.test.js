@@ -79,6 +79,13 @@ describe("die Schicht eines Falls im Plan", () => {
   });
 });
 
+describe("nie zu grün", () => {
+  it("0 Fälle in der Liste eines anderen heißen „nicht ganz gemessen“, nicht „im Ziel“", () => {
+    expect(mein("fahrgemeinschaft").kreis).toMatchObject({ zustand: "teils", zustandText: "nicht ganz gemessen" }); expect(mein("einsatzleiter").regelkreis.braucht.find((x) => x.id === "bed.fahrt")).toMatchObject({ zustand: "neutral", text: "kein Fall gesehen" });
+    const gut = PROFIL_REGELKREISE.fahrgemeinschaft.ziele.map((z) => ({ id: z.id, text: z.text, stand: "erreicht" })); expect(mein("fahrgemeinschaft", { ziele: gut }).kreis.zustand).toBe("gruen");
+  });
+});
+
 describe("der Empfang", () => {
   const S = (st) => ({ stand: () => ({ frage: null, karte: null, zeile: null, ich: "lnb", ...st }), frage: vi.fn() });
   it("öffnet einmal „Mein Platz“ der Anmeldung, nie über eine Wahl", () => {

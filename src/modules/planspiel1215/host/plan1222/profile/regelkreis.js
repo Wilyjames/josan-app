@@ -8,7 +8,7 @@
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { wahreOption } from "../../../../../lib/kohaerenz1216.js";
 import { OPTION_ZEILE, zielHebel } from "../../../../zwillingRegler/q1Konzept/aktoren.js";
-import { NICHT_GELESEN, GLIEDER, BEDINGUNGEN, nameVon, istZahl, stdText, zahlText, liste, txt } from "./daten.js";
+import { NICHT_GELESEN, GLIEDER, BEDINGUNGEN, nameVon, istZahl, stdText, zahlText, liste, txt, datumText } from "./daten.js";
 
 const f = Object.freeze;
 const S = (text, ...regeln) => f({ text, regeln: f(regeln) });
@@ -64,9 +64,9 @@ function brauchtVon(profil, stand, kreise) {
     const x = liste(stand && (bed ? stand.bedingungen : stand.glieder)).find((y) => (bed ? y.key === def.key : y.nr === def.nr)), m = x && x.messung;
     const da = !!m && !m.nichtGelesen && istZahl(m.ist), h = da && m.einheit && m.einheit !== "h" ? m.abstand : da ? m.abstandStunden : null;
     const basis = { id, label: def.label, profil: def.profile[0], name: nameVon(def.profile[0]) };
-    if (da && !istZahl(h) && m.soll == null) return { ...basis, zustand: "neutral", text: `${stdText(m.ist)}, ohne Soll` };
+    if (da && !istZahl(h) && m.soll == null) return { ...basis, zustand: "ok", text: `${stdText(m.ist)}, ohne Soll` };
     if (!istZahl(h)) return { ...basis, zustand: "ungelesen", text: NICHT_GELESEN };
-    if (h <= 0) return { ...basis, zustand: "ok", text: "geliefert" };
+    if (h <= 0) return bed ? { ...basis, zustand: "neutral", text: "kein Fall gesehen" } : { ...basis, zustand: "ok", text: "geliefert" };   // une condition n'est vue que par les cas de cette liste
     const wert = m.einheit && m.einheit !== "h" ? faelleText(h) : stdText(h);
     return { ...basis, zustand: x.engpass ? "blockiert" : "spaet", text: bed ? `${wert} blockiert` : `${wert} fehlen` };
   };
@@ -149,8 +149,9 @@ export function massnahmenVon({ profil, aktionen, faelle = null, stand = null, d
     const [stunden, ganz] = sids.length ? [summe(sids.map((x) => schicht.get(x))), eigene.every((x) => x.sid && istZahl(schicht.get(String(x.sid))))]
       : bekannt.length ? [summe(bekannt.map((x) => x.stunden)), bekannt.length === l.length && l.length >= roh.length] : u ? [u.stunden, true] : [null, true];
     const faelle1 = eigene.map((x) => ({ id: String(x.id), text: [x.baustelle, x.person].map(txt).filter(Boolean).join(" · ") || regelText(regel), tag: txt(x.tag || x.frist) || null, ...objektVon(x, { zelle, person }) })).sort((x, y) => !!y.geste - !!x.geste);
+    const orte = [...new Set(faelle1.map((x) => [x.text, x.tag ? datumText(x.tag) : null].filter(Boolean).join(", ")).filter((x) => !x.startsWith(regelText(regel))))];
     const direkt = faelle1.length > 0 && faelle1[0].geste, g = direkt ? { text: direkt, zeile: null } : gesteVon(profil, regel, { definition, hebel });
-    return { id: regel, regel, i, eigen: eigen.has(regel), direkt: !!direkt, text: g.text, zeile: g.zeile, fall: regelText(regel), anzahl, anzahlText: faelleText(anzahl), stunden,
+    return { id: regel, regel, i, eigen: eigen.has(regel), direkt: !!direkt, text: g.text, zeile: g.zeile, fall: regelText(regel), wo: orte.length ? `${orte.slice(0, 2).join("; ")}${orte.length > 2 ? ` und ${orte.length - 2} weitere` : ""}` : null, anzahl, anzahlText: faelleText(anzahl), stunden,
       geschaetzt: !sids.length && bekannt.some((x) => x.stundenArt === "geschaetzt" || x.geschaetzt === true),
       stundenText: stunden == null ? null : `betrifft ${ganz ? "" : "mindestens "}${stdText(stunden)}`,
       grund: stunden != null ? null : genannt.length > 0 && genannt.every((x) => !x.sid) ? "Der Fall nennt keine Schicht, darum keine Stunden." : "Für diesen Fall sind keine Stunden gelesen.", faelle: faelle1 };
@@ -173,7 +174,7 @@ export function regelkreisVon({ kreis: k, massnahmen = null, faelle = null, stan
   const abweichung = { id: "abweichung", name: "Abweichung", wert: ab ? (sperrt ? `${k.einheit === "h" ? stdText(k.abstand) : faelleText(k.abstand)} zu viel` : k.abstandText) : verfehlt ? `${verfehlt} von ${n} Zielen verfehlt` : zahl && k.abstand == null ? "ohne Soll nicht messbar" : zahl ? "keine" : gemessen === n && n ? "keine" : "erst mit dem Ist", neben: ab && k.verlust > 0 ? k.verlustText : null };
   const hebel = k.hebel.length, m = massnahmen, h = m && m.length ? m[0].stunden : null;
   const massnahme = { id: "massnahme", name: "Maßnahme", wert: m ? (m.length ? `${m.length} bereit` : dehnt ? "keine bereit" : "keine nötig") : zaehl(hebel, "Hebel", "Hebel"), neben: m ? (m.length && h ? `die erste betrifft ${stdText(h)}` : null) : "entscheidet das Profil selbst" };
-  const ist = { id: "ist", name: "Ist", wert: zahl ? `${k.ist.text}${sperrt ? ` ${einheitWort}` : ""}` : gemessen ? `${erreicht} von ${n} Zielen erreicht` : NICHT_GELESEN, neben: zahl ? [k.ist.geschaetzt ? "geschätzt" : null, k.ist.quelle, stand && stand.fenster && stand.fenster.text, k.unterwegs ? `dazu ${stdText(k.unterwegs)} unterwegs` : null].filter(Boolean).join(" · ") : gemessen && gemessen < n ? `${n - gemessen} nicht gemessen` : null, zeit: k.ist.zeit };
+  const ist = { id: "ist", name: "Ist", wert: zahl ? `${k.ist.text}${sperrt ? ` ${einheitWort}` : ""}` : gemessen ? `${erreicht} von ${n} Zielen erreicht` : NICHT_GELESEN, neben: zahl ? [k.gemessenBei ? `bei „${k.gemessenBei}“` : null, k.ist.geschaetzt ? "geschätzt" : null, k.ist.quelle, stand && stand.fenster && stand.fenster.text, k.unterwegs ? `dazu ${stdText(k.unterwegs)} unterwegs` : null].filter(Boolean).join(" · ") : gemessen && gemessen < n ? `${n - gemessen} nicht gemessen` : null, zeit: k.ist.zeit };
   const eigene = m ? m.filter((x) => x.eigen).length : 0;
   const farbe = k.bremst ? "blockiert" : "spaet";
   const haengt = !voll ? "ist" : !dehnt ? (zahl && k.abstand == null ? "soll" : null) : m ? "massnahme" : "abweichung";

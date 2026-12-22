@@ -22,6 +22,7 @@ export default function Massnahmen({ liste, darf }) {
     const weg = fenster ? <Knopf key="w" art={m.direkt ? "neben" : "haupt"} onClick={() => zuSchirm(m.ziel, "")}>Fenster öffnen</Knopf> : null;
     return <li key={m.id} data-aktion={m.regel}>
       <strong>{m.text}</strong><span className="p22k-neben">{m.fall} · {m.anzahlText}{m.stundenText ? ` · ${m.stundenText}${m.geschaetzt ? " (geschätzt)" : ""}` : ""}</span>
+      {m.wo ? <span className="p22k-neben">{m.wo}</span> : null}
       {m.grund && !einmal ? <span className="p22k-neben">{m.grund}</span> : null}
       <Gesten>{m.direkt ? [tun, weg] : [weg, tun]}</Gesten>
       {offen ? <div className="p22k-hand"><Tun m={m} /></div> : null}

@@ -3,7 +3,7 @@ import { PROFILE, haeltVon } from "./daten.js";
 import { modellFuer } from "./quellen1222.js";
 import { spielStand } from "./spiel.js";
 
-const ZUSTAND = { gruen: "gut", orange: "achtung", rot: "rot", nicht_gelesen: null };
+const ZUSTAND = { gruen: "gut", teils: null, orange: "achtung", rot: "rot", nicht_gelesen: null };
 /** Les 15 points « prof.<key> », leurs liens vers ce qu'ils tiennent, et le passage des lignes d'un absent. PUR (lit k). */
 export function modell(k) {
   const s = spielStand(), m = modellFuer(k, s.spiel, s.funktionen), an = (p) => `prof.${p}`;
