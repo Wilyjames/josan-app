@@ -1,11 +1,11 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 04:32 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 04:45 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS (P1/P2 réparés dans l'app réelle) — 04:32 UTC.
+EN COURS (fixes P1/P2 dans l'app réelle : bancs voisins) — 04:45 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -15,7 +15,7 @@ EN COURS (P1/P2 réparés dans l'app réelle) — 04:32 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Capture Chromium : 2 défauts trouvés dans l'app montée. (a) Machbarkeit « KW nicht geladen » : bug P2 (monday toISOString) — corrigé, commit 2fe98057ee sur c2/fix-machbarkeit-montag-1222 (base h85), vérifié dans Chromium. (b) Wenn? « kann nicht rechnen » pour tous : moteur Szenarien « segment ungültig » (affectations de la semaine d'avant sans besoin) — fix derrière fix:szenarien_ausfall_fenster_1222 (AUS), banc 6/6 UTC+Berlin, vérification Chromium en cours.
+Branche c2/planspiel-wenn-mb-fix-1222 @ 86877845bb (base h85, poussée) : (a) Machbarkeit monday Berlin (2fe98057ee, sans clé) ; (b) fix:szenarien_ausfall_fenster_1222 AUS (86877845bb). Les deux vérifiés dans Chromium (script scratchpad/cap/p1p2-cap.mjs). Véhicules : pas de défaut (le monde de banc n'a pas de Fuhrpark ; avec un véhicule inventé, il est listé et calculé). Voisins h85 vs branche UTC+Berlin en cours (scratchpad/fx.sh → fx.log), puis lot_fini, PRÊT, COORD2.
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
