@@ -18,7 +18,7 @@ import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
-import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { vorParcours, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -161,6 +161,12 @@ describe("concept 10.5 · ④ gardes", () => {
     let M;
     try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
     const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
+    // 22.12 (réunion de h94, C4-PLAN-SOFORT) : App.jsx SANS les compléments des listes fermées, mot pour mot — ceux des onglets, de « Übernehmen »
+    // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
+    // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
+    const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
+      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t) : t, A); };
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
@@ -169,7 +175,7 @@ describe("concept 10.5 · ④ gardes", () => {
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return git("diff", "--name-only", x[0], c, "--", "src/modules/ma-design/MaHeute.jsx").trim() === ""
-        && ohneReiterEmoji(git("show", `${c}:${A}`), A) === ohneReiterEmoji(git("show", `${x[0]}:${A}`), A) && git("show", `${c}:${A}`) !== git("show", `${x[0]}:${A}`); } catch { return false; } };
+        && ohneBekannt(c) === ohneBekannt(x[0]) && git("show", `${c}:${A}`) !== git("show", `${x[0]}:${A}`); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
@@ -189,10 +195,13 @@ describe("concept 10.5 · ④ gardes", () => {
         try { ausgabe = git("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1]); } catch (e) { if (e.status !== 1 || !e.stdout) throw new Error(`NON PROUVÉ : merge-tree de la fusion ${c} n'a pas répondu (${e.status})`); ausgabe = e.stdout.toString("utf8"); konflikt = true; }
         const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
         const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
+        // un conflit résolu à la main n'est attribuable que si App.jsx, sans les compléments connus, est le MÊME texte que chez les DEUX parents
+        const nurBekannte = () => { try { return konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => ohneBekannt(e) === ohneBekannt(c)); } catch { return false; } };
+        if (konfl.length && nurBekannte()) continue;
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }
-  });
+  }, 240000);   // 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure
 });

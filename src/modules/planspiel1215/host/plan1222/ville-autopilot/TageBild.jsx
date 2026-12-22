@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../../i18n.js";
 import { mehrzahl } from "../motor/_form.js";
 
-export const ARTEN = Object.freeze([{ k: "getan", name: "ausgeführt" }, { k: "korrigiert", name: "von Menschen korrigiert" }, { k: "fehler", name: "nicht gelungen" }]);
-export const tagText = (t) => `${t.text}: ${ARTEN.map((a) => `${t[a.k]} ${a.name}`).join(", ")}`;
+const ARTEN = Object.freeze([{ k: "getan", name: "ausgeführt" }, { k: "korrigiert", name: "von Menschen korrigiert" }, { k: "fehler", name: "nicht gelungen" }]);
+const tagText = (t) => `${t.text}: ${ARTEN.map((a) => `${t[a.k]} ${a.name}`).join(", ")}`;
 
 export function TageBild({ tage, teil = false, tag, onTag }) {
   const [zeig, setZeig] = useState(null), roll = useRef(null);

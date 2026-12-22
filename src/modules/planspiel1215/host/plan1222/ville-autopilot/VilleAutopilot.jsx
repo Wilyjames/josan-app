@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { tt } from "../../../../../i18n.js";
 import Ansicht1222 from "../../../lesen/innen/modell1222/bild/Ansicht.jsx";
 import { MOTOR_SPEICHER } from "../motor/speicher.js";
-import { namenDarf } from "../motor/MotorOrt.jsx";
+import { namenDarf } from "../motor/namenDarf.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 import { bereichStand } from "./wache.js";
 import { autopilotModell } from "./modell.js";
@@ -49,14 +49,14 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   useEffect(() => { setAlt(istAlt(gelesen.am, uhr())); if (gelesen.am == null) return undefined; const t = setTimeout(() => setAlt(true), Math.max(0, gelesen.am + ALT_MS - uhr())); const wach = () => setAlt(istAlt(gelesen.am, uhr())); document.addEventListener("visibilitychange", wach); return () => { clearTimeout(t); document.removeEventListener("visibilitychange", wach); }; }, [gelesen, uhr]);
   const m = useMemo(() => { const q = motor && speicher.quellen(); return q ? autopilotModell({ ...q, ...(dazu || {}) }, { jetzt: Math.max(motor.jetzt, alt ? uhr() : 0), ort, tag, gelesenAm: gelesen.am }) : null; }, [motor, speicher, dazu, ort, tag, alt, uhr, gelesen]);
   const strasse = useMemo(() => { const q = motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [motor, speicher, dazu, start, haus]);
-  const treppe = useMemo(() => { const q = motor && speicher.quellen(); return q ? treppeModell(q.autonomie, { bereich: ort.bereich }) : null; }, [motor, speicher, ort]);
+  const treppe = useMemo(() => { const q = motor && speicher.quellen(); return q ? treppeModell(q.autonomie, { bereich: ort.bereich, q: { ...q, ...(dazu || {}) }, jetzt: motor.jetzt }) : null; }, [motor, speicher, ort, dazu]);
   const innen = useMemo(() => (m ? { modell1222: m.haus } : null), [m]);
   const neu = () => { speicher.neu(); setMal((n) => n + 1); };
-  const stelle = async ({ id, titel, von, nach, grund, zurueck = false }) => {
+  const stelle = async ({ id, titel, von, nach, eigen = true, grund, zurueck = false }) => {   // eigen false : avant, l'action suivait son Bereich ; « Rückgängig » le rend
     if (laeuft) return; setLaeuft(true); setMeldung(null);
     let r; try { r = await setzen({ id, stufe: nach, grund }, { profil, darf: m.aufstieg.darf }); } catch { r = { ok: false, text: "Nicht gespeichert. Bitte erneut versuchen." }; }
     if (!lebt.current) return; setLaeuft(false);
-    if (r.ok) { setMeldung({ text: `${titel}: Stufe ${von} → ${nach} gespeichert.`, zurueck: zurueck ? null : { id, titel, von: nach, nach: von } }); neu(); } else setMeldung({ fehler: true, text: `${titel}: ${r.text}` });
+    if (r.ok) { setMeldung({ text: nach === null ? `${titel}: folgt wieder dem Bereich${r.stufe == null ? "" : `, Stufe ${r.stufe}`}.` : `${titel}: Stufe ${von} → ${nach} gespeichert.`, zurueck: zurueck ? null : { id, titel, von: nach, nach: eigen ? von : null } }); neu(); } else setMeldung({ fehler: true, text: `${titel}: ${r.text}` });
   };
   const halte = async (bereich, stufe) => {
     if (laeuft || !m.wache.darf) return; setLaeuft(true); setMeldung(null); const name = SELBST_BEREICHE[bereich], vorher = (bereichStand(dazu && dazu.seite, bereich) || {}).eigene ?? null;
@@ -67,7 +67,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   const ficheZusatz = (F) => {
     const x = F.aufstieg; if (!x || (x.art !== "hoch" && x.art !== "runter")) return null;
     if (!m.aufstieg.darf) return <p className="el-wer">{tt("Die Stufe stellt nur die Geschäftsführung ein.")}</p>;
-    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
+    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, eigen: x.gesetzt, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
   };
   return (
     <section className="va" aria-label={ort.titel} data-ort={ort.ort} data-anker="planspiel.ville-autopilot-1222">
@@ -78,7 +78,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
         <Durchgang l={m.lauf} onNeu={neu} />
         <div aria-live="polite">{meldung ? <p className="va-meldung" data-fehler={meldung.fehler ? "" : undefined}><span>{meldung.text}</span>
           {meldung.zurueck ? <button type="button" className="va-knopf" data-geste="autopilot-zurueck" disabled={laeuft} onClick={() => stelle({ ...meldung.zurueck, grund: "Rückgängig", zurueck: true })}>{tt("Rückgängig")}</button> : null}{meldung.halt ? <button type="button" className="va-knopf" data-geste="autopilot-halt-zurueck" disabled={laeuft} onClick={() => halte(meldung.halt.bereich, meldung.halt.stufe)}>{tt("Rückgängig")}</button> : null}</p> : null}</div>
-        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} />
+        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} onWeiter={(x) => stelle({ ...x, grund: "Fehler geklärt", zurueck: true })} />
         <Zahlen key={`z:${ort.ort}`} m={m.zahlen} />
         <Gerade key={`g:${ort.ort}`} m={m.gerade} />
         {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}
