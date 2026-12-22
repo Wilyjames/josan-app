@@ -19,6 +19,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { berlinTeile } from "../../../lib/dates.js";
 import { planspielPraeferenzenAn, praeferenzenModell } from "./praeferenzen1221.js";   // L14 P-V2-PRAEFERENZEN 1221 (clé planspiel:v2_praeferenzen_1221 AUS : rien)
+import { mitGrund } from "./ressourceGrund1222.js";
 
 export const QUARTIERE_TEAM_SCHALTER = "planspiel:v2_quartiere_team_1221";
 export function quartiereTeamAn(an = schalterAn) {
@@ -139,7 +140,7 @@ export function ressourcenModell(lauf, { rechte = null } = {}) {
       const d = v && v.domaene ? v.domaene[R.k] : null;
       if (!d) return { k: R.k, wort: R.wort, text: NG };
       for (const gr of liste(d.gruende)) if (DOPPELT[gr.code]) doppelt.push({ schicht: titel, wort: R.wort, text: DOPPELT[gr.code] });
-      return { k: R.k, wort: R.wort, zustand: d.zustand, text: ZUSTAND_WORT[d.zustand] || NG };
+      return mitGrund({ k: R.k, wort: R.wort, zustand: d.zustand, text: ZUSTAND_WORT[d.zustand] || NG }, d);   // AU-6.18 : planspiel:ressource_grund_1222 (AUS : le même champ)
     });
     const b = e.segment ? berlinMinute(e.segment.von) : null;
     zeilen.push({ id: txt(e.engagementId), titel, tag: b ? b.tag : "", felder });
