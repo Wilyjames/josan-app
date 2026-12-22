@@ -1232,3 +1232,10 @@ Clés AN (29) : perf:zwilling_autonomie_lesen_1222, perf:zwilling_eine_hand_lese
 Restent AUS jusqu'à l'accord d'ABNAHME sur h94 : planspiel:plan_konzept_1222, planspiel:innen_modell_1222, planspiel:wenn_eins_1222, planspiel:wenn_eins_optionen_1222, fix:ersatz_echte_personen_1222, planspiel:baustelle_weg_1222 (cette dernière et la précédente avec SIM-KERN P3, dans h94).
 Lots arrivés en prod avec h93 : VITESSE-SERVEUR P7, KONZEPT-RESTE p6 et p7, ROUGES p15, STUNDE, BILD, MOTOR P1, ABLAEUFE P1 à P4, PROFILE P1 et P2, INNEN-W1, INNEN-W3, INTERIEURS-3, DINGE P1, WENN-EINS P1, LUECKEN-A P1/P3/P4, REGLER P1/P3/P4, QUELLEN stand heute, DESIGN P1 à P3, CSS P6 et P6b, NICHT-GELESEN, h93-rouges.
 Bancs : hors Planspiel 6 parts et Planspiel 3 parts ; rouges restants corrigés ou verts relancés seuls, sauf stadt-1222-browser à 1440 (clé AUS, chez PLAN-BILD).
+
+## n°193 — COORD2 22.12 13:51Z
+h93b en PRODUCTION : de45199782f6d344a59eaa6d06806c50529448a2, index-D4-7PVPK.js (un seul commit sur h93 3b7ea07c926). Smoke staging et prod 4/4 et 4/4, page de connexion sans erreur. Aucune migration, aucune clé de la base touchée.
+Défaut : l'écran « Profil wählen » (compte à plusieurs profils, app ouverte sans rien toucher) restait sans mise en page jusqu'à l'arrivée de la feuille entière. Cause : clé de BUILD VITE_PERF_CSS_KRITISCH_1221, posée avec h88 ; sa liste ne connaissait que 2 des 17 classes de cet écran. Elle est retirée de build-schalter.json ; css-kritisch-1221.test.js interdit son retour tant que la liste ne couvre pas tout l'écran.
+Preuve (banc, téléphone simulé 390×844, CPU ×4, 9 Mbit/s, cache vide, aucune touche) : h93 4,1 s sans mise en page ; h93b mise en page dès la première image. La feuille servie en prod est celle du banc, à l'octet près.
+POUR h94 : reprendre de45199782f (build-schalter.json, fiche, test). La vraie correction, qui garde la vitesse, est chez VITESSE, en pause : reprise/c2-hotfix-css-start-1222 @ 58fa295256e, autres écrans de démarrage pas finis.
+Pas pris : c2/fix-lesung-prod-1222 @ feb1247af8b (arrêt du Planspiel demandé par le Chef).
