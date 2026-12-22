@@ -4,9 +4,9 @@
 @keyframes pab-da{from{opacity:0}}
 .pab-wurzel.pab-wurzel{
 .pab-kopf,.pab-strecken,.pab-plan,.pab-fiche{color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.45;min-width:0}
-:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(h2,h3,h4,p,ul,ol){margin:0;padding:0}
-:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(ul,ol){list-style:none}
-:is(.pab-strecken,.pab-plan,.pab-fiche) :is(h2,h3,h4){color:var(--psd-tinte);text-wrap:balance}
+:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche,.pab-folgen) :is(h2,h3,h4,p,ul,ol){margin:0;padding:0}
+:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche,.pab-folgen) :is(ul,ol){list-style:none}
+:is(.pab-strecken,.pab-plan,.pab-fiche,.pab-folgen) :is(h2,h3,h4){color:var(--psd-tinte);text-wrap:balance}
 
 .pab-kopf-zeile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--psd-linie)}
 .pab-kopf-zeile>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--psd-a3);align-content:start;min-height:var(--psd-ziel);padding:var(--psd-a3) var(--psd-a4);border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
@@ -71,7 +71,7 @@
 .pab-zuege{position:absolute;inset-inline-start:calc(50% + .375rem);top:calc(50% - 2.5rem);display:flex}
 .pab-station>b{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--psd-grund);border:1px solid var(--psd-text);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-variant-numeric:tabular-nums}
 .pab-zug{display:grid;place-items:center;width:var(--psd-ziel);height:var(--psd-ziel);margin-inline-end:-1.5rem;padding:0;border:0;background:none;cursor:pointer}
-.pab-schritte{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 var(--psd-a5);margin-top:var(--psd-a5)!important}
+.pab-schritte{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 var(--psd-a5);margin-top:var(--psd-a5)!important}
 .pab-schritte>li{padding:var(--psd-a4) 0;border-top:1px solid var(--psd-linie)}
 .pab-schritte h4{margin-bottom:var(--psd-a2)!important;font-size:var(--psd-t-text)}
 .pab-schritte .psd-werte{grid-template-columns:7rem minmax(0,1fr);gap:var(--psd-a1) var(--psd-a3);font-size:var(--psd-t-neben)}
@@ -80,6 +80,22 @@
 .pab-verbindungen li{display:flex;flex-wrap:wrap;gap:0 var(--psd-a2);align-items:center;padding:var(--psd-a1) 0}
 :is(.pab-verbindungen,.pab-ketten) small{color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:400}
 .pab-verweis{min-height:var(--psd-ziel);padding:0;border:0;background:none;color:var(--psd-wahl);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.pab-folgen{color:var(--psd-text)}
+.pab-folgen .pab-name>.psd-zeichen{margin-inline-end:var(--psd-a1)}
+.pab-fiche .pab-weg{padding-inline-start:1.5rem}
+.pab-weg>li{position:relative;padding-bottom:var(--psd-a4)}
+.pab-weg>li>span{display:block;color:var(--psd-leise);font-size:var(--psd-t-neben)}
+.pab-weg>li::before{content:"";position:absolute;inset-inline-start:-1.375rem;top:.35em;width:.75rem;height:.75rem;border-radius:50%;box-sizing:border-box;border:1px solid var(--psd-text);background:var(--psd-grund);z-index:1}
+.pab-weg>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:-1.0625rem;top:.6em;height:100%;width:.125rem;background:var(--psd-rand)}
+.pab-weg>li[data-art="quelle"]::before{background:var(--psd-blockiert);border-color:var(--psd-blockiert)}
+.pab-weg>li[data-art="ende"]::before{border-radius:0}
+.pab-weg>li>ul{padding-top:var(--psd-a1)}
+.pab-suche{width:100%;min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-klein);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
+.pab-heute{padding-top:var(--psd-a3)}
+:is(.pab-heute,.pab-weg) small{color:var(--psd-leise);font-size:var(--psd-t-neben)}
+.pab-kurz{margin-top:var(--psd-a4)!important}
+.pab-kurz>li{padding:var(--psd-a2) 0;border-top:1px solid var(--psd-linie)}
+.pab-kurz>li>span{display:block;color:var(--psd-leise);font-size:var(--psd-t-neben)}
 .pab-ketten>li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--psd-a2) var(--psd-a5);padding:var(--psd-a4) 0;border-bottom:1px solid var(--psd-linie)}
 .pab-ketten ol{display:flex;flex-wrap:wrap;gap:var(--psd-a2) 0}
 .pab-ketten ol>li{position:relative;max-width:17rem;padding-inline-end:2rem}

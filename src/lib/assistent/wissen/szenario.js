@@ -19,7 +19,7 @@
 // ============================================================
 import { normalisieren } from "../lesehilfe.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
-import { berlinTag, dayDate, isoDay } from "../../dates.js";
+import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js";
 import { GLIEDER, BEDINGUNGEN, ketteSumme, wochenMessen } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { vollHandelnAn, darfAuftrag } from "./vollHandeln.js";
@@ -94,6 +94,7 @@ export function darfSzenario(kontext) {
 const heuteVon = (welt) => berlinTag((welt && welt.jetzt) || new Date()) || isoDay(new Date());
 const montagIso = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 function fenster(weeks, heute) {
+  if (einFensterAn()) return wochenEinFenster(liste(weeks), heute);   // PLAN 1222 (fix:ein_fenster_1222) : la fenêtre de tous les écrans
   const mo = montagVon(heute);
   const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
   const von = vor.toISOString().slice(0, 10);

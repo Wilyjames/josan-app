@@ -10,6 +10,7 @@ import { handAn } from "./fenster.js";
 import { echtePorten } from "./porten.js";
 import { isoVon, txt } from "./form.js";
 import { handStilSetzen } from "./stil.js";
+import { villeFristenAn } from "../ville-fristen/schalter.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la fiche d'avant)
 
 const ZEIGEN = 8;
 function Auswahl({ feld, werte, wert, onWahl, porten }) {
@@ -56,15 +57,17 @@ export default function HandGesten({ objekt, onFertig = null, porten: gegeben = 
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const sig = JSON.stringify(objekt || null), gesten = useMemo(() => handFuer(objekt), [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [offen, setOffen] = useState(null), [wahl, setWahl] = useState({}), [aktionen, setAktionen] = useState(null), [melden, setMelden] = useState(""), kopf = useRef(null);
-  useEffect(() => { handStilSetzen(); setOffen(null); setAktionen(null); }, [sig]);
+  // une relecture change l'objet (le véhicule a un autre conducteur) : la carte ouverte garde son résultat et « Rückgängig » ; un AUTRE objet la ferme
+  const wer = villeFristenAn() && objekt ? `${objekt.typ}|${objekt.id}` : sig, [name, setName] = useState("");
+  useEffect(() => { handStilSetzen(); setOffen(null); setAktionen(null); }, [wer]);
   useEffect(() => { if (offen && kopf.current) kopf.current.focus(); }, [offen]);
+  const zu = () => { setOffen(null); setAktionen(null); };
+  if (an() && aktionen) return <div data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
   if (!an() || !gesten.length) return null;
   const g = gesten.find((x) => x.id === offen) || null;
-  const starten = (geste, w) => setAktionen([{ id: "geste", art: geste.art, objekt: { typ: objekt.typ, id: objekt.id }, werte: w }]);
+  const starten = (geste, w) => { setName(geste.name); setAktionen([{ id: "geste", art: geste.art, objekt: { typ: objekt.typ, id: objekt.id }, werte: w }]); };
   const auf = (geste) => { setMelden(""); setWahl(Object.fromEntries(geste.felder.filter((f) => f.vorgabe).map((f) => [f.k, { id: f.vorgabe }]))); setOffen(geste.id); if (geste.felder.length) setAktionen(null); else starten(geste, geste.werte); };
-  const zu = () => { setOffen(null); setAktionen(null); };
   if (!g) return <div data-hand-gesten={objekt.typ}><Gesten>{gesten.map((x) => <Knopf key={x.id} onClick={() => auf(x)} data-hand-geste={x.id}>{x.name}</Knopf>)}</Gesten></div>;
-  if (aktionen) return <div data-hand-gesten={objekt.typ}><HandUebernehmen eingebettet titel={g.name} aktionen={aktionen} porten={porten} onFertig={onFertig} onZu={zu} /></div>;
   const { werte, fehlt } = werteAus(g, wahl);
   const weiter = (e) => { e.preventDefault(); if (fehlt) setMelden(`Bitte noch angeben: ${fehlt}.`); else starten(g, werte); };
   return (

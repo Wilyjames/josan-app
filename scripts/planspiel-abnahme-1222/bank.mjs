@@ -87,12 +87,12 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
-    const k = { ...welt0, ...kartelesen(karte) }; for (const x of mehr) k[x] = "an"; for (const x of weg) delete k[x];
+    const k = { ...welt0, ...kartelesen(karte), verlauf: "tables" };   /* valeur de la prod, confirmée par COORD2 le 22.12. */ for (const x of mehr) k[x] = "an"; for (const x of weg) delete k[x];
     await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); return Object.keys(k).length;
   };
   log(`carte : ${await kartePosen()} clés (+${an.join(", ") || "—"})`);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
   async function sitzung({ drole = "chefin", kontoId = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
@@ -102,11 +102,16 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
     const s = { drole, konto, rest, page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
-    let offen = 0, letzte = performance.now();
-    s.kanaele = [];   // les canaux ouverts : [{ topic, jr, arr, ws, binds }] — socle.mjs y pousse les changements de la base (temps réel)
+    s.kanaele = [];   // les mêmes canaux, pour socle.mjs (c2-montag-1222) qui y pousse les changements de la base selon les droits du compte
+    let offen = 0, letzte = performance.now(); const kanaele = new Map();
+    /** La sonnette du serveur : « la clé K a changé » (table app_state_signal), sans la valeur, comme en vrai. → nombre de canaux joints. */
+    s.klingel = (key) => { let n = 0; for (const [topic, k] of kanaele) k.pg.forEach((c, i) => { if (c.table !== "app_state_signal") return; n += 1;
+      const payload = { ids: [i + 1], data: { schema: "public", table: c.table, type: "UPDATE", commit_timestamp: new Date().toISOString(), columns: [{ name: "key", type: "text" }], record: { key }, old_record: { key }, errors: null } };
+      k.ws.send(JSON.stringify(k.arr ? [k.jr, null, topic, "postgres_changes", payload] : { join_ref: k.jr, ref: null, topic, event: "postgres_changes", payload })); }); return n; };
     await ctx.routeWebSocket(/.*/, (ws) => ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
       const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
       const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+      if (event === "phx_join") kanaele.set(topic, { ws, arr, jr, pg: (payload && payload.config && payload.config.postgres_changes) || [] });
       if (event === "phx_join") s.kanaele.push({ topic, jr, arr, ws, binds: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
       if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
       else if (["heartbeat", "access_token", "phx_leave"].includes(event)) antwort({}); }));

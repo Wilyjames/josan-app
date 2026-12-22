@@ -99,7 +99,7 @@ ${R} .pl-zeitleiste .zqz-woche{flex-wrap:nowrap;white-space:nowrap}
 ${R} .pl-titel{padding:0 .375rem}
 ${R} .pl-werk .pl-wk.quartiere{padding:0 var(--psd-a2)}
 ${R} .pl-zeitleiste .zqz-woche b{font-size:var(--psd-t-klein)}
-${R} .pl-zeitleiste .zqz-woche small{font-size:.75rem}
+${R} .pl-zeitleiste .zqz-woche small{font-size:var(--fs-sm,.8125rem)}
 ${R} .ps-seit .ps-seit-kopf{font-size:var(--psd-t-klein)}
 }
 

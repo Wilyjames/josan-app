@@ -23,6 +23,9 @@ const ERLAUBT = new Set([
   "src/modules/dokumentation/repository.js",
   "src/lib/erfahrung/lesen.js",
   "src/components/RichtigstellungMarke.jsx",
+  // 22.12.2026 (C2-KONZEPT-RESTE, 052ca90d2f9, clé concept:v2_nachtabfahrt_echt_1222 AUS) : la leçon des départs de nuit. Lue à la
+  // demande seulement : l'écran « Ergebniskontrolle » ouvert et la clé AN ; module chargé par import() — prouvé par ③.
+  "src/lib/v2Nachtfahrten1222.js",
 ]);
 
 function dateien(dir, out = []) {
@@ -47,5 +50,14 @@ describe("R3.5 · l'archive du journal, seulement à la demande", () => {
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).not.toMatch(LESER);
     expect(APP).not.toMatch(/eventlog_archiv_tag_/);
+  });
+
+  it("③ v2Nachtfahrten1222.js : jamais importé d'avance, un seul point d'appel, derrière sa clé", () => {
+    const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+    const alle = dateien(path.join(process.cwd(), "src")).map((f) => path.relative(process.cwd(), f).split(path.sep).join("/"));
+    expect(alle.filter((f) => /(?:from\s*|import\s*\(?\s*)["'][^"']*v2Nachtfahrten1222/.test(lies(f)))).toEqual(["src/lib/v2Zufuhr.js"]);
+    expect(lies("src/lib/v2Zufuhr.js")).toContain('export const v2NachtfahrtenLaden = () => import("./v2Nachtfahrten1222.js")');
+    expect(alle.filter((f) => /\bv2NachtfahrtenLaden\s*\(/.test(lies(f)))).toEqual(["src/modules/v2/ansicht/ergebnis/echt.js"]);
+    expect(lies("src/modules/v2/ansicht/ergebnis/echt.js")).toMatch(/v2NachtabfahrtEchtAn\(\)[^\n]*fahrtenLesen\(/);
   });
 });

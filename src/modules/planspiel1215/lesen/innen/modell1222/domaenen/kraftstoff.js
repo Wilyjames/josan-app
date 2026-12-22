@@ -22,13 +22,14 @@ export const FRAGE = "Wer wartet auf Tankgeld, und wo fehlt der Beleg?";
 const ALLES = "Tankanfragen und Belege";
 export const PLAN = Object.freeze({
   raeume: [
-    raum("angefragt", "Angefragt", "schalter", "Anfrageschalter", "Keine Anfrage wartet auf eine Entscheidung.", ALLES),
-    raum("freigegeben", "Geld freigegeben, Fahrt steht an", "tresor", "Kasse", "Keine freigegebene Fahrt steht an.", ALLES),
-    raum("beleg", "Tankbeleg fehlt", "postfach", "Belegkasten", "Kein Tankbeleg fehlt.", ALLES),
-    raum("pruefung", "Tankbeleg zu prüfen", "schreibtisch", "Prüftisch", "Kein Tankbeleg wartet auf die Prüfung.", ALLES),
-    raum("rueckzahlung", "Rückzahlung offen", "tresor", "Rückzahlungskasse", "Keine Rückzahlung ist offen.", ALLES),
-    raum("fertig", "Abgeschlossen", "regal", "Belegordner", "Diese Woche ist noch keine Anfrage abgeschlossen.", ALLES),
+    raum("angefragt", "Angefragt", "schalter", "Anfrageschalter", "Hier wird entschieden, wer Tankgeld bekommt.", "Keine Anfrage wartet auf eine Entscheidung.", ALLES),
+    raum("freigegeben", "Geld freigegeben, Fahrt steht an", "tresor", "Kasse", "Hier liegt das freigegebene Geld bis zur Fahrt.", "Keine freigegebene Fahrt steht an.", ALLES),
+    raum("beleg", "Tankbeleg fehlt", "postfach", "Belegkasten", "Hier wird auf den Tankbeleg gewartet.", "Kein Tankbeleg fehlt.", ALLES),
+    raum("pruefung", "Tankbeleg zu prüfen", "schreibtisch", "Prüftisch", "Hier wird jeder Tankbeleg geprüft.", "Kein Tankbeleg wartet auf die Prüfung.", ALLES),
+    raum("rueckzahlung", "Rückzahlung offen", "tresor", "Rückzahlungskasse", "Hier kommt Geld zurück, für das es keinen Beleg gibt.", "Keine Rückzahlung ist offen.", ALLES),
+    raum("fertig", "Abgeschlossen", "regal", "Belegordner", "Hier liegen die abgeschlossenen Anfragen.", "Diese Woche ist noch keine Anfrage abgeschlossen.", ALLES),
   ],
+  kurz: { angefragt: "Noch nicht entschieden", beleg: "Tankbeleg fehlt", pruefung: "Noch nicht geprüft", rueckzahlung: "Geld noch nicht zurück" },
   tuer: { pruefung: "fertig" }, zurueck: [["pruefung", "beleg", "Bei Ablehnung: neuer Beleg"]],
   eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "finanzen", name: "Finanzen" },
   ablauf: [[/rueckforderung/, "rueckzahlung"], [/pruefung|papierkorb|postfach|ln_tankbeleg/, "pruefung"], [/beleg/, "beleg"], [/lexoffice|auswertung/, "fertig"], [/./, "angefragt"]],
@@ -136,6 +137,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bed("einmalig", doppelt.length ? "Zweite Anfrage für dieselbe Schicht" : "Nur eine Anfrage für die Schicht", schicht ? !doppelt.length : null),
         bed("entschieden", st === "abgelehnt" ? "Abgelehnt" : frei ? "Freigegeben" : "Noch nicht entschieden", st === "abgelehnt" ? null : frei),
         frei && bed("beleg", stufe === "freigegeben" ? "Beleg erst nach der Fahrt nötig" : gezahlt === 0 ? "Kein Beleg nötig" : verloren ? "Beleg verloren" : bst === "fehlt" || bst === "abgelehnt" ? "Beleg fehlt" : "Beleg liegt vor", stufe === "freigegeben" || gezahlt === 0 || verloren ? null : !(bst === "fehlt" || bst === "abgelehnt")),
+        frei && b && !["fehlt", "abgelehnt"].includes(bst) && bed("zugeordnet", schicht ? `Beleg zugeordnet: Fahrt am ${datumDe(schicht)}` : "Beleg zugeordnet: diese Anfrage", "ok"),
         frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
       ],
       geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",
@@ -155,5 +157,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenKraftstoff(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

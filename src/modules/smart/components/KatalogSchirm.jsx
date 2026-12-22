@@ -31,7 +31,7 @@
 //  tant qu'il ne donne pas la porte, le catalogue est une LISTE et le dit par
 //  sa forme, jamais un bouton qui ne ferait rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { startFrageNehmen } from "../../assistent/startFrage.js";   // T9 (planspiel:karte_josan_frage_1222) : la phrase qu'un autre écran a déposée
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
@@ -53,6 +53,8 @@ const passt = (satz, suche) => {
 export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   const [suche, setSuche] = useState("");
   const [zeigeGesperrt, setZeigeGesperrt] = useState(true);
+  // Une phrase déposée par la carte du Planspiel passe par la même porte qu'une phrase touchée ici ; rien de déposé : rien.
+  useEffect(() => { const t = typeof onFrage === "function" ? startFrageNehmen() : ""; if (t) onFrage(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const { erlaubt, gesperrt } = useMemo(() => katalogFuer(profil), [profil]);
 

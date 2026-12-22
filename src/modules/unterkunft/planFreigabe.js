@@ -20,7 +20,7 @@
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js"; import { datumDe } from "./logic.js";
-import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen, suchLinks, suchFiche, aufenthaltDaten } from "./entscheidung.js";
+import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageAnzahl, suchLinks, suchFiche, aufenthaltDaten } from "./entscheidung.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
@@ -71,7 +71,7 @@ export function naechteDesDossiers(e) {
   const von = clean(d.von).slice(0, 10);
   const bis = clean(d.bis).slice(0, 10);
   if (!von || !bis) return null;
-  return naechteRechnen({ tage: tageZwischen(von, bis).length,
+  return naechteRechnen({ tage: tageAnzahl(von, bis),
     nachtSchicht: d.nachtSchicht === true, anreiseVorabend: anreiseVorabendNoetig(d) }).naechte;
 }
 
@@ -85,7 +85,7 @@ export function anreiseVorabendNoetig(e) {
   if (d.nachtSchicht === true) return false;
   const von = clean(d.von).slice(0, 10), bis = clean(d.bis).slice(0, 10);
   if (!von || !bis) return false;
-  return naechteRechnen({ tage: tageZwischen(von, bis).length, nachtSchicht: false }).naechte === 0;
+  return naechteRechnen({ tage: tageAnzahl(von, bis), nachtSchicht: false }).naechte === 0;
 }
 
 const zeitraum = (e) => {

@@ -5,8 +5,9 @@
 // ============================================================
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
+import { villeFristenAn } from "../ville-fristen/schalter.js";   // VILLE-FRISTEN 22.12 : la main sert aussi la ville d'aujourd'hui (planspiel:ville_fristen_1222 ; AUS : la porte d'avant)
 
-export function handAn(an = schalterAn) { try { return an(PLAN_KONZEPT_SCHALTER) === true; } catch { return false; } }
+export function handAn(an = schalterAn) { try { return an(PLAN_KONZEPT_SCHALTER) === true || villeFristenAn(an); } catch { return false; } }
 
 let FENSTER = null;
 /** Rend null (utilisable tel quel dans du JSX). */

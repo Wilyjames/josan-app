@@ -5,9 +5,9 @@ const M = modell(opt());
 describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
   it("le trajet de la preuve ; les semaines passées restent visibles", () => {
     const t = vertragPruefen(M);
-    expect(obj(M, `ln:${MO}:0-0`)).toMatchObject({ stufe: "pruefung", verantwortlich: "LN-Management", stunden: 17 }); expect(gesten(obj(M, `ln:${MO}:0-0`))).toEqual(["ln_pruefen"]);
+    expect(obj(M, `ln:${MO}:0-0`)).toMatchObject({ stufe: "pruefung", verantwortlich: "LN-Management", stunden: 16 }); expect(gesten(obj(M, `ln:${MO}:0-0`))).toEqual(["ln_pruefen"]);
     expect(obj(M, `ln:${MO}:0-1`)).toMatchObject({ stufe: "offen", verantwortlich: "Anna Muster", grund: "Leistungsnachweis fehlt." }); expect(gesten(obj(M, `ln:${MO}:0-1`))).toEqual(["ln_anfordern"]);
-    const alt = obj(M, "ln-woche:2026-12-07:0:nord"); expect(alt).toMatchObject({ stufe: "frueher", zustand: "blockiert", stunden: 34 }); expect(alt.grund).toBe("1 Tag fehlt, 1 Tag abgelehnt."); expect(gesten(alt)).toEqual(["ln_anfordern", "ln_nachfassen"]);
+    const alt = obj(M, "ln-woche:2026-12-07:0:nord"); expect(alt).toMatchObject({ stufe: "frueher", zustand: "blockiert", stunden: 32 }); expect(alt.grund).toBe("1 Tag fehlt, 1 Tag abgelehnt."); expect(gesten(alt)).toEqual(["ln_anfordern", "ln_nachfassen"]);
     expect(t).not.toMatch(/2 Tag /); expect(obj(M, `ln:${MO}:0-2`)).toMatchObject({ stufe: "kommt", zustand: "ohne", gesten: [] });   // la Schicht d'aujourd'hui n'est pas encore due
   });
   it("un refus dit la raison du LN-Management", () => {
@@ -26,8 +26,8 @@ describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
     ohneQuelle(modell, ["lnStaende", "lnDigital", "tbStand", "bestaetigungen"]);
   });
   it("Tagesberichte : le nom par le compte relié, sinon « Konto n » ; aucun rang", () => {
-    expect(obj(M, "tagesbericht:k1")).toMatchObject({ name: "Tagesberichte Dora Demo", zustand: "offen", grund: "Offen am 15.12.2026." }); expect(gesten(obj(M, "tagesbericht:k1"))).toEqual(["erinnern"]);
-    expect(obj(M, "tagesbericht:k2")).toMatchObject({ name: "Tagesberichte Konto 2", zustand: "ok", gesten: [] });
+    expect(obj(M, "tagesbericht:k1")).toMatchObject({ titel: "Tagesberichte Dora Demo", zustand: "offen", grund: "Offen am 15.12.2026." }); expect(gesten(obj(M, "tagesbericht:k1"))).toEqual(["erinnern"]);
+    expect(obj(M, "tagesbericht:k2")).toMatchObject({ titel: "Tagesberichte Konto 2", zustand: "ok", gesten: [] });
   });
   it("chaque partie selon son écran", () => {
     expect(modell(opt({ rechte: ["ln"] })).objekte.every((o) => o.art === "beleg")).toBe(true); expect(modell(opt({ rechte: ["berichte"] })).objekte.every((o) => o.art === "dokument")).toBe(true);

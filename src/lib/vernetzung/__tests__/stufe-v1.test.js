@@ -31,6 +31,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/v2/" + "ansicht/entscheidung/EntscheidungAnlegen.jsx",   // A2 (19.12) : l'écran Entscheidung anlegen — stufeHandeln / neinSagen (exécuteur unique), gestenAlle ; clé concept:v2_entscheidung_anlegen_1219 AUS : non monté
   // + 18.12 (PLANSPIEL-2 E6, clé planspiel:quartier_autopilot_1218 AUS) : le quartier Autopilot / Vernetzung lit le plafond réel des
   //   Schutz-Regler (stufe.js#netzDeckel, fichier pur) — lecteur pur du Planspiel, aucune écriture, aucun exécuteur
+  // + 22.12 (C2-PLAN-1222 MOTOR, ee88d163ef3, clé planspiel:plan_konzept_1222 AUS : non chargé) : la ville lit la file des ordres par la
+  //   porte existante (AUFTRAG_PORTEN.lesen, seulement si ausfuehrerAn()) — lecture seule, gardée ci-dessous
+  "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -76,6 +79,12 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src", ...PAIE_PATHSPEC], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
     expect(nutzer.sort()).toEqual(V2_LESER);
+  });
+  it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lesen.js"), "utf8");
+    expect([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1])).toEqual(["lesen"]);
+    expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
+    expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();

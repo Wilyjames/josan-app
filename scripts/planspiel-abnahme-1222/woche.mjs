@@ -193,7 +193,8 @@ export async function wocheBauen(db, { tags = [], konten = [] } = {}) {
     zuordnungen: FZ.map(([, , , , i], j) => (i == null ? null : { id: `pa-fzz-${j + 1}`, fahrzeugId: `pa-fz-${j + 1}`, mitarbeiterId: P[i].id, mitarbeiterName: P[i].name, von: vor(24 * 40), bis: null })).filter(Boolean),
     einstellungen: { verbrauchAuto: null, verbrauchBus: 12 },
     ereignisse: [{ id: "pa-fpe-1", fahrzeugId: "pa-fz-5", typ: "panne", datum: inT(-1), beschreibung: "Panne (Übung): Fahrzeug steht", kosten: 0, dateiId: null, fname: null, createdAt: vor(26) }], kfzKosten: [],
-    fuehrerscheine: [0, 1, 2, 3, 4, 13].map((i, j) => ({ id: `pa-fs-${j}`, mitarbeiterId: P[i].id, klassen: ["B"], ablaufAm: inT(j === 4 ? 12 : 900), geprueftAm: inT(j === 5 ? -190 : -30), createdAt: vor(3000) })) });
+    // l'app lit { [maId]: Akte } avec nummer + gueltigBis (fuhrpark/logic.js#fuehrerscheinStatus) ; une liste = « kein Fahrer » partout
+    fuehrerscheine: Object.fromEntries([0, 1, 2, 3, 4, 13].map((i, j) => [P[i].id, { id: `pa-fs-${j}`, maId: P[i].id, nummer: `UEB-${1000 + j}`, klassen: "B", gueltigBis: inT(j === 4 ? 12 : 900), geprueftAm: vor(24 * (j === 5 ? 190 : 30)), createdAt: vor(3000) }])) });
 
   // ---- ⑦ Unterkunft : 3 logements ; l'équipe C (3 personnes) n'a que 2 lits près du chantier ----
   const uk = (id, name, bst, plaetze, bel) => ({ id, name, adresse: `Erfundene Allee ${plaetze}, Musterstadt`, baustelle: bst, entfernungKm: 3, plaetze, betten: Array.from({ length: plaetze }, (_, i) => `Bett ${i + 1}`), kostenMonat: 1, vertragsBeginn: inT(-90), vertragsEnde: id === "pa-uk-2" ? inT(6) : inT(200),

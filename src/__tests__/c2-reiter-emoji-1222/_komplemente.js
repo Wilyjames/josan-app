@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
@@ -16,6 +17,7 @@ export const REITER_HOTE = Object.freeze({
     reiter: Object.freeze(["🧭 ", "📊 ", "🏠 ", "🏗 ", "📄 ", "📅 ", "📍 ", "🛏 ", "📥 "]) }),
   "src/modules/kraftstoff/components/KraftstoffBereich.jsx": Object.freeze({ imp: IMP("../../../lib"), reiter: Object.freeze(["⛽ "]) }),
 });
+const norm = (p) => String(p || "").replace(/\\/g, "/");
 // ------------------------------------------------------------
 //  PLAN 22.12 (C2-UEBERNEHMEN, planspiel:plan_konzept_1222) — les DEUX compléments de « Übernehmen » dans legacy/App.jsx,
 //  mot pour mot : l'import, et l'appel qui prête au Planspiel les gestes déjà donnés à l'écran (AUS : l'appel rend null et ne
@@ -25,6 +27,8 @@ export const HAND_APP = Object.freeze({
   imp: " import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */",
   auf: "<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}", zu: "</>",
 });
+/** Les mêmes, au format [neu, alt] : pour une ligne de diff. */
+const HAND = Object.freeze([[HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]]);
 /** Le texte sans les deux compléments de « Übernehmen » ; un seul des deux, ou répété → lève. */
 export function ohneHand(text, pfad) {
   const t = String(text);
@@ -35,7 +39,6 @@ export function ohneHand(text, pfad) {
   return t.replace(HAND_APP.imp, "").replace(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>");
 }
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
-const norm = (p) => String(p || "").replace(/\\/g, "/");
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {
   const p = norm(pfad);
@@ -54,17 +57,17 @@ export function ohneReiterEmoji(text, pfad) {
   if (imp !== 1 || rufe.length !== h.reiter.length || rufe.some((e, i) => e !== h.reiter[i])) {
     throw new Error(`${pfad} : complément inconnu de css:v2_reiter_ohne_emoji_1222 (import ×${imp}, onglets ${JSON.stringify(rufe)})`);
   }
-  return t.replace(h.imp, "").replace(RUF, (_, e) => e);
+  return ohneLesejournal(t.replace(h.imp, "").replace(RUF, (_, e) => e), pfad);   // concept:v2_lesejournal_1222 : sa liste fermée à elle
 }
 /** Une LIGNE de diff (sans son « + ») : les compléments connus retirés (emoji de la liste de cet hôte seulement). */
 export function zeileOhneReiterEmoji(zeile, pfad) {
   const h = reiterHost(pfad);
   if (!h) return zeile;
-  return String(zeile).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
 }
 /** Les compléments au format des listes fermées [neu, alt] (outil K-R8, _komplemente.js) : l'import, puis chaque appel connu. */
 export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   if (!h) return [];
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e])];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? LESEJOURNAL_APP.map((k) => [k, ""]) : [])];
 }
