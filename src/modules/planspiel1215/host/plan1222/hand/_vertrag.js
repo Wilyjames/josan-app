@@ -32,7 +32,7 @@ export const PLAN_KONZEPT_SCHALTER = "planspiel:plan_konzept_1222";
 
 /** Les actions que la main connaît. */
 export const ART = Object.freeze({
-  ersatz: "plan.ersatz", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
+  ersatz: "plan.ersatz", besetzen: "plan.besetzen", weitergeben: "ablauf.weitergeben", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
   fahrzeug: "fahrzeug.zuordnen", mitfahren: "fahrt.mitfahren", aussteigen: "fahrt.aussteigen", fahrer: "fahrt.fahrer",
   belegen: "unterkunft.belegen", belegungAendern: "unterkunft.aendern", ausziehen: "unterkunft.ausziehen",
   nachtragErfassen: "nachtrag.erfassen", nachtragStatus: "nachtrag.status",
@@ -51,6 +51,8 @@ export const STAND = Object.freeze({
 /** Les champs de `werte` par action (« ? » : facultatif). weekTag = week.tag (« 21.12-27.12.26 ») ; block, tag (0–6) et pi = la case du Wochenplan. */
 export const WERTE = Object.freeze({
   "plan.ersatz": "weekTag block tag pi abwesender ersatz ersatzMaId?",
+  "plan.besetzen": "weekTag block tag pi name maId? statt?",      // Zelle frei, oder `statt` = die Person, die raus geht ; keine gemeldete Abwesenheit nötig
+  "ablauf.weitergeben": "ketteId nr",                            // nr = der Schritt, der « wartet » oder den ich gerade trage
   "plan.senden": "weekTag",
   "schicht.bestaetigen": "weekTag block tag pi name grund quelle",
   "fahrzeug.zuordnen": "fahrzeugId mitarbeiterId? mitarbeiterName? grund?",

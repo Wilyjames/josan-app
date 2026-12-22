@@ -11,7 +11,7 @@ const wannText = (w, l) => `${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? da
 const planZiel = (w) => ({ view: "plan", weekTag: w.weekTag, bi: w.block == null ? undefined : Number(w.block) });
 
 /** Le jugement « darf eingeplant werden » de l'app vaut pour la semaine affichée : la semaine du geste est affichée d'abord. */
-async function wocheStellen(p, tag) {
+export async function wocheStellen(p, tag) {
   const da = () => { const f = p.fenster(); return f && f.week && f.week.tag === tag && typeof f.darf === "function" ? f : null; };
   if (da()) return da();
   const f = p.fenster();

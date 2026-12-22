@@ -7,6 +7,8 @@ import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../design/Ba
 import { handPlan, handAusfuehren, handZurueck, kannZurueck, STAND } from "./index.js";
 import { echtePorten } from "./porten.js";
 import { handStilSetzen } from "./stil.js";
+import { lehreAus, messungJetzt } from "./tagebuch.js";
+import { tagebuchNeu } from "./HandTagebuch.jsx";
 
 const S = STAND;
 export const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
@@ -44,7 +46,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft }) {
 export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
-  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false);
+  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false), [lehre, setLehre] = useState(null);
   const lauf = useRef(0), lebt = useRef(true), sperre = useRef(false);
   useEffect(() => { handStilSetzen(); lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = useCallback(async (akt, wann) => {
@@ -55,11 +57,13 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   }, [porten, titel, erwartetStunden]);
   const sig = JSON.stringify(aktionen || []);
   useEffect(() => { setListe(aktionen); setSeit(simuliertAm); lesen(aktionen, simuliertAm); }, [sig, simuliertAm, lesen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // la mémoire : ce que les mêmes gestes ont donné avant ; pas lue → rien n'est affirmé, et la liste n'attend pas
+  useEffect(() => { let da = true; setLehre(null); if (porten.tagebuch) Promise.resolve().then(() => porten.tagebuch()).then((l) => { if (da) setLehre(lehreAus(l, (aktionen || []).map((a) => a && a.art), messungJetzt())); }, () => {}); return () => { da = false; }; }, [sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   const neuLesen = (akt = liste) => { const ohneBasis = akt.map((a) => ({ ...a, basis: undefined })); setListe(ohneBasis); setSeit(null); return lesen(ohneBasis, null); };
   const tun = async (f) => { if (sperre.current) return; sperre.current = true; setLaeuft(true); try { await f(); } catch (e) { console.warn("[hand]", e); if (lebt.current) setFehler("Das hat nicht geklappt. Bitte den Stand neu lesen."); } finally { sperre.current = false; if (lebt.current) setLaeuft(false); } };
   const setzePas = (setter) => (s) => { if (lebt.current) setter((x) => (x ? { ...x, schritte: x.schritte.map((y) => (y.id === s.id ? s : y)) } : x)); };
-  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, porten, onSchritt: setzePas(setPlan) }); if (lebt.current) setErg(e); if (onFertig) onFertig(e); });
-  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); if (onFertig) onFertig(e); });
+  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, porten, onSchritt: setzePas(setPlan) }); if (lebt.current) setErg(e); tagebuchNeu(); if (onFertig) onFertig(e); });
+  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(); if (onFertig) onFertig(e); });
 
   const da = erg || plan, nimmt = plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.zurueck].includes(s.stand)) : [];
@@ -80,6 +84,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
       <div data-hand={erg ? erg.stand : plan ? "liste" : "liest"} aria-busy={laeuft || !da ? "true" : undefined}>
         <p className="hd-satz" role="status" aria-live="polite">{kopf}</p>
         {fehler ? <Fehler titel={fehler}><Gesten><Knopf onClick={() => neuLesen()}>Neu lesen</Knopf></Gesten></Fehler> : !da ? <Laden>Der Stand wird gelesen …</Laden> : null}
+        {lehre && !erg ? <p className="hd-neben" data-hand-lehre="">{lehre.satz}</p> : null}
         {plan && !erg && plan.basisFehlt ? <p className="hd-grund">Die Probe sagt nicht, auf welchem Stand sie beruht. Die Liste unten ist eben neu gelesen: bitte prüfen.</p> : null}
         {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} onZurueck={zurueck}
           onWeg={da.schritte.length > 1 ? (id) => setWeg((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])) : null} />)}</ol></Teil> : null}
