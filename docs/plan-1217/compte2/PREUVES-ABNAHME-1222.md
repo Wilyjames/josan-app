@@ -44,3 +44,23 @@ Un verdict « vu » ne se donne que sur la version de contrôle réunie. Les fic
 - Mêmes quatre étapes à **1440 et 390** sur 3d75d0b9631 (h94 d'avant), avec les clés de prod plus la clé de K11 seulement. Même tête, mêmes largeurs : véhicule pris par une autre personne (nouvel accord, autre véhicule choisi, écrit, Rückgängig). Horaire changé pendant un Ersatz : 1440 et 390, sur le code juste avant 3d75d0b9631.
 - **Pas joué** : 390 avec toutes les clés h94 ; véhicule et horaire avec toutes les clés h94.
 - **Durée** : 19 à 22 s entre le Ja et la réponse avec toutes les clés, parce que la ville se redessine à ce moment (voir DEFAUTS-H94, AU-11). Sur ma dernière mesure, la lecture des droits attend ce redessin.
+
+## AU-7.5, AU-8.1 à 8.6 · D'une absence supposée au plan réel (22.12 12:20Z)
+
+- **Version** c2/plan-profile-kopf-1222 @2d23b56d891 (= h94 e501a72ff2c plus deux corrections). **Clés** CLES-CONTROLE-H94.tsv. **Rôle** Geschäftsführung, 1440. **Semaine** inventée KW 52.
+- **Départ** : Alba a trois Schichten à venir (mercredi, jeudi, vendredi) à Musterstadt Gbf.
+- **Clics** : « Wenn? », « Jemand fällt aus », Alba, possibilité A (empfohlen, Hanno), « Übernehmen », « Liste geprüft », « Ja, diese 4 Schritte übernehmen », « Ohne diese Schichten » (protection de l'app : attestations expirées), « Senden », « Rückgängig » du jeudi.
+
+| Moment | Attendu | Obtenu | Base relue |
+|---|---|---|---|
+| Essai seul | rien n'est écrit | conforme | plan_wochen identique |
+| Liste avant accord | chaque pas, personnes, réversible ou non | conforme, avec un faux changement le vendredi | identique |
+| Après le « Ja » | mercredi, jeudi et lit réglés | conforme : 4 von 5 erledigt | plan_wochen, schichten, plan_bloecke changés ; schicht_zeilen de Hanno 75 → 77 |
+| Envoi | seulement après la question de l'app | conforme : « Gesendet an 2 von 2 » | wochenplan_versand changé |
+| Rückgängig du jeudi | un seul pas remis | conforme : « 1 zurück, 3 bleiben » | Hanno 77 → 76 |
+
+**Verdict : le chemin marche, le point reste « pas encore »** à cause des défauts AU-8.1, 8.2, 8.4, 8.5 et 8.6 de DEFAUTS-H94.md. Pas essayé : 390, autre rôle, « Alles rückgängig », coupure, double clic, la ligne du lit relue dans la base. Script : captures-plan-1222/abnahme/au-7-5-wenn-uebernehmen.mjs.txt.
+
+## AU-2.1 · Rejoué avec les clés de contrôle (22.12 11:55Z)
+
+e501a72ff2c, une ligne fautive retirée dans ma copie. Tagesübersicht : « 7,5 Std. fehlen, Engpass: Bestätigt, 82,5 Std. beauftragt (21.12.–22.12.) ». Lage : 75 von 82,5. Zwilling-Steuerung : 82,5 beauftragt, 7,5 verloren, Engpass « Bestätigt ». **Les trois disent la même chose.** À confirmer une fois sur la tête corrigée, puis « vu ». La semaine entière (300 contre 360, 450 contre 435) reste ouverte, prise par PLAN-STUNDE.
