@@ -12,14 +12,14 @@ const karte = () => Object.fromEntries([...S.an].map((k) => [k, "an"]));
 vi.mock("../../../../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => S.an.has(k), readFromKarte: () => karte() }));
 vi.mock("../../../../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => S.an.has(k), readFromKarte: () => karte() }));
 
-import { reglerLesen, reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, reglerPruefen } from "../index.js";
+import { reglerLesen, reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, reglerPruefen, reglerVerlauf } from "../index.js";
 import { REGLER_LESER } from "../lesen.js";
 import { pultLesen, PULT_LESER } from "../../../pupitre/pupitreDaten.js";
 import { reglerPorten } from "../../../../../zwillingRegler/etape7/stand.js";
 
 const AN = ["zwilling:regler_1213", "zwilling:stundenkette_1213", "zwilling:leitstand_voll_1213", "zwilling:katalog_verteilung_1213", "zwilling:autopilot_1214",
   "zwilling:stufe5_1213", "zwilling:q1_konzept_1213", "zwilling:q6_konzept_1213", "zwilling:f2b_fristen_1213", "zwilling:fristen_wirken_1213", "fix:nur_hauptprofil_1213",
-  "vernetzung:leser_1217", "vernetzung:kette_1217", "tagesbericht:modul", "tagesbericht:ablauf", "tagesbericht:netz", "netz:motor_1201", "netz:zwilling_verlauf_1201", "netz:steuerung_1201"];
+  "zwilling:concept_reste_1213", "vernetzung:leser_1217", "vernetzung:kette_1217", "tagesbericht:modul", "tagesbericht:ablauf", "tagesbericht:netz", "netz:motor_1201", "netz:zwilling_verlauf_1201", "netz:steuerung_1201"];
 let W, WER = "chefin";
 const J = (x) => JSON.stringify(x);
 const alsWert = (v) => (v && typeof v === "object" && !Array.isArray(v) ? J(v) : v);
@@ -86,6 +86,12 @@ describe("chaque sorte : Übernehmen, relu chez le serveur, Rückgängig, relu",
     const mitte = reglerNach((await katalog()).k, r.id).heute;
     expect(mitte.wert, r.id).toEqual(w);
     expect(await anzahl(verlauf), "Verlauf").toBeGreaterThan(n);
+    if (["soll", "frist", "profilziel", "vertretung", "verteilung", "selbst", "autonomie"].includes(r.art)) {   // le même geste, relu dans l'historique du serveur : même reçu
+      const q = await katalog(), e = reglerVerlauf({ quellen: q.quellen, katalog: q.k }).find((x) => x.id === r.id);
+      expect(e, `Verlauf ${r.id}`).toMatchObject({ vorherText: expect.any(String), nachherText: mitte.text, wer: "Geschäftsführung", zurueckWarum: "" });
+      expect(e.beleg, r.id).toMatchObject({ id: r.id, art: r.art });
+      expect(JSON.stringify(e.beleg.vorher), r.id).toBe(JSON.stringify(a.beleg.vorher));
+    }
     const z = await reglerZurueck(a.beleg, { ...O(), quellen: a.quellen });
     expect(z.ok, `${r.id}: ${z.text}`).toBe(true);
     expect(reglerNach((await katalog()).k, r.id).heute, r.id).toMatchObject({ wert: vor.wert, text: vor.text });
@@ -94,7 +100,9 @@ describe("chaque sorte : Übernehmen, relu chez le serveur, Rückgängig, relu",
   it("Soll d'un maillon", () => hin("soll.glied.3", 91, "zwilling_soll_verlauf"), 60000);
   it("Soll d'une Bedingung : refusé sans mesure ou clé AUS, accepté avec la file fraîche, repris", async () => {
     const id = "soll.bedingung.unterkunft", versuch = async () => { const { k, quellen } = await katalog(); return reglerUebernehmen(reglerNach(k, id), 8, { ...O(), quellen }); };
-    const plan = (v) => W.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ "planspiel:plan_konzept_1222": v })]);
+    const plan = (v) => W.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ "fix:soll_bedingung_1222": v })]);
+    expect((await versuch()).text).toContain("noch nicht freigeschaltet");
+    S.an.add("fix:soll_bedingung_1222");   // l'écran la croit ouverte : le serveur juge quand même
     expect(await versuch()).toMatchObject({ ok: false, code: "23514", text: expect.stringContaining("noch keine Messung") });
     await plan("an"); expect(await versuch()).toMatchObject({ ok: false, code: "23514" });
     await W.query("insert into public.zwilling_fakten (id, quelle, herkunft, titel) values ('kompass:banc_bed', 'kompass', 'banc', 'Banc')");

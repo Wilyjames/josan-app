@@ -84,7 +84,8 @@ function sollRegler(k) {
 
 // ---------- ① ZIELE : le Soll de chaque Bedingung (heures bloquées admises par semaine ; Kraftstoff : ses cas) ----------
 function bedingungRegler(k) {
-  const da = !!(k.q.soll && Array.isArray(k.q.soll.soll)), karte = bedingungSollKarte(k.q.soll), darf = darfVon(k, "sollRegeln");
+  const da = !!(k.q.soll && Array.isArray(k.q.soll.soll)), karte = bedingungSollKarte(k.q.soll), d = darfVon(k, "sollRegeln");
+  const darf = d.ja && k.q.bedingungSollAn !== true ? { ja: false, warum: "Dieses Ziel ist in der App noch nicht freigeschaltet." } : d;
   return BEDINGUNGEN.map((b) => {
     const s = karte[b.key], inFaellen = b.stunden === false, text = (n) => (n === 0 ? (inFaellen ? "kein offener Fall" : "keine blockierte Stunde") : inFaellen ? `höchstens ${n} ${n === 1 ? "offener Fall" : "offene Fälle"}` : `höchstens ${String(n).replace(".", ",")} blockierte Std.`);
     return bauen({ id: `soll.bedingung.${b.key}`, art: "soll", name: `Ziel: ${BED_NAME[b.key]}`, form: "zahl", rang: 18, darf,
@@ -267,7 +268,7 @@ function schwelleRegler(k) {
 }
 
 const QUELLEN = { soll: "Ziele der Stunden", regler: "Fristen und Vertretungen", selbst: "Selbstständigkeit", autonomie: "Selbstständigkeit der Aufgaben", katalog: "Verteilung", modelle: "Abläufe", netzVerlauf: "Einstellungen des Netzes",
-  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", pult: "Selbstständigkeit der Abläufe", leitstand: "Verlauf der Wochen" };
+  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
 
 /** Le catalogue. `ohne` les 1535 lignes : elles viennent par reglerNach / reglerFuer("kat.…") / reglerSuchen. */
 export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {}) {

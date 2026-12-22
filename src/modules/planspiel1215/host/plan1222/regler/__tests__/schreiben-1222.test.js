@@ -1,11 +1,12 @@
 // PLAN 1222 · REGLER — enregistrer et revenir : la fonction de l'app, ses arguments, ses refus. Aucun réseau. DONNÉES INVENTÉES.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+vi.mock("../../../../../../lib/schalterKarte.js", async (orig) => { const o = await orig(); return { ...o, schalterAn: (k) => k === "fix:soll_bedingung_1222" || o.schalterAn(k) }; });
 import { reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, kundenListe, reglerFuerKunde, kundeUebernehmen, kundeZurueck } from "../index.js";
 import { probeQuellen } from "../_probe.js";
 
 /** Un petit serveur d'essai : les portes modifient `q`, les lectures le relisent. */
 function welt() {
-  const q = probeQuellen(), rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
+  const q = probeQuellen(), rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An", "bedingungSollAn"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
   const ruf = (name, f) => async (a) => { rufe.push([name, a]); return f(a) || { ok: true }; };
   const porten = { leser,
     soll: { sollSetzen: ruf("soll", ({ ziel, geste, wert }) => { q.soll.soll = q.soll.soll.filter((z) => z.ziel !== ziel); if (geste !== "zuruecksetzen") q.soll.soll.push({ ziel, wert, einheit: "anteil", art: "ersetzt" }); }) },

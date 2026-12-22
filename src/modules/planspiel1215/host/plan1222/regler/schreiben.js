@@ -118,7 +118,7 @@ function steht(neu, alt, wert) {
   if (neu.art === "frist") return wert === null ? neu.frist.zeile === null && alt.frist.zeile !== null : !!neu.frist.zeile && gleich(neu.frist.zeile.wert, typeof wert === "object" ? wert.wert : wert);
   return wert !== null && gleich(neu.heute.wert, wert) && !gleich(alt.heute.wert, wert);
 }
-const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: QUELLE[r.art] }); } catch { return o.quellen; } };
+const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: [...QUELLE[r.art], "dossier"] }); } catch { return o.quellen; } };
 
 /**
  * « Übernehmen ». → { ok, text, beleg, quellen } ; `quellen` = les lectures à jour (l'écran reconstruit son catalogue avec).

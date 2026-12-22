@@ -16,6 +16,9 @@
 //  CLIENT   kundenListe(quellen) → [{ kunde, baustellen: [name] }] | null (pas lu) ; reglerFuerKunde(katalog, regler, kunde) → Gruppe | null
 //           kundeUebernehmen(gruppe, wert, opt) → { ok, text, belege[], quellen } ; kundeZurueck(belege, opt) → { ok, text, belege (restants) }
 //             Une Frist « für alle Baustellen von … » = la même Frist posée sur chaque Baustelle connue du client. Une nouvelle n'est pas comprise : dit.
+//  VERLAUF  reglerVerlauf({ quellen, katalog, hoechstens? }) → [{ am, wer (profil), id, name, vorherText, nachherText, wirkung: { satz } | null, beleg | null, zurueckWarum }]
+//             le plus récent d'abord. wirkung : la part mesurée avant et après (jamais « grâce à ») ; pas encore mesurable : null.
+//             Pas lus par l'app : Träger et limites du Netz (elles n'y figurent pas).
 //  BUTS     zieleListe({ stand, quellen }) → Ziel[] ; wegeZumZiel(zielId, { katalog, quellen, stand, porten? }) → Promise<Wege>
 //
 //  Regler = {

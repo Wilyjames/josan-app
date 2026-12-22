@@ -1,7 +1,7 @@
 -- =============================================================================
 -- PLAN 1222 · REGLER (C2-PLAN-REGLER, 22.12.2026) — LE SOLL D'UNE BEDINGUNG (concept §4 : chaque boucle a son Soll réglable).
 -- Depuis 20261213740200 (clé zwilling:q1_konzept_1213, an en prod), zwilling_soll_setzen refuse TOUJOURS « bedingung:* » : « le
--- serveur n'en garde aucune mesure ». Il en garde une : la file des cas (zwilling_fakten). Sous planspiel:plan_konzept_1222, ce
+-- serveur n'en garde aucune mesure ». Il en garde une : la file des cas (zwilling_fakten). Sous fix:soll_bedingung_1222, ce
 -- Soll est accepté quand la file est fraîche ; sans mesure, refusé comme avant.
 -- Corps repris de 20261213740200 ; seule différence : ce bloc. Clé AUS : même résultat qu'hier. Droits inchangés (Leitung),
 -- Verlauf inchangé (zwilling_soll_verlauf). Aucune table neuve.
@@ -29,9 +29,9 @@ begin
   -- mesurés ; une Bedingung : le serveur n'en garde aucune mesure — refusée. « zuruecksetzen » reste toujours permis.
   if p_geste <> 'zuruecksetzen' and public.zwilling_q1_konzept_an() then
     if p_ziel like 'bedingung:%' then
-      -- PLAN 1222 (clé planspiel:plan_konzept_1222) : la file des cas EST la mesure d'une Bedingung. Elle est fraîche si le Büro l'a
+      -- PLAN 1222 (clé fix:soll_bedingung_1222) : la file des cas EST la mesure d'une Bedingung. Elle est fraîche si le Büro l'a
       -- redite dans les 35 derniers jours (la même durée que pour un maillon). AUS : refusée, comme hier.
-      if coalesce((select c.value ->> 'planspiel:plan_konzept_1222' from public.app_config c where c.key = 'read_from'), '') <> 'an'
+      if coalesce((select c.value ->> 'fix:soll_bedingung_1222' from public.app_config c where c.key = 'read_from'), '') <> 'an'
          or not exists (select 1 from public.zwilling_fakten z where z.quelle = 'kompass' and z.letzte_am >= now() - interval '35 days') then
         raise exception 'Diese Bedingung wird nicht gemessen' using errcode = '23514';
       end if;
