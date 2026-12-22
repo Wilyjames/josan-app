@@ -1,0 +1,154 @@
+// ============================================================
+//  C2-PLAN-ABNAHME · 22.12.2026 — LE BANC DE RECETTE DU PLANSPIEL SUR L'APP MONTÉE (docs/plan-1217/compte2/CONTRAT-PLAN-1222.md).
+//  Vraie coque (build de prod local, connexion, menu, Mein Zwilling › Planspiel), base PGlite INVENTÉE avec toutes les
+//  migrations de l'arbre (scripts/r33/boot-bank) + une semaine complète INVENTÉE (woche.mjs), double PostgREST.
+//  Aucune requête hors 127.0.0.1 ; aucun vrai nom, aucun montant réel. Le monde est gardé dans un fichier (rapide au 2e essai).
+//  Usage depuis un autre script :
+//    import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+//    const bank = await bankStarten({ karte: "<CLES-PROD….tsv>", an: ["planspiel:plan_konzept_1222"] });
+//    const s = await bank.sitzung({ drole: "chefin", breite: 390 });   // s.page = la ville ouverte et prête
+//    await s.klick("bau.x"); await s.bild("name"); await s.zu(); await bank.zu();
+// ============================================================
+import crypto from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { chromium } from "playwright";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+
+export const WURZEL = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+process.chdir(WURZEL);   // welt.mjs lit les migrations depuis cwd
+const { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } = await import("../r33/boot-bank/welt.mjs");
+const { PgRest } = await import("../r33/boot-bank/pgrest.mjs");
+const { wocheBauen } = await import("./woche.mjs");
+export { KONTEN };
+
+const FAKE = "https://bank.supabase.co";
+const TMP = path.resolve(process.env.BANK_TMP || "/tmp/planspiel-abnahme");
+const log = (s) => console.error(`[bank] ${s}`);
+const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pdf": "application/pdf" };
+
+/** Le build de l'arbre, sur le faux hôte de staging. Refait si le commit ou les fichiers de src ont changé. */
+export function appBauen({ dist = path.join(TMP, "dist"), neu = false } = {}) {
+  const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215")).digest("hex");
+  const marke = path.join(path.dirname(dist), path.basename(dist) + ".stand");
+  if (!neu && fs.existsSync(path.join(dist, "index.html")) && fs.existsSync(marke) && fs.readFileSync(marke, "utf8") === stand) return dist;
+  log("vite build → " + dist);
+  fs.mkdirSync(path.dirname(dist), { recursive: true });
+  const cfg = path.join(path.dirname(dist), path.basename(dist) + ".vite.mjs");
+  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")} }; };\n`);
+  execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$|^VITE_/.test(k))), NODE_ENV: "production",
+      VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+      VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });
+  if (fs.readdirSync(path.join(dist, "assets")).some((f) => f.endsWith(".js") && /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(dist, "assets", f), "utf8")))) throw new Error("le build porte un hôte Supabase réel ; arrêt.");
+  fs.writeFileSync(marke, stand);
+  return dist;
+}
+
+/** Le monde inventé, gardé dans un fichier par (migrations, boot-bank, woche.mjs, jour). */
+async function weltHolen({ neu = false } = {}) {
+  const h = crypto.createHash("sha1").update(new Date().toDateString());
+  for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
+  for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
+  const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);
+  if (!neu && fs.existsSync(datei)) return new PGlite({ extensions: { pgcrypto }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
+  const { db, tags } = await weltBauen({ log, lesetuer: LESETUER_STAGING });
+  const bericht = await wocheBauen(db, { tags, konten: KONTEN });
+  for (const z of bericht) log(z);
+  fs.mkdirSync(TMP, { recursive: true });
+  fs.writeFileSync(datei + ".teil", Buffer.from(await (await db.dumpDataDir("none")).arrayBuffer())); fs.renameSync(datei + ".teil", datei);
+  return db;
+}
+
+/** Les clés AN d'un fichier « clé<TAB>valeur » ou « une clé par ligne ». */
+export function kartelesen(datei) {
+  const OHNE = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;   // le stockage du monde de banc décide, pas la prod
+  const aus = {};
+  for (const l of fs.readFileSync(datei, "utf8").split("\n")) { if (!l.trim() || l.startsWith("#")) continue; const [k, roh = "an"] = l.split("\t"); const v = roh.trim().replace(/^"|"$/g, ""); if ((v === "an" || v === "ein") && !OHNE.test(k)) aus[k.trim()] = v; }
+  return aus;
+}
+
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false } = {}) {
+  if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
+  const DIST = bauen ? appBauen({ dist }) : path.resolve(dist);
+  const server = http.createServer((req, res) => {
+    let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
+    if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
+    res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const APP = `http://bank.staging.localhost:${server.address().port}`;
+  const db = await weltHolen({ neu: neueWelt });
+  const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
+  const kartePosen = async (mehr = an, weg = ohne) => {
+    const k = { ...welt0, ...kartelesen(karte) }; for (const x of mehr) k[x] = "an"; for (const x of weg) delete k[x];
+    await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); return Object.keys(k).length;
+  };
+  log(`carte : ${await kartePosen()} clés (+${an.join(", ") || "—"})`);
+  const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+
+  /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
+  async function sitzung({ drole = "chefin", breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600 } = {}) {
+    const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
+    const rest = new PgRest(db, nutzer), mobil = breite <= 414;
+    const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
+    const page = await ctx.newPage();
+    if (uhr) await page.clock.install({ time: uhr });
+    const s = { page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {} };
+    let offen = 0, letzte = performance.now();
+    await ctx.routeWebSocket(/.*/, (ws) => ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
+      const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
+      const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+      if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
+      else if (["heartbeat", "access_token", "phx_leave"].includes(event)) antwort({}); }));
+    await ctx.route("**/*", async (route) => { const r = route.request(), url = r.url();
+      if (url.startsWith(APP) || url.startsWith("data:") || url.startsWith("blob:")) return route.continue();
+      if (!url.startsWith(FAKE)) { s.fremd.push(new URL(url).host); return route.abort(); }
+      const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
+      try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
+      if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
+      offen--; letzte = performance.now(); if (a.status >= 400) s.http4.push(`${a.status} ${r.method()} ${pfad} ${String(a.body || "").slice(0, 160)}`);
+      return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
+    page.on("console", (c) => { if (c.type() === "error") s.konsole.push(c.text().replace(/\s+/g, " ").slice(0, 200)); });
+    page.on("pageerror", (e) => s.konsole.push("pageerror: " + String((e && e.message) || e).slice(0, 200)));
+    s.ruhig = async (max = 12000) => { const bis = performance.now() + max; while (performance.now() < bis) { if (offen === 0 && performance.now() - letzte > ruheMs) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
+    s.geh = async (ort) => { await page.evaluate((o) => { history.pushState({ josanOrt: o }, "", o); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: o } })); }, ort); await page.waitForTimeout(300); await s.ruhig(); };
+    s.bild = async (datei, opt = {}) => { fs.mkdirSync(path.dirname(path.resolve(datei)), { recursive: true }); await page.screenshot({ path: datei, ...(datei.endsWith(".jpg") ? { type: "jpeg", quality: 70 } : {}), ...opt }); };
+    /** Un VRAI clic (souris ou doigt au milieu de la partie visible) sur un lieu de la ville, par son id data-o. false = pas là ou couvert. */
+    s.klick = async (id) => {
+      const p = await page.evaluate((i) => { const g = [...document.querySelectorAll(`.ps1215 [data-o="${CSS.escape(i)}"]`)].find((x) => x.getBoundingClientRect().width > 0); if (!g) return { grund: "absent" };
+        for (const e of [...g.querySelectorAll("text,path,rect,polygon,circle"), g]) { const r = e.getBoundingClientRect(); if (!r.width) continue; for (const [fx, fy] of [[.5, .5], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) { const x = r.left + r.width * fx, y = r.top + r.height * fy; const t = document.elementFromPoint(x, y); if (t && t.closest && t.closest("[data-o]") === g) return { x, y }; } }
+        return { grund: "couvert ou hors écran" }; }, id);
+      if (p.grund) return p.grund;
+      if (mobil) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
+      await page.waitForTimeout(700); await s.ruhig(8000); return true;
+    };
+    s.text = (sel = ".ps1215") => page.evaluate((x) => [...document.querySelectorAll(x)].map((e) => e.innerText).join("\n"), sel);
+    s.zu = () => ctx.close();
+    const t0 = performance.now(), mark = (n) => { s.zeiten[n] = Math.round(performance.now() - t0); };
+    await page.goto(APP + "/", { waitUntil: "domcontentloaded" }); await page.waitForSelector("input[type=email]", { timeout: 90000 }); mark("anmeldung");
+    if (drole !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(200); }
+    await page.fill("input[type=email]", konto.email); await page.fill("input[type=password]", PASSWORT);
+    await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+    await page.waitForSelector("nav", { timeout: 90000 }).catch(() => {}); await s.ruhig(15000); mark("app");
+    if (!planspiel) return s;
+    await s.geh("/plan"); await s.ruhig();   // l'app dépose la semaine lue (relais appStand)
+    await s.geh("/mein_zwilling");
+    if (!(await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 30000 }).then(() => true, () => false))) { s.griff = "onglet Planspiel absent"; return s; }
+    const t1 = performance.now();
+    await page.click('[data-geste="planspiel-reiter-planspiel"]');
+    if (!(await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).then(() => true, () => false))) { s.griff = "ville non prête"; return s; }
+    s.zeiten.stadtBereit = Math.round(performance.now() - t1);
+    await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.lesen), null, { timeout: 60000 }).catch(() => {}); s.zeiten.gelesen = Math.round(performance.now() - t1);
+    await s.ruhig(20000);
+    const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
+    return s;
+  }
+  return { APP, db, browser, sitzung, kartePosen, zu: async () => { await browser.close(); server.close(); await db.close(); } };
+}
