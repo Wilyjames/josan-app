@@ -1,4 +1,13 @@
 # Refonte complète du Planspiel — contrat commun (COORD2, 22.12.2026)
+
+> # RÈGLE DU CHEF, 22.12 ~09:02Z — PRIME SUR TOUT CE DOCUMENT
+> « La ville doit rester telle qu'elle est, mais elle doit être optimisée. Je n'ai jamais demandé d'enlever la ville ni de faire un nouveau Planspiel. J'ai demandé d'optimiser ce qui a déjà été fait. »
+> 1. Le Planspiel ACTUEL est la base : sa ville, ses bâtiments, ses gares, ses onglets, ses intérieurs, ses fiches. Rien n'est retiré, rien n'est remplacé.
+> 2. On OPTIMISE dedans : lisibilité, précision, CSS, vraies données, réglages simples, gestes sur place, « Übernehmen », Regelkreis lisible.
+> 3. PAS de nouvelle scène, PAS de schéma à la place de la ville, PAS de second Planspiel.
+> 4. Le code déjà écrit cette nuit sert s'il s'ajoute à l'existant : calculs, état commun, contenus de fiches, blocs de réglages. Il se branche dans les panneaux, fiches et onglets d'aujourd'hui.
+> 5. Tout ce qui, plus bas, parle de « refonte », de « nouvelle scène », de « retirer les cubes » ou de « seconde vue » est ANNULÉ.
+
 Ordre du Chef : « Le Planspiel doit être retravaillé en détail, adapté au concept. Tout le concept doit entrer dedans. »
 Référence : docs/planspiel-1215/konzept/1-KONZEPT.md EN ENTIER, INVENTAIRE-PLANSPIEL-1222.md, EXIGENCES-CHEF-1221.md, controle/CLES-PROD-1222-0816.tsv (clés de la prod).
 ## Le défaut
