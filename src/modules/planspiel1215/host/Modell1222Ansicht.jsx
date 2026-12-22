@@ -7,7 +7,9 @@ import { allgemeinWeg } from "../lesen/innen/modell1222/allgemein.js";
 
 /** C2-PS-INNEN-W1 : la fiche d'hier du même lieu dans la ville (ses onglets), depuis « Alle bisherigen Angaben » : rien ne se perd. */
 const FICHE = [["was", "Was ist das?"], ["passiert", "Was passiert hier?"], ["wenn", "Was wäre, wenn?"]];
-const fichenKnoepfe = (onFiche) => FICHE.map(([r, name]) => <button key={r} type="button" className="pli-kn" data-fiche={r} onClick={() => onFiche(r)}>{name}</button>);
+// la fiche d'une seule Baustelle (docs/planspiel-1215/plan/p8) n'a pas « Was wäre, wenn? » : pas de bouton qui ouvre autre chose
+const eineBaustelle = (innen) => /^baustelle:/.test((innen && innen.modell1222 && innen.modell1222.ort && innen.modell1222.ort.schluessel) || "");
+const fichenKnoepfe = (onFiche, ohneWenn) => FICHE.filter(([r]) => r !== "wenn" || !ohneWenn).map(([r, name]) => <button key={r} type="button" className="pli-kn" data-fiche={r} onClick={() => onFiche(r)}>{name}</button>);
 
 /** `Gestern` = la vue d'hier du lieu (host/innenAnsichten.js). */
 export function gebaeudeHuelle(Gestern) {
@@ -15,7 +17,7 @@ export function gebaeudeHuelle(Gestern) {
     const [alles, setAlles] = useState(false), { innen, auswahl, filter, pfad, onAuswahl, onZiel } = p;
     const eigen = !!(innen && innen.modell1222), A = useMemo(() => { try { return eigen ? null : allgemeinWeg(innen, { auswahl, filter }); } catch { return null; } }, [eigen, innen, auswahl, filter]);
     if (!eigen && !A) return <Gestern {...p} />;
-    if (alles) return <Gestern {...p} onZurueck={() => setAlles(false)} aktionen={typeof p.onFiche === "function" ? <>{fichenKnoepfe(p.onFiche)}{p.aktionen}</> : p.aktionen} />;
+    if (alles) return <Gestern {...p} onZurueck={() => setAlles(false)} aktionen={typeof p.onFiche === "function" ? <>{fichenKnoepfe(p.onFiche, eineBaustelle(innen))}{p.aktionen}</> : p.aktionen} />;
     if (eigen) return <Ansicht1222 {...p} gestern={() => setAlles(true)} />;
     // un quartier choisi est un pas de plus dans le fil ; « Stadt › Autopilot » ramène à l'ensemble
     const fil = A.pfad && Array.isArray(pfad) && pfad.length ? [...pfad.slice(0, -1), { ...pfad[pfad.length - 1], ziel: "gesamt1222" }, { titel: A.pfad }] : pfad;
