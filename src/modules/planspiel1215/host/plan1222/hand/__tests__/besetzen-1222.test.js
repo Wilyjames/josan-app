@@ -12,6 +12,8 @@ const welt = (mehr, zelle) => { const x = falscheWelt(mehr); x.welt.zelle = { ..
 const los = async (x, werte, art = "plan.besetzen") => { const plan = await handPlan([{ id: "a", art, werte }], { porten: x.p }); return { plan, erg: await handAusfuehren(plan, { ja: true, porten: x.p }) }; };
 const statt = { ...ZELLE, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" };
 
+/** Une cellule libre : la même demande, sans la personne remplacée. */
+const ohneStatt = () => { const w = { ...statt }; delete w.statt; return w; };
 describe("Person einplanen", () => {
   it("statt : ohne gemeldete Abwesenheit, im Verlauf, und zurück auf den alten Namen", async () => {
     const x = welt({ zugesagt: true }); x.fenster.antraege = [];
@@ -36,7 +38,7 @@ describe("Person einplanen", () => {
     const y = welt(), o = await los(y, statt); expect((await handZurueck(o.erg, { porten: y.p })).satz).toBe("Alles ist zurückgenommen.");
   });
   it("freie Zelle : die Tür der App schreibt, und ihr Gegenstück nimmt zurück", async () => {
-    const x = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt, { erg } = await los(x, frei);
+    const x = welt({}, { abwesender: "" }), frei = ohneStatt(), { erg } = await los(x, frei);
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["planSchreiben"]);
     expect(x.ruf[0][1]).toMatchObject({ was: "plane", person: "Berta Muster", ort: "Halle", zeit: { iso: "2026-12-22" }, von: "Dora Leitung" });
     expect((await handZurueck(erg, { porten: x.p })).stand).toBe("zurueck"); expect(x.namen()).toEqual(["planSchreiben", "planZuruecknehmen"]);
@@ -48,7 +50,16 @@ describe("Person einplanen", () => {
   it("keine Antwort : weder « erledigt » noch « nichts geändert »", async () => {
     const x = welt({ stumm: true }), { erg } = await los(x, statt);
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
-    const y = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt; y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
+    const y = welt({}, { abwesender: "" }), frei = ohneStatt(); y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
+  });
+  it("la base de « Wenn? » (abwesender) : même personne → bereit ; une autre → geändert", async () => {
+    const x = welt(), a = { id: "1", art: "plan.besetzen", werte: statt }, st = async (basis) => (await handPlan([{ ...a, basis }], { porten: x.p, simuliertAm: "2026-12-22T07:00:00Z" })).schritte[0].stand;
+    expect(await st({ abwesender: "Anton Beispiel" })).toBe("bereit"); expect(await st({ person: "Anton Beispiel" })).toBe("bereit"); expect(await st({ abwesender: "Wer Anders" })).toBe("veraltet");
+  });
+  it("déjà prise ce jour-là : dit dès la liste ; pas si une étape d'avant la libère", async () => {
+    const x = welt(); x.welt.schonDa = true; const a = { id: "1", art: "plan.besetzen", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" } };
+    const allein = await handPlan([a], { porten: x.p }); expect(allein.schritte[0].stand).not.toBe("bereit"); expect(JSON.stringify(allein.schritte[0])).toContain("schon eingeplant");
+    const danach = await handPlan([{ id: "0", art: "plan.besetzen", werte: { ...a.werte, pi: 1, statt: "Berta Muster", name: "Cem Probe" } }, a], { porten: x.p }); expect(JSON.stringify(danach.schritte[1])).not.toContain("schon eingeplant");
   });
   it.each([["schonDa", true, "schon eingeplant"], ["stundenNein", "Zu wenig Ruhezeit.", "Ruhezeit"], ["monatZu", true, "abgeschlossen"]])("%s : nein, nichts geschrieben", async (k, v, satz) => {
     const x = welt({ [k]: v }), { erg } = await los(x, statt);

@@ -31,13 +31,26 @@ async function schreiben(p, w, e, mut) {
 }
 const warteAufName = async (p, m, w, name) => { for (let i = 0; i < 20; i += 1) { const x = appWoche(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, name)) return; await p.warten(100); } };
 
+/** Les refus que l'app donnerait au moment d'écrire, dits dès la liste : déjà ailleurs ce jour-là, heures, contrat. Une étape avant qui libère la personne compte. */
+async function schonNein(w, l, p, woche) {
+  if (!txt(w.name) || typeof p.einplanen !== "function") return null;
+  const frei = (p.davor || []).some((a) => { const x = (a && a.werte) || {}; return x.weekTag === w.weekTag && Number(x.tag) === Number(w.tag) && (gleich(x.statt, w.name) || gleich(x.abwesender, w.name)); });
+  if (frei) return null;
+  const e = await p.einplanen(), f = p.fenster() || {};
+  if (e.schonDa(woche, ort(w), w.name)) return { nein: `${w.name} ist an diesem Tag schon eingeplant.` };
+  if ((p.davor || []).length || !f.stammdaten) return null;
+  let nein; try { nein = e.stundenNein({ week: woche, ...ort(w), name: w.name, stammdaten: f.stammdaten, drole: p.wer().drole, wochen: f.weeks, feld: l.abwesender ? "abgerechnet" : "gemeldet" }); } catch { nein = ""; }   // jugé encore au moment d'écrire
+  return nein ? { nein } : null;
+}
+
 export const besetzen = {
   art: ART.besetzen, titel: "Person einplanen", bereich: "plan", neu: [["plan"], ["bestaetigung"]],
   async lesen(w, p) {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
-    return l ? { person: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w) } : { person: "", funktion: "", datum: "", baustelle: "" };
+    // `abwesender` : le même nom que « Ersatz einsetzen » (la base de « Wenn? », wennEinsHand1222.js) ; `person` : l'ancien nom
+    return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
   },
   pruefen(w, l, p) {
     if (!l.datum) return { schirm: "Diese Zeile gibt es im Wochenplan nicht. Neue Zeilen legst du dort an." };
@@ -50,6 +63,7 @@ export const besetzen = {
     if (!f || typeof f.updateWeek !== "function") return { schirm: "Der Wochenplan ist hier nicht geladen." };
     const r = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
     if (r.ok === false) return `${w.name} darf für diese Schicht nicht eingeplant werden${r.text ? `: ${r.text}` : ""}.`;
+    if (l.nein) return l.nein;
     if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.name} hier eingeplant werden darf.`;
     return "";
   },
