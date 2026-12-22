@@ -6,7 +6,7 @@ const R = (nr, mehr = {}) => ({ nr, datum: "2026-12-01", faellig: "2026-12-30", 
 const reg = (...rows) => ({ rechnreg: { stand: "", rows }, ergebnisse: [] });
 
 describe("Finanzen : welches Geld fehlt noch, und wo verlieren wir?", () => {
-  it("chaque source absente est nommée", () => leer(modell, ["Rechnungsausgang", "Kosten und Ergebnis der Baustellen"]));
+  it("chaque source absente est nommée", () => leer(modell, ["Rechnungsausgang", "Kosten und Ergebnis der Baustellen", "Eingegangene Dateien"]));
   it("une facture : son étape, son échéance, ce qui manque", () => {
     const m = vertrag(modell(ein(reg(R("R1"), R("R2", { faellig: "2026-12-12" }), R("R3", { offen: 0, eingB: 1190, datum: "2026-12-21" }), R("R4", { status: "storniert", ersatzNr: "R5", datum: "2026-12-21" }), R("R6", { offen: "" }), R("R7", { offen: 0, datum: "2026-10-01", faellig: "2026-10-20" })))));
     expect(m.objekte.map((o) => [o.id, o.stufe])).toEqual([["rechnung:R1", "offen"], ["rechnung:R6", "offen"], ["rechnung:R2", "ueberfaellig"], ["rechnung:R3", "bezahlt"], ["rechnung:R4", "abgeschlossen"]]);

@@ -6,7 +6,10 @@ import { useSpiel, spielSetzen } from "./spiel.js";
 
 export const anzahlText = (x, eins, viele) => (x == null ? NICHT_GELESEN : `${zahlText(x)} ${x === 1 ? eins : viele}`);
 export const zeilenText = (x) => anzahlText(x, "Zeile", "Zeilen");
-const FARBE = { gruen: "ok", orange: "spaet", rot: "blockiert", nicht_gelesen: "ungelesen" };
+/** « 2026-12-22T05:40:00Z » → « 22.12.2026, 06:40 » (heure de Berlin). */
+const UHR = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+export const uhrText = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? NICHT_GELESEN : UHR.format(d); };
+const FARBE = { gruen: "ok", teils: "neutral", orange: "spaet", rot: "blockiert", nicht_gelesen: "ungelesen" };
 export const farbeVon = (z) => FARBE[z] || "ungelesen";
 export function useModell(k) { const s = useSpiel(); return { s, m: modellFuer(k, s.spiel, s.funktionen) }; }
 /** Règle « Organisation » et l'amène à l'écran ; dans une fiche de bâtiment, ouvre d'abord « Mein Platz », où elle se trouve. */

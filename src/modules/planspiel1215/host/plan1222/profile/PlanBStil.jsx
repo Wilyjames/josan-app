@@ -39,6 +39,28 @@ const CSS = `
 @container (min-width:52rem){.p22b-inhalt[data-p22-reiter="profile"] .psd-liste,.p22b-inhalt[data-p22-reiter="funktionen"] .psd-liste,.p22b-last{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--psd-a6)}.p22b :is(.p22b-inhalt[data-p22-reiter="profile"] .psd-liste,.p22b-inhalt[data-p22-reiter="funktionen"] .psd-liste,.p22b-last)>li:nth-child(2){border-top:0}.p22b .p22b-mein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--psd-a6)}
 .p22b-mein>.psd-teil:nth-child(2){border-top:0;padding-top:var(--psd-a1)}}
 @container (max-width:30rem){.p22b .psd-reiter{gap:var(--psd-a2);justify-content:space-between}.p22b-wahl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:.1875rem}.p22b-wahl>button{flex:none}}
+/* la boucle dessinée : Soll et Abweichung en haut, Ist et Maßnahme en bas, la Störung entre dans l'Ist */
+.p22k{min-width:0;margin-bottom:var(--psd-a3)}
+.p22k-bild{display:grid;grid-template-columns:minmax(0,1fr) 1.75rem minmax(0,1fr);grid-template-areas:"soll a abweichung" "d . b" "ist c massnahme" "s . ." "stoerung stoerung stoerung"}
+.p22k-schritt{display:flex;flex-direction:column;gap:.125rem;min-width:0;padding:var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
+.p22k-schritt[data-schritt="soll"]{grid-area:soll}.p22k-schritt[data-schritt="abweichung"]{grid-area:abweichung}.p22k-schritt[data-schritt="massnahme"]{grid-area:massnahme}.p22k-schritt[data-schritt="ist"]{grid-area:ist}
+.p22k-schritt[data-schritt="stoerung"]{grid-area:stoerung;border-style:dashed;background:none}
+.p22k-schritt[data-psd-zustand]{border-color:var(--psd-z);background:var(--psd-zfl)}
+.p22k-name{display:flex;align-items:center;gap:var(--psd-a2);font-size:var(--psd-t-neben);color:var(--psd-leise)}
+.p22k-wert{font-size:var(--psd-t-titel);line-height:1.25;font-weight:700;color:var(--psd-tinte);font-variant-numeric:tabular-nums;overflow-wrap:break-word;hyphens:auto}
+.p22k-neben{display:block;font-size:var(--psd-t-neben);line-height:1.4;color:var(--psd-leise)}
+.p22k-pfeil{display:flex;align-items:center;justify-content:center;gap:var(--psd-a2);min-height:2.25rem;font-size:var(--psd-t-neben);line-height:1.2;color:var(--psd-leise)}
+.p22k-pfeil[data-ort="a"]{grid-area:a}.p22k-pfeil[data-ort="b"]{grid-area:b}.p22k-pfeil[data-ort="c"]{grid-area:c}.p22k-pfeil[data-ort="d"]{grid-area:d}.p22k-pfeil[data-ort="s"]{grid-area:s}
+.p22k-pfeil>svg{flex:none;width:.75rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.p22k-pfeil>svg[data-quer]{width:1.5rem;height:.75rem}
+.p22k-pfeil[data-ort="s"]>svg{stroke-dasharray:3 3}
+.p22k-satz{margin:var(--psd-a3) 0 0;color:var(--psd-tinte);font-weight:600;line-height:1.4}
+.p22k-tun{margin:0;padding:0;list-style:none}
+.p22k-tun>li{padding:var(--psd-a3) 0;border-top:1px solid var(--psd-linie)}.p22k-tun>li:first-child{border-top:0;padding-top:0}
+.p22k-tun>li>strong{display:block;color:var(--psd-tinte)}
+.p22k-hand{margin-top:var(--psd-a3);padding:var(--psd-a3);border:1px solid var(--psd-linie);border-radius:var(--psd-r-knopf)}
+.p22b details>summary{min-height:var(--psd-ziel);display:flex;align-items:center;color:var(--psd-wahl);cursor:pointer}
+.p22b details>summary:focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 @media (prefers-reduced-motion:reduce){.p22b-balken>*{transition:none}}
 `;
 export default function PlanBStil() { return <style data-p22b="">{CSS}</style>; }

@@ -139,7 +139,7 @@ async function fall(drole, breite, tz) {
   const t0 = performance.now(); await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).catch(() => {}); aus.stadtNachMs = Math.round(performance.now() - t0);
   await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP._q), null, { timeout: 60000 }).catch(() => {}); await ruhe(1500); await bild("stadt");
-  aus.zahlen = await page.evaluate(() => { const PL = window.PL, A = PL.A, ids = PL.ids(); return { heute: !!window.PL_APP.heute, signale: A.signale().length, ablaeufe: A.ablaeufe().length, lichter: ids.filter((x) => /^sig\./.test(x)).length, ablHaeuser: ids.filter((x) => /^abl\./.test(x)).length, haeuser: PL.karte.haeuser().length,
+  if (!flag("nur-innen")) { aus.zahlen = await page.evaluate(() => { const PL = window.PL, A = PL.A, ids = PL.ids(); return { heute: !!window.PL_APP.heute, signale: A.signale().length, ablaeufe: A.ablaeufe().length, lichter: ids.filter((x) => /^sig\./.test(x)).length, ablHaeuser: ids.filter((x) => /^abl\./.test(x)).length, haeuser: PL.karte.haeuser().length,
     profile: Object.fromEntries(PL.PROFILE.map((p) => { const r = PL.profil(p); return [p, `${r.signale.length} Signale, ${r.schritte.length} Schritte, ${r.ablaeufe.length} Abläufe`]; })), bahnhoefe: [1, 2, 3, 4, 5, 6, 7].map((n) => PL.ablaeufeAm(n).length), bedingungen: A.bedingungen().map((b) => `${b.label}: ${b.regeln.map((r) => PL.signalName(r)).join(" / ")}`), netz: PL.ORT.get("netz").kurz }; });
   // chaque signal et chaque Ablauf : une fiche et une histoire sans trou
   aus.geschichten = await page.evaluate(() => { const PL = window.PL, S = PL.spiel, schlecht = [], rx = /undefined|\bnull\b|NaN|\[object/; let n = 0;
@@ -147,10 +147,25 @@ async function fall(drole, breite, tz) {
     PL.A.signale().forEach((s) => pruef(`sig:${s.typ}`)); PL.A.ablaeufe().forEach((a) => pruef(`abl:${a.id}`)); PL.A.bedingungen().forEach((b) => b.regeln.forEach((r) => pruef(`sig:${r}`))); PL.PROFILE.forEach((p) => pruef(`profil:${p}`));
     const dr = S.ausloeser().filter((d) => d.wirkung === "startet" && !(d.schutz || []).includes("paie")); let stumm = 0; dr.forEach((d) => { const g = S.geschichte(`dr:${d.id}`); if (!g || g.schritte.length < 3) stumm += 1; });
     return { gespielt: n, schlecht: schlecht.slice(0, 12), schlechtZahl: schlecht.length, ausloeser: dr.length, ausloeserOhneAblauf: stumm }; });
+  }
   aus.fichen = {};
-  for (const id of liste("orte", "prof.einsatzleiter,prof.mitarbeiter,netz,bed.fahrzeug,bed.system,org.sinne,g2,sig.ln_fehlt,abl.D2.ln.selbstHochladen")) {
+  for (const id of flag("nur-innen") ? [] : liste("orte", "prof.einsatzleiter,prof.mitarbeiter,netz,bed.fahrzeug,bed.system,org.sinne,g2,sig.ln_fehlt,abl.D2.ln.selbstHochladen")) {
     const z = Date.now(); await page.evaluate((x) => window.PL.ruf("geh", x, "passiert"), id); await warten(700); const t = await page.evaluate(() => { const e = document.querySelector(".pl-seite, .pl-blatt"); return e ? [...e.querySelectorAll(".pl-h4")].map((x) => `${x.textContent.trim()} (${x.nextElementSibling && x.nextElementSibling.matches(".pl-liste") ? x.nextElementSibling.children.length : 0})`) : null; });
     aus.fichen[id] = { ms: Date.now() - z - 700, abschnitte: t }; await bild(`fiche-${id.replace(/\W/g, "-")}`);
+  }
+  // --innen <ids> : l'intérieur de chaque bâtiment (mots du dessin, Quellen, Belege) ; --panne <regex> : relu, ces lectures en 503
+  const innen = liste("innen", ""); if (innen.length) {
+    const lies = async (titel) => { const o = {}; for (const id of innen) {
+      const ok = await page.evaluate((x) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(x)}"]`); if (!g) return "Objekt fehlt"; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id); if (ok !== true) { o[id] = ok; continue; }
+      const z0 = Date.now(); await page.waitForFunction(() => { const w = document.querySelector(".pli"); return w && !/Wird gelesen/.test(w.textContent); }, null, { timeout: 40000 }).catch(() => {}); const ms = Date.now() - z0; await warten(300);
+      o[id] = await page.evaluate(() => { const w = document.querySelector(".pli"); if (!w) return "pas ouvert"; w.querySelectorAll("details.pu-quellen").forEach((d) => { d.open = true; });
+        return { leer: [...new Set([...w.querySelectorAll(".pu-leer")].map((x) => x.textContent))], haeuser: w.querySelectorAll(".pu-breit [role=button]").length, hinweise: [...w.querySelectorAll("details.pu-quellen")].map((d) => [d.querySelector("summary").textContent, ...[...d.querySelectorAll("li")].map((l) => l.textContent)]), ng: (w.innerText.match(/[^\n]*nicht gelesen[^\n]*/g) || []).slice(0, 12), bereiche: (w.innerText.match(/Aus den Bereichen:[^\n]*/) || [""])[0], breit: w.scrollWidth - w.clientWidth }; }); if (typeof o[id] === "object") o[id].ms = ms;
+      await bild(`innen-${titel}-${id.replace(/\W/g, "-")}`);
+      const d = (await page.$$(".pli details.pu-quellen li")).pop(); if (d) { await d.scrollIntoViewIfNeeded().catch(() => {}); await bild(`innen-${titel}-${id.replace(/\W/g, "-")}-quellen`); }
+      for (let i = 0; i < 4 && (await page.$(".pli[role=dialog]")); i++) { await page.evaluate(() => { const d = document.querySelector(".pli[role=dialog]"); if (d) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }); await warten(300); }
+    } return o; };
+    aus.innen = await lies("gut");
+    if (arg("panne", null)) { panne = { rx: new RegExp(arg("panne")), ms: 0, n: 0 }; aus.innenPanne = await lies("panne"); aus.panneAntworten = panne.n; }
   }
   aus.fehler = fehler;
   await ctx.close();
