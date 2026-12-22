@@ -11,7 +11,7 @@
 Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
 
 # État du compte 4, pour COORD2 (tenu par COORD4)
-## 13:55Z — ÉTAT À L'ARRÊT, pour COORD2 (ordre du Chef de 14:45 Berlin)
+## 13:58Z — ÉTAT À L'ARRÊT, 17 fenêtres sur 17 arrêtées, pour COORD2 (ordre du Chef de 14:45 Berlin)
 Ordre lu par COORD4 à 13:46Z seulement. Entre 14:37 et 14:46 (Berlin), COORD4 a encore réuni deux branches dans le banc et distribué du travail ; tout est annulé auprès des fenêtres, rien n'est posé. Banc commun à l'arrêt : c4/banc-h94-rapide-1222 @ 100b49c08cc. COORD4 : plus de réveil programmé, plus de test en cours.
 
 | Fenêtre | Branche @ sha | Arrêtée | Reste |
@@ -21,10 +21,10 @@ Ordre lu par COORD4 à 13:46Z seulement. Entre 14:37 et 14:46 (Berlin), COORD4 a
 | K3 | c4/ville-module-ressourcen-1222 @ 3f403826bbe ; c4/fix-ville-verlassen-1222 @ 9668ec25aa6 (ne pas prendre : 1 rouge ; e9dfd467c38 reste bon) | oui | ce test ; registres. Vraie bascule de version : un seul rechargement, le texte en cours est gardé |
 | K4 | c4/ville-uploads-1222 @ 57842bfc8fd | oui | ligne PRETS et captures d'AU-4.6 ; suite entière |
 | K5 | c4/ville-passation-1222 @ 166c65f25f5 | oui | 5 bancs et suites à rejouer, PRETS ; suppléante corrigée, vue |
-| K6 | c4/ville-propagation-1222 @ 6b1b2da31aa (attend VALIDÉ) ; c4/fix-karte-ruhe-1222 @ 9be37c09ef7 | arrêt demandé trois fois, ne calcule plus, **travail pas encore enregistré** | animation sous clé à part ; 2,6 à 6 s restantes |
+| K6 | c4/ville-propagation-1222 @ 6b1b2da31aa (attend VALIDÉ) ; c4/fix-karte-ruhe-1222 @ 9be37c09ef7 | oui (d'après K6, rien de changé dans le code depuis ces têtes) | animation sous clé à part ; 2,6 à 6 s restantes ; AU-6.3 ; « mouvement réduit » à 390 pas mesuré clé allumée |
 | K7 | c4/ville-autopilot-1222 @ fa2b36e25e7 ; détail PAUSE-K7.md | oui | bloc lent (30 s) sur la version réunie, cause inconnue ; PRETS lot 6 |
 | K8 | c4/ville-terrain-1222 @ 143ce9b86cc | oui | Nachweis avec les clés du contrôle ; décision par Einsatzleitung et LN-Management |
-| K9 | c4/ville-chiffres-1222 @ 9c4be8a0bb3 (c2cb3002d09 à ne pas prendre) | arrêt demandé trois fois, **pas encore confirmé, tournait encore à 13:55Z** | un banc navigateur rouge à comparer avec h94 |
+| K9 | c4/ville-chiffres-1222 @ cc5278bc063 (remplace c2cb3002d09 ; conflit possible avec sofort-p5 dans modell.js : garder celle de SOFORT) | oui | 12 rouges, les mêmes que h94 seule ; gain net d'un transfert ; k713, referenzen20, warum-1218 ; Einsatzleiter et Mitarbeiter ; ligne PRETS |
 | K10 | c4/ville-entscheidungen-1222 @ bbd9076050a | oui | sept lignes à rejouer, et à 390 ; double « Ja » pas commencé |
 | K11 | c4/fix-ersatzkette-horaire-1222 @ 0eb7b468bd0 (EN PAUSE) ; c4/ville-fristen-1222 @ e6d203bed10 | oui | voir « prod » plus bas ; « Übernehmen » sans la clé fristen pas commencé |
 | K12 | c4/fix-liens-warum-1222 @ ce05ced1d10 (prêt) ; c4/fix-neuladung-nur-chunk-1222 @ 0592ca70512 (prêt selon K12, pas encore dans PRETS) ; c4/ville-modi-1222 @ 93f2fb09bd6 (ne pas livrer ; livrable e712a25b82e) ; c4/abnahme-profile-1222 @ 53496599555 | oui | reporter AU-7.7 (12 constats) |
