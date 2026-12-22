@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 05:16Z UTC
+# État C2-VITESSE — 22.12.2026 05:26Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-05:16Z UTC — **froid (a) compression mesurée** : brotli-11 vs gzip-6 = −1,5 Mo sur le fil, Lage froide 390 4,91 → 4,26 s ; rien en réseau rapide. Livrable seulement si l'hôte sert nos .br (à vérifier par COORD2). **(b)** : chute d'eau trouvée après le clic, analyse --initiator en cours.
+05:26Z UTC — **froid (b)** : après le clic, 1,8 s de compilation V8 d'App et de geteilt (12 Mo bruts) sur le fil principal. Essai au banc : modulepreload au repos de l'écran de connexion (`messen-vl.sh`) en cours. (a) brotli : mesuré, rapporté à COORD2.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -52,20 +52,27 @@
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
 ## 4. En ce moment
-- Banc `scratchpad/kette-b.sh` en arrière-plan. Il refait gz froid 1280 (le passage précédent est tombé sur le hasard du banc), puis lance `--initiator --json wer-an.json` en gz, froid, 390.
-- Mesures (a), sur dist-an (P4 AN), Europe/Berlin, médiane de 3 :
+- Worktree `/home/user/josan-app`, branche locale **`c2/vitesse-p7-1221`** (base h88 dbfa2a166c2). Non commis : scripts/c2-vitesse/app.mjs, avec les options de banc suivantes :
+  - `--br <q>` : brotli, pré-compression sur disque dans `<dist>.br<q>` ;
+  - `DRAHT` : octets envoyés sur le fil ;
+  - `--vorlade-login <fichiers>` : modulepreload au repos de l'écran de connexion (essai de banc seulement) ;
+  - `--tippen <ms>` : temps de frappe simulé.
+- Banc `scratchpad/messen-vl.sh` sur dist-h88, froid 390 et 1280, 3 passages, tippen 3000 :
+  - AUS = sans préchargement ;
+  - AN = modulepreload de App-0a0camgR.js, geteilt-Df0tXR4a.js et vendor-Dbd1nKM8.js.
+  - Journaux `mvl-*.log` et `mvl-*.json`, fin signalée par `mvl-fertig`.
+- Preuve de la cause (profil CPU `prof-h88.cpuprofile`, outil `prof-fenster.cjs`) :
+  - après le clic, 1,8 s de « (program) » pur, c'est-à-dire de la compilation, puis 0,5 s d'évaluation ;
+  - App et geteilt sont déjà téléchargés par le SW (précache KERN) pendant l'écran de connexion, mais pas compilés.
+- (a) brotli, sur dist-an, médiane de 3, froid (4×, 9 Mbit, 60 ms) :
 
-  | Mesure | gz-6 | br-4 | br-11 |
+  | Largeur | gz-6 | br-4 | br-11 |
   |---|---|---|---|
+  | 390 | 4,91 s | 4,74 s | 4,26 s |
+  | 1280 | 4,38 s | 4,34 s | 3,45 s |
   | Octets sur le fil | 6,83 Mo | 6,50 Mo | 5,29 Mo |
-  | Lage froide (4×, 9 Mbit, 60 ms), 390 | 4,91 s | 4,74 s | 4,26 s |
-  | Lage froide, 1280 | (refait) | 4,34 s | 3,45 s |
-  | Lage réseau rapide, 390 | 2,32 s | 2,32 s | 2,61 s |
-  | Lage réseau rapide, 1280 | 2,99 s | 2,57 s | 2,79 s |
 
-  En réseau rapide, aucune différence n'est mesurable.
-- (b) Piste : la Lage ne s'affiche qu'après une chute d'eau. Après le clic, App est déjà chargée, mais geteilt-spaet (3,7 Mo brut), geteilt-mz, tagesbericht… ne partent que vers 3 à 4,7 s, après les données. Ce sont des import() d'App.
-- Non commis dans /home/user/josan-app : scripts/c2-vitesse/app.mjs (options `--br <q>`, pré-compression sur disque, ligne DRAHT).
+  En réseau rapide, aucune différence. Livrable seulement si l'hôte sert des .br pré-compressés. Cloudflare compresse lui-même ; il faut vérifier son niveau avec un curl sur la prod, ce qui revient à COORD2.
 
 ## 5. Prochaines étapes
 1. (a) Lire le banc de compression et rapporter les chiffres à COORD2 ; ne livrer un paquet que s'il apporte un gain mesuré.
