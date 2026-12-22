@@ -40,7 +40,7 @@ const STARK = /überfällig|abgelaufen|vorbei|nicht|kein|niemand|fehl|abwesend/i
 export function knapp(grund, ok = false) {
   if (typeof grund !== "string") return null;
   const d = /^(\d{2}\.\d{2}\.\d{4}): (.*)$/.exec(grund), t = punktlos(d ? d[2] : grund), vor = d ? `${tagKurz(d[1])} · ` : "", kurz = (x) => x.replace(/^(aber|hat aber|das sind) /, "").replace(/^(Der|Die|Das|der|die|das) (?=[A-ZÄÖÜ])/, "");
-  const teile = t.split(/, | · |; |: |(?<=[a-zäöüß]{3})\. (?=[A-ZÄÖÜ])/); if (ok) return vor + kurz(teile[0]);
+  const teile = t.replace(/([a-zäöüß]{3})\. (?=[A-ZÄÖÜ])/g, "$1; ").split(/, | · |; |: /); if (ok) return vor + kurz(teile[0]);
   const w = teile.find((x) => STARK.test(x)) || teile.find((x) => SCHWACH.test(x)); if (!w || /^(ist|sind|hat) (?!aber)/.test(w)) return vor + kurz(t);
   const k = teile.indexOf(w), wort = k > 0 && t.includes(`${teile[k - 1]}: ${w}`) && !/^(niemand|kein)|abwesend/i.test(w) ? `${teile[k - 1]}: ${w}` : null;
   return vor + kurz(wort && wort.length <= 40 ? wort : w);

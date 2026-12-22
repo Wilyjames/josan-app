@@ -6,6 +6,7 @@ import { FolgenBand, FolgeWeg } from "./Folgen.jsx";
 import Fiche from "./Fiche.jsx";
 import { Vorgang } from "./gemeinsam.jsx";
 import { useAblaeufe } from "./haken.js";
+import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";   // les Fristen et la Selbstständigkeit de CET Ablauf, sur place
 
 export function Laeuft({ k }) {
   if (k.wahl) return <><button type="button" className="pab-verweis pab-zurueck" onClick={() => k.waehlen(null)}>Zurück zur Übersicht</button>{k.wahl.startsWith("folge.") ? <FolgeWeg k={k} typ={k.wahl.slice(6)} /> : k.wahl.startsWith("abl.") ? <AblaufWeg k={k} id={k.wahl.slice(4)} mitName /> : <Fiche k={k} />}</>;
@@ -19,6 +20,7 @@ export function AblaufWeg({ k, id, mitName = false }) {
     {mitName ? <h3>{modell.name}</h3> : null}
     <p className="psd-quelle">Bringt voran: {modell.ort.zeileLabel} (vorgeschlagene Zuordnung).{modell.nieGespielt ? " Lohn: nur sichtbar, wird nie durchgespielt." : ""}{modell.alarm ? " Direkter Alarm an die Geschäftsführung." : ""}</p>
     <Trajekt modell={modell} punkte={m.punkte || []} fristen={m.fristen} k={k} />
+    <Hier key={id} orte={[`abl.${id}`]} titel="Diesen Ablauf einstellen" />
     <Verbindungen m={m} modell={modell} waehlen={(x) => k.waehlen(`abl.${x}`)} />
   </div>;
 }

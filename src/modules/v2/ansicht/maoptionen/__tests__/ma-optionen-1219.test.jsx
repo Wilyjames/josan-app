@@ -178,7 +178,9 @@ describe("concept 10.5 · ④ gardes", () => {
         if (dateien === "") continue;
         // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien
         try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
-        expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+        // 22.12 (h93, fusion 7a7af36d749) : le CODE du lot. Ce banc-ci (son dossier __tests__) a été complété par C2-CSS-RESSOURCEN P6b pour
+        // connaître les compléments d'App.jsx : un banc n'écrit aucune ligne dans App.jsx ; tout fichier livré du lot reste jugé.
+        expect(git("diff", "--name-only", par, c, "--", LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
       }
       // D4 (K-REVUE-4) : une fusion qui touche ces fichiers doit être la fusion AUTOMATIQUE de ses deux parents, sans une ligne écrite
       // dedans : git merge-tree --write-tree p1 p2 ; un conflit sur ces fichiers (résolution à la main) ou un écart → NON PROUVÉ.

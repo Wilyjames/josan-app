@@ -143,9 +143,10 @@ export default function RechteMatrix(props) {
   const [tab, setTab] = useState("rollen");
   const [, setStand] = useState(0);
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
-  if (!jeKontoAn()) return <RechteMatrixRollen {...props} />;
+  const bauAn = baustelleRechteAn();   // concept:v2_baustelle_rechte_1222 (AUS : les onglets d'hier)
+  if (!jeKontoAn() && !bauAn) return <RechteMatrixRollen {...props} />;
   const tt = props.tt || ((s) => s);
-  const reiter = [["rollen", "Rollen"], ["personen", "Einzelne Personen"]];
+  const reiter = [["rollen", "Rollen"], ["personen", "Einzelne Personen"], ["baustellen", "Baustellen"]].filter(([k]) => (k === "personen" ? jeKontoAn() : k === "baustellen" ? bauAn : true));
   return (
     <div data-anker="rechte.reiter-rahmen" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div role="tablist" className="seg" data-anker="rechte.reiter" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -154,9 +155,11 @@ export default function RechteMatrix(props) {
             className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{tt(l)}</button>))}
       </div>
       {tab === "personen" ? <RechteJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
+        : tab === "baustellen" && bauAn ? <BaustellenJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
         : <RechteMatrixRollen {...props} />}
     </div>);
 }
 import RechteJeKonto from "./RechteJeKonto.jsx";   // Q6 : imports en bas — les lignes du haut sont citées par numéro
 import { jeKontoAn } from "../../lib/rechte.js";
 import { maSpalteGesperrt, maSchutzAn } from "../../lib/rechteMaSpalte.js";   // A6 (41) : K1-MA-SCHUTZ, colonne Mitarbeiter sous ma:schutz_kontoart — import en bas (lignes citées)
+import BaustellenJeKonto from "./BaustellenJeKonto.jsx"; import { baustelleRechteAn } from "../v2/anschluss/baustelleRechte1222.js";   // C2-KONZEPT-RECHTE P1 : §16.5
