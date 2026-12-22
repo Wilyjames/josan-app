@@ -4,7 +4,7 @@
 //  qu'avec le droit aux montants. Rien n'est écrit.
 // ============================================================
 import { useState } from "react";
-import { euro } from "../../../../../lib/format.js";
+import { euro as euroApp } from "../../../../../lib/format.js";
 
 const CSS = `
 .ww{display:grid;gap:.5rem;margin-top:1.25rem;container-type:inline-size}
@@ -19,11 +19,12 @@ const CSS = `
 .ww tbody th{grid-column:1/-1}.ww td{display:contents}.ww td::before{content:attr(data-wort);color:var(--tx-body,#B9CEDC)}}
 `;
 const ZEILEN = 8;
+const euro = (n) => euroApp(n).replace(/ /g, "\u00a0");   // le nombre et son € ne se séparent pas (390)
 const f = (n) => `${n.toLocaleString("de-DE")} ${n === 1 ? "Fall" : "Fälle"}`;
 const mitZeichen = (n) => (n > 0 ? `+${euro(n)}` : euro(n));
 
 const Fest = ({ x }) => (!x.faelle ? <><b>Kein Befund</b><small>nur eine Entscheidung</small></> : <><b>{x.betrag == null ? "Betrag unbekannt" : euro(x.betrag)}</b><small>{f(x.faelle)}{x.betrag != null && x.ohne ? `, ${x.ohne} ohne Betrag` : ""}</small></>);
-const Grund = ({ x }) => (!x.belegt && !x.vermutet ? <><b>Nicht erfasst</b></> : <><b>{x.belegt ? "Belegt" : "Nicht belegt"}</b><small>{[x.belegt && `${f(x.belegt)} mit ${x.belege.toLocaleString("de-DE")} ${x.belege === 1 ? "Beleg" : "Belegen"}`, x.vermutet && `${f(x.vermutet)} nur vermutet`].filter(Boolean).join(", ")}</small></>);
+const Grund = ({ x }) => (!x.belegt && !x.vermutet ? <><b>Nicht erfasst</b></> : <><b>{!x.belegt ? "Nicht belegt" : x.vermutet ? "Teilweise belegt" : "Belegt"}</b><small>{[x.belegt && `${f(x.belegt)} mit ${x.belege.toLocaleString("de-DE")} ${x.belege === 1 ? "Beleg" : "Belegen"}`, x.vermutet && `${f(x.vermutet)} nur vermutet`].filter(Boolean).join(", ")}</small></>);
 const Wert = ({ w, v }) => (
   <><b>{w.gemessen != null ? `${mitZeichen(w.gemessen)} je Monat` : "Noch nicht nachgewiesen"}</b>
     <small>{[w.faelle ? `${w.mit} von ${f(w.faelle)} gemessen` : "keine Entscheidung", w.geplant != null && `geplant ${euro(w.geplant)} je Monat`, w.abstand != null && `Abstand zum Plan ${mitZeichen(w.abstand)}`].filter(Boolean).join(", ")}</small>

@@ -44,6 +44,10 @@ Sous l'intérieur de **Finanzen** et de **Statistik und Rechnung** : un bâtimen
 - **Abweichung** : jusqu'à aujourd'hui, puis avec ce qui est gebunden. Des coûts incomplets déjà au-dessus du Budget : « ab … zu viel ».
 - Le mot « Defizit » vient seulement du verdict de l'app. Sans le droit aux montants : une phrase, rien n'est lu.
 
+## Was war geplant, was kam heraus? (compte 4, 22.12.2026, AU-9.3 en euros)
+
+Sous le bâtiment, un tableau par Baustelle et motif, avec le nombre de cas (`wirkung.js`, `Wirkung.jsx`). Trois colonnes jamais mélangées : **Festgestellt** (Befunde et leur montant), **Ursache** (belegt seulement avec un document nommé, sinon vermutet), **Nachgewiesene Wirkung** (ce qu'une décision a rapporté, mesuré, contre le prévu, en euros par mois). Le résultat d'un chantier après un Befund clos n'est montré que si la cause est belegt, et jamais additionné. Une entrée qui touche au Lohn n'est ni montrée ni chiffrée, seulement comptée. Rien de mesuré = « noch nicht nachgewiesen », jamais 0 €.
+
 ## Empfehlung
 
 **Empfehlung: an** — lecture seule, mêmes montants que la Statistik, visible seulement avec le droit aux montants.
@@ -51,4 +55,4 @@ Sous l'intérieur de **Finanzen** et de **Statistik und Rechnung** : un bâtimen
 ## Bancs
 
 `src/modules/planspiel1215/host/__tests__/wirtschaft-1222.test.jsx` (UTC et Europe/Berlin).
-`src/modules/planspiel1215/host/plan1222/wirtschaft/__tests__/` : `mehrkosten-1222.test.jsx`, `geldweg-1222.test.jsx` (UTC et Europe/Berlin).
+`src/modules/planspiel1215/host/plan1222/wirtschaft/__tests__/` : `mehrkosten-1222.test.jsx`, `geldweg-1222.test.jsx`, `wirkung-1222.test.jsx` (UTC et Europe/Berlin).

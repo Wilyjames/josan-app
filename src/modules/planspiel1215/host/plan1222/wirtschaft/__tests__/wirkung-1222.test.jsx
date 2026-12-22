@@ -44,6 +44,7 @@ describe("l'écran et la lecture", () => {
     for (const x of ["Festgestellt", "Ursache", "Nachgewiesene Wirkung", "300,00 €", "2 Fälle, 1 ohne Betrag", "Nicht belegt", "+600,00 € je Monat", "1 von 1 Fall gemessen", "Abstand zum Plan -200,00 €", "keine Wirkung gerechnet"]) expect(t.replace(/−/g, "-")).toContain(x);
     expect(t).not.toContain("1.234"); expect(t).not.toMatch(/undefined|NaN/); const q = fs.readFileSync(path.resolve(__dirname, "../Wirkung.jsx"), "utf8"); expect((q.match(/(\d*\.?\d+)px/g) || []).filter((y) => y !== "1px")).toEqual([]);
   });
+  it("un cas sur deux avec document → « Teilweise belegt »", () => { const x = { ursacheArt: "bestaetigt", belege: [{ id: "x" }] }; expect(h(T([bef(x), bef({})]))).toContain("Teilweise belegt"); expect(h(T([bef(x)]))).toContain("<b>Belegt</b>"); });
   it("vide et non lu ne se confondent pas", () => { expect(h(T([]))).toContain("Noch kein Befund und keine Entscheidung erfasst."); const n = h(wirkungTabelle({})); expect(n).toContain("Nicht gelesen: Befunde, Entscheidungen."); expect(n).not.toContain("Noch kein Befund"); });
   it("geldwegLesen lit la vraie clé des Befunde ; tombée → « nicht gelesen »", async () => {
     const k = [], tueren = { wirtschaft: async () => ({ bild: bildProbe(), regeln: null }), material: async () => ({}), kv: async (x, leer) => { k.push(x); return x === BEFUND_KEY ? null : x === ENTSCHEIDUNG_KEY ? { entscheidungen: [ent({ erreicht: 5 })] } : leer; } }, r = await geldwegLesen({ heute: "2026-12-22" }, { tueren });

@@ -73,6 +73,7 @@ describe("③ le bâtiment", () => {
     const G = lesen({ unterkunft: { unterkuenfte: [haus({ baustelle: "Niemandsland" })] } }), N = geldwegModell({ bild: b, G }), rest = N.objekte.find((o) => o.id === "gebunden:rest"); expect(rest.betrag).toBe(2200); expect(rest.zustand).toBe("offen");
     const alle = [...b.projekte, ...b.ohneProjekt].reduce((s, k) => s + gebundenFuer(k, lesen()).betrag, 0); expect(alle).toBe(2200);
   });
+  it("dit sa période : toutes les années lues, pas le mois montré à côté", () => { expect(M.detail).toContain("Kosten und Erlös aus 2026 zusammen, nicht nur aus diesem Monat"); expect(geldwegModell({ bild: bildProbe({ jahre: null }), G: null }).detail).not.toContain("zusammen"); });
   it("Projekte non lus → dit, aucun « 0 »", () => { const N = geldwegModell({ bild: bildProbe({ projekte: null, jahre: null }), G: null }); expect(N.antwort).toBe("Die Projekte sind nicht gelesen"); expect(N.achse.stufen.every((s) => s.zeile === "nicht gelesen")).toBe(true); });
 });
 
