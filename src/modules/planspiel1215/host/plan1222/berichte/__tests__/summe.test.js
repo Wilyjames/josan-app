@@ -16,7 +16,7 @@ describe("R53", () => {
   it("jamais un total partiel ni un faux 0", () => {
     expect(tagesberichteSatz(null)).toBeNull(); expect(tagesberichteSatz({ fehler: "403" })).toBeNull();
     expect(tagesberichteSatz({ ...TB, personen: [...TB.personen, { profil_id: "c", soll: null, erfasst: 1, offen: [] }] })).toBeNull();
-    expect(tagesberichteSatz({ ...TB, personen: [] })).toMatch(/kein Tag ist fällig\.$/);
+    expect(tagesberichteSatz({ ...TB, personen: [] })).toMatch(/niemand muss einen Tag eintragen\.$/);
   });
   it("AUS, autre lieu, sans droit, non lu : le même objet", () => {
     const m = { quellenTexte: [] }, q = { tbStand: TB };

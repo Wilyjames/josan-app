@@ -26,7 +26,7 @@ export function tagesberichteSumme(tb) {
 export function tagesberichteSatz(tb) {
   const s = tagesberichteSumme(tb); if (!s) return null;
   const zeit = de(s.von) && de(s.bis) ? ` vom ${de(s.von)} bis ${de(s.bis)}` : "";
-  if (!s.soll) return `Tagesberichte${zeit}: kein Tag ist fällig.`;
+  if (!s.soll) return `Tagesberichte${zeit}: niemand muss einen Tag eintragen.`;
   const rest = !s.offen ? "alles eingetragen" : s.ueberfaellig == null ? `${s.offen} offen`
     : [s.ueberfaellig ? `${s.ueberfaellig} überfällig` : null, s.heuteOffen ? `${s.heuteOffen} heute noch offen, noch nicht fällig` : null].filter(Boolean).join(", ");
   return `Tagesberichte${zeit}: ${s.erfasst} von ${s.soll} Tagen eingetragen (${s.quote} %), ${rest}.`;
