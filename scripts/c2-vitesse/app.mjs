@@ -12,6 +12,8 @@
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
+import zlib from "node:zlib";
+const GZ = new Map();
 import path from "node:path";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../r33/boot-bank/welt.mjs";
@@ -35,6 +37,11 @@ const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
+  // gzip comme la prod (--roh : sans compression) ; tampons gardés en mémoire
+  if (!process.argv.includes("--roh") && /gzip/.test(req.headers["accept-encoding"] || "") && /\.(js|css|html|json|svg|mjs|wasm)$/.test(f)) {
+    let z = GZ.get(f); if (!z) { z = zlib.gzipSync(fs.readFileSync(f), { level: 6 }); GZ.set(f, z); }
+    res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip" }); res.end(z); return;
+  }
   res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" });
   fs.createReadStream(f).pipe(res);
 });
@@ -65,6 +72,11 @@ async function fall(drole, breite, tz) {
     cdp.on("Network.requestWillBeSent", (e) => { if (!/\.js$/.test(e.request.url)) return; const st = e.initiator && e.initiator.stack;
       const fr = []; for (let s0 = st; s0 && fr.length < 6; s0 = s0.parent) for (const f of s0.callFrames || []) if (fr.length < 6) fr.push(`${f.functionName || "?"}@${f.url.split("/").pop()}:${f.lineNumber}:${f.columnNumber}`);
       wer[new URL(e.request.url).pathname] = (e.initiator.type || "") + " " + (e.initiator.url ? e.initiator.url.split("/").pop() : "") + " " + fr.join(" < "); });
+  }
+  if (arg("drossel")) {   // --drossel cpu,kbit,rtt : téléphone simulé (CDP), ex. 4,9000,60
+    const [cpu, kbit, rtt] = String(arg("drossel")).split(",").map(Number);
+    const c2 = await ctx.newCDPSession(page); await c2.send("Emulation.setCPUThrottlingRate", { rate: cpu || 1 });
+    await c2.send("Network.enable"); await c2.send("Network.emulateNetworkConditions", { offline: false, latency: rtt || 0, downloadThroughput: (kbit || 0) * 128, uploadThroughput: (kbit || 0) * 128 });
   }
   page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 160)));
   await ctx.routeWebSocket(/.*/, (ws) => {
