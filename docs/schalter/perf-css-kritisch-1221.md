@@ -43,8 +43,20 @@ un écran est là (`[data-anker$=".schirm"]`) et le navigateur est libre ; une t
   les autres morceaux). Une app ouverte en ligne moins de 2,5 s puis rouverte hors ligne garde la feuille critique.
 - Le changement de feuille coûte, après le premier écran, l'analyse et un recalcul (≈ 0,3–0,6 s au téléphone ×4).
 
-## Mesures
-(voir le PRÊT P4 et VITESSE-1221.md §7)
+## Mesures (22.12.2026, banc `scripts/c2-vitesse/app.mjs`, Chefin, Europe/Berlin, clés de prod, gzip comme la prod)
+Temps de la Lage après le clic de connexion, médiane de 3 passages (les 3 valeurs entre parenthèses). Build AUS = h85 ;
+build AN = même code + `VITE_PERF_CSS_KRITISCH_1221=an`.
+
+| téléphone simulé | largeur | AUS | AN | gain |
+|---|---|---|---|---|
+| à froid (CPU ×4, 9000 kbit, 60 ms) | 390 | 5,96 s (5,76 / 5,96 / 6,04) | **4,81 s** (4,60 / 4,81 / 4,97) | −1,15 s |
+| à froid | 1280 | 5,34 s (4,81 / 5,34 / 5,38) | **4,40 s** (4,36 / 4,40 / 4,65) | −0,94 s |
+| avec cache (CPU ×4, réseau rapide) | 390 | 2,80 s (2,71 / 2,80 / 3,03) | **2,43 s** (2,25 / 2,43 / 2,70) | −0,37 s |
+| avec cache | 1280 | 3,23 s (3,22 / 3,23 / 3,23) | **2,49 s** (2,14 / 2,49 / 2,89) | −0,74 s |
+
+La feuille entière (`styles-*.js`, 2,23 Mo, ≈ 353 Ko gz) n'est plus téléchargée avant le premier écran ; la feuille critique en
+fait ≈ 180 Ko de texte (1 315 règles). Preuve navigateur : 0 différence de style calculé sur 45/45 écrans (15 rôles Büro ×
+390 / 820 / 1280). À froid sur 9 Mbit, la Lage reste au-dessus de 3 s : le reste du JS d'App (≈ 5,5 Mo gz) domine.
 
 **Rückweg** : retirer la variable / la ligne de `build-schalter.json` et rebâtir : clé AUS = app identique (dist octet pour octet, vérifié). Rien ne reste en base : aucune donnée, aucun stockage, aucune migration.
 
