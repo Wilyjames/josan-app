@@ -9,6 +9,7 @@
 //  ③ contre-épreuves : chacune ROUGE (compte faux, montant glissé, MA qui voit la phrase, un octet changé en AUS).
 //  Monde de banc INVENTÉ (aucune personne réelle). Aucune paie lue, aucun PGlite, aucun réseau.
 // ============================================================
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -45,11 +46,12 @@ function vorherQuelle() {
   return s;
 }
 let LageVorher = null;
+const BASIS = basisOrdner();   // C2 22.12 : la copie d'avant hors de src/ (outil commun : un parcours de src/ en parallèle ne la voit plus)
 beforeAll(async () => {
-  writeFileSync(VORHER_PFAD, vorherQuelle());
-  LageVorher = (await import(/* @vite-ignore */ VORHER_PFAD)).default;
+  const p = BASIS.datei(VORHER_PFAD.slice(WURZEL.length + 1), vorherQuelle());
+  LageVorher = (await import(/* @vite-ignore */ p)).default;
 });
-afterAll(() => { if (existsSync(VORHER_PFAD)) unlinkSync(VORHER_PFAD); });
+afterAll(() => BASIS.weg());
 
 import { JETZT, HEUTE, BLOCKS, WEEKS, ANTRAEGE, STAND, ERWARTET_SCHICHTEN, ERWARTET_ANTRAEGE } from "./_bank.js";
 

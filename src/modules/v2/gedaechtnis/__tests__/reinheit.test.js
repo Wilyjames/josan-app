@@ -46,7 +46,9 @@ describe("gedaechtnis · pureté", () => {
     expect(gelesen.length).toBeGreaterThan(100);
     // C2-ROUGES-SUITE (21.12) : un seul hôte, inscrit dans la liste fermée V2_HOSTS (v2/zeit/__tests__/zeit.test.js, autorisation du Chef
     // 21.12, LISTE-BLOQUE-HOTES-1221), et pour le seul fichier rahmenZeilen.js : nommé ici, avec ce qu'il importe du lot, à l'octet.
-    const HOTES = { "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["../../v2/gedaechtnis/rahmenZeilen.js"] };
+    const HOTES = { "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["../../v2/gedaechtnis/rahmenZeilen.js"],
+      // C2 KONZEPT P3 (22.12, ordre du Chef : le Planspiel porte tout le concept ; planspiel:konzept_lernen_1221 AUS) : l'alignement des semaines (15.1), pur
+      "src/modules/planspiel1215/host/lernen1221.js": ["../../v2/gedaechtnis/wochen.js"] };
     for (const [h, ziele] of Object.entries(HOTES)) {
       const t = readFileSync(resolve(WURZEL, h), "utf8");
       expect([...t.matchAll(/["']([^"']*v2\/gedaechtnis[^"']*)["']/g)].map((m) => m[1]), h).toEqual(ziele);

@@ -3,6 +3,7 @@
 // (liste FERMÉE de compléments [aujourd'hui, avant], modèle c3 _komplemente.js ; aucun sha figé, la réf de l'essai par son
 // NOM) et RENDU de ce code d'avant comparé au rendu d'aujourd'hui ; ③ AN ; ④ contre-épreuves ; ⑤ sources ; ⑥ fiche.
 // UTC ET Europe/Berlin. Aucune paie lue.
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -132,8 +133,7 @@ describe("② AUS = l'écran d'avant, à l'octet (code d'avant calculé, rendu c
     it(`clé ${nom} : InverseEcht (GF, plan réel) = rendu du code d'avant`, async () => {
       const p = "src/modules/v2/ansicht/inverse/InverseEcht.jsx";
       const alt = vorher(lies(p), KOMPLEMENTE[p], p);
-      const tmp = path.join(WURZEL, "src/modules/v2/ansicht/inverse/__vorher_entlastung_belegt.jsx");
-      fs.writeFileSync(tmp, alt);
+      const B = basisOrdner(); const tmp = B.datei("src/modules/v2/ansicht/inverse/__vorher_entlastung_belegt.jsx", alt);   // C2 22.12 : copie hors de src/ (outil commun)
       try {
         const { InverseEcht: Vorher } = await import(/* @vite-ignore */ `${tmp}?t=${Date.now()}`);
         karte({ [V2_INVERSE_REEL]: "an", ...k });
@@ -142,7 +142,7 @@ describe("② AUS = l'écran d'avant, à l'octet (code d'avant calculé, rendu c
         expect(heute).toContain("v2.inverse.echt.strategie");
         expect(heute).toBe(gfHtml(Vorher));
         expect(heute).not.toContain("data-entlastung");
-      } finally { fs.rmSync(tmp, { force: true }); }
+      } finally { B.weg(); }
     }, 120000);
   }
   it("lecteur qui lève : AUS ; EntlastungBelegt rend rien", () => {
@@ -191,13 +191,12 @@ describe("④ contre-épreuves", () => {
   });
   it("le rendu d'avant n'est pas vide de sens : sous AN, aujourd'hui ≠ avant", async () => {
     const p = "src/modules/v2/ansicht/inverse/InverseEcht.jsx";
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/inverse/__vorher_entlastung_belegt.jsx");
-    fs.writeFileSync(tmp, vorher(lies(p), KOMPLEMENTE[p], p));
+    const B = basisOrdner(); const tmp = B.datei("src/modules/v2/ansicht/inverse/__vorher_entlastung_belegt.jsx", vorher(lies(p), KOMPLEMENTE[p], p));   // C2 22.12 : copie hors de src/
     try {
       const { InverseEcht: Vorher } = await import(/* @vite-ignore */ `${tmp}?t=${Date.now()}`);
       karte({ [V2_INVERSE_REEL]: "an", ...AN });
       expect(gfHtml(InverseEcht)).not.toBe(gfHtml(Vorher));
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   }, 120000);
   it("liste fermée : un complément absent ou doublé → erreur ; une ligne hors liste → « fremd »", () => {
     const p = "src/modules/v2/ziel/strategie.js";

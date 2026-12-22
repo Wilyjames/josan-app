@@ -256,7 +256,7 @@ describe("clé AUS · règles", () => {
   const importeurs = (racine, motif) => {
     const out = [];
     const tour = (d) => { for (const n of readdirSync(d)) { const p = join(d, n), r = relative(process.cwd(), p);
-      if (r.startsWith(DOSSIER) || n === "node_modules") continue;
+      if (r.startsWith(DOSSIER) || n === "node_modules" || n === "__tests__" || /^src\/__tests__(\/|$)/.test(r)) continue;   // C2 22.12 : un banc n'est pas un importeur de l'app (c2-echt-r-serie-1219 joue les vrais écrans V2) ; garde de paie retirée (GARDES-4)
       if (statSync(p).isDirectory()) tour(p); else if (/\.(jsx?|mjs)$/.test(n) && motif.test(readFileSync(p, "utf8"))) out.push(r); } };
     tour(racine); return out;
   };

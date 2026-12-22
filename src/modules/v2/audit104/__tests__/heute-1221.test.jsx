@@ -9,6 +9,7 @@
 //   ④ contre-épreuves : chaque garde voit la faute qu'elle doit voir.
 //  DONNÉES INVENTÉES. Aucune paie.
 // ============================================================
+import { basisOrdner } from "../../../../__tests__/_basisDatei.js";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
@@ -22,13 +23,14 @@ const WURZEL = path.resolve(__dirname, "../../../../..");
 const QUELLE = fs.readFileSync(path.join(WURZEL, HZ_DATEI), "utf8");
 const NEU = fs.readFileSync(path.join(WURZEL, "src/modules/v2/audit104/heute1221.jsx"), "utf8");
 const MEINE = HZ_KOMPLEMENTE.filter(([neu]) => neu.includes("heute1221") || neu.includes("HeuteZuerst1221"));
+const BASIS = basisOrdner();
 const VORHER_DATEI = path.join(WURZEL, "src/modules/v2/audit104", `.hz-vorher-1221-${process.pid}.jsx`);
 let Vorher = null;
 beforeAll(async () => {
-  fs.writeFileSync(VORHER_DATEI, vorher(QUELLE, MEINE, "HeuteZuerst.jsx"));
-  Vorher = await import(/* @vite-ignore */ VORHER_DATEI);
+  const __p = BASIS.datei(path.relative(WURZEL, VORHER_DATEI), vorher(QUELLE, MEINE, "HeuteZuerst.jsx"));   // C2 22.12 : copie hors de src/ (outil commun _basisDatei.js)
+  Vorher = await import(/* @vite-ignore */ __p);
 });
-afterAll(() => { try { fs.unlinkSync(VORHER_DATEI); } catch { /* rien */ } });
+afterAll(() => BASIS.weg());
 afterEach(zuruecksetzen);
 const sichtbar = (html) => html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
