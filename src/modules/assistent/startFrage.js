@@ -1,6 +1,6 @@
 // ============================================================
 //  ASSISTENT · DIE MITGEBRACHTE FRAGE — un autre écran ouvre l'assistant avec une phrase déjà écrite dans le champ.
-//  La phrase vit en mémoire, une seule fois et peu de temps : lue par le champ, elle s'efface. Rien n'est envoyé : la personne
+//  La phrase vit en mémoire, une seule fois et peu de temps : lue par le catalogue de l'assistant (KatalogSchirm.jsx, sa porte `onFrage`), elle s'efface. Rien n'est envoyé : la personne
 //  relit et touche « Fragen ». Personne ne dépose rien → "" → le champ vide d'hier. Aucun stockage, aucun réseau.
 // ============================================================
 export const START_FRIST_MS = 20000;

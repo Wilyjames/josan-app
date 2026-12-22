@@ -15,6 +15,7 @@ celui d'hier. Aucune donnée à reprendre.
   à fonction libre : « Wer kann am 23.12.2026 von 22:00 bis 06:00 Uhr in … die … machen? ».
 - Toucher une question ouvre l'assistant existant, la phrase déjà écrite dans son champ. Rien ne part seul : la personne relit,
   change si elle veut, puis demande. L'assistant répond avec ses lecteurs, l'état du moment et les droits du compte.
+- La phrase entre par la porte du catalogue de l'assistant (« Was kann ich dich fragen? »), comme une phrase touchée là.
 - Le Retour du navigateur ramène à la même fiche.
 - Lohn : aucune question proposée. Aucun nom de personne dans les phrases. Rien n'est écrit, ni base ni stockage.
 
