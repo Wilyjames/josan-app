@@ -38,6 +38,9 @@ async function profil(drole, teil, teile) {
   const ids = await p.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 [data-o]")].map((g) => g.dataset.o))]);
   for (const id of ids.filter((_, i) => i % teile === teil)) {
     const da = await p.evaluate((i) => { const g = document.querySelector(`.ps1215 [data-o="${CSS.escape(i)}"]`); if (!g) return false; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id);
+    // bâtiment dessiné (22.12.) : l'ancien contenu est derrière « Alle bisherigen Angaben zu diesem Ort » ; il compte, à un clic
+    if (da) await p.waitForFunction(() => { const n = document.querySelector(".pli"); return !n || !/Wird gelesen/.test(n.innerText); }, null, { timeout: 9000 }).catch(() => {});
+    if (da) await p.evaluate(() => { const k = [...document.querySelectorAll(".pli button, .pli summary")].find((e) => /Alle bisherigen Angaben/.test(e.innerText || e.getAttribute("aria-label") || "")); if (k) k.click(); });
     aus.orte[id] = da ? await ruhigLesen(p, G && G.orte[id]) : null; await p.keyboard.press("Escape"); await p.waitForTimeout(80);
   }
   await s.zu(); return aus;
