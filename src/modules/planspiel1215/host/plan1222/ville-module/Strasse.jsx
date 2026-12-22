@@ -37,7 +37,7 @@ const stationen = (s) => (s.pruefungen.length ? s.pruefungen.map((p) => ({ wort:
 function Schranke({ x, y, lage }) {
   const f = lage === "zu" ? FARBE.ROT : lage === "auf" ? FARBE.MINT : FARBE.STAHL;
   return (
-    <g role="img" aria-label={lage === "zu" ? "Schranke geschlossen" : lage === "auf" ? "Schranke offen" : "Schranke: nicht gelesen"}>
+    <g role="img" aria-label={lage === "zu" ? "Schranke geschlossen" : lage === "auf" ? "Schranke offen" : "Schranke: nicht alles gelesen"}>
       <Quader x={x} y={y + 16} w={6} h={24} t={f} licht={0} />
       {lage === "auf" ? <path d={`M${x} ${y - 6}L${x + 20} ${y - 48}`} stroke={f} strokeWidth="4" strokeLinecap="round" /> : null}
       {lage === "auf" ? null : <g><path d={`M${x} ${y - 7}L${x - 34} ${y - 24}`} stroke="#F2F7FA" strokeWidth="5" strokeLinecap="round" /><path d={`M${x} ${y - 7}L${x - 34} ${y - 24}`} stroke={f} strokeWidth="5" strokeDasharray="7 6" /></g>}
@@ -48,14 +48,14 @@ function Schranke({ x, y, lage }) {
 /** Un groupe : trop de cas pour la place, un immeuble avec son nombre. */
 const Gruppe = ({ x, y, n, onWahl }) => (
   <Knopf label={`${n} weitere zeigen`} onWahl={onWahl} wahl={{ art: "gruppe" }}>
-    <Quader x={x} y={y} w={15} h={30} t={FARBE.STAHL} saat={n} licht={0.7} />
-    <Wort x={x} y={y - 40} farbe="#F2F7FA">{`+${n}`}</Wort>
+    <Quader x={x} y={y} w={14} h={22} t={FARBE.STAHL} saat={n} licht={0.7} />
+    <Wort x={x} y={y - 33} farbe="#F2F7FA">{`+${n}`}</Wort>
     <rect className="pu-fokus" x={x - 17} y={y - 54} width="34" height="64" rx="4" />
   </Knopf>
 );
 
 /** Les cas d'une place, `je` par rangée. */
-function Platz({ x0, y0, faelle, mehr, je, dx = 34, dy = 44, schraeg = 0, onWahl }) {
+function Platz({ x0, y0, faelle, mehr, je, dx = 34, dy = 50, schraeg = 0, onWahl }) {
   const alle = mehr ? [...faelle, null] : faelle;
   return alle.map((f, i) => {
     const x = x0 + (i % je) * dx + Math.floor(i / je) * schraeg, y = y0 + Math.floor(i / je) * dy;
@@ -72,25 +72,25 @@ function Gelesenes({ x, y, liste, n = 30 }) {
 }
 
 function Szene({ s, breit, seite, onWahl }) {
-  const da = s.stand === "gelesen", stat = stationen(s), lage = !da ? "aus" : s.wartet ? "zu" : "auf";
+  const da = s.stand === "gelesen", stat = stationen(s), lage = !da || s.teilweise ? "aus" : s.wartet ? "zu" : "auf";
   const bis = JE_PLATZ * seite, faelle = s.vorSchranke.slice(0, bis), mehr = s.vorSchranke.length - faelle.length;
   const durch = s.durch.slice(0, JE_DURCH), durchMehr = s.durch.length - durch.length;
   const reihen = Math.max(1, Math.ceil((faelle.length + (mehr ? 1 : 0)) / (breit ? 5 : 6)));
   const haus = da && s.ton ? TON_FARBE[TON[s.ton]] : FARBE.STAHL;
-  const vor = !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : "nichts hält an";
+  const vor = !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : s.teilweise ? "nicht alles geprüft" : "nichts hält an";
   const schirm = s.ansicht && s.stand !== "kein_recht";
   const schritt = s.wartet ? "Nächster Schritt" : "Zum Modul";
   const label = `${s.name}: ${s.titel}`;
   if (breit) {
-    const y = 120, schild = Math.max(200 + (reihen - 1) * 44, y + 40 + stat.length * 24), h = schild + (s.zahlen.length ? 64 : 4), sch = s.zahlen.slice(0, 4), sb = sch.length ? 920 / sch.length : 0;
+    const y = 120, schild = Math.max(200 + (reihen - 1) * 50, y + 40 + stat.length * 24), h = schild + (s.zahlen.length ? 64 : 4), sch = s.zahlen.slice(0, 4), sb = sch.length ? 920 / sch.length : 0;
     return (
       <svg className="pu-breit" viewBox={`0 0 960 ${h}`} role="group" aria-label={label}>
         <Strecke d={`M70 ${y}H900`} />
-        <Sol x={90} y={y} la={66} lb={33} /><Quader x={90} y={y + 6} w={30} h={52} t={haus} saat={7} licht={0.7} /><Wort x={90} y={34}>{s.name}</Wort>
+        <Sol x={90} y={y} la={66} lb={33} /><Quader x={90} y={y + 6} w={30} h={52} t={haus} saat={7} licht={0.7} /><Wort x={90} y={34}>{kurz(s.name.split(/, | und |: /)[0], 22)}</Wort>
         <Sol x={215} y={y} la={40} lb={20} /><Gelesenes x={186} y={y + 34} liste={stat} n={s.pruefungen.length ? 34 : 18} /><Quader x={215} y={y + 4} w={14} h={18} t={FARBE.BLAU} saat={3} /><Wort x={215} y={y - 40}>Gelesen</Wort>
         <Sol x={360} y={y} la={40} lb={20} /><Quader x={360} y={y + 4} w={14} h={34} t={da ? FARBE.MINT : FARBE.STAHL} saat={5} licht={0.8} /><Wort x={360} y={y - 56}>{da ? "Geprüft" : "Noch nicht geprüft"}</Wort>
         {s.um ? <Wort x={360} y={y - 74} k="vm-k">{`um ${s.um} Uhr`}</Wort> : null}
-        <path d={`M462 ${y - 40}H672L${648 - (reihen - 1) * 18} ${y + 36 + (reihen - 1) * 44}H${438 - (reihen - 1) * 18}z`} fill="#1B2A33" stroke="#33475A" />
+        <path d={`M462 ${y - 40}H672L${648 - (reihen - 1) * 18} ${y + 36 + (reihen - 1) * 50}H${438 - (reihen - 1) * 18}z`} fill="#1B2A33" stroke="#33475A" />
         <Wort x={544} y={34} farbe={lage === "zu" ? haus : null}>{vor}</Wort>
         <Platz x0={634} y0={y + 10} faelle={faelle} mehr={mehr} je={5} dx={-35} schraeg={-16} onWahl={onWahl} />
         <Schranke x={690} y={y} lage={lage} />
@@ -103,7 +103,7 @@ function Szene({ s, breit, seite, onWahl }) {
       </svg>
     );
   }
-  const quell = stat.length * 24, p = 138 + quell, ende = p + 66 + (reihen - 1) * 44, zh = ende + 150 + (durch.length ? 20 : 0);
+  const quell = stat.length * 24, p = 138 + quell, ende = p + 66 + (reihen - 1) * 50, zh = ende + 150 + (durch.length ? 20 : 0);
   return (
     <svg className="pu-schmal" viewBox={`0 0 360 ${zh + s.zahlen.length * 34}`} role="group" aria-label={label}>
       <Strecke d={`M70 78V${ende + 100}`} />
@@ -128,9 +128,9 @@ function Fall({ f, name, oeffnen, zu }) {
     <div className="vm-fall" role="status" style={{ "--vm-ton": TON_FARBE[TON[f.ton]] }}>
       <b>{f.titel}</b>
       {f.wann ? <p>{f.wann}</p> : null}
-      {f.grund ? <p className="vm-satz">{f.haelt ? "Wartet, weil: " : ""}{f.grund}</p> : null}
+      {f.grund ? <p className="vm-satz">{f.haelt && !/^Wartet/.test(f.grund) ? "Wartet, weil: " : ""}{f.grund}</p> : null}
       {f.warum.map((w, i) => <p key={i}>{w}</p>)}
-      {oeffnen ? <button type="button" className="vm-knopf" onClick={oeffnen}>{name} öffnen</button> : null}<button type="button" className="vm-knopf" onClick={zu}>Schließen</button>
+      {oeffnen ? <button type="button" className="vm-knopf" onClick={oeffnen} aria-label={`Modul ${name} öffnen`}>Modul öffnen</button> : null}<button type="button" className="vm-knopf" onClick={zu}>Schließen</button>
     </div>
   );
 }

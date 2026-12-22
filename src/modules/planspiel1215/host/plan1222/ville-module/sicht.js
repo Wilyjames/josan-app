@@ -40,14 +40,16 @@ export function modulSicht(def, erg = null, { namen = false } = {}) {
   const e = erg || { stand: "laedt" }, b = e.stand === "gelesen" && e.befund ? e.befund : null;
   const fehlt = liste(e.fehlt);
   const kopf = { id: def.id, name: def.name, tut: def.tut, ansicht: def.ansicht || null, stand: b ? "gelesen" : e.stand === "gelesen" ? "nicht_gelesen" : e.stand, um: e.um || null,
-    gelesen: liste(def.quellen).map(([, wort]) => ({ wort, ok: e.stand === "laedt" || e.stand === "kein_recht" ? null : !fehlt.includes(wort) })), vorSchranke: [], durch: [], zahlen: [], pruefungen: [], wege: liste(def.wege).map((w) => ({ was: txt(w.was), ansicht: w.ansicht || null })).filter((w) => w.was), wartet: null, ton: null, sub: "" };
+    gelesen: liste(def.quellen).map(([, wort]) => ({ wort, ok: e.stand === "laedt" || e.stand === "kein_recht" ? null : !fehlt.includes(wort) })), vorSchranke: [], durch: [], zahlen: [], pruefungen: [], wege: liste(def.wege).map((w) => ({ was: txt(w.was), ansicht: w.ansicht || null })).filter((w) => w.was), wartet: null, ton: null, teilweise: false, sub: "" };
   if (!b) {
     return { ...kopf, titel: kopf.stand === "laedt" ? "Wird gelesen …" : kopf.stand === "kein_recht" ? "Dein Profil darf dieses Modul nicht sehen." : txt(e.grund) ? txt(e.grund) : fehlt.length ? `${fehlt.join(", ")}: ${NG}.` : `${def.name}: ${NG}.` };
   }
   const alle = liste(b.zeilen).map((z, i) => fall(z, i, { personen: !!def.personen, namen })).map((x, i) => ({ x, i })).sort((p, q) => RANG[p.x.ton] - RANG[q.x.ton] || p.i - q.i).map((p) => p.x);
   const vorSchranke = alle.filter((x) => x.haelt), durch = alle.filter((x) => !x.haelt);
-  return { ...kopf, titel: txt(b.ruhig ? b.ruhigText || b.titel : b.titel), sub: txt(b.sub || b.ruhigSub), vorSchranke, durch, wartet: vorSchranke.length,
-    ton: vorSchranke.some((x) => x.ton === "rot") ? "rot" : vorSchranke.length ? "orange" : "ok",
+  // rien ne bloque, mais une règle ou une source manque : jamais « alles frei »
+  const teilweise = !vorSchranke.length && (fehlt.length > 0 || liste(b.pruefungen).some((p) => p.ton === "offen"));
+  return { ...kopf, teilweise, titel: txt(b.ruhig ? b.ruhigText || b.titel : b.titel), sub: txt(b.sub || b.ruhigSub), vorSchranke, durch, wartet: vorSchranke.length,
+    ton: vorSchranke.some((x) => x.ton === "rot") ? "rot" : vorSchranke.length ? "orange" : teilweise ? null : "ok",
     pruefungen: liste(b.pruefungen).map((p) => ({ name: txt(p.name), ergebnis: txt(p.ergebnis), ton: p.ton === "offen" ? "info" : p.ton || "ok" })).filter((p) => p.name),
     zahlen: liste(b.zahlen).map((z) => ({ n: z.n == null ? "—" : String(z.n), text: txt(z.text), ton: z.ton || "ok" })), fehlt };
 }
@@ -57,5 +59,5 @@ export function hausZeile(sichten) {
   const da = liste(sichten).filter((s) => s.stand === "gelesen");
   if (!da.length) return null;
   const n = da.reduce((a, s) => a + s.wartet, 0), rot = da.some((s) => s.ton === "rot");
-  return n ? { text: `${n} ${n === 1 ? "Fall wartet" : "Fälle warten"}`, klasse: rot ? "z-rot" : "z-gelb" } : { text: "alles frei", klasse: "z-ok" };
+  return n ? { text: `${n} ${n === 1 ? "Fall wartet" : "Fälle warten"}`, klasse: rot ? "z-rot" : "z-gelb" } : da.some((s) => s.teilweise) || da.length < liste(sichten).filter((s) => s.stand !== "kein_recht").length ? { text: "nicht alles geprüft", klasse: "z-leer" } : { text: "alles frei", klasse: "z-ok" };
 }

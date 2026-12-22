@@ -26,7 +26,7 @@ describe("vereinen : plusieurs règles, un module", () => {
 describe("Verwaltung und Konformität", () => {
   it("Stammdaten : un départ qui porte encore une Schicht attend, en rouge ; trois règles dites", async () => {
     const { s } = await lauf("stammdaten", { wochen: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Alba Test" }] }, verwaltung: { dokumentTypen: [], maDokumente: [], maFunktionen: {}, schulungen: [], psaArtikel: [], psaBestellungen: [] } });
-    expect(s.stand).toBe("gelesen"); expect(s.pruefungen.map((p) => p.name)).toEqual(["Nachweise, Eintritt, Austritt", "Unterweisungen", "Schutzausrüstung"]);
+    expect(s.stand).toBe("gelesen"); expect(s.pruefungen.map((p) => p.name)).toEqual(["Nachweise, Wechsel", "Unterweisungen", "Schutzausrüstung"]);
   });
   it("Audit : la même Abweichung revenue après la mesure = rouge", async () => {
     const nk = (id, am, extra = {}) => ({ id, titel: "Absperrung fehlt", erfasstAm: am, ziel: { art: "baustelle", id: "b1", bezeichnung: "Probeheim" }, ...extra });

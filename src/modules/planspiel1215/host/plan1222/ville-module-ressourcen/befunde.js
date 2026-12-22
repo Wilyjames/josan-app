@@ -25,7 +25,7 @@ export function kontoBefund(messung) {
 /** Titulaire ou Vertretung sans le droit : la liste de traegerOhneRechtListe. */
 export function traegerBefund(liste) {
   if (!Array.isArray(liste)) return null;
-  const z = liste.map((x) => ({ key: x.id, tag: "", klein: x.stand === "vertretung" ? "Vertretung" : "Hauptträger", wer: x.person, was: x.funktion, grund: `Das Recht „${x.rechtLabel}“ fehlt`, warum: x.ablaeufe && x.ablaeufe.length ? [`Betrifft: ${x.ablaeufe.join(", ")}`] : [], ton: x.stand === "vertretung" ? "orange" : "rot" }));
+  const z = liste.map((x) => ({ key: x.id, tag: "", klein: x.stand === "vertretung" ? "Vertretung" : "Hauptträger", wer: x.person, was: x.funktion, grund: `Das Recht „${x.rechtLabel}“ fehlt`, warum: x.ablaeufe && x.ablaeufe.length ? [`Betrifft: ${x.ablaeufe.slice(0, 5).join(", ")}${x.ablaeufe.length > 5 ? ` und ${x.ablaeufe.length - 5} weitere Abläufe` : ""}`] : [], ton: x.stand === "vertretung" ? "orange" : "rot" }));
   return bau(z, { titel: n1(z.length, "Zuständigkeit ohne das nötige Recht", "Zuständigkeiten ohne das nötige Recht"), ruhig: "Jeder Träger und jede Vertretung hat das nötige Recht", zahl: "ohne Recht" });
 }
 

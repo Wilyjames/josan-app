@@ -36,6 +36,9 @@ describe("sicht : une règle devient une rue", () => {
     expect(hausZeile([g(1)])).toEqual({ text: "1 Fall wartet", klasse: "z-gelb" });
     expect(hausZeile([g(0)])).toEqual({ text: "alles frei", klasse: "z-ok" });
     expect(hausZeile([modulSicht(DEF, null)])).toBeNull();
+    const halb = modulSicht(DEF, { stand: "gelesen", befund: { titel: "", zeilen: [], pruefungen: [{ name: "R", ton: "offen" }] } }), nichts = { text: "nicht alles geprüft", klasse: "z-leer" };
+    expect(halb).toMatchObject({ wartet: 0, teilweise: true, ton: null }); expect(hausZeile([g(0), halb])).toEqual(nichts); expect(hausZeile([g(0), modulSicht(DEF, { stand: "nicht_gelesen" })])).toEqual(nichts);
+    expect(hausZeile([g(0), modulSicht(DEF, { stand: "kein_recht" })]).text).toBe("alles frei"); expect(hausZeile([g(1), halb]).text).toBe("1 Fall wartet");
   });
 });
 
@@ -106,7 +109,7 @@ describe("la rue", () => {
   });
   it("barrière fermée / ouverte / pas lue ; un dessin, ni liste ni tableau ; police et mesures de l'app", () => {
     const zu = html(<ModulStrasse s={s(1)} />); expect(zu).toContain("Schranke geschlossen"); expect(html(<ModulStrasse s={s(0)} />)).toContain("Schranke offen");
-    expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "nicht_gelesen", fehlt: ["Quelle A"] })} />)).toContain("Schranke: nicht gelesen");
+    expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "nicht_gelesen", fehlt: ["Quelle A"] })} />)).toContain("Schranke: nicht alles gelesen");
     expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "kein_recht" })} />)).not.toContain("Testmodul öffnen");
     expect(zu).not.toMatch(/<(table|ul|ol|select)/); moduleEintragen([DEF]);
     const css = /<style>([^]*?)<\/style>/.exec(html(<ModulStrassen ort="prof.x" />))[1]; expect(css.replace(/\b1px/g, "")).not.toMatch(/\dpx/); expect(css).not.toMatch(/font-size:(?!var\(--fs-)/);

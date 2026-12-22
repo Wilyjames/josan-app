@@ -57,7 +57,7 @@ export const VERWALTUNG = Object.freeze([
     rechne: async ({ wochen, stammdaten: sd, verwaltung: v, qualis }, { heute }) => {
       const [P, { planEinsaetze }] = await Promise.all([verhalten.personal(), verhalten.plan()]);
       const schichten = planEinsaetze(wochen), mitarbeiter = ma(sd), n = { ...v, einstellungen: sd, schichten, heute, mitarbeiter };
-      return vereinen([{ name: "Nachweise, Eintritt, Austritt", befund: P.stammBefund({ ...n, sd, weeks: wochen, qualis }) },
+      return vereinen([{ name: "Nachweise, Wechsel", befund: P.stammBefund({ ...n, sd, weeks: wochen, qualis }) },
         { name: "Unterweisungen", befund: P.unterweisungBefund({ mitarbeiter, schulungen: v.schulungen, schichten, heute }) },
         { name: "Schutzausrüstung", befund: P.psaBefund({ ...n, art: "psa" }) }]);
     } },
@@ -93,7 +93,7 @@ export const VERWALTUNG = Object.freeze([
 
 const KO = "Kommunikation und Smart";
 export const KOMMUNIKATION = Object.freeze([
-  { id: "notifications", viertel: KO, name: "Mitteilungen", haus: "ort.kanal", orte: [], ansicht: "lage", rechte: ["lage"], personen: true,
+  { id: "notifications", viertel: KO, name: "Mitteilungen", haus: "ort.kanal", orte: [], ansicht: null, rechte: ["lage"], personen: true, wege: [{ was: "Du öffnest sie oben in der App über die Glocke." }],
     tut: "Eine Mitteilung je Ereignis und Profil, gleiche zusammengefasst, Dringendes zuerst. Ist die Abweichung erledigt, geht sie von allein aus.",
     quellen: [["glocken", "Deine Mitteilungen"]],
     rechne: async ({ glocken }) => { const [{ tagesBuendeln }, { istOffen }] = await Promise.all([import("../../../../notifications/tagesBuendel1213.js"), import("../../../../notifications/logic.js")]); return glockenBefund(glocken, { tagesBuendeln, istOffen }); } },

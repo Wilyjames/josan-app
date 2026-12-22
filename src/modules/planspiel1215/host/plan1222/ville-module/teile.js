@@ -17,7 +17,7 @@ export function vereinen(teile = []) {
     titel: laut.length ? laut[0].befund.titel : fehlt.length ? `Nicht alles gelesen: ${fehlt.map((t) => t.name).join(", ")}` : ruhe[0] || "Nichts offen",
     sub: laut.length ? laut[0].befund.sub || "" : "", ruhig: !laut.length && !fehlt.length, ruhigText: ruhe[0] || "Nichts offen",
     zeilen: da.flatMap((t) => l(t.befund.zeilen).map((z) => ({ ...z, key: `${t.name}|${z.key}`, gruppe: t.name }))),
-    zahlen: da.flatMap((t) => l(t.befund.zahlen)).filter((z) => z.ton === "rot" || z.ton === "orange").slice(0, 4),
+    zahlen: da.flatMap((t) => l(t.befund.zahlen).filter((z) => z.ton === "rot" || z.ton === "orange").map((z) => ({ ...z, text: `${z.text} · ${t.name}` }))).slice(0, 3),
     pruefungen: l(teile).map((t) => {
       if (!t.befund) return { name: t.name, ergebnis: "nicht gelesen", ton: "offen" };
       const s = schwerste(t.befund), n = l(t.befund.zeilen).filter((z) => (RANG[z.ton] ?? 1) < 2).length;
