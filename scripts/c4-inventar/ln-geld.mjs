@@ -9,7 +9,8 @@ let code = 0;
 try {
   const lade = (p) => server.ssrLoadModule("/src/" + p), P = "modules/planspiel1215/host/plan1222/";
   const [I, K, M, R] = await Promise.all([lade(P + "ville-module-ln-geld/inventar.js"), lade("modules/zwillingRegler/etape5/modulKarte.js"), lade(P + "profile/module.js"), lade("lib/roles.js")]);
-  const alle = I.inventar(), schirme = Object.entries(K.MODUL_KARTE).filter(([, m]) => ["Abläufe & Koordination", "LN & Projekte", "Geld"].includes(m.bereich)).map(([v]) => v);
+  const E = JSON.parse(fs.readFileSync(path.join(W, "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json"), "utf8")).elemente;
+  const alle = I.inventar((id) => !!E[id] && !E[id].keinInneres), schirme = Object.entries(K.MODUL_KARTE).filter(([, m]) => ["Abläufe & Koordination", "LN & Projekte", "Geld"].includes(m.bereich)).map(([v]) => v);
   const ordner = M.MODULE.filter((x) => ["ablaeufe", "leistung", "geld"].includes(x.domaene)).map((x) => x.id);
   const profile = (v) => Object.keys(R.DROLE_LABEL).filter((p) => v.some((x) => (R.ansichtenVon(p) || []).includes(x)));
   const md = `# Inventar K2: Abläufe, LN, Projekte, Geld\n\nGénéré par \`node scripts/c4-inventar/ln-geld.mjs\` ; ne pas modifier à la main.\n${alle.length} rues ; ${schirme.length} des ${Object.keys(K.MODUL_KARTE).length} écrans ; ${ordner.length} des ${M.MODULE.length} dossiers. 72 et 73 ne comptent pas la même chose : 72 = les écrans de l'app (modulKarte.js), 73 = les dossiers de src/modules/ (profile/module.js).\n\n${I.inventarText(alle, { profile, schirme, ordner })}\n`;

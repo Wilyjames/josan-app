@@ -29,10 +29,11 @@ export const HERKUNFT = f({
 const PUNKTE = f(["stamm", "lnState", "dokumente", "bestaetigung", "ist", "abschluss", "kraftstoff", "statistik"]);
 export const AUCH = f({ koordination: f(["abweichungen"]), aufgaben: f(["abweichungen"]), tagesbericht: f(["istMagazine"]), kosten: f(["ist"]), wirtschaft: f(["ist"]), defizit: f(["ist"]), lohn: PUNKTE, abschluss: PUNKTE });
 
-/** Les lignes de l'inventaire. `kann` : ce que la rue sait faire ; aucune n'écrit. */
-export const inventar = (module = MODULE_LN_GELD) => module.map((m) => ({
+/** Les lignes de l'inventaire. `orte` : les lieux avec un intérieur, la rue y est ; `nurFiche` : la ville n'y montre qu'une fiche, la rue est dans `haus`.
+ *  `innen(id)` : lesen/innen/zuordnung.gen.json (keinInneres). `kann` : ce que la rue sait faire ; aucune n'écrit. */
+export const inventar = (innen, module = MODULE_LN_GELD) => module.map((m) => ({
   id: `vm.${m.id}`, name: m.name, paket: "K2", schalter: "planspiel:ville_module_ln_geld_1222",
-  haus: m.haus, orte: [...m.orte], etappe: ZUSATZ[m.id].etappe, objekt: ZUSATZ[m.id].objekt, ordner: [...ZUSATZ[m.id].ordner],
+  haus: m.haus, orte: m.orte.filter(innen), nurFiche: m.orte.filter((o) => !innen(o)), etappe: ZUSATZ[m.id].etappe, objekt: ZUSATZ[m.id].objekt, ordner: [...ZUSATZ[m.id].ordner],
   quellen: m.quellen.map(([k, wort]) => ({ id: k, wort, herkunft: HERKUNFT[k] || null })),
   liestAuch: [...(AUCH[m.id] || [])],
   rueckweg: m.ansicht, sichtbar: m.rechte.length ? [...m.rechte] : "wer die Stadt sieht",
@@ -45,7 +46,7 @@ export function inventarText(zeilen, { profile, schirme, ordner }) {
   return [
     "| Kennung | Was | Ort in der Stadt | Station | Objekt | Quellen | Weg zurück | Profile (Standard des Codes) | Ordner |", "|---|---|---|---|---|---|---|---|---|",
     ...zeilen.map((x) => `| ${x.id} | ${x.name} | ${w([x.haus, ...x.orte])} | ${x.etappe || "alle"} | ${x.objekt} | ${w([...x.quellen.map((q) => q.id), ...x.liestAuch])} | ${x.rueckweg || (x.nurFortschritt ? "keiner (Lohn: nur Fortschritt)" : "keiner")} | ${Array.isArray(x.sichtbar) ? w(profile(x.sichtbar)) : x.sichtbar} | ${w(x.ordner)} |`),
-    "", "| Schirm der App (72er Liste) | Straße |", "|---|---|", ...schirme.map((v) => `| ${v} | ${w(zeilen.filter((x) => x.orte.includes(`mod.${v}`)).map((x) => x.id))} |`),
+    "", "| Schirm der App (72er Liste) | Straße | Wo |", "|---|---|---|", ...schirme.map((v) => { const da = zeilen.filter((x) => [...x.orte, ...x.nurFiche].includes(`mod.${v}`)), hier = da.some((x) => x.orte.includes(`mod.${v}`)); return `| ${v} | ${w(da.map((x) => x.id))} | ${hier ? "im Schirm selbst" : `nur Fiche; Straße in ${w([...new Set(da.map((x) => x.haus))])}`} |`; }),
     "", "| Ordner src/modules (73er Liste) | Straße |", "|---|---|", ...ordner.map((o) => `| ${o} | ${w(zeilen.filter((x) => x.ordner.includes(o)).map((x) => x.id))} |`),
   ].join("\n");
 }

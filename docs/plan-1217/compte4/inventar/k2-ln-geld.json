@@ -8,6 +8,7 @@
   "orte": [
    "mod.ln"
   ],
+  "nurFiche": [],
   "etappe": "g5",
   "objekt": "Leistungsnachweis",
   "ordner": [
@@ -65,6 +66,7 @@
   "orte": [
    "mod.postfach"
   ],
+  "nurFiche": [],
   "etappe": "g5",
   "objekt": "erwarteter Leistungsnachweis",
   "ordner": [
@@ -133,6 +135,7 @@
   "orte": [
    "mod.projekte"
   ],
+  "nurFiche": [],
   "etappe": "g1",
   "objekt": "Projekt (LV-Hülle)",
   "ordner": [
@@ -182,6 +185,7 @@
   "orte": [
    "mod.projekte"
   ],
+  "nurFiche": [],
   "etappe": "g2",
   "objekt": "Sicherungsplan",
   "ordner": [
@@ -231,6 +235,7 @@
   "orte": [
    "mod.plan"
   ],
+  "nurFiche": [],
   "etappe": "g3",
   "objekt": "Anschlag je Schicht",
   "ordner": [
@@ -293,6 +298,7 @@
   "orte": [
    "mod.tagesberichte_team"
   ],
+  "nurFiche": [],
   "etappe": null,
   "objekt": "laufender Ablauf",
   "ordner": [
@@ -327,6 +333,7 @@
   "orte": [
    "mod.koord"
   ],
+  "nurFiche": [],
   "etappe": null,
   "objekt": "Kette",
   "ordner": [
@@ -368,6 +375,7 @@
   "orte": [
    "mod.koord"
   ],
+  "nurFiche": [],
   "etappe": null,
   "objekt": "Abweichung und Aufgabe",
   "ordner": [
@@ -412,6 +420,7 @@
    "mod.todosall",
    "mod.todos"
   ],
+  "nurFiche": [],
   "etappe": null,
   "objekt": "Aufgabe",
   "ordner": [
@@ -466,6 +475,7 @@
   "orte": [
    "mod.berichte"
   ],
+  "nurFiche": [],
   "etappe": "g4",
   "objekt": "Arbeitstag",
   "ordner": [
@@ -513,6 +523,7 @@
   "orte": [
    "mod.fuel"
   ],
+  "nurFiche": [],
   "etappe": "g4",
   "objekt": "Tankanfrage",
   "ordner": [
@@ -563,7 +574,8 @@
   "paket": "K2",
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "prof.statistiker",
-  "orte": [
+  "orte": [],
+  "nurFiche": [
    "mod.statzuord"
   ],
   "etappe": "g7",
@@ -609,7 +621,8 @@
   "paket": "K2",
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "prof.statistiker",
-  "orte": [
+  "orte": [],
+  "nurFiche": [
    "mod.statkosten",
    "mod.kosten"
   ],
@@ -669,8 +682,10 @@
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "prof.statistiker",
   "orte": [
-   "mod.rentab",
    "mod.finanzen"
+  ],
+  "nurFiche": [
+   "mod.rentab"
   ],
   "etappe": "g7",
   "objekt": "Baustelle",
@@ -729,7 +744,8 @@
   "paket": "K2",
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "prof.statistiker",
-  "orte": [
+  "orte": [],
+  "nurFiche": [
    "mod.defizit"
   ],
   "etappe": "g7",
@@ -790,6 +806,7 @@
   "orte": [
    "mod.monat"
   ],
+  "nurFiche": [],
   "etappe": "g7",
   "objekt": "Monat",
   "ordner": [
@@ -842,6 +859,7 @@
   "orte": [
    "mod.quartal"
   ],
+  "nurFiche": [],
   "etappe": "g7",
   "objekt": "Quartal",
   "ordner": [
@@ -894,6 +912,7 @@
   "orte": [
    "mod.bilanz"
   ],
+  "nurFiche": [],
   "etappe": "g7",
   "objekt": "Woche",
   "ordner": [
@@ -948,7 +967,8 @@
   "paket": "K2",
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "g6",
-  "orte": [
+  "orte": [],
+  "nurFiche": [
    "mod.lohnmonat",
    "mod.lohnauto",
    "mod.lohn",
@@ -1001,7 +1021,8 @@
   "paket": "K2",
   "schalter": "planspiel:ville_module_ln_geld_1222",
   "haus": "g6",
-  "orte": [
+  "orte": [],
+  "nurFiche": [
    "mod.lohnmonat"
   ],
   "etappe": "g6",

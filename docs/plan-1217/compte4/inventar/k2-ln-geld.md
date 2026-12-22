@@ -16,39 +16,39 @@ Généré par `node scripts/c4-inventar/ln-geld.mjs` ; ne pas modifier à la mai
 | vm.aufgaben | Aufgaben | prof.teamleiter, mod.todosall, mod.todos | alle | Aufgabe | koordination, abweichungen | todos | master, chefin, teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | todo |
 | vm.tagesbericht | Tagesbericht | prof.teamleiter, mod.berichte | g4 | Arbeitstag | wochen, lnState, istMagazine | berichte | master, chefin, qm | tagesbericht |
 | vm.kraftstoff | Kraftstoff | prof.kraftstoff, mod.fuel | g4 | Tankanfrage | kraftstoff, wochen, stamm | fuel | master, chefin, teamleiter, kraftstoff, lohn, qm | kraftstoff |
-| vm.zuordnung | Kosten-Zuordnung | prof.statistiker, mod.statzuord | g7 | Kostenposition | statistik, wochen | statzuord | master, chefin, statistiker, qm | statistik |
-| vm.kosten | Kosten je Baustelle | prof.statistiker, mod.statkosten, mod.kosten | g7 | Baustelle | statistik, geld, wochen, stamm, ist | statkosten | master, chefin, statistiker, qm | statistik |
-| vm.wirtschaft | Wirtschaftlichkeit | prof.statistiker, mod.rentab, mod.finanzen | g7 | Baustelle | statistik, geld, wochen, stamm, ist | rentab | master, chefin, teamleiter, statistiker, projektmanager, qm | statistik |
-| vm.defizit | Defizite | prof.statistiker, mod.defizit | g7 | Baustelle | statistik, geld, wochen, stamm, ist | defizit | master, chefin, statistiker, qm | statistik |
+| vm.zuordnung | Kosten-Zuordnung | prof.statistiker | g7 | Kostenposition | statistik, wochen | statzuord | master, chefin, statistiker, qm | statistik |
+| vm.kosten | Kosten je Baustelle | prof.statistiker | g7 | Baustelle | statistik, geld, wochen, stamm, ist | statkosten | master, chefin, statistiker, qm | statistik |
+| vm.wirtschaft | Wirtschaftlichkeit | prof.statistiker, mod.finanzen | g7 | Baustelle | statistik, geld, wochen, stamm, ist | rentab | master, chefin, teamleiter, statistiker, projektmanager, qm | statistik |
+| vm.defizit | Defizite | prof.statistiker | g7 | Baustelle | statistik, geld, wochen, stamm, ist | defizit | master, chefin, statistiker, qm | statistik |
 | vm.monat | Monat | prof.statistiker, mod.monat | g7 | Monat | wochen | monat | master, chefin, teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | statistik |
 | vm.quartal | Quartal | prof.statistiker, mod.quartal | g7 | Quartal | wochen | quartal | master, chefin, teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | statistik |
 | vm.bilanz | Bilanz | prof.chefin, mod.bilanz | g7 | Woche | bilanz, wochen | bilanz | master, chefin, teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | smart |
-| vm.lohn | Lohn | g6, mod.lohnmonat, mod.lohnauto, mod.lohn, mod.loehne | g6 | Abrechnungsmonat | wochen, stamm, lnState, dokumente, bestaetigung, ist, abschluss, kraftstoff, statistik | keiner (Lohn: nur Fortschritt) | master, chefin, lohn, qm | lohn |
-| vm.abschluss | Monatsabschluss | g6, mod.lohnmonat | g6 | Abrechnungsmonat | wochen, stamm, lnState, dokumente, bestaetigung, ist, abschluss, kraftstoff, statistik | keiner (Lohn: nur Fortschritt) | master, chefin, lohn, qm | abschluss, lohn |
+| vm.lohn | Lohn | g6 | g6 | Abrechnungsmonat | wochen, stamm, lnState, dokumente, bestaetigung, ist, abschluss, kraftstoff, statistik | keiner (Lohn: nur Fortschritt) | master, chefin, lohn, qm | lohn |
+| vm.abschluss | Monatsabschluss | g6 | g6 | Abrechnungsmonat | wochen, stamm, lnState, dokumente, bestaetigung, ist, abschluss, kraftstoff, statistik | keiner (Lohn: nur Fortschritt) | master, chefin, lohn, qm | abschluss, lohn |
 
-| Schirm der App (72er Liste) | Straße |
-|---|---|
-| koord | vm.ketten, vm.koordination |
-| todos | vm.aufgaben |
-| todosall | vm.aufgaben |
-| berichte | vm.tagesbericht |
-| ln | vm.ln |
-| postfach | vm.postfach |
-| projekte | vm.projekte, vm.projektierung |
-| fuel | vm.kraftstoff |
-| lohn | vm.lohn |
-| lohnauto | vm.lohn |
-| lohnmonat | vm.lohn, vm.abschluss |
-| loehne | vm.lohn |
-| finanzen | vm.wirtschaft |
-| rentab | vm.wirtschaft |
-| statzuord | vm.zuordnung |
-| statkosten | vm.kosten |
-| kosten | vm.kosten |
-| defizit | vm.defizit |
-| quartal | vm.quartal |
-| monat | vm.monat |
-| bilanz | vm.bilanz |
+| Schirm der App (72er Liste) | Straße | Wo |
+|---|---|---|
+| koord | vm.ketten, vm.koordination | im Schirm selbst |
+| todos | vm.aufgaben | im Schirm selbst |
+| todosall | vm.aufgaben | im Schirm selbst |
+| berichte | vm.tagesbericht | im Schirm selbst |
+| ln | vm.ln | im Schirm selbst |
+| postfach | vm.postfach | im Schirm selbst |
+| projekte | vm.projekte, vm.projektierung | im Schirm selbst |
+| fuel | vm.kraftstoff | im Schirm selbst |
+| lohn | vm.lohn | nur Fiche; Straße in g6 |
+| lohnauto | vm.lohn | nur Fiche; Straße in g6 |
+| lohnmonat | vm.lohn, vm.abschluss | nur Fiche; Straße in g6 |
+| loehne | vm.lohn | nur Fiche; Straße in g6 |
+| finanzen | vm.wirtschaft | im Schirm selbst |
+| rentab | vm.wirtschaft | nur Fiche; Straße in prof.statistiker |
+| statzuord | vm.zuordnung | nur Fiche; Straße in prof.statistiker |
+| statkosten | vm.kosten | nur Fiche; Straße in prof.statistiker |
+| kosten | vm.kosten | nur Fiche; Straße in prof.statistiker |
+| defizit | vm.defizit | nur Fiche; Straße in prof.statistiker |
+| quartal | vm.quartal | im Schirm selbst |
+| monat | vm.monat | im Schirm selbst |
+| bilanz | vm.bilanz | im Schirm selbst |
 
 | Ordner src/modules (73er Liste) | Straße |
 |---|---|
