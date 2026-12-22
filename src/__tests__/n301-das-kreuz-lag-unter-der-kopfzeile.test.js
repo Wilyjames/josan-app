@@ -525,9 +525,34 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(pz, "Plaetze.jsx : jamais le corps").not.toMatch(/document\.body/);
       expect(pz, "Plaetze.jsx : et il dit pourquoi").toContain("dans la fiche à droite, au-dessus de son contenu (qui reste)");
     }
+    //  22.12.2026 · C4 ville-modi (K12, clé planspiel:ville_modi_1222, AUS : le dossier n'est pas chargé ; fiche docs/schalter/).
+    //  `modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx` : UNE racine React pour le poste du mode, et deux morceaux d'elle
+    //  ailleurs dans la ville (hors React) — le bandeau des modes dans l'en-tête de la ville (KOPF), la phrase « Simulation » (SIM).
+    //  Les deux cibles sont des <div> créés ici et posés DANS la ville : une place, pas un voile, PAS le corps.
+    {
+      const vm = readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "ville-modi", "stadt.jsx"), "utf8");
+      expect((vm.match(/createPortal\(/g) || []).length, "ville-modi/stadt.jsx : deux appels").toBe(2);
+      expect(vm, "ville-modi/stadt.jsx : le bandeau des modes vise l'en-tête").toContain("{createPortal(<Leiste modus={z.modus} setzen={T.modus} />, KOPF)}");
+      expect(vm, "ville-modi/stadt.jsx : la phrase Simulation, seulement en mode Szenarien").toMatch(/\{createPortal\(z\.modus === "szenarien" \? <p className="vm-sim" role="note">\{SIMULATION_SATZ\}<\/p> : null, SIM\)\}/);
+      expect(vm, "ville-modi/stadt.jsx : KOPF est posé dans l'en-tête de la ville").toMatch(/KOPF = dok\.createElement\("div"\);[^\n]*kopf\.appendChild\(KOPF\);/);
+      expect(vm, "ville-modi/stadt.jsx : SIM est posé dans la ville").toMatch(/SIM = dok\.createElement\("div"\);[^\n]*pl\.appendChild\(SIM\);/);
+      expect(vm, "ville-modi/stadt.jsx : jamais le corps").not.toMatch(/document\.body|dok\.body/);
+      expect(vm, "ville-modi/stadt.jsx : et il dit pourquoi").toContain("le bandeau des modes dans l'en-tête ; le poste du mode en tête du panneau existant");
+    }
+    //  22.12.2026 · C4 ville-passation (K5, clé planspiel:ville_passation_1222, AUS : non chargé). `ville-passation/teil.js`,
+    //  PassationInnen : la passation se lit en premier dans l'intérieur d'un profil — sous la barre « Zurück », que la ville redessine hors
+    //  de React. La cible est un <div> posé derrière cette barre ; sans barre, le bloc reste à sa place, AUCUN portail. PAS le corps.
+    {
+      const vp = readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "ville-passation", "teil.js"), "utf8");
+      expect((vp.match(/createPortal\(/g) || []).length, "ville-passation/teil.js : un seul appel").toBe(1);
+      expect(vp, "ville-passation/teil.js : le portail vise la place derrière la barre, sinon sur place").toContain("platz ? createPortal(inhalt, platz) : inhalt);");
+      expect(vp, "ville-passation/teil.js : la place est posée derrière la barre du bâtiment").toContain('const l = rumpf.querySelector(".pi-leiste"); if (l && l.nextSibling !== el) l.after(el); setPlatz(l ? el : null);');
+      expect(vp, "ville-passation/teil.js : jamais le corps").not.toMatch(/document\.body/);
+      expect(vp, "ville-passation/teil.js : et il dit pourquoi").toContain("la passation se lit en premier : sous la barre « Zurück », avant la scène du bâtiment");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

@@ -12,6 +12,8 @@ const welt = (mehr, zelle) => { const x = falscheWelt(mehr); x.welt.zelle = { ..
 const los = async (x, werte, art = "plan.besetzen") => { const plan = await handPlan([{ id: "a", art, werte }], { porten: x.p }); return { plan, erg: await handAusfuehren(plan, { ja: true, porten: x.p }) }; };
 const statt = { ...ZELLE, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" };
 
+/** Une cellule libre : la même demande, sans la personne remplacée. */
+const ohneStatt = () => { const w = { ...statt }; delete w.statt; return w; };
 describe("Person einplanen", () => {
   it("statt : ohne gemeldete Abwesenheit, im Verlauf, und zurück auf den alten Namen", async () => {
     const x = welt({ zugesagt: true }); x.fenster.antraege = [];
@@ -31,7 +33,7 @@ describe("Person einplanen", () => {
     expect(await stand([{ art: "plan.besetzen", werte: statt }, s])).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Danach geht der neue Plan") }); expect((await stand([s])).stand).toBe("gesperrt");
   });
   it("freie Zelle : die Tür der App schreibt, und ihr Gegenstück nimmt zurück", async () => {
-    const x = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt, { erg } = await los(x, frei);
+    const x = welt({}, { abwesender: "" }), frei = ohneStatt(), { erg } = await los(x, frei);
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["planSchreiben"]);
     expect(x.ruf[0][1]).toMatchObject({ was: "plane", person: "Berta Muster", ort: "Halle", zeit: { iso: "2026-12-22" }, von: "Dora Leitung" });
     expect((await handZurueck(erg, { porten: x.p })).stand).toBe("zurueck"); expect(x.namen()).toEqual(["planSchreiben", "planZuruecknehmen"]);
@@ -43,7 +45,7 @@ describe("Person einplanen", () => {
   it("keine Antwort : weder « erledigt » noch « nichts geändert »", async () => {
     const x = welt({ stumm: true }), { erg } = await los(x, statt);
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
-    const y = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt; y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
+    const y = welt({}, { abwesender: "" }), frei = ohneStatt(); y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
   it.each([["schonDa", true, "schon eingeplant"], ["stundenNein", "Zu wenig Ruhezeit.", "Ruhezeit"], ["monatZu", true, "abgeschlossen"]])("%s : nein, nichts geschrieben", async (k, v, satz) => {
     const x = welt({ [k]: v }), { erg } = await los(x, statt);

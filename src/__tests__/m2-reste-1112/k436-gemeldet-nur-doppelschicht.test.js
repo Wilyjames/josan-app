@@ -91,6 +91,8 @@ const ERLAUBT = {
   //  Entrées du 20.12 (K-CORR-PREEX-A) — PLANSPIEL, lecture seule des cellules du plan : le Planspiel ne lit JAMAIS perDay.abgerechnet
   //  (liste blanche en tête de wochenplan.js et _schichten.js : colonne de paie). « gemeldet » y est le NOM de la personne planifiée,
   //  repli de l'identifiant quand maId manque (9f6a7ec25c PLANSPIEL-2 C2-SICHT-MA ; 5b91f0027e F43 B4 homonymes).
+  //  Entrée du 22.12 (K8, compte 4, planspiel:ville_terrain_1222 AUS) : `schicht.gemeldet` = le Sakra a-t-il déjà dit qui était là ?
+  "src/modules/planspiel1215/host/plan1222/ville-terrain/wege.js": [1, AUTRE_SENS + " (vrai/faux : « Team gemeldet » du chemin du Sakra)"],
   "src/modules/planspiel1215/lesen/innen/_schichten.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
   "src/modules/planspiel1215/lesen/innen/wochenplan.js": [2, "nom de la personne planifiée → identifiant (maId d'abord) et libellé, abgerechnet jamais lu (paie)"],
   "src/modules/smart/gedaechtnisRepository.js": [1, AUTRE_SENS + " (josan-g18 : la cloche de la veille ne sonne qu'une fois ; OUI M1 10:01Z)"],
@@ -105,7 +107,8 @@ describe("436 · « gemeldet » ne fonde aucune indication hors Doppelschicht", 
   // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("② src/ ne porte que les lectures nommées ici, au même nombre", () => {
     const spec = ["src/*.js", "src/*.jsx", ...PAIE_AUSSCHLUSS].map((x) => `'${x}'`).join(" ");
-    const files = execSync(`git ls-files -- ${spec}`, { encoding: "utf8" }).split("\n")
+    // 22.12 (C4-PLAN-SOFORT) : la liste de src/ dépasse 1 Mio (le tampon par défaut, ENOBUFS) — le tampon, pas la mesure.
+    const files = execSync(`git ls-files -- ${spec}`, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n")
       .filter((f) => f && !istPaie(f) && !f.includes("__tests__") && !/\.test\./.test(f));
     const ist = {};
     for (const f of files) { const n = treffer(readFileSync(f, "utf8")).length; if (n) ist[f] = n; }
