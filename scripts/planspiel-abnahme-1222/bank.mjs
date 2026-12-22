@@ -83,6 +83,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}`;
   const db = await weltHolen({ neu: neueWelt });
+  const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
     const k = { ...welt0, ...kartelesen(karte) }; for (const x of mehr) k[x] = "an"; for (const x of weg) delete k[x];
@@ -117,17 +118,18 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
     page.on("console", (c) => { if (c.type() === "error") s.konsole.push(c.text().replace(/\s+/g, " ").slice(0, 200)); });
     page.on("pageerror", (e) => s.konsole.push("pageerror: " + String((e && e.message) || e).slice(0, 200)));
-    s.ruhig = async (max = 12000) => { const bis = performance.now() + max; while (performance.now() < bis) { if (offen === 0 && performance.now() - letzte > ruheMs) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
+    s.ruhig = async (max = 12000, still = ruheMs) => { const bis = performance.now() + max; while (performance.now() < bis) { if (offen === 0 && performance.now() - letzte > still) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
     s.geh = async (ort) => { await page.evaluate((o) => { history.pushState({ josanOrt: o }, "", o); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: o } })); }, ort); await page.waitForTimeout(300); await s.ruhig(); };
     s.bild = async (datei, opt = {}) => { fs.mkdirSync(path.dirname(path.resolve(datei)), { recursive: true }); await page.screenshot({ path: datei, ...(datei.endsWith(".jpg") ? { type: "jpeg", quality: 70 } : {}), ...opt }); };
     /** Un VRAI clic (souris ou doigt au milieu de la partie visible) sur un lieu de la ville, par son id data-o. false = pas là ou couvert. */
     s.klick = async (id) => {
+      await page.evaluate((i) => { const g = [...document.querySelectorAll(`.ps1215 [data-o="${CSS.escape(i)}"]`)].find((x) => x.getBoundingClientRect().width > 0); if (g) { const r = g.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 90) g.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); } }, id); await page.waitForTimeout(60);
       const p = await page.evaluate((i) => { const g = [...document.querySelectorAll(`.ps1215 [data-o="${CSS.escape(i)}"]`)].find((x) => x.getBoundingClientRect().width > 0); if (!g) return { grund: "absent" };
         for (const e of [...g.querySelectorAll("text,path,rect,polygon,circle"), g]) { const r = e.getBoundingClientRect(); if (!r.width) continue; for (const [fx, fy] of [[.5, .5], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) { const x = r.left + r.width * fx, y = r.top + r.height * fy; const t = document.elementFromPoint(x, y); if (t && t.closest && t.closest("[data-o]") === g) return { x, y }; } }
         return { grund: "couvert ou hors écran" }; }, id);
       if (p.grund) return p.grund;
       if (mobil) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
-      await page.waitForTimeout(700); await s.ruhig(8000); return true;
+      await page.waitForTimeout(250); await s.ruhig(2500, 250); return true;
     };
     s.text = (sel = ".ps1215") => page.evaluate((x) => [...document.querySelectorAll(x)].map((e) => e.innerText).join("\n"), sel);
     s.zu = () => ctx.close();
@@ -150,5 +152,5 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
     return s;
   }
-  return { APP, db, browser, sitzung, kartePosen, zu: async () => { await browser.close(); server.close(); await db.close(); } };
+  return { APP, db, browser, erwartet, sitzung, kartePosen, zu: async () => { await browser.close(); server.close(); await db.close(); } };
 }
