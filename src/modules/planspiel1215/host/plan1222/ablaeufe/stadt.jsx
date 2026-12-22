@@ -72,22 +72,23 @@ function malen() {
   }
 }
 
-function huellen(PL) {
-  if (!PL.app.frage.pab) {
+/** Une seule fois par ville : un autre morceau (dinge/) peut envelopper après nous, un drapeau sur la fonction serait alors caché. */
+const GEHUELLT = new WeakSet();
+export function huellen(PL) {
+  if (!GEHUELLT.has(PL.app)) {
+    GEHUELLT.add(PL.app);
     const alt = PL.app.frage, neu = (f) => { const r = alt(f); return f === "laeuft" && Array.isArray(r) ? [r[0], r[1], leer("laeuft") + r[2]] : r; };
-    neu.pab = true; PL.app.frage = neu;
-  }
-  if (!PL.app.blatt.pab) {
-    const alt = PL.app.blatt, neu = (id, reiter) => { const r = alt(id, reiter), m = /^abl\.([a-z0-9_]+)$/.exec(String(id || ""));
+    PL.app.frage = neu;
+    const blatt = PL.app.blatt; PL.app.blatt = (id, reiter) => { const r = blatt(id, reiter), m = /^abl\.([a-z0-9_]+)$/.exec(String(id || ""));
       return r && m && (reiter === "was" || reiter === "passiert") ? { ...r, inhalt: leer(reiter, m[1]) + (r.inhalt || ""), keine: false } : r; };
-    neu.pab = true; PL.app.blatt = neu;
   }
-  if (PL.appLeben && !PL.appLeben.pab) {
+  if (PL.appLeben && !GEHUELLT.has(PL)) {
+    GEHUELLT.add(PL);
     const alt = PL.appLeben; let vorher = null, wert = null, basis = null;
     const neu = () => { const r = alt(); if (!APP || !r || (APP.zeit && APP.zeit.jetzt === false)) return r;   // hors « Jetzt » : l'image du passé reste celle de la ville
       const m = ablaeufeAus(kontext()), schluessel = APP.lesen; if (wert && vorher === m && basis === schluessel) return wert;
       vorher = m; basis = schluessel; wert = pastillen(r, m.punkte, (o) => PL.ORT.has(o)); return wert; };
-    neu.pab = true; PL.appLeben = neu;
+    PL.appLeben = neu;
   }
 }
 
