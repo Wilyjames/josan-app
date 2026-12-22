@@ -332,3 +332,29 @@ Geschäftsführung, « Hände » ouvert au toucher. Quatre échecs de suite inve
 - **Pas encore essayé** : c2/plan-einstellen-p3-1222 @0ae95acc12a ; cc5228fda54 (l'app se rechargeait pour Material et Teamleiter).
 - **À la reprise** : construire la nouvelle h94 (`pause-tete.sh.txt`), lot 0 (AU-2.1 en premier), les métiers, le lundi 05:40, les contre-épreuves, le film (FICHES-PRETES-1222.md). Puis les trois questions du Sakra, les noms des pièces dans Berichte, les écritures d'INNEN-W1.
 - Scripts d'essai : `captures-plan-1222/abnahme/pause-*.txt`. Banc : c2/plan-abnahme-1222 @add6f25c4cd.
+
+# K7 lot 5 · AU-3.5, AU-5.14, AU-9.8 (testeur C, compte 4, 22.12 13:36 à 13:44Z, arrêté sur ordre du Chef)
+
+**Version** : même essai réuni en local que « Lot 4, suite 3 » (banc 0c412184d6d + K7 1045e1830ec + wirtschaft-p2 343e0bd82c0). **Clés** : CLES-PROD-1222-1130 + `planspiel:ville_autopilot_1222`. Geschäftsführung, 1440 et 390, Hände ouvert au toucher. Données inventées : 11 ordres et 5 actions du Netz, dont un ordre vieux de 40 jours qui ne doit pas compter.
+
+## AU-3.5 · Quatre nombres
+| Nombre | Attendu | 1440 | 390 |
+|---|---|---|---|
+| Abgeschlossen | 4 | 4 | 4 |
+| Wartet | 5 | 5 | 69, dont 64 ordres créés entre-temps par l'app |
+| Korrigiert | 3 | 3 | 3 |
+| Blockiert | 3 | 3 | 3 |
+
+Un clic sur chacun donne la règle, l'historique et les exceptions. « Das sind Aktionen, keine Stunden ». La page ne déborde pas à 390.
+**Défaut** : la règle d'« Abgeschlossen » dit « das Ergebnis liegt vor », mais trois des quatre lignes disent « Wirkung nicht einzeln geprüft ».
+
+## AU-5.14 · Quatre vues
+- Hände, « Der Zwilling macht gerade » : 2 départs proches avec le temps pour s'opposer ; 1 preuve attendue, avec destinataire (« LN und Ausgangsrechnung »), Frist et prochaine relance. Conforme.
+- « Was läuft? » : les quatre vues sont là, et chacune s'ouvre à 1440 et 390, mais **seulement avec `planspiel:plan_konzept_1222` AN** (absente des clés de la prod).
+- **Défaut** : le même titre « Der Zwilling macht gerade » dit 1 dans « Was läuft? », sans la preuve attendue ni la relance ; dans les Hände il montre 2 départs et 1 preuve.
+
+## AU-9.8 · Niveaux 1 à 5
+Chaque niveau : phrase, exemples, temps pour s'opposer, limites, dernière erreur, corrections, arrêt, « Höher stellen » décidé par la Geschäftsführung. Dernière erreur et corrections du niveau 4 (2) justes. Les niveaux 1, 3 et 5 disent « Zurzeit hat keine Aktion diese Stufe ».
+**Défaut** : au niveau 3, cette phrase est là alors que 15 ordres créés par l'app au niveau 3 attendent un Ja.
+
+**Pas joué** : les autres profils sur ces trois points, K7 lot 6. AU-3.5 n'est jugé que dans les Hände, pas comme indicateur en tête de ville.
