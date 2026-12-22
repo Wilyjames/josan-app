@@ -5,8 +5,8 @@
 //  planspiel-t5-ersatz-nachtrag-1222.md. Agit SUR planspiel:t5_ablaeufe_spiel_1222 (sans elle : rien à compléter, rien posé).
 //  Trou (relevé de la mission 3) : le catalogue 1217 juge 13 Modelle v1 « veraltet » sans remplaçant (aucun geste dans l'app) ;
 //  leurs 19 faits du Netz (S11, S43–S49, …) s'arrêtent à « Der Zwilling erkennt es ».
-//  AN : `spielAblaeufe()` reçoit en plus, pour chacun (host/spielNachtrag1222.gen.json, sauf la fin financière confiée à
-//  C2-KONZEPT) : l'Ablauf « T5N.<id> » — les pas du Modell v1 tels que la ville les a lus (Funktion, profil, titre, Frist en
+//  AN : `spielAblaeufe()` reçoit en plus, pour chacun (host/spielNachtrag1222.gen.json, fin financière
+//  comprise : rechnung_verfolgung, storno_ausgangsrechnung) : l'Ablauf « T5N.<id> » — les pas du Modell v1 tels que la ville les a lus (Funktion, profil, titre, Frist en
 //  Werktage), le nom de la fiche, geste de l'app « nicht gelesen » — et l'alias sous l'id v1 (les faits visent l'id v1).
 //  `spielAblauf(id)` dit le nom et, pour l'alias, le remplacé. Rien n'est lu au serveur, rien écrit. AUS : l'objet tel quel.
 // ============================================================

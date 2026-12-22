@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL · LES REMPLAÇANTS DES MODELLE V1 ORPHELINS (C2-PS-KONZEPT-T5, mission 4, 22.12.2026, clé planspiel:t5_ersatz_nachtrag_1222).
 //   ① la clé : lue « an » (true) seulement ; AUS (ou sans la mission 3) → rien posé ;
-//   ② la table : les Modelle v1 « veraltet » sans remplaçant présent au catalogue 1217, moins la fin financière (C2-KONZEPT) ;
+//   ② la table : les Modelle v1 « veraltet » sans remplaçant présent au catalogue 1217, fin financière comprise ;
 //     chaque pas = le pas v1 lu (daten.json), nom = fiche ; geste « nicht gelesen » ; à jour (--pruefen) ;
 //   ③ AN : spielAblaeufe complété (T5N.<id> + alias v1), jamais doublé, non énumérable ; spielAblauf dit nom et remplacé ;
 //   ④ source : aucun <select>, aucun px, aucun supabase ; spaet.js 7 lignes ; fiche Empfehlung: an.
@@ -39,12 +39,12 @@ describe("① la clé", () => {
 describe("② la table", () => {
   const K = json("docs/ablaeufe-1217/KATALOG.json"), G = json("src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json");
   const V1 = json("docs/planspiel-1215/daten.json").listen.ablaeufe, F = json("src/modules/planspiel1215/lesen/fiche.gen.json");
-  it("les orphelins du catalogue, moins la fin financière confiée à C2-KONZEPT", () => {
+  it("tous les orphelins du catalogue, fin financière comprise (S43, S44, U14, F08, B08)", () => {
     const da = new Set(G.ablaeufe.map((a) => a.id));
     const ohne = K.alt.filter((x) => !(x.durch || []).some((n) => da.has(n))).map((x) => x.id);
-    expect(Object.keys(N.ausgenommen).sort()).toEqual(["rechnung_verfolgung", "storno_ausgangsrechnung"]);
+    expect(N.ausgenommen).toEqual({});
     expect([...N.ablaeufe.map((a) => a.ersetzt), ...Object.keys(N.ausgenommen), ...Object.keys(N.fehlt)].sort()).toEqual([...ohne].sort());
-    expect(N.ablaeufe.map((a) => a.ersetzt).sort()).toEqual(["altfall_klaerung", "auslagen", "ausschreibung_angebot", "eingangsrechnung", "jahresabschluss", "projekt_wochenstatus", "prozess_verbesserung", "qm_jahresbewertung", "steuer_finanzamt", "strafzettel", "ust_bwa"]);
+    expect(N.ablaeufe.map((a) => a.ersetzt).sort()).toEqual(["altfall_klaerung", "auslagen", "ausschreibung_angebot", "eingangsrechnung", "jahresabschluss", "projekt_wochenstatus", "prozess_verbesserung", "qm_jahresbewertung", "rechnung_verfolgung", "steuer_finanzamt", "storno_ausgangsrechnung", "strafzettel", "ust_bwa"]);
   });
   it("rien d'inventé : chaque pas = le pas v1 lu ; nom = fiche ; geste « nicht gelesen »", () => {
     for (const a of N.ablaeufe) {

@@ -17,16 +17,17 @@ pour eux (pas d'écran, pas d'écriture) ; leurs 19 faits du Netz s'arrêtaient 
 
 ## Ce que fait la clé AN
 
-- Le lecteur d'histoires reçoit 11 Abläufe « T5N.<id> » (catalogue 1217, complément Planspiel) et leur alias sous l'id v1 :
+- Le lecteur d'histoires reçoit 13 Abläufe « T5N.<id> » (catalogue 1217, complément Planspiel) et leur alias sous l'id v1 :
   altfall_klaerung, auslagen, ausschreibung_angebot, eingangsrechnung, jahresabschluss, projekt_wochenstatus, prozess_verbesserung,
-  qm_jahresbewertung, steuer_finanzamt, strafzettel, ust_bwa.
+  qm_jahresbewertung, rechnung_verfolgung, steuer_finanzamt, storno_ausgangsrechnung, strafzettel, ust_bwa.
 - **Sources, rien d'inventé** : chaque pas = le pas du Modell v1 tel que la ville l'a lu en prod (`docs/planspiel-1215/daten.json`,
   `listen.ablaeufe` : Funktion, profil, titre, Frist en Werktage, Teile) ; le nom = la fiche (`lesen/fiche.gen.json`, `abl.<id>`) ;
   le geste de l'app : **« nicht gelesen »** (le catalogue le dit : il n'y en a pas). Un pas de la Lohnbuchhaltung reste gris.
 - Les protections ne changent pas : elles sont portées par les faits (Schutz : personne, argent…), pas par l'Ablauf ; un fait
   protégé attend toujours un humain.
-- **Hors de cette clé** : `rechnung_verfolgung` et `storno_ausgangsrechnung` (fin financière du chapitre 09), confiés par COORD2 à
-  C2-KONZEPT (`planspiel:krise_finanzende_1222`) — listés dans `ausgenommen`. `inventur` (veraltet, sans remplaçant) n'a pas de
+- **Fin financière du chapitre 09** : `rechnung_verfolgung` et `storno_ausgangsrechnung` sont ici (COORD2, 22.12, 08:01Z). La partie 9
+  du bloc crise de C2-KONZEPT (`planspiel:krise_finanzende_1222`) lit le registre des factures ; ce n'est pas un Ablauf jouable.
+- Hors de cette clé : `inventur` (veraltet, sans remplaçant) n'a pas de
   Modell v1 lu : listé dans `fehlt`, non joué.
 
 ## Empfehlung

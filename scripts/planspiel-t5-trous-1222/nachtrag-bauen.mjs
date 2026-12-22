@@ -17,8 +17,9 @@ const K = lies("docs/ablaeufe-1217/KATALOG.json");
 const G = lies("src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json");
 const V1 = lies("docs/planspiel-1215/daten.json").listen.ablaeufe;
 const FICHE = lies("src/modules/planspiel1215/lesen/fiche.gen.json");
-// la fin financière du chapitre 09 : confiée par COORD2 (22.12, 07:06Z) à C2-KONZEPT, clé planspiel:krise_finanzende_1222
-const AUSGENOMMEN = { rechnung_verfolgung: "C2-KONZEPT (planspiel:krise_finanzende_1222)", storno_ausgangsrechnung: "C2-KONZEPT (planspiel:krise_finanzende_1222)" };
+// Vide depuis 22.12 08:01Z (COORD2) : rechnung_verfolgung et storno_ausgangsrechnung entrent ici — la fin financière de C2-KONZEPT
+// (planspiel:krise_finanzende_1222) est une partie du bloc crise, pas un Ablauf que le lecteur d'histoires pourrait jouer.
+const AUSGENOMMEN = {};
 const da = new Set(G.ablaeufe.map((a) => a.id));
 const fiche = (id) => (FICHE.elemente || FICHE)[`abl.${id}`] || null;
 const ohne = (K.alt || []).filter((x) => x.id && !(x.durch || []).some((n) => da.has(n))).map((x) => x.id).sort();
