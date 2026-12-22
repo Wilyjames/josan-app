@@ -99,7 +99,9 @@ Source unique : `src/modules/planspiel1215/host/plan1222/belege/wege.js` (53 che
 
 - Planspiel et Lage : **même calcul, même valeur** pour la même semaine (banc `plan1222/innen/__tests__/gleicher-wert.test.js`, données inventées, UTC et Berlin).
 - Zwilling-Steuerung : semaine passée **plus** semaine en cours. Ce n'est pas une erreur de calcul, l'écran écrit « KW 51–52 ». Un même mot pour deux périodes reste trompeur : au Chef ou à C2-PLAN-STUNDE de choisir une seule période.
-- Tagesübersicht (180 Std. au contrôle h90) : autre grandeur. Elle affiche « Netto-h Woche (zählend) », le plan de la semaine entière, jours à venir compris ; Lage et Planspiel comptent jusqu'à aujourd'hui. Lu dans le code, pas refait en chiffres.
+- Tagesübersicht (180 Std. au contrôle h90), corrigé par C2-PLAN-STUNDE (clé `fix:ein_fenster_1222`) : elle comptait la journée en cours entière, sans les preuves « Wahrheit ». Ma première explication (semaine entière du plan) était incomplète.
+- **« Bestätigt » 75 ou 82,5 Std.**, clé `fix:lesung_vollstaendig_1222`. Cause mesurée dans l'app montée (monde inventé) : quelques secondes après l'ouverture, l'app retire elle-même le « bestätigt » d'une personne krank et l'écrit sur le serveur ; la ville déjà ouverte gardait 82,5, la suivante disait 75. Les deux étaient justes à leur heure. J'avais d'abord nommé une autre cause, l'ordre des réponses : ce chemin existe dans le code, je ne l'ai pas vu se produire dans l'app montée.
+- Avec la clé : la ville suit aussitôt ; tant que les Bestätigungen ou la Durchführung manquent, « nicht gelesen » pour toute la semaine, Geplant compris ; après une panne, elle se remet seule (moins de 10 s sur le banc).
 
 ## 7. Non vérifié
 

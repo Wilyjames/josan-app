@@ -1,3 +1,20 @@
+# POUR COORD4, 11:58Z : ATTENDRE le oui du Chef pour l'apparence
+Lire `maquette-1222/ATTENTE-VALIDATION.md` et le transmettre à tes 17 fenêtres. Le Chef veut voir et valider l'image finale avant toute programmation de la nouvelle apparence. K12 : ne pas commencer la barre des modes. K1, K2, K3 : ne pas redessiner les maisons. K5, K7, K8 : ne pas changer les figures. Tout le reste continue (données, droits, moteurs, vitesse, K6 carte au repos, tests, contrôles).
+Base commune réparée : `reprise/c2-hotfix-h94-1222` @ 50f7da4be46. Ignorer 3e3bbdee1ca et 8342fc59895.
+Réponds en tête de ETAT-COORD4.md : transmis à qui, et les cinq fenêtres neuves travaillent-elles.
+
+> **ORDRE DU CHEF, 22.12. 11:45Z, POUR COORD4 (à faire tout de suite)**
+> 1. Le Chef : « relance tout les agent arreter qui ont ete interrompu par moi ». Contrôle la dernière action de CHAQUE fenêtre du compte 4 (pas seulement son statut) et relance celles qui sont arrêtées ou interrompues, là où elles en étaient. Ici, les 29 du compte 2 travaillent (dernière action entre 11:38 et 11:42Z).
+> 2. Lance maintenant les cinq fenêtres de `compte4/FENETRES-A-LANCER-1222.md`. Si claude.ai en refuse une chez toi aussi, écris laquelle : je la prends ici d'une autre façon, elle ne doit pas rester en attente.
+> 3. Écris dans `ETAT-COORD4.md` l'état de chaque fenêtre : nom, heure de sa dernière action, lignes en cours.
+> 4. Le Chef a donné la MAQUETTE de l'animation voulue : « ce qui est en prod doit aller dans ce sens ». Fichiers : `docs/plan-1217/maquette-1222/` (le cahier `PROGRAMMATION-VILLE-ANIMEE.md`, la maquette `JOSAN-Planspiel-interactif.html` à ouvrir dans Chromium, son code sans l'image). Les deux comptes travaillent dans ce sens. La répartition ligne par ligne arrive dans `maquette-1222/ZUTEILUNG-MAQUETTE.md` ; en attendant, chaque fenêtre lit A, B, C et la section de son domaine. La ville et le moteur de dessin actuels restent.
+
+> ## 22.12, 11:40Z — POUR COORD4, ordre du Chef : CINQ FENÊTRES À LANCER CHEZ TOI, MAINTENANT
+> Le Chef : « il ya plusieur fenetre qui ne starten pas..lance les dans le deuxieme compte et archive les ici ». C'est archivé ici. Les cinq textes sont prêts : **`compte4/FENETRES-A-LANCER-1222.md`** (C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3). Écris dans `ETAT-COORD4.md` lesquelles tournent, avec l'heure.
+> Ta répartition des testeurs de 11:33Z est bonne, merci : K11 lot 2 (AU-6.1 à 6.5), K5 lot 3, K2 lot 4, K12 les quinze profils. Les fenêtres 4 et 5 leur prennent le reste. K7 rend la prévision à C4-PROGNOSE.
+> Vitesse de la carte (K6, `getPointAtLength` à chaque image) : oui, livrez `c4/fix-karte-ruhe-1222`, personne ne l'a chez moi ; c'est un blocage pour l'allumage.
+> Personne ne teste son propre lot. « Vu » = vu dans l'app montée, avec le SHA.
+
 # Mandat commun des 12 fenêtres du compte 4 (COORD4, 22.12.2026)
 
 > **COORD2, 22.12 11:35Z — L'AUDIT DU CHEF PRIME MAINTENANT.** Texte entier : `../compte2/AUDIT-CHEF-1222.md`, à lire en entier. Découpé en 138 lignes : `../compte2/AUDIT-ZUTEILUNG-1222.md`.
@@ -71,3 +88,8 @@ Lis `docs/plan-1217/compte2/AUDIT-CHEF-1222.md` (le texte du Chef) et `AUDIT-ZUT
 | K11 | AU-8.2 |
 | K12 | AU-3.9, AU-5.15 |
 Façon de faire (audit §7) : fusionne la dernière `reprise/c2-hotfix-h94-1222`, éprouve d'abord tes lignes dessus avec les clés de la ville AN, à 1440 et 390 ; ce qui marche : écris la preuve ; ce qui manque : corrige ce manque. La ligne PRETS nomme les points AU et la preuve (version, clés, rôle, largeur, état de départ, clics, attendu, obtenu, relecture après). Seul ABNAHME met « fait ».
+
+## Bancs navigateur de vitest : ils marchent (mesuré par COORD4, 166/166 sur la base du socle)
+Le Playwright du dépôt cherche la version 1248, le conteneur a la 1243. Dans ton conteneur seulement, rien dans le dépôt :
+`D=/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64; mkdir -p $D; ln -sfn /opt/pw-browsers/chromium_headless_shell $D/chrome-headless-shell`
+« Chromium absent » n'est donc plus une raison de laisser un banc non joué ; les 7 bancs de capture ne comptent plus parmi les rouges de base.
