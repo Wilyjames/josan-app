@@ -101,7 +101,7 @@ describe("effets croisés", () => {
   it("un lit libre : celui qui a déjà son lit passe devant celui qui habite tout aussi loin", () => {
     const naechte = [MO];
     const A = schicht("A", MO, "06:00", "14:00", { SI: 1 }, { bett: { naechte } });
-    const haus = { id: "H1", baustelle: "Bau A", plaetze: 2, belegungen: [{ id: "b1", maId: "x", bett: "B1", von: MO, bis: MO }, { id: "b2", maId: "mitbett", bett: "B2", von: MO, bis: MO }] };
+    const haus = { id: "H1", baustelle: "Bau A", plaetze: 2, belegungen: [{ id: "b1", maId: "fremd", bett: "B1", von: MO, bis: MO }, { id: "b2", maId: "mitbett", bett: "B2", von: MO, bis: MO }] };
     const w = welt([A], [person("x", ["SI"]), person("mitbett", ["SI"]), person("aaa", ["SI"])], { A: [["x", "SI"]] }, { betten: { unterkuenfte: [haus], quellen: {} } });
     const r = besteKombination(w, { ohnePersonen: ["x"] }, { wege: wegliste({ "Bau A": { mitbett: 300, aaa: 200 } }) });
     expect(wer(r.optionen[0], "A", "SI")).toEqual(["mitbett"]);
@@ -241,5 +241,56 @@ describe("honnêteté", () => {
     const l = ["d", "b", "c", "a"].map((id) => person(id, ["SI"]));
     const f = (p) => besteKombination(welt([A], [person("x", ["SI"]), ...p], { A: [["x", "SI"]] }), { ohnePersonen: ["x"] }, {}).optionen.map((o) => wer(o, "A", "SI")[0]);
     expect(f(l)).toEqual(["a", "b", "c"]); expect(f([...l].reverse())).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("retours de SIM-KERN (22.12) : le permis perdu, le lit rendu", () => {
+  const DI = "2026-12-22", MI = "2026-12-23", DO = "2026-12-24";
+  const s = (extra = {}) => schicht("e1", MI, "06:00", "14:00", { SIPO: 1, SAKRA: 1 }, { baustelle: "Süd", ...extra });
+  const leute = () => [person("p3", ["SIPO"]), person("p4", ["SAKRA"]), person("p5", ["SIPO"]), person("p6", ["SAKRA"]), person("p7", ["SIPO"])];
+  const plan = { e1: [["p3", "SIPO"], ["p4", "SAKRA"]] };
+  const fz = (e) => ({ fahrzeuge: [auto("F1")], belegt: [zugeordnet("F1", "p3", e.segment)], quellen: { Fuhrpark: "gelesen" } });
+  const scheine = { p3: "gueltig", p4: "ungueltig", p5: "gueltig", p6: "ungueltig", p7: "ungueltig" };
+  const wege = wegliste({ Süd: { p3: 10, p5: 30, p6: 5, p7: 5 } });
+
+  it("le conducteur perd son permis : la cause est dite, SA place passe à qui conduit, le véhicule est remis, l'autre ne bouge pas", () => {
+    const e = s({ fahrzeug: {} }), w = welt([e], leute(), plan, { fahrzeug: fz(e) });
+    const r = besteKombination(w, { ohneFuehrerschein: ["p3"] }, { fuehrerscheine: scheine, wege });
+    expect(r.betroffen[0].ursachen.map((x) => x.code)).toEqual(["FAHRER_OHNE_SCHEIN"]);
+    const x = r.optionen[0].wahl[0];
+    expect(x.besetzung.map((b) => [b.funktion, b.personId, b.neu])).toEqual([["SAKRA", "p4", false], ["SIPO", "p5", true]]);
+    expect(x.fahrzeug).toMatchObject({ fahrzeugId: "F1", fahrerId: "p5", art: "uebergabe" });
+    expect(x.fahrzeug.text).toMatch(/gültigem Führerschein/);
+    expect(x.zustand).toBe("bereit");
+    expect(r.optionen[0].minuten).toMatchObject({ entsperrt: 960, verloren: 0 });
+    // p7 est plus près mais ne conduit pas : jamais choisi
+    expect(r.optionen.flatMap((o) => o.wahl[0].besetzung.map((b) => b.personId))).not.toContain("p7");
+  });
+  it("un autre du team a son permis : rien n'est touché ; un poste ouvert en plus : le conducteur garde sa place si le remplaçant conduit", () => {
+    const e = s({ fahrzeug: {} }), w = welt([e], leute(), plan, { fahrzeug: fz(e) });
+    expect(besteKombination(w, { ohneFuehrerschein: ["p3"] }, { fuehrerscheine: { ...scheine, p4: "gueltig" }, wege }).betroffen).toEqual([]);
+    const r = besteKombination(w, { ohneFuehrerschein: ["p3"], ohnePersonen: ["p4"] }, { fuehrerscheine: { ...scheine, p6: "gueltig" }, wege });
+    const b = r.optionen[0].wahl[0];
+    expect(b.besetzung.map((y) => [y.personId, y.neu])).toEqual([["p6", true], ["p3", false]]);
+    expect(b.fahrzeug.fahrerId).toBe("p6");
+  });
+  it("le permis expire après la Schicht : rien", () => {
+    const e = s({ fahrzeug: {} }), w = welt([e], leute(), plan, { fahrzeug: fz(e) });
+    expect(besteKombination(w, { ohneFuehrerschein: [{ id: "p3", von: e.segment.bis, bis: 9e12 }] }, { fuehrerscheine: scheine, wege }).betroffen).toEqual([]);
+  });
+  const haus = { id: "H1", name: "Haus", baustelle: "Süd", plaetze: 2, status: "Aktiv", belegungen: ["p3", "p4"].map((maId) => ({ maId, name: maId, von: DI, bis: DO })) };
+  const krank = (e) => ({ ohnePersonen: [{ id: "p3", von: e.segment.von, bis: e.segment.bis }, { id: "p3", von: e.segment.bis, bis: min("2026-12-28", "00:00") }] });
+  it("le lit de la personne malade sert au remplaçant, mais seulement à confirmer", () => {
+    const e = s({ bett: { naechte: [MI], ort: "Süd" } }), w = welt([e], leute(), plan, { betten: { unterkuenfte: [haus], quellen: {} } });
+    const r = besteKombination(w, krank(e), {});
+    const b = r.optionen[0].wahl[0].besetzung.find((x) => x.neu);
+    expect(b.unterkunft).toMatchObject({ art: "frei", hausId: "H1" });
+    expect(b.unterkunft.text).toMatch(/erst nach deren Abreise/);
+    expect(r.optionen[0].wahl[0].zustand).toBe("zu_bestaetigen");
+    expect(haus.belegungen).toHaveLength(2);
+  });
+  it("la nuit d'avant l'absence reste à elle : pas de lit promis", () => {
+    const e = s({ bett: { naechte: [DI, MI], ort: "Süd" } }), w = welt([e], leute(), plan, { betten: { unterkuenfte: [haus], quellen: {} } });
+    expect(besteKombination(w, krank(e), {}).optionen[0].wahl[0].besetzung.find((x) => x.neu).unterkunft.art).toBe("suchen");
   });
 });

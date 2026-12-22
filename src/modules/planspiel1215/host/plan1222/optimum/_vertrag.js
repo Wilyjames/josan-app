@@ -16,7 +16,11 @@
 // ------------------------------------------------------------
 //  stoerung = { ohnePersonen:  [id | { id, von, bis }],      malade, absent (tout le temps, ou seulement de `von` à `bis`)
 //               ohneFahrzeuge: [id | { id, von, bis }],      en panne, TÜV
-//               ohneHaeuser:   [id] }                        logement perdu
+//               ohneHaeuser:   [id],                         logement perdu
+//               ohneFuehrerschein: [id | { id, von, bis }] } sans permis valable : la personne travaille, elle ne conduit plus.
+//                 Cause FAHRER_OHNE_SCHEIN si personne d'autre du team n'a de permis valable : SA place s'ouvre (elle reste candidate),
+//                 le reste du team ne bouge pas. Le lit d'une personne absente se libère pour les nuits entièrement dans l'absence,
+//                 « frei erst nach deren Abreise », donc toujours à confirmer.
 //             Les autres perturbations (Neuer Auftrag, Nachweis expiré…) se posent dans `welt` avant l'appel ;
 //             une Schicht nouvelle a simplement ses postes vides. Combinaisons : tout dans le même appel.
 //  opt = { jetzt = null,             minute epoch : l'arrivée au plus tôt = jetzt + Fahrzeit
