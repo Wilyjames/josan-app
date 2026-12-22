@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 PRÊT ; P2 @a84df995959 voisins UTC 0 rouge nouveau, Berlin en cours ; P3 poussée @8ccb144d8e7, voisins à lancer — 22.12.2026 ~06:35Z
+en cours — P1 PRÊT, P2 PRÊT (CONTROLE-OK, COORD2 prévenu) ; P3 @8ccb144d8e7 poussée, voisins UTC/Berlin en cours ($S/v-p3-*.json) — 22.12.2026 ~06:50Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -37,8 +37,8 @@ en cours — P1 PRÊT ; P2 @a84df995959 voisins UTC 0 rouge nouveau, Berlin en c
   contre-épreuve « au moins un rayon d'origine »). Bancs purs 36/36. Build $S/dist-p3 (0 hôte réel). Captures en cours ($S/m-an, $S/m-aus).
 
 ## 5. PROCHAINES ÉTAPES
-1. P2 : voisins → lot_fini → PRÊT → message.
-2. P3 : captures → commit/push → voisins → lot_fini → PRÊT → message.
+(fait) P2 : voisins → lot_fini → PRÊT → message.
+1. P3 : voisins (en cours) → rouges relancés seuls contre h86 ($S/wt-prod) → lot_fini → PRÊT → message → état FINI.
 (fait) P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
 3. P3 Material (css:v2_material_1222, racine .mat-mod ; + .table-scroll second défilement, .okrow/.warnrow, h4 800).
 
