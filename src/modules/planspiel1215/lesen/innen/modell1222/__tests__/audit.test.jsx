@@ -72,7 +72,7 @@ describe("AU-4.2a : chercher un remplaçant depuis la Schicht", () => {
     const o = { stadt: { leitstand: { weeks: [] } }, heute: "2026-12-16", profil: "einsatzleiter", rechte: ["plan"], kw: "2026-W51" }, r = await ersatzSucherVon(o, porten)({ id: "schicht:1-3", ersatz: { fuer: ["m3"] } });
     expect(laden.mock.calls[0][0].montag).toBe("2026-12-14"); expect(zoom).toHaveBeenCalledWith("graph", "schicht:KW51|1|3");
     expect(r).toEqual({ posten: [{ nr: 1, funktion: "Sipo, für C", text: "Sofort möglich: 1 Person", gelesen: true, sofort: [{ id: "mitarbeiter:m9", name: "Probe", grund: "bitte klären" }], klaeren: [{ id: "mitarbeiter:m8", name: "Muster", grund: "Ruhezeit zu kurz" }] }] });
-    expect(await laden.mock.calls[0][1].nachtraege()).toBeNull(); expect(ersatzSucherVon({ ...o, rechte: [] })).toBeNull(); expect(ersatzSucherVon({ ...o, stadt: null })).toBeNull(); expect(ersatzSucherVon({ ...o, profil: "mitarbeiter" })).toBeNull();
+    expect(await laden.mock.calls[0][1].nachtraege()).toBeNull(); expect(ersatzSucherVon({ ...o, rechte: [] })).toBeNull(); expect(await ersatzSucherVon({ ...o, stadt: null }, porten)({ id: "schicht:1-3" })).toBeNull(); vi.stubGlobal("window", { PL_APP: { _q: { leitstand: {} } } }); expect((await ersatzSucherVon({ ...o, stadt: null }, porten)({ id: "schicht:1-3", ersatz: { fuer: ["m3"] } })).posten).toHaveLength(1); expect(ersatzSucherVon({ ...o, profil: "mitarbeiter" })).toBeNull();
     expect(schichtOrt("schicht:2026-12-14:2-0")).toEqual({ montag: "2026-12-14", kasten: "2", tag: "0" }); expect(schichtOrt("fahrzeug:1")).toBeNull();
   });
   it("Teamleiter : le chemin de la Schicht et, dans la première pièce, tout ce que montraient ses Abläufe", async () => {

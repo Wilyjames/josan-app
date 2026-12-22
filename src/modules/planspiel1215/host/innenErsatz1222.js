@@ -10,14 +10,17 @@ export function schichtOrt(id, kw = null) {
   const m = /^schicht:(?:(\d{4}-\d{2}-\d{2}):)?(\d+)-(\d)$/.exec(id || ""), g = m && !m[1] ? kwGrenzen(kw) : null;
   return m ? { montag: m[1] || (g && g.von) || null, kasten: m[2], tag: m[3] } : null;
 }
+/** Ce que la ville a lu, au moment du toucher (PL_APP._q, host/appDaten.jsx) ; `stadt` donné : lui. */
+const ausDerStadt = (stadt) => { if (stadt && stadt.leitstand) return stadt.leitstand; try { return window.PL_APP._q.leitstand || null; } catch { return null; } };
 const PORTEN = { laden: () => import("./plan1222/dinge/laden.js"), zoom: () => import("./plan1222/dinge/schicht.js"), graph: () => import("./plan1222/dinge/graph.js") };
 
 /** → une fonction (objekt) → { posten: [{ funktion, text, gelesen, sofort: [{ id, name }], klaeren: [{ id, name, grund }] }] } | null ; null = ce profil ne planifie pas. */
 export function ersatzSucherVon({ stadt = null, heute = null, profil = null, rechte = null, kw = null } = {}, porten = PORTEN) {
-  if (!stadt || !stadt.leitstand || !liste(rechte).includes("plan") || profil === "mitarbeiter") return null;
-  const daten = { ...stadt.leitstand };   // une copie : le graphe de la ville garde le sien, avec ses Nachträge
+  if (!liste(rechte).includes("plan") || profil === "mitarbeiter") return null;
+  let quelle = null, daten = null;   // une copie : le graphe de la ville garde le sien, avec ses Nachträge
   return async (objekt) => {
-    const o = schichtOrt(objekt.id, kw); if (!o || !o.montag) return null;
+    const o = schichtOrt(objekt.id, kw), jetzt = ausDerStadt(stadt); if (!o || !o.montag || !jetzt) return null;
+    if (jetzt !== quelle) { quelle = jetzt; daten = { ...jetzt }; }
     const [L, Z, G] = await Promise.all([porten.laden(), porten.zoom(), porten.graph()]);
     const zu = async () => null, graph = await L.dingeLaden({ app: { _q: { leitstand: daten }, _heute: heute }, profil, montag: o.montag }, { nachtraege: zu, vorgaenge: zu });
     const d = G.dingeDerArt(graph, "schicht").find((x) => String(x.roh.id).endsWith(`|${o.kasten}|${o.tag}`)), s = d && Z.schichtZoom(graph, d.id); if (!s) return null;
