@@ -10,7 +10,7 @@
 //  t2 = course ; vue à t2 = reste affichée. Avec chaque mention : le texte (80 car.), les ancres data-anker des ancêtres, et
 //  les requêtes du lieu en échec (statut, chemin, code). Rend « ERGEBNIS {json} » ; --json <f> : le détail.
 //    node scripts/c2-nicht-gelesen/bank.mjs --dist dist --cles <liste> [--rollen chefin,…] [--breiten 390,1280]
-//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--spaete-korrektur] [--ausfall state:durchfuehrung] [--uhr 2026-12-21T09:00:00Z] [--nachlauf-ms 8000]
+//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--spaete-korrektur] [--wert cle=valeur,…] [--ausfall state:durchfuehrung] [--uhr 2026-12-21T09:00:00Z] [--nachlauf-ms 8000]
 //        [--karte CLES-PROD-….tsv (porte de lecture kvs: de la prod)] [--unvollstaendig (sans le complément du monde)]
 // ============================================================
 import fs from "node:fs";
@@ -63,6 +63,8 @@ const rf = ((await db.query("select value from public.app_config where key = 're
 const neu = { ...rf };
 for (const k of cles) neu[k] = "an";
 for (const k of ANS) neu[k] = "an";
+// P12 : --wert « verlauf=tables,… » : les réglages de la prod qui ne sont pas « an » (le journal se lit dans la table)
+for (const z of liste("wert", "")) { const i = z.indexOf("="); if (i > 0) neu[z.slice(0, i)] = z.slice(i + 1); }
 for (const k of OHNE) delete neu[k];
 await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 log(`[read_from] ${Object.keys(neu).length} clés`);
@@ -177,14 +179,14 @@ async function fall(drole, breite, tz) {
       const reihe = NUR_OBJEKTE.length ? objekte.filter((x) => NUR_OBJEKTE.includes(x)) : objekte;
       for (const [o, phase] of reihe.flatMap((x) => (AUSFALL ? [[x, ""], [x, " Ausfall"], [x, " zurück"]] : [[x, ""]]))) {
         netz = []; stumm = phase === " Ausfall";
-        if (phase === " zurück") {   // un fait INVENTÉ change pendant la panne : la première entrée de la source disparaît
-          const z = (await db.query("select value from public.app_state where key = $1", [AUSFALL])).rows[0], w = z ? JSON.parse(z.value) : {}, k = Object.keys(w)[0];
-          if (k) { delete w[k]; await db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [AUSFALL, JSON.stringify(w)]); }
+        if (phase === " zurück") {   // des faits INVENTÉS changent pendant la panne : les entrées de la source sont retirées
+          await db.query("update public.app_state set value = '{}', version = version + 1 where key = $1", [AUSFALL]);
         }
         const ok = await page.evaluate((id) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(id)}"]`); if (!g) return false;
           for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, o);
         if (!ok) { schubladen[o + phase] = { griff: "objet absent" }; continue; }
         await warten(1200); await ruhe(1200, 20000);
+        if (AUSFALL) await page.waitForSelector(".pli[role=dialog] .el-fuss", { timeout: 45000 }).catch(() => {});
         const offen = await page.$(".pli[role=dialog]");
         const r = await zweimal(offen ? ".pli[role=dialog]" : null);
         // hors tiroir : on ne garde que ce qui n'était pas déjà dans la ville

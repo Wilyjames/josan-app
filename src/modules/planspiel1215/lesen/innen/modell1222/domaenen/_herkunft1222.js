@@ -121,9 +121,12 @@ export function wissenVon(q, s) {
   if (!H.verlauf) return nur("nicht gelesen");
   const F = laeufe(H, s), D = istObj(q.planStand1222.daten) ? q.planStand1222.daten : {}, ab = H.verlauf.ab, lueckenhaft = H.verlauf.unvollstaendig === true || !ab || s.datum < (berlinTag(ab) || "9");
   const bekannt = (l, art) => liste(l).some((x) => gleich(x, s) && x.am && !F.some((f) => f.art === art));
-  const luecke = lueckenhaft || bekannt(D.durch, "durch") || bekannt(D.ln, "ln");
+  // l'état que l'app lit aujourd'hui l'emporte sur le journal ; s'ils diffèrent, un changement manque au journal
+  const jetzt = (f) => { if (f.art !== "durch") return null; const p = s.personen.find((x) => x.pi === f.pi); return p && WERT.durch[p.durch] ? p.durch : null; };
+  const anders = (f) => jetzt(f) != null && jetzt(f) !== f.lauf[f.lauf.length - 1].neu;
+  const luecke = lueckenhaft || F.some(anders) || bekannt(D.durch, "durch") || bekannt(D.ln, "ln");
   const aus = F.map((f) => {
-    const vor = f.lauf.filter((e) => (berlinTag(e.am) || "9") <= s.datum), damals = vor.length ? vor[vor.length - 1].neu : f.lauf[0].alt, heute = f.lauf[f.lauf.length - 1].neu;
+    const vor = f.lauf.filter((e) => (berlinTag(e.am) || "9") <= s.datum), damals = vor.length ? vor[vor.length - 1].neu : f.lauf[0].alt, heute = jetzt(f) || f.lauf[f.lauf.length - 1].neu;
     return { name: `${FAKT[f.art]}${person(s, f.pi)}`, zeilen: [
       `Am Ende des Schichttags bekannt: ${damals == null ? (luecke ? "nicht gelesen" : wert(f.art, LEER[f.art])) : wert(f.art, damals)}`,
       ...f.lauf.map((e) => (istKorrektur(f.art, e) ? `${uhrText(e.am)}: korrigiert, ${wert(f.art, e.alt)} → ${wert(f.art, e.neu)}${nachText(tageNach(e.am, s.datum))}` : `${uhrText(e.am)}: ${wert(f.art, e.neu)}`)),

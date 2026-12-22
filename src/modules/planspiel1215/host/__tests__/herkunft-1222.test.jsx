@@ -90,6 +90,10 @@ describe("AU-9.1 : un fait corrigé tard", () => {
     expect(await w(quelle(JOURNAL, { unvollstaendig: true }))).toContain("nicht vollständig gelesen"); expect(await w(quelle([]))).toContain("nicht vollständig gelesen"); expect(await w(quelle(JOURNAL, { ab: "2026-12-15T00:00:00Z" }))).toContain("nicht vollständig gelesen (gelesen ab 15.12.2026)");
     expect(await w(quelle())).not.toContain("nicht vollständig");
   });
+  it("l'état d'aujourd'hui l'emporte sur le journal ; un écart entre les deux est dit", async () => {
+    const gelesen = { ...GELESEN, durchfuehrung: [GELESEN.durchfuehrung[0]] }, w = S((await bau(AN, { gelesen })).modell1222, 0, 0).wissen;
+    expect(w.find((x) => /Bert/.test(x.name)).zeilen.at(-1)).toBe("Heute bekannt: noch nicht festgestellt"); expect(JSON.stringify(w)).toContain("nicht vollständig gelesen");
+  });
   it("première constatation et Annahme d'un Nachweis ne sont pas des corrections ; une Annahme zurückgenommen, si", () => {
     const j = [e("a", "2026-12-14T17:00:00Z", "ln_eingereicht", null, "hochgeladen", "w51|0|0"), e("b", "2026-12-15T08:00:00Z", "ln_akzeptiert", null, null, "w51|0|0"), e("c", "2026-12-16T08:00:00Z", "ln_akzeptanz_zurueckgenommen", null, null, "w51|0|0")];
     const q = (l) => ({ planStand1222: { herkunft: { verlauf: { eintraege: verlaufFlach(WEEKS, l), ab: "2026-12-01T00:00:00Z" } } } }), s = { montag: MO, bi: 0, d: 0, datum: "2026-12-14", vorbei: true, je: 8, personen: [], ln: { st: "akzeptiert" } };
