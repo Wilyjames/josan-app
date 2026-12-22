@@ -26,7 +26,7 @@ const AUS = arg("aus", null) ? path.resolve(arg("aus")) : null;
 const PRAEFIX = arg("praefix", AN ? "nachher" : "vorher");
 const BREITEN = String(arg("breiten", "390,1280")).split(",").map(Number);
 const ROLLEN = String(arg("rollen", "chefin")).split(",");
-const EIGEN = "__keine__"; const EIGENE = ["planspiel:wenn_simulation_1221", "planspiel:machbarkeit_1221", "fix:szenarien_ausfall_fenster_1222", "fix:planspiel_wenn_fahrzeuge_1222"]; const OHNE = arg("ohne", null);   // --ohne <clé> : reste AUS
+const EIGEN = "__keine__"; const EIGENE = ["planspiel:wenn_simulation_1221", "planspiel:machbarkeit_1221", "fix:szenarien_ausfall_fenster_1222", "planspiel:baustelle_weg_1222"]; const OHNE = arg("ohne", null);   // --ohne <clé> : reste AUS
 // --langsam rpc:ms[,rpc:ms] : une lecture d'APRÈS les sources retardée (téléphone lent) — la ville tourne déjà, appDatenLaden n'est pas fini
 const LANGSAM = new Map(String(arg("langsam", "")).split(",").filter(Boolean).map((z) => { const [n, ms] = z.split(":"); return [n, Number(ms) || 0]; }));
 const DEPOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../../../..");
@@ -129,14 +129,14 @@ async function profil(drole) {
     m.wennBlock = await page.$$eval("[data-planspiel-wenn-sim]", (l) => l.length);
     await shot("2-wenn");
     m.wennAlle = {};
-    for (const art of ["person", "fahrzeug"]) {
+    for (const art of ["person", "fahrzeug", "baustelle"]) {
       const fr = await page.$(`[data-wenn-frage="${art}"]`); if (!fr) { m.wennAlle[art] = "kein Knopf"; continue; }
       if ((await fr.getAttribute("aria-pressed")) !== "true") { await fr.click(); await warten(1200); }
       await warten(4000); const n = await page.$$eval("[data-wenn-wahl] button", (l) => l.length); const res = [];
       m["text_" + art] = await page.$$eval("[data-planspiel-wenn-sim] .pl-hinweis, [data-planspiel-wenn-sim] .pl-satz, [data-wenn-wahl]", (l) => l.map((e) => e.textContent.replace(/\s+/g, " ").trim().slice(0, 120)));
       for (let i = 0; i < Math.min(n, 12); i++) {
         const bt = (await page.$$("[data-wenn-wahl] button"))[i]; if (!bt) break; await bt.click(); await warten(1500);
-        res.push((await page.$$eval("[data-wenn-ergebnis] .pl-wenn-z, [data-wenn-leer], [data-wenn-fehler]", (l) => l.map((e) => (e.hasAttribute("data-wenn-fehler") ? "FEHLER " : e.hasAttribute("data-wenn-leer") ? "LEER " : "Z ") + e.textContent.replace(/\s+/g, " ").trim().slice(0, 90)))).slice(0, 3).join(" | "));
+        res.push((await page.$$eval("[data-wenn-ergebnis] .pl-wenn-z, [data-wenn-leer], [data-wenn-fehler], [data-wenn-offen]", (l) => l.map((e) => (e.hasAttribute("data-wenn-fehler") ? "FEHLER " : e.hasAttribute("data-wenn-leer") ? "LEER " : "Z ") + e.textContent.replace(/\s+/g, " ").trim().slice(0, 90)))).slice(0, 3).join(" | "));
         if (i === 0) await shot(`3-wenn-${art}`);
       }
       m.wennAlle[art] = res;
