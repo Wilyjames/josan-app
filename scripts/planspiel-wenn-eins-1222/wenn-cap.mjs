@@ -56,6 +56,16 @@ async function lauf(breite, id, an) {
       const zu = (w) => page.evaluate((x) => document.querySelector(x).scrollIntoView({ block: "start" }), w);
       await zu("[data-wo]"); await page.waitForTimeout(400); await bild("6-moeglichkeiten");
       await zu("[data-wo-glieder]"); await page.waitForTimeout(300); await bild("7-glieder");
+      if (KEY.includes("plan_konzept")) {   // P3 : « Übernehmen » sous la possibilité, la liste de la main, le Ja, puis les réglages du lieu
+        await zu("[data-wh]"); await page.waitForTimeout(400); await bild("11-uebernehmen");
+        if (await page.$("[data-wh-regler]")) { await zu("[data-wh-regler]"); await page.waitForTimeout(400); await bild("12-regler"); }
+        await page.click("[data-wh-start]"); await page.waitForSelector('[data-hand="liste"]', { timeout: 60000 }); await zu("[data-wh-hand]"); await page.waitForTimeout(400); await bild("13-liste");
+        const gepr = page.locator('[data-wh-hand] button:has-text("Liste geprüft")'); if (await gepr.count()) await gepr.click();
+        const ja = page.locator("[data-hand-ja]"); if (await ja.count() && !(await ja.isDisabled()) && (await ja.getAttribute("aria-disabled")) !== "true") { await ja.click(); await page.waitForSelector('[data-hand="ganz"], [data-hand="teilweise"], [data-hand="nichts"]', { timeout: 60000 }); await zu("[data-wh-hand]"); await bild("14-erledigt"); }
+        TEXT[`hand-${breite}`] = await page.evaluate(() => document.querySelector("[data-wh-hand]").innerText);
+        if (ARG.nur === "hand") { TEXT[`${id}-${breite}`] = { fehler, breiter: await page.evaluate(() => [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length) }; await ctx.close(); return; }
+        await page.click('[data-wh-hand] button:has-text("Schließen"), [data-wh-hand] button:has-text("Abbrechen")'); await page.waitForSelector("[data-wo-option]", { timeout: 60000 });
+      }
       await page.click('[data-wo-stadt="start"]'); await zu("[data-wo-stadt]");
       for (let i = 2; i <= 9; i += 1) { await page.waitForTimeout(1100); await bild(`8-stadt-${i - 1}`); const w = page.locator("[data-wo-weiter]"); if ((await w.textContent()) === "Fertig") break; await w.click(); }
     }

@@ -161,13 +161,13 @@ function basisVon(merk, st, tag, profil, jetzt, leser) {
   const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser], alt = merk.basis;
   if (alt && alt.k.every((x, i) => x === k[i])) return alt.b;
   const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser });
-  merk.basis = { k, b };
+  merk.basis = { k, b, am: new Date().toISOString() };
   return b;
 }
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
@@ -180,6 +180,8 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const [fertig, setFertig] = useState(merk.ergebnis || null), lauf = useRef(0);
   const aktuell = !!fertig && fertig.b === b && fertig.s === sig, rechnet = E.length > 0 && !aktuell;
   const r = E.length && fertig && fertig.b === b ? fertig.r : null;
+  const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merk.hand = h; setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
+  const neuRechnen = () => { merk.basis = null; merk.ergebnis = null; merk.optionen = null; setFertig(null); setHand(null); };
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
   const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
   useEffect(() => {
@@ -190,6 +192,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const marken = useMemo(() => stadtMarkenEins(aktuell ? r : null, projekte()), [r, aktuell]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!(Zusatz && aktuell && r && !r.fehler)) markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { lauf.current += 1; markieren(null); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (Hand && hand) return <div className="we" data-wenn-eins="" data-gelesen={b.gelesen ? "1" : "0"}><style>{CSS}</style><Hand.Blatt hand={hand} zu={() => setHand(null)} neu={neuRechnen} /></div>;
   if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p data-we-zu="">{b.verweigert ? b.verweigert : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
   const F = M.FRAGEN.find((f) => f.id === frage) || null, namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
   return (
@@ -207,7 +210,8 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
-      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} /> : null}
     </div>
   );
