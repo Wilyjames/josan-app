@@ -24,12 +24,12 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~07:40Z — P4 PRÊT (migration I166c à poser) ; P5 (6006e36c92) : voisins UTC+Berlin verts (recettes chromium : charge en UTC, vertes en Berlin), build dist-p5 OK ; app montée en cours (ng/p5-app.sh).**
+**22.12.2026 ~08:05Z — P5 PRÊT ; prochain : « Liste: nicht gelesen » (écran Zeit) puis lecteurs Tafel / Audit-Probe / horizon.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
-- **P5 EN COURS** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (local, wt-p5), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
+- **P5 PRÊT** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (CONTROLE-OK, poussée), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 PRÊT** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
 ## 3. Passé
@@ -41,9 +41,7 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-P5 : banc zeit-fakten-echt-1221 + bancs zeit/zeitluecken1220/maquette/texte 185/185 UTC+Berlin. En cours (ng/p5-voisins.sh) :
-voisins v2/ansicht, v2/zeit, architektur, v2/__tests__ (UTC puis Berlin), puis build dist-p5. Ensuite app montée GF/EL/Verwaltung
-/plan avec --an fix:v2_zeit_fakten_echt_1221,concept:v2_vier_daten_basis_1220 (AUS vs AN).
+P5 rendu (PRÊT + message). Examen de « Liste: nicht gelesen » (écran Zeit, schnittModell = copie seulement).
 
 ## 5. Prochaines étapes
 1. (P4 fait.)

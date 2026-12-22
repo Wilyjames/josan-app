@@ -66,6 +66,7 @@ P1 rend une KW vraie (la semaine regardée), P2 rend la quote que la Lage lit d�
 | P2 | `c2/nicht-gelesen-p2-1221` @ bc9f9a37ce (sur P1, CONTROLE-OK) | `fix:v2_tafel_bestaetigung_lage_1221` | GF Lage et GF-Cockpit, 390/1280 × UTC/Berlin : 31 → 25 partout (la ligne « Bestätigung des Plans » et ses deux axes) ; AUS = avant ; 0 mention nouvelle |
 | P3 | `c2/nicht-gelesen-p3-1221` @ 82e1cc1b6d (sur P2, CONTROLE-OK) | `fix:v2_vertretung_nicht_erlaubt_1221` | EL + Verwaltung, 390/1280 × UTC/Berlin, refus 403 réel : AUS = avant ; AN EL 13→10 / 11→8, Verwaltung 14→7 (« nicht erlaubt » au lieu de « nicht gelesen ») ; 0 mention nouvelle |
 | P4 | `c2/nicht-gelesen-p4-1221` @ 376dc8cf91 (sur P3, CONTROLE-OK) | migration 20261219506321 (I166c, à poser par COORD2) | GF /plan : 400 42703 parti, « n3_prognose_ist … nicht gelesen » partie (27 → 26) ; 0 mention nouvelle |
+| P5 | `c2/nicht-gelesen-p5-1221` @ 6006e36c92 (sur P4, CONTROLE-OK) | `fix:v2_zeit_fakten_echt_1221` (+ `concept:v2_vier_daten_basis_1220`) | /plan GF/EL/Verwaltung × 390/1280 × UTC/Berlin : « Fakten: nicht gelesen » parti (−1 partout) ; 0 mention nouvelle |
 
 ## Suite proposée (par fréquence, hors légitime)
 
