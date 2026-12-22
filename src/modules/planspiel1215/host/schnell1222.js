@@ -32,17 +32,16 @@ export function vorabStarten(lesungen) {
   return aus;
 }
 /** La lecture `nom` partie d'avance (une seule fois), sinon fn(). Tombée : fn(), relue pour soi. */
-export async function vorabNehmen(vorab, nom, fn, gut = null) {
+export async function vorabNehmen(vorab, nom, fn) {
   const p = vorab ? vorab.get(nom) : null;
   if (!p) return fn();
   vorab.delete(nom);
-  let w; try { w = await p; } catch { return fn(); }
-  return gut && !gut(w) ? fn() : w;   // réponse d'avance inutilisable (vide, refusée) : relue à sa place d'hier
+  try { return await p; } catch { return fn(); }
 }
-/** Pour leitstandLesen (`vorziehen`) : { nehmen(nom, fn, gut) }. AUS : null. */
+/** Pour leitstandLesen (`vorziehen`) : { nehmen(nom, fn) }. AUS : null. */
 export function leitstandVorziehen(lesungen) {
   const v = vorabStarten(lesungen);
-  return v ? { nehmen: (nom, fn, gut) => vorabNehmen(v, nom, fn, gut) } : null;
+  return v ? { nehmen: (nom, fn) => vorabNehmen(v, nom, fn) } : null;
 }
 
 const kopie = (v) => (v == null || typeof v !== "object" ? v : typeof structuredClone === "function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)));

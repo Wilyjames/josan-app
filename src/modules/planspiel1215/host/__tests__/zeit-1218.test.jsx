@@ -21,6 +21,7 @@
 //      les lectures faites pour maintenant (Steuerpult, plafonds) → « nicht gelesen » ; « Einstellen » dit les mêmes mots.
 //  DONNÉES INVENTÉES (« (erfunden) »).
 // ============================================================
+import { ohneSchnell1222 } from "./_komplemente-schnell-1222.js";
 import React from "react";
 import { describe, it, expect, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -322,7 +323,8 @@ describe("⑪ AUS : rien n'est chargé ni posé", () => {
     const importe = t.split("\n").map((x) => x.replace(/\/\/.*$/, "")).filter((x) => /^import\b/.test(x));
     expect(importe.filter((x) => /zeitHost|ZeitLeiste/.test(x))).toEqual([]);   // le commentaire de la ligne de zeit.js ne compte pas
     expect(t).toMatch(/if \(zeitAn\(\)\) \{ try \{ const \{ zeitBauen \} = await import\("\.\/zeitHost\.jsx"\)/);
-    const code = t.split("\n").map((x) => x.replace(/\/\/.*$/, "")).filter((x) => /zeitHost\.jsx|ZeitLeiste/.test(x));
+    for (const x of t.split("\n").filter((z) => /import\("\.\/zeitHost\.jsx"\)/.test(z))) expect(x).toMatch(/if \(zeitAn\(\)\) [^;]*import\("\.\/zeitHost/);   // perf:planspiel_schnell_1222 le charge aussi d'avance : derrière zeitAn() lui aussi
+    const code = ohneSchnell1222(t).split("\n").map((x) => x.replace(/\/\/.*$/, "")).filter((x) => /zeitHost\.jsx|ZeitLeiste/.test(x));
     expect(code.length).toBe(1);   // hors commentaires : le seul import(), derrière zeitAn()
   });
   it("les lignes posées dans l'hôte ne s'allument que par app.zeit (absent sans la clé)", () => {

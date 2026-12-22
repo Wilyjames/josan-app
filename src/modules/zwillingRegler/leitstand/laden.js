@@ -208,7 +208,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
   const mitMessung = messungAn();
   const messung = mitMessung
-    ? await (messungLeser ? messungLeser({ profil: messungProfil(profil), heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(messungProfil(profil), { heute, lv, ...(vorn ? { porten: { lesen: (p) => vorn.nehmen("messung", () => m.messungPorten().lesen(p), (r) => !!r && !r.fehler && !r.nichtFreigegeben) } } : {}) }))).catch(() => null)
+    ? await (messungLeser ? messungLeser({ profil: messungProfil(profil), heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(messungProfil(profil), { heute, lv, ...(vorn ? { porten: { lesen: (p) => vorn.nehmen("messung", () => m.messungPorten().lesen(p)) } } : {}) }))).catch(() => null)
     : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {

@@ -13,6 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs, { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { ohneSchnell1222 } from "../../__tests__/_komplemente-schnell-1222.js";   // C2-VITESSE perf:planspiel_schnell_1222 : liste fermée
 import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
@@ -142,7 +143,7 @@ describe("fix:planspiel_einstellen_erhalten_1219 · Chromium", () => {
 describe("fix:planspiel_einstellen_erhalten_1219 · source et gardes", () => {
   it("② appDaten.jsx : même nombre de lignes que l'essai, 3 lignes complétées, les instructions d'avant dedans", () => {
     const alt = execFileSync("git", ["show", `${BASIS}:${APP_DATEN}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
-    const neu = FREMD_APP_DATEN.reduce((t, [a, b, w]) => { expect(t.split(a).length - 1, w).toBe(1); return t.replace(a, () => b); }, fs.readFileSync(path.join(WURZEL, APP_DATEN), "utf8")).split("\n");
+    const neu = FREMD_APP_DATEN.reduce((t, [a, b, w]) => { expect(t.split(a).length - 1, w).toBe(1); return t.replace(a, () => b); }, ohneSchnell1222(fs.readFileSync(path.join(WURZEL, APP_DATEN), "utf8"))).split("\n");
     expect(neu.length).toBe(alt.length);
     const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
     expect(g).toHaveLength(3);
