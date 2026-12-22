@@ -1,0 +1,51 @@
+{
+  "aus": {
+    "satz": "Probe · nichts wird gespeichert: Einsatzleitung · Teamleiter → Qualitätsmanagement Gemerkt unter „Was wäre, wenn?“.",
+    "gewaehlt": "Person MA-01durchgespielt",
+    "ausfallBlock": null,
+    "tiroir": {
+      "versuche": "Deine Proben aus „Einstellen“\n\nNur durchgespielt: nichts wird gespeichert. „Ja“ gibt es nur im Reiter „Einstellen“.\n\nAlle Proben verwerfen\n1 Probe\nVertretung · Einsatzleitung\n\nProbe · nichts wird gespeichert: Einsatzleitung · Teamleiter → Qualitätsmanagement\n\nWenn du das so einstellst, übernimmt Qualitätsmanagement die Aufgaben, wenn Einsatzleitung fehlt.\n\nEinsatzleitung\n\nTeamleiter\n→\nQualitätsmanagement\n\nDiese Probe verwerfen\ngemerkt 15.12.2026, 10:00",
+      "anzahl": "1",
+      "sim": true
+    },
+    "stadt": [
+      "Probe: Schicht ohne Ersatz",
+      "Probe: durchgespielt · Vertretung"
+    ],
+    "diag": {
+      "ort": "prof.lnb",
+      "elemente": [
+        "prof.einsatzleiter"
+      ],
+      "chip": ""
+    },
+    "querScroll": false,
+    "fehler": []
+  },
+  "an": {
+    "satz": "Probe · nichts wird gespeichert: Einsatzleitung · Teamleiter → Qualitätsmanagement Gemerkt unter „Was wäre, wenn?“.",
+    "gewaehlt": "Person MA-01durchgespielt",
+    "ausfallBlock": {
+      "text": "Mit deinen Proben\n\nDiese Probe trifft 3 Schichten, davon 3 ohne Ersatz. Mit deinen Proben aus „Einstellen“:\n\nWer die Meldung bekommt, wenn Einsatzleitung fehlt\n\nBei „Jemand fällt aus“ geht die Meldung an Einsatzleitung und Teamleiter.\n\nTeamleiter\n→\nQualitätsmanagement\n\nSchichten und Ersatz: unverändert durch deine Proben — der Einsatzplan rechnet den Ausfall ohne diese Einstellungen.",
+      "anzahl": "1"
+    },
+    "tiroir": {
+      "versuche": "Deine Proben aus „Einstellen“\n\nNur durchgespielt: nichts wird gespeichert. „Ja“ gibt es nur im Reiter „Einstellen“.\n\nAlle Proben verwerfen\n1 Probe\nVertretung · Einsatzleitung\n\nProbe · nichts wird gespeichert: Einsatzleitung · Teamleiter → Qualitätsmanagement\n\nWenn du das so einstellst, übernimmt Qualitätsmanagement die Aufgaben, wenn Einsatzleitung fehlt.\n\nEinsatzleitung\n\nTeamleiter\n→\nQualitätsmanagement\n\nDiese Probe verwerfen\ngemerkt 15.12.2026, 10:00",
+      "anzahl": "1",
+      "sim": true
+    },
+    "stadt": [
+      "Probe: Schicht ohne Ersatz",
+      "Probe: durchgespielt · Vertretung"
+    ],
+    "diag": {
+      "ort": "prof.lnb",
+      "elemente": [
+        "prof.einsatzleiter"
+      ],
+      "chip": ""
+    },
+    "querScroll": false,
+    "fehler": []
+  }
+}
