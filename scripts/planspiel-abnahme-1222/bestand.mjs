@@ -31,6 +31,8 @@ async function profil(drole, teil, teile) {
   await p.keyboard.press("Escape"); await p.waitForTimeout(200);
   // visible = dessiné quelque part sur la page (une ville cachée par display, visibility, opacité ou taille nulle ne compte pas)
   aus.sichtbar = await p.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 [data-o]")].filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.height > 0 && g.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }).map((g) => g.dataset.o))]);
+  // la ville entière cachée ou remplacée : le verdict est là, inutile d'ouvrir chaque lieu
+  const weg = G ? G.sichtbar.filter((x) => !aus.sichtbar.includes(x)) : []; if (weg.length > 10) { if (teil === 0) { console.log(`FEHLT ${drole} : ${weg.length} lieux sur ${G.sichtbar.length} ne se voient plus — ${weg.slice(0, 12).join(", ")} …`); process.exit(1); } return new Promise(() => {}); }
   const ids = await p.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 [data-o]")].map((g) => g.dataset.o))]);
   for (const id of ids.filter((_, i) => i % teile === teil)) {
     const da = await p.evaluate((i) => { const g = document.querySelector(`.ps1215 [data-o="${CSS.escape(i)}"]`); if (!g) return false; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id);
