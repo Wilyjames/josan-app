@@ -147,7 +147,7 @@ describe("hand — les gestes d'un objet", () => {
   it("selon le type et l'état ; chaque geste donne des werte complètes", () => {
     const ids = (o) => handFuer(o).map((g) => g.name);
     const s = { typ: "schicht", id: "s", person: "Anton Beispiel", weekTag: "KW52", block: 0, tag: 1, pi: 0 };
-    expect(ids(s)).toEqual(["Ersatz einsetzen", "Schicht bestätigen", "Plan senden", "Aufgabe zuweisen"]); expect(ids({ ...s, status: "bestaetigt" })).not.toContain("Schicht bestätigen");
+    expect(ids(s)).toEqual(["Ersatz einsetzen", "Andere Person einplanen", "Schicht bestätigen", "Plan senden", "Aufgabe zuweisen"]); expect(ids({ ...s, status: "bestaetigt" })).not.toContain("Schicht bestätigen");
     expect(ids({ typ: "fahrzeug", id: "f1" })).toEqual(["Fahrer zuordnen", "Aufgabe zuweisen"]); expect(ids({ typ: "fahrzeug", id: "f1", person: "X" })).toContain("Fahrzeug frei machen");
     expect(ids({ typ: "antrag", id: "a", status: "genehmigt" })).toEqual([]); expect(ids({ typ: "antrag", id: "a", status: "offen" })).toEqual(["Genehmigen", "Ablehnen"]);
     expect(ids({ typ: "bett", id: "x", unterkunftId: "u1", belegungId: "b1", bis: "2026-12-30" })).toEqual(["Belegung ändern"]); expect(ids({ typ: "profil", id: "lohn" })).toEqual([]);

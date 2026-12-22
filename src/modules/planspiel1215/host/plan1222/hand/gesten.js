@@ -27,7 +27,7 @@ async function ersatzLeute(p, w) {
   if (!l) return null;
   const da = f.week && f.week.tag === w.weekTag && typeof f.darf === "function", m = da ? await p.plan() : null;
   const lage = da ? m.lage(f.week, { block: w.block, tag: w.tag, pi: w.pi }) : null, tag = da ? tagIso(f.week.monday, w.tag) : "";
-  return l.filter((x) => !gleich(x.name, w.abwesender)).map((x) => {
+  return l.filter((x) => !gleich(x.name, w.abwesender || w.statt)).map((x) => {
     const r = lage ? eingeplantUrteil(f, { name: x.name, maId: x.id, datum: tag, funktion: lage.funktion }, w.weekTag) : { ok: null };
     return { ...x, neben: r.ok === true ? "passt" : r.ok === false ? `darf hier nicht${r.text ? `: ${r.text}` : ""}` : "nicht geprüft", rang: r.ok === true ? 0 : r.ok === false ? 2 : 1, zu: r.ok === false };
   }).sort((a, b) => a.rang - b.rang);
@@ -49,10 +49,13 @@ const hatZelle = (o) => !!o.weekTag && [o.block, o.tag, o.pi].every((x) => x !==
 const belegbar = (o) => [person("name", "maId", "Wer"), tagFeld("von", "Ab"), tagFeld("bis", "Bis", false)].filter((f) => !(f.k === "name" && o.maId));
 
 const NACH_TYP = {
+  ablauf: (o) => (o.nr && (o.status === "wartet" || o.status === "offen") ? [G(ART.weitergeben, o.status === "wartet" ? "Weitergeben" : "Erledigt, weitergeben", { ketteId: o.id, nr: o.nr })] : []),
   schicht(o) {
     const wer = o.person || o.name, l = [];
+    if (hatZelle(o) && !wer) l.push(G(ART.besetzen, "Person einplanen", zelle(o), [person("name", "maId", "Wer arbeitet", { laden: ersatzLeute })]));
     if (hatZelle(o) && wer) {
       l.push(G(ART.ersatz, "Ersatz einsetzen", { ...zelle(o), abwesender: wer }, [person("ersatz", "ersatzMaId", "Wer springt ein", { laden: ersatzLeute })]));
+      l.push(G(ART.besetzen, "Andere Person einplanen", { ...zelle(o), statt: wer }, [person("name", "maId", "Wer arbeitet stattdessen", { laden: ersatzLeute })]));
       if (o.status !== "bestaetigt") l.push(G(ART.bestaetigen, "Schicht bestätigen", { ...zelle(o), name: wer }, [wahl("quelle", "Woher weißt du es", QUELLEN), grund()]));
     }
     if (o.weekTag) l.push(G(ART.planSenden, "Plan senden", { weekTag: o.weekTag }));
@@ -94,7 +97,7 @@ const NACH_TYP = {
 };
 const WEITER = { erfasst: [["pruefung", "In Prüfung geben"], ["storniert", "Stornieren", notiz(true)]], pruefung: [["eingereicht", "Beim Kunden einreichen"], ["erfasst", "Zurückgeben"]],
   eingereicht: [["genehmigt", "Genehmigt"], ["abgelehnt", "Abgelehnt", notiz(true)]], genehmigt: [["abgerechnet", "Abgerechnet", T("rechnungNr", "Rechnungsnummer")]], abgelehnt: [["pruefung", "Neu prüfen"]] };
-const GLEICH = { mitarbeiter: "person", ma: "person", haus: "unterkunft", fzg: "fahrzeug", einsatz: "schicht", box: "baustelle", beleg: null, dokument: null };
+const GLEICH = { vorgang: "ablauf", mitarbeiter: "person", ma: "person", haus: "unterkunft", fzg: "fahrzeug", einsatz: "schicht", box: "baustelle", beleg: null, dokument: null };
 
 export function handFuer(objekt) {
   const o = objekt || {}, roh = txt(o.typ || o.art).toLowerCase(), typ = roh in GLEICH ? GLEICH[roh] : roh;
