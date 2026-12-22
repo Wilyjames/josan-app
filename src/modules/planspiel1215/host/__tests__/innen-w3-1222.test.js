@@ -122,8 +122,9 @@ describe("les lectures W3", () => {
   });
   it("sans l'écran : rien n'est lu ; lecture tombée : « nicht gelesen », jamais 0", async () => {
     const L = leser(), m = finanzen(await lies("finanzen", "material", L));
-    expect(L.statistik).not.toHaveBeenCalled(); expect(L.rechnreg).toHaveBeenCalledTimes(1);   // le Rechnungsausgang : les écrans d'aujourd'hui (finanzen.js, ANSICHTEN)
-    expect(m.nichtGelesen).toEqual(["Kosten und Ergebnis der Baustellen"]);
+    expect(L.statistik).not.toHaveBeenCalled(); expect(L.rechnreg).not.toHaveBeenCalled();   // Bilanz, Monat, Quartal ne montrent aucune facture : ils n'ouvrent pas le Rechnungsausgang
+    expect(m.objekte.filter((o) => /^rechnung:/.test(o.id))).toEqual([]);
+    expect(m.nichtGelesen).toEqual(expect.arrayContaining(["Kosten und Ergebnis der Baustellen"])); expect(m.nichtGelesen).toHaveLength(2);
     const tot = () => Promise.reject(new Error("weg")), kaputt = Object.fromEntries(Object.keys(leser()).map((k) => [k, tot]));
     const n = chefin(await lies("chefin", "chefin", kaputt));
     expect(n.nichtGelesen).toContain("Anträge"); expect(n.nichtGelesen).toContain("Signale"); expect(n.objekte.every((o) => o.id.startsWith("einweisung:"))).toBe(true);

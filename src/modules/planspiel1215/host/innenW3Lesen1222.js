@@ -26,7 +26,8 @@ const DOM = {
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+//  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
