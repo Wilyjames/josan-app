@@ -17,7 +17,7 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-05:14Z — p13 PRÊT ; p14 EN COURS (D1 sous clé fix:planspiel_katalog_d1_1222 AUS) dans w10, rien de commité encore.
+05:34Z — p14 prêt à committer (banc katalog-d1-1222 6/6, fiche, manifeste, générateurs --check 0 sauf auto-max déjà rouge sur p13) ; voisins p13 vs p14 en cours (280 fichiers, UTC puis Berlin) ; p14-sql préparé (delta upsert 20261222120000 + inverse, prouvé sur PGlite).
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -59,12 +59,10 @@ Décisions et raisons :
 - Question ouverte à COORD2 (05:20Z) : les 4 modules vernetzung *.gen.js suivent D1 sans clé (proposé) ; p14-sql à part.
 
 ## 5. PROCHAINES ÉTAPES
-1. p14 sur h87 + p13 : branche c2/rouges-suite-p14-1221.
-   `node docs/ablaeufe-1216/dissection/d1-zusammenfuehren.mjs ; node docs/ablaeufe-1216/dissection/d1-md.mjs` (D1 476 → 488
-   gestes), puis cascade katalog-bauen, vernetzung-bauen, katalog1217-bauen, pupitre/bauen, schutz-regler --check.
-2. Clé fix (AUS) : AUS → ablaeufeKatalog1217 et pupitre d'hier À L'OCTET (fichiers gelés à côté) ; AN → les nouveaux (705).
-   Fiche docs/schalter « Empfehlung: an » ; banc AN/AUS.
-3. Voisins UTC + Berlin contre h87, push, lot_fini, PRÊT, message COORD2.
+1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
+2. p14-sql = p14 + 4 migrations posées régénérées + 20261222120000_vernetzung_d1_nachtrag_1222.sql + inverse ; P14-SQL-VERGLEICH.md au bus.
+3. lot_fini, PRÊT p14 et p14-sql, message COORD2 (réponse : upsert OUI pour le delta, NON pour rejouer les fichiers posés).
+4. COORD2 05:19Z : relevé COMPLET sur prod h88 dbfa2a166c (UTC + Berlin), puis corriger hors périmètre des autres fenêtres. garde-p015 / verw-c-sondes : GARDÉS.
 
 ## 6. RESTE
 - p14 (D1 sous clé AUS).
