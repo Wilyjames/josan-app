@@ -1,4 +1,4 @@
-# ÉTAT — C2-PLANSPIEL-KONZEPT-ABDECKUNG (C2-KONZEPT) · 22.12.2026 02:54 UTC
+# ÉTAT — C2-PLANSPIEL-KONZEPT-ABDECKUNG (C2-KONZEPT) · 22.12.2026 03:26 UTC
 
 ## Mission reçue
 1. Carte de couverture du concept par le Planspiel (FAITE : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md).
@@ -9,10 +9,11 @@
 - P1 wenn_simulation : c2/planspiel-wenn-simulation-1221 @ dfc86192c1, clé planspiel:wenn_simulation_1221 — EN PROD (h75+).
 - P2 Machbarkeit : c2/planspiel-machbarkeit-1221-h79 @ 60ef9d4807, clé planspiel:machbarkeit_1221 — EN PROD h81, clé AN.
 - Rouges h79 : c2/rouges-h79-tous-1222 @ aa5a2d59f4 — EN PROD h85 (59a908adc3), n301 pris en --ours par COORD2.
-- Rouges h81 : c2/rouges-h81-1222 @ 3776b81df3 (PRÊT, CONTROLE-OK) — à REBASER sur h85 : ne garder que ce qui manque (en cours).
+- Rouges h81 : c2/rouges-h81-1222 @ 3776b81df3 — REMPLACÉE par c2/rouges-h85-1222 (le reste est déjà en h85).
 
 ## EN COURS
-- Rebase de c2/rouges-h81-1222 sur h85 59a908adc3 (worktree scratchpad/rgh). Probablement seul reste : LIENS LAUF 4 regénérés sur la base courante.
+- c2/rouges-h85-1222 @ 640981b161 (base h85 59a908adc3, worktree scratchpad/rgh) : SEUL manque après la pose de aa5a2d59f4 = registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre, 111/111 sur la branche en UTC). Comparaison des 61 bancs lecteurs de LIENS (prod h85 vs branche, UTC+Berlin) en cours : scratchpad/lv.sh → lv.log. Puis lot_fini, PRÊT, message COORD2.
+- Capture Chromium P1/P2 : script prêt (src/modules/planspiel1215/__tests__/flux2-1221/p1p2-cap.mjs dans rgh, non commité), à lancer après les bancs (build dist adresses factices requis).
 
 ## RESTE (ordre de COORD2)
 1. Capture Chromium de la ville avec P1/P2 AN (non prouvé aujourd'hui).
