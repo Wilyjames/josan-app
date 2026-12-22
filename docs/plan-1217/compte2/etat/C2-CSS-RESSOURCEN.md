@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 PRÊT, P2 PRÊT (CONTROLE-OK, COORD2 prévenu) ; P3 @8ccb144d8e7 poussée, voisins UTC VERTS (EXIT 0), Berlin en cours ($S/v-p3-*.json) — 22.12.2026 06:05Z (horloge du conteneur)
+FINI — P1, P2, P3 PRÊT (CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md, COORD2 prévenu). À poser : P3 @8ccb144d8e7 (contient P1+P2) — 22.12.2026 ~05:20Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -27,25 +27,27 @@ en cours — P1 PRÊT, P2 PRÊT (CONTROLE-OK, COORD2 prévenu) ; P3 @8ccb144d8e7
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- P1 FINI : c2/css-ressourcen-p1-1222 @8e7f3cf9618, CONTROLE-OK, ligne PRÊT compte2/PRETS.md, COORD2 prévenu.
-  Voisins P1 : UTC 5828/0 ; Berlin 5827/1 (entwurf-1219, vert seul sur branche et h86 : charge).
-- P2 : c2/css-ressourcen-p2-1222 @a84df995959 (poussée, empilée sur P1), worktree $S/wt-p2. Captures AN/AUS faites ($S/c-an,
-  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins UTC : 5835/2 rouges, relancés seuls : ma-heute-josan vert, perf-lauf-worker-1218 rouge AUSSI sur h86 (délai 20 s, préexistant) → 0 nouveau. Berlin en cours. Reste : lot_fini, PRÊT, message.
-- P3 : c2/css-ressourcen-p3-1222 @8ccb144d8e7 POUSSÉE (worktree $S/wt-p3). Captures AN 3 modules ($S/m-an, build dist-p3) : 36 cas, 0 erreur ;
-  correctif commun : .seg2 au rayon 1.125rem (pastille → ovale sur 2 lignes). Ancien contenu : paquet material (racine
-  :is(.mat-mod,.mat-verf)), fiche docs/schalter/css-v2-material-1222.md, fichenIndex, banc Chromium (classe de racine `klasse`,
-  contre-épreuve « au moins un rayon d'origine »). Bancs purs 36/36. Build $S/dist-p3 (0 hôte réel). Captures en cours ($S/m-an, $S/m-aus).
+Rien ne tourne. Aucun fichier non commité dans les branches de lot. (Note : les heures « 06:xxZ » plus haut étaient l'heure
+locale du conteneur, Berlin ; en UTC, retrancher 1 h.)
 
 ## 5. PROCHAINES ÉTAPES
-(fait) P2 : voisins → lot_fini → PRÊT → message.
-1. P3 : voisins (en cours) → rouges relancés seuls contre h86 ($S/wt-prod) → lot_fini → PRÊT → message → état FINI.
-(fait) P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
-3. P3 Material (css:v2_material_1222, racine .mat-mod ; + .table-scroll second défilement, .okrow/.warnrow, h4 800).
+- Attendre la pose par COORD2 (P3 suffit) et l'allumage des 3 clés ; sur demande, captures prod AN/AUS.
 
-## 6. RESTE
-P1 (fin), P2, P3, relevé écrit docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
-Signalé (texte, pas CSS) : titres en majuscules dans le source (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH »…),
-dates « Mo 21.12.26 » (année sur 2 chiffres) dans Material, emoji dans les onglets intérieurs.
+## 6. RESTE (signalé, hors CSS, non fait)
+- Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
+- Material · Planung : dates « Mo 21.12.26 » (année sur 2 chiffres, la règle veut TT.MM.JJJJ).
+- Emoji dans les barres d'onglets intérieures.
+- App MA (Tank, Unterkunft MA) : design premium propre, non traité.
+- Rouge préexistant vu sur h86 : src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js (« gross … », délai 20 s).
+
+## PASSÉ (résumé des lots)
+| Paquet | Branche @ sha | Clé | Contenu |
+|---|---|---|---|
+| P1 | c2/css-ressourcen-p1-1222 @8e7f3cf9618 | css:v2_kraftstoff_1222 | Kraftstoff, 5 onglets |
+| P2 | c2/css-ressourcen-p2-1222 @a84df995959 | css:v2_unterkunft_1222 | Unterkunft, 4 onglets ; tél. sans 2e défilement |
+| P3 | c2/css-ressourcen-p3-1222 @8ccb144d8e7 | css:v2_material_1222 | Material, 6 onglets ; .seg2 au rayon de carte |
+Code : src/lib/ressourcenCss1222.jsx (PAKETE, regelnFuer, ressourcenStil), montage ZentraleBand.jsx (2 lignes complétées).
+Bancs : src/lib/__tests__/ressourcen-css-1222.test.jsx, ressourcen-css-1222-chromium.test.js ; outil scripts/c2-css-ressourcen/releve.mjs.
 
 ## 7. COMMENT REPRENDRE
 - `git fetch origin c2/css-ressourcen-p1-1222` (si poussée) sinon repartir de a638160e5ba.
