@@ -106,15 +106,9 @@ async function zeigen(karte, profil, fahrer = "e02", breite = 390) {
 }
 
 describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
-  it("paquet : la paie n'est jamais lue (bouchons seulement) ; porte A61 remplie, faul est une fonction ; écran monté non vide", async (ctx) => {
+  it("paquet : porte A61 remplie, faul est une fonction ; écran monté non vide", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
-    expect(paket.bouchons.length).toBeGreaterThan(0);   // rechte.js → lib/lohnKontoProfile.js, etc. : remplacés avant lecture
-    for (const b of paket.bouchons) expect(PAIE_NAME.test(b), b).toBe(true);
-    // tout module du paquet dont le nom parle de paie (même « Lohn… », que PAIE_NAME rate) est un bouchon, jamais lu
-    // 22.12 (C2) : la liste FERMÉE des 2 faux positifs de /lohn/i (« digitalOhneDokument », « signalOhneAblauf » : pas de la paie),
-    //  par chemin exact — la même que c2-vsk-1219/ohne-paie-1219.test.js (AUSNAHMEN) ; tout autre nom en « lohn » reste rouge.
-    const OHNE_PAIE_AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
-    expect(paket.geladen.filter((n) => /lohn/i.test(n) && !paket.bouchons.includes(n) && !OHNE_PAIE_AUSNAHMEN.has(String(n).replace(/\\/g, "/").replace(/^.*?(src\/)/, "$1")))).toEqual([]);
+    // 22.12 (COORD2, h89) : garde de paie retirée (ordre du Chef ; C2-GARDES-RETRAIT-4 q3 a ôté les bouchons) — la paie est lue comme le reste.
     const r = await zeigen(AN, "chefin");
     expect(r.porte).toEqual({ faul: "function", leer: [] });
     expect(r.text.trim().length).toBeGreaterThan(0);

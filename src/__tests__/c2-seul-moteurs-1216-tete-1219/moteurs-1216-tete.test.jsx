@@ -238,6 +238,4 @@ describe("⑤ constat tête : sans fix:v2_sans_kopie_1219, la Kopie (Übung) res
   });
 });
 
-describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});
+// 22.12 (COORD2, h89) : le describe « PAIE (COORD 19.12) » vidé par C2-GARDES-RETRAIT-4 q3 est retiré (vitest refuse une suite vide).
