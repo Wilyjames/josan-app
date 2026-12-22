@@ -16,11 +16,13 @@
 //  PUR : gedaechtnis/ et kern/ seulement ; aucune horloge (`jetzt` passé), aucun nom rendu.
 // ============================================================
 import { berlinMinuten, berlinTeile, istIsoTag, plusTage } from "../kern/zeit.js";
-import { nachtAbfahrtLektionEingestellt, lastKontrolleEingestellt } from "./voreinstellung.js";
+import { nachtAbfahrtLektion, lastKontrolle } from "./lektionPruefung.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const UHR = /^([01]?\d|2[0-3]):[0-5]\d$/;
 export const LETZTE_MINUTE_MIN = 24 * 60;
+/** Les mêmes valeurs que la maison : tolérance de charge 5 %, révision après douze semaines (un banc compare). */
+export const LAST_TOLERANZ = 0.05, REVISION_WOCHEN = 12;
 /** Les actions du Verlauf qui changent un transport déjà confirmé (fahrgemeinschaft/repository.js). */
 export const UMPLANUNG = Object.freeze(["geaendert", "fahrer_gewechselt", "bestaetigung_aufgehoben", "fahrer_entfallen", "mitfahrer_entfallen", "mitfahrt_abgesagt"]);
 const STATUS_UMGEPLANT = Object.freeze(["Änderung erforderlich", "Problem"]);
@@ -95,8 +97,8 @@ const LAST_TEXT = Object.freeze({
 /** La fiche de la leçon et son contrôle de charge, à partir des lectures. Fahrten non lues → « nicht gelesen ». */
 export function nachtAbfahrtEcht({ fahrten = null, ereignisse = null } = {}, jetzt = null) {
   const a = abfahrtenAusFahrten(fahrten, ereignisse, jetzt);
-  const lektion = nachtAbfahrtLektionEingestellt(a.abfahrten, { jetzt });
-  if (!lektion.gelesen) return { lektion, last: lastText(lastKontrolleEingestellt({})) };
+  const lektion = nachtAbfahrtLektion(a.abfahrten, { fruehMin: LETZTE_MINUTE_MIN, revisionAm: Number.isInteger(jetzt) ? berlinMinuten(plusTage(berlinTeile(jetzt).tag, 7 * REVISION_WOCHEN), "00:00") : null });
+  if (!lektion.gelesen) return { lektion, last: lastText(lastKontrolle({})) };
   const nacht = a.abfahrten.filter((x) => x.umgeplant !== null && x.abgeschlossen && Number.isFinite(x.bestaetigtVorMin) && !x.ortTyp.startsWith("Abfahrt am Tag"));
   const frueh = nacht.filter((x) => x.bestaetigtVorMin >= LETZTE_MINUTE_MIN), spaet = nacht.filter((x) => x.bestaetigtVorMin < LETZTE_MINUTE_MIN);
   const zusatz = [
@@ -105,6 +107,6 @@ export function nachtAbfahrtEcht({ fahrten = null, ereignisse = null } = {}, jet
     "Baustellentyp in der App nicht erfasst: verglichen nach Startort",
   ];
   return { lektion: { ...lektion, zusatz, text: lektion.gruppen.length ? lektion.text : `${lektion.text} · ${zusatz.join(" · ")}` },
-    last: lastText(lastKontrolleEingestellt({ vorher: spaet, nachher: frueh })) };
+    last: lastText(lastKontrolle({ vorher: spaet, nachher: frueh, toleranz: LAST_TOLERANZ })) };
 }
 const lastText = (l) => ({ ...l, text: l.vorher == null ? LAST_TEXT[l.zustand] : `${LAST_TEXT[l.zustand]} (${String(l.vorher).replace(".", ",")} → ${String(l.nachher).replace(".", ",")} Fahrten je Woche)` });
