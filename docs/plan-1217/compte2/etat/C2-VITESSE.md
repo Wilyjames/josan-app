@@ -1,12 +1,36 @@
-# État C2-VITESSE — 22.12.2026 04:25Z UTC
+# État C2-VITESSE — 22.12.2026 04:26Z UTC
 
 ## 1. Identité / mission
-C2-VITESSE, fenêtre fille de COORD2 (compte 2, dépôt Wilyjames/josan-app). Ordre du Chef : la rapidité du serveur et de l'app.
-On mesure d'abord, puis on corrige, toujours avec des chiffres avant/après. Chaque correctif est sous une clé AUS (AUS = identique à l'octet).
-Côté app, le Chef veut la Lage en moins de 3 s au téléphone. Ordre COORD2 (02:48Z) : ③ CSS-en-JS (P4), puis ② écrans d'App en faul() (P5), puis ① catalogue V2 (P6).
+- **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
+- **Ma session** : `session_013TyqLHVYpwRigL3Fjgvi3G`.
+- **Compte et dépôt** : compte 2, Wilyjames/josan-app.
+- **Base de travail** :
+  - P1 sur h81 36289ec230 ; P2/P3 sur h84 bf11e21aad ; P4/P5 sur h85 59a908adc3.
+  - P4 est entré dans h88, avec VITE_PERF_CSS_KRITISCH_1221=an (COORD2, 04:25Z).
+- **Mission reçue** (texte de l'ordre) :
+  « Améliorer la rapidité du serveur et de l'app. D'abord mesurer, ensuite corriger ce qui est lent. Ne rien promettre sans
+  chiffres avant/après.
+  1. Serveur : les RPC lentes en prod (zwilling_selbststaendigkeit_lesen ≈ 1390 ms, netz_eskalation_lesen ≈ 1011,
+     zwilling_autonomie_einheitlich ≈ 556, netz_automatik_heute ≈ 371, zwilling_regler_lesen ≈ 329). Trouver la cause en
+     PGlite (monde inventé réaliste), migration idempotente + inverse, prouvée (même octet, temps avant/après).
+  2. App : mesurer le démarrage et la Lage (390 et 1280), corriger sous une clé perf:…_1221 AUS + fiche docs/schalter.
+  3. Relevé avant/après dans docs/plan-1217/compte2/VITESSE-1221.md. »
+- **Règles** :
+  - aucun test n'écrit en vraie base ; COORD2 pose les migrations ;
+  - jamais de vrai nom ni de montant réel ; pas de <select>, pas de px sauf 1px ;
+  - pas de git add -A, stash, --no-verify, force-push, PR, rebase ;
+  - commits avec `git -c user.name=COMPTE2 -c user.email=compte2@bus commit` ;
+  - chaque test lancé seul avec --maxWorkers=1, en UTC et en Berlin ;
+  - à chaque lot : lot_fini → CONTROLE-OK, puis ligne PRÊT, puis send_message @parent.
+- **Ordres suivants de COORD2** :
+  - 01:44Z (A) découpage puis (B) mémo du juge ;
+  - 02:33Z les trois leviers app ;
+  - 02:48Z l'ordre ③ → ② → ① ;
+  - 04:25Z chercher plus large pour le froid : ce qui, dans la coque d'App (repositories, logique), peut se charger après la Lage ;
+  - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-04:25Z UTC — P4 livré. **P5 mesuré sans gain : NON LIVRÉ** (branche fe3e760ace, pour la trace). J'attends l'avis de COORD2 sur la suite.
+04:26Z UTC — **en cours** : analyse de la coque d'App (ordre COORD2 04:25Z) : ce qui peut se charger après la Lage. P4 livré (dans h88). P5 non livré (sans gain).
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -26,13 +50,16 @@ Côté app, le Chef veut la Lage en moins de 3 s au téléphone. Ordre COORD2 (0
   - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
 ## 4. En ce moment
-Rien ne tourne. P5 est écrit dans VITESSE-1221.md §8 : P4 seul contre P4+P5, à froid 390 4,73 → 5,03 s, avec cache 390 2,09 → 2,57 s.
-Message envoyé à COORD2 avec une proposition pour la suite.
+- Analyse du graphe des modules (scratchpad `graph-h85.json`, scripts `excl.cjs` et `pfad.cjs`) : quels modules de la coque d'App ne sont pas exécutés avant la Lage.
+- Worktree principal `/home/user/josan-app`, branche `c2/vitesse-p5-1221` @ fe3e760ace : rien de non commis.
+- Bus : worktree du scratchpad `wt-bus`. Aucun banc ne tourne.
 
-## 5. Prochaines étapes (proposées à COORD2)
-1. ① catalogue V2 (157 Ko gz) : gain attendu ≤ 0,15 s à froid, et il faut rendre asynchrones des appelants synchrones. Je propose de NE PAS le faire.
-2. Revenir au serveur : netz_automatik_heute (≈ 371 ms en prod) et zwilling_regler_lesen (≈ 329 ms), même méthode que P1/P3.
-3. À froid, < 3 s demande de redécouper la coque d'App (repositories et logique hors de la Lage) : gros chantier, décision du Chef.
+## 5. Prochaines étapes
+1. Mesurer, par couverture JS de Chromium (Profiler.takePreciseCoverage) à la Lage, la part du code de la coque d'App
+   jamais exécutée avant la Lage. Les classer par module, et voir lesquels sont importés seulement par ce qui ne sert pas au premier écran.
+2. Proposer à COORD2 le découpage le plus payant, sous une clé de build AUS : par exemple des « hôtes » repository chargés
+   par import() à la première lecture, ou sortir de la coque les modules d'écrans non montés. Mesure froid/cache 390/1280.
+3. Ensuite, côté serveur : netz_automatik_heute, puis zwilling_regler_lesen (même méthode que P1/P3).
 
 ## 6. Reste
 - P5, P6.
