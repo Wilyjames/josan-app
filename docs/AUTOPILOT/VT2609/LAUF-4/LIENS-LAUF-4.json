@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-22T06:31:49.354Z",
+  "erzeugtAm": "2026-12-22T07:44:39.703Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -25618,7 +25618,7 @@
     "BE|lnb|lnb-als-erhalten": {"amont":[],"aval":[3903,3904,3905,3906,3907,3908,3909,3910,3911,3912,3913,3914,3915,3916,3917,3918,3919,3920,3921],"orte":2,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 2 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":2}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-box-akzeptieren": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[3922,3923,3924,3925,3926,3927,3928,3929,3930,3931,3932,3933,3934,3935,3936,3937,3938],"orte":4,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-box-manuell": {"amont":[],"aval":[3939,3940,3941,3942,3943,3944,3945,3946,3947,3948,3949,3950,3951,3952,3953,3954,3955],"orte":1,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 1 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":1}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
-    "BE|lnb|lnb-box-neu-zuordnen": {"amont":[],"aval":[3956,3957,3958,3959,3960,3961,3962,3963,3964,3965,3966,3967],"orte":1,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 1 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":1}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
+    "BE|lnb|lnb-box-neu-zuordnen": {"amont":[],"aval":[3956,3957,3958,3959,3960,3961,3962,3963,3964,3965,3966,3967],"orte":2,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 2 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":2}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-box-zuordnung-aufheben": {"amont":[],"aval":[3968,3969,3970,3971,3972,3973,3974,3975,3976,3977,3978,3979,3980],"orte":2,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 2 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":2}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-datei-loeschen": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[3981,3982,3983,3984,3985,3986,3987,3988,3989,3990,3991,3992,3993,3994,3995,3996,3997,3998,3999,4000,4001,4002,4003,4004,4005,4006],"orte":4,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-entkoppeln": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[4007,4008,4009,4010,4011,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021],"orte":3,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
@@ -25627,7 +25627,7 @@
     "BE|lnb|lnb-liste-travail": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[3846,3866,3882,3905,3923,3940,3957,3969,3982,3995,4008,4023,4036,4135],"orte":6,"parFaitCite":{"seite":"aval","fakten":["kv:state:ln"],"liens":14},"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-ln-anfordern": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[3786,3787,3788,3789,3790,3791,3792,3793,3794],"orte":3,"document":{"aval":[],"amont":["antraege"],"avalSansCode":[],"amontSansCode":["antraege"]}},
     "BE|lnb|lnb-ln-hochladen": {"amont":[],"aval":[4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4033,4034],"orte":2,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 2 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":2}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
-    "BE|lnb|lnb-neu-zuordnen": {"amont":[],"aval":[4035,4036,4037,4038,4039,4040,4041,4042,4043,4044,4045,4046,5489],"orte":4,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 4 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":4}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
+    "BE|lnb|lnb-neu-zuordnen": {"amont":[],"aval":[4035,4036,4037,4038,4039,4040,4041,4042,4043,4044,4045,4046,5489],"orte":5,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 5 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":5}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-ouvrir-avant-decider": {"amont":[1,16,32,35,38,39,64,65,77,89,90,356,357,377,378,381,382,387,403,408,439,1236,1247,1248,1263,1274,1285,1286,1298,1299,1313,1324,1335,1346,1357,1368,1381,1382,1394,1395,1407,1418,1419,1436,1437,1452,1465,1476,1498,2528,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,3827,4468,4485,4502,4755,5524,5536,5562,5610,5624,5637,7073,7341,7628,7792,7807,7841,7846,7865,7880,7918,7920,7937,7939,7953,7955],"aval":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"orte":6,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-postfach-dokument": {"amont":[103,118,143,144,156,243,327,354,360,367,377,378,381,387,392,396,402,403,404,408,439,443,470,482,1096,1247,1285,1298,1381,1394,1418,1436,1811,1813,1842,1844,1977,1991,2005,2019,2033,2051,2069,2083,2095,2263,2299,2528,2680,2682,2694,2706,2830,2842,2854,3260,3274,3285,3301,3312,3324,3340,3342,3356,3373,3375,3388,3400,3411,3422,3434,3451,3465,3479,3496,3507,3518,3533,3548,3560,3572,3573,3584,3598,3613,3624,3639,3651,3652,3675,3687,3701,3713,3725,3796,3813,3827,3830,3846,3866,3882,3905,3923,3940,3957,3969,3982,3995,4008,4023,4036,4048,4060,4072,4084,4096,4109,4123,4135,4170,4189,4468,4485,4502,4519,4536,4552,4569,4581,4598,4610,4627,4644,4661,4673,4690,4707,4724,4741,4753,4755,4771,4788,4805,4822,4839,4856,4873,4890,4902,4919,4936,4948,5224,5236,5248,5260,5272,5287,5299,5316,5331,5343,5355,5371,5386,5401,5418,5743,5755,5770,5786,5799,5815,6045,6063,6597,6611,6624,6641,6656,6670,6684,6701,6718,6733,6747,6761,7073,7343,7346,7350,7628,7822,7824,7844,7847],"aval":[1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1063,1064,1065,1066,1067,1068,1069,1070,1071,3623,3624,3625,3626,3627,3628,3629,3630,3631,3632,3633,3634,3635,3636,3637,3638,3639,3640,3641,3642,3643,3644,3645,3646,3647,3648,3649,3903,3904,3905,3906,3907,3908,3909,3910,3911,3912,3913,3914,3915,3916,3917,3918,3919,3920,3921,3939,3940,3941,3942,3943,3944,3945,3946,3947,3948,3949,3950,3951,3952,3953,3954,3955,3981,3982,3983,3984,3985,3986,3987,3988,3989,3990,3991,3992,3993,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4033,4034,4047,4048,4049,4050,4051,4052,4053,4054,4055,4056,4057,4058,4059,4060,4061,4062,4063,4064,4065,4066,4067,4068,4069,4070,4083,4084,4085,4086,4087,4088,4089,4090,4091,4092,4093,4094,5754,5755,5756,5757,5758,5759,5760,5761,5762,5763,5764,5765,5766,5767,5797,5798,5799,5800,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810,5811,5812,5813],"orte":6,"document":{"aval":[],"amont":["kraftstoff"],"avalSansCode":[],"amontSansCode":[]}},
     "BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich": {"amont":[403,5770,5815],"aval":[5489,5742,5743,5744,5745,5746,5747,5748,5749,5750,5751,5752,5753,5768,5769,5770,5771,5772,5773,5774,5775,5776,5777,5778,5779,5780,5781,5782,5783,5784,5785,5786,5787,5788,5789,5790,5791,5792,5793,5794,5795,5796],"orte":8,"parFaitCite":{"seiteAmont":"amont","fakten":["kv:state:rechnungzuordnung"],"liensAmont":3},"document":{"aval":["projekte"],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
@@ -25742,7 +25742,7 @@
     "BE|material|material-schaden-melden": {"amont":[],"aval":[4901,4902,4903,4904,4905,4906,4907,4908,4909,4910,4911,4912,4913,4914,4915,4916,4917],"orte":2,"porteB":[{"cote":"amont","classe":"exclusion-presentation","motif":"amont vide parce que ses 2 site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue","preuve":{"lit":[],"sites":2}}],"motif":"amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)","document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|material|material-storno-aufheben": {"amont":[1,16],"aval":[4609,4610,4611,4612,4613,4614,4615,4616,4617,4618,4619,4620,4621,4622,4623,4624,4625,4804,4805,4806,4807,4808,4809,4810,4811,4812,4813,4814,4815,4816,4817,4818,4819,4820,5438,5439,5440,5441,5446,5447,5448,5449],"orte":6,"document":{"aval":["notifications"],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|material|material-storno-position": {"amont":[439,1247,1285,1298,1381,1394,1418,1436,2528,3827,7073,7628],"aval":[4535,4536,4537,4538,4539,4540,4541,4542,4543,4544,4545,4546,4547,4548,4549,4550,4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4568,4569,4570,4571,4572,4573,4574,4575,4576,4577,4578,4579,4597,4598,4599,4600,4601,4602,4603,4604,4605,4606,4607,4608,4626,4627,4628,4629,4630,4631,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686,4687,4688,4740,4741,4742,4743,4744,4745,4746,4747,4748,4749,4750,4751,4770,4771,4772,4773,4774,4775,4776,4777,4778,4779,4780,4781,4782,4783,4784,4785,4786,4787,4788,4789,4790,4791,4792,4793,4794,4795,4796,4797,4798,4799,4800,4801,4802,4803,4804,4805,4806,4807,4808,4809,4810,4811,4812,4813,4814,4815,4816,4817,4818,4819,4820,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830,4831,4832,4833,4834,4835,4836,4837,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963],"orte":4,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
-    "BE|material|material-transferieren": {"amont":[439,1247,1285,1298,1381,1394,1418,1436,2528,3827,4755,7073,7628],"aval":[4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4568,4569,4570,4571,4572,4573,4574,4575,4576,4577,4578,4579,4597,4598,4599,4600,4601,4602,4603,4604,4605,4606,4607,4608,4626,4627,4628,4629,4630,4631,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686,4687,4688,4740,4741,4742,4743,4744,4745,4746,4747,4748,4749,4750,4751,4770,4771,4772,4773,4774,4775,4776,4777,4778,4779,4780,4781,4782,4783,4784,4785,4786,4787,4788,4789,4790,4791,4792,4793,4794,4795,4796,4797,4798,4799,4800,4801,4802,4803,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830,4831,4832,4833,4834,4835,4836,4837,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963,5438,5439,5440,5441,5442,5443,5444,5445,5446,5447,5448,5449],"orte":11,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
+    "BE|material|material-transferieren": {"amont":[439,1247,1285,1298,1381,1394,1418,1436,2528,3827,4755,7073,7628],"aval":[4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4568,4569,4570,4571,4572,4573,4574,4575,4576,4577,4578,4579,4597,4598,4599,4600,4601,4602,4603,4604,4605,4606,4607,4608,4626,4627,4628,4629,4630,4631,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686,4687,4688,4740,4741,4742,4743,4744,4745,4746,4747,4748,4749,4750,4751,4770,4771,4772,4773,4774,4775,4776,4777,4778,4779,4780,4781,4782,4783,4784,4785,4786,4787,4788,4789,4790,4791,4792,4793,4794,4795,4796,4797,4798,4799,4800,4801,4802,4803,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830,4831,4832,4833,4834,4835,4836,4837,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963,5438,5439,5440,5441,5442,5443,5444,5445,5446,5447,5448,5449],"orte":12,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|material|material-verlauf-filtrable": {"amont":[369,393,439,1247,1285,1298,1381,1394,1418,1436,2528,3827,7073,7628],"aval":[4660,4661,4662,4663,4664,4665,4666,4667,4668,4669,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686,4687,4688,4855,4856,4857,4858,4859,4860,4861,4862,4863,4864,4865,4866,4867,4868,4869,4870,4871],"orte":5,"document":{"aval":[],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|material|material-verlust-melden": {"amont":[1,16,439,1247,1285,1298,1381,1394,1418,1436,2528,3827,4755,7073,7628],"aval":[4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4568,4569,4570,4571,4572,4573,4574,4575,4576,4577,4578,4579,4597,4598,4599,4600,4601,4602,4603,4604,4605,4606,4607,4608,4626,4627,4628,4629,4630,4631,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686,4687,4688,4740,4741,4742,4743,4744,4745,4746,4747,4748,4749,4750,4751,4770,4771,4772,4773,4774,4775,4776,4777,4778,4779,4780,4781,4782,4783,4784,4785,4786,4787,4788,4789,4790,4791,4792,4793,4794,4795,4796,4797,4798,4799,4800,4801,4802,4803,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830,4831,4832,4833,4834,4835,4836,4837,4901,4902,4903,4904,4905,4906,4907,4908,4909,4910,4911,4912,4913,4914,4915,4916,4917,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963,5442,5443,5444,5445],"orte":9,"document":{"aval":["material"],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
     "BE|material|material-vorschlaege-radar": {"amont":[2528,4755],"aval":[4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963,5442,5443,5444,5445],"orte":10,"document":{"aval":[],"amont":["material"],"avalSansCode":[],"amontSansCode":[]}},
@@ -53390,17 +53390,17 @@
      },
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 16249,
+      "zeile": 16251,
       "einheit": "planspielStarten"
      },
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 16309,
+      "zeile": 16311,
       "einheit": "planspielStarten"
      },
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 16309,
+      "zeile": 16311,
       "einheit": "planspielStarten"
      }
     ]
@@ -53430,7 +53430,7 @@
     "orte": [
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 15202,
+      "zeile": 15204,
       "einheit": "planspielStarten"
      }
     ]
@@ -53440,7 +53440,7 @@
     "orte": [
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 17246,
+      "zeile": 17248,
       "einheit": "planspielStarten"
      }
     ]
@@ -53925,7 +53925,7 @@
     "orte": [
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 16177,
+      "zeile": 16179,
       "einheit": "planspielStarten"
      }
     ]
@@ -58435,7 +58435,7 @@
     "orte": [
      {
       "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-      "zeile": 5613,
+      "zeile": 5614,
       "einheit": "planspielStarten"
      },
      {
@@ -59446,35 +59446,35 @@
     "art": "lokal",
     "modus": "liest",
     "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-    "zeile": 16243,
+    "zeile": 16245,
     "ausdruck": "BE_SPEICHER"
    },
    {
     "art": "lokal",
     "modus": "liest",
     "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-    "zeile": 16248,
+    "zeile": 16250,
     "ausdruck": "BLICK_SPEICHER"
    },
    {
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-    "zeile": 16249,
+    "zeile": 16251,
     "ausdruck": "BLICK_SPEICHER"
    },
    {
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-    "zeile": 16309,
+    "zeile": 16311,
     "ausdruck": "BE_SPEICHER"
    },
    {
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
-    "zeile": 16309,
+    "zeile": 16311,
     "ausdruck": "BE_SPEICHER"
    },
    {
@@ -63447,7 +63447,7 @@
     {"modul":"planspiel1215","fonction":"JE_QUELLEN_1220","datei":"src/modules/planspiel1215/host/innenQuellen1220.js","zeile":181,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte","src/modules/kraftstoff/repository.js#pruefGlockeImmerAn"],"als":"m"},
     {"modul":"planspiel1215","fonction":"JE_DOMAENE","datei":"src/modules/planspiel1215/host/innenQuellenJe.js","zeile":37,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#backendFuer","kraftstoffRepository.fahrzeuge"]},
     {"modul":"planspiel1215","ecran":"LageOrt","datei":"src/modules/planspiel1215/host/lage1221/LageOrt.jsx","zeile":49,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingRegler/leitstand/schalter.js#leitstandAn"]},
-    {"modul":"planspiel1215","fonction":"planspielStarten","datei":"src/modules/planspiel1215/host/planspiel.gen.js","zeile":5613,"profile":[],"weg":"rpc","rpc":"zwilling_fristen_wirksam"},
+    {"modul":"planspiel1215","fonction":"planspielStarten","datei":"src/modules/planspiel1215/host/planspiel.gen.js","zeile":5614,"profile":[],"weg":"rpc","rpc":"zwilling_fristen_wirksam"},
     {"modul":"planspiel1215","fonction":"PORTEN","datei":"src/modules/planspiel1215/host/puls.js","zeile":37,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingZustand/zustand.js#zustandAn"]},
     {"modul":"planspiel1215","ecran":"echtePorten","datei":"src/modules/planspiel1215/host/pupitre/MotorPult.jsx","zeile":24,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/vernetzung/pultPorten.js#stoppRpc","src/modules/zwillingRegler/vernetzung/pultPorten.js#pultPorten"]},
     {"modul":"planspiel1215","ecran":"portenLaden","datei":"src/modules/planspiel1215/host/pupitre/PultRegler.jsx","zeile":42,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/vernetzung/pultPorten.js#stoppRpc","src/modules/zwillingRegler/vernetzung/pultPorten.js#pultPorten"]},
