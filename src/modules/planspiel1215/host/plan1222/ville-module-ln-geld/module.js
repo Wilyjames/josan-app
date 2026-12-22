@@ -162,19 +162,23 @@ const statistik = (art) => async (k) => {
 export const ungemessen = (b) => (!(b.zeilen || []).length && /nicht gemessen/.test(b.titel || b.ruhigText || "") ? { ...b, ungemessen: true, zeilen: [{ key: "ungemessen", tag: "nicht gemessen", wer: "Noch kein Urteil möglich", grund: b.titel || b.ruhigText, warum: [b.sub || b.ruhigSub].filter(Boolean), ton: "info" }] } : b);
 const rechnen = (d) => ungemessen(d.ohneBetrag ? betragWeg(d.rechne(d.daten)) : d.rechne(d.daten));
 
-/** Bilanz : la dernière semaine finie, avec ses deux photos ; la semaine en cours n'a pas encore la seconde. */
+/** « Geste: person_eingesetzt · Name · … » : le code du Verlauf n'est pas un mot d'écran. */
+export const gesteWort = (t) => String(t || "").replace(/^Geste: [a-z0-9]+(?:_[a-z0-9]+)+(?: · |(?=\s*\(Verlauf\)))/, "Geste: ");
+/** Bilanz : la dernière semaine finie, avec ses deux photos ; la semaine en cours n'a pas encore la seconde.
+ *  Le Verlauf se cherche par les cas de la PÉRIODE (`vorher`) : avec les photos brutes (`file`), aucune geste ne serait trouvée. */
 async function bilanzLesen({ basis }) {
   const w = await alle(basis, ["bilanz", "wochen"]);
   const [{ bilanzZeitraeume, bilanzDerWoche }, { verlaufFuerBilanz }, { verlaufListe }, { wochenMessen }, { verhindertBefund }] = await Promise.all([import("../../../../../lib/smart/bilanzWoche.js"), import("../../../../../lib/verlaufMarke.js"), import("../../../../../lib/verlauf.js"), import("../../../../zwillingRegler/stundenKette.js"), import("../../../../zwillingRegler/verhalten/appZwilling.js")]);
   const z = (bilanzZeitraeume(w[0], { jetzt: new Date().toISOString() }) || []).find((x) => x && x.nachher !== "jetzt") || null;
-  const bilanz = z ? bilanzDerWoche(z, { verlauf: (await verlaufFuerBilanz(w[0], verlaufListe).catch(() => null)) || null }) : null;
+  const { verlaufGanzAus } = await import("../../../../../lib/verlaufGanzAus.js");   // Verlauf éteint : la porte rend [] ; ici « nicht gemessen », jamais 0
+  const bilanz = z ? bilanzDerWoche(z, { verlauf: verlaufGanzAus() ? null : (await verlaufFuerBilanz([z], verlaufListe).catch(() => null)) || null }) : null;
   const von = z ? ms(z.von) - 7 * TAG_MS : 0, bis = z ? ms(z.bis) + 35 * TAG_MS : 0;
   const nah = w[1].filter((x) => { const d = dayDate(x.monday, 0); return d && d.getTime() >= von && d.getTime() <= bis; });
-  return { rechne: (d) => { const b = verhindertBefund(d), neu = (t) => String(t || "").replace(/[Dd]iese Woche/g, (m) => (m[0] === "D" ? "Letzte Woche" : "letzte Woche")); return { ...b, titel: neu(b.titel), ruhigText: neu(b.ruhigText), ruhigSub: neu(b.ruhigSub) }; }, daten: { bilanz, einsaetze: z ? wochenMessen(nah, {}).einsaetze : [], recht: true } };
+  return { rechne: (d) => { const b = verhindertBefund(d), neu = (t) => String(t || "").replace(/[Dd]iese Woche/g, (m) => (m[0] === "D" ? "Letzte Woche" : "letzte Woche")); return { ...b, titel: neu(b.titel), ruhigText: neu(b.ruhigText), ruhigSub: neu(b.ruhigSub), zeilen: (b.zeilen || []).map((z) => ({ ...z, warum: (z.warum || []).map(gesteWort) })) }; }, daten: { bilanz, einsaetze: z ? wochenMessen(nah, {}).einsaetze : [], recht: true } };
 }
 
 /** Les mots d'un chiffre, assez courts pour le téléphone. « 3 von 3 gemessen » se tait ; « 2 von 3 gemessen » reste (mesure partielle). */
-export const zahlWort = (t) => String(t || "").replace(/ · (\d+) von (\d+) gemessen$/, (x, a, b) => (a === b ? "" : x)).replace(/ · \d+ Schichten? geplant$/, "").replace(/ \((je|keine) [^)]*\)$/, "").replace(/(nicht gemessen)[: (].*$/, "$1");
+export const zahlWort = (t) => String(t || "").replace(/ · (\d+) von (\d+) gemessen$/, (x, a, b) => (a === b ? "" : x)).replace(/ · \d+ Schichten? geplant$/, "").replace(/ \((je|keine) [^)]*\)$/, "").replace(/(nicht gemessen)[: (].*$/, "$1").replace(/^Fahrzeug auffällig — nicht gemessen$/, "Fahrzeuge nicht gemessen");
 const zahlenKurz = (b) => (b && Array.isArray(b.zahlen) ? { ...b, zahlen: b.zahlen.map((z) => ({ ...z, text: zahlWort(z.text) })) } : b);
 /** Le profil a-t-il cet écran dans l'app ? (droits vivants, passés par l'appelant ; sans droits connus : non) */
 export const darf = (rechte, ansicht) => (Array.isArray(rechte) ? rechte.includes(ansicht) : rechte instanceof Set ? rechte.has(ansicht) : false);
