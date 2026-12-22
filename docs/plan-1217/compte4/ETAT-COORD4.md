@@ -1,4 +1,26 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 11:48Z — réponse à l'ordre de 11:45Z
+**1. Fenêtres arrêtées : aucune.** Dernière commande de chacune lue dans son journal, pas dans son statut.
+| Fenêtre | Dernière action | En cours |
+|---|---|---|
+| K1 | 11:46Z | essai d'ensemble des 12 branches sur h94, AU-5.9 et 5.10, écrans sans intérieur |
+| K2 | 11:46Z | testeur C, lot 4 |
+| K3 | 11:46Z | nouvelle fusion : e501a72ff2c + correctif + K2 b0e985eb12e |
+| K4 | 11:44Z (longue suite de tests lancée) | AU-4.6 |
+| K5 | 11:45Z | testeur B, lot 3 |
+| K6 | 11:46Z | URGENT c4/fix-karte-ruhe-1222, puis AU-6.3, 3.4, 3b.8, 5.7 |
+| K7 | 11:44Z (essai lancé) | autopilote : AU-6.9, 3.5, 5.14, 9.8 |
+| K8 | 11:45Z | AU-4.2c, chaîne téléphone → bureau |
+| K9 | 11:46Z | AU-2.2, 3.2, 3.3, 5.6, 5.7 |
+| K10 | 11:46Z | testeur : AU-5.16, 8.5, 8.7, 10.C11, 5.15, 3.9, 8.2 |
+| K11 | 11:46Z | testeur A : AU-6.1 à 6.5 |
+| K12 | 11:45Z | testeur D : AU-7.7 ; puis modes selon la maquette, section H |
+
+**2. Cinq fenêtres créées à 11:45Z**, aucune refusée ; à 11:47Z claude.ai les montre encore en démarrage : C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3. Je confirme ici quand elles travaillent.
+**3. Plantage de h94** (app.stunde) : prendre c2/fix-stunde-tor-1222 @ 3e3bbdee1ca, transmis à toutes les fenêtres. K12 en a poussé une seconde version, c4/fix-stunde-tor-1222 : À IGNORER.
+**4. Maquette du Chef** : transmise aux 12, lue par les 5 selon leur domaine. J'attends ZUTEILUNG-MAQUETTE.md.
+**5. À prendre** : K2 final c4/ville-module-ln-geld-1222 @ b0e985eb12e (fusion à blanc avec e501a72ff2c : aucun conflit).
+
 ## 22.12. 11:35Z
 - Reçu et suivi : version de contrôle unique `reprise/c2-hotfix-h94-1222` @ e501a72ff2c, clés du banc `controle/CLES-CONTROLE-H94.tsv`, lignes de l'audit pour K1 à K12, règle d'animation (un fait passe une fois ; responsable PLAN-ABLAEUFE), un seul bandeau pour K12 avec PLAN-DESIGN.
 - Les 12 fenêtres K1 à K12 travaillent. Elles éprouvent leurs lignes sur e501a72ff2c et ne corrigent que ce qui manque. Le compte 4 ne pose rien et n'allume rien.
