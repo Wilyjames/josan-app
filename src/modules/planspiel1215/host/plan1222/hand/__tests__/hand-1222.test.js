@@ -7,7 +7,7 @@ import { handFensterMelden, handFenster, handAn } from "../fenster.js";
 import { echtePorten } from "../porten.js";
 import { handFuer } from "../gesten.js";
 import { werteAus, datumLesen } from "../HandGesten.jsx";
-import { eingeplantUrteil } from "../form.js";
+import { eingeplantUrteil, tagIso, wocheText } from "../form.js";
 import { heuteWert, reglerLesen } from "../reglerPorten.js";
 import { falscheWelt, AKTIONEN as A } from "./_falsch.js";
 
@@ -38,7 +38,7 @@ describe("hand — la porte et le catalogue", () => {
     ist(fuhr, ["uebersicht", "zuordnen"]); ist(fahrt, ["fahrten.liste", "fahrten.einsteigen", "fahrten.aussteigen", "gemeinschaften.liste", "gemeinschaften.fahrerWechseln"]);
     ist(haus, ["zuordnen", "entfernen", "repo.liste", "repo.belegungAendern", "repo.freigeben", "repo.belegungWiederOeffnen"]); ist(proj, ["bewegen", "naechste", "repo.liste", "repo.nachtraege", "repo.nachtragErfassen"]);
     ist(antr, ["darf", "repo.uebersicht", "repo.antragBearbeiten", "repo.genehmigungZuruecknehmen"]); ist(ln, ["boxen", "verantwortliche", "repo.list", "repo.anfordern", "repo.erledigen"]);
-    ist(mat, ["baustellen", "geplant", "ausgeben", "repo.uebersicht", "repo.ausgabeStornieren"]); ist(koord, ["uebersicht", "todoSpeichern", "todoLoeschen"]); ist(regl, ["reglerLesen"]);
+    ist(mat, ["baustellen", "geplant", "stand", "ausgeben", "repo.uebersicht", "repo.ausgabeStornieren"]); ist(koord, ["uebersicht", "todoSpeichern", "todoLoeschen"]); ist(regl, ["reglerLesen"]);
   }, 60000);
 });
 
@@ -77,6 +77,7 @@ describe("hand — ce qui ne part pas, et pourquoi", () => {
     expect((await stand(A.antrag, { drole: "material" })).stand).toBe("ohne_recht"); expect((await stand(A.vertretung, { drole: "material" })).stand).toBe("ohne_recht");
     expect((await stand({ ...A.ersatz, werte: { ...A.ersatz.werte, ersatz: "Carl Probe", ersatzMaId: "m3" } })).grund).toBe("Carl Probe darf für diese Schicht nicht eingeplant werden: Führerschein.");
     expect((await stand({ ...A.ersatz, werte: { ...A.ersatz.werte, ersatz: "Carl Probe" } })).stand).toBe("gesperrt");   // nom et maId ne vont pas ensemble : pas jugé, rien ne part
+    expect((await stand({ ...A.material, werte: { ...A.material.werte, menge: 11 } })).grund).toBe("Im Lager sind nur 10 Stück.");
     expect((await stand({ ...A.material, werte: { ...A.material.werte, empfaenger: "Carl Probe" } })).stand).toBe("angabe_fehlt");
   });
   it("le jugement de l'app : autre semaine, homonymes ou sources pas lues → pas jugé ; le motif d'une absence reste dehors", () => {
@@ -119,6 +120,10 @@ describe("hand — le résultat dit la vérité", () => {
   });
   it("un refus de la chaîne garde sa phrase", async () => { const w = falscheWelt({ refus: "Die Abwesenheit ist nicht belegt." }); expect((await ja(w, await plan(w, [A.ersatz]))).schritte[0]).toMatchObject({ stand: "fehler", grund: "Die Abwesenheit ist nicht belegt." }); });
   it("envoi annulé dans la boîte de l'app : pas « erledigt »", async () => { const w = falscheWelt({ sendenNein: true }); expect((await ja(w, await plan(w, [A.senden]))).schritte[0]).toMatchObject({ stand: "fehler", grund: "Abgebrochen" }); });
+  it("envoi où l'app a écarté quelqu'un : « zum Teil », et la personne est nommée", async () => {
+    const w = falscheWelt({ gesperrt: ["Berta Muster"] }), e = await ja(w, await plan(w, [A.senden]));
+    expect(e.schritte[0]).toMatchObject({ stand: "zum_teil", grund: "Gesendet an 1 von 2. Nicht gesendet an: Berta Muster." }); expect(e.satz).toBe("Nur teilweise übernommen: 0 von 1 erledigt, 1 nur zum Teil.");
+  });
   it("hors ligne : « wartet », jamais « erledigt », et pas de Rückgängig", async () => { const w = falscheWelt({ wartet: true }), e = await ja(w, await plan(w, [A.fahrzeug])); expect(e.schritte[0].stand).toBe("wartet"); expect(e.stand).toBe("teilweise"); expect(kannZurueck(e.schritte[0])).toBe(false); });
   it("un pas laissé de côté ou réservé à un écran rend le résultat partiel", async () => {
     const w = falscheWelt(), p = await plan(w, [{ ...A.aufgabe, id: "x" }, A.fahrzeug, { art: "rechnung.lexoffice", werte: {} }]);
@@ -155,6 +160,7 @@ describe("hand — les gestes d'un objet", () => {
       }
   });
   it("les dates et nombres allemands", () => {
+    expect(wocheText("21.12-27.12.26")).toBe("Woche 21.12. bis 27.12.2026"); expect(tagIso(new Date(2026, 11, 21), 1)).toBe("2026-12-22"); expect(tagIso(new Date(2026, 11, 21), 6)).toBe("2026-12-27"); expect(tagIso("", 1)).toBe("");   // la semaine réelle porte un objet Date
     expect(datumLesen("5.1.2027")).toBe("2027-01-05"); expect(datumLesen("31.02.2027")).toBe(null); expect(datumLesen("2027-01-05")).toBe(null);
     const g = { werte: {}, felder: [{ k: "bis", name: "Bis", art: "datum", pflicht: false, setzt: (o) => ({ bis: o.id }) }] };
     expect(werteAus(g, { bis: { id: "morgen" } }).fehlt).toContain("TT.MM.JJJJ"); expect(werteAus(g, {})).toEqual({ werte: {}, fehlt: "" });

@@ -38,7 +38,7 @@ export function tagebuchAus(eintraege, jetzt = MESSUNG) {
   return eintraege.filter((e) => e && TAGEBUCH_AKTIONEN.includes(e.aktion)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))).map((e) => {
     const s = ((e.details || {}).schritte || []), rueck = /zurueck/.test(e.aktion), [zustand, wort] = AUSGANG[e.nachher] || ["ungelesen", "nicht gelesen"];
     const n = new Map(); for (const x of s) { const t = TITEL[x.art] || "Unbekannter Schritt"; n.set(t, (n.get(t) || 0) + 1); }
-    return { id: e.id, ts: e.ts, wer: txt(e.akteur) || "nicht gelesen", titel: txt((e.details || {}).titel) || (/szenario/.test(e.aktion) ? "Probe übernommen" : "Geste"), zustand, wort: rueck && e.nachher !== "zurueck" ? "teilweise zurückgenommen" : wort,
+    return { id: e.id, ts: e.ts, wer: txt(e.akteur) || "nicht gelesen", titel: /szenario/.test(e.aktion) ? txt((e.details || {}).titel) || "Probe übernommen" : [...n.keys()].join(", ") || "Geste", zustand, wort: rueck && e.nachher !== "zurueck" ? "teilweise zurückgenommen" : wort,
       schritte: [...n].map(([t, k]) => (k > 1 ? `${k} × ${t}` : t)).join(", "), wirkung: rueck ? null : wirkung(e, jetzt) };
   });
 }

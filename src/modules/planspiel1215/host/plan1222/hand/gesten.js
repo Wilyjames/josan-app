@@ -43,7 +43,7 @@ const liste = (k, name, laden, mehr = {}) => ({ k, name, art: "liste", pflicht: 
 const QUELLEN = [O("telefon", "Telefon"), O("whatsapp", "WhatsApp"), O("manuell", "Vor Ort")];
 
 const G = (art, name, werte, felder = []) => ({ id: art, art, name, werte: Object.fromEntries(Object.entries(werte).filter(([, v]) => v !== undefined && v !== null)), felder });
-const aufgabeFuer = (o) => G(ART.aufgabe, "Aufgabe zuweisen", {}, [liste("besitzerRolle", "Wer", profile), T("titel", "Aufgabe", { vorgabe: o.name ? `${o.name}: ` : "" }), tagFeld("deadline", "Bis", false)]);
+const aufgabeFuer = (o) => G(ART.aufgabe, "Aufgabe zuweisen", {}, [liste("besitzerRolle", "Wer", profile), T("titel", "Aufgabe", { vorgabe: o.name ? `${o.name}: ` : "" }), tagFeld("deadline", "Bis")]);
 const zelle = (o) => ({ weekTag: o.weekTag, block: o.block, tag: o.tag, pi: o.pi });
 const hatZelle = (o) => !!o.weekTag && [o.block, o.tag, o.pi].every((x) => x !== undefined && x !== null && x !== "");
 const belegbar = (o) => [person("name", "maId", "Wer"), tagFeld("von", "Ab"), tagFeld("bis", "Bis", false)].filter((f) => !(f.k === "name" && o.maId));

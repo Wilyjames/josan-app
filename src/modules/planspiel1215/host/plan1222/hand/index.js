@@ -74,11 +74,11 @@ export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", 
 const VERBRAUCHT = new Set();
 const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 function ergebnisVon(plan, schritte) {
-  const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, alle = schritte.length;
+  const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, alle = schritte.length;
   const mit = { titel: plan.titel || "", simuliertAm: plan.simuliertAm || null };
-  const stand = da === alle && alle ? "ganz" : da || warten ? "teilweise" : "nichts";
+  const stand = da === alle && alle ? "ganz" : da || warten || teil ? "teilweise" : "nichts";
   const satz = stand === "ganz" ? (alle === 1 ? "Erledigt." : `Alles erledigt: ${alle} Schritte.`)
-    : stand === "teilweise" ? `Nur teilweise übernommen: ${da} von ${alle} erledigt${warten ? `, ${n1(warten, "wartet auf Netz", "warten auf Netz")}` : ""}, ${alle - da - warten} offen.` : "Nichts wurde geändert.";
+    : stand === "teilweise" ? `Nur teilweise übernommen: ${da} von ${alle} erledigt${warten ? `, ${n1(warten, "wartet auf Netz", "warten auf Netz")}` : ""}${teil ? `, ${teil} nur zum Teil` : ""}${alle - da - warten - teil ? `, ${alle - da - warten - teil} offen` : ""}.` : "Nichts wurde geändert.";
   return { id: kennung("erg"), planId: plan.id, ...mit, stand, satz, schritte };
 }
 
@@ -111,7 +111,7 @@ export async function handAusfuehren(plan, { ja = false, ohne = [], onSchritt = 
       if (u.stand !== STAND.bereit) throw Object.assign(new HandNein(u.grund), { stand: u.stand });
       const r = (await h.tun(w, lage, p)) || {};
       const wartet = !!(r.schluessel && p.wartet(r.schluessel));
-      s.stand = wartet ? STAND.wartet : STAND.erledigt;
+      s.stand = wartet ? STAND.wartet : r.teil ? STAND.teil : STAND.erledigt;
       s.grund = wartet ? "Noch nicht gesendet. Es geht raus, sobald wieder Netz da ist." : r.hinweis || "";
       s.ergebnis = { merk: r.merk === undefined ? null : r.merk }; s.fertigAm = p.jetzt().toISOString();
       if (s.zurueck.moeglich && !s.ergebnis.merk) s.zurueck = { moeglich: false, satz: "Rückgängig geht hier nicht: die App hat keinen Bezug zurückgegeben." };
@@ -145,7 +145,7 @@ export async function handZurueck(ergebnis, { nur = null, onSchritt = null, port
     catch (e) { schlecht += 1; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
   }
-  const rest = aus.filter((s) => s.stand === STAND.erledigt || s.stand === STAND.wartet).length;
+  const rest = aus.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil].includes(s.stand)).length;
   const erg = { ...ergebnis, id: kennung("erg"), schritte: aus, stand: ok && !rest ? "zurueck" : ok ? "teilweise" : ergebnis.stand,
     satz: ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${ok} zurück, ${n1(rest, "bleibt", "bleiben")}.` : schlecht ? "Rückgängig ging nicht." : "Hier lässt sich nichts zurücknehmen." };
   if (ok) await spur(porten, ergebnis.simuliertAm ? "szenario_zurueckgenommen" : "planspiel_geste_zurueck", ergebnis, erg);
