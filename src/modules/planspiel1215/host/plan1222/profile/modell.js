@@ -19,7 +19,7 @@ export function profileModell({ stand = null, quellen = {}, profil = null, heute
   const autonomie = autonomieNach(q.autonomie), nach = zeilen ? new Map(liste(zeilen).map((z) => [z.id, z])) : null;
   const last = lastJeProfil(zeilen, gespielt);
   const schirm = q.schirme ? schirmStand(q.schirme, heute) : null;
-  const kreise = profilKreise({ stand, schirm, ziele: q.ziele || {}, regelkreise: q.regelkreise || {}, hebel: q.hebel || {}, katalog: nach, autonomie });
+  const kreise = profilKreise({ stand, schirm, faelle: q.faelle || {}, ziele: q.ziele || {}, regelkreise: q.regelkreise || {}, hebel: q.hebel || {}, katalog: nach, autonomie });
   const arbeit = q.arbeit && q.arbeit[profil], mein = meinZwilling({ profil, kreise, arbeit, last }), faelle = faelleMit(q.faelle && Array.isArray(q.faelle[profil]) ? q.faelle[profil] : null, schirm, profil);
   if (mein) {   // la boucle dessinée du profil : ses mesures (son compte seulement), ce qui la frappe, ce qu'elle attend des autres
     mein.massnahmen = massnahmenVon({ profil, aktionen: arbeit && arbeit.gelesen ? arbeit.aktionen : null, faelle, stand, definition: q.regelkreise && q.regelkreise[profil], hebel: q.hebel && q.hebel[profil], zelle: q.zelle, person: q.person, heute });

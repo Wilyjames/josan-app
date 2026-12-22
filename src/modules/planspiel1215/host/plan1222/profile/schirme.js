@@ -5,7 +5,7 @@
 //   · un constat dû aujourd'hui = une Abweichung de celui qui tient ce domaine ;
 //   · écran pas lu ou lu en partie = dit par son nom, jamais « im Ziel », jamais un 0 ;
 //   · un objectif qu'un écran (ou la chaîne des Stunden) voit aussi n'est « erreicht » que si cette seconde source, lue en entier, le
-//     confirme ; sinon « keine Meldung ». Une règle que rien d'autre ne voit : la mesure de l'app fait foi.
+//     confirme ; sinon « noch nicht geprüft ». Une règle que rien d'autre ne voit : la mesure de l'app fait foi.
 // ============================================================
 import { befundeAus, BEFUND_DOMAENEN, PLATZ_QUELLE } from "../motor/befunde.js";
 import { haeltVon, liste, txt } from "./daten.js";

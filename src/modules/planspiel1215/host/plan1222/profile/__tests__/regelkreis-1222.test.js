@@ -129,7 +129,7 @@ describe("nie grün, wenn ein Gegenstand des eigenen Bereichs etwas aufhält", (
     expect(m.massnahmen.map((x) => [x.text, x.fall, x.wo])).toEqual([["TÜV-Termin vereinbaren", "TÜV abgelaufen", "XX-UE 101, 16.12.2026"]]); expect(m.fremd).toBe(1);   // „Rechnung stellen“ ist nicht seine Arbeit
   });
   it("Fenster nicht gelesen: „nicht gelesen“ mit dem Grund, nie „im Ziel“, nie „erreicht“; teilweise gelesen sagt, was fehlt", () => {
-    for (const schirme of [null, ruhig({ fuhrpark: null })]) { const m = mein("fuhrpark", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("fuhrpark"), schirme }); expect(m.kreis.zustand).toBe("nicht_gelesen"); expect(m.kreis.ist.text).toBe("nicht gelesen"); expect(m.regelkreis.satz).toContain("Es fehlt: "); expect(m.kreis.ziele.find((z) => z.id === "tuev").standText).toBe("keine Meldung"); }
+    for (const schirme of [null, ruhig({ fuhrpark: null })]) { const m = mein("fuhrpark", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("fuhrpark"), schirme }); expect(m.kreis.zustand).toBe("nicht_gelesen"); expect(m.kreis.ist.text).toBe("nicht gelesen"); expect(m.regelkreis.satz).toContain("Es fehlt: "); expect(m.kreis.ziele.find((z) => z.id === "tuev").standText).toBe("noch nicht geprüft"); }
     const teil = mein("unterkunft", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("unterkunft") }); expect(teil.kreis).toMatchObject({ zustand: "teils", luecke: "fehlende Betten" }); expect(teil.regelkreis.schritte[3].wert).toBe("kein Fall gesehen"); expect(teil.regelkreis.satz).toContain("nicht alles ist gelesen: fehlende Betten");
   });
   it("alle 15: ein Kreis, dessen Glied, Bedingung, Fenster oder Stunden abweichen, ist nie „im Ziel“; dann ist es auch die Leitung nicht", () => {
@@ -147,7 +147,7 @@ describe("nie grün, wenn ein Gegenstand des eigenen Bereichs etwas aufhält", (
   it("auf der Stadt: Soll, Ist und was hält am eigenen Gebäude; die Brücke ist nicht „frei“, wenn ein Fall da ist oder nichts gelesen ist", () => {
     const basis = { chips: { "bed.fahrzeug": { name: "Fahrzeug", zeilen: [["frei", "z-ok"]], art: "", farbe: "#0f0" }, "bed.fahrt": { name: "Fahrt", zeilen: [["frei", "z-ok"]], art: "" } }, bed: { "bed.fahrzeug": { offen: 0 }, "bed.fahrt": { offen: 0 } }, fiche: {} };
     const M = modell("fuhrpark", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("fuhrpark"), schirme: ruhig({ fuhrpark: { objekte: [wagen("2026-12-16")], nichtGelesen: [] }, fahrgemeinschaft: null }) }), w = stadtMit(basis, M);
-    expect(w.chips["prof.fuhrpark"]).toMatchObject({ mein: true, art: "rot", zeilen: [["Soll 0 Fälle offen", "z-wert"], ["Ist 1 Fall offen", "z-wert"], ["TÜV abgelaufen", "z-gelb"]] });
+    expect(w.chips["prof.fuhrpark"]).toMatchObject({ mein: true, art: "rot", zeilen: [["Soll 0 · Ist 1 Fall offen", "z-wert"], ["TÜV abgelaufen", "z-gelb"]] });
     expect(w.bed["bed.fahrzeug"]).toEqual({ offen: 1 }); expect(w.chips["bed.fahrzeug"].kurz).toBe("Fahrzeug · 1 Fall"); expect(w.bed["bed.fahrt"]).toBeNull(); expect(w.chips["bed.fahrt"].zeilen[0][0]).toBe("nicht gelesen"); expect(basis.bed["bed.fahrt"]).toEqual({ offen: 0 });
   });
   it("die Fenster werden einmal je Lesung gelesen, das eigene zuerst; eine Verweigerung bleibt eine Verweigerung", async () => {
@@ -164,6 +164,7 @@ describe("nie grün, wenn ein Gegenstand des eigenen Bereichs etwas aufhält", (
   });
   it("ein verfehltes Ziel ohne Fall in der Liste hat trotzdem eine Maßnahme; mehrere Regeln sagen, welche wie oft zählt", () => {
     const m = mein("fahrgemeinschaft", { aktionen: [], faelle: [], ziele: [{ id: "fahrt_person", text: "Jede geplante Person mit bestätigter Fahrt", stand: "abweichung", spaet: 13 }] }); expect(m.massnahmen[0]).toMatchObject({ fall: "Ziel verfehlt: Jede geplante Person mit bestätigter Fahrt", anzahlText: "13 Fälle", ziel: "fahrgemeinschaft" }); expect(m.regelkreis.satz).not.toContain("kein Fall in deiner Liste");
-    const e = mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 }), fall("abwesenheit_offen")] }).regelkreis.stoerungen.find((x) => x.anzahl === 6); expect(e.teile).toMatch(/: 5 · .+: 1|: 1 · .+: 5/);
+    const e = mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 }), fall("abwesenheit_offen")] }).regelkreis.stoerungen.find((x) => x.anzahl === 6); expect(mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 })], ziele: erreicht("einsatzleiter") }).kreis.ziele.map((z) => z.standText).slice(0, 2)).toEqual(["5 Fälle", "noch nicht geprüft"]);
+    expect(e.teile).toMatch(/: 5 · .+: 1|: 1 · .+: 5/);
   });
 });
