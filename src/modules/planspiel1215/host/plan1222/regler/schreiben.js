@@ -100,7 +100,20 @@ async function frisch(r, { quellen, profil, rechte, P, heute }) {
 async function tun(art, r, wert, o) {
   let a;
   try { a = await TUN[art](r, wert, o); } catch { a = { fehler: true }; }
-  return !a || a.fehler ? { nein: nein(neinText(art, a), String((a && a.code) || "")) } : { a };
+  if (a && !a.fehler) return { a };
+  const code = String((a && a.code) || "");
+  // Sans code du serveur, le refus n'est pas sûr : quand une Frist sans standard est enlevée, le serveur répond « null » et la porte
+  // de l'app le rend comme une erreur alors que c'est fait. On relit : la valeur demandée est-elle en vigueur ?
+  if (!code && a && !a.lokal) {
+    const f = await frisch(r, { quellen: o.quellen, profil: o.profil, P: o.P, heute: o.heute });
+    if (f.r && !f.r.heute.nichtGelesen && steht(f.r, r, wert)) return { a: {} };
+  }
+  return { nein: nein(neinText(art, a), code) };
+}
+/** Le réglage relu porte-t-il la valeur demandée ? (null = plus rien de réglé à cet endroit) */
+function steht(neu, alt, wert) {
+  if (neu.art === "frist") return wert === null ? neu.frist.zeile === null && alt.frist.zeile !== null : !!neu.frist.zeile && gleich(neu.frist.zeile.wert, typeof wert === "object" ? wert.wert : wert);
+  return wert !== null && gleich(neu.heute.wert, wert) && !gleich(alt.heute.wert, wert);
 }
 const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: QUELLE[r.art] }); } catch { return o.quellen; } };
 

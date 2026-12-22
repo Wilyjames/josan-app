@@ -4,7 +4,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../../../__tests__/m2-s-droits/_welt.js";
 
 const S = vi.hoisted(() => ({ rpc: null, an: new Set() }));
-vi.mock("../../../../../../lib/verlauf.js", () => ({ logEreignis: async () => {}, verlaufAkteur: () => null }));
+vi.mock("../../../../../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async () => {}, verlaufAkteur: () => null }));
 vi.mock("../../../../../../supabase.js", () => ({ supabase: { rpc: async (n, a) => {
   try { return { data: await S.rpc(n, a || {}), error: null }; } catch (e) { return { data: null, error: { code: String(e.code || ""), message: String(e.message || "") } }; }
 } } }));
@@ -14,6 +14,7 @@ vi.mock("../../../../../../lib/schalterKarte.js", async (orig) => ({ ...(await o
 
 import { reglerLesen, reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, reglerPruefen } from "../index.js";
 import { REGLER_LESER } from "../lesen.js";
+import { pultLesen, PULT_LESER } from "../../../pupitre/pupitreDaten.js";
 import { reglerPorten } from "../../../../../zwillingRegler/etape7/stand.js";
 
 const AN = ["zwilling:regler_1213", "zwilling:stundenkette_1213", "zwilling:leitstand_voll_1213", "zwilling:katalog_verteilung_1213", "zwilling:autopilot_1214",
@@ -41,7 +42,12 @@ const roh = S.rpc;
 S.rpc = (name, args) => { const p = schlange.then(() => roh(name, args)); schlange = p.catch(() => {}); return p; };
 
 // le Leitstand complet lit cent sources de l'app : ici, seulement ce dont le Soll a besoin (l'historique des semaines)
-const LESER = { ...REGLER_LESER, leitstand: async () => ({ historie: await S.rpc("zwilling_kette_woche_lesen", {}) }) };
+// L'une après l'autre : deux import() simultanés d'un module simulé depuis le même fichier rendent le VRAI module au second
+//  (limite de vitest ; il s'arrête faute de window, et la lecture tombe à tort).
+const nacheinander = (o) => { let q = Promise.resolve(); return Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (x) => { const p = q.then(() => f(x)); q = p.catch(() => {}); return p; }])); };
+const PULT = { ...nacheinander(PULT_LESER), karte: PULT_LESER.karte };
+const LESER = nacheinander({ ...REGLER_LESER, leitstand: async () => ({ historie: await S.rpc("zwilling_kette_woche_lesen", {}) }),
+  pult: ({ profil }) => (profil === "chefin" ? pultLesen({ profil, leser: PULT }) : null) });
 const O = (profil = WER) => ({ profil, porten: { leser: LESER } });
 const katalog = async (profil = WER) => { const quellen = await reglerLesen({ profil, leser: LESER }); return { quellen, k: reglerKatalog({ quellen, profil }) }; };
 const anzahl = async (t) => (await W.query(`select count(*)::int n from public.${t}`)).rows[0].n;
