@@ -255,3 +255,13 @@ Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé 
 | M.7 | Jumeau économique | C2-PLAN-WIRTSCHAFT | en route | coûts des plans seulement (GF) | lieu propre : LV-Volumen, coûts, produits, Defizit par projet, prévu contre réel, effet en euros d'une décision |
 | M.8 | Mémoire décisionnelle | C2-UEBERNEHMEN | en route | en partie : lieux Gedächtnis et Dossier (konzept_lernen, konzept_entscheidung) | décision → acte → effet mesuré → leçon, rappelée quand le cas revient |
 | M.9 | Autopilote évolué | C2-PLAN-MOTOR | en route | réglage par domaine et niveau dans Einstellen (autopilot_netz_1217) | voir ce qu'il a fait et pourquoi, historique, montée de niveau proposée ; Geld et paie inchangés |
+
+## Stand von heute (règle du Chef, ~09:25Z)
+
+| N° | Exigence | Fenêtre | État | Preuve ou remarque |
+|---|---|---|---|---|
+| H.1 | Les 117 signaux d'aujourd'hui sur la carte, dans les intérieurs et dans « Wenn? » | C2-PLAN-QUELLEN, C2-SIM-KERN | en route | h90 : carte dessinée = 46 anciens codes ; intérieurs = 117 |
+| H.2 | Les 700 Abläufe d'aujourd'hui, avec leur trajet | C2-PLAN-QUELLEN, C2-PLAN-ABLAEUFE | en route | h90 : catalogue 700 lu, dessin encore bâti sur 53 |
+| H.3 | Modules, profils, fonctions, chaînes, app Mitarbeiter : comptés dans le code du jour | C2-PLAN-QUELLEN, C2-PLAN-PROFILE | en route | listes figées au 16.12 |
+| H.4 | Uploads, documents, Belege, Fotos : chemins et états d'aujourd'hui, du téléphone au bureau, visibles dans les bâtiments | C2-PLAN-QUELLEN, INNEN-W1 à W3 | en route | relevé à faire |
+| H.5 | Un contrôle automatique rougit si la ville est en retard sur l'app | C2-PLAN-QUELLEN | en route | |
