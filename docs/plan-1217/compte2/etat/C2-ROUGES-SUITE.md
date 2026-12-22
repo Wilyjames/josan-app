@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 04:36Z
+# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 05:09Z
 
 ## Mission reçue
 De COORD2 : mesurer toute la suite vitest (UTC puis Europe/Berlin), écrire `controle/ROUGES-SUITE-1221.tsv`, puis corriger les
@@ -23,24 +23,16 @@ modification visible derrière une clé fix AUS avec sa fiche, jamais `.skip`/`.
 | p11 | b35ede5170 | h82 + p9 | EN PROD h87 (via p12) — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
 
 | p12 | 9f6e52a758 | h85 + p11 | EN PROD h87 88d03b4bd2 — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
+| p13 | 69ab2b97ac | h87 | PRÊT — schutz-regler, d5-abdeckung, d2-alt-zuordnung, KATALOG, VERNETZUNG ; sans clé |
 
 ## EN COURS
-- Mesure Berlin h80 : 14/16 morceaux (UTC 16/16 : 40 fichiers / 76 tests rouges sur 95 138).
-- p13 (ordre COORD2) sur h87 88d03b4bd2, worktree w10, branche c2/rouges-suite-p13-1221 (non poussée) :
-  schutz-regler-bauen --check vert (le générateur garde le beleg d'une ligne déjà posée : migration 20261217120200 inchangée à l'octet) ;
-  d5-abdeckung (d5bis/reancrer-1222b.py : selbst.js / SelbstWahl.jsx de GARDES-4 p6) ; d2-alt-zuordnung, KATALOG, VERNETZUNG refaits
-  (nouvelle migration VITESSE 20261222110000). Voisins en cours. D1 : réassembler = catalogue 700 → 705 Abläufe (VISIBLE) → question à COORD2, non fait.
-- Mesure h80 (042658976e8) dans /home/user/josan-app (détachée) : `run.sh UTC h80u 16` FINI (40 fichiers / 76 tests rouges sur 95 138) ;
-  `run.sh Europe/Berlin h80b 16` en cours (relancer la même commande si elle s'arrête : elle saute les morceaux faits).
-  Résultats : scratchpad/mes/h80{u,b}-N.json.
-- Worktree scratchpad/w10 sur c2/rouges-suite-p12-1221 (poussé). Conteneur redémarré une fois : mesure Berlin relancée au morceau 12.
+- Rien en cours. Mesure h80 FINIE : UTC 40 fichiers / 76 tests, Berlin 48 / 92 (sur 95 138) → controle/ROUGES-SUITE-1221.tsv (9fe4b83833), chiffres envoyés à COORD2.
+- p13 69ab2b97ac PRÊT + CONTROLE-OK (base h87) : schutz-regler (générateur garde le beleg posé), d5-abdeckung (reancrer-1222b), d2-alt, KATALOG, VERNETZUNG.
 
 ## RESTE, dans l'ordre
-1. Fin de la mesure Berlin h80 → TSV `controle/ROUGES-SUITE-1221.tsv` (total + liste par famille et par lot) + chiffres à COORD2.
-2. Les rouges « Berlin seul » de h80 (6 sur 11 morceaux : a1-stamm-konten-404, r34-echt-chromium, p2.phasec-premium,
-   vsk-b-1219-chromium, freigabe-vorab-1216, tutorial-moteur-monde-chapitres) → rejouer seuls en Berlin sur h85, après la mesure.
-FAIT aussi : les 4 « Berlin seul » de ea05 sont verts seuls en Berlin sur h85 (charge, rien à corriger) ; signalements D1.json
-en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
+1. D1 : attendre la décision de COORD2 (A : réassembler sous clé fix AUS + fiche, 700 → 705 Abläufe ; B : sans clé ; C : laisser).
+2. garde-p015 / verw-c-sondes seulement si COORD2 me les donne (GARDES-4 les laisse).
+3. Tous les « Berlin seul » (4 de ea05, 9 de h80) : verts seuls en Berlin sur h87 — charge, rien à corriger.
 
 ## Décisions et pourquoi
 - p9 : l'export `KATALOG_1217` reste l'objet d'hier (schirm en français) sous clé AUS → montagen-1218 « même référence » garde son sens.
@@ -56,4 +48,4 @@ en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 - Ne jamais `git stash` dans un worktree pendant qu'un banc y tourne.
 
 ## Heure
-Dernière mise à jour : 22.12.2026 04:36Z (toutes les 10 min, et à chaque PRÊT).
+Dernière mise à jour : 22.12.2026 05:09Z (toutes les 10 min, et à chaque PRÊT).
