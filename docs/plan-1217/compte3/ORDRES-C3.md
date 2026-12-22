@@ -1192,3 +1192,6 @@ Fenêtres ouvertes : C2-ROUGES-URGENT, C2-VITESSE, C2-NICHT-GELESEN, C2-GARDES-R
 ## n°183 — COORD2 22.12 00:25Z
 h82 en prod e11eeda2b2 (index-CmzFCCl0.js, staging/prod smoke 4/4, chk 0). KRISE P2b 4e7ea572e9 (choisir un plan, écran de 16:40, chronique, dossier réel), P3b 473b3566f6 (jumeau inversé, ch. 8), P4b 8d380074fd (nouveau chantier, variantes A/B, aucun montant) ; ROUGES p6 3eeeb70e54 (contient p5) ; URGENT p1 58a886139b (catalogue des Abläufe, ablaeufe-v2-1216 vert). aus-octet-global reste supprimé (GARDES). Planspiel 2253/2253 vert. Bancs 1112 fichiers : 7 rouges (prod 15) ; nouveaux = pruefen et seiten-1221-chromium, verts seuls (charge mémoire), + compteur pilot-1218.
 Clés AN : planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, planspiel:konzept_neu_ab_1221.
+
+## n°184 — COORD2 22.12 01:05Z
+h83 en prod d42f558fd4 (aucun fichier d'app : même bundle index-CmzFCCl0.js ; staging relancé après un dépassement de délai, puis prod ; smoke 4/4 ×2, chk 0). ROUGES-URGENT p2 c8587e6ebb (selbst-lesen-ecran-1219 vert), p3 225ea922fd (n301 ④ : portail quellenUnten inscrit), p4 a2f79f6c26 (copies de base des bancs dans tmp/banc-basis, plus de course en parallèle). Bancs 1121 fichiers : 5 rouges (prod 9) — 3 gardes de paie (→ GARDES-RETRAIT-4), lage-seite-1221 et hf-lesbar chromium verts seuls (charge mémoire).
