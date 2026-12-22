@@ -138,6 +138,8 @@ export function anschlagBefund({ offen = null, schichten = null, aktiv = 0 } = {
 
 /** Wer den Punkt löst. Les ids sont ceux de abschluss/logic.js#abschlussPruefung. */
 export const ABSCHLUSS_TRAEGER = Object.freeze({ bestaetigt: "einsatzleiter", ist: "einsatzleiter", belege: "kraftstoff", ln: "lnb", kosten: "statistiker", konstat: "einsatzleiter" });
+const PUNKT_WORT = { bestaetigt: "Bestätigungen", ist: "Ist-Zeiten", belege: "Tankbelege", ln: "Leistungsnachweise", kosten: "Kosten", konstat: "Durchführung" };
+const stand1 = (name, n) => ({ name, ergebnis: n == null ? "nicht gelesen" : n ? `${n} offen` : "in Ordnung", ton: n == null ? "offen" : n ? "orange" : "ok" });
 const WORAN = { bestaetigt: ["Schicht ohne Bestätigung", "Schichten ohne Bestätigung"], ist: ["Ist-Zeit nicht entschieden", "Ist-Zeiten nicht entschieden"], belege: ["Tankbeleg fehlt", "Tankbelege fehlen"], ln: ["Leistungsnachweis fehlt", "Leistungsnachweise fehlen"], kosten: ["Kosten-Vorschlag offen", "Kosten-Vorschläge offen"], konstat: ["Schicht ohne Feststellung", "Schichten ohne Feststellung"] };
 /**
  * @param punkte     [{ id, offen }] ; `offen` null = non lu (jamais 0)
@@ -158,7 +160,7 @@ export function abschlussBefund({ monat = "", punkte = null, stand = null, frei 
   const vorhersage = ohneTermin || stumm.length ? null : werktagePlus(kandidaten[kandidaten.length - 1], 0);
   const zeilen = [
     ...offen.map((p) => ({ key: p.id, tag: String(p.offen), klein: "offen", wer: profilName(ABSCHLUSS_TRAEGER[p.id] || "lohn"), was: (WORAN[p.id] || ["Punkt offen", "Punkte offen"])[p.offen === 1 ? 0 : 1],
-      grund: p.id === "ln" && lnBis && !lnOhneTermin ? `Rücklauf erwartet bis ${datum(lnBis)}` : p.id === "ln" ? "Für einen Teil ist kein Rücklauf-Zeitpunkt bekannt" : "Kann sofort entschieden werden", warum: [`Hält den Abschluss ${name} auf.`], ton: frei && heute >= frei ? "rot" : "orange", _w: p.offen })),
+      grund: p.id === "ln" && lnBis && !lnOhneTermin ? `Rücklauf erwartet bis ${datum(lnBis)}` : p.id === "ln" ? "Für einen Teil ist kein Rücklauf-Zeitpunkt bekannt" : "noch nicht entschieden, sofort möglich", warum: [`Hält den Abschluss ${name} auf.`], ton: frei && heute >= frei ? "rot" : "orange", _w: p.offen })),
     ...stumm.map((p) => ({ key: p.id, tag: "–", klein: "nicht gelesen", wer: profilName(ABSCHLUSS_TRAEGER[p.id] || "lohn"), was: (WORAN[p.id] || ["", "Punkt"])[1], grund: "Nicht gelesen: der Zwilling nimmt nicht an, dass es in Ordnung ist", ton: "info" })),
   ];
   const summe = offen.reduce((a, p) => a + p.offen, 0);
@@ -166,10 +168,11 @@ export function abschlussBefund({ monat = "", punkte = null, stand = null, frei 
     titel: summe ? `Abschluss ${name}: ${pl(summe, "Punkt hält", "Punkte halten")} ihn auf` : stumm.length ? `Abschluss ${name}: ${pl(stumm.length, "Punkt", "Punkte")} nicht gelesen` : `Abschluss ${name}: nichts hält ihn auf`,
     sub: vorhersage ? `Voraussichtlich abschließbar am ${datum(vorhersage)}. ${frei && frei > heute ? `Frühestens am ${datum(frei)}: der Monat läuft noch.` : ""}`.trim() : ohneTermin ? "Kein Datum vorhersagbar: für fehlende Leistungsnachweise ist kein Rücklauf bekannt." : "Kein Datum vorhersagbar, solange ein Punkt nicht gelesen ist.",
     zahlen: [{ n: summe, text: "halten auf", ton: summe ? "orange" : "ok" }, { n: new Set(offen.map((p) => ABSCHLUSS_TRAEGER[p.id] || "lohn")).size, text: "Zuständige", ton: "info" }, { n: vorhersage ? kurz(vorhersage) : "–", text: "voraussichtlich", ton: "info" }],
-    zeilen: ordnen(zeilen), ruhig: !zeilen.length, ruhigText: `Abschluss ${name}: nichts hält ihn auf`, listeLabel: "Was den Abschluss aufhält", vorhersage,
+    zeilen: ordnen(zeilen), ruhig: !zeilen.length, ruhigText: `Abschluss ${name}: nichts hält ihn auf`, listeLabel: "Was den Abschluss aufhält", vorhersage, pruefungen: punkte.map((p) => stand1(PUNKT_WORT[p.id] || "Punkt", p.offen)), ungemessen: !summe && stumm.length > 0,
   };
 }
 
+const LOHN_WORT = { ist: "Ist-Zeiten", unbestaetigt: "Bestätigungen", au: "AU-Nachweise" };
 /** Lohn : seulement l'avancement (ch. 6). Deux nombres et leur porteur : heures non validées, AU manquante. Aucune personne, aucun montant. */
 export function lohnBefund({ monat = "", istOffen = null, auFehlt = null, unbestaetigt = null, stand = null } = {}) {
   const name = `${monat.slice(5, 7)}.${monat.slice(0, 4)}`;
@@ -180,8 +183,8 @@ export function lohnBefund({ monat = "", istOffen = null, auFehlt = null, unbest
   return {
     titel: summe ? `Lohn ${name}: ${pl(summe, "Punkt hält", "Punkte halten")} die Freigabe auf` : stumm.length ? `Lohn ${name}: ${pl(stumm.length, "Punkt", "Punkte")} nicht gelesen` : `Lohn ${name}: nichts hält die Freigabe auf`,
     sub: "Nur der Fortschritt. Keine Rechnung, kein Betrag, keine Person.",
-    zahlen: punkte.map(([, n, text]) => (n == null ? { n: "–", text: `${text}: nicht gelesen`, ton: "info" } : { n, text, ton: n ? "orange" : "ok" })),
+    zahlen: punkte.map(([key, n, text]) => (n == null ? { n: "–", text: `${LOHN_WORT[key]}: nicht gelesen`, ton: "info" } : { n, text, ton: n ? "orange" : "ok" })),
     zeilen: [...offen.map(([key, n, was, p, tun]) => ({ key, tag: String(n), klein: "offen", wer: profilName(p), was, grund: tun, warum: ["Hält die Freigabe auf."], ton: "orange" })), ...stumm.map(([key, , was, p]) => ({ key, tag: "–", klein: "nicht gelesen", wer: profilName(p), was, grund: "Nicht gelesen", ton: "info" }))],
-    ruhig: !offen.length && !stumm.length, ruhigText: `Lohn ${name}: nichts hält die Freigabe auf`, listeLabel: "Was die Freigabe aufhält",
+    ruhig: !offen.length && !stumm.length, ruhigText: `Lohn ${name}: nichts hält die Freigabe auf`, listeLabel: "Was die Freigabe aufhält", pruefungen: punkte.map(([key, n]) => stand1(LOHN_WORT[key], n)), ungemessen: !summe && stumm.length > 0,
   };
 }

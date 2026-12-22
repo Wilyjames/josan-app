@@ -9,7 +9,7 @@
 - Projektmanager : Projekte, Projektierung ; Einsatzleitung : Anschläge ;
 - Teamleiter : Abläufe contre leur modèle, Ketten, Koordination, Aufgaben, Tagesbericht ;
 - Kraftstoff : Kraftstoff ; Statistiker : Kosten-Zuordnung, Kosten je Baustelle, Wirtschaftlichkeit, Defizite, Monat, Quartal ; Geschäftsführung : Bilanz ;
-- Lohnbuchhaltung : Lohn et Monatsabschluss, **l'avancement seulement** (des nombres et une date : aucun montant, aucune personne).
+- Bahnhof 6 « Freigegeben » (la Lohnbuchhaltung reste dehors, sans intérieur) : Lohn et Monatsabschluss, **l'avancement seulement** (des nombres et une date : aucun montant, aucune personne).
 
 **Règles** : celles des écrans, appelées et non recopiées (`src/modules/zwillingRegler/verhalten/*`). Quatre règles du chapitre 6 n'étaient pas codées, elles sont dans `regeln.js` : Ablauf contre modèle, chaînes ouvertes, Anschläge non lus à la prochaine Schicht, ce qui retient la clôture et la date prévue.
 **Non lu** = « nicht gelesen », jamais 0. Une lecture sert à plusieurs modules pendant une minute, et se refait quand la ville relit.

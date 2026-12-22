@@ -9,7 +9,7 @@
 //      rechne: async (gelesen, ctx) => Befund }
 //    ou, à la place de quellen + rechne : lesen({ basis, app, rechte, profil, heute }) → données | null (ou lève), befund(données) → Befund.
 //    Facultatif : ansichten (une suffit), schwer (lu à l'ouverture du lieu seulement), wege [{ was, ansicht }] (ce que Josan fait dans
-//    l'écran au moment d'un geste) ; Befund.pruefungen [{ name, ergebnis, ton }] ; zeile.gruppe (la règle qui l'a trouvée).
+//    l'écran au moment d'un geste) ; Befund.pruefungen [{ name, ergebnis, ton }] ; zeile.gruppe (la règle qui l'a trouvée) ; Befund.ungemessen (rien trouvé parce que non mesurable : ni vert, ni « alles frei »).
 //  Befund = { titel, sub, zahlen: [{ n, text, ton }], zeilen: [{ key, tag, klein, wer, was, grund, warum[], ton }], ruhig, ruhigText }.
 //  Une source non lue → « nicht gelesen » (jamais 0) ; pas le droit → le module le dit, aucun nombre.
 // ============================================================
@@ -47,7 +47,7 @@ export function modulSicht(def, erg = null, { namen = false } = {}) {
   const alle = liste(b.zeilen).map((z, i) => fall(z, i, { personen: !!def.personen, namen })).map((x, i) => ({ x, i })).sort((p, q) => RANG[p.x.ton] - RANG[q.x.ton] || p.i - q.i).map((p) => p.x);
   const vorSchranke = alle.filter((x) => x.haelt), durch = alle.filter((x) => !x.haelt);
   return { ...kopf, titel: txt(b.ruhig ? b.ruhigText || b.titel : b.titel), sub: txt(b.sub || b.ruhigSub), vorSchranke, durch, wartet: vorSchranke.length,
-    ton: vorSchranke.some((x) => x.ton === "rot") ? "rot" : vorSchranke.length ? "orange" : "ok",
+    ton: vorSchranke.some((x) => x.ton === "rot") ? "rot" : vorSchranke.length ? "orange" : b.ungemessen ? "info" : "ok",
     pruefungen: liste(b.pruefungen).map((p) => ({ name: txt(p.name), ergebnis: txt(p.ergebnis), ton: p.ton === "offen" ? "info" : p.ton || "ok" })).filter((p) => p.name),
     zahlen: liste(b.zahlen).map((z) => ({ n: z.n == null ? "—" : String(z.n), text: txt(z.text), ton: z.ton || "ok" })), fehlt };
 }
@@ -56,6 +56,7 @@ export function modulSicht(def, erg = null, { namen = false } = {}) {
 export function hausZeile(sichten) {
   const da = liste(sichten).filter((s) => s.stand === "gelesen");
   if (!da.length) return null;
-  const n = da.reduce((a, s) => a + s.wartet, 0), rot = da.some((s) => s.ton === "rot");
+  const n = da.reduce((a, s) => a + s.wartet, 0); if (!n && da.some((s) => s.ton === "info")) return null;   // rien ne pouvait être mesuré : jamais « alles frei »
+  const rot = da.some((s) => s.ton === "rot");
   return n ? { text: `${n} ${n === 1 ? "Fall wartet" : "Fälle warten"}`, klasse: rot ? "z-rot" : "z-gelb" } : { text: "alles frei", klasse: "z-ok" };
 }

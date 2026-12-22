@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { MODULE_LN_GELD, projektierungAlle, betragWeg, ohnePersonen, auZahl, letzterArbeitstag, abschlussMonat } from "../module.js";
+import { MODULE_LN_GELD, projektierungAlle, betragWeg, zahlWort, ungemessen, ohnePersonen, auZahl, letzterArbeitstag, abschlussMonat } from "../module.js";
+import { lohnBefund } from "../regeln.js";
+import { modulSicht, hausZeile } from "../../ville-module/sicht.js";
 import { leserFuer } from "../quellen.js";
 import { demoData } from "../../../../../../lib/demoData.js";
 
@@ -16,14 +18,14 @@ const los = async (m, welt, a = app(), rechte = null) => { const d = await m.les
 describe("die Module LN & Geld", () => {
   it("Ids eindeutig, jede hat Haus, Ansicht und Satz", () => {
     expect(new Set(MODULE_LN_GELD.map((m) => m.id)).size).toBe(MODULE_LN_GELD.length);
-    for (const m of MODULE_LN_GELD) { expect(m.haus).toMatch(/^prof\./); expect(m.tut).toMatch(/\.$/); expect(m.rechte[0]).toBeTruthy(); expect(m.ansicht === null).toBe(!!m.lohn); expect(m.quellen.length).toBeGreaterThan(0); for (const [, w] of m.quellen) expect(w).toBeTruthy(); }
+    for (const m of MODULE_LN_GELD) { expect(m.haus).toMatch(/^(prof\.|g6$)/); expect(m.tut).toMatch(/\.$/); expect(m.rechte.length).toBe(m.id === "ablaeufe" ? 0 : 1); expect(m.ansicht === null).toBe(!!m.lohn || m.id === "ablaeufe"); expect(m.quellen.length).toBeGreaterThan(0); for (const [, w] of m.quellen) expect(w).toBeTruthy(); }
   });
   it.each(MODULE_LN_GELD.map((m) => [m.id, m]))("%s: liest und urteilt auf einer leeren erfundenen Welt", async (_, m) => {
     const b = await los(m, WELT); expect(b, m.id).toBeTruthy(); expect(typeof b.titel).toBe("string"); expect(Array.isArray(b.zeilen) || b.ruhig).toBe(true);
   });
   it.each(MODULE_LN_GELD.filter((m) => m.id !== "ablaeufe").map((m) => [m.id, m]))("%s: nichts gelesen → gesagt, nie 0", async (_, m) => { await expect(los(m, {})).rejects.toThrow(/nicht gelesen\.$/); });
   it("ohne die Ansicht im Profil wird keine einzige Quelle gelesen", async () => {
-    for (const m of MODULE_LN_GELD) for (const rechte of [[], ["cockpit"], undefined]) { let n = 0; await expect(m.lesen({ app: app(), basis: async () => { n++; return null; }, profil: "kraftstoff", rechte, heute })).rejects.toMatchObject({ art: "recht" }); expect(n).toBe(0); }
+    for (const m of MODULE_LN_GELD.filter((x) => x.rechte.length)) for (const rechte of [[], ["cockpit"], undefined]) { let n = 0; await expect(m.lesen({ app: app(), basis: async () => { n++; return null; }, profil: "kraftstoff", rechte, heute })).rejects.toMatchObject({ art: "recht" }); expect(n).toBe(0); }
   });
   it("Abläufe nicht gelesen → null", async () => { expect(await los(MODULE_LN_GELD.find((m) => m.id === "ablaeufe"), WELT, { _q: {} })).toBe(null); });
   it("Lohn nennt weder Betrag noch Person", async () => {
@@ -48,6 +50,20 @@ describe("die Module LN & Geld", () => {
   it("Abschlussmonat und letzter Arbeitstag", () => {
     expect(abschlussMonat({}, "2027-01-04")).toBe("2026-12"); expect(abschlussMonat({ "2026-11": "geschlossen" }, heute)).toBe("2026-12");
     const t = letzterArbeitstag(d0.weeks, "2999-01-01"); expect(t.datum).toMatch(/^\d{4}-\d\d-\d\d$/); expect(t.week).toBeTruthy();
+  });
+});
+
+it("kurze Wörter: eine unvollständige Messung bleibt gesagt", () => {
+  expect(zahlWort("Hülle reicht nicht · 3 von 3 gemessen")).toBe("Hülle reicht nicht"); expect(zahlWort("Hülle reicht nicht · 2 von 3 gemessen")).toMatch(/2 von 3/);
+  expect(zahlWort("passen zum Plan — nicht gemessen: 2 offene ohne Betrag aus dem Plan")).toBe("passen zum Plan — nicht gemessen"); expect(zahlWort("Funktionen außerhalb LV (je Projekt) · 28 Schichten geplant")).toBe("Funktionen außerhalb LV");
+});
+
+describe("nicht messbar ist nie frei", () => {
+  it("Kraftstoff ohne messbare Anfrage und Lohn ohne AU-Zahl: kein grünes Haus, kein „alles frei“", () => {
+    for (const b of [ungemessen({ titel: "Abweichung nicht gemessen", zeilen: [] }), lohnBefund({ monat: "2026-11", istOffen: 0, auFehlt: null, unbestaetigt: 0 })]) {
+      const s = modulSicht({ id: "x", name: "X" }, { stand: "gelesen", befund: b }); expect(s.ton).toBe("info"); expect(hausZeile([s])).toBe(null);
+    }
+    const ok = modulSicht({ id: "y", name: "Y" }, { stand: "gelesen", befund: { titel: "gut", zeilen: [] } }); expect(hausZeile([ok]).text).toBe("alles frei");
   });
 });
 

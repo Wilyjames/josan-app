@@ -158,7 +158,9 @@ const statistik = (art) => async (k) => {
   if (art === "rentab") return { rechne: Z.wirtschaftBefund, daten: { zeilen, einsaetze: einsaetzeVon(r.geld), heute, von, bis, ohneLohn: !!r.lohnFehlt } };
   return { rechne: Z.kostenBefund, daten: { posten: Z.postenAusHerkunft(zeilen), einsaetze: einsaetzeVon(r.geld), heute, von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" } };
 };
-const rechnen = (d) => (d.ohneBetrag ? betragWeg(d.rechne(d.daten)) : d.rechne(d.daten));
+/** Rien trouvé parce que rien n'a pu être mesuré : dit par un objet et `ungemessen` (jamais « alles frei » sur la carte). */
+export const ungemessen = (b) => (!(b.zeilen || []).length && /nicht gemessen/.test(b.titel || b.ruhigText || "") ? { ...b, ungemessen: true, zeilen: [{ key: "ungemessen", tag: "nicht gemessen", wer: "Noch kein Urteil möglich", grund: b.titel || b.ruhigText, warum: [b.sub || b.ruhigSub].filter(Boolean), ton: "info" }] } : b);
+const rechnen = (d) => ungemessen(d.ohneBetrag ? betragWeg(d.rechne(d.daten)) : d.rechne(d.daten));
 
 /** Bilanz : la dernière semaine finie, avec ses deux photos ; la semaine en cours n'a pas encore la seconde. */
 async function bilanzLesen({ basis }) {
@@ -168,14 +170,18 @@ async function bilanzLesen({ basis }) {
   const bilanz = z ? bilanzDerWoche(z, { verlauf: (await verlaufFuerBilanz(w[0], verlaufListe).catch(() => null)) || null }) : null;
   const von = z ? ms(z.von) - 7 * TAG_MS : 0, bis = z ? ms(z.bis) + 35 * TAG_MS : 0;
   const nah = w[1].filter((x) => { const d = dayDate(x.monday, 0); return d && d.getTime() >= von && d.getTime() <= bis; });
-  return { rechne: (d) => { const b = verhindertBefund(d), neu = (t) => String(t || "").replace(/[Dd]iese Woche/g, (m) => (m[0] === "D" ? "Letzte Woche" : "letzte Woche")); return { ...b, titel: neu(b.titel), ruhigText: neu(b.ruhigText) }; }, daten: { bilanz, einsaetze: z ? wochenMessen(nah, {}).einsaetze : [], recht: true } };
+  return { rechne: (d) => { const b = verhindertBefund(d), neu = (t) => String(t || "").replace(/[Dd]iese Woche/g, (m) => (m[0] === "D" ? "Letzte Woche" : "letzte Woche")); return { ...b, titel: neu(b.titel), ruhigText: neu(b.ruhigText), ruhigSub: neu(b.ruhigSub) }; }, daten: { bilanz, einsaetze: z ? wochenMessen(nah, {}).einsaetze : [], recht: true } };
 }
 
+/** Les mots d'un chiffre, assez courts pour le téléphone. « 3 von 3 gemessen » se tait ; « 2 von 3 gemessen » reste (mesure partielle). */
+export const zahlWort = (t) => String(t || "").replace(/ · (\d+) von (\d+) gemessen$/, (x, a, b) => (a === b ? "" : x)).replace(/ · \d+ Schichten? geplant$/, "").replace(/ \((je|keine) [^)]*\)$/, "").replace(/(nicht gemessen)[: (].*$/, "$1");
+const zahlenKurz = (b) => (b && Array.isArray(b.zahlen) ? { ...b, zahlen: b.zahlen.map((z) => ({ ...z, text: zahlWort(z.text) })) } : b);
 /** Le profil a-t-il cet écran dans l'app ? (droits vivants, passés par l'appelant ; sans droits connus : non) */
 export const darf = (rechte, ansicht) => (Array.isArray(rechte) ? rechte.includes(ansicht) : rechte instanceof Set ? rechte.has(ansicht) : false);
+// `rechte: []` (Abläufe) : la ville a déjà lu les dossiers avec les droits du profil, rien de plus n'est lu.
 // La garde est ICI, avant la première lecture : un profil sans l'écran ne lit rien, quel que soit l'affichage qui appelle.
-const m = (id, name, haus, orte, ansicht, tut, lesen, befund, { quellen = [], ...extra } = {}) => Object.freeze({ id, name, haus, orte: Object.freeze(orte), ansicht, rechte: Object.freeze([ansicht]), tut, lesen: async (k) => { if (!(k && darf(k.rechte, ansicht))) throw Object.assign(new Error("kein Recht"), { art: "recht" }); return lesen(k); }, befund, quellen: Object.freeze(quellen.map((q) => [q, WORT[q]])), ...extra });
-// LOHN : `ansicht: null` — la ville n'y ouvre rien (« Lohnbuchhaltung bleibt außen, ohne Link ») ; le droit reste celui de l'écran.
+const m = (id, name, haus, orte, ansicht, tut, lesen, befund, { quellen = [], rechte = [ansicht], ...extra } = {}) => Object.freeze({ id, name, haus, orte: Object.freeze(orte), ansicht, rechte: Object.freeze(rechte), tut, lesen: async (k) => { if (!k || (rechte.length && !rechte.some((r) => darf(k.rechte, r)))) throw Object.assign(new Error("kein Recht"), { art: "recht" }); return lesen(k); }, befund: (d) => zahlenKurz(befund(d)), quellen: Object.freeze(quellen.map((q) => [q, WORT[q]])), ...extra });
+// LOHN : `ansicht: null` — la ville n'y ouvre rien (« Lohnbuchhaltung bleibt außen, ohne Link » : son bâtiment n'a pas d'intérieur, les deux rues sont au Bahnhof 6 « Freigegeben ») ; le droit reste celui de l'écran.
 
 /** L'ordre de lecture : Abläufe, LN & Projekte, Geld. */
 export const MODULE_LN_GELD = Object.freeze([
@@ -205,8 +211,8 @@ export const MODULE_LN_GELD = Object.freeze([
       return { offen: A.offeneLesebestaetigungen(w[0].anschlaege, w[0].lesungen, mitarbeiter.filter((x) => x && x.name), { istSakra, jetzt }), schichten: aushangVorSchicht({ ...w[0], mitarbeiter, data: { weeks: w[1] }, istSakra, jetzt }), aktiv: A.alleAnschlaege(w[0].anschlaege).filter((a) => A.istGueltig(a, jetzt)).length };
     }, anschlagBefund, { personen: true, quellen: ["anschlaege", "wochen", "stamm"] }),
 
-  m("ablaeufe", "Abläufe", "prof.teamleiter", ["mod.tagesberichte_team"], "tagesberichte_team", "Vergleicht jeden laufenden Ablauf mit seinem Modell: Verzug, übersprungene Schritte, wer aufhält.",
-    async ({ app, heute }) => { const q = (app && app._q) || {}; return q.dossiers && Array.isArray(q.dossiers.ketten) ? { dossiers: q.dossiers, verlauf: q.netzVerlauf || null, funktionProfil: FUNKTION_ABTEILUNG, heute } : null; }, ablaufBefund, { quellen: ["ablaeufe"] }),
+  m("ablaeufe", "Abläufe", "prof.teamleiter", ["mod.tagesberichte_team"], "mein_zwilling", "Vergleicht jeden laufenden Ablauf mit seinem Modell: Verzug, übersprungene Schritte, wer aufhält.",
+    async ({ app, heute }) => { const q = (app && app._q) || {}; return q.dossiers && Array.isArray(q.dossiers.ketten) ? { dossiers: q.dossiers, verlauf: q.netzVerlauf || null, funktionProfil: FUNKTION_ABTEILUNG, heute } : null; }, ablaufBefund, { ansicht: null, rechte: [], quellen: ["ablaeufe"] }),
   m("ketten", "Ketten", "prof.teamleiter", ["mod.ketten"], "koord", "Zeigt, bei welchem Schritt eine Kette steht und warum der nächste nicht startet.",
     async ({ basis }) => { const [ketten] = await alle(basis, ["ketten"]); const [{ KETTEN_DEFINITIONEN }, { SCHRITT_WORT }] = await Promise.all([import("../../../../../lib/ketten/repository.js"), import("../../../../ketten/wortlaut.js")]); return { ketten, definitionen: KETTEN_DEFINITIONEN, wort: (s) => SCHRITT_WORT[`kette.schritt.${s.code}`] || s.label || s.code }; }, kettenBefund, { quellen: ["ketten"] }),
   m("koordination", "Koordination", "prof.teamleiter", ["mod.koord"], "koord", "Schlägt eine Aufgabe zur Abnahme vor, sobald ihre Ursache verschwunden ist.", (k) => aufgabenLesen(k, true), koordAufgabenBefund, { quellen: ["koordination"] }),
@@ -224,17 +230,17 @@ export const MODULE_LN_GELD = Object.freeze([
       const w = await alle(basis, ["statistik", "wochen"]);
           const [{ kostenZuordnungListe }, { zuordnungBefund }] = await Promise.all([import("../../../../statistik/logic.js"), import("../../../../zwillingRegler/verhalten/geldZwilling.js")]);
       const baustellen = [...new Set(allEinsaetze({ weeks: w[1] }).map((e) => e.baustelle).filter(Boolean))];
-      return { rechne: zuordnungBefund, daten: { liste: kostenZuordnungListe({ kostenPositionen: w[0].alleKosten || [], decisions: w[0].zuordnungen || {}, einstellungen: w[0].einstellungen || null, baustellen }), heute } };
+      return { rechne: (d) => { const b = zuordnungBefund(d); return { ...b, zeilen: (b.zeilen || []).map((z) => ({ ...z, wer: String(z.wer || "").replace(/ \[[a-z_]+\]$/, "") })) }; }, daten: { liste: kostenZuordnungListe({ kostenPositionen: w[0].alleKosten || [], decisions: w[0].zuordnungen || {}, einstellungen: w[0].einstellungen || null, baustellen }), heute } };
     }, rechnen, { schwer: true, quellen: ["statistik", "wochen"] }),
   m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", ["mod.rentab", "mod.finanzen"], "rentab", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet.", statistik("rentab"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
-  m("defizit", "Defizite", "prof.statistiker", ["mod.defizit"], "defizit", "Nennt zu jedem Defizit das Glied der Kette, an dem es entsteht.", statistik("defizit"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
+  m("defizit", "Defizite", "prof.statistiker", ["mod.defizit"], "defizit", "Sagt zu jedem Defizit, an welcher Stelle der Kette es entsteht.", statistik("defizit"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("monat", "Monat", "prof.statistiker", ["mod.monat"], "monat", "Rechnet die Stunden des Monats bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "monat", heute }; }, periodeBefund, { quellen: ["wochen"] }),
   m("quartal", "Quartal", "prof.statistiker", ["mod.quartal"], "quartal", "Rechnet die Stunden des Quartals bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "quartal", heute }; }, periodeBefund, { quellen: ["wochen"] }),
   m("bilanz", "Bilanz", "prof.chefin", ["mod.bilanz"], "bilanz", "Zählt die Stunden, die durch eine rechtzeitige Entscheidung gehalten wurden.", bilanzLesen, rechnen, { schwer: true, quellen: ["bilanz", "wochen"] }),
-  m("lohn", "Lohn", "prof.lohn", ["mod.lohnmonat", "mod.lohnauto", "mod.lohn"], "lohnmonat", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person.",
+  m("lohn", "Lohn", "g6", ["mod.lohnmonat", "mod.lohnauto", "mod.lohn"], "lohnmonat", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person.",
     async (k) => { const p = await abschlussPunkte(k); return p && { ...p, auFehlt: auZahl(k.app) }; }, lohnBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
-  m("abschluss", "Monatsabschluss", "prof.lohn", ["mod.abschluss"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
+  m("abschluss", "Monatsabschluss", "g6", ["mod.abschluss"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
 ]);
 
 /** AU manquantes : le compte déjà agrégé par le serveur (zwilling_messung_q_au_3t) ; aucune demande de maladie n'est lue ici. */
