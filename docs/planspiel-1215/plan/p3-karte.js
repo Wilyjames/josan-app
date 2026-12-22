@@ -547,7 +547,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { if (!schnell1222() || !host) return neuZeichnen0(); if (!messCtx && svg) planBreite("", 1, 400); RECHTECK_1222 = host.getBoundingClientRect(); try { return neuZeichnen0(); } finally { RECHTECK_1222 = null; } }   // perf:planspiel_schnell_1222 : une lecture au début, au lieu d'un recalcul de la page entière après chaque écriture
+  // la ville couverte par un bâtiment ouvert : redessinée une fois, à sa fermeture (nachholen1222), jamais derrière lui
+  let OFFEN_1222 = false;
+  function nachholen1222() { if (OFFEN_1222) { OFFEN_1222 = false; PL.karte.neuZeichnen(); } }
+  function neuZeichnen() { if (!schnell1222() || !host) return neuZeichnen0(); if (verdeckt1222()) { OFFEN_1222 = true; return undefined; } if (!messCtx && svg) planBreite("", 1, 400); RECHTECK_1222 = host.getBoundingClientRect(); try { return neuZeichnen0(); } finally { RECHTECK_1222 = null; } }   // perf:planspiel_schnell_1222 : une lecture au début, au lieu d'un recalcul de la page entière après chaque écriture
   function neuZeichnen0() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
@@ -1106,7 +1109,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     wecken();
   }
 
-  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
+  PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, nachholen1222, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); if (PLAN_AN && !ziel) entzerren(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,

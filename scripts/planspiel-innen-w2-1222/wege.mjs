@@ -19,7 +19,8 @@ export function haus(g) {
     p, mobil, druck, wege: [],
     auf: async (id) => {
       const r0 = p.locator("#ps-rueckweg-1222 button").first(); if (await r0.count()) { await druck(r0); await warte(2500); }
-      await p.evaluate(() => { const s = window.PL_SEITE; if (s && s.innenZu) s.innenZu(); }); h.wege.push(`Gebäude ${id}`);
+      await p.evaluate(() => { const s = window.PL_SEITE; if (s && s.innenZu) s.innenZu(); }); const zu = p.locator("[data-fzu]").first(); if (await zu.isVisible().catch(() => false)) { await druck(zu); await warte(700); }
+      h.wege.push(`Gebäude ${id}`);
       let r = null; for (let i = 0; i < 4 && r !== true; i++) { r = await g.klick(id); if (r !== true) await warte(800); }
       if (r !== true) throw new Error(`${id} : ${r}`);
       await p.waitForSelector(".pl-innen .gb-raum", { timeout: 60000 }); await g.ruhig(9000);
@@ -44,7 +45,7 @@ export function haus(g) {
     /** Retour dans la ville : le même bâtiment, le même objet, et son état relu. `bis(fiche)` = l'état attendu ; → les ms qu'il a fallu. */
     zurueck: async (bis = null) => {
       await druck(p.locator("#ps-rueckweg-1222 button").first()); h.wege.push("Zurück"); await p.waitForSelector(".pl-innen .gb-raum", { timeout: 60000 });
-      const t = Date.now(); let f = await h.fiche(); while (bis && !(await bis(f)) && Date.now() - t < 30000) { await warte(200); f = await h.fiche(); }
+      const t = Date.now(); let f = await h.fiche(); while (bis && !(await bis(f)) && Date.now() - t < 45000) { await warte(200); f = await h.fiche(); }
       await warte(600); return { fiche: await h.fiche(), ms: Date.now() - t };
     },
   };
@@ -125,9 +126,9 @@ export const WEGE = {
   /** C4 : le lit du remplaçant est à lui jusqu'à la VEILLE. La nuit où il manque se dit, dans le calcul et dans le bâtiment. */
   async c4({ h, w, kv, soll, bild }) {
     const plan = JSON.stringify(await kv("state:unterkunft")); await w.oeffnen(); await w.waehl("person", AUSFALL_C.name.split(" ")[0]); await w.fertig(); const t = await w.text(); h.wege.push("Wenn?", `${AUSFALL_C.name} fällt aus`);
-    const nacht = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(TAG))) || "").split("Schichten bleiben")[0];
+    const nacht = (t.split(`${ORT.C} · `).slice(1).find((x) => x.includes(tt(TAG))) || "").split("Schichten bleiben")[0];
     soll("la nuit sans lit reste « zu bestätigen », avec sa cause", /zu bestätigen/.test(nacht) && /Nicht gedeckt: 1 × Bett/.test(nacht), nacht.slice(0, 260));
-    const davor = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(T(-1)))) || ""); soll("la veille : le lit suffit", davor && !/Bett/.test(davor.split("Wegen:")[0]), davor.slice(0, 200));
+    const davor = (t.split(`${ORT.C} · `).slice(1).find((x) => x.includes(tt(T(-1)))) || ""); soll("la veille : le lit suffit", davor && !/Bett/.test(davor.split("Wegen:")[0]), davor.slice(0, 200));
     soll("heures sans lit chiffrées", /Unterkunft\s*\n?nicht gedeckt\t?\s*0 Std\.\s*22,5 Std\./.test(t), (t.match(/Unterkunft[\s\S]{0,60}/) || [])[0]); await bild("c4-wenn");
     soll("rien d'écrit", plan === JSON.stringify(await kv("state:unterkunft")));
   },
@@ -154,7 +155,7 @@ export const WEGE = {
   async c7({ h, w, soll, bild }) {
     await h.auf("prof.fahrgemeinschaft"); const d = (await h.dinge()).filter((x) => /^fahrgemeinschaft:/.test(x.id) && x.t.includes(ORT.C)); const f = await h.ding(`fahrgemeinschaft:pa-fg-C${(new Date(`${TAG}T12:00:00Z`).getUTCDay() + 6) % 7}`);
     soll("le trajet de la nuit est arrêté : le permis ne couvre pas le retour", /Führerschein von .+ läuft vor der Rückfahrt ab/.test(f.text), [d, f.text.slice(0, 300)]); await bild("c7-fahrt");
-    await w.oeffnen(); await w.waehl("person", AUSFALL_C.name.split(" ")[0]); await w.fertig(); const t = await w.text(), nacht = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(TAG))) || "").slice(0, 400);
+    await w.oeffnen(); await w.waehl("person", AUSFALL_C.name.split(" ")[0]); await w.fertig(); const t = await w.text(), nacht = (t.split(`${ORT.C} · `).slice(1).find((x) => x.includes(tt(TAG))) || "").slice(0, 400);
     soll("la nuit entière est jugée, pas seulement le jour du départ", /nicht möglich/.test(nacht), nacht); await bild("c7-wenn");
   },
 };

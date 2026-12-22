@@ -21,6 +21,8 @@ pendant que la ville l'attendait déjà.
   navigateur ne recalcule plus la page entre deux points. Aucun bâtiment ni détail retiré.
 * Un bâtiment ouvert couvre toute la ville : le décor (points, anneau) ne tourne plus derrière lui et reprend à la sortie (`takt`,
   `verdeckt1222` ; `innenZu` de p6-seite.js). Mesuré dans l'app montée : il prenait environ la moitié du temps d'ouverture.
+* De même, la ville couverte n'est plus redessinée derrière le bâtiment (`neuZeichnen`) : une seule fois, à sa fermeture
+  (`nachholen1222`). Au retour d'un écran de l'app, elle l'était trois fois avant que l'objet montre son nouvel état.
 * Avec `fix:planspiel_quellen_halten_1222` : la tenue des sources reste autour de ces lectures.
 * Les autres écrans qui appellent `leitstandLesen` (Leitstand, Lage) ne passent pas `vorziehen` : rien n'y change.
 
