@@ -1,35 +1,31 @@
+// K3 · AU-5.9 / AU-5.10 : l'inventaire de K3 contre le code du jour (écrans, dossiers, sources).
+import fs from "node:fs";
 import { describe, it, expect } from "vitest";
-import { inventarZeilen, abgleich, ETAPPEN } from "../../ville-module/inventar.js";
-import { ANGABEN_K3 } from "../inventar.js";
-import { MODULE_K3 } from "../module.js";
+import { inventar, HERKUNFT } from "../inventar.js";
 import { QUELLEN } from "../../ville-module/quellen.js";
-import { MODULE as KONZEPT } from "../../profile/module.js";
-import { HANDGRIFFE } from "../../hand/katalog.js";
-import { EREIGNIS } from "../../simkern/_vertrag.js";
-import { ALLE_PROFILE, ansichtenVon } from "../../../../../../lib/roles.js";
+import { MODULE } from "../../profile/module.js";
+import { MODUL_KARTE } from "../../../../../zwillingRegler/etape5/modulKarte.js";
+import Z from "../../../../lesen/innen/zuordnung.gen.json";
 
-const Z = inventarZeilen(MODULE_K3, ANGABEN_K3, { profile: ALLE_PROFILE, ansichtenVon });
-
-describe("inventaire commun, part de K3 (AU-5.9, AU-5.10)", () => {
-  it("16 lignes, identifiants uniques, aucun champ vide", () => {
-    expect(Z).toHaveLength(16); expect(new Set(Z.map((z) => z.id)).size).toBe(16); expect(Object.keys(ANGABEN_K3).sort()).toEqual(Z.map((z) => z.id).sort());
-    for (const z of Z) { expect(z.objekt, z.id).toBeTruthy(); expect(ETAPPEN[z.etappe], z.id).toBeTruthy(); expect(z.quelle.length, z.id).toBeGreaterThan(0); expect(z.profile.length, z.id).toBeGreaterThan(0); expect(z.rueckweg.ort, z.id).toBeTruthy(); }
+const innen = (id) => !!Z.elemente[id] && !Z.elemente[id].keinInneres, L = inventar(innen);
+describe("inventaire de K3", () => {
+  it("16 rues, un identifiant chacune, un objet, une station ou toutes ; aucune n'écrit", () => {
+    expect(L).toHaveLength(16); expect(new Set(L.map((x) => x.id)).size).toBe(16);
+    for (const x of L) { expect(x.objekt, x.id).toBeTruthy(); expect(x.etappe === null || /^g[1-7]$/.test(x.etappe), x.id).toBe(true); expect(innen(x.haus), x.id).toBe(true); expect(x.kann.schreiben).toBe(false); expect(x.sichtbar.length, x.id).toBeGreaterThan(0); }
+    expect(L.filter((x) => !x.kann.oeffnen).map((x) => x.id)).toEqual(["vm.notifications"]);   // la cloche, en haut de l'app
   });
-  it("chaque source, geste et événement nommé existe dans le code du jour", () => {
-    const arten = HANDGRIFFE.map((h) => h.art);
-    for (const z of Z) {
-      for (const s of z.quelle) expect(QUELLEN[s.schluessel], `${z.id} ${s.schluessel}`).toBeTruthy();
-      for (const g of z.koennen.gesten) expect(arten, z.id).toContain(g);
-      for (const e of z.koennen.simulation) expect(EREIGNIS[e], `${z.id} ${e}`).toBeTruthy();
-    }
+  it("chaque écran nommé existe ; ceux de Ressourcen et de Verwaltung ont tous une rue, sauf la Vorsorge (santé)", () => {
+    for (const x of L) for (const o of [...x.orte, ...x.nurFiche].filter((y) => /^mod\./.test(y))) expect(MODUL_KARTE, x.id).toHaveProperty(o.slice(4));
+    const orte = new Set(L.flatMap((x) => [...x.orte, ...x.nurFiche]));
+    const ohne = Object.entries(MODUL_KARTE).filter(([v, m]) => ["Ressourcen", "Verwaltung & Konformität"].includes(m.bereich) && !orte.has(`mod.${v}`)).map(([v]) => v);
+    expect(ohne).toEqual(["medizinisch"]);
   });
-  it("rapprochement nominal : les 73 du concept, nos trois quartiers et la Diagnose ; aucun sans rue", () => {
-    expect(KONZEPT).toHaveLength(73);
-    const unser = KONZEPT.filter((m) => ["ressourcen", "konformitaet", "kommunikation"].includes(m.domaene) || m.id === "diagnose"), a = abgleich(Z, unser);
-    expect(unser).toHaveLength(23); expect(a.doppelt).toEqual([]); expect(a.fremd).toEqual([]); expect(a.ohne).toEqual([]);
+  it("les 23 dossiers du concept : chacun dans une rue, une seule fois", () => {
+    const unser = MODULE.filter((x) => ["ressourcen", "konformitaet", "kommunikation"].includes(x.domaene) || x.id === "diagnose").map((x) => x.id);
+    expect(unser).toHaveLength(23); expect(L.flatMap((x) => x.ordner).sort()).toEqual([...unser].sort());
   });
-  it("sans écran à ouvrir : les Mitteilungen seulement ; sans indication, null et non une valeur", () => {
-    expect(Z.filter((z) => !z.koennen.modulOeffnen).map((z) => z.id)).toEqual(["notifications"]);
-    expect(inventarZeilen([MODULE_K3[0]])[0]).toMatchObject({ objekt: null, etappe: null, profile: [], koennen: { gesten: null, simulation: null } });
+  it("chaque source lue existe, et son origine aussi", () => {
+    for (const x of L) for (const q of x.quellen) { expect(QUELLEN[q.id], `${x.id} ${q.id}`).toBeTruthy(); expect(q.herkunft, `${x.id} ${q.id}`).toBeTruthy(); }
+    for (const h of Object.values(HERKUNFT)) if (h.endsWith(".js")) expect(fs.existsSync(`src/${h}`), h).toBe(true);
   });
 });

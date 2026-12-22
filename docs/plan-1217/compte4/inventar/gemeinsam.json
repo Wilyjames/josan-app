@@ -1,0 +1,5658 @@
+{
+ "pruefung": [
+  {
+   "was": "Écrans de l'app",
+   "gezaehlt": 72,
+   "erwartet": 72,
+   "stimmt": true
+  },
+  {
+   "was": "Dossiers du concept",
+   "gezaehlt": 73,
+   "erwartet": 73,
+   "stimmt": true
+  },
+  {
+   "was": "dont avec des lignes",
+   "gezaehlt": 58,
+   "erwartet": 58,
+   "stimmt": true
+  },
+  {
+   "was": "dont techniques",
+   "gezaehlt": 15,
+   "erwartet": 15,
+   "stimmt": true
+  },
+  {
+   "was": "Profils",
+   "gezaehlt": 15,
+   "erwartet": 15,
+   "stimmt": true
+  },
+  {
+   "was": "Fonctions",
+   "gezaehlt": 17,
+   "erwartet": 17,
+   "stimmt": true
+  },
+  {
+   "was": "Chaînes",
+   "gezaehlt": 10,
+   "erwartet": 10,
+   "stimmt": true
+  },
+  {
+   "was": "Lignes du catalogue",
+   "gezaehlt": 1535,
+   "erwartet": 1535,
+   "stimmt": true
+  },
+  {
+   "was": "Lignes du catalogue, chaque identifiant une fois",
+   "gezaehlt": 1535,
+   "erwartet": 1535,
+   "stimmt": true
+  },
+  {
+   "was": "Règles",
+   "gezaehlt": 11,
+   "erwartet": 11,
+   "stimmt": true
+  },
+  {
+   "was": "Anciens mécanismes (à part)",
+   "gezaehlt": 4,
+   "erwartet": 4,
+   "stimmt": true
+  }
+ ],
+ "strassen": [
+  {
+   "id": "vm.einsatzsteuerung",
+   "name": "Einsatzsteuerung und Wochenplan",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "g2",
+    "mod.plan"
+   ],
+   "nurFiche": [],
+   "etappe": "g2",
+   "objekt": "Schicht",
+   "ordner": [
+    "einsatzsteuerung",
+    "wochenplan",
+    "autopilotPlanung"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "antraege",
+     "wort": "Anträge",
+     "herkunft": "state:antraege"
+    },
+    {
+     "id": "conf",
+     "wort": "Bestätigungen",
+     "herkunft": "state:conf"
+    },
+    {
+     "id": "conf2",
+     "wort": "Antworten der Mitarbeiter",
+     "herkunft": "state:conf2"
+    },
+    {
+     "id": "erinner",
+     "wort": "Erinnerungen",
+     "herkunft": "state:erinner"
+    },
+    {
+     "id": "wa",
+     "wort": "Planversand",
+     "herkunft": "state:wa"
+    },
+    {
+     "id": "qualis",
+     "wort": "Qualifikationen",
+     "herkunft": "state:qualis"
+    },
+    {
+     "id": "verf",
+     "wort": "Verfügbarkeit",
+     "herkunft": "state:verf"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "freigaben",
+     "wort": "Freigaben",
+     "herkunft": "modules/verwaltung/repository.js"
+    },
+    {
+     "id": "ln",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    },
+    {
+     "id": "fahrgemeinschaften",
+     "wort": "Fahrgemeinschaften",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    },
+    {
+     "id": "unterkuenfte",
+     "wort": "Unterkünfte",
+     "herkunft": "modules/unterkunft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "plan",
+   "sichtbar": [
+    "plan"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.bestaetigung",
+   "name": "Bestätigung",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "g3",
+    "mod.unbest",
+    "mod.bestaetigungen"
+   ],
+   "nurFiche": [],
+   "etappe": "g3",
+   "objekt": "Schicht einer Person",
+   "ordner": [
+    "bestaetigung"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "conf",
+     "wort": "Bestätigungen",
+     "herkunft": "state:conf"
+    },
+    {
+     "id": "conf2",
+     "wort": "Antworten der Mitarbeiter",
+     "herkunft": "state:conf2"
+    },
+    {
+     "id": "wa",
+     "wort": "Planversand",
+     "herkunft": "state:wa"
+    },
+    {
+     "id": "erinner",
+     "wort": "Erinnerungen",
+     "herkunft": "state:erinner"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "unbest",
+   "sichtbar": [
+    "unbest",
+    "bestaetigungen"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.durchfuehrung",
+   "name": "Durchführung",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "g4",
+    "mod.durchfuehrung"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Schicht einer Person",
+   "ordner": [
+    "durchfuehrung"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "durchfuehrung",
+     "wort": "Durchführung",
+     "herkunft": "state:durchfuehrung"
+    },
+    {
+     "id": "ist",
+     "wort": "Ist-Zeiten",
+     "herkunft": "state:ist"
+    },
+    {
+     "id": "anwesen",
+     "wort": "Präsenz",
+     "herkunft": "state:anwesen"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "durchfuehrung",
+   "sichtbar": [
+    "durchfuehrung"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.zeitbefund",
+   "name": "Zeitbefund",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "g6",
+    "mod.durchfuehrung"
+   ],
+   "nurFiche": [],
+   "etappe": "g6",
+   "objekt": "Schicht einer Person",
+   "ordner": [
+    "zeitbefund"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "durchfuehrung",
+     "wort": "Durchführung",
+     "herkunft": "state:durchfuehrung"
+    },
+    {
+     "id": "ist",
+     "wort": "Ist-Zeiten",
+     "herkunft": "state:ist"
+    },
+    {
+     "id": "anwesen",
+     "wort": "Präsenz",
+     "herkunft": "state:anwesen"
+    },
+    {
+     "id": "conf2",
+     "wort": "Antworten der Mitarbeiter",
+     "herkunft": "state:conf2"
+    },
+    {
+     "id": "antraege",
+     "wort": "Anträge",
+     "herkunft": "state:antraege"
+    },
+    {
+     "id": "sonstige",
+     "wort": "Tausch, Vorschuss, Check-in",
+     "herkunft": "state:sonstige_antraege"
+    },
+    {
+     "id": "ln",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "durchfuehrung",
+   "sichtbar": [
+    "durchfuehrung"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.zeitMeldung",
+   "name": "Zeitmeldung",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "g6",
+    "mod.antr"
+   ],
+   "nurFiche": [],
+   "etappe": "g6",
+   "objekt": "gemeldete Zeit",
+   "ordner": [
+    "zeitMeldung"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "antraege",
+     "wort": "Anträge",
+     "herkunft": "state:antraege"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "antr",
+   "sichtbar": [
+    "antr"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.abwesenheit",
+   "name": "Abwesenheit",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "bed.person_regel",
+    "mod.abwesenheiten",
+    "mod.urlaubverw"
+   ],
+   "nurFiche": [],
+   "etappe": "g2",
+   "objekt": "Abwesenheit",
+   "ordner": [
+    "abwesenheit"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "antraege",
+     "wort": "Anträge",
+     "herkunft": "state:antraege"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "freigaben",
+     "wort": "Freigaben",
+     "herkunft": "modules/verwaltung/repository.js"
+    },
+    {
+     "id": "ln",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    },
+    {
+     "id": "fahrgemeinschaften",
+     "wort": "Fahrgemeinschaften",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    },
+    {
+     "id": "unterkuenfte",
+     "wort": "Unterkünfte",
+     "herkunft": "modules/unterkunft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "abwesenheiten",
+   "sichtbar": [
+    "abwesenheiten",
+    "urlaubverw"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.antraege",
+   "name": "Anträge: Tausch und Vorschuss",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "mod.antr"
+   ],
+   "nurFiche": [],
+   "etappe": "g2",
+   "objekt": "Tausch oder Vorschuss",
+   "ordner": [
+    "antraege"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "sonstige",
+     "wort": "Tausch, Vorschuss, Check-in",
+     "herkunft": "state:sonstige_antraege"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "antr",
+   "sichtbar": [
+    "antr"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.dispoteam",
+   "name": "Dispo-Team und Nachrichten",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "ort.kanal",
+    "mod.msgs"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Nachricht",
+   "ordner": [
+    "dispoteam"
+   ],
+   "quellen": [
+    {
+     "id": "msgs",
+     "wort": "Nachrichten",
+     "herkunft": "state:msgs"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "msgs",
+   "sichtbar": [
+    "msgs"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_heute",
+   "name": "Heute und Mein Zwilling",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "mod.unbest"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Tag einer Person",
+   "ordner": [
+    "ma",
+    "maHeute",
+    "maDesign2",
+    "zwillingMa",
+    "ma-design",
+    "maTabbar",
+    "ma-suche"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "conf",
+     "wort": "Bestätigungen",
+     "herkunft": "state:conf"
+    },
+    {
+     "id": "conf2",
+     "wort": "Antworten der Mitarbeiter",
+     "herkunft": "state:conf2"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "fahrgemeinschaften",
+     "wort": "Fahrgemeinschaften",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    },
+    {
+     "id": "anforderungen",
+     "wort": "Anforderungen",
+     "herkunft": "modules/anforderungen/anforderungen.js"
+    },
+    {
+     "id": "anschlaege",
+     "wort": "Aushänge",
+     "herkunft": "modules/anschlaege/repository.js"
+    },
+    {
+     "id": "lesungen",
+     "wort": "Lesebestätigungen",
+     "herkunft": "modules/anschlaege/repository.js"
+    },
+    {
+     "id": "unterweisungenOffen",
+     "wort": "Unterweisungen im Team",
+     "herkunft": "modules/chat/gruppen.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "unbest",
+   "sichtbar": [
+    "unbest"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_einreichen",
+   "name": "Einreichen: Abwesenheit, Urlaub, Zeit",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "mod.antr"
+   ],
+   "nurFiche": [],
+   "etappe": "g2",
+   "objekt": "Einreichung",
+   "ordner": [
+    "ma-einreichen"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "antraege",
+     "wort": "Anträge",
+     "herkunft": "state:antraege"
+    },
+    {
+     "id": "sonstige",
+     "wort": "Tausch, Vorschuss, Check-in",
+     "herkunft": "state:sonstige_antraege"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "antr",
+   "sichtbar": [
+    "antr"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_profil",
+   "name": "Profil und Nachweise",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "bed.person_regel",
+    "mod.dokumente",
+    "mod.stamm"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Nachweis einer Person",
+   "ordner": [
+    "ma-profil"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "dokumente",
+   "sichtbar": [
+    "dokumente",
+    "stamm"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_kraftstoff",
+   "name": "Kraftstoff-Anfrage",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "bed.kraftstoff",
+    "mod.fuel"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Tankanfrage",
+   "ordner": [
+    "maB3"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "kraftstoff",
+     "wort": "Kraftstoff-Anfragen",
+     "herkunft": "modules/kraftstoff/repository.js"
+    },
+    {
+     "id": "fahrzeuge",
+     "wort": "Fahrzeuge",
+     "herkunft": "modules/kraftstoff/repository.js"
+    },
+    {
+     "id": "distanzen",
+     "wort": "Entfernungen",
+     "herkunft": "modules/einsatzsteuerung/repository.js"
+    },
+    {
+     "id": "verbrauchRegeln",
+     "wort": "Regeln Kraftstoff",
+     "herkunft": "modules/kraftstoff/repository.js"
+    },
+    {
+     "id": "unterkuenfte",
+     "wort": "Unterkünfte",
+     "herkunft": "modules/unterkunft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "fuel",
+   "sichtbar": [
+    "fuel"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "kraftstoff",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_fahrgemeinschaft",
+   "name": "Fahrgemeinschaft aus Sicht der Mitfahrer",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "bed.fahrt",
+    "mod.fahrgemeinschaft"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Fahrt",
+   "ordner": [],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "fahrgemeinschaften",
+     "wort": "Fahrgemeinschaften",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    },
+    {
+     "id": "fgVorschlaege",
+     "wort": "Fahrgemeinschaft-Vorschläge",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "fahrgemeinschaft",
+   "sichtbar": [
+    "fahrgemeinschaft"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "fuhrpark",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ma_lesen",
+   "name": "Checkliste, Unterweisung, Aushang",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "bed.einweisung",
+    "mod.unbest",
+    "mod.schulungen"
+   ],
+   "nurFiche": [],
+   "etappe": "g3",
+   "objekt": "Checkliste, Unterweisung, Aushang",
+   "ordner": [
+    "maTeamB1",
+    "maTeamB2",
+    "mitteilungen"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "anforderungen",
+     "wort": "Anforderungen",
+     "herkunft": "modules/anforderungen/anforderungen.js"
+    },
+    {
+     "id": "anschlaege",
+     "wort": "Aushänge",
+     "herkunft": "modules/anschlaege/repository.js"
+    },
+    {
+     "id": "lesungen",
+     "wort": "Lesebestätigungen",
+     "herkunft": "modules/anschlaege/repository.js"
+    },
+    {
+     "id": "unterweisungenOffen",
+     "wort": "Unterweisungen im Team",
+     "herkunft": "modules/chat/gruppen.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "unbest",
+   "sichtbar": [
+    "unbest",
+    "schulungen"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.anforderungen",
+   "name": "Anforderungen",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.mitarbeiter",
+   "orte": [
+    "mod.msgs"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Anforderung",
+   "ordner": [
+    "anforderungen"
+   ],
+   "quellen": [
+    {
+     "id": "anforderungen",
+     "wort": "Anforderungen",
+     "herkunft": "modules/anforderungen/anforderungen.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "msgs",
+   "sichtbar": [
+    "msgs"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.arbeitsunfall",
+   "name": "Arbeitsunfall",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.chefin",
+   "orte": [
+    "mod.gfcockpit"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Unfallmeldung",
+   "ordner": [
+    "arbeitsunfall"
+   ],
+   "quellen": [
+    {
+     "id": "unfaelle",
+     "wort": "Unfallmeldungen",
+     "herkunft": "lib/verlauf.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "gfcockpit",
+   "sichtbar": [
+    "gfcockpit"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "nurProfile": [
+    "chefin",
+    "master"
+   ],
+   "profile": [
+    "master",
+    "chefin"
+   ]
+  },
+  {
+   "id": "vm.bautagebuch",
+   "name": "Bautagebuch",
+   "paket": "K1",
+   "schalter": "planspiel:ville_module_planung_1222",
+   "haus": "prof.projektmanager",
+   "orte": [
+    "g4",
+    "mod.dokumentation",
+    "mod.projekte"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Eintrag im Bautagebuch",
+   "ordner": [
+    "bautagebuch"
+   ],
+   "quellen": [
+    {
+     "id": "bautagebuch",
+     "wort": "Bautagebuch",
+     "herkunft": "modules/bautagebuch/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "dokumentation",
+   "sichtbar": [
+    "dokumentation",
+    "projekte"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ln",
+   "name": "Leistungsnachweise",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.lnb",
+   "orte": [
+    "mod.ln"
+   ],
+   "nurFiche": [],
+   "etappe": "g5",
+   "objekt": "Leistungsnachweis",
+   "ordner": [
+    "ln"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "lnState",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    },
+    {
+     "id": "dokumente",
+     "wort": "Dokumente",
+     "herkunft": "lib/dokument/listenLeser.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "ln",
+   "sichtbar": [
+    "ln"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.postfach",
+   "name": "LN-Postfach",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.lnb",
+   "orte": [
+    "mod.postfach"
+   ],
+   "nurFiche": [],
+   "etappe": "g5",
+   "objekt": "erwarteter Leistungsnachweis",
+   "ordner": [
+    "postfachDomaenen",
+    "ln"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "lnState",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    },
+    {
+     "id": "dokumente",
+     "wort": "Dokumente",
+     "herkunft": "lib/dokument/listenLeser.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "postfach",
+   "sichtbar": [
+    "postfach"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.projekte",
+   "name": "Projekte",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.projektmanager",
+   "orte": [
+    "mod.projekte"
+   ],
+   "nurFiche": [],
+   "etappe": "g1",
+   "objekt": "Projekt (LV-Hülle)",
+   "ordner": [
+    "projekte"
+   ],
+   "quellen": [
+    {
+     "id": "projekte",
+     "wort": "Projekte",
+     "herkunft": "modules/projekte/repository.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "projekte",
+   "sichtbar": [
+    "projekte"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.projektierung",
+   "name": "Projektierung",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.projektmanager",
+   "orte": [
+    "mod.projekte"
+   ],
+   "nurFiche": [],
+   "etappe": "g2",
+   "objekt": "Sicherungsplan",
+   "ordner": [
+    "projektierung"
+   ],
+   "quellen": [
+    {
+     "id": "projektierung",
+     "wort": "Sicherungspläne",
+     "herkunft": "modules/projektierung/repository.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "projekte",
+   "sichtbar": [
+    "projekte"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.anschlaege",
+   "name": "Anschläge",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.einsatzleiter",
+   "orte": [
+    "mod.plan"
+   ],
+   "nurFiche": [],
+   "etappe": "g3",
+   "objekt": "Anschlag je Schicht",
+   "ordner": [
+    "anschlaege"
+   ],
+   "quellen": [
+    {
+     "id": "anschlaege",
+     "wort": "Anschläge",
+     "herkunft": "modules/anschlaege/repository.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "plan",
+   "sichtbar": [
+    "plan"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.ablaeufe",
+   "name": "Abläufe",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.teamleiter",
+   "orte": [
+    "mod.tagesberichte_team"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "laufender Ablauf",
+   "ordner": [
+    "tagesbericht"
+   ],
+   "quellen": [
+    {
+     "id": "ablaeufe",
+     "wort": "Abläufe",
+     "herkunft": "app._q.dossiers (von der Stadt schon gelesen)"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": null,
+   "sichtbar": "wer die Stadt sieht",
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": false,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": null
+  },
+  {
+   "id": "vm.ketten",
+   "name": "Ketten",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.teamleiter",
+   "orte": [
+    "mod.koord"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Kette",
+   "ordner": [
+    "ketten"
+   ],
+   "quellen": [
+    {
+     "id": "ketten",
+     "wort": "Ketten",
+     "herkunft": "lib/ketten/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "koord",
+   "sichtbar": [
+    "koord"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.koordination",
+   "name": "Koordination",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.teamleiter",
+   "orte": [
+    "mod.koord"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Abweichung und Aufgabe",
+   "ordner": [
+    "koordination"
+   ],
+   "quellen": [
+    {
+     "id": "koordination",
+     "wort": "Aufgaben",
+     "herkunft": "modules/koordination/repository.js"
+    }
+   ],
+   "liestAuch": [
+    "abweichungen"
+   ],
+   "rueckweg": "koord",
+   "sichtbar": [
+    "koord"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.aufgaben",
+   "name": "Aufgaben",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.teamleiter",
+   "orte": [
+    "mod.todosall",
+    "mod.todos"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Aufgabe",
+   "ordner": [
+    "todo"
+   ],
+   "quellen": [
+    {
+     "id": "koordination",
+     "wort": "Aufgaben",
+     "herkunft": "modules/koordination/repository.js"
+    }
+   ],
+   "liestAuch": [
+    "abweichungen"
+   ],
+   "rueckweg": "todos",
+   "sichtbar": [
+    "todos"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.tagesbericht",
+   "name": "Tagesbericht",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.teamleiter",
+   "orte": [
+    "mod.berichte"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Arbeitstag",
+   "ordner": [
+    "tagesbericht"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "lnState",
+     "wort": "Leistungsnachweise",
+     "herkunft": "state:ln"
+    }
+   ],
+   "liestAuch": [
+    "istMagazine"
+   ],
+   "rueckweg": "berichte",
+   "sichtbar": [
+    "berichte"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.kraftstoff",
+   "name": "Kraftstoff",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.kraftstoff",
+   "orte": [
+    "mod.fuel"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Tankanfrage",
+   "ordner": [
+    "kraftstoff"
+   ],
+   "quellen": [
+    {
+     "id": "kraftstoff",
+     "wort": "Tankanfragen",
+     "herkunft": "modules/kraftstoff/repository.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "fuel",
+   "sichtbar": [
+    "fuel"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "kraftstoff",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.zuordnung",
+   "name": "Kosten-Zuordnung",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [],
+   "nurFiche": [
+    "mod.statzuord"
+   ],
+   "etappe": "g7",
+   "objekt": "Kostenposition",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "statistik",
+     "wort": "Kosten",
+     "herkunft": "modules/statistik/hooks.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "statzuord",
+   "sichtbar": [
+    "statzuord"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "statistiker",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.kosten",
+   "name": "Kosten je Baustelle",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [],
+   "nurFiche": [
+    "mod.statkosten",
+    "mod.kosten"
+   ],
+   "etappe": "g7",
+   "objekt": "Baustelle",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "statistik",
+     "wort": "Kosten",
+     "herkunft": "modules/statistik/hooks.js"
+    },
+    {
+     "id": "geld",
+     "wort": "Rechnungen",
+     "herkunft": "lib/geld.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [
+    "ist"
+   ],
+   "rueckweg": "statkosten",
+   "sichtbar": [
+    "statkosten"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "statistiker",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.wirtschaft",
+   "name": "Wirtschaftlichkeit",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [
+    "mod.finanzen"
+   ],
+   "nurFiche": [
+    "mod.rentab"
+   ],
+   "etappe": "g7",
+   "objekt": "Baustelle",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "statistik",
+     "wort": "Kosten",
+     "herkunft": "modules/statistik/hooks.js"
+    },
+    {
+     "id": "geld",
+     "wort": "Rechnungen",
+     "herkunft": "lib/geld.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [
+    "ist"
+   ],
+   "rueckweg": "rentab",
+   "sichtbar": [
+    "rentab"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.defizit",
+   "name": "Defizite",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [],
+   "nurFiche": [
+    "mod.defizit"
+   ],
+   "etappe": "g7",
+   "objekt": "Baustelle",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "statistik",
+     "wort": "Kosten",
+     "herkunft": "modules/statistik/hooks.js"
+    },
+    {
+     "id": "geld",
+     "wort": "Rechnungen",
+     "herkunft": "lib/geld.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    },
+    {
+     "id": "stamm",
+     "wort": "Stammdaten",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [
+    "ist"
+   ],
+   "rueckweg": "defizit",
+   "sichtbar": [
+    "defizit"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "statistiker",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.monat",
+   "name": "Monat",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [
+    "mod.monat"
+   ],
+   "nurFiche": [],
+   "etappe": "g7",
+   "objekt": "Monat",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "monat",
+   "sichtbar": [
+    "monat"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.quartal",
+   "name": "Quartal",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.statistiker",
+   "orte": [
+    "mod.quartal"
+   ],
+   "nurFiche": [],
+   "etappe": "g7",
+   "objekt": "Quartal",
+   "ordner": [
+    "statistik"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "quartal",
+   "sichtbar": [
+    "quartal"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.bilanz",
+   "name": "Bilanz",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "prof.chefin",
+   "orte": [
+    "mod.bilanz"
+   ],
+   "nurFiche": [],
+   "etappe": "g7",
+   "objekt": "Woche",
+   "ordner": [
+    "smart"
+   ],
+   "quellen": [
+    {
+     "id": "bilanz",
+     "wort": "Wochenbilder",
+     "herkunft": "modules/smart/bilanzRepository.js"
+    },
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "bilanz",
+   "sichtbar": [
+    "bilanz"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.lohn",
+   "name": "Lohn",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "g6",
+   "orte": [],
+   "nurFiche": [
+    "mod.lohnmonat",
+    "mod.lohnauto",
+    "mod.lohn",
+    "mod.loehne"
+   ],
+   "etappe": "g6",
+   "objekt": "Abrechnungsmonat",
+   "ordner": [
+    "lohn"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [
+    "stamm",
+    "lnState",
+    "dokumente",
+    "bestaetigung",
+    "ist",
+    "abschluss",
+    "kraftstoff",
+    "statistik"
+   ],
+   "rueckweg": null,
+   "sichtbar": [
+    "lohnmonat"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": false,
+    "schreiben": false
+   },
+   "nurFortschritt": true,
+   "profile": [
+    "master",
+    "chefin",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.abschluss",
+   "name": "Monatsabschluss",
+   "paket": "K2",
+   "schalter": "planspiel:ville_module_ln_geld_1222",
+   "haus": "g6",
+   "orte": [],
+   "nurFiche": [
+    "mod.lohnmonat"
+   ],
+   "etappe": "g6",
+   "objekt": "Abrechnungsmonat",
+   "ordner": [
+    "abschluss",
+    "lohn"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "data/repositories/planung.js"
+    }
+   ],
+   "liestAuch": [
+    "stamm",
+    "lnState",
+    "dokumente",
+    "bestaetigung",
+    "ist",
+    "abschluss",
+    "kraftstoff",
+    "statistik"
+   ],
+   "rueckweg": null,
+   "sichtbar": [
+    "lohnmonat"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": false,
+    "schreiben": false
+   },
+   "nurFortschritt": true,
+   "profile": [
+    "master",
+    "chefin",
+    "lohn",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.fuhrpark",
+   "name": "Fuhrpark",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.fuhrpark",
+   "orte": [
+    "bed.fahrzeug",
+    "mod.fzliste",
+    "mod.fzzuord",
+    "mod.fzprotokoll",
+    "mod.fzpostfach",
+    "mod.fzadac",
+    "mod.fzwartung",
+    "mod.fzereignis",
+    "mod.fzfahrten",
+    "mod.fzversicherung",
+    "mod.fzkosten"
+   ],
+   "nurFiche": [
+    "mod.fzfuehrerschein"
+   ],
+   "etappe": "g4",
+   "objekt": "Fahrer und Fahrzeug einer Schicht",
+   "ordner": [
+    "fuhrpark"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "fuhrpark",
+     "wort": "Fahrzeuge",
+     "herkunft": "modules/fuhrpark/repository.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "fzliste",
+   "sichtbar": [
+    "fzliste"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.fahrgemeinschaft",
+   "name": "Fahrgemeinschaft",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.fahrgemeinschaft",
+   "orte": [
+    "bed.fahrt",
+    "mod.fahrgemeinschaft"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Fahrgemeinschaft",
+   "ordner": [
+    "fahrgemeinschaft"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "fahrgemeinschaften",
+     "wort": "Gruppen",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    },
+    {
+     "id": "fgVorschlaege",
+     "wort": "Vorschläge",
+     "herkunft": "modules/fahrgemeinschaft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "fahrgemeinschaft",
+   "sichtbar": [
+    "fahrgemeinschaft"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "fuhrpark",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.material",
+   "name": "Material",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.material",
+   "orte": [
+    "bed.material",
+    "mod.material",
+    "mod.matverfolgung"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Artikel oder Rückgabe",
+   "ordner": [
+    "material"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "material",
+     "wort": "Lager",
+     "herkunft": "modules/material/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "material",
+   "sichtbar": [
+    "material"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.unterkunft",
+   "name": "Unterkunft",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.unterkunft",
+   "orte": [
+    "bed.unterkunft",
+    "mod.unterkunft"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Buchung",
+   "ordner": [
+    "unterkunft"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "unterkuenfte",
+     "wort": "Unterkünfte",
+     "herkunft": "modules/unterkunft/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "unterkunft",
+   "sichtbar": [
+    "unterkunft"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.stammdaten",
+   "name": "Stammdaten, Nachweise und Pflichten",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.verwaltung",
+   "orte": [
+    "bed.person_regel",
+    "mod.stamm",
+    "mod.dokumente",
+    "mod.schulungen",
+    "mod.psakleidung"
+   ],
+   "nurFiche": [],
+   "etappe": "g4",
+   "objekt": "Nachweis oder Unterweisung einer Person",
+   "ordner": [
+    "verwaltung",
+    "stammdaten",
+    "pflichten"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "qualis",
+     "wort": "Qualifikationen",
+     "herkunft": "state:qualis"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "stamm",
+   "sichtbar": [
+    "stamm",
+    "dokumente"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.datencenter",
+   "name": "Datencenter und Dateien",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.verwaltung",
+   "orte": [
+    "mod.datencenter"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Dokument",
+   "ordner": [
+    "dateien",
+    "datencenter"
+   ],
+   "quellen": [
+    {
+     "id": "dokumente",
+     "wort": "Dokumente",
+     "herkunft": "modules/datencenter/repository.js"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "anfragen",
+     "wort": "Offene Anfragen",
+     "herkunft": "modules/notifications/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "datencenter",
+   "sichtbar": [
+    "datencenter"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.dokumentation",
+   "name": "Dokumentation",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.verwaltung",
+   "orte": [
+    "mod.dokumentation"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Archivierte Dokumentation",
+   "ordner": [
+    "dokumentation"
+   ],
+   "quellen": [
+    {
+     "id": "archiv",
+     "wort": "Archiv deiner Abteilungen",
+     "herkunft": "modules/dokumentation/repository.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "fuhrpark",
+     "wort": "Fahrzeuge",
+     "herkunft": "modules/fuhrpark/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "dokumentation",
+   "sichtbar": [
+    "dokumentation"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.audit",
+   "name": "Audit und Kontrollen",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.qm",
+   "orte": [
+    "bed.einweisung",
+    "mod.abweichungen",
+    "mod.auditmappe",
+    "mod.qmcockpit",
+    "mod.ueberwachung"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Abweichung",
+   "ordner": [
+    "audit"
+   ],
+   "quellen": [
+    {
+     "id": "nks",
+     "wort": "Abweichungen",
+     "herkunft": "lib/audit/nichtkonformitaeten.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "abweichungen",
+   "sichtbar": [
+    "abweichungen",
+    "qmcockpit"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.notation",
+   "name": "Notation",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.verwaltung",
+   "orte": [],
+   "nurFiche": [
+    "mod.notation"
+   ],
+   "etappe": null,
+   "objekt": "Vorgeschlagener Punkt",
+   "ordner": [
+    "notation"
+   ],
+   "quellen": [
+    {
+     "id": "notation",
+     "wort": "Notation",
+     "herkunft": "modules/notation/repository.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "verwaltung",
+     "wort": "Nachweise und Schulungen",
+     "herkunft": "state:verwaltung"
+    },
+    {
+     "id": "kraftstoffAnfragen",
+     "wort": "Kraftstoff-Anfragen",
+     "herkunft": "modules/kraftstoff/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "notation",
+   "sichtbar": [
+    "notation"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.rechte_konto",
+   "name": "Rechte und Konto",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "prof.master",
+   "orte": [
+    "mod.konto"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Konto oder Zuständigkeit",
+   "ordner": [
+    "rechte",
+    "konto"
+   ],
+   "quellen": [
+    {
+     "id": "konten",
+     "wort": "Konten",
+     "herkunft": "modules/verwaltung/kontoOhneAkte1214.js"
+    },
+    {
+     "id": "traeger",
+     "wort": "Zuständigkeiten",
+     "herkunft": "lib/n3TraegerOhneRecht1213.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "stamm",
+   "sichtbar": [
+    "stamm"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.verlauf",
+   "name": "Verlauf, Rückgängig, Papierkorb",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "org.gedaechtnis",
+   "orte": [
+    "mod.verlauf",
+    "mod.speicher"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Eintrag im Verlauf",
+   "ordner": [
+    "papierkorb",
+    "rueckgaengig",
+    "verlauf"
+   ],
+   "quellen": [
+    {
+     "id": "verlauf",
+     "wort": "Verlauf",
+     "herkunft": "lib/verlauf.js"
+    },
+    {
+     "id": "papierkorb",
+     "wort": "Papierkorb",
+     "herkunft": "modules/papierkorb/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "verlauf",
+   "sichtbar": [
+    "verlauf"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.notifications",
+   "name": "Mitteilungen",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "ort.kanal",
+   "orte": [
+    "mod.lage"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Mitteilung",
+   "ordner": [
+    "notifications"
+   ],
+   "quellen": [
+    {
+     "id": "glocken",
+     "wort": "Deine Mitteilungen",
+     "herkunft": "modules/notifications/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": null,
+   "sichtbar": [
+    "lage"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": false,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.chat",
+   "name": "Chat",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "ort.kanal",
+   "orte": [
+    "mod.msgs"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Nachricht oder Aufgabe",
+   "ordner": [
+    "chat"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "msgs",
+     "wort": "Nachrichten der Mitarbeiter",
+     "herkunft": "state:msgs"
+    },
+    {
+     "id": "teamPost",
+     "wort": "Dein Team-Chat",
+     "herkunft": "state:dispomsgs"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "msgs",
+   "sichtbar": [
+    "msgs"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.assistent",
+   "name": "Josan",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "org.stimme",
+   "orte": [
+    "mod.assistent"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Vorbereitung",
+   "ordner": [
+    "assistent"
+   ],
+   "quellen": [
+    {
+     "id": "vorbereitungen",
+     "wort": "Deine Vorbereitungen",
+     "herkunft": "modules/assistent/dauerauftragServer.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "assistent",
+   "sichtbar": [
+    "assistent"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.erfahrung",
+   "name": "Smart und Erfahrung",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "org.gedaechtnis",
+   "orte": [
+    "mod.lage"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Lehre",
+   "ordner": [
+    "smart",
+    "erfahrung"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "lehren",
+     "wort": "Lehren",
+     "herkunft": "lib/erfahrung/repository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "lage",
+   "sichtbar": [
+    "lage"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "vm.diagnose",
+   "name": "Diagnose",
+   "paket": "K3",
+   "schalter": "planspiel:ville_module_ressourcen_1222",
+   "haus": "org.sinne",
+   "orte": [
+    "mod.diagnose"
+   ],
+   "nurFiche": [],
+   "etappe": null,
+   "objekt": "Messung oder Fehler",
+   "ordner": [
+    "diagnose"
+   ],
+   "quellen": [
+    {
+     "id": "wochen",
+     "wort": "Wochenplan",
+     "herkunft": "modules/zwillingRegler/stundenKetteLaden.js"
+    },
+    {
+     "id": "stammdaten",
+     "wort": "Mitarbeiter",
+     "herkunft": "app:stammdaten"
+    },
+    {
+     "id": "fuhrpark",
+     "wort": "Fahrzeuge",
+     "herkunft": "modules/fuhrpark/repository.js"
+    },
+    {
+     "id": "vorhersagen",
+     "wort": "Vorhersagen",
+     "herkunft": "modules/zwillingRegler/verhalten/vorhersageRepository.js"
+    }
+   ],
+   "liestAuch": [],
+   "rueckweg": "diagnose",
+   "sichtbar": [
+    "diagnose"
+   ],
+   "kann": {
+    "lesen": true,
+    "faelle": true,
+    "grund": true,
+    "oeffnen": true,
+    "schreiben": false
+   },
+   "nurFortschritt": false,
+   "profile": [
+    "master",
+    "qm"
+   ]
+  }
+ ],
+ "schirme": [
+  {
+   "schirm": "plan",
+   "bereich": "Planung",
+   "modul": "Einsatzsteuerung · Wochenplan",
+   "inneres": "wochenplan",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.einsatzsteuerung",
+    "vm.anschlaege"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "einsatzsteuerung",
+    "anschlaege"
+   ]
+  },
+  {
+   "schirm": "unbest",
+   "bereich": "Planung",
+   "modul": "Bestätigung",
+   "inneres": "wochenplan",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.bestaetigung",
+    "vm.ma_heute",
+    "vm.ma_lesen"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "bestaetigung",
+    "ma",
+    "maDesign2",
+    "maHeute",
+    "ma-design",
+    "maTeamB1",
+    "maTeamB2",
+    "mitteilungen",
+    "ma-suche",
+    "maTabbar"
+   ]
+  },
+  {
+   "schirm": "bestaetigungen",
+   "bereich": "Planung",
+   "modul": "Bestätigung",
+   "inneres": "wochenplan",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.bestaetigung"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "bestaetigung"
+   ]
+  },
+  {
+   "schirm": "durchfuehrung",
+   "bereich": "Planung",
+   "modul": "Durchführung · Zeitbefund",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.durchfuehrung",
+    "vm.zeitbefund"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "durchfuehrung",
+    "zeitMeldung",
+    "zeitbefund"
+   ]
+  },
+  {
+   "schirm": "abwesenheiten",
+   "bereich": "Planung",
+   "modul": "Abwesenheit",
+   "inneres": "antraege",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.abwesenheit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "abwesenheit"
+   ]
+  },
+  {
+   "schirm": "urlaubverw",
+   "bereich": "Planung",
+   "modul": "Abwesenheit",
+   "inneres": "antraege",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.abwesenheit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "abwesenheit"
+   ]
+  },
+  {
+   "schirm": "antr",
+   "bereich": "Planung",
+   "modul": "Anträge",
+   "inneres": "antraege",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.zeitMeldung",
+    "vm.antraege",
+    "vm.ma_einreichen"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "antraege",
+    "zeitMeldung",
+    "ma-einreichen"
+   ]
+  },
+  {
+   "schirm": "wa",
+   "bereich": "Planung",
+   "modul": "Bestätigung · Planversand",
+   "inneres": "wochenplan",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "msgs",
+   "bereich": "Planung",
+   "modul": "Dispoteam",
+   "inneres": "kommunikation",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.dispoteam",
+    "vm.anforderungen",
+    "vm.chat"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "dispoteam",
+    "anforderungen",
+    "mitteilungen",
+    "chat"
+   ]
+  },
+  {
+   "schirm": "koord",
+   "bereich": "Abläufe & Koordination",
+   "modul": "Koordination",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ketten",
+    "vm.koordination"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "ketten",
+    "koordination"
+   ]
+  },
+  {
+   "schirm": "todos",
+   "bereich": "Abläufe & Koordination",
+   "modul": "Aufgaben",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.aufgaben"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "todo"
+   ]
+  },
+  {
+   "schirm": "todosall",
+   "bereich": "Abläufe & Koordination",
+   "modul": "Aufgaben",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.aufgaben"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "todo"
+   ]
+  },
+  {
+   "schirm": "berichte",
+   "bereich": "Abläufe & Koordination",
+   "modul": "Berichte",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.tagesbericht"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "bautagebuch",
+    "tagesbericht"
+   ]
+  },
+  {
+   "schirm": "ln",
+   "bereich": "LN & Projekte",
+   "modul": "Leistungsnachweise",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ln"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "ln"
+   ]
+  },
+  {
+   "schirm": "postfach",
+   "bereich": "LN & Projekte",
+   "modul": "LN-Postfach",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.postfach"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "ln",
+    "postfachDomaenen"
+   ]
+  },
+  {
+   "schirm": "projekte",
+   "bereich": "LN & Projekte",
+   "modul": "Projekte",
+   "inneres": "projekte",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.bautagebuch",
+    "vm.projekte",
+    "vm.projektierung"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "bautagebuch",
+    "projekte",
+    "projektierung",
+    "anschlaege"
+   ]
+  },
+  {
+   "schirm": "fuel",
+   "bereich": "Geld",
+   "modul": "Kraftstoff",
+   "inneres": "kraftstoff",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ma_kraftstoff",
+    "vm.kraftstoff"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "maB3",
+    "kraftstoff"
+   ]
+  },
+  {
+   "schirm": "lohn",
+   "bereich": "Geld",
+   "modul": "Lohn",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.lohn (g6)"
+   ],
+   "ordner": [
+    "lohn"
+   ]
+  },
+  {
+   "schirm": "lohnauto",
+   "bereich": "Geld",
+   "modul": "Lohn",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.lohn (g6)"
+   ],
+   "ordner": [
+    "lohn"
+   ]
+  },
+  {
+   "schirm": "lohnmonat",
+   "bereich": "Geld",
+   "modul": "Lohn",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.lohn (g6)",
+    "vm.abschluss (g6)"
+   ],
+   "ordner": [
+    "abschluss",
+    "lohn"
+   ]
+  },
+  {
+   "schirm": "loehne",
+   "bereich": "Geld",
+   "modul": "Lohn",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.lohn (g6)"
+   ],
+   "ordner": [
+    "lohn"
+   ]
+  },
+  {
+   "schirm": "finanzen",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": "finanzen",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.wirtschaft"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "rentab",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.wirtschaft (prof.statistiker)"
+   ],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "statzuord",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.zuordnung (prof.statistiker)"
+   ],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "statkosten",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.kosten (prof.statistiker)"
+   ],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "kosten",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.kosten (prof.statistiker)"
+   ],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "defizit",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Lohn)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.defizit (prof.statistiker)"
+   ],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "quartal",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": "finanzen",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.quartal"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "monat",
+   "bereich": "Geld",
+   "modul": "Statistik",
+   "inneres": "finanzen",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.monat"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "statistik"
+   ]
+  },
+  {
+   "schirm": "bilanz",
+   "bereich": "Geld",
+   "modul": "Bilanz",
+   "inneres": "finanzen",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.bilanz"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "smart"
+   ]
+  },
+  {
+   "schirm": "fzliste",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzzuord",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzprotokoll",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzpostfach",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzfuehrerschein",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (persönliches Dokument)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.fuhrpark (prof.fuhrpark)"
+   ],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzadac",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzwartung",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzereignis",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "arbeitsunfall",
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzfahrten",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzversicherung",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fzkosten",
+   "bereich": "Ressourcen",
+   "modul": "Fuhrpark",
+   "inneres": "fuhrpark",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.fuhrpark"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fuhrpark"
+   ]
+  },
+  {
+   "schirm": "fahrgemeinschaft",
+   "bereich": "Ressourcen",
+   "modul": "Fahrgemeinschaft",
+   "inneres": "fahrgemeinschaft",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ma_fahrgemeinschaft",
+    "vm.fahrgemeinschaft"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "fahrgemeinschaft"
+   ]
+  },
+  {
+   "schirm": "material",
+   "bereich": "Ressourcen",
+   "modul": "Material",
+   "inneres": "material",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.material"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "material"
+   ]
+  },
+  {
+   "schirm": "matverfolgung",
+   "bereich": "Ressourcen",
+   "modul": "Material",
+   "inneres": "material",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.material"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "material"
+   ]
+  },
+  {
+   "schirm": "unterkunft",
+   "bereich": "Ressourcen",
+   "modul": "Unterkunft",
+   "inneres": "unterkunft",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.unterkunft"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "unterkunft"
+   ]
+  },
+  {
+   "schirm": "stamm",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Stammdaten",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ma_profil",
+    "vm.stammdaten"
+   ],
+   "strassenAnderswo": [
+    "vm.rechte_konto (prof.master)"
+   ],
+   "ordner": [
+    "ma-profil",
+    "verwaltung",
+    "stammdaten",
+    "pflichten",
+    "rechte",
+    "konto"
+   ]
+  },
+  {
+   "schirm": "dokumente",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Pflichten · Nachweise",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ma_profil",
+    "vm.stammdaten"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "ma-profil",
+    "verwaltung",
+    "stammdaten",
+    "pflichten",
+    "phasec"
+   ]
+  },
+  {
+   "schirm": "schulungen",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Schulungen",
+   "inneres": "qm",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ma_lesen",
+    "vm.stammdaten"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "maTeamB1",
+    "maTeamB2",
+    "mitteilungen",
+    "verwaltung",
+    "stammdaten",
+    "pflichten"
+   ]
+  },
+  {
+   "schirm": "psakleidung",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "PSA",
+   "inneres": "material",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.stammdaten"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "verwaltung",
+    "stammdaten",
+    "pflichten"
+   ]
+  },
+  {
+   "schirm": "medizinisch",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Vorsorge",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (Gesundheitsdaten)",
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "datencenter",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Datencenter",
+   "inneres": "zwilling",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.datencenter"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "dateien",
+    "datencenter"
+   ]
+  },
+  {
+   "schirm": "auditmappe",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Audit",
+   "inneres": "qm",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.audit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "audit"
+   ]
+  },
+  {
+   "schirm": "abweichungen",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Abweichungen",
+   "inneres": "zwilling",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.audit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "audit"
+   ]
+  },
+  {
+   "schirm": "qmcockpit",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "QM",
+   "inneres": "qm",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.audit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "audit",
+    "erfahrung"
+   ]
+  },
+  {
+   "schirm": "ueberwachung",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Überwachung",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.audit"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "audit"
+   ]
+  },
+  {
+   "schirm": "dokumentation",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Dokumentation",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.bautagebuch",
+    "vm.dokumentation"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "bautagebuch",
+    "dokumentation"
+   ]
+  },
+  {
+   "schirm": "notation",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Notation",
+   "inneres": null,
+   "ohneInneres": "kein Inneres (keine Bewertung von Personen)",
+   "strassen": [],
+   "strassenAnderswo": [
+    "vm.notation (prof.verwaltung)"
+   ],
+   "ordner": [
+    "notation"
+   ]
+  },
+  {
+   "schirm": "verlauf",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Verlauf",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.verlauf"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "papierkorb",
+    "rueckgaengig",
+    "verlauf"
+   ]
+  },
+  {
+   "schirm": "speicher",
+   "bereich": "Verwaltung & Konformität",
+   "modul": "Papierkorb",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.verlauf"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "papierkorb",
+    "rueckgaengig",
+    "verlauf"
+   ]
+  },
+  {
+   "schirm": "diagnose",
+   "bereich": "Kommunikation & Smart",
+   "modul": "Diagnose",
+   "inneres": "zwilling",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.diagnose"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "diagnose"
+   ]
+  },
+  {
+   "schirm": "cockpit",
+   "bereich": "Leitung",
+   "modul": "Cockpit",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "gfcockpit",
+   "bereich": "Leitung",
+   "modul": "Cockpit",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.arbeitsunfall"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "arbeitsunfall"
+   ]
+  },
+  {
+   "schirm": "ziele",
+   "bereich": "Leitung",
+   "modul": "Ziele",
+   "inneres": "qm",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "lage",
+   "bereich": "Zwilling",
+   "modul": "Lage",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.notifications",
+    "vm.erfahrung"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "notifications",
+    "smart",
+    "erfahrung"
+   ]
+  },
+  {
+   "schirm": "entscheidungen",
+   "bereich": "Zwilling",
+   "modul": "Kompass",
+   "inneres": "signale",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "assistent",
+   "bereich": "Zwilling",
+   "modul": "Josan",
+   "inneres": "zwilling",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.assistent"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "assistent"
+   ]
+  },
+  {
+   "schirm": "konto",
+   "bereich": "Zwilling",
+   "modul": "Mein Konto",
+   "inneres": "verwaltung",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.rechte_konto"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "rechte",
+    "konto"
+   ]
+  },
+  {
+   "schirm": "showroom",
+   "bereich": "Zwilling",
+   "modul": "Showroom",
+   "inneres": "zwilling",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "mein_zwilling",
+   "bereich": "Zwilling",
+   "modul": "Mein Zwilling",
+   "inneres": "mitarbeiter",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "tagesbericht",
+   "bereich": "Zwilling",
+   "modul": "Mein Tagesbericht",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  },
+  {
+   "schirm": "tagesberichte_team",
+   "bereich": "Zwilling",
+   "modul": "Digitaler Zwilling",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [
+    "vm.ablaeufe"
+   ],
+   "strassenAnderswo": [],
+   "ordner": [
+    "tagesbericht"
+   ]
+  },
+  {
+   "schirm": "tagesbericht_stand",
+   "bereich": "Zwilling",
+   "modul": "Tagesbericht · Stand",
+   "inneres": "berichte",
+   "ohneInneres": null,
+   "strassen": [],
+   "strassenAnderswo": [],
+   "ordner": []
+  }
+ ],
+ "ordner": [
+  {
+   "ordner": "einsatzsteuerung",
+   "domaene": "planung",
+   "name": "Einsatzsteuerung",
+   "technisch": false,
+   "zeilen": 35,
+   "schirm": "plan",
+   "da": true,
+   "strassen": [
+    "vm.einsatzsteuerung"
+   ]
+  },
+  {
+   "ordner": "bestaetigung",
+   "domaene": "planung",
+   "name": "Bestätigung",
+   "technisch": false,
+   "zeilen": 16,
+   "schirm": "unbest",
+   "da": true,
+   "strassen": [
+    "vm.bestaetigung"
+   ]
+  },
+  {
+   "ordner": "durchfuehrung",
+   "domaene": "planung",
+   "name": "Durchführung",
+   "technisch": false,
+   "zeilen": 15,
+   "schirm": "durchfuehrung",
+   "da": true,
+   "strassen": [
+    "vm.durchfuehrung"
+   ]
+  },
+  {
+   "ordner": "abwesenheit",
+   "domaene": "planung",
+   "name": "Abwesenheit",
+   "technisch": false,
+   "zeilen": 26,
+   "schirm": "abwesenheiten",
+   "da": true,
+   "strassen": [
+    "vm.abwesenheit"
+   ]
+  },
+  {
+   "ordner": "antraege",
+   "domaene": "planung",
+   "name": "Anträge",
+   "technisch": false,
+   "zeilen": 26,
+   "schirm": "antr",
+   "da": true,
+   "strassen": [
+    "vm.antraege"
+   ]
+  },
+  {
+   "ordner": "zeitMeldung",
+   "domaene": "planung",
+   "name": "Zeitmeldung",
+   "technisch": false,
+   "zeilen": 7,
+   "schirm": "durchfuehrung",
+   "da": true,
+   "strassen": [
+    "vm.zeitMeldung"
+   ]
+  },
+  {
+   "ordner": "zeitbefund",
+   "domaene": "planung",
+   "name": "Zeitbefund",
+   "technisch": false,
+   "zeilen": 25,
+   "schirm": "durchfuehrung",
+   "da": true,
+   "strassen": [
+    "vm.zeitbefund"
+   ]
+  },
+  {
+   "ordner": "dispoteam",
+   "domaene": "planung",
+   "name": "Dispo-Team",
+   "technisch": false,
+   "zeilen": 18,
+   "schirm": "msgs",
+   "da": true,
+   "strassen": [
+    "vm.dispoteam"
+   ]
+  },
+  {
+   "ordner": "ma",
+   "domaene": "terrain",
+   "name": "Mitarbeiter-App",
+   "technisch": false,
+   "zeilen": 20,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "maDesign2",
+   "domaene": "terrain",
+   "name": "Mitarbeiter-App · Heute und Plan",
+   "technisch": false,
+   "zeilen": 9,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "ma-einreichen",
+   "domaene": "terrain",
+   "name": "Einreichen",
+   "technisch": false,
+   "zeilen": 12,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_einreichen"
+   ]
+  },
+  {
+   "ordner": "ma-profil",
+   "domaene": "terrain",
+   "name": "Mein Profil",
+   "technisch": false,
+   "zeilen": 15,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_profil"
+   ]
+  },
+  {
+   "ordner": "maB3",
+   "domaene": "terrain",
+   "name": "Mitarbeiter-App · Tank und Material",
+   "technisch": false,
+   "zeilen": 18,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_kraftstoff"
+   ]
+  },
+  {
+   "ordner": "maHeute",
+   "domaene": "terrain",
+   "name": "Heute",
+   "technisch": false,
+   "zeilen": 13,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "ma-design",
+   "domaene": "terrain",
+   "name": "Mitarbeiter-App · Rahmen",
+   "technisch": false,
+   "zeilen": 5,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "maTeamB1",
+   "domaene": "terrain",
+   "name": "Mein Team",
+   "technisch": false,
+   "zeilen": 9,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_lesen"
+   ]
+  },
+  {
+   "ordner": "maTeamB2",
+   "domaene": "terrain",
+   "name": "Mein Team · Kanäle",
+   "technisch": false,
+   "zeilen": 4,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_lesen"
+   ]
+  },
+  {
+   "ordner": "anforderungen",
+   "domaene": "terrain",
+   "name": "Anforderungen",
+   "technisch": false,
+   "zeilen": 6,
+   "schirm": "msgs",
+   "da": true,
+   "strassen": [
+    "vm.anforderungen"
+   ]
+  },
+  {
+   "ordner": "mitteilungen",
+   "domaene": "terrain",
+   "name": "Mitteilungen",
+   "technisch": false,
+   "zeilen": 11,
+   "schirm": "msgs",
+   "da": true,
+   "strassen": [
+    "vm.ma_lesen"
+   ]
+  },
+  {
+   "ordner": "bautagebuch",
+   "domaene": "terrain",
+   "name": "Bautagebuch",
+   "technisch": false,
+   "zeilen": 4,
+   "schirm": "berichte",
+   "da": true,
+   "strassen": [
+    "vm.bautagebuch"
+   ]
+  },
+  {
+   "ordner": "arbeitsunfall",
+   "domaene": "terrain",
+   "name": "Arbeitsunfall",
+   "technisch": false,
+   "zeilen": 8,
+   "schirm": "fzereignis",
+   "da": true,
+   "strassen": [
+    "vm.arbeitsunfall"
+   ]
+  },
+  {
+   "ordner": "ma-suche",
+   "domaene": "terrain",
+   "name": "Suche der Mitarbeiter-App",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "maTabbar",
+   "domaene": "terrain",
+   "name": "Leiste der Mitarbeiter-App",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "maTabbarB2",
+   "domaene": "terrain",
+   "name": "Leiste der Mitarbeiter-App · Beispieldaten",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "geraet",
+   "domaene": "terrain",
+   "name": "Gerät und Berechtigungen",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "tagesbericht",
+   "domaene": "ablaeufe",
+   "name": "Tagesberichte und Netz",
+   "technisch": false,
+   "zeilen": 74,
+   "schirm": "tagesberichte_team",
+   "da": true,
+   "strassen": [
+    "vm.ablaeufe",
+    "vm.tagesbericht"
+   ]
+  },
+  {
+   "ordner": "ketten",
+   "domaene": "ablaeufe",
+   "name": "Ketten",
+   "technisch": false,
+   "zeilen": 9,
+   "schirm": "koord",
+   "da": true,
+   "strassen": [
+    "vm.ketten"
+   ]
+  },
+  {
+   "ordner": "koordination",
+   "domaene": "ablaeufe",
+   "name": "Koordination",
+   "technisch": false,
+   "zeilen": 28,
+   "schirm": "koord",
+   "da": true,
+   "strassen": [
+    "vm.koordination"
+   ]
+  },
+  {
+   "ordner": "todo",
+   "domaene": "ablaeufe",
+   "name": "Aufgaben",
+   "technisch": false,
+   "zeilen": 12,
+   "schirm": "todosall",
+   "da": true,
+   "strassen": [
+    "vm.aufgaben"
+   ]
+  },
+  {
+   "ordner": "ln",
+   "domaene": "leistung",
+   "name": "Leistungsnachweise",
+   "technisch": false,
+   "zeilen": 64,
+   "schirm": "ln",
+   "da": true,
+   "strassen": [
+    "vm.ln",
+    "vm.postfach"
+   ]
+  },
+  {
+   "ordner": "projekte",
+   "domaene": "leistung",
+   "name": "Projekte",
+   "technisch": false,
+   "zeilen": 49,
+   "schirm": "projekte",
+   "da": true,
+   "strassen": [
+    "vm.projekte"
+   ]
+  },
+  {
+   "ordner": "projektierung",
+   "domaene": "leistung",
+   "name": "Projektierung",
+   "technisch": false,
+   "zeilen": 21,
+   "schirm": "projekte",
+   "da": true,
+   "strassen": [
+    "vm.projektierung"
+   ]
+  },
+  {
+   "ordner": "abschluss",
+   "domaene": "leistung",
+   "name": "Abschluss",
+   "technisch": false,
+   "zeilen": 6,
+   "schirm": "lohnmonat",
+   "da": true,
+   "strassen": [
+    "vm.abschluss"
+   ]
+  },
+  {
+   "ordner": "anschlaege",
+   "domaene": "leistung",
+   "name": "Anschläge",
+   "technisch": false,
+   "zeilen": 6,
+   "schirm": "projekte",
+   "da": true,
+   "strassen": [
+    "vm.anschlaege"
+   ]
+  },
+  {
+   "ordner": "postfachDomaenen",
+   "domaene": "leistung",
+   "name": "Postfächer",
+   "technisch": false,
+   "zeilen": 4,
+   "schirm": "postfach",
+   "da": true,
+   "strassen": [
+    "vm.postfach"
+   ]
+  },
+  {
+   "ordner": "kraftstoff",
+   "domaene": "geld",
+   "name": "Kraftstoff",
+   "technisch": false,
+   "zeilen": 65,
+   "schirm": "fuel",
+   "da": true,
+   "strassen": [
+    "vm.kraftstoff"
+   ]
+  },
+  {
+   "ordner": "lohn",
+   "domaene": "geld",
+   "name": "Lohn",
+   "technisch": false,
+   "zeilen": 48,
+   "schirm": "lohnmonat",
+   "da": true,
+   "strassen": [
+    "vm.lohn",
+    "vm.abschluss"
+   ]
+  },
+  {
+   "ordner": "statistik",
+   "domaene": "geld",
+   "name": "Statistik",
+   "technisch": false,
+   "zeilen": 19,
+   "schirm": "finanzen",
+   "da": true,
+   "strassen": [
+    "vm.zuordnung",
+    "vm.kosten",
+    "vm.wirtschaft",
+    "vm.defizit",
+    "vm.monat",
+    "vm.quartal"
+   ]
+  },
+  {
+   "ordner": "fuhrpark",
+   "domaene": "ressourcen",
+   "name": "Fuhrpark",
+   "technisch": false,
+   "zeilen": 47,
+   "schirm": "fzliste",
+   "da": true,
+   "strassen": [
+    "vm.fuhrpark"
+   ]
+  },
+  {
+   "ordner": "fahrgemeinschaft",
+   "domaene": "ressourcen",
+   "name": "Fahrgemeinschaft",
+   "technisch": false,
+   "zeilen": 25,
+   "schirm": "fahrgemeinschaft",
+   "da": true,
+   "strassen": [
+    "vm.fahrgemeinschaft"
+   ]
+  },
+  {
+   "ordner": "material",
+   "domaene": "ressourcen",
+   "name": "Material",
+   "technisch": false,
+   "zeilen": 49,
+   "schirm": "material",
+   "da": true,
+   "strassen": [
+    "vm.material"
+   ]
+  },
+  {
+   "ordner": "unterkunft",
+   "domaene": "ressourcen",
+   "name": "Unterkunft",
+   "technisch": false,
+   "zeilen": 41,
+   "schirm": "unterkunft",
+   "da": true,
+   "strassen": [
+    "vm.unterkunft"
+   ]
+  },
+  {
+   "ordner": "verwaltung",
+   "domaene": "konformitaet",
+   "name": "Verwaltung",
+   "technisch": false,
+   "zeilen": 51,
+   "schirm": "stamm",
+   "da": true,
+   "strassen": [
+    "vm.stammdaten"
+   ]
+  },
+  {
+   "ordner": "stammdaten",
+   "domaene": "konformitaet",
+   "name": "Stammdaten",
+   "technisch": false,
+   "zeilen": 22,
+   "schirm": "stamm",
+   "da": true,
+   "strassen": [
+    "vm.stammdaten"
+   ]
+  },
+  {
+   "ordner": "pflichten",
+   "domaene": "konformitaet",
+   "name": "Pflichten",
+   "technisch": false,
+   "zeilen": 1,
+   "schirm": "dokumente",
+   "da": true,
+   "strassen": [
+    "vm.stammdaten"
+   ]
+  },
+  {
+   "ordner": "dateien",
+   "domaene": "konformitaet",
+   "name": "Dateien",
+   "technisch": false,
+   "zeilen": 19,
+   "schirm": "datencenter",
+   "da": true,
+   "strassen": [
+    "vm.datencenter"
+   ]
+  },
+  {
+   "ordner": "datencenter",
+   "domaene": "konformitaet",
+   "name": "Datencenter",
+   "technisch": false,
+   "zeilen": 11,
+   "schirm": "datencenter",
+   "da": true,
+   "strassen": [
+    "vm.datencenter"
+   ]
+  },
+  {
+   "ordner": "dokumentation",
+   "domaene": "konformitaet",
+   "name": "Dokumentation",
+   "technisch": false,
+   "zeilen": 5,
+   "schirm": "dokumentation",
+   "da": true,
+   "strassen": [
+    "vm.dokumentation"
+   ]
+  },
+  {
+   "ordner": "audit",
+   "domaene": "konformitaet",
+   "name": "Audit",
+   "technisch": false,
+   "zeilen": 28,
+   "schirm": "abweichungen",
+   "da": true,
+   "strassen": [
+    "vm.audit"
+   ]
+  },
+  {
+   "ordner": "notation",
+   "domaene": "konformitaet",
+   "name": "Notation",
+   "technisch": false,
+   "zeilen": 13,
+   "schirm": "notation",
+   "da": true,
+   "strassen": [
+    "vm.notation"
+   ]
+  },
+  {
+   "ordner": "rechte",
+   "domaene": "konformitaet",
+   "name": "Rechte",
+   "technisch": false,
+   "zeilen": 3,
+   "schirm": "konto",
+   "da": true,
+   "strassen": [
+    "vm.rechte_konto"
+   ]
+  },
+  {
+   "ordner": "konto",
+   "domaene": "konformitaet",
+   "name": "Konto",
+   "technisch": false,
+   "zeilen": 4,
+   "schirm": "konto",
+   "da": true,
+   "strassen": [
+    "vm.rechte_konto"
+   ]
+  },
+  {
+   "ordner": "papierkorb",
+   "domaene": "konformitaet",
+   "name": "Papierkorb",
+   "technisch": false,
+   "zeilen": 2,
+   "schirm": "speicher",
+   "da": true,
+   "strassen": [
+    "vm.verlauf"
+   ]
+  },
+  {
+   "ordner": "rueckgaengig",
+   "domaene": "konformitaet",
+   "name": "Rückgängig",
+   "technisch": false,
+   "zeilen": 1,
+   "schirm": "verlauf",
+   "da": true,
+   "strassen": [
+    "vm.verlauf"
+   ]
+  },
+  {
+   "ordner": "notifications",
+   "domaene": "kommunikation",
+   "name": "Benachrichtigungen",
+   "technisch": false,
+   "zeilen": 146,
+   "schirm": "lage",
+   "da": true,
+   "strassen": [
+    "vm.notifications"
+   ]
+  },
+  {
+   "ordner": "chat",
+   "domaene": "kommunikation",
+   "name": "Chat",
+   "technisch": false,
+   "zeilen": 34,
+   "schirm": "msgs",
+   "da": true,
+   "strassen": [
+    "vm.chat"
+   ]
+  },
+  {
+   "ordner": "smart",
+   "domaene": "kommunikation",
+   "name": "Smart",
+   "technisch": false,
+   "zeilen": 14,
+   "schirm": "lage",
+   "da": true,
+   "strassen": [
+    "vm.bilanz",
+    "vm.erfahrung"
+   ]
+  },
+  {
+   "ordner": "assistent",
+   "domaene": "kommunikation",
+   "name": "Josan",
+   "technisch": false,
+   "zeilen": 14,
+   "schirm": "assistent",
+   "da": true,
+   "strassen": [
+    "vm.assistent"
+   ]
+  },
+  {
+   "ordner": "erfahrung",
+   "domaene": "kommunikation",
+   "name": "Erfahrung",
+   "technisch": false,
+   "zeilen": 3,
+   "schirm": "qmcockpit",
+   "da": true,
+   "strassen": [
+    "vm.erfahrung"
+   ]
+  },
+  {
+   "ordner": "verlauf",
+   "domaene": "kommunikation",
+   "name": "Verlauf",
+   "technisch": false,
+   "zeilen": 2,
+   "schirm": "verlauf",
+   "da": true,
+   "strassen": [
+    "vm.verlauf"
+   ]
+  },
+  {
+   "ordner": "phasec",
+   "domaene": "zentral",
+   "name": "Akten und Checklisten",
+   "technisch": false,
+   "zeilen": 6,
+   "schirm": "dokumente",
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "diagnose",
+   "domaene": "zentral",
+   "name": "Diagnose",
+   "technisch": false,
+   "zeilen": 7,
+   "schirm": "diagnose",
+   "da": true,
+   "strassen": [
+    "vm.diagnose"
+   ]
+  },
+  {
+   "ordner": "cockpitMetier",
+   "domaene": "zentral",
+   "name": "Cockpit der Fachprofile",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "kennzahlenSchirm",
+   "domaene": "zentral",
+   "name": "Kennzahlen",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "demo",
+   "domaene": "zentral",
+   "name": "Übungsdaten",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "gemeinsam",
+   "domaene": "zentral",
+   "name": "Gemeinsame Bausteine",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "navigation",
+   "domaene": "zentral",
+   "name": "Navigation",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "pwa",
+   "domaene": "zentral",
+   "name": "App-Aktualisierung",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "schale",
+   "domaene": "zentral",
+   "name": "Rahmen der App",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "suche",
+   "domaene": "zentral",
+   "name": "Suche",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "tutorial",
+   "domaene": "zentral",
+   "name": "Einführung",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "tutorial-integriert",
+   "domaene": "zentral",
+   "name": "Einführung im Bild",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  },
+  {
+   "ordner": "zwillingRechner",
+   "domaene": "zentral",
+   "name": "Rechner des Zwillings",
+   "technisch": true,
+   "zeilen": 0,
+   "schirm": null,
+   "da": true,
+   "strassen": []
+  }
+ ],
+ "ordnerNeu": [
+  {
+   "ordner": "autopilotPlanung",
+   "strassen": [
+    "vm.einsatzsteuerung"
+   ]
+  },
+  {
+   "ordner": "autopilotRessourcen",
+   "strassen": []
+  },
+  {
+   "ordner": "planspiel1215",
+   "strassen": []
+  },
+  {
+   "ordner": "signale1216",
+   "strassen": []
+  },
+  {
+   "ordner": "telPremium",
+   "strassen": []
+  },
+  {
+   "ordner": "v2",
+   "strassen": []
+  },
+  {
+   "ordner": "wochenplan",
+   "strassen": [
+    "vm.einsatzsteuerung"
+   ]
+  },
+  {
+   "ordner": "zwillingMa",
+   "strassen": [
+    "vm.ma_heute"
+   ]
+  },
+  {
+   "ordner": "zwillingRegler",
+   "strassen": []
+  },
+  {
+   "ordner": "zwillingZustand",
+   "strassen": []
+  }
+ ],
+ "ausserhalb": [
+  {
+   "quelle": "lib/entscheidungen.js",
+   "n": 55,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "zwillingMa",
+   "n": 9,
+   "wo": "Mein Zwilling (Mitarbeiter), nach dem Konzept dazugekommen"
+  },
+  {
+   "quelle": "lib/ketten",
+   "n": 50,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "lib/zwilling (Katalog)",
+   "n": 53,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "lib/lnwInfragoBuero.js",
+   "n": 1,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "supabase/functions/ln-mail",
+   "n": 1,
+   "wo": "Server"
+  },
+  {
+   "quelle": "lib/entscheidungen",
+   "n": 7,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "lib/kompass.js",
+   "n": 4,
+   "wo": "Regelwerk der App"
+  },
+  {
+   "quelle": "legacy/App.jsx (App-Schale)",
+   "n": 6,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (Cockpit)",
+   "n": 5,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (PlanEdit · Wochenplan)",
+   "n": 31,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (WhatsAppExport)",
+   "n": 4,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (Antraege)",
+   "n": 10,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (Lohn)",
+   "n": 8,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (Kraftstoff)",
+   "n": 4,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (MaterialView)",
+   "n": 5,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (FinanzenView)",
+   "n": 7,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (KontoView)",
+   "n": 5,
+   "wo": "Alte Zentrale"
+  },
+  {
+   "quelle": "legacy/App.jsx (MA · Mitarbeiter-App)",
+   "n": 15,
+   "wo": "Alte Zentrale"
+  }
+ ],
+ "profile": [
+  {
+   "profil": "master",
+   "name": "Administrator",
+   "schirme": 68,
+   "strassen": 53,
+   "zeilen": 141
+  },
+  {
+   "profil": "chefin",
+   "name": "Geschäftsführung",
+   "schirme": 67,
+   "strassen": 52,
+   "zeilen": 275
+  },
+  {
+   "profil": "teamleiter",
+   "name": "Teamleiter",
+   "schirme": 36,
+   "strassen": 44,
+   "zeilen": 170
+  },
+  {
+   "profil": "einsatzleiter",
+   "name": "Einsatzleitung",
+   "schirme": 36,
+   "strassen": 36,
+   "zeilen": 264
+  },
+  {
+   "profil": "statistiker",
+   "name": "Statistiker",
+   "schirme": 20,
+   "strassen": 24,
+   "zeilen": 22
+  },
+  {
+   "profil": "kraftstoff",
+   "name": "Kraftstoff",
+   "schirme": 26,
+   "strassen": 21,
+   "zeilen": 100
+  },
+  {
+   "profil": "fuhrpark",
+   "name": "Fuhrpark",
+   "schirme": 26,
+   "strassen": 21,
+   "zeilen": 101
+  },
+  {
+   "profil": "verwaltung",
+   "name": "Verwaltung",
+   "schirme": 27,
+   "strassen": 28,
+   "zeilen": 148
+  },
+  {
+   "profil": "lohn",
+   "name": "Lohnbuchhaltung",
+   "schirme": 24,
+   "strassen": 31,
+   "zeilen": 190
+  },
+  {
+   "profil": "material",
+   "name": "Materialwirtschaft",
+   "schirme": 16,
+   "strassen": 19,
+   "zeilen": 132
+  },
+  {
+   "profil": "lnb",
+   "name": "LN-Management",
+   "schirme": 17,
+   "strassen": 21,
+   "zeilen": 111
+  },
+  {
+   "profil": "projektmanager",
+   "name": "Projektmanager",
+   "schirme": 16,
+   "strassen": 21,
+   "zeilen": 70
+  },
+  {
+   "profil": "unterkunft",
+   "name": "Unterkunft",
+   "schirme": 17,
+   "strassen": 22,
+   "zeilen": 82
+  },
+  {
+   "profil": "fahrgemeinschaft",
+   "name": "Fahrgemeinschaft",
+   "schirme": 19,
+   "strassen": 23,
+   "zeilen": 56
+  },
+  {
+   "profil": "qm",
+   "name": "Qualitätsmanagement",
+   "schirme": 68,
+   "strassen": 52,
+   "zeilen": 114
+  }
+ ],
+ "funktionen": [
+  {
+   "id": "einsatzleitung",
+   "name": "Einsatzleitung",
+   "profil": "einsatzleiter",
+   "app": "einsatzleiter"
+  },
+  {
+   "id": "sicherung",
+   "name": "Sicherung",
+   "profil": "einsatzleiter",
+   "app": "einsatzleiter"
+  },
+  {
+   "id": "verwaltung",
+   "name": "Verwaltung",
+   "profil": "verwaltung",
+   "app": "verwaltung"
+  },
+  {
+   "id": "personal_lohn",
+   "name": "Personal & Lohn",
+   "profil": "lohn",
+   "app": "lohn"
+  },
+  {
+   "id": "ln_ausgang",
+   "name": "LN-Ausgang",
+   "profil": "lnb",
+   "app": "lnb"
+  },
+  {
+   "id": "tank_ln",
+   "name": "Tank & LN",
+   "profil": "lnb",
+   "app": "lnb"
+  },
+  {
+   "id": "rechnung_unterkunft",
+   "name": "Rechnung & Unterkunft",
+   "profil": "lnb",
+   "app": "lnb"
+  },
+  {
+   "id": "qm",
+   "name": "Qualitätsmanagement",
+   "profil": "qm",
+   "app": "qm"
+  },
+  {
+   "id": "fuhrpark_uebergabe",
+   "name": "Fuhrpark-Übergabe",
+   "profil": "fuhrpark",
+   "app": "fuhrpark"
+  },
+  {
+   "id": "lager_fuhrpark",
+   "name": "Lager & Fuhrpark",
+   "profil": "material",
+   "app": "material"
+  },
+  {
+   "id": "material_logistik",
+   "name": "Materiallogistik",
+   "profil": "material",
+   "app": "material"
+  },
+  {
+   "id": "rechnungswesen",
+   "name": "Rechnungswesen",
+   "profil": "projektmanager",
+   "app": "projektmanager"
+  },
+  {
+   "id": "buchhaltung",
+   "name": "Buchhaltung",
+   "profil": "master",
+   "app": "master"
+  },
+  {
+   "id": "bilanz_eingang",
+   "name": "Bilanz & Eingang",
+   "profil": "verwaltung",
+   "app": "verwaltung"
+  },
+  {
+   "id": "steuer",
+   "name": "Steuer",
+   "profil": "verwaltung",
+   "app": "verwaltung"
+  },
+  {
+   "id": "projekt_altlasten_steuer",
+   "name": "Projekt, Altlasten, Steuer",
+   "profil": null,
+   "app": "nicht dabei"
+  },
+  {
+   "id": "ausschreibung_qm",
+   "name": "Ausschreibung & QM",
+   "profil": null,
+   "app": "nicht dabei"
+  }
+ ],
+ "ketten": [
+  {
+   "code": "abwesenheit",
+   "titel": "Ersatz für eine Schicht",
+   "ort": "g2",
+   "schritte": 6
+  },
+  {
+   "code": "baustellenende",
+   "titel": "Baustelle endet",
+   "ort": "g4",
+   "schritte": 5
+  },
+  {
+   "code": "neuer_auftrag",
+   "titel": "Neuer Auftrag",
+   "ort": "g1",
+   "schritte": 6
+  },
+  {
+   "code": "aufnahme",
+   "titel": "Neue Person kommt",
+   "ort": "bed.person_regel",
+   "schritte": 5
+  },
+  {
+   "code": "audit_probe",
+   "titel": "Audit-Probe",
+   "ort": "prof.qm",
+   "schritte": 4
+  },
+  {
+   "code": "erneuerung_nachweis",
+   "titel": "Nachweis läuft ab",
+   "ort": "bed.person_regel",
+   "schritte": 2
+  },
+  {
+   "code": "erneuerung_tuev",
+   "titel": "TÜV läuft ab",
+   "ort": "bed.fahrzeug",
+   "schritte": 2
+  },
+  {
+   "code": "erneuerung_fuehrerschein",
+   "titel": "Führerschein läuft ab",
+   "ort": "bed.fahrt",
+   "schritte": 2
+  },
+  {
+   "code": "erneuerung_material",
+   "titel": "Material muss zurück",
+   "ort": "bed.material",
+   "schritte": 2
+  },
+  {
+   "code": "ersatz_schichten",
+   "titel": "Ersatz für mehrere Schichten",
+   "ort": "g2",
+   "schritte": 2
+  }
+ ],
+ "regeln": [
+  {
+   "nr": 1,
+   "name": "Fachprofil",
+   "erklaert": 896
+  },
+  {
+   "nr": 2,
+   "name": "Betroffene Profile",
+   "erklaert": 486
+  },
+  {
+   "nr": 3,
+   "name": "Lohnbuchhaltung",
+   "erklaert": 125
+  },
+  {
+   "nr": 4,
+   "name": "Geschäftsführung",
+   "erklaert": 216
+  },
+  {
+   "nr": 5,
+   "name": "Teamleiter",
+   "erklaert": 54
+  },
+  {
+   "nr": 6,
+   "name": "Administrator",
+   "erklaert": 106
+  },
+  {
+   "nr": 7,
+   "name": "Qualitätsmanagement",
+   "erklaert": 81
+  },
+  {
+   "nr": 8,
+   "name": "Arbeitsunfall",
+   "erklaert": 12
+  },
+  {
+   "nr": 9,
+   "name": "Kommunikation",
+   "erklaert": 76
+  },
+  {
+   "nr": 10,
+   "name": "Terrain",
+   "erklaert": 208
+  },
+  {
+   "nr": 11,
+   "name": "Vertretung",
+   "erklaert": 0
+  }
+ ],
+ "zeilenJeDomaene": {
+  "planung": 180,
+  "terrain": 161,
+  "ablaeufe": 215,
+  "leistung": 163,
+  "geld": 132,
+  "ressourcen": 162,
+  "konformitaet": 178,
+  "kommunikation": 231,
+  "zentral": 113
+ },
+ "mechanismen": [
+  {
+   "id": "kompass",
+   "name": "Kompass",
+   "was": "Die Liste der Entscheidungen jedes Profils.",
+   "schluessel": [
+    "zwilling:katalog_verteilung_1213",
+    "zwilling:alt_rueckbau_1213"
+   ]
+  },
+  {
+   "id": "band",
+   "name": "Josan denkt mit",
+   "was": "Die Bande oben auf jedem Fenster.",
+   "schluessel": [
+    "zwilling:katalog_verteilung_1213",
+    "zwilling:alt_rueckbau_1213"
+   ]
+  },
+  {
+   "id": "schritte",
+   "name": "Meine Schritte",
+   "was": "Die Schritte der Abläufe im Tagesbericht.",
+   "schluessel": [
+    "zwilling:katalog_verteilung_1213",
+    "zwilling:alt_rueckbau_1213"
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Motor der Abläufe",
+   "was": "Bringt jeden Schritt zum Träger der Funktion.",
+   "schluessel": [
+    "zwilling:eine_verteilung_1213",
+    "zwilling:katalog_verteilung_1213"
+   ]
+  }
+ ]
+}
