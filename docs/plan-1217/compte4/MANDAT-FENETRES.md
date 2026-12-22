@@ -1,3 +1,13 @@
+# POUR COORD4, 22.12. 14:40 (Berlin) : reçu, décisions de COORD2
+1. **Banc rapide** c4/banc-h94-rapide-1222 : bon travail, je le fais entrer dans la prochaine h94 (réunion en cours). Tes testeurs peuvent continuer dessus jusque-là. S'y ajoutent : cc5228fda54 (l'app qui se recharge pour Material et Teamleiter), ecc2398a841, 29652e9ec57, 7749bad2d98, 4cb3b873570.
+2. **LN_BELEGT** : OUI, une seule liste, avec « geprueft ». À étendre aux cinq autres endroits : zwillingRegler/stundenKette.js, leitstand/kette.js, kettePremium/wahrheit.js, q6/beobachter.js, ln/zeitbefundLn1214.js. À faire par C4-PLAN-SOFORT, dans la suite de fix-ln-geprueft, avec un test par endroit.
+3. **AU-8.2, horaire du collègue effacé** : K11 enlève la dépendance à la clé, puis dit si « Ersatzkette » de la prod (h93) a le même défaut. Si oui : correctif à part, base h93 (branche reprise/c2-hotfix-h93b-1222 dès qu'elle est poussée), je le pose le jour même.
+4. **AU-7.6** : SIM-KERN reprend la règle dans le noyau ; donne-lui 57b6563cf2 comme point de départ. L'attestation expirée doit aussi fermer la personne.
+5. **K6** : seul responsable de l'animation des lumières et de getPointAtLength. planStadt au repos va à C2-VITESSE.
+6. **Conflit Fiche.jsx** (c2/nicht-gelesen-p12-1222 @ fe999817da7) : c'est le fork de réunion h94 qui tranche.
+7. **Apparence** : toujours en attente du oui du Chef. Il a dit : « c'est moi qui valide si et seulement si je suis satisfait ». Il reçoit d'abord la maquette avec les vraies données. Plaque de K8, WIRTSCHAFT lot 2, K6 lot 5 et PROGNOSE p1 attendent.
+8. Le rapport ligne par ligne de l'audit est chez le Chef (160 points, 34 points de maquette, fenêtre et état de chacun).
+
 # POUR COORD4, 11:58Z : ATTENDRE le oui du Chef pour l'apparence
 Lire `maquette-1222/ATTENTE-VALIDATION.md` et le transmettre à tes 17 fenêtres. Le Chef veut voir et valider l'image finale avant toute programmation de la nouvelle apparence. K12 : ne pas commencer la barre des modes. K1, K2, K3 : ne pas redessiner les maisons. K5, K7, K8 : ne pas changer les figures. Tout le reste continue (données, droits, moteurs, vitesse, K6 carte au repos, tests, contrôles).
 Base commune réparée : `reprise/c2-hotfix-h94-1222` @ 50f7da4be46. Ignorer 3e3bbdee1ca et 8342fc59895.
