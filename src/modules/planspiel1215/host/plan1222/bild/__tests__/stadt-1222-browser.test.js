@@ -24,7 +24,7 @@ async function stadt(breite, q) {
   if (q.includes(KEY)) await p.waitForFunction(() => document.querySelector(".plan1222 .chip"), null, { timeout: 60000 });
   await p.waitForTimeout(1500); return { p, zu: () => ctx.close() };
 }
-const chips = (p) => p.evaluate(() => {
+const einmal = (p) => p.evaluate(() => {
   const K = document.querySelector("#pl-buehne").getBoundingClientRect(), da = (n) => getComputedStyle(n).display !== "none" && n.getBoundingClientRect().width > 1;
   const L = [...document.querySelectorAll("#pl-buehne .chip")].filter(da).map((n) => ({ t: [...n.querySelectorAll("text")].map((x) => x.textContent).join(" "), r: n.getBoundingClientRect(), o: n.dataset.o }));
   const auf = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, f = [];
@@ -32,6 +32,8 @@ const chips = (p) => p.evaluate(() => {
   L.forEach((a, i) => { if (a.r.left < K.left || a.r.right > K.right) f.push(`coupée ${a.o}`); if (P.some((q) => auf(a.r, q))) f.push(`sous un panneau ${a.o}`); for (let j = 0; j < i; j += 1) if (auf(a.r, L[j].r)) f.push(`${a.o} × ${L[j].o}`); });
   return { f, je: Object.fromEntries(L.map((x) => [x.o, x.t])), orte: document.querySelectorAll("#pl-buehne .orte .o").length };
 });
+// une lecture qui arrive déplace l'en-tête : la ville a 1,5 s pour se ranger, puis elle doit RESTER rangée (relevé deux fois)
+async function chips(p) { let A = await einmal(p); for (let i = 0; i < 15 && A.f.length; i += 1) { await p.waitForTimeout(100); A = await einmal(p); } await p.waitForTimeout(300); return einmal(p); }
 
 describe("la ville d'aujourd'hui, lisible", () => {
   it("1440 : valeurs, liens, fait nouveau", async () => {
@@ -50,6 +52,9 @@ describe("la ville d'aujourd'hui, lisible", () => {
   it("390 : rien ne se recouvre ; AUS : la ville d'hier, mêmes bâtiments", async () => {
     const [an, aus] = await Promise.all([stadt(390, `&an=${KEY}`), stadt(390, "")]); const A = await chips(an.p), B = await chips(aus.p);
     expect(A.f).toEqual([]); expect(A.je.g3).toMatch(/hier hakt es/); expect(A.orte).toBe(B.orte);
+    // le journal qui arrive (ou grandit) bien après la ville : ses étiquettes s'écartent
+    await an.p.evaluate(() => { const alt = document.querySelector(".pl-seit-platz"), neu = document.createElement("div"); neu.className = "pl-seit-platz"; alt.replaceWith(neu); setTimeout(() => { neu.innerHTML = '<div class="ps-seit" style="height:11rem">Verlauf</div>'; }, 300); });
+    await an.p.waitForTimeout(1200); expect((await chips(an.p)).f).toEqual([]);
     expect(await aus.p.evaluate(() => [document.querySelectorAll("[data-plan1222],.plan1222,.p22-unten").length, !!document.getElementById("ps1222-plan"), typeof window.PL_APP.planStadt])).toEqual([0, false, "undefined"]);
     await Promise.all([an.zu(), aus.zu()]);
   }, 120000);
