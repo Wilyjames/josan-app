@@ -176,3 +176,10 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **Écritures** : 0 table changée pendant le calcul (1440 et 390).
 - **Manquent** : A ne propose pas de louer un véhicule (défaut écrit) ; nature, priorité et lot sont saisis ici, pas lus du projet.
 - Captures : captures/abnahme-2/auftrag-ab-1440.jpg, captures/abnahme-2/auftrag-ab-390.jpg. **Verdict : vu en partie.**
+
+## EN PAUSE (ordre du Chef, 22.12.) · dernier passage sur 296eff15e14ef55e65d96353635a9527b1f0c04c, 1440 seulement
+- **Vus corrigés** : recommandation jamais cliquée qui changeait de personne en silence (AU-6.10) ; liste de la main, Falk « weniger als 11 Stunden Ruhe » (AU-7.6).
+- **Toujours en défaut** : poste vide à cause du repos, encore « zu bestätigen » (AU-6.17) ; commande avec véhicule, encore Arvid sans véhicule (AU-6.18).
+- « Suche beenden » : bouton présent 0,19 s seulement, processeur ralenti six fois ; impossible à toucher ici. **Non fait.**
+- **Reste à la reprise** : suppléance et autonomie ; Arvid absent (Falk en 300 SAS, attestation expirée) ; avertissement de repos à 390 ; ces deux corrections à 390 ; « Und wenn? » et son contexte ; les autres lignes gardent le verdict de leur version.
+- Aucun verdict de ligne changé par ce passage.
