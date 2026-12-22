@@ -2,13 +2,14 @@
 import Kopf from "./Kopf.jsx";
 import Strecken from "./Strecken.jsx";
 import Fahrplan, { Trajekt, Verbindungen } from "./Fahrplan.jsx";
+import { FolgenBand, FolgeWeg } from "./Folgen.jsx";
 import Fiche from "./Fiche.jsx";
 import { Vorgang } from "./gemeinsam.jsx";
 import { useAblaeufe } from "./haken.js";
 
 export function Laeuft({ k }) {
-  if (k.wahl) return <><button type="button" className="pab-verweis pab-zurueck" onClick={() => k.waehlen(null)}>Zurück zu allen Abläufen</button>{k.wahl.startsWith("abl.") ? <AblaufWeg k={k} id={k.wahl.slice(4)} mitName /> : <Fiche k={k} />}</>;
-  return <><Kopf k={k} /><Strecken k={k} /><details className="pab-mehr"><summary>Alle Abläufe und Ketten ansehen</summary><Fahrplan k={k} /></details></>;
+  if (k.wahl) return <><button type="button" className="pab-verweis pab-zurueck" onClick={() => k.waehlen(null)}>Zurück zur Übersicht</button>{k.wahl.startsWith("folge.") ? <FolgeWeg k={k} typ={k.wahl.slice(6)} /> : k.wahl.startsWith("abl.") ? <AblaufWeg k={k} id={k.wahl.slice(4)} mitName /> : <Fiche k={k} />}</>;
+  return <><Kopf k={k} /><FolgenBand k={k} /><Strecken k={k} /><details className="pab-mehr"><summary>Alle Abläufe und Ketten ansehen</summary><Fahrplan k={k} /></details></>;
 }
 
 export function AblaufWeg({ k, id, mitName = false }) {
