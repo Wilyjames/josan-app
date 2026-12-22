@@ -4,7 +4,7 @@
 Fenêtre C2-PS-KONZEPT-T5 (session_013TyqLFqSMU5tqpZSYxjHB2), fille de COORD2. Mission 3 (22.12, 06:47Z) : vérifier que chaque chapitre du concept a au moins un Ablauf jouable de bout en bout (auto jusqu'au niveau 4) ; liste des trous ici ; corriger sur c2/planspiel-t5-trous-1222 (base h89 96f4924f755) ; clé planspiel:t5_ablaeufe_spiel_1222 (AUS par défaut).
 
 ## 2. Statut et heure UTC
-MISSION 4 PRÊTE — 22.12.2026 07:41Z : c2/planspiel-t5-ersatz-1222 @ 76ebdd2595, CONTROLE-OK, PRETS écrit, COORD2 prévenue. Mission 3 PRÊTE (badc27c064, h91).
+MISSION 5 EN COURS — 22.12.2026 08:00Z (COORD2 07:50Z : relevé kapitel-pruefen sur h90 5f2a75edf24, puis alias KONZEPT dès son id). Mission 4 PRÊTE (76ebdd2595, h92), mission 3 PRÊTE (badc27c064, h91).
 
 ## 3. Passé
 - Mission 1 (T5, versuche Wenn) PRÊTE @ 8e71608d5a — dans h89. Mission 2 (Ausfall + brouillons) PRÊTE @ 456bfa0c1d — dans h90.
@@ -20,7 +20,7 @@ MISSION 4 PRÊTE — 22.12.2026 07:41Z : c2/planspiel-t5-ersatz-1222 @ 76ebdd259
 7. 26 Abläufe ont des pas « jedes » (pas de bâtiment) — affichés sans bâtiment, pas d'invention.
 
 ## 4. En ce moment
-Attente COORD2 / réponse C2-KONZEPT (id de son Ablauf fin financière → alias rechnung_verfolgung, storno_ausgangsrechnung).
+Relevé h90 clés de prod : IDENTIQUE à h89 histoire par histoire (301 histoires, 0 différence ; mêmes 6 trous 05 07 10 13 14 15 — corrigés par mission 3, dans h91). Fusion d'essai h90 + 76ebdd2595 : conflits spaet.js l.6 + 2 générés, résolus ; Planspiel 2325/2325 UTC+Berlin ; relevé clés AN en cours sur cette fusion.
 
 ## 5. Prochaines étapes
 Si C2-KONZEPT donne un id au catalogue : ajouter l'alias (ersatz) pour S43/S44/U14/F08/B08.
