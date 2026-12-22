@@ -173,7 +173,7 @@ Sinne (17 von 36 verbunden), Vorausschau (8 von 11), Vorschläge (9 von 28), Pro
 ### AU-6.4 · Le premier choix local ne prive pas le second chantier
 - **Départ** : Ida Fantasius remplace le 22.12. à Beispielhausen (200 HELFER). **Changement** : le SiPo-Schein de tous les autres remplaçants libres est périmé ; Ida reste la seule pour le 100 SI de Probeheim, la nuit du même jour.
 - **Obtenu** : Ida passe à Probeheim le 22.12. et le 23.12., Falk Demowski prend Beispielhausen le 22.12. et Sverre Morgental le 23.12. ; aucun des deux chantiers n'est sacrifié. **Épreuve réussie.**
-- **Reste** : « Warum, wer, was noch » ne nomme personne ; « Möglichkeit 2 » a le même contenu visible que la première. La limite de recherche n'est pas apparue (recherche complète) : pas éprouvée.
+- **Reste** : « Warum, wer, was noch » ne nomme personne ; « Möglichkeit 2 » a le même contenu visible que la première. La limite de recherche n'est pas apparue ici. Sous « Wenn? » (Alba Testmann absente le 23.12., version c4/ville-fristen-1222 @ d83a54bc553), elle est dite : « Die Suche wurde wegen der Größe abgebrochen: es kann noch bessere Lösungen geben. »
 
 ### AU-6.5 · Retirer une personne, un véhicule, un logement
 - **Clics** : « Schwachstellen suchen » (réponse en 4 s), « Alle 14 zeigen », « Auf der Karte zeigen ».
