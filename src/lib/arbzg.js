@@ -37,7 +37,7 @@
 //  vaut aussi pour les motifs ENREGISTRÉS : un motif stocké ne se retraduit
 //  pas, et un paragraphe faux resterait au Verlauf.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { weekEinsaetze, geplanteSchicht } from "./woche.js"; import { arbzgArbeitsMinuten } from "./pauseRegel.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { namensSchluessel } from "./format.js";
 import { isoDay, minutenSeitBasis } from "./dates.js";
@@ -159,10 +159,7 @@ export function nachtFenster(bis, wahl) {
  *  dans la cellule) n'entre pas ici : le serveur ne la connaît pas, et la pause
  *  légale minimale ne sous-estime jamais le travail. Le plan affiché
  *  (`arbzgMap`) garde sa lecture d'aujourd'hui. */
-export function arbzgArbeitsMinuten(brutto) {   // HOTFIX PAUSE (propriétaire 13.11 17:24Z ; règle A.mig …15l7, la MÊME que le serveur 20261113432660) : pause = la plus grande de la LÉGALE (> 360 : 30 ; > 540 : 45) et de celle de la PAIE effective (lohn.js pauseMinFor après le Stichtag : ≥ 600 : 60) — limites déclarées : une Pausenregel KV personnalisée n'est pas suivie ici, ni « P45 » (PAUSE_AUS_SCHICHTMODELL faux)
-  const b = Math.max(0, zahl(brutto));
-  return b >= 600 ? b - 60 : b > 540 ? b - 45 : b > 360 ? b - 30 : b;
-}
+export { arbzgArbeitsMinuten };   // le corps : lib/pauseRegel.js (sans import), pour que la V2 compte comme ici
 const text = (x) => String(x == null ? "" : x).trim();
 
 /**

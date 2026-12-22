@@ -22,7 +22,10 @@ async function stadt(breite, q) {
   await p.goto(`${basis}/scripts/planspiel-plan-1222/szene/plan.html?p=chefin&alle=1${q}`, { timeout: 90000 });
   await p.click('[data-geste="planspiel-reiter-planspiel"]', { timeout: 90000 }); await p.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 });
   if (q.includes(KEY)) await p.waitForFunction(() => document.querySelector(".plan1222 .chip"), null, { timeout: 60000 });
-  await p.waitForTimeout(1500); return { p, zu: () => ctx.close() };
+  const lage = () => p.evaluate(() => [".pl-kopf", ".pl-werk", ".pl-zeit", "#pl-buehne"].map((x) => { const n = document.querySelector(`.ps1215-tor ${x}`), r = n && n.getBoundingClientRect(); return r ? [r.left, r.top, r.right, r.bottom].map(Math.round).join() : "-"; }).join("|"));
+  if (q.includes(KEY)) await p.waitForSelector(".pl-frage .pl-blatt-i", { timeout: 60000 });   // profile/ : « Mein Platz » s'ouvre à la connexion, une fois
+  await p.waitForTimeout(1500); for (let i = 0, alt = "", gleich = 0; i < 40 && gleich < 3; i += 1) { const neu = await lage(); gleich = neu === alt ? gleich + 1 : 0; alt = neu; await p.waitForTimeout(500); }   // l'en-tête se remplit pendant les lectures : mesurer quand il ne bouge plus
+  return { p, zu: () => ctx.close() };
 }
 const einmal = (p) => p.evaluate(() => {
   const K = document.querySelector("#pl-buehne").getBoundingClientRect(), da = (n) => getComputedStyle(n).display !== "none" && n.getBoundingClientRect().width > 1;
@@ -38,7 +41,9 @@ async function chips(p) { let A = await einmal(p); for (let i = 0; i < 15 && A.f
 
 describe("la ville d'aujourd'hui, lisible", () => {
   it("1440 : valeurs, liens, fait nouveau", async () => {
-    const { p, zu } = await stadt(1440, `&an=${KEY}&teile=1`); const A = await chips(p);
+    const { p, zu } = await stadt(1440, `&an=${KEY}&teile=1`); const E = await chips(p);
+    expect(E.f).toEqual([]); expect(Object.keys(E.je).filter((x) => /^(bed\.(?!gleis)|g\d$)/.test(x))).toHaveLength(15); expect(await p.locator("#pl-buehne .orte .o.aus").count()).toBe(0);   // « Mein Platz » ouvert : la ville reste entière à côté
+    await p.click(".pl-frage .pl-zu"); await p.waitForTimeout(900); await p.click(".pl-start .pl-zu"); await p.waitForTimeout(700); const A = await chips(p);
     expect(A.f).toEqual([]); expect(A.je.g3).toMatch(/61,8 von 90,9 Std\. −24 Std\. · hier hakt es/); expect(A.je["zw.tuerme"]).toMatch(/Ziel: 93,8 Std\. Abweichung: −39,8 Std\./);
     expect(A.je["org.haende"]).toMatch(/4 Maßnahmen/); expect(A.je["org.vorschlag"]).toMatch(/7/); expect(A.je["org.sinne"]).toMatch(/Ergebnis/);
     expect(Object.keys(A.je).filter((x) => /^bed\./.test(x) && x !== "bed.gleis")).toHaveLength(8); expect(Object.keys(A.je).filter((x) => /^g\d$/.test(x))).toHaveLength(7);
@@ -51,7 +56,8 @@ describe("la ville d'aujourd'hui, lisible", () => {
     expect((await chips(p)).je.g3).toMatch(/−16 Std\./); await zu();
   }, 120000);
   it.each([1440, 390])("%i : les 8 conditions, les gares et l'anneau restent nommés ou signalés, carte d'accueil ouverte puis fermée", async (breite) => {
-    const { p, zu } = await stadt(breite, `&an=${KEY}`); await p.waitForFunction(() => window.PL_APP.lesen && window.PL_APP._q, null, { timeout: 60000 }); await p.waitForTimeout(2500);
+    const { p, zu } = await stadt(breite, `&an=${KEY}`); await p.waitForFunction(() => window.PL_APP.lesen && window.PL_APP._q, null, { timeout: 60000 }); expect((await chips(p)).f).toEqual([]);
+    await p.click(".pl-frage .pl-zu"); await p.waitForTimeout(1500);   // l'accueil du profil fermé : la carte « So geht's » revient, elle n'a pas encore été vue
     expect(await p.isVisible(".pl-start")).toBe(true);
     for (const karte of ["offen", "zu"]) {
       if (karte === "zu") { await p.click(".pl-start .pl-zu"); await p.waitForTimeout(700); }
@@ -63,8 +69,8 @@ describe("la ville d'aujourd'hui, lisible", () => {
     await zu();
   }, 120000);
   it("390 : rien ne se recouvre ; AUS : la ville d'hier, mêmes bâtiments", async () => {
-    const [an, aus] = await Promise.all([stadt(390, `&an=${KEY}`), stadt(390, "")]); const A = await chips(an.p), B = await chips(aus.p);
-    expect(A.f).toEqual([]); expect(A.je.g3).toMatch(/hier hakt es/); expect(A.orte).toBe(B.orte);
+    const [an, aus] = await Promise.all([stadt(390, `&an=${KEY}`), stadt(390, "")]); const E = await chips(an.p); await an.p.click(".pl-frage .pl-zu"); await an.p.waitForTimeout(900); const A = await chips(an.p), B = await chips(aus.p);
+    expect(E.f).toEqual([]); expect(A.f).toEqual([]); expect(A.je.g3).toMatch(/hier hakt es/); expect(A.orte).toBe(B.orte);
     // le journal qui arrive (ou grandit) bien après la ville : ses étiquettes s'écartent
     await an.p.evaluate(() => { const alt = document.querySelector(".pl-seit-platz"), neu = document.createElement("div"); neu.className = "pl-seit-platz"; alt.replaceWith(neu); setTimeout(() => { neu.innerHTML = '<div class="ps-seit" style="height:11rem">Verlauf</div>'; }, 300); });
     await an.p.waitForTimeout(1200); expect((await chips(an.p)).f).toEqual([]);

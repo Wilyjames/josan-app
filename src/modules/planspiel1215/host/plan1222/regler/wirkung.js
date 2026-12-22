@@ -56,7 +56,16 @@ function zielZeile(nr, anteilVorher, anteilNachher, stand) {
   const v = je(anteilVorher), n = je(anteilNachher);
   return { vorher: v.soll, nachher: n.soll, differenz: R1(n.soll - v.soll), fehltVorher: Math.max(0, v.abstandStunden), fehltNachher: Math.max(0, n.abstandStunden) };
 }
+function bedingung(r, wert, stand) {
+  const m = (liste(stand && stand.bedingungen).find((x) => x.key === r.id.split(".")[2]) || {}).messung, h = m && m.einheit === "h", t = (n) => (h ? std(n) : faelle(n));
+  if (!m || zahl(m.ist) == null) return nichts("Diese Bedingung ist gerade nicht gemessen.");
+  if (h !== (r.grenzen.einheit === "stunden")) return nichts("Diese Bedingung zählt gerade in einer anderen Einheit.");
+  const zuviel = R1(Math.max(0, m.ist - wert)), vorher = R1(Math.max(0, m.ist - (zahl(r.heute.wert) || 0)));
+  return gut({ satz: zuviel > 0 ? `Diese Woche ${h ? "sind" : "gibt es"} ${t(m.ist)}${h ? " blockiert" : ""}: ${t(zuviel)} mehr als erlaubt.` : `Diese Woche ${h ? `sind ${t(m.ist)} blockiert` : `gibt es ${t(m.ist)}`}: Das wäre in Ordnung.`,
+    saetze: [`Mit dem heutigen Wert ${vorher > 0 ? `sind es ${t(vorher)} zu viel` : "ist es in Ordnung"}.`, ERST] });
+}
 function soll(r, wert, { quellen, stand }) {
+  if (r.id.startsWith("soll.bedingung.")) return bedingung(r, wert, stand);
   if (!stand) return nichts("Die Stunden dieser Woche sind noch nicht gelesen.");
   const s = sollQuellen(quellen), zeilen = liste(quellen.soll && quellen.soll.soll), anteile = anteileAusHistorie(s.historie);
   const ziel = r.id.slice(5).replace(".", ":"), neu = [...zeilen.filter((z) => z.ziel !== ziel), { ziel, wert: wert / 100, einheit: "anteil", art: "ersetzt" }];

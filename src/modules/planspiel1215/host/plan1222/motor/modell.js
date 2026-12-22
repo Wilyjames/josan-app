@@ -16,7 +16,7 @@ export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } 
   const alarm = alarmModell(q, { jetzt, profil });
   const lauf = laufModell(q, { jetzt });
   const autonomie = autonomieModell(q.autonomie);
-  const stoerungen = stoerungenModell(q.stand, { jetzt, namen, profilNamen: q.profilNamen });
+  const stoerungen = stoerungenModell(q.stand, { jetzt, namen, profilNamen: q.profilNamen, innen: q.innen, laedt: q.schirmeLaden === true, schichten: q.schichten, ansichten: q.ansichten, dossiers: q.dossiers });
   const organe = organeModell({ elemente: q.elemente, karte: q.karte, stand: q.stand, lauf, autonomie, stoerungen });
   const assistenten = assistentenModell(q.stand, { profilNamen: q.profilNamen });
   const anschluesse = anschluesseModell({ elemente: q.elemente, karte: q.karte });
@@ -24,7 +24,7 @@ export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } 
   return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, nichtGelesen: [...ng.values()] };
 }
 
-const ZUSTAND = Object.freeze({ rot: "rot", orange: "achtung", voraus: "offen" });
+const ZUSTAND = Object.freeze({ rot: "rot", orange: "achtung", voraus: "offen" });   // ruhig, still, teil, ungelesen : aucun point
 /** Les points de la scène ({ punkte, linien } de ../register.js). Une place calme n'en reçoit pas ; non lu → zustand null. */
 export function motorPunkte(m) {
   if (!m) return { punkte: [], linien: [] };
@@ -32,7 +32,7 @@ export function motorPunkte(m) {
   const zahl = (n, z) => (n == null ? null : n ? z : "gut");
   return { linien: [], punkte: [
     ...(m.alarm.zustand === "alarm" ? [{ ...punkt("stoerung", "Alarm", m.alarm.satz, "rot"), id: "motor:alarm", alarm: true }] : []),
-    ...s.plaetze.filter((p) => ZUSTAND[p.zustand]).map((p) => punkt(p.id, p.name, `${[p.da ? mehrzahl(p.da, "Störung", "Störungen") : "", p.voraus ? `${p.voraus} in Sicht` : ""].filter(Boolean).join(", ")}${p.geschaetzt ? " (Stunden geschätzt)" : ""}`, ZUSTAND[p.zustand], p.stunden)),
+    ...s.plaetze.filter((p) => ZUSTAND[p.zustand]).map((p) => punkt(p.id, p.name, `${[p.da ? mehrzahl(p.da, "Störung", "Störungen") : "", p.laeuft ? `${p.laeuft} in Bearbeitung` : "", p.voraus ? `${p.voraus} in Sicht` : ""].filter(Boolean).join(", ")}${p.geschaetzt ? " (Stunden geschätzt)" : ""}`, ZUSTAND[p.zustand], p.stunden)),
     punkt("stoerung", "Störungen", s.gelesen ? mehrzahl(s.da.length, "Störung da", "Störungen da") : "nicht gelesen", zahl(s.gelesen ? s.da.length : null, s.gelesen && s.da.some((x) => x.schwere === "rot") ? "rot" : "achtung")),
     punkt("voraus", "Vorausschau", s.gelesen ? `${s.voraus.length} in Sicht` : "nicht gelesen", zahl(s.gelesen ? s.voraus.length : null, "offen")),
     punkt("regler", "Motor", l.satz, l.letzter == null ? null : l.letzter.ueberfaellig ? "achtung" : "gut"),

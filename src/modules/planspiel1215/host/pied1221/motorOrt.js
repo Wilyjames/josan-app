@@ -6,3 +6,5 @@ export const passt = (id) => motorOrt(id);
 export const an = (k) => (k ? motorOrtAn(k) : motorOrtAn());
 export const laden = () => import("../plan1222/motor/MotorOrt.jsx").then((m) => m.MotorOrt);
 export const dazu = (app) => ({ app: app || null, profil: String((app && (app._profil || app.profil)) || "") });
+/** Le canal d'alarme au-dessus de la ville, dès l'ouverture (Geschäftsführung seule ; rien à signaler : rien). */
+export const stadtOffen = (app, profil) => { if (typeof document !== "undefined") import("../plan1222/motor/kopf.js").then((m) => m.alarmKopf(app, profil)).catch((e) => { console.error(e); }); };

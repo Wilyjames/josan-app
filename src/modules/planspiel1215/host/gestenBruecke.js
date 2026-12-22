@@ -7,7 +7,7 @@
 import { geste as gesteVon, zuordnen } from "../gesten/index.js";
 import { lesungAus, zeileVon } from "../gesten/autonomie.js";
 import { STUFEN } from "../../zwillingRegler/etape7/stand.js";
-import { abgeleitetJeBahnhof, alleListe, QUELLE_TEXT } from "../gesten/soll.js";
+import { abgeleitetJeBahnhof, alleListe, bedingungZiel, QUELLE_TEXT } from "../gesten/soll.js";
 
 /** Pur : (clé de la ville, valeur) → { id, eingabe } ou null (pas de geste pour cette clé). */
 export function eingabeAus(k, v, quellen = {}) {
@@ -17,6 +17,7 @@ export function eingabeAus(k, v, quellen = {}) {
     const n = Number(v);
     return { id: "soll", eingabe: { ziel: m ? `glied:${m[1]}` : "gesamt", geste: "ersetzen", wert: Number.isFinite(n) ? Math.round(n * 10) / 1000 : null, abgeleitet: null } };
   }
+  if (bedingungZiel(key)) return { id: "soll", eingabe: { ziel: bedingungZiel(key), geste: "ersetzen", wert: v == null || v === "" ? null : Number(v), abgeleitet: null } };   // C2-PLAN-REGLER 22.12. (fix:soll_bedingung_1222)
   // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217) : bestätigen / zurück / alle — la valeur exacte vient de la règle du
   //  Leitstand sur les lignes lues (comme « Übernehmen » du Leitstand), jamais du chiffre arrondi affiché
   if ((m = /^soll\.bestaetigen\.glied\.([2-57])$/.exec(key))) {

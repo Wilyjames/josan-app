@@ -8,7 +8,7 @@ const WOCHEN = ["2026-11-23", "2026-11-30", "2026-12-07", "2026-12-14"];
 export function probeQuellen() {
   const profile = Object.keys(VERTRETUNG_VORSCHLAG);
   return {
-    bekannt: [...FRISTEN_KATALOG, ...F2B_FRISTEN, ...Q1_FRISTEN, ...BEDINGUNG_FRISTEN].filter((f) => !f.element.includes("<")), stufe5An: true,
+    bekannt: [...FRISTEN_KATALOG, ...F2B_FRISTEN, ...Q1_FRISTEN, ...BEDINGUNG_FRISTEN].filter((f) => !f.element.includes("<")), stufe5An: true, bedingungSollAn: true, dossier: { eintraege: [] },
     soll: { soll: [{ ziel: "glied:5", wert: 0.8, einheit: "anteil", art: "ersetzt", stand: "2026-12-01T08:00:00Z" }], darf_regeln: true },
     leitstand: { historie: { montag_heute: "2026-12-21", zeilen: WOCHEN.flatMap((montag, i) => [[1, 100], [2, 96 - i], [3, 90 - i], [5, 88 - i], [7, 80 - i]].map(([glied, stunden]) => ({ montag, glied, stunden }))) } },
     regler: { darf_regeln: true, darf_autonomie: true, matrix: profile.map((profil) => ({ profil, vertretung: profil === "qm" ? "verwaltung" : null, abwesend: false })),

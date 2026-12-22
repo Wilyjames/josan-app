@@ -30,7 +30,7 @@ export const QUELLE_NAME = Object.freeze({
   autonomie: "Stufe je Signal", meinZwilling: "Mein Zwilling", dossiers: "Laufende Dossiers", modelle: "Modelle der Abläufe",
   eskalation: "Eskalation", draehte: "Verbindungen", netzVerlauf: "Verlauf der Vernetzung", verteilung: "Verteilung der Aufgaben",
   ereignisStarts: "Automatisch gestartete Abläufe", katalog: "Katalog der Signale", verteilungLesung: "Verteilung je Profil",
-  autopilotStufen: "Stufen des Autopiloten", baustellenNamen: "Baustellen der Stammdaten", innenStamm: "Mitarbeiter der Stammdaten",
+  autopilotStufen: "Stufen des Autopiloten", baustellenNamen: "Baustellen der Stammdaten", innenStamm: "Mitarbeiter der Stammdaten", einstellenStamm: "Namen der Funktionen",
 });
 /** Les parties du Leitstand que la ville montre. `profile` : le profil qui les lit (leitstandLesen) ; `key` : leur clé du magasin. */
 const LEITUNG = ["chefin", "master"];
@@ -56,7 +56,7 @@ export function motiv(r) {
   return { zustand: "nicht_gelesen", grund: "fehler", nochmal: true };
 }
 export const GRUND_TEXT = Object.freeze({
-  recht: "Dein Profil darf diese Quelle nicht lesen.", aus: "Diese Funktion ist ausgeschaltet.", fehlt: "Der Server kennt diese Abfrage nicht.",
+  recht: "Dein Profil darf diese Daten nicht lesen.", aus: "Diese Funktion ist ausgeschaltet.", fehlt: "Der Server kennt diese Abfrage nicht.",
   langsam: "Der Server hat nicht rechtzeitig geantwortet.", offline: "Keine Verbindung.", fehler: "Die Abfrage ist fehlgeschlagen.",
 });
 
@@ -96,7 +96,7 @@ function melden() { SCHNAPP = Object.freeze([...STAND.values()]); for (const f o
 /** L'état de chaque source, pour la ville et l'état commun : [{ quelle, name, zustand, grund, gelesenAm, dauerMs, versuche, teile? }]. */
 export const quellenStand = () => SCHNAPP;
 export function quellenStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
-const setzen = (name, s) => { STAND.set(name, Object.freeze({ quelle: name, name: QUELLE_NAME[name] || "Weitere Quelle", ...s })); melden(); };
+const setzen = (name, s) => { STAND.set(name, Object.freeze({ quelle: name, name: QUELLE_NAME[name] || "Weitere Daten", ...s })); melden(); };
 
 /** Le Leitstand est un objet même quand ses parties sont tombées : une partie tombée garde la valeur d'avant ; rien n'est inventé.
  *  → { wert, teile: [{ teil, name, zustand: "gehalten" | "nicht_gelesen", gelesenAm }] } */

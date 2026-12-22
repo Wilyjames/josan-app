@@ -12,19 +12,20 @@ import { innenLesen } from "../innen.js";
 import { innenQuellenJe } from "../innenQuellenJe.js";
 import { VERWALTUNG_LESEN_SCHALTER, verwaltungAuszug, verwaltungLesen1220, jeNeuBauen, JE_NEU_1220 } from "../verwaltungLesen1220.js";
 
-const nurAus = (k) => k !== VERWALTUNG_LESEN_SCHALTER;
+const SPAETER = "planspiel:innen_modell_1222";   // clé née le 22.12, qui lit ces sources par elle-même : hors de « toutes les autres clés comme avant »
+const nurAus = (k) => k !== VERWALTUNG_LESEN_SCHALTER && k !== SPAETER;
 const alleAn = () => true;
 // Méthode 03:02Z : plus d'empreinte figée. La référence AUS est calculée DANS CE PROCESSUS = le rendu avec la clé du lot ABSENTE
 // (toutes les autres clés comme avant) ; chaque variante AUS doit la redonner à l'octet. Aucun fichier lu, aucun processus fils.
 const SZENEN = [["verwaltung", "verwaltung"], ["material", "material"], ["verwaltung", "chefin"]];
 const LESER_AUS = {
-  "absente": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? undefined : true),
-  "aus": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "aus" : true),
-  "AUS": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "AUS" : true),
-  "« »": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "" : true),
-  "lecteur qui lève": (k) => { if (k === VERWALTUNG_LESEN_SCHALTER) throw new Error("x"); return true; },
-  "illisible {}": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? { an: true } : true),
-  "illisible \"true\"": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "true" : true),
+  "absente": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? undefined : k !== SPAETER),
+  "aus": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "aus" : k !== SPAETER),
+  "AUS": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "AUS" : k !== SPAETER),
+  "« »": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "" : k !== SPAETER),
+  "lecteur qui lève": (k) => { if (k === VERWALTUNG_LESEN_SCHALTER) throw new Error("x"); return k !== SPAETER; },
+  "illisible {}": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? { an: true } : k !== SPAETER),
+  "illisible \"true\"": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "true" : k !== SPAETER),
   "false": nurAus,
 };
 const octetChange = (s) => { const i = Math.floor(s.length / 2); return s.slice(0, i) + String.fromCharCode(s.charCodeAt(i) ^ 1) + s.slice(i + 1); };
