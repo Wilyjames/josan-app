@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js"; import { intentFuer } from
 import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
-import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
+import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js"; import { lesungTeilenEinbauen, lesungTeilenLeeren } from "./lib/lesungTeilen1222.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
@@ -523,7 +523,7 @@ const SUPABASE_SPEICHER = {
                 || (payload && payload.old && payload.old.key) || null,
               eventType: payload && payload.eventType,
             };
-            if (change.key) echtzeitZuletzt.set(change.key, Date.now()); try { frischEreignis(change.key ? { key: change.key } : null); } catch { /* LOT FRAÎCHEUR : la tête gardée de cette clé est oubliée */ } for (const h of [...echtzeitHoerer]) {
+            if (change.key) echtzeitZuletzt.set(change.key, Date.now()); lesungTeilenLeeren(); try { frischEreignis(change.key ? { key: change.key } : null); } catch { /* LOT FRAÎCHEUR : la tête gardée de cette clé est oubliée */ } for (const h of [...echtzeitHoerer]) {
               try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
             }
           }
@@ -1234,3 +1234,8 @@ fehlerZaehlerSenderSetzen(async (eintraege) => {
   if (error) throw mitStatus(error, status);
   return data;
 });
+
+// C2-VITESSE P0 (22.12.2026) · perf:lesung_teilen_1222 — au démarrage, une même clé app_state lue en vol ou il y a
+// moins de 2 s n'est pas relue (fenêtre 15 s, effacée par toute écriture, tout temps réel, toute authentification ;
+// erreurs jamais partagées). Interrupteur de build VITE_PERF_LESUNG_TEILEN_1222, AUS : rien n'est posé.
+lesungTeilenEinbauen({ speicher: SUPABASE_SPEICHER, supabase, konto: () => aktuellesKonto });
