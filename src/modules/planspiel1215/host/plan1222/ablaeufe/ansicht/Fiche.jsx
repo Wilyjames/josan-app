@@ -1,0 +1,43 @@
+// PLANSPIEL · PLAN 1222 · ABLÄUFE — la fiche d'un Vorgang (k.wahl « vorgang.<id> ») ou d'un modèle (« abl.<id> »).
+import { Gesten, Knopf, Teil, Werte, Zustand } from "../../design/Bauteile.jsx";
+import { Strecke } from "./gemeinsam.jsx";
+import { useAblaeufe, PSD, stundenText } from "./haken.js";
+import { gesteFuer, schirmOeffnen } from "../gesten.js";
+import { tageText } from "../worte.js";
+import { Trajekt } from "./Fahrplan.jsx";
+
+const WORT = { gruen: "Läuft", orange: "In Verzug", rot: "Blockiert" };
+
+export default function Fiche({ k }) {
+  const m = useAblaeufe(k), w = String(k.wahl || "");
+  if (w.startsWith("abl.")) {
+    const modell = m.modelle.find((x) => x.id === w.slice(4));
+    return modell ? <Teil titel="Der Weg dieses Ablaufs"><Trajekt modell={modell} punkte={m.punkte || []} fristen={m.fristen} k={k} /></Teil> : null;
+  }
+  const p = w.startsWith("vorgang.") ? (m.punkte || []).find((x) => `vorgang.${x.id}` === w) : null;
+  if (!p) return null;
+  const g = gesteFuer(p), v = p.vergleich, std = stundenText(p.stunden.wert);
+  return (
+    <div className="pab-fiche">
+      <h3>{p.name}</h3>
+      <p><Zustand zustand={PSD[p.zustand]} wort={WORT[p.zustand]} /></p>
+      <Strecke punkt={p} />
+      {p.motive.length ? <ul className="pab-motive">{p.motive.map((x) => <li key={x.key + x.text}><b>{x.titel}</b> {x.text}</li>)}</ul> : null}
+      <Werte paare={[
+        ["Schritt", `${p.schritt.position} von ${p.schritt.von}: ${p.schritt.titel}`],
+        ["Zuständig heute", p.traeger.text],
+        ["Frist", p.frist.text],
+        ["Fertig, wenn", p.schritt.ende.text],
+        ["Bringt voran", p.ort ? p.ort.zeileLabel : "Ohne Platz in der Kette"],
+        ["Stunden daran", std ? `${std}${p.stunden.name ? ` (${p.stunden.name})` : ""}` : p.stunden.grund],
+      ]} />
+      <Teil titel="Gegen das Modell">
+        {v.uebersprungen.length || v.spaet.length ? <ul className="pab-motive">
+          {v.uebersprungen.map((x) => <li key={`u${x.nr}`}><b>Übersprungen</b> Schritt {x.nr}: {x.titel}</li>)}
+          {v.spaet.map((x) => <li key={`s${x.nr}`}><b>{x.offen ? "In Verzug" : "Zu spät fertig"}</b> Schritt {x.nr}: {x.titel}, {tageText(Math.max(1, x.tage || 0))}</li>)}
+        </ul> : <p className="psd-satz">Bis hier wie vorgesehen.</p>}
+      </Teil>
+      {g ? <Gesten><Knopf art={p.zustand === "gruen" ? "neben" : "haupt"} onClick={() => schirmOeffnen(g.schirm)}>{g.text}</Knopf></Gesten> : null}
+    </div>
+  );
+}

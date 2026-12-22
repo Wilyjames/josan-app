@@ -12,6 +12,7 @@
 //                        "soll" "summe" "regler" "stell" "stoerung" "voraus" "beobachter"
 //                        zustand : "gut" | "achtung" | "rot" | "offen" | null (nicht gelesen) ; ziel : id ouvert au clic
 //              linien : [{ von, nach, text, art, gestrichelt }]             von / nach : les mêmes ids que `an`
+//    stadt (ou montieren):  (app) => { … }              se brancher dans la ville d'aujourd'hui (stadt.js) : panneaux, fiches, pastilles ; idempotent
 //    plaetze: { <place>: ComposantReact }  reçoit { k } ; React.lazy permis (Suspense et garde d'erreur posés par bild/Plaetze.jsx).
 //              La ville d'aujourd'hui reste ; chaque place est un panneau qui existe déjà, ou le bas de page :
 //              fiche        en tête de la fiche à droite, le contenu d'hier reste dessous (k.wahl = le bâtiment ouvert)
