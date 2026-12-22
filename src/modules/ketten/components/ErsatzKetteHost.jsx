@@ -27,7 +27,7 @@ import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenhe
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
 import { sGet } from "../../../lib/storage.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
 import { gleicherName } from "../../../lib/format.js";
-import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { ersatzZelleUebernehmen } from "../../../lib/ketten/planErsatz.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { ersatzWocheUebernehmen } from "../../../lib/ketten/planErsatz.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
 // 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
 //  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
@@ -206,12 +206,12 @@ export default function ErsatzKetteHost({
     if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
     // M3 audit-fix 08.12 (6) : l'hôte reçoit, avec la semaine, de quoi poser SA case seulement ({block,tag,pi} du dossier,
-    // les champs `nachher` du geste) — jamais toute la semaine par-dessus une saisie locale pas encore partie.
+    // les champs `nachher` du geste) — jamais toute la semaine par-dessus une saisie locale pas encore partie. 22.12 (AU-8.2) : ce qu'un collègue a changé arrive par fusion.
     if (r && r.woche && typeof onWoche === "function") {
       const k = (r.kette && r.kette.kontext) || kontextVomAufrufer || {};
       const ort = { block: k.block, tag: k.tag, pi: k.pi };
       const nachher = (r.ergebnis && r.ergebnis.nachher) || null;
-      onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzZelleUebernehmen(w, r.woche, ort, nachher) });
+      onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzWocheUebernehmen(w, r.woche, woche, ort, nachher) });
     }
     return true;
   };

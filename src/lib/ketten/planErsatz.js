@@ -36,7 +36,7 @@
 //     et ce n'est pas une faute (un rejeu l'atteint légitimement).
 // ============================================================
 
-import { tagGeplant } from "../tagMarken.js";
+import { tagGeplant } from "../tagMarken.js"; import { planZusammenfuehren } from "../planMerge.js";
 const txt = (v) => String(v == null ? "" : v).trim();
 
 export const PLAN_ERSATZ_REFUS = Object.freeze({
@@ -232,4 +232,24 @@ export function ersatzZelleUebernehmen(w, wo, { block, tag, pi } = {}, nachher =
     else ziel[k] = JSON.parse(JSON.stringify(quelle[k]));
   }
   return true;
+}
+
+/**
+ * 22.12.2026 (AU-8.2) — LA FENÊTRE EN RETARD NE DÉFAIT PLUS LE COLLÈGUE.
+ *
+ * Mesuré sur la version en service (h93, base inventée) : un collègue passe la Schicht de 07:00 à 09:00, la fenêtre ne
+ * l'a pas encore reçu, « Ausführen ». La porte fusionne et écrit juste (09:00) ; puis l'hôte ne posait que SA case dans
+ * la semaine restée à 07:00, et l'enregistrement différé de l'écran la réécrivait entière, sans un mot. Pareil au
+ * « Zurückziehen ». La base de la fusion porte déjà le serveur : l'ancien 07:00 y passait pour une saisie.
+ *
+ * Donc la semaine de l'écran est REBASÉE sur la réponse, comme après toute écriture (planAntwortUebernehmen.js) : fusion à
+ * trois voies (base = `vorher`, la semaine partie avec le geste ; la mienne = l'écran maintenant ; le serveur = la
+ * réponse). Une saisie faite entre-temps reste. Sans `vorher`, la case seule, comme avant. Mutation EN PLACE de `w`.
+ */
+export function ersatzWocheUebernehmen(w, wo, vorher, ort, nachher = null) {
+  if (w && wo && vorher) {
+    const { ergebnis } = planZusammenfuehren(vorher, JSON.parse(JSON.stringify(w)), wo);
+    w.blocks = ergebnis.blocks;
+  }
+  return ersatzZelleUebernehmen(w, wo, ort, nachher);
 }

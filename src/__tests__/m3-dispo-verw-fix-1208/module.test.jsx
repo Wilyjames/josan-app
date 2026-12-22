@@ -47,7 +47,7 @@ describe("(6) ersatzZelleUebernehmen : la case du geste, rien d'autre", () => {
   it("ErsatzKetteHost passe à onWoche l'ort et `uebernehmen`, jamais la semaine seule", () => {
     const s = quelle("src/modules/ketten/components/ErsatzKetteHost.jsx");
     expect(s).not.toContain("onWoche(r.woche);");
-    expect(s).toContain("onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzZelleUebernehmen(w, r.woche, ort, nachher) });");
+    expect(s).toContain("onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzWocheUebernehmen(w, r.woche, woche, ort, nachher) });");   // 22.12 (AU-8.2) : fusion à trois voies, puis la case
   });
 });
 
