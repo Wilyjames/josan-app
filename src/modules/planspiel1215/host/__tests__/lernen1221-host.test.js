@@ -30,7 +30,7 @@ describe("hôte P3", () => {
     expect(LERNEN_SCHALTER).toBe("planspiel:konzept_lernen_1221");
     for (const f of ["../lernen1221.js", "../../lesen/lernen1221.js"]) expect(fs.readFileSync(new URL(f, import.meta.url), "utf8")).not.toMatch(/supabase|\.rpc\(|\binsert\b|\bupsert\b|\bupdate\(/);
     const sp = fs.readFileSync(new URL("../spaet.js", import.meta.url), "utf8");
-    expect(sp).toMatch(/const entscheidungAnlegen = \(app\) => lernenAnlegen\(entscheidung0\(app\)\)/);
+    expect(sp).toMatch(/const entscheidungAnlegen = \(app\) => (?:zeitKonzeptAnlegen\()?lernenAnlegen\(entscheidung0\(app\)\)/);   // P4 (planspiel:konzept_zeit_1221) enveloppe P3
     expect(sp).toMatch(/const engagementAnlegen = \(app\) => entscheidungAnlegen\(engagement0\(app\)\)/);
     expect(sp).toMatch(/datenLaden0\(engagementAnlegen\(flussAnlegen\(app\)\), \.\.\.r\)/);
     expect(sp.trimEnd().split("\n")).toHaveLength(7);
