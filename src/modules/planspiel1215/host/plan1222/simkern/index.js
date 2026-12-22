@@ -6,6 +6,8 @@
 // ============================================================
 import { besteKombination, optionAnwenden, stoerungAnwenden } from "../optimum/kombination.js";
 import { berlinMinuten } from "../../../../v2/kern/zeit.js";
+import { vielleichtDa, NICHT_EINDEUTIG } from "../../../../v2/anschluss/personEindeutig1222.js";
+import { RUHE_STANDARD } from "../../../../v2/personal/motor.js";
 import { SIMKERN_VERTRAG, EREIGNIS } from "./_vertrag.js";
 import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
 import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
@@ -29,14 +31,17 @@ const nichts = (grund, mehr = {}) => ({ vertrag: SIMKERN_VERTRAG, schreibt: fals
 export function rechnen(eingang, ereignisse = [], opt = {}) {
   const E = eingang || {}, heute = E.heute;
   if (!istIsoTag(heute)) return nichts("Der heutige Tag fehlt.");
-  const { gut, abgelehnt } = ereignissePruefen(ereignisse, { heute, katalog: E.katalog });
+  const { gut: roh0, abgelehnt } = ereignissePruefen(ereignisse, { heute, katalog: E.katalog });
   const jetzt = Number.isInteger(E.jetzt) ? E.jetzt : berlinMinuten(heute, "00:00");
-  const tage = fensterTage(gut, heute); if (istIsoTag(opt.bis) && opt.bis > tage.bis) tage.bis = opt.bis;
+  const tage = fensterTage(roh0, heute); if (istIsoTag(opt.bis) && opt.bis > tage.bis) tage.bis = opt.bis;
   const montage = wochenZwischen(tage.von, tage.bis);
   if (!E.stand || !Array.isArray(E.stand.weeks) || !E.stand.weeks.length) return nichts("Der Wochenplan ist nicht gelesen.", { abgelehnt });
   const stand0 = mitWochen(E.stand, montage), alt = weltLesen(stand0, montage);
   if (!alt.gelesen) return nichts(alt.grund, { abgelehnt });
   const sonntag = alt.bis;
+  // un écran peut nommer quelqu'un par « name:… » (sa case n'a pas d'id) : la même personne, si le nom est unique ; sinon refusé et dit
+  const gut = [];
+  for (const e of roh0) { const id = e.personId == null ? null : alt.idVon(e.personId); if (id && alt.mehrdeutig.has(id)) abgelehnt.push({ id: e.id, art: e.art, grund: NICHT_EINDEUTIG }); else gut.push(id ? { ...e, personId: id } : e); }
 
   // ---- ① poser ---------------------------------------------------------------------------------------------
   const stand1 = fakten(stand0, gut, { sonntag });
@@ -67,6 +72,11 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
   for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
+  // un nom que deux personnes portent travaille à ce moment-là : aucune des deux n'est proposée, repos compris
+  const vielleicht = vielleichtDa(alt.welt.personal.zuteilungen, alt.mehrdeutig);
+  if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
+  // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
+  if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
   const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
     wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
@@ -152,7 +162,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     woche: nach.map(wocheZeile), ohneOption: optionen.length ? null : ohneOption(K, summe, schichten, weg),
     alarm: unfall ? { text: "Arbeitsunfall: die Geschäftsführung wird sofort informiert.", profil: "chefin" } : null,
     marken: markenBauen(kette, bedingungen, profile), summe: { minuten: summe, stunden: Math.round((summe / 60) * 100) / 100, text: vorzeichen(summe) },
-    nichtGelesen: [...new Set([...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten },
+    nichtGelesen: [...new Set([...(alt.mehrdeutig.size ? [`${alt.mehrdeutig.size} ${alt.mehrdeutig.size === 1 ? "Name im Wochenplan ist" : "Namen im Wochenplan sind"} nicht eindeutig`] : []), ...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten },
   };
 }
 
@@ -169,6 +179,12 @@ function effekteNetto(effekte, o, nach, danach, huellen) {
     }
     return x;
   });
+}
+/** Un temps où quelqu'un n'est pas proposé, sans toucher aux Schichten qu'il tient déjà. */
+function ohneEigene(id, zeit, zuteilungen) {
+  let l = [zeit];
+  for (const z of liste(zuteilungen)) if (z.ressourceId === id) l = l.flatMap((s) => (z.segment.von >= s.bis || z.segment.bis <= s.von ? [s] : [{ von: s.von, bis: z.segment.von }, { von: z.segment.bis, bis: s.bis }].filter((x) => x.von < x.bis)));
+  return l.map((s) => ({ id, ...s }));
 }
 const wocheZeile = (s) => ({ schichtId: s.id, baustelle: s.baustelle, segment: s.segment, minuten: s.minuten, minutenOffen: s.minutenOffen, zustand: s.zustand, gruende: s.gruende });
 function ohneOption(K, summe, schichten, weg) {

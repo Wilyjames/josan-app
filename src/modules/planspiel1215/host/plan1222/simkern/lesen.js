@@ -4,6 +4,7 @@
 //  semaine, puis les semaines sont jointes. L'état reçu n'est jamais modifié : une semaine complétée est une copie.
 // ============================================================
 import { laufVorbereiten, montagVon } from "../../../../v2/anschluss/echt.js";
+import { personenEindeutig, nurImPlan } from "../../../../v2/anschluss/personEindeutig1222.js";
 import { v2Werkzeuge } from "../../../../v2/anschluss/werkzeugTor.js";
 import { fahrerAusApp } from "../../../../v2/ressourcen/lesen/fahrzeugeLesen.js";
 import { tagVon, plusTage, istIsoTag, berlinMinuten } from "../../../../v2/kern/zeit.js";
@@ -49,7 +50,7 @@ function personZusammen(a, b) {
  */
 export function weltLesen(stand, montage) {
   if (!stand || !Array.isArray(stand.weeks)) return { gelesen: false, grund: "Der Wochenplan ist nicht gelesen." };
-  const s = { ...mitWochen(stand, montage), week: null };
+  const p = personenEindeutig({ ...mitWochen(stand, montage), week: null }), s = p.stand;   // une case sans maId : la même personne que dans les Stammdaten
   let welt = null;
   for (const m of montage) {
     let v; try { v = laufVorbereiten(s, { heute: m }); } catch { return { gelesen: false, grund: "Der Wochenplan ist nicht lesbar." }; }
@@ -62,10 +63,12 @@ export function weltLesen(stand, montage) {
       personal: { ...welt.personal, ressourcen: liste(welt.personal.ressourcen).map((r) => (p2.has(r.id) ? personZusammen(r, p2.get(r.id)) : r)),
         zuteilungen: [...liste(welt.personal.zuteilungen), ...liste(w.personal.zuteilungen).filter((z) => !zutDa.has(`${z.engagementId}|${z.ressourceId}|${z.rolle}`))] } };
   }
+  const fremd = nurImPlan(welt.personal.zuteilungen, welt.personal.ressourcen, { immer: true });
+  if (fremd.length) welt = { ...welt, personal: { ...welt.personal, ressourcen: [...welt.personal.ressourcen, ...fremd] } };
   const von = montage[0], bis = plusTage(montage[montage.length - 1], 6);
   const tag = (seg) => tagVon(seg.von);
-  return { gelesen: true, welt: fahrerSetzen(welt, stand), von, bis, inFenster: (seg) => tag(seg) >= von && tag(seg) <= bis,
-    namen: new Map(liste(stand.sd && stand.sd.mitarbeiter).filter((m) => m && m.id).map((m) => [String(m.id), txt(m.name)])),
+  return { gelesen: true, welt: fahrerSetzen(welt, stand), von, bis, mehrdeutig: p.mehrdeutig, idVon: p.idVon, fremd: fremd.map((r) => r.id), inFenster: (seg) => tag(seg) >= von && tag(seg) <= bis,
+    namen: new Map(liste(stand.sd && stand.sd.mitarbeiter).filter((m) => m && m.id).map((m) => [String(m.id), txt(m.name)])),   // les « name:… » n'y sont pas : leur nom est lu dans la case
     nichtGelesen: Object.entries(welt.personal.quellen || {}).filter(([, q]) => q !== "gelesen").map(([q]) => q) };
 }
 
