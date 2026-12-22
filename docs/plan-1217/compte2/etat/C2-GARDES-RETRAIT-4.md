@@ -21,9 +21,10 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS (05:22Z) — base des nouveaux paquets : h88 dbfa2a166c.
+## EN COURS (05:36Z) — base des nouveaux paquets : h88 dbfa2a166c.
 FAIT depuis : q6 @c719537d5d CONTROLE-OK ; q8 @4bcf1013fa CONTROLE-OK (tous deux fusionnent sans conflit avec q1…q5).
-- q7 (paie-pfad neutre + LAUF 4 sans instantané, drehbuch identiques) : course base/branche en cours.
+- q7 (paie-pfad neutre + LAUF 4 sans instantané, drehbuch identiques) : UTC fait (3 rouges sous charge, verts seuls des deux
+  côtés : banc-spielen, liens-format ③) ; Berlin en cours.
 - q9 (points 2 et 5) : course en attente derrière q7.
 - (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite, lancés par lots de 150 après q9.
 - Après fusion de q3 : 6 fichiers (post-pose, bancGarde, k436, rollen-recht, ohne-marke, schalter-reinheit, sicht-1218).
