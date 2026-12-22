@@ -33,7 +33,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
       {s.satz && s.satz !== s.titel ? <p>{s.satz}</p> : null}
       {s.betroffen.length ? <p className="hd-neben">Betroffen: {s.betroffen.join(", ")}</p> : null}
       {s.grund ? <p className="hd-grund">{s.grund}</p> : null}
-      {accord ? <AccordTeil s={s} accord={accord} vorher={vorher} laeuft={laeuft} porten={porten} /> : null}
+      {accord ? <AccordTeil s={s} weg={weg} accord={accord} vorher={vorher} laeuft={laeuft} porten={porten} /> : null}
       {(vorher && s.stand === S.bereit) || kannZurueck(s) || ([S.erledigt, S.teil].includes(s.stand) && !kannZurueck(s)) ? <p className="hd-neben">{s.zurueck.satz}</p> : null}
       {(vorher && s.stand === S.bereit && onWeg) || (!vorher && kannZurueck(s)) || offenerSchirm ? <Gesten>
         {vorher && s.stand === S.bereit && onWeg ? <Knopf aria-pressed={weg} gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onWeg(s.id)}>{weg ? "Doch mitnehmen" : "Weglassen"}</Knopf> : null}
@@ -72,7 +72,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const nochZurueck = erg ? erg.schritte.filter(kannZurueck).length : 0;
   const jetzt = laeuft && plan ? plan.schritte.filter((s) => ![S.schirm, S.gesperrt, S.ohneRecht, S.fehlt, S.nichtGelesen, S.unbekannt].includes(s.stand) && !weg.includes(s.id)).length : 0;
   const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? (accordAn && plan && plan.schritte.some((x) => x.stand === S.bereit && x.accord === "neu") ? "Erst dem geänderten Schritt zustimmen" : "Kein Schritt ist bereit") : "";
-  const neuSatz = accordAn && plan && !erg ? accordSatz(plan.schritte, zugestimmt) : "";
+  const neuSatz = accordAn && plan && !erg ? accordSatz(plan.schritte.filter((s) => !weg.includes(s.id)), zugestimmt) : "";
   const accord = accordAn ? { ja: zugestimmt, runde: (plan && plan.runde) || 0, wartet: geht ? geht.wartet : new Map(), stimmen: (id) => setZugestimmt((z) => (z.includes(id) ? z.filter((x) => x !== id) : [...z, id])),
     ersetzen: (id, werte) => { const akt = plan.schritte.map((x) => (x.id === id ? { ...x.aktion, werte, basis: undefined } : { ...x.aktion, basis: x.lage })); setListe(akt); lesen(akt, seit); } } : null;
   const kopf = erg ? erg.satz : laeuft ? `${jetzt === 1 ? "Der Schritt wird" : `${jetzt} Schritte werden`} gerade gemacht …` : neuSatz ? `${neuSatz} Noch ist nichts passiert.` : plan ? (plan.veraltet ? "Der Stand hat sich geändert. So wird nichts übernommen." : !nimmt ? (accordAn ? "So kann nichts übernommen werden." : "So kann hier kein Schritt gemacht werden.") : `${nimmt} von ${plan.schritte.length} ${plan.schritte.length === 1 ? "Schritt" : "Schritten"} ${nimmt === 1 ? "wird" : "werden"} jetzt wirklich gemacht.`) : "";
