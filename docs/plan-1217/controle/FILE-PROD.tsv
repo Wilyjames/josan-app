@@ -964,3 +964,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T10:19Z	c2/plan-stadt-optimiert-1222	38c1a737a6	C2-PLAN-BILD	compte2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (16 commits)
 2026-12-22T10:21Z	c2/plan-einstellen-1222	04b7881b77	C2-PLAN-EINSTELLEN	2	CONTROLE-OK	20261222170000_plan_regler_frist_wirkung_1222.sql,20261222171000_plan_regler_bedingung_soll_1222.sql	fix:soll_bedingung_1222,planspiel:plan_konzept_1222	base 5f2a75edf2 (20 commits)
 2026-12-22T10:23Z	c2/plan-regler-1222	952699f442	C2-PLAN-REGLER	2	CONTROLE-OK	20261222170000_plan_regler_frist_wirkung_1222.sql,20261222171000_plan_regler_bedingung_soll_1222.sql	fix:frist_entfernen_1222,fix:soll_bedingung_1222,planspiel:plan_konzept_1222	base 5f2a75edf2 (20 commits)
+2026-12-22T10:26Z	c2/planspiel-wenn-eins-p2-1222	5907395460	C2-PS-WENN-EINS	C2	CONTROLE-OK	-	planspiel:wenn_eins_1222,planspiel:wenn_eins_optionen_1222	base 5f2a75edf2 (10 commits)
