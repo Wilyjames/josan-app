@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 PRÊT (CONTROLE-OK, message COORD2 envoyé) ; P2 poussée (@a84df995959), voisins en cours ; P3 Material codée, captures en cours — 22.12.2026 ~05:55Z
+en cours — P1 PRÊT ; P2 @a84df995959 voisins UTC 0 rouge nouveau, Berlin en cours ; P3 poussée @8ccb144d8e7, voisins à lancer — 22.12.2026 ~06:35Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -30,8 +30,9 @@ en cours — P1 PRÊT (CONTROLE-OK, message COORD2 envoyé) ; P2 poussée (@a84d
 - P1 FINI : c2/css-ressourcen-p1-1222 @8e7f3cf9618, CONTROLE-OK, ligne PRÊT compte2/PRETS.md, COORD2 prévenu.
   Voisins P1 : UTC 5828/0 ; Berlin 5827/1 (entwurf-1219, vert seul sur branche et h86 : charge).
 - P2 : c2/css-ressourcen-p2-1222 @a84df995959 (poussée, empilée sur P1), worktree $S/wt-p2. Captures AN/AUS faites ($S/c-an,
-  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins en cours ($S/v-p2-*.json). Reste : lot_fini, PRÊT, message.
-- P3 : worktree $S/wt-p3, branche locale c2/css-ressourcen-p3-1222 (depuis P2), NON commitée : paquet material (racine
+  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins UTC : 5835/2 rouges, relancés seuls : ma-heute-josan vert, perf-lauf-worker-1218 rouge AUSSI sur h86 (délai 20 s, préexistant) → 0 nouveau. Berlin en cours. Reste : lot_fini, PRÊT, message.
+- P3 : c2/css-ressourcen-p3-1222 @8ccb144d8e7 POUSSÉE (worktree $S/wt-p3). Captures AN 3 modules ($S/m-an, build dist-p3) : 36 cas, 0 erreur ;
+  correctif commun : .seg2 au rayon 1.125rem (pastille → ovale sur 2 lignes). Ancien contenu : paquet material (racine
   :is(.mat-mod,.mat-verf)), fiche docs/schalter/css-v2-material-1222.md, fichenIndex, banc Chromium (classe de racine `klasse`,
   contre-épreuve « au moins un rayon d'origine »). Bancs purs 36/36. Build $S/dist-p3 (0 hôte réel). Captures en cours ($S/m-an, $S/m-aus).
 
