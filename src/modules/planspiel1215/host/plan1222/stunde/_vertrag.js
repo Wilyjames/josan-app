@@ -161,6 +161,18 @@ export function standPruefen(s) {
   gleich("profile", s.profile, [...PROFILE]);
   for (const [n, l] of [["glieder", s.glieder], ["bedingungen", s.bedingungen], ["profile", s.profile]]) for (const x of l) f.push(...messungFehler(x.messung, `${n}.${x.key}`));
   for (const p of s.projekte) for (const g of p.glieder) f.push(...messungFehler(g.messung, `projekt ${p.id}.${g.key}`));
+  // une heure ne renaît pas en route : ce qui passe un maillon (Ist + offen) ne dépasse jamais ce qui a passé le précédent ; prouvé ≤ durchgeführt
+  const fluss = (glieder, wo) => {
+    let v = null;
+    for (const g of glieder) {
+      const i = zahl(g.messung.ist); if (i == null || g.messung.geschaetzt || g.messung.einheit !== "h") continue;
+      const da = i + (zahl(g.offenStunden) || 0);
+      if (v && da > v.da + 0.15) f.push(`${wo}„${g.label}“ ${R1(da)} Std. ist mehr als „${v.label}“ ${R1(v.da)} Std.`);
+      else if (v && g.nr === 5 && v.nr === 4 && i > v.ist + 0.15) f.push(`${wo}„${g.label}“ ${R1(i)} Std. ist mehr als „${v.label}“ ${R1(v.ist)} Std.`);
+      v = { nr: g.nr, label: g.label, da, ist: i };
+    }
+  };
+  fluss(s.glieder, ""); for (const p of s.projekte) fluss(p.glieder, `Projekt ${p.id}: `);
   if (s.engpass && s.glieder.filter((g) => g.engpass).map((g) => g.nr).join() !== String(s.engpass.nr)) f.push("engpass: Glied nicht markiert");
   // l'addition
   const S = s.summe;
