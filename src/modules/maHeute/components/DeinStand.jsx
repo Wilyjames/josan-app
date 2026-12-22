@@ -20,7 +20,9 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
+import { lazy, Suspense } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { IC } from "../../ma-design/icons.jsx";
@@ -38,6 +40,7 @@ import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
 import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
+const MeinWeg = lazy(() => import("../../planspiel1215/host/plan1222/ville-terrain/MeinWeg.jsx"));   // PLAN 22.12 · K8 : chargé clé AN seulement
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
 export function maEinfachAn() {
   try { return schalterAn(MA_EINFACH_SCHALTER) === true; } catch { return false; }
@@ -155,13 +158,13 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, weg = null }) {
   if (nurLesen || !kette) return null;
   const jetzt = naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : null;
-  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} />;   // DOK 14.12 : jamais caché, tout visible
+  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} weg={weg} />;   // DOK 14.12 : jamais caché, tout visible
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
       <ZpKarte anker="dein-stand.karte" label={tt("Dein Stand")}>
@@ -192,14 +195,15 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
  *  « Mein digitaler Zwilling » : TOUS les maillons, toujours (même quand tout est prêt : la ligne « Alles bereit » vient
  *  EN PLUS, jamais à la place), la prochaine action, et « Alles ansehen » qui ouvre la vue complète (menu de l'avatar).
  *  Jamais « Alles bereit / Alles erledigt » quand une chose reste à faire (passation Z1 1d8fbd5a8f) : alors « Dein Stand für … ». */
-function MeinZwillingSichtbar({ kette, erst }) {
+function MeinZwillingSichtbar({ kette, erst, weg = null }) {
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"} data-sichtbar="ja">
       <ZpKarte anker="dein-stand.karte" label={tt(MZ_TITEL)}>
         <h3 className="zp-titel" data-anker="mein-zwilling.titel" style={{ margin: 0 }}>{tt(MZ_TITEL)}</h3>
+{(() => { const kopf = (
         <p className="zp-zeile-titel" data-anker={kette.bereit && !erst ? "dein-stand.bereit" : "dein-stand.tag"} style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
           {kette.bereit && !erst ? <><ZpStatus stand="ok" />{tt(kette.titel)}</> : tt(kette.tag ? `Dein Stand für ${kette.tag}` : "Dein Stand")}
-        </p>
+        </p>), liste = (
         <ZpListe label={tt(MZ_TITEL)}>
           {kette.glieder.map((g) => (
             <ZpZeile key={g.id} anker={`dein-stand.${g.id}`} data-stand={g.stand}
@@ -207,8 +211,9 @@ function MeinZwillingSichtbar({ kette, erst }) {
               titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
               meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
           ))}
-        </ZpListe>
-        {erst}
+        </ZpListe>);
+          const gestern = <>{kopf}{liste}{erst}</>;
+          return weg ? weg(gestern, liste) : gestern; })()}   {/* PLAN 22.12 · ville-terrain (planspiel:ville_terrain_1222) : le même chemin, dessiné dans la ville ; AUS : la liste d'hier */}
         {maErweitertAn() ? <ZpAktion art="sek" breit onClick={meinZwillingOeffnen} data-geste="mein-zwilling.alles" data-anker="mein-zwilling.alles">{tt("Alles ansehen")}</ZpAktion> : null}
       </ZpKarte>
     </Zp>
@@ -219,7 +224,8 @@ function MeinZwillingSichtbar({ kette, erst }) {
 export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
   const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
   const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
-  return <DeinStandKetteKarte kette={maKette(d)} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} />;
+  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} /></Suspense> : null;
+  return <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} />;
 }
 export { NICHT_BEKANNT };
 

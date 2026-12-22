@@ -17,6 +17,7 @@ import { trackerParameter } from "../../../../projekte/trackerEinstellungen.js";
 import { hausAktiv } from "../../../../v2/ressourcen/betten.js";
 import { namenTafel, namenFuer, namenErsetzen } from "../../../../v2/anschluss/namenSicht.js";
 import { dayDate, isoDay } from "../../../../../lib/dates.js";
+import { LEITSTAND_TEILE } from "../quellen/halten.js";
 import { kwText } from "../../../../../lib/hotfixLesbar1215.js";
 import { NG, BEDINGUNGEN, txt, liste, zahl, did, tagPlus, anzahl } from "./_form.js";
 
@@ -47,14 +48,15 @@ function kandidatenAus(slot) {
 }
 
 /** « Person in Regel » : ce que le moteur dit des personnes INSCRITES, poste par poste. */
-function personRegel(team, slots, quellen) {
+/** `zugesagt` : qui a confirmé CETTE Schicht — une disponibilité non déclarée n'est alors plus une question. */
+function personRegel(team, slots, quellen, zugesagt = new Set()) {
   if (!team.length) return ohne("niemand eingeteilt");
   let rot = [], offen = [], gesehen = 0;
   for (const z of team) {
     const slot = slots.find((s) => s.funktion === z.rolle), k = slot && liste(slot.kandidaten).find((x) => x.ressourceId === z.ressourceId);
     if (!k) continue;
     gesehen += 1;
-    for (const c of liste(k.gruende)) { if (STILL.has(c)) continue; const w = GRUND_WORT[c] || ["offen", "bitte klären"]; (w[0] === "rot" ? rot : offen).push(w[1]); }
+    for (const c of liste(k.gruende)) { if (STILL.has(c) || (c === "VERFUEGBARKEIT_OFFEN" && zugesagt.has(String(z.ressourceId)))) continue; const w = GRUND_WORT[c] || ["offen", "bitte klären"]; (w[0] === "rot" ? rot : offen).push(w[1]); }
   }
   const sagen = (l) => [...new Set(l)].join(", ");
   if (rot.length) return { zustand: "rot", text: sagen(rot) };
@@ -119,6 +121,8 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   if (!week) return { ...kopf, gelesen: { ...gelesen0, plan: false }, projekte: [], schichten: [], personen: [], fahrzeuge: [], unterkuenfte: [], material: [], nachweise: [], vorgaenge: null };
 
   const projekteRoh = daten ? aktiveProjekte(daten.projekte) : [], projekteGelesen = !!daten && (Array.isArray(daten.lvMeldungen) || projekteRoh.length > 0);
+  // le Leitstand ne lit les projets que pour ces profils : ailleurs ce n'est pas une lecture tombée, c'est un droit
+  const ohneRecht = !projekteGelesen && !!profil && !LEITSTAND_TEILE.lvMeldungen.profile.includes(profil);
   const lnState = daten && istObj(daten.lnState) ? daten.lnState : null, wahr = daten && istObj(daten.wahr) ? daten.wahr : null;
   const m = wocheMessenVoll(week, { projekte: projekteRoh, vorschau: true });
   const gemein = new Map(liste(stand && stand.schichten).map((x) => [String(x.id), x]));
@@ -128,8 +132,9 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   const wegVon = (e) => {
     const g = gem(e), eigen = wegEigen(e);
     if (!g || !istObj(g.stufen)) return eigen;
+    // une Schicht que la gare compte déjà : ce que la gare n'a pas lu reste « nicht gelesen » ici aussi (une seule source).
     // une Schicht à venir n'a pas encore de réponse aux maillons 4 et 5 dans l'état commun : « offen », pas « nicht gelesen »
-    return Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [n, g.stufen[n] != null ? g.stufen[n] : g.verlorenAn == null && eigen[n] === "offen" ? "offen" : null]));
+    return Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [n, g.stufen[n] != null ? g.stufen[n] : g.gezaehlt !== true && g.verlorenAn == null && eigen[n] === "offen" ? "offen" : null]));
   };
   const wegEigen = (e) => {
     const w = schichtWeg(e, week.tag || e.weekTag, { durch: wahr ? wahr.durch : null, ist: wahr ? wahr.ist : null, anwesen: wahr ? wahr.anwesen : null, ln: lnState });
@@ -188,7 +193,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     for (const x of mat) if (!genutzteMat.has(x.id)) genutzteMat.set(x.id, x.name);
 
     const bed = {
-      person_regel: j ? personRegel(team, slots, E.quellen) : ng(),
+      person_regel: j ? personRegel(team, slots, E.quellen, new Set(eins.filter((x) => wegVon(x.e)[3] === "ja").map((x) => txt(x.e.maId)))) : ng(),
       einweisung: ng(), fahrt: ng(), kraftstoff: ng(), system: ng(),
       fahrzeug: ausDomaene(dom.fahrzeug, pr && pr.fahrzeug, fz.length ? anzahl(fz.length, "Fahrzeug zugeordnet", "Fahrzeuge zugeordnet") : "Fahrzeug möglich", rein),
       unterkunft: ausDomaene(dom.bett, pr && pr.bett, "Betten reichen", rein), material: ausDomaene(dom.material, pr && pr.material, "Material reicht", rein),
@@ -211,7 +216,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   const projekte = [...new Set([...imPlan, ...roh.keys()])].map((id) => {
     const p = roh.get(id) || null, s = standProjekt.get(id) || null;
     const ort = id.startsWith("baustelle:") ? id.slice(10) : null;   // une Baustelle sans projet : sa chaîne existe, son LV non
-    if (!p) return { id, name: (s && txt(s.name)) || ort || "Projekt ohne Namen", baustellen: ort ? [ort] : [], ohneProjekt: ort != null && projekteGelesen, glieder: s ? s.glieder : null, huelle: null, schwelle: null, lv: ort != null && projekteGelesen ? [] : null, nachtraege: null };
+    if (!p) return { id, name: (s && txt(s.name)) || ort || "Projekt ohne Namen", baustellen: ort ? [ort] : [], ohneProjekt: ort != null && projekteGelesen, nurOrt: ort != null, ohneRecht, glieder: s ? s.glieder : null, huelle: null, schwelle: null, lv: ort != null && projekteGelesen ? [] : null, nachtraege: null };
     let huelle = null, schwelle, lv;
     {
       try { const soll = projektSoll(p), anteil = soll ? wochenAnteil(p, von) : null; if (soll && anteil != null) huelle = { stunden: Math.round(soll.stunden * anteil * 10) / 10, quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion, anteilig je Woche" }; } catch { huelle = null; }
@@ -226,9 +231,10 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
   const artikel = new Map(liste(M && M.artikel).map((a) => [txt(a.id), a]));
   const qualis = app && Array.isArray(app.qualis) ? app.qualis : null, tage = (iso) => Math.round((Date.parse(`${iso}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`)) / 864e5);
   const imEinsatz = new Set(schichten.flatMap((s) => s.posten.map((p) => p.person).filter(Boolean)));
+  const fenster = stand && stand.fenster && stand.fenster.bis ? stand.fenster : null;   // jusqu'à quel jour l'Ist de l'état commun compte
   return {
-    ...kopf,
-    gelesen: { ...gelesen0, projekte: projekteGelesen || standProjekt.size > 0, lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
+    ...kopf, ohneRecht: ohneRecht ? ["projekt", "lv"] : [], istBis: fenster ? txt(fenster.bis) : null, istText: fenster ? txt(fenster.text) : null,
+    gelesen: { ...gelesen0, projekte: projekteGelesen || [...standProjekt.keys()].some((x) => !x.startsWith("baustelle:")), lv: projekteGelesen, fahrzeuge: !!F, unterkuenfte: !!B, material: !!M, nachweise: !!qualis, ln: !!lnState },
     projekte, schichten, personen: [...personen.values()].map((p) => (p.nurKandidat && imEinsatz.has(p.id) ? { id: p.id, name: p.name } : p)),   // vue d'abord comme Ersatz, inscrite ailleurs : la même personne
     fahrzeuge: [...liste(F && F.fahrzeuge)].filter((f) => f && f.id != null).map((f) => { const e = f.eigenschaften || {}, st = txt(e.status); const z = e.sperre || st === "stillgelegt" ? ["rot", "gesperrt"] : st === "werkstatt" ? ["rot", "in der Werkstatt"] : ["ok", null];
       return { id: String(f.id), name: txt(e.kennzeichen) || "Fahrzeug ohne Kennzeichen", zustand: genutzteFz.has(String(f.id)) || z[0] === "ok" ? z[0] : "ohne", text: z[1] }; }),

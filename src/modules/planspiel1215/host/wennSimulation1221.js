@@ -10,7 +10,8 @@
 //  Ce fichier n'importe RIEN de la V2 : le composant (WennSimulation1221.jsx, hôte inscrit) est chargé par import() à l'ouverture.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { wennEinsAn, optionenAn, listeOhneLeeres } from "./wennEins1222.js";   // WENN-EINS P1 (planspiel:wenn_eins_1222 ; AUS : la Probe d'hier)
+import { wennEinsAn, optionenAn, montagAn, listeOhneLeeres } from "./wennEins1222.js";   // WENN-EINS P1 (planspiel:wenn_eins_1222 ; AUS : la Probe d'hier)
+import { planKonzeptAn } from "./plan1222/tor.js";   // WENN-EINS P3
 
 export const WENN_SIM_SCHALTER = "planspiel:wenn_simulation_1221";
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
@@ -54,9 +55,15 @@ let einsP = null;
 const einsLaden = () => (einsP || (einsP = import("./WennEins1222.jsx")));
 let optP = null;   // WENN-EINS P2 (planspiel:wenn_eins_optionen_1222 ; AUS : jamais chargé, le résultat de P1)
 const optLaden = () => (optP || (optP = import("./WennEinsOptionen1222.jsx")));
+let moP = null;   // WENN-EINS P4 (planspiel:wenn_eins_montag_1222 ; AUS : jamais chargé)
+let hdP = null;   // WENN-EINS P3 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : « Übernehmen » par la main commune, réglages sur place
+const hdLaden = () => (hdP || (hdP = import("./WennEinsHand1222.jsx")));
+let htP = null;   // WENN-EINS P6 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : 05:40 → 05:52 sur l'état présent
+const htLaden = () => (htP || (htP = import("./WennEinsHeute1222.jsx")));
+const moLaden = () => (moP || (moP = import("./WennEinsMontag1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
-export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn = optionenAn } = {}) {
+export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn = optionenAn, moAn = montagAn, hdAn = planKonzeptAn } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "wennSim")) return app;
   const eins = einsAn();   // WENN-EINS : l'entrée unique vaut aussi sans l'ancienne Probe
   if (!eins && !an()) return app;
@@ -83,7 +90,7 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn
     if (neu) {
       knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
       k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
-      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}) }); }, () => { /* module tombé : rien */ });
+      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt, Regler: O.Regler }), () => null) : null, T = hdAn() ? await htLaden().then((O) => O.WennEinsHeute, () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(T ? { Heute: T, ln: () => (app._q && app._q.leitstand ? app._q.leitstand.lnState : null) } : {}), ...(hdAn() ? { mehr: true } : {}) }); }, () => { /* module tombé : rien */ });
     }
     const war = fokus; el.appendChild(knoten);
     if (rolle) { if (!neu) rolle.scrollTop = gerollt; rolle.addEventListener("scroll", () => { if (rolle.isConnected) gerollt = rolle.scrollTop; }, { passive: true }); }

@@ -15,7 +15,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
-import { appSupabase } from "../kern/appTor.js"; import { baustellenPorteSetzen } from "./sicht.js";   // chargé par echt.js (comme namenSicht.js) : la porte se pose, rien n'est lu tant que la clé est AUS
+import { appSupabase } from "../kern/appTor.js"; import { baustellenPorteSetzen } from "./sicht.js"; import { baustelleRechteAn, rechtMerken, rechtErinnern, antwortGilt } from "./baustelleRechte1222.js";   // chargé par echt.js (comme namenSicht.js) : la porte se pose, rien n'est lu tant que la clé est AUS
 
 export const V2_SICHT_BAUSTELLE = "concept:v2_sicht_baustelle_1220";
 export const BAUSTELLE_RPC = "v2_sichtbare_baustellen_1220";
@@ -41,6 +41,12 @@ export function antwortLesen(r) {
   return new Map();
 }
 
+const HOERER = new Set();
+const wecken = () => { if (baustelleRechteAn()) HOERER.forEach((h) => { try { h(); } catch { /* rien */ } }); };
+/** Prévenu quand le droit vient d'être lu (concept:v2_baustelle_rechte_1222 ; AUS : jamais appelé). */
+export function baustellenAbonnieren(h) { HOERER.add(h); return () => HOERER.delete(h); }
+export const baustellenVersion = () => (baustelleRechteAn() ? VERSION : 0);
+
 let ZUSTAND = null; let FUER = null; let GELESEN_UM = 0; let LAEUFT = null; let VERSION = 0;
 const wer = () => { const a = verlaufAkteur() || {}; return `${a.name || ""}|${a.drole || ""}`; };
 
@@ -49,8 +55,14 @@ export async function baustellenLesen1220(client = appSupabase(), jetztMs = Date
   if (!client || typeof client.rpc !== "function") return ZUSTAND;
   const k = wer();
   let z;
-  try { z = antwortLesen(await client.rpc(BAUSTELLE_RPC)); } catch { z = new Map(); }
+  let r;
+  try { r = await client.rpc(BAUSTELLE_RPC); z = antwortLesen(r); } catch { r = null; z = new Map(); }
+  if (baustelleRechteAn()) {   // concept:v2_baustelle_rechte_1222 (AUS : fermé en cas de panne, comme hier)
+    if (wer() !== k) return ZUSTAND;   // le compte a changé pendant la lecture : cette réponse n'est pas pour lui
+    if (antwortGilt(r)) rechtMerken(k, z); else z = FUER === k && ZUSTAND ? ZUSTAND : rechtErinnern(k, OFFEN);
+  }
   ZUSTAND = z; FUER = k; GELESEN_UM = jetztMs; VERSION += 1;
+  wecken();
   return ZUSTAND;
 }
 
@@ -61,7 +73,7 @@ function frisch(jetztMs) {
   if ((FUER !== k || jetztMs - GELESEN_UM >= NEU_LESEN_MS) && !LAEUFT) {
     LAEUFT = baustellenLesen1220(appSupabase(), jetztMs).catch(() => ZUSTAND).finally(() => { LAEUFT = null; });
   }
-  return FUER === k ? ZUSTAND : null;
+  return FUER === k ? ZUSTAND : (baustelleRechteAn() ? rechtErinnern(k, OFFEN) : null);   // 1222 AN : pas encore lu → le dernier droit lu, jamais « tout caché »
 }
 
 /** Clé de mémo du lecteur : 0 si AUS (aucune lecture) ; sinon la version du droit lu. */

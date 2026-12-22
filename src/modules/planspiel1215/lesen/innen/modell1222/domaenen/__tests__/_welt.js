@@ -2,6 +2,8 @@
 // Aucun vrai nom. Pièges : motif d'absence, montant, contenu, adresse : aucun ne doit sortir.
 import { expect } from "vitest";
 import { quelleName } from "../_w1.js";
+import { MOEBEL, vertragFehler } from "../../_vertrag.js";
+const PFLICHT = ["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "innen", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"], DAZU = ["bild", "kurz", "titel", "unter", "weg"];
 export const HEUTE = "2026-12-16", MO = "2026-12-14", VORHER = "2026-12-07";
 export const BUERO_SICHTEN = ["plan", "ln", "berichte", "projekte", "unbest", "durchfuehrung", "material", "unterkunft", "fahrgemeinschaft", "fzliste", "antr", "fuel", "msgs", "bestaetigungen", "wa"];
 const leer7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -39,6 +41,9 @@ export const GELESEN = {
   durchfuehrung: [{ montag: MO, bi: 0, d: 0, pi: 0, st: "durchgefuehrt" }, { montag: MO, bi: 0, d: 0, pi: 1, st: "durchgefuehrt" }],
   lnStaende: [{ montag: MO, bi: 0, d: 0, st: "hochgeladen", am: "2026-12-14T17:00:00Z" }, { montag: VORHER, bi: 0, d: 0, st: "abgelehnt", motiv: "Unterschrift unleserlich", am: "2026-12-08" }],
   lnDigital: [],
+  fotos: [{ id: "foto:f1", montag: MO, bi: 0, titel: null, am: "2026-12-14", datei: true, stand: "neu", urteil: null }, { id: "foto:f2", montag: MO, bi: 0, titel: null, am: "2026-12-15", datei: true, stand: "bearbeitet", urteil: null }, { id: "foto:f3", montag: VORHER, bi: 0, titel: null, am: "2026-12-08", datei: true, stand: "neu", urteil: null }, { id: "foto:f4", montag: MO, bi: 1, titel: null, am: "2026-12-15", datei: true, stand: "neu", urteil: null }],
+  rechnungsdateien: [{ id: "re:1", montag: VORHER, bi: 0, titel: "RE-7", am: "2026-12-11", datei: true, stand: "bearbeitet", urteil: null }],
+  unterschriftsdokumente: [{ id: "ausgangsdokument:1", montag: MO, bi: 0, titel: "Arbeitsauftrag", am: "2026-12-15", datei: true, stand: "neu", urteil: "offen", wartet: "unterschrift" }],
   fahrzeuge: [{ baustelle: "nord", datum: "2026-12-16", kasten: 0, fahrzeug: "XX-AB 12" }],
   unterkunft: [{ ma: "m1", baustelle: "nord", von: "2026-12-13", bis: "2026-12-16", ort: "Pension Geheim" }],
   tagesberichte: [{ baustelle: "nord", ma: "m1", datum: "2026-12-14", status: "einsatz" }, { baustelle: "nord", ma: "m2", datum: "2026-12-14", status: null }, { ma: "m3", baustelle: "west", datum: "2026-12-15", status: "krank" }],
@@ -70,7 +75,8 @@ export function vertragPruefen(M) {
   expect(new Set(M.objekte.map((o) => o.id)).size, "ids doubles").toBe(M.objekte.length);
   for (const o of M.objekte) {
     expect(ARTEN, o.id).toContain(o.art); expect(ZU, o.id).toContain(o.zustand); expect(stufen.has(o.stufe), `${o.id} → ${o.stufe}`).toBe(true);
-    expect(Object.keys(o).sort(), o.id).toEqual(["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"]);
+    expect(Object.keys(o).filter((k) => !DAZU.includes(k)).sort(), o.id).toEqual(PFLICHT); if (o.innen) expect(o.innen.ziel).toMatch(/^(baustelle|mitarbeiter):/);
+    if (o.art === "schicht") { expect(o.unter && o.kurz && o.weg.length && o.bild.leute.length, o.id).toBeTruthy(); for (const w of o.weg) expect(["ja", "offen", "nein", "ng", "entfaellt"]).toContain(w.zustand); }
     if (o.zustand === "blockiert" || o.zustand === "offen") { expect(o.grund, `${o.id} : la cause`).toBeTruthy(); expect(o.verantwortlich, `${o.id} : le responsable`).toBeTruthy(); }
     if (o.zustand === "ok") expect(o.bedingungen.some((b) => b.zustand === "blockiert"), `${o.id} : ok avec une condition bloquée`).toBe(false);
     expect(o.stunden === null || (typeof o.stunden === "number" && o.stunden > 0), o.id).toBe(true);
@@ -80,6 +86,7 @@ export function vertragPruefen(M) {
     for (const g of o.gesten) { expect(g.ziel, o.id).toMatch(/^\/\?ort=%2F/); expect(g.name).toBeTruthy(); }
     expect(o.fuenf.geste).toBe(o.gesten.length ? o.gesten[0].name : "Nichts zu tun.");
   }
+  expect(vertragFehler(M)).toEqual([]);   // le contrôle du socle
   // le bâtiment : des pièces dans l'ordre, meublées, reliées ; une pièce vide dit pourquoi ; un objet bloqué est devant une porte fermée
   if (!M.verweigert) {
     expect(M.achse.art).toBe("fluss"); expect(M.achse.stufen.length).toBeGreaterThan(1);
@@ -88,11 +95,11 @@ export function vertragPruefen(M) {
     expect(M.achse.gaenge.filter((g) => g.art === "weiter").map((g) => [g.von, g.nach])).toEqual(ids.slice(1).map((id, i) => [ids[i], id]));
     for (const g of M.achse.gaenge) expect(ids.includes(g.von) && ids.includes(g.nach)).toBe(true);
     for (const x of [M.eingang, M.ausgang]) { expect(x.domaene).toMatch(/^[a-z]+$/); expect(x.name).toBeTruthy(); }
-    for (const s of M.achse.stufen) expect(["schalter", "schreibtisch", "besprechung", "tafel", "regal", "tresor", "postfach", "pult", "bett"], s.id).toContain(s.raum.moebel);
+    for (const s of M.achse.stufen) { expect(MOEBEL, s.id).toContain(s.moebel); expect(s.text, s.id).toBeTruthy(); }
     for (const i of M.inhalte) expect(ids, i.id).toContain(i.stufe);
     for (const o of M.objekte) { if (o.zustand !== "blockiert") expect(o.tuer, o.id).toBeNull(); else { expect(o.tuer, o.id).toMatchObject({ grund: o.grund, wer: o.verantwortlich }); expect(o.tuer.name, o.id).toMatch(/^(Tür|Ausgang) zu ./); expect([...ids, null]).toContain(o.tuer.nach); } }
   }
-  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.flatMap((s) => [s.name, s.leer, s.raum && s.raum.wort]), ...M.nichtGelesen, ...M.objekte.flatMap((o) => [o.name, o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
+  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.flatMap((s) => [s.name, s.leer, s.raum && s.raum.wort]), ...M.nichtGelesen, ...M.achse.stufen.map((s) => s.text), ...M.objekte.flatMap((o) => [o.name, o.titel, o.unter, o.kurz, o.innen && o.innen.titel, ...(o.weg || []).map((w) => w.text), o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
   expect(sicht).not.toMatch(/undefined|NaN|\bnull\b|\[object|\d{4}-\d{2}-\d{2}/);
   expect(sicht, "un mot de code à l'écran").not.toMatch(/bestaetigt|geaendert|hochgeladen|akzeptiert|abgeleitet|durchgefuehrt|lnStaende|weeks|tbStand|_/);
   expect(sicht, "un piège est sorti").not.toMatch(/Grippe|krank|Pension|geheim|777|Vorschuss|example\.org|Urlaub/i);

@@ -17,7 +17,7 @@
 //  Aucune adresse (ni départ ni arrivée : jamais de ville pour un Mitarbeiter).
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
@@ -84,6 +84,7 @@ function belegZustand(a, verloren, heute) {
 function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   const nichtGelesen = [];
   const L = istObj(q.leitstand) && !istFehler(q.leitstand) ? q.leitstand : null;
@@ -112,11 +113,11 @@ function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null,
     const bz = belegZustand(a, verlorenFuer.has(txt(a.id)), tag);
     objekte.push({
       id, art: "anfrage", titel: `Kraftstoff-Anfrage${a.besonderheit ? " (Sonderfahrt)" : ""}`,
-      zustand: st || NICHT_GELESEN, zustandText: ANFRAGE_TEXT[st] || st || NICHT_GELESEN,
+      zustand: st || NICHT_GELESEN, zustandText: ANFRAGE_TEXT[st] || st || leer("", a, "status"),
       stand: txt(a.updatedAt || a.bearbeitetAm || a.createdAt) || NICHT_GELESEN,
       werte: {
-        km: zahl(a.kmBerechnet), betragVorschlag: zahl(a.betragVorschlag), betragFreigegeben: zahl(a.betragFreigegeben),
-        schichtTag: isoTag(a.schichtInfo && a.schichtInfo.datum) || NICHT_GELESEN,
+        km: leer(zahl(a.kmBerechnet), a, "kmBerechnet"), betragVorschlag: leer(zahl(a.betragVorschlag), a, "betragVorschlag"), betragFreigegeben: leer(zahl(a.betragFreigegeben), a, "betragFreigegeben"),
+        schichtTag: leer(isoTag(a.schichtInfo && a.schichtInfo.datum), a.schichtInfo, "datum"),
         beleg: bz ? BELEG_TEXT[bz] || bz : "kein Beleg erwartet",
         rueckzahlung: a.rueckzahlungStatus || "keine",
       },
@@ -137,7 +138,7 @@ function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null,
       objekte.push({
         id: bid, art: "beleg", titel: "Tankbeleg", zustand: bz, zustandText: BELEG_TEXT[bz] || bz,
         stand: txt(a.beleg && (a.beleg.updatedAt || a.beleg.createdAt)) || NICHT_GELESEN,
-        werte: { betrag: zahl(a.beleg && a.beleg.betrag) }, innen: null,
+        werte: { betrag: leer(zahl(a.beleg && a.beleg.betrag), a.beleg, "betrag") }, innen: null,
       });
       links.push({ von: bid, nach: id, art: "beleg_zu" });
       if (bz === "fehlt") { add("kraftstoff_ablauf_ma_beleg", bid); add("kraftstoff_ablauf_leitstand_belegverfolgung", bid); add("d1_ma_b3_tank_beleg", bid); }
@@ -150,8 +151,8 @@ function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null,
     const id = `rueckzahlung:${txt(r.id || r.anfrageId)}`;
     objekte.push({
       id, art: "rueckzahlung", titel: "Rückzahlung", zustand: txt(r.status) || NICHT_GELESEN,
-      zustandText: r.status === "offen" ? "offen" : r.status === "erledigt" ? "erledigt" : txt(r.status) || NICHT_GELESEN,
-      stand: txt(r.erledigtAm || r.createdAt) || NICHT_GELESEN, werte: { betrag: zahl(r.betrag) }, innen: null,
+      zustandText: r.status === "offen" ? "offen" : r.status === "erledigt" ? "erledigt" : txt(r.status) || leer("", r, "status"),
+      stand: txt(r.erledigtAm || r.createdAt) || NICHT_GELESEN, werte: { betrag: leer(zahl(r.betrag), r, "betrag") }, innen: null,
     });
     links.push({ von: id, nach: `anfrage:${txt(r.anfrageId)}`, art: "rueckzahlung_zu" });
     if (r.status === "offen") add("kraftstoff_ablauf_rueckforderung", id);
@@ -168,8 +169,8 @@ function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null,
   for (const f of liste(fz)) {
     if (!istObj(f) || !txt(f.id) || !fahrzeugIds.has(txt(f.id))) continue;
     objekte.push({ id: `fahrzeug:${txt(f.id)}`, art: "fahrzeug", titel: txt(f.kennzeichen) || "Fahrzeug",
-      zustand: txt(f.status) || NICHT_GELESEN, zustandText: txt(f.status) || NICHT_GELESEN, stand: NICHT_GELESEN,
-      werte: { typ: txt(f.typ) || NICHT_GELESEN }, innen: "fuhrpark" });
+      zustand: txt(f.status) || NICHT_GELESEN, zustandText: txt(f.status) || leer("", f, "status"), stand: NICHT_GELESEN,
+      werte: { typ: leer(txt(f.typ), f, "typ") }, innen: "fuhrpark" });
   }
   // un véhicule lié mais absent de la liste : seulement le lien (l'univers Fuhrpark s'ouvre par son id)
 

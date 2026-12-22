@@ -36,6 +36,9 @@ describe("sicht : une règle devient une rue", () => {
     expect(hausZeile([g(1)])).toEqual({ text: "1 Fall wartet", klasse: "z-gelb" });
     expect(hausZeile([g(0)])).toEqual({ text: "alles frei", klasse: "z-ok" });
     expect(hausZeile([modulSicht(DEF, null)])).toBeNull();
+    const halb = modulSicht(DEF, { stand: "gelesen", befund: { titel: "", zeilen: [], pruefungen: [{ name: "R", ton: "offen" }] } }), nichts = { text: "nicht alles geprüft", klasse: "z-leer" };
+    expect(halb).toMatchObject({ wartet: 0, teilweise: true, ton: null }); expect(hausZeile([g(0), halb])).toEqual(nichts); expect(hausZeile([g(0), modulSicht(DEF, { stand: "nicht_gelesen" })])).toEqual(nichts);
+    expect(hausZeile([g(0), modulSicht(DEF, { stand: "kein_recht" })]).text).toBe("alles frei"); expect(hausZeile([g(1), halb]).text).toBe("1 Fall wartet");
   });
 });
 
@@ -70,7 +73,7 @@ describe("la forme lesen / befund (K1, K2)", () => {
   it("basis du paquet, pruefungen, gruppe et wege montrés", async () => {
     moduleEintragen([M], { basis: () => async () => 7 }); await laufen(app(), { malen() {} });
     const s = sichtVon(moduleAlle()[0]); expect(s).toMatchObject({ stand: "gelesen", titel: "7", wartet: 1, pruefungen: [{ name: "Regel A", ton: "info" }] }); expect(s.vorSchranke[0].wann).toMatch(/^Regel A/);
-    const h = html(<ModulStrasse s={s} />); expect(h).toContain("Regel A: eins offen"); expect(h).toContain("Beim Tausch wird sofort geprüft.");
+    const h = html(<ModulStrasse s={s} />); expect(h).toContain("eins offen · Regel A"); expect(h).toContain("Beim Tausch wird sofort geprüft.");
   });
   it("lesen lève : la raison ; art « recht » : pas le droit ; null : nicht gelesen", async () => {
     const w = (msg, art) => async () => { throw Object.assign(new Error(msg), { art }); }, err = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -100,13 +103,13 @@ describe("la rue", () => {
   const zahl = (h, t) => h.split(t).length - 1;
   it("un cas choisi montre SA fiche seule ; trop de cas = un groupe avec son nombre, qu'on ouvre", () => {
     const h = html(<ModulStrasse s={s(JE_PLATZ + 5)} wahl0="z1" />);
-    expect(zahl(h, 'role="status"')).toBe(1); expect(h).toContain("Wartet, weil: Grund 1"); expect(h).not.toContain("Wer 9 ·"); expect(zahl(h, 'aria-label="5 weitere zeigen"')).toBe(2);
+    expect(zahl(h, 'role="status"')).toBe(1); expect(h).toContain("Nächster (2 von 13)"); expect(h).toContain("Wartet, weil: Grund 1"); expect(h).not.toContain("Wer 9 ·"); expect(zahl(h, 'aria-label="5 weitere zeigen"')).toBe(2);
     const h2 = html(<ModulStrasse s={s(JE_PLATZ + 5)} seite0={2} />); expect(h2).toContain("Wer 12 · Was"); expect(h2).not.toContain("weitere zeigen"); expect(h2).not.toContain('role="status"');
     expect(zahl(h, 'aria-label="Testmodul öffnen"')).toBe(2);
   });
   it("barrière fermée / ouverte / pas lue ; un dessin, ni liste ni tableau ; police et mesures de l'app", () => {
     const zu = html(<ModulStrasse s={s(1)} />); expect(zu).toContain("Schranke geschlossen"); expect(html(<ModulStrasse s={s(0)} />)).toContain("Schranke offen");
-    expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "nicht_gelesen", fehlt: ["Quelle A"] })} />)).toContain("Schranke: nicht gelesen");
+    expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "nicht_gelesen", fehlt: ["Quelle A"] })} />)).toContain("Schranke: nicht alles gelesen");
     expect(html(<ModulStrasse s={modulSicht(DEF, { stand: "kein_recht" })} />)).not.toContain("Testmodul öffnen");
     expect(zu).not.toMatch(/<(table|ul|ol|select)/); moduleEintragen([DEF]);
     const css = /<style>([^]*?)<\/style>/.exec(html(<ModulStrassen ort="prof.x" />))[1]; expect(css.replace(/\b1px/g, "")).not.toMatch(/\dpx/); expect(css).not.toMatch(/font-size:(?!var\(--fs-)/);

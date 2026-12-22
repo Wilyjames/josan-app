@@ -5,6 +5,7 @@
 //    de l'appel redonne le fichier de la prod h88 à l'octet (hors la ligne d'import complétée) : AUS rend les mêmes nœuds ;
 //  ③ plus aucun emoji nu en tête d'un onglet .seg2 de ces fichiers (dans les vues Kraftstoff / Material de legacy/App.jsx).
 // ============================================================
+import { ohneHand } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // PLAN 22.12 : les deux compléments nommés de « Übernehmen »
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -13,6 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { reiterEmoji, REITER_OHNE_EMOJI, _ohneEmojiZuruecksetzen } from "../ohneEmoji1222.js";
+import { ohneLesejournal } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 let karte = {};
@@ -52,8 +54,8 @@ describe("② les sites : l'emoji d'hier, rien d'autre", () => {
       let basis;
       try { basis = execFileSync("git", ["show", `${BASIS}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }); }
       catch { return; }   // clone superficiel sans h88 : la contre-épreuve n'est pas jouable
-      const zurueck = jetzt.replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
-      expect(zurueck).toBe(basis);
+      const zurueck = ohneHand(jetzt, f).replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
+      expect(ohneLesejournal(zurueck, f)).toBe(basis);   // concept:v2_lesejournal_1222 : ses quatre compléments nommés
     });
   }
 });

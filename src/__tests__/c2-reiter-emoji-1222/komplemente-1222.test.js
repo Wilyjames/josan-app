@@ -10,7 +10,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe } from "./_komplemente.js";
+import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 const BASIS = "dbfa2a166c2";   // prod h88
@@ -70,5 +70,20 @@ describe("③ la liste K-R8", () => {
     const l = reiterKomplementListe("src/modules/kraftstoff/components/KraftstoffBereich.jsx");
     expect(l).toEqual([[' import { reiterEmoji } from "../../../lib/ohneEmoji1222.js";', ""], ['{reiterEmoji("⛽ ")}', "⛽ "]]);
     expect(reiterKomplementListe("src/x.jsx")).toEqual([]);
+  });
+});
+
+describe("④ PLAN 22.12 — les deux compléments de « Übernehmen » dans App.jsx, mot pour mot", () => {
+  const p = "src/legacy/App.jsx";
+  const t = readFileSync(join(process.cwd(), p), "utf8");
+  it("les deux y sont, une fois ; retirés, il n'en reste rien ; un autre fichier passe tel quel", () => {
+    expect(ohneHand(t, p)).not.toContain("handFensterMelden");
+    expect(ohneHand(ohneHand(t, p), p)).toBe(ohneHand(t, p));
+    expect(ohneHand(t, "src/x.jsx")).toBe(t);
+  });
+  it("un seul des deux, un doublé ou un mot changé → lève", () => {
+    expect(() => ohneHand(t.replace(HAND_APP.imp, ""), p)).toThrow(/import ×0/);
+    expect(() => ohneHand(t + HAND_APP.imp, p)).toThrow(/import ×2/);
+    expect(() => ohneHand(t.replace("updateWeek:props.updateWeek,wocheFertig", "updateWeek:props.updateWeek,geheim:1,wocheFertig"), p)).toThrow(/appel ×0/);
   });
 });

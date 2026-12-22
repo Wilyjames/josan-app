@@ -16,7 +16,7 @@
 import { ABSICHT, antwort, nichtGemessen, quelleVon, zahlWort, woerter } from "./vertrag.js";
 import { DROLE_LABEL, ansichtenVon } from "../../roles.js";
 import { schalterAn } from "../../schalterKarte.js";
-import { berlinTag, dayDate, isoDay } from "../../dates.js";
+import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js"; import { ketteLage, zeitWort } from "./ketteGemeinsam1222.js";
 import { entscheidungen, entscheidungenFuer, entscheidungRang, ZWILLING_GESCHUETZT } from "../../entscheidungen.js";
 import { GESCHUETZT as ZUSTAND_GESCHUETZT, zustandAn } from "../../../modules/zwillingZustand/zustand.js";
 import { verteilungAn } from "../../../modules/zwillingRegler/stand.js";
@@ -61,6 +61,7 @@ export function istGeschuetzt(e) {
 
 /** Les semaines du plan entre le lundi précédent et celui de cette semaine (la fenêtre de l'écran « Kette der Stunde »). */
 function wochenFenster(weeks, heute) {
+  if (einFensterAn()) return wochenEinFenster(liste(weeks), heute);   // PLAN 1222 (fix:ein_fenster_1222) : la fenêtre de tous les écrans
   const mo = montagVon(heute);
   const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
   const von = vor.toISOString().slice(0, 10);
@@ -102,12 +103,14 @@ export function leseStundenkette(p, welt) {
   const weeks = welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null;
   if (!weeks) return { ...nichtGemessen(T, LAGE), grenze: "Der Wochenplan ist auf diesem Gerät noch nicht gelesen. Keine Zahl wird geschätzt, solange der Plan fehlt." };
   const heute = heuteVon(welt);
+  const gem = ketteLage(q);   // PLAN 1222 : la chaîne du Leitstand ; null : la mesure d'hier
+  if (gem && gem.fehlt) return { ...nichtGemessen(T, LAGE), grenze: "Die Zahlen des Leitstands sind gerade nicht gelesen. Keine Zahl wird geschätzt." };
   const m = wochenMessen(wochenFenster(weeks, heute), { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, bis: heute, stand: q.stand || null });
-  const kette = ketteSumme(m.jeProjekt);
+  const kette = gem ? gem.kette : ketteSumme(m.jeProjekt), zeit = zeitWort(heute);
   const ziel = { view: "lage", anker: "zwilling.stundenkette" };
   const basis = kette.glieder[0].wirksam;
-  if (basis == null) return antwort(`${T}: in dieser und der letzten Woche ist noch keine Stunde fällig.`, [], { ziel });
-  const soll = sollDerGlieder(q.soll);
+  if (basis == null) return antwort(`${T}: ${einFensterAn() ? "im gezählten Zeitraum" : "in dieser und der letzten Woche"} ist noch keine Stunde fällig.`, [], { ziel });
+  const soll = gem ? gem.soll : sollDerGlieder(q.soll);
   const verlierer = kette.glieder.filter((g) => g.verlust > 0).sort((a, b) => b.verlust - a.verlust);
   const zeile = (g) => {
     const s = soll[g.nr];
@@ -140,8 +143,8 @@ export function leseStundenkette(p, welt) {
     zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert (${zahlWort(b.faelle, "Fall", "Fälle")}${kommend ? ", nächste 4 Wochen" : ""})` : zahlWort(b.faelle, "Fall", "Fälle")} · zuständig: ${profil(b.profil)}`, ziel });
   }
   const kopf = kette.luecke > 0
-    ? `${T} (diese und letzte Woche): ${std(basis)} beauftragt, ${std(kette.luecke)} verloren.${engpass ? ` Engpass: ${engpass.label} (${profil(engpass.profil)}).` : ""}`
-    : `${T} (diese und letzte Woche): ${std(basis)} beauftragt, kein Verlust gemessen.`;
+    ? `${T} (${zeit}): ${std(basis)} beauftragt, ${std(kette.luecke)} verloren.${engpass ? ` Engpass: ${engpass.label} (${profil(engpass.profil)}).` : ""}`
+    : `${T} (${zeit}): ${std(basis)} beauftragt, kein Verlust gemessen.`;
   return antwort(kopf, zeilen, { ziel, grenze });
 }
 
