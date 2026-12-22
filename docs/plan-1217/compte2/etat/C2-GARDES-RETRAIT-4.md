@@ -14,7 +14,7 @@
 - Base de travail : h89 reprise/c2-hotfix-h89-1221 @ 96f4924f75.
 
 ## 2. STATUT
-EN COURS (07:52Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
+EN COURS (07:57Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
 
 ## 3. PASSÉ
 ### Vague 1 (tout CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md)
@@ -58,8 +58,8 @@ Décisions :
 ## 4. EN CE MOMENT (06:39Z)
 - Worktree b86 (base h86) : outils/aus-lauf.sh UTC (tâche de fond) lance 14 lots de 150 bancs avec vite.aus-tmp.config.js
   (les deux exclusions retirées) ; résultats dans scratchpad/aus/lot-NN-UTC.json.
-- EN COURS (06:39Z) : 2 057 bancs hors suite, lots de 150 sur h86 sans les deux exclusions : 3/14 faits en UTC
-  (435/450 fichiers verts jusqu'ici ; puis Berlin) ; ne rentreront que les verts, les rouges resteront nommés.
+- EN COURS (06:39Z) : 2 057 bancs hors suite, lots de 150 sur h86 sans les deux exclusions : 4/14 faits en UTC
+  (581/600 fichiers verts jusqu'ici ; puis Berlin) ; ne rentreront que les verts, les rouges resteront nommés.
 - Aucun fichier non commité dans les worktrees de paquets.
 
 ## 5. PROCHAINES ÉTAPES
