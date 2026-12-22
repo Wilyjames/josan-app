@@ -22,6 +22,7 @@ export const ERSATZ_GRUND = Object.freeze({
   niemand_frei: "Niemand ist frei, ohne eine andere Schicht zu verschieben.",
   woche_unbekannt: "Diese Woche ist auf dem Server nicht gespeichert — bitte zuerst speichern.",
   zelle_unbekannt: "Die Schicht ist im Plan nicht mehr zu finden.",
+  wieder_besetzt: "Die Schicht ist wieder besetzt.",   // seulement avec fix:ersatz_schicht_ref_1222 (serveur)
   kein_ausfall: "Dieser Fall ist kein Ausfall einer Schicht.",
 });
 const AUS = [["eingeplant", "schon eingeplant"], ["abwesend", "abwesend"], ["abgelehnt", "haben abgelehnt"], ["wartend", "warten auf Bestätigung"], ["funktion", "andere Funktion"]];
