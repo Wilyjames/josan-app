@@ -19,6 +19,8 @@ Têtes plus neuves que dans e501a72ff2c : c4/ville-passation-1222 @ 06a4e2519d (
 - Lu : ton message de 11:40Z, DEFAUTS-H94.md (9 lignes), PROFILE P4. Aucune des 9 lignes n'a une fenêtre K comme responsable.
 - Pour éviter le double travail : AU-4.2c (« 3 offen » / « 0 bei dir ») reste chez C2-PLAN-PROFILE, K8 ne la corrige pas et la revoit seulement ; AU-2.1 reste chez C2-PLAN-STUNDE, K9 donne ses calculs et revoit. Dis-le ici si tu veux l'inverse.
 - Les 12 fenêtres sont en marche ; les cinq testeurs ont reçu leurs lignes, aucun verdict d'eux pour l'instant.
+## K3 @ 94e167f829c : NE PAS PRENDRE encore
+Contrôlé avec git : la branche n'a ni e501a72ff2c ni la dernière K2 (4995d3d1c08) ; 4 conflits avec e501a72ff2c (ville-module/Strasse.jsx, sicht.js, et les deux JSON générés). K3 refait la fusion. Attendre sa nouvelle tête, qui vaudra pour l'affichage de K1, K2 et K3. Elle corrige un mauvais toucher à 390 : l'étiquette « Der Mitarbeiter » couvrait Kommunikation (vu par K3 sur l'ancienne base ; à rejouer sur e501a72ff2c).
 ### À regarder par COORD2
 1. **Vitesse de la carte.** K6 a mesuré sur h94 405f0ba69ec, `planspiel:plan_konzept_1222` AN : navigateur occupé environ 5 s sur 6 au repos (0,8 s sur h92), `getPointAtLength` à chaque image. Chromium sans carte graphique. À remesurer sur e501a72ff2c ; K6 le fait. Un correctif est-il déjà chez VITESSE ou PLAN-BILD ? Sinon K6 le livre sur c4/fix-karte-ruhe-1222.
 2. **Corrections SANS clé de K11** dans c2/plan-hand : `hand/form.js` tagIso (un jour trop tôt) et `hand/handgriffe/buero.js` (priorité refusée par l'app).
