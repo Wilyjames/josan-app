@@ -23,8 +23,8 @@
 import { ABSICHT, antwort as antwortRoh, nichtGemessen, quelleVon, zahlWort, woerter, domainScore } from "./vertrag.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { DROLE_LABEL, ansichtenVon } from "../../roles.js";
-import { berlinTag, dayDate, isoDay } from "../../dates.js";
-import { entscheidungenFuer } from "../../entscheidungen.js";
+import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js";
+import { entscheidungenFuer } from "../../entscheidungen.js"; import { ketteLage, zeitWort, offenWort } from "./ketteGemeinsam1222.js";
 import { kompassFuerProfil } from "../../kompass.js";
 import { istGeschuetzt } from "./gruppe-zwilling.js";
 import {
@@ -67,6 +67,7 @@ const SCHUTZ_TEXT = "Ein geschützter Punkt (Lohn oder Abwesenheit): Einzelheite
 //  ① LA MESURE DE LA CHAÎNE — la même fenêtre et le même Soll que l'écran « Kette der Stunde ».
 // ------------------------------------------------------------
 function wochenFenster(weeks, heute) {
+  if (einFensterAn()) return wochenEinFenster(liste(weeks), heute);   // PLAN 1222 (fix:ein_fenster_1222) : la fenêtre de tous les écrans
   const mo = montagVon(heute);
   const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
   const von = vor.toISOString().slice(0, 10);
@@ -99,21 +100,23 @@ export function ketteMessen(welt, titel = "Kette der Stunde") {
   const weeks = welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null;
   if (!weeks) return { gelesen: false, antwort: { ...nichtGemessen(titel, KETTE_ZIEL), grenze: "Der Wochenplan ist auf diesem Gerät noch nicht gelesen. Keine Zahl wird geschätzt, solange der Plan fehlt." } };
   const heute = heuteVon(welt);
-  const m = wochenMessen(wochenFenster(weeks, heute), { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, bis: heute, stand: q.stand || null });
-  const kette = ketteSumme(m.jeProjekt);
+  const gem = ketteLage(q);   // PLAN 1222 : la chaîne du Leitstand ; null : la mesure d'hier
+  if (gem && gem.fehlt) return { gelesen: false, antwort: { ...nichtGemessen(titel, KETTE_ZIEL), grenze: "Die Zahlen des Leitstands sind gerade nicht gelesen. Keine Zahl wird geschätzt." } };
+  const m = gem ? null : wochenMessen(wochenFenster(weeks, heute), { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, bis: heute, stand: q.stand || null });
+  const kette = gem ? gem.kette : ketteSumme(m.jeProjekt);
   const basis = kette.glieder[0].wirksam;
-  const soll = sollDerGlieder(q.soll);
+  const soll = gem ? gem.soll : sollDerGlieder(q.soll);
   const glieder = kette.glieder.map((g) => {
     const s = soll[g.nr] || null;
     const sollH = s && basis != null ? sollJeGlied(basis, s.wert) : null;
     const istAnteil = g.gemessen && basis ? g.wirksam / basis : null;
-    return { ...g, soll: s, sollH, istAnteil, rot: !!(g.gemessen && sollH != null && g.wirksam < sollH) };
+    return { ...g, soll: s, sollH, istAnteil, rot: !!(g.gemessen && sollH != null && g.wirksam + (gem ? g.offen || 0 : 0) < sollH) };
   });
   // J3 (13.12, reste de fix1) : les conditions bloquent des heures À VENIR — les Schichten d'aujourd'hui aux 4 semaines
   // suivantes (bedingungsEinsaetze, la même mesure que l'écran de la chaîne), pas les deux semaines passées.
   let kommend = [];
   try { kommend = bedingungsEinsaetze(weeks, heute, { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, stand: q.stand || null }); } catch { kommend = []; }
-  return { gelesen: true, kette, basis, soll, m, q, glieder, kommend };
+  return { gelesen: true, kette, basis, soll, m, q, glieder, kommend, zeit: zeitWort(heute), engpass: gem ? gem.engpass : null };
 }
 const stand = (k, welt) => `Stand der Messung: ${frischeText(frische(k.q.stand, jetztVon(welt))).replace(/\.$/, "")}.`;
 const sollQuelle = (k) => (!k.q.soll ? "Das Soll der Leitung ist nicht gelesen; es gelten die Startwerte." : "");
@@ -123,7 +126,7 @@ function gliedZeile(g) {
   const ist = g.istAnteil != null ? ` (${pz(g.istAnteil)})` : "";
   const soll = g.soll ? ` · Soll ${pz(g.soll.wert)}${g.sollH != null ? ` = ${std(g.sollH)}` : ""}` : "";
   const verlust = g.verlust > 0 ? ` · ${std(g.verlust)} verloren` : "";
-  return { text: `${g.rot ? "Rot" : "Im Soll"} · ${g.nr}. ${g.label}: Ist ${std(g.wirksam)}${ist}${soll}${verlust} · zuständig: ${profil(g.profil)}`, ziel: KETTE_ZIEL };
+  return { text: `${g.rot ? "Rot" : "Im Soll"} · ${g.nr}. ${g.label}: Ist ${std(g.wirksam)}${ist}${soll}${verlust}${offenWort(g, std)} · zuständig: ${profil(g.profil)}`, ziel: KETTE_ZIEL };
 }
 
 /** Les maillons nommés dans une phrase (six langues, quelques mots chacun). */
@@ -178,9 +181,9 @@ export function leseEngpass(p, welt) {
   const T = "Engpass der Kette";
   const k = ketteMessen(welt, T);
   if (!k.gelesen) return k.antwort;
-  if (k.basis == null) return antwort(`${T}: in dieser und der letzten Woche ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
+  if (k.basis == null) return antwort(`${T}: ${einFensterAn() ? "im gezählten Zeitraum" : "in dieser und der letzten Woche"} ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
   const eng = k.kette.engpass ? k.glieder[k.kette.engpass - 1] : null;
-  if (!eng) return antwort(`${T}: kein Glied verliert Stunden (${std(k.basis)} beauftragt, diese und letzte Woche).`, k.glieder.filter((g) => !g.gemessen).map(gliedZeile), { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
+  if (!eng) return antwort(`${T}: kein Glied verliert Stunden (${std(k.basis)} beauftragt, ${k.zeit}).`, k.glieder.filter((g) => !g.gemessen).map(gliedZeile), { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
   if (p.ueberblick) return antwort(`Engpass: ${eng.label} (${std(eng.verlust)} verloren)`, [gliedZeile(eng)], { ziel: KETTE_ZIEL });
   const zeilen = [gliedZeile(eng)];
   for (const x of liste(eng.jeProjekt).slice(0, 5)) zeilen.push({ text: `${ort(x.projekt)}: ${std(x.verlust)} verloren an ${eng.label}`, ziel: KETTE_ZIEL });
@@ -189,7 +192,7 @@ export function leseEngpass(p, welt) {
   const zweiter = k.glieder.filter((g) => g.verlust > 0 && g.nr !== eng.nr).sort((a, b) => b.verlust - a.verlust)[0];
   if (zweiter) zeilen.push({ text: `Danach: ${zweiter.label} mit ${std(zweiter.verlust)} verloren · zuständig: ${profil(zweiter.profil)}`, ziel: KETTE_ZIEL });
   zeilen.splice(1, 0, { text: "Was dieses Glied freimacht, geht bei allen Profilen vor.", ziel: KETTE_ZIEL });
-  return antwort(`Engpass: ${eng.nr}. ${eng.label} — ${std(eng.verlust)} von ${std(k.kette.luecke)} Lücke (diese und letzte Woche).`,
+  return antwort(k.engpass ? `Engpass: ${eng.nr}. ${eng.label} — ${std(k.engpass.stunden)} ${k.engpass.regel === "unter_soll" ? "unter dem Ziel" : "verloren"}; ganze Lücke ${std(k.kette.luecke)} (${k.zeit}).` : `Engpass: ${eng.nr}. ${eng.label} — ${std(eng.verlust)} von ${std(k.kette.luecke)} Lücke (${k.zeit}).`,
     zeilen, { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
 }
 
@@ -200,20 +203,20 @@ export function leseGlieder(p, welt) {
   const T = "Soll und Ist der Kette";
   const k = ketteMessen(welt, T);
   if (!k.gelesen) return k.antwort;
-  if (k.basis == null) return antwort(`${T}: in dieser und der letzten Woche ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
+  if (k.basis == null) return antwort(`${T}: ${einFensterAn() ? "im gezählten Zeitraum" : "in dieser und der letzten Woche"} ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
   const rot = k.glieder.filter((g) => g.rot);
   if (p.ueberblick) return antwort(rot.length ? `Kette: ${zahlWort(rot.length, "Glied unter Soll", "Glieder unter Soll")}` : "Kette: alle gemessenen Glieder im Soll", rot.slice(0, 3).map(gliedZeile), { ziel: KETTE_ZIEL });
   const g = gliedErkennen(p.text);
   if (g) {
     const x = k.glieder[g.nr - 1];
     const zeilen = [gliedZeile(x), ...liste(x.jeProjekt).slice(0, 6).map((j) => ({ text: `${ort(j.projekt)}: ${std(j.verlust)} verloren`, ziel: KETTE_ZIEL }))];
-    return antwort(`${x.nr}. ${x.label}: ${!x.gemessen ? "nicht gemessen" : x.rot ? "unter Soll" : "im Soll"} (diese und letzte Woche, ${std(k.basis)} beauftragt).`, zeilen,
+    return antwort(`${x.nr}. ${x.label}: ${!x.gemessen ? "nicht gemessen" : x.rot ? "unter Soll" : "im Soll"} (${k.zeit}, ${std(k.basis)} beauftragt).`, zeilen,
       { ziel: KETTE_ZIEL, grenze: [x.soll ? `Soll-Quelle: ${x.soll.label}.` : "", stand(k, welt)].filter(Boolean).join(" ") });
   }
   const ohne = k.glieder.filter((g) => !g.gemessen);
   const zeilenG = [...k.glieder.filter((g) => g.gemessen).map(gliedZeile),
     ...(ohne.length ? [{ text: `Nicht gemessen: ${ohne.map((g) => `${g.nr}. ${g.label}`).join(", ")}`, ziel: KETTE_ZIEL }] : [])];
-  return antwort(`${T} (diese und letzte Woche): ${std(k.basis)} beauftragt, ${std(k.kette.luecke)} verloren, ${zahlWort(rot.length, "Glied", "Glieder")} unter Soll.`,
+  return antwort(`${T} (${k.zeit}): ${std(k.basis)} beauftragt, ${std(k.kette.luecke)} verloren, ${zahlWort(rot.length, "Glied", "Glieder")} unter Soll.`,
     zeilenG, { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
 }
 

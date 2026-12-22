@@ -49,8 +49,8 @@ function Schranke({ x, y, lage }) {
 const Gruppe = ({ x, y, n, onWahl }) => (
   <Knopf label={`${n} weitere zeigen`} onWahl={onWahl} wahl={{ art: "gruppe" }}>
     <Quader x={x} y={y} w={14} h={22} t={FARBE.STAHL} saat={n} licht={0.7} />
-    <Wort x={x} y={y + 20} farbe="#F2F7FA">{`+${n}`}</Wort>
-    <rect className="pu-fokus" x={x - 17} y={y - 34} width="34" height="58" rx="4" />
+    <Wort x={x} y={y - 33} farbe="#F2F7FA">{`+${n}`}</Wort>
+    <rect className="pu-fokus" x={x - 17} y={y - 54} width="34" height="64" rx="4" />
   </Knopf>
 );
 
@@ -77,7 +77,7 @@ function Szene({ s, breit, seite, onWahl }) {
   const durch = s.durch.slice(0, JE_DURCH), durchMehr = s.durch.length - durch.length;
   const reihen = Math.max(1, Math.ceil((faelle.length + (mehr ? 1 : 0)) / (breit ? 5 : 6)));
   const haus = da && s.ton ? TON_FARBE[TON[s.ton]] : FARBE.STAHL;
-  const vor = s.stand === "kein_recht" ? "kein Zugang" : s.stand === "nicht_gelesen" ? "nicht gelesen" : !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : stumm ? "noch nicht messbar" : s.teilweise ? "nicht alles geprüft" : "nichts hält an";
+  const vor = s.stand === "kein_recht" ? "kein Zugang" : s.stand === "nicht_gelesen" ? "nicht gelesen" : !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : stumm ? "noch nicht messbar": s.teilweise ? "nicht alles geprüft" : "nichts hält an";
   const schirm = s.ansicht && s.stand !== "kein_recht";
   const schritt = s.wartet ? "Nächster Schritt" : "Zum Modul";
   const label = `${s.name}: ${s.titel}`;
@@ -146,7 +146,7 @@ export function ModulStrasse({ s, schirm = zuSchirm, wahl0 = null, seite0 = 1 })
       <p>{s.tut}</p>
       <p className="vm-satz">{s.titel}</p>
       <div className="pu-bild"><Szene s={s} breit seite={seite} onWahl={beruehrt} /><Szene s={s} breit={false} seite={seite} onWahl={beruehrt} /></div>
-      {s.wege.map((w) => <p key={w.was}>{`Beim Arbeiten im Modul: ${w.was}.`}</p>)}
+      {s.wege.map((w) => <p key={w.was}>{w.was.endsWith(".") ? w.was : `Beim Arbeiten im Modul: ${w.was}.`}</p>)}
       {f ? <Fall f={f} name={s.name} oeffnen={auf} zu={() => setWahl(null)} platz={`${i + 1} von ${alle.length}`} weiter={alle.length > 1 ? () => setWahl(alle[(i + 1) % alle.length].key) : null} /> : null}
     </section>
   );

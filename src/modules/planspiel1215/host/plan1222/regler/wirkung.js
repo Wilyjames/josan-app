@@ -69,7 +69,7 @@ function soll(r, wert, { quellen, stand }) {
   if (!stand) return nichts("Die Stunden dieser Woche sind noch nicht gelesen.");
   const s = sollQuellen(quellen), zeilen = liste(quellen.soll && quellen.soll.soll), anteile = anteileAusHistorie(s.historie);
   const ziel = r.id.slice(5).replace(".", ":"), neu = [...zeilen.filter((z) => z.ziel !== ziel), { ziel, wert: wert / 100, einheit: "anteil", art: "ersetzt" }];
-  const alt = sollJeGliederVoll(zeilen, anteile, {}), dann = sollJeGliederVoll(neu, anteile, {});
+  const opt = s.optionen || {}, alt = sollJeGliederVoll(zeilen, anteile, opt), dann = sollJeGliederVoll(neu, anteile, opt);
   const nrn = ziel === "gesamt" ? [2, 3, 4, 5, 7] : [Number(ziel.split(":")[1])], je = [];
   for (const nr of nrn) { const a = alt[nr], n = dann[nr], z = a && n ? zielZeile(nr, Number(a.wert), Number(n.wert), stand) : null; if (z) je.push({ nr, ...z }); }
   const haupt = je.find((x) => x.nr === (ziel === "gesamt" ? 7 : nrn[0]));

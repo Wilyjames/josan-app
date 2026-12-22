@@ -70,7 +70,7 @@ export function abgeleitetJeBahnhof(quellen = {}) {
   const zeilen = Array.isArray(quellen.soll) ? quellen.soll : [];
   const hist = Array.isArray(quellen.historie) ? quellen.historie : [];
   const gem = quellen.gemessen instanceof Set ? quellen.gemessen : Array.isArray(quellen.gemessen) ? new Set(quellen.gemessen) : gemessenAus(hist, quellen.montagHeute || null);
-  const voll = sollJeGliederVoll(zeilen, anteileAusHistorie(hist), gem ? { gemessen: gem } : {});
+  const voll = sollJeGliederVoll(zeilen, anteileAusHistorie(hist), { ...(quellen.optionen || {}), ...(gem ? { gemessen: gem } : {}) });
   return ALLE_NR.filter((nr) => voll[nr] && Number.isFinite(Number(voll[nr].wert)))
     .map((nr) => ({ nr, ziel: `glied:${nr}`, wert: Number(voll[nr].wert), quelle: voll[nr].quelle || null, messbar: gem ? gem.has(nr) : null }));
 }
@@ -125,7 +125,7 @@ export function probe(eingabe = {}, quellen = {}) {
   if (bedingungVon(eingabe.ziel)) return bedingungProbe(eingabe, quellen);
   const zeilen = Array.isArray(quellen.soll) ? quellen.soll : [];
   const anteile = anteileAusHistorie(Array.isArray(quellen.historie) ? quellen.historie : []);
-  const opt = Array.isArray(quellen.gemessen) ? { gemessen: new Set(quellen.gemessen) } : {};
+  const opt = { ...(quellen.optionen || {}), ...(Array.isArray(quellen.gemessen) ? { gemessen: new Set(quellen.gemessen) } : {}) };
   const vor = sollJeGliederVoll(zeilen, anteile, opt);
   const nach = sollJeGliederVoll(zeilenNach(zeilen, eingabe), anteile, opt);
   const glieder = [];

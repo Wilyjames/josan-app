@@ -7,7 +7,7 @@
 //    Un Einsatz déjà prouvé (maillon 5) est déjà dans les Abrufe : il n'est pas compté une deuxième fois.
 //  · Aucun montant : des quantités et des heures seulement.
 // ============================================================
-import { GLIEDER, ZUSTAND, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, menge, tagText, datum, schlechtester, anzahl } from "./_form.js";
+import { GLIEDER, ZUSTAND, NG, NICHT_DEIN, txt, liste, zahl, cmp, did, artVon, minuten, std, menge, tagText, datum, schlechtester, anzahl } from "./_form.js";
 import { nachbarnVon, zaehlen, schichtMinuten } from "./graph.js";
 import { schichtWeg } from "./schicht.js";
 
@@ -35,6 +35,7 @@ function ketteAusStand(glieder) {
 
 /** Les positions LV : reste maintenant, prise de la semaine, reste après. */
 function lvStand(p, sch) {
+  if (p.ohneRecht) return { gelesen: false, positionen: [], text: `Projekt und LV: ${NICHT_DEIN}` };
   if (!Array.isArray(p.lv)) return { gelesen: false, positionen: [], text: `LV: ${NG}` };
   if (p.ohneProjekt) return { gelesen: true, positionen: [], text: "Kein Projekt zugeordnet: ohne Projekt kein LV" };
   if (!p.lv.length) return { gelesen: true, positionen: [], text: "Kein LV erfasst" };
@@ -61,6 +62,7 @@ function nachtrag(p, lv) {
   const vorhanden = Array.isArray(p.nachtraege) ? p.nachtraege.map((n) => ({ id: n.id, name: txt(n.name) || "Nachtrag", status: txt(n.status) || NG })) : null;
   const laeuft = vorhanden ? vorhanden.filter((n) => !/abgelehnt|storniert|abgerechnet/i.test(n.status)) : [];
   const zusatz = vorhanden ? (laeuft.length ? ` Schon in Arbeit: ${laeuft.map((n) => `${n.name} (${n.status})`).join(", ")}.` : "") : ` Vorhandene Nachträge: ${NG}.`;
+  if (p.ohneRecht) return { antwort: "unbekannt", zustand: "unbekannt", text: `Nachtrag: ${NICHT_DEIN}`, positionen: [], vorhanden: null };
   if (!lv.gelesen) return { antwort: "unbekannt", zustand: "unbekannt", text: `Nachtrag: ${NG} (das LV fehlt).${zusatz}`, positionen: [], vorhanden };
   if (!lv.positionen.length) return { antwort: "unbekannt", zustand: "unbekannt", text: `Ohne LV lässt sich kein Nachtrag beurteilen.${zusatz}`, positionen: [], vorhanden };
   const rot = lv.positionen.filter((x) => x.zustand === "rot"), gelb = lv.positionen.filter((x) => x.zustand === "offen"), ng = lv.positionen.filter((x) => x.zustand === "unbekannt");
@@ -98,7 +100,9 @@ export function projektZoom(graph, id) {
   const sd = nachbarnVon(graph, id, "projekt").filter((x) => artVon(x) === "schicht").map((x) => graph.dinge.get(x));
   sd.sort((a, b) => cmp(a.roh.datum, b.roh.datum) || (a.roh.von || 0) - (b.roh.von || 0) || cmp(a.id, b.id));
   const sch = sd.map((x) => x.roh), ausStand = liste(p.glieder).length > 0;
-  const kette = ausStand ? ketteAusStand(p.glieder) : ketteAusSchichten(sch);
+  const bis = txt(w.istBis), kette = ausStand ? ketteAusStand(p.glieder) : ketteAusSchichten(sch);
+  const vertrag = ausStand ? (liste(p.glieder).find((x) => x && x.nr === 1) || {}).messung : null;
+  if (vertrag && vertrag.sollHerkunft && vertrag.sollHerkunft.key === "vertrag" && bis && bis < txt(w.bis)) Object.assign(kette[0], { soll: null, sollText: null });   // l'enveloppe vaut pour toute la semaine : jamais en face d'heures « bis gestern »
   // le goulot DE CE PROJET : le maillon qui perd le plus d'heures ; à égalité, le premier de la chaîne
   const verl = kette.filter((g) => g.verlust > 0).sort((a, b) => b.verlust - a.verlust || a.nr - b.nr)[0] || null;
   if (verl) verl.engpass = true;
@@ -106,10 +110,10 @@ export function projektZoom(graph, id) {
   const min = sch.reduce((n, s) => n + (schichtMinuten(s) || 0), 0);
   const baustellen = nachbarnVon(graph, id, "projekt").filter((x) => artVon(x) === "baustelle").map((x) => { const b = graph.dinge.get(x), eigene = sd.filter((s) => txt(s.roh.baustelle) === b.name); return { id: x, name: b.name, schichten: eigene.length, stunden: eigene.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zustand: schlechtester(eigene.map((s) => s.zustand)) }; });
   return {
-    id, art: "projekt", titel: d.name, ohneProjekt: p.ohneProjekt === true, zustand: schlechtester([d.zustand, nt.zustand === "unbekannt" ? "ohne" : nt.zustand, ln.zustand === "unbekannt" ? "ohne" : ln.zustand]),
+    id, art: "projekt", titel: d.name, ohneProjekt: p.ohneProjekt === true, ohneRecht: p.ohneRecht === true, zustand: schlechtester([d.zustand, nt.zustand === "unbekannt" ? "ohne" : nt.zustand, ln.zustand === "unbekannt" ? "ohne" : ln.zustand]),
     stunden: sch.length ? min / 60 : null, zaehler: zaehlen(sd), kw: w.kw || null,
     huelle: p.huelle && zahl(p.huelle.stunden) != null ? { stunden: p.huelle.stunden, quelle: txt(p.huelle.quelle), abstand: (minuten(p.huelle.stunden) - min) / 60 } : null,
-    kette, ketteQuelle: ausStand ? "gemeinsamer Stand" : "aus den Schichten der Woche", engpass: verl ? { nr: verl.nr, label: verl.label, profil: verl.profil, stunden: verl.verlust, text: `„${verl.label}“ verliert hier ${std(verl.verlust)}` } : null,
+    zeitraum: ausStand ? txt(w.istText) || null : "ganze Woche", kette, ketteQuelle: ausStand ? "gemeinsamer Stand" : "aus den Schichten der Woche", engpass: verl ? { nr: verl.nr, label: verl.label, profil: verl.profil, stunden: verl.verlust, text: `„${verl.label}“ verliert hier ${std(verl.verlust)}` } : null,
     lv, nachtrag: nt, beleg: ln, baustellen: baustellen.sort((a, b) => b.stunden - a.stunden || cmp(a.name, b.name)),
     schichten: sd.map((s) => ({ id: s.id, name: txt(s.roh.baustelle), datum: s.roh.datum, wann: tagText(s.roh.datum), tag: datum(s.roh.datum), zeit: s.roh.zeit || NG, stunden: s.stunden, zustand: s.zustand, wort: ZUSTAND[s.zustand].wort, grund: s.gruende.length ? s.gruende.reduce((a, b) => (ZUSTAND[b.zustand].rang > ZUSTAND[a.zustand].rang ? b : a)).text : null })),
   };
