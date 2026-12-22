@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 07:05Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -134,6 +134,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 06:47Z 06:47Z — h90 : bancs en cours (début ; registre-1217 rouge aussi en prod, à régénérer). PRÊT pour h91 : CSS P4b, VITESSE P9, P10 (brotli), GARDES q12/q13, NICHT-GELESEN P5. Décisions rendues : plafonds P6 suivis en base 124200, prototype A mesuré sans toucher l'app, règle P6 NICHT-GELESEN acceptée.
 
 - 06:55Z 06:56Z — h90 : bancs en cours ; registre régénéré dans h90 (--check 0). VITESSE-SERVEUR : P4 têtes abandonné (gain 11 %), P4 = zwilling_autonomie_lesen (migration 20261222125000). ROUGES : défauts baustellen et motiv donnés après p14. T5 : nouvelle mission « trous du Planspiel ».
+
+- 07:05Z 07:06Z — h90 : bancs en cours. Décisions : VITESSE = vrai hôte « Lage d'abord » par étapes, P0 = chargeur extrait (pas d'instantané, contraire à « jamais de faux chiffre ») + mesure des relectures sGet ; CSS P6 = choix (a), gardes complétées sans rien retirer ; P7 remplacée par P7b e6142b04ce9 (pour h91).
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).

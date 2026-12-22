@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 06:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 07:05Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 06:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 07:05Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -150,6 +150,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 06:55Z 06:56Z — h90 : bancs en cours ; registre régénéré dans h90 (--check 0). VITESSE-SERVEUR : P4 têtes abandonné (gain 11 %), P4 = zwilling_autonomie_lesen (migration 20261222125000). ROUGES : défauts baustellen et motiv donnés après p14. T5 : nouvelle mission « trous du Planspiel ».
 
+- 07:05Z 07:06Z — h90 : bancs en cours. Décisions : VITESSE = vrai hôte « Lage d'abord » par étapes, P0 = chargeur extrait (pas d'instantané, contraire à « jamais de faux chiffre ») + mesure des relectures sGet ; CSS P6 = choix (a), gardes complétées sans rien retirer ; P7 remplacée par P7b e6142b04ce9 (pour h91).
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -198,7 +200,7 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — PRÊTS : P4 @48ba0b1b6b3 (remplacé par P4b), P4b @65889f6fc74, P5 @5f911b36a20 (messages envoyés). P7 @21baa21e289 puis P6 @207bd4e4836 : voisins en cours via $S/chain76.sh (UTC+Berlin) — 22.12.2026 06:43Z (UTC vrai)
+en cours — PRÊTS : P4b @65889f6fc74 (remplace P4), P5 @5f911b36a20. P7 REMPLACÉE par c2/css-ressourcen-p7b-1222 @e6142b04ce9 (montage dans MaKopfTor, App.jsx jamais touché : l'histoire de P7 touchait App.jsx épinglé) ; voisins P7b en cours ($S/voisins-p7b.txt, 581 fichiers). P6 BLOQUÉ : App.jsx, KraftstoffLeitstand, UnterkunftBereich épinglés par ~12 gardes d'autres lots → question posée à COORD2 (a: compléter ces gardes / b: 1 onglet seul) ; brouillon $S/wt-p6b (branche c2/css-ressourcen-p6b-1222, non commitée) — 22.12.2026 07:01Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -233,7 +235,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P7 puis P6 : lire $S/v-p7-*.json, $S/v-p6-*.json (comparer tout rouge à h88 / seul) → lot_fini → PRÊT → message. 2. Ensuite : signaler les titres MAJUSCULES de l'app MA (Profil) et le badge « EINGEREICHT ». NB : si dossier-audit-3-hote est NON PROUVÉ, git fetch origin 96f4924f75 (PROD-SHA = h89).
+1. P7b : voisins → captures AN (8 écrans MA) → lot_fini → PRÊT → message. 2. P6 : attendre la réponse de COORD2 (a/b), puis P6b.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
@@ -278,7 +280,7 @@ Bancs : src/lib/__tests__/ressourcen-css-1222.test.jsx, ressourcen-css-1222-chro
 - Base de travail : h89 reprise/c2-hotfix-h89-1221 @ 96f4924f75.
 
 ## 2. STATUT
-EN COURS (06:52Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
+EN COURS (07:02Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
 
 ## 3. PASSÉ
 ### Vague 1 (tout CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md)
@@ -354,14 +356,14 @@ Décisions :
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-KONZEPT · 22.12.2026 06:46 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 06:56 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS — T7 : bancs voisins (Berlin) — 06:46 UTC.
+EN COURS — T7 : bancs voisins (Berlin, branche) — 06:56 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -371,7 +373,7 @@ EN COURS — T7 : bancs voisins (Berlin) — 06:46 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Voisins T7 UTC : 0/0 rouge. Berlin en cours (t7v.log).
+Voisins T7 : UTC 0/0, Berlin h88 0 ; branche Berlin en cours.
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
@@ -475,7 +477,7 @@ générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:48Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:59Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -490,7 +492,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (code écrit et poussé, suite complète en cours) — 22.12.2026 06:48Z.
+EN COURS mission 2 (code écrit et poussé, suite complète en cours) — 22.12.2026 06:59Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -515,7 +517,7 @@ Mission 2 — décisions (concept V2) :
 - Commits poussés sur origin c2/ps-konzept-daten-1222 : 6385bab06e5 (stockage), 81ea203cfed (écrans), 0248a165a00 (générés).
 
 ## 4 · En ce moment
-Suite complète vitest TZ=UTC dans scratchpad/dwt (sortie scratchpad/d-voll-UTC.txt) ; banc app montée préparé (scripts/konzept-daten-1222/pruefung-daten.mjs + seed.sql ; echt.mjs : --seed, sortie/retour du Planspiel), non commité ; worktree scratchpad/basis remis sur h88 pour le build de référence.
+Suite complète vitest TZ=UTC dans scratchpad/dwt (sortie scratchpad/d-voll-UTC.txt, lancée 06:37Z sur 0248a165a00) ; tête locale dba2b692a74 (RPC refuse sans projekte.select + banc app montée), à pousser.
 
 ## 5 · Prochaines étapes
 1. Suite complète UTC (en cours) puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
@@ -590,7 +592,7 @@ Mission 3 entière (relevé, liste des trous, corrections, bancs, PRÊT).
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-ROUGES-SUITE.md -->
-# État C2-ROUGES-SUITE — 22.12.2026 06:55Z
+# État C2-ROUGES-SUITE — 22.12.2026 07:05Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -650,7 +652,7 @@ Décisions et raisons :
 - p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
 - Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
 
-- Battement 06:55Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
+- Battement 07:05Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
@@ -691,8 +693,8 @@ Décisions et raisons :
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:55Z UTC — P4 `perf:zwilling_autonomie_lesen_1222` commis (c2/vitesse-serveur-p4-1222 @ 60cf984aa6, empilée sur P3) :
-  banc UTC 111 → 61 ms, Berlin 115 → 58 ms, AN = AUS. Voisins en cours (25 bancs, UTC puis Berlin).
+- 07:02Z UTC — P4 (autonomie_lesen) commis, voisins en cours. P5 `perf:zwilling_eine_hand_lesen_1222` (migration 20261222125000,
+  branche c2/vitesse-serveur-p5-1222, non commise) : banc UTC vert, 80 → 39 ms, AN = AUS sur 12 cartes × 2 comptes × 3 jeux.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -715,14 +717,12 @@ Décisions et raisons :
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Voisins P4. Relevé des 123 RPC (clés prod + perf de prod) : Lage propre ; > 150 ms au banc : têtes (faux documents),
-  netz_automatik_heute (P6 hors arbre), dokumente_offene_pflicht_zaehlen 206 (Stand non frais au banc), netz_schutz_liste 198
-  (à la demande) ; juste dessous : zwilling_autonomie_lesen 144 (→ P4), zwilling_eine_hand_lesen 133.
+- Voisins P4 (UTC puis Berlin). P5 : Berlin, fiche, ETAT-CIBLE, générés, commit (worktree /tmp/…/p5).
+  P5 lit bereich et grenze dans zwilling_katalog_satz_1221 (en prod) et recompose eine_hand_stufe → autonomie_stufe → selbst_stufe_mit.
 
 ## 5. Prochaines étapes
-1. P4 : voisins verts → push → lot_fini → PRÊT → message COORD2.
-2. P5 zwilling_eine_hand_lesen (zwilling_eine_hand_stufe ≈ 1,9 ms par ancre, 91 ancres).
-3. netz_schutz_liste si COORD2 le veut.
+1. P4 puis P5 : voisins verts → push → lot_fini → PRÊT → message COORD2.
+2. netz_schutz_liste (à la demande) si COORD2 le veut.
 
 ## 6. Reste
 - P4 (livraison), P5 eine_hand, peut-être netz_schutz_liste.
@@ -739,7 +739,7 @@ Décisions et raisons :
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-VITESSE.md -->
-# État C2-VITESSE — 22.12.2026 06:42Z UTC
+# État C2-VITESSE — 22.12.2026 07:03Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -771,7 +771,7 @@ Décisions et raisons :
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:42Z UTC — **prototype de mesure « Lage d'abord »** (accord COORD2 06:37Z : mesure seulement) : 1er essai, Lage 0,64 s après le clic, contre ≈ 2,5 s pour AUS (props factices, sans coque autour). Série AUS/proto de 5 passages en cours.
+07:03Z UTC — **vrai hôte « Lage d'abord » (accord COORD2 06:59Z, clé VITE_PERF_LAGE_ZUERST_1222)** : phase de conception. J'analyse ce que coûte App au démarrage (trace) avant d'écrire P1. La conception sera envoyée à COORD2 avant le code.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -797,24 +797,30 @@ Décisions et raisons :
 
 - **P9** (outils de banc) c2/vitesse-p9-1221 @ 06e3e0c7f7c, CONTROLE-OK, PRÊT 06:27Z. **Étude** ETUDE-COQUE-1221.md (bus a7258f91a5).
 
+- **Prototype « Lage d'abord »** c2/vitesse-proto-lage-1221 @ d5db87a5fd8 (jamais livré). Plafond, froid avec frappe : 390 3,37 → 0,42 s ; 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s ; réseau rapide 2,72 → 0,57 s (ETUDE-COQUE §5).
+
 ## 4. En ce moment
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-proto-lage-1221` (base h88). Non commis :
-  - `scripts/lib/proto-lage-1221.mjs` : clé de build `VITE_PROTO_LAGE_OHNE_APP_1221`, AUS. Quand elle est AN, les import() d'App par AuthGate, main.jsx et MaSchlank visent un hôte minimal qui ne rend que la Lage (lageFuer réel, sources vides). App reste au graphe par un import() jamais appelé, mais sort de la Hülle.
-  - la ligne PLAN.plugin dans vite.config.js ;
-  - `scripts/c2-vitesse/app-p9-tmp.mjs` : copie temporaire du banc P9, **à supprimer, jamais à commettre**.
-- Banc `scratchpad/messen-proto.sh` en cours (journaux `mp-*.log`, fin signalée par `mp-fertig`) : dist-h88 contre dist-proto, 5 passages. Scénarios :
-  - froid avec frappe, à 390 et 1280 ;
-  - froid avec clic immédiat, à 390 ;
-  - réseau rapide, à 390.
-- Ce que le plafond ne contient pas :
-  - les données d'App qui servent aux props (weeks, ub, ln, antraege), ni le code qui les calcule ;
-  - la coque autour (nav, bandes) ;
-  - des listes remplies.
+- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755). Rien de non commis.
+- Build de banc avec cartes de sources : `scratchpad/dist-h89m` (`bauen-map.sh`).
+- Trace Chromium, h89, 390, froid avec frappe : `scratchpad/trace-h89.json`. Lage à 3,2 s. Fil principal :
+
+  | Poste | Temps |
+  |---|---|
+  | Exécution JS | ≈ 1,0 s |
+  | Compilation V8 | ≈ 0,7 s, en 16 841 petites compilations (pas de fonction géante) |
+  | Layout, style, texte | ≈ 0,6 s |
+
+  Le coût d'App vient de l'**étendue** de ce qu'il exécute au démarrage (les données de tous les métiers), pas d'un point chaud.
+- Dans le profil CPU, « (program) » est surtout fait des pauses du ralentissement ×4 : ne pas le lire comme de la compilation.
+- La Lage dépend d'environ 20 morceaux de l'état d'App : week, data.weeks, ub, lnOffen, openA, openAEnt, unread, postUngelesen, menueWelt, erfahrungLage, lageZusatz, bilanz*, verlaufBilanzQ, droits d'écriture.
+- `sGet` (src/lib/storage.js) ne mémorise pas ses lectures : « aucune RPC en plus » demande un passage de relais des lectures entre l'hôte et App.
 
 ## 5. Prochaines étapes
-1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
-   - Leçons de P7 et P8 : un module sorti de la coque ne doit pas retomber dans un morceau que la Lage charge (geteilt-spaet, geteilt-mz).
-   - Étape 1 : étude chiffrée de ce que la Lage exige vraiment, à partir de la couverture et du graphe h88.
+1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
+   - P1 : hôte et coque.
+   - P2 : relais vers App sans remontage.
+   - P3 : preuves et mesures.
+2. P1 : la plus petite tranche possible, derrière la clé VITE_PERF_LAGE_ZUERST_1222 (AUS).
 
 ## 6. Reste
 - P5, P6.
