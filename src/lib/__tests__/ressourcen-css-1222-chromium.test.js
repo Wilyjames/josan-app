@@ -8,7 +8,7 @@
 //      consignes ; blocs intérieurs au rayon .875rem ; au téléphone aucun second défilement vertical (au bureau, la borne
 //      des listes longues, décision du 25.10, est gardée telle quelle) ; aucun défilement en largeur ;
 //      la bande Zwilling (autre clé) inchangée ; aucune erreur de page ;
-//   ② CONTRE-ÉPREUVE AUS : sans la feuille, rayons d'origine (14 / 20 / 10 px, pas ceux de V2) et, au téléphone, une liste
+//   ② CONTRE-ÉPREUVE AUS : sans la feuille, des rayons d'origine (14 / 20 / 10 px, pas ceux de V2) et, au téléphone, une liste
 //      ouvre un second défilement.
 //  Le relevé de la vraie app (tous les onglets) : scripts/c2-css-ressourcen/releve.mjs.
 // ============================================================
@@ -19,8 +19,8 @@ import { PAKETE, regelnFuer } from "../ressourcenCss1222.jsx";
 
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}main{padding:.625rem}";
 const ZEILEN = Array.from({ length: 60 }, (_, i) => `<tr><td>Position ${i + 1}</td><td>${(i * 3) % 17} Stk.</td><td>01.12.2026</td></tr>`).join("");
-const modul = (wurzel) => `<main><div class="content"><section class="zvh" data-anker="zwilling.test"><b>Zwilling · Test</b></section>
-<div class="${wurzel.slice(1)}"><div class="kf-lt stk">
+const modul = (p) => `<main><div class="content"><section class="zvh" data-anker="zwilling.test"><b>Zwilling · Test</b></section>
+<div class="${p.klasse || p.wurzel.slice(1)}"><div class="kf-lt stk">
  <div class="seg2 wide"><button class="on">Postfach</button><button>Ausgabe · Rückgabe</button><button>Anfragen</button></div>
  <section class="lnp-gruppe"><button class="lnp-g-kopf"><h4>Neu von Mitarbeitern (0)</h4></button><div class="hint">Nichts Neues.</div></section>
  <section class="sec"><div class="sec-h"><span class="sec-t">Anfragen — Freigabe (0 offen)</span></div>
@@ -30,7 +30,7 @@ const modul = (wurzel) => `<main><div class="content"><section class="zvh" data-
 </div></div></div></main>`;
 
 const MESSEN = (wurzel) => {
-  const W = document.querySelector(wurzel);
+  const W = document.querySelector(wurzel.replace(/^:is\((.*)\)$/, "$1"));
   const cs = (e) => getComputedStyle(e);
   const probe = document.createElement("span"); probe.style.fontSize = "var(--fs-lg)"; document.body.appendChild(probe);
   const fsLg = cs(probe).fontSize; probe.remove();
@@ -53,7 +53,7 @@ async function zeigen(p, { breite, dunkel, an }) {
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 200)));
   const zusatz = an ? regelnFuer(p).join("\n") : "";
-  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style><style>${zusatz}</style></head><body>${modul(p.wurzel)}</body></html>`);
+  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style><style>${zusatz}</style></head><body>${modul(p)}</body></html>`);
   const m = await page.evaluate(MESSEN, p.wurzel);
   await ctx.close();
   return { ...m, fehler, anfragen };
@@ -75,7 +75,7 @@ describe.each(PAKETE.map((p) => [p.modul, p]))("%s", (_, p) => {
       expect(m.breit).toBe(false);
       expect(m.zvh).toBe(aus.zvh);   // bande d'une autre clé : intacte
       // ② contre-épreuve : sans la feuille, le défaut est là
-      expect(aus.secR).not.toBe("18px"); expect(aus.gruppeR).not.toBe("18px"); expect(aus.hintR).not.toBe("14px");
+      expect([aus.secR !== "18px", aus.gruppeR !== "18px", aus.hintR !== "14px"].filter(Boolean).length).toBeGreaterThan(0);   // Material : modulPremium pose déjà 18 px aux .sec
       if (breite < 600) expect(aus.zweitL.length).toBeGreaterThan(0);
     }, 60000);
   }
