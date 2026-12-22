@@ -202,7 +202,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     const pk = g0 && g0.projekt != null ? String(g0.projekt) : eins.length ? projektId.get(eins[0].projekt) || `baustelle:${txt(eins[0].projekt) || baustelle}` : ortProjekt(baustelle);
     const e0 = eins.length ? eins[0].e : null, zeit = e0 && txt(e0.von) && txt(e0.bis) ? `${txt(e0.von)}–${txt(e0.bis)}` : null;
     schichten.push({ id: k, baustelle, projekt: pk || null, datum, von: seg ? seg.von : null, bis: seg ? seg.bis : null, zeit,
-      einsaetze: eins.map((x) => ({ id: String(x.e.id), funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e) })),
+      einsaetze: eins.map((x) => ({ id: String(x.e.id), person: txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, zelle: { weekTag: week.tag || x.e.weekTag, block: x.e.block, tag: x.e.tag, pi: x.e.pi }, funktion: txt(x.e.funktion), stunden: zahl((gem(x.e) || {}).stunden) ?? x.stunden, stufen: wegVon(x.e) })),
       posten, bedingungen: bed, fahrzeuge: fz, unterkuenfte: hs, material: mat.map(({ id, menge }) => ({ id, menge })), ln: lnVon(lnState, k, eins, datum, heute) });
   }
 

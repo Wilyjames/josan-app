@@ -60,15 +60,24 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
   const stadt = { get app() { return APP; }, get profil() { return APP._profil || APP.profil || null; }, zustand, tafel, montag, stand, licht,
     oeffnen: (id) => fenster.PL_SEITE && fenster.PL_SEITE.oeffne(id, "was"),
     woche: (x) => { Object.assign(zustand, { sicht: "netz" }, x); if (fenster.PL_SEITE) fenster.PL_SEITE.frage("baustellen", true); licht(zustand.wahl); } };
-  const WURZELN = new Map();
+  // La ville repeint ses panneaux à chaque lecture. Le même panneau garde SON élément : une saisie commencée, un « Ja » en attente et
+  // le focus survivent ; un panneau fermé ou remplacé est démonté.
+  const WURZELN = new Map();   // clé « art|id » → { el, w, fokus }
+  const bauen = (V, id) => <V stadt={stadt} id={id} />;
   function montieren() {
-    for (const [el, w] of WURZELN) if (!el.isConnected) { WURZELN.delete(el); setTimeout(() => w.unmount(), 0); }
-    wurzel.querySelectorAll(`[${PLATZ}]`).forEach((el) => {
-      if (WURZELN.has(el)) return;
-      const V = VUE[el.getAttribute(PLATZ)]; if (!V) return;
-      const w = createRoot(el); WURZELN.set(el, w);
-      try { flushSync(() => w.render(<V stadt={stadt} id={el.getAttribute("data-p22-id") || null} />)); } catch (e) { console.error(e); }
-    });
+    const plaetze = [...wurzel.querySelectorAll(`[${PLATZ}]`)], da = new Set();
+    for (const el of plaetze) {
+      const art = el.getAttribute(PLATZ), id = el.getAttribute("data-p22-id") || null, V = VUE[art]; if (!V) continue;
+      const key = `${art}|${id || ""}`, alt = WURZELN.get(key); da.add(key);
+      if (alt) {
+        if (alt.el !== el) { el.replaceWith(alt.el); if (alt.fokus && alt.el.contains(alt.fokus) && wurzel.ownerDocument.activeElement !== alt.fokus) alt.fokus.focus({ preventScroll: true }); }
+        alt.w.render(bauen(V, id)); continue;
+      }
+      const w = createRoot(el), x = { el, w, fokus: null }; WURZELN.set(key, x);
+      el.addEventListener("focusin", (e) => { x.fokus = e.target; }); el.addEventListener("focusout", () => { if (el.isConnected) x.fokus = null; });
+      try { flushSync(() => w.render(bauen(V, id))); } catch (e) { console.error(e); }
+    }
+    for (const [key, x] of WURZELN) if (!da.has(key)) { WURZELN.delete(key); setTimeout(() => x.w.unmount(), 0); }
   }
   const bald = () => queueMicrotask(montieren);
   const blatt0 = PL.app.blatt, frage0 = PL.app.frage;
