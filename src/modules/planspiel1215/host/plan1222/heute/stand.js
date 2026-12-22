@@ -13,7 +13,7 @@ import K1216 from "../../../lesen/ablaeufeV2_1216.gen.json";
 import ENT from "../../../../../lib/zwilling/entsprechung1216.gen.json";
 import { motorId } from "../../../../../lib/zwilling/motorId1217.js";
 import { spielListe } from "../../spielAblaeufe1222.js";   // T5 : la forme jouable du catalogue, réemployée telle quelle
-import { klarName } from "./worte.js";
+import { klarName } from "./worte.js"; import { schrittTitel, ablaufName, SIGNAL_ZIEL, titelKlarAn } from "./titel.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 
 const f = Object.freeze;
@@ -39,15 +39,16 @@ export function schrittHeute(ablauf, kat = katalogHeute()) {
   const a = nachId(kat).get(p && p.nach ? p.nach : alt) || null;
   let s = a ? (a.schritte || []).find((x) => (g ? x.gesteId === g : x.nr === nr)) : null, wo = a;
   if (!s && g) { wo = kat.ablaeufe.find((x) => (x.schritte || []).some((y) => y.gesteId === g)) || null; s = wo ? wo.schritte.find((y) => y.gesteId === g) : null; }
-  if (a && !s) return { ablauf: a.id, name: klarName(a.name), nr: null, titel: null, wirkung: "gehoert" };   // l'Ablauf existe, ce pas n'y porte plus de nom : dit tel quel
-  return wo && s ? { ablauf: wo.id, name: klarName(wo.name), nr: s.nr, titel: klarName(s.titel), wirkung: s.nr === 1 ? "startet" : "meldet" } : null;
+  if (a && !s) return { ablauf: a.id, name: ablaufName(a.id, klarName(a.name)), nr: null, titel: null, wirkung: "gehoert" };   // l'Ablauf existe, ce pas n'y porte plus de nom : dit tel quel
+  return wo && s ? { ablauf: wo.id, name: ablaufName(wo.id, klarName(wo.name)), nr: s.nr, titel: schrittTitel(wo.id, s.nr, klarName(s.titel)), wirkung: s.nr === 1 ? "startet" : "meldet" } : null;
 }
 
+const zielNachgetragen = (typ, kat) => { const a = titelKlarAn() && SIGNAL_ZIEL[typ] ? nachId(kat).get(SIGNAL_ZIEL[typ]) : null; return a ? { ablauf: a.id, name: ablaufName(a.id, klarName(a.name)), nr: null, titel: null, wirkung: "gehoert" } : null; };
 /** Les signaux d'aujourd'hui. `karte` : la carte des clés (signaux sous clé de plus) ; null → tous ceux du code. */
 export function signaleHeute(karte = null, kat = katalogHeute()) {
   const plan = new Map(planspielPlan(karte).map((z) => [z.typ, z]));
   return SIGNALE.filter((s) => (karte ? signalAktiv(s, karte) : true)).map((s) => {
-    const z = plan.get(s.typ), an = z ? z.profile : [...s.an], ziel = schrittHeute(s.ablauf, kat);
+    const z = plan.get(s.typ), an = z ? z.profile : [...s.an], ziel = schrittHeute(s.ablauf, kat) || zielNachgetragen(s.typ, kat);
     return { typ: s.typ, familie: s.kanal, stand: "heute", funktion_id: null, aufgabe: ziel ? ziel.name : null, heute: true,
       name: s.name, an: an.filter((p) => DROLE_LABEL[p] || p === "mitarbeiter"), anRoh: [...s.an], empfaenger: s.an.map(empfaengerName), jederSchritt: s.ablauf === "*",
       kanal: s.kanal, wann: s.wann, ziel, ohneAblauf: s.ohneAblauf || null, vorher: [...(s.vorher || [])] };
@@ -64,8 +65,8 @@ export function regelnHeute(regeln, signale = signaleHeute()) {
 export function ablaeufeHeute(kat = katalogHeute()) {
   const alle = kat.ablaeufe;
   const nach = nachId(kat), jouables = spielListe(kat).filter((a) => !a.lohn && !a.ersetztDurch), da = new Set(jouables.map((a) => a.id));
-  const form = (a) => { const k = nach.get(a.id); return { ...a, name: klarName(a.name), bereich: k.bereich, weiter: [...(k.weiter || [])], heute: true, schritte: a.schritte.map((s) => ({ ...s, titel: sauber(s.titel) })) }; };
-  return { gelesen: alle.length, mitSchritten: jouables.map(form), lohn: alle.filter((a) => !da.has(a.id)).map((a) => ({ id: a.id, name: klarName(a.name) })) };
+  const form = (a) => { const k = nach.get(a.id); return { ...a, name: ablaufName(a.id, klarName(a.name)), bereich: k.bereich, weiter: [...(k.weiter || [])], heute: true, schritte: a.schritte.map((s) => ({ ...s, titel: schrittTitel(a.id, s.nr, sauber(s.titel)) })) }; };
+  return { gelesen: alle.length, mitSchritten: jouables.map(form), lohn: alle.filter((a) => !da.has(a.id)).map((a) => ({ id: a.id, name: ablaufName(a.id, klarName(a.name)) })) };
 }
 
 /** La table halte/condition → Abläufe d'hier, traduite par les gestes repris (entsprechung1216) : la première reprise de chaque pas. */
