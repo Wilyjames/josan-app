@@ -58,8 +58,8 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
     s.sd.mitarbeiter = [{ id: "e01", name: "Alex Muster", kuerzel: "AM1" }, { id: "e02", name: "Alex Muster", kuerzel: "AM2" }]; return s;
   };
   it("R11 : la V2 sépare deux homonymes par l'identifiant", () => { expect(fehltV2(homonym())).toBe(0); });
-  // lib/zwilling/machbarkeit.js planIndex + pruefen : clé = namensSchluessel(ma.name)
-  defekt("R11 · Wochenplan : l'homonyme libre et qualifié couvre le poste", () => v1(homonym()).fehlen, { ist: 1, soll: 0 });
+  // D6, corrigé sous fix:homonyme_1222 (livrée AUS)
+  it("R11 · Wochenplan : l'homonyme libre et qualifié couvre le poste ; clé AUS : hier", () => { expect(v1(homonym()).fehlen).toBe(1); prodAn({ "fix:homonyme_1222": "an" }); expect(v1(homonym()).fehlen).toBe(0); });
 
   const xy = (y) => wo([kasten("A", NACHT, [["SIPO", null]]), kasten("B", NACHT, [["SAKRA", null]])], y ? [1, 2] : [1], y ? { 1: [0], 2: [0] } : { 1: [0] }, [quali(1, "SIPO"), quali(1, "SAKRA"), ...(y ? [quali(2, "SIPO")] : [])]);
   it("R37 : X seul, qualifié SI et SA → 1 poste manque", () => { expect(v1(xy(false)).fehlen).toBe(1); expect(fehltV2(xy(false))).toBe(1); });

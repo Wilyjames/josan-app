@@ -89,6 +89,7 @@ import {
 import { preisProNachtAus, bekannteUnterkuenfte } from "../../modules/unterkunft/erfahrung.js";
 import { betragPosten } from "../../modules/statistik/wirtschaft.js";
 import { PLAN_UNVERAENDERT } from "./variante.js"; import { formelStunden } from "../hotfixChiffresC51217.js";   // B 18.12 C5
+import { homonymeAn, personenRegister, ZUORDNUNG_UNKLAR, ZUORDNUNG_UNKLAR_TEXT } from "./homonyme1222.js";
 import { naechteVollAn, KEIN_PREIS_GEKUERZT } from "../naechteVoll1222.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
@@ -171,7 +172,7 @@ export const AUSNAHME_TEXT = Object.freeze({
   [AUSNAHME.ANDERWEITIG_EINGEPLANT]: "anderweitig eingeplant",
   [MACHBARKEIT_AUSNAHME.ARBZG_RUHE]: "weniger als 11 Stunden Ruhe (ArbZG)",
   [UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT]: "Verfügbarkeit nicht erklärt",
-  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft", [UNSICHER.SCHEIN_OFFEN]: "kein Schein eingetragen",
+  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft", [UNSICHER.SCHEIN_OFFEN]: "kein Schein eingetragen", [ZUORDNUNG_UNKLAR]: ZUORDNUNG_UNKLAR_TEXT,
 });
 
 /** Les limites que la projection connaît d'elle-même, nommées une fois. */
@@ -239,8 +240,8 @@ export function auftragFunktionen(auftrag) {
 // ------------------------------------------------------------
 //  LE PLAN, LU UNE FOIS.
 // ------------------------------------------------------------
-function planIndex(weeks) {
-  const proTag = new Map();       // iso → Map(nameKey → [einsatz])
+function planIndex(weeks, register = null) {   // fix:homonyme_1222 : avec le registre, la clé est la personne (maId) ; sans, le nom
+  const proTag = new Map();       // iso → Map(nameKey | personKey → [einsatz])
   const proMontag = new Map();    // montagIso → week
   for (const w of weeks) {
     if (!w || typeof w !== "object") continue;
@@ -256,14 +257,17 @@ function planIndex(weeks) {
       if (!iso) continue;
       let k = proTag.get(iso);
       if (!k) { k = new Map(); proTag.set(iso, k); }
-      const l = k.get(nk);
+      const wer = register ? register.vonSchicht(e) : { schluessel: [nk], unklar: false };
       const eintrag = {
         einsatzId: text(e.id), weekTag: text(w.tag), tag: Number(e.tag),
         baustelle: text(e.baustelle), funktion: text(e.funktion),
         code: funktionsCode(e.funktion) || text(e.funktion),
         von: text(e.von), bis: text(e.bis), name: clean(e.name),
       };
-      if (l) l.push(eintrag); else k.set(nk, [eintrag]);
+      for (const s of wer.schluessel) {
+        const l = k.get(s), x = wer.unklar ? { ...eintrag, unklar: true } : eintrag;
+        if (l) l.push(x); else k.set(s, [x]);
+      }
     }
   }
   return { proTag, proMontag };
@@ -382,7 +386,10 @@ export function machbarkeit({
   // rend `zeilen: null` (« pas mesuré ») et non une liste vide.
   if (!a || !naechte.length || !funktionen.length || !Array.isArray(weeks) || !mitarbeiter) return leer;
 
-  const { proTag, proMontag } = planIndex(weeks); if (ruheAn && zeitLesbar && nachbarwocheFehlt(naechte, (m) => proMontag.has(m))) grenzen.unshift(RUHE_WOCHENGRENZE_TEXT.NACHBARWOCHE_FEHLT);   // hotfix:ruhe_wochengrenze_1215 : une semaine voisine absente du plan se dit, elle n'exclut personne
+  const register = homonymeAn() ? personenRegister(mitarbeiter) : null;   // fix:homonyme_1222 : l'identité est le maId
+  const nameVonMa = (ma) => (register ? register.anzeige(ma) : clean(ma.name));
+  const mitId = (ma) => (register ? { maId: text(ma.id) } : {});   // le lecteur retrouve la personne par son id, pas par son nom
+  const { proTag, proMontag } = planIndex(weeks, register); if (ruheAn && zeitLesbar && nachbarwocheFehlt(naechte, (m) => proMontag.has(m))) grenzen.unshift(RUHE_WOCHENGRENZE_TEXT.NACHBARWOCHE_FEHLT);   // hotfix:ruhe_wochengrenze_1215 : une semaine voisine absente du plan se dit, elle n'exclut personne
 
   // Le dossier personnel découpé par personne, une fois ; le verdict mémorisé.
   const docsJePerson = new Map();
@@ -402,7 +409,7 @@ export function machbarkeit({
       ((r) => r.planbar || (hfAbdeckungAn() && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false))(maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId })));   // DROITS-FUITES B2 : maId
     return planbarCache.get(k);
   };
-  const arbzgVorher = new Map(); const ruheVerletzt1215 = (name, code, nacht) => { const nk = namensSchluessel(name); const r = ruhePruefen({ nachtIso: nacht.iso, von: vonZeit, bis: bisZeit, schichtenAm: (iso) => (proTag.get(iso) && proTag.get(iso).get(nk)) || [] }); if (!r.nachbar) return false; if (r.verletzt) return true; const w = proMontag.get(montagIso(nacht.datum)); const allein = arbzgMap({ tag: w ? w.tag : "", monday: w ? w.monday : lokal(montagIso(nacht.datum)).toISOString(), blocks: [...(w && Array.isArray(w.blocks) ? w.blocks.map(() => null) : []), simulierterBlock(name, nacht.wochentag, `${vonZeit}-${bisZeit}`, `${code} ${funktionsKuerzel(code) || ""}`.trim(), baustelle)] }); return arbzgHinweise(allein, name, nacht.wochentag).includes(">10h"); };   // hotfix:ruhe_wochengrenze_1215 (R04, R05) : le repos face aux Schichten de la personne PAR DATE (semaine voisine comprise), en instants de Berlin (même verdict en UTC et à Berlin) ; le plafond « >10h » reste jugé par arbzgMap, sur la vacation simulée à sa place dans la semaine (aucune autre Schicht de la personne ne commence ce jour-là : `pruefen` l'a déjà dite « anderweitig eingeplant »)
+  const arbzgVorher = new Map(); const ruheVerletzt1215 = (name, code, nacht, nk = namensSchluessel(name), nur = null) => { const r = ruhePruefen({ nachtIso: nacht.iso, von: vonZeit, bis: bisZeit, schichtenAm: (iso) => ((proTag.get(iso) && proTag.get(iso).get(nk)) || []).filter((e) => !nur || nur(e, iso)) }); if (!r.nachbar) return false; if (r.verletzt) return true; const w = proMontag.get(montagIso(nacht.datum)); const allein = arbzgMap({ tag: w ? w.tag : "", monday: w ? w.monday : lokal(montagIso(nacht.datum)).toISOString(), blocks: [...(w && Array.isArray(w.blocks) ? w.blocks.map(() => null) : []), simulierterBlock(name, nacht.wochentag, `${vonZeit}-${bisZeit}`, `${code} ${funktionsKuerzel(code) || ""}`.trim(), baustelle)] }); return arbzgHinweise(allein, name, nacht.wochentag).includes(">10h"); };   // hotfix:ruhe_wochengrenze_1215 (R04, R05) : le repos face aux Schichten de la personne PAR DATE (semaine voisine comprise), en instants de Berlin (même verdict en UTC et à Berlin) ; le plafond « >10h » reste jugé par arbzgMap, sur la vacation simulée à sa place dans la semaine (aucune autre Schicht de la personne ne commence ce jour-là : `pruefen` l'a déjà dite « anderweitig eingeplant »)
   const ruheVerletzt = (name, code, nacht) => {
     if (!zeitLesbar) return null; if (ruheAn) return ruheVerletzt1215(name, code, nacht);   // hotfix:ruhe_wochengrenze_1215
     const mi = montagIso(nacht.datum);
@@ -435,12 +442,21 @@ export function machbarkeit({
     return text(je[iso]);
   };
 
+  /** fix:homonyme_1222 : le repos de CETTE personne (par sa clé). `mitUnklaren` : aussi les Schichten au nom ambigu. Sans
+   *  hotfix:ruhe_wochengrenze_1215, seule la même semaine compte, comme hier. */
+  const ruheJePerson = (ma, code, nacht, mitUnklaren) => {
+    if (!zeitLesbar) return null;
+    const woche = montagIso(nacht.datum);
+    return ruheVerletzt1215(ma.name, code, nacht, register.personKey(ma), (e, iso) => (mitUnklaren || !e.unklar) && (ruheAn || montagIso(lokal(iso)) === woche));
+  };
+
   /** Le verdict d'UNE personne pour UNE fonction, UNE nuit.
    *  → { ok:true, sicher, grund? } | { ok:false, grund, einsaetze? } */
   const pruefen = (ma, code, nacht) => {
     const maId = text(ma.id);
-    const nk = namensSchluessel(ma.name);
-    const belegt = (proTag.get(nacht.iso) && proTag.get(nacht.iso).get(nk)) || null;
+    const nk = register ? register.personKey(ma) : namensSchluessel(ma.name);
+    const alle = (proTag.get(nacht.iso) && proTag.get(nacht.iso).get(nk)) || null;
+    const belegt = alle && register ? alle.filter((e) => !e.unklar) : alle;   // un nom porté par deux personnes n'engage aucune des deux
     const hier = belegt ? belegt.filter((e) => baustelle && gleicherName(e.baustelle, baustelle) && e.code === code) : [];
     if (Array.isArray(antraege) && abwesenheitAm({ antraege }, ma, nacht.iso)) return { ok: false, grund: AUSNAHME.ABWESEND };
     if (schulungen && schulungAm({ schulungen }, ma, nacht.iso)) return { ok: false, grund: AUSNAHME.SCHULUNG };
@@ -454,9 +470,10 @@ export function machbarkeit({
     // qu'une déclaration absente.
     if (hier.length) return { ok: true, sicher: true, schonHier: true };
     if (belegt && belegt.length) return { ok: false, grund: AUSNAHME.ANDERWEITIG_EINGEPLANT, einsaetze: belegt };
-    if (ruheVerletzt(ma.name, code, nacht) === true) return { ok: false, grund: MACHBARKEIT_AUSNAHME.ARBZG_RUHE };
+    if ((register ? ruheJePerson(ma, code, nacht, false) : ruheVerletzt(ma.name, code, nacht)) === true) return { ok: false, grund: MACHBARKEIT_AUSNAHME.ARBZG_RUHE };
     const v = verfAm(maId, nacht.iso);
     if (v === "nein") return { ok: false, grund: AUSNAHME.NICHT_VERFUEGBAR };
+    if (register && ((alle && alle.length) || ruheJePerson(ma, code, nacht, true) === true)) return { ok: true, sicher: false, grund: ZUORDNUNG_UNKLAR };
     if (v === null) return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN };
     if (v === "") return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT };
     return hfAbdeckungAn() && maDokumente && dokumentTypen && planbarAm(maId, code, nacht) === UNSICHER.NACHWEIS_OFFEN ? { ok: true, sicher: false, grund: UNSICHER.NACHWEIS_OFFEN } : hfAbdeckungAn() && qualis && scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) === "offen" ? { ok: true, sicher: false, grund: UNSICHER.SCHEIN_OFFEN } : { ok: true, sicher: true };   // hotfix:abdeckung_1214
@@ -486,7 +503,7 @@ export function machbarkeit({
   }
 
   // ② LES LIGNES DES FONCTIONS.
-  const nameVon = new Map(mitarbeiter.map((ma) => [personKey(ma), clean(ma.name)]));
+  const nameVon = new Map(mitarbeiter.map((ma) => [personKey(ma), nameVonMa(ma)]));
   const zeilen = [];
   for (const f of funktionen) {
     const proNacht = [];
@@ -501,15 +518,15 @@ export function machbarkeit({
       for (const k of besetzt) personen.add(nameVon.get(k));
       const ausgeschlossen = [], unsicher = [], mobilisierbar = [];
       for (const [, x] of v) {
-        if (!x.ok) ausgeschlossen.push({ name: clean(x.ma.name), grund: x.grund,
+        if (!x.ok) ausgeschlossen.push({ name: nameVonMa(x.ma), ...mitId(x.ma), grund: x.grund,
           ...(x.einsaetze ? { einsaetze: x.einsaetze } : {}) });
-        else if (!x.sicher) unsicher.push({ name: clean(x.ma.name), grund: x.grund });
-        else mobilisierbar.push(clean(x.ma.name));
+        else if (!x.sicher) unsicher.push({ name: nameVonMa(x.ma), ...mitId(x.ma), grund: x.grund });
+        else mobilisierbar.push(nameVonMa(x.ma));
       }
       proNacht.push({
         iso: nb.nacht.iso, wochentag: nb.nacht.wochentag, benoetigt: f.anzahl,
         sicher, zuBestaetigen, fehlt: Math.max(0, f.anzahl - besetzt.length),
-        mobilisierbar, unsicher, ausgeschlossen, ...(paarAn() ? { kandidaten: [...v].filter(([, x]) => x.ok).map(([k, x]) => ({ k, name: clean(x.ma.name), sicher: !!x.sicher, schonHier: !!x.schonHier })) } : {}),   // hotfix:machbarkeit_paar_1215 : les identifiants, pour le couplage commun
+        mobilisierbar, unsicher, ausgeschlossen, ...(paarAn() ? { kandidaten: [...v].filter(([, x]) => x.ok).map(([k, x]) => ({ k, name: nameVonMa(x.ma), sicher: !!x.sicher, schonHier: !!x.schonHier })) } : {}),   // hotfix:machbarkeit_paar_1215 : les identifiants, pour le couplage commun
       });
     }
     const luecken = proNacht.filter((n) => n.fehlt > 0).map((n) => n.iso);
@@ -536,7 +553,7 @@ export function machbarkeit({
   zeilen.push(uk.zeile);
 
   // ⑤ LES OPTIONS.
-  const optionen = optionenRechnen({ auftrag: a, zeilen, nachtBefund, mitarbeiter, pruefen,
+  const optionen = optionenRechnen({ auftrag: a, zeilen, nachtBefund, mitarbeiter, pruefen, nameVonMa,
     personKey, funktionen, preise, zeitLesbar, vonZeit, bisZeit });
 
   // ⑥ LA WIRTSCHAFT.
@@ -640,7 +657,7 @@ function unterkunftZeile({ unterkuenfte, baustelle, naechte, deckt }) {   // hot
 // ------------------------------------------------------------
 //  ⑤ LES OPTIONS A, B, C — sous les nuits non couvertes.
 // ------------------------------------------------------------
-function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, personKey,
+function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, nameVonMa, personKey,
   funktionen, preise, zeitLesbar, vonZeit, bisZeit }) {
   const fz = zeilen.filter((z) => z.art === "funktion");
   const luecken = [];
@@ -703,12 +720,12 @@ function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, p
           if (!r.ok || r.schonHier) continue;
           gezaehlt.add(k);
           if (r.sicher) sicher++; else zuBestaetigen++;
-          namen.push(clean(ma.name));
+          namen.push(nameVonMa(ma));
         }
         return { ...e, aufgedeckt: true, ersatzAmUrsprung: { sicher, zuBestaetigen, namen },
           text: sicher + zuBestaetigen > 0 ? MACHBARKEIT_TEXT.OPTION_A_ERSATZ : MACHBARKEIT_TEXT.OPTION_A_KEIN_ERSATZ };
       });
-      kandidaten.push({ name: clean(v.ma.name), ursprung, arbzg: "nicht_geprueft", arbzgText: MACHBARKEIT_TEXT.OPTION_A_ARBZG });
+      kandidaten.push({ name: nameVonMa(v.ma), ursprung, arbzg: "nicht_geprueft", arbzgText: MACHBARKEIT_TEXT.OPTION_A_ARBZG });
     }
     return { ...l, text: kandidaten.length ? MACHBARKEIT_TEXT.OPTION_A : MACHBARKEIT_TEXT.OPTION_A_NIEMAND, kandidaten };
   });
