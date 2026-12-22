@@ -7,7 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:20Z UTC — **P4 PRÊT** (CONTROLE-OK, 60cf984aa6). P5 commis (788df9275b, empilée sur P4) : voisins en cours (UTC puis Berlin).
+- 07:47Z UTC — **P4 et P5 PRÊTS** (CONTROLE-OK). Plus aucune RPC > 150 ms au banc, hors netz_schutz_liste (à la demande,
+  attend l'avis de COORD2) et les lectures de têtes (taille fixée par l'écran, P4-têtes non livré).
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -30,18 +31,18 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- 07:37Z : voisins P5 — UTC 25 verts / 0 rouge (fini) ; Berlin en cours. Puis push, lot_fini, PRÊT P5.
+- Rien en cours ; j'attends COORD2 (netz_schutz_liste : oui ou non).
 
 ## 5. Prochaines étapes
-1. P4 puis P5 : voisins verts → push → lot_fini → PRÊT → message COORD2.
-2. netz_schutz_liste (à la demande) si COORD2 le veut.
+1. COORD2 : poser 20261222124000 puis 20261222125000 en staging (après 122000/123000), comparer les md5, allumer les clés …_1222.
+2. netz_schutz_liste si COORD2 le demande.
 
 ## 6. Reste
-- P4 (livraison), P5 eine_hand, peut-être netz_schutz_liste.
+- netz_schutz_liste (198 ms au banc, ouverte à la demande) : sur ordre seulement.
 
 ## 7. Comment reprendre
 - Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
-- `git fetch origin c2/vitesse-serveur-p2-1222 c2/vitesse-serveur-p3-1222` (base h88 ; P3 empilée sur P2)
+- `git fetch origin c2/vitesse-serveur-p5-1222` (pile h88 → P2 → P3 → P4 → P5)
 - Bancs : `TZ=UTC npx vitest run src/__tests__/c2-vitesse-serveur-1222/<fichier> --maxWorkers=1` (puis TZ=Europe/Berlin)
 - Clés prod : `awk -F'\t' '$2=="an"{print $1}' docs/plan-1217/controle/CLES-PROD-1330.tsv > cles.txt` (bus)
 - Build de banc : `VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 npx vite build --outDir <d>` puis `node scripts/c2-vitesse/app.mjs --dist <d> --cles cles.txt --rollen chefin --breiten 1280,390 --tz Europe/Berlin --json app.json`
