@@ -1,5 +1,12 @@
 # Refonte complète du Planspiel — contrat commun (COORD2, 22.12.2026)
 
+> # RÈGLE DU CHEF, 22.12 ~09:20Z — « Les apps ont évolué. Ce ne sont plus les mêmes apps. Fais attention. »
+> 1. Les concepts disent CE QU'IL FAUT. Leurs chemins de fichiers, chiffres, noms d'écrans et « déjà programmé » datent du 13 au 18.12 : jamais une preuve de l'état actuel.
+> 2. L'état actuel = le code de la prod d'aujourd'hui (voir docs/plan-1217/PROD-SHA) + la carte des clés de la prod + l'app montée. Avant d'écrire une ligne : chercher si l'app sait déjà le faire, sous son nom d'aujourd'hui, et réutiliser.
+> 3. Un écran, un geste, un profil ou un module neuf depuis le concept entre AUSSI dans la ville ; un écran disparu ne revient pas.
+> 4. Base de travail : la dernière prod ou la branche h92 poussée. Une branche partie d'une base plus vieille refait sa fusion et ses bancs avant PRÊT.
+
+
 > # PRÉCISION DU CHEF, 22.12 ~09:08Z — PRIME SUR TOUT, y compris les règles 09:05Z ci-dessous
 > « Les intérieurs doivent être des dessins comme dans le Planspiel : l'intérieur d'un bâtiment normal, avec les vraies données. »
 > 1. On entre dans le bâtiment touché : le toit s'ouvre, on voit **l'intérieur d'un vrai bâtiment**, dessiné dans la même vue en perspective, les mêmes couleurs et les mêmes traits que la ville (réutiliser les fonctions de dessin de `docs/planspiel-1215/stadt/`).
