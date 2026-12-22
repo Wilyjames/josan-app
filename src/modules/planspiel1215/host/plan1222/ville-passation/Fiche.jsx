@@ -3,6 +3,9 @@
 // sont ceux de l'écran existant UebergabeNotiz, avec ses portes et ses droits.
 import { Suspense, lazy, useState } from "react";
 import Raum from "./Raum.jsx";
+import Traeger, { Eilt } from "./Traeger.jsx";
+import { handAn } from "../hand/fenster.js";
+import { heuteIso } from "../../../../../lib/dates.js";
 import { NG, bisText, datumText, fuerProfil, rueckText } from "./modell.js";
 
 const Notiz = lazy(() => import("../../../../tagesbericht/components/UebergabeNotiz.jsx"));
@@ -39,6 +42,8 @@ function Passation({ p, name, springen }) {
       <header><h4>{name(p.von)} → {an}</h4><span className="vp-marke">{PHASE[p.phase]}</span></header>
       <p className="vp-zeit">{p.beginnUnbekannt ? "Heute" : `Ab ${datumText(p.beginn)}`}, {bisText(p)}</p>
       <div className="vp-haus"><Weg p={p} /></div>
+      <Eilt p={p} heute={heuteIso()} hand={handAn()} springen={springen} />
+      <Traeger p={p} name={name} />
       {p.warnungen.map((w) => <p key={w} className="vp-warn" role="note">{w}</p>)}
       <div className="vp-rueck"><h5>{zu ? "Zurück im Dienst: das ist der Stand" : p.phase === "geplant" ? "Das wird übergeben" : "Stand für die Rückkehr"}</h5><p>{rueckText(p)}</p>
         {p.lohn ? null : <>

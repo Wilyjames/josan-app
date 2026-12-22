@@ -33,7 +33,8 @@ const Zeile = ({ t, children, eng }) => <div><dt>{t}</dt><dd data-eng={eng ? "" 
 function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
   const [frage, setFrage] = useState(false), [antwort, setAntwort] = useState(null), [laeuft, setLaeuft] = useState(false);
   const titel = (id) => { const r = d.raeume.find((y) => y.id === id); return r ? r.titel : id; }, w = d.wieder, darf = wiederPruefen(x, { ich, regler }), v = x.vertreter;
-  const tun = async () => { setLaeuft(true); const r = await wiederAufnehmen(x, { ich, regler }); setLaeuft(false); setFrage(false); setAntwort(r); if (r.ok && geaendert) geaendert(); };
+  const sperre = useRef(false);   // deux clics dans le même instant : un seul départ
+  const tun = async () => { if (sperre.current) return; sperre.current = true; setLaeuft(true); const r = await wiederAufnehmen(x, { ich, regler }); sperre.current = false; setLaeuft(false); setFrage(false); setAntwort(r); if (r.ok && geaendert) geaendert(); };
   return (
     <aside className="vp-zimmer" aria-label={`Raum ${x.id}: ${x.titel}`} data-vp-zimmer={x.id}>
       <h4>{x.titel}</h4>
