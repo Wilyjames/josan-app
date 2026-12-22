@@ -31,7 +31,11 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- dokumente_koepfe_stand_seit : qui l'appelle, ce que l'écran lit de la réponse, taille par champ (banc PGlite).
+- 06:40Z : dokumente_koepfe_stand_seit mesurée au banc : 8,29 Mo, 982 têtes, dont **8,07 Mo = `positionen`**, un champ
+  FICTIF du monde de banc (welt.mjs:47, 12 × 640 caractères par fiche) que la règle des têtes ne retire pas → le banc
+  ne représente pas la prod (≈ 2,2 Mo d'après le relevé M6 du 18.11 cité dans kopfBasisGeraet.js).
+  Une tête = la fiche entière sauf `tabellen`, `felder` réduit à anr / lnNr / baustelle, images de signature → GIF 1×1.
+  En cours : audit des champs de tête réellement lus par l'écran (menu LN, Postfach, planFolger, GfCockpit, QM).
 
 ## 5. Prochaines étapes
 1. Mesurer la réponse de dokumente_koepfe_stand_seit (champs, octets) et ce que lisent ses appelants.
