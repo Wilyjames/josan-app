@@ -171,3 +171,9 @@ die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die 
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 
+
+## Lage auf einen Blick (C2-PLAN-PROFILE, audit AU-1.2, 3.2 à 3.5)
+AN, Geschäftsführung et Administrator seulement : un rang au-dessus de la ville, « Zuerst » (une Baustelle, sa Frist, ses heures menacées) et quatre
+indicateurs : Rückstand, Blockade, Dringend, Automatik. Un clic ouvre le détail dans le panneau « Überblick », la ville reste. Aucun calcul neuf :
+état commun (`stunde/`), `ville-chiffres/`, `ville-propagation/stand.js` (lecture seule ; clé `planspiel:ville_propagation_1222` AUS → « nicht gelesen »),
+`ville-autopilot/`. Rien n'est écrit sans « Übernehmen » puis un Ja. AUS : le rang n'existe pas. Code : `host/plan1222/profile/kopf*.js(x)`.

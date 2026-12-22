@@ -75,7 +75,7 @@ export function zuerstVon(stand, M, D, fehlt = []) {
   const je = new Map();
   for (const t of M.vorUns.teams) { const k = t.baustelle || "Baustelle fehlt"; if (!je.has(k)) je.set(k, { name: k, minuten: 0, beginn: t.beginn, teams: [] }); const x = je.get(k); x.minuten += t.minuten; x.beginn = Math.min(x.beginn, t.beginn); x.teams.push(t); }
   const l = [...je.values()].sort((a, b) => (b.beginn - M.jetzt <= 60) - (a.beginn - M.jetzt <= 60) || b.minuten - a.minuten || a.beginn - b.beginn);
-  if (l.length) return { art: "bedroht", name: l[0].name, minuten: l[0].minuten, frist: wannDe(l[0].beginn), text: `Frist ${wannDe(l[0].beginn)}`, stundenText: `${std(l[0].minuten)} bedroht`, weitere: l.length - 1, fehlt: [...M.vorUns.nichtGelesen, ...fehlt],
+  if (l.length) return { art: "bedroht", name: l[0].name, minuten: l[0].minuten, frist: wannDe(l[0].beginn), text: `Frist ${wannDe(l[0].beginn)}`, stundenText: `${std(l[0].minuten)} bedroht`, weitere: l.length - 1, fehlt: [...M.vorUns.nichtGelesen, ...fehlt], vorlaeufig: fehlt.length > 0,
     schichten: M.vorUns.schichten.filter((x) => (x.s.baustelle || "Baustelle fehlt") === l[0].name).map((x) => ({ id: x.s.id, s: x.s, name: schichtName(x.s), minuten: minuten(x.s.stunden), beginn: (schichtZeit(x.s) || {}).beginn, ursachen: x.ursachen.map((u) => `${u.ursache} (${wer(u.profil)})`) })) };
   if (D && D.projekte.length) return { art: "rueckstand", name: D.projekte[0].name, minuten: D.projekte[0].minuten, frist: null, text: "schon fällig", stundenText: `${std(D.projekte[0].minuten)} im Rückstand`, weitere: D.projekte.length - 1, schichten: [] };
   return { art: "nichts", fehlt: [...M.vorUns.nichtGelesen, ...fehlt] };
@@ -90,7 +90,7 @@ export function kopfModell({ stand = null, M = null, alarm = null, vorfaelle = n
     D ? { id: "rueckstand", name: "Rückstand", wert: std(D.minuten), neben: dazu, zustand: D.minuten ? "spaet" : "ok", gelesen: true } : leer("rueckstand", "Rückstand", laedt.stand),
     !B ? leer("blockade", "Blockade", laedt.stand) : B.art === "keine" ? { id: "blockade", name: "Blockade", wert: "keine", neben: null, zustand: "ok", gelesen: true }
       : { id: "blockade", name: "Blockade", wert: B.kurz || B.titel, neben: B.minuten == null ? "sofort handeln" : `${std(B.minuten)} ${B.art === "glied" ? "zu wenig" : "hängen daran"}`, zustand: "blockiert", gelesen: true },
-    V ? { id: "dringend", name: "Dringend", wert: V.liste.length ? n(V.liste.length, "Vorfall", "Vorfälle") : V.fehlt.length ? FEHLT : "nichts", neben: V.liste.length ? naechste ? `Frist ${wannDe(naechste.frist)}` : `${V.rot} rot, ${V.orange} orange` : null, 
+    V ? { id: "dringend", name: "Dringend", wert: V.liste.length ? n(V.liste.length, "Vorfall", "Vorfälle") : V.fehlt.length ? FEHLT : "nichts", neben: V.liste.length ? naechste ? `bis ${wannDe(naechste.frist)}` : `${V.rot} rot, ${V.orange} orange` : null, 
       zustand: V.rot ? "blockiert" : V.liste.length ? "spaet" : V.fehlt.length ? "ungelesen" : "ok", gelesen: V.liste.length > 0 || !V.fehlt.length } : leer("dringend", "Dringend", laedt.vorfaelle),
     A ? { id: "automatik", name: "Automatik", wert: n(A.getan, "Aktion", "Aktionen"), neben: A.fehler ? `${A.fehler} blockiert` : A.wartet ? `${A.wartet} ${A.wartet === 1 ? "wartet" : "warten"}` : "in 28 Tagen", zustand: A.fehler ? "blockiert" : A.wartet ? "spaet" : A.getan ? "ok" : "neutral", gelesen: true } : leer("automatik", "Automatik", laedt.automatik),
   ];

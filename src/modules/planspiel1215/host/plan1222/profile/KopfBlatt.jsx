@@ -71,6 +71,7 @@ function Zuerst({ z }) {
   return <>
     <p className="psd-satz">{z.art === "bedroht" ? `${z.stundenText}. Die erste Schicht beginnt am ${z.frist}, bis dahin ist noch etwas zu retten.` : `${z.stundenText}, ${z.text}.`}{z.weitere ? ` Danach ${z.weitere === 1 ? "kommt eine weitere Baustelle" : `kommen ${zahlText(z.weitere)} weitere Baustellen`}.` : ""}</p>
     {z.schichten.length ? <Teil titel="Diese Schichten"><Liste name="Schichten">{z.schichten.slice(0, MAX).map((x) => <Zeile key={x.id} data-schicht={x.id} zustand="spaet" name={x.name} neben={x.ursachen.join(" · ")} wert={std(x.minuten)} />)}</Liste><Mehr von={z.schichten.length} bis={MAX} /></Teil> : null}
+    {z.fehlt && z.fehlt.length ? <p className="psd-quelle">Nicht gelesen: {[...new Set(z.fehlt)].join(", ")}. Es kann also noch mehr bedroht sein.</p> : null}
     <Gesten><Knopf art="haupt" onClick={wenn}>Lösungen durchspielen</Knopf></Gesten></>;
 }
 const TITEL = { zuerst: "Zuerst", rueckstand: "Rückstand", blockade: "Blockade", dringend: "Dringend", automatik: "Automatik" };

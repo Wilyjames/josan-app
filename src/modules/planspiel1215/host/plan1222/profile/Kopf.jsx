@@ -3,7 +3,7 @@
 import { Zeichen } from "../design/Bauteile.jsx";
 
 const CSS = `
-.ps1215-platz>.p22-kopf{order:-1;box-sizing:border-box;padding:0 .75rem}
+.ps1215-platz>.p22-kopf{order:-1;box-sizing:border-box;padding:var(--psd-a2) .75rem 0}
 .ps1215-platz:has(>.p22-kopf)>:has(>.ps-motor[data-motor-kopf="alarm"]){order:-2}
 .ps1215-platz:has(>.p22-kopf){--psd-stadt-h:clamp(24rem,calc(100dvh - 9.5rem - var(--p22h-h,4.5rem)),76rem)}
 .ps1215-platz>.p22-kopf{container-type:inline-size}
@@ -20,12 +20,12 @@ const CSS = `
 .p22h-wert{font-size:var(--psd-t-titel);line-height:1.25;font-weight:700;color:var(--psd-tinte);font-variant-numeric:tabular-nums;overflow-wrap:break-word;hyphens:auto}
 .p22h-neben{font-size:var(--psd-t-klein);line-height:1.35;color:var(--psd-text)}
 .p22h-k[data-ungelesen] .p22h-wert{font-size:var(--psd-t-neben);font-weight:500;color:var(--psd-leise)}
-@media (max-width:47.5rem){.ps1215-platz>.p22-kopf{padding:0 .5rem}.ps1215-platz:has(>.p22-kopf){--psd-stadt-h:clamp(24rem,calc(100dvh - 12.25rem - var(--p22h-h,6.5rem)),76rem)}.p22h{grid-template-columns:minmax(0,1fr);gap:var(--psd-a1)}.p22h-reihe{gap:var(--psd-a1);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr)}.p22h-erst{flex-flow:row wrap;align-items:baseline;justify-content:flex-start;column-gap:var(--psd-a2);padding-block:var(--psd-a1)}.p22h-erst>.p22h-neben{flex:1 0 100%}.p22h-k{padding:var(--psd-a1);justify-content:flex-start}.p22h-k>.p22h-name{gap:.1875rem}.p22h-k .p22h-neben{display:none}.p22h-wert{font-size:var(--psd-t-neben)}.p22h-erst .p22h-wert{font-size:var(--psd-t-text)}}
+@media (max-width:47.5rem){.ps1215-platz>.p22-kopf{padding:var(--psd-a1) .5rem 0}.ps1215-platz:has(>.p22-kopf){--psd-stadt-h:clamp(24rem,calc(100dvh - 12.25rem - var(--p22h-h,6.5rem)),76rem)}.p22h{grid-template-columns:minmax(0,1fr);gap:var(--psd-a1)}.p22h-reihe{gap:var(--psd-a1);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr)}.p22h-erst{flex-flow:row wrap;align-items:baseline;justify-content:flex-start;column-gap:var(--psd-a2);padding-block:var(--psd-a1)}.p22h-erst>.p22h-neben{flex:1 0 100%}.p22h-k{padding:var(--psd-a1);justify-content:flex-start}.p22h-k>.p22h-name{gap:.1875rem}.p22h-k .p22h-neben{display:none}.p22h-wert{font-size:var(--psd-t-neben)}.p22h-erst .p22h-wert{font-size:var(--psd-t-text)}}
 @container (max-width:21rem){.p22-kopf .p22h-reihe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
 function Zuerst({ z, laedt, offen, onWahl }) {
   const text = !z ? (laedt ? "wird gelesen" : "nicht gelesen") : z.art === "nichts" ? (z.fehlt.length ? "Keine bedrohte Schicht gelesen" : "Keine Baustelle ist bedroht") : z.name;
-  const unter = !z || z.art === "nichts" ? (z && z.fehlt.length ? `Nicht gelesen: ${z.fehlt.join(", ")}` : null) : `${z.text} · ${z.stundenText}${z.fehlt && z.fehlt.length ? " · noch nicht alles gelesen" : ""}`;
+  const unter = !z || z.art === "nichts" ? (z && z.fehlt.length ? `Nicht gelesen: ${z.fehlt.join(", ")}` : null) : `${z.text} · ${z.stundenText}${z.vorlaeufig ? " · wird noch gelesen" : ""}`;
   const innen = <><span className="p22h-name">Zuerst</span><strong className="p22h-wert">{text}</strong>{unter ? <span className="p22h-neben">{unter}</span> : null}</>;
   return z && z.art !== "nichts" ? <button type="button" className="p22h-erst" data-kopf="zuerst" aria-expanded={offen} onClick={() => onWahl("zuerst")}>{innen}</button> : <div className="p22h-erst" data-kopf="zuerst" role="status">{innen}</div>;
 }
