@@ -15,7 +15,7 @@ import { grundriss, HOECHSTENS, PAS, U, OFFEN_HOECHSTENS } from "../bild/geometr
 import { raeumeVon, vertragFehler } from "../_vertrag.js";
 import { einsatzleitungModell, STUFEN, stufeVon } from "../einsatzleitung.js";
 import { domaeneLaden, NACHBARN, nachbarn } from "../register.js";
-import { basis, HEUTE, KW, modell } from "./_szene.js";
+import { basis, freigabe, HEUTE, KW, mitEinweisung, modell } from "./_szene.js";
 
 const html = (M) => renderToStaticMarkup(<Ansicht innen={{ modell1222: { ...einsatzleitungModell(M), ort: { schluessel: "profil:einsatzleiter", titel: "Einsatzleitung", ...nachbarn("profil", "einsatzleiter") } } }} pfad={[{ titel: "Stadt", ziel: "stadt" }, { titel: "Einsatzleitung" }, { titel: "Einsatzleitung" }]} onZiel={() => {}} onZurueck={() => {}} />);
 const wort = (h) => h.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\u00AD/g, "").replace(/\s+/g, " ");
@@ -55,7 +55,19 @@ describe("le modèle : l'ÉTAT décide", () => {
     const s = S(await modell(), "schicht:1-3");
     expect(s.kette).toHaveLength(7); expect(s.bedingungen).toHaveLength(8);
     for (const x of [...s.kette, ...s.bedingungen]) { expect(x.profil).toBeTruthy(); expect(x.text).toBeTruthy(); }
-    expect(s.kette.slice(5).map((x) => x.text)).toEqual([NG, NG]);
+    expect(s.kette.slice(5).map((x) => x.text)).toEqual(["steht noch aus", "steht noch aus"]);   // jeudi : pas encore dû
+    for (const x of S(await modell(), "schicht:0-0").kette.slice(5)) { expect(x.zustand).toBe("ng"); expect(x.text).toContain(NG); }
+  });
+  it("Freigabe, Bilanz, Einweisung, System : les vraies lectures, le statut seul", async () => {
+    const b = basis(); b.weeks = [mitEinweisung()]; b.diagnose = [{ tag: "2026-12-10", ziel: "plan", sqlstate: "42501", n: 2 }, { tag: "2026-12-11", ziel: "plan", sqlstate: "42501", n: 1 }];
+    const M = await modell({ basisWert: b, freigabe }), text = (id, i) => S(M, id).kette[i].text, bed = (id, k) => S(M, id).bedingungen.find((x) => x.key === k);
+    expect([text("schicht:0-0", 5), text("schicht:0-1", 5)]).toEqual(["Zeiten freigegeben", "0 von 2 Zeiten freigegeben"]);
+    expect([text("schicht:0-0", 6), text("schicht:0-1", 6), text("schicht:3-0", 6)]).toEqual(["Stunden beim Auftrag abgerufen", "Stunden noch nicht abgerufen", "kein Auftrag mit Stunden hinterlegt"]);
+    expect(M.kette.slice(5).map((k) => k.text)).toEqual(["1 von 4 Schichten", "1 von 4 Schichten"]); expect(M.kette[5].stunden).toBeNull();   // jamais une heure de la paie
+    expect([bed("schicht:0-0", "einweisung").text, bed("schicht:2-2", "einweisung").text, bed("schicht:0-1", "einweisung").text]).toEqual(["erfolgt", "noch zu machen", "keine Einweisung vorgeschrieben"]);
+    expect(arten(S(M, "schicht:2-2"))).toContain("einweisung"); expect(bed("schicht:0-0", "system").text).toBe("1 wiederholter Fehler in 14 Tagen");
+    expect(M.nichtGelesen).not.toContain("Freigabe der Zeiten");
+    const ohne = S(await modell(), "schicht:0-0").bedingungen.find((x) => x.key === "system"); expect(ohne).toMatchObject({ zustand: "ng" }); expect(ohne.text).toContain("Geschäftsführung und Administrator");
   });
   it("les liens : la Schicht allume ses personnes, son véhicule, son logement, rien d'autre", async () => {
     const V = verbunden(await modell(), "schicht:1-3");
@@ -80,7 +92,7 @@ describe("ce qui n'est pas lu se dit, jamais un faux 0", () => {
     const b = basis(); delete b.lnState; delete b.mitarbeiter;
     const M = await modell({ basisWert: b, quellen: {}, sperren: null });
     expect(M.fahrzeuge).toBeNull(); expect(M.haeuser).toBeNull();
-    expect(M.nichtGelesen).toEqual(expect.arrayContaining(["Mitarbeiter", "Abwesenheiten", "Leistungsnachweise", "Fahrzeuge", "Unterkünfte", "Tankanfragen", "Einweisungen"]));
+    expect(M.nichtGelesen).toEqual(expect.arrayContaining(["Mitarbeiter", "Abwesenheiten", "Leistungsnachweise", "Fahrzeuge", "Unterkünfte", "Tankanfragen", "Freigabe der Zeiten", "Abrufe beim Auftrag"]));
     const s = S(M, "schicht:0-2");
     for (const k of ["person", "fahrzeug", "fahrt", "unterkunft", "kraftstoff"]) expect(s.bedingungen.find((x) => x.key === k).zustand).toBe("ng");
     expect(M.kette[4]).toMatchObject({ stunden: null, text: NG });

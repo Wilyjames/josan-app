@@ -2,6 +2,7 @@
 // losange 2:1, x vers le bas à droite (le sens du chemin), y vers le bas à gauche (la profondeur), z vers le haut. Les pièces se suivent
 // le long de x ; entre deux pièces, un couloir ; le chemin traverse les portes à mi-profondeur. Les places d'une pièce sont en quinconce :
 // deux étiquettes ne se recouvrent jamais (PAS règle la largeur et la hauteur libres).
+import { zeileText } from "../_vertrag.js";
 export const U = 24;            // unités du dessin par case
 export const PAS = 3.8;         // écart des places : 182 de large, 91 de haut
 const Y0 = 2.5;                 // la première rangée, devant les meubles du mur
@@ -31,9 +32,19 @@ export function grundriss(raeume, offen = null) {
     const x0 = x, x1 = x + 1.7 + (c - 1) * PAS + 1.9; x = x1 + (k < raeume.length - 1 ? GANG : 0);
     return { ...r, x0, x1, sichtbar, gruppe };
   });
-  const X = x, links = TIEFE * U + 46, oben = WAND * U + 74;
+  const X = x, links = (TIEFE + 2.2) * U + 8, oben = WAND * U + 12;
   const pt = (px, py, pz = 0) => [links + (px - py) * U, oben + (px + py) * (U / 2) - pz * U];
-  return { raeume: L, X, breite: Math.max(links + X * U + 150, ...L.map((r) => pt(r.x0, 0)[0] + 70 + 9.5 * Math.max((r.name || "").length, 0.8 * ((r.schritt || "").length + 13)))), hoehe: oben + (X + TIEFE) * (U / 2) + SOCKEL * U + 26, pt };
+  return { raeume: L, X, breite: links + (X + 1.8) * U + 8, hoehe: oben + (X + TIEFE) * (U / 2) + SOCKEL * U + 26, pt };
+}
+export const RAND_OBEN = 52, RAND_UNTEN = 34;   // px : la rangée des noms au-dessus du mur, le nom de la sortie dessous
+/** La largeur en px du nom d'une pièce, selon l'échelle (sous 0.8 : le nom seul, sous 0.5 : son numéro). */
+export const nameBreit = (r, f) => (f < 0.5 ? 26 : f < 0.8 ? 46 + 8.4 * (r.name || "").length : Math.max(52 + 10 * (r.name || "").length, 52 + 6.8 * zeileText(r).length));
+/** La largeur en px que le bâtiment occupe à l'échelle f, noms compris. */
+export const breiteBei = (plan, f) => Math.max(plan.breite * f, plan.pt(plan.X + 2.7, PFAD_Y)[0] * f + 100, ...plan.raeume.map((r) => plan.pt(r.x0, 0)[0] * f + nameBreit(r, f) + 8));
+/** « Ganz » : la plus grande échelle où tout le bâtiment tient dans le cadre (largeur, et hauteur si elle est donnée). */
+export function ganzFaktor(plan, weite, hoch = Infinity) {
+  let f = 1.15; while (f > 0.12 && (breiteBei(plan, f) > weite || plan.hoehe * f + RAND_OBEN + RAND_UNTEN > hoch)) f -= 0.01;
+  return f;
 }
 const f = (n) => (Math.round(n * 10) / 10).toString();
 /** Un polygone : [[x, y, z], …] → « M…z ». */

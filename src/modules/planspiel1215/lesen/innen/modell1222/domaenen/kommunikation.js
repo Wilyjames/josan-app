@@ -33,7 +33,7 @@ function nachricht(k, m) {
       : [m.dringend === true && "Dringend", spaet ? `Frist ${fristWort(k.tag, frist)}` : aufgabeOffen ? "Aufgabe noch nicht erledigt" : frageOffen ? `${amZug === "Du" ? "Deine Antwort" : `Antwort von ${wer}`} fehlt` : "Noch nicht gelesen",
         seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`],
     verantwortlich: stufe === "erledigt" ? null : (aufgabeOffen && txt(a.wer)) || amZug, frist: stufe === "erledigt" ? null : frist,
-    bedingungen: [bedingung("gelesen", "Gelesen", m.vonMir === true ? null : m.gelesen === true), f && bedingung("antwort", "Beantwortet", !frageOffen), a && bedingung("erledigt", "Aufgabe erledigt", spaet ? "blockiert" : !aufgabeOffen)]
+    bedingungen: [m.anhang === true && bedingung("anhang", "Anhang erhalten", true), bedingung("gelesen", "Gelesen", m.vonMir === true ? null : m.gelesen === true), f && bedingung("antwort", "Beantwortet", !frageOffen), a && bedingung("erledigt", "Aufgabe erledigt", spaet ? "blockiert" : !aufgabeOffen)]
       .filter((b) => b && !(b.id === "gelesen" && m.vonMir === true)),
     fuenf: { geplant: [wort, frist && `bis ${deDatum(frist)}`], getan: deDatum(m.ts) ? `Gesendet am ${deDatum(m.ts)}` : null,
       beweise: a && a.erledigt === true ? (deDatum(a.erledigtAm) ? `Erledigt am ${deDatum(a.erledigtAm)}` : "Als erledigt gemeldet") : f && f.offen === false ? "Antwort liegt vor" : m.anhang === true ? "Datei angehängt" : null },
