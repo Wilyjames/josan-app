@@ -685,6 +685,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // → { o } (une place) | { z } (une maison) | {} ; `ziel` = l'élément sous le pointeur
   function aufloesen(ziel, cx, cy) {
     const o = ziel && ziel.closest ? ziel.closest(".o") : null;
+    if (PLAN_AN && o && o.classList.contains("chip")) return { o };   // PLAN 1222 : l'étiquette est peinte par-dessus les maisons, c'est elle qu'on touche
     if (!klickNeu()) {   // AUS : l'ordre A62 de PLANSPIEL-3, à l'octet — le lieu PEINT, sinon la maison (zelleBei), sinon le repli .treffer (seulement dans le vide)
       if (o) return { o };
       const zb = zelleBei(cx, cy); if (zb) return { z: zb };

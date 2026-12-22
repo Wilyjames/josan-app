@@ -16100,6 +16100,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // → { o } (une place) | { z } (une maison) | {} ; `ziel` = l'élément sous le pointeur
   function aufloesen(ziel, cx, cy) {
     const o = ziel && ziel.closest ? ziel.closest(".o") : null;
+    if (PLAN_AN && o && o.classList.contains("chip")) return { o };   // PLAN 1222 : l'étiquette est peinte par-dessus les maisons, c'est elle qu'on touche
     if (!klickNeu()) {   // AUS : l'ordre A62 de PLANSPIEL-3, à l'octet — le lieu PEINT, sinon la maison (zelleBei), sinon le repli .treffer (seulement dans le vide)
       if (o) return { o };
       const zb = zelleBei(cx, cy); if (zb) return { z: zb };
@@ -17815,14 +17816,20 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     // PLAN 1222 (AU-11.2) : au clavier, le focus ne tombe jamais sur la page. Une fiche s'ouvre : son « Schließen » ; elle se ferme : la touche d'où l'on vient.
     let HER = null;
     wurzel.addEventListener("focusin", (e) => { const t = e.target; if (seite.contains(t) || decke.contains(t)) return; const d = [...t.attributes].find((a) => /^data-/.test(a.name)); HER = { el: t, wahl: d ? `${t.tagName.toLowerCase()}${t.classList.contains("o") ? ".o" : ""}[${d.name}="${CSS.escape(d.value)}"]` : null }; });
-    document.addEventListener("keydown", (e) => {
-      if (!wurzel.hasAttribute("data-plan1222") || !/^(Enter| |Escape)$/.test(e.key) || !wurzel.isConnected || !(wurzel.contains(e.target) || e.target === document.body)) return;
-      const zu = e.key === "Escape"; let t = 0;   // un téléphone lent ouvre ou ferme le panneau bien après la touche : on regarde l'écran, 34 fois au plus (jamais l'horloge : une page figée la ferait passer d'un coup)
-      const setzen = () => setTimeout(() => { const a = document.activeElement; t += 1; if ((a && a !== document.body) || t > 34 || !wurzel.isConnected || INNEN_EL || !decke.hidden) return;
+    let TASTE = false, LAUF_F = 0;   // TASTE : la personne est au clavier ; un toucher y met fin
+    function fokusHalten(zu) {   // un téléphone lent ouvre, ferme ou redessine le panneau bien après la touche : on regarde l'écran, 34 fois au plus (jamais l'horloge : une page figée la ferait passer d'un coup)
+      const lauf = (LAUF_F += 1); let t = 0, gesetzt = null;
+      const setzen = () => setTimeout(() => { const a = document.activeElement; t += 1; if (lauf !== LAUF_F || (a && a !== document.body && a !== gesetzt) || t > 34 || !wurzel.isConnected || INNEN_EL || !decke.hidden) return;
         const z = seite.hidden ? null : [...seite.querySelectorAll(".pl-zu")].find((n) => n.getClientRects().length), n = z && (!zu || t > 6) ? z : !z && (zu || t > 26) ? HER && (HER.el.isConnected ? HER.el : HER.wahl && wurzel.querySelector(HER.wahl)) : null;
-        if (n && n.focus) n.focus({ preventScroll: true }); if (document.activeElement === document.body) setzen(); }, 90);
+        if (n && n.focus && n !== a) { n.focus({ preventScroll: true }); if (document.activeElement === n) gesetzt = n; } setzen(); }, 90);
       setzen();
+    }
+    document.addEventListener("pointerdown", () => { TASTE = false; LAUF_F += 1; }, true);
+    document.addEventListener("keydown", (e) => {
+      if (!wurzel.hasAttribute("data-plan1222") || !wurzel.isConnected || !(wurzel.contains(e.target) || e.target === document.body)) return;
+      TASTE = true; if (/^(Enter| |Escape)$/.test(e.key)) fokusHalten(e.key === "Escape");
     }, true);
+    if (typeof MutationObserver === "function") { const mo = new MutationObserver(() => { if (TASTE && document.activeElement === document.body && !document.hidden) fokusHalten(seite.hidden); }); [seite, fragenEl].forEach((n) => mo.observe(n, { childList: true, subtree: true })); }
     document.addEventListener("keydown", (e) => {
       if (!wurzel.isConnected || INNEN_EL) return;   // dans l'app : la page n'est pas affichée ; INTÉRIEURS 1218 : la couche a ses touches
       if (e.key === "Escape") { if (!decke.hidden) { deckeZu(); e.preventDefault(); return; } if (S.aktiv()) { S.ende(); e.preventDefault(); return; } if (offenKarte()) { B.schliessen(); e.preventDefault(); return; } if (FRAGE) { frage(null); e.preventDefault(); } return; }
