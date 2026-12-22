@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { MA_KARTEN, maKartenStil, maKartenCss, MA_KARTEN_REGELN } from "../maKarten1222.jsx";
+import { zeileOhneAu82 } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // hotfix h93c (22.12, AU-8.2) : la 2e liste fermée, six compléments d'App.jsx
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 let karte = {};
@@ -57,7 +58,11 @@ describe("④ montage", () => {
     const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
     try { git(["cat-file", "-e", "dbfa2a166c2^{commit}"]); } catch { return; }   // clone sans h88
     // C2-CSS-RESSOURCEN P6c (css:v2_reiter_ohne_emoji_1222) a complété 6 lignes d'App.jsx : aucune autre
-    const app = git(["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
+    // hotfix h93c (22.12, AU-8.2) : six autres lignes d'App.jsx sont complétées par la liste fermée AU82_HOTE. Une ligne « + » qui, ses
+    // compléments AU-8.2 retirés mot pour mot, redevient une ligne « - » du même diff n'a rien d'autre de changé : elle n'est pas comptée.
+    const appDiff = git(["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).split("\n");
+    const appMinus = appDiff.filter((z) => z.startsWith("-") && !z.startsWith("---")).map((z) => z.slice(1));
+    const app = appDiff.filter((z) => z.startsWith("+") && !z.startsWith("+++")).filter((z) => { const v = zeileOhneAu82(z.slice(1), "src/legacy/App.jsx"); return !(v !== z.slice(1) && appMinus.includes(v)); });
     expect(app.every((z) => /reiterEmoji/.test(z)) && app.length <= 6).toBe(true);
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
     expect(num).not.toBe("");

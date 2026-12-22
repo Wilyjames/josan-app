@@ -168,6 +168,8 @@ describe("concept 10.5 · ④ gardes", () => {
       // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
+      // hotfix h93c (22.12, AU-8.2, 95c68090306) : la même aide défait aussi sa 2e liste fermée (AU82_HOTE : six compléments d'App.jsx, mot pour
+      // mot). Un commit dont l'écart sur App.jsx n'est que ces six-là est exempté au même titre ; tout autre écart reste NON PROUVÉ.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return git("diff", "--name-only", x[0], c, "--", "src/modules/ma-design/MaHeute.jsx").trim() === ""
         && ohneReiterEmoji(git("show", `${c}:${A}`), A) === ohneReiterEmoji(git("show", `${x[0]}:${A}`), A) && git("show", `${c}:${A}`) !== git("show", `${x[0]}:${A}`); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;

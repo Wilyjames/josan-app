@@ -49,6 +49,12 @@ const ERLAUBT = {
   "src/lib/demoData.js": [2, "données de démonstration"],
   "src/lib/demoWeltRest.js": [2, "données de démonstration"],
   "src/lib/dokument/ablage.js": [2, AUTRE_SENS],
+  //  Entrée du 22.12 (hotfix h93c, AU-8.2, 95c68090306) : ersatzZelleUebernehmen (planErsatz.js:231) compare `quelle.gemeldet` et
+  //  `ziel.gemeldet` — le nom ANNONCÉ de la case, dans la réponse de la porte et à l'écran. Avec le sid de la Schicht, c'est
+  //  l'IDENTITÉ de la case : quand un collègue a ajouté un Kasten ou une ligne, la case du même rang est celle d'un autre et rien
+  //  ne se recopie. « abgerechnet » ne peut pas servir ici : c'est la colonne que le geste vient d'écrire (le remplaçant), elle
+  //  diffère par construction entre la réponse et l'écran. Aucune indication, aucun calcul, aucune heure n'en dépend.
+  "src/lib/ketten/planErsatz.js": [1, "ersatzZelleUebernehmen : la case du même rang est-elle la MÊME case ? le nom annoncé (gemeldet) des deux côtés, réponse de la porte et écran, avec le sid de la Schicht — identité de la case avant de recopier, pas une indication"],
   "src/lib/kopieTuer.js": [1, "contrôle de la colonne gemeldet elle-même, après abgerechnet (copie d'une cellule)"],
   "src/lib/lnwPlanEingaben.js": [1, AUTRE_SENS],
   "src/lib/nachweis.js": [4, AUTRE_SENS],
