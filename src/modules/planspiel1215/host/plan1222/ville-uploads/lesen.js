@@ -45,30 +45,43 @@ export const QUELLEN = Object.freeze({
   },
 });
 
-const FRIST = 12000, FRISCH = 60000;
-let GELESEN = new Map();
-/** Oublier le tampon : tout, ou seulement ces sources. */
-export function belegeVergessen(nur = null) { if (!Array.isArray(nur)) { GELESEN = new Map(); return; } for (const k of [...GELESEN.keys()]) if (nur.includes(k.split("|")[0])) GELESEN.delete(k); }
+const FRIST = 12000, FRISCH = 60000, HALTEN = 600000;
+let GELESEN = new Map(), LETZT = new Map(), GEN = 0;
+/** Oublier le tampon : tout, ou seulement ces sources. La dernière lecture réussie reste, seulement pour une source trop lente (einmal). */
+export function belegeVergessen(nur = null) { GEN += 1; if (!Array.isArray(nur)) { GELESEN = new Map(); return; } for (const k of [...GELESEN.keys()]) if (nur.includes(k.split("|")[0])) GELESEN.delete(k); }
 /** Une clé de l'app qui a changé → la source des Belege qu'elle nourrit, ou null. */
 export function quelleVon(key) { const k = String(key || "").replace(/^state:/, "").split("/")[0]; if (k === String(key || "")) return null; return k === "nichtkonformitaeten" ? "abweichungen" : Object.hasOwn(QUELLEN, k) ? k : null; }
-/** Une lecture par magasin et par minute, 12 s au plus ; tombée : null, et relue à la prochaine ouverture. */
-function einmal(name, opt, leser, uhr) {
-  const k = `${name}|${opt.profil}|${opt.heute}`, da = GELESEN.get(k);
+/**
+ * Une lecture par magasin et par minute → { v, stand?, spaet? }. Refusée ou tombée : v null, relue à la prochaine fois, rien n'est gardé.
+ * TROP LENTE (12 s) : la dernière lecture réussie (10 min au plus) avec son heure, `spaet` ; ce qui arrive en retard sert à la lecture d'après.
+ */
+function einmal(name, opt, leser, uhr, frist = FRIST) {
+  const k = `${name}|${opt.profil}|${opt.heute}`, da = GELESEN.get(k), gen = GEN;
   if (da && uhr() - da.um < FRISCH) return da.p;
-  let t; const p = Promise.race([Promise.resolve().then(() => leser[name](opt)), new Promise((r) => { t = setTimeout(() => r(null), FRIST); })]).then((v) => v ?? null, () => null)
-    .then((v) => { clearTimeout(t); if (v == null && GELESEN.get(k) && GELESEN.get(k).p === p) GELESEN.delete(k); return v; });
+  let t; const roh = Promise.resolve().then(() => leser[name](opt)).then((v) => v ?? null, () => null).then((v) => { if (v == null) LETZT.delete(k); else LETZT.set(k, { v, um: uhr() }); return v; });
+  const p = Promise.race([roh.then((v) => ({ v })), new Promise((r) => { t = setTimeout(() => r({ v: null, spaet: true }), frist); })]).then((r) => {
+    clearTimeout(t); if (r.v == null && GELESEN.get(k) && GELESEN.get(k).p === p) GELESEN.delete(k);
+    if (!r.spaet) return r;
+    roh.then((v) => { if (v != null && gen === GEN && !GELESEN.has(k)) GELESEN.set(k, { um: uhr(), p: Promise.resolve({ v }) }); });
+    const l = LETZT.get(k); return l && uhr() - l.um < HALTEN ? { v: l.v, stand: l.um, spaet: true } : r;
+  });
   GELESEN.set(k, { um: uhr(), p });
   return p;
+}
+/** Plusieurs sources → { q: { nom: valeur | null }, spaet, stand : l'heure de la plus vieille lecture gardée }. */
+async function quellenLesen(namen, opt, leser, uhr, frist) {
+  const r = await Promise.all(namen.map((n) => einmal(n, opt, leser, uhr, frist))), alt = r.map((x) => x.stand).filter(Boolean);
+  return { q: Object.fromEntries(namen.map((n, i) => [n, r[i].v])), spaet: r.some((x) => x.spaet), stand: alt.length ? Math.min(...alt) : null };
 }
 
 const norm = (v) => String(v || "").normalize("NFC").trim().toLowerCase().replace(/\s+/g, " "), gleich = (a, b) => norm(a) === norm(b);
 /**
  * Le bâtiment d'un lieu, prêt à dessiner. `baustelle` : le nom de la maison touchée → seulement ses pièces ; `weeks` : le Wochenplan déjà lu.
  */
-export async function belegeHausLesen(ort, { profil = null, heute = null, baustelle = null, weeks = null, leser = QUELLEN, uhr = Date.now, rechte = ansichtenVon(profil) } = {}) {
+export async function belegeHausLesen(ort, { profil = null, heute = null, baustelle = null, weeks = null, leser = QUELLEN, uhr = Date.now, frist, rechte = ansichtenVon(profil) } = {}) {
   const H = haus(ort); if (!H || !heute) return null;
   const darf = (w) => LESER[w.id] && LESER[w.id].sicht.some((v) => rechte.includes(v)), brauche = H.wege.filter((w) => w.bleibt && darf(w));
-  const namen = [...new Set(brauche.flatMap((w) => LESER[w.id].quellen))], q = Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await einmal(n, { profil, heute }, leser, uhr)])));
+  const namen = [...new Set(brauche.flatMap((w) => LESER[w.id].quellen))], { q, spaet, stand } = await quellenLesen(namen, { profil, heute }, leser, uhr, frist);
   q.weeks = weeks;   // le Wochenplan que la ville a déjà lu : la Baustelle d'un Leistungsnachweis ou d'une photo y est
   const gelesen = {}, keinRecht = [], ohneListe = [];
   for (const w of H.wege) {
@@ -81,7 +94,7 @@ export async function belegeHausLesen(ort, { profil = null, heute = null, bauste
     gelesen[w.id] = l;
   }
   const geste = (w) => { const v = LESER[w.id] && LESER[w.id].sicht.find((x) => rechte.includes(x)), z = v ? ziel(v) : null; return z ? { id: "pruefen", name: w.prueft.length ? "Belege prüfen" : "Im Bildschirm ansehen", ziel: z } : null; };
-  return belegeModell({ wege: H.wege, gelesen, heute, geste, titel: H.name, keinRecht, ohneListe });
+  return { ...belegeModell({ wege: H.wege, gelesen, heute, geste, titel: H.name, keinRecht, ohneListe }), spaet, stand };
 }
 
 /**
@@ -92,7 +105,7 @@ export async function belegeHausLesen(ort, { profil = null, heute = null, bauste
 export async function belegeFuerEinsatz({ profil = null, heute = null, weeks = null, leser = QUELLEN, uhr = Date.now, rechte = ansichtenVon(profil) } = {}) {
   if (!heute) return null;
   const alle = haus("alle").wege.filter((w) => w.stufen === "eza" && LESER[w.id]), wege = alle.filter((w) => LESER[w.id].sicht.some((v) => rechte.includes(v)));
-  const namen = [...new Set(wege.flatMap((w) => LESER[w.id].quellen))], q = Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await einmal(n, { profil, heute }, leser, uhr)])));
+  const namen = [...new Set(wege.flatMap((w) => LESER[w.id].quellen))], { q } = await quellenLesen(namen, { profil, heute }, leser, uhr);
   q.weeks = weeks;
   const zeilen = [], nichtGelesen = []; let ohneEinsatz = 0;
   for (const w of wege) {

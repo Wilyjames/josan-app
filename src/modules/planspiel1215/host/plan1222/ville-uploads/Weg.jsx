@@ -84,12 +84,13 @@ export function WegBild({ modell: M, name }) {
   );
 }
 
+const uhrzeit = (d) => new Date(d).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Ce qui vient de bouger, avec l'heure de cette lecture (heure allemande). */
-const gesagt = (alt, m, ort) => { const H = haus(ort), t = H && neuAngekommen(alt, m, H.wege); return t ? `${new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })} Uhr · ${t}` : null; };
+const gesagt = (alt, m, ort) => { const H = haus(ort), t = H && neuAngekommen(alt, m, H.wege); return t ? `${uhrzeit(Date.now())} Uhr · ${t}` : null; };
 
 /** Le pied : lit les pièces du bâtiment à l'ouverture, les dessine, et les relit quand une d'elles arrive (hoeren.js), sans vider l'écran. */
 export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = null, profil = null, heute = null, stand = 0, lesen = belegeHausLesen, hoeren = belegeHoeren }) {
-  const [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
+  const versuch = useRef(0), [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
   const da = gelesen && gelesen.fuer === stempel ? gelesen : null, M = da ? da.modell : null;
   useEffect(() => {
     let lebt = true;
@@ -98,12 +99,15 @@ export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = n
     return () => { lebt = false; };
   }, [stempel, stand, runde]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => hoeren(() => setRunde((n) => n + 1)), [hoeren]);
+  // une source trop lente : l'image d'avant reste, et on relit (cinq fois au plus de suite)
+  useEffect(() => { if (!M || !M.spaet) { versuch.current = 0; return undefined; } if (versuch.current >= 5) return undefined; versuch.current += 1; const t = setTimeout(() => setRunde((n) => n + 1), 5000); return () => clearTimeout(t); }, [M]);
   if (!H || (bauId && !baustelle)) return null;
   return (
     <section className="vu" data-ville-uploads={ort} aria-label={`Belege, Fotos und Dokumente: ${H.name}`}>
       <style>{BAU_CSS}{CSS}</style>
       <div className="el"><header className="el-kopf"><p><b>Belege, Fotos und Dokumente</b> · vom Handy bis zur Ablage</p></header>
-        <p className="vu-neu" role="status">{M === null ? "Belege werden gelesen …" : M === false ? "Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal." : da.neu}</p></div>
+        <p className="vu-neu" role="status">{M === null ? "Belege werden gelesen …" : M === false ? "Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal." : da.neu}</p>
+        {M && M.spaet && <p role="status">{M.stand ? `Stand ${uhrzeit(M.stand)} Uhr. Neuere Belege werden noch gelesen.` : "Manches wird noch gelesen."}</p>}</div>
       {M && <WegBild modell={M} name={H.name} />}
     </section>
   );
