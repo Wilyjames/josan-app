@@ -239,3 +239,19 @@ Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé 
 | G.15 | V2 §14.3, §16.8 : relecture juste avant l'exécution ; nouvel accord si quelque chose a changé | C2-UEBERNEHMEN | en route | |
 | G.16 | V2 §14.4 : une opération partielle se reprend sans refaire ce qui est fait | C2-UEBERNEHMEN, C2-LUECKEN-B | en route | |
 | G.17 | V2 §15 : leçons avec résultats favorables et défavorables, rappelées au bon moment | C2-UEBERNEHMEN, C2-KONZEPT-RESTE | en route | konzept_lernen_1221 déjà en prod |
+
+## Les neuf moteurs nommés par le Chef (22.12, ~09:15Z) : chacun doit être visible, jouable et suivi d'« Übernehmen » DANS la ville actuelle
+
+État lu dans le code et les clés de la prod h90 ; pas encore vu marcher à l'écran.
+
+| N° | Moteur | Fenêtre | État | Dans la ville h90 | Ce qui manque |
+|---|---|---|---|---|---|
+| M.1 | Simulation inversée | C2-KONZEPT-OPTIMUM | en route | oui, lieu « Der Zwilling » (konzept_inverse_1221) | accès simple depuis Wenn? et chaque point, « Übernehmen » |
+| M.2 | Faisabilité globale | C2-SIM-KERN | en route | en partie : par Baustelle (machbarkeit_1221), A/B, équipe entière | toute l'entreprise d'un coup, logement + matériel + véhicules ensemble, remplaçants réels |
+| M.3 | Propagation des conséquences | C2-PLAN-ABLAEUFE, C2-PLAN-MOTOR | en route | récits seulement ; v2/propagation (17 événements) n'est pas branché dans la ville | calcul en direct sur l'état réel, traits qui s'allument vers chaque profil touché |
+| M.4 | Optimisation automatique | C2-KONZEPT-OPTIMUM | en route | plans classés dans la crise et l'inversé seulement | meilleure combinaison cherchée seule |
+| M.5 | Résilience | C2-KONZEPT-OPTIMUM, C2-SIM-KERN | en route | oui, lieu « Der Zwilling » (Widerstandskraft) | points fragiles montrés sur la carte, remplaçants réels |
+| M.6 | Prévision temporelle | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | en partie : horizons et Zeitregler (konzept_zeit_1221) | prévision par gare, comparée au réel, 30 et 90 jours |
+| M.7 | Jumeau économique | C2-PLAN-WIRTSCHAFT | en route | coûts des plans seulement (GF) | lieu propre : LV-Volumen, coûts, produits, Defizit par projet, prévu contre réel, effet en euros d'une décision |
+| M.8 | Mémoire décisionnelle | C2-UEBERNEHMEN | en route | en partie : lieux Gedächtnis et Dossier (konzept_lernen, konzept_entscheidung) | décision → acte → effet mesuré → leçon, rappelée quand le cas revient |
+| M.9 | Autopilote évolué | C2-PLAN-MOTOR | en route | réglage par domaine et niveau dans Einstellen (autopilot_netz_1217) | voir ce qu'il a fait et pourquoi, historique, montée de niveau proposée ; Geld et paie inchangés |
