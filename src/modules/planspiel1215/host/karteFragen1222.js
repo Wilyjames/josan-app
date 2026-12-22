@@ -10,12 +10,17 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { adresseBauen, kwSegment } from "../../../lib/navigation/adresse.js";
 import { karteFragen, schichtFragen, ablaeufeBei, montagVon } from "../lesen/karteFragen1222.js";
+import { josanFragen, josanSchicht } from "../lesen/karteJosan1222.js";
+import { startFrageLegen } from "../../assistent/startFrage.js";
 import { lesenEngagement1221 } from "../lesen/engagement1221.js";
 import { engagementQuellen } from "./engagement1221.js";
 import { ketteAus } from "./quellenLeser.js";
 
 export const KARTE_FRAGEN_SCHALTER = "planspiel:karte_fuenf_fragen_1222";
 /** `an` : la porte des bancs. Toute erreur : AUS. */
+/** « Frage an Josan » sur la fiche (T9, konzept §7) : sa propre clé, livrée AUS ; AN seulement avec la carte qui répond. */
+export const KARTE_JOSAN_SCHALTER = "planspiel:karte_josan_frage_1222";
+export const karteJosanAn = (an = schalterAn) => { try { return an(KARTE_JOSAN_SCHALTER) === true && karteFragenAn(an); } catch { return false; } };
 export const karteFragenAn = (an = schalterAn) => { try { return an(KARTE_FRAGEN_SCHALTER) === true; } catch { return false; } };
 
 /**
@@ -78,10 +83,18 @@ export function karteWeg(ziel, { danach = null, fenster = fensterStd() } = {}) {
   return true;
 }
 
+/** Ouvre le vrai assistant, la phrase écrite dans son champ ; la personne la relit et l'envoie. Le Retour ramène à la fiche. */
+export function josanOeffnen(text, o = {}) {
+  if (!startFrageLegen(text)) return false;
+  if (karteWeg({ view: "assistent" }, o)) return true;
+  startFrageLegen(""); return false;
+}
+
 /** Pose la porte lue par la ville. Appelée au chargement du module paresseux ; sans fenêtre : rien. */
 export function karteFragenPosen(fenster = fensterStd(), an = karteFragenAn) {
   if (!fenster) return null;
-  fenster.PL_KARTE_FRAGEN = Object.freeze({ an: () => an(), fragen: karteFragen, schicht: schichtFragen, engagement: engagementVon, ablaeufe: ablaeufeBei, weg: karteWeg });
+  fenster.PL_KARTE_FRAGEN = Object.freeze({ an: () => an(), fragen: karteFragen, schicht: schichtFragen, engagement: engagementVon, ablaeufe: ablaeufeBei, weg: karteWeg,
+    josan: Object.freeze({ an: () => karteJosanAn(), fragen: (ort, schichten, s) => (s ? josanSchicht(s) : josanFragen(ort, schichten)), oeffnen: josanOeffnen }) });
   return fenster.PL_KARTE_FRAGEN;
 }
 karteFragenPosen();

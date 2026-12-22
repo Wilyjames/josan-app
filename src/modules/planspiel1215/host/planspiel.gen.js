@@ -18208,11 +18208,12 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const L = PL.appLeben ? PL.appLeben() : null;
     return { engagement: e, dossiers: L && L.gelesen ? L.zuege : null, autopilot: L ? L.autopilot : null };
   }
+  const josanVon = (ort, r, e) => { try { const J = T().josan; return J && J.an() ? J.fragen(ort, r.schichten, e) : []; } catch (er) { return []; } };   // T9 (planspiel:karte_josan_frage_1222) ; AUS : rien
   function antwort(id) {
     const ort = ortVon(id); if (!ort) return null;
     const q = quellen(), r = T().fragen(ort, q); if (!r) return null;
     const e = SCHICHT && q.engagement ? (q.engagement.engagements || []).find((x) => x.id === SCHICHT) : null;
-    return { ort, q, r, s: e ? T().schicht(e) : null, engagement: q.engagement };
+    return { ort, q, r, s: e ? T().schicht(e) : null, engagement: q.engagement, josan: josanVon(ort, r, e) };
   }
 
   // ---------- la carte : tout s'allume ensemble, les conditions une par une ----------
@@ -18245,6 +18246,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     H.push(dl([["Ursache", x.ursache], ["Zuständig", x.zustaendig], ["Frist", x.frist], ["Stunden im Spiel", x.stunden]]));
     if (r.hinweis) H.push(`<p class="pl-hinweis">${esc(r.hinweis)}</p>`);
     H.push(`<div class="kf-gesten" role="group" aria-label="Gesten">${x.weg ? `<button type="button" class="pl-kn haupt" data-kf="weg">${esc(x.weg.text)}</button>` : ""}${innenDa(id) ? kn("Innen ansehen", "innen") : ""}${kn("Warum?", "warum", null, WARUM)}${kn("Und wenn?", "wenn")}${kn("Faden", "faden", null, FADEN)}</div>`);
+    if (a.josan.length) H.push(`<h4 class="pl-h4">Frage an Josan</h4><div class="kf-gesten" role="group" aria-label="Frage an Josan">${a.josan.map((t) => kn(t, "josan", t)).join("")}</div><p class="pl-hinweis">Josan öffnet sich mit dieser Frage. Du kannst sie noch ändern, dann fragen.</p>`);
     if (WARUM) H.push(`<h4 class="pl-h4">Warum?</h4>${x.kette.length ? `<ol class="kf-kette">${x.kette.map((k, n) => `<li>${esc(name(k))}${n === 0 ? ` · ${esc(x.ursache)}` : ""}</li>`).join("")}</ol><p class="pl-hinweis">Die Kette ist auf der Karte gezeichnet.</p>` : `<p class="pl-hinweis">${x.ursache === NG ? "Die Ursache ist nicht gelesen." : "Hier fehlt nichts: keine Ursache zu zeigen."}</p>`}`);
     H.push(`<h4 class="pl-h4">Wirkung</h4><p class="pl-satz klein">${esc(x.wirkung)}</p>`);
     if (x.bedingungen.length) H.push(`<h4 class="pl-h4">Bedingungen</h4><div class="pl-liste">${x.bedingungen.map((b) => { const [k, z] = ZEICHEN[b.zustand] || ["ruhig", "?"]; return `<div class="pl-z"><span class="pl-bau-n"><b>${esc(b.name)}</b><small>${esc(b.text)}${b.wer ? ` · zuständig: ${esc(b.wer)}` : ""}</small></span><em class="pl-bau-st kf-${k}"><i aria-hidden="true">${z}</i>${esc(b.zustand)}</em></div>`; }).join("")}</div>`);
@@ -18287,8 +18289,9 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (art === "schicht") { SCHICHT = w && w !== SCHICHT ? w : null; neu(); const k = SCHICHT ? wurzel.querySelector(".pl-blatt-i") : null; if (k) k.scrollTop = 0; return; }
     if (art === "innen") { if (window.PL_SEITE) window.PL_SEITE.innen(id); return; }
     if (art === "wenn") { PL.blatt.schliessen(); PL.ruf("frage", "wenn"); return; }
-    if (art === "weg") { const a = antwort(id), x = a && (a.s || a.r), merk = { s: SCHICHT, w: WARUM, f: FADEN }; if (!x || !x.weg) return;
-      T().weg(x.weg, { danach: () => { if (PL.blatt.id() !== id && window.PL_SEITE) window.PL_SEITE.oeffne(id, "was"); SCHICHT = merk.s; WARUM = merk.w; FADEN = merk.f; neu(); } }); }
+    if (art === "weg" || art === "josan") { const a = antwort(id), x = a && (a.s || a.r), merk = { s: SCHICHT, w: WARUM, f: FADEN }; if (!x || (art === "weg" && !x.weg)) return;
+      const geh = (o) => (art === "josan" ? T().josan.oeffnen(w, o) : T().weg(x.weg, o));
+      geh({ danach: () => { if (PL.blatt.id() !== id && window.PL_SEITE) window.PL_SEITE.oeffne(id, "was"); SCHICHT = merk.s; WARUM = merk.w; FADEN = merk.f; neu(); } }); }
   }, true);
   /** p6-seite : un lieu qui a une fiche ici s'ouvre sur la carte, pas dans son intérieur. */
   PL.fragen = { an, hat: (id) => an() && !!ortVon(id), stand: () => ({ ort: OFFEN, schicht: SCHICHT, warum: WARUM, faden: FADEN }) };
