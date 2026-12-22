@@ -40,7 +40,8 @@ describe("① AUS = aucun plugin ; AN sans liste fraîche = aucun plugin", () =>
     expect(cfg).toContain("import { cssKritischPlugin } from './scripts/lib/css-kritisch-1221.mjs'; import { registerProjektionPlugin }");
     expect(cfg).toContain("PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline(), cssKritischPlugin())");
     expect(cfg).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\(registerProjektionPlugin\(\), PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
-    expect(fs.readFileSync(new URL("../../../build-schalter.json", import.meta.url), "utf8")).not.toContain(CSS_KRITISCH_SCHALTER);
+    // 22.12 (COORD2, h88, ordre du Chef « tout allumé ») : l'interrupteur est ALLUMÉ dans build-schalter.json.
+    expect(fs.readFileSync(new URL("../../../build-schalter.json", import.meta.url), "utf8")).toContain(`"${CSS_KRITISCH_SCHALTER}": "an"`);
   });
 });
 
