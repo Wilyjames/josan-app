@@ -113,7 +113,7 @@ export function lnStatus(ln, e, k, jetzt) {
   const rec = k.lnRecMitInhalt(ln[key]) || (deckt && deckt.rec) || null;
   if (!rec && k.lnGrund(e, { datum: dd, jetzt })) return null;
   const status = k.mapStatus(rec, !!e.ln);
-  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "" };
+  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "", ...(status === "abgelehnt" && txt(rec && rec.note) ? { note: txt(rec.note) } : {}) };
 }
 const OFFEN = new Set(["angefordert", "abgelehnt"]);
 /** Les Schichten dont cette personne porte le Nachweis (Sakra ou BÜP désigné). */
