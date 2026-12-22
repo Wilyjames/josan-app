@@ -79,11 +79,11 @@ describe("② AN : bandeau et bascule", () => {
 
 describe("③ la liste", () => {
   const html = r(h(PlanspielListe, { profil: "chefin", quellen: Q, oeffnen: () => {} }));
-  it("trois arts, tri par boutons, aucun <select>", () => {
+  it("trois arts, tri par boutons", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     expect(html).toContain("in der KW 51");
     expect(html).toContain('data-anker="planspiel-liste.kw"');
     for (const t of [">Art<", ">Name<", ">Zustand<", "Baustellen", "Abläufe", "Signale"]) expect(html).toContain(t);
-    expect(html).not.toMatch(/<select/i);
     expect(html).toContain('type="search"');
   });
   it("chaque ligne : icône + mot ; Std. ; le nom pour le bureau ; « nur in der Liste » sans intérieur", () => {

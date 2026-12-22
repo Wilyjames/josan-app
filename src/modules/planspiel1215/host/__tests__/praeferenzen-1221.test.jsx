@@ -153,13 +153,7 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     for (const k of [{ [V2_PRAEFERENZEN]: "an" }, { [V2_PRAEFERENZEN]: "aus" }, {}]) expect(P.praeferenzenAn(k)).toBe(praeferenzenAn(k));
   });
   // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — garde zeit V2_HOSTS : la partie, son calcul et le bloc n'importent RIEN de s…
-  it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>", () => {
-    for (const f of ["../PraeferenzenTeil1221.jsx", "../praeferenzen1221.js"]) {
-      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
-      expect(src.replace(/1px/g, ""), f).not.toMatch(/\d+px/);
-      expect(src, f).not.toMatch(/<select/);
-    }
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("⑤ la partie réelle (autorisation du Chef 21.12, L14 §7.3) — clé fix:planspiel_l14_ecrans_v2_1221", () => {

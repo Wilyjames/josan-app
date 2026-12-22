@@ -104,12 +104,7 @@ describe("E3 · le journal", () => {
     const html = renderToStaticMarkup(h(SeitBlick, { fil: fil("chefin"), offen: true, an: AN }));
     for (const v of VERBOTEN) expect(new RegExp(v.muster, "i").test(html), v.id).toBe(false);
   });
-  it("écran : aucune liste déroulante, aucun px sauf 1px, « Std. » jamais « h »", () => {
-    const html = renderToStaticMarkup(h(SeitBlick, { fil: fil("chefin"), offen: true, an: AN }));
-    expect(html).not.toContain("<select");
-    const src = fs.readFileSync(path.join(HIER, "../SeitBlick.jsx"), "utf8");
-    expect((src.match(/(\d*\.?\d+)px/g) || []).filter((x) => x !== "1px")).toEqual([]);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 describe("FIL 1219 · les mots de l'écran", () => {

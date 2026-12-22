@@ -132,12 +132,7 @@ describe("② la matrice attendue et RECHTE-MATRIX.md", () => {
     expect(existsSync(DOC)).toBe(true);
     expect(readFileSync(DOC, "utf8")).toBe(markdown());
   });
-  it("le document respecte les règles de l'app (pas de px, pas de « h » pour les heures, pas de #000)", () => {
-    const t = markdown();
-    expect(t).not.toMatch(/\d+px/);
-    expect(t).not.toMatch(/\d\s?h\b/);
-    expect(t).not.toMatch(/#000\b/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
 });
 
 // ③ les modules réels — présents à partir de reprise/planspiel-prod-1215

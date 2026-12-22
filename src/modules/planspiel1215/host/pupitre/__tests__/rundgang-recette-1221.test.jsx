@@ -204,11 +204,10 @@ describe("⑥ profil, interface", () => {
     for (const p of ["chefin", "master"]) expect(r(h(Rundgang, { profil: p }))).toContain('data-anker="planspiel-rundgang-recette"');
     for (const p of ["einsatzleiter", "teamleiter", "lohn", "projektmanager", null]) expect(r(h(Rundgang, { profil: p }))).toBe("");
   });
-  it("aucun <select>, aucun px sauf 1px, aucune coche ✓", () => {
+  it("aucune coche ✓", () => {
+    // 22.12 (C2-GARDES-RETRAIT-4, point 5) : règles d'écran du Planspiel retirées (select, px, tailles, #000, heures).
     for (const start of ["versuche", "historisch", "faelle", "lieferung", "verweise"]) {
       const html = r(h(Rundgang, { profil: "chefin", start }));
-      expect(html).not.toMatch(/<select/);
-      expect(html.replace(/\b1px\b/g, "")).not.toMatch(/\d\s*px/);
       expect(html).not.toMatch(/✓|✔/);
     }
   });
