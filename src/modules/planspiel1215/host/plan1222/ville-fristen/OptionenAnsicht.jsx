@@ -6,6 +6,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Knopf, Gesten, Werte, Laden, Fehler, Zeichen } from "../design/Bauteile.jsx";
 import HandGesten from "../hand/HandGesten.jsx";
 import HandUebernehmen from "../hand/HandUebernehmen.jsx";
+import { BescheidTeil, NeuesTeil, UeberfluessigTeil } from "./BescheidTeil.jsx";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { ANNAHMEN } from "./optionen.js";
 import { wannText, dauerText, txt } from "./zeit.js";
@@ -55,6 +56,7 @@ function Option({ z, offen, onAuf, stadt, stand }) {
         <p>{z.danach}</p>
         <p className="vf-leise">Gerechnet mit: {z.gerechnet.join(" · ")}.{z.gleich ? " Ohne Freigabezeit sind Entscheiden und Losgehen dieselbe Uhrzeit." : ""}</p>
         <Taten z={z} stadt={stadt} />
+        {z.geregelt ? null : <BescheidTeil z={z} stadt={stadt} todos={stand.todos} />}
       </div> : null}
     </li>
   );
@@ -80,6 +82,8 @@ export function OptionenAnsicht({ stadt, nur = null }) {
       {!o.gelesen ? <p className="vf-satz">Wochenplan: nicht gelesen. Ohne ihn gibt es hier keine Fristen.</p>
         : Z.length ? <p className="vf-satz">{dringend ? `${dringend} ${dringend === 1 ? "Lösung geht" : "Lösungen gehen"} in den nächsten 24 Stunden verloren.` : "In den nächsten 24 Stunden geht keine Lösung verloren."}</p>
           : <p className="vf-satz">{nur ? "Auf dieser Baustelle läuft gerade nichts ab." : "In den nächsten 14 Tagen läuft nichts ab."}</p>}
+      {nur == null && w.neues ? <NeuesTeil neues={w.neues} onZeigen={(id) => { const z = o.zeilen.find((x) => x.id === id); setAlle(true); if (z) setOffen(z); }} onGesehen={() => stadt.bestand.gesehen()} /> : null}
+      {nur == null ? <UeberfluessigTeil optionen={o} todos={s.todos} onFertig={() => stadt.bestand.lesen()} /> : null}
       {Z.length || weg0 ? <ul className="vf-liste">{reihenMit(zeigen, weg0).map(reihe)}</ul> : null}
       {Z.length > max ? <Gesten><Knopf art="still" onClick={() => setAlle(!alle)}>{alle ? "Weniger zeigen" : `Alle ${Z.length} zeigen`}</Knopf></Gesten> : null}
       {weg.length ? <details className="vf-mehr"><summary>Zu spät · {weg.length}</summary><p className="vf-leise">Diese Grenze ist vorbei. Hier geht es nur noch mit einer anderen Lösung.</p><ul className="vf-liste">{weg.map(reihe)}</ul></details> : null}

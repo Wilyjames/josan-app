@@ -37,6 +37,17 @@ export const FRISTEN_CSS = `
 .vf-accord strong{color:var(--psd-tinte)}
 .vf-accord p{margin:0}
 .vf-nur-ton{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.vf-neu{margin:0 0 var(--psd-a3);padding:var(--psd-a3) 0;border-top:1px solid var(--psd-linie)}
+.vf-neu h4,.vf-bescheid h4{margin:0 0 var(--psd-a1);font-size:var(--psd-t-text);font-weight:700;color:var(--psd-tinte)}
+.vf-neu ul{list-style:none;margin:0 0 var(--psd-a2);padding:0}
+.vf .vf-neu li>button{appearance:none;display:block;width:100%;min-height:var(--psd-ziel);padding:var(--psd-a2) 0;border:0;background:none;color:var(--psd-text);font:inherit;font-size:var(--psd-t-neben);text-align:start;cursor:pointer;overflow-wrap:anywhere}
+.vf-neu li b{display:block;color:var(--psd-tinte)}
+.vf-neu li>button:focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
+.vf-neu p{margin:0 0 var(--psd-a2);font-size:var(--psd-t-neben)}
+.vf-bescheid{border-top:1px solid var(--psd-linie);padding-top:var(--psd-a3);display:grid;gap:var(--psd-a2)}
+.vf-stufen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--psd-a1) var(--psd-a4);font-size:var(--psd-t-neben);color:var(--psd-leise)}
+.vf-stufen>li{display:inline-flex;align-items:center;gap:.375rem}
+.vf-stufen>li[data-da]{color:var(--psd-tinte)}
 .vf-felder{display:grid;gap:var(--psd-a3);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:var(--psd-a2) 0}
 .vf-feld{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
 .vf-feld input{font:inherit;font-size:1rem;color:inherit;color-scheme:inherit;background:var(--psd-druck,transparent);border:1px solid var(--psd-rand);border-radius:.5rem;min-height:2.75rem;padding:0 .75rem;width:100%;box-sizing:border-box}

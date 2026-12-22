@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { fristenAnlegen } from "../tor.js";
+import { compte4Anlegen, LOTS } from "../../compte4/tor.js";
+import * as LOT from "../../compte4/lots/ville-fristen.js";
 import { villeFristenAn, VILLE_FRISTEN_SCHALTER } from "../schalter.js";
 import { inDieStadt } from "../stadt.jsx";
 import { OptionenAnsicht } from "../OptionenAnsicht.jsx";
@@ -12,7 +13,7 @@ import { JETZT, GELESEN, stand, dienst, posten } from "./_welt.js";
 
 describe("ville-fristen · branchement", () => {
   it("AUS : le même objet, rien n'est chargé ; seul « an » allume", () => {
-    const laden = vi.fn(), a = {}; expect(fristenAnlegen(a, { an: () => false, laden })).toBe(a); expect(laden).not.toHaveBeenCalled();
+    const laden = vi.fn(), a = {}; expect(LOTS.some((l) => l.laden === LOT.laden)).toBe(true); expect(LOT.an()).toBe(false); expect(compte4Anlegen(a, { lots: [{ an: LOT.an, laden }] })).toBe(a); expect(laden).not.toHaveBeenCalled();
     expect(villeFristenAn((k) => k === VILLE_FRISTEN_SCHALTER)).toBe(true); expect(villeFristenAn(() => "ein")).toBe(false);
   });
   it("la vue : décider et partir séparés du reste, sources manquantes nommées ; sur une Baustelle, les siennes seulement", () => {

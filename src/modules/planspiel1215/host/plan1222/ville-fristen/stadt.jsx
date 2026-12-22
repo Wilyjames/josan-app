@@ -26,7 +26,7 @@ export function inDieStadt(app, { fenster = window, bestand = bestandAnlegen(app
   const haeuser = () => { const m = new Map(); for (const w of liste(((APP.baustellen || {}).wochen))) for (const b of [...liste(w.mit), ...liste(w.ohne)]) if (b.id && txt(b.name)) m.set(txt(b.name).toLowerCase(), b.id); return m; };
   const nameVon = (id) => { for (const w of liste(((APP.baustellen || {}).wochen))) for (const b of [...liste(w.mit), ...liste(w.ohne)]) if (b.id === id) return txt(b.name); return ""; };
   const stadt = {
-    bestand, namen: () => darfNamen(APP._profil || APP.profil) === true, hausVon: (n) => haeuser().get(txt(n).toLowerCase()) || null,
+    bestand, profil: () => APP._profil || APP.profil || "", namen: () => darfNamen(APP._profil || APP.profil) === true, hausVon: (n) => haeuser().get(txt(n).toLowerCase()) || null,
     zeigen(n) { const id = stadt.hausVon(n), z = id && K.haus(id); if (z && K.hausZeigen) K.hausZeigen(z); if (id && fenster.PL_SEITE) fenster.PL_SEITE.oeffne(id, "was"); },
     ziel(z) { const f = handFenster(); return f && typeof f.ziel === "function" ? f.ziel(z) : false; },
   };

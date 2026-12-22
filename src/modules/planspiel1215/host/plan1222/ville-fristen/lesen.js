@@ -1,7 +1,7 @@
 // ============================================================
-//  VILLE-FRISTEN — LA LECTURE (rien n'est écrit) : ce que l'app tient déjà, plus trois registres que la ville ne lit pas.
+//  VILLE-FRISTEN — LA LECTURE (rien n'est écrit) : ce que l'app tient déjà, plus quatre registres que la ville ne lit pas.
 //   · semaines, absences, Stammdaten : la vue ouverte (hand/fenster.js), sinon la lecture de la ville (app._q.leitstand) et appStand ;
-//   · Fahrten + Fahrgemeinschaften, Unterkünfte + Verträge, Fuhrpark : les dépôts existants (portes de hand/porten.js).
+//   · Fahrten + Fahrgemeinschaften, Unterkünfte + Verträge, Fuhrpark, Aufgaben : les dépôts existants (portes de hand/porten.js).
 //  Un registre tombé ou interdit au profil = « nicht gelesen » (jamais une liste vide). Aucun motif d'absence, aucun montant ne sort d'ici.
 //  STAND = { jetzt, namen, annahmen, dienste, fahrten, haeuser, nachweise, fahrzeuge, gelesen:{plan,abwesenheit,fahrten,unterkunft,nachweise,fuhrpark}, gelesenAm }
 //   dienste[] = { id, weekTag, block, iso, baustelle, von, bis, posten:[{ tag, pi, person, maId, funktion, besetzt, fehlt, bestaetigt, stunden }] }
@@ -79,14 +79,15 @@ export function haeuserAus(unterkuenfte, vertraege, heute) {
 }
 
 const sicher = async (f) => { try { return (await f()) ?? null; } catch (e) { console.warn("[ville-fristen] nicht gelesen:", e && e.message); return null; } };
-/** Les trois registres lus une fois par relecture. */
+/** Les registres lus une fois par relecture. */
 export async function registerLesen(porten = echtePorten()) {
-  const [f, u, fp] = await Promise.all([
+  const [f, u, fp, todos] = await Promise.all([
     sicher(async () => { const p = await porten.fahrten(); const [a, b] = await Promise.all([sicher(() => p.fahrten.liste()), sicher(() => p.gemeinschaften.liste())]); return fahrtenAus(a, b); }),
     sicher(async () => { const [p, v] = await Promise.all([porten.unterkunft(), porten.vertraege ? porten.vertraege() : import("../../../../unterkunft/repository.js").then((m) => m.unterkunftVertragRepository)]); const [a, b] = await Promise.all([p.repo.liste(), sicher(() => v.liste())]); return { unterkuenfte: a, vertraege: b }; }),
     sicher(async () => { const s = await (await porten.fuhrpark()).uebersicht(); return s && Array.isArray(s.fahrzeuge) ? s.fahrzeuge : null; }),
+    sicher(async () => { const a = porten.wer(), s = await (await porten.koordination()).uebersicht({ drole: a.drole, akteur: a.name, schreibRechte: porten.rechte() }); return s && Array.isArray(s.todos) && !s.leseFehler ? s.todos.filter((t) => t && t.titel).map((t) => ({ id: t.id, titel: txt(t.titel), status: txt(t.status) || "offen", besitzerRolle: txt(t.besitzerRolle) })) : null; }),
   ]);
-  return { fahrten: f, unterkunft: u, fahrzeuge: fp, um: jetztMinute() };
+  return { todos, fahrten: f, unterkunft: u, fahrzeuge: fp, um: jetztMinute() };
 }
 export const darfNamen = (profil) => namenNachRecht(profil, { an: schalterAn }) ?? PLANSPIEL_PROFILE.includes(profil);
 
@@ -98,6 +99,6 @@ export function standBauen(app, register, { jetzt = jetztMinute(), annahmen, fen
   const dienste = weeks ? diensteAus(weeks, { jetzt, antraege }) : [], nachweise = weeks ? nachweiseAus(dienste, s.qualis) : null;
   const haeuser = r.unterkunft ? haeuserAus(r.unterkunft.unterkuenfte, r.unterkunft.vertraege, heute) : null;
   const fahrzeuge = Array.isArray(r.fahrzeuge) ? r.fahrzeuge.filter((x) => x && !x.geloescht && !x.deletedAt).map((x) => ({ id: x.id, name: [x.kennzeichen, x.name].map(txt).filter(Boolean).join(" · "), tuevBis: txt(x.tuevBis).slice(0, 10), maId: txt(x.mitarbeiterId) })) : null;
-  return { jetzt, annahmen, namen: darfNamen(app && (app._profil || app.profil)) === true, dienste, fahrten: r.fahrten || null, haeuser, nachweise, fahrzeuge, gelesenAm: r.um ?? null,
+  return { jetzt, annahmen, namen: darfNamen(app && (app._profil || app.profil)) === true, dienste, fahrten: r.fahrten || null, haeuser, nachweise, fahrzeuge, gelesenAm: r.um ?? null, todos: Array.isArray(r.todos) ? r.todos : null,
     gelesen: { plan: !!weeks, abwesenheit: !!antraege, fahrten: Array.isArray(r.fahrten), unterkunft: !!haeuser, nachweise: Array.isArray(nachweise), fuhrpark: !!fahrzeuge } };
 }
