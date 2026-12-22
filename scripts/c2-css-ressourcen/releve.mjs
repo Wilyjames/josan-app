@@ -54,6 +54,8 @@ await db.query("insert into public.app_config (key, value) values ('read_from', 
 console.error(`[read_from] ${Object.keys(neu).length} clés ; an : ${ANS.join(" ") || "—"} ; absentes : ${OHNE.join(" ") || "—"}`);
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+const AUDIT = process.argv.includes("--audit") ? fs.readFileSync(new URL("./audit.js", import.meta.url), "utf8") : null;
+const TABSEL = arg("tabsel", null);
 const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
 /** Dans la page : la racine de la page et ses blocs, dans l'ordre visuel. */
@@ -135,12 +137,30 @@ async function fall(drole, breite, tz) {
       e.dataset.c2Art = getComputedStyle(e).textTransform === "uppercase" && /[a-zäöüß]/.test(t) ? "css" : (/[A-ZÄÖÜ]{3}/.test(t) && !/[a-zäöüß]/.test(t) ? "text" : "");
       return !!e.dataset.c2Art; }).slice(0, 80).map((e) => ({ art: e.dataset.c2Art, tag: e.tagName.toLowerCase(), cls: String(e.className).slice(0, 50),
       anker: (e.closest("[data-anker]") || {}).getAttribute?.("data-anker") || "", t: [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim().slice(0, 40) })));
+    if (AUDIT) m.audit = await page.evaluate(AUDIT); if (arg("js")) m.js = await page.evaluate(fs.readFileSync(arg("js"), "utf8"));
     out[seite] = m;
+    if (TABSEL) {   // --tabsel ".zrg-tab" : chaque onglet intérieur, audit et capture
+      const n = await page.evaluate((s) => document.querySelectorAll(s).length, TABSEL);
+      for (let i = 0; i < n; i++) {
+        const name = await page.evaluate(([s, i]) => { const b = document.querySelectorAll(s)[i]; if (!b) return null; b.click(); return b.textContent.trim(); }, [TABSEL, i]);
+        if (name === null) continue;
+        await warten(2500); await ruhe(1500);
+        const mr = await page.evaluate(MESSEN); mr.fehler = fehler.splice(0); if (AUDIT) mr.audit = await page.evaluate(AUDIT); if (arg("js")) mr.js = await page.evaluate(fs.readFileSync(arg("js"), "utf8")); if (arg("probe")) mr.probe = await page.evaluate((sels) => sels.split("|").map((sel) => [...document.querySelectorAll(sel)].slice(0, 4).map((e) => { const c = getComputedStyle(e); const b = e.getBoundingClientRect();       return { sel, cls: String(e.className).slice(0, 60), x: Math.round(b.left), w: Math.round(b.width), pad: c.padding, mar: c.margin, fs: c.fontSize, fw: c.fontWeight, tt: c.textTransform, ls: c.letterSpacing, r: c.borderRadius, t: e.textContent.trim().slice(0, 30) }; })), arg("probe")); out[`${seite}~${name}`] = mr;
+        if (AUS) {
+          fs.mkdirSync(AUS, { recursive: true });
+          const voll = await page.evaluate(() => { const s = [...document.querySelectorAll("*")].filter((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0]; return s ? s.scrollHeight + 200 : document.documentElement.scrollHeight; });
+          await page.setViewportSize({ width: breite, height: Math.min(12000, Math.max(voll, 600)) }); await warten(400);
+          await page.screenshot({ path: path.join(AUS, `${seite.replace("/", "_")}-t${i}-${breite}.png`), fullPage: true, scale: "css" });
+          await page.setViewportSize({ width: breite, height: tel ? 844 : 900 }); await warten(200);
+        }
+        console.error(`[${drole} ${breite} /${seite} ~${name}] ${mr.fehler.length} err.`);
+      }
+    }
     if (AUS) {
       fs.mkdirSync(AUS, { recursive: true });
       const voll = await page.evaluate(() => { const s = [...document.querySelectorAll("*")].filter((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0]; return s ? s.scrollHeight + (innerHeight - s.clientHeight) : document.documentElement.scrollHeight; });
       await page.setViewportSize({ width: breite, height: Math.min(12000, Math.max(voll, 600)) }); await warten(400);
-      await page.screenshot({ path: path.join(AUS, `${seite}-${drole}-${breite}-${tz.replace("/", "_")}.png`), fullPage: true, scale: "css" });
+      await page.screenshot({ path: path.join(AUS, `${seite.replace("/", "_")}-${drole}-${breite}-${tz.replace("/", "_")}.png`), fullPage: true, scale: "css" });
       await page.setViewportSize({ width: breite, height: tel ? 844 : 900 }); await warten(200);
     }
     if (process.argv.includes("--reiter")) {

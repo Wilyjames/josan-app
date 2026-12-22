@@ -19,7 +19,7 @@
 import { aufenthaltNaechte, plusTage } from "../kern/zeit.js"; import { euroSatz } from "../../../lib/format.js";
 import { bettenListe, selbeKopf, deckt } from "../../unterkunft/logic.js";
 import { nennen, sichtbareTeam } from "./namen.js";
-import { datumDe } from "./teamZeitraum.js";
+import { datumDe } from "./teamZeitraum.js"; import { bettAbzugAn, koepfeEinmal, ueberbelegt } from "../ressourcen/bettAbzug1222.js";   // 7.8 : fix:v2_bett_doppelabzug_1222 (AUS : le compte d'hier)
 
 export const NACHT_TEXT = Object.freeze({
   NACHGEWIESEN: "nachgewiesen",
@@ -74,7 +74,7 @@ export function naechteJePerson(e = {}) {
     let frei = 0, ohneNamen = 0;
     for (const u of haeuser) {
       const l = am(u, n);
-      frei += Math.max(0, bettenListe(u).length - l.length);
+      frei += Math.max(0, bettenListe(u).length - (bettAbzugAn() ? koepfeEinmal(l).belegt : l.length));
       ohneNamen += l.filter((b) => !benannt(b)).length;
     }
     return { iso: n, freieBetten: frei, ohneNamen };
@@ -92,6 +92,7 @@ export function naechteJePerson(e = {}) {
       const bett = txt(b.bett);
       if (bett && am(u, n).some((x) => x !== b && benannt(x) && !selbeKopf(x, kopf) && gleich(x.bett, bett)))
         return { iso: n, stand: NACHT_TEXT.DOPPELT, warum: "Bett doppelt belegt" };
+      if (bettAbzugAn() && ueberbelegt(u, am(u, n)).zuViele.has(b)) return { iso: n, stand: NACHT_TEXT.DOPPELT, warum: "mehr Personen als Betten" };
       return { iso: n, stand: NACHT_TEXT.NACHGEWIESEN, bett: bett || NACHT_TEXT.BETT_NICHT_GELESEN };
     });
     const zahl = (s) => (gelesen ? zellen.filter((z) => z.stand === s).length : null);   // non lu : null, jamais 0

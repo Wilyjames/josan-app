@@ -38,10 +38,11 @@ function Fall({ e, onGehZu }) {
       ) : (
         <p className="zpl-leise" role="status">{r.grund === "zelle_unbekannt" || r.grund === "woche_unbekannt"
           ? tt("Die Schicht ist im Plan nicht mehr zu finden — bitte im Wochenplan prüfen.")
+          : r.grund === "wieder_besetzt" ? tt("Die Schicht ist wieder besetzt.")   /* fix:ersatz_schicht_ref_1222 : seul le serveur, clé AN, rend ce motif et `luecken` */
           : tt("Niemand ist frei, ohne eine andere Schicht zu verschieben.")}</p>
       )}
       <small className="zqa-fuss">
-        {[r.weitere ? `${r.weitere} ${tt("weitere frei")}` : "",
+        {[r.luecken > 1 ? `${r.luecken} ${tt("Plätze in dieser Schicht offen")}` : "", r.weitere ? `${r.weitere} ${tt("weitere frei")}` : "",
           ...AUS.filter(([k]) => aus[k] > 0).map(([k, t]) => `${aus[k]} ${tt(t)}`)].filter(Boolean).join(" · ")}
       </small>
       <ZpAktion data-geste="ersatz-im-plan" disabled={!onGehZu} onClick={() => onGehZu && onGehZu({ view: "plan", anker: null })}>{tt("Im Wochenplan einsetzen")}</ZpAktion>

@@ -28,6 +28,7 @@ html[data-theme="dark"] :is(.ps1215-tor,.psd-wurzel){${jetonsCss(NACHT)}}
 ${zustaende}`;
 
 export const BAUTEILE_CSS = `
+/* .psd-knopf et .psd-zeile sont doublés : la remise à zéro des boutons de la ville (.ps1215 .pl :where(button)) vaut deux classes */
 /* ---- fiche d'objet ---- */
 .psd-blatt{display:flex;flex-direction:column;min-width:0;max-height:100%;background:var(--psd-flaeche);color:var(--psd-text);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);box-shadow:var(--psd-schatten);font-family:var(--jf);font-size:var(--psd-t-text);line-height:1.5;overflow:hidden}
 .psd-blatt[data-eingebettet]{border:0;border-radius:0;box-shadow:none;background:transparent;max-height:none;overflow:visible}
@@ -54,34 +55,34 @@ export const BAUTEILE_CSS = `
 .psd-zahl[data-psd-zustand="ungelesen"] .psd-zahl-wert{font-size:var(--psd-t-titel);font-weight:500;letter-spacing:0;color:var(--psd-leise)}
 
 /* ---- boutons : un principal par panneau ---- */
-.psd-knopf{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--psd-a2);min-height:var(--psd-ziel);min-width:var(--psd-ziel);max-width:100%;padding:var(--psd-a2) var(--psd-a4);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:transparent;color:var(--psd-tinte);font:600 var(--psd-t-text)/1.25 var(--jf);text-align:center;text-decoration:none;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--psd-schnell) var(--psd-kurve),border-color var(--psd-schnell) var(--psd-kurve)}
-.psd-knopf[data-art="haupt"]{background:var(--psd-haupt);border-color:var(--psd-haupt);color:var(--psd-haupttx)}
-.psd-knopf[data-art="still"]{border-color:transparent;color:var(--psd-wahl);padding-inline:var(--psd-a2)}
-.psd-knopf[data-art="gefahr"]{border-color:var(--psd-blockiert);color:var(--psd-blockiert)}
-.psd-knopf[data-art="zeichen"]{padding:0;border-color:transparent;color:var(--psd-leise)}
-.psd-knopf:active{background:var(--psd-druck)}
-.psd-knopf[data-art="haupt"]:active{background:var(--psd-hauptdruck)}
-@media (hover:hover){.psd-knopf:hover{background:var(--psd-hoch)}.psd-knopf[data-art="haupt"]:hover{background:var(--psd-hauptdruck);border-color:var(--psd-hauptdruck)}.psd-knopf[data-art="gefahr"]:hover{background:var(--psd-blockiertfl)}}
-.psd-knopf:is(:disabled,[aria-disabled="true"]),.psd-knopf[aria-disabled="true"]:hover{background:var(--psd-hoch);border-color:var(--psd-linie);color:var(--psd-leise);cursor:not-allowed}
+.psd-knopf.psd-knopf{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--psd-a2);min-height:var(--psd-ziel);min-width:var(--psd-ziel);max-width:100%;padding:var(--psd-a2) var(--psd-a4);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:transparent;color:var(--psd-tinte);font:600 var(--psd-t-text)/1.25 var(--jf);text-align:center;text-decoration:none;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--psd-schnell) var(--psd-kurve),border-color var(--psd-schnell) var(--psd-kurve)}
+.psd-knopf.psd-knopf[data-art="haupt"]{background:var(--psd-haupt);border-color:var(--psd-haupt);color:var(--psd-haupttx)}
+.psd-knopf.psd-knopf[data-art="still"]{border-color:transparent;color:var(--psd-wahl);padding-inline:var(--psd-a2)}
+.psd-knopf.psd-knopf[data-art="gefahr"]{border-color:var(--psd-blockiert);color:var(--psd-blockiert)}
+.psd-knopf.psd-knopf[data-art="zeichen"]{padding:0;border-color:transparent;color:var(--psd-leise)}
+.psd-knopf.psd-knopf:active{background:var(--psd-druck)}
+.psd-knopf.psd-knopf[data-art="haupt"]:active{background:var(--psd-hauptdruck)}
+@media (hover:hover){.psd-knopf.psd-knopf:hover{background:var(--psd-hoch)}.psd-knopf.psd-knopf[data-art="haupt"]:hover{background:var(--psd-hauptdruck);border-color:var(--psd-hauptdruck)}.psd-knopf.psd-knopf[data-art="gefahr"]:hover{background:var(--psd-blockiertfl)}}
+.psd-knopf.psd-knopf:is(:disabled,[aria-disabled="true"]),.psd-knopf.psd-knopf[aria-disabled="true"]:hover{background:var(--psd-hoch);border-color:var(--psd-linie);color:var(--psd-leise);cursor:not-allowed}
 .psd-gesten{display:flex;flex-wrap:wrap;gap:var(--psd-a2)}
 
 /* ---- liste : des lignes et des filets, pas des cartes ---- */
 .psd-liste{list-style:none;margin:0;padding:0}
 .psd-liste>li+li{border-top:1px solid var(--psd-linie)}
-.psd-zeile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.125rem var(--psd-a3);width:100%;min-height:var(--psd-ziel);padding:var(--psd-a3) 0;border:0;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none}
-.psd-zeile>.psd-zeichen{margin-top:.375rem}
+.psd-zeile.psd-zeile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.125rem var(--psd-a3);width:100%;min-height:var(--psd-ziel);padding:var(--psd-a3) 0;border:0;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none}
+.psd-zeile.psd-zeile>.psd-zeichen{margin-top:.375rem}
 .psd-zeile-text{grid-column:2;min-width:0}
 .psd-zeile-name{display:block;font-weight:600;color:var(--psd-tinte);overflow-wrap:anywhere}
 .psd-zeile-neben{display:block;font-size:var(--psd-t-neben);color:var(--psd-leise);overflow-wrap:anywhere}
 .psd-zeile-wert{grid-column:3;color:var(--psd-tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
-:is(button,a).psd-zeile{cursor:pointer}
-@media (hover:hover){:is(button,a).psd-zeile:hover .psd-zeile-name{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}}
-.psd-zeile[aria-current="true"],.psd-zeile[aria-pressed="true"]{background:var(--psd-wahlfl);box-shadow:-.5rem 0 0 var(--psd-wahlfl),.5rem 0 0 var(--psd-wahlfl)}
+:is(button,a).psd-zeile.psd-zeile{cursor:pointer}
+@media (hover:hover){:is(button,a).psd-zeile.psd-zeile:hover .psd-zeile-name{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}}
+.psd-zeile.psd-zeile[aria-current="true"],.psd-zeile.psd-zeile[aria-pressed="true"]{background:var(--psd-wahlfl);box-shadow:-.5rem 0 0 var(--psd-wahlfl),.5rem 0 0 var(--psd-wahlfl)}
 
 /* ---- barre d'outils ; barre de mesure Ist / Soll ---- */
 .psd-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--psd-a1);min-width:0;padding:var(--psd-a1);background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);color:var(--psd-text);font-family:var(--jf)}
-.psd-leiste>.psd-knopf{border-color:transparent}
-.psd-leiste>.psd-knopf[aria-pressed="true"]{background:var(--psd-wahlfl);color:var(--psd-wahl)}
+.psd-leiste>.psd-knopf.psd-knopf{border-color:transparent}
+.psd-leiste>.psd-knopf.psd-knopf[aria-pressed="true"]{background:var(--psd-wahlfl);color:var(--psd-wahl)}
 .psd-balken{position:relative;height:.5rem;border-radius:var(--psd-r-klein);background:var(--psd-druck)}
 .psd-balken>i{position:absolute;inset:0 auto 0 0;width:calc(var(--ist,0)*100%);max-width:100%;border-radius:inherit;background:var(--psd-stunde)}
 .psd-balken>b{position:absolute;inset-block:-.1875rem;left:calc(var(--soll,1)*100% - .0625rem);width:.125rem;background:var(--psd-tinte)}
@@ -105,16 +106,16 @@ export const BAUTEILE_CSS = `
 :is(.psd-leer,.psd-fehler){padding:var(--psd-a4) 0;color:var(--psd-text)}
 :is(.psd-leer,.psd-fehler)>strong{display:block;color:var(--psd-tinte);font-size:var(--psd-t-text);font-weight:700}
 :is(.psd-leer,.psd-fehler)>p{margin:var(--psd-a1) 0 0;max-width:52ch}
-:is(.psd-leer,.psd-fehler)>.psd-knopf{margin-top:var(--psd-a3)}
+:is(.psd-leer,.psd-fehler)>.psd-knopf.psd-knopf{margin-top:var(--psd-a3)}
 .psd-fehler>strong{color:var(--psd-blockiert)}
 .psd-laden{display:flex;align-items:center;gap:var(--psd-a3);min-height:var(--psd-ziel);color:var(--psd-leise);font-size:var(--psd-t-text)}
 .psd-laden::before{content:"";flex:none;width:2.5rem;height:.125rem;border-radius:var(--psd-r-klein);background:linear-gradient(90deg,var(--psd-wahl) 0 40%,transparent 40%) 0 0/250% 100%,var(--psd-linie);animation:psd-laden 1.4s linear infinite}
 @keyframes psd-laden{from{background-position:100% 0,0 0}to{background-position:-67% 0,0 0}}
 
 /* ---- le clavier et le calme ---- */
-:is(.psd-knopf,.psd-zeile,.psd-reiter>[role="tab"],.psd-blatt-inhalt):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
-:is(.psd-zeile,.psd-reiter>[role="tab"]):focus-visible{outline-offset:-.125rem}
-@media (max-width:30rem){.psd-werte{grid-template-columns:minmax(0,1fr);gap:0}.psd-werte dd+dt{margin-top:var(--psd-a2)}.psd-blatt-fuss .psd-knopf[data-art="haupt"]{flex:1 1 100%}}
-@media (prefers-reduced-motion:reduce){.psd-knopf{transition:none}.psd-laden::before{animation:none}}
+:is(.psd-knopf.psd-knopf,.psd-zeile.psd-zeile,.psd-reiter>[role="tab"],.psd-blatt-inhalt):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
+:is(.psd-zeile.psd-zeile,.psd-reiter>[role="tab"]):focus-visible{outline-offset:-.125rem}
+@media (max-width:30rem){.psd-werte{grid-template-columns:minmax(0,1fr);gap:0}.psd-werte dd+dt{margin-top:var(--psd-a2)}.psd-blatt-fuss .psd-knopf.psd-knopf[data-art="haupt"]{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.psd-knopf.psd-knopf{transition:none}.psd-laden::before{animation:none}}
 @media (forced-colors:active){.psd-zeichen{background:CanvasText}.psd-balken>i{background:Highlight}}
 `;

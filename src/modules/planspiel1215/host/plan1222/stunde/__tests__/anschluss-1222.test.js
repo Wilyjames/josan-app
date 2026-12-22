@@ -1,0 +1,61 @@
+// PLAN 1222 · STUNDE — la mise à jour quand un fait arrive ; clé AUS : rien. Aucune base, aucun réseau.
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { stundeAnlegen, stundeAbonnieren, stundeAbbauen, faelleDesProfils, ALTER_MS } from "../anschluss.js";
+import { zustandSetzen } from "../../../../../zwillingZustand/zustand.js";
+const AN = () => true;
+const fakt = (id, extra = {}) => ({ id: `kompass:${id}`, quelle: "kompass", regel: "unterkunft_fehlt", titel: "x", daten: { ziel: "lage" }, ...extra });
+const bauen = vi.fn((e) => ({ faelle: e.faelle, daten: e.daten, zeitraum: e.zeitraum }));
+const neu = (extra = {}) => ({ _q: { leitstand: { n: 1 } }, _profil: "chefin", _heute: "2026-12-22", ...extra });
+let app = null, uhr = 0;
+const an = (a, malen = () => {}) => { app = a; return stundeAnlegen(a, { an: AN, bauen, malen, jetzt: () => new Date(uhr), lebt: () => true }); };
+afterEach(() => { if (app) stundeAbbauen(app); app = null; uhr = 0; zustandSetzen(null); bauen.mockClear(); });
+
+describe("clé AUS", () => {
+  it("rien n'est posé", () => { const a = neu(); const avant = Object.getOwnPropertyNames(a); expect(stundeAnlegen(a, { an: () => false, bauen })).toBe(a); expect(Object.getOwnPropertyNames(a)).toEqual(avant); expect(bauen).not.toHaveBeenCalled(); });
+});
+describe("clé AN", () => {
+  it("un état par lecture ; la file pas lue vaut null, jamais []", () => {
+    const a = an(neu()); const s = a.stunde;
+    expect(s.faelle).toBe(null); expect(a.stunde).toBe(s); expect(bauen).toHaveBeenCalledTimes(1);
+    expect(faelleDesProfils("chefin", { fakten: [], ich: ["chefin"], gelesenAm: "t" })).toEqual({ faelle: [], am: "t" });
+    expect(faelleDesProfils("qm", { fakten: [], ich: ["chefin"], gelesenAm: "t" }).faelle).toBe(null);
+  });
+  it("un cas arrive : l'état change aussitôt, les écouteurs et la ville le savent ; la même file relue : rien", () => {
+    const malen = vi.fn(), f = vi.fn(); const a = an(neu(), malen); void a.stunde; const stop = stundeAbonnieren(a, f);
+    zustandSetzen({ fakten: [fakt("a")], ich: ["chefin"], gelesenAm: "t1" });
+    expect(f).toHaveBeenCalledTimes(1); expect(f.mock.calls[0][0].faelle).toHaveLength(1); expect(malen).toHaveBeenCalledTimes(1);
+    zustandSetzen({ fakten: [fakt("a")], ich: ["chefin"], gelesenAm: "t2" });
+    expect(f).toHaveBeenCalledTimes(1); expect(malen).toHaveBeenCalledTimes(1);
+    stop(); zustandSetzen({ fakten: [], ich: ["chefin"], gelesenAm: "t3" });
+    expect(f).toHaveBeenCalledTimes(1); expect(a.stunde.faelle).toEqual([]);
+  });
+  it("le plan est relu (sonnette) : nouvel état ; une autre lecture relue : le même", async () => {
+    const f = vi.fn(); const a = an(neu()); const s = a.stunde; stundeAbonnieren(a, f);
+    a._q = { ...a._q, dossiers: [] }; await Promise.resolve(); expect(f).not.toHaveBeenCalled(); expect(a.stunde).toBe(s);
+    a._q = { ...a._q, leitstand: { n: 2 } }; await Promise.resolve(); await Promise.resolve();
+    expect(f).toHaveBeenCalledTimes(1); expect(f.mock.calls[0][0].daten).toEqual({ n: 2 });
+  });
+  it("appDaten écrit app.lesen puis app._q : la scène est prévenue APRÈS, avec les nouvelles heures", async () => {
+    const gesehen = []; const a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, lebt: () => true });
+    let l = { n: 1 }; Object.defineProperty(a, "lesen", { configurable: true, get: () => l, set: (v) => { l = v; queueMicrotask(() => gesehen.push(a.stunde.daten.n)); } });
+    void a.stunde; a.lesen = { n: 2 }; await Promise.resolve(); await Promise.resolve();   // appDaten : un import() attendu entre les deux
+    a._q = { ...a._q, leitstand: { n: 2 } }; await new Promise((ok) => setTimeout(ok, 0));
+    expect(gesehen[gesehen.length - 1]).toBe(2);
+  });
+  it("par le registre : k.stand EST cet état ; clé AUS : null", async () => {
+    const { standSammeln } = await import("../../register.js"); const teil = (await import("../teil.js")).default;
+    expect(standSammeln(neu(), [teil])).toBe(null);
+    const a = an(neu()); expect(standSammeln(a, [teil])).toEqual(a.stunde);
+  });
+  it("le Zeitregler, l'âge et la porte de la file", () => {
+    const a = an(neu()); const s = a.stunde;
+    a.zeit = { jetzt: false, wert: "w:-2" }; expect(a.stunde.zeitraum).toBe("w:-2"); a.zeit = { jetzt: true, wert: "woche" }; expect(a.stunde.zeitraum).toBe(null);
+    const t = a.stunde; uhr = ALTER_MS; expect(a.stunde).not.toBe(t); expect(s).not.toBe(t);
+    a.faelleLesen = () => [{ id: "k1", regel: "r" }]; expect(a.stunde.faelle).toEqual([{ id: "k1", regel: "r" }]);
+  });
+  it("la ville est quittée : tout est défait", () => {
+    const a = neu(); let da = true; app = a; stundeAnlegen(a, { an: AN, bauen, malen: () => {}, lebt: () => da }); void a.stunde; da = false;
+    zustandSetzen({ fakten: [fakt("b")], ich: ["chefin"] });
+    expect("stunde" in a).toBe(false); expect(a._q).toEqual({ leitstand: { n: 1 } });
+  });
+});

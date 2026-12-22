@@ -1,0 +1,172 @@
+// ============================================================
+//  C2-PS-INNEN-W1 · 22.12.2026 — LES PIÈCES des sept domaines (CONTRAT-INNEN-1222, précision du Chef 09:08Z : l'intérieur d'un vrai
+//  bâtiment ; « une pièce = une étape du travail », reliées par des couloirs de l'entrée à la sortie). Pur : ni lecture, ni dessin.
+//  La forme est celle des autres domaines 1222 (W3) :
+//   · achse.stufen[i] = { id, name, raum: { name, moebel, wort }, leer } dans l'ORDRE du travail ; `moebel` = la forme dessinée, `wort` = le
+//     meuble en allemand ; `leer` = la phrase d'une pièce vide, ou ce qui n'est pas lu ; null si la pièce est occupée ;
+//   · achse.gaenge = les couloirs { von, nach, art: weiter | direkt | zurueck, name? } ; eingang / ausgang = { domaene, name }, les bâtiments voisins ;
+//   · objekt.tuer = { nach, name, grund, wer } pour un objet BLOQUÉ : la porte fermée devant laquelle il est arrêté ; sinon null ;
+//   · inhalte = les Abläufe, signaux et gestes de l'intérieur d'aujourd'hui, chacun dans la pièce de son étape.
+// ============================================================
+import { txt, liste, istObj } from "../../_innen.js";
+
+const NG = "nicht gelesen";
+const KEINE_SCHICHT = "Keine Schicht steht hier: jede ist an einer anderen Tür.", KEINE_BAUSTELLE = "Keine Baustelle steht hier: jede ist an einer anderen Tür.", NIEMAND = "Niemand steht hier: alle sind an einer anderen Tür.";
+const R = (id, name, moebel, leer, quellen = []) => Object.freeze({ id, name, moebel, leer, quellen: Object.freeze(quellen) });
+
+/** Le chemin d'une Schicht : wochenplan, baustellen, baustelle, mitarbeiter. */
+export const SCHICHT_RAEUME = Object.freeze([
+  R("bedarf", "Bedarf", "Auftragstafel", KEINE_SCHICHT, ["weeks"]),
+  R("besetzung", "Besetzung", "Wochentafel", KEINE_SCHICHT, ["weeks", "sperren"]),
+  R("bestaetigung", "Bestätigung", "Telefontisch", KEINE_SCHICHT, ["weeks", "bestaetigungen"]),
+  R("vorbereitung", "Vorbereitung", "Materialregal", KEINE_SCHICHT, ["weeks"]),
+  R("bereit", "Bereit zur Abfahrt", "Schlüsselbrett", KEINE_SCHICHT, ["weeks"]),
+  R("einsatz", "Einsatz", "Einsatztafel", KEINE_SCHICHT, ["weeks", "durchfuehrung"]),
+  R("nachweis", "Nachweis", "Prüftisch", KEINE_SCHICHT, ["weeks", "lnStaende", "lnDigital"]),
+  R("ablage", "Ablage", "Aktenschrank", "Diese Woche ist noch nichts vollständig abgeschlossen.", ["weeks"]),
+]);
+const mitText = (T, extra = {}) => Object.freeze(T.map((r) => (extra[r.id] ? Object.freeze({ ...r, ...extra[r.id] }) : r)));
+const BAUSTELLEN_RAEUME = mitText(SCHICHT_RAEUME, { bedarf: { leer: KEINE_BAUSTELLE }, besetzung: { leer: KEINE_BAUSTELLE }, bestaetigung: { leer: KEINE_BAUSTELLE }, vorbereitung: { leer: KEINE_BAUSTELLE }, ablage: { leer: KEINE_BAUSTELLE }, bereit: { leer: KEINE_BAUSTELLE }, einsatz: { leer: KEINE_BAUSTELLE }, nachweis: { leer: KEINE_BAUSTELLE } });
+const BAUSTELLE_RAEUME = mitText(SCHICHT_RAEUME, { vorbereitung: { leer: "Kein Material, kein Bett und kein Fahrzeug ist eingetragen.", quellen: ["weeks", "unterkunft", "fahrzeuge"] }, nachweis: { leer: "Kein Nachweis und kein Tagesbericht ist offen.", quellen: ["weeks", "lnStaende", "lnDigital", "tagesberichte"] } });
+
+export const RAEUME = Object.freeze({
+  wochenplan: SCHICHT_RAEUME, baustellen: BAUSTELLEN_RAEUME, baustelle: BAUSTELLE_RAEUME,
+  berichte: Object.freeze([
+    R("kommt", "Noch nicht fällig", "Wartebank", "Kein Nachweis kommt noch in dieser Woche.", ["weeks"]),
+    R("frueher", "Rückstand", "Rückstandsregal", "Aus früheren Wochen ist nichts offen.", ["weeks", "lnStaende", "lnDigital"]),
+    R("tagesberichte", "Tagesberichte", "Schreibpult", "Kein Tagesbericht ist offen.", ["tbStand"]),
+    R("offen", "Nachweis einholen", "Posteingang", "Kein Nachweis ist einzuholen.", ["weeks", "lnStaende", "lnDigital"]),
+    R("pruefung", "LN-Management", "Prüftisch", "Kein Nachweis wartet auf die Prüfung.", ["weeks", "lnStaende"]),
+    R("korrektur", "Korrektur", "Rückgabefach", "Kein Nachweis ist zurückgegeben.", ["weeks", "lnStaende"]),
+    R("fertig", "Archiv", "Aktenschrank", "Diese Woche ist noch nichts vollständig abgeschlossen.", ["weeks"]),
+  ]),
+  mitarbeiter: Object.freeze([
+    R("abwesend", "Abwesend", "Garderobe", "Niemand ist die ganze Zeit ohne Schicht abwesend.", ["sperren", "mitarbeiter"]),
+    R("frei", "Wartet auf eine Schicht", "Wartebank", "Jede verfügbare Person hat eine Schicht.", ["weeks", "sperren", "mitarbeiter"]),
+    R("besetzung", "Einteilung", "Wochentafel", NIEMAND, ["weeks", "sperren"]),
+    R("bestaetigung", "Bestätigung", "Telefontisch", NIEMAND, ["weeks", "bestaetigungen"]),
+    R("bereit", "Einsatzbereit", "Schlüsselbrett", NIEMAND, ["weeks"]),
+    R("einsatz", "Heute im Einsatz", "Einsatztafel", NIEMAND, ["weeks"]),
+    R("nachweis", "Nachweis", "Abgabefach", NIEMAND, ["weeks", "lnStaende", "lnDigital"]),
+    R("ablage", "Woche erledigt", "Aktenschrank", NIEMAND, ["weeks"]),
+  ]),
+  mitarbeiterEine: Object.freeze([
+    R("anmeldung", "Anmeldung", "Postfach", "Kein Antrag und keine Nachricht in dieser Woche.", ["antraege", "nachrichten"]),
+    R("bedarf", "Schichtzeit", "Auftragstafel", KEINE_SCHICHT, ["weeks"]),
+    R("besetzung", "Einteilung", "Wochentafel", KEINE_SCHICHT, ["weeks", "sperren"]),
+    R("bestaetigung", "Bestätigung", "Telefontisch", KEINE_SCHICHT, ["weeks", "bestaetigungen"]),
+    R("vorbereitung", "Bett und Fahrt", "Schlafplatz und Fahrtafel", "Kein Bett und keine Fahrt ist eingetragen.", ["unterkunft", "fahrgemeinschaft"]),
+    R("bereit", "Bereit zur Abfahrt", "Schlüsselbrett", KEINE_SCHICHT, ["weeks"]),
+    R("einsatz", "Einsatz", "Einsatztafel", KEINE_SCHICHT, ["weeks", "durchfuehrung"]),
+    R("nachweis", "Nachweis und Beleg", "Abgabefach", "Kein Bericht, kein Beleg und kein Nachweis ist offen.", ["weeks", "lnStaende", "tagesberichte", "tankanfragen"]),
+    R("ablage", "Ablage", "Aktenschrank", "Diese Woche ist noch nichts vollständig abgeschlossen.", ["weeks"]),
+  ]),
+  sakra: Object.freeze([
+    R("ohne_sakra", "Sakra bestimmen", "Wochentafel", "Jede kommende Schicht hat einen Sakra.", ["weeks"]),
+    R("bereit", "Vor der Schicht", "Ausrüstungsschrank", "Keine kommende Schicht mit Sakra.", ["weeks"]),
+    R("heute", "Heute vor Ort", "Einsatztafel", "Heute führt kein Sakra eine Schicht.", ["weeks"]),
+    R("nachweis", "Nachweis einholen", "Schreibpult", "Kein Nachweis ist einzuholen.", ["weeks", "lnStaende", "lnDigital"]),
+    R("pruefung", "LN-Management", "Prüftisch", "Kein Nachweis wartet auf die Prüfung.", ["weeks", "lnStaende"]),
+    R("fertig", "Nachweis angenommen", "Aktenschrank", "Noch kein Nachweis dieser Woche ist angenommen.", ["weeks", "lnStaende", "lnDigital"]),
+  ]),
+  projekte: Object.freeze([
+    R("aufsetzen", "Projekt aufsetzen", "Zeichentisch", "Kein Projekt ist aufzusetzen, und keine Baustelle ist ohne Projekt.", ["projekte", "weeks"]),
+    R("ruht", "Ohne Schicht diese Woche", "Projektregal", "Kein laufendes Projekt ist diese Woche ohne Schicht.", ["projekte", "weeks"]),
+    R("laeuft", "Läuft diese Woche", "Projekttafel", "Kein Projekt hat diese Woche eine Schicht.", ["projekte", "weeks"]),
+    R("nt_vorbereiten", "Nachtrag vorbereiten", "Schreibtisch", "Kein Nachtrag ist vorzubereiten.", ["nachtraege"]),
+    R("nt_kunde", "Nachtrag beim Kunden", "Besprechungstisch", "Kein Nachtrag wartet auf den Kunden.", ["nachtraege"]),
+    R("nt_abrechnen", "Nachtrag abrechnen", "Rechnungstisch", "Kein genehmigter Nachtrag wartet auf die Abrechnung.", ["nachtraege"]),
+    R("fertig", "Abgeschlossen", "Aktenschrank", "Kein Projekt und kein Nachtrag ist in dieser Woche abgeschlossen.", ["projekte", "nachtraege"]),
+  ]),
+});
+
+const ORT = (domaene, name) => Object.freeze({ domaene, name });
+/** Les bâtiments voisins : d'où vient le travail, où il va. */
+const NACHBARN = Object.freeze({
+  wochenplan: [ORT("projekte", "Projekte"), ORT("berichte", "Berichte und LN-Management")], baustellen: [ORT("wochenplan", "Wochenplan"), ORT("berichte", "Berichte und LN-Management")],
+  baustelle: [ORT("wochenplan", "Wochenplan"), ORT("berichte", "Berichte und LN-Management")], berichte: [ORT("baustelle", "Baustellen"), ORT("finanzen", "Finanzen")],
+  mitarbeiter: [ORT("verwaltung", "Verwaltung"), ORT("wochenplan", "Wochenplan")], mitarbeiterEine: [ORT("wochenplan", "Wochenplan"), ORT("berichte", "Berichte und LN-Management")],
+  sakra: [ORT("wochenplan", "Wochenplan"), ORT("berichte", "Berichte und LN-Management")], projekte: [ORT("verwaltung", "Verwaltung"), ORT("finanzen", "Finanzen")],
+});
+const Z = (von, nach, name) => Object.freeze({ von, nach, art: "zurueck", name });
+/** Les renvois en arrière : de vrais retours du travail, pas des décorations. */
+const ZURUECK = Object.freeze({
+  wochenplan: [Z("bestaetigung", "besetzung", "Bei Ablehnung: Ersatz einteilen")], baustellen: [Z("bestaetigung", "besetzung", "Bei Ablehnung: Ersatz einteilen")], baustelle: [Z("bestaetigung", "besetzung", "Bei Ablehnung: Ersatz einteilen")],
+  berichte: [Z("korrektur", "pruefung", "Nach der Korrektur: erneut prüfen")], mitarbeiter: [Z("bestaetigung", "besetzung", "Bei Ablehnung: Ersatz einteilen")], mitarbeiterEine: [Z("bestaetigung", "besetzung", "Bei Ablehnung: Ersatz einteilen")],
+  sakra: [Z("pruefung", "nachweis", "Bei Ablehnung: Korrektur einholen")], projekte: [Z("nt_kunde", "nt_vorbereiten", "Bei Rückfragen: Nachtrag überarbeiten")],
+});
+
+/** La porte suivante quand ce n'est pas la pièce d'à côté : un Nachweis à venir va à « Nachweis einholen », un Tagesbericht droit au Archiv… */
+const TUER_NACH = Object.freeze({
+  berichte: { kommt: "offen", frueher: "fertig", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
+});
+
+/** Le mot du meuble → sa forme dessinée (le vocabulaire commun des domaines 1222 : schalter, schreibtisch, besprechung, tafel, regal, tresor,
+ *  postfach, pult ; en plus : bett). */
+export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "pult", Materialregal: "regal", Schlüsselbrett: "tafel", Einsatztafel: "tafel", Prüftisch: "schreibtisch", Aktenschrank: "regal", Wartebank: "schalter", Rückstandsregal: "regal", Schreibpult: "pult", Posteingang: "postfach", Rückgabefach: "postfach", Garderobe: "regal", Abgabefach: "postfach", Postfach: "postfach", "Schlafplatz und Fahrtafel": "bett", Zeichentisch: "schreibtisch", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "schreibtisch", Besprechungstisch: "besprechung", Rechnungstisch: "schreibtisch", Ausrüstungsschrank: "regal" });
+
+const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
+const SPAET = new Set(["durchgefuehrt", "nachweis"]);
+/** La condition qui arrête : la plus grave ; après la Schicht, ce qui vient après elle (Durchführung, Nachweis) passe d'abord. */
+export function haltepunkt(B, vorbei = false) {
+  const erste = (l, zs) => zs.map((z) => l.find((b) => b.zustand === z)).find(Boolean) || null;
+  return (vorbei ? erste(B.filter((b) => SPAET.has(b.id)), ["blockiert", "offen"]) : null) || erste(B, ["blockiert", "offen", "ohne"]);
+}
+/** La pièce d'une Schicht (ou d'une personne) d'après ses conditions. `lage` : { tot, vorbei, heute }. */
+export function raumNach(B, { tot = false, vorbei = false, heute = false } = {}) {
+  if (tot) return "ablage";
+  const h = haltepunkt(B, vorbei);
+  if (vorbei && B.some((b) => SPAET.has(b.id))) { const s = SPAET.has(h && h.id) ? h : B.find((b) => SPAET.has(b.id) && b.zustand !== "ok"); return s ? RAUM_VON[s.id] : "ablage"; }
+  return h ? RAUM_VON[h.id] || "bereit" : vorbei ? "ablage" : heute ? "einsatz" : "bereit";
+}
+
+const ABLAUF_RAUM = Object.freeze({
+  schicht: [[/unterkunft|material|kasten_ausstatten|detail_pflegen/, "vorbereitung"], [/tagesbericht|_ln_/, "nachweis"], [/bestaetig|versand|planen_und_senden|plan_umbau/, "bestaetigung"], [/stornieren|loeschen/, "ablage"], [/ersatz|tausch|konflikt|wochenplan_aufbauen|assistent/, "besetzung"], [/./, "bedarf"]],
+  berichte: [[/tagesbericht/, "tagesberichte"], [/pruefung/, "pruefung"], [/klaerung|eskalation/, "korrektur"], [/./, "offen"]],
+  projekte: [[/nachtrag_beantragen|nachtrag_einreichen|mehrleistung/, "nt_vorbereiten"], [/nachtrag_entscheiden/, "nt_kunde"], [/nachtrag_abrechnen/, "nt_abrechnen"], [/abschluss/, "fertig"], [/kontrolle|verbrauch|doku|checkliste/, "laeuft"], [/./, "aufsetzen"]],
+});
+const SIGNAL_RAUM = Object.freeze({
+  schicht: [[/^ln_|_ln$|bericht/, "nachweis"], [/bestaetig/, "bestaetigung"], [/planbar|verfueg/, "besetzung"], [/problem|pflicht/, "vorbereitung"], [/./, "bedarf"]],
+  berichte: [[/bericht/, "tagesberichte"], [/ruecklauf/, "pruefung"], [/abgelehnt|korrektur/, "korrektur"], [/./, "offen"]],
+  projekte: [[/rechnung/, "nt_abrechnen"], [/./, "laeuft"]],
+});
+const SATZ = { berichte: "berichte", projekte: "projekte" };
+const raumFuer = (tafel, plan, id, stufen) => { const r = (tafel[SATZ[plan] || "schicht"].find(([re]) => re.test(txt(id))) || [])[1]; return stufen.some((s) => s.id === r) ? r : stufen[0] && stufen[0].id; };
+export const raumFuerAblauf = (plan, id) => raumFuer(ABLAUF_RAUM, plan, id, RAEUME[plan]);
+export const raumFuerSignal = (plan, id) => raumFuer(SIGNAL_RAUM, plan, id, RAEUME[plan]);
+
+const zahlOderNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null), link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
+/** Les Abläufe, les signaux et les gestes de l'intérieur d'aujourd'hui, chacun dans UNE pièce : [{ id, art, name, stufe, stand, anzahl, links,
+ *  ziel, schritte? }]. `alt` absent ou refusé : rien. */
+function heutigeInhalte(plan, stufen, alt) {
+  if (!istObj(alt) || alt.verweigert === true) return [];
+  const aus = [], ort = new Map(), dazu = (art, id, name, stufe, mehr = {}) => aus.push({ id: `${art}:${id}`, art, name: txt(name), stufe, stand: null, anzahl: null, links: [], ziel: null, ...mehr });
+  if (plan !== "mitarbeiter" && plan !== "mitarbeiterEine") for (const a of liste(alt.ablaeufe)) {   // là, `ablaeufe` = les dossiers des personnes : des objets (vorgangObjekt)
+    if (!istObj(a) || !txt(a.name)) continue;
+    const s = raumFuer(ABLAUF_RAUM, plan, a.ablaufId, stufen);
+    dazu("ablauf", txt(a.ablaufId), a.name, s, { anzahl: zahlOderNull(a.laufend), schritte: liste(a.schritte).filter(istObj).map((x) => ({ nr: x.nr, name: txt(x.titel), offen: zahlOderNull(x.offen) })) });
+    for (const x of liste(a.schritte)) if (istObj(x) && !ort.has(txt(x.titel))) ort.set(txt(x.titel), s);
+  }
+  for (const g of liste(alt.signale)) if (istObj(g) && txt(g.code)) dazu("signal", txt(g.code), g.titel, raumFuer(SIGNAL_RAUM, plan, g.code, stufen), { anzahl: zahlOderNull(g.anzahl) });
+  for (const g of liste(alt.gesten)) if (istObj(g) && txt(g.titel)) dazu("geste", txt(g.gesteId), g.titel, ort.get(txt(g.titel)) || stufen[0].id, { ziel: link(g.link) });
+  return aus;
+}
+
+/** Le bâtiment d'un modèle : pièces dans l'ordre, couloirs, entrée, sortie, portes. `nur` = les pièces que le profil peut ouvrir. */
+export function gebaeude(M, { plan, alt = null, fehlt = new Set(), wort = (n) => n, nur = null } = {}) {
+  if (M.verweigert) return M;
+  const T = RAEUME[plan].filter((r) => !nur || nur.includes(r.id)), idx = new Map(T.map((r, i) => [r.id, i])), da = new Set(M.objekte.map((o) => o.stufe));
+  const stufen = T.map((r) => {
+    const blind = r.quellen.filter((n) => fehlt.has(n)).map(wort);
+    return { id: r.id, name: r.name, raum: { name: r.name, moebel: FORM[r.moebel], wort: r.moebel }, leer: da.has(r.id) ? null : blind.length ? `${[...new Set(blind)].join(", ")}: ${NG}.` : !M.objekte.length && M.leer ? M.leer : r.leer };
+  });
+  const inhalte = heutigeInhalte(plan, stufen, alt);
+  const zurueck = ZURUECK[plan].filter((z) => idx.has(z.von) && idx.has(z.nach)), [rein, raus] = NACHBARN[plan];
+  const objekte = M.objekte.map((o) => {
+    const i = idx.get(o.stufe), k = (TUER_NACH[plan] || {})[o.stufe], nach = k && idx.has(k) ? k : T[i + 1] ? T[i + 1].id : null;
+    return { ...o, tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${T[idx.get(nach)].name}` : `Ausgang zu ${raus.name}`, grund: o.grund, wer: o.verantwortlich || null } };
+  });
+  return { ...M, objekte, achse: { art: "fluss", stufen,
+    gaenge: [...T.slice(1).map((r, i) => ({ von: T[i].id, nach: r.id, art: "weiter" })), ...Object.entries(TUER_NACH[plan] || {}).filter(([von, nach]) => idx.has(von) && idx.has(nach) && idx.get(nach) > idx.get(von) + 1).map(([von, nach]) => ({ von, nach, art: "direkt" })), ...zurueck.map((z) => ({ ...z }))] },
+    eingang: { ...rein }, ausgang: { ...raus }, inhalte };
+}

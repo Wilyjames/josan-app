@@ -3,10 +3,42 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as D from "../index.js";
 import * as B from "../Bauteile.jsx";
+import { platzUnten, hoeheRem, raender, naechstes, stadtAnpassen } from "../anpassen.js";
+import { ALTBAU_CSS } from "../altbau.css.js";
 import { JETONS_CSS, BAUTEILE_CSS } from "../bauteile.css.js";
 
 const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+describe("Plan 1222 · anpassen", () => {
+  it("doigt : le lieu le plus proche à portée, le plus petit à égalité, sinon rien", () => {
+    const ziele = [{ id: "gross", l: 0, r: 100, o: 0, u: 100 }, { id: "klein", l: 40, r: 60, o: 40, u: 60 }, { id: "bau", l: 200, r: 209, o: 50, u: 65 }];
+    expect([[50, 50], [212, 70], [230, 60], [10, 10]].map(([x, y]) => naechstes({ x, y, ziele }))).toEqual(["klein", "bau", null, "gross"]);
+    expect(naechstes({ x: 1, y: 1 })).toBe(null);
+  });
+
+  it("bords : seul ce qui dépasse touche un bord ; sans mesure, aucun bord", () => {
+    const R = raender({ breite: 390, hoehe: 500 }), trifft = (l, o, r, u) => R.some((d) => Math.min(r, d.r) - Math.max(l, d.l) > 0 && Math.min(u, d.u) - Math.max(o, d.o) > 0);
+    expect([trifft(0, 0, 390, 500), trifft(100, 100, 180, 130), trifft(-5, 100, 60, 130), trifft(350, 100, 391, 130), trifft(100, -1, 180, 20), trifft(100, 490, 180, 501)]).toEqual([false, false, true, true, true, true]);
+    expect(raender({ breite: 0, hoehe: 500 })).toEqual([]);
+  });
+
+  const buehne = { top: 100, bottom: 700, height: 600 };
+  it("barre en bas : la mesure de la ville reste la même ; en haut : seule la fiche prend la place du bas", () => {
+    const e = { l: 0, r: 0, o: 60, u: 590 };
+    expect(platzUnten({ e, buehne, fragen: { top: 650 } })).toBe(e);
+    expect(platzUnten({ e, buehne, fragen: { top: 100 } })).toEqual({ l: 0, r: 0, o: 60, u: 8 });
+    expect(platzUnten({ e, buehne, fragen: { top: 100 }, unten: [null, { top: 400 }] }).u).toBe(308);
+    expect(platzUnten({ e, buehne: null, fragen: null })).toBe(e);
+  });
+  it("la hauteur suit la fenêtre, dans ses bornes, et ne devine rien", () => {
+    expect(hoeheRem({ fenster: 900, oben: 140 })).toBe(46.5);
+    expect(hoeheRem({ fenster: 844, oben: 128, unten: 58 })).toBe(40.13);
+    expect(hoeheRem({ fenster: 400, oben: 300 })).toBe(26); expect(hoeheRem({ fenster: 4000, oben: 0 })).toBe(76);
+    expect(hoeheRem({ fenster: NaN, oben: 0 })).toBe(null);
+  });
+  it("sans fenêtre : rien", () => { expect(stadtAnpassen(null)).toBe(undefined); });
+});
 
 describe("Plan 1222 · design", () => {
   const dokNeu = () => { const kinder = [{ id: "alt" }]; const weg = (k) => { const i = kinder.indexOf(k); if (i >= 0) kinder.splice(i, 1); };
@@ -34,12 +66,13 @@ describe("Plan 1222 · design", () => {
   });
 
   it("la feuille : pas de px sauf 1px, aucune taille sous 12, chaque jeton utilisé existe", () => {
-    const css = (JETONS_CSS + BAUTEILE_CSS).replace(/url\("[^"]*"\)/g, "");
+    const css = (JETONS_CSS + BAUTEILE_CSS + ALTBAU_CSS).replace(/url\("[^"]*"\)/g, "");
     expect((css.match(/(?<![\d.])[\d.]+px/g) || []).filter((p) => p !== "1px")).toEqual([]);
-    expect(css).not.toMatch(/--fs-(xs|xxs|3xs)/);
+    expect(css).not.toMatch(/var\(--fs-(xs|xxs|3xs)/);
     expect(css).not.toMatch(/text-transform:\s*uppercase/);
+    expect(ALTBAU_CSS.replace(/@(media|container)[^{]*\{/g, "").split("}").map((r) => r.split("{")[0].trim()).filter((x) => x && !/^(\/\*[\s\S]*?\*\/\s*)?(\.ps1215-tor|:is\(\.ps1215-tor)/.test(x))).toEqual([]);   // rien hors de la porte
     const da = new Set([...css.matchAll(/(--psd-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
-    expect([...new Set([...css.matchAll(/var\((--psd-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !da.has(v))).toEqual([]);
+    expect([...new Set([...css.matchAll(/var\((--psd-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !da.has(v) && v !== "--psd-stadt-h")   /* posée par anpassen.js, avec repli */).toEqual([]);
     expect(css).toMatch(/prefers-reduced-motion:reduce/);
   });
 
