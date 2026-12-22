@@ -20,7 +20,7 @@
 // ============================================================
 import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
 import { entfernen } from "../../resilienz/fragilitaet.js"; import { werMitVorbehalt, ersatzEchtAn } from "../../resilienz/ersatzEcht.js";   // ERSATZ-ECHT : sans `vorbehalt` (clé AUS), le nom seul, comme hier
-import { berlinTeile } from "../../kern/zeit.js";
+import { berlinTeile, berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
 import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
@@ -54,7 +54,7 @@ export function wocheLesen(stand, { heute = "", profil = null, selbst = null } =
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
   const l = lauf(stand, { heute });
   if (!l || !l.gelesen || !l.a || !l.a.eingabe) return { gelesen: false };
-  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst };
+  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, heute };
 }
 
 /** Les sources que la lecture n'a pas pu lire (« Schulungen », …) : dites, jamais remplies. */
@@ -110,11 +110,17 @@ export function doppelt(w) {
 
 const fehltText = (fehlend) => liste(fehlend).map((f) => `${Number.isInteger(f.anzahl) ? f.anzahl : 1} × ${funktionText(f.funktion)}`).join(", ");
 
+/** Maintenant, pour ce que l'on peut encore remplacer : l'heure réelle si `heute` est vraiment aujourd'hui, sinon le début de `heute`. */
+const jetztVon = (heute) => { const n = Math.floor(Date.now() / 60000); return !istIsoTag(heute) ? null : berlinTeile(n).tag === heute ? n : berlinMinuten(heute, "00:00"); };
+
 /** « Jemand fällt aus » : la personne retirée de la COPIE du plan réel ; → { zeilen, unberuehrt, nichtGelesen } ou null. */
-export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallFensterAn } = {}) {   // `rechnen` : le moteur (banc : un moteur témoin) ; `fenster` : la clé fix:szenarien_ausfall_fenster_1222
+export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallFensterAn, jetzt = undefined } = {}) {   // `rechnen` : le moteur (banc : un moteur témoin) ; `fenster` : la clé fix:szenarien_ausfall_fenster_1222
   if (!w || !w.gelesen || !schluessel) return null;
   const e = w.l.a.eingabe;
-  const bedarf = new Map(liste(e.bedarfe).map((b) => [b.engagementId, b]));
+  //  ERSATZ-ECHT : une Schicht finie n'est plus à remplacer ; elle occupe encore sa personne (repos), elle n'est plus un besoin
+  const echt = ersatzEchtAn() && fenster(), ab = !echt ? null : jetzt === undefined ? jetztVon(w.heute) : jetzt;
+  const bedarfe = ab == null ? e.bedarfe : liste(e.bedarfe).filter((b) => !(b && b.segment && b.segment.bis <= ab));
+  const bedarf = new Map(liste(bedarfe).map((b) => [b.engagementId, b]));
   const m = anzeigeVon(w);
   let r;
   try {
@@ -123,7 +129,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
     //  ungültig ») → « kann nicht rechnen » pour TOUTES les personnes. AN : seules les affectations d'un engagement lu partent au
     //  moteur — le résultat ne montrait déjà que celles-là (filtre `bedarf.has` plus bas). AUS : à l'octet d'hier.
     const zut = fenster() ? liste(e.zuteilungen).filter((x) => x && bedarf.has(x.engagementId)) : e.zuteilungen;
-    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut, ...(ersatzEchtAn() && fenster() ? { belegt: liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)) } : {}) }, { ohne: [schluessel] });
+    r = rechnen({ bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut, ...(echt ? { belegt: liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)) } : {}) }, { ohne: [schluessel] });
   } catch {
     //  Le moteur refuse de rendre un repli quand le plan réel contient déjà une double affectation (constat du banc :
     //  « Doppelbelegung im Ergebnis ») : on le DIT, avec les personnes concernées ; rien n'est calculé à sa place.
@@ -134,13 +140,17 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
   }
   const zeilen = liste(r.betroffen).filter((b) => bedarf.has(b.engagementId) && segInWoche(bedarf.get(b.engagementId).segment, w)).map((b) => {
     const s = bedarf.get(b.engagementId);
-    const neu = b.ersatz ? [...new Set(werMitVorbehalt(b.ersatz.neu, (id) => nameVon(m, id)))] : [];
+    const wer = (l) => [...new Set(werMitVorbehalt(l, (id) => nameVon(m, id)))].join(", ");
+    //  ERSATZ-ECHT : qui remplace QUI. Les places que la personne tenait d'abord ; un autre trou de la même Schicht est dit à part.
+    const rollen = [...new Set(liste(b.direkt).map((x) => String(x.rolle || "")))], rest = [...rollen], fuerSie = [], sonst = [];
+    if (b.ersatz) for (const z of b.ersatz.neu) { const i = echt ? rest.indexOf(String(z.rolle || "")) : 0; if (i < 0) sonst.push(z); else { if (echt) rest.splice(i, 1); fuerSie.push(z); } }
+    const neu = fuerSie, statt = echt && rollen.length ? ` statt ${nameVon(m, schluessel) === EINE_PERSON ? "der ausgefallenen Person" : nameVon(m, schluessel)} (${rollen.map(funktionText).join(", ")})` : "";
     return {
       wo: txt(s.baustelle) || "Baustelle ohne Namen", wann: mitJahr(s.segment), tag: tagVon(s.segment),
       zustand: b.verdikt ? b.verdikt.zustand : "nicht_moeglich", zustandText: zustandWort(b.verdikt && b.verdikt.zustand),
       stunden: b.stundenBetroffen,
-      ersatz: b.ersatz ? (neu.length ? `Ersatz möglich: ${neu.join(", ")}` : "Ersatz möglich, ohne neue Person") : null,
-      umbau: b.ersatz && liste(b.ersatz.umbau).length ? "Dafür müssten andere Schichten umgeplant werden." : null,
+      ersatz: b.ersatz ? (neu.length ? `Ersatz möglich: ${wer(neu)}${statt}` : "Ersatz möglich, ohne neue Person") : null,
+      umbau: sonst.length ? `Außerdem ist in dieser Schicht offen: ${[...new Set(sonst.map((z) => funktionText(z.rolle)))].join(", ")}. Möglich: ${wer(sonst)}.` : b.ersatz && liste(b.ersatz.umbau).length ? "Dafür müssten andere Schichten umgeplant werden." : null,
       fehlt: b.ersatz ? "" : fehltText(liste(b.offen).flatMap((o) => liste(o.fehlend))),
     };
   });

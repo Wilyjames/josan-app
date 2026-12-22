@@ -75,6 +75,19 @@ function nurMitNachweis(personen, halten) {
   });
 }
 
+/** Celui qui garde son poste n'est candidat pour AUCUN autre poste de la même Schicht (même s'il ne peut plus tenir le sien). */
+function nurSeinPosten(personen, halten) {
+  const je = new Map();
+  for (const z of halten) if (z && z.segment) je.set(z.ressourceId, [...(je.get(z.ressourceId) || []), z]);
+  if (!je.size) return personen;
+  return personen.map((r) => {
+    const l = je.get(r.id), e = r.eigenschaften || {};
+    if (!l || e.funktionen == null) return r;
+    const zu = (k) => l.filter((z) => !l.some((y) => y.engagementId === z.engagementId && String(y.rolle || "") === k)).map((z) => z.segment);
+    return { ...r, eigenschaften: { ...e, funktionen: Object.fromEntries(Object.entries(e.funktionen).map(([k, q]) => { const s = zu(k); return [k, s.length ? { ...q, gesperrt: [...liste(q && q.gesperrt), ...s] } : q]; })) } };
+  });
+}
+
 /** Les Doppelfunktionen perdues : [{ engagementId, rollen, name }] — seulement si le besoin compte bien les deux postes. */
 function doppelVon(verloren, erster) {
   const je = new Map();
@@ -106,7 +119,7 @@ export function zuteilungEcht(welt = {}, { engagements = null, geschuetzt = [], 
   const ids = (engagements ? liste(engagements) : [...je.keys()]).filter((x) => je.has(x));
   const weg = unbrauchbar(welt.ressourcen, ohne);
   const da = (z) => z && !weg.has(z.ressourceId);
-  const personen = liste(welt.ressourcen).filter((r) => r && r.typ === "person" && !weg.has(r.id));
+  const personen = nurSeinPosten(liste(welt.ressourcen).filter((r) => r && r.typ === "person" && !weg.has(r.id)), liste(halten).filter(da));
   const byId = new Map(personen.map((r) => [r.id, r]));
   const opt = { ids, geschuetzt: liste(geschuetzt), fest: liste(fest).filter(da), halten: liste(halten).filter(da), maxKnoten };
   const doppel = doppelVon(liste(verloren).filter((z) => ids.includes(z.engagementId)), erster);
