@@ -122,6 +122,8 @@
     }
     I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
     if (I.name) I.name = worte(I.name);
+    // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment ; clés AUS : A.villeModul absent → rien
+    if (I.name && typeof A.villeModul === "function") { const v = A.villeModul(id); if (v) I.zeilen.push([v.text, v.klasse]); }
     if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
   }
 

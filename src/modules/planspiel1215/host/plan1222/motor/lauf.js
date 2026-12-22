@@ -9,6 +9,7 @@
 // ============================================================
 import { MIN, TAG, STUNDE, NICHT_GELESEN, txt, obj, arr, ganz, zeitMs, zeitDe, uhrDe, dauerDe, mehrzahl, schutzWort, AKTION_WORT, PALIER_WORT,
   ablaufName, schrittName, istLohnAblauf, istAbwesenheit } from "./_form.js";
+import { STUFEN_WORT } from "./autonomie.js";
 
 export const TAKT_MIN = 15;              // le serveur passe tous les quarts d'heure (pg_cron « */15 »)
 export const UEBERFAELLIG_MIN = 60;      // au-delà : on ne promet plus de prochain passage
@@ -17,22 +18,23 @@ const SCHONUNG = "Schritt einer Abwesenheit";
 
 const naechsteViertelstunde = (ms) => Math.floor(ms / (TAKT_MIN * MIN)) * TAKT_MIN * MIN + TAKT_MIN * MIN;
 
-function netzTitel(a, q) {
+export function netzTitel(a, q) {
   const wohin = a.aktion === "erinnern" && PALIER_WORT[a.palier] ? ` (${PALIER_WORT[a.palier]})` : "";
   return `${AKTION_WORT[a.aktion] || "Aktion"}${wohin} · ${ablaufName(a.ablauf_id, q)}${ganz(a.nr) ? ` · Schritt ${a.nr}` : ""}`;
 }
-function auftragTitel(a, q) {
+export function auftragTitel(a, q) {
   if (istAbwesenheit(a.ablauf, a.schritt, a.geste)) return SCHONUNG;
   const s = schrittName(a.ablauf, a.schritt), n = txt(a.ablauf) ? ablaufName(a.ablauf, q) : null;
   return s && n && s !== n ? `${s} · ${n}` : s || n || "Auftrag des Zwillings";
 }
 const zeile = (o) => ({ id: o.id, von: o.von, titel: o.titel, ablauf: txt(o.ablauf) || null, stufe: ganz(o.stufe), zeit: o.zeit ?? null, zeitText: o.zeit == null ? NICHT_GELESEN : zeitDe(o.zeit), ...o.mehr });
 
+const stufeWort = (n) => (STUFEN_WORT[n] ? STUFEN_WORT[n].name : NICHT_GELESEN);
 /** Pourquoi un geste du Netz n'est pas parti ; null = rien ne l'a freiné. */
 export function bremse(a) {
   if (!obj(a) || a.simuliert === true) return null;
   if (txt(a.schutz) && (a.gewollt == null ? a.stufe < 3 : a.gewollt > a.stufe)) {
-    return { art: "schutz", wort: `Schutz: ${schutzWort(a.schutz)}`, text: `Schutz: ${schutzWort(a.schutz)}. Der Motor bleibt bei Stufe ${a.stufe}${ganz(a.gewollt) != null ? ` statt ${a.gewollt}` : ""}.` };
+    return { art: "schutz", wort: `Schutz: ${schutzWort(a.schutz)}`, text: `Schutz: ${schutzWort(a.schutz)}. Der Motor bleibt bei „${stufeWort(a.stufe)}“${ganz(a.gewollt) != null ? ` statt „${stufeWort(a.gewollt)}“` : ""}.` };
   }
   if (a.zustand === "kein_empfaenger") {
     return a.grund === "ohne_glocke" ? { art: "empfaenger", wort: "Glocke nicht zugestellt", text: "Die Glocke konnte nicht zugestellt werden. Der Motor versucht es wieder." }

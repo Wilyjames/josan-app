@@ -4,6 +4,7 @@
 //  liste (la plus importante d'abord) : [{ id, stellen: [{ lg, ax, ay }], formen: [{ w, h }], muss }]
 //    stellen : les places possibles autour du bâtiment, la préférée d'abord ; preis = son éloignement (0 = tout près) ; lg = le côté (o oben, u unten, l links, r rechts), v = décalée le long de ce côté (part de la largeur)
 //    formen  : les tailles possibles, la plus complète d'abord (la dernière : le signe seul)
+//    ab      : la première forme essayée (téléphone : les gares commencent par l'essentiel, chacune garde sa valeur)
 //    muss    : jamais retirée tant qu'une place existe, même sur un bâtiment voisin
 //  o : { schirm: { l, o, r, u }, hart: [boîtes interdites], weich: [{ id, n, l, o, r, u }] bâtiments à laisser voir (n = leur poids : une gare pèse plus), luft }
 //  → Map id → { stelle, form } ou null (aucune place : l'étiquette attend qu'on approche). Deux étiquettes ne se touchent jamais.
@@ -17,7 +18,7 @@
     const gesetzt = [], aus = new Map();
     for (const e of liste) {
       let wahl = null;
-      for (let f = 0; f < e.formen.length && !wahl; f += 1) {
+      for (let f = e.ab || 0; f < e.formen.length && !wahl; f += 1) {
         let best = null;
         for (let s = 0; s < e.stellen.length; s += 1) {
           const b = kasten(e.stellen[s], e.formen[f]);

@@ -56,9 +56,11 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 
 Branché par `host/pied1221/motorOrt.js` (registre `host/innenPied1221.js`, qui accepte désormais plusieurs pieds pour un lieu).
 - « Regler » (la tour) : canal d'alarme (Arbeitsunfall, Sicherheitsrisiko ; Geschäftsführung seule), dernier et prochain passage, Einspruch,
-  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements.
+  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements ; les neuf moteurs (nom simple, état lu, bouton vers leur
+  lieu actuel) ; l'Autopilot : fait, pourquoi, résultat, semaine par semaine, ce qu'il pourrait faire de plus (proposition ; Geld et Lohn jamais).
 - Sinne, Vorausschau, Vorschläge, Probe, Hände, Stimme, Gedächtnis : ce que l'organe fait maintenant, ses assistants, ses briques.
 - « Störungen » : canal d'alarme, perturbations et anticipation sur les 7 gares et les 8 conditions. Chaque gare et condition : les siennes.
+  « Ruhig » seulement si la file ET l'écran du lieu ont été lus en entier ; sinon ce qui manque est nommé.
 
 L'alarme (Geschäftsführung) apparaît aussi au-dessus de la ville dès l'ouverture (`motor/kopf.js`, appelé par le pied, `stadtOffen`) ; sans alarme, rien.
 
@@ -106,6 +108,8 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+- `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
+  rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
   Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 
@@ -121,3 +125,22 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. LECTURE SEULE : une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+## Design (c2/plan-design-1222)
+
+**Clé** : `read_from["planspiel:plan_konzept_1222"] = "an"` — **livrée AUS** (absente). UNE clé pour tous les morceaux de
+`src/modules/planspiel1215/host/plan1222/<morceau>/` (contrat : docs/plan-1217/compte2/CONTRAT-PLAN-1222.md, sur le bus).
+
+**Retour / Rückweg** : « aus » ou absente → aucun morceau ne se pose, la ville d'avant à l'octet. Retrait complet : supprimer
+`host/plan1222/` et le branchement de `host/spaet.js`.
+
+**Empfehlung** : an, quand tous les morceaux du contrat sont posés et contrôlés.
+
+## Morceaux
+- `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
+  aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
+
+## Einstellen (c2/plan-einstellen-1222)
+AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;
+der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
+Werte, Rechte und Speichern kommen aus plan1222/regler (nur die vorhandenen Funktionen der App). Vier Lesungen mehr, erst wenn jemand Einstellen öffnet. Was noch nicht gerechnet wird, heißt « Wirkung nicht berechenbar ». AUS : nichts geladen, nichts gesetzt.
+Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.

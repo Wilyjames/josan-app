@@ -28,7 +28,7 @@ describe("① le passage", () => {
   });
   it("freiné : regroupé, avec le garde-fou et sa raison ; le simulé n'y est pas", () => {
     const g = M().lauf.gebremst;
-    expect(g[0]).toMatchObject({ n: 2, art: "schutz", warum: "Schutz: geht zum Kunden. Der Motor bleibt bei Stufe 1 statt 3." });
+    expect(g[0]).toMatchObject({ n: 2, art: "schutz", warum: "Schutz: geht zum Kunden. Der Motor bleibt bei „Er meldet“ statt „Er fragt dich“." });
     expect(g.map((x) => x.art).sort()).toEqual(["empfaenger", "fehler", "schutz"]);
   });
   it("rien lu : null et nommé, jamais une liste vide", () => {
