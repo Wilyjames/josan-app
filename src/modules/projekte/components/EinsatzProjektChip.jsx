@@ -10,7 +10,8 @@ import { useWochenplanProjekte } from "../wochenplanProjekte.js";
 import { nachtragTerrainAn } from "../nachtragTerrain.js";   // M3 · NACHTRAG TERRAIN (08.12.2026) : « Mehrleistung melden » à côté de la pastille, sous projekte:nachtrag_terrain_1208 (AUS : le chemin d'hier, mot pour mot)
 import MehrleistungMelden from "./MehrleistungMelden.jsx";
 import { identitaetAn } from "../identitaet1222.js";   // V2 §5.4 (concept:v2_identitaet_1222) : l'origine d'une copie, le projet ambigu expliqué
-import { HerkunftKopie, ProjektUnklar } from "./Identitaet1222.jsx";
+import HerkunftKopie from "./HerkunftKopie.jsx";
+import ProjektUnklar from "./ProjektUnklar.jsx";
 
 export default function EinsatzProjektChip(props) {
   const D = props.block && props.block.days && props.block.days[props.d];

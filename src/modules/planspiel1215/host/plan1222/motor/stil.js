@@ -30,7 +30,7 @@ export const MOTOR_CSS = `
 .ps-motor .pm-stufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.375rem;margin:.5rem 0}
 .ps-motor .pm-stufen button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem;align-items:center}.ps-motor .pm-stufen i{font-style:normal;opacity:.75}
 .ps-motor .pm-suche{display:grid;gap:.25rem;margin:.5rem 0;color:var(--tx-body,#B9CEDC)}
-.ps-motor .pm-suche input{font:inherit;font-size:1rem;color:#F2F7FA;background:#08121B;border:1px solid #3A5A72;border-radius:.5rem;padding:.5rem .75rem;min-height:2.75rem;width:100%;box-sizing:border-box}
+.ps-motor .pm-suche input{font:inherit;font-size:var(--fs-lg,1rem);color:#F2F7FA;background:#08121B;border:1px solid #3A5A72;border-radius:.5rem;padding:.5rem .75rem;min-height:2.75rem;width:100%;box-sizing:border-box}
 .ps-motor .pm-organe{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}
 .ps-motor .pm-organe button{width:100%;height:100%;display:grid;align-content:start;gap:.25rem}.ps-motor .pm-organe button[data-aktiv]{border-color:#59D6A2}
 .ps-motor .pm-organe small{font-size:inherit;opacity:.8}

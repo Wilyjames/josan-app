@@ -514,9 +514,20 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       const punkt = readFileSync(join(RACINE, "modules", "v2", "ansicht", "quellenUnten1221Punkt.js"), "utf8");
       expect(punkt, "quellenUnten1221Punkt.js : AUS → l'élément tel quel, aucun portail").toContain("export const quellenUnten = (el) => (quellenUntenAn() ? createElement(QuellenUnten, { band: el }) : el);");
     }
+    //  22.12.2026 · C2-PLAN-1222 (f5ad9e857c0, clé planspiel:plan_konzept_1222, AUS : le dossier plan1222 n'est pas chargé ; fiche
+    //  docs/schalter/planspiel-plan-konzept-1222.md). `modules/planspiel1215/host/plan1222/bild/Plaetze.jsx` : la fiche à droite de la
+    //  ville appartient au script de la ville (hors React) ; le morceau React du lieu choisi y entre par un portail, dans un <div>
+    //  posé au-dessus de son contenu, qui reste. Pas un voile, PAS le corps. Rien de choisi ou pas de fiche : aucun portail.
+    {
+      const pz = readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "bild", "Plaetze.jsx"), "utf8");
+      expect((pz.match(/createPortal\(/g) || []).length, "Plaetze.jsx : un seul appel").toBe(1);
+      expect(pz, "Plaetze.jsx : le portail vise la fiche de la ville, seulement si un lieu est choisi").toContain('{ficheDiv && wahl ? createPortal(<Platz name="fiche" k={k} teile={teile} />, ficheDiv) : null}');
+      expect(pz, "Plaetze.jsx : jamais le corps").not.toMatch(/document\.body/);
+      expect(pz, "Plaetze.jsx : et il dit pourquoi").toContain("dans la fiche à droite, au-dessus de son contenu (qui reste)");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

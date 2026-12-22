@@ -11,7 +11,7 @@
 // ============================================================
 import { minutenEinmal, dauer, ueberlappt, stundenText, verdikt, GRUND, schlechtester } from "../kern/index.js";
 import { DOMAENE, liste, unbrauchbar, gemeinsameAbhaengigkeit, engagementsVon, hauptSegment, ungelesen } from "./modell.js";
-import { besteZuteilung, postenVon } from "./ersatz.js"; import { ersatzEchtAn, istEchteWelt } from "./ersatzEcht.js";   // ERSATZ-ECHT (fix:ersatz_echte_personen_1222)
+import { besteZuteilung, postenVon } from "./ersatz.js"; import { ersatzEchtAn, istEchteWelt } from "./ersatzEcht.js"; import { arbzgArbeitsMinuten } from "../../../lib/pauseRegel.js";   // ERSATZ-ECHT (fix:ersatz_echte_personen_1222)
 import { zuteilungKonflikte, berlinTeile } from "../kern/index.js"; import { fragilitaetDoppelAn } from "./doppelSchalter.js";   // FRAGILITAET-DOPPEL (c3, fix:fragilitaet_doppel_1219)
 
 const WT_DOPPEL = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];   // FRAGILITAET-DOPPEL
@@ -34,7 +34,8 @@ export function bestehendeDoppelbelegung(welt = {}, zuteilungen = []) {
 /** Heures distinctes d'un engagement : l'union des segments de ses postes, poste par poste (deux personnes = deux contributions). */
 function engagementMinuten(welt, engagementId) {
   const p = postenVon(welt, [engagementId]).filter((x) => !["bett"].includes(x.funktion));
-  return p.reduce((s, x) => s + dauer(x.segment), 0);
+  const echt = ersatzEchtAn() && istEchteWelt(welt);   // ERSATZ-ECHT : sur la semaine réelle, les heures de la chaîne (Pause déduite : 8 h = 7,5)
+  return p.reduce((s, x) => s + (echt ? arbzgArbeitsMinuten(dauer(x.segment)) : dauer(x.segment)), 0);
 }
 
 /**
