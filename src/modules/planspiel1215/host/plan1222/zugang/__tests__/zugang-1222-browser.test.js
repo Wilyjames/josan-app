@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../../.."), KEY = "planspiel:plan_konzept_1222", Z = "planspiel:zugang_1222";
+const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../../.."), KEY = "planspiel:plan_konzept_1222", Z = "planspiel:zugang_1222", MODI = "planspiel:ville_modi_1222";
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: DEPOT, configFile: path.join(DEPOT, "vite.config.js"), logLevel: "silent", server: { port: 0, host: "127.0.0.1", hmr: false } });
@@ -31,9 +31,11 @@ const leiste = (p) => p.evaluate(() => { const n = document.querySelector(".ps12
 describe("accès à la ville", () => {
   for (const [breite, gross] of [[320, false], [390, false], [768, false], [1440, false], [1440, true]]) {
     it(`① ${breite}${gross ? " à 200 %" : ""} : barre entière, panneau refermable`, async () => {
-      const { p, zu } = await stadt(breite, [KEY, Z], gross);
+      const { p, zu } = await stadt(breite, [KEY, Z, MODI], gross);
       await zumachen(p);
       expect(await leiste(p)).toEqual([]);
+      await p.waitForSelector(".ps1215 .vm-leiste", { timeout: 60000 }); await p.waitForTimeout(1000);
+      expect(await p.evaluate(() => [...document.querySelectorAll(".ps1215 .vm-leiste button")].filter((b) => { const q = b.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !b.contains(t); }).map((b) => b.textContent.trim()))).toEqual([]);
       await zu();
     }, 240000);
   }

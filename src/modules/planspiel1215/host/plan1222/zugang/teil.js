@@ -10,6 +10,10 @@ export const ZUGANG_SCHALTER = "planspiel:zugang_1222";
 export const ZUGANG_ID = "ps1215-plan1222-zugang";
 const U = "html:root body .ps1215-tor";
 export const ZUGANG_CSS = [
+  // la barre des modes (ville-modi, K12) : sa propre ligne, entière ; dès 64 rem à droite de « Seit deinem letzten Blick »
+  `html:root body .ps1215 .pl-kopf>.vm-leiste{grid-column:1/-1!important;width:100%}`,
+  `html:root body .ps1215 .pl-kopf .vm-modi{flex-wrap:wrap;overflow:visible}`,
+  `@media (min-width:64rem){html:root body .ps1215 .pl-kopf>.vm-leiste{grid-row:2!important;grid-column:2/-1!important}}`,
   `${U} .pl-seite:not([hidden]){z-index:9}`,
   `@media (max-width:22rem){${U} .pl-fragen button{flex:1 1 auto!important;min-width:0!important;padding-inline:0!important}`,
   `${U} .pl-fragen button .kurz{font-size:0.71875rem!important;letter-spacing:0}`,
