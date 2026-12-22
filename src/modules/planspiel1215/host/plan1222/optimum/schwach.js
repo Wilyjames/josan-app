@@ -9,7 +9,7 @@
 //    punkte: [{ art: "person"|"fahrzeug"|"haus", id, schichten, minutenBetroffen, minutenVerloren, minutenBedingt, einzelpunkt, knapp,
 //               baustellen: [nom], engagementIds, funktionen, grund, text }],     les fragiles seulement, la perte la plus lourde d'abord
 //               + minutenGedeckt (ce qui tient encore, avec le meilleur remplacement), ersatz: [{ art: "person"|"fahrzeug"|"haus", id, funktion?,
-//                 gueltigBis (minute | null : « noch nicht geprüft »), engagementId }], letzteAbfahrt (minute : après, des heures se perdent) | null,
+//                 gueltig (true : le titre vaut pendant toute la Schicht ; null : à prüfen — sa vraie date : l'appelant, dans le registre), engagementId }], letzteAbfahrt (minute : après, des heures se perdent) | null,
 //                 fahrtNichtGelesen, rueckfall: { minutenVerloren, begrenzt, text } | null      si ce remplaçant tombe aussi (seulement s'il y en a un)
 //    gedeckt: [mêmes champs],                                                      les Ausfälle qu'un vrai remplaçant couvre entièrement
 //    baustellen: [{ baustelle, punkte, minuten }],                                 pour la carte
@@ -44,12 +44,12 @@ function ersatzVon(neu, wahl, leute) {
     for (const x of w.besetzung.filter((y) => y.neu)) {
       const r = leute.get(x.personId), q = r && r.eigenschaften && r.eigenschaften.funktionen && r.eigenschaften.funktionen[x.funktion];
       const g = liste(q && q.gueltig).filter((t) => istSegment(t) && t.von <= w.segment.von && t.bis >= w.segment.bis);
-      dazu({ art: "person", id: x.personId, funktion: x.funktion, gueltigBis: g.length ? Math.max(...g.map((t) => t.bis)) : null, engagementId: w.engagementId });
-      if (x.unterkunft && x.unterkunft.art === "frei" && x.unterkunft.hausId) dazu({ art: "haus", id: x.unterkunft.hausId, gueltigBis: null, engagementId: w.engagementId });
+      dazu({ art: "person", id: x.personId, funktion: x.funktion, gueltig: g.length ? true : null, engagementId: w.engagementId });
+      if (x.unterkunft && x.unterkunft.art === "frei" && x.unterkunft.hausId) dazu({ art: "haus", id: x.unterkunft.hausId, gueltig: null, engagementId: w.engagementId });
       const m = x.fahrt && x.fahrt.minuten;
       if (m == null) ungelesen = true; else abfahrt = Math.min(abfahrt == null ? Infinity : abfahrt, w.segment.von - m);
     }
-    if (w.fahrzeug && w.fahrzeug.fahrzeugId && ["neu", "uebergabe"].includes(w.fahrzeug.art)) dazu({ art: "fahrzeug", id: w.fahrzeug.fahrzeugId, gueltigBis: null, engagementId: w.engagementId });
+    if (w.fahrzeug && w.fahrzeug.fahrzeugId && ["neu", "uebergabe"].includes(w.fahrzeug.art)) dazu({ art: "fahrzeug", id: w.fahrzeug.fahrzeugId, gueltig: null, engagementId: w.engagementId });
   }
   return { ersatz, letzteAbfahrt: abfahrt, fahrtNichtGelesen: ungelesen };
 }
@@ -89,7 +89,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
         const nimm = (a) => wieder.filter((y) => y.art === a).map((y) => ({ id: y.id, ...f }));
         const K2 = besteKombination(welt, { ohnePersonen: [...liste(x.stoerung.ohnePersonen), ...nimm("person")], ohneFahrzeuge: [...liste(x.stoerung.ohneFahrzeuge), ...nimm("fahrzeug")], ohneHaeuser: [...liste(x.stoerung.ohneHaeuser), ...nimm("haus").map((y) => y.id)] }, { ...P, umfang: "betroffen", anzahl: 1, grenzeKnoten: Math.min(RUECKFALL_KNOTEN, Number.isFinite(P.grenzeKnoten) ? P.grenzeKnoten : Infinity) }), knapp2 = !K2.suche.vollstaendig;
         const v2 = bilanz(K2, K2.betroffen.filter((b) => neu.some((y) => y.engagementId === b.engagementId)), x.art).verloren;
-        mehr.rueckfall = { minutenVerloren: v2, begrenzt: knapp2, text: v2 > verloren ? `Fällt auch der Ersatz aus, gehen ${knapp2 ? "höchstens " : ""}${stundenText(v2)} verloren.` : "Auch dafür gibt es einen zweiten Ersatz." };
+        mehr.rueckfall = { minutenVerloren: v2, begrenzt: knapp2, text: v2 > verloren ? `Fällt auch der Ersatz aus, gehen ${knapp2 ? "höchstens " : ""}${stundenText(v2)} verloren.` : verloren ? "Fällt auch der Ersatz aus, geht nicht mehr verloren." : "Auch dafür gibt es einen zweiten Ersatz." };
       }
       if (!verloren && !knapp) gedeckt.push({ art: x.art, id: x.id, schichten: neu.length, minutenBetroffen, minutenVerloren: 0, minutenBedingt: bedingt, einzelpunkt: false, knapp: false,
         baustellen: [...new Set(neu.map((b) => txt(b.baustelle)).filter(Boolean))].sort(cmp), engagementIds: neu.map((b) => b.engagementId), funktionen: [...new Set(neu.flatMap((b) => b.offen.map((y) => y.funktion)))].sort(cmp), grund: null,

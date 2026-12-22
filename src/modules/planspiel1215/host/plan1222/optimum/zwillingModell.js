@@ -11,12 +11,14 @@ import { weltLesen, montagDes, scheinVon, mitWochen } from "../simkern/lesen.js"
 import { berlinMinuten, plusTage, tagVon, ueberlappt, stundenText } from "../../../../v2/kern/zeit.js";
 import { funktionName } from "../simkern/ereignisse.js";
 import { heuteRot } from "./heute.js";
+import { ortSichtbar } from "../simkern/wochenbild.js";
 import { besteKombination } from "./kombination.js";
 import { wasMuessteSein } from "./umkehren.js";
 import { schwachstellenLauf } from "./schwach.js";
 import { wochenStatusOhnePaie } from "../../../../../lib/schichtKern.js";
 import { wocheEntpacken } from "../../../../v2/ziel/lesen/wocheEntpacken.js";
 import { liste, txt } from "./weltStoerung.js";
+import { RICHTER_OHNE_LOHN as richter } from "../../../../v2/anschluss/juges/richter.js";
 
 /** La semaine de `heute` : { gelesen, grund } | { gelesen, welt, opt (heure, trajets, permis), bis, namen }. */
 export function wocheHolen(eingang) {
@@ -69,13 +71,20 @@ export function vorschlagen(eingang, { zusagen = null, grenzeKnoten = undefined 
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
   const Z = zusagenLesen(eingang, w, zusagen), r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt), { umfang: "alle", beweglich: Z.beweglich, grenzeKnoten });
   if (!r.gelesen) return r;
-  const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
+  // une Schicht déjà finie n'est plus à pourvoir : le même compte que « Geht die ganze Woche auf? » (simkern/firma.js)
+  const nochOffen = (woche) => liste(woche).filter((s) => s.segment.bis > w.jetzt).reduce((n, s) => n + s.minutenOffen, 0);
+  const o = r.optionen[0], offen = nochOffen(r.woche), rest = o ? nochOffen(o.woche) : offen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison
   const optionen = r.optionen.map((x) => ({ ...x, warum: x.warum.filter((t) => !/^(davon )?[\d.,]+ Std\./.test(t)) }));
-  return { ...r, nichtGelesen: Z.gelesen ? r.nichtGelesen : [...new Set([...r.nichtGelesen, "Bestätigungen"])].sort(), optionen, grenze: grenzeText(r.suche), ueberblick: !offen ? "Diese Woche ist jede Stunde besetzt. Nichts zu tun." : o ? `${stundenText(offen)} sind offen. Der beste Weg rettet ${o.stunden.gerettet}, ${o.minutenOffen ? `${o.stunden.offen} bleiben offen` : "nichts bleibt offen"}.`
+  return { ...r, nichtGelesen: Z.gelesen ? r.nichtGelesen : [...new Set([...r.nichtGelesen, "Bestätigungen"])].sort(), optionen, grenze: grenzeText(r.suche), ueberblick: !offen ? "Diese Woche ist jede Stunde besetzt. Nichts zu tun." : o ? `${stundenText(offen)} sind offen. Der beste Weg rettet ${o.stunden.gerettet}, ${rest ? `${stundenText(rest)} bleiben offen` : "nichts bleibt offen"}.`
     : `${stundenText(offen)} sind offen. ${r.ohneOption ? r.ohneOption.text : "Bisher keine Lösung."}` };
 }
 
+/** Ce lecteur voit-il toutes les Baustellen de la semaine ? Ces calculs valent pour toute la firme : sinon, rien n'est montré. */
+export function allesSichtbar(eingang, leser, da = ortSichtbar(leser)) {
+  const w = wocheHolen(eingang); if (!w.gelesen) return true;   // pas lu : c'est dit par chaque partie
+  return liste(w.welt.engagements).every((e) => da(e.baustelle));
+}
 export function heuteLesen(eingang, mehr = {}) {
   const w = wocheHolen(eingang);
   return w.gelesen ? { gelesen: true, grund: null, ...heuteRot(w.welt, { ...w.opt, funktionText: funktionName, ...mehr }) } : { gelesen: false, grund: w.grund, punkte: [] };
@@ -132,11 +141,19 @@ export function schwachLauf(eingang) {
   const w = wocheHolen(eingang);
   return w.gelesen && w.jetzt < w.bis ? { lauf: schwachstellenLauf(w.welt, { ...w.opt, bis: w.bis }), welt: w.welt, grund: null } : { lauf: null, welt: null, grund: w.grund || "Die Woche ist zu Ende." };
 }
+/** Le dernier jour où le titre de cette fonction vaut, d'après le registre lu et le juge de l'app : « AAAA-MM-JJ » | "ohne" (pas de fin) | null (rien de sûr). */
+export function nachweisBis(stand, personId, funktion) {
+  const Q = stand && stand.qualis, ma = liste(stand && stand.sd && stand.sd.mitarbeiter).find((m) => m && String(m.id) === String(personId));
+  if (!Array.isArray(Q) || !ma) return null;
+  const am = (iso) => { const [y, m, d] = iso.split("-").map(Number); return richter.qualifikationFuer(Q, ma.name, funktion, new Date(y, m - 1, d, 12), String(ma.id)); };
+  if (am("2099-12-31") === "ja") return "ohne";
+  return [...new Set(Q.map((q) => txt(q && q.ablauf).slice(0, 10)).filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(t)))].sort().reverse().find((t) => am(t) === "ja") || null;
+}
 /** Un remplaçant en mots : son nom, sa fonction, la fin de son Nachweis ; une date absente se dit. */
-export function ersatzText(x, welt, personName) {
+export function ersatzText(x, welt, personName, stand = null) {
   const n = punktName(x, welt, personName); if (x.art !== "person") return n;
-  const t = x.gueltigBis == null ? "" : tagVon(x.gueltigBis - 1);
-  return `${n} (${funktionName(x.funktion)}, ${!t ? "Nachweis noch zu prüfen" : t > "2099" ? "Nachweis ohne Ablaufdatum" : `Nachweis gültig bis ${t.split("-").reverse().join(".")}`})`;
+  const t = x.gueltig ? nachweisBis(stand, x.id, x.funktion) : null;
+  return `${n} (${funktionName(x.funktion)}, ${!x.gueltig ? "Nachweis noch zu prüfen" : !t ? "Nachweis für diese Schicht gültig" : t === "ohne" ? "Nachweis ohne Ablaufdatum" : `Nachweis gültig bis ${t.split("-").reverse().join(".")}`})`;
 }
 /** Le nom d'un point : véhicule et maison par l'app ; la personne par la règle des noms de l'écran (`personName`). */
 export function punktName(p, welt, personName = () => "") {

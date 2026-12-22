@@ -216,6 +216,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
           return <button key={f.id} type="button" className="we-frage" data-we-frage={f.id} aria-pressed={frage === f.id} onClick={() => setFrage(frage === f.id ? null : f.id)}><b>{f.frage}</b><span>{f.kurz}</span>{n ? <i aria-label={`${n} gewählt`}>{n}</i> : null}</button>; })}
       </div>
       {F ? <div className="we-wahl" data-we-wahl={F.id}><h4>{F.wahl}</h4>{F.id === "auftrag" ? <Auftrag key={schluessel(E)} b={b} mehr={mehr} schalten={(e) => setE(M.umschalten(E, e))} /> : <Wahl key={F.id} b={b} frage={F} ereignisse={E} schalten={(e) => setE(M.umschalten(E, e))} />}</div> : null}
+      {mehr && !E.length && !F ? <Suspense fallback={null}><PlanFragen merk={merk} /></Suspense> : null}
       {E.length ? <div className="we-gruppe" data-we-ereignisse="">
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
@@ -225,7 +226,6 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
       {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
       {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} markieren={markieren} weiter={(id, t) => { setFrage(null); setE([M.ereignis("person", id, { tag: t })]); }} /> : null}
-      {mehr && !E.length ? <Suspense fallback={null}><PlanFragen merk={merk} /></Suspense> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
   );

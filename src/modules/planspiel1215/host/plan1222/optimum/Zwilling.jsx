@@ -11,13 +11,14 @@ import { wocheLesen, personenDerWoche } from "../../../../v2/ansicht/szenarienEc
 import { Knopf, Gesten, Zustand } from "../design/Bauteile.jsx";
 import { designSetzen } from "../design/stil.js";
 import { segmentWort, stundenText } from "../simkern/worte.js";
-import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, punktName, ersatzText, fahrerVon } from "./zwillingModell.js";
+import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, allesSichtbar, punktName, ersatzText, fahrerVon } from "./zwillingModell.js";
 import { stadtHalten, stadtLeeren, stadtZeigen } from "../../krisenStadt1221.js";
 import { INVERSE_ORT } from "../../konzeptInverse1221.js";
 
 const HandUebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
 const CSS = `
 .opz{display:flex;flex-direction:column;gap:.75rem}
+.opz .pki-teil{display:grid;gap:.5rem}
 .opz .opz-gross{font-size:var(--fs-lg,1rem);font-weight:650;color:var(--tinte,#F2F7FA)}
 .opz ul.opz-weg{list-style:none;padding:0;display:grid;gap:.5rem}
 .opz ul.opz-weg li{padding-top:.5rem;border-top:1px solid var(--ps-rand,#1D3549);overflow-wrap:anywhere}
@@ -58,12 +59,13 @@ const Ersatz = ({ p, zeigen }) => <div data-ersatz="">
 export default function Zwilling({ eingang: gegeben = null, leser: leserIn = undefined, zurStadt = null, nur = null, ziel: startZiel = null, Uebernehmen = HandUebernehmen, zusagen = zusagenAusApp, warten = (f) => setTimeout(f, 30) }) {
   const lebt = useRef(true), lauf = useRef(0);
   const L = leserIn === undefined ? aktuellerLeser() : leserIn, darf = !!(L && L.darf && L.darf.plan);
-  const [E, setE] = useState(null), [v, setV] = useState(null), [h, setH] = useState(null), [z, setZ] = useState(null), [u, setU] = useState(null), [s, setS] = useState(null), [wahl, setWahl] = useState(0), [hand, setHand] = useState(false), [mehr, setMehr] = useState(false), [fehler, setFehler] = useState(""), [grenze, setGrenze] = useState({ personenMax: null, bettenMax: null }), zus = useRef(null);
+  const [E, setE] = useState(null), [v, setV] = useState(null), [h, setH] = useState(null), [z, setZ] = useState(null), [u, setU] = useState(null), [s, setS] = useState(null), [wahl, setWahl] = useState(0), [hand, setHand] = useState(false), [mehr, setMehr] = useState(false), [fehler, setFehler] = useState(""), [grenze, setGrenze] = useState({ personenMax: null, bettenMax: null }), zus = useRef(null), [zu, setZu] = useState(false);
   const zeigt = (teil) => !nur || nur.includes(teil);
   const holen = () => (typeof gegeben === "function" ? gegeben() : gegeben || eingangAusApp());
   /** L'un après l'autre, pour que l'écran respire ; une réponse d'un calcul dépassé est jetée. */
   const rechnen = () => {
     const nr = (lauf.current += 1), e = holen(), gilt = () => lebt.current && nr === lauf.current;
+    if (!allesSichtbar(e, L)) { setZu(true); return; }
     setE(e); setV(null); setH(null); setZ(null); setU(null); setS(null); setHand(false); setWahl(0); setFehler("");
     const schritte = [zeigt("vorschlag") && (() => setV(vorschlagen(e, { zusagen: zus.current }))), zeigt("heute") && (() => setH(heuteLesen(e))), zeigt("umkehren") && (() => {
       const schicht = startZiel && startZiel.startsWith("schicht:") ? startZiel.slice(8) : null, r = zieleVon(e, schicht), x = startZiel && r.gelesen ? r.ziele.find((y) => y.id === startZiel) : null;
@@ -75,6 +77,7 @@ export default function Zwilling({ eingang: gegeben = null, leser: leserIn = und
   useEffect(() => { lebt.current = true; designSetzen(); if (darf) warten(rechnen); return () => { lebt.current = false; }; }, [darf]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!darf) return <div className="pki-teil opz" data-optimum="recht"><h3>Der Zwilling schlägt vor</h3><p>{verweigertText(L)}</p></div>;
 
+  if (zu) return <div className="pki-teil opz" data-optimum="teil"><h3>Der Zwilling schlägt vor</h3><p>Diese Rechnung gilt für die ganze Firma. Nicht alle Baustellen dieser Woche sind für dich sichtbar, deshalb steht hier kein Ergebnis.</p></div>;
   const o = v && v.gelesen ? v.optionen[wahl] : null;
   const fragen = (ziel, g = grenze, ohne = null) => { const nr = lauf.current; setGrenze(g); setU({ ziel, laeuft: true }); warten(() => { if (!lebt.current || nr !== lauf.current) return; try { setU({ ziel, ohne, fahrer: fahrerVon(E, ziel), r: umkehrenFuer(E, ziel, { zusagen: zus.current, ...g, ohne }) }); } catch (x) { console.warn("[optimum]", x); setU({ ziel, r: { gelesen: false, grund: "Diese Frage konnte nicht gerechnet werden." } }); } }); };
   const namenVon = () => { try { return new Map(personenDerWoche(wocheLesen(E.stand, { heute: E.heute, profil: L.profil, selbst: null })).map((p) => [p.schluessel, p.name])); } catch { return new Map(); } };   // sans nom : « Eine Person »
@@ -89,7 +92,7 @@ export default function Zwilling({ eingang: gegeben = null, leser: leserIn = und
       let x; const ab = Date.now();
       try { do x = w.lauf.next(); while (!x.done && Date.now() - ab < 80); } catch (e) { console.warn("[optimum]", e); setS({ grund: "Die Prüfung ist abgebrochen. Hier steht deshalb kein Ergebnis." }); return; }
       if (!x.done) { setS({ laeuft: true, ...x.value }); warten(schritt); return; }
-      const r = x.value, nenn = (id) => namen.get(id), mitNamen = (l) => l.map((p) => ({ ...p, name: punktName(p, w.welt, nenn), ersatzTexte: p.ersatz.map((y) => ersatzText(y, w.welt, nenn)) }));
+      const r = x.value, nenn = (id) => namen.get(id), mitNamen = (l) => l.map((p) => ({ ...p, name: punktName(p, w.welt, nenn), ersatzTexte: p.ersatz.map((y) => ersatzText(y, w.welt, nenn, E.stand)) }));
       setS({ r, zeilen: mitNamen(r.punkte), gedeckt: mitNamen(r.gedeckt), karte: r.baustellen.length ? stadtHalten(r.baustellen.map((b) => b.baustelle), { ort: INVERSE_ORT, etikett: "Einzelpunkte · Probe", bauEtikett: "Einzelpunkt · Probe" }) : 0 });
     };
     warten(schritt);

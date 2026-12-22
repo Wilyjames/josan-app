@@ -136,12 +136,12 @@ describe("épreuve AU-6.5 : retirer une personne, un véhicule, un logement", ()
   const r = schwachstellen(w(), opt), alle = [...r.punkte, ...r.gedeckt], je = (a) => alle.find((x) => x.art === a);
   it("personne : minutes couvertes, vrai remplaçant et sa validité, dernier départ, repli", () => {
     expect(je("person")).toMatchObject({ id: "p", minutenGedeckt: 450, minutenVerloren: 0, letzteAbfahrt: min(DI, "05:20"), fahrtNichtGelesen: false });
-    expect(je("person").ersatz[0]).toEqual({ art: "person", id: "q", funktion: "SI", gueltigBis: GUT, engagementId: "A" });
+    expect(je("person").ersatz[0]).toEqual({ art: "person", id: "q", funktion: "SI", gueltig: true, engagementId: "A" });
     expect(je("person").rueckfall).toMatchObject({ minutenVerloren: 0, text: "Auch dafür gibt es einen zweiten Ersatz." });
   });
   it("véhicule : l'autre véhicule est nommé, et sans lui tout est perdu", () => {
     expect(je("fahrzeug")).toMatchObject({ id: "F1", minutenGedeckt: 450 });
-    expect(je("fahrzeug").ersatz).toContainEqual({ art: "fahrzeug", id: "F2", gueltigBis: null, engagementId: "A" });
+    expect(je("fahrzeug").ersatz).toContainEqual({ art: "fahrzeug", id: "F2", gueltig: null, engagementId: "A" });
     expect(je("fahrzeug").rueckfall).toMatchObject({ minutenVerloren: 450, text: "Fällt auch der Ersatz aus, gehen 7,5 Std. verloren." });
   });
   it("logement : les heures tiennent, le lit reste à trouver", () => {

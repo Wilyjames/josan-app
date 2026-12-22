@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, schonAusgefallen, wocheHolen, punktName } from "../zwillingModell.js";
+import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, schonAusgefallen, wocheHolen, punktName, nachweisBis, ersatzText, allesSichtbar } from "../zwillingModell.js";
+import { firmaRechnen } from "../../simkern/firma.js";
 import Zwilling from "../Zwilling.jsx";
 import Bahnhof from "../Bahnhof.jsx";
 import WennFragen from "../WennFragen.jsx";
@@ -31,6 +32,16 @@ describe("M.4 : la meilleure combinaison, cherchée seule", () => {
     expect(r.ueberblick).toMatch(/^15 Std\. sind offen\. Der beste Weg rettet 15 Std\./);
     expect(JSON.stringify(e)).toBe(avant);
   });
+  it("une Schicht finie n'est plus à pourvoir : le même nombre que « Geht die ganze Woche auf? »", () => {
+    for (const [uhr, tag] of [["05:00", MO], ["12:00", MI], ["20:00", MI]]) {
+      const e = E(krank, uhr, tag), r = vorschlagen(e), f = firmaRechnen(e);
+      expect(r.ueberblick, uhr).toMatch(f.heute.minutenOffen ? new RegExp(`^${f.heute.stunden.offen.replace(".", "\\.")} sind offen`) : /jede Stunde besetzt/);
+    }
+    expect(vorschlagen(E(krank, "20:00", MI)).ueberblick).toMatch(/jede Stunde besetzt/);
+  });
+  it("une Baustelle cachée à ce lecteur : rien n'est montré", () => {
+    expect(allesSichtbar(E(), null, () => true)).toBe(true); expect(allesSichtbar(E(), null, (o) => o !== "Süd")).toBe(false);
+  });
   it("sans plan : « nicht gelesen », aucun chiffre", () => {
     for (const f of [vorschlagen, heuteLesen, zieleVon]) expect(f({ stand: null, heute: MO })).toMatchObject({ gelesen: false, grund: expect.stringMatching(/nicht gelesen/) });
     expect(schwachLauf({ stand: null, heute: MO }).lauf).toBe(null);
@@ -57,6 +68,15 @@ describe("P3, M.1, M.5 sur la même semaine", () => {
     expect(punktName({ art: "fahrzeug", id: "F1" }, welt)).toBe(`Fahrzeug ${FUHRPARK.fahrzeuge[0].kennzeichen}`);
     expect(punktName({ art: "haus", id: "H1" }, welt)).toBe("Unterkunft Haus Süd");
     expect(punktName({ art: "person", id: "p3" }, welt)).toBe("Eine Person");
+  });
+});
+describe("la date du Nachweis vient du registre, jamais de la semaine lue", () => {
+  it("la vraie fin ; sans fin ; un vieux titre à côté d'un neuf ; registre non lu", () => {
+    const s = voll(), x = { art: "person", id: "p5", funktion: "100", gueltig: true }, name = () => "Eva";
+    expect(nachweisBis(s, "p5", "100")).toBe("2027-12-31"); expect(ersatzText(x, {}, name, s)).toMatch(/^Eva \(.+, Nachweis gültig bis 31\.12\.2027\)$/);
+    s.qualis.push({ maId: "p5", name: "Prüfungsschein SIPO", ablauf: "2020-01-01" }); expect(nachweisBis(s, "p5", "100")).toBe("2027-12-31");
+    s.qualis.push({ maId: "p5", name: "Prüfungsschein SIPO" }); expect(nachweisBis(s, "p5", "100")).toBe("ohne");
+    expect(ersatzText(x, {}, name, { ...s, qualis: null })).toMatch(/für diese Schicht gültig/); expect(ersatzText({ ...x, gueltig: null }, {}, name, s)).toMatch(/noch zu prüfen/);
   });
 });
 describe("l'écran", () => {
