@@ -53,3 +53,10 @@ Fusionner cette branche, puis remplir SEULEMENT `host/plan1222/<morceau>/teil.js
 | T10 | Planungsassistent, LN-Prüfscore, Lohn-Prüfassistent visibles (§8 ; pour le Lohn : seulement le type d'anomalie et le rôle) | PLAN-MOTOR | |
 | T11 | Lien de chaque module de l'app vers son lieu dans le Planspiel (§9) | PLAN-PROFILE | |
 Tableau de recette : ABNAHME-PLAN-1222.md. Banc commun pour captures et vrais clics : c2/plan-abnahme-1222 @ 73307d69a2c, scripts/planspiel-abnahme-1222/bank.mjs.
+## RÉGLAGES (ordre du Chef, 08:56Z) — « tous les réglages du concept, sans être un expert, sur le chemin »
+Référence : docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md §4 (Soll, Fristen réglables), §14 (autonomie), §15 (« Regler : un objectif, tous ses paramètres », « Le paramétrage tient sur une page ») ; V2 §10.6 (quatre choix : objectifs, responsables et relais, règles d'action, contrôle des résultats), §14.6.
+| Fenêtre | Morceau |
+|---|---|
+| C2-PLAN-EINSTELLEN | `einstellen/` l'écran et les réglages sur place : ce que l'utilisateur voit et touche |
+| C2-PLAN-REGLER | `regler/` le catalogue complet des réglages du concept, leur lecture, leur effet calculé, leur enregistrement par la porte existante |
+Principes : 1. On part d'un BUT en mots simples (« Mehr Schichten rechtzeitig bestätigt »), jamais d'un paramètre. 2. Le Zwilling propose le meilleur réglage déjà rempli ; un seul bouton suffit. 3. L'effet se lit en heures et en phrases avant de valider. 4. Trois réglages au plus par profil ; le reste derrière « Mehr ». 5. Aucun mot technique : ni clé, ni Schalter, ni RPC, ni Stufe sans son sens (« Er schlägt vor », « Er fragt dich », « Er macht es, du kannst widersprechen »). 6. Chaque objet de la carte et chaque résultat de simulation porte SES réglages, sur place. 7. Toujours « Übernehmen » et « Rückgängig », avec ce qui a changé, qui et quand. 8. Les droits existants restent.
