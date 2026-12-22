@@ -106,6 +106,8 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+- `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
+  rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
   Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 

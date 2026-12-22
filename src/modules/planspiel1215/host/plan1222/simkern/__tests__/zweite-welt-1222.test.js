@@ -1,6 +1,6 @@
 // SIMKERN 1222 — UNE DEUXIÈME SEMAINE, inventée par une autre fenêtre (C2-PS-WENN-EINS, _wennEinsWelt.js, recopiée ici sans les noms) :
 // Di 15.12. 22:00–06:00 Nord (SI1+SA1), Süd (SI2+SA2, véhicule F1, maison U1), Ost (SI3) ; Do 08:00–16:00 West (SI3+SA3).
-// 16 + 16 + 8 + 16 = 56 Std. Les 3 SI sont pris la nuit du 15 ; SA3 est libre cette nuit-là. Les réponses se calculent de tête.
+// 15 + 15 + 7,5 + 15 = 52,5 Std. (sans la Pause) Les 3 SI sont pris la nuit du 15 ; SA3 est libre cette nuit-là. Les réponses se calculent de tête.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { _readFromFuerBank } from "../../../../../../data/backendFlag.js";
 import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../../v2/anschluss/werkzeugTor.js";
@@ -27,26 +27,26 @@ beforeAll(() => { _readFromFuerBank({ "plan.sperre_serveur": "ein" }); v2Werkzeu
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); });
 
 describe("la semaine de l'autre fenêtre", () => {
-  it("56 Std., rien d'ouvert", () => expect(R().lage.vorher).toMatchObject({ minutenGefordert: 3360, minutenOffen: 0 }));
-  it("SI2 malade : Süd perdu (960) et personne ne peut : les 3 SI sont pris cette nuit", () => {
+  it("52,5 Std., rien d'ouvert", () => expect(R().lage.vorher).toMatchObject({ minutenGefordert: 3150, minutenOffen: 0 }));
+  it("SI2 malade : Süd perdu (900) et personne ne peut : les 3 SI sont pris cette nuit", () => {
     const r = R({ art: "krank", personId: "SI2", von: H, bis: H });
-    expect([k(r), r.optionen, r.suche.vollstaendig]).toEqual([[0, 0, 960, 0, 0, 0, 0], [], true]);
+    expect([k(r), r.optionen, r.suche.vollstaendig]).toEqual([[0, 0, 900, 0, 0, 0, 0], [], true]);
   });
-  it("SA1 malade : SA3 prend Nord et garde West (26 Std. plus tard) : 960 sauvées", () => {
+  it("SA1 malade : SA3 prend Nord et garde West (26 Std. plus tard) : 900 sauvées", () => {
     const r = R({ art: "krank", personId: "SA1", von: H, bis: H });
-    expect([k(r)[2], r.optionen.length, r.optionen[0].schritte[0].personId, r.optionen[0].minutenGerettet]).toEqual([960, 1, "SA3", 960]);
+    expect([k(r)[2], r.optionen.length, r.optionen[0].schritte[0].personId, r.optionen[0].minutenGerettet]).toEqual([900, 1, "SA3", 900]);
   });
   it("SA1 et SA2 malades : une seule des deux Schichten est sauvée (SA3 n'est pas à deux endroits)", () => {
     const r = R(...["SA1", "SA2"].map((personId) => ({ art: "krank", personId, von: H, bis: H })));
-    expect([k(r)[2], r.optionen[0].minutenGerettet, r.optionen[0].minutenOffen]).toEqual([1920, 960, 960]);
+    expect([k(r)[2], r.optionen[0].minutenGerettet, r.optionen[0].minutenOffen]).toEqual([1800, 900, 900]);
   });
   it("SI2 malade et la Baustelle Ost finit : SI3 est libre et sauve Süd", () => {
     const r = R({ art: "krank", personId: "SI2", von: H, bis: H }, { art: "baustelle_ende", baustelle: "Ost", ab: H });
-    expect([k(r), r.optionen[0].schritte[0].personId, r.optionen[0].minutenGerettet]).toEqual([[480, 0, 960, 0, 0, 0, 0], "SI3", 960]);
+    expect([k(r), r.optionen[0].schritte[0].personId, r.optionen[0].minutenGerettet]).toEqual([[450, 0, 900, 0, 0, 0, 0], "SI3", 900]);
   });
   it("F1 en panne : F2 sauve Süd ; U1 fermée : à chercher, jamais « sicher »", () => {
     const p = R({ art: "panne", fahrzeugId: "F1" }), u = R({ art: "unterkunft_weg", hausId: "U1" });
-    expect([k(p)[3], p.optionen[0].minutenGerettet, p.optionen[0].schritte[0].fahrzeugId]).toEqual([960, 960, "F2"]);
-    expect([k(u)[3], u.optionen[0].minutenSicher]).toEqual([960, 0]);
+    expect([k(p)[3], p.optionen[0].minutenGerettet, p.optionen[0].schritte[0].fahrzeugId]).toEqual([900, 900, "F2"]);
+    expect([k(u)[3], u.optionen[0].minutenSicher]).toEqual([900, 0]);
   });
 });
