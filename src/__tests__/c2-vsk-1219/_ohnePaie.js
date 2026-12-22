@@ -15,6 +15,7 @@ vi.mock("../../lib/lohnEntscheide1111.js", async () => (await import("./_paieAtt
 // lohnKontoProfile : appelé par les droits (rechte.js, roles.js) — remplacé comme I160h b1497a8b1a : le profil seul, aucun droit de paie.
 vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
 vi.mock("../../lib/lohnMineurs.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnMineurs.js"));
+vi.mock("../../modules/tagesbericht/vertretungQuelle.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/tagesbericht/vertretungQuelle.js"));   // 22.12 (C2) : atteint par src/lib/v2Zufuhr.js l.72 (import() de C2-WOCHE 2/2, e1dfb452cc) — paie par son nom, remplacée comme les autres
 vi.mock("../../lib/lohnSchalter1117b1e.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnSchalter1117b1e.js"));
 vi.mock("../../lib/lohnarten.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnarten.js"));
 vi.mock("../../lib/lohnsaetze.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnsaetze.js"));
