@@ -1,0 +1,15 @@
+diff --git a/src/modules/planspiel1215/host/plan1222/tor.js b/src/modules/planspiel1215/host/plan1222/tor.js
+index 969370a69f0..adf8ecfa863 100644
+--- a/src/modules/planspiel1215/host/plan1222/tor.js
++++ b/src/modules/planspiel1215/host/plan1222/tor.js
+@@ -12,8 +12,8 @@ export function planKonzeptAn(an = schalterAn) {
+ }
+ 
+ /** Pose la scène sur la ville ; rend toujours le même objet `app`. Une erreur de chargement laisse la ville d'hier. */
+-export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./bild/host.jsx") } = {}) {
++export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./register.js") } = {}) {
+   if (!app || !an()) return app;
+-  laden().then((m) => m.planMontieren(app)).catch((e) => { console.error(e); });
++  laden().then((m) => m.TEILE.forEach((t) => { if (typeof t.montieren === "function") t.montieren(app); })).catch((e) => { console.error(e); });
+   return app;
+ }
