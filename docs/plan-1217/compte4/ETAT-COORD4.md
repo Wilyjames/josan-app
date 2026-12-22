@@ -18,6 +18,8 @@
 
 **2. Cinq fenêtres créées à 11:45Z**, aucune refusée ; à 11:47Z claude.ai les montre encore en démarrage : C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3. Je confirme ici quand elles travaillent.
 **3. Plantage de h94** (app.stunde) : prendre c2/fix-stunde-tor-1222 @ 3e3bbdee1ca, transmis à toutes les fenêtres. K12 en a poussé une seconde version, c4/fix-stunde-tor-1222 : À IGNORER.
+**3 bis. `WennEins1222.jsx:155`** (AU-6.10, 7.5) : relu dans e501a72ff2c, confirmé. `<Uebernehmen …>` y reste sans import, alors que la porte gardée (`WennEinsHand1222.jsx`) est chargée par `wennSimulation1221.js:60`. Proposition, non essayée : retirer seulement la ligne 155. Nous n'y touchons pas.
+**3 ter. AU-11.3, écran figé** : K6 ne touche pas à `modellFuer` (C2-PLAN-PROFILE) ; elle livre `getPointAtLength` et mesure les deux causes séparément.
 **4. Maquette du Chef** : transmise aux 12, lue par les 5 selon leur domaine. J'attends ZUTEILUNG-MAQUETTE.md.
 **5. À prendre** : K2 final c4/ville-module-ln-geld-1222 @ b0e985eb12e (fusion à blanc avec e501a72ff2c : aucun conflit).
 
