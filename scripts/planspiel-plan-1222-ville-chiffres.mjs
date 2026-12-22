@@ -14,6 +14,7 @@ const erg = await Promise.all([390, 1440].map(async (breite) => {
     if (AUS) { was.nichts = await p.evaluate(() => !window.PL.p22Chiffren && !document.querySelector(".vc,style[data-vc]")); return was; }
     await p.waitForFunction(() => window.PL && window.PL.p22Chiffren, null, { timeout: 20000 });
     was.faelle = await p.waitForFunction(() => window.PL_APP.stunde.bedingungen.some((b) => b.faelle > 0 && b.key !== "kraftstoff"), null, { timeout: 50000 }).then(() => true, () => false);   // la file des cas arrive après la ville
+    was.malen5s = await p.evaluate(() => new Promise((ok) => { const K = window.PL.karte, alt = K.neuZeichnen; let n = 0; K.neuZeichnen = (...x) => { n += 1; return alt.apply(K, x); }; setTimeout(() => { K.neuZeichnen = alt; ok(n); }, 5000); }));   // la ville au repos ne se repeint pas en boucle
     for (let k = 0; k < 6 && !(await p.locator(".vc").count()); k++) { const b = await p.locator('.ps1215 [data-frage="ueberblick"]').first().boundingBox(); if (b) await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(1500); } await p.waitForSelector(".vc"); await p.waitForTimeout(500); await bild("ueberblick"); was.text.kurz = await text();
     for (const k of ["ub.distinkt", "ub.zuerst", "ub.frist", "ub.quellen"]) { was.klicks[k] = await auf(k); await p.locator(`.vc details[data-vc-k="${k}"]`).first().evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(200); await bild(k.replace("ub.", "ueberblick-")); was.text[k] = await text(`.vc details[data-vc-k="${k}"]`); await auf(k); }
     if (process.argv.includes("--warum")) {   // lots 2 et 3 : tableau, deux chiffres, puis Schicht → véhicule → retour, tout par vrais clics
@@ -31,6 +32,11 @@ const erg = await Promise.all([390, 1440].map(async (breite) => {
       await zurueck();
       was.klicks[id] = await s.klick(id); const v = p.locator(".pl-innen .vc"); if (was.klicks[id] !== true) { was.text[id] = "nicht versucht: verdeckt"; await bild(`verdeckt-${id.replace(".", "-")}`); continue; }
       if (await v.waitFor({ timeout: 6000 }).then(() => true, () => false)) { await v.evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(250); await bild(`innen-${id.replace(".", "-")}`); was.text[id] = await text(".pl-innen .vc"); } else { was.text[id] = `kein Block im Inneren: ${(await text(".pl-innen, .pl-blatt")).slice(0, 160)}`; await bild(`fehlt-${id.replace(".", "-")}`); }
+      if (id === "g3") {   // dans l'intérieur aussi : « Warum? » s'ouvre à sa place et rend la ligne de départ
+        for (const k of ["g3.ueberfaellig", "g3.wartet"]) { const d = p.locator(`.pl-innen .vc details[data-vc-k="${k}"] > summary`); if (await d.count()) { await d.click(); break; } }
+        const r = p.locator(".pl-innen .vc [data-vc-schicht] >> visible=true").first(), war = await r.count() ? await r.getAttribute("data-vc-schicht") : null;
+        if (war) { await r.click(); await p.waitForTimeout(500); await bild("innen-warum"); const z = p.locator(".pl-innen .vc [data-vc-zurueck]"); was.innenWarum = await z.count() === 1; if (was.innenWarum) { await z.click(); await p.waitForTimeout(300); was.innenZurueck = await p.locator(".pl-innen .vc [aria-current]").first().getAttribute("data-vc-schicht").catch(() => null) === war; } }
+      }
       if (id === "g3") { await zurueck(); await p.evaluate((x) => window.PL_SEITE.oeffne(x, "was"), id); await p.waitForTimeout(400); const f = p.locator(".pl-blatt .vc"); await f.evaluate((e) => e.scrollIntoView({ block: "start" })); await bild("fiche-g3"); was.fiche = await text(".pl-blatt .vc"); was.wahrheit = (await p.locator(".pl-blatt .pl-eng").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 600); }
     }
     was.ueberlauf = await p.evaluate(() => [...document.querySelectorAll(".vc")].map((e) => e.scrollWidth - e.clientWidth));
