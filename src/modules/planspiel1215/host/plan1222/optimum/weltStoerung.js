@@ -2,7 +2,7 @@
 //  PLANSPIEL · PLAN 1222 · OPTIMUM — poser une perturbation, puis une option, sur une COPIE du monde de la V2 (PUR).
 //  Le monde reçu n'est jamais modifié. Contrat : _vertrag.js.
 // ============================================================
-import { ohne, ueberlappt, istSegment } from "../../../../v2/kern/zeit.js";
+import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js";
 
 export const liste = (x) => (Array.isArray(x) ? x : []);
 export const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -25,7 +25,29 @@ export const faelltAus = (m, id, seg) => (m.get(id) || []).some((s) => ueberlapp
 
 export function stoerungLesen(st = {}) {
   const s = st && typeof st === "object" ? st : {};
-  return { personen: ausfaelle(s.ohnePersonen), fahrzeuge: ausfaelle(s.ohneFahrzeuge), haeuser: new Set(liste(s.ohneHaeuser).map(txt).filter(Boolean)) };
+  return { personen: ausfaelle(s.ohnePersonen), fahrzeuge: ausfaelle(s.ohneFahrzeuge), haeuser: new Set(liste(s.ohneHaeuser).map(txt).filter(Boolean)), scheine: ausfaelle(s.ohneFuehrerschein) };
+}
+
+/** Le lit d'une personne absente : libre pour les nuits ENTIÈREMENT dans l'absence ; les autres nuits restent à elle. */
+function bettenFreigeben(unterkuenfte, personen) {
+  if (!personen.size) return unterkuenfte;
+  return unterkuenfte.map((u) => {
+    if (!u || !liste(u.belegungen).some((b) => b && personen.has(txt(b.maId)))) return u;
+    return { ...u, belegungen: u.belegungen.flatMap((b) => {
+      const aus = b && personen.get(txt(b.maId)), von = txt(b && b.von).slice(0, 10), bis = txt(b && b.bis).slice(0, 10);
+      if (!aus) return [b];
+      const frei = (iso) => { return !ohne([nacht(iso).segment], aus).length; };
+      if (aus.some((s) => s.von <= IMMER.von && s.bis >= IMMER.bis)) return [];
+      if (!von || !bis || bis < von) return [b];                 // un séjour sans fin écrite : rien ne dit qu'il se libère
+      const teile = [];
+      for (let t = von, i = 0; t <= bis && i < 400; t = plusTage(t, 1), i += 1) {
+        if (frei(t)) continue;
+        const z = teile[teile.length - 1];
+        if (z && plusTage(z.bis, 1) === t) z.bis = t; else teile.push({ von: t, bis: t });
+      }
+      return teile.length === 1 && teile[0].von === von && teile[0].bis === bis ? [b] : teile.map((x) => ({ ...b, von: x.von, bis: x.bis }));
+    }) };
+  });
 }
 
 /** Le monde APRÈS la perturbation, avant toute réponse : la personne quitte ses Schichten, le véhicule et la maison ne servent plus. */
@@ -51,14 +73,17 @@ export function stoerungAnwenden(welt, stoerung) {
         ...[...S.fahrzeuge].filter(([id]) => !weg(id)).flatMap(([id, segs]) => segs.map((segment) => ({ ressourceId: id, engagementId: "stoerung:ausfall", personId: null, segment, rolle: "ausfall" }))),
       ] };
   }
-  const betten = w.betten && Array.isArray(w.betten.unterkuenfte) && S.haeuser.size
-    ? { ...w.betten, unterkuenfte: w.betten.unterkuenfte.filter((u) => u && !S.haeuser.has(txt(u.id))) } : w.betten || null;
-  return { ...w, personal, fahrzeug, betten };
+  const betten = w.betten && Array.isArray(w.betten.unterkuenfte) && (S.haeuser.size || S.personen.size)
+    ? { ...w.betten, unterkuenfte: bettenFreigeben(w.betten.unterkuenfte.filter((u) => u && !S.haeuser.has(txt(u.id))), S.personen) } : w.betten || null;
+  // sans permis : la personne travaille, elle ne conduit plus
+  const engagements = S.scheine.size ? liste(w.engagements).map((e) => (e && e.fahrzeug && liste(e.fahrzeug.fahrer).some((f) => f && faelltAus(S.scheine, f.personId, e.segment))
+    ? { ...e, fahrzeug: { ...e.fahrzeug, fahrer: e.fahrzeug.fahrer.map((f) => (f && faelltAus(S.scheine, f.personId, e.segment) ? { ...f, fuehrerschein: "ungueltig" } : f)) } } : e)) : w.engagements;
+  return { ...w, engagements, personal, fahrzeug, betten };
 }
 
 /** Une option jouée sur la copie : → un nouveau monde, prêt pour gesamtPruefen. Rien n'est écrit. */
 export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "unbekannt" } = {}) {
-  const w = stoerungAnwenden(welt, stoerung);
+  const w = stoerungAnwenden(welt, stoerung), scheine = stoerungLesen(stoerung).scheine;
   const wahl = new Map(liste(option && option.wahl).filter((x) => x.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x]));
   if (!wahl.size) return w;
   const zuteilungen = [...liste(w.personal.zuteilungen).filter((z) => !wahl.has(z.engagementId)),
@@ -67,7 +92,7 @@ export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "
     const x = wahl.get(e.engagementId);
     if (!x) return e;
     const n = { ...e };
-    if (x.fahrzeug && x.fahrzeug.art !== "nicht_gelesen") n.fahrzeug = { ...(e.fahrzeug || {}), fahrer: [...new Set(x.besetzung.map((b) => b.personId))].map((personId) => ({ personId, fuehrerschein: fuehrerschein(personId) })) };
+    if (x.fahrzeug && x.fahrzeug.art !== "nicht_gelesen") n.fahrzeug = { ...(e.fahrzeug || {}), fahrer: [...new Set(x.besetzung.map((b) => b.personId))].map((personId) => ({ personId, fuehrerschein: faelltAus(scheine, personId, x.segment) ? "ungueltig" : fuehrerschein(personId) })) };
     const bett = x.besetzung.filter((b) => b.unterkunft && b.unterkunft.art !== "nicht_noetig");
     if (bett.length) n.bett = { ...(e.bett || {}), naechte: bett[0].unterkunft.naechte, ort: (e.bett && e.bett.ort) || e.baustelle, personen: [...new Set(bett.map((b) => b.personId))].map((personId) => ({ personId })) };
     else delete n.bett;
@@ -76,7 +101,12 @@ export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "
   let fahrzeug = w.fahrzeug;
   if (fahrzeug) {
     const neu = [...wahl.values()].filter((x) => x.fahrzeug && x.fahrzeug.fahrzeugId && x.fahrzeug.art !== "bleibt");
-    fahrzeug = { ...fahrzeug, belegt: [...liste(fahrzeug.belegt), ...neu.map((x) => ({ ressourceId: x.fahrzeug.fahrzeugId, engagementId: `option:${x.engagementId}`, personId: x.fahrzeug.fahrerId || (x.besetzung[0] && x.besetzung[0].personId) || null, segment: { ...x.segment }, rolle: "zuordnung" }))] };
+    // la remise : le véhicule choisi quitte la personne sans permis, pour cette Schicht seulement
+    const alt = liste(fahrzeug.belegt).flatMap((z) => {
+      const xs = z && z.personId && istSegment(z.segment) ? neu.filter((x) => x.fahrzeug.fahrzeugId === z.ressourceId && faelltAus(scheine, z.personId, x.segment)) : [];
+      return xs.length ? ohne([z.segment], xs.map((x) => x.segment)).map((segment) => ({ ...z, segment })) : [z];
+    });
+    fahrzeug = { ...fahrzeug, belegt: [...alt, ...neu.map((x) => ({ ressourceId: x.fahrzeug.fahrzeugId, engagementId: `option:${x.engagementId}`, personId: x.fahrzeug.fahrerId || (x.besetzung[0] && x.besetzung[0].personId) || null, segment: { ...x.segment }, rolle: "zuordnung" }))] };
   }
   return { ...w, engagements, personal: { ...w.personal, zuteilungen }, fahrzeug };
 }
