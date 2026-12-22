@@ -62,7 +62,7 @@ function warum(o, je, { ort, kw }) {
   const glatt = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9äöüß]+/g, " ").trim(), neu = (l) => l.map((b) => [b.titel || b.name, b.text].filter(Boolean).join(": ")).filter((n) => !glatt(o.grund).includes(glatt(n)));
   const saetze = [["Nicht erfüllt", neu(schlecht)], ["Noch offen", neu(offen)]].filter(([, l]) => l.length).map(([n, l]) => punkt(`${n}: ${l.join(" · ")}`));
   const beweis = o.fuenf ? o.fuenf.beweise || NG : (liste(o.fragen).find((f) => /Nachweis/.test(f.frage)) || { antwort: [NG] }).antwort.join(" ");
-  const woche = kwGrenzen(kw), wo = [ort && ort.titel, woche ? `KW ${Number(woche.kw.slice(-2))}` : null].filter(Boolean).join(", ");
+  const woche = kwGrenzen(kw), wo = [ort && ort.titel, woche && !/\bKW \d/.test((ort && ort.titel) || "") ? `KW ${Number(woche.kw.slice(-2))}` : null].filter(Boolean).join(", ");
   return [
     { id: "zahl", name: "Angezeigt", texte: [punkt([ZUSTAND_WORT[o.zustand], hat(o.stunden) ? std(o.stunden) : null].filter(Boolean).join(", "))], objekte: [] },
     { id: "schicht", name: "Schicht", texte: zeigt.length ? (S.length > zeigt.length ? [`${zeigt.length} von ${S.length} Schichten, die mit Problem zuerst.`] : []) : [woanders(o, je).some((t) => /Schicht/.test(t)) ? "Die Schichten stehen in einem anderen Gebäude." : "In diesem Gebäude hängt keine Schicht daran."],
@@ -77,7 +77,7 @@ const EREIGNIS = { mitarbeiter: "person", person: "person", fahrzeug: "fahrzeug"
 const SATZ = { person: (n) => (n ? `${n} fällt aus` : "Die Person dieses Eintrags fällt aus"), fahrzeug: (n) => (n ? `${n} fällt weg` : "Das Fahrzeug dieses Eintrags fällt weg"), bett: (n) => (n ? `Unterkunft ${n} fällt weg` : "Die Unterkunft dieses Eintrags fällt weg"), baustelle: (n) => `${n} fällt weg` };
 /** Plusieurs du même genre sans nom ici : une seule entrée, la personne choisit dans la simulation. */
 const EINE = { person: "Eine Person fällt aus: dort auswählen", fahrzeug: "Ein Fahrzeug fällt weg: dort auswählen", bett: "Eine Unterkunft fällt weg: dort auswählen" };
-const nameKurz = (n) => String(n || "").split(/ · |, /)[0];
+const nameKurz = (n) => String(n || "").split(/: | · |, /)[0];
 /** Ce que la simulation unique peut rejouer pour cet objet ; `wunsch` lui dit quoi choisir. */
 function wenn(o, je, { kw, an }) {
   const g = liste(o.gesten).find((x) => x.ziel), stattdessen = g ? `Möglich ist: ${g.name}.` : liste(o.gesten)[0] ? `Weiter kommt es mit: ${o.gesten[0].name} (${o.gesten[0].wer}).` : o.verantwortlich ? `Weiter kommt es über: ${o.verantwortlich}.` : null;

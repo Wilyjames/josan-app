@@ -9,7 +9,7 @@ import { Sechs } from "../bild/Sechs.jsx";
 import { SECHS, sechsVon } from "../sechs1222.js";
 import { zumZeichnen } from "../uebernehmen.js";
 import { ORTE } from "./_orte.js";
-import { FICHE_SECHS_SCHALTER, ficheSechsAn, josanZum, sechsFuer, wennAn, wennZum, wunschEinloesen } from "../../../../host/ficheSechs1222.js";
+import { FICHE_SECHS_SCHALTER, ficheSechsAn, josanZum, sechsFuer, sechsHier, wennAn, wennZum, wunschEinloesen } from "../../../../host/ficheSechs1222.js";
 import { modell1222Fertig } from "../../../../host/innenModell1222.js";
 import { startFrageLegen, startFrageNehmen } from "../../../../../assistent/startFrage.js";
 
@@ -61,6 +61,10 @@ describe("ce que disent les réponses", () => {
     const [n, jn] = finde("kommunikation", "nachricht:2"); expect(sechsVon(n, jn, OPT).warum[3].texte[0]).toBe("Nachweis: nicht gelesen.");
     expect(sechsVon(o, je, { ...OPT, wennAn: false }).wenn).toMatchObject({ wahl: [], grund: "Das Durchspielen ist gerade nicht eingeschaltet." });
   });
+  it("la semaine n'est dite qu'une fois ; le nom d'un chantier s'arrête à ses deux-points", () => {
+    const [o, je] = finde("wochenplan", "schicht:2026-12-14:0-3"); expect(sechsVon(o, je, { ...OPT, ort: { titel: "Wochenplan KW 52" } }).warum[3].texte.join(" ")).toContain("Gelesen in: Wochenplan KW 52.");
+    expect(sechsVon({ ...o, name: "BÜ Probe: 1 Person ohne Fahrt", links: [] }, je, OPT).wenn.wahl.map((w) => w.text)).toEqual(["BÜ Probe fällt weg"]);
+  });
   it("les heures sont comptées une fois ; une heure absente n'est jamais 0", () => {
     const s = (id, stunden) => ({ id, art: "schicht", name: id, zustand: "ok", links: ["a:1"], stunden, bedingungen: [], gesten: [] }), o = { id: "a:1", art: "projekt", name: "P", zustand: "offen", links: ["s:1"], stunden: null, bedingungen: [], gesten: [], fuenf: {} };
     const je = new Map([o, s("s:1", 8), s("s:2", null)].map((x) => [x.id, x])), w = sechsVon(o, je, OPT); expect([w.wirkung.stunden, w.wirkung.ohneStunden]).toEqual([8, 1]); expect(w.stunden.map((x) => x.stunden)).toEqual([8, null]);
@@ -70,6 +74,7 @@ describe("ce que disent les réponses", () => {
 describe("l'hôte", () => {
   it("la clé : AUS → rien ; AN → seulement les écrans ouverts à ce profil ; le modèle de l'intérieur ne porte `sechs` que AN", async () => {
     expect(ficheSechsAn(() => { throw new Error("x"); })).toBe(false); expect(sechsFuer(["verlauf"], () => false)).toBeNull(); expect(sechsFuer(["verlauf"], (k) => k === FICHE_SECHS_SCHALTER)).toEqual({ verlauf: true, josan: false });
+    const f = { PL_APP: { _profil: "chefin" } }; expect(sechsHier(f, () => false)).toBeNull(); expect(sechsHier(f, () => true)).toEqual({ verlauf: true, josan: true }); expect(sechsHier({}, () => true)).toEqual({ verlauf: false, josan: false });
     const m = { titel: "Finanzen", modell1222: ORTE.finanzen() }, opt = { rechte: ["finanzen", "assistent"], profil: "chefin", heute: "2026-12-22", kw: KW, offen: () => true };
     expect("sechs" in (await modell1222Fertig({ domaene: "finanzen" }, m, {}, { ...opt, an: () => false })).modell1222).toBe(false);
     expect((await modell1222Fertig({ domaene: "finanzen" }, m, {}, { ...opt, an: () => true })).modell1222.sechs).toEqual({ verlauf: false, josan: true });

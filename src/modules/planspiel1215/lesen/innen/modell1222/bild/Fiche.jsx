@@ -1,6 +1,7 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — LA FICHE d'un objet ou d'une pièce : ce qui l'arrête (cause, responsable, délai, heures), ce qu'on peut
 // faire dans son ÉTAT, son propre chemin (fait, ici, à venir), ses conditions une par une, les cinq questions, ses liens.
 import { Sechs } from "./Sechs.jsx";
+import { sechsHier } from "../../../../host/ficheSechs1222.js";
 
 const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
 const WORT = { ok: "in Ordnung", offen: "offen", blockiert: "fehlt", ohne: "ohne Stand" };
@@ -17,12 +18,12 @@ function Gesten({ gesten, vorher, oeffnen }) {
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
 
-export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null, sechs = null, ort = null, kw = null }) {
+export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null, sechs: vonHost, ort = null, kw = null }) {
   const punkte = F.punkte || (F.zustand !== "ok" && F.grund ? [{ id: "grund", titel: F.grund, zustaendig: F.verantwortlich || (F.tuer && F.tuer.wer) || null, tuer: F.tuer && F.tuer.name, frist: F.frist, stunden: F.stunden, schwere: F.zustand }] : []);
   const fragen = F.fragen || FUENF.map(([k, frage]) => ({ frage, antwort: [F.fuenf && F.fuenf[k] || "nicht gelesen"] }));
   const links = F.links.map((id) => je.get(id)).filter(Boolean);
   const antworten = <dl>{fragen.map((f) => <div key={f.frage} className="el-frage"><dt>{f.frage}</dt>{f.antwort.map((a, i) => <dd key={i}>{a}</dd>)}</div>)}</dl>;
-  const eins = !!sechs && !F.raum;   // clé planspiel:fiche_sechs_gesten_1222 : les cinq réponses d'abord, puis les six gestes ; AUS : la fiche d'hier
+  const sechs = vonHost === undefined ? sechsHier() : vonHost, eins = !!sechs && !F.raum;   // clé planspiel:fiche_sechs_gesten_1222 : les cinq réponses d'abord, puis les six gestes ; AUS : la fiche d'hier
   return (
     <aside className="el-fiche" aria-label={`Ausgewählt: ${F.titel || F.name}`} data-el-fiche={F.id}>
       <div className="el-fk"><div><h3 ref={kopfRef} tabIndex={-1}>{F.titel || F.name}</h3><p>{F.unter || F.kurz}</p></div><button type="button" className="el-zu" aria-label="Schließen" onClick={zu}>×</button></div>

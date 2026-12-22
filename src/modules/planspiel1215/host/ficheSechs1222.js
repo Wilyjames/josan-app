@@ -6,12 +6,16 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
+import { ansichtenVon } from "../../../lib/roles.js";
 import { startFrageLegen } from "../../assistent/startFrage.js";
 
 export const FICHE_SECHS_SCHALTER = "planspiel:fiche_sechs_gesten_1222";
 export const ficheSechsAn = (an = schalterAn) => { try { return an(FICHE_SECHS_SCHALTER) === true; } catch { return false; } };
 /** Ce que la fiche permet à ce profil ; AUS : null (la fiche d'hier). */
 export const sechsFuer = (rechte, an = schalterAn) => (ficheSechsAn(an) ? Object.freeze({ verlauf: Array.isArray(rechte) && rechte.includes("verlauf"), josan: Array.isArray(rechte) && rechte.includes("assistent") }) : null);
+
+/** Une fiche posée sans modèle d'hôte (Autopilot, Uploads) : les mêmes droits, lus du profil de la ville. AUS : null. */
+export function sechsHier(f = typeof window !== "undefined" ? window : null, an = schalterAn) { try { return ficheSechsAn(an) ? sechsFuer(ansichtenVon((f && f.PL_APP && f.PL_APP._profil) || "") || [], an) : null; } catch { return null; } }
 
 const fensterStd = () => (typeof window !== "undefined" ? window : null);
 const simVon = (f) => (f && f.PL_APP && f.PL_APP.wennSim && f.PL_APP.wennSim.liste ? f.PL_APP.wennSim : null);   // `liste` = l'entrée unique (WENN-EINS)

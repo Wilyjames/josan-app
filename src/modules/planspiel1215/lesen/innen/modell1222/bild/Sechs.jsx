@@ -5,7 +5,9 @@ import { SECHS, sechsVon, std } from "../sechs1222.js";
 import { josanZum, wennAn, wennZum } from "../../../../host/ficheSechs1222.js";
 
 const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
+// une fiche d'objet ouverte : le panneau « Fünf Fragen » du LIEU se retire (il revient à la fermeture), la fiche tient à droite du dessin
 export const SECHS_CSS = `
+.ps1215 .pli-mitte:has([data-sechs]) .pli-seite{display:none}
 .el .el-sechs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.375rem;margin-top:1.125rem}
 .el .el-sechs button{min-height:2.75rem;padding:.25rem .625rem;border:1px solid var(--el-rand);border-radius:.75rem;background:var(--ps-nacht2,#0B1722);color:var(--tinte,#F2F7FA);font-weight:600;text-align:left;cursor:pointer}
 .el .el-sechs button[aria-expanded=true]{border-color:var(--el-cy);box-shadow:inset 0 0 0 .0625rem var(--el-cy)}
@@ -38,9 +40,11 @@ function Antwort({ art, A, onWahl, vorher, oeffnen, verlauf }) {
     {verlauf && <button type="button" className="el-hin" onClick={() => { vorher(); oeffnen("/verlauf"); }}><span>Alle Änderungen im Verlauf der App</span><span aria-hidden="true">→</span></button>}</>;
 }
 
+/** Le geste ouvert, gardé pour le retour d'un autre écran : la ville remonte alors la vue. Mémoire de la page seulement. */
+const MERK = { id: null, auf: null };
 /** `sechs` = ce que l'hôte permet : { verlauf, josan } ; `ort`, `kw` : le bâtiment. `start` : pour les bancs. */
 export function Sechs({ F, je, sechs, ort, kw, onWahl, vorher, oeffnen, start = null }) {
-  const [auf, setAuf] = useState(start), A = useMemo(() => sechsVon(F, je, { ort, kw, wennAn: wennAn(), josan: !!sechs.josan }), [F, je, ort, kw, sechs]);
+  const [auf, setAuf0] = useState(start || (MERK.id === F.id ? MERK.auf : null)), setAuf = (x) => { Object.assign(MERK, { id: F.id, auf: x }); setAuf0(x); }, A = useMemo(() => sechsVon(F, je, { ort, kw, wennAn: wennAn(), josan: !!sechs.josan }), [F, je, ort, kw, sechs]);
   const S = SECHS.find((s) => s.id === auf);
   return (
     <div data-sechs={F.id}>

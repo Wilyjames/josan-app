@@ -92,7 +92,7 @@ async function sitzung(drole, breite, an) {
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
     await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.innen), null, { timeout: 60000 }).catch(() => {});
     const bild = async (n) => { if (AUS) { fs.mkdirSync(AUS, { recursive: true }); await page.screenshot({ path: path.join(AUS, `${breite}-${n}.png`) }); } };
-    const vor = schreiben.length, O = [], druck = async (l) => { await l.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {}); await l.click({ timeout: 8000 }).catch(async () => { await l.evaluate((e) => e.click()); }); };
+    const vor = schreiben.length, O = [], druck = async (l) => { await l.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {}); await l.click({ timeout: 8000 }).catch(async () => { await l.evaluate((e) => e.click(), null, { timeout: 4000 }).catch(() => {}); }); };
     // le vrai geste du clavier sur le lieu (Eingabe) : même chemin que le clic, sans dépendre de la caméra
     const hinein = async (o) => { await page.evaluate(() => { window.PL_SEITE.innenZu(); if (window.PL.blatt.id()) window.PL.blatt.schliessen(); }); await page.waitForTimeout(300);
       const da = await page.evaluate((o) => { const g = document.querySelector(`.ps1215 svg [data-o="${o}"]`); if (!g) return false; g.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })); return true; }, o);
@@ -102,12 +102,13 @@ async function sitzung(drole, breite, an) {
       const z = { ort, innen: await hinein(ort) }; O.push(z); if (!z.innen) continue; await page.waitForTimeout(700);
       const s = page.locator('.pl-innen .gb-schild[data-z="blockiert"]:not(.gb-gruppe), .pl-innen .gb-schild[data-z="offen"]:not(.gb-gruppe), .pl-innen .gb-schild[data-z]:not(.gb-gruppe)').first();
       if (!await s.count()) { z.leer = true; continue; }
-      await s.evaluate((e) => e.click()); await page.waitForTimeout(400); z.f = await fiche(); if (!an || !z.f) continue; z.antworten = {};
+      for (let v = 0; v < 4; v++) { await s.evaluate((e) => e.click()); await page.waitForTimeout(600); z.f = await fiche(); if (z.f && z.f.fuenf.some((x) => /Was fehlt/.test(x))) break; await page.waitForTimeout(900); }
+      if (!an || !z.f || !z.f.sechs.length) continue; z.antworten = {};
       for (const g of ["kurz", "wirkung", "stunden", "warum", "wenn", "verlauf"]) { await druck(page.locator(`[data-geste6="${g}"]`)); await page.waitForTimeout(120); z.antworten[g] = await page.evaluate((g) => { const e = document.querySelector(`[data-antwort6="${g}"]`); return e ? e.innerText.replace(/\s+/g, " ").trim() : null; }, g);
-        if (g === "warum") { z.kette = await page.locator("[data-kette]").count(); await page.locator("[data-antwort6]").scrollIntoViewIfNeeded().catch(() => {}); await bild(`${ort}-warum`); } }
+        if (g === "warum") { z.kette = await page.locator("[data-antwort6] [data-kette]").count(); await page.locator("[data-antwort6]").scrollIntoViewIfNeeded().catch(() => {}); await bild(`${ort}-warum`); } }
       if (!O.some((x) => x.josan)) { await druck(page.locator('[data-geste6="warum"]')); const f = page.locator("[data-josan] button").first(); if (await f.count()) { const phrase = (await f.locator("span").first().innerText()).trim(); await druck(f); await page.waitForTimeout(3500); await ruhig();
         const dort = await page.evaluate((p) => ({ pfad: location.pathname, feld: [...document.querySelectorAll("input,textarea")].some((e) => e.value === p) }), phrase); await bild("josan"); const zk = page.locator("#ps-rueckweg-1222 button").first(); const kn = await zk.count(); if (kn) await druck(zk); await page.waitForTimeout(4000); await ruhig(); z.josan = { phrase, ...dort, knopf: kn, zurueck: await fiche() }; } }
-      if (!O.some((x) => x.wenn)) { if (!(await fiche())) { await hinein(ort); await s.evaluate((e) => e.click()); await page.waitForTimeout(400); } await page.locator('[data-geste6="wenn"][aria-expanded="false"]').evaluate((e) => e.click()).catch(() => {}); const w = page.locator('[data-antwort6="wenn"] .el-hin').filter({ hasNotText: "auswählen" }).first();
+      if (!O.some((x) => x.wenn && x.wenn.gewaehlt)) { if (!(await fiche())) { await hinein(ort); await s.evaluate((e) => e.click()); await page.waitForTimeout(400); } await page.locator('[data-geste6="wenn"][aria-expanded="false"]').evaluate((e) => e.click()).catch(() => {}); const w = page.locator('[data-antwort6="wenn"] .el-hin').filter({ hasNotText: "auswählen" }).first();
         if (await w.count()) { const text = (await w.locator("span").first().innerText()).trim(); await druck(w); await page.waitForSelector("[data-wenn-eins]", { timeout: 20000 }).catch(() => {}); await page.waitForTimeout(3000); z.wenn = { text, ...(await page.evaluate(() => { const e = document.querySelector("[data-wenn-eins]"), q = (s) => { const x = e && e.querySelector(s); return x ? x.innerText.replace(/\s+/g, " ").trim().slice(0, 300) : null; }; return { da: !!e, gewaehlt: q(".we-ev"), frage: q('.we-frage[aria-pressed="true"]'), hinweis: q("[data-we-hinweis]") }; })) }; await bild("wenn"); await page.evaluate(() => window.PL_SEITE.frage(null)); } }
     }
     const breit = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -125,10 +126,11 @@ for (const an of [false, true]) {
     if (r.griff !== "ok") f.push(r.griff); if (mit.length < (an ? 10 : 1)) f.push(`seulement ${mit.length} bâtiments avec un objet : ${O.map((z) => `${z.ort}${z.f ? "" : z.leer ? "(leer)" : "(zu)"}`).join(" ")}`);
     for (const z of mit) { if (!an) { if (z.f.sechs.length) f.push(`${z.ort} : AUS, un geste de plus`); continue; }
       if (z.f.sechs.join("|") !== SECHS) f.push(`${z.ort} : gestes ${z.f.sechs.join("|")}`); if (z.kette !== 4) f.push(`${z.ort} : chaîne de ${z.kette} pas`);
-      for (const [g, t] of Object.entries(z.antworten)) if (!t || t.length < 20 || /undefined|NaN|\bnull\b/.test(t)) f.push(`${z.ort} ${g} : ${t}`); }
-    if (an) { const j = (O.find((z) => z.josan) || {}).josan, je = O.find((z) => z.josan), w = (O.find((z) => z.wenn) || {}).wenn; if (!j || !/^\/assistent/.test(j.pfad) || !j.feld) f.push(`Josan : ${JSON.stringify(j)}`); else if (!j.zurueck || j.zurueck.id !== je.f.id) f.push(`retour de Josan : ${JSON.stringify(j.zurueck)} au lieu de ${je.f.id}`);
-      if (!w || !w.da || !(w.gewaehlt || w.hinweis)) f.push(`Wenn : ${JSON.stringify(w)}`); }
-    if (r.breit > 0) f.push(`${r.breit} px de débordement`); const w2 = (r.schreiben || []).filter((x) => !/praesenz|\/rpc\//.test(x)); if (w2.length) f.push(`écritures ${JSON.stringify(w2)}`);
+      for (const [g, t] of Object.entries(z.antworten || {})) if (!t || t.length < 20 || /undefined|NaN|\bnull\b/.test(t)) f.push(`${z.ort} ${g} : ${t}`); }
+    if (an) { const j = (O.find((z) => z.josan) || {}).josan, je = O.find((z) => z.josan), w = (O.find((z) => z.wenn && z.wenn.gewaehlt) || {}).wenn; if (!j || !/^\/assistent/.test(j.pfad) || !j.feld) f.push(`Josan : ${JSON.stringify(j)}`); else if (!j.zurueck || j.zurueck.id !== je.f.id) f.push(`retour de Josan : ${JSON.stringify(j.zurueck)} au lieu de ${je.f.id}`);
+      if (!w || !w.da || !w.gewaehlt) f.push(`Wenn : ${JSON.stringify(w)}`); }
+    // state:eventlog : le journal des lectures de l'app, écrit aussi clé AUS
+    if (r.breit > 0) f.push(`${r.breit} px de débordement`); const w2 = (r.schreiben || []).filter((x) => !/praesenz|\/rpc\/|state:eventlog/.test(x)); if (w2.length) f.push(`écritures ${JSON.stringify(w2)}`);
     if (f.length) rot += 1; log(`${b} · ${an ? "AN" : "AUS"} : ${f.length ? "ROUGE" : "VERT"} · ${mit.length} bâtiments · console ${JSON.stringify(r.konsole)}`); f.forEach((x) => log("   " + x)); if (AUS) fs.mkdirSync(AUS, { recursive: true }); if (AUS) fs.writeFileSync(path.join(AUS, `${b}-${an ? "an" : "aus"}.json`), JSON.stringify(O, null, 1));
   }
 }
