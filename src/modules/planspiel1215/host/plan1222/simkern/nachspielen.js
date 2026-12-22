@@ -9,6 +9,13 @@ import { zellePerson } from "../../../../v2/personal/lesen/wocheLesen.js";
 import { ART } from "../hand/_vertrag.js";
 import { liste, txt, gleich, plusTage } from "./lesen.js";
 
+/** Le nom inscrit aujourd'hui dans une case du Wochenplan ; null : la case n'existe pas (ou plus). */
+export function zelleLesen(stand, { weekTag, block, tag, pi }) {
+  const roh = liste(stand && stand.weeks).find((x) => x && x.tag === weekTag), w = roh ? wocheEntpacken(roh) : null;
+  const p = w && w.blocks[block] && liste(w.blocks[block].pers)[pi], z = p && p.perDay && p.perDay[tag];
+  return z ? zellePerson(z).name : null;
+}
+
 /** → { stand, gespielt: [aktionId], abgelehnt: [{ id, grund }], ohneWirkung: [aktionId] } */
 export function aktionenNachspielen(stand, aktionen, { heute }) {
   let s = stand;

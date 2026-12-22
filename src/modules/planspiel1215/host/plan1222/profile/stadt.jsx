@@ -13,6 +13,12 @@ import { standSammeln } from "../register.js";
 import { PROFILE } from "./daten.js";
 import { MODULE, moduleFuerAnsicht } from "./module.js";
 import StadtBlock from "./StadtBlock.jsx";
+import { planZielNehmen } from "./planZiel.js";
+import { neuMalen } from "../../neuMalen.js";
+import { schichtenAusWochen } from "../../../../v2/personal/lesen/wocheLesen.js";
+import { schirmeHolen, domaenenVon } from "./schirme.js";
+import { stadtMit } from "./stadtChip.js";
+import { modellFuer } from "./quellen1222.js";
 
 /** Où se monter, d'après l'état de la ville : { art, id } ou null. PUR. */
 export function zielAus({ frage = null, ich = null, karte = null, katalogId = null, reiter = null } = {}) {
@@ -52,18 +58,47 @@ function setzen(stadt) {
   ort.addEventListener("scroll", () => { if (ZULETZT && ort.isConnected) ZULETZT.oben = ort.scrollTop; }, { passive: true });
   zeichnen();
 }
-/** À la première ouverture, chacun arrive chez lui : « Mein Platz » du profil de la connexion. Jamais par-dessus un choix déjà fait, ni une vue qui a son propre départ. */
+/** Ceux dont le domaine peut être demandé à deux endroits à la fois (lits, véhicules, matériel, personnes), et la Leitung. */
+const MIT_GRAPH = ["unterkunft", "fuhrpark", "material", "einsatzleiter", "chefin", "teamleiter"];
+/** Les écrans de ce profil : dès que la ville les a lus, et à chaque relecture (la peinture suivante le voit) ; sinon rien. */
+function schirmeNachladen(app) {
+  if (!app.innen || !app._innenQ || !app._profil || app._p22SchirmeQ === app._innenQ) return;
+  schirmeHolen(app, { zuerst: domaenenVon(app._profil), schichtenAus: schichtenAusWochen, graph: MIT_GRAPH.includes(app._profil) ? () => import("../dinge/laden.js").then((m) => m.dingeLaden({ app, stand: standSammeln(app), profil: app._profil })) : null, fertig: () => { if (APP === app) { zeichnen(); neuMalen(); } } }).catch((e) => { console.error(e); });
+}
+/** app.planStadt() (bild/) + l'étiquette de la personne et les ponts prouvés ; recalculé seulement quand l'un des deux a changé. */
+export function chipsAnlegen(app) {
+  const basis = app.planStadt; if (typeof basis !== "function" || basis.mein1222) return;
+  const Z = {}, neu = () => {
+    schirmeNachladen(app);
+    const b = basis(), stand = b ? standSammeln(app) : null, profil = app._profil || app.profil || null;
+    if (!b || !PROFILE.includes(profil)) return b;
+    let m; try { m = modellFuer({ app, profil, stand, zoom: { stufe: "profil", id: profil } }); } catch (e) { console.error(e); return b; }
+    if (Z.b !== b || Z.m !== m) Object.assign(Z, { b, m, w: stadtMit(b, { mein: m.mein, schirm: m.schirm }) });
+    return Z.w;
+  };
+  neu.mein1222 = true; Object.defineProperty(app, "planStadt", { configurable: true, enumerable: false, value: neu });
+}
+/** À l'arrivée, la ville entière d'abord (décision du 22.12) : le bâtiment de la personne est allumé, aucun panneau ne s'ouvre. Jamais par-dessus un choix déjà fait. */
 let EMPFANGEN = null;
-export function empfangen(app, stadt, S = window.PL_SEITE) {
+const SCHMAL = 640;
+export function empfangen(app, stadt, S = window.PL_SEITE, K = typeof window !== "undefined" && window.PL ? window.PL.karte : null) {
+  // depuis un écran de l'app (« Im Planspiel zeigen ») : son lieu, même si la ville était déjà ouverte
+  if (S && app && app._profil) { const id = planZielNehmen(); if (id) { EMPFANGEN = stadt; S.oeffne(id); return true; } }
   if (EMPFANGEN === stadt || !S || !app || !app._profil) return false;   // la ville ou la connexion n'est pas encore là : au prochain passage
   EMPFANGEN = stadt;
   if (app.blick || !PROFILE.includes(app._profil)) return false;
   const st = S.stand(); if (st.frage || st.karte || st.zeile != null || st.ich !== app._profil) return false;
-  S.frage("platz", true); return true;
+  if (K && typeof K.waehlen === "function") {
+    if (typeof K.ganz === "function" && stadt.clientWidth > 0 && stadt.clientWidth < SCHMAL) K.ganz(0);   // au téléphone la ville s'ouvre sur son centre : ici tout entière, son bâtiment compris
+    K.waehlen(`prof.${app._profil}`);
+  }
+  return true;
 }
 /** Appelé à chaque lecture de la ville ; idempotent. */
 export function stadtMontieren(app, dok = document, versuch = 0) {
   APP = app; designSetzen();
+  chipsAnlegen(app);
+  schirmeNachladen(app);
   const stadt = dok.querySelector(".ps1215"); if (!stadt) return null;
   if (!AB) AB = zustandAbonnieren(() => queueMicrotask(zeichnen));
   if (!WACHE || WACHE.stadt !== stadt) {

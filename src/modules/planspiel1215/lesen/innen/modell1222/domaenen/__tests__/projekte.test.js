@@ -7,7 +7,7 @@ describe("Projekte : ce qui court, et le travail sans Auftrag", () => {
     vertragPruefen(M); expect(obj(M, "projekt:p1").stufe).toBe("laeuft"); expect(obj(M, "projekt:p3").stufe).toBe("aufsetzen"); expect(obj(M, "projekt:p4")).toMatchObject({ stufe: "fertig", zustand: "ok" });
   });
   it("plus d'heures que le contrat, sans Nachtrag : bloqué, et la geste est d'en saisir un", () => {
-    const o = obj(M, "projekt:p1"); expect(bed(o, "verbrauch")).toMatchObject({ zustand: "blockiert", name: "Geplant in den geladenen Wochen: 102 Std., das sind 62 Std. mehr als im Vertrag" }); expect(o).toMatchObject({ zustand: "blockiert", verantwortlich: "Projektmanager", stunden: 68 }); expect(gesten(o)[0]).toBe("nachtrag");
+    const o = obj(M, "projekt:p1"); expect(bed(o, "verbrauch")).toMatchObject({ zustand: "blockiert", name: "Geplant in den geladenen Wochen: 96 Std., das sind 56 Std. mehr als im Vertrag" }); expect(o).toMatchObject({ zustand: "blockiert", verantwortlich: "Projektmanager", stunden: 64 }); expect(gesten(o)[0]).toBe("nachtrag");
     const N = modell(opt({ gelesen: { ...GELESEN, nachtraege: [{ id: "n9", projektId: "p1", typ: "stunden", status: "erfasst" }] } })), q = obj(N, "projekt:p1"); expect(bed(q, "verbrauch").zustand).toBe("offen"); expect(gesten(q)).not.toContain("nachtrag"); expect(gesten(obj(N, "nachtrag:n9"))).toEqual(["nt_pruefen"]);
   });
   it("un Nachtrag chez le client : depuis quand, qui, et la seule geste possible ; un Nachtrag fini disparaît", () => {

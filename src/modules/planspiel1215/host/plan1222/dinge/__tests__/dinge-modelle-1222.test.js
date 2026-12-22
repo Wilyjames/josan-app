@@ -129,7 +129,7 @@ describe("ressources partagées et Abhängigkeiten", () => {
 describe("la carte", () => {
   it("Unternehmen puis Projekt ; les Schichten sans projet ont leur ligne ; toucher éclaire et éteint le reste", () => {
     const g = graph(), licht = lichtMenge(anleuchten(g, "fahrzeug:f2")), k = kartenModell(g, { licht });
-    expect(k.zeilen.map((z) => z.name)).toContain("Ohne Projekt"); expect(k.summe.text).toBe("6 Schichten · 67,5 Std.");
+    expect(k.zeilen.map((z) => z.name)).toContain("Ohne Projekt"); expect(k.summe.text).toBe("6 Schichten mit 9 Einsätzen · 67,5 Std.");
     const hell = k.zeilen.flatMap((z) => z.zellen).flatMap((z) => z.kacheln).filter((x) => x.licht);
     expect(hell.map((x) => x.id).sort()).toEqual(["schicht:s5", "schicht:s6"]);
     expect(kartenModell(g, { zoom: "projekt", projekt: "projekt:" }).summe.schichten).toBe(1);
@@ -158,4 +158,23 @@ describe("pureté", () => {
     for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) expect(readFileSync(resolve(dir, f), "utf8"), f).not.toMatch(/Date\.now|new Date\(\)|fetch\(|supabase/);
   });
   it("une personne sans nom transmis est « eine Person »", () => { const g = graph((w) => { w.personen = []; }); expect(g.dinge.get("person:m1").name).toBe("eine Person"); expect(nachbarnVon(g, "person:m1").length).toBe(3); });
+});
+
+describe("des nombres qui se comparent (essai d'ABNAHME, 22.12)", () => {
+  const e = (id, stufen, stunden = 7.5) => ({ id, person: id, funktion: "100 SI", stunden, stufen });
+  const s = (id, datum, einsaetze, x = {}) => ({ id, baustelle: "Nord", projekt: "p", datum, von: null, bis: null, zeit: "07:00–15:00", einsaetze, posten: [], bedingungen: { fahrzeug: { zustand: "rot", text: "fehlt" } }, fahrzeuge: [], unterkuenfte: [], material: [], ln: null, ...x });
+  const M = (soll, ist, key) => ({ soll, ist, istQuelle: ist == null ? null : "Plan", sollHerkunft: { key, text: "Aus dem Vertrag" }, nichtGelesen: null });
+  const welt = () => ({ von: "2026-12-21", bis: "2026-12-27", heute: "2026-12-22", istBis: "2026-12-21", istText: "bis gestern", gelesen: {}, projekte: [{ id: "p", name: "P", baustellen: ["Nord"], lv: [], glieder: [{ nr: 1, messung: M(209, 7.5, "vertrag") }, { nr: 2, messung: M(7.5, 7.5, "gesamt") }, { nr: 5, messung: M(7, null, "leitung") }] }],
+    schichten: [s("a", "2026-12-21", [e("m1", { 2: "ja", 3: "ja", 4: "ja", 5: "offen" })]), s("b", "2026-12-23", [e("m2", { 2: "ja", 3: "ja", 4: "offen", 5: null }), e("m3", { 2: "nein" })])] });
+  it("Schichten et Einsätze nommés, ce qui tombe est dit à part", () => {
+    const m = kartenModell(graphBauen(welt())); expect(m.summe).toMatchObject({ schichten: 2, einsaetze: 2, stunden: 15, ausfall: 1 }); expect(m.summe.text).toBe("2 Schichten mit 2 Einsätzen · 15 Std. · dazu 1 Einsatz fällt aus (7,5 Std.)"); expect(m.zeilen[0].stunden).toBe(15);
+  });
+  it("l'enveloppe de la semaine n'est jamais en face d'heures « bis gestern » ; preuve non lue par l'état commun : la chaîne et la preuve le disent toutes les deux", () => {
+    const z = projektZoom(graphBauen(welt()), "projekt:p"); expect(z.zeitraum).toBe("bis gestern"); expect(z.kette[0]).toMatchObject({ ist: 7.5, soll: null }); expect(z.kette[1].soll).toBe(7.5);
+    
+    const w = welt(); w.schichten[0].einsaetze[0].stufen[5] = null; const y = projektZoom(graphBauen(w), "projekt:p"); expect(y.kette[4].gelesen).toBe(false); expect(y.beleg.text).toBe("Leistungsnachweise: nicht gelesen");
+  });
+  it("une Schicht qui a eu lieu n'est plus bloquée par une condition ; une à venir, si", () => {
+    const g = graphBauen(welt()); expect(g.dinge.get("schicht:a").zustand).toBe("ok"); expect(g.dinge.get("schicht:b").zustand).toBe("rot");
+  });
 });

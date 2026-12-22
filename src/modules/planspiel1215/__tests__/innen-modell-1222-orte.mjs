@@ -23,18 +23,25 @@ const srv = http.createServer((q, a) => { const f = path.join(TMP, "out", path.n
 await new Promise((r) => srv.listen(0, "127.0.0.1", r));
 const url = `http://127.0.0.1:${srv.address().port}/`, br = await chromium.launch(); let rot = 0;
 const punkt = (n, ok, was = "") => { if (!ok) rot++; console.log(`${ok ? "ok  " : "ROT "} ${n} ${was}`); };
+const messen = (p) => p.evaluate(() => { const l = [...document.querySelectorAll(".gb-schild,.gb-raum,.gb-tor")].filter((e) => getComputedStyle(e).visibility !== "hidden").map((e) => [e.textContent.slice(0, 24), e.getBoundingClientRect()]), aus = [];
+      l.forEach(([a, x], i) => l.slice(i + 1).forEach(([b, y]) => { const bb = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (bb > 2 && h > 2) aus.push(`${a} × ${b}`); }));
+      const tafel = (e) => e.getBoundingClientRect(), dinge = [...document.querySelectorAll(".gb-ding")].map((g) => [g.dataset.ding, tafel(g.querySelector(".gb-ring"))]);
+      for (const e of document.querySelectorAll(".gb-schild")) { const b = tafel(e); if (getComputedStyle(e).visibility === "hidden") continue; for (const [id, d] of dinge) if (id !== e.dataset.oid && Math.min(b.right, d.right - 4) - Math.max(b.left, d.left + 4) > 2 && Math.min(b.bottom, d.bottom - 4) - Math.max(b.top, d.top + 4) > 2) aus.push(`${e.textContent.slice(0, 20)} auf ${id}`); }
+      for (const e of document.querySelectorAll(".gb-schild b,.gb-schild span,.gb-raum b")) if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && getComputedStyle(e).fontSize !== "0px") aus.push(`abgeschnitten: ${e.textContent.slice(0, 30)}`);
+      const q = document.querySelector(".pli-rumpf"); return { aus, breit: q.scrollWidth <= q.clientWidth && document.documentElement.scrollWidth <= innerWidth, raeume: document.querySelectorAll(".gb-raum").length, dinge: document.querySelectorAll(".gb-schild").length, bewegt: document.getAnimations().length }; });
 const erste = await br.newPage(); erste.on("pageerror", (e) => console.log(`Seite: ${e.message}`)); await erste.goto(url); await erste.waitForFunction(() => window.ORTE, null, { timeout: 15000 }); const alle = arg("nur", null) ? arg("nur").split(",") : await erste.evaluate(() => window.ORTE); await erste.close();
 await Promise.all([1440, 390].map(async (w) => {
   const tel = w < 500, p = await br.newPage({ viewport: { width: w, height: tel ? 844 : 1000 }, deviceScaleFactor: 2, reducedMotion: "reduce" }), fehler = []; p.on("pageerror", (e) => fehler.push(e.message));
   for (const o of alle) {
     fehler.length = 0; await p.setViewportSize({ width: w, height: tel ? 844 : 1000 }); await p.goto(`${url}?ort=${o}`); const da = await p.waitForSelector(".gb-raum", { state: "attached", timeout: 8000 }).then(() => true, () => false); if (!da) { punkt(`${w} ${o} gezeichnet`, false, fehler.join(" | ")); continue; }
     await p.waitForTimeout(200);
-    const r = await p.evaluate(() => { const l = [...document.querySelectorAll(".gb-schild,.gb-raum,.gb-tor")].map((e) => [e.textContent.slice(0, 24), e.getBoundingClientRect()]), aus = [];
-      l.forEach(([a, x], i) => l.slice(i + 1).forEach(([b, y]) => { const bb = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (bb > 2 && h > 2) aus.push(`${a} × ${b}`); }));
-      const q = document.querySelector(".pli-rumpf"); return { aus, breit: q.scrollWidth <= q.clientWidth && document.documentElement.scrollWidth <= innerWidth, raeume: document.querySelectorAll(".gb-raum").length, dinge: document.querySelectorAll(".gb-schild").length, bewegt: document.getAnimations().length }; });
+    const r = await messen(p);
+    if (tel) { if (B) await p.screenshot({ path: path.join(B, `${o}-auf-${w}.png`) }); }   // à l'arrivée, sans rien toucher : le bâtiment entier
+    r.ganz = await p.evaluate(() => { const f = document.querySelector(".gb-rahmen"), F = f.getBoundingClientRect(), m = [...document.querySelectorAll(".gb-svg path:not(.gb-dach)")].map((e) => e.getBoundingClientRect()), l = Math.min(...m.map((x) => x.left)), r = Math.max(...m.map((x) => x.right), ...[...document.querySelectorAll(".gb-raum")].map((e) => e.getBoundingClientRect().right)); return l >= F.left - 1 && r <= F.right + 1 && f.scrollWidth <= f.clientWidth + 1 ? "" : `nicht ganz: ${Math.round(l - F.left)} / ${Math.round(F.right - r)}`; });
     if (B) { if (!tel) { const h = await p.evaluate(() => document.querySelector(".pli-rumpf").scrollHeight); await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(100); } await p.screenshot({ path: path.join(B, `${o}-haus-${w}.png`) }); }
     let fiche = "keine Objekte"; if (r.dinge) { await p.evaluate(() => document.querySelector(".gb-schild").click()); await p.waitForTimeout(120); fiche = await p.evaluate(() => { const f = document.querySelector(".el-fiche"); return f ? f.querySelector("h3").textContent : null; }); }
-    punkt(`${w} ${o}: ${r.raeume} Räume, ${r.dinge} Schilder`, !r.aus.length && r.breit && !r.bewegt && !!fiche && !fehler.length, [r.aus.slice(0, 4).join(" | "), r.breit ? "" : "Überlauf", fiche, ...fehler].filter(Boolean).join(" ; "));
+    if (tel && r.dinge) { const n = await messen(p); r.aus.push(...n.aus.map((x) => `berührt: ${x}`)); r.breit = r.breit && n.breit; if (B) await p.screenshot({ path: path.join(B, `${o}-nah-${w}.png`) }); }
+    punkt(`${w} ${o}: ${r.raeume} Räume, ${r.dinge} Schilder`, !r.aus.length && !r.ganz && r.breit && !r.bewegt && !!fiche && !fehler.length, [r.aus.slice(0, 4).join(" | "), r.ganz, r.breit ? "" : "Überlauf", fiche, ...fehler].filter(Boolean).join(" ; "));
   }
   await p.close();
 }));

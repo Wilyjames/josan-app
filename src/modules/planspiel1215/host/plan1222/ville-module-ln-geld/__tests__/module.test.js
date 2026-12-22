@@ -55,13 +55,13 @@ describe("die Module LN & Geld", () => {
 
 it("kurze Wörter: eine unvollständige Messung bleibt gesagt", () => {
   expect(zahlWort("Hülle reicht nicht · 3 von 3 gemessen")).toBe("Hülle reicht nicht"); expect(zahlWort("Hülle reicht nicht · 2 von 3 gemessen")).toMatch(/2 von 3/);
-  expect(zahlWort("passen zum Plan — nicht gemessen: 2 offene ohne Betrag aus dem Plan")).toBe("passen zum Plan — nicht gemessen"); expect(zahlWort("Funktionen außerhalb LV (je Projekt) · 28 Schichten geplant")).toBe("Funktionen außerhalb LV");
+  expect(zahlWort("passen zum Plan — nicht gemessen: 2 offene ohne Betrag aus dem Plan")).toBe("passen zum Plan — nicht gemessen"); expect(zahlWort("Fahrzeug auffällig — nicht gemessen (keine Strecke von Tank zu Tank)")).toBe("Fahrzeuge nicht gemessen"); expect(zahlWort("Funktionen außerhalb LV (je Projekt) · 28 Schichten geplant")).toBe("Funktionen außerhalb LV");
 });
 
 describe("nicht messbar ist nie frei", () => {
   it("Kraftstoff ohne messbare Anfrage und Lohn ohne AU-Zahl: kein grünes Haus, kein „alles frei“", () => {
     for (const b of [ungemessen({ titel: "Abweichung nicht gemessen", zeilen: [] }), lohnBefund({ monat: "2026-11", istOffen: 0, auFehlt: null, unbestaetigt: 0 })]) {
-      const s = modulSicht({ id: "x", name: "X" }, { stand: "gelesen", befund: b }); expect(s.ton).toBe("info"); expect(hausZeile([s])).toBe(null);
+      const s = modulSicht({ id: "x", name: "X" }, { stand: "gelesen", befund: b }); expect(s.ton).toBe("info"); expect(hausZeile([s]).text).toBe("nicht alles geprüft");
     }
     const ok = modulSicht({ id: "y", name: "Y" }, { stand: "gelesen", befund: { titel: "gut", zeilen: [] } }); expect(hausZeile([ok]).text).toBe("alles frei");
   });
