@@ -22,7 +22,11 @@ Code neuf : `src/modules/planspiel1215/host/plan1222/<morceau>/` + `__tests__/`.
 | C2-PS-WENN-EINS | l'écran unique « Wenn? » : affiche SIM-KERN, appelle UEBERNEHMEN | §6, §11 |
 | C2-PLANSPIEL-KONZEPT-ABDECKUNG | cinq questions, six gestes, « Warum? » sur chaque point | §3, §7 |
 | INTERIEURS-3, INNEN-W1/W2/W3 | les intérieurs (CONTRAT-INNEN-1222.md) | §3, §5, §7 |
-| C2-KONZEPT-RESTE | prévoir, détecter, optimiser, reste du concept V2 | §7 n° 4, 5, 8 |
+| C2-PLAN-DESIGN | `design/` toute la feuille de style et les composants communs (fiche, bouton, liste, barre, onglet, état, vide, chargement) ; BILD garde la scène et la disposition | inventaire E, §13.8 |
+| C2-PLAN-QUELLEN | toutes les lectures : chaque « nicht gelesen » avec les vraies données est expliqué puis corrigé | §13.1, §13.5 |
+| C2-KONZEPT-RESTE | alertes LV d'une même cause ; points incertains du concept V2 | V2 §4.2, §3.3… |
+| C2-KONZEPT-RECHTE | droits par chantier, journal des lectures ; chantier simulé → vrai projet | V2 §16.5, §10.2, §16.7 |
+| C2-KONZEPT-OPTIMUM | prévoir l'immédiat, détecter l'anormal, meilleure combinaison (moteurs purs, pour SIM-KERN et la carte) | §7 n° 4, 5, 8 |
 | C2-PLAN-ABNAHME | recette : §13 et tous les points de l'inventaire, avec de vrais clics | §13 |
 ## État commun (PLAN-STUNDE le pousse en premier, `stunde/_vertrag.js`)
 `stand = { gelesenAm, kw, glieder[7], bedingungen[8], profile[15], projekte[], schichten[], engpass, summe }`. Chaque mesure : `{ soll, sollHerkunft, ist, istQuelle, istZeit, geschaetzt, abstandStunden, einheit }` ; non lu = `null` + `nichtGelesen: "source"`. Tous lisent CET état ; personne ne recalcule dans son coin. Commence sans attendre avec une donnée d'essai à cette forme.
