@@ -51,6 +51,14 @@ try {
   ok("AU-5.16 : la direction a la tâche", (await fuerChef()) === 1, (await text(s, ".pli .vp-eilt")).slice(0, 300)); await eil.click(); await p.waitForTimeout(300); await eil.click(); await p.waitForTimeout(3000); const nochmal = await text(s, ".pli .vp-eilt");
   ok("une deuxième demande est refusée", /schon offen/.test(nochmal) && (await fuerChef()) === 1, nochmal.slice(0, 400)); await s.zu();
 
+  // 3b. la suppléance finit pendant que la demande « Ja » du relais est ouverte : le serveur refuse ; ensuite, plus de bouton
+  await setzen((v) => Object.assign(v.todos.find((t) => t.id === ID), { status: "blockiert", blockGrund: "Werkstatt antwortet nicht (Übung)" }));
+  const hakt = async () => { await rein(s, "prof.fuhrpark"); await etage(s, "dossiers"); const w = p.locator(`.pli [data-vp-dossier="${ID.split(":folge_")[0].replace(/^kette:/, "")}"]`); if (await w.count()) await w.click(); await p.locator('.pli [data-ergebnis][data-stand="hakt"]').first().click(); await p.waitForTimeout(200); };
+  s = await auf("material"); p = s.page; await hakt(); await p.locator(".pli .vp-zimmer .vp-ja").click(); await p.waitForTimeout(200);
+  await bank.db.query("update public.tagesbericht_fenster set von = current_date - 4, bis = current_date - 1"); await p.locator(".pli .vp-zimmer .vp-ja").click(); await p.waitForSelector(".pli .vp-zimmer [role=status]", { timeout: 30000 }).catch(() => {}); const spaet = await text(s, ".pli .vp-zimmer");
+  ok("AU-5.16 : suppléance finie entre-temps, le serveur refuse et rien n'est écrit", (await tun()).status === "blockiert" && /darf die Vertretung hier nicht/.test(spaet), `${(await tun()).status} · ${spaet.slice(-200)}`); await s.zu();
+  s = await auf("material"); p = s.page; await hakt(); const danach = await text(s, ".pli .vp-zimmer"); ok("AU-5.16 : suppléance finie, plus de bouton, la raison est dite", (await p.locator(".pli .vp-zimmer .vp-ja").count()) === 0 && /nur das verantwortliche Profil/.test(danach), danach.slice(-200)); await s.zu();
+
   // 4. le retour : terminé et ouvert séparés
   await bank.db.query("update public.tagesbericht_fenster set von = current_date - 4, bis = current_date - 1");
   for (const breite of [1440, 390]) { s = await auf("chefin", breite); await rein(s, "prof.fuhrpark"); const t = await text(s);

@@ -55,6 +55,10 @@ describe("14.4 reprise partielle", () => {
     const rel = { ich: "material", vertritt: ["unterkunft"] }, t2 = vi.fn(async ({ status }) => ({ status })), nein = async () => ({ darf: false, grund: "geschuetzt" });
     expect((await wiederAufnehmen(r, rel, { todoStatus: t2, richter: nein })).text).toMatch(/darf die Vertretung hier nicht/); expect(t2).not.toHaveBeenCalled();
     expect((await wiederAufnehmen(r, rel, { todoStatus: t2, richter: async () => ({ darf: true }) })).ok).toBe(true); expect(t2).toHaveBeenCalledTimes(1); expect(t2.mock.calls[0][0]).toMatchObject({ rolle: "unterkunft", wer: "Materialwirtschaft (Vertretung)" });
+    // la suppléance est finie : plus de bouton ; écran encore ouvert de tout à l'heure : le serveur refuse, rien n'est écrit
+    const aus = { ich: "material", vertritt: [], regler: { matrix: [{ profil: "unterkunft", abwesend: false, vertretung: "material" }] } }, t3 = vi.fn();
+    expect(wiederPruefen(r, aus)).toMatchObject({ darf: false, grund: "Weitermachen kann nur das verantwortliche Profil." }); expect((await wiederAufnehmen(r, aus, { todoStatus: t3, richter: async () => ({ darf: true }) })).ok).toBe(false);
+    expect((await wiederAufnehmen(r, rel, { todoStatus: t3, richter: async () => ({ darf: false, grund: "fremd" }) })).ok).toBe(false); expect(t3).not.toHaveBeenCalled();
     const nie = vi.fn(); expect((await wiederAufnehmen(r, { ich: "chefin", regler }, { todoStatus: nie })).ok).toBe(false); expect(nie).not.toHaveBeenCalled();
     expect((await wiederAufnehmen(r, { ich: "unterkunft", regler }, { todoStatus: async () => { throw new Error("weg"); } })).text).toBe("Nicht gespeichert: weg");
   });
