@@ -1,4 +1,4 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 07:42 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:57 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
@@ -9,7 +9,7 @@ niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'i
 base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-EN COURS — Krise-Finanzende ch. 09 : voisins (1/4 : h89 UTC) — 07:42 UTC.
+EN COURS — Krise-Finanzende ch. 09 : voisins (h89 UTC 5554/0 rouge ; branche UTC en cours) — 07:57 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -22,7 +22,7 @@ EN COURS — Krise-Finanzende ch. 09 : voisins (1/4 : h89 UTC) — 07:42 UTC.
 - Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-c2/planspiel-krise-finanzende-1222 @ d9cac75dbb poussé. Voisins h89 vs branche UTC+Berlin en cours (scratchpad/fx.sh → kfv.log). Puis lot_fini, PRÊT, COORD2.
+c2/planspiel-krise-finanzende-1222 @ d9cac75dbb poussé. Voisins : h89 UTC fini 0 rouge ; branche UTC puis Berlin en cours (kfv.log). Puis lot_fini, PRÊT, COORD2.
 
 ## 5. Prochaines étapes
 1. Krise-Finanzende (ch. 09) : exploration (concept, modèle des Abläufe, lecteurs de Rechnung) → Ablauf + clé + fiche + banc → générés → voisins UTC+Berlin → lot_fini → PRÊT.
