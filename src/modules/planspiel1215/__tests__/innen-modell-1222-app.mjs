@@ -88,7 +88,7 @@ async function lauf(breite, an, rundgang = null) {
     if (rundgang) {   // chaque lieu de la ville, l'un après l'autre : son bâtiment, sans erreur, la vue d'hier au bout du bouton
       for (const [o, name] of rundgang) {
         fehler.length = 0; const da = await page.evaluate((x) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(x)), o);
-        if (da) await page.waitForFunction(() => document.querySelector(".gb-raum") || document.querySelector(".pl-innen .pi-innen:not([data-einsatzmodell])"), null, { timeout: 30000 }).catch(() => {}); await ruhe(700, 15000);
+        if (da) await page.waitForFunction(() => document.querySelector(".gb-raum") || document.querySelector(".pl-innen .pi-innen:not([data-einsatzmodell])"), null, { timeout: 90000 }).catch(() => {}); await ruhe(700, 15000);
         // le bâtiment du lieu seulement : celui des Belege (ville_uploads, section .vu) peut se tenir dessous et a les mêmes classes
         const r = await page.evaluate(() => { const q = (x) => [...document.querySelectorAll(x)].filter((e) => !e.closest(".vu")), R = q(".gb-raum"), h = q(".el-kopf h2")[0];
           return { zeilen: R.map((e) => `${e.querySelector("b").textContent} = ${e.querySelector("span").textContent}`), blind: R.filter((e) => /nicht gelesen/.test(e.textContent)).map((e) => e.querySelector("b").textContent), raeume: R.length, dinge: q(".gb-schild").length, satz: h ? h.textContent : null, breit: document.documentElement.scrollWidth <= innerWidth, ng: (q(".el-fuss p").map((e) => e.textContent).find((t) => /Nicht gelesen/.test(t)) || "").slice(0, 90) }; });

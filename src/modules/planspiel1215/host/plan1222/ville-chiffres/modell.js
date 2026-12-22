@@ -24,7 +24,7 @@ export function engagementMitFristen(eng, M, { std, datumVon }) {
   if (!eng || !M || !Array.isArray(eng.glieder)) return eng;
   return { ...eng, glieder: eng.glieder.map((g) => {
     const f = M.fristen.find((x) => x.nr === g.nr); if (!f || g.nr === 2 || g.wert == null) return g;
-    const spaet = f.ueberfaellig.minuten, warten = f.wartet.minuten, naechste = f.wartet.liste[0], frist = naechste ? datumVon(naechste.faelligAm) : null, erst = g.satz.split(" · ")[0].replace(/(?<!Std)\.$/, "");
+    const spaet = f.ueberfaellig.minuten, warten = f.wartet.minuten, naechste = f.wartet.liste[0], frist = naechste ? datumVon(naechste.faelligAm) : null, erst = g.satz.split(" · ")[0].replace(/(Std)?\.$/, (x, std) => (std ? x : ""));
     const rot = spaet > 0, gelb = !rot && (f.wartet.gezaehlt > 0 || f.korrektur.minuten > 0 || g.art === "wartet");
     const satz = [erst, ...(g.anteil != null ? [`${String(g.anteil).replace(".", ",")} % des Bahnhofs davor`] : []), ...(warten ? [`${std(warten)} warten, Frist noch nicht erreicht`] : []), ...(f.korrektur.minuten ? [`${std(f.korrektur.minuten)} brauchen eine Korrektur`] : []),
       ...(rot ? [`${std(spaet)} überfällig · zuständig: ${g.wer}`] : [])].join(" · ").replace(/\.$/, "");
