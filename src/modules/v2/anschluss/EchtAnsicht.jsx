@@ -11,7 +11,7 @@
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
 import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js"; import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d'avant)
-import { tt } from "../../../i18n.js"; import { bueroTextFuer, vertretungHoeren, vertretungStand } from "./vertretungErlaubt1221.js"; import { useSyncExternalStore as p3Abo } from "react";   /* fix:v2_vertretung_nicht_erlaubt_1221 (AUS : le texte tel quel) */   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » (funktionR2, echt.js) */
+import { tt } from "../../../i18n.js"; import { bueroTextFuer, vertretungHoeren, vertretungStand, vertretungErlaubtAn } from "./vertretungErlaubt1221.js"; import { useSyncExternalStore as p3Abo } from "react";   /* fix:v2_vertretung_nicht_erlaubt_1221 (AUS : le texte tel quel) */   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » (funktionR2, echt.js) */
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx"; import { datumDe } from "../ansicht/datum1219.js";   /* fix:v2_r2_datum_1219 (AUS : la valeur inchangée) */
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, funktionR2 } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
@@ -36,7 +36,7 @@ export function EchtWochenplan() {
   const L = useLeser(); p3Abo(vertretungHoeren, vertretungStand, vertretungStand);   // fix:v2_vertretung_nicht_erlaubt_1221 : la ligne du Büro suit le refus du serveur
   const d = useMemo(() => planSicht(L.darf.plan ? echterPlan(stand, { heute: heuteIso() }) : null, L), [stand, L]);
   const [auf, setAuf] = useState(() => fallStart((d.zeilen || []).map((x) => [x.id, x.verdikt && x.verdikt.id]))); const D = useDossierWarum({ zeilen: d.zeilen || [], auf, setAuf, von: d.von, bis: d.bis });   // V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : null) ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)
-  const z = auf ? d.zeilen.find((x) => x.id === auf) : null;
+  const z = auf ? d.zeilen.find((x) => x.id === auf) : null; if (d.buero && !d.buero.gelesen && (Object.prototype.hasOwnProperty.call(d.buero, "p3Text") || vertretungErlaubtAn())) { if (!Object.prototype.hasOwnProperty.call(d.buero, "p3Text")) Object.defineProperty(d.buero, "p3Text", { value: d.buero.text }); d.buero.text = bueroTextFuer(d.buero.p3Text); }   // fix:v2_vertretung_nicht_erlaubt_1221 : « Büro: … nicht erlaubt » sous refus (AUS : rien touché)
   return (
     <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band" data-echt="">
       <V2Stil />
@@ -75,7 +75,7 @@ export function EchtWochenplan() {
             <summary>{tt("Büro · Funktion je Tag")}</summary>
             <div className="v2e-stapel">{d.buero.verdikte.map((v) => <p key={v.id} className="v2e-leise" data-zustand={v.zustand}>{v.tag} · {tt(v.team)}: {tt(v.zeile)}</p>)}</div>
           </details>
-        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(bueroTextFuer(d.buero.text))}</p> : null}<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}{bestandDazu()}
+        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}{bestandDazu()}
       </div>
     </section>
   );

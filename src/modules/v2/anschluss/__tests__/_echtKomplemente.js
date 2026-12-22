@@ -5,6 +5,7 @@
 //  (vorher) et le diff vient du point de départ commun avec l'essai (essaiDiff), réf absente → NON PROUVÉ.
 //  K-R48 (stock commun, concept:v2_bestand_gemeinsam_1219) et K-DOSSIER-WARUM (concept:v2_dossier_warum_1219) ; AUS : null.
 // ============================================================
+const P3_BUERO = " if (d.buero && !d.buero.gelesen && (Object.prototype.hasOwnProperty.call(d.buero, \"p3Text\") || vertretungErlaubtAn())) { if (!Object.prototype.hasOwnProperty.call(d.buero, \"p3Text\")) Object.defineProperty(d.buero, \"p3Text\", { value: d.buero.text }); d.buero.text = bueroTextFuer(d.buero.p3Text); }   // fix:v2_vertretung_nicht_erlaubt_1221 : « Büro: … nicht erlaubt » sous refus (AUS : rien touché)";
 export const ECHT_DATEI = "src/modules/v2/anschluss/EchtAnsicht.jsx";
 export const ECHT_KOMPLEMENTE = Object.freeze([
   // 19.12 train 5 (base essai 8246c9bf7d) : mz01/X1, K-R48 (bestand) et K-DOSSIER-WARUM sont DANS l'essai : leurs compléments ne sont plus des compléments.
@@ -21,6 +22,10 @@ export const ECHT_KOMPLEMENTE = Object.freeze([
   ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 2/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
   ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 3/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
   ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 4/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
+  // C2-NICHT-GELESEN P3 (fix:v2_vertretung_nicht_erlaubt_1221 ; AUS : le texte tel quel) — 3 lignes complétées, 0 ajoutée.
+  [' import { bueroTextFuer, vertretungHoeren, vertretungStand, vertretungErlaubtAn } from "./vertretungErlaubt1221.js"; import { useSyncExternalStore as p3Abo } from "react";   /* fix:v2_vertretung_nicht_erlaubt_1221 (AUS : le texte tel quel) */', ""],
+  [" p3Abo(vertretungHoeren, vertretungStand, vertretungStand);   // fix:v2_vertretung_nicht_erlaubt_1221 : la ligne du Büro suit le refus du serveur", ""],
+  [P3_BUERO, ""],
 ].map((p) => Object.freeze(p)));
 
 // ============================================================
