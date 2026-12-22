@@ -20,13 +20,13 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "belege"], kommunikation: ["post", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "belege"], kommunikation: ["post", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -54,6 +54,7 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
+  wirtschaft: (o) => import("./wirtschaftLesen1222.js").then((m) => m.wirtschaftGemerkt(o)).then((r) => r.bild),
   abweichungen: async (profil) => {
     const [N, R, V, F] = await Promise.all([import("../../../lib/audit/nichtkonformitaeten.js"), import("../../../lib/roles.js"), import("../../../lib/verlauf.js"), import("../../../lib/leseFehler.js")]);
     const alle = await N.nichtkonformitaetenRepository.liste();
@@ -80,6 +81,12 @@ async function planAus(quellen) {
 }
 const dSicher = (f) => { try { return f(); } catch { return null; } };
 
+/** La Rentabilität lue → le verdict de chaque Baustelle, par les règles de l'écran Wirtschaft. */
+async function ergebnisse(w, monat) {
+  const W = await import("../../statistik/wirtschaft.js");
+  return w ? A.ergebnisseAuszug(w.rent, w.rechnungen, { stufen: W.erloesStufenJeBaustelle, luecken: W.lueckenJeBaustelle, vollstaendigkeit: W.vollstaendigkeit, urteil: W.defizitUrteil, monat }) : null;
+}
+
 /** Une source → sa lecture. `c` : le contexte d'UN appel (les lectures communes n'y partent qu'une fois). */
 const LADEN = {
   async antraege(c) {
@@ -96,9 +103,10 @@ const LADEN = {
   async abwesenheiten(c) { const p = await c.plan().catch(() => null); return A.abwesenheitenAuszug(await c.L.schluessel("state:antraege", []), p ? p.idVonName : undefined); },
   rechnreg: (c) => c.L.rechnreg(),
   async ergebnisse(c) {
-    const w = await c.statistik(), W = await import("../../statistik/wirtschaft.js");
-    return w ? A.ergebnisseAuszug(w.rent, w.rechnungen, { stufen: W.erloesStufenJeBaustelle, luecken: W.lueckenJeBaustelle, vollstaendigkeit: W.vollstaendigkeit, urteil: W.defizitUrteil, monat: `${MONATE[+c.tag.slice(5, 7) - 1]} ${c.tag.slice(0, 4)}` }) : null;
+    return ergebnisse(await c.statistik(), `${MONATE[+c.tag.slice(5, 7) - 1]} ${c.tag.slice(0, 4)}`);
   },
+  // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
+  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
   kostenOffen: async (c) => { const w = await c.statistik(); return w ? A.kostenOffenAuszug(w.kostenListe) : null; },
   befunde: async (c) => A.befundeAuszug(await c.L.schluessel("state:statistik_befunde", { befunde: [] })),
   async post(c) {

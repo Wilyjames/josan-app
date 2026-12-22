@@ -5,6 +5,8 @@ import { innenLesen } from "../innen.js";
 import { innenW3Modell1222, W3_MODELLE } from "../innenW3Modell1222.js";
 import { ansichtenVon, SCHREIB_BEREICHE } from "../../../../lib/roles.js";
 import { W3_BEREICHE } from "../innenW3Lesen1222.js";
+import { zeile as zeileW } from "./_wirtschaftSzene1222.js";
+import { wirtschaftBild } from "../wirtschaftModell1222.js";
 import { vertrag, von, bed, gesten } from "../../lesen/innen/modell1222/domaenen/__tests__/_w3Pruefen.js";
 import { modell as antraege } from "../../lesen/innen/modell1222/domaenen/antraege.js";
 import { modell as finanzen } from "../../lesen/innen/modell1222/domaenen/finanzen.js";
@@ -34,10 +36,13 @@ const KEYS = {
 };
 const zeile = (baustelle, mehr) => ({ baustelle, kosten: 100, erloes: 50, gewinn: -50, erloesFehlt: false, pauschalUmlage: 0, lohn: 77, ...mehr });
 const P = { id: "p1", titel: "Projekt Probe", kunde: "Musterkunde", baustellen: ["Probebaustelle Nord"], budget: { gesamt: 1000 }, zeitraum: { von: "2026-01-01", bis: "2027-01-31" } };
+const bildW = (kosten, projekte) => wirtschaftBild({ projekte, nachtraege: [{ id: "n1", projektId: "p1", betrag: 40, status: "eingereicht" }], kataloge: {}, weeks: [], heute: "2026-12-22", registerGelesen: kosten, forderungen: [],
+  lvDaten: { reg: [], zuordnung: {}, nachtraege: [] }, jahre: kosten ? [{ jahr: "2026", zeilen: [zeileW("Probebaustelle Nord", 100, 50)] }] : null });
 const leser = (mehr = {}) => ({
   schluessel: vi.fn(async (k, leer) => KEYS[k] ?? leer),
   statistik: vi.fn(async () => ({ rent: { zeilen: [zeile("Probebaustelle Nord"), zeile("Probebaustelle Süd", { lohnkostenFehlen: true }), zeile("Dritte", { gewinn: 10 }), zeile("—")] }, rechnungen: [], kostenListe: [{ id: "k1", bezeichnung: "Werkzeug", betrag: 9, datum: "2026-12-01", status: "vorschlag", vorschlag: { baustelle: "Probebaustelle Nord" } }, { id: "k2", bezeichnung: "Lohnkosten Büro", status: "vorschlag" }, { id: "k3", bezeichnung: "Miete", status: "bestaetigt" }] })),
   projekte: vi.fn(async () => ({ projekte: [P], nachtraege: [{ id: "n1", projektId: "p1", betreff: "Mehrstunden", betrag: 40, status: "eingereicht", ts: "2026-12-10T08:00:00Z" }], kataloge: {}, weeks: [] })),
+  wirtschaft: vi.fn(async ({ kosten }) => bildW(kosten, [P])),
   abweichungen: vi.fn(async () => [{ id: "NK-1", titel: "Absperrung fehlt", ziel: { art: "baustelle", id: "Probebaustelle Nord" }, erfasstAm: "2026-12-19T08:00:00Z", massnahmen: [] }, { id: "NK-2", titel: "GEHEIM Anna", ziel: { art: "person", id: "m1" }, erfasstAm: "2026-12-19T08:00:00Z", massnahmen: [] }]),
   verwaltung: vi.fn(async () => ({ typen: [{ id: "t1", name: "Führerschein", pflicht: true }], dokumente: [{ id: "d1", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-12-20", status: "geprueft" }], schulungen: [] })),
   qm: async () => ({ unfaelle: async () => [], auditmappen: async () => [] }),
@@ -100,8 +105,17 @@ describe("les lectures W3", () => {
   it("Finanzen : le verdict de l'écran ; des coûts incomplets ne donnent jamais « bestätigt »", async () => {
     const e = await lies("finanzen"), m = vertrag(finanzen(e));
     expect(e.gelesen.ergebnisse.map((x) => x.urteil)).toEqual(["defizit", "defizit_vermutet", "kein_defizit"]);
-    expect(m.objekte.map((o) => o.name)).toEqual(["Probebaustelle Nord", "Probebaustelle Süd"]);
+    expect(m.objekte.filter((o) => o.art === "baustelle").map((o) => o.name)).toEqual(["Probebaustelle Nord", "Probebaustelle Süd"]);
+    // M.7 : le projet, son contrat, l'année de sa Baustelle, le Nachtrag en route
+    expect(e.gelesen.wirtschaft).toMatchObject([{ id: "p1", kosten: 100, erloes: 50, gewinn: -50, urteil: "defizit", geteilt: false, nachtragOffen: { anzahl: 1, betrag: 40 }, vertrag: { gesamt: 1000 } }]);
+    expect(von(m, "projekt:p1")).toMatchObject({ stufe: "defizit", verantwortlich: "Geschäftsführung", links: ["baustelle:b1"] });
     expect(JSON.stringify(e.gelesen)).not.toMatch(/"lohn"/);
+  });
+  it("M.7 : une Baustelle partagée n'est attribuée à aucun projet ; sans l'écran des coûts, l'année n'est pas lue", async () => {
+    const zwei = leser({ wirtschaft: async () => bildW(true, [P, { ...P, id: "p2" }]) });
+    expect((await lies("finanzen", "chefin", zwei)).gelesen.wirtschaft.map((x) => [x.geteilt, x.kosten, x.urteil])).toEqual([[true, null, "unbekannt"], [true, null, "unbekannt"]]);
+    const L = leser(), o = { rechte: ["finanzen", "projekte"], profil: "teamleiter", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L }, g = await innenW3Quellen1222("finanzen", quellen, o);
+    expect(L.statistik).not.toHaveBeenCalled(); expect(L.wirtschaft).toHaveBeenCalledWith({ heute: "2026-12-22", kosten: false }); expect(g.wirtschaft[0]).toMatchObject({ gebucht: null, kosten: null, urteil: "unbekannt" });
   });
   it("Statistik, Projektleitung, Verwaltung, Kommunikation, Administration, Geschäftsführung", async () => {
     expect(vertrag(statistiker(await lies("statistiker", "statistiker"))).objekte.map((o) => o.id)).toEqual(["kosten:k1", "ergebnis:b1", "ergebnis:Probebaustelle Süd", "befund:f1", "ergebnis:Dritte"]);
@@ -119,12 +133,12 @@ describe("les lectures W3", () => {
     expect(JSON.stringify(a)).not.toMatch(/@|geheim/);
     const L = leser(), c = vertrag(chefin(await lies("chefin", "chefin", L)));
     expect(c.objekte.map((o) => o.stufe)).toEqual(expect.arrayContaining(["entscheidung", "geld", "qualitaet", "signal"]));
-    expect(L.statistik).toHaveBeenCalledTimes(1); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
+    expect(L.statistik.mock.calls.map(([x]) => x.art).sort()).toEqual(["monat"]); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
   });
   it("sans l'écran : rien n'est lu ; lecture tombée : « nicht gelesen », jamais 0", async () => {
     const L = leser(), m = finanzen(await lies("finanzen", "material", L));
     expect(L.statistik).not.toHaveBeenCalled(); expect(L.rechnreg).toHaveBeenCalledTimes(1);   // le Rechnungsausgang : les écrans d'aujourd'hui (finanzen.js, ANSICHTEN)
-    expect(m.nichtGelesen).toEqual(["Kosten und Ergebnis der Baustellen"]);
+    expect(m.nichtGelesen).toEqual(["Projekte mit Vertrag und Ergebnis", "Kosten und Ergebnis der Baustellen"]);
     const tot = () => Promise.reject(new Error("weg")), kaputt = Object.fromEntries(Object.keys(leser()).map((k) => [k, tot]));
     const n = chefin(await lies("chefin", "chefin", kaputt));
     expect(n.nichtGelesen).toContain("Anträge"); expect(n.nichtGelesen).toContain("Signale"); expect(n.objekte.every((o) => o.id.startsWith("einweisung:"))).toBe(true);
