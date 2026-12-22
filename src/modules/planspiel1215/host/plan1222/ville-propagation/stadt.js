@@ -24,7 +24,7 @@ const PLATZ = "data-vp-platz", ANSICHT = { laeuft: Laeuft, haus: ImHaus };
 export const LICHT_MS = 12000, EBEN_MS = 20000, SCHAUEN_MS = 1500, KLINGEL_MS = 800, FILET_MS = 5 * 60 * 1000;
 const leer = (art, id = "") => `<div ${PLATZ}="${art}" data-vp-id="${id}"></div>`;
 
-const NEU = () => ({ app: null, stand: undefined, ketten: undefined, kettenOffen: false, fakten: false, wahl: null, wege: false, eben: null, licht: null, frisch: null, frischAm: 0, liest: false, laeuft: false, nochmal: false, t: {}, ab: [], vue: new Map(), scroll: new Map(), beob: null, ebenVue: null });
+const NEU = () => ({ app: null, stand: undefined, ketten: undefined, kettenOffen: false, fakten: false, wahl: null, wege: false, eben: null, licht: null, frisch: null, frischAm: 0, liest: false, laeuft: false, nochmal: false, t: {}, ab: [], vue: new Map(), fremd: {}, beob: null, ebenVue: null });
 let Z = NEU();
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
 const seite = () => { try { return window.PL_SEITE ? window.PL_SEITE.stand() : null; } catch { return null; } };
@@ -38,9 +38,18 @@ function leser() { const p = Z.app && Z.app._profil; const L = aktuellerLeser();
 function zeigenAufKarte(ort, l) {
   const K = (plan() || {}).karte; if (!K || !K.bezuege) return;
   const orte = orteVon(l, ort);
-  K.waehlen(ort); K.bezuege(l); K.fokus(orte); if (K.zeigen) K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 90 });
+  eigen(() => { K.waehlen(ort); K.bezuege(l); K.fokus(orte); }); if (K.zeigen) K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 90 });
 }
-function karteFrei() { const K = (plan() || {}).karte; if (K && K.bezuege) { K.waehlen(null); K.bezuege(null); K.fokus(null); } }
+/** La carte revient à ce que la ville avait dessiné elle-même (« Mein Platz », une question, une fiche), pas à une carte vide. */
+function karteFrei() { const K = (plan() || {}).karte; if (K && K.bezuege) eigen(() => KARTE_TEILE.forEach((t) => K[t](...(Z.fremd[t] || [null])))); }
+const KARTE_TEILE = ["waehlen", "bezuege", "fokus"];
+let EIGEN = false;
+function eigen(f) { const vor = EIGEN; EIGEN = true; try { return f(); } finally { EIGEN = vor; } }
+/** Les dessins de la ville sont notés ; s'ils tombent pendant qu'un fait est montré, les traits du fait reviennent aussitôt. */
+function karteHuellen(K) {
+  if (!K || K.vp || !KARTE_TEILE.every((t) => typeof K[t] === "function")) return; K.vp = true;
+  for (const t of KARTE_TEILE) { const alt = K[t]; K[t] = (...a) => { if (!EIGEN && Z.app) { Z.fremd[t] = a; if ((Z.licht || Z.wahl) && !Z.nach) { const M = Z; M.nach = true; queueMicrotask(() => { M.nach = false; if (Z === M) leuchten(); }); } } return alt(...a); }; }
+}
 function wahlLinien() {
   if (!Z.wahl) return null;
   if (Z.wahl.startsWith("weg:")) { const w = WEGE.find((x) => `weg:${x.typ}` === Z.wahl); return w ? [w.ort, linienWeg(w, hatOrt)] : null; }
@@ -142,10 +151,14 @@ function malen() {
     v.wurzel.render(h(Teil, { k, id }));
   }
   if (!Z.ebenVue || !Z.ebenVue.el.isConnected) { if (Z.ebenVue) Z.ebenVue.wurzel.unmount(); const el = document.createElement("div"); el.className = "vp-eben-platz"; pl.appendChild(el); Z.ebenVue = { el, wurzel: createRoot(el) }; }
+  // la bulle se pose au-dessus de la barre de la ville quand elle est en bas, sinon tout en bas : les traits restent visibles
+  const leiste = pl.querySelector(".pl-fragen"), P = pl.getBoundingClientRect(), B = leiste && leiste.getBoundingClientRect(), unten = B && B.height && B.top > P.top + P.height / 2 ? Math.max(0, P.bottom - B.top) : 0, verdeckt = Math.min(P.height / 2, Math.max(0, P.bottom - (window.innerHeight - 72)));   // 72 : la barre de l'app au téléphone
+  Z.ebenVue.el.style.setProperty("--vp-unten", `${(Math.max(unten, verdeckt) / 16 + 0.5).toFixed(2)}rem`);
   Z.ebenVue.wurzel.render(h(Eben, { k }));
 }
 
 function huellen(PL) {
+  karteHuellen(PL.karte);
   if (typeof PL.app.chip === "function" && !PL.app.chip.vp) { const alt = PL.app.chip, neu = (id, o, I) => { alt(id, o, I); if (I && Array.isArray(I.zeilen) && Z.offen && Z.offen[id] && jetztSicht()) I.zeilen = brueckenZeilen(I.zeilen, Z.offen[id]); }; Object.assign(neu, alt, { vp: true }); PL.app.chip = neu; }
   if (!PL.app.frage.vp) { const alt = PL.app.frage, neu = (f) => { const r = alt(f); return f === "laeuft" && Array.isArray(r) ? [r[0], r[1], leer("laeuft") + r[2]] : r; }; Object.assign(neu, alt, { vp: true }); PL.app.frage = neu; }
   if (!PL.app.blatt.vp) { const alt = PL.app.blatt, neu = (id, reiter) => { const r = alt(id, reiter); return r && !r.lohn && (reiter === "was" || reiter === "passiert") && PL.ORT.has(id) && typeof r.inhalt === "string" ? { ...r, inhalt: leer("haus", id) + r.inhalt } : r; }; Object.assign(neu, alt, { vp: true }); PL.app.blatt = neu; }

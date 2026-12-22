@@ -142,6 +142,6 @@ export function geradeErledigt(alt, neu) {
 }
 /** Combien d'incidents ouverts à chaque lieu : { [ort]: n }. */
 export function offenJeOrt(stand) { const o = {}; for (const v of (stand && stand.vorgaenge) || []) if (!v.vorbei) for (const ort of new Set(v.ursachen.map((u) => u.ort))) o[ort] = (o[ort] || 0) + 1; return o; }
-/** L'étiquette d'un pont : jamais « in Ordnung » là où un incident est ouvert. */
-export const brueckenZeilen = (zeilen, n) => (n ? zeilen.map((z) => (z && z[0] === "in Ordnung" ? [n === 1 ? "1 Vorfall offen" : `${n} Vorfälle offen`, "z-gelb"] : z)) : zeilen);
+/** L'étiquette d'un pont : jamais « in Ordnung » ni « frei » là où un incident est ouvert. */
+export const brueckenZeilen = (zeilen, n) => (n ? zeilen.map((z) => (z && (z[0] === "in Ordnung" || z[0] === "frei") ? [n === 1 ? "1 Vorfall offen" : `${n} Vorfälle offen`, "z-gelb"] : z)) : zeilen);
 export const vorgangVon = (stand, id) => (stand && id ? stand.vorgaenge.find((v) => v.teile.includes(id)) || null : null);

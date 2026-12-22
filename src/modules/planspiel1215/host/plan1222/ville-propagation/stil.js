@@ -41,10 +41,12 @@ export const STIL = `
 .ps1215 .vp-eben div{display:flex;gap:.375rem}
 .ps1215 .vp-eben .pl-kn{min-height:2.75rem}
 .ps1215 .pl-fragen button[data-frage="laeuft"]{position:relative}
-.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{content:var(--vp-n);box-sizing:border-box;position:absolute;top:-.375rem;right:-.125rem;min-width:1.25rem;padding:0 .3125rem;border-radius:.625rem;background:#FFB547;color:#1B1204;font-size:.75rem;font-weight:700;line-height:1.25rem;text-align:center}
+.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{content:var(--vp-n);box-sizing:border-box;position:absolute;top:.0625rem;right:.0625rem;min-width:1.0625rem;padding:0 .1875rem;border-radius:.5625rem;background:#FFB547;color:#1B1204;font-size:.6875rem;font-weight:700;line-height:1.0625rem;text-align:center}
 .ps1215 .pab-folgen{display:none}
-@media (max-width:47.5rem){.ps1215 .vp-eben-platz,.ps1215 .pl[data-seite] .vp-eben-platz{left:.75rem;right:.75rem;top:auto;width:auto;bottom:7.5rem}
+@media (max-width:47.5rem){.ps1215 .vp-eben-platz,.ps1215 .pl[data-seite] .vp-eben-platz{left:.75rem;right:.75rem;top:auto;width:auto;bottom:var(--vp-unten,4.25rem)}
+.ps1215 .vp-eben{gap:.375rem;padding:.5rem .75rem}
+.ps1215 .vp-eben p{font-size:.8125rem;line-height:1.35}
+.ps1215 .vp-eben p span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ps1215 .vp-karte{display:inline-flex;min-height:2.75rem;margin:.375rem 0}
-.ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:.75rem}
-.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{top:.125rem;right:.125rem}}
+.ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:.75rem}}
 `;
