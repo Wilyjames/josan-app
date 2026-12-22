@@ -6,16 +6,16 @@ Ordre du Chef : toutes les fenêtres sont orientées vers les manques du Planspi
 | PLAN-BILD | 2A.1–2A.5 (dessin), 4.1, 11.1, 13.6, 2C.3, assemblage de tous les morceaux | tout est monté dans la ville actuelle |
 | PLAN-DESIGN | I.2, I.17, 13.8, aspect d'outil de direction, téléphone | aucun recouvrement, aucun mot technique |
 | PLAN-STUNDE | 2A.1–2A.3, 3.1–3.4, 3.7, 4.5–4.7, 7.1, 8.3, 13.1, 13.2 | mêmes heures partout, additions exactes |
-| PLAN-DINGE | 2C.1–2C.3, 4.2, 4.4, 11.2, 11.4 | chaque cube = un objet réel |
+| PLAN-DINGE | I.9, 2C.1–2C.3, 4.2, 4.4, 11.2, 11.4 | chaque cube = un objet réel |
 | PLAN-ABLAEUFE | 2B.4, 2B.5, 5.1–5.8, 7.3, H.2, M.3, G.5, G.13 | 700 Abläufe, dossiers en cours, propagation |
 | PLAN-MOTOR | 2A.4, 2A.5, 3.5, 3.6, 3.8, 3.9, 4.8, 8.1, 8.2, 8.6, M.9, M.3 | Regelkreis et autopilote lisibles |
 | PLAN-PROFILE | 2B.1–2B.3, 4.3, 9.1–9.7, 10.1, 10.2, G.7, 13.4 | 15 jumeaux, employé et Sakra |
 | PLAN-EINSTELLEN | R.1–R.7 | un non-expert règle en un geste |
 | PLAN-REGLER | R.2, R.3, R.8, 6.6, G.1–G.3 | tous les réglages, effet en heures |
-| SIM-KERN | 6.1–6.9, 6.12, 8.4, 13.7, I.10, I.13, M.2, G.8, G.11, H.1 | 117 signaux et combinaisons sur la vraie semaine |
+| SIM-KERN | 7.7, 12.1, 12.2, 6.1–6.9, 6.12, 8.4, 13.7, I.10, I.13, M.2, G.8, G.11, H.1 | 117 signaux et combinaisons sur la vraie semaine |
 | PS-WENN-EINS | 6.5–6.12, 8.4, 11.3, 11.5, I.11, I.12, G.9 | une seule entrée de simulation |
 | UEBERNEHMEN | 6.11, 7.9, 7.11, 8.5, 11.6, 12.3, 12.4, I.6, I.7, M.8, G.15, G.17 | « Übernehmen » exécute et mesure |
-| KONZEPT-OPTIMUM | 7.4, 7.5, 7.6, 7.8, I.14, M.1, M.4, M.5, M.6, G.10, G.14 | quatre moteurs visibles et jouables |
+| KONZEPT-OPTIMUM | I.15d, 7.4, 7.5, 7.6, 7.8, I.14, M.1, M.4, M.5, M.6, G.10, G.14 | quatre moteurs visibles et jouables |
 | PLANSPIEL-KONZEPT-ABDECKUNG | 3.10, 7.2, 7.6, 7.10, 7.12, 7.13, 13.3, I.8 | cinq questions, Warum, Frage an Josan partout |
 | PS-INTERIEURS-3 | I.1–I.5 : moteur de dessin des bâtiments, Einsatzleitung, Teamleiter, Zentrale | vrais intérieurs avec pièces |
 | PS-INNEN-W1 / W2 / W3 | I.1–I.6, H.4 : leurs domaines (contrat des intérieurs) | chaque bâtiment, vraies données |
