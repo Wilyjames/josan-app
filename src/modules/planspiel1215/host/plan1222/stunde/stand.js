@@ -60,7 +60,7 @@ function totzeitVon(schleifen, nr) {
 }
 
 /** Rien de lu : la forme entière, chaque valeur « nicht gelesen » (jamais un 0). */
-export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
+export function leererStand({ gelesenAm = null, quelle = "Wochenplan", wirdGelesen = [] } = {}) {
   const m = () => messung({ nichtGelesen: quelle });
   const leer = { stunden: null, rest: null, gruende: [] };
   return {
@@ -70,7 +70,7 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
     summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ohneSchicht: [], ...leer }, stimmt: null },
-    nichtGelesen: [{ quelle, text: `${quelle} nicht gelesen` }],
+    nichtGelesen: [{ quelle, text: `${quelle} ${wirdGelesen.includes(quelle) ? "wird gelesen" : "nicht gelesen"}` }], wirdGelesen,
   };
 }
 /** Ce que tient un profil (concept § 2 : le Statistiker lit la Bilanz avec le Projektmanager ; les heures restent à celui-ci). */
@@ -85,16 +85,19 @@ function halt(key) {
  * @param faelleAm  l'heure de lecture de la file (sinon celle du Leitstand)
  * @param heute     AAAA-MM-JJ (Berlin) ; jetzt : l'instant (temps mort, observateur)
  * @param conf2, wa state:conf2 et state:wa (réponses et envois du plan), pour le seul temps mort du maillon 3 ; null = pas lus
+ * @param bestaetigungen false = la porte de confirmation (state:conf, state:conf2) n'est pas là ; wirdGelesen : les entrées encore en route (["Wochenplan", "Bestätigungen", "Offene Fälle"])
  * @param regelStand { [regel]: "leer" | "offen" } — les règles que l'app a vraiment mesurées (anschluss.js) ; absente = l'appelant garantit une file complète.
  *                  Une condition sans cas n'est « 0 » que si TOUTES ses règles sont mesurées et vides ; sinon « nicht gelesen » et pourquoi.
  * @param zeitraum  la position du Zeitregler ; absent = la semaine de départ du Leitstand
  */
-export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null, regelStand = null } = {}) {
-  if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null });
+export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null, regelStand = null, wirdGelesen = [], bestaetigungen = true } = {}) {
+  if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null, wirdGelesen });
+  // sans les confirmations, chaque Schicht passerait pour confirmée : aucun chiffre plutôt qu'un faux
+  if (!bestaetigungen) return leererStand({ gelesenAm: daten.stand || null, quelle: "Bestätigungen", wirdGelesen });
   const fl = Array.isArray(faelle) ? faelle : null;
   const zr = zeitraum || zeitraumHotfix("woche", heute), jetztBis = einFensterAn();   // fix:ein_fenster_1222 : jusqu'à maintenant (Schichten finies) ; AUS : jours clos
   const w = wocheQuelle(daten, fl || [], heute, zr);
-  if (!w) return leererStand({ gelesenAm: daten.stand || null });
+  if (!w) return leererStand({ gelesenAm: daten.stand || null, wirdGelesen });
   const r = w.modell, k = r.kette, fenster = r.fenster, zeit = daten.stand || null;
   const gemessen = r.gemessen, basis = w.basis;
   const wochen = daten.weeks.filter((x) => montagVonWoche(x) === fenster.montag);
@@ -291,5 +294,5 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     return { key, label: DROLE_LABEL[key] || key, ...h, messung: m, faelle: faelleZahl, gewicht: fl ? (gw ? gw.gewicht : 0) : null, verlustStunden: fl ? je.get(key) || 0 : null, ziele: [], totzeit: tz };
   });
   if (!fl) fehlt(FAELLE, "Offene Fälle nicht gelesen");
-  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute, jetztBis) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
+  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute, jetztBis) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen, wirdGelesen };
 }

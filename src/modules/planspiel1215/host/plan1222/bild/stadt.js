@@ -54,7 +54,15 @@ export function ergebnisVon(glieder) {
 }
 
 /** La ville vue par l'état commun ; `stand` null (pas encore lu) → null : la ville garde ses étiquettes d'hier. */
+const WIRD = "wird gelesen";
+const inWorten = (x) => (typeof x === "string" ? x.replaceAll(NICHT, WIRD) : Array.isArray(x) ? x.map(inWorten) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, inWorten(v)])) : x);
+/** Une entrée est encore en route : ses « nicht gelesen » deviennent « wird gelesen » (plan ou confirmations : la chaîne et les ponts ; la file : les ponts). */
 export function stadtModell(stand) {
+  const M = stadtBauen(stand), l = (stand && stand.wirdGelesen) || []; if (!M || !l.length) return M;
+  const alle = l.some((x) => x !== "Offene Fälle"), nimm = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^bed\./.test(k) || (alle && /^g\d$|^zw\.tuerme$|^org\.sinne$/.test(k)) ? inWorten(v) : v]));
+  return { ...M, chips: nimm(M.chips), fiche: nimm(M.fiche) };
+}
+function stadtBauen(stand) {
   if (!stand) return null;
   const M = szeneModell(stand), S = stand.summe || {}, Z = stand.zwilling || {}, E = ergebnisVon(M.glieder), chips = {}, bed = {}, fiche = {};
   for (const g of M.glieder) {

@@ -35,6 +35,8 @@
 //   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − Ist, les heures offen comblant jusqu'au Soll (0) ; condition (heures bloquées, « weniger ist
 //                       besser ») = Ist − Soll. null si l'écart ne se traduit pas en heures (alors `abstand`, dans l'unité propre).
 //  glied.nichtErfasstStunden (facultatif) : le magasin est LU, mais aucune heure n'est encore jugée (LN en route) : « noch nicht erfasst · N Std. warten », jamais « nicht gelesen » ni un Ist.
+//  stand.wirdGelesen : les entrées encore en route (["Wochenplan", "Bestätigungen", "Offene Fälle"]) ; sans plan ou sans confirmations, AUCUN chiffre. L'état est une fonction
+//    pure de ses entrées : même entrées, même état, quel que soit l'ordre d'arrivée (reihenfolge-1222.test.js).
 //  Condition sans cas : 0 seulement si toutes ses règles ont été mesurées ; sinon ist null et nichtGelesen dit quelles règles manquent.
 //  totzeit (temps mort) = { medianStunden, p90Stunden, wartend, aeltesteStunden, beobachter, text, weitere[] } | null = nicht gemessen ; glied.totzeitFehlt dit alors pourquoi (la donnée qui manque)
 //  « verlustStunden » est autre chose : les heures perdues À ce maillon. C'est elle qui s'additionne d'un niveau à l'autre
