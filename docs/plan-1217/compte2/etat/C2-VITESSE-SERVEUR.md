@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:38Z UTC — P2 et P3 posés en STAGING par COORD2 (md5 AUS = AN ; zwilling_regler_lesen staging 266 → 162 ms), entrent avec h90.
-  Nouvelle mission (COORD2 06:37Z) : dokumente_koepfe_stand_seit (réponse de 8,4 Mo au banc) — la réduire sans changer l'écran. Mesure en cours.
+- 06:46Z UTC — P2/P3 en staging (entrent avec h90). dokumente_koepfe : mesuré et audité, PROPOSITION P4 envoyée à COORD2 ;
+  j'attends ses tailles de champs en prod (requête en lecture seule) et son accord avant de coder.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,15 +31,14 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- 06:40Z : dokumente_koepfe_stand_seit mesurée au banc : 8,29 Mo, 982 têtes, dont **8,07 Mo = `positionen`**, un champ
-  FICTIF du monde de banc (welt.mjs:47, 12 × 640 caractères par fiche) que la règle des têtes ne retire pas → le banc
-  ne représente pas la prod (≈ 2,2 Mo d'après le relevé M6 du 18.11 cité dans kopfBasisGeraet.js).
-  Une tête = la fiche entière sauf `tabellen`, `felder` réduit à anr / lnNr / baustelle, images de signature → GIF 1×1.
-  En cours : audit des champs de tête réellement lus par l'écran (menu LN, Postfach, planFolger, GfCockpit, QM).
+- En attente de COORD2. Audit fait : têtes passées par normDokument (objekt.js:595-691) ; jamais lus sur une tête :
+  modellVersion, vorlageVersion, folgeVon, lnSchicht, sammelverantwortlicher, verteilt, umlauf, verlauf, et 7 sous-champs
+  de signature (maId, konto, von, ereignisId, empfangAm, inhaltEmpreinte, modus) ; tout champ inconnu est jeté côté client.
+  Proposé : P4 perf:koepfe_schlank_1222 (AUS), une liste blanche des champs lus, côté serveur et côté client.
 
 ## 5. Prochaines étapes
-1. Mesurer la réponse de dokumente_koepfe_stand_seit (champs, octets) et ce que lisent ses appelants.
-2. Proposer à COORD2 une réduction sans changement d'affichage (avec chiffres), puis paquet P4 si accord.
+1. Avec les tailles de prod et l'accord de COORD2 : P4 (migration 20261222124000, clé AUS, banc « même écran à l'octet »).
+2. Si le gain est sous ≈ 20 % : rien.
 
 ## 6. Reste
 - P4 dokumente_koepfe_stand_seit (à mesurer, puis à proposer).
