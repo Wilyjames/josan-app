@@ -5,7 +5,7 @@
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
-import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
@@ -15252,7 +15252,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
-        <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>📍 {tt("Adressen")}</button></div>
+        <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>{reiterEmoji("📍 ")}{tt("Adressen")}</button></div>
       {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} {tt("Wochen berechnet")}</div>}
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
     </div>
@@ -15623,10 +15623,10 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             la vue Material depuis e21fc26c, donc il a aussi celui-ci. */}
         <button className={seg==="verbrauch"?"on":""} data-gruppe="analyse" data-anker="mat-volet-verbrauch"
           onClick={()=>setSeg("verbrauch")}>{tt("Material-Lage mit Verbrauch")}</button>
-        <button className={seg==="verfolgung"?"on":""} data-gruppe="verfolgung" onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
+        <button className={seg==="verfolgung"?"on":""} data-gruppe="verfolgung" onClick={()=>setSeg("verfolgung")}>{reiterEmoji("📷 ")}{tt("QR-Verfolgung")}</button>
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
-        <button className={seg==="lage"?"on":""} data-gruppe="analyse" onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-gruppe="lager" data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button><button className={seg==="miete"?"on":""} data-gruppe="miete" data-anker="mat-volet-miete" onClick={()=>setSeg("miete")}>📄 {tt("Mietmaterial")}</button></div>
+        <button className={seg==="lage"?"on":""} data-gruppe="analyse" onClick={()=>setSeg("lage")}>{reiterEmoji("📉 ")}{tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-gruppe="lager" data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>{reiterEmoji("⚖️ ")}{tt("Lager-Abgleich")}</button><button className={seg==="miete"?"on":""} data-gruppe="miete" data-anker="mat-volet-miete" onClick={()=>setSeg("miete")}>{reiterEmoji("📄 ")}{tt("Mietmaterial")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} data-gruppe="planung" aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
@@ -15831,8 +15831,8 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         {kannMaterial&&!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:"",lager:"baustelle",qrAnzahl:""})}>+ {tt("Artikel")}</button>}
         <div className="seg2" style={{marginLeft:"auto"}}>
           <button className={invLager==="alle"?"on":""} onClick={()=>setInvLager("alle")}>{tt("Alle")}</button>
-          <button className={invLager==="baustelle"?"on":""} onClick={()=>setInvLager("baustelle")}>🏗 {tt("Baustellen-Lager")}</button>
-          <button className={invLager==="buero"?"on":""} onClick={()=>setInvLager("buero")}>🏢 {tt("Büro & Firmen-Inventar")}</button></div>
+          <button className={invLager==="baustelle"?"on":""} onClick={()=>setInvLager("baustelle")}>{reiterEmoji("🏗 ")}{tt("Baustellen-Lager")}</button>
+          <button className={invLager==="buero"?"on":""} onClick={()=>setInvLager("buero")}>{reiterEmoji("🏢 ")}{tt("Büro & Firmen-Inventar")}</button></div>
       </div>
       {invForm&&<div className="kf-item blau" style={{marginBottom:10}}>
         <div className="fp-form">

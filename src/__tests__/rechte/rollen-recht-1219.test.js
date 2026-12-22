@@ -160,7 +160,7 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
   const dateien = [];
   const relW = (p) => path.relative(process.cwd(), p).split(path.sep).join("/");
   const paie = [];   // POSE N (COORD 19.12 07:59) : chemin testé AVANT lecture ; un fichier de paie n'est jamais ouvert, un dossier « lohn » jamais parcouru
-  (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); const r = relW(p); if (e.isDirectory()) { if (e.name !== "__tests__" && !PAIE_NAME.test(`${r}/`) && !/(^|\/)lohn/i.test(r)) lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) { if (PAIE_NAME.test(r)) paie.push(r); else dateien.push(p); } } })(SRC);
+  (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); const r = relW(p); if (e.isDirectory()) { if (e.name !== "__tests__" && !PAIE_NAME.test(`${r}/`) && !PAIE_NAME.test(r)) lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) { if (PAIE_NAME.test(r)) paie.push(r); else dateien.push(p); } } })(SRC);
   const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD, VOLLZUGRIFF_PROFILE };   // I166d : + VOLLZUGRIFF_PROFILE (prognoseEcht)
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
   it("les 24 appels (Planspiel 14 — dont le miroir A5 de #230, le journal E3 ×2 et la ligne lesbar, host/appDaten.jsx —, V2 10 ; rahmen : porte injectée par l’hôte)", () => { expect(aufrufe).toHaveLength(24); });   // fusion prod → essai (SELBST 19.12, demande PLANSPIEL 11:47Z) : + la ligne lesbar (sonder.vollzugriff, PLANSPIEL_LEITUNG) comme autopilotStufen
@@ -170,10 +170,7 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
     expect(d).toContain("modules/v2/ansicht/rechnungen/rechnungenEcht.js");
     expect(d).toContain("modules/v2/ansicht/prognose134/prognoseEcht.js");
   });
-  it("paie : aucun fichier de paie dans la liste lue, et la paie existe bien dans l'arbre (écartée par son nom)", () => {
-    expect(dateien.map(relW).filter((r) => PAIE_NAME.test(r))).toEqual([]);
-    expect(PAIE_NAME.test("src/lib/woche.js") && PAIE_NAME.test("src/modules/tagesbericht/vertretungQuelle.js")).toBe(true);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : sa contre-épreuve (« aucun fichier de paie lu ») supprimée.
   it("droit mesuré = liste", () => {
     for (const a of aufrufe) {
       expect(LISTEN[a.liste], `${a.datei} ${a.liste}`).toBeTruthy();

@@ -48,6 +48,7 @@ const ZEILEN = [
   ["D2.projektierung.pflege", "projektierung.hausregelnAendern", "Hausregeln ändern", "Regeln setzt nur ein Mensch"],
   ["D2.projektierung.tafelAufgaben", "projektierung.dossierSpeichern", "Dossier der Projektierung speichern", PROJ],
   ["D2.projektierung.planErneuern", "projektierung.dossierSpeichern", "Dossier der Projektierung speichern", PROJ],
+  ["D1.projekte.planLvGlockeSenden", "projekte.planLvGlockeSenden", "Geplante Stunden gegen Rest-LV an den Projektmanager melden", SELBST],   // C2-ROUGES p14 (22.12.2026) : pas trouvé à la relecture intégrale de D1 (488 gestes), plafond 1
   ["projekte.ablauf.nachtragKreislauf", "projekte.mehrleistungAlsNachtrag", "Mehrleistung als Nachtrag erfassen", GELD],
   ["projekte.ablauf.nachtragKreislauf", "projekte.nachtragAendern", "Nachtrag ändern", GELD],
   ["projekte.ablauf.nachtragKreislauf", "projekte.nachtragNachweisSetzen", "Nachweis des Nachtrags setzen", GELD],

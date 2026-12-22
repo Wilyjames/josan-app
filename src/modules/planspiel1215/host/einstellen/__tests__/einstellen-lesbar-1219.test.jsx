@@ -56,8 +56,19 @@ const FRAGMENTE = [' import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
 const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);"];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
-const RECHTE = new Map([["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht } from \"./baustelleSicht1222.js\";   // C2-KONZEPT-RECHTE P1 (§16.5)", "import { neuMalen } from \"./neuMalen.js\";"], ["  const q = quellenNachSicht(quellen || {});   // concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet)", "  const q = quellen || {};"], ["    if (!teil || !Object.prototype.hasOwnProperty.call(q, \"baustellenNamen\")) { q.baustellenNamen = namenNachSicht(await baustellenNamenLesen()); q.baustellenNamenAm = new Date().toISOString(); }", "    if (!teil || !Object.prototype.hasOwnProperty.call(q, \"baustellenNamen\")) { q.baustellenNamen = await baustellenNamenLesen(); q.baustellenNamenAm = new Date().toISOString(); }"], ["    if (!teil || !Object.prototype.hasOwnProperty.call(q, \"innenStamm\")) { const ist = await innenStammdatenLesen(); q.innenStamm = { ...ist, carnet: namenNachSicht(ist.carnet) }; }", "    if (!teil || !Object.prototype.hasOwnProperty.call(q, \"innenStamm\")) q.innenStamm = await innenStammdatenLesen();"]]);   // C2-KONZEPT-RECHTE P1 (concept:v2_baustelle_rechte_1222) : 4 lignes d'un lot voisin → la ligne d'avant, à l'octet
-const ohneT5 = (l) => T5.reduce((x, f) => x.split(f).join(""), RECHTE.get(l) ?? l);
+// C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : les fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
+const QUELLEN_1222 = Object.freeze([
+  ["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from \"./baustelleSicht1222.js\";   /* C2-KONZEPT-RECHTE P1 (§16.5) */", "import { neuMalen } from \"./neuMalen.js\";"],   // C2-KONZEPT-RECHTE P1
+  ["const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */", "const q = quellen || {};"],   // C2-KONZEPT-RECHTE P1
+  ["q.baustellenNamen = namenNachSicht(await stammHalten(\"baustellenNamen\", baustellenNamenLesen));", "q.baustellenNamen = await stammHalten(\"baustellenNamen\", baustellenNamenLesen);"],   // C2-KONZEPT-RECHTE P1
+  ["q.innenStamm = innenStammNachSicht(await stammHalten(\"innenStamm\", innenStammdatenLesen));", "q.innenStamm = await stammHalten(\"innenStamm\", innenStammdatenLesen);"],   // C2-KONZEPT-RECHTE P1
+  ["import { tor, quellenHaltenAnlegen, stammHalten } from \"./plan1222/quellen/anlegen.js\";", "import { tor } from \"../../zwillingRegler/leitstand/laden.js\";"],
+  [" quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });", ""],
+  ["await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "await baustellenNamenLesen();"],
+  ["await stammHalten(\"innenStamm\", innenStammdatenLesen);", "await innenStammdatenLesen();"],
+  [" import { heuteBereit } from \"./plan1222/heute/platz.js\"; import { heuteBauen } from \"./plan1222/heute/einbauen.js\"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */", ""],   // fix:planspiel_stand_heute_1222
+]);
+const ohneT5 = (l) => QUELLEN_1222.reduce((x, [a, b]) => x.split(a).join(b), T5.reduce((x, f) => x.split(f).join(""), l));
 const ohneLesbar = (l) => { let x = l; for (const f of FRAGMENTE) x = x.split(f).join("");
   x = x.replace(/   if \(lesbarAn\(\) && (?:PLANSPIEL_LEITUNG\.includes\(profil\)|rechtOderListe1219\("sonder\.vollzugriff", profil, PLANSPIEL_LEITUNG\))\) q\.einstellenStamm = .*$/, "").replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, "");   // fusion essai : la ligne lesbar sous le même droit que autopilotStufen (PLANSPIEL 11:47Z)
   return x.replace("const el2 = lesbarElement(", "const el2 = ").replace(" : element, (app._q || q).einstellenStamm);", " : element;"); };

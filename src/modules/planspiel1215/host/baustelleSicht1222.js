@@ -70,3 +70,6 @@ export function quellenNachSicht(q, sicht = sichtDesKontos()) {
   for (const k of TEXTE) if (q[k] && typeof q[k] === "object") q[k] = kanalSicht(q[k], { baustellen: sicht }, "ansicht");
   return q;
 }
+
+/** Le carnet des Stammdaten de la ville (noms des chantiers) ; AUS ou sans restriction : le même objet. */
+export function innenStammNachSicht(x) { if (!x || typeof x !== "object") return x; const c = namenNachSicht(x.carnet); return c === x.carnet ? x : { ...x, carnet: c }; }

@@ -141,6 +141,3 @@ describe("pureté, paie, clé AUS", () => {
   });
 });
 
-describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});

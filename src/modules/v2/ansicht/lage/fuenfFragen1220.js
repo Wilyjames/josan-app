@@ -7,7 +7,7 @@
 //  maillons). Rien n'est recalculé ni inventé : une réponse sans donnée lue dit « nicht gelesen » (fuenfFragen).
 //  PUR : aucune horloge, aucune écriture, aucun nom, aucun motif d'absence, aucune paie.
 // ============================================================
-import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js"; import { ohneQuelle } from "../../../../lib/keineQuelle1221.js";   // fix:keine_quelle_1221 (AUS : le texte tel quel)
 import { fuenfFragen } from "../../versprechen/versprechen.js";
 
 export const V2_FUENF_FRAGEN = "concept:v2_fuenf_fragen_1220";
@@ -30,7 +30,7 @@ export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hinde
   if (gelesen && liste) {
     const g2 = (Array.isArray(glieder) ? glieder : []).find((g) => g && g.nr === 2);
     const geplant = g2 && g2.gemessen ? txt(g2.wert) : "nicht gemessen";
-    a.zusichern = { text: `Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`, quelle: LAGE };
+    a.zusichern = { text: ohneQuelle(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`), quelle: LAGE };
     const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).map((g) => `${g.gemessen === false ? "nicht gemessen" : g.eintraege.length} ${txt(g.text)}`);
     if (teile.length) a.zusammen = { text: teile.join(" · "), quelle: LAGE };
     a.hindernis = hindernis
