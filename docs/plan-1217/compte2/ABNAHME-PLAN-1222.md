@@ -258,7 +258,7 @@ REGLER : sans écran, attend EINSTELLEN. Correction de mon banc à e1ea47a146c :
 | Ouverture, 6 questions, erreurs de page | tient, 0 erreur | |
 | Rien n'a disparu (GF) | tient, « Sakra » à rouvrir | ABNAHME |
 | Intérieurs dessinés (6 ouverts : Sinne, Umsetzung, Material, LN, Regler, Einsatzleitung) | pièces, chemin, objets réels, blocage à la porte | INNEN |
-| Même chiffre à chaque ouverture | **rouge** : 75 ou 82,5 Std. | QUELLEN, STUNDE |
+| Même chiffre à chaque ouverture | **en route** : `fix:lesung_vollstaendig_1222` (AUS) ; banc `scripts/c2-lesung/reihenfolge.mjs`, 75 dans tous les ordres essayés, 1440 et 390 | QUELLEN, STUNDE |
 | Fuhrpark et TÜV expiré | **corrigé, vu** @ 4bfcb923f78 ; même faux vert chez Unterkunft | PROFILE |
 | Pièces « Stand nicht gelesen » : 5 sur 9 (bâtiment du Zwilling), 5 sur 6 (Umsetzung) | **rouge** | INNEN |
 | « in der Produktion nicht gelesen », « hinter 3 Schaltern der App » | **corrigé, vu** @ 4bfcb923f78 sur la vue de départ | EINSTELLEN |
