@@ -1,4 +1,5 @@
 // C2-PS-INNEN-W3 — « System » a son bâtiment, un lieu à outil (Probe, Zeit, Stimme, Gedächtnis) ouvre le bâtiment et garde l'outil derrière un bouton ; AUS : hier.
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { innenEintrag } from "../innen.js";
@@ -20,4 +21,12 @@ describe("les lieux qui n'avaient pas de bâtiment", () => {
     expect(h).toContain("gb-raum"); expect(h).not.toContain("data-werk="); expect(h).toMatch(new RegExp(`data-werkzeug[^>]*>${name.replace(/[?]/g, "\\?")}<`));
   });
   it("sans bâtiment (clé AUS, lecture tombée) : l'outil d'hier, tel quel", () => { const h = malen({ titel: "Probe" }, WERKZEUG.wennr3); expect(h).toContain("data-werk="); expect(h).not.toContain("gb-raum"); });
+});
+
+// Vite prend tout `import(…).then((m) => m.depot.lire())` pour l'import : une lecture REFUSÉE y devenait un module manquant, et l'app se rechargeait (vu chez le QM, Verbandbuch).
+describe("une lecture refusée ne recharge pas l'app", () => {
+  it.each(["innenQuellenJe.js", "innenListenBaustelle1220.js", "innenListen1220.js", "qmLesen1220.js", "innenW3Lesen1222.js"])("%s : la lecture se fait après l'import, pas dedans", (f) => {
+    const code = readFileSync(new URL(`../${f}`, import.meta.url), "utf8").split("\n").filter((z) => !/^\s*(\/\/|\*)/.test(z)).join("\n");
+    expect(code.match(/import\("[^"]+"\)\.then\(\(\w+\) => \w+\.\w+Repository\.\w+\(/g)).toBeNull();
+  });
 });

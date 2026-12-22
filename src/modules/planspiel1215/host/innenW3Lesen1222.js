@@ -59,9 +59,9 @@ export const W3_LESER = Object.freeze({
     const alle = await N.nichtkonformitaetenRepository.liste();
     return F.leseFehlerFuer(N.NK_KEY) ? null : N.nkSichtbarFuer(alle, { drole: profil, person: V.verlaufAkteur(), schreibRechte: R.schreibRechteAktuell() });
   },
-  verwaltung: () => import("./verwaltungLesen1220.js").then((m) => m.verwaltungLesen1220()),
+  verwaltung: async () => { const { verwaltungLesen1220 } = await import("./verwaltungLesen1220.js"); return verwaltungLesen1220(); },
   qm: () => import("./qmLesen1220.js").then((m) => m.JE_QM_1220.qm),
-  rechnreg: () => import("./innenFinanzenLesen1220.js").then((m) => m.JE_FINANZEN_1220.rechnreg()),
+  rechnreg: async () => { const { JE_FINANZEN_1220 } = await import("./innenFinanzenLesen1220.js"); return JE_FINANZEN_1220.rechnreg(); },
   tauschDaten: (antrag) => import("../../antraege/tauschPruefungLesen1213.js").then((m) => m.tauschPruefungDaten(antrag)),
   async post() { const m = await import("./kommunikationQuelle.js"); if (!(await m.darfLesen())) return null; const ich = await m.sitzungsIch(); return ich ? { roh: await m.rohLesen(), ich } : null; },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },

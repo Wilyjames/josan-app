@@ -53,8 +53,8 @@ export function unfaelleAuszug(liste) {
  * `lesen` : { mappen, verbandbuch, verwaltung } pour les bancs ; par défaut, les dépôts de lecture de l'app.
  */
 export function jeQmBauen({ lesen = {} } = {}) {
-  const mappen = lesen.mappen || (() => import("../../../data/repositories/auditMappe.js").then((m) => m.auditMappeRepository.liste()));
-  const verbandbuch = lesen.verbandbuch || (() => import("../../arbeitsunfall/repository.js").then((m) => m.arbeitsunfallRepository.verbandbuch()));
+  const mappen = lesen.mappen || (async () => { const { auditMappeRepository } = await import("../../../data/repositories/auditMappe.js"); return auditMappeRepository.liste(); });
+  const verbandbuch = lesen.verbandbuch || (async () => { const { arbeitsunfallRepository } = await import("../../arbeitsunfall/repository.js"); return arbeitsunfallRepository.verbandbuch(); });
   const verwaltung = lesen.verwaltung || (() => verwaltungLesen1220());
   const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null ? null : r), () => null);
   return Object.freeze({

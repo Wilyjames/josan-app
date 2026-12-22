@@ -80,11 +80,11 @@ describe("planspiel:innen_quellen_1218", () => {
 
   it("⑧ chaque lecture nommée existe : le module, le dépôt exporté, sa fonction de lecture", async () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../innenQuellenJe.js"), "utf8");
-    const appels = [...src.matchAll(/import\("([^"]+)"\)\.then\(\(m\) => m\.(\w+)(\(\))?\.(\w+)\(/g)];
+    const appels = [...src.matchAll(/const \{ (\w+) \} = await import\("([^"]+)"\); return \1\.(\w+)\(/g)];
     expect(appels.length).toBe(11);   // 7 domaines, 11 lectures
-    for (const [, chemin, dep, aufruf, fn] of appels) {
+    for (const [, dep, chemin, fn] of appels) {
       const m = await import(path.resolve(__dirname, "..", chemin));
-      const r = aufruf ? m[dep]() : m[dep];
+      const r = m[dep];
       expect(typeof (r && r[fn]), `${chemin} ${dep}.${fn}`).toBe("function");
     }
   }, 60000);

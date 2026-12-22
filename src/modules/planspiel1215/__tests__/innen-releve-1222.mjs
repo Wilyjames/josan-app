@@ -91,7 +91,7 @@ async function lauf(rolle, breite, an) {
       return aus; }, orte);
     if (OEFFNEN) for (const d of daten) {
       const auf = await page.evaluate((o) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(o)), d.id); if (!auf) { d.bild = "nichts"; continue; }
-      await page.waitForSelector(".pl-innen .el-kopf h2, .pl-innen .pi-innen, .pl-innen section", { timeout: 20000 }).catch(() => {}); await ruhe(700);
+      await page.waitForSelector(".pl-innen .el-kopf h2, .pl-innen .pi-innen, .pl-innen section", { timeout: 20000 }).catch(() => {}); await ruhe(700); await page.waitForFunction(() => !/Wird gelesen/.test((document.querySelector(".pl-innen") || {}).textContent || ""), null, { timeout: 20000 }).catch(() => {});
       d.bild = await page.evaluate(() => { const i = document.querySelector(".pl-innen"); if (!i) return "nichts"; const e = i.querySelector(".el"), k = [...i.querySelectorAll("[class]")].slice(0, 6).map((x) => String(x.className.baseVal ?? x.className).split(" ")[0]).join(">"); return (e && e.querySelector(".gb-raum") ? "gebaeude" : i.querySelector(".pi-innen") ? "liste" : "andere") + ` [${k}]` + (document.documentElement.scrollWidth > innerWidth ? " ÜBERLAUF" : ""); });
       if (!d.bild.startsWith("gebaeude")) await bild(`${rolle}-${d.id}`);
       await page.keyboard.press("Escape"); await warten(250); for (let i = 0; i < 3 && await page.$(".pl-innen .pi-innen, .pl-innen .el"); i++) { await page.click(".pl-innen .pi-zurueck, .pl-innen .pi-leiste button").catch(() => {}); await warten(250); }
