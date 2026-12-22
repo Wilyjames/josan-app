@@ -62,6 +62,11 @@ describe("K7 · l'autopilote dans Chromium", () => {
     expect(await p.textContent(".va h2")).toContain(`${/(\d+) ausgeführt/.exec(satz)[1]} Aktionen`);
     await p.click('[data-geste="autopilot-alle"]'); await p.waitForSelector(".va-strasse"); expect(await p.textContent(".va h3")).toBe("Alle Autopiloten"); expect(await p.evaluate(() => window.lese)).toBe(vorher); expect(fehler).toEqual([]); await p.close();
   }, 60000);
+  for (const b of [390, 1440]) it(`${b} : l'escalier : cinq marches ; une marche montre ses actions avec leur historique`, async () => {
+    const { p, fehler } = await seite(b); expect(await p.locator("[data-stufe]").count()).toBe(5); await p.click('[data-stufe="2"]'); const t = await p.textContent(".vt-liste"); await bild(p, `treppe-${b}`);
+    expect(t).toMatch(/Leistungsnachweis anfordern.*14 ausgeführt, 1 korrigiert, 0 Fehler in 28 Tagen.*Stufe 3 möglich.*noch kein Verlauf/); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await p.click('[data-stufe="2"]'); expect(await p.locator(".vt-liste").count()).toBe(0); expect(fehler).toEqual([]); await p.close();
+  }, 60000);
   it("chaque bâtiment d'Autopilot et les Hände s'ouvrent ; rien lu : dit « nicht gelesen »", async () => {
     const { p, fehler } = await seite(390); for (const o of ["ap.plan", "ap.terrain", "ap.ln", "ap.geld", "ap.res", "ap.verw", "ap.komm", "org.haende"]) { await p.evaluate((x) => window.zeige(x), o); await p.waitForSelector(`[data-ort="${o}"] .gb-raum`); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), o).toBe(0); }
     expect(fehler).toEqual([]); await p.close(); const l = await seite(390, { LEER: true }); expect(await l.p.textContent("#a")).toMatch(/Noch nichts gelesen/); await bild(l.p, "nicht-gelesen-390"); await l.p.close();

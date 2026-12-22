@@ -13,6 +13,7 @@
 - 28 jours, une colonne par jour : exécuté, corrigé par un humain, échoué. Toucher un jour filtre le bâtiment ;
 - le bâtiment, six pièces : Vorschlag, Einspruch, Ausführung, Ergebnis, Korrektur, Nächste Stufe. La fiche d'un Ablauf dit ce qui a été fait, pourquoi (occasion, niveau, garde-fou), avec quel résultat relu, et le chemin de la dernière fois ;
 - dans « Alle Autopiloten » (les Hände, le Regler, la Selbstständigkeit, les Hebel) : la rue, une maison par autopilote, une fenêtre allumée par action exécutée ; un clic entre, « Alle Autopiloten » ressort ;
+- l'escalier des niveaux 1 à 5 : chaque action sur sa marche, avec ses exécutions, corrections et erreurs mesurées (sans mesure : « noch kein Verlauf ») ; lecture seule, Lohn seulement compté ;
 - la montée d'UN niveau, proposée seulement quand l'historique mesuré du serveur le permet ; un niveau de moins quand les corrections ou erreurs dépassent les mêmes seuils ; « Übernehmen » par le geste existant (`zwilling_autonomie_setzen`), puis « Rückgängig ».
 
 **Ce qu'elle ne fait pas** : Lohn et Geld gardent leurs niveaux (jamais proposés ; les pas de paie sont seulement comptés). Aucun brouillon, motif libre ou résultat brut d'un ordre n'est montré.
