@@ -6,9 +6,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 import teil from "../teil.js";
 import { ablaeufeAus, nachladen, szenenModell } from "../daten.js";
+import { stadtAnbinden } from "../stadt.jsx";
+import ImHaus from "../ansicht/ImHaus.jsx";
+import AblaufAnsicht from "../../../../lesen/innen/ansicht/AblaufAnsicht.jsx";
 import { pastillen } from "../pastillen.js";
 import { gesteFuer } from "../gesten.js";
 import { ereignisse } from "../ereignisse.js";
+import { ablaufInnenId } from "../../../../lesen/innen/ablauf.js";
 import Kopf from "../ansicht/Kopf.jsx";
 import Strecken from "../ansicht/Strecken.jsx";
 import Fahrplan from "../ansicht/Fahrplan.jsx";
@@ -75,6 +79,20 @@ describe("die Ansichten", () => {
     const app = await appNeu(), k = kon(app);
     for (const p of ablaeufeAus(k).punkte) { const h = html(Fiche, { ...k, wahl: `vorgang.${p.id}` }); expect(gesteFuer(p).text).toBeTruthy(); expect(h, p.id).toMatch(/<button/); expect(text(h)).toContain(p.traeger.text); }
     expect(html(Fiche, { ...k, wahl: "g3" })).toBe(""); expect(html(Fiche, { ...k, wahl: "abl.nachtrag" })).toContain("pab-fahrplan");
+  });
+});
+
+describe("in den Fiches von heute", () => {
+  it("ohne Stadt: nichts; im Haus eines Ablaufs: sein Weg und was gerade läuft, der Rest bleibt", async () => {
+    expect(html(ImHaus, null)).toBe("");
+    const app = await appNeu(); app._q.dossiers.ketten.push({ ...app._q.dossiers.ketten.find((x) => x.kette.id === "v7"), kette: { ...app._q.dossiers.ketten.find((x) => x.kette.id === "v7").kette, id: "v7b" } });
+    expect(stadtAnbinden(app)).toBe(false);   // keine Stadt da: kein Fehler, der Kontext steht
+    const t = text(renderToStaticMarkup(<ImHaus ablaufId={ablaufInnenId("d1_app_woche_anlegen")} />));
+    expect(t).toContain("Gerade unterwegs"); expect(t.match(/Woche anlegen/g).length).toBeGreaterThan(1);
+  });
+  it("AblaufAnsicht: Schlüssel AUS ohne neue Teile", () => {
+    const innen = { domaene: "ablauf", ablaufId: "d1_app_woche_anlegen", titel: "Woche anlegen", objekte: [], links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [], woche: null };
+    expect(renderToStaticMarkup(<AblaufAnsicht innen={innen} />)).not.toContain("pab-");
   });
 });
 

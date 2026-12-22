@@ -1,4 +1,8 @@
 /* PLANSPIEL · PLAN 1222 · ABLÄUFE — la géométrie des trajets seulement ; couleurs, tailles et espaces : jetons de design/ (--psd-*). */
+/* Doublé (.pab-wurzel.pab-wurzel) : la feuille de la ville remet à zéro tous les boutons sous .pl. */
+.pab-wurzel{container:pab/inline-size;margin-bottom:var(--psd-a5)}
+@keyframes pab-da{from{opacity:0}}
+.pab-wurzel.pab-wurzel{
 .pab-kopf,.pab-strecken,.pab-plan,.pab-fiche{color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.45;min-width:0}
 :is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(h2,h3,h4,p,ul,ol){margin:0;padding:0}
 :is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(ul,ol){list-style:none}
@@ -43,7 +47,6 @@
 .pab-halt[data-stand="ausgelassen"]{border-color:var(--psd-spaet)}
 .pab-punkt{position:absolute;top:0;left:0;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--psd-grund);transform:translateX(calc(var(--ort)*(100cqi - 1.25rem)));transition:transform 480ms var(--psd-kurve)}
 .pab-strecke[data-neu] .pab-punkt{animation:pab-da 320ms var(--psd-kurve)}
-@keyframes pab-da{from{opacity:0}}
 
 .pab-motive>li{padding:var(--psd-a2) 0;border-top:1px solid var(--psd-linie)}
 .pab-motive>li>b{display:block;color:var(--psd-tinte)}
@@ -87,8 +90,8 @@
 
 :is(.pab-kopf-zeile>button,.pab-vorgang,.pab-wahl,.pab-zug,.pab-verweis):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:-.125rem}
 @media (hover:hover){:is(.pab-kopf-zeile>button,.pab-wahl):hover{background:var(--psd-hoch)}.pab-vorgang:hover .pab-name{text-decoration:underline;text-underline-offset:.2em}}
-.pab-wurzel{container:pab/inline-size;margin-bottom:var(--psd-a5)}
-.pab-wurzel>*+*{margin-top:var(--psd-a5)}
+>*+*{margin-top:var(--psd-a5)}
+.pab-zurueck{margin-top:0}
 .pab-mehr>summary{display:flex;align-items:center;min-height:var(--psd-ziel);color:var(--psd-wahl);cursor:pointer}
 @container pab (max-width:44rem){
 .pab-kopf-zeile{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -105,3 +108,4 @@
 .pab-ketten ol{flex-direction:column}.pab-ketten ol>li:not(:last-child)::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pab-gleis>i,.pab-punkt{transition:none}.pab-strecke[data-neu] .pab-punkt{animation:none}}
+}

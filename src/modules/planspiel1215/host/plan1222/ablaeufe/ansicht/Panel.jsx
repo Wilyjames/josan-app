@@ -5,17 +5,17 @@ import Fahrplan, { Trajekt, Verbindungen } from "./Fahrplan.jsx";
 import Fiche from "./Fiche.jsx";
 import { Vorgang } from "./gemeinsam.jsx";
 import { useAblaeufe } from "./haken.js";
-import { Knopf } from "../../design/Bauteile.jsx";
 
 export function Laeuft({ k }) {
-  if (k.wahl) return <><Knopf art="leise" onClick={() => k.waehlen(null)}>Alle laufenden Abläufe</Knopf><Fiche k={k} /></>;
+  if (k.wahl) return <><button type="button" className="pab-verweis pab-zurueck" onClick={() => k.waehlen(null)}>Zurück zu allen Abläufen</button>{k.wahl.startsWith("abl.") ? <AblaufWeg k={k} id={k.wahl.slice(4)} mitName /> : <Fiche k={k} />}</>;
   return <><Kopf k={k} /><Strecken k={k} /><details className="pab-mehr"><summary>Alle Abläufe und Ketten ansehen</summary><Fahrplan k={k} /></details></>;
 }
 
-export function AblaufWeg({ k, id }) {
+export function AblaufWeg({ k, id, mitName = false }) {
   const m = useAblaeufe(k), modell = m.modelle.find((x) => x.id === id);
   if (!modell) return null;
   return <div className="pab-plan">
+    {mitName ? <h3>{modell.name}</h3> : null}
     <p className="psd-quelle">Bringt voran: {modell.ort.zeileLabel} (vorgeschlagene Zuordnung).{modell.nieGespielt ? " Lohn: nur sichtbar, wird nie durchgespielt." : ""}{modell.alarm ? " Direkter Alarm an die Geschäftsführung." : ""}</p>
     <Trajekt modell={modell} punkte={m.punkte || []} fristen={m.fristen} k={k} />
     <Verbindungen m={m} modell={modell} waehlen={(x) => k.waehlen(`abl.${x}`)} />

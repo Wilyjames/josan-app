@@ -69,7 +69,7 @@ export function traegerVergleich(punkte, { traeger, messung = null, stand = null
   });
   const last = (x) => (x.verspaetet || 0) + (x.blockiert || 0);   // garde:null-ok tri du goulot ; l'écran montre null (« nicht gelesen »)
   const eng = l.filter((x) => last(x) > 0).sort((a, b) => (b.stunden ?? -1) - (a.stunden ?? -1) || last(b) - last(a) || (b.offen - a.offen) || a.name.localeCompare(b.name, "de"))[0] || null;
-  return { traeger: l, engpass: eng ? { key: eng.key, name: eng.name, haengt: last(eng), stunden: eng.stunden, satz: `Engpass bei ${eng.name}: ${last(eng)} ${last(eng) === 1 ? "Vorgang hängt" : "Vorgänge hängen"}${eng.stunden ? `, ${zahlText(eng.stunden)} Std.` : ""}` } : null,
+  return { traeger: l, engpass: eng ? { key: eng.key, name: eng.name, haengt: last(eng), stunden: eng.stunden, satz: `Knappste Stelle bei ${eng.name}: ${last(eng)} ${last(eng) === 1 ? "Vorgang hängt" : "Vorgänge hängen"}${eng.stunden ? `, ${zahlText(eng.stunden)} Std.` : ""}` } : null,
     niemand: traeger.gelesen && traeger.werktag ? l.filter((x) => x.besetzt === false) : traeger.gelesen ? [] : null,
     ohneVertretung: traeger.gelesen ? l.filter((x) => x.vertretung === false) : null };
 }

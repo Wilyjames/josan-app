@@ -3,13 +3,15 @@ import { Vorgang } from "./gemeinsam.jsx";
 import { useAblaeufe, useBewegung, stundenText } from "./haken.js";
 import { Leer } from "../../design/Bauteile.jsx";
 
+const RANG = { rot: 0, orange: 1, gruen: 2 };   // ce qui bloque d'abord ; à égalité, l'ordre de la chaîne
+
 export default function Strecken({ k }) {
   const m = useAblaeufe(k), bewegt = useBewegung(m.punkte);
   if (!m.punkte) return <section className="pab-strecken"><h2>Abläufe unterwegs</h2><Leer titel="Nicht gelesen"><p>Die laufenden Abläufe konnten nicht gelesen werden.</p></Leer></section>;
-  const mit = m.orte.filter((o) => o.laeuft), ohne = m.orte.filter((o) => !o.laeuft), v = m.vergleich.engpass, neu = new Set(bewegt.filter((e) => e.art === "neu").map((e) => e.id));
+  const mit = m.orte.filter((o) => o.laeuft).sort((a, b) => RANG[a.zustand] - RANG[b.zustand]), ohne = m.orte.filter((o) => !o.laeuft), v = m.vergleich.engpass, neu = new Set(bewegt.filter((e) => e.art === "neu").map((e) => e.id));
   return (
     <section className="pab-strecken">
-      <header><h2>Abläufe unterwegs</h2><p>{m.stunden.verzug == null ? "Stunden im Verzug: nicht zuordenbar" : m.stunden.verzug ? `${stundenText(m.stunden.verzug)} hängen an stockenden Abläufen.` : "Keine Stunde hängt an einem stockenden Ablauf."}{v ? ` ${v.satz.replace(/\.$/, "")}.` : ""}</p></header>
+      <header><h2>Abläufe unterwegs</h2><p>{m.stunden.verzug == null ? "Stunden im Verzug: nicht zuordenbar." : m.stunden.verzug ? `${stundenText(m.stunden.verzug)} hängen an stockenden Abläufen.` : "Keine Stunde hängt an einem stockenden Ablauf."}{v ? ` ${v.satz.replace(/\.$/, "")}.` : ""}</p></header>
       <p className="pab-meldung" role="status">{bewegt.map((e) => e.text).join(" · ")}</p>
       {mit.length ? mit.map((o) => (
         <div key={o.key} className="pab-ort" data-zustand={o.zustand}>
