@@ -14,7 +14,7 @@ import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
 import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { grussAn } from "../../lib/hotfixGutenTag1215.js"; import { EntlastenMaGruss } from "../../components/EntlastenFalte.jsx";   // AUDIT2-1113 : jamais un identifiant dans le salut
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
-import { kopfAlt } from "./heuteSchalter.js";
+import { kopfAlt } from "./heuteSchalter.js"; import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
@@ -128,7 +128,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const kopfWort = [tt("Kopfzeile"), String(name || "").trim()].filter(Boolean).join(" · ");
   // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de Proprietaire 09.11).
   const titel = kopfTitel(tab);
-  return (<>
+  return (<>{maKartenStil()}
     {teamPastilleAn() && <TeamRestZaehler data={daten} name={name} meId={meId} nurLesen={nurLesen} />}
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
