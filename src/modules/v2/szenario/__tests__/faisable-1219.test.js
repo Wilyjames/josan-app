@@ -11,7 +11,7 @@ import * as tor from "../anfrageTor.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { schichtSegment } from "../../kern/index.js";
 import { welt09, NACHT, OPTIONEN, person, Q } from "./_welt09.js";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
+// 22.12 (C2-GARDES-RETRAIT-4) : import PAIE_NAME (d2-alt-spuren) retiré avec la garde de paie.
 import { readdirSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4, point 9) : plus de filtre local de paie
 
 const ohneC = () => { const w = welt09(); const C = w.engagements.find((e) => e.engagementId === "C"); w.engagements = w.engagements.filter((e) => e.engagementId !== "C"); return { w, C }; };
@@ -173,15 +173,13 @@ describe("clé concept:v2_faisable_1219 (AUS) — app identique à l'octet", () 
     // I145b (décision COORDINATION 2) : la liste fermée de la PORTE ne compte que le code applicatif ; un fichier de TEST
     // (src/**/__tests__/** ou *.test.js / *.test.jsx) peut citer le chemin (table de lecteurs de c2-cles-2bis). anfrage.js reste interdit partout.
     const TEST_DATEI = (rel) => /(^|\/)__tests__\//.test(rel) || /\.test\.jsx?$/.test(rel);
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const rel = `src/${p.slice(src.length + 1)}`; if (/^lohn/i.test(n) || PAIE_NAME.test(rel) || PAIE_NAME.test(`${rel}/`)) continue;   // PAIE : jamais ouvert
+    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n);   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
       if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue; const s = fs.readFileSync(p, "utf8"); if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p); if (/szenario\/anfrageTor(\.js)?["']/.test(s) && !TEST_DATEI(p.slice(src.length + 1))) tor.push(p.slice(src.length + 1)); } };
-    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    const spion = vi.spyOn(fs, "readFileSync");
     let gelesen;
     try { lauf(src); gelesen = spion.mock.calls.map(([f]) => `src/${String(f).slice(src.length + 1)}`); } finally { spion.mockRestore(); }
     expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
     expect(treffer).toEqual([]); expect(tor.sort()).toEqual(["modules/v2/ansicht/choix/Choix.jsx", "modules/v2/ansicht/choix/choixWelt.js"]);   // BESOIN choix-tor (option 1, décidée par C1) : la porte, et seulement par l'écran choix (sous sa propre clé AUS)
   });
 });

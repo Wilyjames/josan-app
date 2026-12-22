@@ -91,7 +91,6 @@ describe("⑤ ligne de table v2_lektion", () => {
   });
 });
 
-const PAIE = /lohn|woche\.js$|AbwesenheitenView\.jsx$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$/i;   // « lohn » N'IMPORTE OÙ dans le chemin, sans casse (relecture A6/A9 19.12)
 // plan.js est admis pour SA SEULE ligne exacte (pilot-173-174 ① : chaque fiche concept-v2 a sa ligne du plan) : une seule ligne y porte
 // la clé ou le moteur, et elle est égale à PLAN_LIGNE (copie à l'octet). Toute autre mention dans plan.js le rend importeur.
 const PLAN = "src/modules/v2/pilot/plan.js";
@@ -104,14 +103,14 @@ const planNurZeile = (s) => { const z = s.split("\n").filter((l) => MOTOR.test(l
 /** Les fichiers de l'app (hors bancs, hors paie PAR NOM avant lecture) qui importent le moteur ou lisent la clé.
  *  PAIE (COORD3 13:10Z) : la liste vient de `git ls-files` avec la pathspec 12:06Z complète, PUIS chaque chemin est testé par
  *  /lohn/i sur le chemin ENTIER (\ → /) AVANT toute lecture ; `lesen` refuse lui-même un tel chemin (jamais une lecture silencieuse). */
-const PATHSPEC_1206 = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // pathspec 12:06Z EXACTE (K-REVUE-2)
+const PATHSPEC_1206 = [];   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée (pathspec vide)
 // RÈGLE COORD3 13:18Z : deux faux positifs (« l·Ohne ») LUS par chemin EXACT (relatif, \ → /, casse comprise), rien d'autre.
 const AUSNAHMEN = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
-const paie = (f) => { const n = String(f).split("\\").join("/"); return PAIE.test(n) && !AUSNAHMEN.includes(n); };
+const paie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
 const lesen = (f) => { if (paie(f)) throw new Error(`banc : lecture de paie refusée (${f})`); return fs.readFileSync(path.join(process.cwd(), f), "utf8"); };
 // la liste = git ls-files avec la pathspec 12:06Z exacte (aucun nom « lohn » où que ce soit) + les 2 exceptions 13:18Z par un
 // git ls-files SÉPARÉ sur leur chemin exact (la pathspec les ôte : « l·Ohne »).
-const lsFiles = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+const lsFiles = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n").filter(Boolean);
 const appDateien = (wurzel = "src") => [...new Set([...lsFiles(wurzel, ...PATHSPEC_1206), ...lsFiles(...AUSNAHMEN)])].sort();
 function nutzer(lies = lesen, dateien = appDateien()) {
   return dateien
@@ -131,25 +130,8 @@ describe("⑥ clé AUS : l'app ne change pas", () => {
     expect(mit(`${echt}\n// concept:v2_lernen_1219\n`)).toEqual([...ECRAN, PLAN]);
     expect(mit(echt.replace(PLAN_LIGNE, PLAN_LIGNE.replace("vorbereitung", "pilot")))).toEqual([...ECRAN, PLAN]);
     expect(mit(echt.replace(`${PLAN_LIGNE}\n`, ""))).toEqual(ECRAN);   // sans la ligne : aucun importeur (pilot-173-174 ① la réclame, pas ce banc)
-    expect(PAIE.test("src/modules/x/app-audit-lohn-1.js") && PAIE.test("src/a/LohnAusgleichHinweis.jsx") && !PAIE.test("src/modules/v2/pilot/plan.js")).toBe(true);
   });
-  it("contre-épreuve PAIE : un nom fabriqué « src/a/bLohnC.js » n'est jamais lu (espion, aucun vrai fichier ouvert), lesen le refuse", () => {
-    const gelesen = [];
-    const spion = (f) => { gelesen.push(f); return f === "src/a/sauber.js" ? 'import "./lernen1219.js";' : ""; };
-    expect(nutzer(spion, ["src/a/bLohnC.js", "src\\a\\xlohny.jsx", "src/a/sauber.js"])).toEqual(["src/a/sauber.js"]);
-    expect(gelesen).toEqual(["src/a/sauber.js"]);   // le nom de paie est écarté AVANT la lecture
-    expect(() => lesen("src/a/bLohnC.js")).toThrow(/paie refusée/);
-    expect(appDateien().filter((f) => /lohn/i.test(f) && !AUSNAHMEN.includes(f))).toEqual([]);   // pathspec 12:06Z : aucun nom « lohn », où que ce soit, hors les 2 exceptions exactes
-  });
-  it("contre-épreuve EXCEPTIONS 13:18Z : les 2 chemins exacts sont LUS (un import de lernen1219 y serait vu) ; tout voisin reste refusé", () => {
-    for (const a of AUSNAHMEN) expect(appDateien(), a).toContain(a);   // présents dans la liste de git (pathspec 12:06Z)
-    const gelesen = [];
-    const spion = (f) => { gelesen.push(f); return 'import { vorschlagen } from "../../v2/gedaechtnis/lernen1219.js";'; };
-    const liste = [...AUSNAHMEN, "src/modules/ln/xdigitalOhneDokument.js", "src/modules/LN/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.jsx", "src/a/bLohnC.js"];
-    expect(nutzer(spion, liste)).toEqual([...AUSNAHMEN]);
-    expect(gelesen).toEqual([...AUSNAHMEN]);
-    expect(() => lesen("src/modules/ln/xdigitalOhneDokument.js")).toThrow(/paie refusée/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : ses deux contre-épreuves (nom fabriqué, exceptions 13:18Z) supprimées.
   it("contre-épreuve : le détecteur trouve bien un importeur quand il y en a un (le banc lui-même, compté à part)", () => {
     const s = fs.readFileSync("src/modules/v2/gedaechtnis/__tests__/lernen-1219.test.js", "utf8");
     expect(/lernen1219/.test(s)).toBe(true);

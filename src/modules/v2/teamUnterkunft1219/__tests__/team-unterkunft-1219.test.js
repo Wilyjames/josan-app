@@ -252,12 +252,11 @@ describe("clé AUS · règles", () => {
   });
   // AUS = octet identique : aucun fichier hors de ce dossier ne l'importe → le bundle ne le contient pas.
   const DOSSIER = "src/modules/v2/teamUnterkunft1219";
-  // garde de paie testée sur le NOM avant toute lecture (même liste que lot_fini.py PAIE_NAME, en plus strict) :
-  const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$/i, AUSSER = /AbwesenheitenView\.jsx$|src\/lib\/woche\.js$/;
+  // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée (PAIE, AUSSER) — tout le parcours est lu.
   const importeurs = (racine, motif) => {
     const out = [];
     const tour = (d) => { for (const n of readdirSync(d)) { const p = join(d, n), r = relative(process.cwd(), p);
-      if (PAIE.test(r) || PAIE.test(n) || AUSSER.test(r) || r.startsWith(DOSSIER) || n === "node_modules") continue;
+      if (r.startsWith(DOSSIER) || n === "node_modules") continue;
       if (statSync(p).isDirectory()) tour(p); else if (/\.(jsx?|mjs)$/.test(n) && motif.test(readFileSync(p, "utf8"))) out.push(r); } };
     tour(racine); return out;
   };
