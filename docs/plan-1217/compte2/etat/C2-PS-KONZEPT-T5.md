@@ -8,7 +8,7 @@
 - Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-en cours — 22.12.2026 05:56Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 3e950ddb034 ; planspiel1215 2292/2292 UTC+Berlin ; app montée VERT ×4 ; voisins en cours
+PRÊT — 22.12.2026 06:02Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -29,17 +29,19 @@ en cours — 22.12.2026 05:56Z UTC — mission 2 : c2/planspiel-versuche-ausfall
 
 - Mission 2 : suite planspiel1215 + ausfall-fenster : 2292/2292 UTC ET Berlin. App montée (scène szene/ausfall.{html,jsx} = scène T5 + echtStand déposé dans appStand, horloge 15.12.2026 ; script ausfall-cap.mjs ; T5, P1, fix:szenarien_ausfall_fenster_1222 AN) UTC/Berlin × 390/1280 : VERT ×4. AUS : aucun bloc. AN : « Mit deinen Proben » sous le résultat réel (3 Schichten, 3 ohne Ersatz ; Vertretung Einsatzleitung Teamleiter → Qualitätsmanagement ; « Schichten und Ersatz: unverändert … ») ; ville : « Probe: Schicht ohne Ersatz » (P1) + « Probe: durchgespielt · Vertretung » (T5). Captures docs/plan-1217/compte2/captures-versuche-ausfall-1222/ (3e950ddb034).
 
+- Mission 2 voisins : 542 fichiers, 7 447 tests UTC+Berlin. Rouge trouvé : v2/resilienz/__tests__/reinheit (garde textuelle « v2/resilienz » dans tout src : mon commentaire d'en-tête le citait) → commentaire reformulé (456bfa0c1d), banc NON touché, vert. sicht-1218 : rouge sous charge seulement, vert seul (piège connu). t04-porte-kraftstoff : rouge de la BASE en UTC, vert sur la branche. Comparaison à la base partielle : le worktree détaché ne ramasse que 353 fichiers (à comprendre si besoin). lot_fini → CONTROLE-OK 456bfa0c1d (10 commits). Ligne PRETS écrite. KONZEPT : T7 sur h88 dans WennSimulation1221.jsx / wennSimulation1221.js — aucun conflit (mon bloc = frère sous [data-wenn-sim], art person seulement).
+
 ## 4. EN CE MOMENT
-scratchpad/voisins.sh (542 bancs, scratchpad/voisins.txt + bancs szenarienEcht/appStand) : branche vs base f7fde009e47 (T5 + fix KONZEPT, worktree scratchpad/h86 détaché sur f7fde009e47), UTC+Berlin → scratchpad/voisins2.out.
+Rien ne tourne (hors boucle d'état). Worktree principal propre sur c2/planspiel-versuche-ausfall-1222.
 
 ## 5. PROCHAINES ÉTAPES
-1. voisins2.out : 0 rouge nouveau attendu ; 2. lot_fini c2/planspiel-versuche-ausfall-1222 <sha11> C2-PS-KONZEPT-T5 C2 planspiel:konzept_versuche_ausfall_1222 ; 3. PRETS + message COORD2 (préciser : contient T5 et le fix KONZEPT 86877845bb ; dépend des deux).
+Attendre COORD2 : (a) avis sur les liens choisis ; (b) si nouvelle base (h88/h89) avant pose : fusionner la prod, régénérer (app-bauen, katalog1217, fichen-index, schalter-manifest --pruefen 0), relancer planspiel1215 + voisins, lot_fini avec le nouveau sha.
 
 ## 6. RESTE
-Mission 2 : voisins, livraison. Réponse de COORD2 sur le choix des liens attendue.
+Rien pour les missions 1 et 2. Possible ensuite : capture avec le script officiel de KONZEPT (bus compte2/outils/p1p2-cap-1222.mjs, build de prod PGlite) si COORD2 l'exige.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (T5, tête 8e71608d5a6) ; mission 2 : `git checkout c2/planspiel-versuche-ausfall-1222` (tête d0fd4457997).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (T5, tête 8e71608d5a6) ; mission 2 : `git checkout c2/planspiel-versuche-ausfall-1222` (tête 456bfa0c1d0) ; capture : `node scripts/planspiel-versuche-wenn-1222/ausfall-cap.mjs --tz=Europe/Berlin --breite=1280`.
 - Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
