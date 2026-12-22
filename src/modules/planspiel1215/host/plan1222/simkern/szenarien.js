@@ -46,7 +46,7 @@ export function nachOption(eingang, ereignisse, ergebnis, option) {
   const basis = fakten(eingang.stand, mitId, { sonntag: ergebnis.gerechnetFuer.bis });
   const n = aktionenNachspielen(basis, option.aktionen, { heute: eingang.heute });
   const r = rechnen({ ...eingang, stand: n.stand }, [], { bis: ergebnis.gerechnetFuer.bis });
-  return { stand: n.stand, ergebnis: r, abgelehnt: n.abgelehnt, gruen: r.gelesen && r.lage.danach.minutenOffen <= ergebnis.lage.vorher.minutenOffen };
+  return { stand: n.stand, ergebnis: r, abgelehnt: n.abgelehnt, vonHand: option.handarbeit, gruen: r.gelesen && r.lage.danach.minutenOffen <= ergebnis.lage.vorher.minutenOffen };
 }
 
 const BAU = {
@@ -63,7 +63,7 @@ const BAU = {
     if (!o) return schritte;
     const nach = nachOption(E, [krank], r, o);
     schritte.push({ t: "05:44", satz: `Nach dem Ja bewegt sich alles zusammen: ${o.aktionen.length} ${o.aktionen.length === 1 ? "Schritt" : "Schritte"} in der App${o.handarbeit.length ? `, ${o.handarbeit.length} von Hand` : ""}.`, option: o, ergebnis: r });
-    schritte.push({ t: "05:52", satz: nach.gruen ? `Der Ersatz ist da: ${nach.ergebnis.lage.danach.stunden.gedeckt} gedeckt, wieder wie vor der Meldung.` : `Noch offen: ${nach.ergebnis.lage.danach.stunden.offen}. Die Handarbeit fehlt noch.`, gruen: nach.gruen, ergebnis: nach.ergebnis, gedaechtnis: prognoseMerken(r, o.id) });
+    schritte.push({ t: "05:52", satz: nach.gruen ? `Der Ersatz ist da: ${nach.ergebnis.lage.danach.stunden.gedeckt} gedeckt, wieder wie vor der Meldung.${nach.vonHand.length ? ` Von Hand bleibt: ${nach.vonHand.map((h) => h.text).join(" ")}` : ""}` : `Noch offen: ${nach.ergebnis.lage.danach.stunden.offen}. Die Handarbeit fehlt noch.`, gruen: nach.gruen, ergebnis: nach.ergebnis, gedaechtnis: prognoseMerken(r, o.id) });
     return schritte;
   },
   "kette.montag1600"(E, B, W, R) {

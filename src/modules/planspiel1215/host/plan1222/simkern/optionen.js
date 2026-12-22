@@ -25,8 +25,32 @@ export function zelleFinden(stand, schichtId, personId, rolle = null) {
   return t ? { weekTag, block, tag, pi: t.pi, name: zellePerson(t.z).name } : null;
 }
 
+const LN_DA = new Set(["hochgeladen", "digital", "geprueft", "whatsapp", "excel", "akzeptiert", "unterschrieben", "abgeleitet"]);
+/** Ce qui suit la personne qui part : son volant, sa place de passager, le LN déjà déposé pour l'ancienne équipe. Un geste de la main
+ *  quand elle en a un, sinon dit : sans cela, tout paraît réglé alors que l'absent conduit toujours. */
+function folgen(o, { verloren, gruppen, ln, name, tun, selbst }) {
+  const wahl = new Map(o.wahl.filter((y) => y.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x])), wer = verloren.filter((z) => wahl.has(z.engagementId));
+  for (const g of liste(gruppen)) {
+    const x = liste(g.engagementIds).map((id) => wahl.get(id)).find(Boolean), weg = new Set(wer.filter((z) => liste(g.engagementIds).includes(z.engagementId)).map((z) => String(z.ressourceId)));
+    if (!x || !weg.size) continue;
+    const wo = `„${x.baustelle}“, ${segmentWort(x.segment)}`;
+    if (weg.has(String(g.fahrerId))) {
+      const neu = x.fahrzeug && x.fahrzeug.fahrerId && !weg.has(String(x.fahrzeug.fahrerId)) ? String(x.fahrzeug.fahrerId) : null;
+      if (neu && g.gemeinschaftId && name(neu)) tun({ art: ART.fahrer, objekt: { typ: "fahrt", id: g.gemeinschaftId }, werte: { fahrtId: g.gemeinschaftId, fahrerId: neu, fahrerName: name(neu), grund: "Der bisherige Fahrer fällt aus." } });
+      else selbst(neu ? `Den neuen Fahrer in der Fahrt eintragen: ${wo}.` : `Einen neuen Fahrer für die Fahrt bestimmen: ${wo}.`, "fahrgemeinschaft");
+    }
+    for (const id of liste(g.mitfahrerIds).map(String).filter((m) => weg.has(m))) {
+      if (!g.gemeinschaftId && name(id)) tun({ art: ART.aussteigen, objekt: { typ: "fahrt", id: g.id }, werte: { fahrtId: g.id, maId: id, name: name(id) } });
+      else selbst(`Die ausgefallene Person aus der Fahrgemeinschaft nehmen: ${wo}.`, "fahrgemeinschaft");
+    }
+  }
+  for (const id of new Set(wer.map((z) => z.engagementId))) if (liste(ln).some((l) => l && LN_DA.has(txt(l.stand)) && liste(l.schichtIds).map(String).includes(id))) {
+    const x = wahl.get(id); selbst(`Der Leistungsnachweis für „${x.baustelle}“, ${segmentWort(x.segment)}, liegt schon vor und passt nicht mehr zur Besetzung: neu anfordern.`, "lnb");
+  }
+}
+
 /** Une option d'OPTIMUM → { schritte, aktionen, handarbeit, effekte }. `verloren` : [{ engagementId, ressourceId, rolle }] retirés par l'événement. */
-export function optionLesen(o, { stand, namen, verloren, abwesend }) {
+export function optionLesen(o, { stand, namen, verloren, abwesend, gruppen = null, ln = null }) {
   const schritte = [], aktionen = [], handarbeit = [], wochen = new Set();
   const name = (id) => namen.get(String(id)) || (String(id).startsWith("name:") ? String(id).slice(5) : "");
   const tun = (a) => aktionen.push({ id: `a${aktionen.length + 1}`, ...a });
@@ -51,7 +75,11 @@ export function optionLesen(o, { stand, namen, verloren, abwesend }) {
         tun({ art: ART.ersatz, objekt: { typ: "schicht", id: x.engagementId, name: x.baustelle }, werte: { weekTag, block, tag, pi, abwesender: z.name, ersatz: name(b.personId), ...(String(b.personId).startsWith("name:") ? {} : { ersatzMaId: String(b.personId) }) }, basis: { abwesender: z.name } });
         wochen.add(weekTag);
       } else selbst(`Im Wochenplan eintragen: ${funktionName(b.funktion)} auf ${wo}.`, "einsatzleiter");
-      if (b.fahrt && b.fahrt.art === "fahrgemeinschaft" && b.fahrt.gruppeId && name(b.personId)) tun({ art: ART.mitfahren, objekt: { typ: "fahrt", id: b.fahrt.gruppeId }, werte: { fahrtId: b.fahrt.gruppeId, maId: String(b.personId), name: name(b.personId) } });
+      if (b.fahrt && b.fahrt.art === "fahrgemeinschaft" && b.fahrt.gruppeId && name(b.personId)) {
+        const g = liste(gruppen).find((y) => y.id === b.fahrt.gruppeId);
+        if (g && g.gemeinschaftId) selbst(`In die Fahrgemeinschaft aufnehmen: ${wo}.`, "fahrgemeinschaft");   // la main ne fait monter que dans un trajet simple
+        else tun({ art: ART.mitfahren, objekt: { typ: "fahrt", id: b.fahrt.gruppeId }, werte: { fahrtId: b.fahrt.gruppeId, maId: String(b.personId), name: name(b.personId) } });
+      }
     }
     for (const b of x.besetzung.filter((y) => !y.zweitfunktion && y.unterkunft)) {
       const u = b.unterkunft;
@@ -72,6 +100,7 @@ export function optionLesen(o, { stand, namen, verloren, abwesend }) {
       else selbst(`Fahrer bestimmen und Fahrzeug übergeben für ${wo}.`, "fuhrpark");
     }
   }
+  folgen(o, { verloren, gruppen, ln, name, tun, selbst });
   for (const weekTag of wochen) tun({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag } });
   if (aktionen.some((a) => a.art === ART.ersatz)) handarbeit.unshift({ text: "Zuerst die Abwesenheit eintragen. Sonst nimmt die App den Ersatz nicht an.", profil: "verwaltung" });
   const effekte = o.nebenwirkungen.map((n) => ({ art: n.art, text: `${n.text}.`.replace(/\.\.$/, "."), minuten: n.minuten == null ? null : n.minuten, schichtIds: liste(n.engagementIds), profil: EFFEKT_PROFIL[n.art] || "einsatzleiter" }));

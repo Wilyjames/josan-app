@@ -69,8 +69,10 @@ export function schichtenLesen(welt, { geplant = new Map() } = {}) {
     const offen = glieder.length > 0;
     const minutenOffen = !offen ? 0 : e.teilbar === true && glieder.every((g) => g < GLIED_VON.ressource) ? leer.length * dauer : minuten;
     const reserve = Object.values(j.domaene).some((v) => v && v.zustand !== "bereit");
+    // ce qui reste à confirmer, en mots : « zu bestätigen » sans dire quoi n'aide personne
+    const klaeren = offen ? [] : Object.values(j.domaene).filter((v) => v && v.zustand !== "bereit").flatMap((v) => liste(v.gruende)).filter((g) => /NICHT_GELESEN|UNSICHER|OFFEN/.test(g.code)).map((g) => (g.code === "QUELLE_NICHT_GELESEN" ? `${g.quelle} nicht gelesen` : String(g.text).replace(/\.$/, "")));
     out.set(j.engagementId, { id: j.engagementId, baustelle: e.baustelle || "", segment: { ...e.segment }, minuten, minutenOffen, glied: offen ? Math.min(...glieder) : null,
-      zustand: offen ? "offen" : reserve ? "zu_bestaetigen" : "gedeckt", gruende, bed, personen: [...new Set(posten.map((p) => p.ressourceId).filter(Boolean))] });
+      zustand: offen ? "offen" : reserve ? "zu_bestaetigen" : "gedeckt", gruende, klaeren, bed, personen: [...new Set(posten.map((p) => p.ressourceId).filter(Boolean))] });
   }
   return out;
 }
