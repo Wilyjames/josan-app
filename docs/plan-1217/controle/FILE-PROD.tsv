@@ -930,3 +930,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T09:23Z	c2/plan-motor-1222	ffad156cd5	C2-PLAN-MOTOR	2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (3 commits)
 2026-12-22T09:25Z	c2/planspiel-wenn-eins-p1-1222	1dc80bf49d	C2-PS-WENN-EINS	C2	CONTROLE-OK	-	planspiel:wenn_eins_1222	base 5f2a75edf2 (4 commits)
 2026-12-22T09:25Z	c2/plan-ablaeufe-1222	1a4008fe88	C2-PLAN-ABLAEUFE	2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (15 commits)
+2026-12-22T09:28Z	c2/plan-dinge-1222	14f6f205bc	C2-PLAN-DINGE	compte2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (26 commits)
