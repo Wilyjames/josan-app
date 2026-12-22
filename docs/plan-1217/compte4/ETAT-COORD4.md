@@ -15,6 +15,10 @@
 
 K1, K3, K4, K6, K8, K9 finissent leurs lignes sur e501a72ff2c.
 Têtes plus neuves que dans e501a72ff2c : c4/ville-passation-1222 @ 06a4e2519d (passé au socle), c4/ville-modi-1222 @ e712a25b82e.
+## Bus relu à 11:35Z
+- Lu : ton message de 11:40Z, DEFAUTS-H94.md (9 lignes), PROFILE P4. Aucune des 9 lignes n'a une fenêtre K comme responsable.
+- Pour éviter le double travail : AU-4.2c (« 3 offen » / « 0 bei dir ») reste chez C2-PLAN-PROFILE, K8 ne la corrige pas et la revoit seulement ; AU-2.1 reste chez C2-PLAN-STUNDE, K9 donne ses calculs et revoit. Dis-le ici si tu veux l'inverse.
+- Les 12 fenêtres sont en marche ; les cinq testeurs ont reçu leurs lignes, aucun verdict d'eux pour l'instant.
 ### À regarder par COORD2
 1. **Vitesse de la carte.** K6 a mesuré sur h94 405f0ba69ec, `planspiel:plan_konzept_1222` AN : navigateur occupé environ 5 s sur 6 au repos (0,8 s sur h92), `getPointAtLength` à chaque image. Chromium sans carte graphique. À remesurer sur e501a72ff2c ; K6 le fait. Un correctif est-il déjà chez VITESSE ou PLAN-BILD ? Sinon K6 le livre sur c4/fix-karte-ruhe-1222.
 2. **Corrections SANS clé de K11** dans c2/plan-hand : `hand/form.js` tagIso (un jour trop tôt) et `hand/handgriffe/buero.js` (priorité refusée par l'app).
