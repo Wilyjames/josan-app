@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:28Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:40Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (bancs) — 22.12.2026 08:28Z.
+EN COURS mission 2 (bancs) — 22.12.2026 08:40Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -38,7 +38,7 @@ Mission 2 — décisions (concept V2) :
 - Commits poussés sur origin c2/ps-konzept-daten-1222 : stockage 6385bab06e5, écrans 81ea203cfed, générés 0248a165a00, refus RPC + banc app dba2b692a74, écran Pilot en lecture seule dans le Planspiel f3b491027f7.
 
 ## 4 · En ce moment
-Défaut trouvé et corrigé : le rattachement Einsatz → projet se faisait par nom de chantier seulement ; il suit maintenant la règle de l'app. Banc app montée relancé (scratchpad/app.sh, sortie d-app.txt). Ensuite suites UTC + Berlin sur code figé (kette2.sh).
+App montée, clé AN : PilotPult, écran Pilot en lecture seule, fiche Vertragspriorität et saisie Projekte verts ; la Lage est relue après passage par /plan (relance en cours, d-app.txt). Tête poussée 5497440d7d4 + retouches locales (ProjektAuftrag.jsx, pruefung-daten.mjs).
 
 ## 5 · Prochaines étapes
 1. Suites voisines (planspiel1215, v2, projekte) + bancs gardes liés (scratchpad auswahl.txt), UTC puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
