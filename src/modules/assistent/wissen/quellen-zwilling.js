@@ -16,6 +16,19 @@ const buero = (ctx) => !!(ctx && ctx.drole);
 const ok = (r) => (r && typeof r === "object" && !r.fehler ? r : null);
 const sicher = (f) => async (ctx) => { try { const r = await f(ctx || {}); return r === undefined ? null : r; } catch { return null; } };
 
+/** PLAN 1222 (fix:ein_fenster_1222) : la chaîne du Leitstand, par sa lecture partagée ; {} clé AUS (rien de lu en plus) ; gemeinsam null = pas lue. */
+async function ketteGemeinsamLesen(ctx) {
+  const { einFensterAn, startZeitraum } = await import("../../../lib/einFenster1222.js");
+  const { leitstandAn } = await import("../../zwillingRegler/leitstand/schalter.js");
+  if (!einFensterAn() || !leitstandAn()) return {};
+  try {
+    const { berlinTag } = await import("../../../lib/dates.js"), heute = berlinTag(new Date());
+    const { leitstandLesen, geteilteLesung, leitstandPorten } = await import("../../zwillingRegler/leitstand/laden.js");
+    const { ketteFuerJosan } = await import("../../zwillingRegler/quelle/sollGemeinsam1222.js");
+    return { gemeinsam: ketteFuerJosan(await geteilteLesung(`${heute}|josan`, () => leitstandLesen(heute, { profil: ctx.drole, porten: { ...leitstandPorten(), vorwarnungMelden: null } })), heute, startZeitraum(heute)) };
+  } catch { return { gemeinsam: null }; }
+}
+
 export const QUELLEN = {
   /** Étape 3 : le Soll de la Leitung (zwilling_soll_lesen). La chaîne elle-même se mesure sur welt.data. Clé AUS : null. */
   zwillingSoll: sicher(async (ctx) => {
@@ -25,7 +38,7 @@ export const QUELLEN = {
     const { sollLesen } = await import("../../zwillingRegler/stundenKetteLaden.js");
     const r = await sollLesen();
     // Le Soll refusé n'empêche pas la mesure : la chaîne prend alors les Startwerte (le lecteur le dit).
-    return { soll: r && !r.fehler && Array.isArray(r.soll) ? r.soll : null, stand: new Date().toISOString() };
+    return { soll: r && !r.fehler && Array.isArray(r.soll) ? r.soll : null, stand: new Date().toISOString(), ...(await ketteGemeinsamLesen(ctx)) };
   }),
   /** Étape 6 : les écarts de chaque Ablauf réel à son modèle (zwilling_ablauf_kontrolle). */
   zwillingAblaufKontrolle: sicher(async (ctx) => {
