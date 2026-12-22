@@ -24,7 +24,7 @@ une restriction ; une panne réseau cachait **tous** les chantiers à **tout le 
 - Verlauf : une trace par geste (compte, nombre de chantiers), jamais le nom d'un chantier.
 
 ## Limites dites à l'écran et ici
-- Le Wochenplan classique n'est pas filtré (l'écran le dit). C'est un filtre d'affichage : le plan reste lisible par l'API pour un
+- Le Wochenplan et le Tagesplan classiques ne sont pas filtrés, ni la tuile « Heute im Einsatz » de la Lage (l'écran le dit). C'est un filtre d'affichage : le plan reste lisible par l'API pour un
   compte qui a le droit « plan ». Un vrai verrou au serveur demanderait de découper `plan:week:*`.
 - Premier démarrage d'un compte restreint sur un appareil neuf, réseau en panne : tout est visible jusqu'à la première lecture réussie.
 - Un nouveau chantier reste caché pour un compte restreint jusqu'à ce qu'on le coche. Effet chez la personne : au plus 10 minutes.
