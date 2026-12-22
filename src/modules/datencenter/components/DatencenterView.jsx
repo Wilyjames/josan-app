@@ -55,7 +55,7 @@ import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay, heuteIso } from "../../../lib/dates.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   /* M3 fix-gros2 (08.12) */ import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut ; J1 (14.11) : les fenêtres se disent fenêtres, sous ui:barrierefrei
+import { isoDay, heuteIso, jahrStelle } from "../../../lib/dates.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   /* M3 fix-gros2 (08.12) */ import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut ; J1 (14.11) : les fenêtres se disent fenêtres, sous ui:barrierefrei
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -65,7 +65,7 @@ const datumLabel = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
   return isNaN(d.getTime()) ? "—"
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit", ...(fixGros2An() ? { timeZone: "Europe/Berlin" } : {}) });   // M3 fix-gros2 n°32 : le jour de Berlin, pas celui de l'appareil
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: jahrStelle(), ...(fixGros2An() ? { timeZone: "Europe/Berlin" } : {}) });   // M3 fix-gros2 n°32 : le jour de Berlin, pas celui de l'appareil
 };
 
 /** Un onglet de regard. `anker` est posé tel quel en `data-anker`. */
@@ -846,7 +846,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {[...protokoll].reverse().map((p) => (
                   <tr key={p.id}>
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
-                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", ...(fix ? { timeZone: "Europe/Berlin" } : {}) }) : "—"}</td>
+                      { day: "2-digit", month: "2-digit", year: jahrStelle(), hour: "2-digit", minute: "2-digit", ...(fix ? { timeZone: "Europe/Berlin" } : {}) }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
                     <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>

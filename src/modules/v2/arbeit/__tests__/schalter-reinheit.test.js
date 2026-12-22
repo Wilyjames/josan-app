@@ -12,7 +12,7 @@ import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 const lot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const quellen = readdirSync(lot).filter((f) => f.endsWith(".js")).map((f) => join(lot, f));
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // I173 : tout en icase (+ *lohn* partout)
+const OHNE_PAIE = [];   // I173 : tout en icase (+ *lohn* partout)
 const OHNE_TESTS = [":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.js", ":(exclude,glob)**/*.test.jsx"];
 const PAIE = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 

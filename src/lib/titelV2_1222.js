@@ -8,7 +8,7 @@
 //  Exclus volontairement : « LÖSCHEN », « ZURÜCKSETZEN », « STORNIEREN » (mots à RECOPIER pour confirmer une suppression : `wort:`),
 //  formats (« JJJJ-MM-TT », « M-XXXXXX »), noms de produits (« ATWS SE »).
 //  AUS (clé absente ou ≠ « an ») : normalTitel(s) === s, toujours. Clé relue au plus une fois par seconde.
-//  PUR : aucune I/O ; import : le lecteur de clés seulement (qui n'importe rien).
+//  PUR : aucune I/O ; import : le lecteur de clés seulement (qui n'importe rien). P8 (mission 3) : seconde table plus bas.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
 
@@ -90,8 +90,48 @@ let anW = false, bis = 0;
 export const titelNormalAn = () => { const n = Date.now(); if (!(n < bis)) { bis = n + 1000; try { anW = schalterAn(TITEL_NORMAL) === true; } catch { anW = false; } } return anW; };
 export function _titelNormalZuruecksetzen() { bis = 0; }
 
-/** Le titre en casse normale s'il est dans la table et que la clé est « an » ; sinon le texte tel quel. */
+// ------------------------------------------------------------
+//  css:v2_titel_normal_ma_1222 (C2-CSS-RESSOURCEN P8, mission 3, 22.12.2026) — SECONDE table, sous SA clé (AUS) : les titres
+//  en MAJUSCULES de l'app MA (Profil : cartes « PROFILFOTO », « MEINE DATEN »…, ProfilMaquette.jsx et « MEINE UNTERSCHRIFTEN »)
+//  et le titre « DATENCENTER (n) ». Même méthode que la première : texte exact → casse normale, rien d'autre ne change.
+//  Relevé vraie app (banc PGlite, profil Mitarbeiter, 390) : 15 titres du Profil ; Datencenter (Chefin) : 1.
+//  Les deux tables sont disjointes (banc) : chaque texte n'obéit qu'à une clé.
+// ------------------------------------------------------------
+export const TITEL_NORMAL_MA = "css:v2_titel_normal_ma_1222";
+export const TITEL_V2_MA = new Map(Object.entries({
+  // app MA · Profil (ProfilMaquette.jsx, Kopf ; les mêmes textes dans legacy/App.jsx passent par ttSatz)
+  "PROFILFOTO": "Profilfoto",
+  "JOSAN FOLGEN": "Josan folgen",
+  "MEINE LOHNABRECHNUNGEN": "Meine Lohnabrechnungen",
+  "MEINE DATEN": "Meine Daten",
+  "MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)": "Meine Nachweise (Sehtest, Tauglichkeit …)",
+  "MEINE UNTERWEISUNGEN & SCHULUNGEN": "Meine Unterweisungen & Schulungen",
+  "ANZEIGE": "Anzeige",
+  "GEBURTSTAG & NOTFALLKONTAKT": "Geburtstag & Notfallkontakt",
+  "MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN": "Meine Verfügbarkeit — nächste 3 Wochen",
+  "BENACHRICHTIGUNGEN": "Benachrichtigungen",
+  "PASSWORT ÄNDERN": "Passwort ändern",
+  "MEIN FAHRZEUG": "Mein Fahrzeug",
+  "MEINE UNTERKUNFT": "Meine Unterkunft",
+  "MEINE FAHRGEMEINSCHAFT": "Meine Fahrgemeinschaft",
+  "MEINE UNTERSCHRIFTEN": "Meine Unterschriften",   // ma/MeineUnterschriften.jsx (tt)
+  // Datencenter (DatencenterView.jsx : tt("DATENCENTER") puis « (n) »)
+  "DATENCENTER": "Datencenter",
+}));
+let anMaW = false, bisMa = 0;
+export const titelNormalMaAn = () => { const n = Date.now(); if (!(n < bisMa)) { bisMa = n + 1000; try { anMaW = schalterAn(TITEL_NORMAL_MA) === true; } catch { anMaW = false; } } return anMaW; };
+export function _titelNormalMaZuruecksetzen() { bisMa = 0; }
+
+/** Le titre en casse normale s'il est dans une table et que SA clé est « an » ; sinon le texte tel quel. */
 export function normalTitel(s) {
-  if (typeof s !== "string" || !TITEL_V2.has(s)) return s;   // le chemin courant : aucune lecture de clé
-  return titelNormalAn() ? TITEL_V2.get(s) : s;
+  if (typeof s !== "string") return s;
+  if (TITEL_V2.has(s)) return titelNormalAn() ? TITEL_V2.get(s) : s;
+  if (TITEL_V2_MA.has(s)) return titelNormalMaAn() ? TITEL_V2_MA.get(s) : s;
+  return s;   // le chemin courant : aucune lecture de clé
 }
+
+// L'insigne d'état des demandes de l'app MA (« EINGEREICHT », .st-chip : text-transform: uppercase dans styles.js) : écrit tel
+// quel (« Eingereicht »), comme les insignes V2. Portée .maapp seulement ; posée par l'en-tête MA (MaKopfTor.jsx). AUS → "".
+// La carte « Meine Unterschriften » du Profil (.sec-t : majuscules par .maapp .sec-t) suit les autres cartes du Profil (h3 .06em).
+export const titelMaCss = () => (titelNormalMaAn() ? ".maapp.maapp .st-chip{text-transform:none}"
+  + '.maapp.maapp [data-anker="ma-profil.meine-unterschriften"] .sec-t{text-transform:none;letter-spacing:.06em}' : "");

@@ -36,7 +36,10 @@ export const PROFILE = [...BUERO, "mitarbeiter", "jedes"];
 
 /** Les cinq dissections et leur périmètre (consignes PROMPT-D1..D5). `datei` absent du dépôt = pas encore livrée. */
 export const DISSECTIONEN = [
-  { id: "D1", datei: "docs/ablaeufe-1216/dissection/D1.json",
+  // C2-ROUGES-SUITE p14 (22.12.2026) : le catalogue 1216 (l'ancien, 533 ; son catalogue Zwilling est posé en base) se rassemble
+  // depuis D1 TEL QU'HIER (copie gelée de la prod h87, D1.gestern-1222.json). D1.json réassemblé (488 gestes) ne nourrit que le
+  // catalogue 1217 (docs/ablaeufe-1217/katalog-bauen.mjs), sous la clé fix:planspiel_katalog_d1_1222.
+  { id: "D1", datei: "docs/ablaeufe-1216/dissection/D1.json", lesen: "docs/ablaeufe-1216/dissection/D1.gestern-1222.json",
     perimetre: ["src/legacy/App.jsx", "src/lib/befehle.js", "src/lib/befehle.metier.js",
       ...["einsatzsteuerung", "wochenplan", "dispoteam", "koordination", "bestaetigung", "durchfuehrung", "abwesenheit", "ma", "ma-design",
         "ma-profil", "ma-einreichen", "ma-suche", "maHeute", "maB3", "maDesign2", "maTeamB1", "maTeamB2", "maTabbar", "maTabbarB2"].map((m) => `src/modules/${m}/`)] },
@@ -111,7 +114,7 @@ function signalVon(x) {
   return { art: txt(x.art || x.type) || "signal", typ: kurz(x.typ || x.quoi, 140), an: liste(x.an).filter((p) => PROFILE.includes(p)), ...(beleg ? { beleg } : {}), ...(x.devrait === true || x.soll === true ? { soll: true } : {}) };
 }
 export function dissectionLesen(d) {
-  const roh = JSON.parse(readFileSync(path.join(ROOT, d.datei), "utf8"));
+  const roh = JSON.parse(readFileSync(path.join(ROOT, d.lesen || d.datei), "utf8"));
   const gestes = liste(roh.gestes).filter((g) => g && txt(g.id)).map((g) => {
     const definition = orte(g.definition)[0] || null;
     const appels = orte(g.appels), fund = orte(g.fundstellen, liste(g.schreibt).map((x) => x && x.fundstelle));

@@ -14,7 +14,7 @@
 //  Lohn : jamais (profil lohn, domaine lohn, signal protégé : la ligne est sautée). Pur : ni React, ni réseau, ni horloge
 //  (l'instant est passé). Donné à la ville par un accesseur NON énumérable (flussAnlegen) : Object.keys(PL_APP) inchangé.
 // ============================================================
-import PUPITRE from "../lesen/pupitre.gen.json";
+import { pupitreGen, KATALOG_D1_QUELLEN } from "../lesen/katalogD1Schalter1222.js";   // fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier, à l'octet ; AN : D1 réassemblé
 import V2_1216 from "../lesen/ablaeufeV2_1216.gen.json";
 import ENTSPRECHUNG from "../../../lib/zwilling/entsprechung1216.gen.json";
 import { motorId } from "../../../lib/zwilling/motorId1217.js";
@@ -105,9 +105,9 @@ export function drahtFluesse(q) {
 }
 
 // ---------- 3 · le catalogue 1217 : suites d'un domaine à l'autre, signaux vers les profils ----------
-let KATALOG = null;
-export function katalogFluesse(gen = PUPITRE) {
-  if (gen === PUPITRE && KATALOG) return KATALOG;
+const KATALOG = new Map();   // une fois par fichier du pupitre (fix:planspiel_katalog_d1_1222 : hier ou aujourd'hui)
+export function katalogFluesse(gen = pupitreGen()) {
+  if (KATALOG.has(gen)) return KATALOG.get(gen);
   const A = obj(gen) && obj(gen.ablaeufe) ? gen.ablaeufe : {}, W = new Map(), S = new Map(); let n = 0;
   for (const [, a] of Object.entries(A)) {
     if (!obj(a)) continue; n += 1; if (a.d === "lohn") continue;
@@ -116,7 +116,7 @@ export function katalogFluesse(gen = PUPITRE) {
   }
   const liste = (M) => [...M.entries()].map(([k, z]) => { const [von, nach] = k.split(">"); return { von, nach, n: z }; }).sort((x, y) => y.n - x.n || (x.von + x.nach).localeCompare(y.von + y.nach));
   const out = { ablaeufe: n, folgen: liste(W), signale: liste(S) };
-  if (gen === PUPITRE) KATALOG = out;
+  if (gen === KATALOG_D1_QUELLEN.PUPITRE_GESTERN || gen === KATALOG_D1_QUELLEN.PUPITRE_NEU) KATALOG.set(gen, out);
   return out;
 }
 

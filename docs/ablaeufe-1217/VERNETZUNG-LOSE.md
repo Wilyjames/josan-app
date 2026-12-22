@@ -2,7 +2,7 @@
 
 Erzeugt durch `docs/ablaeufe-1217/vernetzung-bauen.mjs` aus `KATALOG.json` und den Dissektionen. Die Beschreibung jedes Loses steht in `VERNETZUNG.md`.
 
-Summe : 2245 Regler ohne Wirkung · 388 Schutz → Regler · 784 Lücken · 14 alte Abläufe zu löschen · 53 Lose.
+Summe : 2251 Regler ohne Wirkung · 388 Schutz → Regler · 789 Lücken · 14 alte Abläufe zu löschen · 58 Lose.
 
 | Los | Teil | Titel | Schlüssel (AUS) | nach | Regler o. W. | Schutz | Lücken | Löschen | Muster / Ereignis |
 |---|---|---|---|---|---:|---:|---:|---:|---|
@@ -14,16 +14,18 @@ Summe : 2245 Regler ohne Wirkung · 388 Schutz → Regler · 784 Lücken · 14 a
 | V6.verw.1 | ④ | Regler ohne Wirkung anschließen — Domäne verw (1/3) | `vernetzung:wirkung_verw_1217` | V5 | 181 | 0 | 0 | 0 | P4 selbst mit Einspruch 51 · P1 Signal 38 · P2 Vorschlag 45 · P3 nach Ja 47 |
 | V6.verw.2 | ④ | Regler ohne Wirkung anschließen — Domäne verw (2/3) | `vernetzung:wirkung_verw_1217` | V6.verw.1 | 114 | 0 | 0 | 0 | P1 Signal 26 · P3 nach Ja 27 · P2 Vorschlag 30 · P4 selbst mit Einspruch 31 |
 | V6.verw.3 | ④ | Regler ohne Wirkung anschließen — Domäne verw (3/3) | `vernetzung:wirkung_verw_1217` | V6.verw.2 | 384 | 0 | 0 | 0 | P3 nach Ja 103 · P4 selbst mit Einspruch 99 · P1 Signal 86 · P2 Vorschlag 96 |
+| V6.verw.4 | ④ | Regler ohne Wirkung anschließen — Domäne verw (Nachtrag D1 22.12.2026) | `vernetzung:wirkung_verw_1217` | V6.verw.3 | 1 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 1 |
 | V6.plan.1 | ④ | Regler ohne Wirkung anschließen — Domäne plan (1/6) | `vernetzung:wirkung_plan_1217` | V5 | 41 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 41 |
 | V6.plan.2 | ④ | Regler ohne Wirkung anschließen — Domäne plan (2/6) | `vernetzung:wirkung_plan_1217` | V6.plan.1 | 60 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 60 |
 | V6.plan.3 | ④ | Regler ohne Wirkung anschließen — Domäne plan (3/6) | `vernetzung:wirkung_plan_1217` | V6.plan.2 | 51 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 51 |
-| V6.plan.4 | ④ | Regler ohne Wirkung anschließen — Domäne plan (4/6) | `vernetzung:wirkung_plan_1217` | V6.plan.3 | 50 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 50 |
+| V6.plan.4 | ④ | Regler ohne Wirkung anschließen — Domäne plan (4/6) | `vernetzung:wirkung_plan_1217` | V6.plan.3 | 51 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 51 |
 | V6.plan.5 | ④ | Regler ohne Wirkung anschließen — Domäne plan (5/6) | `vernetzung:wirkung_plan_1217` | V6.plan.4 | 71 | 0 | 0 | 0 | P1 Signal 3 · P2 Vorschlag 5 · P3 nach Ja 4 · P4 selbst mit Einspruch 3 · P2–P4 (selon le niveau réglé) 56 |
 | V6.plan.6 | ④ | Regler ohne Wirkung anschließen — Domäne plan (6/6) | `vernetzung:wirkung_plan_1217` | V6.plan.5 | 29 | 0 | 0 | 0 | P1 Signal 4 · P2 Vorschlag 7 · P3 nach Ja 9 · P4 selbst mit Einspruch 8 · P2–P4 (selon le niveau réglé) 1 |
+| V6.plan.7 | ④ | Regler ohne Wirkung anschließen — Domäne plan (Nachtrag D1 22.12.2026) | `vernetzung:wirkung_plan_1217` | V6.plan.6 | 3 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 3 |
 | V6.terrain.1 | ④ | Regler ohne Wirkung anschließen — Domäne terrain (1/2) | `vernetzung:wirkung_terrain_1217` | V5 | 41 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 41 |
 | V6.terrain.2 | ④ | Regler ohne Wirkung anschließen — Domäne terrain (2/2) | `vernetzung:wirkung_terrain_1217` | V6.terrain.1 | 113 | 0 | 0 | 0 | P1 Signal 24 · P2 Vorschlag 28 · P3 nach Ja 29 · P4 selbst mit Einspruch 25 · P2–P4 (selon le niveau réglé) 7 |
 | V6.ln | ④ | Regler ohne Wirkung anschließen — Domäne ln | `vernetzung:wirkung_ln_1217` | V5 | 9 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 9 |
-| V6.projekte | ④ | Regler ohne Wirkung anschließen — Domäne projekte | `vernetzung:wirkung_projekte_1217` | V5 | 16 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 16 |
+| V6.projekte | ④ | Regler ohne Wirkung anschließen — Domäne projekte | `vernetzung:wirkung_projekte_1217` | V5 | 17 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 17 |
 | V6.res.1 | ④ | Regler ohne Wirkung anschließen — Domäne res (1/3) | `vernetzung:wirkung_res_1217` | V5 | 62 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 62 |
 | V6.res.2 | ④ | Regler ohne Wirkung anschließen — Domäne res (2/3) | `vernetzung:wirkung_res_1217` | V6.res.1 | 51 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 51 |
 | V6.res.3 | ④ | Regler ohne Wirkung anschließen — Domäne res (3/3) | `vernetzung:wirkung_res_1217` | V6.res.2 | 51 | 0 | 0 | 0 | P2–P4 (selon le niveau réglé) 51 |
@@ -39,14 +41,17 @@ Summe : 2245 Regler ohne Wirkung · 388 Schutz → Regler · 784 Lücken · 14 a
 | V8.verw.1 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne verw (1/3) | `vernetzung:luecken_verw_1217` | V7 | 0 | 0 | 54 | 0 | E3 Glocke/Signal fehlt 14 · E1 Endsignal als Ereignis 33 · E2 Server-Takt 7 |
 | V8.verw.2 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne verw (2/3) | `vernetzung:luecken_verw_1217` | V8.verw.1 | 0 | 0 | 63 | 0 | E1 Endsignal als Ereignis 37 · E2 Server-Takt 7 · E3 Glocke/Signal fehlt 16 · E4 Kettenende prüfen 3 |
 | V8.verw.3 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne verw (3/3) | `vernetzung:luecken_verw_1217` | V8.verw.2 | 0 | 0 | 8 | 0 | E4 Kettenende prüfen 5 · E1 Endsignal als Ereignis 2 · E3 Glocke/Signal fehlt 1 |
+| V8.verw.4 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne verw (Nachtrag D1 22.12.2026) | `vernetzung:luecken_verw_1217` | V8.verw.3 | 0 | 0 | 1 | 0 | E4 Kettenende prüfen 1 |
 | V8.plan.1 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (1/3) | `vernetzung:luecken_plan_1217` | V7 | 0 | 0 | 40 | 0 | E4 Kettenende prüfen 34 · E1 Endsignal als Ereignis 6 |
 | V8.plan.2 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (2/3) | `vernetzung:luecken_plan_1217` | V8.plan.1 | 0 | 0 | 48 | 0 | E4 Kettenende prüfen 22 · E1 Endsignal als Ereignis 18 · E3 Glocke/Signal fehlt 5 · E2 Server-Takt 3 |
 | V8.plan.3 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (3/3) | `vernetzung:luecken_plan_1217` | V8.plan.2 | 0 | 0 | 2 | 0 | E1 Endsignal als Ereignis 1 · E2 Server-Takt 1 |
+| V8.plan.4 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne plan (Nachtrag D1 22.12.2026) | `vernetzung:luecken_plan_1217` | V8.plan.3 | 0 | 0 | 3 | 0 | E4 Kettenende prüfen 3 |
 | V8.terrain.1 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne terrain (1/2) | `vernetzung:luecken_terrain_1217` | V7 | 0 | 0 | 44 | 0 | E4 Kettenende prüfen 16 · E1 Endsignal als Ereignis 18 · E3 Glocke/Signal fehlt 8 · E2 Server-Takt 2 |
 | V8.terrain.2 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne terrain (2/2) | `vernetzung:luecken_terrain_1217` | V8.terrain.1 | 0 | 0 | 5 | 0 | E3 Glocke/Signal fehlt 1 · E1 Endsignal als Ereignis 2 · E4 Kettenende prüfen 2 |
 | V8.ln | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne ln | `vernetzung:luecken_ln_1217` | V7 | 0 | 0 | 35 | 0 | E1 Endsignal als Ereignis 17 · E2 Server-Takt 6 · E3 Glocke/Signal fehlt 10 · E4 Kettenende prüfen 2 |
 | V8.projekte.1 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne projekte (1/2) | `vernetzung:luecken_projekte_1217` | V7 | 0 | 0 | 76 | 0 | E1 Endsignal als Ereignis 28 · E2 Server-Takt 19 · E3 Glocke/Signal fehlt 26 · E4 Kettenende prüfen 3 |
 | V8.projekte.2 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne projekte (2/2) | `vernetzung:luecken_projekte_1217` | V8.projekte.1 | 0 | 0 | 3 | 0 | E1 Endsignal als Ereignis 2 · E2 Server-Takt 1 |
+| V8.projekte.3 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne projekte (Nachtrag D1 22.12.2026) | `vernetzung:luecken_projekte_1217` | V8.projekte.2 | 0 | 0 | 1 | 0 | E4 Kettenende prüfen 1 |
 | V8.res | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne res | `vernetzung:luecken_res_1217` | V7 | 0 | 0 | 40 | 0 | E4 Kettenende prüfen 21 · E1 Endsignal als Ereignis 11 · E2 Server-Takt 6 · E3 Glocke/Signal fehlt 2 |
 | V8.komm.1 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne komm (1/2) | `vernetzung:luecken_komm_1217` | V7 | 0 | 0 | 49 | 0 | E4 Kettenende prüfen 13 · E2 Server-Takt 7 · E1 Endsignal als Ereignis 16 · E3 Glocke/Signal fehlt 13 |
 | V8.komm.2 | ⑤ | Lücken schließen (Ereignis, Server-Takt, Glocke) — Domäne komm (2/2) | `vernetzung:luecken_komm_1217` | V8.komm.1 | 0 | 0 | 22 | 0 | E1 Endsignal als Ereignis 13 · E2 Server-Takt 3 · E3 Glocke/Signal fehlt 3 · E4 Kettenende prüfen 3 |

@@ -1,0 +1,25 @@
+{
+ "_quelle": "C2-PS-KONZEPT-T5 · 22.12.2026 · mission 3. Chapitres de docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md (ch. 01–20). Pour chaque chapitre : les histoires du lecteur de la ville (p5-spiel.js, kennung) qui le jouent, et pourquoi. « methode » : chapitre de méthode ou de documentation (état du code, lots, glossaire, références) — pas d'Ablauf métier à jouer, rien n'est inventé. Vérifié par kapitel-pruefen.mjs sur le relevé releve.mjs (Selbstständigkeit 4, Autopilot comme en prod).",
+ "kapitel": [
+  { "nr": "01", "titel": "La promesse du jumeau V2", "spiele": ["tour", "kreis"], "warum": "Le rundgang « So liest du die Stadt » montre la promesse (Lage, Kette, Regelkreis) ; le Regelkreis de bout en bout jusqu'à la décision de Soll." },
+  { "nr": "02", "titel": "Ce que montrent les écrans", "spiele": ["profil:chefin", "profil:einsatzleiter"], "warum": "« Mein Platz » d'un profil : ce que son écran montre, pas à pas." },
+  { "nr": "03", "titel": "Le socle existant et ses limites", "methode": true, "warum": "État des lieux du code existant : rien à jouer." },
+  { "nr": "04", "titel": "Ce qui a été intégré et ce qui reste à vérifier", "methode": true, "warum": "Bilan d'intégration : rien à jouer." },
+  { "nr": "05", "titel": "Les objets et leurs dépendances", "spiele": ["dr:S05", "abl:projekte.ablauf.projektAufsetzen"], "warum": "Un fait (Krankmeldung) → le Zwilling le reconnaît → l'Ablauf qui en dépend ; un Projekt avec ses Baustellen, Soll, Preise." },
+  { "nr": "06", "titel": "La vérité des chiffres", "spiele": ["stunde", "sz:zeit.rueckblick4"], "warum": "Le weg de la Stunde par les 7 gares (Ist lu, jamais inventé) ; le regard sur 4 semaines." },
+  { "nr": "07", "titel": "Le moteur de faisabilité globale", "spiele": ["abl:D5.zwilling.machbarkeitPruefen", "abl:projekte.ablauf.projektAnlegenMachbarkeit"], "warum": "L'Ablauf « Machbarkeit prüfen » joué pas à pas ; le calcul lui-même reste dans l'app (planspiel:machbarkeit_1221 le montre par Baustelle)." },
+  { "nr": "08", "titel": "Le jumeau inversé et la résilience", "spiele": ["ausfall:mitarbeiter", "sz:netz.waswaere", "abl:D5.zwillingRegler.szenarioImPlanUebernehmen"], "warum": "Un profil tombe : ce qui s'arrête ; le « Was wäre, wenn » du Netz ; un Szenario joué puis repris dans le Wochenplan." },
+  { "nr": "09", "titel": "Une crise complète, du devis au résultat", "spiele": ["sz:netz.unfall", "sz:s017", "abl:D5.zwillingRegler.stoerungMelden"], "warum": "La cascade Arbeitsunfall, le Testfall (neue Baustelle + 2 Ausfälle + Panne + Bett), une Störung gemeldet. Trou : la fin financière (Rechnung verfolgen, storniert, bezahlt) n'a plus d'Ablauf (voir trous)." },
+  { "nr": "10", "titel": "Les écrans et les gestes", "spiele": ["abl:D1.app.antragEntscheidung"], "warum": "Un geste de l'app (Anträge entscheiden) joué de profil en profil." },
+  { "nr": "11", "titel": "Le travail des équipes et des quinze profils", "spiele": ["profil:teamleiter", "profil:verwaltung", "profil:mitarbeiter"], "warum": "Chaque profil a son « Mein Platz » joué ; 17 sur 18 vont au bout (Lohn : gris)." },
+  { "nr": "12", "titel": "La propagation entre les modules", "spiele": ["dr:S03", "sz:kette.montag1600"], "warum": "Une Absage se propage (fait → Ablauf) ; la chaîne du lundi 16:00." },
+  { "nr": "13", "titel": "Le temps, la prévision et la qualité des données", "spiele": ["abl:D5.zwillingRegler.prognoseFotoMerken", "abl:D5.leitstand.wocheSichernUndLernen"], "warum": "Prognosefoto gegen Ist ; Wochenabschluss avec prévision de la semaine suivante." },
+  { "nr": "14", "titel": "La décision, son exécution et l'Autopilot", "spiele": ["dr:S01", "dr:S02"], "warum": "Au niveau 4, Autopilot allumé : le Zwilling démarre l'Ablauf SEUL (« allein ») et le joue jusqu'au bout." },
+  { "nr": "15", "titel": "L'apprentissage et Josan-Assistent", "spiele": ["abl:D2.tagesbericht.netzLernen", "abl:D1.app.planMitAssistent"], "warum": "Le Netz lernt (Vorschläge aus der Messung) ; planen mit dem Assistenten." },
+  { "nr": "16", "titel": "L'architecture de transition", "spiele": ["sz:montag"], "warum": "Le Szenario « Montag 05:40 → 05:52 (Kap. 16) » du concept." },
+  { "nr": "17", "titel": "Les lots de réalisation", "methode": true, "warum": "Plan de livraison : rien à jouer." },
+  { "nr": "18", "titel": "La recette et les indicateurs de réussite", "spiele": ["abl:D5.messung.stundenAbgleich", "sz:warum"], "warum": "La mesure (Stunden je Fakt) et « Warum? und harte Fälle » ; la recette L12 (Steuerpult › Rundgang) rejoue les essais E1–E6." },
+  { "nr": "19", "titel": "Les arbitrages et le glossaire", "methode": true, "warum": "Glossaire : rien à jouer." },
+  { "nr": "20", "titel": "Les références vérifiables", "methode": true, "warum": "Références : rien à jouer (le Steuerpult les liste)." }
+ ]
+}
