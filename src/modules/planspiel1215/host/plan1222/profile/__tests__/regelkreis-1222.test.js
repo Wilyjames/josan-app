@@ -8,6 +8,9 @@ import { PROFILE } from "../daten.js";
 import { profileModell } from "../modell.js";
 import { STOERUNGEN, BRAUCHT, massnahmenVon, objektVon, gesteVon } from "../regelkreis.js";
 import { empfangen } from "../stadt.jsx";
+import { planZielSetzen, planZielDa, planZielNehmen, planLinkAn, FRIST_MS } from "../planZiel.js";
+import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
+import { neuMalen } from "../../../neuMalen.js";
 import { zelleAus } from "../quellen1222.js";
 
 const mein = (profil, { stand = probeStand(), aktionen, faelle, ziele } = {}) => profileModell({ stand, profil, heute: "2026-12-22", quellen: { regelkreise: PROFIL_REGELKREISE, hebel: HEBEL,
@@ -83,6 +86,23 @@ describe("nie zu grün", () => {
   it("0 Fälle in der Liste eines anderen heißen „nicht ganz gemessen“, nicht „im Ziel“", () => {
     expect(mein("fahrgemeinschaft").kreis).toMatchObject({ zustand: "teils", zustandText: "nicht ganz gemessen" }); expect(mein("einsatzleiter").regelkreis.braucht.find((x) => x.id === "bed.fahrt")).toMatchObject({ zustand: "neutral", text: "kein Fall gesehen" });
     const gut = PROFIL_REGELKREISE.fahrgemeinschaft.ziele.map((z) => ({ id: z.id, text: z.text, stand: "erreicht" })); expect(mein("fahrgemeinschaft", { ziele: gut }).kreis.zustand).toBe("gruen");
+  });
+});
+
+describe("von einem Fenster der App zu seinem Ort in der Stadt", () => {
+  it("einmal, nur kurz, nur mit dem Schalter und einem Profil des Büros", () => {
+    schalterLeserSetzen(() => ({})); planZielSetzen("mod.ln"); expect(planZielDa()).toBe(false); expect(planLinkAn("lnb")).toBe(false);
+    schalterLeserSetzen(() => ({ "planspiel:plan_konzept_1222": "an", "concept:planspiel_1215": "an" })); expect(planLinkAn("lnb")).toBe(true); expect(planLinkAn("mitarbeiter")).toBe(false);
+    planZielSetzen("mod.ln", 1000); expect(planZielDa(1000 + FRIST_MS + 1)).toBe(false); planZielSetzen("mod.ln", 1000); expect(planZielNehmen(1001)).toBe("mod.ln"); expect(planZielNehmen(1002)).toBeNull();
+    const S = { stand: () => ({ frage: "wenn", karte: null, zeile: null, ich: "lnb" }), frage: vi.fn(), oeffne: vi.fn() }; planZielSetzen("mod.ln"); expect(empfangen({ _profil: "lnb" }, {}, S)).toBe(true); expect(S.oeffne).toHaveBeenCalledWith("mod.ln"); expect(S.frage).not.toHaveBeenCalled();
+    schalterLeserSetzen(null);
+  });
+});
+
+describe("eine Lesung lässt die offene Fiche stehen", () => {
+  it("mit dem Schalter bleibt die Fiche; ohne ihn wie gestern", () => {
+    const frage = vi.fn(), S = (karte) => ({ stand: () => ({ frage: "platz", karte, zeile: null }), frage }); vi.stubGlobal("window", { PL_APP: { plan1222: true }, PL_SEITE: S("mod.ln") });
+    neuMalen(); expect(frage).not.toHaveBeenCalled(); window.PL_SEITE = S(null); neuMalen(); expect(frage).toHaveBeenCalledTimes(1); window.PL_APP = {}; window.PL_SEITE = S("mod.ln"); neuMalen(); expect(frage).toHaveBeenCalledTimes(2); vi.unstubAllGlobals();
   });
 });
 

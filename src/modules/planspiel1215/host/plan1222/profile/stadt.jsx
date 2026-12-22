@@ -13,6 +13,7 @@ import { standSammeln } from "../register.js";
 import { PROFILE } from "./daten.js";
 import { MODULE, moduleFuerAnsicht } from "./module.js";
 import StadtBlock from "./StadtBlock.jsx";
+import { planZielNehmen } from "./planZiel.js";
 
 /** Où se monter, d'après l'état de la ville : { art, id } ou null. PUR. */
 export function zielAus({ frage = null, ich = null, karte = null, katalogId = null, reiter = null } = {}) {
@@ -55,6 +56,8 @@ function setzen(stadt) {
 /** À la première ouverture, chacun arrive chez lui : « Mein Platz » du profil de la connexion. Jamais par-dessus un choix déjà fait, ni une vue qui a son propre départ. */
 let EMPFANGEN = null;
 export function empfangen(app, stadt, S = window.PL_SEITE) {
+  // depuis un écran de l'app (« Im Planspiel zeigen ») : son lieu, même si la ville était déjà ouverte
+  if (S && app && app._profil) { const id = planZielNehmen(); if (id) { EMPFANGEN = stadt; S.oeffne(id); return true; } }
   if (EMPFANGEN === stadt || !S || !app || !app._profil) return false;   // la ville ou la connexion n'est pas encore là : au prochain passage
   EMPFANGEN = stadt;
   if (app.blick || !PROFILE.includes(app._profil)) return false;
