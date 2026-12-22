@@ -13,6 +13,7 @@ describe("Finanzen : une seule source", () => {
     for (const mehr of [{}, { wochenFehlen: 2 }, { jahre: [{ jahr: "2026", zeilen: [zeile("Probebaustelle Nord", 100, 50), zeile("Probebaustelle Süd", 9, 5), zeile("Probebaustelle Ost", 9, 5), zeile("Probebaustelle West", 9, 5, { arbeitFehlt: true })] }] }]) {
       const b = bildProbe(mehr), E = ergebnisseAuszug(b), je = (u) => E.filter((x) => x.urteil === u).length;
       expect([b.gesamt.defizit, b.gesamt.vermutet, b.gesamt.unbekannt]).toEqual([je("defizit"), je("defizit_vermutet"), je("unbekannt")]);
+      expect([...b.gesamt.defizitNamen].sort()).toEqual(E.filter((x) => x.urteil === "defizit").map((x) => x.baustelle).sort());
       expect(E).toHaveLength(EIN(mehr).jahre[0].zeilen.length);
       const o = seite(b).objekte;
       for (const [wort, art] of Object.entries(W)) expect(o.filter((x) => x.grund.startsWith(wort)), wort).toHaveLength(b.gesamt[art]);
