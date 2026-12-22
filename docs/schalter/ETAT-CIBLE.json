@@ -3775,6 +3775,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:autonomie_ohne_deckel_1221",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-autonomie-ohne-deckel-1221.md",
+   "migration": "20261221950000_autonomie_ohne_deckel_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P2, ordre COORD2) : SQL posée à la main en prod le 21.12 (clé AN en prod, message COORD2), remise dans supabase/migrations ; garde lue par autonomie_ohne_deckel_tx() et par zwilling_katalog_satz_1221 (h84)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
