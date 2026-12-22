@@ -18,7 +18,7 @@ import { lesenEntscheidung1221, ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID }
 export { ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID };
 export const entscheidungAn = (an = schalterAn) => { try { return (an || schalterAn)(ENTSCHEIDUNG_SCHALTER) === true; } catch { return false; } };
 /** Les écrans que la ville peut ouvrir (vues de la coque) : rien d'autre. */
-export const ANSICHTEN = Object.freeze(["plan", "unbest", "fuhrpark", "material", "unterkunft", "durchfuehrung", "ln", "entscheidungen"]);
+export const ANSICHTEN = Object.freeze(["plan", "unbest", "fzzuord", "material", "unterkunft", "durchfuehrung", "ln", "entscheidungen"]);
 const SCHREIBER = Object.freeze(["chefin", "master", "einsatzleiter", "teamleiter"]);
 
 // La règle des gestes des leviers du Planspiel, dans l'ordre de la V2 (concept 14.6) : geste humain (« aufgabe » : une tâche
