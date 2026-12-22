@@ -6,7 +6,7 @@
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-PRÊT — 22.12.2026 04:47Z UTC — c2/planspiel-versuche-wenn-1222 @ 8e71608d5a (CONTROLE-OK, ligne PRETS.md, COORD2 prévenu)
+PRÊT — 22.12.2026 04:53Z UTC — c2/planspiel-versuche-wenn-1222 @ 8e71608d5a (CONTROLE-OK, ligne PRETS.md, COORD2 prévenu)
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
