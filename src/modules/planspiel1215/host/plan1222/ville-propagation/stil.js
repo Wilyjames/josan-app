@@ -23,6 +23,14 @@ export const STIL = `
 .ps1215 .vp-schichten b{font-weight:600}
 .ps1215 .vp-wege{margin-top:.75rem}
 .ps1215 .vp-wege summary{display:flex;align-items:center;min-height:2.75rem;font-size:.875rem;font-weight:650;cursor:pointer}
+.ps1215 .vp-schritte{list-style:none;margin:.375rem 0 0;padding:0}
+.ps1215 .vp-schritte li{display:grid;grid-template-columns:1.75rem 1fr;gap:.5rem;padding:.4375rem 0;font-size:.875rem;line-height:1.35}
+.ps1215 .vp-schritte i{display:grid;place-items:center;width:1.625rem;height:1.625rem;border:1px solid var(--linie,#2A4659);border-radius:50%;font-style:normal;font-weight:650;color:var(--leise,#B9CEDC)}
+.ps1215 .vp-schritte b{display:block;font-weight:600}
+.ps1215 .vp-schritte em{font-style:normal;color:var(--leise,#9FB6C6)}
+.ps1215 .vp-schritte li[data-stand="fertig"] i{border-color:#3FE0B0;color:#3FE0B0}
+.ps1215 .vp-schritte li[data-stand="jetzt"] i{border-color:#FFB547;background:#FFB547;color:#1B1204}
+.ps1215 .vp-schritte li[data-stand="jetzt"] em{color:#FFD27A}
 .ps1215 .vp-eben-platz{position:absolute;z-index:12;right:.75rem;top:var(--pl-oben,4.75rem);width:min(23rem,calc(100% - 1.5rem));pointer-events:none}
 .ps1215 .pl[data-seite] .vp-eben-platz{right:calc(min(30rem,46%) + 1.5rem);width:min(20rem,calc(54% - 2.25rem))}
 .ps1215 .vp-karte{display:none}
@@ -33,10 +41,10 @@ export const STIL = `
 .ps1215 .vp-eben div{display:flex;gap:.375rem}
 .ps1215 .vp-eben .pl-kn{min-height:2.75rem}
 .ps1215 .pl-fragen button[data-frage="laeuft"]{position:relative}
-.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{content:var(--vp-n);position:absolute;top:-.375rem;right:-.125rem;min-width:1.25rem;padding:0 .3125rem;border-radius:.625rem;background:#FFB547;color:#1B1204;font-size:.75rem;font-weight:700;line-height:1.25rem;text-align:center}
+.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{content:var(--vp-n);box-sizing:border-box;position:absolute;top:-.375rem;right:-.125rem;min-width:1.25rem;padding:0 .3125rem;border-radius:.625rem;background:#FFB547;color:#1B1204;font-size:.75rem;font-weight:700;line-height:1.25rem;text-align:center}
 .ps1215 .pab-folgen{display:none}
 @media (max-width:47.5rem){.ps1215 .vp-eben-platz,.ps1215 .pl[data-seite] .vp-eben-platz{left:.75rem;right:.75rem;top:auto;width:auto;bottom:7.5rem}
 .ps1215 .vp-karte{display:inline-flex;min-height:2.75rem;margin:.375rem 0}
 .ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:.75rem}
-.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{top:.125rem;right:.25rem}}
+.ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{top:.125rem;right:.125rem}}
 `;

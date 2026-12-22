@@ -13,8 +13,9 @@ import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { markenAbonnieren, markenTorDa } from "../../../../v2/anschluss/marken.js";
 import { aktuellerLeser, leserAus, darfGeld } from "../../../../v2/anschluss/sicht.js";
 import { zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
-import { folgenLesen, frischLesen, nichtGelesen, standJetzt, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL } from "./lesen.js";
-import { vorgaengeBilden, vorgangVon, linien, linienWeg, orteVon, geradePassiert, geradeErledigt } from "./modell.js";
+import { folgenLesen, frischLesen, nichtGelesen, standJetzt, kettenLesen, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL, KETTEN_SCHLUESSEL } from "./lesen.js";
+import { KETTEN, kettenBilden, kettenLinien, kettenPassiert } from "./ketten.js";
+import { vorgaengeBilden, vorgangVon, linien, linienWeg, orteVon, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen } from "./modell.js";
 import { WEGE } from "./orte.js";
 import { Laeuft, ImHaus, Eben } from "./ansicht.jsx";
 import { STIL } from "./stil.js";
@@ -23,7 +24,7 @@ const PLATZ = "data-vp-platz", ANSICHT = { laeuft: Laeuft, haus: ImHaus };
 export const LICHT_MS = 12000, EBEN_MS = 20000, SCHAUEN_MS = 1500, KLINGEL_MS = 800, FILET_MS = 5 * 60 * 1000;
 const leer = (art, id = "") => `<div ${PLATZ}="${art}" data-vp-id="${id}"></div>`;
 
-const NEU = () => ({ app: null, stand: undefined, fakten: false, wahl: null, wege: false, eben: null, licht: null, frisch: null, frischAm: 0, liest: false, laeuft: false, nochmal: false, t: {}, ab: [], vue: new Map(), scroll: new Map(), beob: null, ebenVue: null });
+const NEU = () => ({ app: null, stand: undefined, ketten: undefined, kettenOffen: false, fakten: false, wahl: null, wege: false, eben: null, licht: null, frisch: null, frischAm: 0, liest: false, laeuft: false, nochmal: false, t: {}, ab: [], vue: new Map(), scroll: new Map(), beob: null, ebenVue: null });
 let Z = NEU();
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
 const seite = () => { try { return window.PL_SEITE ? window.PL_SEITE.stand() : null; } catch { return null; } };
@@ -43,6 +44,8 @@ function karteFrei() { const K = (plan() || {}).karte; if (K && K.bezuege) { K.w
 function wahlLinien() {
   if (!Z.wahl) return null;
   if (Z.wahl.startsWith("weg:")) { const w = WEGE.find((x) => `weg:${x.typ}` === Z.wahl); return w ? [w.ort, linienWeg(w, hatOrt)] : null; }
+  if (Z.wahl.startsWith("kw:")) { const k = KETTEN.find((x) => `kw:${x.code}` === Z.wahl); return k ? [k.ort, kettenLinien(k, hatOrt)] : null; }
+  if (Z.wahl.startsWith("kl:")) { const k = (Z.ketten || []).find((x) => `kl:${x.id}` === Z.wahl); return k ? [k.ort, kettenLinien(k, hatOrt)] : null; }
   const v = vorgangVon(Z.stand, Z.wahl); return v ? [v.ort, linien(v)] : null;
 }
 /** Rallumer après que la ville a repeint son panneau (elle efface ses liens à chaque relecture). */
@@ -59,14 +62,36 @@ function lichtAus(auchKarte = true) { clearTimeout(Z.t.licht); const an = !!Z.li
 function passiert(neu, zu) {
   if (!neu.length && !zu.length) return;
   const erst = neu[0], K = (plan() || {}).karte, s = seite() || {};
-  Z.eben = erst ? { v: erst.v, art: erst.art, titel: erst.titel, mehr: neu.length - 1 } : { v: zu[0], art: "erledigt", titel: zu[0].titel, mehr: 0 };
+  Z.eben = erst ? { v: erst.v, art: erst.art, titel: erst.titel, mehr: neu.length - 1 } : { v: zu[0].offen || zu[0].v, art: "erledigt", titel: zu[0].titel, offen: !!zu[0].offen, mehr: zu.length - 1 };
   clearTimeout(Z.t.eben); Z.t.eben = setTimeout(() => { Z.eben = null; malen(); }, EBEN_MS);
   if (!erst || !jetztSicht() || s.spielt) return;
   if (K && K.fxSignal) neu.slice(0, 3).forEach(({ v, ort }, i) => linien(v, ort).forEach((l, j) => K.fxSignal(l.von, l.nach, { spaeter: i * 0.8 + j * 0.18 })));
   if (!Z.wahl && !s.karte) { Z.licht = [erst.ort, linien(erst.v, erst.ort)]; leuchten(); clearTimeout(Z.t.licht); Z.t.licht = setTimeout(() => lichtAus(), LICHT_MS); }
 }
 
+/** Une chaîne avance : le trait part de l'étape finie vers celui qui est dran. Un incident annoncé au même moment passe avant. */
+function ketteWeiter(l) {
+  if (!l.length) return; const { art, k } = l[0], s = seite() || {}, K = (plan() || {}).karte;
+  if (Z.eben && Z.eben.v) return;
+  Z.eben = { kette: k, art: `kette-${art}`, titel: k.titel, mehr: l.length - 1 }; clearTimeout(Z.t.eben); Z.t.eben = setTimeout(() => { Z.eben = null; malen(); }, EBEN_MS);
+  if (art === "fertig" || art === "abbruch" || !jetztSicht() || s.spielt) return;
+  const L = kettenLinien(k, hatOrt), jetzt = L.filter((x) => !x.leise);
+  if (K && K.fxSignal) jetzt.forEach((x, j) => K.fxSignal(x.von, x.nach, { spaeter: j * 0.18 }));
+  if (!Z.wahl && !s.karte) { Z.licht = [k.ort, L]; leuchten(); clearTimeout(Z.t.licht); Z.t.licht = setTimeout(() => lichtAus(), LICHT_MS); }
+}
+
 // ---------- lire et recalculer ----------
+export async function kettenRechnen({ lesen = kettenLesen } = {}) {
+  const M = Z; if (!M.app || M.kettenLiest) return; M.kettenLiest = true;
+  let roh = null; try { roh = await lesen(); } catch (e) { console.error(e); }
+  M.kettenLiest = false; if (Z !== M) return;
+  const L = leser(), alt = M.ketten, neu = kettenBilden(roh, { profil: M.app._profil || (L && L.profil), L });
+  if (neu || !alt) M.ketten = neu;
+  if (neu && alt) { const l = kettenPassiert(alt, neu, roh.ende); if (M.wahl && M.wahl.startsWith("kl:") && !neu.some((k) => `kl:${k.id}` === M.wahl)) { M.wahl = null; karteFrei(); } ketteWeiter(l); }
+  malen(); if (M.kettenNochmal) { M.kettenNochmal = false; kettenBald(); }
+}
+function kettenBald(ms = KLINGEL_MS) { if (Z.kettenLiest) { Z.kettenNochmal = true; return; } clearTimeout(Z.t.ketten); Z.t.ketten = setTimeout(() => (document.hidden ? kettenBald(SCHAUEN_MS) : kettenRechnen()), ms); }
+
 export async function rechnen({ lesen = folgenLesen } = {}) {
   if (!Z.app) return; if (Z.laeuft) { Z.nochmal = true; return; }
   const M = Z; M.laeuft = true;
@@ -76,13 +101,14 @@ export async function rechnen({ lesen = folgenLesen } = {}) {
   const L = leser(), alt = M.stand, neu = vorgaengeBilden(roh, { profil: M.app._profil || (L && L.profil), L, geld: darfGeld(L), hatOrt, markenGelesen: markenTorDa() });
   const quelle = (fakten, fehlt) => `${!!fakten}|${(fehlt || []).join()}`, gleich = quelle(M.fakten, M.fehlt) === quelle(roh && roh.faktenGelesen, roh && roh.fehlt);   // une source lue pour la première fois n'est pas un fait qui arrive
   if (neu || !alt) { M.stand = neu; M.fakten = !!(roh && roh.faktenGelesen); M.fehlt = (roh && roh.fehlt) || []; }   // une relecture manquée garde le dernier état lu
-  if (neu && alt) { if (M.wahl && !M.wahl.startsWith("weg:") && !vorgangVon(neu, M.wahl)) { M.wahl = null; karteFrei(); } if (gleich) passiert(geradePassiert(alt, neu), geradeErledigt(alt, neu)); }
+  if (neu && alt) { if (M.wahl && !/^(weg|kw|kl):/.test(M.wahl) && !vorgangVon(neu, M.wahl)) { M.wahl = null; karteFrei(); } if (gleich) passiert(geradePassiert(alt, neu), geradeErledigt(alt, neu)); }
+  const offen = offenJeOrt(M.stand), K = (plan() || {}).karte; if (JSON.stringify(offen) !== JSON.stringify(M.offen || {})) { M.offen = offen; if (K && K.neuZeichnen) { K.neuZeichnen(); leuchten(); } }   // les étiquettes des ponts
   malen();
   if (M.nochmal) { M.nochmal = false; bald(); }
 }
 /** Une sonnette : seulement les clés qui changent un verdict ; regroupées, jamais onglet caché. */
 export function klingel(schluessel) {
-  const k = String(schluessel || ""), plan1 = PLAN_SCHLUESSEL.test(k), teile = TEIL_SCHLUESSEL.test(k); if (!Z.app || (!plan1 && !teile)) return false;
+  const k = String(schluessel || ""), plan1 = PLAN_SCHLUESSEL.test(k), teile = TEIL_SCHLUESSEL.test(k); if (Z.app && KETTEN_SCHLUESSEL.test(k)) { kettenBald(); return true; } if (!Z.app || (!plan1 && !teile)) return false;
   Z.frisch = { plan: plan1 || !!(Z.frisch && Z.frisch.plan), teile: teile || !!(Z.frisch && Z.frisch.teile) };
   clearTimeout(Z.t.klingel); Z.t.klingel = setTimeout(frischWennSichtbar, KLINGEL_MS); return true;
 }
@@ -93,11 +119,11 @@ function frischWennSichtbar() {
 function bald(ms = 300) { clearTimeout(Z.t.bald); Z.t.bald = setTimeout(() => rechnen(), ms); }
 
 // ---------- les panneaux de la ville ----------
-const kontext = () => ({ stand: Z.stand, faktenGelesen: Z.fakten, fehlt: Z.fehlt || [], wahl: Z.wahl, waehlen, geld: darfGeld(leser()), wegeOffen: Z.wege, wegeSetzen: (x) => { Z.wege = x; }, eben: Z.eben,
+const kontext = () => ({ stand: Z.stand, ketten: Z.ketten, kettenOffen: Z.kettenOffen, kettenSetzen: (x) => { Z.kettenOffen = x; }, faktenGelesen: Z.fakten, fehlt: Z.fehlt || [], wahl: Z.wahl, waehlen, geld: darfGeld(leser()), wegeOffen: Z.wege, wegeSetzen: (x) => { Z.wege = x; }, eben: Z.eben,
   geh: (id) => { const PL = plan(); Z.wahl = null; lichtAus(false); if (PL && PL.ruf) PL.ruf("geh", id, "passiert"); },
   ebenZu: () => { const wahl = Z.eben && Z.eben.art === "wahl"; Z.eben = null; if (wahl) { Z.wahl = null; karteFrei(); } lichtAus(); malen(); },
-  aufKarte: (v) => { clearTimeout(Z.t.eben); Z.eben = { v, art: "wahl", titel: v.titel, mehr: 0 }; const PL = plan(); if (PL && PL.ruf) PL.ruf("frage", null); Z.wahl = v.id; malen(); leuchten(); },   // téléphone : la feuille cache la carte
-  oeffnen: (id) => { Z.eben = null; lichtAus(false); Z.wahl = id; const PL = plan(); if (PL && PL.ruf) PL.ruf("frage", "laeuft"); malen(); leuchten();
+  aufKarte: (v) => { clearTimeout(Z.t.eben); Z.eben = v.schritte ? { kette: v, art: "wahl", titel: v.titel, mehr: 0 } : { v, art: "wahl", titel: v.titel, mehr: 0 }; const PL = plan(); if (PL && PL.ruf) PL.ruf("frage", null); Z.wahl = v.schritte ? (v.id ? `kl:${v.id}` : `kw:${v.code}`) : v.id; malen(); leuchten(); },   // téléphone : la feuille cache la carte
+  oeffnen: (id) => { Z.eben = null; lichtAus(false); Z.wahl = id; if (/^k[lw]:/.test(id)) Z.kettenOffen = true; const PL = plan(); if (PL && PL.ruf) PL.ruf("frage", "laeuft"); malen(); leuchten();
     requestAnimationFrame(() => { const el = document.querySelector(".ps1215 .vp-v.an"); const rolle = el && el.closest(".pl-blatt-i"); if (rolle) rolle.scrollTop += el.getBoundingClientRect().top - rolle.getBoundingClientRect().top - 16; }); } });
 
 function malen() {
@@ -115,6 +141,7 @@ function malen() {
 }
 
 function huellen(PL) {
+  if (typeof PL.app.chip === "function" && !PL.app.chip.vp) { const alt = PL.app.chip, neu = (id, o, I) => { alt(id, o, I); if (I && Array.isArray(I.zeilen) && Z.offen && Z.offen[id] && jetztSicht()) I.zeilen = brueckenZeilen(I.zeilen, Z.offen[id]); }; Object.assign(neu, alt, { vp: true }); PL.app.chip = neu; }
   if (!PL.app.frage.vp) { const alt = PL.app.frage, neu = (f) => { const r = alt(f); return f === "laeuft" && Array.isArray(r) ? [r[0], r[1], leer("laeuft") + r[2]] : r; }; Object.assign(neu, alt, { vp: true }); PL.app.frage = neu; }
   if (!PL.app.blatt.vp) { const alt = PL.app.blatt, neu = (id, reiter) => { const r = alt(id, reiter); return r && !r.lohn && (reiter === "was" || reiter === "passiert") && PL.ORT.has(id) && typeof r.inhalt === "string" ? { ...r, inhalt: leer("haus", id) + r.inhalt } : r; }; Object.assign(neu, alt, { vp: true }); PL.app.blatt = neu; }
 }
@@ -144,9 +171,9 @@ function anbinden(M, versuch = 0) {
   huellen(PL); hoeren(wurzel); M.frischAm = Date.now();
   M.ab.push(appStandAbonnieren(() => bald()), markenAbonnieren(() => bald()), zustandAbonnieren(() => bald()));
   try { const ab = window.storage && window.storage.subscribe && window.storage.subscribe((c) => klingel(c && c.key)); if (typeof ab === "function") M.ab.push(ab); } catch { /* sans canal : le filet */ }
-  M.t.schauen = setInterval(() => { if (!document.querySelector(".ps1215")) { abbauen(); return; } if (!M.frisch && Date.now() - M.frischAm > FILET_MS) M.frisch = { plan: true, teile: true }; if (M.frisch) frischWennSichtbar(); }, SCHAUEN_MS);
+  M.t.schauen = setInterval(() => { if (!document.querySelector(".ps1215")) { abbauen(); return; } if (!M.frisch && Date.now() - M.frischAm > FILET_MS) { M.frisch = { plan: true, teile: true }; kettenBald(); } if (M.frisch) frischWennSichtbar(); }, SCHAUEN_MS);
   const s = seite(); if (s && s.frage) window.PL_SEITE.frage(s.frage, true);   // un panneau déjà ouvert reçoit son emplacement
-  const da = standJetzt(); if (da) rechnen();
+  kettenBald(0); const da = standJetzt(); if (da) rechnen();
   if (!da || nichtGelesen(da).length) { M.frisch = { plan: !da, teile: true }; frischWennSichtbar(); }   // rien de déposé, ou une part manque : l'app la lit elle-même
 }
 

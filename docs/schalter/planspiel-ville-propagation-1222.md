@@ -14,6 +14,9 @@
 - **Un incident = un dossier** : les causes qui parlent de la même Schicht, de la même personne empêchée, ou du lit de la même équipe au même chantier sont réunies ; chaque cause garde son propre dossier dans le moteur. Chaque Schicht compte une fois.
 - **« Was läuft? »** : les incidents ouverts, en tête (tout le contenu d'avant reste dessous). Toucher un incident allume ses traits et ouvre son dossier : qui est touché, les Schichten, si un Ersatz est possible, ce qui est à contrôler, quand c'est fini.
 - **Tous les chemins** : les 17 événements du code, chacun montrable sur la carte même sans cas ouvert.
+- **Ce qui se règle** : « Erledigt: … » quand la cause a disparu de la lecture ; si d'autres causes du même dossier restent, elles sont nommées (« noch offen: … »).
+- **Les ponts** : l'étiquette d'une condition dit « 2 Vorfälle offen » au lieu de « in Ordnung » quand un incident y est ouvert.
+- **Les 10 chaînes de l'app** (`src/lib/ketten`, ligne 5.6) : leur trajet numéroté d'un porteur au suivant ; celles qui courent, avec l'étape en attente et qui elle attend ; quand une étape est faite, le trait part vers le suivant (« Kette geht weiter »). Les suites à fonctions (`funktion_folge`) restent à leur place dans « Was läuft? ».
 - **La fiche d'un bâtiment** touché montre ce qui y arrive en ce moment.
 
 Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelque chose à contrôler dans son module ; rouge = une autre cause du même dossier.
@@ -21,6 +24,8 @@ Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelqu
 ## Limites dites
 - Seule la semaine en cours est calculée (celle du moteur). Aucun motif d'absence, aucun nom de personne. Le Lohn n'est jamais tracé.
 - « Prüft mit » : le moteur dit QUOI contrôler (`pruefen`) ; le profil est celui du module concerné (`orte.js`, table `PRUEFEN`).
+- Chaînes : la réponse d'un remplaçant est relue par la porte de l'app pour 12 dossiers au plus ; non lue, elle est dite « Antwort nicht gelesen ». Aucun nom de personne : l'identifiant de l'app, qui peut en porter un, devient une empreinte.
+- Une source pas lue (Fahrzeuge, Material, Unterkünfte, Vertretungsplan) est nommée ; lue pour la première fois, elle n'est pas annoncée comme un fait qui arrive.
 - Sans canal temps réel : relecture toutes les 5 minutes.
 - Remplace le bloc « Was daraus folgt » de `plan1222/ablaeufe` (clé `planspiel:plan_konzept_1222`) quand les deux clés sont AN : un seul bloc.
 

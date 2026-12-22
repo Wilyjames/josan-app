@@ -4,6 +4,7 @@
 // ============================================================
 import { stundenText } from "./modell.js";
 import { WEGE, PROFIL_NAME } from "./orte.js";
+import { KETTEN } from "./ketten.js";
 
 const n = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
 const ROLLE = { handelt: "handelt", reagiert: "wird informiert", prueft: "prüft mit" };
@@ -51,6 +52,7 @@ export function Laeuft({ k }) {
     {s && !k.faktenGelesen && <p className="vp-satz">Die Meldungen aus der App sind nicht gelesen: Hier stehen nur Vorfälle aus dem Plan.</p>}
     {s && k.fehlt && k.fehlt.length > 0 && <p className="vp-satz">Nicht gelesen: {k.fehlt.join(", ")}. Vorfälle daraus fehlen hier.</p>}
     <Wege k={k} />
+    <Ketten k={k} />
   </section>;
 }
 
@@ -66,21 +68,55 @@ function Wege({ k }) {
       </li>; })}</ul></details>;
 }
 
+const HALT = { fertig: "erledigt", jetzt: "jetzt dran", danach: "danach" };
+function Schritte({ x, k }) {
+  return <div className="vp-dossier"><button type="button" className="pl-kn klein vp-karte" onClick={() => k.aufKarte(x)}>Auf der Karte zeigen</button>
+    <ol className="vp-schritte">{x.schritte.map((s) => <li key={s.code} data-stand={s.stand || ""}><i>{s.nr}</i><span><b>{s.text}</b>
+      <em>{[s.wer.length ? s.wer.map((p) => PROFIL_NAME[p] || p).join(", ") : x.eroeffner ? PROFIL_NAME[x.eroeffner] || x.eroeffner : "wer die Kette startet", s.stand ? HALT[s.stand] : null].filter(Boolean).join(" · ")}</em></span></li>)}</ol></div>;
+}
+const wartet = (x) => (x.ungelesen ? "Antwort nicht gelesen" : x.werText ? `wartet auf ${x.werText}` : "wartet");
+function KettenZeile({ x, k }) {
+  const id = `kl:${x.id}`, an = k.wahl === id;
+  return <li className={an ? "vp-v an" : "vp-v"} data-kette={x.id}><button type="button" className="vp-kopf" aria-expanded={an} onClick={() => k.waehlen(an ? null : id)}>
+    <b>{x.titel}</b>{x.wo && <span>{x.wo}</span>}<em>{[`Schritt ${x.jetzt} von ${x.von}: ${x.text}`, x.hakt ? "hakt" : null, wartet(x)].filter(Boolean).join(" · ")}</em></button>{an && <Schritte x={x} k={k} />}</li>;
+}
+/** Les chaînes de l'app : celles qui courent, puis leur trajet d'étape en étape. */
+function Ketten({ k }) {
+  const l = k.ketten;
+  return <><h4 className="pl-h4">Ketten: Schritt für Schritt</h4>
+    {l === undefined ? <p className="vp-satz">Wird gelesen …</p> : l === null ? <p className="vp-satz">Laufende Ketten: nicht gelesen.</p>
+      : !l.length ? <p className="vp-satz">Gerade läuft keine Kette.</p> : <ul className="vp-liste">{l.slice(0, 8).map((x) => <KettenZeile key={x.id} x={x} k={k} />)}</ul>}
+    {l && l.length > 8 && <p className="vp-satz">{n(l.length - 8, "weitere Kette läuft", "weitere Ketten laufen")}.</p>}
+    <details className="vp-wege vp-ketten" open={k.kettenOffen} onToggle={(e) => k.kettenSetzen(e.currentTarget.open)}><summary>{`Alle ${KETTEN.length} Ketten: Wer gibt an wen weiter?`}</summary>
+      <ul className="vp-liste">{KETTEN.map((x) => { const id = `kw:${x.code}`, an = k.wahl === id, z = l ? l.filter((y) => y.code === x.code).length : null;
+        return <li key={x.code} className={an ? "vp-v an" : "vp-v"} data-kette-weg={x.code}><button type="button" className="vp-kopf" aria-expanded={an} onClick={() => k.waehlen(an ? null : id)}><b>{x.titel}</b><em>{`${x.schritte.length} Schritte · ${z == null ? "nicht gelesen" : z ? `${z} ${z === 1 ? "läuft" : "laufen"}` : "läuft gerade nicht"}`}</em></button>{an && <Schritte x={x} k={k} />}</li>; })}</ul></details></>;
+}
+const KETTE_EBEN = { "kette-neu": "Kette gestartet", "kette-weiter": "Kette geht weiter", "kette-fertig": "Kette fertig", "kette-abbruch": "Kette abgebrochen", wahl: "Auf der Karte" };
+function EbenKette({ e, k }) {
+  const x = e.kette, fertig = e.art === "kette-fertig" || e.art === "kette-abbruch";
+  return <div className="vp-eben" role="status" data-art={e.art === "kette-fertig" ? "erledigt" : "kette"}><p><b>{`${KETTE_EBEN[e.art]}: ${e.titel}`}</b>
+    {!fertig && x.jetzt && <span>{[x.wo, `Schritt ${x.jetzt} von ${x.von}: ${x.text}`, wartet(x)].filter(Boolean).join(" · ")}</span>}</p>
+    <div>{!fertig && <button type="button" className="pl-kn klein" onClick={() => k.oeffnen(x.id ? `kl:${x.id}` : `kw:${x.code}`)}>Kette öffnen</button>}<button type="button" className="pl-kn klein leise" onClick={() => k.ebenZu()}>Schließen</button></div></div>;
+}
+
 /** Dans la fiche d'un bâtiment : ce qui y arrive en ce moment. Rien → rien (la fiche d'hier). */
 export function ImHaus({ k, id }) {
   const l = k.stand ? k.stand.vorgaenge.filter((v) => id === "rk.stoerung" || v.ursachen.some((u) => u.ort === id) || v.profile.some((p) => p.ort === id)) : [];
-  if (!l.length) return null;
-  return <section className="vp" aria-label="Kommt gerade hier an"><h4 className="pl-h4">{id === "rk.stoerung" ? "Gerade offen" : "Kommt gerade hier an"}</h4><Liste l={l} k={k} /></section>;
+  const ketten = (k.ketten || []).filter((x) => x.wer.some((p) => `prof.${p}` === id));
+  if (!l.length && !ketten.length) return null;
+  return <section className="vp" aria-label="Kommt gerade hier an">{ketten.length > 0 && <><h4 className="pl-h4">Ketten warten hier</h4><ul className="vp-liste">{ketten.slice(0, 6).map((x) => <KettenZeile key={x.id} x={x} k={k} />)}</ul></>}
+    {l.length > 0 && <><h4 className="pl-h4">{id === "rk.stoerung" ? "Gerade offen" : "Kommt gerade hier an"}</h4><Liste l={l} k={k} /></>}</section>;
 }
 
 /** Au moment du fait, sur la ville. */
 export function Eben({ k }) {
-  const e = k.eben; if (!e) return null;
+  const e = k.eben; if (!e) return null; if (e.kette) return <EbenKette e={e} k={k} />;
   const wen = e.v ? e.v.profile.filter((p) => p.rolle !== "prueft").map((p) => p.name) : [];
   return <div className="vp-eben" role="status" data-art={e.art}>
     <p><b>{e.art === "wahl" ? "Auf der Karte" : e.art === "erledigt" ? "Erledigt" : e.art === "dazu" ? "Kommt dazu" : "Gerade passiert"}{`: ${e.titel}`}</b>
+      {e.art === "erledigt" && <span>{[e.v.wo, e.offen ? `noch offen: ${e.v.titel}` : null, e.mehr ? `und ${e.mehr} weitere erledigt` : null].filter(Boolean).join(" · ")}</span>}
       {e.art !== "erledigt" && <span>{[e.v.wo, wen.length ? `geht an ${wen.join(", ")}` : null, e.mehr ? `und ${n(e.mehr, "weiterer Vorfall", "weitere Vorfälle")}` : null].filter(Boolean).join(" · ")}</span>}</p>
-    <div>{e.art !== "erledigt" && <button type="button" className="pl-kn klein" onClick={() => k.oeffnen(e.v.id)}>Dossier öffnen</button>}
+    <div>{(e.art !== "erledigt" || e.offen) && <button type="button" className="pl-kn klein" onClick={() => k.oeffnen(e.v.id)}>Dossier öffnen</button>}
       <button type="button" className="pl-kn klein leise" onClick={() => k.ebenZu()}>Schließen</button></div>
   </div>;
 }

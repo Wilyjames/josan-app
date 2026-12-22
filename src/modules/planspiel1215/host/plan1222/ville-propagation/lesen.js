@@ -19,6 +19,7 @@ import { signaleBilden } from "../../../../v2/propagation/benachrichtigung.js";
 import { markenStand } from "../../../../v2/anschluss/marken.js";
 import { getanAusMarken } from "../../../../v2/anschluss/l1.js";
 import { tagVon } from "../../../../v2/kern/zeit.js";
+import { KETTE_ORT, kurzId, laufend } from "./ketten.js";
 
 /** Les clés de l'app qui changent un verdict (plan, personnes, absences, véhicules, lits, matériel). */
 export const PLAN_SCHLUESSEL = /^(plan:|app:stammdaten$|state:(verf|antraege|qualis)$)/, TEIL_SCHLUESSEL = /^state:(fuhrpark|material|unterkunft|verwaltung)$/;
@@ -81,4 +82,23 @@ export async function folgenLesen({ jetzt = Math.floor(Date.now() / 60000), stan
   const verdikt = Object.fromEntries((l.r.verdikte || []).map((v) => [v.engagementId, v.zustand]));
   return { dossiers: [...r.dossiers, ...mehr], signale: [...r.signale, ...signaleBilden(mehr, { jetzt, marken: marken || {} })], abschluss: r.abschluss || null, woche: l.woche, jetzt, sperre, leute: leuteJeSchicht(E.zuteilungen), verdikt, faktenGelesen: Array.isArray(fakten), fehlt: nichtGelesen(stand),
     schichten: Object.fromEntries(E.bedarfe.map((b) => [b.engagementId, { baustelle: String(b.baustelle || "").trim() || "—", von: b.segment.von, bis: b.segment.bis }])) };
+}
+
+// ---------- lot 2 : les chaînes de l'app (src/lib/ketten), lecture seule ----------
+export const KETTEN_SCHLUESSEL = /^state:(ketten|koordination|conf|conf2)$/;
+const HOECHST = 12;   // les confirmations de remplaçants relues par la porte de l'app, au plus
+const kettenTor = () => Promise.all([import("../../../../../lib/storage.js"), import("../../../../../lib/ketten/repository.js"), import("../../../../todo/repository.js")])
+  .then(([st, kr, td]) => ({ lies: () => st.sGetStand("state:ketten", null), def: kr.definitionVon, stand: (id) => kr.kettenRepository.dossierStand({ ketteId: id }), todos: () => td.todoRepository.uebersicht() }));
+/** → null (pas lu : panne, droits) | { ketten, todos, beobachtet, defs }. */
+export async function kettenLesen({ tor = kettenTor } = {}) {
+  const T = await tor(), r = await T.lies();
+  if (!r || r.gefallen) return null;
+  const ketten = (Array.isArray(r.wert) ? r.wert : []).filter((k) => k && k.id && !k.abgebrochen && KETTE_ORT[k.kette]);
+  const ende = Object.fromEntries((Array.isArray(r.wert) ? r.wert : []).filter((k) => k && k.id).map((k) => [kurzId(k.id), k.abgebrochen ? "abbruch" : "fertig"]));
+  if (!ketten.length) return { ende, ketten: [], todos: null, beobachtet: {}, defs: {} };
+  const u = await Promise.resolve(T.todos()).catch(() => null), todos = u && Array.isArray(u.todos) ? u.todos : null;
+  const defs = {}, beobachtet = {}; for (const k of ketten) { const d = T.def(k.kette, k.kontext); if (d) defs[k.id] = d; }
+  const fragen = ketten.filter((k) => { const l = laufend(k, { def: defs[k.id], todos }); return l && l.ungelesen; }).slice(-HOECHST);   // la réponse du remplaçant ne se lit pas dans une tâche
+  await Promise.all(fragen.map(async (k) => { try { const s = await T.stand(k.id); if (s && s.beobachtet) beobachtet[k.id] = s.beobachtet; } catch (e) { console.error(e); } }));
+  return { ende, ketten, todos, beobachtet, defs };
 }

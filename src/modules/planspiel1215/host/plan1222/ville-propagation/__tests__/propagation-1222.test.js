@@ -12,7 +12,7 @@ import { VILLE_PROPAGATION_SCHALTER, villePropagationAn } from "../tor.js";
 import * as lot from "../../compte4/lots/ville-propagation.js";
 import { compte4Anlegen, LOTS } from "../../compte4/tor.js";
 import { WEGE, ORT_VON, PRUEFEN, PROFIL_NAME } from "../orte.js";
-import { vorgaengeBilden, linien, linienWeg, geradePassiert, geradeErledigt, vorgangVon, direkteSchichten, wannText } from "../modell.js";
+import { vorgaengeBilden, linien, linienWeg, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen, vorgangVon, direkteSchichten, wannText } from "../modell.js";
 import { folgenLesen, frischLesen, nichtGelesen, standJetzt, ausfallEreignisse, _lesenLeeren, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL } from "../lesen.js";
 
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _lesenLeeren(); _laufLeeren(); });
@@ -39,6 +39,21 @@ describe("la clé", () => {
   it("AN : branché dans le socle commun, teil.js exporte montieren", async () => {
     expect(LOTS.some((l) => l.an === lot.an && l.laden === lot.laden)).toBe(true);
     expect(typeof (await lot.laden()).montieren).toBe("function");
+  });
+});
+
+describe("réunir et régler", () => {
+  it("même équipe, même chantier : le conducteur ou le matériel qui manque plusieurs jours = un seul dossier ; un autre chantier reste à part", () => {
+    for (const typ of ["fahrer_fehlt", "material_fehlt"]) { const v = bilden(roh([ev(typ, "a1"), ev(typ, "a2"), ev(typ, "a3"), ev(typ, "c1")])).vorgaenge; expect(v.map((x) => x.offen).sort(), typ).toEqual([1, 3]); }
+  });
+  it("un fait qui ne touche que des Schichten passées ne s'annonce pas et ne marque pas le pont", () => {
+    const spaet = { jetzt: M("2026-12-15", "09:00") }, alt = bilden(roh([], spaet)), neu = bilden(roh([ev("panne", "a1")], spaet));
+    expect(neu.vorgaenge[0].vorbei).toBe(true); expect(geradePassiert(alt, neu)).toEqual([]); expect(offenJeOrt(neu)).toEqual({});
+  });
+  it("une cause réglée dans un dossier encore ouvert se dit, avec ce qui reste ; une nuit de moins sur trois n'est pas un règlement", () => {
+    const alt = bilden(roh([ev("unterkunft_weg", "a1"), ev("unterkunft_weg", "a2"), ev("material_fehlt", "a1")])), neu = bilden(roh([ev("unterkunft_weg", "a1"), ev("unterkunft_weg", "a2")]));
+    const [e] = geradeErledigt(alt, neu); expect(e.titel).toBe("Material fehlt"); expect(e.offen.titel).toBe("Unterkunft fehlt");
+    expect(geradeErledigt(neu, bilden(roh([ev("unterkunft_weg", "a1")])))).toEqual([]);
   });
 });
 
@@ -134,7 +149,9 @@ describe("les traits et le moment du fait", () => {
     const a = bilden(roh([ev("material_fehlt", "a1")])), b = bilden(roh([ev("material_fehlt", "a1"), ev("fahrer_fehlt", "a1"), ev("material_fehlt", "c1")]));
     expect(geradePassiert(undefined, a)).toEqual([]); expect(geradePassiert(null, a)).toEqual([]); expect(geradePassiert(a, a)).toEqual([]);
     expect(geradePassiert(a, b).map((x) => [x.art, x.titel, x.ort]).sort()).toEqual([["dazu", "Fahrer fällt aus", "bed.fahrt"], ["neu", "Material fehlt", "bed.material"]]);
-    expect(geradeErledigt(b, a).map((v) => v.titel)).toEqual(["Material fehlt"]);
+    expect(geradeErledigt(b, a).map((e) => [e.titel, !!e.offen])).toEqual([["Material fehlt", false], ["Fahrer fällt aus", true]]);
+    expect(offenJeOrt(b)).toEqual({ "bed.material": 2, "bed.fahrt": 1 }); expect(offenJeOrt(null)).toEqual({});
+    expect(brueckenZeilen([["in Ordnung", "z-leise"]], 2)).toEqual([["2 Vorfälle offen", "z-gelb"]]); expect(brueckenZeilen([["in Ordnung", "z-leise"]], undefined)).toEqual([["in Ordnung", "z-leise"]]);
     expect(vorgangVon(b, a.vorgaenge[0].id).teile).toHaveLength(2);   // le choix tient quand le dossier grandit
   });
 });

@@ -5,7 +5,8 @@
 //  fait :
 //    · la même Schicht (sans personne ET sans conducteur ET sans lit = un seul dossier, plusieurs causes) ;
 //    · la même personne empêchée sur plusieurs Schichten (cinq jours d'absence = un seul dossier) ;
-//    · le lit qui manque à la même équipe, au même chantier, plusieurs nuits (§12.1 : « toutes les nuits, occupants »).
+//    · le lit ou le conducteur qui manque à la même équipe, au même chantier, plusieurs jours (§12.1 : « toutes les nuits, occupants ») ;
+//    · le matériel qui manque au même chantier.
 //  Seules les Schichten que le fait touche DIRECTEMENT réunissent deux dossiers ; celles atteintes de proche en proche (les autres
 //  Schichten des mêmes personnes) sont des suites possibles, elles ne fusionnent rien : sinon toute la semaine serait un dossier.
 //  Chaque cause garde son propre dossier dans `teile`. Aucun nom, aucun motif ; un fait d'un domaine que le lecteur ne lit pas est
@@ -41,6 +42,7 @@ const domaene = (d) => { const art = String(d.quelle || "").split(":")[0]; retur
 /** Ce lecteur peut-il savoir que ce fait existe ? Les droits du Verlauf, par domaine (anschluss/sicht.js) ; l'argent : darfGeld. */
 export const darfSehen = (d, L, geldAn) => !!(L && L.gelesen && L.darf && L.darf[domaene(d)] === true && (!d.geld || geldAn));
 
+const JE_TRUPP = ["unterkunft_weg", "fahrer_fehlt"];
 /** Union-find sur les Schichten touchées et sur les personnes (`sperre`, `leute` : { schichtId: [ressourceId] }, jamais montrés). */
 function gruppen(dossiers, { sperre = {}, leute = {}, schichten = {} }) {
   const vater = new Map(dossiers.map((d) => [d.id, d.id]));
@@ -49,7 +51,8 @@ function gruppen(dossiers, { sperre = {}, leute = {}, schichten = {} }) {
   for (const d of dossiers) {
     const T = treffer(d), marken = T.map((e) => `s:${e}`);
     if ((d.ursachen || []).some((u) => u.typ === "nicht_verfuegbar" || u.typ === "fahrer_fehlt")) for (const e of T) for (const r of sperre[e] || []) marken.push(`r:${r}`);
-    if ((d.ursachen || []).some((u) => u.typ === "unterkunft_weg")) for (const e of T) for (const r of leute[e] || []) marken.push(`n:${r}|${(schichten[e] || {}).baustelle}`);
+    for (const typ of JE_TRUPP) if ((d.ursachen || []).some((u) => u.typ === typ)) for (const e of T) for (const r of leute[e] || []) marken.push(`${typ}:${r}|${(schichten[e] || {}).baustelle}`);
+    if ((d.ursachen || []).some((u) => u.typ === "material_fehlt")) for (const e of T) if ((schichten[e] || {}).baustelle) marken.push(`material:${schichten[e].baustelle}`);
     for (const m of marken) { if (!je.has(m)) { je.set(m, d.id); continue; } const a = w(je.get(m)), b = w(d.id); if (a !== b) vater.set(b, a); }
   }
   const G = new Map();
@@ -118,15 +121,25 @@ export const orteVon = (l, ort) => [...new Set([ort, ...l.flatMap((x) => [x.von,
 export function geradePassiert(alt, neu) {
   if (!alt || !neu) return [];
   const da = new Set(alt.vorgaenge.flatMap((v) => v.teile));
-  return neu.vorgaenge.filter((v) => v.teile.some((t) => !da.has(t))).map((v) => {
+  return neu.vorgaenge.filter((v) => !v.vorbei && v.teile.some((t) => !da.has(t))).map((v) => {   // une Schicht déjà passée n'arrive pas « gerade »
     const typen = new Set(v.teile.filter((t) => !da.has(t)).flatMap((t) => v.typen[t] || [])), U = v.ursachen.filter((u) => typen.has(u.typ));
     return { v, art: v.teile.some((t) => da.has(t)) ? "dazu" : "neu", titel: (U.length ? U : v.ursachen).map((u) => u.titel).join(" · "), ort: (U[0] || v.ursachen[0]).ort };
   });
 }
-/** Ce qui s'est fermé entre deux lectures. */
+/** Ce qui s'est réglé entre deux lectures : [{ v, titel, offen }] ; `offen` = le dossier où d'autres causes restent (null : tout est réglé).
+ *  Une cause n'est réglée que si elle ne reste nulle part dans ce qui était son dossier. Une Schicht passée n'est pas un règlement. */
 export function geradeErledigt(alt, neu) {
   if (!alt || !neu) return [];
-  const da = new Set(neu.vorgaenge.flatMap((v) => v.teile));
-  return alt.vorgaenge.filter((v) => v.teile.every((t) => !da.has(t)));
+  const da = new Map(neu.vorgaenge.flatMap((v) => v.teile.map((t) => [t, v])));
+  return alt.vorgaenge.map((v) => {
+    if (v.vorbei) return null;
+    const rest = v.teile.filter((t) => da.has(t)); if (rest.length === v.teile.length) return null;
+    const bleibt = new Set(rest.flatMap((t) => da.get(t).ursachen.map((u) => u.typ))), weg = v.ursachen.filter((u) => !bleibt.has(u.typ));
+    return weg.length ? { v, titel: weg.map((u) => u.titel).join(" · "), offen: rest.length ? da.get(rest[0]) : null } : null;
+  }).filter(Boolean).sort((a, b) => !!a.offen - !!b.offen);
 }
+/** Combien d'incidents ouverts à chaque lieu : { [ort]: n }. */
+export function offenJeOrt(stand) { const o = {}; for (const v of (stand && stand.vorgaenge) || []) if (!v.vorbei) for (const ort of new Set(v.ursachen.map((u) => u.ort))) o[ort] = (o[ort] || 0) + 1; return o; }
+/** L'étiquette d'un pont : jamais « in Ordnung » là où un incident est ouvert. */
+export const brueckenZeilen = (zeilen, n) => (n ? zeilen.map((z) => (z && z[0] === "in Ordnung" ? [n === 1 ? "1 Vorfall offen" : `${n} Vorfälle offen`, "z-gelb"] : z)) : zeilen);
 export const vorgangVon = (stand, id) => (stand && id ? stand.vorgaenge.find((v) => v.teile.includes(id)) || null : null);
