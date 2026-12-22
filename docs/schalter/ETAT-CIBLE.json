@@ -3795,6 +3795,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:zwilling_regler_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-regler-lesen-1222.md",
+   "migration": "20261222122000_perf_zwilling_regler_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P2) : garde lue par 20261222122000_perf_zwilling_regler_lesen_1222.sql (perf_zwilling_regler_lesen_1222_an) ; zwilling_regler_lesen lit zwilling_regler_lesen_1222 (matrice par (profile, stufe), zwilling_autonomie_stufen_1222 avec Stufe 5 en semi-jointure). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
