@@ -1,6 +1,6 @@
 # p14-sql — contrôle avant / après (C2-ROUGES-SUITE, 22.12.2026)
 
-Ordre : **124000 puis 124100**. Retour : **inverse 124100 puis inverse 124000**. Staging d'abord, puis prod.
+Ordre : **124000, 124100, 124200**. Retour : **inverse 124200, puis 124100, puis 124000**. Staging d'abord, puis prod.
 
 Migration : `supabase/migrations/20261222124000_vernetzung_d1_nachtrag_1222.sql` ; inverse :
 `supabase/rollback/20261222124000_vernetzung_d1_nachtrag_1222_inverse.sql`.
@@ -96,3 +96,23 @@ identique à l'octet à l'état d'avant (`scratchpad/p14sql/probe2.mjs`, non liv
 
 Le fichier ne change pas. `auto-max-bauen.mjs` le calcule désormais depuis le gel `src/lib/vernetzung/autoMax.600000.json`
 (autoMax.gen.json à la pose, 48e8da908d) ; sans ce gel, la régénération de h77 (9aa9461332, P6) le réécrivait.
+
+## F · 20261222124200_auto_max_p6_nachzug_1222 (accord COORD2 06:41Z : la base suit P6)
+
+Généré par `auto-max-bauen.mjs` : les Abläufe du gel 600000 dont le plafond du code a changé (h77 9aa9461332, P6). Ordre de
+pose : 124000, 124100, **124200** ; retour : inverse 124200, puis 124100, puis 124000. Même clé `vernetzung:auto_max_1217`.
+
+```sql
+-- F1 · plafonds et niveaux des 7 (avant : l'état après le rollback Projekte de h77 ; après, clé AN : deckel = niveau = code)
+select d.ablauf_id, d.deckel, s.stufe, s.quelle from public.zwilling_ablauf_deckel d left join public.zwilling_ablauf_stufe s using (ablauf_id)
+ where d.ablauf_id = any('{D2.dokumentation.erstellenSenden,D2.projektierung.pflege,D2.projektierung.planErneuern,D2.projektierung.planLesen,D2.projektierung.pruefung,D2.projektierung.tafelAufgaben,projekte.ablauf.nachtragKreislauf}');
+-- F2 · sauvegarde : après, clé AN : deckel 7 lignes, stufe 7 lignes ; absente après l'inverse
+select art, count(*), count(vorher) from public.zwilling_auto_max_p6_vorher group by art;
+```
+
+| | après (clé AN) | après (clé AUS) | après les inverses |
+|---|---|---|---|
+| F1 | erstellenSenden 3/3 · projektierung.pflege, planErneuern, planLesen, pruefung, tafelAufgaben 4/4 · nachtragKreislauf 3/3 | inchangé | = avant, à l'octet |
+| D3 (md5 des AUTRES plafonds et niveaux, en excluant aussi ces 7) | inchangé | inchangé | inchangé |
+
+Preuve PGlite (`probe3.mjs`, non livré) : rejouable ; clé AUS → rien ; un niveau 2 existant (pflege) passe à 4 et revient à 2 par l'inverse.
