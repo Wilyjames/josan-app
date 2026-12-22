@@ -9,7 +9,7 @@
 // ============================================================
 import { tagSegment, tagVon } from "../kernBruecke.js";
 import { quelleLesen } from "./quelle.js";
-import { werkzeugeNehmen } from "./werkzeuge.js";
+import { werkzeugeNehmen } from "./werkzeuge.js"; import { mitFahrerPlatz } from "../plaetze1222.js";   // AU-4.2e : fix:v2_fahrzeug_plaetze_1222 (AUS : la valeur d'avant)
 
 const text = (s) => String(s == null ? "" : s).trim();
 const OFFEN = 9e12;   // pas de fin connue
@@ -25,7 +25,7 @@ export function fahrzeugeAusApp({ fahrzeuge = [], zuordnungen = [], pruefBis = n
       kennzeichen: text(f.kennzeichen) || f.id,
       status: text(f.status) || "verfuegbar",
       sperre: typeof w.fahrzeugNutzungssperre === "function" ? w.fahrzeugNutzungssperre(f, tag) : null,
-      sitze: typeof w.sitzplaetze === "function" ? w.sitzplaetze(f) : (Number(f.sitze) > 0 ? Number(f.sitze) : null),
+      sitze: mitFahrerPlatz(typeof w.sitzplaetze === "function" ? w.sitzplaetze(f) : (Number(f.sitze) > 0 ? Number(f.sitze) : null)),
       reserve: null, zulaessigFuer: null, extern: false,
     },
   }));
