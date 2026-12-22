@@ -22,7 +22,7 @@ import { Strasse } from "./Strasse.jsx";
 import { Treppe } from "./Treppe.jsx";
 import { treppeModell } from "./treppe.js";
 import { strasseModell } from "./strasse.js";
-import { autopilotOrt } from "./schalter.js";
+import { autopilotOrt, villeAutopilotBildAn } from "./schalter.js";
 import { AUTOPILOT_CSS } from "./stil.js";
 
 function Durchgang({ l, onNeu }) {
@@ -35,7 +35,7 @@ function Durchgang({ l, onNeu }) {
   </div>;
 }
 
-export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen, stoppen = bereichSetzen, uhr = Date.now }) {
+export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen, stoppen = bereichSetzen, uhr = Date.now, bild: mitBild = null }) {
   // la rue : dans « Alle Autopiloten », un clic entre dans la maison d'un autopilote, « Alle Autopiloten » en ressort (rien n'est relu)
   const [haus, setHaus] = useState(null), kopf = useRef(null), ort = useMemo(() => (haus && autopilotOrt(haus)) || start, [haus, start]);
   const gehe = (id) => { setHaus(id); setTag(null); setMeldung(null); requestAnimationFrame(() => { const k = kopf.current; if (k) { k.focus({ preventScroll: true }); k.scrollIntoView({ block: "start" }); } }); };
@@ -48,7 +48,8 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   const am = motor ? speicher.gelesenAm() : null, gelesen = useMemo(() => ({ am }), [am]), [alt, setAlt] = useState(false);
   useEffect(() => { setAlt(istAlt(gelesen.am, uhr())); if (gelesen.am == null) return undefined; const t = setTimeout(() => setAlt(true), Math.max(0, gelesen.am + ALT_MS - uhr())); const wach = () => setAlt(istAlt(gelesen.am, uhr())); document.addEventListener("visibilitychange", wach); return () => { clearTimeout(t); document.removeEventListener("visibilitychange", wach); }; }, [gelesen, uhr]);
   const m = useMemo(() => { const q = motor && speicher.quellen(); return q ? autopilotModell({ ...q, ...(dazu || {}) }, { jetzt: Math.max(motor.jetzt, alt ? uhr() : 0), ort, tag, gelesenAm: gelesen.am }) : null; }, [motor, speicher, dazu, ort, tag, alt, uhr, gelesen]);
-  const strasse = useMemo(() => { const q = motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [motor, speicher, dazu, start, haus]);
+  const [bild] = useState(() => (mitBild == null ? villeAutopilotBildAn() : mitBild === true));   // les deux dessins : clé à part
+  const strasse = useMemo(() => { const q = bild && motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [bild, motor, speicher, dazu, start, haus]);
   const treppe = useMemo(() => { const q = motor && speicher.quellen(); return q ? treppeModell(q.autonomie, { bereich: ort.bereich, q: { ...q, ...(dazu || {}) }, jetzt: motor.jetzt }) : null; }, [motor, speicher, ort, dazu]);
   const innen = useMemo(() => (m ? { modell1222: m.haus } : null), [m]);
   const neu = () => { speicher.neu(); setMal((n) => n + 1); };
@@ -84,7 +85,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
         {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}
         <TageBild key={ort.ort} tage={m.tage} teil={m.teil} tag={tag} onTag={setTag} />
         <Ansicht1222 key={`a:${ort.ort}`} innen={innen} leiste={false} ficheZusatz={ficheZusatz} onZiel={onZiel} thema="dunkel" />
-        {treppe ? <Treppe key={`t:${ort.ort}`} m={treppe} karten={stufenKarten(treppe, m.S, speicher.quellen() || {})} /> : null}
+        {treppe ? <Treppe key={`t:${ort.ort}`} bild={bild} m={treppe} karten={stufenKarten(treppe, m.S, speicher.quellen() || {})} /> : null}
       </>}
     </section>
   );

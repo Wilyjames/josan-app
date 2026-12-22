@@ -2,8 +2,8 @@
 // Options : --karte <CLES….tsv> [--dist <build>] [--aus <captures>] [--fehler]
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 export const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
-export const KEY = "planspiel:ville_autopilot_1222", AUS = arg("aus", null), dist = arg("dist", undefined);
-export const bank = await bankStarten({ karte: arg("karte"), dist, ohne: [KEY] }), { db } = bank;
+export const BILD = "planspiel:ville_autopilot_bild_1222", KEY = "planspiel:ville_autopilot_1222", AUS = arg("aus", null), dist = arg("dist", undefined);
+export const bank = await bankStarten({ karte: arg("karte"), dist, ohne: [KEY, BILD] }), { db } = bank;
 export const q = async (s, p) => (await db.query(s, p)).rows; export let rot = 0; export const rotPlus = () => { rot += 1; };
 export const soll = (name, ok, ist) => { if (!ok) rot += 1; console.log(`${ok ? "OK " : "ROT"} ${name}${ok && ist === undefined ? "" : ` — ${typeof ist === "string" ? ist : JSON.stringify(ist)}`}`); };
 

@@ -2,11 +2,11 @@
 // l'écran le dit → « Wieder selbst machen lassen » ; « Übernehmen » puis « Rückgängig » rend « wie der Bereich » ; un refus n'est pas une correction ;
 // « Vorschläge » (Der Zwilling) et l'Autopilot disent le même nombre.
 //   node scripts/planspiel-ville-autopilot-1222/aussetzen.mjs --karte <CLES….tsv> [--dist <build>] [--aus <captures>]
-import { bank, KEY, AUS, q, soll, kat, hinein, uuid, rot, rotPlus } from "./saat.mjs";
+import { bank, KEY, BILD, AUS, q, soll, kat, hinein, uuid, rot, rotPlus } from "./saat.mjs";
 const AUSSETZEN = "zwilling:aussetzen_1222", INNEN = "planspiel:innen_modell_1222";
 const eigen = async (id) => { const r = await q("select stufe from public.zwilling_autonomie where katalog_id = $1", [id]); return r.length ? r[0].stufe : "wie der Bereich"; }, stufe = async (id) => (await q("select public.zwilling_autonomie_stufe($1) s", [id]))[0].s;
 try {
-  await bank.kartePosen([KEY, AUSSETZEN, INNEN], []);
+  await bank.kartePosen([KEY, BILD, AUSSETZEN, INNEN], []);
   const frei = (await q("select k.id, k.eintrag e from public.zwilling_katalog k where k.art = 'aktion' and k.domaene = 'ablaeufe' and k.modul <> 'lohn' and public.zwilling_autonomie_stufe(k.id) = 4 and not exists (select 1 from public.zwilling_autonomie a where a.katalog_id = k.id) order by k.id limit 4"));
   const messen = async (id, e, n) => { for (let i = 0; i < n; i += 1) await q("select public.zwilling_autonomie_messen($1, $2)", [id, e]); };
   // des propositions : trois vieilles de 40 jours, deux de paie (jamais dites)
