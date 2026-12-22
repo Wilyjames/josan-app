@@ -126,7 +126,7 @@ describe("⑤ générés, source, fiche", () => {
     expect(s).not.toMatch(/supabase|fetch\(|\.rpc\(|localStorage/);
     const sp = lies("src/modules/planspiel1215/host/spaet.js");
     expect(sp.trimEnd().split("\n")).toHaveLength(7);
-    expect(sp).toContain("const machbarkeitAnlegen = (a) => spielAnlegen(machbarkeit0(a));");
+    expect(sp).toMatch(/const machbarkeitAnlegen = \(a\) => (?:nachtragAnlegen\()?spielAnlegen\(machbarkeit0\(a\)\)\)?;/);   // T5 NACHTRAG 22.12 : enveloppé par nachtragAnlegen
     expect(sp).toMatch(/const app = machbarkeitAnlegen\((?:ausfallAnlegen\()?versucheAnlegen\(wennSimAnlegen\(app0\)\)\)?\);/);
   });
   it("la fiche : Empfehlung: an", () => {
