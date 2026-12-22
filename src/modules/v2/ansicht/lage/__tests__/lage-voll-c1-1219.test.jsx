@@ -24,6 +24,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { kopieVerdikte, KOPIE_JETZT } from "../kopie.js";
 import { LageVollAnsicht } from "../V2LageVoll.jsx";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const K = "fix:lage_voll_c1_1219";
 const AUS = [{}, { [K]: "aus" }, { [K]: "AN" }, { [K]: "" }];
@@ -56,8 +57,8 @@ describe("② clé AN : les deux changements C1", () => {
 
 describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", () => {
   it("absente, « aus », « AN », « » × trois modes × réelle lue, copie", async () => {
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-lage-voll-c1-1219.tmp.jsx");
-    fs.writeFileSync(tmp, execFileSync("git", ["show", `d5ad28b54b:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
+    const B = basisOrdner(WURZEL);
+    const tmp = B.datei("src/modules/v2/ansicht/lage/.basis-lage-voll-c1-1219.tmp.jsx", execFileSync("git", ["show", `d5ad28b54b:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       const KETTE = { glieder: [1, 2, 3, 4, 5, 7].map((nr) => ({ nr, gemessen: false })) };
@@ -70,7 +71,7 @@ describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", ()
         n += 1;
       }
       expect(n).toBe(24);
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   });
   it("contre-épreuve : clé AN ≠ l'écran d'avant", async () => {
     const html = bild({ [K]: "an" }, echt());
