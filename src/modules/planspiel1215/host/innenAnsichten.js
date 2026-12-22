@@ -26,7 +26,7 @@ export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx")
 // L5 P-V2-WENN-R3 1221 : les vues montées hors de la table d'hier (ANSICHTEN reste telle quelle) ; le lieu « Probe »
 // (clé planspiel:v2_wenn_r3_1221 AUS : jamais demandée, jamais chargée)
 export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3Ansicht1221.jsx"),
-  einsatzmodell: () => import("../lesen/innen/ansicht/leitung/EinsatzLeitstelle1222.jsx") });   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_einsatzleitung_1222 AUS : jamais demandée)
+  modell1222: () => import("./Modell1222Ansicht.jsx") });   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222 AUS : jamais demandée)
 
 /** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »). */
 export async function ansichtFuer(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {

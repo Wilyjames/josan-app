@@ -1,14 +1,14 @@
 // ============================================================
-//  C2-PS-INTERIEURS-3 · 22.12.2026 — L'HÔTE de l'intérieur modèle « Einsatzleitung » (clé planspiel:innen_modell_einsatzleitung_1222,
+//  C2-PS-INTERIEURS-3 · 22.12.2026 — L'HÔTE de l'intérieur modèle « Einsatzleitung » (clé planspiel:innen_modell_1222,
 //  AUS : ce fichier n'est jamais chargé). LECTURE SEULE. Il ne lit que par les portes EXISTANTES des intérieurs (leurs clés, leurs
-//  droits, leurs « nicht gelesen ») et réduit chaque source à une liste blanche avant le modèle pur (lesen/innen/leitung/) :
+//  droits, leurs « nicht gelesen ») et réduit chaque source à une liste blanche avant le modèle pur (lesen/innen/modell1222/) :
 //   · le Wochenplan que l'hôte a déjà (weeks) → les Einsätze par lib/woche.js#weekEinsaetze, LA règle de l'app pour la Zusage, la
 //     Durchführung et les heures nettes ; ne sortent que : Kasten, jour, personne, Funktion, trois états ;
 //   · sperren (qui est absent, jamais le motif), Fuhrpark, Fahrgemeinschaft, Unterkunft, Tankanfragen : innenQuellenJe / innenSperren1220 ;
 //   · l'état des Leistungsnachweise : lnState que le Leitstand a déjà lu.
 //  Une lecture tombée ou refusée : la source manque, le modèle dit « nicht gelesen ». Rien n'est écrit, aucune minuterie.
 // ============================================================
-import { einsatzModell, NG } from "../lesen/innen/leitung/einsatzModell1222.js";
+import { einsatzModell, NG } from "../lesen/innen/modell1222/einsatzWoche.js";
 import { innenSperren1220 } from "./innenSperrenLesen1220.js";
 import { innenQuellenJe } from "./innenQuellenJe.js";
 import { tankanfragenFlach } from "./innenQuellen1220.js";

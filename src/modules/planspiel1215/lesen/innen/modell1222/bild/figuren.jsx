@@ -49,19 +49,22 @@ export function Haus({ x = 0, s = 1, betten = null, belegt = 0, rot = false }) {
   );
 }
 
-/** La scène d'une Schicht, sur la voie : ses personnes (4 au plus, le reste est écrit), son véhicule, son logement, le ciel. */
-export function SchichtBild({ s, fahrzeugRot = false }) {
-  const n = s.leute.length, plaetze = s.soll && s.soll > n ? s.soll - n : n ? 0 : 2;
-  const leute = s.storniert ? [] : [...s.leute.map((l) => (l.abwesend ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: plaetze }, () => "leer")].slice(0, 4);
-  return (
-    <svg className="el-bild" viewBox="0 0 128 46" aria-hidden="true" focusable="false">
-      {s.nacht ? <><path d="M116 6a6 6 0 1 0 6 8a5 5 0 0 1-6-8z" fill={C.gold} /><g fill="#B9CEDC"><circle cx="98" cy="8" r=".9" /><circle cx="84" cy="5" r=".7" /><circle cx="60" cy="7" r=".8" /></g></> : <circle cx="117" cy="9" r="5" fill={C.gold} />}
-      <g transform="translate(0 45)">
-        {!s.storniert && s.haeuser.length > 0 && <Haus x={106} s={0.95} betten={2} belegt={2} />}
-        {!s.storniert && s.fahrzeuge.length > 0 && <Wagen x={69} rot={fahrzeugRot} />}
-        {leute.map((a, i) => <Mensch key={i} x={12 + i * 15} art={a} />)}
-        {s.storniert && <path d="M6 0V-16M34 0V-16M2 -16H38V-9H2z" stroke="#8FA6B8" strokeWidth="1.6" fill="#13283A" />}
-      </g>
-    </svg>
-  );
+const ZETTEL = { beleg: "#FFE3AE", dokument: "#DCE7EE", antrag: "#BFE3F5", rechnung: "#C9F0DF", pruefung: "#E3D6FF", projekt: "#FFD9A0" };
+/** Un objet du contrat, debout au point (0, 0) du sol : sa forme dit ce qu'il est ; son état est dit par le cercle et l'étiquette. */
+export function Figur({ o }) {
+  const b = o.bild || {}, rot = o.zustand === "blockiert";
+  if (o.art === "person") return <Mensch art={b.art || (rot ? "weg" : "da")} />;
+  if (o.art === "fahrzeug") return <Wagen x={-23} s={1.5} rot={rot} />;
+  if (o.art === "bett") return <Haus x={-14} s={1.15} betten={b.plaetze == null ? null : b.plaetze} belegt={b.belegt || 0} rot={rot} />;
+  if (o.art === "schicht" || o.art === "baustelle") {
+    const l = (b.leute || []).slice(0, 4);
+    return <g><path d="M-33 -1L0 -17.5L33 -1L0 15.5z" fill="#31424C" /><path d="M-24 -9L14 10M-16 -13L22 6" stroke="#9FB3C2" strokeWidth="1.8" /><path d="M-23 -3l10 -5M-13 2l10 -5M-3 7l10 -5M7 12l10 -5" stroke="#6B5039" strokeWidth="2.4" />
+      {b.steht ? <path d="M-15 2V-15M15 2V-15M-19 -15H19V-7H-19z" stroke="#8FA6B8" strokeWidth="1.8" fill="#1A3549" /> : l.length ? l.map((a, i) => <Mensch key={i} x={(i - (l.length - 1) / 2) * 15} art={a} />)
+        : <g><path d="M-9 1L0 -24L9 1z" fill="#FFB547" /><path d="M-5.6 -9h11.2" stroke="#fff" strokeWidth="3.4" /></g>}
+      {b.nacht && <path d="M27 -30a6 6 0 1 0 6 8a5 5 0 0 1-6-8z" fill={C.gold} />}</g>;
+  }
+  if (o.art === "material") return <g><path d="M-14 -4L0 3V-13L-14 -20z" fill="#8A6A4C" /><path d="M0 3L14 -4V-20L0 -13z" fill="#6B5039" /><path d="M-14 -20L0 -27L14 -20L0 -13z" fill="#C79A6B" /><path d="M-7 -23.500L7 -16.500" stroke="#F4E3C8" strokeWidth="2.6" /></g>;
+  if (o.art === "signal") return <g><path d="M0 2V-22" stroke="#C9D4DC" strokeWidth="2.4" /><circle cx="0" cy="-27" r="7" fill={rot ? C.rot : "#FFB547"} /><circle cx="0" cy="-27" r="12" fill="none" stroke={rot ? C.rot : "#FFB547"} strokeOpacity=".5" strokeWidth="1.6" /></g>;
+  if (o.art === "nachricht") return <g><path d="M-15 -26h30v18h-18l-6 7v-7h-6z" fill="#DCE7EE" /><path d="M-9 -20h18M-9 -14h11" stroke="#33526B" strokeWidth="2" /></g>;
+  return <g><path d="M-10 2V-28h14l7 7V2z" fill={ZETTEL[o.art] || "#DCE7EE"} stroke="#33526B" /><path d="M4 -28v7h7" fill="none" stroke="#33526B" /><path d="M-6 -16h12M-6 -11h12M-6 -6h8" stroke="#33526B" strokeWidth="1.6" />{o.art === "pruefung" && <path d="M-5 -21l2.500 2.500 4-5" fill="none" stroke="#1F7A55" strokeWidth="2" />}</g>;
 }

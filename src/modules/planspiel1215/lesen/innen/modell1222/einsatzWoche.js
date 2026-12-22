@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-PS-INTERIEURS-3 · 22.12.2026 — LE MODÈLE DE L'EINSATZLEITUNG (clé planspiel:innen_modell_einsatzleitung_1222, AUS).
+//  C2-PS-INTERIEURS-3 · 22.12.2026 — LE MODÈLE DE L'EINSATZLEITUNG (clé planspiel:innen_modell_1222, AUS).
 //  PUR : ni React, ni réseau, ni horloge (« heute » est reçu). Entrée : les lectures existantes, réduites par l'hôte
 //  (host/innenModellEinsatz1222.js). Sortie : la semaine comme un LIEU — Baustellen (voies) × jours, Schichten avec leurs
 //  personnes, leurs véhicules et leurs lits — et, pour CHAQUE objet, ce que demande le concept (1-KONZEPT.md §2, §3, §13) :
@@ -77,6 +77,11 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
     return personen.get(id);
   };
   for (const m of liste(q.mitarbeiter)) if (istObj(m) && txt(m.id)) person(m.id, m.name);
+  // le plan nomme parfois une personne sans son numéro : un nom porté par UN SEUL Mitarbeiter est cette personne (sinon elle serait dite
+  // « frei » alors qu'elle travaille) ; un nom porté par deux reste un nom, on ne devine pas
+  const jeName = new Map();
+  for (const m of liste(q.mitarbeiter)) if (istObj(m) && txt(m.id) && norm(m.name)) jeName.set(norm(m.name), jeName.has(norm(m.name)) ? null : txt(m.id));
+  const wer = (maId, name) => txt(maId) || jeName.get(norm(name)) || null;
   const abwesend = new Set(liste(SP).filter((s) => txt(s.maId)).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`));
   for (const s of liste(SP)) { const p = personen.get(`mitarbeiter:${txt(s.maId)}`), i = g.tage.indexOf(isoTag(s.datum)); if (p && i >= 0 && !p.abwesend.includes(i)) p.abwesend.push(i); }
 
@@ -134,7 +139,7 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
       const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null, bis = m && m[3] ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
       const netto = istObj(q.nettoJeSchicht) && q.nettoJeSchicht[`${bi}-${d}`] > 0 ? r1(q.nettoJeSchicht[`${bi}-${d}`] / 60) : null;
       const leute = [];
-      for (const e of E) { const p = person(e.maId, e.name); if (!leute.some((x) => x.id === p.id)) leute.push({ id: p.id, maId: p.maId, bestaetigt: e.bestaetigt, durch: e.durch, abwesend: !!p.maId && abwesend.has(`${p.maId}|${datum}`), funktion: txt(e.funktion) || null }); }
+      for (const e of E) { const p = person(wer(e.maId, e.name), e.name); if (!leute.some((x) => x.id === p.id)) leute.push({ id: p.id, maId: p.maId, bestaetigt: e.bestaetigt, durch: e.durch, abwesend: !!p.maId && abwesend.has(`${p.maId}|${datum}`), funktion: txt(e.funktion) || null }); }
       const soll = istObj(q.soll) && Number(q.soll[`${bi}-${d}`]) > 0 ? Number(q.soll[`${bi}-${d}`]) : null;
       const s = { id, art: "schicht", titel: name, kasten: bi, tag: d, datum, baustelle: voie.id, spur, von, bis, nacht: spur ? spur === "Nacht" : !!(von && (von >= "18:00" || von < "04:00")),
         netto, status, storniert, vergangen: !!heute && datum < heute, istHeute: datum === heute, leute, soll, fahrzeuge: [], haeuser: [], fahrt: [], auftrag: !!txt(day.anr), pfad: planPfad(bi) };

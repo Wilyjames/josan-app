@@ -1,9 +1,9 @@
 // C2-PS-INTERIEURS-3 · la semaine INVENTÉE des bancs et des captures (KW 51/2026, « heute » = mercredi 16.12.2026). Aucun vrai nom,
 // aucune vraie plaque, aucun montant. Elle passe par le VRAI hôte (host/innenModellEinsatz1222.js) et par lib/woche.js#weekEinsaetze.
-import * as W from "../../../../../../../lib/woche.js";
-import { sollNormalisieren } from "../../../../../../../lib/sollBesetzung.js";
-import { dwKey } from "../../../../../../durchfuehrung/logic.js";
-import { einsatzModellLesen } from "../../../../../host/innenModellEinsatz1222.js";
+import * as W from "../../../../../../lib/woche.js";
+import { sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
+import { dwKey } from "../../../../../durchfuehrung/logic.js";
+import { einsatzModellLesen } from "../../../../host/innenModellEinsatz1222.js";
 
 export const HEUTE = "2026-12-16", KW = "2026-W51";
 export const NAMEN = { m1: "Anna Muster", m2: "Bert Beispiel", m3: "Carla Probe", m4: "Dario Demo", m5: "Eva Entwurf", m6: "Franz Fiktiv", m7: "Greta Vorlage", m8: "Hugo Modell", m9: "Ida Skizze", m10: "Jan Schablone", m11: "Kira Umriss" };

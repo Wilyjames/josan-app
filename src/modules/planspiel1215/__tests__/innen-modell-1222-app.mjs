@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-PS-INTERIEURS-3 · 22.12.2026 — ALLER ET RETOUR dans la VRAIE app (clé planspiel:innen_modell_einsatzleitung_1222).
+//  C2-PS-INTERIEURS-3 · 22.12.2026 — ALLER ET RETOUR dans la VRAIE app (clé planspiel:innen_modell_1222).
 //  Build local + monde de banc PGlite INVENTÉ (scripts/r33/boot-bank/welt.mjs) + double PostgREST ; aucun réseau hors 127.0.0.1.
 //  Parcours : connexion → Planspiel → Einsatzleitung → une Schicht → son geste → l'écran réel (adresse, semaine, Kasten) →
 //  « Zurück zur Einsatzleitung » ET le Retour du navigateur → la même Schicht, sa fiche ouverte. Clé AUS : l'intérieur d'hier.
@@ -81,11 +81,11 @@ async function lauf(breite, an) {
     const auf = await page.evaluate((o) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(o)), ORT); punkt(`${wo} die Stadt öffnet ${ORT}`, auf, auf ? "" : await page.evaluate((o) => { const I = window.PL_APP && window.PL_APP.innen; return JSON.stringify({ motor: !!I, was: I ? I.was(o) : null, seite: !!window.PL_SEITE }); }, ORT)); if (!auf) { await bild("rot"); return; }
     if (!an) { await page.waitForSelector(".pl-innen .pi-innen", { timeout: 30000 }); await ruhe(); punkt(`${wo} der Innenraum von gestern`, await page.evaluate(() => !document.querySelector(".el") && !document.querySelector("#ps-rueckweg-1222"))); await bild("aus"); return; }
     await page.waitForSelector(".el-kopf h2", { timeout: 30000 }); await ruhe();
-    punkt(`${wo} Einsatzleitung gezeichnet`, true, (await lage()).titel); await bild("app-woche");
+    punkt(`${wo} Einsatzleitung gezeichnet`, true, (await lage()).titel); await bild("app-haus");
     wacht = true;
     for (const [weg, zurueck] of [["Knopf", () => page.click("#ps-rueckweg-1222 button")], ["Browser", () => page.goBack()]]) {
-      const ids = await page.$$eval(".el-schicht", (l) => l.filter((e) => e.getClientRects().length).map((e) => e.getAttribute("data-oid"))), id = ids[Math.min(1, ids.length - 1)];
-      if ((await lage()).gewaehlt !== id) await page.click(`.el-schicht[data-oid="${id}"]`);
+      const ids = await page.$$eval('.gb-schild[data-oid^="schicht:"]:is([data-z=offen],[data-z=blockiert])', (l) => l.map((e) => e.getAttribute("data-oid"))), id = ids[0];
+      if ((await lage()).gewaehlt !== id) await page.click(`.gb-schild[data-oid="${id}"]`);
       await warten(500); await bild("app-schicht"); punkt(`${wo} ${weg}: die Schicht bleibt neben ihrer Fiche sichtbar`, (await lage()).sichtbar);
       const g = await page.$(".el-fiche a.el-geste"); if (!g) { punkt(`${wo} ${weg}: die Schicht hat ein Tun`, false); return; }
       const ziel = await g.getAttribute("href"), text = await g.textContent(); await g.click(); await ruhe(); await warten(800);
