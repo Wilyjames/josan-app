@@ -119,3 +119,7 @@ Le défaut d'exécution **réelle** (lib/vernetzung `automatikStufe` : « Standa
 | C2-PLANSPIEL-VIVANT | `host/` de la ville (planspiel.gen.js, voies, Züge, animation) — je n'y touche pas |
 | C2-INTERIEURS-COMPLETS | `lesen/innen/**`, `host/innen*` — je n'y touche pas |
 | C2-GARDES-RETRAIT | les gardes Lohn / Lexoffice / Tausch / Projekte / nouveaux gestes (client et SQL) — je ne les retire pas, je les liste (§4) |
+
+
+## 22.12 — Relevé réel des réglages et suite
+Voir `REGLAGES-ETAT-1222.md` (COORD2) : 4 165 réglages du Zwilling (12 sans valeur), 55 valeurs de fonctionnement hors catalogue (4 suspectes, 4 sans valeur), autonomie déjà au maximum pour 631 Abläufe sur 633 ; suite E1 à E7 après validation de la maquette.
