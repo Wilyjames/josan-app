@@ -8,7 +8,7 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { ziel } from "../../../lesen/innen/modell1222/domaenen/_w3.js";
 import { haus } from "./haeuser.js";
 import { LESER, OHNE_LISTE } from "./stuecke.js";
-import { belegeModell } from "./modell.js";
+import { belegeModell, deDatum, lageVon } from "./modell.js";
 
 /** Un magasin clé-valeur lu pour de vrai ; `leer` s'il n'existe pas encore ; null si la lecture n'a pas abouti. */
 async function magasin(k, leer) {
@@ -47,7 +47,10 @@ export const QUELLEN = Object.freeze({
 
 const FRIST = 12000, FRISCH = 60000;
 let GELESEN = new Map();
-export function belegeVergessen() { GELESEN = new Map(); }
+/** Oublier le tampon : tout, ou seulement ces sources. */
+export function belegeVergessen(nur = null) { if (!Array.isArray(nur)) { GELESEN = new Map(); return; } for (const k of [...GELESEN.keys()]) if (nur.includes(k.split("|")[0])) GELESEN.delete(k); }
+/** Une clé de l'app qui a changé → la source des Belege qu'elle nourrit, ou null. */
+export function quelleVon(key) { const k = String(key || "").replace(/^state:/, "").split("/")[0]; if (k === String(key || "")) return null; return k === "nichtkonformitaeten" ? "abweichungen" : Object.hasOwn(QUELLEN, k) ? k : null; }
 /** Une lecture par magasin et par minute, 12 s au plus ; tombée : null, et relue à la prochaine ouverture. */
 function einmal(name, opt, leser, uhr) {
   const k = `${name}|${opt.profil}|${opt.heute}`, da = GELESEN.get(k);
@@ -79,4 +82,30 @@ export async function belegeHausLesen(ort, { profil = null, heute = null, bauste
   }
   const geste = (w) => { const v = LESER[w.id] && LESER[w.id].sicht.find((x) => rechte.includes(x)), z = v ? ziel(v) : null; return z ? { id: "pruefen", name: w.prueft.length ? "Belege prüfen" : "Im Bildschirm ansehen", ziel: z } : null; };
   return belegeModell({ wege: H.wege, gelesen, heute, geste, titel: H.name, keinRecht, ohneListe });
+}
+
+/**
+ * LES PIÈCES d'un Einsatz pour « Beleg · Stand » (v2, concept 4.2) : seulement les chemins qui ont les quatre étapes dans l'app et dont la
+ * Baustelle est lue ; les autres sont comptées, jamais rangées de force. Attente d'abord, la plus ancienne en tête.
+ * → { belege: [{ name, erhalten, zuordnung, kandidaten, pruefung, annahme }], nichtGelesen: [nom], keinRecht: [nom], ohneEinsatz: n } | null
+ */
+export async function belegeFuerEinsatz({ profil = null, heute = null, weeks = null, leser = QUELLEN, uhr = Date.now, rechte = ansichtenVon(profil) } = {}) {
+  if (!heute) return null;
+  const alle = haus("alle").wege.filter((w) => w.stufen === "eza" && LESER[w.id]), wege = alle.filter((w) => LESER[w.id].sicht.some((v) => rechte.includes(v)));
+  const namen = [...new Set(wege.flatMap((w) => LESER[w.id].quellen))], q = Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await einmal(n, { profil, heute }, leser, uhr)])));
+  q.weeks = weeks;
+  const zeilen = [], nichtGelesen = []; let ohneEinsatz = 0;
+  for (const w of wege) {
+    let l = null; if (LESER[w.id].quellen.every((n) => q[n] != null)) { try { l = LESER[w.id].stuecke(q); } catch { l = null; } }
+    if (!l) { nichtGelesen.push(w.name); continue; }
+    for (const s of l) {
+      if (s.zugeordnet !== false && !s.bau) { ohneEinsatz += 1; continue; }
+      const L = lageVon(w, s);
+      zeilen.push({ rang: { blockiert: 0, offen: 1 }[L.zustand] ?? 2, am: s.am || "9999", b: { name: [w.name, deDatum(s.am), s.bau].filter(Boolean).join(" · "), erhalten: true, kandidaten: [],
+        zuordnung: s.zugeordnet === false ? null : { engagementId: s.bau, bestaetigt: true }, pruefung: s.angenommen === true ? true : s.geprueft ?? null, annahme: s.angenommen === true ? true : null } });
+    }
+  }
+  if (nichtGelesen.length === wege.length) return null;
+  zeilen.sort((a, b) => a.rang - b.rang || (a.rang === 2 ? b.am.localeCompare(a.am) : a.am.localeCompare(b.am)));
+  return { belege: zeilen.map((z) => z.b), nichtGelesen, keinRecht: alle.filter((w) => !wege.includes(w)).map((w) => w.name), ohneEinsatz };
 }

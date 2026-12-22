@@ -14,10 +14,13 @@ import { schirmOeffnen } from "../../rueckweg1222.js";
 import { bauName } from "../../innen.js";
 import { haus } from "./haeuser.js";
 import { belegeHausLesen } from "./lesen.js";
+import { belegeHoeren } from "./hoeren.js";
+import { neuAngekommen } from "./modell.js";
 
 const CSS = `
 .vu{margin:1rem 0 0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A)}
 .vu .el-kopf p b{color:var(--ps-gold,#FFD27A);font-weight:650}
+.vu .vu-neu{color:var(--ps-gold,#FFD27A)}.vu .vu-neu:empty{display:none}
 @media (max-width:47.99em){.vu{padding:.75rem .5rem}}
 `;
 const ZEICHEN = { blockiert: "!", offen: "○", ohne: "?", ok: "✓" };
@@ -81,17 +84,23 @@ export function WegBild({ modell: M, name }) {
   );
 }
 
-/** Le pied : lit les pièces du bâtiment à l'ouverture, puis les dessine. */
-export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = null, profil = null, heute = null, lesen = belegeHausLesen }) {
-  const [gelesen, setGelesen] = useState(null), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
-  const M = gelesen && gelesen.fuer === stempel ? gelesen.modell : null;
-  useEffect(() => { let da = true; Promise.resolve().then(() => lesen(ort, { profil, heute, baustelle, weeks })).then((m) => { if (da) setGelesen({ fuer: stempel, modell: m || false }); }, () => { if (da) setGelesen({ fuer: stempel, modell: false }); }); return () => { da = false; }; }, [stempel]);   // eslint-disable-line react-hooks/exhaustive-deps
+/** Le pied : lit les pièces du bâtiment à l'ouverture, les dessine, et les relit quand une d'elles arrive (hoeren.js), sans vider l'écran. */
+export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = null, profil = null, heute = null, stand = 0, lesen = belegeHausLesen, hoeren = belegeHoeren }) {
+  const [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
+  const da = gelesen && gelesen.fuer === stempel ? gelesen : null, M = da ? da.modell : null;
+  useEffect(() => {
+    let lebt = true;
+    const setzen = (m) => { if (lebt) setGelesen((alt) => { const vor = alt && alt.fuer === stempel ? alt : null; return { fuer: stempel, modell: m || false, neu: (haus(ort) && neuAngekommen(vor && vor.modell, m, haus(ort).wege)) || (vor && vor.neu) || null }; }); };
+    Promise.resolve().then(() => lesen(ort, { profil, heute, baustelle, weeks })).then(setzen, () => setzen(null));
+    return () => { lebt = false; };
+  }, [stempel, stand, runde]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => hoeren(() => setRunde((n) => n + 1)), [hoeren]);
   if (!H || (bauId && !baustelle)) return null;
   return (
     <section className="vu" data-ville-uploads={ort} aria-label={`Belege, Fotos und Dokumente: ${H.name}`}>
       <style>{BAU_CSS}{CSS}</style>
       <div className="el"><header className="el-kopf"><p><b>Belege, Fotos und Dokumente</b> · vom Handy bis zur Ablage</p></header>
-        {M === null && <p role="status">Belege werden gelesen …</p>}{M === false && <p role="status">Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal.</p>}</div>
+        <p className="vu-neu" role="status">{M === null ? "Belege werden gelesen …" : M === false ? "Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal." : da.neu}</p></div>
       {M && <WegBild modell={M} name={H.name} />}
     </section>
   );

@@ -9,10 +9,11 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { belegSicht, belegeAusStand } from "./belegSicht.js";
+import { useBelegQuelle } from "./belegQuelle1222.js";   // K4 (planspiel:ville_uploads_1222) : les vraies pièces ; AUS : null, l'écran d'hier
 
 export function V2BelegStand() {
   const stand = useAppStand();
-  const s = useMemo(() => belegSicht(belegeAusStand(stand)), [stand]);
+  const Q = useBelegQuelle(stand && stand.weeks), da = belegeAusStand(stand) || Q.belege, s = useMemo(() => belegSicht(da), [da]);
   return (
     <section className="v2e" aria-label={tt("Beleg · Stand")} data-anker="v2.dossier.beleg" data-echt="">
       <V2Stil />
@@ -28,8 +29,9 @@ export function V2BelegStand() {
               {z.kandidaten ? <p className="v2e-leise">{z.kandidaten === 1 ? tt("1 möglicher Einsatz, nicht bestätigt") : `${z.kandidaten} ${tt("mögliche Einsätze, nicht bestätigt")}`}</p> : null}
             </div>))}</div>
         ) : <p className="v2e-leise" data-beleg-leer="">{tt("Keine Belege gelesen.")}</p>) : (
-          <p className="v2e-ng" data-nicht-gelesen="">{tt("Belege: nicht gelesen")}</p>
+          Q.laedt ? <p className="v2e-leise" role="status">{tt("Belege werden gelesen …")}</p> : <p className="v2e-ng" data-nicht-gelesen="">{tt("Belege: nicht gelesen")}</p>
         )}
+        {Q.rest.map((t) => <p key={t} className="v2e-leise" data-beleg-rest="">{t}</p>)}
         <p className="v2e-leise">{tt("Erhalten, Zuordnung, Prüfung und Annahme werden nie zusammengelegt. Josan ordnet nichts selbst zu.")}</p>
       </div>
     </section>

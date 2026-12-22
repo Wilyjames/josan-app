@@ -10,4 +10,4 @@ export const passt = (id) => { if (/^bau\./.test(String(id ?? "").trim())) retur
 export const an = (k) => (k ? villeUploadsAn(k) : villeUploadsAn());
 export const laden = () => import("../plan1222/ville-uploads/Weg.jsx").then((m) => m.default);
 /** Le profil de la ville : ses droits d'écran décident ce qui se lit. */
-export const dazu = (app) => ({ profil: app && typeof app._profil === "string" ? app._profil : null, appBaustellen: (app && app.baustellen) || null, weeks: (app && app._innenQ && app._innenQ.weeks) || null, heute: app && typeof app._heute === "string" ? app._heute : null });
+export const dazu = (app) => ({ profil: app && typeof app._profil === "string" ? app._profil : null, appBaustellen: (app && app.baustellen) || null, weeks: (app && app._innenQ && app._innenQ.weeks) || null, heute: app && typeof app._heute === "string" ? app._heute : null, stand: (app && app._vuStand) || 0 });

@@ -101,13 +101,13 @@ export function wegStand(w, l, grund = null) {
  */
 export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => null, titel = null, keinRecht = [], ohneListe = [] }) {
   const objekte = [], nicht = [], ohneZahl = [], warum = new Map([...ohneListe.map((x) => [x.name, x.grund]), ...keinRecht.map((n) => [n, "dein Profil öffnet diesen Bildschirm nicht"])]);
-  let wartet = 0, abgelehnt = 0, gesamt = 0, gelesenZahl = 0, neu = 0;
+  let wartet = 0, abgelehnt = 0, gesamt = 0, gelesenZahl = 0, neu = 0; const jeWeg = {};
   for (const w of wege) {
     const l = gelesen[w.id];
     if (!w.bleibt) continue;
     if (l === undefined) { ohneZahl.push({ name: w.name, grund: warum.get(w.name) || "die App führt darüber keine Liste" }); continue; }
     if (l === null) { nicht.push(w.name); continue; }
-    gelesenZahl += 1;
+    gelesenZahl += 1; jeWeg[w.id] = l.length;
     const je = new Map();
     for (const s of l) { const L = lageVon(w, s), k = `${L.raum}|${L.kurz}`; if (!je.has(k)) je.set(k, { L, l: [] }); je.get(k).l.push(s); gesamt += 1; if (L.zustand === "offen") wartet += 1; if (L.zustand === "blockiert") abgelehnt += 1; if (tag(s.am) && tag(s.am) === tag(heute)) neu += 1; }
     for (const { L, l: g } of je.values()) for (const teil of g.length <= EINZELN && L.zustand !== "ok" ? g.map((s) => [s]) : [g]) objekte.push(objekt(w, L, teil, heute, geste(w)));
@@ -120,5 +120,12 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
   const b = (n) => (n === 1 ? "1 Beleg" : `${zahl(n)} Belege`);
   const teile = [abgelehnt && `${zahl(abgelehnt)} abgelehnt`, wartet && `${b(wartet)} ${wartet === 1 ? "wartet" : "warten"}`].filter(Boolean);
   const antwort = !gelesenZahl ? (nicht.length ? "Die Belege sind nicht gelesen" : "Diese Belege sind hier nicht zählbar") : teile.length ? teile.join(", ") : gesamt ? "Kein Beleg wartet" : nicht.length || ohneListe.length || keinRecht.length ? "Hier liegt kein Beleg, nicht alles ist gezählt" : "Noch kein Beleg erfasst";
-  return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu } };
+  return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu }, jeWeg };
+}
+
+/** Ce qui est arrivé depuis la lecture d'avant : les chemins qui ont plus de pièces. Une source qui n'était pas lue n'est pas « neuve ». */
+export function neuAngekommen(alt, jetzt, wege) {
+  if (!alt || !jetzt) return null;
+  const l = wege.map((w) => ({ w, n: (jetzt.jeWeg[w.id] ?? 0) - (alt.jeWeg[w.id] ?? Infinity) })).filter((x) => x.n > 0);
+  return l.length ? `Gerade angekommen: ${l.map((x) => (x.n === 1 ? x.w.name : `${zahl(x.n)} × ${x.w.name}`)).join(", ")}` : null;
 }
