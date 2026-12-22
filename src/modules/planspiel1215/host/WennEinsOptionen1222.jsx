@@ -128,7 +128,6 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       {R.zeilen.length && R.unveraendert ? <p className="we-grund">{`${R.unveraendert} ${R.unveraendert === 1 ? "Schicht bleibt" : "Schichten bleiben"} gleich.`}</p> : null}
       {R.hinweise.map((h) => <p key={h} className="we-grund">{h}</p>)}
       {R.nichtGelesen.length ? <p className="we-grund" data-we-quellen="">{`Nicht gelesen: ${R.nichtGelesen.join(", ")}.`}</p> : null}
-      {Hand && x ? <Hand.Regler ereignisse={ereignisse} r={r} /> : null}
     </section>
   );
 }

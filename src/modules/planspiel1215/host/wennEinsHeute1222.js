@@ -96,6 +96,9 @@ export function heuteSpielen(b, { schichtId, personId }, Q, { jetzt }) {
   if (!r.gelesen) return { fehler: r.grund };
   const z = r.schichten.find((x) => x.schichtId === s.id), offen = z ? Math.max(0, z.minutenOffen) : 0, P = r.profile.filter((p) => p.key !== "sakra").map((p) => p.label);
   const wege = r.optionen.map((o) => ({ o, wer: [...new Set(o.schritte.map((x) => x.personId).filter(Boolean))].map((id) => nameVon(b, id)) }));
+  //  les mêmes personnes pour la suite : « Damit weiterrechnen » les reprend telles quelles (une seule réponse, pas deux classements)
+  const rolle = (liste(b.l.a.eingabe.zuteilungen).find((x) => x.engagementId === s.id && x.ressourceId === personId && !x.zweitfunktion) || {}).rolle;
+  const setzen = wege.map((w) => w.o.schritte.filter((x) => x.personId && !x.hausId && !x.fahrzeugId && / auf „/.test(txt(x.text)))).filter((l) => l.length === 1 && l[0].schichtId === s.id && l[0].personId !== personId).map((l) => ({ rid: l[0].personId, eid: s.id, rolle }));
   const m = marken(r), start = { karte: { "org.sinne": ["Probe: Ereignis", "gold"] }, orte: ["org.sinne"] };
   const schritte = [
     { uhr: "05:40", titel: `${wer.name} meldet sich krank`, text: `${s.wo}, ${s.wann}.`, zeilen: ["Gerechnet wird nur dieser eine Tag."], marken: start },
@@ -112,5 +115,13 @@ export function heuteSpielen(b, { schichtId, personId }, Q, { jetzt }) {
   werte.gruen = n.gruen;
   schritte.push({ uhr: "05:52", titel: n.gruen ? "Der Ersatz steht im Plan" : "Noch nicht alles gedeckt", text: !jetztS ? "Der neue Plan konnte nicht gerechnet werden." : n.gruen ? "Der Plan wurde mit dem Ersatz neu gerechnet: es ist nicht mehr offen als vor der Meldung." : `Offen bleiben ${txt(jetztS.stunden.offen).replace(/\.$/, "")}. Diese Schritte macht die App nicht selbst:`,
     zeilen: n.gruen ? ["Voraussetzung: die Person sagt zu."] : A.o.handarbeit.map((x) => rein(b, x.text)), marken: { karte: { [EL]: n.gruen ? ["Probe: gedeckt", "ok"] : ["Probe: noch offen", "gold"] }, orte: [EL] } });
-  return { schritte, werte };
+  return { schritte, werte, wege: setzen };
+}
+
+/** Le même Ersatz dans le calcul commun (Fahrzeug, Bett, Material) : ce qui manque encore se dit à 05:52, pas seulement après. `R` : durchspielen(…, { setzen: [wege[0]] }). PUR. */
+export function mitGesamt(x, R, eid) {
+  const z = R && !R.fehler ? R.zeilen.find((y) => y.id === eid) : null;
+  if (!z || !z.fehlt.length || !x.werte.gruen) return x;
+  const letzter = x.schritte.length - 1;
+  return { ...x, werte: { ...x.werte, gruen: false }, schritte: x.schritte.map((s, i) => (i !== letzter ? s : { ...s, titel: "Die Person ist gefunden, etwas fehlt noch", text: `Es fehlt noch: ${z.fehlt.join(", ")}.`, zeilen: ["Das steht beim Übernehmen als Aufgabe in der Liste.", ...s.zeilen], marken: { karte: { [EL]: ["Probe: noch offen", "gold"] }, orte: [EL] } })) };
 }

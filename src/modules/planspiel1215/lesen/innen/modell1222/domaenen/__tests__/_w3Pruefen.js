@@ -36,7 +36,7 @@ export function vertrag(m) {
   expect(new Set(ids).size, `ids en double : ${ids}`).toBe(ids.length);
   const texte = [m.frage, ...m.achse.stufen.flatMap((s) => [s.name, s.raum.name]), ...m.nichtGelesen];
   for (const o of m.objekte) {
-    expect(Object.keys(o), o.id).toEqual(FELDER);
+    expect(Object.keys(o).filter((x) => x !== "hand"), o.id).toEqual(FELDER);   // `hand` : facultatif (_vertrag.js)
     expect(ARTEN, o.id).toContain(o.art);
     expect(ZUSTAND, o.id).toContain(o.zustand);
     expect(stufen, o.id).toContain(o.stufe);

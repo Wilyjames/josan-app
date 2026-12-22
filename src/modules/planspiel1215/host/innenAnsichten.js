@@ -33,7 +33,7 @@ export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3An
 export async function ansichtFuer(domaene, opt) {
   const A = await ansichtGestern(domaene, opt);
   if (!A || opt || EIGENE_VUE.has(domaene) || !innenModellAn()) return A;
-  if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); GEBAEUDE.set(A, m.gebaeudeHuelle(A)); } catch { return A; } }
+  if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); if (!GEBAEUDE.has(A)) GEBAEUDE.set(A, m.gebaeudeHuelle(A)); } catch { return A; } }
   return GEBAEUDE.get(A);
 }
 const EIGENE_VUE = new Set(["zentrale", "quartiere", "assistent_stimme", "ablauf", "gedaechtnis_ort", "wennr3"]), GEBAEUDE = new WeakMap();
@@ -54,6 +54,6 @@ async function universUm(A, domaene, univers) {
   if (je.has(domaene)) return je.get(domaene);
   let W = A;
   try { const m = await univers(); if (m && typeof m.universHuelle === "function") W = m.universHuelle(A, domaene); } catch { return A; }
-  je.set(domaene, W); HUELLEN.set(A, je);
-  return W;
+  const da = HUELLEN.get(A) || je; if (!da.has(domaene)) da.set(domaene, W); HUELLEN.set(A, da);   // deux lectures croisées : une seule enveloppe, la vue n'est pas remontée
+  return da.get(domaene);
 }

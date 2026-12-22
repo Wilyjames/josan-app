@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { tt } from "../../../../../i18n.js";
 import Ansicht1222 from "../../../lesen/innen/modell1222/bild/Ansicht.jsx";
 import { MOTOR_SPEICHER } from "../motor/speicher.js";
-import { namenDarf } from "../motor/MotorOrt.jsx";
+import { namenDarf } from "../motor/namenDarf.js";
 import { autopilotModell } from "./modell.js";
 import { verlaufText } from "./aufstieg.js";
 import { autopilotLesen, stufeSetzen } from "./lesen.js";

@@ -162,8 +162,8 @@ export function v2HorizontLaden({ tage = 91, heute = null, plan = null } = {}) {
  *  @returns Promise<null | { "<weekTag>|<block>|<tag>": [{ am: minutes, zustand }] }> */
 export function v2DurchfuehrungLaden({ weeks = null, lesen = null, frisch = null } = {}) {
   if (!Array.isArray(weeks) || !weeks.length) return Promise.resolve(null);
-  return Promise.all([import("../modules/durchfuehrung/logic.js"), import("./storage.js")])
-    .then(async ([df, st]) => {
+  return Promise.all([import("../modules/durchfuehrung/logic.js"), import("./storage.js"), import("./schichtKern.js")])
+    .then(async ([df, st, { effektiveZelle }]) => {
       const roh = await (lesen || st.sGet)(df.DURCH_KEY, {});
       if (!(frisch || st.frischGelesen)(df.DURCH_KEY) || !roh || typeof roh !== "object" || Array.isArray(roh)) return null;
       const out = {};
@@ -172,7 +172,7 @@ export function v2DurchfuehrungLaden({ weeks = null, lesen = null, frisch = null
           for (let d = 0; d < 7; d += 1) {
             const st1 = [];
             (Array.isArray(b && b.pers) ? b.pers : []).forEach((p, pi) => {
-              const name = p && p.perDay && p.perDay[d] && p.perDay[d].gemeldet;
+              const name = effektiveZelle(p && p.perDay && p.perDay[d]).name;   // Wortlaut 376/436 : la personne effective (abgerechnet d'abord), celle que la Durchführung écrit
               if (!name) return;
               const e = roh[df.dwKey(w.tag, name)];
               st1.push((e && e.schichten && e.schichten[`b${bi}:t${d}:p${pi}`]) || null);
@@ -199,8 +199,8 @@ export function v2DurchfuehrungLaden({ weeks = null, lesen = null, frisch = null
  *  @returns Promise<null | { weeks, ln: { "<weekTag>|<block>|<tag>": { am: minutes|null, ohneDatum } }, frist: { tage, gesetzt, gelesen } }> */
 export function v2LnNachweisLaden({ von = "", bis = "", lesen = null, frisch = null, plan = null, fristen = null } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(von) || !/^\d{4}-\d{2}-\d{2}$/.test(bis)) return Promise.resolve(null);
-  return Promise.all([plan || import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./dates.js"), import("./storage.js"), import("../modules/ln/logic.js"), import("../modules/zwillingRegler/leitstand/fristenWirken.js")])
-    .then(async ([pl, lp, da, st, ln, fw]) => {
+  return Promise.all([plan || import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./dates.js"), import("./storage.js"), import("../modules/ln/logic.js"), import("../modules/zwillingRegler/leitstand/fristenWirken.js"), import("./schichtKern.js")])
+    .then(async ([pl, lp, da, st, ln, fw, { effektiveZelle }]) => {
       let f = fristen || (fw.fristenStand() ? fw.fristenStand() : null);
       if (!f) { try { const { supabase } = await import("../supabase.js"); const r = await supabase.rpc("zwilling_fristen_wirksam", {}); f = !r.error && r.data && Array.isArray(r.data.fristen) ? r.data.fristen : null; } catch { f = null; } }
       const g = f ? fw.fristGefunden("relance", "ln_nachweis", {}, f) : null;
@@ -221,7 +221,7 @@ export function v2LnNachweisLaden({ von = "", bis = "", lesen = null, frisch = n
       for (const w of weeks) (Array.isArray(w.blocks) ? w.blocks : []).forEach((b, bi) => {
         const box = LN[`${w.tag}|${bi}|box`];
         for (let d = 0; d < 7; d += 1) {
-          if (!(b.pers || []).some((p) => { const c = p && p.perDay && p.perDay[d]; return c && c.gemeldet && ln.traegtLn(c.funktion); })) continue;
+          if (!(b.pers || []).some((p) => { const c = p && p.perDay && p.perDay[d]; return !!effektiveZelle(c).name && ln.traegtLn(c.funktion); })) continue;
           const tag = da.berlinTagPlus(iso(lp.tagEnde(w.tag)), d - 6);
           const daten = [am(LN[`${w.tag}|${bi}|${d}`])];
           for (const [k, r] of Object.entries(LN)) if (k.startsWith(`${w.tag}|${bi}|`) && /\|[0-6]$/.test(k) && r && r.zeitraum && String(r.zeitraum.von) <= tag && tag <= String(r.zeitraum.bis)) daten.push(am(r));

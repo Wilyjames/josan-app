@@ -70,6 +70,8 @@ class AnsichtGrenze extends React.Component {
   constructor(p) { super(p); this.state = { fehler: false }; }
   static getDerivedStateFromError() { return { fehler: true }; }
   componentDidCatch() { /* dit à l'écran, rien d'autre */ }
+  // une nouvelle lecture redonne sa chance à une vue tombée, sans jeter la vue qui marche (une saisie commencée y reste) : C2-UEBERNEHMEN 22.12
+  componentDidUpdate(vor) { if (this.state.fehler && vor.stand !== this.props.stand) this.setState({ fehler: false }); }
   render() { return this.state.fehler ? this.props.ersatz : this.props.children; }
 }
 
@@ -208,7 +210,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
       </div>
     ) : null;
     rumpf = (<>{regler}
-      <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
+      <AnsichtGrenze key={ebene} stand={stand} ersatz={eigen(TEXT.ansicht)}>
         <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
           anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
           auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} standZusatzFuer={typeof standZusatz === "function" ? standZusatz : null} />

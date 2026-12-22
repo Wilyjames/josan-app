@@ -119,6 +119,8 @@ export function refAus(ref, zielDomaene = null) {
   return d && INNEN_SCHALTER[d] ? { domaene: d, ziel: null, filter: { element: t }, anker: "objekte" } : t;
 }
 
+// Les enveloppes de vues sont communes à tous les moteurs : une nouvelle lecture de la ville ne remonte pas le lieu ouvert (une saisie y reste).
+const ANDERE_VUES = new WeakMap(), TUER = new WeakMap();
 /**
  * Le pont donné à la ville. `app` : l'objet de l'hôte (app._innenQ = les sources, app.baustellen = les maisons « bau.* ») ;
  * `ansichtLaden(domaene)` → le composant de la vue ; `wurzelBauen` : createRoot (la porte des bancs).
@@ -225,10 +227,9 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   // ABLÄUFE 1218 (clé AN seulement ; AUS : la vue chargée, telle quelle) : la vue d'un Ablauf reçoit onKw (le curseur de la ville) et
   // onAblauf (l'Ablauf suivant, un niveau de plus dans la pile : « ablauf:<id> ») ; les autres vues reçoivent ablaufZiel (PLANSPIEL-2 :
   // la ligne d'un Ablauf qui a un intérieur porte « Ablauf öffnen » → onZiel("ablauf:<id>")) — pas la vue de l'Ablauf ouvert (« Danach »)
-  const MIT = { ablauf: new WeakMap(), andere: new WeakMap() };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
+  const MIT = { ablauf: new WeakMap(), andere: ANDERE_VUES };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
   // P-V2-DOSSIER-INNEN 1221 (clé AN seulement) : la barre des lieux du Zwilling et de chaque Ablauf porte « Dossier » (un niveau de
   // plus : DOSSIER_ZIEL) ; le niveau charge sa vue. AUS : ansichtMitAblauf tel quel, aucune enveloppe.
-  const TUER = new WeakMap();
   const ansichtMit = async (domaene) => {
     if (!dossierInnenAn(an)) return ansichtMitAblauf(domaene);
     if (domaene === DOSSIER_DOMAENE) { try { return (await DOSSIER_ANSICHT()).default; } catch { return null; } }   // hors du registre des vues : chargée ici, à la demande
@@ -255,8 +256,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       let ziel = null; try { ziel = (await INNEN_MODULE.ablauf()).ablaufZiel; } catch { ziel = null; }
       if (typeof ziel === "function") W = function MitAblaufZiel(p) { return <A {...p} ablaufZiel={ziel} />; };
     }
-    je.set(A, W);
-    return W;
+    if (!je.has(A)) je.set(A, W);   // deux lectures croisées : une seule enveloppe
+    return je.get(A);
   };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;

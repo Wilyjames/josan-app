@@ -6,11 +6,11 @@
 //     une autre ligne changée → le texte rendu diffère de la base (la garde qui compare tombe) ;
 //  ③ la liste au format K-R8 : l'import, puis chaque appel connu.
 // ============================================================
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { vorParcours } from "../c2-parcours-1222/_komplemente.js";
 import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand, ohnePlanLink } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -21,7 +21,7 @@ const basis = (p) => { try { return execFileSync("git", ["show", `${BASIS}:${p}`
 describe("① les hôtes : compléments retirés = h88", () => {
   for (const [p, h] of Object.entries(REITER_HOTE)) {
     it(`${p} : ${h.reiter.length} onglet(s)`, () => {
-      const t = vorParcours(p, lies(p));   // concept:v2_parcours_1222 : sa liste fermée à elle
+      const t = vorParcours(p, lies(p));
       expect([...t.matchAll(/\{reiterEmoji\("([^"]*)"\)\}/g)].map((m) => m[1])).toEqual([...h.reiter]);
       const b = basis(p);
       if (b === null) return;   // clone sans h88
@@ -71,6 +71,21 @@ describe("③ la liste K-R8", () => {
     const l = reiterKomplementListe("src/modules/kraftstoff/components/KraftstoffBereich.jsx");
     expect(l).toEqual([[' import { reiterEmoji } from "../../../lib/ohneEmoji1222.js";', ""], ['{reiterEmoji("⛽ ")}', "⛽ "]]);
     expect(reiterKomplementListe("src/x.jsx")).toEqual([]);
+  });
+});
+
+describe("④ PLAN 22.12 — les deux compléments de « Übernehmen » dans App.jsx, mot pour mot", () => {
+  const p = "src/legacy/App.jsx";
+  const t = readFileSync(join(process.cwd(), p), "utf8");
+  it("les deux y sont, une fois ; retirés, il n'en reste rien ; un autre fichier passe tel quel", () => {
+    expect(ohneHand(t, p)).not.toContain("handFensterMelden");
+    expect(ohneHand(ohneHand(t, p), p)).toBe(ohneHand(t, p));
+    expect(ohneHand(t, "src/x.jsx")).toBe(t);
+  });
+  it("un seul des deux, un doublé ou un mot changé → lève", () => {
+    expect(() => ohneHand(t.replace(HAND_APP.imp, ""), p)).toThrow(/import ×0/);
+    expect(() => ohneHand(t + HAND_APP.imp, p)).toThrow(/import ×2/);
+    expect(() => ohneHand(t.replace("updateWeek:props.updateWeek,wocheFertig", "updateWeek:props.updateWeek,geheim:1,wocheFertig"), p)).toThrow(/appel ×0/);
   });
 });
 

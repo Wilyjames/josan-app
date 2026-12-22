@@ -2,12 +2,14 @@
 //  PLAN 1222 · HAND — EINEN VORGANG WEITERGEBEN : les deux gestes existants de l'app (ablaufGesten).
 //   · der Schritt « wartet »  → leitungWeitergeben : la Leitung le donne à la fonction suivante ;
 //   · der Schritt ist « offen » und gehört mir → weitergeben : je le déclare erledigt et il part à la suivante.
-//  Der Server entscheidet, wer darf ; un refus revient en clair. Jamais un Schritt de la paie.
+//  Den wartenden Schritt gibt heute nur die Leitung weiter (Entscheidungen & Abläufe) : même droit ici, jugé avant le Ja et relu avant d'agir,
+//  car la chaîne elle-même ne juge que le domaine. Pour ma tâche, l'app juge ; un refus revient en clair. Jamais un Schritt de la paie.
 // ============================================================
 import { ART } from "../_vertrag.js";
 import { txt, HandNein, neinWenn } from "../form.js";
+import { darfWeitergeben } from "../ablaufRecht.js";
 
-const LOHN = /lohn/i;
+const LOHN = /lohn/i, NUR_LEITUNG = "Diesen Schritt gibt nur die Geschäftsführung weiter.";
 export const weitergeben = {
   art: ART.weitergeben, titel: "Vorgang weitergeben", bereich: null, neu: [["koordination"], ["ablauf"], ["netz"]],
   async lesen(w, p) {
@@ -17,7 +19,7 @@ export const weitergeben = {
     if (!k) return { name: "" };
     const lage = k.lage || [], z = lage.find((x) => Number(x.nr) === Number(w.nr)), n = z && z.stand === "wartet" ? z : lage.find((x) => Number(x.nr) === Number(w.nr) + 1);
     return { name: txt(((k.kette.kontext || {}).folge || {}).modell && k.kette.kontext.folge.modell.name) || "Vorgang", zu: k.kette.abgebrochen ? "ja" : "", titel: z ? txt(z.titel) : "", stand: z ? txt(z.stand) : "",
-      an: n ? txt(n.funktion_name) || txt(n.funktion_id) : "", aufgabeId: z && z.aufgabe ? txt(z.aufgabe.id) : "", lohn: [z, n].some((x) => x && LOHN.test(`${txt(x.funktion_id)} ${txt(x.funktion_name)}`)) ? "ja" : "" };
+      an: n ? txt(n.funktion_name) || txt(n.funktion_id) : "", leitung: darfWeitergeben(p.wer().drole) ? "ja" : "", aufgabeId: z && z.aufgabe ? txt(z.aufgabe.id) : "", lohn: [z, n].some((x) => x && LOHN.test(`${txt(x.funktion_id)} ${txt(x.funktion_name)}`)) ? "ja" : "" };
   },
   pruefen(w, l) {
     if (!l.name) return "Diesen Vorgang gibt es nicht mehr.";
@@ -26,6 +28,7 @@ export const weitergeben = {
     if (l.lohn) return { schirm: "Schritte der Lohnabrechnung werden hier nicht bewegt." };
     if (l.stand === "erledigt") return "Dieser Schritt ist schon erledigt.";
     if (l.stand !== "wartet" && l.stand !== "offen") return "Dieser Schritt ist noch nicht dran.";
+    if (l.stand === "wartet" && !l.leitung) return { ohneRecht: NUR_LEITUNG };
     return l.stand === "offen" && !l.aufgabeId ? "Zu diesem Schritt gibt es keine Aufgabe." : "";
   },
   satz: (w, l) => (!l || !l.titel ? "Der Vorgang geht einen Schritt weiter." : l.stand === "wartet" ? `« ${l.name} »: der Schritt « ${l.titel} » geht an ${l.an || "die nächste Stelle"}.`

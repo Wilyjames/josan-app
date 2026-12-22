@@ -161,13 +161,14 @@ Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn
 Wirkt nur, wenn auch `planspiel:wenn_eins_1222` AN ist (je Möglichkeit: dazu `planspiel:wenn_eins_optionen_1222`).
 AN : unter jedem Ergebnis steht « Übernehmen ». Die Karte zeigt die Schritte, das Ja und Rückgängig (alles aus `hand/`). Direkt gehen : Ersatz bei eingetragener
 Abwesenheit, Fahrzeug an eine Person mit gültigem Führerschein, freies Bett, Plan senden. Alles andere geht als Aufgabe an Einsatzleitung, Fuhrpark oder Unterkunft ;
-Namen stehen nur in der Aufgabe der Einsatzleitung. Ein Tausch ohne eingetragene Abwesenheit wird direkt möglich, sobald `hand/` die Aktion `plan.besetzen` kennt.
-Darunter stehen die Regler des betroffenen Ortes (höchstens zwei Orte). AUS : `WennEinsHand1222.jsx` wird nie geladen, « Wenn? » bleibt wie vorher.
+Namen stehen nur in der Aufgabe der Einsatzleitung. Ohne eingetragene Abwesenheit geht es über `plan.besetzen` ; wer am selben Tag noch anderswo steht oder nur den Platz tauscht, wird eine Aufgabe.
+Die Regler des betroffenen Ortes stehen einmal darunter (« Hier », einstellen/einfach1222). AUS : `WennEinsHand1222.jsx` wird nie geladen, « Wenn? » bleibt wie vorher.
 Code : `host/wennEinsHand1222.js`, `host/WennEinsHand1222.jsx`, Anschluss in `host/wennSimulation1221.js`.
 Dazu (Empfang R02, R45) : im neuen Auftrag Baustelle und mehrere Tage ; « Fehlt jemand im Team » : ganzes Team fällt aus oder die anderen arbeiten weiter.
 Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schicht und eine Person ; SIM-KERN rechnet, gezeigt werden Schicht, Leistungsnachweis, Fahrt und Bett,
 die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
 « Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
+P8 : die um 05:43 vorgeschlagene Person ist dieselbe, die « Übernehmen » einplant (vorher zwei Rechnungen, zwei Namen) ; fehlt noch Fahrzeug, Bett oder Material, steht das schon um 05:52 da. Nach « Rückgängig » sagt die Karte, wenn der Plan schon gesendet war und noch einmal raus muss. In der App gespielt (erfundene Basis) : `scripts/planspiel-wenn-eins-1222/app-lauf.mjs`.
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 Dazu (AU-6.8, C2-ENTSCHEIDUNG-2) : unter jeder Möglichkeit « Schon einmal entschieden? » : wie oft sie in ähnlichen Fällen abgelehnt oder übernommen wurde, warum, die Lage von damals gegen heute.
 « Ablehnen » verlangt einen Grund und schreibt EINE Zeile in den Verlauf (Grund, Lage, verglichene Möglichkeiten ; keine Namen). « Übernehmen » merkt sich dieselbe Lage. Keine Regel ändert sich von selbst. Code : `host/wennEinsGedaechtnis1222.js`.
