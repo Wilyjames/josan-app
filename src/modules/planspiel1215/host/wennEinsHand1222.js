@@ -145,11 +145,3 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
 }
 /** « für „Süd“ » : la Schicht où un renfort supposé est posé. */
 function verstaerkungOrt(r, id) { for (const [eid, x] of r.roh.je) if (x.ersatz.includes(id)) { const z = r.zeilen.find((y) => y.id === eid); return z ? ` für „${z.wo}“ ${z.wann}` : ""; } return ""; }
-
-/** Les lieux dont les réglages évitent la même situation (einstellen/einfach1222 : ids du socle), l'événement le plus lourd d'abord. */
-const ORT_JE_ART = Object.freeze({ person: "g3", frist: "g3", nachweis: "bed.person_regel", fahrzeug: "bed.fahrzeug", bett: "bed.unterkunft", auftrag: "g2", baustelle: "g7" });
-export function reglerOrte(ereignisse, r = null) {
-  const m = new Map();
-  for (const e of liste(ereignisse)) { const ort = ORT_JE_ART[e.art]; if (!ort) continue; const min = r && Array.isArray(r.zeilen) ? r.zeilen.filter((z) => z.ursachen.includes(e.id)).reduce((s, z) => s + z.minuten, 0) : 0; m.set(ort, (m.get(ort) || 0) + min); }
-  return [...m].sort((x, y) => y[1] - x[1]).map(([ort]) => ort).slice(0, 2);
-}

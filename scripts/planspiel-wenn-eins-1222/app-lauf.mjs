@@ -14,7 +14,7 @@ const bank = await bankStarten({ karte: path.resolve(ARG.karte), an: ["planspiel
 const plan = async () => JSON.stringify((await bank.db.query("select value from public.app_state where key like 'week%' or key like '%plan_woche%' order by key")).rows);
 const erg = { breite: B };
 try {
-  const s = await bank.sitzung({ drole: "chefin", breite: B, skala: 2 }), p = s.page, bild = (n) => s.bild(path.join(ZIEL, `${n}-${B}.jpg`));
+  const s = await bank.sitzung({ drole: "chefin", breite: B, skala: Number(ARG.skala || 1) }), p = s.page, bild = (n) => s.bild(path.join(ZIEL, `${n}-${B}.jpg`)).catch((e) => { (erg.ohneBild ||= []).push(n); });
   erg.griff = s.griff || null;
   await p.evaluate(() => window.PL_SEITE.frage("wenn", true));
   await p.waitForSelector("[data-wt-start]", { timeout: 60000 }); await s.ruhig();
@@ -30,7 +30,7 @@ try {
     erg.planGleichImSpiel = (await plan()) === vorher;
     await p.click("[data-wh-start]"); await p.waitForSelector('[data-hand="liste"]', { timeout: 60000 }); await s.ruhig(); erg.liste = (await p.locator("[data-wh-hand]").innerText()).replace(/\s+/g, " "); await p.locator("[data-wh-hand]").scrollIntoViewIfNeeded(); await bild("4-liste");
     await p.click("[data-hand-ja]"); await p.waitForTimeout(6000); erg.nachJa = await p.evaluate(() => [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], .modal, dialog')].filter((e) => e.getClientRects().length).map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 400))); await bild("5a-rueckfrage");
-    { const k = p.locator('[role="dialog"] button, [role="alertdialog"] button, .modal button').filter({ hasText: /^(Ja|Senden|Plan senden|OK|Jetzt senden|Trotzdem senden)/ }).last(); if (await k.count()) { erg.knopf = await k.innerText(); await k.click(); } }
+    for (let i = 0; i < 4; i += 1) { const k = p.locator('[role="dialog"] button, [role="alertdialog"] button, .modal button').filter({ hasText: /^(Ohne diese|Ja|Senden|Plan senden|OK|Jetzt senden|Trotzdem senden)/ }).last(); if (await k.count()) { (erg.knoepfe ||= []).push((await k.innerText()).replace(/\s+/g, " ")); await k.click(); await p.waitForTimeout(2500); } else break; }
     await p.waitForSelector('[data-hand="ganz"], [data-hand="teilweise"], [data-hand="nichts"]', { timeout: 60000 }); await s.ruhig();
     erg.ergebnis = await p.locator("[data-hand]").first().getAttribute("data-hand"); erg.ergebnisText = (await p.locator("[data-wh-hand]").innerText()).replace(/\s+/g, " "); await bild("5-erledigt");
     erg.planGeaendert = (await plan()) !== vorher;

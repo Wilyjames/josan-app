@@ -13,7 +13,7 @@ import { gesamtPruefen } from "../../../v2/szenario/gesamt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import * as M from "../wennEinsModell1222.js";
 import * as O from "../wennEinsOptionen1222.js";
-import { aktionenVon, reglerOrte, leereZelle, BESETZEN, handKennt } from "../wennEinsHand1222.js";
+import { aktionenVon, leereZelle, BESETZEN, handKennt } from "../wennEinsHand1222.js";
 import { Angebot, Blatt } from "../WennEinsHand1222.jsx";
 import { WennEins } from "../WennEins1222.jsx";
 import { WennEinsOptionen } from "../WennEinsOptionen1222.jsx";
@@ -136,13 +136,13 @@ describe("⑤ noms et droits", () => {
 });
 
 describe("⑥ l'écran", () => {
-  const Hand = { Angebot, Blatt, Regler: () => createElement("p", { "data-test-regler": "" }) };
+  const Hand = { Angebot, Blatt };
   it("chaque possibilité a son « Übernehmen » ; sans Hand (clé AUS) : rien", async () => {
     const E = [person("SI1")], { b, r, x } = await spiel(E), namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
     const p = { b, ereignisse: E, r, namen, rechnen, schluessel: "s", Zeile: () => null, start: x };
     const mit = renderToStaticMarkup(createElement(WennEinsOptionen, { ...p, Hand, am: "2026-12-15T11:00:00Z", starten() {} })), ohne = renderToStaticMarkup(createElement(WennEinsOptionen, p));
-    expect(mit).toContain("data-wh-start"); expect(mit).toContain("Ohne dein Ja passiert nichts."); expect(mit).toContain("data-test-regler");
-    expect(ohne).not.toMatch(/data-wh|test-regler/);
+    expect(mit).toContain("data-wh-start"); expect(mit).toContain("Ohne dein Ja passiert nichts.");
+    expect(ohne).not.toMatch(/data-wh/);
   });
   it("la carte ouverte prend la place du résultat et y reste quand l'app change dessous", () => {
     const { p } = falscheWelt(), merk = { hand: { titel: "A: Ersatz übernehmen", aktionen: [], am: "2026-12-15T11:00:00Z", stunden: 8 } };
@@ -152,10 +152,5 @@ describe("⑥ l'écran", () => {
   it("le contenu de chaque tâche se lit avant le Ja", async () => {
     const { b, r } = await spiel([person("SA2")]), a = aktionenVon(b, r, { kennt: OHNE }).aktionen, h = renderToStaticMarkup(createElement(Blatt, { hand: { titel: "x", aktionen: a, am: null, stunden: null }, zu() {}, neu() {}, porten: falscheWelt().p }));
     expect(h).toContain('data-wh-inhalt="einsatzleiter"'); expect(h).toContain("Carla SA-3 statt Britta SA-2 einsetzen");
-  });
-  it("les réglages : le lieu de l'événement le plus lourd d'abord, deux au plus", () => {
-    const z = (id, minuten) => ({ ursachen: [id], minuten });
-    expect(reglerOrte([{ id: "a", art: "fahrzeug" }, { id: "b", art: "person" }, { id: "c", art: "bett" }], { zeilen: [z("a", 60), z("b", 480), z("c", 120)] })).toEqual(["g3", "bed.unterkunft"]);
-    expect(reglerOrte([])).toEqual([]);
   });
 });
