@@ -338,7 +338,7 @@
     // ---------- INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : un clic sur un élément → son univers, monté par l'hôte ----------
     // AUS : APP.innen n'existe pas, innenAuf rend false avant de toucher quoi que ce soit (la fiche d'hier s'ouvre comme avant).
     let INNEN_EL = null;
-    function innenZu(fokus) { if (!INNEN_EL) return; INNEN_EL.remove(); INNEN_EL = null; wurzel.removeAttribute("data-innen"); einsatz(true); if (fokus && fokus.isConnected && fokus.focus) fokus.focus(); }
+    function innenZu(fokus) { if (!INNEN_EL) return; INNEN_EL.remove(); INNEN_EL = null; wurzel.removeAttribute("data-innen"); if (typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true) K.wecken(); einsatz(true); if (fokus && fokus.isConnected && fokus.focus) fokus.focus(); }
     function innenAuf(id) {
       const I = APP && APP.innen; if (!I || typeof I.was !== "function" || typeof I.oeffnen !== "function") return false;
       const w = I.was(id); if (!w || w.art !== "innen") return false;

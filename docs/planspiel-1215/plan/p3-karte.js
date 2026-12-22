@@ -1072,6 +1072,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   let laeuft = false, wach = 0, dekorDt = 0;
   function wecken() { wach = 0; if (laeuft || !host) return; laeuft = true; letzt = 0; requestAnimationFrame(takt); }
+  /** perf:planspiel_schnell_1222 (AUS : jamais) — un bâtiment ouvert couvre toute la ville : son décor ne tourne plus derrière (il prenait la moitié
+   *  du temps d'ouverture). innenZu (p6-seite.js) réveille la ville. */
+  function verdeckt1222() { return schnell1222() && !!host.closest("[data-innen]"); }
   function still(an) { if (svg && svg.classList.contains("still") !== an) svg.classList.toggle("still", an); }
   function takt(t) {
     const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t;
@@ -1081,7 +1084,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
+    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache && !verdeckt1222(); still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)

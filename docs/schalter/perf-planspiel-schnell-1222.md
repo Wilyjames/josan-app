@@ -19,6 +19,8 @@ pendant que la ville l'attendait déjà.
 * Une lecture du Verlauf encore en vol est attendue par les deux demandeurs du même compte ; finie, elle n'est pas gardée.
 * La ville (`docs/planspiel-1215/plan/p3-karte.js`, `takt`) lit les positions de tous les points, puis les écrit : le
   navigateur ne recalcule plus la page entre deux points. Aucun bâtiment ni détail retiré.
+* Un bâtiment ouvert couvre toute la ville : le décor (points, anneau) ne tourne plus derrière lui et reprend à la sortie (`takt`,
+  `verdeckt1222` ; `innenZu` de p6-seite.js). Mesuré dans l'app montée : il prenait environ la moitié du temps d'ouverture.
 * Avec `fix:planspiel_quellen_halten_1222` : la tenue des sources reste autour de ces lectures.
 * Les autres écrans qui appellent `leitstandLesen` (Leitstand, Lage) ne passent pas `vorziehen` : rien n'y change.
 
