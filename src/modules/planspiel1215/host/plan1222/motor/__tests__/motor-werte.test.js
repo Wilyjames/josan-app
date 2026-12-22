@@ -17,7 +17,7 @@ describe("une phrase, un nombre, ou la raison", () => {
     const r = await werteLesen(app, { karte: KARTE, profil: "chefin", jetzt, module: modul(stand) });
     const z = invers.zielSuchen(stand, { heute: w.von }), f = invers.fragilitaet(stand, { heute: w.von, profil: "chefin" });
     expect(r.ziel).toContain(`${z.varianten.length} Weg`); expect(r.halt).toBe(haltSatz(f)); expect(r.halt).toMatch(new RegExp(`von ${f.geprueft} Personen`));
-    expect(r.plan).toMatch(/^Engste Nacht: \d{2}\.\d{2}\.\d{4}\./); expect(r.geht).toBe("Diese Woche 4 offene Posten geprüft, für 1 fehlt eine passende Person."); expect(r.um).toMatch(/^\d{2}:\d{2}$/);
+    expect(r.plan).toMatch(/^Engste Nacht: \d{2}\.\d{2}\.\d{4}\./); expect(r.geht).toBe("Diese Woche sind 4 Posten offen. Sicher ohne passende Person: 1."); expect(r.um).toMatch(/^\d{2}:\d{2}$/);
     expect(JSON.stringify(stand)).toBe(vorher); expect(JSON.stringify(r)).not.toMatch(/€|nicht gelesen/);
   });
   it("plan absent : la raison, jamais zéro ; clé éteinte : rien n'est calculé", async () => {
@@ -26,7 +26,7 @@ describe("une phrase, un nombre, ou la raison", () => {
   });
   it("ce qui n'est pas jugé n'est jamais compté", () => {
     expect(planSatz({ gelesen: true, ausgang: { datum: "23.12.2026" }, plaene: [{ haelt: true }, { haelt: false }, { fehlt: true, haelt: null }] })).toBe("Engste Nacht: 23.12.2026. 1 von 2 Plänen hält dort eine Absage aus.");
-    expect(planSatz({ gelesen: true, ausgang: { datum: null }, plaene: [] })).toMatch(/keine Nachtschicht/); expect(haltSatz({ gelesen: true, doppelt: ["GEHEIM"], zeilen: [], geprueft: 3 })).not.toMatch(/GEHEIM|\d/);
+    expect(planSatz({ gelesen: true, ausgang: { datum: null }, plaene: [] })).toMatch(/keine Nachtschicht/); expect(haltSatz({ gelesen: true, doppelt: ["GEHEIM"], zeilen: [], geprueft: 3 })).not.toMatch(/GEHEIM|\d/); expect(haltSatz({ gelesen: true, doppelt: [], zeilen: [], geprueft: 3 }, 2)).toMatch(/2 Mal jemand zur gleichen Zeit doppelt/);
     for (const f of [zielSatz, planSatz, haltSatz]) expect(f(null)).toMatch(/^Noch keine Zahl/); expect(gehtSatz({ stand: "keineWoche" })).toMatch(/nicht geladen/); expect(montagVon("2026-12-27")).toBe("2026-12-21");
   });
   it("la tour : chacun des neuf dit quelque chose ; avant le calcul, il le dit aussi", () => {
