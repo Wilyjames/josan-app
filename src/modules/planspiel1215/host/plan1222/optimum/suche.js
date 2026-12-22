@@ -10,11 +10,13 @@
 // ============================================================
 import { durchsuchen } from "../../../../v2/ziel/loeser.js";
 
-export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, UMPLAN: 2, BEDINGT: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8 });
-export const NULL_V = Object.freeze(Array(9).fill(0));
+export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, UMPLAN: 2, BEDINGT: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8, VERTRAG: 9 });
+/** L'ordre des critères : VERTRAG (I.15c, 22.12) se juge juste après les heures perdues ; sans contrat lu il vaut 0 partout. */
+export const ORDNUNG = Object.freeze([0, 1, 9, 2, 3, 4, 5, 6, 7, 8]);
+export const NULL_V = Object.freeze(Array(10).fill(0));
 export const plus = (a, b) => a.map((x, i) => x + b[i]);
 /** < 0 : a est meilleur. */
-export const vergleich = (a, b) => { for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+export const vergleich = (a, b) => { for (const i of ORDNUNG) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
 const min = (a, b) => (vergleich(a, b) <= 0 ? a : b);
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -22,7 +24,7 @@ const offenesBett = (c) => c.bett === "braucht" || c.bett === "ungelesen";
 const LEER = Object.freeze({ leer: true });
 
 /**
- * @param einheiten [{ id, minuten, gesch, plaetze, unsicher (bool), muss (bool), segment, posten: [{ key, funktion, kandidaten, partner? }] }]
+ * @param einheiten [{ id, minuten, gesch, vertrag? (poids du contrat par minute perdue, 0 = rien de lu), plaetze, unsicher (bool), muss (bool), segment, posten: [{ key, funktion, kandidaten, partner? }] }]
  *        kandidat = { id, rang, sicher, spaet (minutes), umplan 0|1, auchPartner, bett: "nein"|"belegt"|"braucht"|"ungelesen", weg, wegUngelesen }
  * @param o.konflikt (personId, einheitA, einheitB) → bool      deux Schichten pour la même personne
  * @param o.woche    (personId, einheiten[]) → bool             la limite de la semaine tient-elle encore ?
@@ -40,7 +42,7 @@ export function besteK(einheiten, o) {
   const E = [...einheiten].sort((a, b) => (b.gesch - a.gesch) || (eng(a) - eng(b)) || (b.minuten - a.minuten) || cmp(a.id, b.id));
   const ebenen = E.flatMap((e, ei) => e.posten.map((p, pi) => ({ e, ei, p, pi, letzte: pi === e.posten.length - 1 })));
 
-  const verlust = (e) => { const v = [...NULL_V]; v[V.VERLOREN] = e.minuten; if (e.gesch) v[V.GESCH] = e.minuten; return v; };
+  const verlust = (e) => { const v = [...NULL_V]; v[V.VERLOREN] = e.minuten; v[V.VERTRAG] = e.minuten * (e.vertrag || 0); if (e.gesch) v[V.GESCH] = e.minuten; return v; };
   const postenV = (p, c) => {
     const v = [...NULL_V];
     if (c.zweit) return v;
@@ -70,7 +72,7 @@ export function besteK(einheiten, o) {
       spaet = Math.max(spaet, Math.min(...p.kandidaten.map((c) => c.spaet || 0)));
       if (!p.kandidaten.some((c) => c.sicher && !offenesBett(c))) offen = true;
     }
-    v[V.VERLOREN] += spaet * e.plaetze; if (e.gesch) v[V.GESCH] += spaet * e.plaetze;
+    v[V.VERLOREN] += spaet * e.plaetze; v[V.VERTRAG] += spaet * e.plaetze * (e.vertrag || 0); if (e.gesch) v[V.GESCH] += spaet * e.plaetze;
     const f = o.fahrzeugMin && e.fzBedarf ? o.fahrzeugMin(e, null) : null;
     if (f) { v[V.FZ] += f.wechsel; if (!f.sicher) offen = true; }
     if (offen) v[V.BEDINGT] += e.minuten - spaet * e.plaetze;
@@ -113,7 +115,7 @@ export function besteK(einheiten, o) {
       if (c) { v = plus(v, postenV(p, c)); spaet = Math.max(spaet, c.spaet || 0); if (!c.sicher || (offenesBett(c) && !c.zweit)) offen = true; } else v = plus(v, postenMin(p));
     });
     const a = [...v], f = o.fahrzeugMin && e.fzBedarf ? o.fahrzeugMin(e, null) : null;
-    a[V.VERLOREN] += spaet * e.plaetze; if (e.gesch) a[V.GESCH] += spaet * e.plaetze;
+    a[V.VERLOREN] += spaet * e.plaetze; a[V.VERTRAG] += spaet * e.plaetze * (e.vertrag || 0); if (e.gesch) a[V.GESCH] += spaet * e.plaetze;
     if (f) { a[V.FZ] += f.wechsel; if (!f.sicher) offen = true; }
     if (offen) a[V.BEDINGT] += e.minuten - spaet * e.plaetze;
     return a;
@@ -133,7 +135,7 @@ export function besteK(einheiten, o) {
     let v = NULL_V, spaet = 0, offen = e.unsicher;
     e.posten.forEach((p, i) => { v = plus(v, postenV(p, cs[i])); spaet = Math.max(spaet, cs[i].spaet || 0); if (!cs[i].sicher || (offenesBett(cs[i]) && !cs[i].zweit)) offen = true; });
     const a = [...v];
-    a[V.VERLOREN] += spaet * e.plaetze; if (e.gesch) a[V.GESCH] += spaet * e.plaetze;
+    a[V.VERLOREN] += spaet * e.plaetze; a[V.VERTRAG] += spaet * e.plaetze * (e.vertrag || 0); if (e.gesch) a[V.GESCH] += spaet * e.plaetze;
     if (offen) a[V.BEDINGT] += e.minuten - spaet * e.plaetze;
     return a;
   };

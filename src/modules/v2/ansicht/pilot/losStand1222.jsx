@@ -28,6 +28,9 @@ export const STAENDE = Object.freeze([["offen", "offen"], ["in_arbeit", "in Arbe
 const STAND_TEXT = Object.fromEntries(STAENDE);
 export const standText = (s) => STAND_TEXT[s] || "nicht hinterlegt";
 
+/** La porte, pour la main commune du Planspiel (plan1222/hand/porten.js) : mêmes gestes, même droit. */
+export const losTor = () => tor();
+
 /** Les lignes de la base → Map(Los → { stand, nachweis }) ; une ligne hors concept est ignorée. */
 export function losKarte(zeilen) {
   const m = new Map();

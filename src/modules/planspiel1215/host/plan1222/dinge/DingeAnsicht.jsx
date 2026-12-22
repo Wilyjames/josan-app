@@ -20,6 +20,7 @@ import { abhaengigkeitenVon, geteiltSicht, zeitleiste } from "./abhaengigkeiten.
 import { dingeLaden } from "./laden.js";
 import { dingeJetzt, dingeMerken } from "./halten.js";
 import { dingeStilSetzen } from "./dinge.css.js";
+import { VertragImProjekt } from "./VertragTeil.jsx";
 
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {
@@ -184,6 +185,7 @@ function ProjektInnen({ graph, k }) {
     <p className="pdg-antwort">{p.engpass ? `${p.engpass.text}.` : p.kette.some((g) => g.gelesen) ? rot.length ? `Noch ist keine Stunde verloren. Blockiert: ${anzahl(rot.length, "Schicht", "Schichten")}, ${std(rot.reduce((n, s) => n + (s.stunden || 0), 0))}` : "Hier geht diese Woche keine Stunde verloren." : `Kette der Stunde: ${NG}`}</p>
     <Teil titel="Die Stunde dieses Projekts"><Kette kette={p.kette} />
       {p.huelle ? <Wert>{p.huelle.quelle}. {p.huelle.abstand >= 0 ? `Frei in der Hülle: ${std(p.huelle.abstand)}` : `Über der Hülle: ${std(-p.huelle.abstand)}`}</Wert> : null}</Teil>
+    <VertragImProjekt projekt={graph.dinge.get(id).roh} profil={k.profil} />
     {karte}
     <div className="pdg-spalten">
       <Teil titel="LV und Nachtrag"><p className="psd-satz"><Zeichen zustand={PSD[p.nachtrag.zustand]} /> {p.nachtrag.text}</p>

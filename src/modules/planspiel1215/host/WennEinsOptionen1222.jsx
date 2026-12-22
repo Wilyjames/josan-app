@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as O from "./wennEinsOptionen1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js";
 import { stundenText } from "../../v2/kern/zeit.js";
+import { vertragLesen, schadenText } from "./vertragsRang1222.js";
 
 const ZEIT_MS = 15000, ZEILEN_MAX = 8;
 const CSS = `
@@ -35,7 +36,7 @@ const CSS = `
 `;
 const Std = ({ min, text, schlecht, gut }) => <span className="wo-w" {...(schlecht ? { "data-schlecht": "" } : gut ? { "data-gut": "" } : {})}><strong>{typeof min === "number" ? stundenText(min) : min}</strong>{text}</span>;
 
-function Karte({ o, an, waehlen }) {
+function Karte({ o, an, waehlen, vertrag = false }) {
   const k = o.k;
   return (
     <button type="button" className="wo-o" data-wo-option={o.id} aria-pressed={an} onClick={waehlen}>
@@ -45,6 +46,7 @@ function Karte({ o, an, waehlen }) {
       <Std min={k.bestaetigen} text="neu zu bestätigen" />
       <Std min={k.abgesagt} text="abgesagt" schlecht={k.abgesagt > 0} />
       <Std min={String(k.geaendert)} text={k.geaendert === 1 ? "Person geändert" : "Personen geändert"} />
+      {vertrag && o.vertrag.teile.length ? <span className="wo-w" data-wo-vertrag="">{`Ungedeckt: ${schadenText(o.vertrag)}`}</span> : null}
       {k.fiktivPersonen ? <Std min={String(k.fiktivPersonen)} text="von außen nötig" schlecht /> : null}
     </button>
   );
@@ -82,7 +84,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   useEffect(() => {
     if (x) return undefined;
     let lebt = true; const bis = Date.now() + ZEIT_MS;
-    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && Date.now() < bis }).then((y) => { if (!lebt) return; merk.optionen = { b, s: schluessel, x: y }; merk.optionWahl = null; setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
+    vertragLesen(b.stand && b.stand.weeks).then((vertrag) => O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && Date.now() < bis, vertrag })).then((y) => { if (!lebt) return; merk.optionen = { b, s: schluessel, x: y }; merk.optionWahl = null; setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
     return () => { lebt = false; };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const L = x ? x.optionen.map((o, i) => ({ ...o, buchstabe: O.BUCHSTABEN[i] })) : [];
@@ -98,9 +100,10 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       <h4>{L.length > 1 ? "Deine Möglichkeiten" : "Was sich ändert"}</h4>
       {!x ? <p role="status">Möglichkeiten werden durchgerechnet …</p> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
-      {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} />)}</div> : null}
+      {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} vertrag={x.vertrag === "gelesen"} waehlen={() => setWahl(y.id)} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}
-      {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. Dann zählt, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
+      {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. {x.vertrag === "gelesen" ? "Danach schützt der Zwilling den wichtigeren Vertrag: feste Bestellungen vor Anfragen und Hypothesen, dann die höhere Vertragspriorität. " : ""}Dann zählt, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
+      {x && x.vertrag === "nicht_gelesen" ? <p className="we-grund" data-wo-vertrag-stand="nicht_gelesen">Art des Auftrags und Vertragspriorität: nicht gelesen. Sie zählen hier nicht mit.</p> : x && x.vertrag === "leer" ? <p className="we-grund" data-wo-vertrag-stand="leer">Art des Auftrags und Vertragspriorität sind bei keinem Projekt hinterlegt. Einstellen: Frage „Baustellen“, dann das Projekt.</p> : null}
       {x && L.length === 1 && r.zeilen.length ? <p className="we-grund">{verloren ? "Eine andere Möglichkeit bringt nichts." : O.kennzahlen(b, r).geaendert ? "Einen anderen Ersatz gibt es nicht." : "Hier ist nichts zu entscheiden."}</p> : null}
       {x && verloren && !L.some((y) => y.id === "tausch") ? <p className="we-grund" data-wo-tausch="">{x.tauschMoeglich ? `Tausch geprüft: ${x.tauschGeprueft} von ${x.tauschMoeglich}, keiner hilft.` : "Ein Tausch ist nicht möglich: niemand mit der passenden Funktion ist anderswo eingeteilt."}</p> : null}
       {x && x.abgebrochen ? <p className="we-grund">Nicht alles durchgerechnet: die Zeit war um. Es kann noch bessere Möglichkeiten geben.</p> : null}

@@ -11,6 +11,7 @@ import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, s
 import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
 import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon } from "./lage.js";
 import { verlustJeGlied, ketteBauen, bedingungenBauen, profileBauen, markenBauen, vorzeichen } from "./wirkung.js";
+import { vertragLeser } from "../../vertragsRang1222.js";
 import { optionLesen, nacharbeit, optionTitel } from "./optionen.js";
 import { segmentWort, stundenText } from "./worte.js";
 
@@ -65,8 +66,9 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
   for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
+  const vertragVon = vertragLeser(E.vertrag);   // I.15c : à heures égales, le contrat le plus engagé est servi d'abord
   const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
-    wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
+    wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, vertragGewicht: vertragVon ? (id, ort) => vertragVon(id, ort).gewicht : null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
     for (const b of K.betroffen) {

@@ -6,6 +6,8 @@ import { handFenster } from "./fenster.js";
 import { verlaufAkteur, akteurPerson, logEreignis } from "../../../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../../../lib/roles.js";
 import { wartetInSchlange } from "../../../../../lib/ehrlicheRueckmeldung.js";
+import { artText, prioritaetText } from "../../../../projekte/vertragsdaten.js";   // I.15c : des mots purs
+import { LOS_TEXT } from "../../pupitre/losStandLesen1222.js";
 
 export function echtePorten() {
   return {
@@ -36,5 +38,11 @@ export function echtePorten() {
     material: async () => { const [m, b, w, l] = await Promise.all([import("../../../../material/repository.js"), import("../../../../../lib/befehle.metier.js"), import("../../../../../lib/woche.js"), import("../../../../material/logic.js")]); return { repo: m.materialRepository, ausgeben: b.materialAusgeben, baustellen: w.aktiveBaustellenNamen, geplant: l.geplanteNamenAuf }; },
     koordination: async () => (await import("../../../../koordination/repository.js")).koordinationRepository,
     regler: () => import("./reglerPorten.js"),
+    vertrag: async () => { const m = await import("../../../../projekte/vertragsdaten.js"); return { an: m.auftragDatenAn, darf: m.darfVertragsdaten, lesen: m.auftragLesen, schreiben: m.vertragsdatenSpeichern }; },
+    vertragWort: (feld, w) => (feld === "prioritaet" ? prioritaetText(w ? Number(w) : null) : artText(w)),
+    lose: async () => { const m = await import("../../../../v2/ansicht/pilot/losStand1222.jsx"), t = m.losTor();
+      return { an: m.losStandAn, darf: (d) => d === "chefin" || d === "master", name: (los) => (m.LOSE.find(([l]) => l === los) || [])[1] || "", lesen: async () => (t ? m.losKarte(await t.lesen()) : null),
+        setzen: t && t.setzen, loeschen: t && t.loeschen }; },
+    losWort: (s) => LOS_TEXT[s] || "nicht hinterlegt",
   };
 }

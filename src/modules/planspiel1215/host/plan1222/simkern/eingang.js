@@ -21,9 +21,10 @@ export function gruppenAusFahrten(fahrten, stand, { heute }) {
 
 /**
  * L'EINGANG de cette minute. `stand` : à la place de appStand() (bancs, ou un état lu par l'écran).
- * wege, fahrten, huellen, ln : ce que l'écran a lu en plus ; absents = non lus.
+ * vertrag : Art des Auftrags et Vertragspriorität par projet (vertragsRang1222.js#vertragLesen).
+ * wege, fahrten, huellen, ln, vertrag : ce que l'écran a lu en plus ; absents = non lus.
  */
-export function eingangAusApp({ stand = undefined, jetzt = Date.now(), wege = null, fahrten = null, huellen = null, ln = null } = {}) {
+export function eingangAusApp({ stand = undefined, jetzt = Date.now(), wege = null, fahrten = null, huellen = null, ln = null, vertrag = null } = {}) {
   const s = stand === undefined ? appStand() : stand, minute = Math.floor(jetzt / 60000), heute = berlinTeile(minute).tag;
-  return { stand: s || null, heute, jetzt: minute, wege, gruppen: gruppenAusFahrten(fahrten, s, { heute }), huellen, ln };
+  return { stand: s || null, heute, jetzt: minute, wege, gruppen: gruppenAusFahrten(fahrten, s, { heute }), huellen, ln, vertrag };
 }

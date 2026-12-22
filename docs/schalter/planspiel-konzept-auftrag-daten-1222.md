@@ -24,9 +24,15 @@ Vide = « nicht hinterlegt » partout : jamais de valeur par défaut, aucune don
 - Planspiel › fiche (« Was ist das? ») › « Vertragspriorität » : en mots (für alle / einen Teil der / keine Projekte hinterlegt) (`planspiel1215/host/vertragPrioritaet1222.js`). À allumer avec `planspiel:fiche_vertrag_1221`.
 - Planspiel › Steuerpult › « Pilot der V2 » › « Reihenfolge L0–L7 » : « Stand: geliefert » … ou « nicht hinterlegt » (`planspiel1215/host/pupitre/losStandLesen1222.js`). À allumer avec `planspiel:v2_pilot_pult_1221`.
 
-**Ce que la clé ne fait PAS** : aucune écriture depuis le Planspiel (il lit seulement), aucune décision automatique sur l'Art ou la priorité, aucun montant, aucun nom de personne, aucune donnée de paie. La V2 (moteur) ne lit pas encore ces valeurs pour protéger un engagement (`modellLesung.auftraege` reste `null`) : ce serait un lot suivant, sous sa propre clé.
+**Dans la ville (I.15c, 22.12.2026)** : aussi `planspiel:plan_konzept_1222` AN.
+- Planspiel › « Baustellen » › un projet › « Vertrag » (`host/plan1222/dinge/VertragTeil.jsx`) : Art des Auftrags et Vertragspriorität, lues pour qui a `projekte.select`, réglées par qui a `projekte.write`. Le choix passe par la main commune « Übernehmen » (`host/plan1222/hand/handgriffe/auftrag.js`) : liste, Ja, Rückgängig, ligne au Verlauf. Refus de lecture → « nicht gelesen ».
+- Au même endroit, Geschäftsführung et Administrator : « Stand der Lose L0 bis L7 », vu et réglé.
+- « Wenn? » (`planspiel:wenn_eins_optionen_1222`) : le contrat départage à heures égales (`host/vertragsRang1222.js`). Les heures d'abord, puis aucune annulation, puis l'Art (Hypothese, angefragt, le reste), puis la priorité. Un échange à heures égales est proposé s'il protège un contrat plus engagé. Chaque possibilité dit ce qui reste ungedeckt. Rien de saisi → le classement d'avant.
+- Même règle dans le moteur commun SIM-KERN / OPTIMUM (`vertragGewicht`), comparée à la recherche exhaustive.
 
-**Bancs** : `src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js` (arbre entier, droits de production, 19 comptes : AUS, droits, valeurs, qui/quand, lecture par projet, classes, inverse) ; `src/__tests__/c2-konzept-daten-1222/ecrans-1222.test.jsx` (AUS à l'octet et AN des quatre écrans), en `TZ=UTC` et `TZ=Europe/Berlin` ; app montée : `scripts/planspiel-konzept-1221/echt.mjs --pruefung scripts/konzept-daten-1222/pruefung-daten.mjs --seed scripts/konzept-daten-1222/seed.sql`.
+**Ce que la clé ne fait PAS** : aucune écriture depuis le Planspiel sans le Ja de la personne, aucune décision automatique sur l'Art ou la priorité, aucun montant, aucun nom de personne, aucune donnée de paie. Hors de « Wenn? », le moteur de la semaine (Lage V2) ne classe pas encore d'après ces valeurs.
+
+**Bancs** : `src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js` (arbre entier, droits de production, 19 comptes : AUS, droits, valeurs, qui/quand, lecture par projet, classes, inverse) ; `src/__tests__/c2-konzept-daten-1222/vertrag-stadt-1222.test.jsx` (ville et classement) ; `src/__tests__/c2-konzept-daten-1222/ecrans-1222.test.jsx` (AUS à l'octet et AN des quatre écrans), en `TZ=UTC` et `TZ=Europe/Berlin` ; app montée : `scripts/planspiel-konzept-1221/echt.mjs --pruefung scripts/konzept-daten-1222/pruefung-daten.mjs --seed scripts/konzept-daten-1222/seed.sql`.
 
 Empfehlung: an
 

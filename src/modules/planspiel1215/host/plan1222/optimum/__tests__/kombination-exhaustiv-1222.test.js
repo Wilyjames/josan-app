@@ -7,7 +7,8 @@ import { gesamtPruefen } from "../../../../../v2/szenario/gesamt.js";
 import { plusTage, isoWoche, tagVon } from "../../../../../v2/kern/zeit.js";
 import { MO, min, person, schicht, auto, welt, zugeordnet, zufall } from "./_welt.js";
 
-const lex = (a, b) => { for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+const REIHE = [0, 1, 9, 2, 3, 4, 5, 6, 7, 8];   // 9 = le contrat (I.15c), jugé après les heures perdues
+const lex = (a, b) => { for (const i of REIHE) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
 
 /** Une petite semaine : 2 à 4 Schichten, 4 à 6 candidats, véhicules, lits, trajets, repos, 60 Std. — tout au hasard. */
 function szene(samen) {
@@ -41,7 +42,7 @@ function szene(samen) {
 }
 
 /** L'exhaustif : toutes les équipes × tous les véhicules ; les coûts comptés ici, la faisabilité dite par le juge commun. */
-function allesProbieren({ w, krank, wege, jetzt }) {
+function allesProbieren({ w, krank, wege, jetzt }, G = () => 0) {
   const weg = new Set(krank), zut = w.personal.zuteilungen;
   const E = w.engagements.filter((e) => zut.some((z) => z.engagementId === e.engagementId && weg.has(z.ressourceId)));
   const bleibt = zut.filter((z) => !weg.has(z.ressourceId));
@@ -115,11 +116,11 @@ function allesProbieren({ w, krank, wege, jetzt }) {
       return out;                                                            // sans véhicule : la Schicht est perdue = une autre équipe `null`, déjà énumérée
     };
     for (const fz of fzWahl(0, [])) {
-      const v = Array(9).fill(0);
-      E.forEach((e, i) => { if (!wahl[i]) { const n = e.posten.reduce((s, p) => s + p.anzahl, 0) * (e.segment.bis - e.segment.von); v[1] += n; if (e.geschuetzt) v[0] += n; } });
+      const v = Array(10).fill(0);
+      E.forEach((e, i) => { if (!wahl[i]) { const n = e.posten.reduce((s, p) => s + p.anzahl, 0) * (e.segment.bis - e.segment.von); v[1] += n; v[9] += n * G(e.engagementId, e.baustelle); if (e.geschuetzt) v[0] += n; } });
       for (const x of je) {
         const f = mitFz.includes(x) ? fz[mitFz.indexOf(x)] : null;
-        v[1] += x.spaet * x.n; if (x.e.geschuetzt) v[0] += x.spaet * x.n;
+        v[1] += x.spaet * x.n; v[9] += x.spaet * x.n * G(x.e.engagementId, x.e.baustelle); if (x.e.geschuetzt) v[0] += x.spaet * x.n;
         if (x.offen || (f && f.offen)) v[3] += (x.d - x.spaet) * x.n;
         if (f) v[6] += f.wechsel;
         for (const y of x.t) { const m = W.get(`${y.id}|${x.e.baustelle}`); if (m == null) v[7] += 1; else v[8] += m; }
@@ -134,13 +135,13 @@ function allesProbieren({ w, krank, wege, jetzt }) {
   return [...ergebnisse.values()].sort(lex);
 }
 
-const einer = (samen) => {
+const einer = (samen, G = null) => {
   const s = szene(samen);
   if (!s.krank.length) return null;
-  const soll = allesProbieren(s);
-  const r = besteKombination(s.w, { ohnePersonen: s.krank }, { wege: s.wege, jetzt: s.jetzt });
+  const soll = allesProbieren(s, G || undefined);
+  const r = besteKombination(s.w, { ohnePersonen: s.krank }, { wege: s.wege, jetzt: s.jetzt, ...(G ? { vertragGewicht: G } : {}) });
   expect(r.suche.vollstaendig, `Szene ${samen}`).toBe(true);
-  expect(r.optionen.map((o) => Object.values(o.kosten)), `Szene ${samen}`).toEqual(soll.slice(0, 3));
+  expect(r.optionen.map((o) => Object.values(o.kosten)), `Szene ${samen}`).toEqual(soll.slice(0, 3).map((v) => (G ? v : v.slice(0, 9))));
   for (const o of r.optionen) {
     // les minutes annoncées sont celles du coût ; le juge commun accepte chaque Schicht de l'option
     expect(o.minuten.verloren, `Szene ${samen}`).toBe(o.kosten.verloren);
@@ -150,7 +151,7 @@ const einer = (samen) => {
     const nach = optionAnwenden(s.w, { ohnePersonen: s.krank }, o).personal.zuteilungen;
     for (const z of s.w.personal.zuteilungen) if (!s.krank.includes(z.ressourceId)) expect(nach.some((y) => y.ressourceId === z.ressourceId && y.engagementId === z.engagementId && y.rolle === z.rolle), `Szene ${samen}`).toBe(true);
   }
-  return { optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null };
+  return { optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null, erste: r.optionen[0] ? JSON.stringify(r.optionen[0].wahl.map((x) => [x.engagementId, x.besetzung.map((b) => b.personId)])) : "" };
 };
 
 describe("le moteur = la recherche exhaustive", () => {
@@ -159,4 +160,10 @@ describe("le moteur = la recherche exhaustive", () => {
     for (let i = b * 75 + 1; i <= b * 75 + 75; i += 1) { const x = einer(i); if (!x) continue; n += 1; if (x.moeglich > 1) mitWahl += 1; if (x.verloren > 0) knapp += 1; }
     expect(n).toBeGreaterThan(40); expect(mitWahl).toBeGreaterThan(20); expect(knapp).toBeGreaterThan(0);   // le banc n'est pas vide
   }, 60000);
+  it("avec le contrat (I.15c) : mêmes coûts que l'exhaustif, et il change vraiment le premier choix", () => {
+    const G = (id) => [0, 100, 200, 250, 299][(Number(id.slice(1)) * 7 + 3) % 5];
+    let n = 0, anders = 0;
+    for (let i = 1; i <= 90; i += 1) { const x = einer(i, G); if (!x) continue; n += 1; const y = einer(i); if (y.erste !== x.erste) { anders += 1; expect(y.verloren).toBe(x.verloren); } }
+    expect(n).toBeGreaterThan(50); expect(anders).toBeGreaterThan(0);
+  }, 120000);
 });

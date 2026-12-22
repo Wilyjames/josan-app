@@ -13,6 +13,7 @@ import { durchspielenAsync, nameVon, uhrText, FIKTIV } from "./wennEinsModell122
 import { gruppenWort, PROFIL_JE_ART } from "./wennEins1222.js";
 import { funktionText } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { stundenText } from "../../v2/kern/zeit.js";
+import { vertragLeser, schadenVon } from "./vertragsRang1222.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 export const TAUSCH_MAX = 8;
@@ -37,6 +38,14 @@ export function kennzahlen(b, r) {
   };
 }
 const fingerabdruck = (r) => JSON.stringify([...r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).sort()) + r.zeilen.map((z) => `${z.id}${z.nachher}`).sort().join();
+
+/** Ce qui reste ungedeckt, Schicht par Schicht : perdu, annulé, ou tenu seulement par un renfort supposé. */
+export const ungedeckt = (r) => r.zeilen.flatMap((z) => {
+  if (z.abgesagt) return [{ id: z.id, wo: z.wo, minuten: z.minuten }];
+  if (z.nachher === "nicht_moeglich") return [{ id: z.id, wo: z.wo, minuten: z.teil ? z.teil.offen : z.minuten }];
+  const x = r.roh.je.get(z.id), n = x ? x.ersatz.filter((rid) => String(rid).startsWith(FIKTIV)).length : 0;
+  return n ? [{ id: z.id, wo: z.wo, minuten: n * (x.segment.bis - x.segment.von) }] : [];
+});
 
 /** Les postes vides des Schichten perdues : [{ eid, funktion, anzahl, segment, ort }] (moteur : `luecken`, domaine personnel). */
 export function leerePosten(r) {
@@ -68,10 +77,11 @@ const zaehlen = (posten) => { const m = new Map(); for (const p of posten) m.set
  * @param r0       le résultat de P1 pour ces événements
  * @param rechnen  welt → résultat (Worker ou page) ; @param weiter  () => boolean (temps écoulé ou écran quitté → false)
  */
-export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () => true } = {}) {
+export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () => true, vertrag = null } = {}) {
+  const leser = vertragLeser(vertrag), schaden = (r) => schadenVon(ungedeckt(r), leser);   // I.15c : le contrat départage à heures égales ; non lu → 0 partout
   const spiel = (eingriff) => durchspielenAsync(b, ereignisse, rechnen, eingriff);
   const out = [], sicht = new Set();
-  const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); const ids = [...r.roh.je.values()].flatMap((x) => x.ersatz).filter((y) => !String(y).startsWith(FIKTIV)); out.push({ id, name, satz, r, k: kennzahlen(b, r), wer: ids.length ? namenKurz(b, ids) : "" }); return true; };
+  const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); const ids = [...r.roh.je.values()].flatMap((x) => x.ersatz).filter((y) => !String(y).startsWith(FIKTIV)); out.push({ id, name, satz, r, k: kennzahlen(b, r), vertrag: schaden(r), wer: ids.length ? namenKurz(b, ids) : "" }); return true; };
   const ersatz0 = [...r0.roh.je.values()].flatMap((x) => x.ersatz.map((rid) => ({ rid, von: x.segment.von }))), verloren = neuUnmoeglich(r0);
   dazu("ersatz", ersatz0.length ? "Ersatz" : "Plan lassen", ersatz0.length ? `Der Plan bleibt. Es ${new Set(ersatz0.map((x) => x.rid)).size === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ersatz0.map((x) => x.rid))}.` : "Der Plan bleibt, niemand springt ein.", r0);
   let geprueft = 0, moeglich = 0, abgebrochen = false;
@@ -83,8 +93,8 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
       if (!weiter()) { abgebrochen = true; break; }
       const r = await spiel({ loesen: [x] }); geprueft += 1;
       if (!r || r.fehler) continue;
-      const k = kennzahlen(b, r), vor = best ? best.k : out[0].k;
-      if (k.verlust < vor.verlust || (best && k.verlust === vor.verlust && k.geaendert < vor.geaendert)) best = { r, k, x };
+      const k = kennzahlen(b, r), s = schaden(r).wert, vor = best ? best.k : out[0].k, vorS = best ? best.s : out[0].vertrag.wert;
+      if (k.verlust < vor.verlust || (k.verlust === vor.verlust && s < vorS) || (best && k.verlust === vor.verlust && s === vorS && k.geaendert < vor.geaendert)) best = { r, k, x, s };
     }
     if (best) dazu("tausch", "Tausch", `${nameVon(b, best.x.rid)} wechselt die Schicht.`, best.r);
     // ② ce qu'il faudrait de l'extérieur
@@ -110,10 +120,10 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
       ohne = gut.o;
     }
   }
-  // recommandée : le moins d'heures non couvertes par l'équipe ; à égalité jamais d'annulation (le client garde sa Schicht), puis le moins d'aide extérieure (rien n'est promis), puis le moins de personnes changées
-  const besser = (p, q) => p.k.verlust - q.k.verlust || p.k.abgesagt - q.k.abgesagt || p.k.fiktiv - q.k.fiktiv || p.k.geaendert - q.k.geaendert;
+  // recommandée : le moins d'heures non couvertes par l'équipe ; à égalité jamais d'annulation (le client garde sa Schicht), puis le contrat le moins engagé (I.15c), puis le moins d'aide extérieure (rien n'est promis), puis le moins de personnes changées
+  const besser = (p, q) => p.k.verlust - q.k.verlust || p.k.abgesagt - q.k.abgesagt || p.vertrag.wert - q.vertrag.wert || p.k.fiktiv - q.k.fiktiv || p.k.geaendert - q.k.geaendert;
   const beste = out.reduce((m, o) => (!m || besser(o, m) < 0 ? o : m), null);
-  return { optionen: out.map((o) => ({ ...o, empfohlen: out.length > 1 && o === beste })), tauschGeprueft: geprueft, tauschMoeglich: moeglich, abgebrochen };
+  return { optionen: out.map((o) => ({ ...o, empfohlen: out.length > 1 && o === beste })), tauschGeprueft: geprueft, tauschMoeglich: moeglich, abgebrochen, vertrag: !vertrag ? null : vertrag.gelesen !== true ? "nicht_gelesen" : leser ? "gelesen" : "leer" };
 }
 
 // ------------------------------------------------------------

@@ -18,7 +18,7 @@ import { bettenPruefen } from "../../../../v2/ressourcen/betten.js";
 import { materialPruefen } from "../../../../v2/ressourcen/material.js";
 import { gesamtPruefen } from "../../../../v2/szenario/gesamt.js";
 import { ueberlappt, istSegment, stundenText, tagVon, berlinTeile, isoWoche } from "../../../../v2/kern/zeit.js";
-import { besteK, verbinden, V, NULL_V, vergleich } from "./suche.js";
+import { besteK, verbinden, V, NULL_V, ORDNUNG, vergleich } from "./suche.js";
 import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich } from "./weltStoerung.js";
 import { KRITERIEN } from "./_vertrag.js";
 
@@ -212,6 +212,8 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const kandidatenAus = [];                                       // la liste lisible, tous compris
   const kGrund = new Map();
   const offenGruende = new Map();
+  const mitVertrag = typeof opt.vertragGewicht === "function";   // I.15c : ce que pèse une minute perdue chez ce client ; absent = 0 partout
+  const vertragVon = (e) => (mitVertrag ? Math.max(0, Math.trunc(Number(opt.vertragGewicht(e.engagementId, e.baustelle)) || 0)) : 0);
   const einheiten = [];
   for (const e of bearbeitet) {
     const id = e.engagementId, plaetze = urteil.get(id) || [], mobil = frei.has(id);
@@ -278,7 +280,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     });
     if (warumNicht.length) offenGruende.set(id, warumNicht);
     const fzBedarf = !!e.fahrzeug || gruppeWeg.has(id);
-    einheiten.push({ id, e, segment: e.segment, minuten, gesch: e.geschuetzt === true, plaetze: plaetzeVon(e), muss: mobil,
+    einheiten.push({ id, e, segment: e.segment, minuten, gesch: e.geschuetzt === true, vertrag: vertragVon(e), plaetze: plaetzeVon(e), muss: mobil,
       gesperrt: warumNicht.some((x) => e.teilbar !== true || x.code !== "KEIN_KANDIDAT"),   // teilbar : une place sans candidat ne bloque pas les autres
       fest, offen, unsicher: quellenOffen || fest.some((x) => !x.sicher) || verdraengt.length > 0 || (fzBedarf && !(nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge))) || (!!e.bett && !bettenGelesen),
       fzBedarf, verdraengt, partner, listen });
@@ -331,7 +333,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
       const key = g.map((x) => `${x.u.id}${x.egal ? "~" : ""}:${x.gut.slice(0, g.length).map((y) => `${y.f.id}${y.art}${y.sicher}`).join(",")}`).join(";");
       let beste = fzLoesung.get(key);
       if (!beste) {
-        const wert = (x, c) => { const v = [...NULL_V]; if (!c) { v[V.VERLOREN] = x.u.minuten; if (x.u.gesch) v[V.GESCH] = x.u.minuten; } else { if (!c.sicher && !x.egal) v[V.BEDINGT] = x.u.minuten; if (c.wechsel) v[V.FZ] = 1; } return v; };
+        const wert = (x, c) => { const v = [...NULL_V]; if (!c) { v[V.VERLOREN] = x.u.minuten; v[V.VERTRAG] = x.u.minuten * x.u.vertrag; if (x.u.gesch) v[V.GESCH] = x.u.minuten; } else { if (!c.sicher && !x.egal) v[V.BEDINGT] = x.u.minuten; if (c.wechsel) v[V.FZ] = 1; } return v; };
         const plusV = (a, b) => a.map((n, i) => n + b[i]);
         const kand = g.map((x) => [...x.gut.slice(0, g.length), null]);   // les g premiers suffisent : les autres Schichten n'en prennent que g − 1
         const unten = Array(g.length + 1).fill(NULL_V);
@@ -441,7 +443,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   };
   // ce qu'aucune combinaison ne sauve compte dans toutes les options : le coût annoncé est celui de toute la perturbation
   const verlorenFest = [...NULL_V];
-  for (const u of einheiten) if (u.gesperrt && !u.muss) { verlorenFest[V.VERLOREN] += u.minuten; if (u.gesch) verlorenFest[V.GESCH] += u.minuten; }
+  for (const u of einheiten) if (u.gesperrt && !u.muss) { verlorenFest[V.VERLOREN] += u.minuten; verlorenFest[V.VERTRAG] += u.minuten * u.vertrag; if (u.gesch) verlorenFest[V.GESCH] += u.minuten; }
   const loesen = () => {
     let gesamt = [{ v: verlorenFest, sig: "", wahl: new Map(), fahrzeuge: new Map(), betten: new Map() }], knoten = 0, vollstaendig = true;
     for (const g of gruppe) {
@@ -487,7 +489,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   vorher.stunden = { gefordert: std(minutenGefordert), verloren: std(vorher.minutenVerloren) };
   // une option qui ne sauve rien n'est pas une option (une équipe mobile laissée en place n'en est pas une non plus)
   const nutzbar = r.loesungen.filter((l) => zellen.some((z) => !z.muss && l.wahl.get(z.id)));
-  const kontext = { welt, nach, S, opt, regeln, ruhe, jetzt, einheiten, zellen, eVon, alle, planNach, bettBelegt, naechteVon, bettenGelesen, gruppen, schein, kGrund, lastVon, woche, vorher, ungetan, gruppeWeg, frei, fzGelesen };
+  const kontext = { welt, nach, S, opt, regeln, ruhe, jetzt, einheiten, zellen, eVon, alle, planNach, bettBelegt, naechteVon, bettenGelesen, gruppen, schein, kGrund, lastVon, woche, vorher, ungetan, gruppeWeg, frei, fzGelesen, mitVertrag };
   const optionen = nutzbar.map((l, i) => optionBauen(l, i + 1, kontext));
   optionen.forEach((x, i) => { x.warum = warum(x, optionen[i === 0 ? 1 : 0], nutzbar[i].v, nutzbar[i === 0 ? 1 : 0] && nutzbar[i === 0 ? 1 : 0].v, i); });
   kandidatenErklaeren(kandidatenAus, optionen, kontext);
@@ -574,7 +576,7 @@ function optionBauen(l, rang, K) {
   }
   const entsperrt = wahl.reduce((n, x) => n + x.minutenEntsperrt, 0), bedingt = wahl.filter((x) => x.zustand !== "bereit").reduce((n, x) => n + x.minutenEntsperrt, 0);
   const minuten = { entsperrt, sicher: entsperrt - bedingt, bedingt, verloren: K.vorher.minutenVerloren - entsperrt };
-  const option = { rang, id: `option-${rang}`, minuten, stunden: Object.fromEntries(Object.entries(minuten).map(([k, n]) => [k, std(n)])), kosten: Object.fromEntries(KRITERIEN.map((k, i) => [k.key, l.v[i]])), wahl, nebenwirkungen: [], warum: [] };
+  const option = { rang, id: `option-${rang}`, minuten, stunden: Object.fromEntries(Object.entries(minuten).map(([k, n]) => [k, std(n)])), kosten: Object.fromEntries(KRITERIEN.map((k, i) => [k.key, l.v[i]]).filter(([k]) => k !== "vertrag" || K.mitVertrag)), wahl, nebenwirkungen: [], warum: [] };
   option.nebenwirkungen = nebenwirkungen(option, K);
   for (const x of wahl) for (const b of x.besetzung) delete b._c;
   return option;
@@ -646,7 +648,8 @@ const neueNah = (e, belegt, ruhe) => belegt.some((b) => stoeren(b.seg, e.segment
 
 /** Le premier critère qui sépare deux coûts, dit en mots. */
 function unterschied(a, b) {
-  for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) {
+  for (const i of ORDNUNG) if (a[i] !== b[i]) {
+    if (i === V.VERTRAG) return { key: "vertrag", text: a[i] < b[i] ? "schützt den wichtigeren Vertrag (Art des Auftrags, Vertragspriorität)" : "trifft den wichtigeren Vertrag (Art des Auftrags, Vertragspriorität)" };
     const k = KRITERIEN[i], zeit = ["geschuetztVerloren", "verloren", "bedingt"].includes(k.key), n = Math.abs(a[i] - b[i]);
     return { key: k.key, text: `${a[i] < b[i] ? "weniger" : "mehr"} ${k.text} (${zeit ? std(n) : k.key === "wegMinuten" ? `${n} Min.` : n})` };
   }

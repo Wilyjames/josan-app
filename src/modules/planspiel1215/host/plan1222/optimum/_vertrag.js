@@ -27,6 +27,7 @@
 //          wege = null,              [{ personId, baustelle, minuten, km?, quelle }] | (personId, engagement) => Weg | null
 //          gruppen = [],             Fahrgemeinschaften : [{ id, fahrzeugId, fahrerId, mitfahrerIds, segment, engagementIds, plaetze? }]
 //          fuehrerscheine = null,   (personId) => "gueltig"|"ungueltig"|"unbekannt", ou { [personId]: … } (sinon : ce que `welt` en dit)
+//          vertragGewicht = null,    (engagementId, baustelle) => nombre ≥ 0 : ce que pèse une minute perdue chez ce client (vertragsRang1222.js)
 //          huellen = null,           { [baustelle]: { restMinuten, quelle } } : le reste de l'enveloppe LV
 //          regeln = {},              { wocheMaxMinuten = 3600, pendelnMaxMinuten = 180 }  (repos : welt.personal.regeln)
 //          grenzeKnoten = 50000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
@@ -50,7 +51,7 @@
 //      offen:      [{ engagementId, baustelle, minuten, gruende }],             ce qu'aucune option ne sauve, et pourquoi
 //      nichtGelesen: [source], suche: { vollstaendig, knoten } }
 //  `kosten` (par option) : le vecteur des critères, dans l'ordre de KRITERIEN. La comparaison avec une recherche exhaustive est au banc.
-//  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, Schichten réarrangées,
+//  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, puis le contrat (I.15c), Schichten réarrangées,
 //  heures encore à confirmer, lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
 //  Les textes ne portent JAMAIS un nom ni un id : la personne est dans `personId`, l'écran applique sa règle des noms.
 //  Pour jouer une option dans la copie : `optionAnwenden(welt, stoerung, option)` → un nouveau `welt` pour gesamtPruefen.
@@ -73,4 +74,5 @@ export const KRITERIEN = Object.freeze([
   { key: "fahrzeugWechsel", text: "Fahrzeuge, die zu übergeben sind" },
   { key: "wegUngelesen", text: "Fahrzeiten, die nicht gelesen sind" },
   { key: "wegMinuten", text: "Fahrzeit" },
+  { key: "vertrag", text: "Verlust bei wichtigen Verträgen" },   // jugé juste après les heures perdues (suche.js#ORDNUNG) ; rendu seulement si un contrat est lu
 ].map(Object.freeze));

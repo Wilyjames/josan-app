@@ -39,6 +39,7 @@ export const ART = Object.freeze({
   antrag: "antrag.entscheiden", lnAnfordern: "ln.anfordern", material: "material.ausgeben", aufgabe: "aufgabe.zuweisen",
   vertretung: "regler.vertretung", soll: "regler.soll", frist: "regler.frist", selbst: "regler.selbst", autonomie: "regler.autonomie", netz: "regler.netz",
   lexoffice: "rechnung.lexoffice",
+  auftrag: "projekt.auftrag", losStand: "los.stand",   // I.15c
 });
 
 /** L'état d'un pas AVANT (plan) et APRÈS (exécution). */
@@ -67,5 +68,6 @@ export const WERTE = Object.freeze({
   "regler.vertretung": "profil vertretung?", "regler.soll": "key wert", "regler.frist": "key wert", "regler.selbst": "key wert",
   "regler.autonomie": "key wert", "regler.netz": "",
   "rechnung.lexoffice": "rechnungId?",
+  "projekt.auftrag": "projektId feld wert?", "los.stand": "los stand?",   // feld : art | prioritaet ; wert ou stand vide = « nicht hinterlegt »
 });
 export const pflichtVon = (art) => String(WERTE[art] || "").split(" ").filter((x) => x && !x.endsWith("?"));

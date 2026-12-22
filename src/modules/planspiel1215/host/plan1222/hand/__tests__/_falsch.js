@@ -36,6 +36,9 @@ export function falscheWelt(mehr = {}) {
       repo: { list: async () => welt.anfragen, anfordern: tun("anfordern", (x) => { welt.anfragen = [{ key: x.key, status: "offen", mahnungen: 0 }]; }), erledigen: tun("erledigen", () => { welt.anfragen = []; }) } }),
     material: async () => ({ baustellen: () => ["Halle"], geplant: () => ["Berta Muster"], repo: { uebersicht: async () => ({ inventar: [{ id: "x", name: "Helm" }], bewegungen: [...welt.bewegungen] }), ausgabeStornieren: tun("ausgabeStornieren") }, ausgeben: tun("ausgeben", ({ buchung }) => { welt.bewegungen.push({ artikelId: buchung.artikelId }); return { ergebnis: { id: "bw1" } }; }) }),
     koordination: async () => ({ uebersicht: async () => ({ todos: welt.todos }), todoSpeichern: tun("todoSpeichern", () => ({ id: "t1" })), todoLoeschen: tun("todoLoeschen") }),
+    vertrag: async () => ({ an: () => welt.vertragAn !== false, darf: (d) => d === "chefin", lesen: async () => ({ ok: true, wert: { ...(welt.vertrag || { art: null, prioritaet: null }) } }), schreiben: tun("vertragSchreiben", (id, alt, neu) => { welt.vertrag = { ...alt, ...neu }; return { ok: true, wert: welt.vertrag }; }) }),
+    vertragWort: (f, x) => (x ? `${f} ${x}` : "nicht hinterlegt"), losWort: (x) => x || "nicht hinterlegt",
+    lose: async () => ({ an: () => welt.vertragAn !== false, darf: (d) => d === "chefin", name: () => "Messungen", lesen: async () => new Map(Object.entries(welt.lose || {})), setzen: tun("losSetzen", (l, stand, nachweis) => { welt.lose = { ...welt.lose, [l]: { stand, nachweis } }; }), loeschen: tun("losLoeschen", (l) => { const { [l]: weg, ...rest } = welt.lose || {}; void weg; welt.lose = rest; }) }),
     regler: async () => ({ reglerLesen: async () => ({ heute: welt.vertretung, bruecke: { darf: () => welt.drole === "chefin", art: () => "geste", probe: () => ({ ok: true, satz: "" }), ja: tun("regler", (k, v) => { welt.vertretung = v; return { ok: true, satz: "" }; }) } }) }),
   };
   return { p, welt, ruf, fenster, namen: () => ruf.map((r) => r[0]).filter((n) => n !== "verlauf") };
@@ -56,6 +59,9 @@ export const AKTIONEN = Object.freeze({
   antrag: { art: "antrag.entscheiden", werte: { antragId: "a1", status: "genehmigt" } },
   ln: { art: "ln.anfordern", werte: { weekTag: "KW52", block: 0 } },
   material: { art: "material.ausgeben", werte: { artikelId: "x", menge: 2, baustelle: "Halle", empfaenger: "Berta Muster", empfaengerId: "m2" } },
+  auftragArt: { art: "projekt.auftrag", werte: { projektId: "p1", feld: "art", wert: "fest" } },
+  auftragPrio: { art: "projekt.auftrag", werte: { projektId: "p1", feld: "prioritaet", wert: "1" } },
+  losStand: { art: "los.stand", werte: { los: "L1", stand: "in_arbeit" } },
   aufgabe: { art: "aufgabe.zuweisen", werte: { besitzerRolle: "fuhrpark", titel: "Reifen prüfen" } },
   vertretung: { art: "regler.vertretung", werte: { profil: "fuhrpark", vertretung: "einsatzleiter" } },
 });

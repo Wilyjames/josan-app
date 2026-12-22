@@ -7,7 +7,8 @@ import * as plan from "./handgriffe/plan.js";
 import * as wege from "./handgriffe/wege.js";
 import * as buero from "./handgriffe/buero.js";
 import * as regler from "./handgriffe/regler.js";
+import * as auftrag from "./handgriffe/auftrag.js";
 
-export const HANDGRIFFE = Object.freeze([...Object.values(plan), ...Object.values(wege), ...Object.values(buero), ...Object.values(regler)]);
+export const HANDGRIFFE = Object.freeze([...Object.values(plan), ...Object.values(wege), ...Object.values(buero), ...Object.values(regler), ...Object.values(auftrag)]);
 const NACH_ART = new Map(HANDGRIFFE.map((h) => [h.art, h]));
 export const handgriff = (art) => NACH_ART.get(art) || null;
