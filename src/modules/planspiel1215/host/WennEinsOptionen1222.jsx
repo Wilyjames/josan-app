@@ -62,7 +62,7 @@ function Glieder({ g }) {
 }
 
 /** Audit 1222 (C5) : le gain par Baustelle, et ce que la possibilité déplace. */
-function Baustellen({ l, bewegt }) {
+function Baustellen({ l, bewegt, offen }) {
   return (
     <>
       <h4>Gewinn je Baustelle</h4>
@@ -71,7 +71,8 @@ function Baustellen({ l, bewegt }) {
         <tbody>{l.map((x) => <tr key={x.ort} data-wo-ort={x.ort}><th scope="row"><b>{x.ort}</b></th><td>{stundenText(x.ohne)}</td><td>{stundenText(x.mit)}</td>
           <td data-z={x.gewinn < 0 ? "mehr" : x.gewinn > 0 ? "weniger" : ""}>{x.gewinn < 0 ? `−${stundenText(-x.gewinn)}` : stundenText(x.gewinn)}</td></tr>)}</tbody>
       </table>
-      <p className="we-grund">Der Gewinn gilt, wenn alle neu Gefragten zusagen.</p>
+      <p className="we-grund">{`Der Gewinn gilt, wenn alle neu Gefragten zusagen${offen.length ? " und das hier noch gelöst wird:" : "."}`}</p>
+      {offen.length ? <ul className="we-ev" data-wo-offen={offen.length}>{offen.map((x) => <li key={x}><span>{x}</span></li>)}</ul> : null}
       <p data-wo-verschoben={bewegt.length}>{bewegt.length ? `Wird verschoben: ${bewegt.join("; ")}.` : "Niemand, der schon eingeplant ist, wird verschoben."}</p>
     </>
   );
@@ -133,7 +134,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       {frist ? <p>{`Erste Entscheidung bis ${frist}.`}</p> : null}
       {Hand && x ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} /> : null}
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} {...(Hand ? { leise: true } : {})} />
-      {x && orte.length ? <Baustellen l={orte} bewegt={O.verschoben(R)} /> : null}
+      {x && orte.length ? <Baustellen l={orte} bewegt={O.verschoben(R)} offen={O.nochOffen(R)} /> : null}
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
       <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. {b.netto ? "Alle Stunden sind ohne Pausen gezählt." : "Alle Stunden sind mit Pausen gezählt."}</p>

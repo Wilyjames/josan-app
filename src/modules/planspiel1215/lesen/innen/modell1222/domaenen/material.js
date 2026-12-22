@@ -9,6 +9,7 @@
 //  Le compte du dehors et du Lager est celui de material/logic.js#artikelStand (le banc compare les deux).
 //  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
 // ============================================================
+import { artikelFuerName } from "../../../../../material/materialName.js";
 import { stueck } from "./_belegeW2.js";
 import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
 import {
@@ -143,7 +144,9 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
   // 1 · ce dont la semaine a besoin, chantier par chantier
   const bedarf = new Map();
-  if (P.team) for (const b of liste(BD)) {
+  const imLager = [...artikel.values()];
+  if (P.team) for (const roh of liste(BD)) {
+    const b = istObj(roh) && !txt(roh.artikel) && txt(roh.text) ? { ...roh, artikel: txt((artikelFuerName(roh.text, imLager) || {}).id) || null } : roh;   // sans lien écrit : le nom, par la règle de l'app (materialVerlauf)
     const t = tagAus(b.datum), m = menge(b.menge), bid = txt(b.baustelle);
     if (!inWoche(t) || (tag && t < tag)) continue;
     const k = `${bid || "unbekannt"}|${txt(b.artikel) || norm(b.text)}`, e = bedarf.get(k) || { bid, artikel: txt(b.artikel) || null, text: txt(b.text), je: new Map() };

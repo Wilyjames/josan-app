@@ -117,3 +117,24 @@ describe("AU-4.2f · Kraftstoff : une anomalie possible reste à instruire", () 
   });
   it("ce que la lecture du ticket donne pour incertain n'accuse personne", () => expect(stand(B({ ocrTickets: [{ fahrzeug: "YY-ZZ 9", unsicher: ["fahrzeug"] }] }, [], { fahrzeugId: "f1" })).passt[0]).toBe("ok"));
 });
+describe("vu dans l'app montée (22.12.) : ce que la semaine inventée de la recette a montré", () => {
+  it("le même trajet dans les deux registres compte une fois ; un autre conducteur reste un autre trajet", () => {
+    const fg = { id: "g1", datum: "2026-12-23", baustelle: WELT.baustellen[0].name, status: "Bestätigt", fahrer: P(1), mitfahrer: [], plaetze: 4, fahrzeugId: "f1", abfahrtZeit: "05:45" };
+    const f = (id, n) => ({ id, datum: fg.datum, baustelle: fg.baustelle, fahrerId: `m${n}`, fahrerName: P(n).name, mitfahrer: [], fahrzeugId: "f1", plaetze: 4, abfahrtZeit: "05:45" });
+    const ids = (m) => m.objekte.map((o) => o.id).filter((x) => /^fahr(t|gemeinschaft):/.test(x));
+    const m = bau(fahrgemeinschaft, "fahrgemeinschaft", { fahrgemeinschaften: [fg], vorschlaege: [], fahrten: [f("x1", 1)] });
+    expect(ids(m)).toEqual(["fahrgemeinschaft:g1"]); expect(stand(finde(m, "fahrgemeinschaft:g1")).frei[0]).toBe("ok");
+    const zwei = bau(fahrgemeinschaft, "fahrgemeinschaft", { fahrgemeinschaften: [fg], vorschlaege: [], fahrten: [f("x2", 3)] });
+    expect(ids(zwei).sort()).toEqual(["fahrgemeinschaft:g1", "fahrt:x2"]); expect(finde(zwei, "fahrt:x2").zustand).toBe("blockiert");
+  });
+  it("un matériel écrit par son nom est celui du Lager, comme dans l'app", () => {
+    const m = bau(material, "material", { bedarf: [{ baustelle: "bs1", datum: "2026-12-23", artikel: null, text: "Warnanlage", menge: "2" }] }), o = m.objekte.find((x) => x.id.startsWith("bedarf:"));
+    expect(o.id).toBe("bedarf:bs1|a1"); expect(stand(o).artikel).toEqual(["ok", "Mit Artikel im Lager verbunden"]);
+  });
+  it("une maison liée par sa Baustelle : qui y travaille sans lit apparaît ; sans maison du tout : on dit qu'on ne sait pas", () => {
+    const h = [{ id: "u1", name: "Haus Muster", baustelle: WELT.baustellen[0].name, plaetze: 4, belegungen: [{ id: "b1", ...P(1), bett: "B1", von: "2026-12-20", bis: "2026-12-27" }] }];
+    const m = bau(unterkunft, "unterkunft", { unterkuenfte: h, zuordnungen: [] }), ids = m.objekte.map((o) => o.id);
+    expect(ids).toContain("ohnebett:m2"); expect(ids).not.toContain("ohnebett:m1"); expect(finde(m, "ohnebett:m2").grund).toContain("hängt vom Wohnort ab");
+    const o = finde(m, "ohnehaus:bs2"); expect(o.zustand).toBe("ohne"); expect(o.grund).toMatch(/nicht eingetragen/); expect(o.stufe).toBe("bedarf");
+  });
+});

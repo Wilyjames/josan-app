@@ -174,6 +174,9 @@ export function jeBaustelle(b, r) {
 /** Les postes tenus aujourd'hui par le plan que cette possibilité déplace : [« Nom (Baustelle, quand) »] ; vide = aucun. */
 export const verschoben = (r) => r.zeilen.flatMap((z) => liste(z.wechselt).map((n) => `${n} (bisher ${z.wo}, ${z.wann})`));
 
+/** Ce qui manque encore aux Schichten que cette possibilité tient (lit, matériel, véhicule) : [« 1 × Bett (Süd, …) »]. */
+export const nochOffen = (r) => r.zeilen.filter((z) => z.nachher === "zu_bestaetigen" && z.fehlt.length && (z.weg.length || z.vorher === "neu" || liste(z.wechselt).length)).map((z) => `${z.fehlt.join(", ")} (${z.wo}, ${z.wann})`);
+
 /** Qui est touché : [{ was, wer: [noms] }], dans l'ordre de l'effet ; les renforts supposés n'y sont pas (ce ne sont pas des personnes). */
 export function betroffene(b, r) {
   const m = { weg: new Map(), ersatz: new Map(), wechselt: new Map(), frei: new Map() };

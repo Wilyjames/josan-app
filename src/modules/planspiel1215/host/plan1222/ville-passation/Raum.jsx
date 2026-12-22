@@ -8,7 +8,7 @@ export default function Raum({ nr, stand, zahl = null, dossiers = [], letzte = f
   const zuTuer = stand === "fehlt", rand = { fertig: "#7FF0CC", hier: "#C9B8FF", fehlt: "#FFD08A" }[stand] || "#3B5A70", hell = stand === "fertig" || stand === "hier";
   const mehr = dossiers.length - 6;
   return (
-    <svg className="vp-raum" viewBox="0 0 180 142" aria-hidden="true" data-raum={nr} data-tuer={letzte ? undefined : zuTuer ? "zu" : "auf"}>
+    <svg className="vpa-raum" viewBox="0 0 180 142" aria-hidden="true" data-raum={nr} data-tuer={letzte ? undefined : zuTuer ? "zu" : "auf"}>
       <Huelle rand={rand} hell={hell} tuer={letzte ? "keine" : zuTuer ? "zu" : "auf"} warn />
       {nr === 1 ? <><Kiste u={0.2} v={0.3} w={0.5} t={0.25} h={15} />{stand === "fertig" ? blatt(0.35, 0.34, 15.5) : null}</> : null}
       {nr === 2 ? <><Kiste u={0.18} v={0.3} w={0.3} t={0.3} h={15} />{stand === "fertig" ? <>{blatt(0.24, 0.36, 15.5)}<Mensch u={0.68} v={0.5} f="#C9B8FF" /></> : null}</> : null}

@@ -16,7 +16,7 @@ export function ErgebnisRaum({ x, letzte = false }) {
   const f = FARBE[x.stand], da = x.verantwortung === "ok" || x.verantwortung === "nur_vertreter" || (x.verantwortung == null && x.stand !== "wartet"), warn = x.stand === "hakt" || x.stand === "wartet";
   const tafel = [P(0, 0.25, 32), P(0, 0.65, 32), P(0, 0.65, 14), P(0, 0.25, 14)];
   return (
-    <svg className="vp-raum" viewBox="0 0 180 142" aria-hidden="true" data-ergebnis={x.id} data-stand={x.stand} data-tuer={letzte ? undefined : x.stand === "erledigt" ? "auf" : "zu"}>
+    <svg className="vpa-raum" viewBox="0 0 180 142" aria-hidden="true" data-ergebnis={x.id} data-stand={x.stand} data-tuer={letzte ? undefined : x.stand === "erledigt" ? "auf" : "zu"}>
       <Huelle rand={f} hell={x.stand !== "spaeter"} tuer={letzte ? "keine" : x.stand === "erledigt" ? "auf" : "zu"} warn={warn} />
       <polygon points={poly(tafel)} fill={x.stand === "erledigt" ? "#0F5A45" : "#0D1D29"} stroke={f} strokeWidth="1.2" />
       {x.stand === "erledigt" ? <path d="M46 52l5 7 10-17" fill="none" stroke="#7FF0CC" strokeWidth="3.5" strokeLinecap="round" /> : null}
@@ -35,7 +35,7 @@ function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
   const titel = (id) => { const r = d.raeume.find((y) => y.id === id); return r ? r.titel : id; }, w = d.wieder, darf = wiederPruefen(x, { ich, regler }), v = x.vertreter;
   const tun = async () => { setLaeuft(true); const r = await wiederAufnehmen(x, { ich, regler }); setLaeuft(false); setFrage(false); setAntwort(r); if (r.ok && geaendert) geaendert(); };
   return (
-    <aside className="vp-zimmer" aria-label={`Raum ${x.id}: ${x.titel}`} data-vp-zimmer={x.id}>
+    <aside className="vpa-zimmer" aria-label={`Raum ${x.id}: ${x.titel}`} data-vp-zimmer={x.id}>
       <h4>{x.titel}</h4>
       <dl>
         <Zeile t="Verantwortlich" eng={x.verantwortung === "kein_verantwortlicher" || x.stand === "wartet"}>{wer(x, name)}{x.verantwortung === "kein_verantwortlicher" ? " (gerade nicht besetzt)" : x.verantwortung === "nicht_gemessen" ? ` (besetzt: ${NG})` : ""}</Zeile>
@@ -46,17 +46,17 @@ function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
         {x.stand === "erledigt" ? null : <Zeile t="Frist" eng={x.fristLage === "ueberfaellig"}>{fristText(x)}</Zeile>}
         {x.nach.length ? <Zeile t="Braucht zuerst">{x.nach.map(titel).join(", ")}</Zeile> : null}
       </dl>
-      {w && (x.stand === "hakt" || x.ausgesetzt) ? <div className="vp-wieder" data-vp-wieder={d.id}>
+      {w && (x.stand === "hakt" || x.ausgesetzt) ? <div className="vpa-wieder" data-vp-wieder={d.id}>
         <h5>So geht es weiter</h5>
         <p><b>Bleibt fertig:</b> {w.behalten.length ? w.behalten.map(titel).join(", ") : "noch nichts"}.</p>
         <p><b>Steht still:</b> {w.ausgesetzt.length ? w.ausgesetzt.map(titel).join(", ") : "nichts weiter"}.</p>
         {x.alternative ? <p><b>Vorschlag:</b> {x.alternative}</p> : null}
-        {x.stand === "hakt" ? darf.darf ? frage ? <div className="vp-knoepfe"><p>Dieser Schritt geht wieder auf „in Arbeit“. Sonst ändert sich nichts.</p><button type="button" className="vp-ja" disabled={laeuft} onClick={tun}>Ja, hier weitermachen</button><button type="button" disabled={laeuft} onClick={() => setFrage(false)}>Abbrechen</button></div>
-          : <button type="button" className="vp-ja" onClick={() => setFrage(true)}>Hier weitermachen</button> : <p className="vp-leise">{darf.grund}</p> : null}
+        {x.stand === "hakt" ? darf.darf ? frage ? <div className="vpa-knoepfe"><p>Dieser Schritt geht wieder auf „in Arbeit“. Sonst ändert sich nichts.</p><button type="button" className="vpa-ja" disabled={laeuft} onClick={tun}>Ja, hier weitermachen</button><button type="button" disabled={laeuft} onClick={() => setFrage(false)}>Abbrechen</button></div>
+          : <button type="button" className="vpa-ja" onClick={() => setFrage(true)}>Hier weitermachen</button> : <p className="vpa-leise">{darf.grund}</p> : null}
       </div> : null}
-      {w && x.stand === "erledigt" ? <div className="vp-wieder"><h5>Wenn das Dossier aufgegeben wird</h5><p>{x.geprueft ? "Schon geprüft: nur die Geschäftsführung kann es mit Grund wieder öffnen." : "Der Schritt kann wieder geöffnet werden."} Was draußen schon passiert ist, bleibt und muss dort storniert werden. Kosten dafür: nicht gemessen.</p></div> : null}
-      {antwort ? <p role="status" className={antwort.ok ? "vp-gut" : "vp-warn"}>{antwort.text}</p> : null}
-      <p className="vp-knoepfe">{x.profil ? <button type="button" onClick={() => springen(`prof.${x.profil}`)}>Zum Haus {name(x.profil)}</button> : null}<button type="button" onClick={() => zeigen(d)}>Weg in der Stadt zeigen</button></p>
+      {w && x.stand === "erledigt" ? <div className="vpa-wieder"><h5>Wenn das Dossier aufgegeben wird</h5><p>{x.geprueft ? "Schon geprüft: nur die Geschäftsführung kann es mit Grund wieder öffnen." : "Der Schritt kann wieder geöffnet werden."} Was draußen schon passiert ist, bleibt und muss dort storniert werden. Kosten dafür: nicht gemessen.</p></div> : null}
+      {antwort ? <p role="status" className={antwort.ok ? "vpa-gut" : "vpa-warn"}>{antwort.text}</p> : null}
+      <p className="vpa-knoepfe">{x.profil ? <button type="button" onClick={() => springen(`prof.${x.profil}`)}>Zum Haus {name(x.profil)}</button> : null}<button type="button" onClick={() => zeigen(d)}>Weg in der Stadt zeigen</button></p>
     </aside>
   );
 }
@@ -64,19 +64,19 @@ function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
 /** `dossiers` : dossiersFuer (null = pas lus). */
 export default function Haus({ dossiers, profil, ich = null, regler = null, name, springen, zeigen, geaendert, start = null }) {
   const ort = useRef(null), [wahl, setWahl] = useState(start && start.dossier), [raum, setRaum] = useState(start && start.raum);
-  if (dossiers == null) return <p className="vp-leise">Dossiers: {NG}.</p>;
-  if (!dossiers.length) return <p className="vp-leise">In diesem Haus liegt gerade kein offenes Dossier.</p>;
+  if (dossiers == null) return <p className="vpa-leise">Dossiers: {NG}.</p>;
+  if (!dossiers.length) return <p className="vpa-leise">In diesem Haus liegt gerade kein offenes Dossier.</p>;
   const d = dossiers.find((x) => x.id === wahl) || dossiers[0];
   const x = d.raeume.find((r) => r.id === raum) || d.jetzt.find((r) => r.profil === profil) || d.jetzt[0] || d.raeume[0];
   return (
-    <div className="vp-dossier">
-      <div className="vp-tueren" role="group" aria-label="Dossiers in diesem Haus">
+    <div className="vpa-dossier">
+      <div className="vpa-tueren" role="group" aria-label="Dossiers in diesem Haus">
         {dossiers.map((o) => <button type="button" key={o.id} aria-pressed={o.id === d.id} data-eng={o.eng ? "" : undefined} data-vp-dossier={o.id} onClick={() => { setWahl(o.id); setRaum(null); }}>
-          <b>{o.name}</b><span>{o.anlass ? `${o.anlass.replace(/_/g, " ")} · ` : ""}{ROLLE[o.rolle]}</span><span className="vp-punkte" aria-hidden="true">{o.raeume.map((r) => <i key={r.id} style={{ background: FARBE[r.stand] }} />)}</span></button>)}
+          <b>{o.name}</b><span>{o.anlass ? `${o.anlass.replace(/_/g, " ")} · ` : ""}{ROLLE[o.rolle]}</span><span className="vpa-punkte" aria-hidden="true">{o.raeume.map((r) => <i key={r.id} style={{ background: FARBE[r.stand] }} />)}</span></button>)}
       </div>
-      <p className="vp-zeit"><b>{d.fertig} von {d.raeume.length}</b> Ergebnissen fertig. {d.pilot ? <>Es führt: <b>{name(d.pilot)}</b>. Führen heißt: Fristen und Abhängigkeiten sehen, nicht mehr dürfen.</> : "Wer das Dossier führt, ist nicht eingetragen."}</p>
-      <div className="vp-paar">
-        <ol className="vp-flur" aria-label="Räume des Dossiers">
+      <p className="vpa-zeit"><b>{d.fertig} von {d.raeume.length}</b> Ergebnissen fertig. {d.pilot ? <>Es führt: <b>{name(d.pilot)}</b>. Führen heißt: Fristen und Abhängigkeiten sehen, nicht mehr dürfen.</> : "Wer das Dossier führt, ist nicht eingetragen."}</p>
+      <div className="vpa-paar">
+        <ol className="vpa-flur" aria-label="Räume des Dossiers">
           {d.raeume.map((r, i) => <li key={r.id} data-stand={r.stand} data-neben={i > 0 && d.raeume[i - 1].nr === r.nr ? "" : undefined}>
             <button type="button" aria-pressed={r.id === x.id} data-vp-raum={r.id} onClick={() => { setRaum(r.id); if (window.innerWidth < 800) requestAnimationFrame(() => { if (ort.current) ort.current.scrollIntoView({ block: "center", behavior: "smooth" }); }); }}><ErgebnisRaum x={r} letzte={i === d.raeume.length - 1} /><b>{wer(r, name)}</b><span>{wort(r)}</span></button></li>)}
         </ol>

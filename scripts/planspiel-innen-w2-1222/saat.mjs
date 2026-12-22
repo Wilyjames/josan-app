@@ -56,6 +56,10 @@ export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEnd
   for (const i of [0, 1, 2, 3, 4, 13]) v.maDokumente.push({ id: `dok-fs-${P[i].id}`, typId: FS_TYP_ID, mitarbeiterId: P[i].id, fuehrerschein: { nummer: "ERFUNDEN", klasse: "B" }, pruefung: { status: "geprueft", wer: "Übung", am: `${T(-30)}T08:00:00Z` }, ausgestelltAm: T(-900), ablaufAm: scheinEndet && i === 2 ? TAG : T(800), deletedAt: null, createdAt: `${T(-90)}T08:00:00Z` });
   await kv("state:verwaltung", v);
   await kv("state:qualis", (await holen("state:qualis")).map((x) => (x.maId === P[10].id ? { ...x, ablauf: nachweisEndet ? TAG : T(300) } : x)));
+  // les trajets avec les mots de l'app (FG_STATUS), et la zusage de chacun
+  const fg = await holen("state:fahrgemeinschaften");
+  for (const x of fg.fahrgemeinschaften) { if (x.status === "durchgefuehrt") x.durchgefuehrt = true; x.status = "Bestätigt"; x.empfangen = Object.fromEntries((x.mitfahrer || []).map((m) => [m.maId, true])); }
+  await kv("state:fahrgemeinschaften", fg);
   const sp = (await q("select value from public.app_config where key = 'kv_spiegel'"))[0];
   const f = []; for (const s of Object.keys((sp && sp.value) || {})) await q("select public.kv_spiegel_angleichen($1, true)", [s]).catch((e) => f.push(`${s}: ${String(e.message).slice(0, 80)}`));
   return { tag: tag.slice(10), fehler: f };

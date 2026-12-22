@@ -14,8 +14,8 @@ export default function Stockwerke({ m, w, profil, ich, name, springen, zeigen, 
   const E = [pass ? ["uebergabe", "Übergabe", null] : null, ["dossiers", "Dossiers", w.dossiers ? w.dossiers.length : null, eng], ["schranken", "Was Josan darf", null], ["nachweis", "Getan oder geschafft", null]].filter(Boolean);
   const hier = E.some((e) => e[0] === wahl) ? wahl : E[0][0];
   return (
-    <section className="vp" aria-label="Stockwerke dieses Hauses" data-vp-stock={hier}>
-      <div className="vp-lift" role="tablist" aria-label="Stockwerk wählen">{E.map(([k, t, n, warn]) => <button type="button" role="tab" key={k} aria-selected={k === hier} data-vp-etage={k} data-eng={warn ? "" : undefined} onClick={() => setWahl(k)}>{t}{n ? ` ${n}` : ""}</button>)}</div>
+    <section className="vpa" aria-label="Stockwerke dieses Hauses" data-vp-stock={hier}>
+      <div className="vpa-lift" role="tablist" aria-label="Stockwerk wählen">{E.map(([k, t, n, warn]) => <button type="button" role="tab" key={k} aria-selected={k === hier} data-vp-etage={k} data-eng={warn ? "" : undefined} onClick={() => setWahl(k)}>{t}{n ? ` ${n}` : ""}</button>)}</div>
       {hier === "uebergabe" ? <PassationFiche m={m} profil={profil} ich={ich} name={name} springen={springen} notizAn={notizAn} notizNeu={notizNeu} innen />
         : hier === "dossiers" ? <><h3>Ein Ergebnis, ein Verantwortlicher</h3><Haus key={profil} dossiers={w.dossiers} profil={profil} ich={ich} regler={w.regler} name={name} springen={springen} zeigen={zeigen} geaendert={geaendert} /></>
         : hier === "schranken" ? <><h3>Was Josan hier allein darf</h3><Schranken key={profil} schranken={w.schranken} /></>

@@ -67,7 +67,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
   const FG = L.reihe("fahrgemeinschaften", "Fahrgemeinschaften"), VS = L.reihe("vorschlaege", "Vorschläge"), PR = L.reihe("probleme", "Gemeldete Probleme");
-  const FT = L.reihe("fahrten", "Von Hand eingetragene Fahrten"), FZ = L.reihe("fahrzeuge", "Fahrzeuge"), S = L.reihe("schichten", "Schichten im Wochenplan"), FS = P0team(profil, selbst) ? L.reihe("scheine", "Führerscheine") : null;
+  const FTalle = L.reihe("fahrten", "Von Hand eingetragene Fahrten"), FT = FTalle && ohneDoppel(FTalle, liste(FG)), FZ = L.reihe("fahrzeuge", "Fahrzeuge"), S = L.reihe("schichten", "Schichten im Wochenplan"), FS = P0team(profil, selbst) ? L.reihe("scheine", "Führerscheine") : null;
   if (!Array.isArray(L.q.mitarbeiter)) L.fehlt("Mitarbeiter");
   if (!g) L.fehlt("Kalenderwoche");
   if (!tag) L.fehlt("Heutiger Tag");
@@ -226,6 +226,13 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }
 
+/** Une fahrt écrite à la main qui est DÉJÀ une Fahrgemeinschaft (même jour, même Baustelle, même conducteur) est le même trajet : compté une fois,
+ *  sinon chaque voiture paraîtrait prise deux fois. */
+function ohneDoppel(fahrten, fg) {
+  const wer = (f) => { const p = fahrerVon(f); return p ? txt(p.maId) || txt(p.name).toLowerCase() : ""; }, k = (f) => `${tagAus(f.datum)}|${txt(f.baustelle).toLowerCase()}|${wer(f)}`;
+  const da = new Set(fg.filter((f) => istObj(f) && wer(f) && !["Abgelehnt"].includes(txt(f.status))).map(k));
+  return fahrten.filter((f) => !(istObj(f) && wer(f) && da.has(k(f))));
+}
 const EPOCHE = "2020-01-01";
 const minuten = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(v)); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
 /** Les places de passagers d'un véhicule, conducteur non compris (fahrgemeinschaft/logic.js#sitzplaetze). */

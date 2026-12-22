@@ -10,7 +10,7 @@ import { heuteIso } from "../../../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { tagesberichtUebergabeAn } from "../../../../tagesbericht/schalter.js";
 import { ausStadt, passationLesen } from "./lesen.js";
-import { passationenBauen } from "./modell.js";
+import { fuerProfil, passationenBauen } from "./modell.js";
 import { malen, stellen, wegMalen } from "./stadt.js";
 import PassationFiche from "./Fiche.jsx";
 import Stockwerke from "./Stockwerke.jsx";
@@ -31,17 +31,19 @@ export function PassationInnen({ profil, ich }) {
   const m = useSyncExternalStore(abonnieren, () => Z.modell), q = useSyncExternalStore(abonnieren, () => (Z.app ? Z.app._q || null : null)), [anker, setAnker] = useState(null), [platz, setPlatz] = useState(null);
   // la passation se lit en premier : sous la barre « Zurück », avant la scène du bâtiment. La vue est redessinée à chaque relecture :
   // l'observateur remet la place derrière la barre ; sans barre, le bloc reste au pied (le registre des pieds).
+  // Audit 1222 : seule une Übergabe passe devant ; sans elle, les pièces du bâtiment d'abord et les étages (Dossiers, …) au pied.
+  const zuerst = !!m && fuerProfil(m, profil).length > 0;
   useEffect(() => {
-    const rumpf = anker && anker.closest(".pli-rumpf"); if (!rumpf) return undefined;
-    const el = document.createElement("div"); el.className = "vp-oben";
+    const rumpf = anker && anker.closest(".pli-rumpf"); if (!rumpf || !zuerst) { setPlatz(null); return undefined; }
+    const el = document.createElement("div"); el.className = "vpa-oben";
     const setzen = () => { const l = rumpf.querySelector(".pi-leiste"); if (l && l.nextSibling !== el) l.after(el); setPlatz(l ? el : null); };
     setzen(); const b = new MutationObserver(setzen); b.observe(rumpf, { childList: true, subtree: true });
     return () => { b.disconnect(); el.remove(); };
-  }, [anker]);
+  }, [anker, zuerst]);
   const w = useMemo(() => werkstatt(q, profil), [q, profil]);
   const fachLaden = useCallback(() => fachLesen(profil, { ich, heute: heuteIso(), q: Z.app && Z.app._q }), [profil, ich]);
   const inhalt = createElement(Stockwerke, { fachLaden, key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
-  return createElement("div", { className: "vp-innen", ref: setAnker }, platz ? createPortal(inhalt, platz) : inhalt);
+  return createElement("div", { className: "vpa-innen", ref: setAnker }, platz ? createPortal(inhalt, platz) : inhalt);
 }
 /** Les étages d'un bâtiment, sur ce que la ville a déjà lu : dossiers, barrières, preuves. */
 export function werkstatt(q, profil, heute = heuteIso()) {
@@ -64,7 +66,7 @@ function ficheMalen() {
   const seite = document.querySelector(".ps1215 .pl-seite"); if (!seite) return;
   if (!Z.platz || Z.platz.parentNode !== seite) {
     if (Z.wurzel) { const w = Z.wurzel; setTimeout(() => w.unmount(), 0); }
-    Z.platz = document.createElement("div"); Z.platz.className = "vp-platz"; seite.insertBefore(Z.platz, seite.querySelector(".pl-blatt"));
+    Z.platz = document.createElement("div"); Z.platz.className = "vpa-platz"; seite.insertBefore(Z.platz, seite.querySelector(".pl-blatt"));
     Z.wurzel = createRoot(Z.platz);
   }
   const m = /^prof\.(\w+)$/.exec(Z.wahl || "");
@@ -94,7 +96,7 @@ const spaeter = () => { clearTimeout(UHR); UHR = setTimeout(() => { neuLesen().c
 export function montieren(app, t) {
   if (!app || !document.querySelector(".ps1215 .pl.pl-in-app")) return false;
   Z.app = app;
-  if (!document.getElementById("vp1222-stil")) { const s = document.createElement("style"); s.id = "vp1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
+  if (!document.getElementById("vpa1222-stil")) { const s = document.createElement("style"); s.id = "vpa1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
   if (window.PL && window.PL.auf && Z.bus !== window.PL) { Z.bus = window.PL; window.PL.auf("blatt", (id) => { Z.wahl = id || null; if (Z.app) ficheMalen(); }); }
   rechnen();   // ce qui est déjà lu d'abord
   return neuLesen(t).then(() => true, () => false);

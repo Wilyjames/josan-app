@@ -13,10 +13,10 @@ const frist = (d) => (!d.frist ? "ohne Frist" : d.fristLage === "ueberfaellig" ?
 
 function Weg({ p }) {
   return (
-    <ol className="vp-weg" aria-label="Weg der Übergabe">
+    <ol className="vpa-weg" aria-label="Weg der Übergabe">
       {p.stationen.map((s, i) => (
         <li key={s.titel} data-stand={s.stand} data-nach={s.stand === "fertig" ? "" : undefined} style={{ "--vp": FARBE[s.stand] }}>
-          <Raum nr={i + 1} stand={s.stand} zahl={i === 2 ? p.offen : null} dossiers={i === 2 ? p.dossiers || [] : []} letzte={i === 4} /><b>{s.titel}</b><span>{s.text}</span><em className="vp-nur-leser">{WORT[s.stand]}</em>
+          <Raum nr={i + 1} stand={s.stand} zahl={i === 2 ? p.offen : null} dossiers={i === 2 ? p.dossiers || [] : []} letzte={i === 4} /><b>{s.titel}</b><span>{s.text}</span><em className="vpa-nur-leser">{WORT[s.stand]}</em>
         </li>
       ))}
     </ol>
@@ -24,9 +24,9 @@ function Weg({ p }) {
 }
 function Gruppe({ titel, leer, zeilen, wert }) {
   const [auf, setAuf] = useState(false);
-  if (zeilen == null) return <p className="vp-zeile"><b>{titel}</b> <span>{NG}</span></p>;
-  if (!zeilen.length) return <p className="vp-zeile"><b>{titel}</b> <span>{leer}</span></p>;
-  return <div className="vp-gruppe">
+  if (zeilen == null) return <p className="vpa-zeile"><b>{titel}</b> <span>{NG}</span></p>;
+  if (!zeilen.length) return <p className="vpa-zeile"><b>{titel}</b> <span>{leer}</span></p>;
+  return <div className="vpa-gruppe">
     <button type="button" aria-expanded={auf} onClick={() => setAuf(!auf)}><b>{titel}</b><span>{zeilen.length}</span></button>
     {auf ? <ul>{zeilen.map((z) => <li key={z.id}>{wert(z)}</li>)}</ul> : null}
   </div>;
@@ -35,22 +35,22 @@ function Gruppe({ titel, leer, zeilen, wert }) {
 function Passation({ p, name, springen }) {
   const zu = p.phase === "zurueck", an = p.an ? name(p.an) : p.an === null ? "niemand" : NG;
   return (
-    <article className="vp-karte" data-phase={p.phase} data-vp-karte={p.id}>
-      <header><h4>{name(p.von)} → {an}</h4><span className="vp-marke">{PHASE[p.phase]}</span></header>
-      <p className="vp-zeit">{p.beginnUnbekannt ? "Heute" : `Ab ${datumText(p.beginn)}`}, {bisText(p)}</p>
-      <div className="vp-haus"><Weg p={p} /></div>
-      {p.warnungen.map((w) => <p key={w} className="vp-warn" role="note">{w}</p>)}
-      <div className="vp-rueck"><h5>{zu ? "Zurück im Dienst: das ist der Stand" : p.phase === "geplant" ? "Das wird übergeben" : "Stand für die Rückkehr"}</h5><p>{rueckText(p)}</p>
+    <article className="vpa-karte" data-phase={p.phase} data-vp-karte={p.id}>
+      <header><h4>{name(p.von)} → {an}</h4><span className="vpa-marke">{PHASE[p.phase]}</span></header>
+      <p className="vpa-zeit">{p.beginnUnbekannt ? "Heute" : `Ab ${datumText(p.beginn)}`}, {bisText(p)}</p>
+      <div className="vpa-haus"><Weg p={p} /></div>
+      {p.warnungen.map((w) => <p key={w} className="vpa-warn" role="note">{w}</p>)}
+      <div className="vpa-rueck"><h5>{zu ? "Zurück im Dienst: das ist der Stand" : p.phase === "geplant" ? "Das wird übergeben" : "Stand für die Rückkehr"}</h5><p>{rueckText(p)}</p>
         {p.lohn ? null : <>
           <Gruppe titel="Noch offen" leer="nichts offen" zeilen={p.dossiers} wert={(d) => <><b>{d.name}</b> <span>Schritt {d.nr} von {d.von}: {d.schritt}</span> <span data-eng={d.fristLage === "ueberfaellig" ? "" : undefined}>{frist(d)}</span></>} />
           {p.phase === "geplant" ? null : <>
             <Gruppe titel="In dieser Zeit erledigt" leer="noch nichts" zeilen={p.erledigt} wert={(d) => <><b>{d.name}</b> <span>{d.schritt}</span></>} />
             <Gruppe titel="In dieser Zeit entschieden" leer="noch nichts" zeilen={p.entschieden && p.entschieden.map((d) => ({ ...d, id: d.dossierId }))} wert={(d) => <span>{d.text}</span>} />
           </>}
-          {p.ausgeschlossen.map((g) => <p key={g} className="vp-leise">Bleibt außen: {g}.</p>)}
+          {p.ausgeschlossen.map((g) => <p key={g} className="vpa-leise">Bleibt außen: {g}.</p>)}
         </>}
       </div>
-      {p.an ? <p className="vp-knoepfe"><button type="button" onClick={() => springen(`prof.${p.an}`)}>Zur Vertretung</button><button type="button" onClick={() => springen(`prof.${p.von}`)}>Zum Profil</button></p> : null}
+      {p.an ? <p className="vpa-knoepfe"><button type="button" onClick={() => springen(`prof.${p.an}`)}>Zur Vertretung</button><button type="button" onClick={() => springen(`prof.${p.von}`)}>Zum Profil</button></p> : null}
     </article>
   );
 }
@@ -61,11 +61,11 @@ export default function PassationFiche({ m, profil, ich, name, springen, notizAn
   const l = fuerProfil(m, profil), meine = ich === profil && notizAn;
   if (!l.length && !meine) return null;
   return (
-    <section className={innen ? "vp-etage" : "vp"} aria-label="Übergabe und Rückkehr" data-vp-fiche={profil}>
+    <section className={innen ? "vpa-etage" : "vpa"} aria-label="Übergabe und Rückkehr" data-vp-fiche={profil}>
       <h3>Übergabe und Rückkehr</h3>
-      {l.length ? l.map((p) => <Passation key={p.id} p={p} name={name} springen={springen} />) : <p className="vp-leise">Keine Abwesenheit in den nächsten vier Wochen.</p>}
-      {meine ? <div className="vp-notiz" onBlur={notizNeu} onClick={notizNeu}><Suspense fallback={null}><Notiz /></Suspense></div> : null}
-      {m.ungelesen.length ? <p className="vp-leise">Nicht gelesen: {m.ungelesen.join(", ")}.</p> : null}
+      {l.length ? l.map((p) => <Passation key={p.id} p={p} name={name} springen={springen} />) : <p className="vpa-leise">Keine Abwesenheit in den nächsten vier Wochen.</p>}
+      {meine ? <div className="vpa-notiz" onBlur={notizNeu} onClick={notizNeu}><Suspense fallback={null}><Notiz /></Suspense></div> : null}
+      {m.ungelesen.length ? <p className="vpa-leise">Nicht gelesen: {m.ungelesen.join(", ")}.</p> : null}
     </section>
   );
 }

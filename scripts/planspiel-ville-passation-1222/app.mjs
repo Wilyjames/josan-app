@@ -11,23 +11,23 @@ try {
   await Promise.all([["chefin", 1440], ["chefin", 390], ["material", 1440]].map(async ([drole, breite]) => {
     const s = await bank.sitzung({ drole, breite, skala: 2 }), p = s.page, wo = `${drole} ${breite}`;
     if (s.griff) { ok(`${wo} : ville`, false, s.griff); await s.zu(); return; }
-    await p.waitForSelector(".vp-ebene .vp-lien", { timeout: 20000 }).catch(() => {});
-    const schild = await p.evaluate(() => [...document.querySelectorAll(".vp-lien")].map((g) => g.getAttribute("aria-label")));
+    await p.waitForSelector(".vpa-ebene .vpa-lien", { timeout: 20000 }).catch(() => {});
+    const schild = await p.evaluate(() => [...document.querySelectorAll(".vpa-lien")].map((g) => g.getAttribute("aria-label")));
     ok(`${wo} : lien de passation sur la ville`, schild.length > 0, schild.join(" | "));
     await s.bild(`${aus}/stadt-${drole}-${breite}.png`);
     // le lien lui-même : sa fiche à droite
-    await p.locator(".vp-lien .vp-schild").first().click(); await p.waitForTimeout(500);
-    ok(`${wo} : vrai clic sur l'écriteau, le bâtiment s'ouvre sur la passation`, await p.waitForSelector(".pli .vp-oben .vp-karte", { timeout: 8000 }).then(() => true, () => false));
+    await p.locator(".vpa-lien .vpa-schild").first().click(); await p.waitForTimeout(500);
+    ok(`${wo} : vrai clic sur l'écriteau, le bâtiment s'ouvre sur la passation`, await p.waitForSelector(".pli .vpa-oben .vpa-karte", { timeout: 8000 }).then(() => true, () => false));
     await s.bild(`${aus}/innen-${drole}-${breite}.png`);
     await p.locator(".pi-leiste .pi-knopf").first().click(); await p.waitForTimeout(500);
     // la fiche à droite (chemins sans intérieur : recherche, questions)
     await p.evaluate(() => window.PL_SEITE.oeffne("prof.fuhrpark", "was")); await p.waitForTimeout(400);
-    ok(`${wo} : la fiche à droite`, /Übergabe und Rückkehr/.test(await s.text(".pl-seite .vp"))); await s.bild(`${aus}/fiche-${drole}-${breite}.png`);
+    ok(`${wo} : la fiche à droite`, /Übergabe und Rückkehr/.test(await s.text(".pl-seite .vpa"))); await s.bild(`${aus}/fiche-${drole}-${breite}.png`);
     await p.evaluate(() => window.PL.blatt.schliessen()); await p.waitForTimeout(300);
-    const r = await s.klick("prof.fuhrpark"); await p.waitForSelector(".pli .vp-oben .vp", { timeout: 8000 }).catch(() => {});
-    const t = await s.text(".pli .vp-oben"); ok(`${wo} : vrai clic sur Fuhrpark, son intérieur montre la passation`, r === true && /Übergabe und Rückkehr/.test(t) && /Materialwirtschaft/.test(t), `${r} · ${t.replace(/\s+/g, " ").slice(0, 700)}`);
-    const g = p.locator(".pli .vp-oben .vp-gruppe>button").first(); if (await g.count()) { await g.click(); await p.waitForTimeout(200); await p.locator(".pli .vp-oben").scrollIntoViewIfNeeded(); await p.locator(".pli .vp-oben").screenshot({ path: `${aus}/haus-${drole}-${breite}.png` }); }
-    const quer = await p.evaluate(() => { const e = document.querySelector(".pli .vp-oben"); return e ? e.scrollWidth - e.clientWidth : null; });
+    const r = await s.klick("prof.fuhrpark"); await p.waitForSelector(".pli .vpa-oben .vpa", { timeout: 8000 }).catch(() => {});
+    const t = await s.text(".pli .vpa-oben"); ok(`${wo} : vrai clic sur Fuhrpark, son intérieur montre la passation`, r === true && /Übergabe und Rückkehr/.test(t) && /Materialwirtschaft/.test(t), `${r} · ${t.replace(/\s+/g, " ").slice(0, 700)}`);
+    const g = p.locator(".pli .vpa-oben .vpa-gruppe>button").first(); if (await g.count()) { await g.click(); await p.waitForTimeout(200); await p.locator(".pli .vpa-oben").scrollIntoViewIfNeeded(); await p.locator(".pli .vpa-oben").screenshot({ path: `${aus}/haus-${drole}-${breite}.png` }); }
+    const quer = await p.evaluate(() => { const e = document.querySelector(".pli .vpa-oben"); return e ? e.scrollWidth - e.clientWidth : null; });
     ok(`${wo} : rien ne dépasse en largeur`, quer != null && quer <= 1, String(quer));
     ok(`${wo} : aucune écriture`, !s.schreiben.some((x) => /uebergabe|rueckgabe|entscheid/.test(x.pfad)));
     const pf = s.konsole.filter((x) => /pageerror|vp-|passation/i.test(x)); ok(`${wo} : console`, !pf.length, pf.join(" | "));
@@ -35,7 +35,7 @@ try {
   }));
   await bank.kartePosen([], [KEY]);
   const s = await bank.sitzung({ drole: "chefin", breite: 1440 }); await s.klick("prof.fuhrpark");
-  ok("clé AUS : rien du paquet", (await s.page.locator(".vp-ebene,.vp-platz,.vp-oben,#vp1222-stil").count()) === 0);
+  ok("clé AUS : rien du paquet", (await s.page.locator(".vpa-ebene,.vpa-platz,.vpa-oben,#vp1222-stil").count()) === 0);
   await s.zu();
 } finally { await bank.zu(); }
 console.log(fehler.length ? `${fehler.length} ROT` : "TOUT OK"); process.exit(fehler.length ? 1 : 0);
