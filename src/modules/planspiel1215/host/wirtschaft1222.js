@@ -17,12 +17,12 @@ export const wirtschaftAn = (an = schalterAn) => { try { return an(WIRTSCHAFT_SC
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
 /** Le lieu d'un élément de la ville : { ort: "finanzen" | "projekte" | "baustelle", id } ; null = pas un lieu de la Wirtschaft.
- *  Finanzen et Projekte : la table unique des intérieurs (zuordnung.gen.json), les bâtiments seulement (pas les Abläufe). */
+ *  Finanzen et Projekte : la table unique des intérieurs (zuordnung.gen.json), les bâtiments seulement (ni les Abläufe, ni les repères de mesure posés dessus). */
 export function wirtschaftOrt(id) {
   const s = txt(id);
   if (/^bau\./.test(s)) return s === "bau.ohne-name" ? null : { ort: "baustelle", id: s };
-  if (!s || /^(abl|kette|dossier|hand|as)\./.test(s)) return null;
-  let e = null; try { e = innenEintrag(s, undefined, () => false); } catch { e = null; }
+  if (!s || /^(abl|kette|dossier|hand|as|beobachter|frische|soll|totzeit|verh|stoer|weiche|ev)\./.test(s)) return null;
+  let e; try { e = innenEintrag(s, undefined, () => false); } catch { e = null; }
   return e && e.art === "innen" && (e.domaene === "finanzen" || e.domaene === "projekte") ? { ort: e.domaene, id: s } : null;
 }
 
@@ -40,18 +40,19 @@ const LADEN = () => Promise.all([import("react"), import("react-dom/client"), im
 export function wirtschaftAnlegen(app, { an = wirtschaftAn, laden = LADEN } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "wirtschaft")) return app;
   if (!an()) return app;
-  const wurzeln = new Map();
-  const aufraeumen = () => { for (const [el, w] of wurzeln) if (!el.isConnected) { wurzeln.delete(el); try { w.unmount(); } catch { /* déjà démontée */ } } };
+  const kasten = new Map();   // lieu → { div, w } : la fiche redessinée (relecture de la ville) reprend le même bloc, la saisie d'une simulation reste
   Object.defineProperty(app, "wirtschaft", { enumerable: false, configurable: true, value: Object.freeze({
     ort: wirtschaftOrt,
-    /** Monte le bloc dans l'emplacement que la fiche a posé ; un emplacement quitté est démonté au montage suivant. */
+    /** Monte le bloc dans l'emplacement que la fiche a posé ; un lieu quitté est démonté au montage suivant. */
     async montieren(el, id) {
-      const ort = wirtschaftOrt(id); if (!el || !ort || wurzeln.has(el)) return false;
-      let L = null; try { L = await laden(); } catch { return false; }
-      aufraeumen();
-      if (!el.isConnected || wurzeln.has(el)) return false;
-      const w = L.createRoot(el); wurzeln.set(el, w);
-      w.render(L.createElement(L.Ansicht, wirtschaftProps(app, ort)));
+      const ort = wirtschaftOrt(id); if (!el || !ort || el.firstChild) return false;
+      let L; try { L = await laden(); } catch { return false; }
+      if (!el.isConnected || el.firstChild) return false;
+      let k = kasten.get(ort.id);
+      if (!k) { const div = el.ownerDocument.createElement("div"); k = { div, w: L.createRoot(div) }; kasten.set(ort.id, k); }
+      el.appendChild(k.div);
+      for (const [i, x] of kasten) if (!x.div.isConnected) { kasten.delete(i); x.w.unmount(); }
+      k.w.render(L.createElement(L.Ansicht, wirtschaftProps(app, ort)));
       return true;
     },
   }) });

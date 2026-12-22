@@ -8,7 +8,7 @@ const reg = (...rows) => ({ rechnreg: { stand: "", rows }, ergebnisse: [], wirts
 const PJ = (id, vertrag = {}, mehr = {}) => ({ id, titel: `Projekt ${id}`, baustellen: ["Probebaustelle Nord"], bis: "2027-03-01", jahr: "2026", geteilt: false, gebucht: true, kosten: 700, erloes: 900, gewinn: 200, erloesFehlt: false, kostenFehlen: false, urteil: "kein_defizit",
   nachtragOffen: { anzahl: 0, betrag: null }, vertrag: { lv: 1000, gesamt: 1000, verbraucht: 400, quote: 0.4, stufe: "ok", stundenIst: 40, stundenSoll: 100, zeit: 0.5, ...vertrag }, ...mehr });
 describe("Jumeau économique (M.7) : prévu contre réel, par projet", () => {
-  const w = [PJ("1"), PJ("2", { quote: 1.2, verbraucht: 1200, stufe: "ueber", stundenIst: 130 }), PJ("3", { quote: 1.1, verbraucht: 1100, stufe: "ueber" }, { nachtragOffen: { anzahl: 1, betrag: 300 } }), PJ("4", { quote: 0.8, stufe: "warnung" }), PJ("5", {}, { urteil: "defizit", gewinn: -50 }),
+  const w = [PJ("1"), PJ("2", { quote: 1.2, verbraucht: 1200, stufe: "ueber", stundenIst: 130, prognose: 260 }), PJ("3", { quote: 1.1, verbraucht: 1100, stufe: "ueber" }, { nachtragOffen: { anzahl: 1, betrag: 300 } }), PJ("4", { quote: 0.8, stufe: "warnung", stundenIst: 80, prognose: 160, prognoseUeber: true }), PJ("5", {}, { urteil: "defizit", gewinn: -50 }),
     PJ("6", { gesamt: 0, quote: null, stufe: "offen", lv: null, zeit: null }, { geteilt: true, kosten: null, erloes: null, gewinn: null, urteil: "unbekannt" })];
   const e = { rechnreg: { rows: [] }, ergebnisse: [], wirtschaft: w };
   it("chaque projet dans une pièce, l'écart et ce qu'une décision change", () => {
@@ -17,13 +17,14 @@ describe("Jumeau économique (M.7) : prévu contre réel, par projet", () => {
     expect(von(m, "projekt:2").tuer).toEqual({ nach: "ohne_rechnung", name: "Tür zu Rechnungsbüro", grund: "120 % des Vertrags verbraucht · kein Nachtrag gestellt" });
     expect(bed(von(m, "projekt:2"))).toMatchObject({ rahmen: "blockiert", stunden: "offen", tempo: "offen" });
     expect(von(m, "projekt:3").fuenf.fehlt).toBe("Genehmigung des Nachtrags: der Vertrag wächst dann um 300,00 €");
-    expect(von(m, "projekt:4").grund).toBe("80 % des Vertrags verbraucht · erst 50 % der Zeit vorbei");
+    expect(von(m, "projekt:4").grund).toBe("80 % des Vertrags verbraucht · voraussichtlich 160 Std. statt 100 Std.");
     expect(von(m, "projekt:5").grund).toMatch(/^Defizit bestätigt: −50,00 €/);
-    expect(von(m, "projekt:1").fuenf).toMatchObject({ geplant: "Leistungsverzeichnis 1.000,00 € · Vertrag 1.000,00 € · 100 Std. geplant", getan: "Verbraucht 400,00 € · 40 Std. geleistet · Kosten 2026 700,00 € · Erlös 2026 900,00 €" });
+    expect(von(m, "projekt:1").fuenf).toMatchObject({ geplant: "Leistungsverzeichnis 1.000,00 € · Vertrag 1.000,00 € · 100 Std. geplant", getan: "Verbraucht 400,00 € · 40 Std. geleistet · Kosten 700,00 € (2026) · Erlös 900,00 € (2026)" });
     expect(von(m, "projekt:6").grund).toMatch(/Kosten nicht zuzuordnen/);
   });
-  it("montants : la Geschäftsführung seule", () => {
-    for (const profil of ["master", "statistiker", "projektmanager", "teamleiter"]) expect(JSON.stringify(vertrag(modell(ein(e, { profil }))).objekte), profil).not.toContain("€");
+  it("montants : la règle de l'app (betraegeFuer) — Geschäftsführung et Admin", () => {
+    expect(JSON.stringify(modell(ein(e, { profil: "master" })).objekte)).toContain("€");
+    for (const profil of ["statistiker", "projektmanager", "teamleiter"]) expect(JSON.stringify(vertrag(modell(ein(e, { profil }))).objekte), profil).not.toContain("€");
   });
 });
 

@@ -2,6 +2,7 @@
 // Placement : le chemin du geld — d'abord les Baustellen qui perdent, puis de la prestation non facturée à l'argent reçu.
 // Les montants sont ceux du Rechnungsausgang et de l'écran « Kosten & Erlöse » ; ce que l'écran ne sait pas calculer reste « unbekannt ».
 // La paie n'est jamais nommée : un coût qui manque s'appelle « Kosten unvollständig ».
+import { betragFuer } from "../../../../host/wirtschaftGeld1222.js";
 import { txt, liste, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
@@ -64,26 +65,25 @@ export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   });
 }
 
-/** Les montants du jumeau économique : la Geschäftsführung seule. Les autres lisent l'état, les heures et les parts. */
-const GELD_PROFIL = "chefin";
+/** Les montants du jumeau économique : la règle de l'app (betraegeFuer). Les autres profils lisent l'état, les heures et les parts. */
 const prozent = (q) => (typeof q === "number" ? `${Math.round(q * 100)} %` : null);
 
 /** M.7 — un projet : contrat contre consommé, temps contre consommé, coûts contre recettes, et ce qu'une décision change. */
 export function wirtschaftObjekt(k, p) {
-  const v = p.vertrag || {}, geld = k.profil === GELD_PROFIL, e = (x) => (geld ? euro(x) : null), minus = p.urteil === "defizit" || p.urteil === "defizit_vermutet", ueber = v.stufe === "ueber", nt = p.nachtragOffen;
-  const n = nt ? nt.anzahl : 0, vor = typeof v.quote === "number" && typeof v.zeit === "number" && v.quote > v.zeit + 0.1 && v.quote < 1, ohneWert = v.gesamt === 0;
+  const v = p.vertrag || {}, e = (x) => euro(betragFuer(x, k.profil)), minus = p.urteil === "defizit" || p.urteil === "defizit_vermutet", ueber = v.stufe === "ueber", nt = p.nachtragOffen;
+  const n = nt ? nt.anzahl : 0, vor = v.prognoseUeber === true /* la prévision d'heures de l'écran Projekte (projektPremium.js#stundenStand) */, ohneWert = v.gesamt === 0;
   const zustand = p.urteil === "defizit" || (ueber && !n) ? "blockiert" : minus || ueber || vor || p.erloesFehlt || p.kostenFehlen || ohneWert || p.geteilt ? "offen" : p.urteil === "kein_defizit" && v.quote != null ? "ok" : "ohne";
   return objekt({
     id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt", stufe: minus ? "defizit" : "vertrag", zustand,
     grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn)].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
-      vor && `erst ${prozent(v.zeit)} der Zeit vorbei`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && "Kosten unvollständig"],
+      vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && "Kosten unvollständig"],
     verantwortlich: zustand === "ok" ? null : minus ? "Geschäftsführung" : "Projektleitung", frist: isoTag(p.bis) || null, stunden: typeof v.stundenIst === "number" ? v.stundenIst : null, links: liste(p.baustellen).map((b) => k.bau(b)),
-    bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Verbrauch passt zur Zeit", v.quote == null || v.zeit == null ? null : !(vor || ueber)),
+    bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Voraussichtliche Stunden im Rahmen", v.prognose == null ? null : !(v.prognose > v.stundenSoll)),
       bedingung("stunden", "Stunden im geplanten Rahmen", v.stundenSoll > 0 && v.stundenIst != null ? v.stundenIst <= v.stundenSoll : null), bedingung("rechnung", "Rechnung vorhanden", p.gebucht ? !p.erloesFehlt : null), bedingung("kosten", "Kosten vollständig", p.gebucht ? !p.kostenFehlen && !p.geteilt : null),
       bedingung("ergebnis", "Ergebnis nicht im Minus", p.urteil === "kein_defizit" ? true : p.urteil === "defizit" ? "blockiert" : minus ? false : null)],
     fuenf: { geplant: [e(v.lv) && `Leistungsverzeichnis ${e(v.lv)}`, v.gesamt > 0 && e(v.gesamt) && `Vertrag ${e(v.gesamt)}`, v.stundenSoll > 0 && `${stundenText(v.stundenSoll)} geplant`],
-      getan: [e(v.verbraucht) && `Verbraucht ${e(v.verbraucht)}`, typeof v.stundenIst === "number" && `${stundenText(v.stundenIst)} geleistet`, e(p.kosten) && `Kosten ${p.jahr} ${e(p.kosten)}`, e(p.erloes) && `Erlös ${p.jahr} ${e(p.erloes)}`],
-      beweise: p.gebucht ? `Wochenplan, Rechnungen und Kosten ${p.jahr}` : typeof v.stundenIst === "number" ? "Wochenplan" : null,
+      getan: [e(v.verbraucht) && `Verbraucht ${e(v.verbraucht)}`, typeof v.stundenIst === "number" && `${stundenText(v.stundenIst)} geleistet`, e(p.kosten) && `Kosten ${e(p.kosten)}${p.jahr ? ` (${p.jahr})` : ""}`, e(p.erloes) && `Erlös ${e(p.erloes)}${p.jahr ? ` (${p.jahr})` : ""}`],
+      beweise: p.gebucht ? ["Wochenplan, Rechnungen und Kosten", p.jahr].filter(Boolean).join(" ") : typeof v.stundenIst === "number" ? "Wochenplan" : null,
       fehlt: [ueber && !n && "Nachtrag", n > 0 && (e(nt.betrag) ? `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}: der Vertrag wächst dann um ${e(nt.betrag)}` : `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}`), ohneWert && "Vertragswert", p.erloesFehlt && "Rechnung", p.kostenFehlen && "vollständige Kosten"].filter(Boolean) },
     gesten: [minus && k.geste("defizit", "Defizit ansehen und entscheiden", "defizit"), ueber && !n && k.geste("nachtrag", "Nachtrag erfassen", "projekte", { bereich: "nachtrag" }), n > 0 && k.geste("entscheiden", "Nachtrag entscheiden", "projekte", { bereich: "nachtrag_entscheiden" }),
       p.erloesFehlt && k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), zustand !== "ok" && k.geste("projekt", "Projekt öffnen", "projekte")],

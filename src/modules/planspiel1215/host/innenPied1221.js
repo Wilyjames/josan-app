@@ -19,9 +19,9 @@ export const PIEDS = Object.freeze(Object.keys(MODULE).sort().map((k) => MODULE[
 export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
   const alle = [];
   for (const p of pieds) {
-    let props = null; try { props = p.passt(id); } catch { props = null; }
+    let props; try { props = p.passt(id); } catch { props = null; }
     if (!props || typeof props !== "object") continue;
-    let ok = false; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
+    let ok; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
     if (ok) alle.push({ pied: p, props });
   }
   return alle.length > 1 ? piedsZusammen(alle) : alle[0] || null;

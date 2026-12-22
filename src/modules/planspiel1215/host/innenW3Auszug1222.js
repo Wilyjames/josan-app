@@ -84,23 +84,13 @@ export function ergebnisseAuszug(rent, rechnungen, { stufen, luecken, vollstaend
       urteil: u.urteil === "unbekannt" ? "unbekannt" : !minus ? (kostenFehlen ? "unbekannt" : "kein_defizit") : u.darfDefizitHeissen && !kostenFehlen ? "defizit" : "defizit_vermutet" };
   });
 }
-/**
- * M.7 — le jumeau économique, par projet : le contrat (LV ou budget), ce qui en est consommé, les coûts et recettes de l'année de SES
- * Baustellen, le Nachtrag en route. `zahlen(p)` = les chiffres de l'écran Projekte ; `jahr` = ergebnisseAuszug de l'année.
- * Une Baustelle que plusieurs projets se partagent n'est attribuée à aucun : ses coûts restent « nicht zuzuordnen », jamais partagés au jugé.
- */
-export function wirtschaftAuszug(projekte, nachtraege, jahr, { zahlen, jahrText }) {
-  if (!Array.isArray(projekte)) return null;
-  const klein = (v) => txt(v).toLowerCase(), je = new Map(), zeilen = new Map((jahr || []).map((z) => [klein(z.baustelle), z])), rund = (n) => Math.round(n * 100) / 100;
-  for (const p of projekte) for (const b of new Set(p.baustellen.map(klein))) je.set(b, (je.get(b) || 0) + 1);
-  return projekte.map((p) => {
-    const z = zahlen(p.id), bs = [...new Set(p.baustellen.map(klein))], geteilt = bs.some((b) => je.get(b) > 1), Z = bs.map((b) => zeilen.get(b)).filter(Boolean);
-    const summe = (f) => (geteilt || !Z.length || Z.some((x) => x[f] == null) ? null : rund(Z.reduce((s, x) => s + x[f], 0)));
-    const gewinn = summe("gewinn"), kostenFehlen = Z.some((x) => x.kostenFehlen), offen = nachtraege ? nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "pruefung", "eingereicht"].includes(n.status)) : null;
-    return { id: p.id, titel: p.titel, baustellen: p.baustellen, von: p.von, bis: p.bis, jahr: jahrText, vertrag: z, geteilt, gebucht: jahr ? Z.length > 0 : null, kosten: summe("kosten"), erloes: summe("erloes"), gewinn, erloesFehlt: Z.some((x) => x.erloesFehlt), kostenFehlen,
-      nachtragOffen: offen ? { anzahl: offen.length, betrag: offen.length && offen.every((n) => n.betrag > 0) ? rund(offen.reduce((s, n) => s + n.betrag, 0)) : null } : null,
-      urteil: gewinn == null ? "unbekannt" : gewinn < 0 ? (Z.every((x) => x.sicher) ? "defizit" : "defizit_vermutet") : kostenFehlen ? "unbekannt" : "kein_defizit" };
-  });
+/** M.7 — le jumeau économique, par projet : les cartes de wirtschaftModell1222.js (aucun calcul ici), sous la forme que lit le domaine. */
+export function wirtschaftAuszug(bild) {
+  if (!istObj(bild) || !Array.isArray(bild.projekte)) return null;
+  const U = { defizit_bestaetigt: "defizit", defizit_vermutet: "defizit_vermutet", kein_defizit: "kein_defizit" }, J = bild.jahre || [], jahr = J.length > 1 ? `${J[0]} bis ${J[J.length - 1]}` : J[0] || null;
+  return bild.projekte.filter((k) => txt(k.projektId)).map((k) => ({ id: txt(k.projektId), titel: k.titel, baustellen: k.projektBaustellen, von: tag(k.zeitraum && k.zeitraum.von), bis: tag(k.zeitraum && k.zeitraum.bis), jahr, vertrag: k.vertrag, geteilt: k.geteilt.length > 0,
+    gebucht: J.length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && k.kosten.betrag == null,
+    nachtragOffen: k.nachtraege ? { anzahl: k.nachtraege.nOffen, betrag: k.nachtraege.offen > 0 ? k.nachtraege.offen : null } : null, urteil: (k.urteil && U[k.urteil.urteil]) || "unbekannt" }));
 }
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
 export function kostenOffenAuszug(roh) {

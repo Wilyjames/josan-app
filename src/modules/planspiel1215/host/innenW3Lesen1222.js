@@ -38,7 +38,6 @@ async function schluessel(k, leer = null) {
   return (aus.gefallen && v == null) || !S.frischGelesen(k) || F.leseFehlerFuer(k) ? null : v ?? leer;
 }
 const monatVon = (tag) => ({ art: "monat", von: `${tag.slice(0, 7)}-01`, bis: `${tag.slice(0, 7)}-${String(new Date(Date.UTC(+tag.slice(0, 4), +tag.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` });
-const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `${tag.slice(0, 4)}-12-31` });
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 /** Les lectures réelles (celles des écrans). Injectables, une à une, pour les bancs. */
@@ -55,7 +54,7 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
-  lvDaten: () => import("../../projekte/projektPremium.js").then((m) => m.lvDatenLaden()),
+  wirtschaft: (o) => import("./wirtschaftLesen1222.js").then((m) => m.wirtschaftGemerkt(o)).then((r) => r.bild),
   abweichungen: async (profil) => {
     const [N, R, V, F] = await Promise.all([import("../../../lib/audit/nichtkonformitaeten.js"), import("../../../lib/roles.js"), import("../../../lib/verlauf.js"), import("../../../lib/leseFehler.js")]);
     const alle = await N.nichtkonformitaetenRepository.liste();
@@ -105,22 +104,8 @@ const LADEN = {
   async ergebnisse(c) {
     return ergebnisse(await c.statistik(), `${MONATE[+c.tag.slice(5, 7) - 1]} ${c.tag.slice(0, 4)}`);
   },
-  // M.7 : par projet. L'année n'est lue que si le profil a l'écran des coûts ; les montants ne sortent que pour la Geschäftsführung (modèle)
-  async wirtschaft(c) {
-    const w = await c.projekte();
-    if (!w) return null;
-    const geld = darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse), [J, P, X, lv] = await Promise.all([geld ? c.jahr().then((s) => ergebnisse(s, c.tag.slice(0, 4))).catch(() => null) : null,
-      import("../../projekte/logic.js"), import("../../projekte/projektPremium.js"), c.L.lvDaten().catch(() => null)]);
-    const roh = new Map((w.projekte || []).filter(Boolean).map((p) => [A.txt(p.id), p]));
-    const zahlen = (id) => dSicher(() => {
-      const p = roh.get(id), eigene = (w.nachtraege || []).filter((n) => n && n.projektId === p.id), ist = P.projektIst({ weeks: w.weeks || [], projekt: p, katalogKunde: (w.kataloge || {})[p.kunde] || {}, heute: c.tag });
-      const v = X.premiumAn() && lv ? X.pjpZahlen({ p, ist, nachtraege: eigene, lvDaten: lv, heute: c.tag }) : null, s = v ? v.stand : P.budgetStand(p, ist, eigene), L = X.lvAuftragswert(p);
-      const verbraucht = v ? v.abgerufen.wert : s.verbraucht;
-      return { lv: L && L.summe != null ? L.summe : null, gesamt: s.gesamt, verbraucht: s.stufe === "ohne_preis" ? null : verbraucht, quote: s.gesamt > 0 && s.stufe !== "ohne_preis" ? verbraucht / s.gesamt : null, stufe: s.stufe,
-        stundenIst: ist.gesamtStunden, stundenSoll: X.sollStundenVon(p), zeit: X.zeitAnteil(p.zeitraum || null, c.tag) };
-    });
-    return A.wirtschaftAuszug(A.projekteAuszug(w.projekte, () => null), A.nachtraegeAuszug(w.nachtraege, null), J, { zahlen, jahrText: c.tag.slice(0, 4) });
-  },
+  // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
+  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
   kostenOffen: async (c) => { const w = await c.statistik(); return w ? A.kostenOffenAuszug(w.kostenListe) : null; },
   befunde: async (c) => A.befundeAuszug(await c.L.schluessel("state:statistik_befunde", { befunde: [] })),
   async post(c) {
@@ -176,7 +161,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { quellen, rechte, profil, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), jahr: einmal("jahr", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { quellen, rechte, profil, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {
