@@ -14,7 +14,7 @@
 //  Données réelles seulement (concept:v2_echte_daten_1217 AN) ; sinon « nicht gelesen ». Aucun nom, aucun montant, aucun
 //  identifiant, aucune donnée de paie. Rien n'est écrit.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { ohneQuelle } from "../../../lib/keineQuelle1221.js";   // fix:keine_quelle_1221 (AUS : le texte tel quel)
 
 export const FICHE_VERTRAG_SCHALTER = "planspiel:fiche_vertrag_1221";
 const ECHTE_DATEN = "concept:v2_echte_daten_1217", VERTRAG_ALLE = "concept:v2_vertrag_alle_1220", TEIL = "concept:v2_teil_neuberechnung_1220";
@@ -90,7 +90,7 @@ const jetztMs = () => (typeof performance !== "undefined" && performance.now ? p
  */
 export async function ficheVertragLesen({ heute = "", an = schalterAn, laden: laden0 = null, uhr = jetztMs } = {}) {
   const laden = laden0 || (ecransV2An(an) ? LADEN_V2 : LADEN);
-  const leer = (z = NG) => ({ vertrag: z, prioritaet: PRIORITAET_TEXT, zeit: "nicht gemessen", teil: sicher(an, TEIL) ? NG : AUS_TEXT });
+  const leer = (z = NG) => ({ vertrag: z, prioritaet: ohneQuelle(PRIORITAET_TEXT), zeit: "nicht gemessen", teil: sicher(an, TEIL) ? NG : AUS_TEXT });
   if (!sicher(an, ECHTE_DATEN)) return leer();
   const M = await Promise.resolve().then(laden).catch(() => null);
   if (!M) return leer();
@@ -103,7 +103,7 @@ export async function ficheVertragLesen({ heute = "", an = schalterAn, laden: la
   if (sicher(an, VERTRAG_ALLE)) { if (typeof M.lageVertragAlle !== "function") vertrag = NICHT_VERFUEGBAR; else { try { vertrag = vertragText(M.lageVertragAlle(l, {})); } catch { vertrag = NG; } } }
   let teil = AUS_TEXT;
   if (sicher(an, TEIL)) { if (typeof M.teilStand !== "function") teil = NICHT_VERFUEGBAR; else if (zw) teil = "nichts, Ergebnis aus dem Zwischenspeicher"; else { try { teil = teilText(M.teilStand()) || NG; } catch { teil = NG; } } }
-  return { vertrag, prioritaet: PRIORITAET_TEXT, zeit: zeitText(ms, { zwischenspeicher: zw }), teil };
+  return { vertrag, prioritaet: ohneQuelle(PRIORITAET_TEXT), zeit: zeitText(ms, { zwischenspeicher: zw }), teil };
 }
 
 /** L'enveloppe du lecteur de fiches : sous « Stand » (« Was ist das? »), les lignes de `w`. Sans `w` : le lecteur tel quel. */

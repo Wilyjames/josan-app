@@ -9,7 +9,7 @@
 //   · ablehnen : le nouveau chantier est refusé → seules ses dépendances provisoires tombent ; dépenses déjà engagées signalées.
 //  PUR : kern + modell.
 // ============================================================
-import { liste, unbrauchbar, verfuegbarFuer, preisVon } from "./modell.js"; import { euroSatz } from "../../../lib/format.js";
+import { liste, unbrauchbar, verfuegbarFuer, preisVon } from "./modell.js"; import { ersatzEchtAn, istEchtePerson, tauglich } from "./ersatzEcht.js"; import { euroSatz } from "../../../lib/format.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -20,7 +20,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 export function vorAnwendungPruefen(vorschau = {}, welt = {}, { ohne = [] } = {}) {
   const weg = unbrauchbar(welt.ressourcen, ohne);
   const byId = new Map(liste(welt.ressourcen).map((r) => [r.id, r]));
-  const fehlt = liste(vorschau.zuteilungen).filter((z) => weg.has(z.ressourceId) || !byId.has(z.ressourceId) || !verfuegbarFuer(byId.get(z.ressourceId), z.segment));
+  const fehlt = liste(vorschau.zuteilungen).filter((z) => weg.has(z.ressourceId) || !byId.has(z.ressourceId) || !(ersatzEchtAn() && istEchtePerson(byId.get(z.ressourceId)) ? tauglich(byId.get(z.ressourceId), z) : verfuegbarFuer(byId.get(z.ressourceId), z.segment)));
   const kaputtE = new Set(fehlt.map((z) => z.engagementId));
   const ungueltig = new Set();
   for (const a of liste(vorschau.aktionen)) if (kaputtE.has(a.engagementId) || (a.ressourceId && fehlt.some((z) => z.ressourceId === a.ressourceId))) ungueltig.add(a.id);

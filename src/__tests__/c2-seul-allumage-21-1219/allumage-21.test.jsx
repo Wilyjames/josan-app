@@ -336,6 +336,3 @@ describe("⑥ concept:v2_ecran_szenarien_1218 AN sur données réelles : l'écra
   });
 });
 
-describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});

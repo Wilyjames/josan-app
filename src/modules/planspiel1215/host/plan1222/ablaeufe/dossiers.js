@@ -7,7 +7,7 @@
 //   wartet_mensch la Weitergabe, un Ja ou une correction manque       wartet_fakt    l'étape ne se ferme que sur un fait, pas encore là
 //  Rouge l'emporte sur orange ; un point peut avoir deux motifs (en retard ET attend un fait), le premier est le principal.
 // ============================================================
-import { MOTIV, MOTIV_TEXT, datumText, tageText, endeText } from "./worte.js";
+import { MOTIV, MOTIV_TEXT, datumText, tageText, seitText, endeText } from "./worte.js";
 import { ALARM, LOHN_NIE_GESPIELT, rattachement } from "./rattachement.js";
 import { modellVon } from "./zuordnung.js";
 import { traegerVon, traegerText } from "./traeger.js";
@@ -23,7 +23,7 @@ export function fristVon(tag, heute) {
   if (!TAG.test(txt(tag))) return { tag: null, rest: null, text: "Ohne Frist" };
   if (!TAG.test(txt(heute))) return { tag, rest: null, text: `Frist ${datumText(tag)}` };
   const rest = werktageZwischen(heute, tag);
-  if (tag < heute) return { tag, rest, text: rest ? `Seit ${tageText(Math.abs(rest))} in Verzug (Frist ${datumText(tag)})` : `In Verzug (Frist ${datumText(tag)})` };
+  if (tag < heute) return { tag, rest, text: rest ? `${seitText(Math.abs(rest))} in Verzug (Frist ${datumText(tag)})` : `In Verzug (Frist ${datumText(tag)})` };
   if (tag === heute) return { tag, rest: 0, text: "Frist heute" };
   return { tag, rest, text: rest ? `Noch ${tageText(rest)} (Frist ${datumText(tag)})` : `Frist ${datumText(tag)}` };
 }

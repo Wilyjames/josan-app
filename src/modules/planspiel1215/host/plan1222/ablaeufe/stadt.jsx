@@ -17,13 +17,14 @@ let APP = null, WAHL = null, STAND = { q: undefined, wert: null };
 const VUE = new Map(), SCROLL = new Map();
 
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
+export const kontextJetzt = () => (APP ? kontext() : null);
 /** L'état commun, une fois par lecture. */
 function stand(app) { const q = app._q || null; if (STAND.q !== q) STAND = { q, wert: q ? standSammeln(app) : null }; return STAND.wert; }
 const kontext = () => ({ app: APP, stand: stand(APP), profil: APP._profil || null, wahl: WAHL, waehlen, neu: malen, schmal: true });
 
 export function waehlen(id) {
   const PL = plan();
-  if (id && id.startsWith("abl.")) { if (PL && PL.ruf) PL.ruf("geh", id, "was"); return; }
+  if (id && id.startsWith("abl.")) { if (PL && PL.ruf && PL.info && PL.info(id)) { PL.ruf("geh", id, "was"); return; } }   // dans l'app ces fiches n'existent pas : le trajet s'ouvre dans « Läuft »
   WAHL = id || null;
   if (WAHL && PL && PL.ruf && !document.querySelector(`.ps1215 [${PLATZ}="laeuft"]`)) PL.ruf("frage", "laeuft");
   SCROLL.set("laeuft|", 0); malen();
