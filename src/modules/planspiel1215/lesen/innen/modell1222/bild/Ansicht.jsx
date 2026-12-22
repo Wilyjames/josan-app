@@ -49,10 +49,10 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const [offen, setOffen] = useState(() => (!mit && merk && merk.raum) || null);
   const [beruehrt, setBeruehrt] = useState(!!merk || !!mit);   // rien touché encore : le bâtiment tel qu'il s'ouvre
   const [k, setK] = useState(null);   // null = à la taille du cadre
-  const [weite, setWeite] = useState(0), [hoch, setHoch] = useState(0);
+  const [breite, setBreite] = useState(0), [weite, setWeite] = useState(0), [hoch, setHoch] = useState(0);
   const huelle = useRef(null), rahmen = useRef(null), fkopf = useRef(null), sprung = useRef(false), zug = useRef(null), finger = useRef(null), striche = useRef(null);
 
-  const schmal = weite > 0 && weite < 768, hochkant = weite > 0 && weite < 560;
+  const schmal = breite > 0 && breite < 768, hochkant = breite > 0 && breite < 560;   // la largeur de toute la vue : une fiche ouverte à côté ne fait pas un téléphone
   const plan = useMemo(() => grundriss(raeume, offen, { hochkant }), [raeume, offen, hochkant]);
   const ganz = useMemo(() => (weite ? ganzFaktor(plan, weite, schmal ? Infinity : Math.max(480, 0.92 * window.innerHeight)) : 1), [plan, weite, schmal]);
   const alles = useMemo(() => (weite && hochkant && hoch ? ganzFaktor(plan, weite, hoch) : ganz), [plan, weite, hochkant, hoch, ganz]);   // « Ganz » : tous les étages d'un coup
@@ -104,7 +104,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   useEffect(() => { if (M) ortMerken({ kw: schluessel, id: wahl, raum: offen }); }, [M, schluessel, wahl, offen]);
   useLayoutEffect(() => {
     const e = rahmen.current; if (!e) return undefined;
-    const m = () => { setWeite(e.clientWidth); setHoch(e.clientHeight); }; m();
+    const m = () => { setBreite(huelle.current ? huelle.current.clientWidth : e.clientWidth); setWeite(e.clientWidth); setHoch(e.clientHeight); }; m();
     if (typeof ResizeObserver !== "function") return undefined;
     const o = new ResizeObserver(m); o.observe(e); return () => o.disconnect();
   }, []);
