@@ -15884,8 +15884,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     for (const n of BAU_NAMEN) if (n.b) voll.push(n.b);
     const L = [...CHIP].filter(([id, c]) => c.modul && !zu(id, c)).sort((p, q) => art(p[1])[1] - art(q[1])[1] || rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y);
     for (const [id, c] of L) {
-      const s = c.modul.text, w = breite(s, 13) + 32, h = 24, x1 = c.x0 + c.w, y1 = c.y0 + c.h, mx = c.x0 + (c.w - w) / 2, my = c.y0 + (c.h - h) / 2, A = 4;
-      const Q = [[mx, c.y0 - h - A], [mx, y1 + A], [x1 + A, my], [c.x0 - w - A, my], [c.x0, c.y0 - h - A], [x1 - w, c.y0 - h - A], [c.x0, y1 + A], [x1 - w, y1 + A]].map(([x, y]) => ({ x, y, w, h })).find((q) => passt(box(c, q)));
+      const h = 24, A = 4, x1 = c.x0 + c.w, y1 = c.y0 + c.h, my = c.y0 + (c.h - h) / 2; let s, w, Q;
+      for (s of [c.modul.text, (/^\d+/.exec(c.modul.text) || [])[0]]) { if (!s || Q) break; w = breite(s, 13) + 32; const mx = c.x0 + (c.w - w) / 2;   // la phrase entière, sinon le nombre seul
+        Q = [[mx, c.y0 - h - A], [mx, y1 + A], [x1 + A, my], [c.x0 - w - A, my], [c.x0, c.y0 - h - A], [x1 - w, c.y0 - h - A], [c.x0, y1 + A], [x1 - w, y1 + A]].map(([x, y]) => ({ x, y, w, h })).find((q) => passt(box(c, q))); if (Q) break; }
       if (!Q) continue; const b = box(c, Q), zg = el("g", { class: `zst zst-modul ${art(c)[0]}` }, c.g); voll.push(b); c.mp = { g: zg, ...b };
       el("rect", { x: Q.x, y: Q.y, width: w, height: h, rx: 12 }, zg); el("circle", { cx: Q.x + 12, cy: Q.y + 12, r: 4 }, zg); tx(zg, Q.x + 22, Q.y + 16.6, s, "t-zst", 13);
       if (PLAN_AN && SCHIRM) { const [sx, sy, k] = SCHIRM; zg.classList.toggle("pl-unter", DECKEN.some((d) => Math.min(sx + b.r * k, d.r) > Math.max(sx + b.l * k, d.l) && Math.min(sy + b.u * k, d.u) > Math.max(sy + b.o * k, d.o))); }
