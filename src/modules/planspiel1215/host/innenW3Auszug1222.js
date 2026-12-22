@@ -80,8 +80,26 @@ export function ergebnisseAuszug(rent, rechnungen, { stufen, luecken, vollstaend
   return liste(rent.zeilen).filter((z) => txt(z.baustelle) && txt(z.baustelle) !== "—").map((z) => {
     const kostenFehlen = !!(z.lohnkostenFehlen || z.kosten == null), v = vollstaendigkeit({ luecken: luecken({ zeile: z, stufen: stufen({ zeile: z, forderungen }) }) });
     const u = urteil({ ergebnis: zahl(z.gewinn), vollstaendig: v }), minus = zahl(z.gewinn) != null && zahl(z.gewinn) < 0;
-    return { baustelle: txt(z.baustelle), monat, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen,
+    return { baustelle: txt(z.baustelle), monat, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen, sicher: v.darfDefizitHeissen === true && !kostenFehlen,
       urteil: u.urteil === "unbekannt" ? "unbekannt" : !minus ? (kostenFehlen ? "unbekannt" : "kein_defizit") : u.darfDefizitHeissen && !kostenFehlen ? "defizit" : "defizit_vermutet" };
+  });
+}
+/**
+ * M.7 — le jumeau économique, par projet : le contrat (LV ou budget), ce qui en est consommé, les coûts et recettes de l'année de SES
+ * Baustellen, le Nachtrag en route. `zahlen(p)` = les chiffres de l'écran Projekte ; `jahr` = ergebnisseAuszug de l'année.
+ * Une Baustelle que plusieurs projets se partagent n'est attribuée à aucun : ses coûts restent « nicht zuzuordnen », jamais partagés au jugé.
+ */
+export function wirtschaftAuszug(projekte, nachtraege, jahr, { zahlen, jahrText }) {
+  if (!Array.isArray(projekte)) return null;
+  const klein = (v) => txt(v).toLowerCase(), je = new Map(), zeilen = new Map((jahr || []).map((z) => [klein(z.baustelle), z])), rund = (n) => Math.round(n * 100) / 100;
+  for (const p of projekte) for (const b of new Set(p.baustellen.map(klein))) je.set(b, (je.get(b) || 0) + 1);
+  return projekte.map((p) => {
+    const z = zahlen(p.id), bs = [...new Set(p.baustellen.map(klein))], geteilt = bs.some((b) => je.get(b) > 1), Z = bs.map((b) => zeilen.get(b)).filter(Boolean);
+    const summe = (f) => (geteilt || !Z.length || Z.some((x) => x[f] == null) ? null : rund(Z.reduce((s, x) => s + x[f], 0)));
+    const gewinn = summe("gewinn"), kostenFehlen = Z.some((x) => x.kostenFehlen), offen = nachtraege ? nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "pruefung", "eingereicht"].includes(n.status)) : null;
+    return { id: p.id, titel: p.titel, baustellen: p.baustellen, von: p.von, bis: p.bis, jahr: jahrText, vertrag: z, geteilt, gebucht: jahr ? Z.length > 0 : null, kosten: summe("kosten"), erloes: summe("erloes"), gewinn, erloesFehlt: Z.some((x) => x.erloesFehlt), kostenFehlen,
+      nachtragOffen: offen ? { anzahl: offen.length, betrag: offen.length && offen.every((n) => n.betrag > 0) ? rund(offen.reduce((s, n) => s + n.betrag, 0)) : null } : null,
+      urteil: gewinn == null ? "unbekannt" : gewinn < 0 ? (Z.every((x) => x.sicher) ? "defizit" : "defizit_vermutet") : kostenFehlen ? "unbekannt" : "kein_defizit" };
   });
 }
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
