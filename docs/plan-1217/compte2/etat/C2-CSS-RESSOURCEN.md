@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 @48ba0b1b6b3 voisins relancés ; P5 @5f911b36a20, P6 @207bd4e4836 poussées, captures AN/AUS faites (0 err, 0 largeur) ; voisins P5/P6 à suivre — 22.12.2026 06:00Z (UTC vrai ; les heures « ~06:xx/07:xx » précédentes étaient fausses d'environ +1 h)
+en cours — P4 PRÊT @48ba0b1b6b3 (CONTROLE-OK, message envoyé) ; P5 @5f911b36a20 / P6 @207bd4e4836 : voisins en cours (chain56) ; P7 app MA : code + banc 9/9 + sonde AN faits, à committer — 22.12.2026 06:09Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -37,25 +37,16 @@ p6 (emoji), p7… (app MA).
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- P4 : c2/css-ressourcen-p4-1222 @48ba0b1b6b3 (2 commits). CORRECTIF : les voisins ont montré que DatencenterView.jsx et
-  DispoPosteingang.jsx sont figés par les gardes de fix:dossier_audit_3_1219 → les 4 sites Datencenter/Posteingang reviennent à h88 ;
-  P4 = lib/dates.js seulement (dateLabel TT.MM.JJJJ). Rouges vus aussi sur h88 : dossier-audit-3-aus (délai 20 s), vt2609-welt.
-  Ancienne ligne : c2/css-ressourcen-p4-1222 @8397b6daec8 (poussée, base h88). Clé fix:datum_jjjj_1222 : dateLabel() en TT.MM.JJJJ ;
-  jahrStelle() dans Datencenter (3) et Dispo-Posteingang. EXCEPTION mesurée : weekLabel (sélecteur de semaine) inchangé, car
-  coupé à 390 (« 27.12.20… ») avec l'année longue. Arrière-plan : build $S/dist-p4, captures $S/d-an / $S/d-aus (material, fuel,
-  unterkunft, plan, datencenter ; 390/1280), puis voisins $S/voisins-p4.txt (431 fichiers) → $S/v-p4-*.json.
-- P5 : c2/css-ressourcen-p5-1222 @5f911b36a20 (65 titres ; +7 mots seuls après lecture des captures) — ex @04f77d16b3d (poussée, base h88, worktree $S/wt-p5). Clé css:v2_titel_normal_1222, table
-  src/lib/titelV2_1222.js (58 titres), tt/ttSatz dans i18n.js ; garde n°14 de m3-fix-tranche1-1208 passé au comportement.
-  Banc 11/11 ; lecteurs i18n 115 fichiers verts. Captures AN (build $S/dist-p56 = P5+P6 fusionnées localement, non poussé) : $S/t5, $S/t6, AUS $S/t0. Reste : voisins + lot_fini.
-- P6 : c2/css-ressourcen-p6-1222 @207bd4e4836 (poussée, base h88, worktree $S/wt-p6). Clé css:v2_reiter_ohne_emoji_1222,
-  lib/ohneEmoji1222.js reiterEmoji("📥 ") à 27 onglets .seg2 (KraftstoffLeitstand 10, KraftstoffBereich 1, UnterkunftBereich 9,
-  App.jsx 7). Banc 13/13 (retour à h88 à l'octet). Reste : build + captures + voisins + lot_fini.
-- (ancien) P5 relevé : titres en MAJUSCULES des 3 modules (≈ 55 chaînes, presque toutes via tt() ou ttSatz() ; LeitstandBelege PHASEN_UI
-  et LeitstandZuordnung Section() passent aussi par tt()). Plan : table explicite MAJUSCULES → casse normale, appliquée dans
-  tt()/ttSatz() (src/i18n.js) derrière une clé AUS ; EXCLURE « LÖSCHEN », « ZURÜCKSETZEN » (mots à recopier pour confirmer).
+- P4 PRÊT (06:08Z) : c2/css-ressourcen-p4-1222 @48ba0b1b6b3, clé fix:datum_jjjj_1222 ; voisins 431 fichiers : seuls rouges = ceux de h88.
+- P5 c2/css-ressourcen-p5-1222 @5f911b36a20 (css:v2_titel_normal_1222, 65 titres) et P6 c2/css-ressourcen-p6-1222 @207bd4e4836
+  (css:v2_reiter_ohne_emoji_1222, 27 onglets) : poussées, captures faites ($S/t5, $S/t6, $S/t0) ; voisins en arrière-plan
+  ($S/chain56.sh → $S/v-p5-*.json, $S/v-p6-*.json).
+- P7 (worktree $S/wt-p7, base h88, NON commité) : clé css:v2_ma_karten_1222, src/lib/maKarten1222.jsx (titres de carte .mx-sec-h
+  alignés sur le contenu, Team « Abteilungen » au bord de carte, salut sans césure auto), montage dans App.jsx div.maapp ;
+  banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P4 : voisins → lot_fini → PRÊT → message. 2. P5 majuscules (branche p5 depuis h88). 3. P6 emoji. 4. P7+ app MA écran par écran.
+1. Commit + push P7 ; voisins P7. 2. P5/P6 : lire voisins → lot_fini → PRÊT → message. 3. P7 : lot_fini → PRÊT → message.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
