@@ -123,7 +123,11 @@ describe("④ le relais Lage → Tafel", () => {
       const neu = fs.readFileSync(path.join(W, p), "utf8").split("\n");
       const alt = execFileSync("git", ["show", `36289ec2303:${p}`], { cwd: W }).toString("utf8").split("\n");
       expect(neu.length, p).toBe(alt.length);
-      for (let i = 0; i < neu.length; i++) if (neu[i] !== alt[i] && !/return <TafelAnsicht bild=/.test(alt[i])) expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true);
+      // P7 (fix:v2_lage_horizont_1221) : DEUX lignes de V2LageVoll.jsx, nommées, changées en place ; toute autre ligne changée → rouge
+      const p7 = (i) => p.endsWith("V2LageVoll.jsx") && ((/^ {2}const leiste = useMemo/.test(alt[i]) && /useLeisteHorizont\(leiste0,/.test(neu[i])) || (/role="listitem" data-key=\{h\.key\}/.test(alt[i]) && neu[i].replace("h.zeile ? tt(h.zeile) : ", "") === alt[i]));
+      let n7 = 0;
+      for (let i = 0; i < neu.length; i++) { if (neu[i] === alt[i] || /return <TafelAnsicht bild=/.test(alt[i])) continue; if (p7(i)) { n7 += 1; continue; } expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true); }
+      expect(n7, p).toBe(p.endsWith("V2LageVoll.jsx") ? 2 : 0);
     }
   });
 });

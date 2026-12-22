@@ -24,7 +24,7 @@ export function modell(ein = {}) {
   const N = k.lies("nachtraege");
   const teile = [
     an(antraege(hier), "entscheidung", (o) => o.stufe === "pruefung" || o.stufe === "gestellt"),
-    an(finanzen(hier), "geld", (o) => o.stufe === "defizit" || o.stufe === "ueberfaellig" || o.stufe === "ohne_rechnung"),
+    an(finanzen(hier), "geld", (o) => o.stufe === "defizit" || o.stufe === "ueberfaellig" || o.stufe === "ohne_rechnung" || (o.stufe === "vertrag" && o.zustand === "blockiert")),
     an(qm(hier), "qualitaet", (o) => o.zustand === "blockiert" || o.stufe === "wirksamkeit"),
     an(signale(ein), "signal", (o) => o.stufe === "ueberfaellig" || o.stufe === "heute"),
   ];

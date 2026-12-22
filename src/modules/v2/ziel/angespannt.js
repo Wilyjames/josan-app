@@ -28,13 +28,37 @@ const istExtern = (r) => txt(r && r.id).startsWith("extern:");
 const datumText = (iso) => { const [j, m, t] = String(iso).split("-"); return `${t}.${m}.${j}`; };
 
 /**
+ * Chaque personne libre dans UNE seule fonction : d'abord autant de postes ouverts que possible (couplage, chemins augmentants),
+ * puis le reste là où la marge est la plus petite. `posten` : [[funktion, offen]] ; → Map(funktion → [urteil]).
+ */
+function verteilen(posten, personen, urteil) {
+  const F = [...posten].sort((a, b) => (a[0] < b[0] ? -1 : 1)), wahl = new Map(F.map(([f]) => [f, []])), offen = new Map(F);
+  const kann = personen.map((r) => new Map(F.map(([f]) => [f, urteil(r, f)]).filter(([, u]) => u && u.ok))).map((m, i) => ({ i, m })).filter((x) => x.m.size);
+  const setzen = (p, f, gesehen) => {
+    if (wahl.get(f).length < offen.get(f)) { wahl.get(f).push(p); return true; }
+    for (const q of wahl.get(f)) for (const g of q.m.keys()) {
+      if (gesehen.has(g)) continue; gesehen.add(g);
+      if (setzen(q, g, gesehen)) { wahl.get(f).splice(wahl.get(f).indexOf(q), 1, p); return true; }
+    }
+    return false;
+  };
+  const rest = kann.filter((p) => ![...p.m.keys()].some((f) => setzen(p, f, new Set([f]))));
+  for (const p of rest.sort((a, b) => a.m.size - b.m.size || a.i - b.i)) {
+    const f = [...p.m.keys()].sort((a, b) => (wahl.get(a).length - offen.get(a)) - (wahl.get(b).length - offen.get(b)) || (a < b ? -1 : 1))[0];
+    wahl.get(f).push(p);
+  }
+  return new Map([...wahl].map(([f, l]) => [f, l.map((p) => p.m.get(f))]));
+}
+
+/**
  * @param zustand  { engagements, ressourcen, bestehend, quellen, regeln } (forme de realZustand)
  * @param o.von    « AAAA-MM-JJ » : la première nuit
  * @param o.tage   nombre de nuits (défaut 7)
  * @param o.pruefer  juge injecté (bancs) ; défaut : rbPruefer sur les postes fictifs de réserve
+ * @param o.einmal   true (fix:krise_reserve_echt_1222) : une personne qui sait deux fonctions compte UNE fois, là où elle manque le plus
  * @returns { gelesen, naechte[], angespannt|null, stoerung|null, text }
  */
-export function angespanntesteNacht(zustand = {}, { von, tage = TAGE_STANDARD, pruefer = null } = {}) {
+export function angespanntesteNacht(zustand = {}, { von, tage = TAGE_STANDARD, pruefer = null, einmal = false } = {}) {
   const engs = liste(zustand.engagements);
   if (!istIsoTag(txt(von)) || !engs.length) {
     return Object.freeze({ gelesen: false, naechte: [], angespannt: null, stoerung: null, text: "nicht gelesen: kein Plan für diese Woche geladen" });
@@ -75,10 +99,15 @@ export function angespanntesteNacht(zustand = {}, { von, tage = TAGE_STANDARD, p
   const richter = pruefer || rbPruefer({ engagements: phantome, ressourcen: kandidaten, zuteilungen: liste(zustand.bestehend), quellen: zustand.quellen || {}, regeln: zustand.regeln || {} });
 
   const zeilen = naechte.map((n) => {
+    const verteilt = einmal ? verteilen([...n.je].map(([f, x]) => [f, x.offen]), kandidaten, (r, f) => {
+      const e = phantome.find((p) => p.tag === n.tag && p.funktion === f);
+      return r.eigenschaften.funktionen[f] ? richter.person(r, e, { funktion: f, art: "person", segment: e.segment }) : null;
+    }) : null;
     const funktionen = [...n.je].map(([f, x]) => {
       const e = phantome.find((p) => p.tag === n.tag && p.funktion === f);
       let frei = 0, sicher = 0;
-      for (const r of kandidaten) {
+      if (verteilt) for (const u of verteilt.get(f)) { frei += 1; if (!u.unsicher) sicher += 1; }
+      else for (const r of kandidaten) {
         if (!r.eigenschaften.funktionen[f]) continue;
         const u = richter.person(r, e, { funktion: f, art: "person", segment: e.segment });
         if (u && u.ok) { frei += 1; if (!u.unsicher) sicher += 1; }

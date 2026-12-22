@@ -32,7 +32,7 @@ export const PLAN_KONZEPT_SCHALTER = "planspiel:plan_konzept_1222";
 
 /** Les actions que la main connaît. */
 export const ART = Object.freeze({
-  ersatz: "plan.ersatz", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
+  ersatz: "plan.ersatz", besetzen: "plan.besetzen", weitergeben: "ablauf.weitergeben", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
   fahrzeug: "fahrzeug.zuordnen", mitfahren: "fahrt.mitfahren", aussteigen: "fahrt.aussteigen", fahrer: "fahrt.fahrer",
   belegen: "unterkunft.belegen", belegungAendern: "unterkunft.aendern", ausziehen: "unterkunft.ausziehen",
   nachtragErfassen: "nachtrag.erfassen", nachtragStatus: "nachtrag.status",
@@ -45,12 +45,14 @@ export const ART = Object.freeze({
 export const STAND = Object.freeze({
   bereit: "bereit", veraltet: "veraltet", ohneRecht: "ohne_recht", fehlt: "angabe_fehlt", schirm: "nur_bildschirm",
   nichtGelesen: "nicht_gelesen", gesperrt: "gesperrt", unbekannt: "unbekannt",
-  laeuft: "laeuft", erledigt: "erledigt", wartet: "wartet", fehler: "fehler", ausgelassen: "ausgelassen", zurueck: "zurueckgenommen",
+  laeuft: "laeuft", erledigt: "erledigt", teil: "zum_teil", wartet: "wartet", unklar: "nicht_bestaetigt", fehler: "fehler", ausgelassen: "ausgelassen", zurueck: "zurueckgenommen",
 });
 
-/** Les champs de `werte` par action (« ? » : facultatif). weekTag = « KW52 » ; block, tag (0–6) et pi = la case du Wochenplan. */
+/** Les champs de `werte` par action (« ? » : facultatif). weekTag = week.tag (« 21.12-27.12.26 ») ; block, tag (0–6) et pi = la case du Wochenplan. */
 export const WERTE = Object.freeze({
   "plan.ersatz": "weekTag block tag pi abwesender ersatz ersatzMaId?",
+  "plan.besetzen": "weekTag block tag pi name maId? statt?",      // Zelle frei, oder `statt` = die Person, die raus geht ; keine gemeldete Abwesenheit nötig
+  "ablauf.weitergeben": "ketteId nr",                            // nr = der Schritt, der « wartet » oder den ich gerade trage
   "plan.senden": "weekTag",
   "schicht.bestaetigen": "weekTag block tag pi name grund quelle",
   "fahrzeug.zuordnen": "fahrzeugId mitarbeiterId? mitarbeiterName? grund?",
@@ -63,7 +65,7 @@ export const WERTE = Object.freeze({
   "antrag.entscheiden": "antragId status notiz?",
   "ln.anfordern": "weekTag block",
   "material.ausgeben": "artikelId menge baustelle empfaenger empfaengerId",
-  "aufgabe.zuweisen": "besitzerRolle titel beschreibung? prioritaet? deadline?",
+  "aufgabe.zuweisen": "besitzerRolle titel deadline beschreibung? prioritaet?",
   "regler.vertretung": "profil vertretung?", "regler.soll": "key wert", "regler.frist": "key wert", "regler.selbst": "key wert",
   "regler.autonomie": "key wert", "regler.netz": "",
   "rechnung.lexoffice": "rechnungId?",

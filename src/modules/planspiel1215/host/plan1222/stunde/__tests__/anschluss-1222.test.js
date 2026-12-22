@@ -14,10 +14,15 @@ describe("clé AUS", () => {
   it("rien n'est posé", () => { const a = neu(); const avant = Object.getOwnPropertyNames(a); expect(stundeAnlegen(a, { an: () => false, bauen })).toBe(a); expect(Object.getOwnPropertyNames(a)).toEqual(avant); expect(bauen).not.toHaveBeenCalled(); });
 });
 describe("clé AN", () => {
+  it("une réponse change sans relecture du plan (maladie rapprochée) : l'état est refait à la lecture suivante, et la carte est repeinte une fois", async () => {
+    let t = { a: 1 }; const malen = vi.fn(), a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, malen, jetzt: () => new Date(uhr), lebt: () => true, tor: () => t });
+    const s = a.stunde; expect(a.stunde).toBe(s); t = { a: 2 }; expect(a.stunde).not.toBe(s); expect(bauen).toHaveBeenCalledTimes(2);
+    await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1); expect(a.stunde).toBe(a.stunde); await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1);
+  });
   it("un état par lecture ; la file pas lue vaut null, jamais []", () => {
     const a = an(neu()); const s = a.stunde;
     expect(s.faelle).toBe(null); expect(a.stunde).toBe(s); expect(bauen).toHaveBeenCalledTimes(1);
-    expect(faelleDesProfils("chefin", { fakten: [], ich: ["chefin"], gelesenAm: "t" })).toEqual({ faelle: [], am: "t" });
+    expect(faelleDesProfils("chefin", { fakten: [], ich: ["chefin"], gelesenAm: "t" })).toEqual({ faelle: [], regelStand: {}, am: "t" });
     expect(faelleDesProfils("qm", { fakten: [], ich: ["chefin"], gelesenAm: "t" }).faelle).toBe(null);
   });
   it("un cas arrive : l'état change aussitôt, les écouteurs et la ville le savent ; la même file relue : rien", () => {
@@ -28,6 +33,24 @@ describe("clé AN", () => {
     expect(f).toHaveBeenCalledTimes(1); expect(malen).toHaveBeenCalledTimes(1);
     stop(); zustandSetzen({ fakten: [], ich: ["chefin"], gelesenAm: "t3" });
     expect(f).toHaveBeenCalledTimes(1); expect(a.stunde.faelle).toEqual([]);
+  });
+  it("un cas mis de côté (« Später ») quitte l'état jusqu'à sa date, ou si le fait change ; reports illisibles : la file entière", async () => {
+    const { aufschubNeu } = await import("../../../../../../lib/smart/aufschub.js");
+    const stand = { fakten: [fakt("a"), fakt("b")], ich: ["chefin"], gelesenAm: "t" }, alle = faelleDesProfils("chefin", stand, { speicher: null }).faelle; expect(alle).toHaveLength(2);
+    const e = aufschubNeu({ aufgabe: alle[0], art: "vertagt", grund: "Später", bis: "2026-12-23T05:00:00.000Z", jetzt: "2026-12-22T08:00:00.000Z" });
+    const mit = (l, t) => faelleDesProfils("chefin", stand, { speicher: { getItem: () => l }, jetzt: new Date(t) }).faelle.map((x) => x.id);
+    expect(mit(JSON.stringify([e]), "2026-12-22T09:00:00.000Z")).toEqual([alle[1].id]);
+    expect(mit(JSON.stringify([e]), "2026-12-23T06:00:00.000Z")).toHaveLength(2);
+    expect(mit(JSON.stringify([{ ...e, abdruck: "anders" }]), "2026-12-22T09:00:00.000Z")).toHaveLength(2);
+    expect(mit("{kaputt", "2026-12-22T09:00:00.000Z")).toHaveLength(2);
+  });
+  it("les envois et les réponses arrivent après : l'état est refait une fois ; lecture refusée : rien", async () => {
+    const f = vi.fn(), a = neu(); app = a; const bau = vi.fn((e) => ({ conf2: e.conf2 })), versand = vi.fn(async () => ({ conf2: { x: 1 }, wa: {} }));
+    stundeAnlegen(a, { an: AN, bauen: bau, malen: () => {}, versand, jetzt: () => new Date(0), lebt: () => true }); stundeAbonnieren(a, f);
+    expect(a.stunde.conf2).toBeUndefined(); await new Promise((ok) => setTimeout(ok, 0));
+    expect(f).toHaveBeenCalledTimes(1); expect(a.stunde.conf2).toEqual({ x: 1 }); void a.stunde; expect(versand).toHaveBeenCalledTimes(1); expect(bau).toHaveBeenCalledTimes(2);
+    stundeAbbauen(a); const b = neu(); app = b; stundeAnlegen(b, { an: AN, bauen: bau, malen: () => {}, versand: async () => ({ conf2: null, wa: null }), jetzt: () => new Date(0), lebt: () => true });
+    const s = b.stunde; await new Promise((ok) => setTimeout(ok, 0)); expect(b.stunde).toBe(s);
   });
   it("le plan est relu (sonnette) : nouvel état ; une autre lecture relue : le même", async () => {
     const f = vi.fn(); const a = an(neu()); const s = a.stunde; stundeAbonnieren(a, f);
@@ -57,5 +80,10 @@ describe("clé AN", () => {
     const a = neu(); let da = true; app = a; stundeAnlegen(a, { an: AN, bauen, malen: () => {}, lebt: () => da }); void a.stunde; da = false;
     zustandSetzen({ fakten: [fakt("b")], ich: ["chefin"] });
     expect("stunde" in a).toBe(false); expect(a._q).toEqual({ leitstand: { n: 1 } });
+  });
+  it("regelStandVon : une règle pas mesurée est absente ; mesurée et vide « leer » ; mesurée avec des faits absents de la file « offen »", async () => {
+    const { regelStandVon } = await import("../anschluss.js");
+    expect(regelStandVon([{ regel: "kraftstoff_offen" }], { unterkunft_fehlt: 0, bestand_niedrig: 2, kraftstoff_offen: 1 })).toEqual({ unterkunft_fehlt: "leer", bestand_niedrig: "offen", kraftstoff_offen: "leer" });
+    expect(regelStandVon(null, null)).toEqual({});
   });
 });
