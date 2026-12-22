@@ -92,7 +92,7 @@ describe("Baustellen-Postfach : toute la largeur, pas de boîte de 560 px", () =
     const css = fs.readFileSync(path.join(WURZEL, "src/modules/dateien/postfachBreite.css"), "utf8");
     for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+(?=\{)/g).map((s) => s.trim()).filter((s) => !s.startsWith("@"))) expect(sel, sel).toMatch(/^\.ln-mgmt\.rf-dispo-postfach /);
     const bp = fs.readFileSync(path.join(WURZEL, "src/modules/dateien/components/BaustellenPostfach.jsx"), "utf8");
-    expect(bp.split("\n")[12]).toContain('import "../postfachBreite.css";');
+    expect(bp).toContain('import "../postfachBreite.css";');
     expect((bp.match(/postfachBreite\.css/g) || []).length).toBe(1);
   });
 });

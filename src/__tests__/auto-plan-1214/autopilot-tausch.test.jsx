@@ -100,8 +100,8 @@ describe("AUTO-PLAN lot 2 · règle et geste (client)", () => {
   it("⑤ épinglages et textes", () => {
     const p = path.join(process.cwd(), "src/modules/antraege/components/SonstigeAntraegeBereich.jsx");
     const s = fs.readFileSync(p, "utf8");
-    expect(s.split("\n")[98]).toMatch(/^ {2}\}; useTauschAutoUmsetzen\(/);
-    expect(s.split("\n")[517]).toContain("liegengebliebene(");
+    expect(s).toMatch(/^ {2}\}; useTauschAutoUmsetzen\(/m);
+    expect(s).toContain("liegengebliebene(");
     expect(fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8")).not.toMatch(/autopilot/i);
     const m = fs.readFileSync(path.join(process.cwd(), "src/modules/autopilotPlanung/tauschAuto.js"), "utf8");
     expect(m).not.toMatch(/\b(?!1px)\d+px\b|#000\b|<select|type="date"|type="time"/);

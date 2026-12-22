@@ -96,7 +96,7 @@ describe("ist-maid — istKarteMitMaId", () => {
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const zeilen = src.split("\n");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(zeilen[489]).toMatch(/import \{ istSetzerWert \} from "\.\.\/modules\/zeitbefund\/istMaId\.js";$/);
+    expect(zeilen.join("\n")).toMatch(/import \{ istSetzerWert \} from "\.\.\/modules\/zeitbefund\/istMaId\.js";$/m);   // 22.12 (point 4) : la ligne, où qu'elle soit
     const z = zeilen[2049];
     expect(z.startsWith("  const setIst=(v,opt)=>{")).toBe(true);
     const kopf = z;   // la ligne 2050 entière (setIstS est à la ligne suivante)
