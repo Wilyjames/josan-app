@@ -13,7 +13,7 @@ export const SCHICHTEN = [
   { baustelle: "b1", baustelleName: "Probebaustelle Nord", datum: "2026-12-23", von: "07:00", bis: null, kasten: 0, ma: "m2" },
 ];
 export const basis = { mitarbeiter: MA, baustellen: BAU, schichten: SCHICHTEN };
-export const ALLE_RECHTE = ["antr", "abwesenheiten", "finanzen", "rentab", "defizit", "statzuord", "ln", "showroom", "msgs", "dokumente", "schulungen", "stamm", "abweichungen", "auditmappe", "plan", "projekte", "lage", "unterkunft"];
+export const ALLE_RECHTE = ["antr", "abwesenheiten", "finanzen", "rentab", "defizit", "statzuord", "ln", "showroom", "msgs", "dokumente", "schulungen", "stamm", "abweichungen", "auditmappe", "plan", "projekte", "lage", "unterkunft", "datencenter"];
 export const ein = (gelesen, mehr = {}) => ({ gelesen: { ...basis, ...gelesen }, heute: HEUTE, kw: KW, rechte: ALLE_RECHTE, profil: "chefin", ...mehr });
 
 const ARTEN = ["person", "schicht", "baustelle", "fahrzeug", "bett", "material", "beleg", "dokument", "antrag", "nachricht", "rechnung", "signal", "pruefung", "projekt"];

@@ -24,7 +24,7 @@ export function nachtragObjekt(k, n) {
     grund: [N_WORT[st] || null, ohne ? "Betrag fehlt" : euro(n.betrag), seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`], verantwortlich: st === "eingereicht" ? "Geschäftsführung" : st === "genehmigt" ? "Statistik und Rechnung" : "Projektleitung",
     links: [txt(n.projektId) && `projekt:${txt(n.projektId)}`], bedingungen: [bedingung("betrag", "Betrag eingetragen", !ohne), bedingung("geprueft", "Geprüft und eingereicht", ["eingereicht", "genehmigt", "abgelehnt"].includes(st)),
       bedingung("genehmigt", "Genehmigt", st === "genehmigt" ? true : st === "abgelehnt" ? "blockiert" : false), bedingung("abgerechnet", "Abgerechnet", false)],
-    fuenf: { geplant: txt(n.projekt) || null, getan: deDatum(n.ts) ? `Erfasst am ${deDatum(n.ts)}` : null },
+    fuenf: { geplant: txt(n.projekt) || null, getan: deDatum(n.ts) ? `Erfasst am ${deDatum(n.ts)}` : null, beweise: n.dateien > 0 ? `${n.dateien === 1 ? "1 Datei" : `${n.dateien} Dateien`} angehängt` : null },
     gesten: st === "erfasst" ? [g("pruefen", "Nachtrag prüfen", n1)] : st === "pruefung" ? [g("einreichen", "Nachtrag einreichen", n1)] : st === "eingereicht" ? [!ohne && g("genehmigen", "Nachtrag genehmigen", n2), g("ablehnen", "Nachtrag ablehnen", n2)]
       : st === "genehmigt" ? [g("abrechnen", "Nachtrag abrechnen", n1)] : st === "abgelehnt" ? [g("ueberarbeiten", "Nachtrag überarbeiten", n1)] : [],
   });

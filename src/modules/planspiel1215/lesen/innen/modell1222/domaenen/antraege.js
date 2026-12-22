@@ -2,6 +2,7 @@
 // Placement : le chemin d'une demande, de la question à l'inscription au plan. Un Tausch montre ses quatre conditions une à une ;
 // une absence reste « Abwesenheit » (jamais son motif) ; une demande de paie n'existe pas ici (ni montrée, ni comptée).
 import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 const PAIE = /vorschuss|gehalt|lohn|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
 const ABWESEND = /abwesen|krank|urlaub|\bau\b|arbeitsunf/i;
@@ -83,7 +84,7 @@ function antragObjekt(k, a) {
     fuenf: {
       geplant: tausch ? [tag && `Schicht am ${deDatum(tag)}`, baustelle, wer && kollege && `${wer} gibt ab, ${kollege} übernimmt`] : [typWort(a.typ), wer],
       getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && STATUS_WORT[st]],
-      beweise: tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : null,
+      beweise: [...(tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : []), a.anhang === true && "Dokument angehängt"],
       fehlt: fertig ? "Nichts" : st === "genehmigt" ? "Eintrag im Plan" : offeneBed.length ? offeneBed : st === "rueckfrage" ? "Antwort auf die Rückfrage" : "Entscheidung der Einsatzleitung",
     },
     gesten: gestenAntrag(k, a, vorbei, bed),
@@ -118,6 +119,7 @@ export function modell(ein = {}) {
   const objekte = [
     ...liste(A).filter((a) => txt(a.id) && !PAIE.test(txt(a.typ)) && !ABWESEND.test(txt(a.typ)) && k.sieht(a.mitarbeiterId)).map((a) => antragObjekt(k, a)),
     ...liste(W).filter((a) => txt(a.id) && k.sieht(a.mitarbeiterId)).map((a) => abwesenheitObjekt(k, a)),
+    ...belegObjekte(k, { neu: "gestellt", pruefung: "pruefung", fertig: "erledigt" }),
   ].filter(Boolean);
   return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }
