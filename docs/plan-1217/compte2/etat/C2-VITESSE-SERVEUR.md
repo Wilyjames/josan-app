@@ -7,7 +7,7 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 05:14Z UTC — P1, P2, P3 commis (pile P1 → P2 → P3) ; voisins en cours (pile P3 UTC + Berlin, P1 Berlin) ; puis push, lot_fini, PRÊT.
+- 05:39Z UTC — P1 poussée + **CONTROLE-OK** (c2/vitesse-serveur-p1-1222 @ 81051e75dc). P2/P3 : voisins Berlin de la pile P3 presque finis (0 rouge jusqu'ici), puis push + lot_fini + PRÊT.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -30,7 +30,7 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Voisins : 24 bancs sur la pile P3 (UTC puis Berlin), 15 sur P1 (Berlin). Worktrees : P2 /tmp/…/p2, P3 /tmp/…/p3.
+- Voisins pile P3 Berlin (24 bancs). Faits : P3 UTC 23 verts + 1 hors suite ; P1 UTC 15 verts ; P1 Berlin 15 verts. 0 rouge.
 
 ## 5. Prochaines étapes
 1. Voisins verts → push des 3 branches → lot_fini ×3 → PRÊT ×3 → message COORD2.
