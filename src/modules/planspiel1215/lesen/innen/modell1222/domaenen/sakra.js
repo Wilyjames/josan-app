@@ -4,7 +4,7 @@
 import { kontext, schichtenLesen, schichtObjekt, schichtUrteil, lnObjekt, lnFaellig, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, std, NG, nachDringlichkeit } from "./_w1.js";
 
 export const DOMAENE = "sakra";
-export const FRAGE = "Hat jede Schicht einen Sakra, und bringt er den Nachweis?";
+export const FRAGE = "Hat jede Schicht einen Sakra, und kommt der Nachweis?";
 export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter"]);
 export const STUFEN = Object.freeze([{ id: "ohne_sakra", name: "Ohne Sakra" }, { id: "bereit", name: "Vor der Schicht" }, { id: "heute", name: "Heute vor Ort" }, { id: "nachweis", name: "Nachweis offen" }, { id: "pruefung", name: "Beim LN-Management" }, { id: "fertig", name: "Nachweis angenommen" }]);
 const TEAM = new Set(["besetzt", "anwesend", "bestaetigt", "einweisung", "material", "uhrzeit", "problem"]);
@@ -19,7 +19,7 @@ function sakraObjekt(K, s, p, stufe) {
   return { id: `sakra:${s.montag}:${s.bi}-${s.d}-${p.pi}`, art: "person", name: `${p.anzeige}, ${s.baustelle}`, stufe, zustand, grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null, frist: w ? datum(s.datum) : null, stunden: u.stunden,
     links: nurEchte([s.id, p.maId && K.sieht(p.maId) && `mitarbeiter:${p.maId}`, s.bauId && `baustelle:${s.bauId}`]), bedingungen: B, gesten,
     fuenf: { geplant: `Führt am ${datum(s.datum)} ${zahlWort(u.koepfe, "Person", "Personen")} auf ${s.baustelle}${u.stunden != null ? `, ${std(u.stunden)} ohne Pausenabzug` : ""}.`, getan: `${zahlWort(s.personen.length, "Person", "Personen")} eingeteilt.`,
-      beweise: `Seine Bestätigung: ${p.bestaetigt == null ? NG : p.bestaetigt === "bestaetigt" ? "ja" : p.bestaetigt === "abgelehnt" ? "abgelehnt" : "noch nicht"}.`, fehlt: B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts. Nach der Schicht folgt der Leistungsnachweis.", geste: gesteSatz(gesten) } };
+      beweise: `Eigene Bestätigung: ${p.bestaetigt == null ? NG : p.bestaetigt === "bestaetigt" ? "ja" : p.bestaetigt === "abgelehnt" ? "abgelehnt" : "noch nicht"}.`, fehlt: B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts. Nach der Schicht folgt der Leistungsnachweis.", geste: gesteSatz(gesten) } };
 }
 
 export function modell(opt = {}) {

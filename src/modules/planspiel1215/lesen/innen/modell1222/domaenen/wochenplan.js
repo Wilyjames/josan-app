@@ -27,9 +27,9 @@ export function modell(opt = {}) {
   });
   const lebt = objekte.filter((_, i) => !S[i].storniert && !S[i].ausfall);
   const n = (z) => lebt.filter((o) => o.zustand === z).length;
-  const verloren = summe(lebt.filter((o) => o.zustand === "blockiert").map((o) => o.stunden));
+  const weg = lebt.filter((o) => o.zustand === "blockiert"), verloren = summe(weg.map((o) => o.stunden)), mind = weg.some((o) => o.stunden == null) ? "mindestens " : "";   // eine Zahl fehlt : „mindestens“
   return modellBauen({ frage: FRAGE, achse, objekte, nichtGelesen,
-    antwort: !lebt.length ? null : n("blockiert") ? `Nein: ${zahlWort(n("blockiert"), "Schicht kann", "Schichten können")} so nicht stattfinden${verloren != null ? ` (${std(verloren)})` : ""}.`
+    antwort: !lebt.length ? null : n("blockiert") ? `Nein: ${zahlWort(n("blockiert"), "Schicht kann", "Schichten können")} so nicht stattfinden${verloren != null ? ` (${mind}${std(verloren)})` : ""}.`
       : n("offen") ? `Noch nicht: ${zahlWort(n("offen"), "Schicht ist", "Schichten sind")} offen.` : n("ohne") ? `Nicht sicher: bei ${zahlWort(n("ohne"), "Schicht", "Schichten")} fehlt eine Lesung.` : `Ja: alle ${lebt.length} Schichten stehen.`,
     leer: objekte.length ? null : liste(K.q.weeks).length ? `In der ${K.kwText} ist keine Schicht geplant.` : "Es ist keine Woche angelegt." });
 }

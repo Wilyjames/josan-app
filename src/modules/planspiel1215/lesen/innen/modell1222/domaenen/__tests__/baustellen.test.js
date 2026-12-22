@@ -9,7 +9,7 @@ describe("Baustellen : laquelle ne peut pas travailler ?", () => {
   });
   it("une Baustelle dit quel jour et pourquoi, avec le délai et la geste", () => {
     const o = obj(M, "baustelle:sued");
-    expect(o).toMatchObject({ zustand: "blockiert", grund: "17.12.2026: Besetzt: niemand eingeteilt.", frist: "17.12.2026", stunden: 8 }); expect(gesten(o)).toEqual(["besetzen"]);
+    expect(o).toMatchObject({ zustand: "blockiert", grund: "17.12.2026: Besetzt: niemand eingeteilt.", frist: "17.12.2026", stunden: null }); expect(gesten(o)).toEqual(["besetzen"]);
   });
   it("conditions sur toute la semaine : les jours fautifs sont nommés", () => {
     const o = obj(M, "baustelle:nord");

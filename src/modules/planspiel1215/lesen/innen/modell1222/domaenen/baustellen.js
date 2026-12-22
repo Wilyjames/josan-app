@@ -17,7 +17,7 @@ export function baustelleObjekt(K, name, bauId, schichten, stufe = null) {
     const l = U.map(([s, u]) => [s, u.bedingungen.find((b) => b.id === id)]).filter(([, b]) => b);
     if (!l.length) return null;
     const z = schlimmster(l.map(([, b]) => b.zustand)), schlecht = l.filter(([, b]) => b.zustand === z);
-    return { id, name: z === "ok" ? `${wort}: ja, in allen ${l.length} Schichten` : z === "ohne" ? `${wort}: ${NG}` : `${wort}: nicht am ${[...new Set(schlecht.map(([s]) => datum(s.datum)))].join(", ")}`, zustand: z };
+    return { id, name: z === "ok" ? l.length === 1 ? `${wort}: ja` : `${wort}: ja, in allen ${l.length} Schichten` : z === "ohne" ? `${wort}: ${NG}` : `${wort}: nicht am ${[...new Set(schlecht.map(([s]) => datum(s.datum)))].join(", ")}`, zustand: z };
   }).filter(Boolean);
   const erste = U.filter(([, u]) => u.zustand === zustand && u.grund).sort((a, b) => a[0].datum.localeCompare(b[0].datum))[0] || null;
   const betroffen = U.filter(([, u]) => u.zustand === "blockiert" || u.zustand === "offen");
@@ -31,8 +31,8 @@ export function baustelleObjekt(K, name, bauId, schichten, stufe = null) {
     grund: !lebt.length ? "Alle Schichten dieser Woche sind abgesagt." : erste && zustand !== "ok" ? `${datum(erste[0].datum)}: ${erste[1].grund}` : null,
     verantwortlich: erste && zustand !== "ok" ? erste[1].verantwortlich : null, frist: erste && zustand !== "ok" ? erste[1].frist : null, stunden,
     links: nurEchte([bauId && `baustelle:${bauId}`, ...schichten.map((s) => s.id)]), bedingungen, gesten,
-    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} mit ${zahlWort(leute, "Person", "Personen")}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
-      getan: `${vorbei} von ${lebt.length} Schichten sind vorbei.`,
+    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} ${leute ? `mit ${zahlWort(leute, "Person", "Personen")}` : "ohne eingeteilte Person"}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
+      getan: lebt.length === 1 ? (vorbei ? "Die Schicht ist vorbei." : "Die Schicht kommt noch.") : `${vorbei} von ${lebt.length} Schichten sind vorbei.`,
       beweise: !faellig.length ? "Noch kein Leistungsnachweis fällig." : faellig.every((s) => !s.ln.st) ? `Leistungsnachweise: ${NG}.` : `Leistungsnachweise: ${belegt} von ${faellig.length} angenommen.`,
       fehlt: betroffen.length ? `${zahlWort(betroffen.length, "Schicht", "Schichten")} mit einem offenen Punkt${inGefahr != null ? `, ${std(inGefahr)} betroffen` : ""}.` : zustand === "ohne" && lebt.length ? "Eine Lesung fehlt." : "Nichts.",
       geste: gesteSatz(gesten) } };

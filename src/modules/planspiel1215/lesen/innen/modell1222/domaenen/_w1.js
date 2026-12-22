@@ -217,7 +217,7 @@ export function schichtUrteil(K, s) {
       const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null);
       const warten = P.length - nein.length - neu.length - ja.length - best0.length;
       dazu("bestaetigt", nein.length ? `Bestätigt: ${namenListe(nein)} hat abgelehnt` : warten || neu.length ? `Bestätigt: ${ja.length} von ${P.length}${neu.length ? `, ${neu.length} nach einer Änderung neu zu bestätigen` : ""}`
-        : best0.length ? `Bestätigt: ${NG}` : `Bestätigt: alle ${P.length}`, nein.length ? sperrt : warten || neu.length ? "offen" : best0.length ? "ohne" : "ok", "Einsatzleitung");
+        : best0.length ? `Bestätigt: ${NG}` : P.length === 1 ? "Bestätigt: ja" : `Bestätigt: alle ${P.length}`, nein.length ? sperrt : warten || neu.length ? "offen" : best0.length ? "ohne" : "ok", "Einsatzleitung");
       const mitAuto = P.filter((p) => p.auto).length;
       if (mitAuto) dazu("fahrt", `Fahrt: ${zahlWort(mitAuto, "Person", "Personen")} mit Auto`, "ok", "Fuhrpark");
     }
@@ -238,15 +238,15 @@ export function schichtUrteil(K, s) {
   const schlimm = erste("blockiert") || erste("offen") || erste("ohne");
   const zustand = tot ? "ohne" : schlimm ? schlimm.zustand : "ok";
   const grund = tot ? (s.storniert ? "Storniert: die Schicht findet nicht statt." : "Ausfall: es wurde nicht gearbeitet.") : schlimm ? `${schlimm.name}.` : null;
-  const koepfe = P.length + (s.sollFehlt.length ? fehlend : P.length ? 0 : 1);
-  const stunden = tot || s.je == null ? null : rund(s.je * koepfe);
+  const koepfe = P.length + (s.sollFehlt.length ? fehlend : 0);   // niemand und kein Soll : 0, die Zahl ist nicht eingetragen
+  const stunden = tot || s.je == null || !koepfe ? null : rund(s.je * koepfe);
   const gesten = tot ? [] : schichtGesten(K, s, B);
   const ja = P.filter((p) => p.bestaetigt === "bestaetigt").length;
   return {
     zustand, grund, verantwortlich: tot || !schlimm ? null : schlimm.wer, bedingungen: B.map(({ wer: _w, ...b }) => b), stunden, gesten, koepfe,
     frist: tot || !schlimm || s.vorbei ? null : datum(s.datum),
     fuenf: {
-      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${zahlWort(koepfe, "Person", "Personen")}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
+      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
       getan: P.length ? `${zahlWort(P.length, "Person", "Personen")} eingeteilt: ${namenListe(P)}. Bestätigt: ${K.bestaetigungen ? `${ja} von ${P.length}` : NG}.` : "Niemand ist eingeteilt.",
       beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.`
         : `Bestätigungen in der App: ${K.bestaetigungen ? ja : NG}. Der Leistungsnachweis kommt nach der Schicht.`,

@@ -11,7 +11,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   });
   it("une Schicht vide : bloquée, sa cause, son responsable, son délai, ses heures, les personnes libres, et la geste pour la remplir", () => {
     const o = S(1, 3);
-    expect(o).toMatchObject({ zustand: "blockiert", grund: "Besetzt: niemand eingeteilt.", verantwortlich: "Einsatzleitung", frist: "17.12.2026", stunden: 8 });   // 20:00–04:00 passe minuit
+    expect(o).toMatchObject({ zustand: "blockiert", grund: "Besetzt: niemand eingeteilt.", verantwortlich: "Einsatzleitung", frist: "17.12.2026", stunden: null });   // 20:00–04:00 passe minuit
     expect(gesten(o)).toEqual(["besetzen"]);
     expect(bed(o, "ersatz").name).toBe("Ersatz: 2 Personen an diesem Tag frei (Nachweise hier nicht geprüft)");   // Dora, Emil ; Cem est absent
   });
