@@ -13,8 +13,8 @@ export const STIL = `
 .ps1215 .vp-kopf b{font-size:.9375rem;font-weight:650;line-height:1.3}
 .ps1215 .vp-kopf span{font-size:.875rem;line-height:1.35;color:var(--leise,#B9CEDC)}
 .ps1215 .vp-kopf em{font-style:normal;font-size:.8125rem;line-height:1.35;color:var(--leise,#9FB6C6)}
-.ps1215 .vp-dossier{padding:0 .75rem .75rem}
-.ps1215 .vp-dossier h5{margin:.625rem 0 .25rem;font-size:.8125rem;font-weight:650;color:var(--tinte,#E8F0F6)}
+.ps1215 .vpr-dossier{padding:0 .75rem .75rem}
+.ps1215 .vpr-dossier h5{margin:.625rem 0 .25rem;font-size:.8125rem;font-weight:650;color:var(--tinte,#E8F0F6)}
 .ps1215 .vp-wen li,.ps1215 .vp-schichten li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 .75rem;min-height:2rem;font-size:.875rem;line-height:1.35}
 .ps1215 .vp-wen li+li,.ps1215 .vp-schichten li+li{border-top:1px solid var(--linie,#1C3345)}
 .ps1215 .vp-wen button{min-height:2.75rem;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer}
@@ -33,7 +33,7 @@ export const STIL = `
 .ps1215 .vp-schritte li[data-stand="jetzt"] em{color:#FFD27A}
 .ps1215 .vp-eben-platz{position:absolute;z-index:12;right:.75rem;top:var(--pl-oben,4.75rem);width:min(23rem,calc(100% - 1.5rem));pointer-events:none}
 .ps1215 .pl[data-seite] .vp-eben-platz{right:calc(min(30rem,46%) + 1.5rem);width:min(20rem,calc(54% - 2.25rem))}
-.ps1215 .vp-karte{display:none}
+.ps1215 .vpr-karte{display:none}
 .ps1215 .vp-eben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;padding:.75rem .875rem;border:1px solid #FFB547;border-radius:.875rem;background:#0F2130;color:#F2F7FA;box-shadow:0 .75rem 2rem rgba(0,0,0,.45);pointer-events:auto}
 .ps1215 .vp-eben[data-art="erledigt"]{border-color:#3FE0B0}
 .ps1215 .vp-eben p{flex:1 1 14rem;margin:0;font-size:.875rem;line-height:1.4}
@@ -44,7 +44,7 @@ export const STIL = `
 .ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{content:var(--vp-n);box-sizing:border-box;position:absolute;top:-.375rem;right:-.125rem;min-width:1.25rem;padding:0 .3125rem;border-radius:.625rem;background:#FFB547;color:#1B1204;font-size:.75rem;font-weight:700;line-height:1.25rem;text-align:center}
 .ps1215 .pab-folgen{display:none}
 @media (max-width:47.5rem){.ps1215 .vp-eben-platz,.ps1215 .pl[data-seite] .vp-eben-platz{left:.75rem;right:.75rem;top:auto;width:auto;bottom:7.5rem}
-.ps1215 .vp-karte{display:inline-flex;min-height:2.75rem;margin:.375rem 0}
+.ps1215 .vpr-karte{display:inline-flex;min-height:2.75rem;margin:.375rem 0}
 .ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:.75rem}
 .ps1215 .pl[data-vp-n] .pl-fragen button[data-frage="laeuft"]::after{top:.125rem;right:.125rem}}
 `;

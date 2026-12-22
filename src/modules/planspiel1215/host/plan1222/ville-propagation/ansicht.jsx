@@ -12,8 +12,8 @@ const STAND = { neu: "noch nicht gelesen", gelesen: "gelesen", uebernommen: "üb
 
 function Dossier({ v, k }) {
   const S = v.vorbei ? v.schichten : v.schichten.filter((s) => !s.vorbei), mehr = S.length - 6, alt = v.schichten.length - S.length;
-  return <div className="vp-dossier">
-    <button type="button" className="pl-kn klein vp-karte" onClick={() => k.aufKarte(v)}>Auf der Karte zeigen</button>
+  return <div className="vpr-dossier">
+    <button type="button" className="pl-kn klein vpr-karte" onClick={() => k.aufKarte(v)}>Auf der Karte zeigen</button>
     {v.ursachen.length > 1 && <p className="vp-satz">{`Ein Dossier, ${v.ursachen.length} Ursachen: ${v.ursachen.map((u) => u.titel).join(", ")}.`}</p>}
     <h5>Wen es trifft</h5>
     <ul className="vp-wen">{v.profile.map((p) => <li key={p.id} data-rolle={p.rolle}>
@@ -62,7 +62,7 @@ function Wege({ k }) {
     <ul className="vp-liste">{l.map((w) => { const id = `weg:${w.typ}`, an = k.wahl === id, offen = k.stand ? k.stand.jeTyp[w.typ] || 0 : null;
       return <li key={w.typ} className={an ? "vp-v an" : "vp-v"} data-weg={w.typ}>
         <button type="button" className="vp-kopf" aria-expanded={an} onClick={() => k.waehlen(an ? null : id)}><b>{w.titel}</b><em>{offen == null ? "nicht gelesen" : offen ? `${offen} offen` : "gerade nichts offen"}</em></button>
-        {an && <div className="vp-dossier"><p className="vp-satz"><b>Geht an: </b>{w.reagieren.map((p) => PROFIL_NAME[p] || p).join(", ")}</p>
+        {an && <div className="vpr-dossier"><p className="vp-satz"><b>Geht an: </b>{w.reagieren.map((p) => PROFIL_NAME[p] || p).join(", ")}</p>
           {w.prueft.length > 0 && <p className="vp-satz"><b>Prüft mit: </b>{w.prueft.map((p) => PROFIL_NAME[p] || p).join(", ")}</p>}
           <p className="vp-satz"><b>Erledigt, wenn: </b>{w.abschluss}</p></div>}
       </li>; })}</ul></details>;
@@ -70,7 +70,7 @@ function Wege({ k }) {
 
 const HALT = { fertig: "erledigt", jetzt: "jetzt dran", danach: "danach" };
 function Schritte({ x, k }) {
-  return <div className="vp-dossier"><button type="button" className="pl-kn klein vp-karte" onClick={() => k.aufKarte(x)}>Auf der Karte zeigen</button>
+  return <div className="vpr-dossier"><button type="button" className="pl-kn klein vpr-karte" onClick={() => k.aufKarte(x)}>Auf der Karte zeigen</button>
     <ol className="vp-schritte">{x.schritte.map((s) => <li key={s.code} data-stand={s.stand || ""}><i>{s.nr}</i><span><b>{s.text}</b>
       <em>{[s.wer.length ? s.wer.map((p) => PROFIL_NAME[p] || p).join(", ") : x.eroeffner ? PROFIL_NAME[x.eroeffner] || x.eroeffner : "wer die Kette startet", s.stand ? HALT[s.stand] : null].filter(Boolean).join(" · ")}</em></span></li>)}</ol></div>;
 }
