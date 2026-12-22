@@ -18,7 +18,7 @@ Ordre du Chef : tout le concept (V1, V2, Planspiel) dans la VILLE ACTUELLE du Pl
 | K7 | Autopilote évolué : ce qu'il a fait, pourquoi, résultat, historique, montée de niveau proposée | M.9, 3.8, 3.9 | c4/ville-autopilot-1222 |
 | K8 | L'employé et le Sakra : leur propre chaîne et une seule prochaine action | G.7, 2B.2, V2 10.5 | c4/ville-terrain-1222 |
 | K9 | La vérité des chiffres : heures distinctes (jamais comptées deux fois), en attente ≠ en retard, fiabilité de la source | V2 5.2, 5.3, 6.2 à 6.7, 13.3 | c4/ville-chiffres-1222 |
-| K10 | Les quatre décisions (accepter un marché, tenir le service…), l'équipe entière, degré de certitude, justificatif remis à la Disposition | V2 1.2, 7.3 à 7.6, 7.9, G.8, G.9 | c4/ville-entscheidungen-1222 |
+| K10 | Les quatre décisions (accepter un marché, tenir le service…), l'équipe entière, degré de certitude (le justificatif remis à la Disposition est déjà fait par C2-KONZEPT-RECHTE : ne pas le reprendre) | V2 1.2, 7.3 à 7.6, 7.9, G.8, G.9 | c4/ville-entscheidungen-1222 |
 | K11 | Options qui expirent, règles de notification, nouvel accord quand quelque chose change | V2 8.4, 12.3, 14.3, 16.8, G.15 | c4/ville-fristen-1222 |
 | K12 | Quatre modes de l'écran Zwilling et poste de direction, retrouvés dans la ville | V2 10.1 à 10.4, 10.7 | c4/ville-modi-1222 |
 
