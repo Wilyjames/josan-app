@@ -9,6 +9,7 @@
 //  LES GESTES suivent l'état, comme FuhrparkBereich.jsx : pas d'attribution d'un véhicule sans TÜV valable ou en atelier ; une panne avance
 //  d'un pas à la fois (gemeldet → geschätzt → bei der Leitung → freigegeben → erledigt).
 // ============================================================
+import { stueck } from "./_belegeW2.js";
 import {
   txt, liste, istObj, tagAus, datumDe, tageBis, mehr, woche, leser, personen, WOCHENTAG,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht,
@@ -171,6 +172,28 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       beweise: txt(e.fotoId) || txt(e.rechnungDateiId) ? [txt(e.fotoId) && "Foto", txt(e.rechnungDateiId) && "Rechnung"].filter(Boolean).join(" und ") + " liegt vor." : "Kein Foto und keine Rechnung.",
       fehlt: ps === "gemeldet" ? "Die Schätzung der Kosten." : beiLeitung ? "Die Entscheidung der Leitung." : ps === "freigegeben" ? "Der Abschluss der Reparatur." : "Die Rechnung bei der Leitung.",
       gesten: P.team ? geste(g1) : [], ohneGeste: beiLeitung ? "Die Leitung entscheidet." : undefined,
+    }));
+    // ses pièces : la Rechnung (la Leitung la contrôle), la photo (l'app ne tient aucun contrôle d'une photo)
+    const ziel = { id: `panne:${txt(e.id)}`, wort: `Panne ${kz(e.fahrzeugId)}` }, fz = txt(e.fahrzeugId) && `fahrzeug:${txt(e.fahrzeugId)}`;
+    if (P.team && txt(e.rechnungDateiId)) objekte.push(stueck({
+      id: `rechnung:${txt(e.id)}`, art: "rechnung", name: `Rechnung zur Panne ${kz(e.fahrzeugId)}`, stufe: "werkstatt", ziel, links: [fz], pruefung: ps === "freigegeben" ? true : ps === "abgelehnt" ? false : null, gefuehrt: freigabe !== false,
+      warten: beiLeitung ? "Liegt bei der Leitung, noch nicht freigegeben." : "Noch nicht bei der Leitung.", gut: freigabe === false ? null : "Von der Leitung freigegeben.", abgelehnt: "Von der Leitung abgelehnt.",
+      verantwortlich: beiLeitung ? "Leitung" : "Fuhrpark", geplant: freigabe === false ? "Die Rechnung gehört zur Panne." : "Die Leitung prüft jede Rechnung einer Panne.", gesten: geste(g1), ohneGeste: beiLeitung ? "Die Leitung entscheidet." : undefined,
+    }));
+    if (P.team && txt(e.fotoId)) objekte.push(stueck({ id: `foto:${txt(e.id)}`, art: "dokument", name: `Foto zur Panne ${kz(e.fahrzeugId)}`, stufe: "werkstatt", ziel, links: [fz], gefuehrt: false, verantwortlich: "Fuhrpark", geplant: "Das Foto zeigt den Schaden." }));
+  }
+
+  // Le Führerschein de chaque personne qui a un véhicule : l'état seulement, jamais le numéro ni la date
+  if (P.team && FS && tag) for (const [fid, f] of fahrzeug) {
+    if (txt(f.status) === "stillgelegt") continue;
+    const o = objekte.find((x) => x.id === `fahrzeug:${fid}`), ma = txt(f.mitarbeiterId) || txt((liste(Z).filter((z) => txt(z.fahrzeugId) === fid && tagAus(z.von) && tagAus(z.von) <= tag && (!tagAus(z.bis) || tag <= tagAus(z.bis))).sort((a, b) => tagAus(b.von).localeCompare(tagAus(a.von)))[0] || {}).mitarbeiterId);
+    if (!o || !ma) continue;
+    const s = schein(FS[ma], tag), id = `schein:${ma}`, wer = P.name(ma) || "einer Person", schon = objekte.find((x) => x.id === id);
+    if (schon) { schon.links = [...new Set([...schon.links, o.id])]; continue; }
+    objekte.push(objekt({
+      id, art: "dokument", name: `Führerschein von ${wer}`, stufe: "pruefen", zustand: s === true ? "ok" : "offen", grund: s === true ? "Eingetragen und gültig." : s === false ? "Kein Führerschein eingetragen." : "Der Führerschein ist abgelaufen.",
+      verantwortlich: "Fuhrpark", links: [P.link(ma), o.id], bedingungen: [bed("erhalten", s === false ? "Nicht eingetragen" : "Eingetragen", s === false ? "blockiert" : "ok"), bed("zugeordnet", `Zugeordnet: ${wer}`, s === false ? null : "ok"), bed("gueltig", s === true ? "Gültig" : s === false ? "Gültigkeit" : "Abgelaufen", s === true ? "ok" : s === false ? null : "blockiert")],
+      geplant: "Wer ein Fahrzeug fährt, braucht einen gültigen Führerschein.", getan: s === false ? "Noch nichts." : "Im Fuhrpark eingetragen.", beweise: s === false ? "Kein Eintrag." : "Der Eintrag im Fuhrpark.", fehlt: s === true ? "Nichts." : s === false ? "Der Eintrag des Führerscheins." : "Der neue Führerschein.", gesten: geste(G.schein),
     }));
   }
 

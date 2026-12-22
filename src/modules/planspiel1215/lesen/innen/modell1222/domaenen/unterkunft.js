@@ -276,13 +276,22 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
 
-  // 6 · les Verträge qui finissent (jamais un montant)
+  // 6 · les Verträge : celui qui court est avec sa maison, celui qui finit à la sortie (jamais un montant, jamais une adresse)
   if (tag && P.team) for (const v of liste(V)) {
     const u = haus.get(txt(v.unterkunftId)), bis = tagAus(v.bis), st = txt(v.status);
-    if (!txt(v.id) || !u || !bis || st === "Storniert" || st === "Beendet") continue;
-    const rest = tageBis(tag, bis), fr = zahl(v.kuendigungsfristTage), kuend = fr ? plusTage(bis, -fr) : null;
-    const danach = liste(u.belegungen).filter((b) => istObj(b) && tagAus(b.von) && (!tagAus(b.bis) || tagAus(b.bis) > bis) && (!tagAus(b.bis) || tagAus(b.bis) >= tag));
-    if (rest > VERTRAG_TAGE || (rest < 0 && !danach.length)) continue;
+    if (!txt(v.id) || !u || st === "Storniert" || st === "Beendet") continue;
+    const rest = bis ? tageBis(tag, bis) : null, fr = zahl(v.kuendigungsfristTage), kuend = fr ? plusTage(bis, -fr) : null;
+    const danach = !bis ? [] : liste(u.belegungen).filter((b) => istObj(b) && tagAus(b.von) && (!tagAus(b.bis) || tagAus(b.bis) > bis) && (!tagAus(b.bis) || tagAus(b.bis) >= tag));
+    if (rest != null && rest < 0 && !danach.length) continue;
+    if (rest == null || rest > VERTRAG_TAGE) {
+      const kommt = tagAus(v.von) && tagAus(v.von) > tag, haeuser = txt(u.name) || "Unterkunft";
+      objekte.push(objekt({
+        id: `vertrag:${txt(v.id)}`, art: "dokument", name: `Vertrag ${haeuser}`, stufe: "bewohnt", zustand: "ok", grund: `${kommt ? `Der Vertrag beginnt am ${datumDe(v.von)}` : "Der Vertrag läuft"}${bis ? `${kommt ? " und gilt" : ""} bis ${datumDe(bis)}` : kommt ? "" : ", ein Ende ist nicht eingetragen"}.`,
+        verantwortlich: "Unterkunft", frist: bis, links: [`haus:${txt(v.unterkunftId)}`], bedingungen: [bed("eingetragen", "Vertrag eingetragen", "ok"), bed("zugeordnet", `Zugeordnet: ${haeuser}`, "ok"), bed("laeuft", kommt ? "Beginnt noch" : "Vertrag läuft", kommt ? null : "ok"), bed("ende", bis ? `Ende am ${datumDe(bis)}` : "Kein Ende eingetragen", bis ? "ok" : null)],
+        geplant: tagAus(v.von) || bis ? `Laufzeit ${zeitraum(v)}.` : "Keine Laufzeit eingetragen.", getan: "Der Vertrag ist eingetragen.", beweise: "Der eingetragene Vertrag.", fehlt: "Nichts.", gesten: geste(G.vertragAendern),
+      }));
+      continue;
+    }
     const name = txt(u.name) || "Unterkunft", vorbei = rest < 0;
     objekte.push(objekt({
       id: `vertrag:${txt(v.id)}`, art: "dokument", name: `Vertrag ${name}`, stufe: "auszug",

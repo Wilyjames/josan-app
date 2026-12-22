@@ -137,6 +137,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bed("einmalig", doppelt.length ? "Zweite Anfrage für dieselbe Schicht" : "Nur eine Anfrage für die Schicht", schicht ? !doppelt.length : null),
         bed("entschieden", st === "abgelehnt" ? "Abgelehnt" : frei ? "Freigegeben" : "Noch nicht entschieden", st === "abgelehnt" ? null : frei),
         frei && bed("beleg", stufe === "freigegeben" ? "Beleg erst nach der Fahrt nötig" : gezahlt === 0 ? "Kein Beleg nötig" : verloren ? "Beleg verloren" : bst === "fehlt" || bst === "abgelehnt" ? "Beleg fehlt" : "Beleg liegt vor", stufe === "freigegeben" || gezahlt === 0 || verloren ? null : !(bst === "fehlt" || bst === "abgelehnt")),
+        frei && b && !["fehlt", "abgelehnt"].includes(bst) && bed("zugeordnet", schicht ? `Beleg zugeordnet: Fahrt am ${datumDe(schicht)}` : "Beleg zugeordnet: diese Anfrage", "ok"),
         frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
       ],
       geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",

@@ -13,6 +13,7 @@
 //  Meubles nommés : schalter, schreibtisch, besprechung, tafel, regal, tresor, postfach, pult, bett, parkplatz.
 // ============================================================
 import { txt, liste, istObj } from "./_hilfeW2.js";
+import { istStueck } from "./_belegeW2.js";
 
 /** Le meuble nommé → celui que le socle sait dessiner. */
 const FORM = Object.freeze({ schalter: "schalter", schreibtisch: "buero", besprechung: "buero", tafel: "tafel", regal: "regal", tresor: "akten", postfach: "akten", pult: "telefon", bett: "betten", parkplatz: "hof" });
@@ -75,7 +76,7 @@ export function gebaeude(M, { plan, alt = null, nur = null }) {
     const kurz = o.kurz || kurzVon(o, plan);
     return { ...o, kurz: plan.mitTag && o.tag ? `${TAGE[new Date(`${o.tag}T00:00:00Z`).getUTCDay()]} · ${kurz || o.grund}` : kurz, fragen: fragenVon(o, o.id), tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${name.get(nach)}` : `Ausgang zu ${plan.ausgang.name}`, grund: o.grund, wer: o.verantwortlich } };
   });
-  return { ...M, antwort: antwortVon(M.objekte, M.nichtGelesen), achse: { art: "fluss", stufen, gaenge }, objekte, eingang: { ...plan.eingang }, ausgang: { ...plan.ausgang }, inhalte: heutigeInhalte(alt, plan, da) };
+  return { ...M, antwort: antwortVon(M.objekte.filter((o) => !istStueck(o)), M.nichtGelesen), achse: { art: "fluss", stufen, gaenge }, objekte, eingang: { ...plan.eingang }, ausgang: { ...plan.ausgang }, inhalte: heutigeInhalte(alt, plan, da) };
 }
 /** Une pièce : son id, son nom, son meuble (forme et mot), ce qui s'y fait, ce qu'elle dit vide, les sources qui la remplissent. */
 export const raum = (id, name, moebel, wort, text, leer, ...quellen) => Object.freeze({ id, name, moebel, wort, text, leer, quellen: Object.freeze(quellen) });

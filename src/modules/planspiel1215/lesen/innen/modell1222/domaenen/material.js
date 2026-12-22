@@ -9,6 +9,7 @@
 //  Le compte du dehors et du Lager est celui de material/logic.js#artikelStand (le banc compare les deux).
 //  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
 // ============================================================
+import { stueck } from "./_belegeW2.js";
 import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
 import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, reihe, woche, leser, personen,
@@ -233,6 +234,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       verantwortlich: "Material", links: [id && `artikel:${id}`, bauLink(r.baustelle), P.link(r.maId)], bedingungen: [bed("foto", txt(r.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(r.fotoId)), bed("geprueft", offen ? "Noch nicht geprüft" : frei ? "Freigegeben" : "Abgelehnt", offen ? false : frei ? "ok" : null)],
       geplant: `${menge(r.menge) == null ? "Menge nicht eingetragen" : viel(menge(r.menge), id)} zurück ins Lager.`, getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}.`, beweise: txt(r.fotoId) ? "Foto der Rückgabe." : "Kein Foto.", fehlt: offen ? "Die Prüfung im Lager." : "Nichts.", gesten: P.team ? geste(offen ? G.pruefen : G.neuEntscheiden) : [],
     }));
+    if (P.team && txt(r.fotoId)) objekte.push(stueck({ id: `foto:rueckgabe:${txt(r.id)}`, art: "dokument", name: `Foto der Rückgabe · ${nameVon(id)}`, stufe: "rueckgabe", ziel: { id: `rueckgabe:${txt(r.id)}`, wort: `Rückgabe von ${wer}` }, pruefung: offen ? null : frei, warten: "Wartet mit der Rückgabe auf die Prüfung.", gut: "Mit der Rückgabe geprüft.", abgelehnt: "Die Rückgabe wurde abgelehnt.", ...(offen || frei ? {} : { zustand: "ohne", fehlt: "Nichts." }), verantwortlich: "Material", geplant: "Das Foto gehört zur Prüfung der Rückgabe.", gesten: geste(offen ? G.pruefen : G.neuEntscheiden) }));
   }
 
   // 5 · ce que le terrain signale : pas reçu, perdu
@@ -253,6 +255,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       id: `verlust:${txt(m.id)}`, art: "nachricht", name: `Verlust gemeldet · ${nameVon(m.artikelId, m.artikel)}`, stufe: "ausfall", zustand: "offen", grund: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}, noch nicht entschieden.`, verantwortlich: "Material", links: [txt(m.artikelId) && `artikel:${txt(m.artikelId)}`, bauLink(m.baustelle), P.link(m.maId)],
       bedingungen: [bed("foto", txt(m.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(m.fotoId)), bed("entschieden", "Noch nicht entschieden", false)], geplant: "Jeder Verlust wird geprüft.", getan: "Gemeldet.", beweise: txt(m.fotoId) ? "Die Meldung mit Foto." : "Die Meldung.", fehlt: "Die Entscheidung im Lager.", gesten: P.team ? geste(G.verlustEntscheiden) : [],
     }));
+    if (P.team && txt(m.fotoId)) objekte.push(stueck({ id: `foto:verlust:${txt(m.id)}`, art: "dokument", name: `Foto zum Verlust · ${nameVon(m.artikelId, m.artikel)}`, stufe: "ausfall", ziel: { id: `verlust:${txt(m.id)}`, wort: "Meldung des Verlusts" }, warten: "Wartet mit der Meldung auf die Entscheidung.", verantwortlich: "Material", geplant: "Das Foto gehört zur Prüfung des Verlusts.", gesten: geste(G.verlustEntscheiden) }));
   }
 
   // 6 · le matériel loué (jamais un prix)
@@ -266,6 +269,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       geplant: `Miete${beginn ? ` ab ${datumDe(beginn)}` : ""}${bis ? ` bis ${datumDe(bis)}` : ""}${txt(m.baustelle) ? ` für ${txt(m.baustelle)}` : ""}.`, getan: beginn && beginn > tag ? "Bestellt, noch nicht da." : "Im Einsatz.", beweise: txt(m.anhangId) ? "Der Mietvertrag." : "Kein Mietvertrag.", fehlt: spaet || bald ? "Die Rückgabe an den Vermieter." : rest == null ? "Der Rückgabetag." : "Nichts.",
       gesten: geste(beginn && beginn > tag ? null : G.mieteZurueck, G.mieteAendern),
     }));
+    if (txt(m.anhangId)) objekte.push(stueck({ id: `mietvertrag:${txt(m.id)}`, art: "dokument", name: `Mietvertrag · ${txt(m.bezeichnung) || "Mietmaterial"}`, stufe: beginn && beginn > tag ? "unterwegs" : "baustelle", ziel: { id: `miete:${txt(m.id)}`, wort: txt(m.bezeichnung) || "Mietmaterial" }, gefuehrt: false, frist: bis, verantwortlich: "Material", geplant: `Miete${bis ? ` bis ${datumDe(bis)}` : ""}.`, gesten: geste(G.mieteAendern) }));
   }
 
   // 7 · PSA & Kleidung : stock et commandes, jamais une personne
