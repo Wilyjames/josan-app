@@ -16,6 +16,8 @@ export const SCHIRM_REGEL = f({ schicht_problem: "g2", fahrzeug_tuev_laeuft_ab: 
   nk_bewertung_offen: "bed.einweisung", nk_frist_ueberschritten: "bed.einweisung", nk_wirksamkeit_offen: "bed.einweisung", bestand_niedrig: "bed.material", kraftstoff_offen: "bed.kraftstoff", beleg_fehlt: "bed.kraftstoff" });
 const NK = /^nk_/;
 /** Les règles que la chaîne des Stunden mesure elle-même : le maillon qui les prouve. */
+/** Les Schichten du plan qui contredisent « erreicht », même à venir : aucune file ne les signale encore. */
+export const offeneSchichten = (regel, stand) => { const l = liste(stand && stand.schichten); return regel === "schicht_unbestaetigt" ? l.filter((s) => s.besetzt && s.stufen && s.stufen[3] !== "ja") : regel === "schicht_problem" ? l.filter((s) => !s.besetzt) : []; };
 const KETTE_REGEL = f({ schicht_unbestaetigt: 3, ln_fehlt: 5 });
 export const ortVon = (h) => (h.art === "glied" ? `g${h.nr}` : `bed.${h.key}`);
 
@@ -50,7 +52,7 @@ export function schirmStand({ je = null, schichten = null, zeit = null, geteilt 
   const jeRegel = (regel) => l.filter((b) => b.regel === regel || (regel === "schicht_problem" && b.platz === "g2" && !b.regel));
   return { zeit, quelle, alle, faellig: (p) => alle(p).filter(faelligIst), anPlatz: (platz) => l.filter((b) => b.platz === platz && faelligIst(b)), jeRegel,
     belegt: (regel, stand) => {
-      const nr = KETTE_REGEL[regel]; if (nr) { const g = liste(stand && stand.glieder).find((x) => x.nr === nr); return !g || (!!g.messung && !g.messung.nichtGelesen && !g.messung.geschaetzt && g.messung.ist != null && g.messung.abstandStunden != null && g.messung.abstandStunden <= 0 && !g.offenStunden); }
+      const nr = KETTE_REGEL[regel]; if (offeneSchichten(regel, stand).length) return false; if (nr) { const g = liste(stand && stand.glieder).find((x) => x.nr === nr); return !g || (!!g.messung && !g.messung.nichtGelesen && !g.messung.geschaetzt && g.messung.ist != null && g.messung.abstandStunden != null && g.messung.abstandStunden <= 0 && !g.offenStunden); }
       const platz = SCHIRM_REGEL[regel]; if (!platz) return true;
       const q = quelle(platz);
       return !!q && q.zustand === "voll" && !jeRegel(regel).length && !l.some((b) => NK.test(regel) && b.wer === "qm");

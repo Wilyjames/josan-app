@@ -9,7 +9,7 @@
 import { PROFILE, NICHT_GELESEN, OHNE_GLIED, haeltVon, nameVon, liste, txt, istZahl, stdText, zahlText, R1 } from "./daten.js";
 import { MODULE } from "./module.js";
 import { stufeVon } from "./zeilen.js";
-import { ortVon, grundVon, SCHIRM_REGEL } from "./schirme.js";
+import { ortVon, grundVon, SCHIRM_REGEL, offeneSchichten } from "./schirme.js";
 
 const f = Object.freeze;
 /** Où l'Ist de chaque boucle est mesuré (ch. 11 « Ist, mesuré dans ») : modules du plan, cliquables. */
@@ -48,6 +48,10 @@ function zielPruefen(z, regeln, { schirm, stand, faelle }) {
   const auch = liste(faelle).filter((x) => !x.nichtGemessen && regeln.some((r) => (AUCH[r] || []).includes(x.regel))).reduce((s, x) => s + (x.anzahl > 0 ? x.anzahl : 1), 0);
   if (auch && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: auch, standText: `${zahlText(auch)} ${auch === 1 ? "Fall" : "Fälle"}`, grund: null };
   if (z.stand === "nicht_messbar" || !regeln.length) return z;
+  // l'objectif parle de Schichten : celles du plan décident, une file vide ou pas encore lue ne vaut jamais « erreicht »
+  if (z.stand === "erreicht" || z.stand === "still") { const [r, l] = regeln.map((x) => [x, offeneSchichten(x, stand)]).find((x) => x[1].length) || [null, []];
+    if (l.length) { const wort = r === "schicht_problem" ? "nicht besetzt" : "nicht bestätigt", text = `${zahlText(l.length)} ${l.length === 1 ? "Schicht" : "Schichten"} ${wort}`;
+      return l.some((s) => s.gezaehlt || s.stufen[3] === "nein" || r === "schicht_problem") ? { ...z, stand: "abweichung", anzahl: l.length, standText: text, grund: null } : { ...z, stand: "still", standText: `${text}, Frist läuft` }; } }
   if (!schirm) return z.stand === "erreicht" && regeln.some((r) => SCHIRM_REGEL[r]) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
   const n = regeln.reduce((s, r) => s + schirm.jeRegel(r).filter((b) => b.schwere === "rot" || !b.frist).length, 0);
   if (n && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: n, standText: `${zahlText(n)} ${n === 1 ? "Fall" : "Fälle"}`, grund: null };

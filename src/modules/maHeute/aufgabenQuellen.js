@@ -19,7 +19,7 @@ import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
 import { gruppenServer } from "../chat/gruppen.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 import { lnRepository } from "../ln/repository.js";
-import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js";
+import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js"; import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand } from "../zwillingMa/EinStand1222.jsx";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
@@ -171,6 +171,9 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
+  // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se compte UNE fois, pour Heute et pour « Mein digitaler Zwilling ». AUS : ein = null.
+  const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil } });
+  if (ein) return { liste: ein.zeilen.map((z) => ({ ...z, id: `${z.id}-ein` })), erledigt, gelesen: gelesen && ein.bereit };   // « -ein » : la carte du même sujet reste à côté, la ligne aussi, sinon les deux nombres divergent
   return { liste, erledigt, gelesen };
 }
 

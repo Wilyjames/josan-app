@@ -11,10 +11,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { heuteIso } from "../../lib/dates.js";
-import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
+import { geheZu } from "./geheZu.js";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
-import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, maGefallen, mindWert } from "../../lib/hotfixMaMindestens1216.js"; import { ficheUngelesen, nullChip, nullZahl } from "../../lib/fixNullStatt01218.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
+import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { einStandAn } from "./beiDir1222.js"; import { EinStandKopf } from "./EinStand1222.jsx"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, maGefallen, mindWert } from "../../lib/hotfixMaMindestens1216.js"; import { ficheUngelesen, nullChip, nullZahl } from "../../lib/fixNullStatt01218.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
 
 export const ZWMA_CSS = `
 .zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
@@ -63,15 +63,7 @@ export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? docume
   return true;
 }
 
-/** Ouvre l'écran du geste : un onglet MA (/ma/<tab>) ou une vue du bureau ; la coque relit l'adresse (popstate) et juge. */
-export function geheZu(ziel, fenster = typeof window !== "undefined" ? window : null) { // eslint-disable-line react-refresh/only-export-components
-  if (!ziel || !fenster) return false;
-  const pfad = ziel.tab ? maAdresseBauen(ziel.tab) : ziel.view ? adresseBauen({ view: ziel.view }) : null;
-  if (!pfad) return false;
-  try { fenster.history.pushState(fenster.history.state, "", pfad); } catch { /* la coque lit quand même */ }
-  try { fenster.dispatchEvent(new fenster.PopStateEvent("popstate", { state: null })); } catch { return false; }
-  return true;
-}
+export { geheZu };   // eslint-disable-line react-refresh/only-export-components -- déplacé dans geheZu.js (PLAN 22.12), même porte pour les appelants
 
 const datumKurz = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
@@ -107,7 +99,7 @@ function BereichKarte({ b, sicht, onGeste }) {
 }
 
 /** Le rendu, à partir d'une chaîne déjà assemblée (bancs : sans lecture). */
-export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, onGeste = geheZu }) { const kette = maKetteOhneLohnwort(roh, { an: maZwillingSichtbarAn(), sicht });   // ma:mein_zwilling_sichtbar_1214 : chez le MA, ni mot de paie ni « nicht lesbar » (AUS : la chaîne telle quelle)
+export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, onGeste = geheZu, einStand = null }) { const kette = maKetteOhneLohnwort(roh, { an: maZwillingSichtbarAn(), sicht });   // ma:mein_zwilling_sichtbar_1214 : chez le MA, ni mot de paie ni « nicht lesbar » (AUS : la chaîne telle quelle)
   useEffect(() => { zwmaStilEinsetzen(); }, []);
   const z = kette.zusammenfassung;
   return (
@@ -116,8 +108,9 @@ export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, o
         {titel ? <h2>{titel}</h2> : null}
         {satz ? <p>{tt(satz)}</p> : null}
       </header>
+      {einStand}
       <ul className="zwma-chips" aria-label={tt("Überblick")}>
-        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beiDir, true)} {tt("bei dir")}</> : nullChip(maChip(<>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</>, tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0), tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "buero" ? ficheUngelesen(roh) : 0)}</li>
+        {einStand ? null : <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beiDir, true)} {tt("bei dir")}</> : nullChip(maChip(<>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</>, tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0), tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "buero" ? ficheUngelesen(roh) : 0)}</li>}
         <li className="zwma-chip">{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beimBuero, true)} {tt("beim Büro")}</> : nullChip(maChip(<>{z.beimBuero} {tt("beim Büro")}</>, tt("beim Büro"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0), tt("beim Büro"), sicht === "buero" ? ficheUngelesen(roh) : 0)}</li>
         {z.blockiert ? <li className="zwma-chip zwma-ton-rot">{z.blockiert} {tt("blockiert")}</li> : null}
         {z.nichtLesbar.length ? <li className="zwma-chip zwma-ton-grau">{z.nichtLesbar.length} {tt("nicht lesbar")}</li> : null}
@@ -144,7 +137,9 @@ export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = nu
   const gelesen = useZwillingQuellen({ sicht: "ma", ma, daten, jetzt });
   const quellen = quellenOverride || gelesen;
   const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen }), [ma, quellen]);
-  return <ZwillingMaDarstellung kette={kette} sicht="ma" titel={titel}
+  // PLAN 22.12 (AU-4.2c) : une cloche non lue n'est pas une tâche (sa pastille la compte) : jamais « Du bist dran » hors du compte commun
+  const ein = einStandAn(), sicht = useMemo(() => (ein ? { ...kette, bereiche: kette.bereiche.map((b) => (b.bereich === "glocken" ? { ...b, faeden: b.faeden.map((f) => ({ ...f, am: null, wer: null })) } : b)) } : kette), [ein, kette]);
+  return <ZwillingMaDarstellung kette={sicht} sicht="ma" titel={titel} einStand={ein ? <EinStandKopf meId={meId} onZu={onZu} /> : null}
     satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
     onGeste={(z) => { if (onZu) onZu(); geheZu(z); }} />;
 }

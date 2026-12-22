@@ -17,12 +17,12 @@ const CSS = `
 .p22b-suche{display:grid;gap:var(--psd-a1);margin-bottom:var(--psd-a3);font-size:var(--psd-t-neben);color:var(--psd-leise)}
 .p22b-suche>input{box-sizing:border-box;width:100%;max-width:32rem;min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:400 1rem/1.4 var(--jf)}
 .p22b-treffer{margin:0;color:var(--psd-leise);font-size:var(--psd-t-neben)}
-.p22b-last .psd-zeile[aria-pressed="true"]{background:var(--psd-probefl);box-shadow:-.5rem 0 0 var(--psd-probefl),.5rem 0 0 var(--psd-probefl)}
-.p22b .psd-zeile,.ps1215 .p22-stadt button.psd-zeile{box-sizing:border-box;padding:var(--psd-a3) 0}
-.p22b .psd-zeile:not(:has(>.psd-zeichen)){grid-template-columns:minmax(0,1fr) auto}
-.p22b .psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-text{grid-column:1}
-.p22b .psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-wert{grid-column:2;text-align:end}
-.p22b .p22b-last .psd-zeile{grid-template-columns:minmax(0,1fr) 3.5rem}
+.p22b .p22b-last .psd-zeile[aria-pressed="true"]{background:var(--psd-probefl);box-shadow:-.5rem 0 0 var(--psd-probefl),.5rem 0 0 var(--psd-probefl)}
+.p22b .psd-zeile.psd-zeile,.ps1215 .p22-stadt button.psd-zeile{box-sizing:border-box;padding:var(--psd-a3) 0}
+.p22b .psd-zeile.psd-zeile:not(:has(>.psd-zeichen)){grid-template-columns:minmax(0,1fr) auto}
+.p22b .psd-zeile.psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-text{grid-column:1}
+.p22b .psd-zeile.psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-wert{grid-column:2;text-align:end}
+.p22b .p22b-last .psd-zeile.psd-zeile{grid-template-columns:minmax(0,1fr) 3.5rem}
 .p22b-last .psd-zeile:disabled{cursor:default;opacity:1}
 .p22b-balken{display:flex;height:.375rem;margin-top:var(--psd-a1);border-radius:var(--psd-r-klein);background:var(--psd-druck);overflow:hidden}
 .p22b-balken>*{flex:0 0 auto;width:calc(var(--w,0)*100%);transition:width var(--psd-ruhig) var(--psd-kurve)}
