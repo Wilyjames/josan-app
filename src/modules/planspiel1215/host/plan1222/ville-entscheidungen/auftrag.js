@@ -53,6 +53,13 @@ export function starttage(w, { tage = 1, uhr, jetzt }) {
   return out;
 }
 
+/** Pourquoi personne ne tient ce poste : ceux qui ont le titre, et ce qui les retient (compté, jamais nommé ici). */
+function warumLeer(p) {
+  const n = new Map(), OHNE = ["FUNKTION_FEHLT", "SCHEIN_ABGELAUFEN", "DOSSIER_GESPERRT"]; let mit = 0;
+  for (const k of liste(p.kandidaten)) { const g = liste(k.gruende); if (g.some((c) => OHNE.includes(c))) continue; mit += 1; const c = g.find((y) => ["ANDERWEITIG_EINGEPLANT", "IN_LOESUNG_ANDERSWO", "RUHE", "NICHT_VERFUEGBAR", "GESPERRT"].includes(y)); const w = { ANDERWEITIG_EINGEPLANT: "schon eingeplant", IN_LOESUNG_ANDERSWO: "schon eingeplant", RUHE: "in der Ruhezeit", NICHT_VERFUEGBAR: "nicht verfügbar", GESPERRT: "nicht verfügbar" }[c] || (k.zulaessig ? "schon in diesem Team" : "aus anderem Grund nicht möglich"); n.set(w, (n.get(w) || 0) + 1); }
+  return mit ? `Mit Nachweis: ${mit}, davon ${[...n].sort((a, b) => b[1] - a[1]).map(([w, z]) => `${z} ${w}`).join(", ")}` : "Niemand hat dafür einen gültigen Nachweis";
+}
+
 /** Un seul départ. `basis` = gesamtPruefen(welt), fait une fois par l'appelant. */
 export function startPruefen(h, welt, basis, eingabe, iso) {
   const [von, bis] = eingabe.uhr.split("-"), l = h.w.l;
@@ -61,18 +68,19 @@ export function startPruefen(h, welt, basis, eingabe, iso) {
   const s = neueBaustellePruefen(welt, vorlage, [schichtSegment(iso, von, bis)], { basis }).spalten[0];
   const meine = s.ergebnis.jeEngagement.filter((x) => x.engagementId.startsWith(`${NEU}@`)), P = meine.map((x) => x.domaene.personal);
   const ungelesen = [...new Set(P.flatMap((v) => Object.keys(v.quellen || {}).filter((q) => v.quellen[q] !== "gelesen")))].sort();
-  const team = P.map((v, i) => ({ tag: tagText(tagVon(meine[i].segment.von)), posten: v.detail.teams.flatMap((t) => t.posten).map((p) => ({ funktion: funktionText(p.funktion), code: p.funktion, wer: p.ressourceId ? nameVon(h.w, p.ressourceId) : null, id: p.ressourceId, sicher: !!p.sicher,
+  const team = P.map((v, i) => ({ tag: tagText(tagVon(meine[i].segment.von)), posten: v.detail.teams.flatMap((t) => t.posten).map((p) => ({ funktion: funktionText(p.funktion), code: p.funktion, wer: p.ressourceId ? nameVon(h.w, p.ressourceId) : null, id: p.ressourceId, sicher: !!p.sicher, warum: p.ressourceId ? "" : warumLeer(p),
     vorbehalt: p.ressourceId && !p.sicher ? [...new Set(liste((p.kandidaten.find((k) => k.ressourceId === p.ressourceId) || {}).gruende))].filter((g) => g !== "IN_LOESUNG_ANDERSWO").map((g) => grundText(g, funktionText(p.funktion))).join(", ") : "" })) }));
   const fehlt = {}; for (const t of team) for (const p of t.posten) if (!p.wer) (fehlt[p.funktion] = fehlt[p.funktion] || []).push(t.tag);
   const autoFehlt = meine.filter((x) => x.domaene.fahrzeug && x.domaene.fahrzeug.zustand === "nicht_moeglich").map((x) => tagText(tagVon(x.segment.von)));
   const orte = new Map(liste(l.a.eingabe.bedarfe).map((b) => [b.engagementId, `${txt(b.baustelle) || "Baustelle ohne Namen"}, ${mitJahr(b.segment)}`])), sicht = new Set(liste(h.verdikte).map((v) => v.engagementId));
+  const baustelleVon = new Map(liste(l.a.eingabe.bedarfe).map((b) => [b.engagementId, txt(b.baustelle)]));
   const schlechter = s.verletzt.map((v) => (sicht.has(v.engagementId) ? orte.get(v.engagementId) : null) || "ein anderer Einsatz");
   const leer = P.some((v) => v.detail.teams.some((t) => t.posten.some((p) => !p.ressourceId && !p.kandidaten.some((k) => k.zulaessig))));
   // un service déjà promis qui se dégrade n'est jamais un gain (7.4, dernier point)
   const zustand = s.zustand === "nicht_moeglich" ? "nicht_moeglich" : schlechter.length || s.zustand !== "bereit" ? "zu_bestaetigen" : "bereit";
   const stufe = stufeVon({ zustand, codes: P.flatMap((v) => v.gruende.map((g) => g.code)), ungelesen, vollstaendig: s.ergebnis.personal.suche.vollstaendig, belegt: leer, andere: autoFehlt.length > 0 });
   return { iso, tag: tagText(iso), zustand, stufe, minuten: s.minuten, team, fehlt: Object.entries(fehlt).map(([funktion, tage]) => ({ funktion, anzahl: tage.length / new Set(tage).size, tage: [...new Set(tage)] })),
-    autoFehlt, schlechter: [...new Set(schlechter)], ungelesen, beginn: s.start.von };
+    autoFehlt, schlechter: [...new Set(schlechter)], schlechterIds: s.verletzt.map((v) => ({ id: v.engagementId, baustelle: baustelleVon.get(v.engagementId) || "" })), ungelesen, beginn: s.start.von };
 }
 
 /** Ce qu'on répond au client : la réponse, la date et les conditions. `S` : les départs calculés ; `eingabe` : la saisie. */
