@@ -21,6 +21,14 @@ await q("insert into public.zwilling_soll_verlauf (ziel, vorher, nachher, von_pr
 await q("insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit) values ('objektiv', 'plan_bestaetigt', 'firma', '', 3, 'tage')").catch((e) => console.log("FRIST", e.message));
 console.log("Spalten frist-journal", (await q("select table_name t, string_agg(column_name, ',' order by ordinal_position) c from information_schema.columns where table_schema = 'public' and column_name = 'ziel' and table_name like 'zwilling%verlauf%' group by 1").catch(() => [])).map((x) => x.t).join());
 await q("insert into public.zwilling_regler_verlauf (art, ziel, vorher, nachher, von_profil, am) values ('frist', 'objektiv:plan_bestaetigt@firma', $1::jsonb, $2::jsonb, 'chefin', $3)", [JSON.stringify({ wert: 2, einheit: "tage" }), JSON.stringify({ wert: 3, einheit: "tage" }), am]).catch((e) => console.log("FRIST-VERLAUF", e.message));
+// les réponses et les Nachweise des semaines closes à des jours différents : 5, 3 ou 1 jour avant le lundi ; 1, 3 ou 5 Werktage après le dimanche
+const tagMo = (t) => { const m = /^(\d\d)\.(\d\d)-\d\d\.(\d\d)\.(\d\d)$/.exec(t); if (!m) return null; const j = 2000 + Number(m[4]) - (Number(m[2]) === 12 && Number(m[3]) === 1 ? 1 : 0); return Date.UTC(j, Number(m[2]) - 1, Number(m[1]), 9); };
+for (const key of ["state:conf2", "state:ln"]) {
+  const z = (await q("select value from public.app_state where key = $1", [key]))[0]; if (!z) continue; const alsText = typeof z.value === "string", v = alsText ? JSON.parse(z.value) : z.value; let i = 0;
+  for (const [k, e] of Object.entries(v)) { const mo = tagMo(k.split(/[_|]/)[0]); if (mo == null || mo >= montag.getTime() - 36e5 * 24 || !e) continue; i += 1;
+    if (key === "state:conf2") for (const r of Object.values(e.schichten || {})) r.ts = new Date(mo - [5, 3, 1][i % 3] * 864e5).toISOString(); else if (e.ts) e.ts = new Date(mo + (6 + [1, 3, 5][i % 3]) * 864e5).toISOString(); }
+  await q("update public.app_state set value = $2 where key = $1", [key, alsText ? JSON.stringify(v) : v]).catch((e) => console.log("ZEITEN", key, e.message)); console.log("Zeiten gesetzt", key, i);
+}
 const fristen = async () => JSON.stringify(await q("select element, portee, portee_ref, wert::float w, aktiv from public.zwilling_frist where element = 'ln_3t' order by portee, portee_ref"));
 
 for (const breite of breiten.split(",").map(Number)) {
@@ -69,12 +77,12 @@ for (const breite of breiten.split(",").map(Number)) {
       s.schreiben.length = 0; await k(p.locator("[data-e22-uebernehmen]").first()); await p.waitForSelector('[data-e22-leiste="fertig"],.e22-fehler', { timeout: 30000 }); await s.ruhig(15000);
       sag("KUNDE geschrieben:", JSON.stringify(s.schreiben.map((x) => [x.pfad, x.body])), eins(await s.text(".e22-leiste,.e22-fehler")), await fristen()); await s.bild(`${n}-kunde-fertig.jpg`);
       await p.evaluate(() => window.PL_SEITE.innenZu()); await p.waitForTimeout(500); await innen("Beispielhausen"); const b = p.locator('[data-e22-regler^="frist.objektiv.ln_3t@projekt:"]').first(); await k(b.locator(".e22-woher summary")); sag("ANDERE BAUSTELLE:", eins(await b.innerText())); await s.bild(`${n}-kunde-andere.jpg`);
-      await k(p.locator("[data-e22-zurueck]").first()).catch((e) => sag("kein Rückgängig", e.message.slice(0, 80))); await s.ruhig(12000); sag("nach Rückgängig", await fristen());
+      await k(p.locator("[data-e22-zurueck]").first()).catch((e) => sag("kein Rückgängig", e.message.slice(0, 80))); await p.getByText("Rückgängig gemacht").first().waitFor({ timeout: 60000 }).catch(() => {}); await s.ruhig(15000, 2500); sag("nach Rückgängig", await fristen());
     } else sag("FEHLT Baustelle", eins(await s.text(".pli")).slice(0, 900));
     // AU-1.6 : la promesse face au résultat, la correction
     await p.evaluate(() => { try { window.PL_SEITE.innenZu(); } catch { /* rien d'ouvert */ } }); await p.waitForTimeout(600); await k(p.locator(".pl-fragen button", { hasText: "Einstellen" }).first()); await p.waitForTimeout(500); await s.ruhig(8000); await k(p.getByRole("tab", { name: "Hat es gewirkt" })); await p.waitForTimeout(400);
     sag("GEWIRKT:", eins(await s.text(".e22-verlauf")).slice(0, 2200)); const ko = p.locator("[data-e22-korrektur] button").first(); if (await ko.count()) { await k(ko); await s.ruhig(6000); sag("KORREKTUR:", eins(await s.text(".e22-leiste"))); } await s.bild(`${n}-gewirkt.jpg`);
-  } catch (e) { sag("FEHLER", String(e.message).slice(0, 700)); await s.bild(`${n}-fehler.jpg`).catch(() => {}); }
+  } catch (e) { sag("FEHLER", String(e.message).slice(0, 700)); sag("Liste danach:", (await s.text(".e22-verlauf").catch(() => "")).replace(/\n+/g, " | ").slice(0, 1500)); await s.bild(`${n}-fehler.jpg`).catch(() => {}); }
   finally { const b = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => null);  sag("Konsole", s.konsole.slice(0, 6), "4xx", [...new Set(s.http4)].slice(0, 8), "fremd", s.fremd.length, "Überlauf", b); await s.zu(); }
 }
 await bank.zu(); process.exit(0);
