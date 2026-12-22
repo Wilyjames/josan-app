@@ -21,7 +21,7 @@ describe("droits par chantier dans la ville", () => {
   });
   it("l'écran de Stammdaten, avec la restriction posée ; aucun <select>", () => {
     const h = renderToStaticMarkup(<RechteOrt supabase={null} darf start={START} />);
-    expect(h).toContain("Wer sieht welche Baustelle"); expect(h).toContain("Sieht nur 1 Baustelle."); expect(h).toContain("Wieder alle Baustellen zeigen"); expect(h).not.toMatch(/<select/);
+    expect(h).toContain("Wer sieht welche Baustelle"); expect(h).toContain("Sieht nur 1 Baustelle."); expect(h).toContain("Wieder alle Baustellen zeigen"); expect(h).toContain("a@bank.\u2060test"); expect(h).not.toMatch(/<select/);
   });
   it("sans le droit de régler les droits : une phrase, aucun compte", () => {
     akteurLeserSetzen(() => ({ name: "Bank", drole: "einsatzleiter" })); const h = renderToStaticMarkup(<RechteOrt supabase={null} start={START} />); expect(h).toContain("Rechte ändern darf"); expect(h).not.toContain("bank.test");

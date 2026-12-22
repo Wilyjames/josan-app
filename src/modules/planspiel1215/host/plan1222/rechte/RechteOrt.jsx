@@ -8,7 +8,7 @@ import { appSupabase } from "../../../../v2/kern/appTor.js";
 import { verlaufAkteur } from "../../../../../lib/akteurKarte.js";
 import { darfRechteAendern } from "../../../../../lib/roles.js";
 import BaustellenJeKonto from "../../../../rechte/BaustellenJeKonto.jsx";
-import { ORT_CSS } from "./ortCss.js";
+import { ORT_CSS, adresseHalten } from "./ortCss.js";
 
 export function RechteOrt({ supabase = undefined, darf = darfRechteAendern((verlaufAkteur() || {}).drole), start = null }) {
   const [meldung, setMeldung] = useState(null);
@@ -19,7 +19,7 @@ export function RechteOrt({ supabase = undefined, darf = darfRechteAendern((verl
       <h2>Wer sieht welche Baustelle</h2>
       {darf ? <>
         {meldung ? <p role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
-        <BaustellenJeKonto supabase={sb} start={start} toast={(text, art) => setMeldung({ text, fehler: art === "err" })} />
+        <BaustellenJeKonto supabase={sb} start={start} wort={adresseHalten} toast={(text, art) => setMeldung({ text, fehler: art === "err" })} />
       </> : <p>Das stellt ein, wer die Rechte ändern darf (Administrator).</p>}
     </section>
   );
