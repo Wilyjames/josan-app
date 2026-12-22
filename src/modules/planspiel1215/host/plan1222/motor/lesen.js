@@ -21,6 +21,8 @@ import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 import FICHE from "../../../lesen/fiche.gen.json";
 import { ALARM_PROFIL } from "./alarm.js";
 import { BEFUND_DOMAENEN } from "./befunde.js";
+import { motorModell } from "./modell.js";
+import { zwillingZimmer } from "./zimmer.js";
 import { schichtenAusWochen } from "../../../../v2/personal/lesen/wocheLesen.js";
 
 /** Les accidents du Verlauf : seulement l'id, l'heure et la Baustelle. Vide n'est une preuve que si la table a été lue en
@@ -52,7 +54,7 @@ export async function motorLesen({ profil = "", schon = null, leser = MOTOR_LESE
     profil === ALARM_PROFIL ? sicher(leser.unfaelle) : null,
     s.karte || sicher(leser.karte),
   ]);
-  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, ansichten: ansichtenVon(profil), elemente: FICHE.elemente, dossiers: s.dossiers && !s.dossiers.fehler && Array.isArray(s.dossiers.ketten) ? s.dossiers.ketten : null };
+  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, autopilotStufen: leitung ? s.autopilotStufen || null : null, ansichten: ansichtenVon(profil), elemente: FICHE.elemente, dossiers: s.dossiers && !s.dossiers.fehler && Array.isArray(s.dossiers.ketten) ? s.dossiers.ketten : null };
 }
 /** Ce que les écrans montrent : les intérieurs que la ville sait déjà lire, l'un après l'autre (aucune requête neuve). Un refus = null. */
 export async function schirmeLesen(app) {
@@ -61,6 +63,11 @@ export async function schirmeLesen(app) {
   for (const domaene of BEFUND_DOMAENEN) { try { const r = await L({ domaene, ziel: null }); innen[domaene] = (r && r.modell) || null; } catch { innen[domaene] = null; } }
   const w = app._q && app._q.leitstand && app._q.leitstand.weeks;
   try { return { innen, schichten: Array.isArray(w) ? schichtenAusWochen(w) : null }; } catch { return { innen, schichten: null }; }
+}
+/** Les pièces du Zwilling (zimmer.js) d'un coup : ce que la ville a déjà lu est repris, le reste vient des mêmes portes. Une chute = null. */
+export async function zwillingZimmerLesen({ app = null, profil = "", jetzt = Date.now() } = {}) {
+  const leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);
+  try { const [q, S] = await Promise.all([motorLesen({ profil, schon: app && app._q }), schirmeLesen(app)]); return zwillingZimmer(motorModell({ ...q, ...S }, { jetzt, profil }), { leitung }); } catch { return null; }
 }
 /** La file a changé (un fait réel est arrivé) → f(stand). Rend l'arrêt. */
 export function motorHoeren(f, { abonnieren = zustandAbonnieren, stand = zustandStand } = {}) { return abonnieren(() => { const s = stand(); if (s) f(s); }); }

@@ -268,7 +268,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment de l'Einsatzleitung, et pour chaque bâtiment son nom et
   // ses voisins ; le modèle d'hier reste entier (la vue le garde sous « Alle bisherigen Angaben »). Lecture illisible : l'intérieur d'hier
   if (modell.verweigert !== true && innenModellAn(an)) {
-    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, selbst: opt.selbst, offen: (d) => innenDomaeneAn(d, an), ...(jeLaden === innenQuellenJe ? {} : { jeLaden }), lesen: (d) => innenLesen(d, { profil, heute, q, kw, quellen, an, module, tabelle, jeLaden, meldungenWer }) }); } catch { /* l'intérieur d'hier */ }
+    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, selbst: opt.selbst, offen: (d) => innenDomaeneAn(d, an), ...(jeLaden === innenQuellenJe ? {} : { jeLaden }), lesen: (d, an2 = an) => innenLesen(d, { profil, heute, q, kw, quellen, an: an2, module, tabelle, jeLaden, meldungenWer }), stadt: q }); } catch { /* l'intérieur d'hier */ }
   }
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: hinweiseImHaus(modell) };
 }

@@ -11,7 +11,8 @@
 //  Une pièce : moebel = l'un de MOEBEL ; text = ce qui s'y fait ; tafel = [{ kurz, anzahl }] (seulement des nombres lus).
 // ============================================================
 export const ARTEN = Object.freeze({ person: ["Person", "Personen"], schicht: ["Schicht", "Schichten"], baustelle: ["Baustelle", "Baustellen"], fahrzeug: ["Fahrzeug", "Fahrzeuge"], bett: ["Unterkunft", "Unterkünfte"], material: ["Material", "Materialien"],
-  beleg: ["Beleg", "Belege"], dokument: ["Dokument", "Dokumente"], antrag: ["Antrag", "Anträge"], nachricht: ["Nachricht", "Nachrichten"], rechnung: ["Rechnung", "Rechnungen"], signal: ["Signal", "Signale"], pruefung: ["Prüfung", "Prüfungen"], projekt: ["Projekt", "Projekte"], ablauf: ["Ablauf", "Abläufe"] });
+  beleg: ["Beleg", "Belege"], dokument: ["Dokument", "Dokumente"], antrag: ["Antrag", "Anträge"], nachricht: ["Nachricht", "Nachrichten"], rechnung: ["Rechnung", "Rechnungen"], signal: ["Signal", "Signale"], pruefung: ["Prüfung", "Prüfungen"], projekt: ["Projekt", "Projekte"], ablauf: ["Ablauf", "Abläufe"],
+  bereich: ["Bereich", "Bereiche"], schritt: ["Schritt", "Schritte"], auftrag: ["Auftrag", "Aufträge"], funktion: ["Funktion", "Funktionen"] });
 export const ZUSTAENDE = Object.freeze(["blockiert", "offen", "ohne", "ok"]);
 export const MOEBEL = Object.freeze(["tafel", "buero", "telefon", "hof", "gleis", "akten", "betten", "regal", "bank", "schalter", "runde", "tresor", "fach", "pult"]);
 export const ZUSTAND_WORT = Object.freeze({ blockiert: "kommt nicht weiter", offen: "noch offen", ohne: "ohne Stand", ok: "in Ordnung" });

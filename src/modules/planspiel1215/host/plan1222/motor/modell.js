@@ -10,6 +10,8 @@ import { stoerungenModell } from "./stoerungen.js";
 import { organeModell, assistentenModell } from "./organe.js";
 import { anschluesseModell } from "./anschluesse.js";
 import { alarmModell } from "./alarm.js";
+import { autopilotModell } from "./autopilot.js";
+import { motorenModell } from "./motoren.js";
 
 export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } = {}) {
   const q = obj(quellen) ? quellen : {};
@@ -20,8 +22,10 @@ export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } 
   const organe = organeModell({ elemente: q.elemente, karte: q.karte, stand: q.stand, lauf, autonomie, stoerungen });
   const assistenten = assistentenModell(q.stand, { profilNamen: q.profilNamen });
   const anschluesse = anschluesseModell({ elemente: q.elemente, karte: q.karte });
-  const ng = new Map([alarm, lauf, autonomie, stoerungen, organe, anschluesse].flatMap((t) => t.nichtGelesen).map((x) => [x.id, x]));
-  return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, nichtGelesen: [...ng.values()] };
+  const autopilot = autopilotModell(q, { jetzt, autonomie });
+  const motoren = motorenModell({ karte: q.karte, stoerungen, autonomie, autopilot, folgen: q.folgen, ansichten: q.ansichten }, { profil });
+  const ng = new Map([alarm, lauf, autonomie, stoerungen, organe, anschluesse, autopilot].flatMap((t) => t.nichtGelesen).map((x) => [x.id, x]));
+  return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, autopilot, motoren, nichtGelesen: [...ng.values()] };
 }
 
 const ZUSTAND = Object.freeze({ rot: "rot", orange: "achtung", voraus: "offen" });   // ruhig, still, teil, ungelesen : aucun point
@@ -38,4 +42,11 @@ export function motorPunkte(m) {
     punkt("regler", "Motor", l.satz, l.letzter == null ? null : l.letzter.ueberfaellig ? "achtung" : "gut"),
     punkt("stell", "Hände", l.getan == null ? "nicht gelesen" : `${mehrzahl(l.getan.length, "Aktion", "Aktionen")} in 24 Stunden${l.einspruch && l.einspruch.length ? `, Einspruch möglich: ${l.einspruch.length}` : ""}`, l.getan == null ? null : l.einspruch && l.einspruch.length ? "offen" : "gut"),
   ] };
+}
+/** Cinq phrases, un nombre chacune, pour la ville (le détail au toucher : `ort`). Non lu : zahl null et « nicht gelesen », jamais 0. */
+export function motorZeilen(m) {
+  if (!m) return [];
+  const s = m.stoerungen, l = m.lauf, z = (id, zahl, text, ort) => ({ id, zahl: zahl ?? null, text: zahl == null ? `${text}: nicht gelesen` : `${text}: ${zahl}`, ort });
+  return [z("da", s.da && s.da.length, "Störungen jetzt da", "rk.stoerung"), z("getan", l.getan && l.getan.length, "Vom Zwilling in 24 Stunden selbst gemacht", "org.haende"), z("vor", l.schlaegtVor && l.schlaegtVor.length, "Vorschläge, die auf euch warten", "org.vorschlag"),
+    z("einspruch", l.einspruch && l.einspruch.length, "Macht er gleich, du kannst widersprechen", "org.haende"), z("voraus", s.voraus && s.voraus.length, "In Sicht", "org.voraus")];
 }
