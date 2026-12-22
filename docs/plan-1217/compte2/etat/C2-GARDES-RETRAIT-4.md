@@ -21,26 +21,16 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS (vague 2, base h86 a638160e5b — p1…p8 en prod, n°187)
-Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
-FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsStreng → node:fs).
-FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
-FAIT : q3 @b5aa3068fe CONTROLE-OK (55 bancs à filtre local). q4 @2daa51b619 CONTROLE-OK (point 2 : instantanés
-fichenIndex/schalterManifest retirés, sorties identiques à l'octet). q5 @7a2b18b81d CONTROLE-OK (8 bancs mixtes).
-EN COURS (04:47Z) — courses base/branche UTC+Berlin, l'une après l'autre :
-- q6 (point 1) : aides de bancs Chromium à bouchons de paie neutres (_paieHorsScene, _buendelnBouchon, cssverdict, c2-paquet,
-  _chromium-serie) ; _szeneWoche réexporte le vrai woche.js ; setup-paie-wache.mjs et paquet-ohne-paie supprimés. UTC : 0 nouveau rouge.
-- q7 (point 1 + LAUF 4) : scripts/lib/paie-pfad.mjs#istPaie neutre ; code-anker/kontrollen/basis-tabelle/leser-anker lisent la
-  paie ; instantané lauf4-paie-gesperrt (+2 json, +son banc) supprimé. Drehbuch identiques (kontrollen --pruefen 0) ;
-  leser-anker passe de 1 faute (rouge sur la base, venue de la garde) à 0.
-- q8 (point 1) : 23 bancs — pathspecs :(exclude…lohn…) retirés, filtres locaux neutres, fermeture.mjs neutre. Les 5 fichiers
-  que q3 touche déjà sont laissés pour un paquet après la fusion de q3 (merge-tree propre avec q1…q5).
-- q9 (points 2 et 5) : 3 bancs « AUS à l'octet figé sur un vieux commit » (modi-echt, meine-schritte-v2, besoin-i120) →
-  comparaison au rendu actuel ; 35 it de règles d'écran du Planspiel (select, px, var(--fs-*), #000, heures) retirés,
-  le reste gardé (lookbehind, supabase, ✓, imports).
-NON CLASSÉ PAIE, GARDÉ : le code d'app qui cache la paie (vie privée : un MA ne voit pas les salaires ; champs sensibles hors
-ligne ; Planspiel) — règles produit, hors liste de REMISE-GARDES-4.
-À SIGNALER : scripts/serveur-ausschluss-1219.json écarte 427 bancs « à serveur » de la suite (même famille que pglite-ausschluss).
+## EN COURS (05:19Z) — base des nouveaux paquets : h88 dbfa2a166c (q1, q2 en prod ; q3, q4, q5 dans h89).
+- q6 c2/gardes-retrait4-q6-1222 @0b84e96a30 CONTROLE-OK (aides Chromium sans bouchon de paie) ; 2e commit en cours pour
+  fusionner sans conflit avec q3 (_buendelnBouchon, _paieHorsScene reprennent les lignes de q3). Voisins UTC+Berlin : 0 nouveau
+  rouge ; hors suite : baustellen-browser 0/8 → 8/8, innen-browser 0/11 → 10/11.
+- q7 (paie-pfad neutre + LAUF 4 sans instantané, drehbuch identiques) : course en cours.
+- q8 (23 bancs : pathspecs et filtres locaux) : course en cours.
+- q9 (points 2 et 5 : 3 bancs AUS figés, 35 it de règles d'écran du Planspiel) : en attente de course.
+- (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite lancés par lots de 150 sur h86 sans les deux
+  exclusions (après q9) ; ne rentreront que les verts, les rouges resteront nommés.
+GARDÉ (règles produit, hors liste) : le code d'app qui cache la paie (vie privée MA, champs sensibles, Planspiel).
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
