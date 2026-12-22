@@ -43,6 +43,14 @@ export function stundenHerkunft(q, s, gelesen) {
   return offen ? `Stunden: Annahme aus dem Plan, bei ${offen} von ${s.personen.length} ist die Durchführung noch nicht festgestellt.` : "Stunden: die Durchführung ist bei allen festgestellt.";
 }
 
+/** La Prüfung de l'Einsatzleitung (state:elkontrolle, seulement sous fix:planspiel_herkunft_1222) ; sinon l'app ne la dit pas ici. */
+function pruefung(P, s) {
+  const l = istObj(P.herkunft) ? P.herkunft.kontrolle : undefined;
+  if (l === undefined) return NH;
+  const k = Array.isArray(l) ? l.find((x) => gleich(x, s)) : null;
+  return !Array.isArray(l) ? NG : k ? uhr(k.am) : "noch nicht geprüft";
+}
+
 /** Les quatre dates des faits d'une Schicht : [{ name, zeilen: [{ name, text }] }] ; null si la clé est AUS ou si la Schicht n'est pas passée. */
 export function vierDatenVon(q, s) {
   const P = istObj(q) && istObj(q.planStand1222) ? q.planStand1222 : null;
@@ -52,7 +60,7 @@ export function vierDatenVon(q, s) {
   const aus = [], ohne = (name, text) => aus.push({ name, zeilen: [{ name: "Stand", text }] });
   const d = Array.isArray(D.durch) ? D.durch.find((x) => gleich(x, s)) : null, l = Array.isArray(D.ln) ? D.ln.find((x) => gleich(x, s)) : null;
   if (!Array.isArray(D.durch)) ohne("Durchführung", NG);
-  else if (d) aus.push(fakt("Durchführung", [wirkung, uhr(d.am), uhr(d.am), NH]));   // le constat est écrit dans l'app : déclaré et reçu au même instant
+  else if (d) aus.push(fakt("Durchführung", [wirkung, uhr(d.am), uhr(d.am), pruefung(P, s)]));   // le constat est écrit dans l'app : déclaré et reçu au même instant
   else ohne("Durchführung", "noch nicht festgestellt");
   if (D.lnGesperrt) return aus;   // sans l'écran LN : pas une ligne sur lui
   if (!Array.isArray(D.ln)) ohne("Leistungsnachweis", NG);
@@ -62,16 +70,16 @@ export function vierDatenVon(q, s) {
 }
 
 /** Le bâtiment « Einsatzleitung » (modèle `m` du contrat, `M` = einsatzWoche.js) : les mêmes états et dates sur ses Schichten. Sans la source : `m` lui-même. */
-export function planStandDazu(m, M, q) {
+export function planStandDazu(m, M, q, mehr = null) {
   if (!m || !M || !istObj(q) || !istObj(q.planStand1222) || !Array.isArray(M.schichten)) return m;
   const montag = M.tage && M.tage[0] ? M.tage[0].datum : null;
-  const je = new Map(M.schichten.map((s) => [s.id, { montag, bi: s.kasten, d: s.tag, datum: s.datum, vorbei: s.vergangen, storniert: s.storniert, ausfall: false, ln: null,
-    personen: s.leute.map((l) => ({ bestaetigt: l.bestaetigt === true ? "bestaetigt" : null, durch: l.durch === "ja" ? "durchgefuehrt" : l.durch === "nein" ? "nicht_durchgefuehrt" : l.durch === NG ? null : "offen" })) }]));
+  const je = new Map(M.schichten.map((s) => [s.id, { montag, bi: s.kasten, d: s.tag, datum: s.datum, vorbei: s.vergangen, storniert: s.storniert, ausfall: false, ln: null, je: s.netto == null ? null : s.netto, lnRoh: s.ln,
+    personen: s.leute.map((l) => ({ bestaetigt: l.bestaetigt === true ? "bestaetigt" : l.bestaetigt === false ? "offen" : null, durch: l.durch === "ja" ? "durchgefuehrt" : l.durch === "nein" ? "nicht_durchgefuehrt" : l.durch === NG ? null : "offen" })) }]));
   const dazu = (F, i, satz) => F.map((x, k) => (k === i && satz ? { ...x, antwort: [...x.antwort, satz] } : x));
   return { ...m, objekte: m.objekte.map((o) => {
     const s = o.art === "schicht" ? je.get(o.id) : null;
     if (!s || s.storniert || !Array.isArray(o.fragen)) return o;
     const p = planStandVon(q, s), vier = vierDatenVon(q, s), her = stundenHerkunft(q, s, s.personen.every((x) => x.durch != null));
-    return { ...o, fragen: dazu(dazu(o.fragen, 0, p && `Stand: ${p.text}`), 2, her && her.replace(/\.$/, "")), ...(vier ? { vierDaten: vier } : {}) };
+    return { ...o, fragen: dazu(dazu(o.fragen, 0, p && `Stand: ${p.text}`), 2, her && her.replace(/\.$/, "")), ...(vier ? { vierDaten: vier } : {}), ...(mehr ? mehr(q, s) : {}) };
   }) };
 }

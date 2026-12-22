@@ -6,10 +6,12 @@
 //  lecture des tables comme en prod (read_from["kvs:<d>"] = "tables" pour chaque domaine que la carte de prod met sur
 //  « tables », miroir rattrapé) — même code que welt.mjs (lesetuer), appelé APRÈS le complément pour que les miroirs le portent.
 // ============================================================
+import { wocheEntpacken } from "../../src/modules/v2/ziel/lesen/wocheEntpacken.js";
+import { dwKey } from "../../src/modules/durchfuehrung/logic.js";
 const iso = (d) => d.toISOString().slice(0, 10);
 const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 
-export async function weltErgaenzen(db, { log = () => {}, planGesendet = false } = {}) {
+export async function weltErgaenzen(db, { log = () => {}, planGesendet = false, spaeteKorrektur = false } = {}) {
   const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
   const ma = (sd.mitarbeiter || []).map((m) => m.id).filter(Boolean);
   const v = Number((await db.query("select coalesce(max(version), 0)::int n from public.app_state")).rows[0].n) + 1;
@@ -43,6 +45,27 @@ export async function weltErgaenzen(db, { log = () => {}, planGesendet = false }
     for (const t of tags) for (const m of sd.mitarbeiter || []) if (m && m.name) wa[`${t}_${String(m.name).trim().toLowerCase()}`] = am;
     await kv("state:wa", wa); await kv("state:wa_ohne", {});
     log(`plan envoyé : ${tags.length} semaines, ${(sd.mitarbeiter || []).length} personnes`);
+  }
+  // P12 : --spaete-korrektur — un fait INVENTÉ corrigé tard : la première Schicht passée du monde est dite « nicht durchgeführt » le jour même,
+  // puis « durchgeführt » maintenant ; state:durchfuehrung et le journal (event_log) comme l'app les écrit.
+  if (spaeteKorrektur) {
+    const heute = iso(new Date()), tagIso = (m, d) => { const x = new Date(m); return iso(new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate() + d))); };
+    const da = {}; let n1 = 0;
+    for (const t of JSON.parse((await db.query("select value from public.app_state where key = 'plan:index'")).rows[0].value)) {
+      const w = wocheEntpacken(JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + t])).rows[0].value));
+      for (const [bi, b] of (w.blocks || []).entries()) for (const [pi, r] of (b.pers || []).entries()) for (const [d, p] of (r.perDay || []).entries()) {
+        const datum = tagIso(w.monday, d), name = p && (p.abgerechnet || p.gemeldet); if (!name || datum >= heute || datum < plus(-10)) continue;
+        const k = dwKey(t, name), sk = `b${bi}:t${d}:p${pi}`, z = [`${datum}T17:00:00.000Z`, new Date().toISOString()], ref = { tag: t, name, schichtKey: sk, schichtDatum: datum };
+        (da[k] = da[k] || { ts: z[1], schichten: {} }).schichten[sk] = { st: "durchgefuehrt", ts: z[1], akteur: "bank", grundId: "", notiz: "" };
+        for (const [i, [alt, neu]] of [["offen", "nicht_durchgefuehrt"], ["nicht_durchgefuehrt", "durchgefuehrt"]].entries()) {
+          const ev = { id: `ev-bank-${n1}-${i}`, details: { baustelle: null } };
+          await db.query(`insert into public.event_log (am, typ, domaene, aktion, akteur_name, ref_text, vorher, nachher, payload, demo, idempotenz_key, quelle_key)
+            values ($1, $2, 'durchfuehrung', $3, 'bank', $4, $5, $6, $7::jsonb, false, $8, 'verlauf')`, [z[i], `durchfuehrung.durchfuehrung_${neu}`, `durchfuehrung_${neu}`, JSON.stringify(ref), alt, neu, JSON.stringify(ev), `verlauf:${ev.id}`]);
+        }
+        n1 += 1;
+      }
+    }
+    await kv("state:durchfuehrung", da); log(`corrections tardives inventées : ${n1}`);
   }
   log(`complément : ${fahrzeuge.length} véhicules, ${zuordnungen.length} attributions, ${Object.keys(fuehrerscheine).length} permis, ${inventar.length} articles, ${bewegungen.length} mouvements, ${unterkuenfte.length} logements, ${schulungen.length} formations (inventés)`);
 }

@@ -3,6 +3,7 @@
 import { lazy, Suspense } from "react";
 import { handAn } from "../../../../host/plan1222/hand/fenster.js";
 const Hand = lazy(() => import("../../../../host/plan1222/hand/HandInnen.jsx"));   // planspiel:plan_konzept_1222 : les gestes sur place
+import { SORTEN } from "../domaenen/_herkunft1222.js";   // C2-NICHT-GELESEN P12 : sans `sorten`, `wissen`, `staende`, la fiche d'hier
 const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
 const WORT = { ok: "in Ordnung", offen: "offen", blockiert: "fehlt", ohne: "ohne Stand" };
 const FUENF = [["geplant", "Was ist geplant?"], ["getan", "Was ist erledigt?"], ["beweise", "Welche Nachweise gibt es?"], ["fehlt", "Was fehlt?"]];
@@ -38,8 +39,10 @@ export function Fiche({ F, kw = "", je, wahlRaum = null, onWahl, onZiel, zu, vor
       </div>
       {F.weg && <><h4>Sein Weg</h4><ol className="gb-weglein">{F.weg.map((s) => <li key={s.name} data-z={s.zustand}><b>{s.name}</b><span>{s.text}</span></li>)}</ol></>}
       {F.bedingungen.length > 0 && <><h4>Voraussetzungen</h4><ul className="el-bed">{F.bedingungen.map((b) => <li key={b.id} data-z={b.zustand}><i aria-hidden="true">{ZEICHEN[b.zustand]}</i><b>{b.titel || b.name}<span className="el-sr">{`: ${WORT[b.zustand]}`}</span></b>{b.text && <span>{`${b.text} · ${b.wer}`}</span>}</li>)}</ul></>}
+      {F.sorten && F.sorten.length > 0 && <><h4>Worauf beruht das?</h4><ul className="el-bed" data-el-sorten="">{F.sorten.map((x) => <li key={x.name + x.sorte} data-sorte={x.sorte}><i aria-hidden="true">{SORTEN[x.sorte].zeichen}</i><b>{`${x.name}: ${SORTEN[x.sorte].wort}`}</b>{x.text && <span>{x.text}</span>}</li>)}</ul></>}
       <dl>{fragen.map((f) => <div key={f.frage} className="el-frage"><dt>{f.frage}</dt>{f.antwort.map((a, i) => <dd key={i}>{a}</dd>)}</div>)}</dl>
       {F.vierDaten && F.vierDaten.length > 0 && <><h4>Vier Daten je Fakt</h4><dl data-el-vier-daten="">{F.vierDaten.map((f) => <div key={f.name} className="el-frage"><dt>{f.name}</dt>{f.zeilen.map((z) => <dd key={z.name}>{`${z.name}: ${z.text}`}</dd>)}</div>)}</dl></>}
+      {[["wissen", "Was war wann bekannt?"], ["staende", "Zwei Stände"]].map(([k, titel]) => (F[k] && F[k].length > 0 ? <div key={k} data-el-wissen={k}><h4>{titel}</h4><dl>{F[k].map((f) => <div key={f.name} className="el-frage"><dt>{f.name}</dt>{f.zeilen.map((z, i) => <dd key={i}>{z}</dd>)}</div>)}</dl></div> : null))}
       {(F.inhalte || []).length > 0 && INHALTE.map(([art, titel]) => { const l = F.inhalte.filter((x) => (GRUPPE[x.art] || "sonst") === art); const kurz = l.length <= 12; return l.length ? <details key={art} className="gb-mehr" open={kurz}><summary>{`${titel} (${l.length.toLocaleString("de-DE")})`}</summary><ul className="gb-inhalte">{l.map((x) => <li key={x.id}>{x.ziel ? <a href={x.ziel} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; vorher(); if (oeffnen(pfadVon(x))) e.preventDefault(); }}>{x.name}<span aria-hidden="true">→</span></a> : <b>{x.name}</b>}
         {(typeof x.anzahl === "number" || x.stand) && <span>{[typeof x.anzahl === "number" ? `${x.anzahl.toLocaleString("de-DE")}${art === "ablauf" ? " laufen" : " offen"}` : null, x.stand].filter(Boolean).join(" · ")}</span>}</li>)}</ul></details> : null; })}
       {links.length > 0 && <details className="gb-mehr" open={links.length <= 12}><summary>{`${F.raum ? "In diesem Raum" : "Gehört dazu"} (${links.length.toLocaleString("de-DE")})`}</summary><div className="el-links">{links.map((l) => <button key={l.id} type="button" onClick={() => onWahl(l.id)}>{l.name}{l.art === "schicht" && l.unter ? `, ${l.unter.split(",")[1].split(" · ")[0].trim()}` : ""}</button>)}</div></details>}

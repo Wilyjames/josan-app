@@ -12,6 +12,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
+import { herkunftQuellen } from "./herkunft1222.js";   // P12 (fix:planspiel_herkunft_1222, AUS : null)
 
 export const PLAN_STAND_SCHALTER = "fix:planspiel_plan_stand_1222";
 export const planStandAn = (an = schalterAn) => { try { return an(PLAN_STAND_SCHALTER) === true; } catch { return false; } };
@@ -71,11 +72,11 @@ export const PLAN_STAND_LESEN = Object.freeze({
 });
 
 /** `basis` + { planStand1222: { versand, daten } }. Clé AUS, autre lieu, sans l'écran « plan », sans Wochenplan : `basis` tel quel. */
-export async function planStandQuellen(ort, basis, { rechte = null, an = schalterAn, lesen = PLAN_STAND_LESEN } = {}) {
+export async function planStandQuellen(ort, basis, { rechte = null, an = schalterAn, lesen = PLAN_STAND_LESEN, herkunftLesen } = {}) {
   if (!planStandAn(an) || !PLAN_STAND_ORTE.includes(ort) || !istObj(basis) || !Array.isArray(basis.weeks)) return basis;
   const R = Array.isArray(rechte) ? rechte : [];
   if (!R.includes("plan")) return basis;
   const sicher = (f) => Promise.resolve().then(f).then((v) => v || null, () => null);
-  const [versand, daten] = await Promise.all([Array.isArray(basis.mitarbeiter) ? sicher(() => lesen.planVersand(basis)) : null, sicher(() => lesen.faktDaten(basis))]);
-  return { ...basis, planStand1222: { versand, daten: istObj(daten) ? { durch: daten.durch || null, ln: R.includes("ln") ? daten.ln || null : null, lnGesperrt: !R.includes("ln") } : null } };
+  const [versand, daten, herkunft] = await Promise.all([Array.isArray(basis.mitarbeiter) ? sicher(() => lesen.planVersand(basis)) : null, sicher(() => lesen.faktDaten(basis)), sicher(() => herkunftQuellen(basis.weeks, { rechte: R, an, ...(herkunftLesen ? { lesen: herkunftLesen } : {}) }))]);
+  return { ...basis, planStand1222: { ...(herkunft ? { herkunft } : {}), versand, daten: istObj(daten) ? { durch: daten.durch || null, ln: R.includes("ln") ? daten.ln || null : null, lnGesperrt: !R.includes("ln") } : null } };
 }

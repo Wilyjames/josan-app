@@ -24,11 +24,11 @@ export function sakraInnen(_quellen, { rechte = null } = {}) {
 }
 
 /** `modell` (la sortie d'aujourd'hui) avec `modell1222`, ou `modell` lui-même. */
-export async function innenW1Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, lesen, darf, jetzt, planLesen } = {}) {
+export async function innenW1Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, lesen, darf, jetzt, planLesen, herkunftLesen } = {}) {
   const ort = e && e.domaene;
   if (!Object.prototype.hasOwnProperty.call(W1_MODELLE, ort) || !innenModellAn(an) || !modell || modell.verweigert === true) return modell;
   try {
-    const [m, gelesen] = await Promise.all([W1_MODELLE[ort](), innenW1Quellen(ort, quellen, { rechte, profil, an, ...(lesen ? { lesen } : {}), ...(darf ? { darf } : {}), ...(jetzt ? { jetzt } : {}) }).then((b) => planStandQuellen(ort, b, { rechte, an, ...(planLesen ? { lesen: planLesen } : {}) }))]);
+    const [m, gelesen] = await Promise.all([W1_MODELLE[ort](), innenW1Quellen(ort, quellen, { rechte, profil, an, ...(lesen ? { lesen } : {}), ...(darf ? { darf } : {}), ...(jetzt ? { jetzt } : {}) }).then((b) => planStandQuellen(ort, b, { rechte, an, ...(planLesen ? { lesen: planLesen } : {}), ...(herkunftLesen ? { herkunftLesen } : {}) }))]);
     const M = m.modell({ gelesen, alt: ort === SAKRA_DOMAENE ? null : modell, heute, kw, rechte, profil, selbst, ziel: e.ziel });
     if (M.verweigert) return modell;
     if (ort !== SAKRA_DOMAENE) return { ...modell, modell1222: M };

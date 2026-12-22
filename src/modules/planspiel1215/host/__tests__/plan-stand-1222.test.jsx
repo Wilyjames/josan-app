@@ -45,7 +45,7 @@ describe("l'état du plan sur chaque Schicht", () => {
     const nie = await bau(AN, [{ montag: MO, gesendet: false, offen: [] }]), neu = await bau(AN, [{ montag: MO, gesendet: true, offen: ["0_2"] }]);
     expect(plan(S(nie, 0, 2)).name).toBe("Plan: Planentwurf, noch nicht gesendet");
     expect(S(neu, 0, 2)).toMatchObject({ zustand: "offen", stufe: "bestaetigung", grund: "Plan: Planentwurf, Änderung noch nicht gesendet.", verantwortlich: "Einsatzleitung" });
-    expect(zumZeichnen(neu).objekte.find((o) => o.id === S(neu, 0, 2).id).kurz).toMatch(/noch nicht gesendet$/);   // l'étiquette du bâtiment
+    expect(zumZeichnen(neu).objekte.find((o) => o.id === S(neu, 0, 2).id).kurz).toBe("Mi · Planentwurf");   // l'étiquette du bâtiment
     expect(S(neu, 0, 2).gesten[0]).toMatchObject({ id: "plan_senden", name: "Plan senden" });
     expect(plan(S(neu, 2, 3)).zustand).toBe("ok");
   });
