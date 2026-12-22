@@ -87,11 +87,13 @@ function ergebnisVon(plan, schritte) {
  * AN (§14.3) : tout est relu, droits compris. Rien n'a changé (ou un simple libellé) → null, on exécute. Sinon un NOUVEAU plan, à montrer :
  * les pas touchés portent leurs écarts et attendent un nouveau Ja ; les autres gardent le leur. Rien n'est parti.
  */
+const RECHT_WEG = [{ feld: "recht", name: "Dein Recht", alt: "erlaubt", neu: "nicht mehr erlaubt", zeile: "recht" }];   // sans droit, l'état n'est pas lu : on dit le droit, pas des valeurs « leer »
 async function neuVorlegen(plan, dran, porten) {
+  if (typeof porten.rechteNeu === "function") { try { await porten.rechteNeu(); } catch (e) { console.warn("[hand] Rechte", e && e.message); } }
   const frisch = await Promise.all(dran.map((s, i) => pasBauen({ ...s.aktion, basis: undefined }, i, porten)));
   let anders = false; const neu = new Map();
   dran.forEach((s, i) => {
-    const f = frisch[i], ae = aenderungenVon(s.art, s.lage, f.lage), accord = accordVon(ae), weg = f.stand !== STAND.bereit;
+    const f = frisch[i], ae = f.stand === STAND.ohneRecht ? RECHT_WEG : f.lage ? aenderungenVon(s.art, s.lage, f.lage) : [], accord = accordVon(ae), weg = f.stand !== STAND.bereit;
     if (weg || accord === "neu") anders = true;
     neu.set(s.id, { ...f, id: s.id, ruf: s.ruf, aktion: s.aktion, aenderungen: ae, accord: weg ? "neu" : accord });
   });

@@ -25,7 +25,8 @@ Aucune des deux : ce qui n'est pas lu est écrit « nicht gelesen ».
   reste est regroupé ; mémoire sur l'appareil, empreintes sans nom) ; « Bescheid geben » pose une Aufgabe de l'app avec sa Frist ;
   gelesen, übernommen, ausgeführt et Ergebnis geprüft restent quatre états ; un Bescheid devenu inutile se retire d'un geste ; une
   réponse sur un ancien état est dite sans fermer la demande. Les alertes prioritaires gardent leur voie, elles n'entrent pas ici.
-- **« Übernehmen » (14.3, 16.8, G.15)** : tout est relu juste avant, droits compris. Rien changé ou simple libellé : le Ja tient. Sinon
+- **« Übernehmen » (14.3, 16.8, G.15)** : tout est relu juste avant, les droits au serveur aussi. Un véhicule que
+  le Fuhrpark refuserait (Führerschein, TÜV, deuxième véhicule) est dit avant le Ja. Rien changé ou simple libellé : le Ja tient. Sinon
   rien ne part : la carte montre vorher → jetzt, demande un nouveau Ja pour ce pas seulement, garde les autres, fait attendre les
   pas qui en dépendent et cherche une autre solution si le véhicule, le lit, la place ou la personne est pris.
 - **Droits de voir** : lits, véhicules et Nachweise ne sont montrés qu'aux profils qui ont ces écrans dans l'app (`ansicht.…`,

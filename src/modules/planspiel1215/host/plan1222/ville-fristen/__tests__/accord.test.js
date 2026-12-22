@@ -39,7 +39,7 @@ describe("ville-fristen · relecture juste avant et nouvel accord (14.3, 16.8, G
     mitZeit(w, "06:00-14:00"); expect((await ja(w, p)).neuerPlan.schritte[0].aenderungen).toEqual([{ feld: "uhrzeit", name: "Uhrzeit", alt: "08:00-16:00", neu: "06:00-14:00", zeile: "zeit_quali" }]);
     const p2 = await plan(w, [A.ersatz]); mitZeit(w, "06:00-14:00", "Halle Nord"); expect((await ja(w, p2)).stand).toBe("ganz");
   });
-  it("droit retiré entre-temps : le geste ne part pas", async () => { const w = falscheWelt(), p = await plan(w, [A.fahrzeug]); w.welt.rechte = false; const e = await ja(w, p); expect(e.neuerPlan.schritte[0].stand).toBe("ohne_recht"); expect(w.namen()).toEqual([]); });
+  it("droit retiré entre-temps : le geste ne part pas", async () => { const w = falscheWelt(), p = await plan(w, [A.fahrzeug]); w.welt.rechte = false; const e = await ja(w, p); expect(e.neuerPlan.schritte[0].stand).toBe("ohne_recht"); expect(e.neuerPlan.schritte[0].aenderungen).toEqual([{ feld: "recht", name: "Dein Recht", alt: "erlaubt", neu: "nicht mehr erlaubt", zeile: "recht" }]); expect(w.namen()).toEqual([]); });
   it("la probe portait une base plus vieille : l'écart est montré, pas une page blanche", async () => {
     const p = await plan(falscheWelt(), [{ ...A.fahrzeug, basis: { maId: "m9", person: "Alter Name" } }, A.ausziehen], { simuliertAm: "2026-12-22T07:00:00Z" });
     expect(p.veraltet).toBe(0); expect(p.schritte[0]).toMatchObject({ stand: "bereit", accord: "neu" }); expect(wasGeht(p.schritte).ids).toEqual(new Set(["a2"]));
@@ -59,6 +59,17 @@ describe("ville-fristen · relecture juste avant et nouvel accord (14.3, 16.8, G
     const f = async (a) => (await alternativen({ art: a.art, aktion: a, lage: {} }, w.p)).map((x) => [x.name, x.werte.fahrzeugId || x.werte.unterkunftId || x.werte.ersatz]);
     expect(await f(A.fahrzeug)).toEqual([["B-XX 2", "f2"]]); expect(await f(A.belegen)).toEqual([["Haus Süd", "u2"]]);
     expect(await f({ art: "plan.ersatz", werte: { ...ZELLE, abwesender: "Anton Beispiel", ersatz: "Carl Probe", ersatzMaId: "m3" } })).toEqual([["Berta Muster", "Berta Muster"]]); expect(w.namen()).toEqual([]);
+  });
+  it("sans Führerschein ou TÜV abgelaufen : dit avant le Ja, avec la phrase du Fuhrpark", async () => {
+    const mit = async (schein, tuevBis) => { const w = falscheWelt(), r = await w.p.fuhrpark(), alt = r.uebersicht; w.p.fuhrpark = async () => ({ ...r, uebersicht: async () => { const s = await alt(); return { ...s, fahrzeuge: s.fahrzeuge.map((f) => ({ ...f, tuevBis })), fuehrerscheine: schein }; } }); return (await plan(w, [A.fahrzeug])).schritte[0]; };
+    const m = A.fahrzeug.werte.mitarbeiterId, gut = { [m]: { nummer: "X1", klasse: "B", gueltigBis: "2030-01-01" } };
+    expect(await mit({}, "2027-06-01")).toMatchObject({ stand: "gesperrt", grund: expect.stringContaining("Kein Führerschein erfasst") });
+    expect(await mit(gut, "2027-06-01")).toMatchObject({ stand: "bereit" }); expect(await mit(gut, "2026-01-01")).toMatchObject({ stand: "gesperrt", grund: expect.stringContaining("TÜV") });
+  });
+  it("les droits sont relus au serveur juste avant ; sans réponse, ceux de l'app restent ; AUS : jamais appelé", async () => {
+    const w = falscheWelt(); let n = 0; w.p.rechteNeu = async () => { n += 1; w.welt.rechte = false; }; const e = await ja(w, await plan(w, [A.fahrzeug])); expect(n).toBe(1); expect(e.neuerPlan.schritte[0].stand).toBe("ohne_recht"); expect(w.namen()).toEqual([]);
+    const x = falscheWelt(); x.p.rechteNeu = async () => { throw new Error("weg"); }; expect((await ja(x, await plan(x, [A.fahrzeug]))).stand).toBe("ganz");
+    const y = falscheWelt(); y.p.rechteNeu = async () => { n += 1; }; await handAusfuehren(await handPlan([A.fahrzeug], { porten: y.p }), { ja: true, porten: y.p }); expect(n).toBe(1);
   });
   it("« Aufgabe zuweisen » envoie une priorité que la règle de l'app accepte (avant : « normal », refusée)", async () => {
     const w = falscheWelt(), rufe = [], k = await w.p.koordination(); w.p.koordination = async () => ({ ...k, todoSpeichern: async (t) => { rufe.push(t); return k.todoSpeichern(t); } });
