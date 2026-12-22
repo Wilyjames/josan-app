@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE — 22.12.2026 07:56Z
+# État C2-ROUGES-SUITE — 22.12.2026 08:01Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -17,7 +17,7 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-07:36Z — p14 (4709fdffb8) et p14-sql (2aebff7d35) PRÊTS, CONTROLE-OK. Relevé complet de la prod h88 dbfa2a166c EN COURS (UTC puis Berlin, 16 tranches chacun).
+08:01Z — p14 (4709fdffb8) et p14-sql (6dd5efdf26, +124200 P6) PRÊTS. p15 (baustellen/motiv VITESSE-SERVEUR, clés fix AUS) écrit, banc 8/8, voisins en cours, non commité. Relevé h88 en cours.
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -50,12 +50,9 @@ Décisions et raisons :
   en Berlin sur h87 : charge, rien à corriger.
 
 ## 4. EN CE MOMENT
-- Relevé h88 dbfa2a166c : worktree scratchpad/wh88, `scratchpad/h88.sh` (run2.sh UTC h88-utc 16, puis Europe/Berlin h88-ber 16) ;
-  résultats scratchpad/mes/h88-{utc,ber}-N.json ; une tranche déjà faite est sautée (relancer h88.sh s'il s'arrête).
-- Ensuite : section h88 de controle/ROUGES-SUITE-1221.tsv (comme h80), total à COORD2, puis les rouges sans fenêtre.
-- En attente de COORD2 : décision sur les 7 Abläufe dont P6 a changé le plafond depuis le gel 600000 (aucun delta écrit).
-
-- Battement 07:56Z : mesures finies — voisins p14 : v14-w10-Berlin v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 1/32 tranches.
+- p15 : worktree scratchpad/w15, branche c2/rouges-suite-p15-1222 (base h88 dbfa2a166c), NON commité ; voisins scratchpad/v15.sh
+  (437 fichiers, UTC puis Berlin → mes/v15-*.json), à comparer au relevé h88 (même base). Puis commit, push, lot_fini, PRÊT, COORD2.
+- Relevé h88 : scratchpad/h88.sh (mes/h88-{utc,ber}-N.json, 16 tranches chacun ; relancer s'il s'arrête, les tranches faites sont sautées).
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin du relevé h88 (UTC + Berlin) → TSV section h88 (scratchpad/tsv.py) → total à COORD2.
