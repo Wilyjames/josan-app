@@ -1,0 +1,40 @@
+// PLAN 1222 · HAND — les gestes du Wochenplan que l'app a déjà, réunis pour « Person einplanen » (chargé à la demande). Rien de neuf n'écrit ici.
+import { planSchreibenTuer } from "../../../../../lib/assistent/planTuer.js";
+import { planZuruecknehmenTuer } from "../../../../../lib/assistent/planZurueck.js";
+import { planBestaetigungTuer } from "../../../../assistent/planBestaetigt.js";
+import { arbzgZelle } from "../../../../assistent/arbzgZelle.js";
+import { kontingentZelle } from "../../../../../lib/planung/vertragsKontingent.js";
+import { schonEingeplantAmTag } from "../../../../antraege/logic.js";
+import { ausstehendeSchreibungen, schreibFehlerText } from "../../../../../lib/storage.js";
+import { abschlussRepository } from "../../../../abschluss/repository.js";
+import { notificationsRepository, schichtGlockenErledigen } from "../../../../notifications/repository.js";
+import { bestaetigungRepository } from "../../../../bestaetigung/repository.js";
+import { wochenStatus } from "../../../../bestaetigung/logic.js";
+import { logEreignis } from "../../../../../lib/verlauf.js";
+import { idFuerName } from "../../../../einsatzsteuerung/logic.js";
+
+const hilfe = { logEreignis, istGeschlossen: (mk) => abschlussRepository.istGeschlossen(mk), sende: (n) => notificationsRepository.sende(n) };
+export const schreiben = (h) => planSchreibenTuer({ ...hilfe, ...h });
+export const zurueck = (h) => planZuruecknehmenTuer({ ...hilfe, ...h });
+export const bestaetigung = (fertig) => planBestaetigungTuer({ fertig, ausstehend: ausstehendeSchreibungen, text: schreibFehlerText });
+export const schonDa = (woche, o, name) => !!schonEingeplantAmTag(woche, o, name);
+export const monatZu = (iso) => abschlussRepository.istGeschlossen(iso.slice(0, 7));
+export const idVon = (sd, name, maId) => String(maId || idFuerName(sd, name) || "");
+/** Arbeitszeit et Vertrag : les deux juges du Wochenplan ; "" = passt. */
+export function stundenNein({ week, block, tag, pi, name, stammdaten, drole, wochen, feld }) {
+  const o = { week, bi: block, pi, d: tag, feld, wert: name, drole }, a = arbzgZelle({ ...o, wochen });
+  if (!a.erlaubt) return a.grund;
+  const k = kontingentZelle({ ...o, sd: stammdaten });
+  return k.erlaubt ? "" : k.freigabeMoeglich ? `${k.text} Eine Freigabe gibt es nur im Wochenplan.` : k.text;
+}
+export async function hatZugesagt(week, w) {
+  const d = (await bestaetigungRepository.list(week.tag)) || {}, s = wochenStatus(week, d.conf || {}, d.conf2 || {}).get(`${week.tag}_${Number(w.block)}_${Number(w.tag)}_${Number(w.pi)}`);
+  return !!s && (s.st === "bestaetigt" || s.st === "geaendert");
+}
+/** Comme le Wochenplan : la demande de confirmation tombe ; l'avis « nicht mehr eingeplant » va seulement à qui avait zugesagt. */
+export async function nichtMehrDabei({ maId, zugesagt, weekTag, block, tag, pi, baustelle, wi }) {
+  await schichtGlockenErledigen(maId, { weekTag, block, tag });
+  if (!zugesagt) return;
+  await notificationsRepository.sende({ id: `schicht-entfernt:${weekTag}:${block}:${tag}:${pi}:${maId}`, an: `ma:${maId}`, typ: "schicht_entfernt", prioritaet: "kritisch", titel: "Aus Schicht entfernt",
+    text: `${baustelle || "—"} — du bist für diesen Einsatz NICHT mehr eingeplant.`, ziel: { tab: "plan", wi, weekTag, block, tag } });
+}

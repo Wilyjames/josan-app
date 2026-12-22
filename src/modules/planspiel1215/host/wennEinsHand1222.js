@@ -38,13 +38,13 @@ function echterName(b, id) {
 /** L'absence est-elle déjà enregistrée ce jour-là ? (règle de la main : ni refusée, ni annulée, ni supprimée) */
 const abwesendGemeldet = (b, name, tag) => liste(b.stand.antraege).some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status)) && txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)));
 
-/** La case d'un poste resté vide : une ligne sans personne ce jour-là (même fonction d'abord), sinon la ligne suivante. */
+/** La case d'un poste resté vide : une ligne qui existe, sans personne ce jour-là, avec CETTE fonction. Sinon null : la main n'ajoute pas de ligne. */
 export function leereZelle(stand, eid, rolle, vergeben = new Set()) {
   const [weekTag, bi, d] = String(eid).split("|"), block = Number(bi), tag = Number(d), roh = liste(stand && stand.weeks).find((w) => w && w.tag === weekTag);
   const bl = roh ? liste(wocheEntpacken(roh).blocks)[block] : null; if (!bl) return null;
   const pers = liste(bl.pers), frei = pers.map((p, pi) => ({ pi, z: (p && p.perDay && p.perDay[tag]) || {} })).filter(({ pi, z }) => !zellePerson(z).name && !vergeben.has(`${eid}|${pi}`));
-  let pi = (frei.find(({ z }) => normFunktion(z.funktion) === rolle) || frei.find(({ z }) => !txt(z.funktion)) || {}).pi;
-  if (pi === undefined) { pi = pers.length; while (vergeben.has(`${eid}|${pi}`)) pi += 1; }
+  const pi = (frei.find(({ z }) => normFunktion(z.funktion) === rolle) || {}).pi;
+  if (pi === undefined) return null;
   vergeben.add(`${eid}|${pi}`);
   return { weekTag, block, tag, pi };
 }
@@ -61,7 +61,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
   const { g, k, je } = r.roh, zeile = new Map(r.zeilen.map((z) => [z.id, z])), aktionen = [], arbeit = new Map(), wochen = new Set(), vergeben = new Set(), gesagt = new Map();   // gesagt : les postes vides déjà dits avec le nom de la personne absente
   const nochTun = (rolle, text) => { const l = arbeit.get(rolle) || []; if (!l.includes(text)) l.push(text); arbeit.set(rolle, l); };
   const tun = (a) => { if (!kennt(a.art)) return false; aktionen.push({ id: `w${aktionen.length + 1}`, ...a }); return true; };
-  let verdeckt = false, minuten = 0;
+  let verdeckt = false, minuten = 0; const plaetze = [];
   const wer = (id) => { const w = echterName(b, id); if (!w || !w.name) return null; if (nameVon(b, id) !== w.name) { verdeckt = true; return null; } return w; };
   const wort = (id) => { const w = wer(id); return w ? w.name : "eine Person"; };
 
@@ -86,8 +86,8 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
       const { weekTag, block, tag: t, pi } = zelle, ort = { weekTag, block, tag: t, pi }, objekt = { typ: "schicht", id: eid, name: z.wo };
       const ok = weg && abwesendGemeldet(b, weg.name, tag)
         ? tun({ art: ART.ersatz, objekt, werte: { ...ort, abwesender: weg.name, ersatz: neu.name, ...(neu.maId ? { ersatzMaId: neu.maId } : {}) }, basis: { abwesender: weg.name } })
-        : tun({ art: BESETZEN, objekt, werte: { ...ort, name: neu.name, ...(neu.maId ? { maId: neu.maId } : {}), ...(weg ? { statt: weg.name } : {}) }, basis: { abwesender: weg ? weg.name : "" } });
-      if (ok) { wochen.add(weekTag); minuten += dauerVon(b, x.segment); } else nochTun("einsatzleiter", satz);
+        : tun({ art: BESETZEN, objekt, werte: { ...ort, name: neu.name, ...(neu.maId ? { maId: neu.maId } : {}), ...(weg ? { statt: weg.name } : {}) }, basis: { person: weg ? weg.name : "" } });
+      if (ok) { plaetze.push({ a: aktionen.at(-1), wt: `${weekTag}|${t}`, rein: String(id), raus: alt ? String(alt.ressourceId) : "", satz, min: dauerVon(b, x.segment) }); wochen.add(weekTag); minuten += dauerVon(b, x.segment); } else nochTun("einsatzleiter", satz);
     }
     //  qui quitte la Schicht sans que personne ne prenne sa case
     for (const y of offen) if (x.wechselt.includes(y.ressourceId)) nochTun("einsatzleiter", `${wort(y.ressourceId)} aus ${wo} herausnehmen. Der Posten bleibt leer (${funktionText(y.rolle)}).`);
@@ -95,6 +95,15 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
     fahrzeugPas(eid, z, x, nachher);
     bettPas(eid, z, x, wo);
   }
+  //  L'ordre de l'app : une personne n'entre qu'une fois sortie de son autre case du même jour. Sinon (case pas reprise, ou deux personnes
+  //  qui s'échangent) la main refuserait « doppelt » : c'est une tâche. Le plan envoyé part seulement s'il reste un changement.
+  const drin = (p) => b.l.a.eingabe.zuteilungen.some((y) => String(y.ressourceId) === p.rein && ((x) => `${x[0]}|${x[2]}` === p.wt)(String(y.engagementId).split("|")));
+  const fertig = []; let rest = [...plaetze];
+  for (let weiter = true; weiter;) { const i = rest.findIndex((p) => !drin(p) || fertig.some((y) => y.wt === p.wt && y.raus === p.rein)); weiter = i >= 0; if (weiter) fertig.push(rest.splice(i, 1)[0]); }
+  for (const p of rest) { nochTun("einsatzleiter", p.satz); minuten -= p.min; }
+  const andere = aktionen.filter((a) => !plaetze.some((p) => p.a === a));
+  aktionen.splice(0, aktionen.length, ...fertig.map((p) => p.a), ...andere);
+  wochen.clear(); for (const p of fertig) wochen.add(p.a.werte.weekTag);
   function fahrzeugPas(eid, z, x, team) {
     const zu = (G) => { const y = G.fahrzeug ? G.fahrzeug.zuteilungen.find((f) => f.engagementId === eid) : null; return y ? y.ressourceId : null; };
     const alt = zu(b.l.g), neu = zu(g);
@@ -131,6 +140,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
     const titel = `${{ einsatzleiter: "Plan anpassen", fuhrpark: "Fahrzeug klären", unterkunft: "Bett klären" }[rolle]} ab ${tagText(berlinTeile(r.zeilen[0].von).tag)} (${zeilen.length} ${zeilen.length === 1 ? "Punkt" : "Punkte"})`;
     tun({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: rolle }, werte: { besitzerRolle: rolle, titel, beschreibung: `Aus der Simulation im Planspiel, Stand ${uhrText(b.ab)}.\n${zeilen.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
+  aktionen.forEach((a, i) => { a.id = `w${i + 1}`; });
   return { aktionen, grund: null, direkt, aufgaben: arbeit.size, stunden: minuten ? Math.round(minuten / 6) / 10 : null };
 }
 /** « für „Süd“ » : la Schicht où un renfort supposé est posé. */

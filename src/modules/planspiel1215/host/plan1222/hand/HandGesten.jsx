@@ -14,7 +14,7 @@ import { handStilSetzen } from "./stil.js";
 const ZEIGEN = 8;
 function Auswahl({ feld, werte, wert, onWahl, porten }) {
   const id = useId(), [liste, setListe] = useState(undefined), [such, setSuch] = useState("");
-  const sig = feld.k === "ersatz" ? [werte.weekTag, werte.block, werte.tag, werte.pi].join("|") : "";
+  const sig = feld.k === "ersatz" || (feld.k === "name" && werte.weekTag) ? [werte.weekTag, werte.block, werte.tag, werte.pi].join("|") : "";
   useEffect(() => { let da = true; setListe(undefined); feld.laden({ heute: () => isoVon(porten.jetzt()), ...porten }, werte).then((l) => da && setListe(l), () => da && setListe(null)); return () => { da = false; }; }, [feld.k, sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (wert) return <div className="hd-feld"><span className="hd-neben">{feld.name}</span><Gesten><strong>{wert.name}</strong><Knopf onClick={() => onWahl(null)}>Ändern</Knopf></Gesten></div>;
   const s = such.trim().toLowerCase(), treffer = (liste || []).filter((o) => !s || o.name.toLowerCase().includes(s)), nah = treffer.slice(0, ZEIGEN);

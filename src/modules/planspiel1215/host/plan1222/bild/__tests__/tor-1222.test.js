@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import { planAnlegen, planKonzeptAn, PLAN_KONZEPT_SCHALTER } from "../../tor.js";
 import { modelleSammeln, standSammeln, teileFuer } from "../../register.js";
+import { planMontieren } from "../../stadt.js";
 
 describe("planspiel:plan_konzept_1222 — porte et registre", () => {
   it("AUS : le même objet, rien n'est chargé ; seul « an » allume", () => {
@@ -11,13 +12,12 @@ describe("planspiel:plan_konzept_1222 — porte et registre", () => {
     expect(planKonzeptAn(() => false)).toBe(false); expect(planKonzeptAn((k) => k === PLAN_KONZEPT_SCHALTER)).toBe(true);
     expect(planKonzeptAn(() => { throw new Error("x"); })).toBe(false);
   });
-  it("AN : le plan est posé ; une erreur de chargement laisse la ville", async () => {
-    const planMontieren = vi.fn(), app = {};
-    expect(planAnlegen(app, { an: () => true, laden: async () => ({ planMontieren }) })).toBe(app);
-    await vi.waitFor(() => expect(planMontieren).toHaveBeenCalledWith(app));
-    const stumm = vi.spyOn(console, "error").mockImplementation(() => {});
+  it("AN : chaque morceau se branche dans la ville ; une erreur n'éteint ni la ville ni les autres", async () => {
+    const stumm = vi.spyOn(console, "error").mockImplementation(() => {}), stadt = vi.fn(), app = {};
+    expect(planAnlegen(app, { an: () => true, laden: async () => ({ planMontieren: (a) => planMontieren(a, [{ id: "x", stadt: () => { throw new Error("x"); } }, { id: "ohne" }, { id: "dinge", stadt }], () => {}) }) })).toBe(app);
+    await vi.waitFor(() => expect(stadt).toHaveBeenCalledWith(app)); expect(stumm).toHaveBeenCalledTimes(1);
     expect(planAnlegen(app, { an: () => true, laden: async () => { throw new Error("netz"); } })).toBe(app);
-    await vi.waitFor(() => expect(stumm).toHaveBeenCalled()); stumm.mockRestore();
+    await vi.waitFor(() => expect(stumm).toHaveBeenCalledTimes(2)); stumm.mockRestore();
   });
   it("registre : places, modèles et état ; un morceau en erreur n'éteint pas les autres", () => {
     const stumm = vi.spyOn(console, "error").mockImplementation(() => {});

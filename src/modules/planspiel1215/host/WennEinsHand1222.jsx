@@ -27,7 +27,7 @@ export function Angebot({ b, r, name = "", am, starten }) {
     <div className="wh" data-wh="">
       <style>{CSS}</style>
       <b>{name ? `${name} übernehmen` : "So übernehmen"}</b>
-      <p>{`${was}.${a.direkt ? "" : " Das kann die App nicht selbst ändern, deshalb geht es als Aufgabe raus."} Du siehst erst die Liste. Ohne dein Ja passiert nichts.`}</p>
+      <p>{`${was}.${a.direkt ? "" : " Das kann die App nicht selbst ändern, deshalb geht es als Aufgabe raus."} Du siehst erst die Liste. Ohne dein Ja passiert nichts.${a.direkt ? " Eine Krankmeldung wird dabei nicht eingetragen." : ""}`}</p>
       <button type="button" className="we-haupt" data-wh-start="" onClick={() => starten({ titel: name ? `${name} übernehmen` : "Simulation übernehmen", aktionen: a.aktionen, stunden: a.stunden, am })}>Übernehmen</button>
     </div>
   );

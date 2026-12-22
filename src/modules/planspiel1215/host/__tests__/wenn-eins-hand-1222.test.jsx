@@ -74,16 +74,16 @@ describe("② les actions, à la main", () => {
       for (const o of x.optionen) for (const a of aktionenVon(b, o.r, { kennt: OHNE }).aktionen) { expect(a.basis, a.art).toBeTruthy(); for (const f of pflichtVon(a.art)) expect(String(a.werte[f] ?? ""), `${a.art}.${f}`).not.toBe(""); }
     }
   });
-  it("poste vide : la ligne sans personne, sinon la ligne suivante ; jamais deux fois la même", () => {
+  it("poste vide : la ligne sans personne, et seulement avec la même fonction ; jamais une ligne qui n'existe pas", () => {
     const s = weltStand(), da = new Set();
-    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toEqual({ weekTag: "KW51-2026", block: 2, tag: 1, pi: 1 });
-    expect(leereZelle(s, "KW51-2026|2|1", "150", da).pi).toBe(2);
-    expect(leereZelle(s, "KW51-2026|0|3", "100").pi).toBe(0);   // Nord, jeudi : les lignes existent, personne n'y est
+    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toBe(null);   // Ost, mardi : une seule ligne, tenue
+    s.weeks[0].blocks[2].pers.push({ perDay: Array.from({ length: 7 }, () => ({ funktion: "SAKRA" })) });
+    expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toEqual({ weekTag: "KW51-2026", block: 2, tag: 1, pi: 1 }); expect(leereZelle(s, "KW51-2026|2|1", "150", da)).toBe(null); expect(leereZelle(s, "KW51-2026|2|1", "100")).toBe(null);
   });
 });
 
 describe("③ ce que la main ne sait pas faire", () => {
-  it("la main ne connaît pas encore plan.besetzen : une tâche à l'Einsatzleitung, avec les noms, avant le début", async () => {
+  it("si la main ne connaissait pas plan.besetzen : une tâche à l'Einsatzleitung, avec les noms, avant le début", async () => {
     const { b, r } = await spiel([person("SA2")]), a = aktionenVon(b, r, { kennt: OHNE }), t = a.aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter");
     expect(t.werte.beschreibung).toContain("Carla SA-3 statt Britta SA-2 einsetzen"); expect(t.werte.titel).not.toMatch(/Carla|Britta/);
     expect(t.werte.deadline).toBe("2026-12-15T21:00:00.000Z");
@@ -97,7 +97,7 @@ describe("③ ce que la main ne sait pas faire", () => {
   });
   it("Tausch : la personne qui part est dite, son ancienne Schicht aussi", async () => {
     const { b, von } = await spiel([person("SI1")]), t = aktionenVon(b, von("tausch"), { kennt: ALLES });
-    expect(t.aktionen.filter((y) => y.art === BESETZEN)).toHaveLength(1);
+    expect(arten(t)).not.toContain(BESETZEN); expect(arten(t)).not.toContain("plan.senden");   // encore dans « Ost » : l'app refuserait
     expect(t.aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter").werte.beschreibung).toMatch(/Detlef SI-3 aus „Ost“ .* herausnehmen/);
   });
   it("un poste vide n'est dit qu'une fois : avec le nom de l'absent, sans « Offen bleibt » en double", async () => {
