@@ -7,7 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:04Z UTC — **P2 et P3 PRÊTS** (CONTROLE-OK, lignes dans PRETS.md). P1 abandonné (doublon de P6). Mission livrée ; j'attends les ordres de COORD2.
+- 06:38Z UTC — P2 et P3 posés en STAGING par COORD2 (md5 AUS = AN ; zwilling_regler_lesen staging 266 → 162 ms), entrent avec h90.
+  Nouvelle mission (COORD2 06:37Z) : dokumente_koepfe_stand_seit (réponse de 8,4 Mo au banc) — la réduire sans changer l'écran. Mesure en cours.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -30,14 +31,14 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Rien en cours. Voisins h88 : UTC 22/22 verts, Berlin 22/22 verts (le banc P1 est absent ; 1 banc hors suite).
+- dokumente_koepfe_stand_seit : qui l'appelle, ce que l'écran lit de la réponse, taille par champ (banc PGlite).
 
 ## 5. Prochaines étapes
-1. COORD2 : pose de 20261222122000 puis de 20261222123000 en staging, comparaison des md5 AN = AUS, puis la prod (read_from …_1222 = "an").
-2. Si on me le demande : dokumente_koepfe_stand_seit (56 ms au banc, réponse de 8,4 Mo, après la Lage).
+1. Mesurer la réponse de dokumente_koepfe_stand_seit (champs, octets) et ce que lisent ses appelants.
+2. Proposer à COORD2 une réduction sans changement d'affichage (avec chiffres), puis paquet P4 si accord.
 
 ## 6. Reste
-- Rien de la mission. Aucune autre RPC lue par la Lage au démarrage ne dépasse 150 ms au banc.
+- P4 dokumente_koepfe_stand_seit (à mesurer, puis à proposer).
 
 ## 7. Comment reprendre
 - `git fetch origin c2/vitesse-serveur-p2-1222 c2/vitesse-serveur-p3-1222` (base h88 ; P3 empilée sur P2)
