@@ -101,3 +101,6 @@ export function v2BestaetigungLaden(weekTag) {
     })
     .catch(() => false);
 }
+
+/** concept:v2_nachtabfahrt_echt_1222 (concept 15.2) — les trajets et leur Verlauf pour la leçon des départs de nuit : lecture pure, sans nom. */
+export const v2NachtfahrtenLaden = () => import("./v2Nachtfahrten1222.js").then((m) => m.nachtfahrtenLaden()).catch(() => null);

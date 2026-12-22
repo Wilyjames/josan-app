@@ -151,6 +151,7 @@ function Lektion({ lektion, last, regel }) {
           ))}
         </div>
       )}
+      {lektion.gruppen.length && Array.isArray(lektion.zusatz) ? <p className="v2e-leise" data-zusatz="">{lektion.zusatz.map((z) => tt(z)).join(" · ")}</p> : null}
       <p className="v2e-eg-regel" data-last={last.zustand}>{last.zustand === "vergleichbar" ? <Haken /> : <Warn />}{tt(last.text)}</p>
       <p className="v2e-eg-regel" data-regel=""><Regel />{tt(regel)}</p>
       <p className="v2e-eg-regel"><Regel />{tt("Zusammenhang, kein Beleg für eine Wirkung · ein Mensch entscheidet, nichts wird automatisch übernommen.")}</p>
