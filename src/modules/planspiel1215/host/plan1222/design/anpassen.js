@@ -3,6 +3,7 @@
 //  Aucun fichier de la ville n'est modifié : ses deux portes publiques (PL.karte.einsatz, PL.karte.decken) reçoivent les bonnes mesures.
 //   · einsatz : la barre des questions est EN HAUT au téléphone ; la ville croyait la place prise jusqu'en bas (dessin minuscule) ;
 //   · decken  : « Seit deinem letzten Blick » compte aussi parmi les panneaux : aucune étiquette ne se lit à travers ;
+//   · bords   : un nom coupé par le bord de l'écran ne reste pas à moitié ;
 //   · fermer  : la fiche refermée rend toute la place à la ville, sauf si la main a choisi sa vue ;
 //   · hauteur : ce qui reste sous le haut RÉEL de la ville (bandeau « Quelle fehlt », menu du bas compris), jamais un nombre deviné.
 //  Aucune donnée, aucun texte, aucune minuterie permanente.
@@ -21,6 +22,12 @@ export function hoeheRem({ fenster, oben, unten = 0, luft = 16, rem = 16 }) {
   return Math.round(Math.min(76, Math.max(26, (fenster - Math.max(0, oben) - unten - luft) / rem)) * 100) / 100;
 }
 
+/** Les quatre bords de la ville, comme des panneaux juste dehors : un nom que le bord couperait s'efface en entier, il revient quand on glisse. PUR. */
+export function raender({ breite, hoehe, weit = 4000 }) {
+  if (!(breite > 0) || !(hoehe > 0)) return [];
+  return [{ l: -weit, r: 0, o: -weit, u: hoehe + weit }, { l: breite, r: breite + weit, o: -weit, u: hoehe + weit }, { l: -weit, r: breite + weit, o: -weit, u: 0 }, { l: -weit, r: breite + weit, o: hoehe, u: hoehe + weit }];
+}
+
 const kasten = (el) => { if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r : null; };
 
 let FERTIG = false;
@@ -35,7 +42,8 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
   K.einsatz = (e) => einsatz0.call(K, platzUnten({ e, buehne: kasten(q(".pl-buehne")), fragen: kasten(q(".pl-fragen")), unten: win.matchMedia("(max-width:47.5rem)").matches ? [kasten(q(".pl-seite")), kasten(q(".pl-spiel"))] : [] }));
   if (typeof K.decken === "function") {
     const decken0 = K.decken;
-    K.decken = (liste) => { const b = kasten(q("#pl-buehne")), s = kasten(q(".pl-seit-platz>*")); return decken0.call(K, b && s ? [...(liste || []), { l: s.left - b.left - 4, r: s.right - b.left + 4, o: s.top - b.top - 4, u: s.bottom - b.top + 4 }] : liste); };
+    K.decken = (liste) => { const b = kasten(q("#pl-buehne")), s = kasten(q(".pl-seit-platz>*")); if (!b) return decken0.call(K, liste);
+      return decken0.call(K, [...(liste || []), ...raender({ breite: b.width, hoehe: b.height }), ...(s ? [{ l: s.left - b.left - 4, r: s.right - b.left + 4, o: s.top - b.top - 4, u: s.bottom - b.top + 4 }] : [])]); };
   }
   // la fiche déplace la caméra ; refermée, la ville entière revient — sauf si la main a bougé ou zoomé la ville elle-même
   const seite = q(".pl-seite"), karteEl = q("#pl-buehne");
@@ -50,6 +58,12 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
       if (geschlossen && !eigeneSicht) win.setTimeout(() => { if (!seite.hidden) return; win.PL_SEITE.einsatz(); win.setTimeout(() => { if (seite.hidden && !eigeneSicht) K.anfang(260); }, 40); }, 40);
     }).observe(seite, { attributes: true, attributeFilter: ["hidden"] });
   }
+  // la question choisie reste entière dans la barre, même avec de grandes lettres
+  const fragen = q(".pl-fragen");
+  if (fragen && typeof win.MutationObserver === "function") new win.MutationObserver(() => {
+    const b = fragen.querySelector('.an,[aria-pressed="true"]'); if (!b || fragen.scrollWidth <= fragen.clientWidth + 1) return;
+    const B = b.getBoundingClientRect(), F = fragen.getBoundingClientRect(); if (B.right > F.right) fragen.scrollLeft += B.right - F.right + 8; else if (B.left < F.left) fragen.scrollLeft -= F.left - B.left + 8;
+  }).observe(fragen, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed"] });
   let vorher = "";
   const messen = () => {
     if (!pl.isConnected || pl.classList.contains("pl-voll")) return;
