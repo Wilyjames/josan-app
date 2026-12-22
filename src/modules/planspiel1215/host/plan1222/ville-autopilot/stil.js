@@ -30,6 +30,17 @@ export const AUTOPILOT_CSS = `
 .va .va-tabelle summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;color:#9AD0FF;text-decoration:underline;text-underline-offset:.2em}
 .va table{border-collapse:collapse;width:100%}.va :is(th,td){text-align:right;padding:.375rem .5rem;border-top:1px solid #1C3345;font-variant-numeric:tabular-nums}.va :is(th,td):first-child{text-align:left}
 .va .pi-innen{min-height:0}
+.va>h3:focus{outline:0}.va h3{scroll-margin-top:5rem}.va .va-raus{margin-bottom:.75rem}
+.va .va-strasse{margin-top:.75rem;padding:.75rem 1rem 1rem;background:#0E1E2A;border:1px solid #1C3345;border-radius:.75rem}
+.va .va-strasse h4{margin:0;font-size:var(--fs-md,.875rem)}
+.va .vs-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.5rem;margin:.5rem 0}
+.va .vs-reihe button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:.5rem;border:1px solid #1C3345;border-bottom-width:.1875rem;border-radius:.75rem;background:#0A1822;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.va .vs-reihe button:hover{background:#152C3D}
+.va .vs-reihe button[data-z=getan]{border-bottom-color:#3987E5}.va .vs-reihe button[data-z=korrigiert]{border-bottom-color:#C98500}.va .vs-reihe button[data-z=fehler]{border-bottom-color:#D03B3B}.va .vs-reihe button[data-z=unbekannt]{border-style:dashed}
+.va .vs-reihe svg{width:100%;max-width:7rem;height:auto;margin-bottom:.25rem}
+.va .vs-reihe span{color:var(--tx-body,#B9CEDC)}.va .vs-reihe em{font-style:normal;color:#9AD0FF}
+.va .vs-weg,.va .vs-hoch{fill:none;stroke:#3A5A72;stroke-width:1.5}.va .vs-hoch{stroke:#9AD0FF;stroke-width:2.5}
+.va .vs-wand{fill:#1D3B50}.va .vs-seite{fill:#142C3D}.va .vs-dach{fill:#2C5169}.va .vs-tuer{fill:#0A1822}.va .vs-an{fill:#FFD479}.va .vs-aus{fill:#122838}
 .va button.el-geste:not([data-neben]){border:0;width:100%;text-align:left}.va button.el-geste:disabled{opacity:.6;cursor:progress}
 @container (max-width:34rem){.va .va-lauf dl{display:grid;gap:.375rem;width:100%}.va .va-lauf dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem}.va .va-lauf .va-knopf{width:100%}}
 `;

@@ -55,6 +55,13 @@ describe("K7 · l'autopilote dans Chromium", () => {
     const { p } = await seite(1440, { NEIN: "Noch zu wenig Verlauf." }); await p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); await p.click('[data-geste="autopilot-stufe"]'); await p.waitForSelector(".va-meldung[data-fehler]"); expect(await p.textContent(".va-meldung")).toMatch(/Noch zu wenig Verlauf/); expect(await p.locator('[data-geste="autopilot-zurueck"]').count()).toBe(0);
     await p.evaluate(() => document.querySelector(".gb-tor[data-aus]").click()); expect(await p.evaluate(() => window.ziele)).toEqual(["org.gedaechtnis"]); await p.close();
   }, 60000);
+  for (const b of [390, 1440]) it(`${b} : la rue : huit maisons ; un clic entre, « Alle Autopiloten » ressort, rien n'est relu`, async () => {
+    const { p, fehler } = await seite(b); expect(await p.locator(".va-strasse").count()).toBe(0); await p.evaluate(() => window.zeige("org.haende")); await p.waitForSelector(".va-strasse"); expect(await p.locator("[data-haus]").count()).toBe(8); await bild(p, `strasse-${b}`);
+    const vorher = await p.evaluate(() => window.lese), satz = await p.textContent('[data-haus="ap.netz"]'); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await p.click('[data-haus="ap.netz"]'); expect(await p.textContent(".va h3")).toBe("Autopilot Netz"); expect(await p.evaluate(() => document.activeElement.textContent)).toBe("Autopilot Netz"); expect(await p.locator(".va-strasse").count()).toBe(0);
+    expect(await p.textContent(".va h2")).toContain(`${/(\d+) ausgeführt/.exec(satz)[1]} Aktionen`);
+    await p.click('[data-geste="autopilot-alle"]'); await p.waitForSelector(".va-strasse"); expect(await p.textContent(".va h3")).toBe("Alle Autopiloten"); expect(await p.evaluate(() => window.lese)).toBe(vorher); expect(fehler).toEqual([]); await p.close();
+  }, 60000);
   it("chaque bâtiment d'Autopilot et les Hände s'ouvrent ; rien lu : dit « nicht gelesen »", async () => {
     const { p, fehler } = await seite(390); for (const o of ["ap.plan", "ap.terrain", "ap.ln", "ap.geld", "ap.res", "ap.verw", "ap.komm", "org.haende"]) { await p.evaluate((x) => window.zeige(x), o); await p.waitForSelector(`[data-ort="${o}"] .gb-raum`); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), o).toBe(0); }
     expect(fehler).toEqual([]); await p.close(); const l = await seite(390, { LEER: true }); expect(await l.p.textContent("#a")).toMatch(/Noch nichts gelesen/); await bild(l.p, "nicht-gelesen-390"); await l.p.close();

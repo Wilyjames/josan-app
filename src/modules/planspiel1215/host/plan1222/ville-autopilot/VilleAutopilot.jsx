@@ -13,6 +13,9 @@ import { autopilotModell } from "./modell.js";
 import { verlaufText } from "./aufstieg.js";
 import { autopilotLesen, stufeSetzen } from "./lesen.js";
 import { TageBild } from "./TageBild.jsx";
+import { Strasse } from "./Strasse.jsx";
+import { strasseModell } from "./strasse.js";
+import { autopilotOrt } from "./schalter.js";
 import { AUTOPILOT_CSS } from "./stil.js";
 
 function Durchgang({ l, onNeu }) {
@@ -25,13 +28,17 @@ function Durchgang({ l, onNeu }) {
   </div>;
 }
 
-export function VilleAutopilot({ ort, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen }) {
+export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen }) {
+  // la rue : dans « Alle Autopiloten », un clic entre dans la maison d'un autopilote, « Alle Autopiloten » en ressort (rien n'est relu)
+  const [haus, setHaus] = useState(null), kopf = useRef(null), ort = useMemo(() => (haus && autopilotOrt(haus)) || start, [haus, start]);
+  const gehe = (id) => { setHaus(id); setTag(null); setMeldung(null); requestAnimationFrame(() => { const k = kopf.current; if (k) { k.focus({ preventScroll: true }); k.scrollIntoView({ block: "start" }); } }); };
   useEffect(() => speicher.halten({ profil, namen: namenDarf(profil), app }), [speicher, profil, app]);
   const motor = useSyncExternalStore(speicher.abonnieren, speicher.stand, speicher.stand);
   const [dazu, setDazu] = useState(null), [tag, setTag] = useState(null), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), [mal, setMal] = useState(0);
   const lebt = useRef(true); useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   useEffect(() => { let da = true; laden({ profil, schon: mal ? null : (app && app._q) || null }).then((r) => { if (da) setDazu(r); }, () => { if (da) setDazu({}); }); return () => { da = false; }; }, [profil, app, laden, mal]);
   const m = useMemo(() => { const q = motor && speicher.quellen(); return q ? autopilotModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt, ort, tag }) : null; }, [motor, speicher, dazu, ort, tag]);
+  const strasse = useMemo(() => { const q = motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [motor, speicher, dazu, start, haus]);
   const innen = useMemo(() => (m ? { modell1222: m.haus } : null), [m]);
   const neu = () => { speicher.neu(); setMal((n) => n + 1); };
   const stelle = async ({ id, titel, von, nach, grund, zurueck = false }) => {
@@ -49,12 +56,14 @@ export function VilleAutopilot({ ort, app = null, profil = "", onZiel = null, sp
     <section className="va" aria-label={ort.titel} data-ort={ort.ort} data-anker="planspiel.ville-autopilot-1222">
       <style>{AUTOPILOT_CSS}</style>
       {!m ? <p role="status">{tt("Der Autopilot wird gelesen …")}</p> : <>
-        <h3>{tt(ort.titel)}</h3>
+        {haus ? <button type="button" className="va-knopf va-raus" data-geste="autopilot-alle" onClick={() => gehe(null)}><span aria-hidden="true">←</span> {tt(start.titel)}</button> : null}
+        <h3 ref={kopf} tabIndex={-1}>{tt(ort.titel)}</h3>
         <Durchgang l={m.lauf} onNeu={neu} />
         <div aria-live="polite">{meldung ? <p className="va-meldung" data-fehler={meldung.fehler ? "" : undefined}><span>{meldung.text}</span>
           {meldung.zurueck ? <button type="button" className="va-knopf" data-geste="autopilot-zurueck" disabled={laeuft} onClick={() => stelle({ ...meldung.zurueck, grund: "Rückgängig", zurueck: true })}>{tt("Rückgängig")}</button> : null}</p> : null}</div>
-        <TageBild tage={m.tage} tag={tag} onTag={setTag} />
-        <Ansicht1222 innen={innen} leiste={false} ficheZusatz={ficheZusatz} onZiel={onZiel} thema="dunkel" />
+        {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}
+        <TageBild key={ort.ort} tage={m.tage} tag={tag} onTag={setTag} />
+        <Ansicht1222 key={`a:${ort.ort}`} innen={innen} leiste={false} ficheZusatz={ficheZusatz} onZiel={onZiel} thema="dunkel" />
       </>}
     </section>
   );
