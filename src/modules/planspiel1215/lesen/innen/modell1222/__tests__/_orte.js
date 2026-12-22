@@ -4,6 +4,7 @@ import { profilWeg, zwillingWeg } from "../ablaufWege.js";
 import { lesenInnenTeamleiter } from "../../profil/teamleiter.js";
 import { lesenInnenZwilling } from "../../zwilling.js";
 import { motorModell } from "../../../../host/plan1222/motor/modell.js";
+import { zwillingZimmer } from "../../../../host/plan1222/motor/zimmer.js";
 import FICHE from "../../../fiche.gen.json";
 const D = import.meta.glob("../domaenen/*.js", { eager: true });
 const modell = (d, o) => D[`../domaenen/${d}.js`].modell(o);
@@ -54,7 +55,8 @@ export const MOTOR_QUELLEN = Object.freeze({
   auftraege: [], karte: { "zwilling:ein_zustand_1213": "an", "zwilling:alle_sinne_1213": "aus" }, elemente: FICHE.elemente, profilNamen: { einsatzleiter: "Einsatzleitung" },
   stand: { gelesenAm: "2026-12-22T09:00:00Z", fakten: [{ id: "f1", quelle: "ereignis", herkunft: "ausfall", titel: "Schicht ohne Besetzung", schwere: "rot", erste_am: "2026-12-22T07:00:00Z", inhaber: ["einsatzleiter"], daten: { stunden: 15 } },
     { id: "f2", quelle: "assistent", herkunft: "material_nachbestell_radar", titel: "Leitkegel nachbestellen", schwere: "orange", erste_am: "2026-12-21T07:00:00Z", inhaber: ["einsatzleiter"], daten: {} }, { id: "f3", quelle: "assistent", herkunft: "kraftstoff_plausibilitaet", titel: "Tankbeleg wird fällig", schwere: "orange", frist: "2026-12-24", erste_am: "2026-12-21T07:00:00Z", daten: {} }] } });
-const MOTOR = motorModell(MOTOR_QUELLEN, { jetzt: JETZT, profil: "chefin", namen: true });
+export const motorVon = (q = MOTOR_QUELLEN, o = {}) => { const m = motorModell(q, { jetzt: JETZT, profil: "chefin", namen: true, ...o }); return { modell: m, zimmer: zwillingZimmer(m, { leitung: o.leitung !== false }) }; };
+const MOTOR = motorVon();
 /** Un monde avec des Abläufe en cours ; `mitSignal` : la Glocke de celui qui regarde. */
 const lauf = (ziel) => { const quellen = { dossiers: { ketten: KETTEN }, schalter: {} }, o = { profil: "chefin", heute: HEUTE, kw: "2026-W52" }; return ziel === "teamleiter"
   ? profilWeg({ alt: lesenInnenTeamleiter(quellen, o), quellen, rechte: RECHTE, ziel, profil: "chefin", heute: HEUTE }) : zwillingWeg({ ...o, alt: lesenInnenZwilling(quellen, { ...o, rechte: ["lage"], ziel }), quellen, rechte: ["lage", ...RECHTE], ziel, signale: ORTE.signale(), motor: MOTOR }); };

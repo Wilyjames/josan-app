@@ -15,8 +15,8 @@ const NT_ART = { stunden: "Stunden über dem Vertrag", funktion_fremd: "Funktion
 const NT_STAND = { erfasst: ["nt_vorbereiten", "erfasst", "Projektmanager"], pruefung: ["nt_vorbereiten", "in Prüfung", "Projektmanager"], eingereicht: ["nt_kunde", "beim Kunden", "der Kunde"], genehmigt: ["nt_abrechnen", "genehmigt, noch nicht abgerechnet", "Projektmanager"] };
 const NT_ENDE = { abgelehnt: "abgelehnt", abgerechnet: "abgerechnet", storniert: "storniert" };
 /** Ce qui est fini : un dossier au Archiv, avec son dernier état ; plus aucune geste que de le regarder. */
-const erledigt = (K, { id, art, name, wort, satz, links = [] }) => { const gesten = nurEchte([geste(K, "ansehen", "Im Projekt ansehen", { view: "projekte" })]);
-  return { id, art, name, stufe: "fertig", zustand: "ok", grund: null, verantwortlich: null, frist: null, stunden: null, links, bedingungen: [{ id: "stand", name: `Stand: ${wort}`, zustand: "ok" }], gesten, fuenf: { geplant: "Abgeschlossen.", getan: `Stand: ${wort}.`, beweise: satz, fehlt: "Nichts.", geste: gesteSatz(gesten) } }; };
+const erledigt = (K, { id, art, name, titel = name, wort, satz, links = [] }) => { const gesten = nurEchte([geste(K, "ansehen", "Im Projekt ansehen", { view: "projekte" })]);
+  return { id, art, name, titel, kurz: wort, stufe: "fertig", zustand: "ok", grund: null, verantwortlich: null, frist: null, stunden: null, links, bedingungen: [{ id: "stand", name: `Stand: ${wort}`, zustand: "ok" }], gesten, fuenf: { geplant: "Abgeschlossen.", getan: `Stand: ${wort}.`, beweise: satz, fehlt: "Nichts.", geste: gesteSatz(gesten) } }; };
 const klein = (v) => txt(v).toLowerCase();
 
 export function gehoertZu(projekt, s) {
@@ -36,7 +36,7 @@ export function modell(opt = {}) {
   if (!K.sichten.includes("projekte")) return verweigertModell(FRAGE);
   const bau = { plan: "projekte", alt: heutiges(lesenInnenProjekte, opt) }, nichtGelesen = nichtGelesenVon(K.q, QUELLEN);
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
-  if (!istGelesen(K.q, "projekte") || !K.g) return modellBauen({ frage: FRAGE, ...bau, nichtGelesen, leer: `Projekte: ${NG}.` });
+  if (!istGelesen(K.q, "projekte") || !K.g) return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, nichtGelesen, leer: `Projekte: ${NG}.` });
   const alle = schichtenLesen(K, () => true), lebt = (alle || []).filter((s) => !s.storniert && !s.ausfall), NT = istGelesen(K.q, "nachtraege") ? K.q.nachtraege.filter((n) => istObj(n) && txt(n.id) && !n.geloescht) : null;
   const P = K.q.projekte.filter((p) => istObj(p) && txt(p.id) && !p.geloescht), objekte = [], verteilt = new Set();
   for (const p of P) {
@@ -74,14 +74,14 @@ export function modell(opt = {}) {
     const st = NT_STAND[txt(n.status)];
     if (!st) {   // abgelehnt, abgerechnet, storniert : fini ; visible la semaine où il a été fini
       const am = isoTag(n.updatedAt || n.createdAt);
-      if (NT_ENDE[txt(n.status)] && inKw(am, K.g)) objekte.push(erledigt(K, { id: `nachtrag:${txt(n.id)}`, art: "antrag", name: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}: ${NT_ART[txt(n.typ)] || "frei erfasst"}`, wort: NT_ENDE[txt(n.status)], satz: `Letzte Änderung am ${datum(am)}.`, links: bekannt.has(txt(n.projektId)) ? [`projekt:${txt(n.projektId)}`] : [] }));
+      if (NT_ENDE[txt(n.status)] && inKw(am, K.g)) objekte.push(erledigt(K, { id: `nachtrag:${txt(n.id)}`, art: "antrag", name: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}`, titel: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}: ${NT_ART[txt(n.typ)] || "frei erfasst"}`, wort: NT_ENDE[txt(n.status)], satz: `Letzte Änderung am ${datum(am)}.`, links: bekannt.has(txt(n.projektId)) ? [`projekt:${txt(n.projektId)}`] : [] }));
       continue;
     }
     const p = bekannt.get(txt(n.projektId)), seit = isoTag(n.updatedAt || n.createdAt), tage = seit && K.heute ? Math.round((Date.parse(K.heute) - Date.parse(seit)) / 86400000) : null;
     const zu = (id, name, bereich) => geste(K, id, name, { view: "projekte", bereich });
     const gesten = nurEchte([txt(n.status) === "erfasst" ? zu("nt_pruefen", "Nachtrag prüfen", "nachtrag") : txt(n.status) === "pruefung" ? zu("nt_einreichen", "Nachtrag beim Kunden einreichen", "nachtrag") : txt(n.status) === "eingereicht" ? zu("nt_entscheiden", "Antwort des Kunden eintragen", "nachtrag_entscheiden") : zu("nt_abrechnen", "Nachtrag abrechnen", "nachtrag_entscheiden")]);
     const B = [{ id: "erfasst", name: "Erfasst", zustand: "ok" }, { id: "geprueft", name: txt(n.status) === "erfasst" ? "Intern geprüft: noch nicht" : txt(n.status) === "pruefung" ? "Intern geprüft: läuft" : "Intern geprüft", zustand: /^(erfasst|pruefung)$/.test(txt(n.status)) ? "offen" : "ok" }, { id: "kunde", name: txt(n.status) === "genehmigt" ? "Vom Kunden genehmigt" : txt(n.status) === "eingereicht" ? "Antwort des Kunden: steht aus" : "Beim Kunden eingereicht: noch nicht", zustand: txt(n.status) === "genehmigt" ? "ok" : "offen" }, { id: "abgerechnet", name: "Abgerechnet: noch nicht", zustand: "offen" }];
-    objekte.push({ id: `nachtrag:${txt(n.id)}`, art: "antrag", name: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}: ${NT_ART[txt(n.typ)] || "frei erfasst"}`, stufe: st[0], zustand: "offen", grund: `Stand: ${st[1]}${tage != null && tage >= 0 ? `, seit ${zahlWort(tage, "Tag", "Tagen")}` : ""}.`, verantwortlich: st[2], frist: null, stunden: null, links: p ? [`projekt:${txt(p.id)}`] : [], bedingungen: B, gesten,
+    objekte.push({ id: `nachtrag:${txt(n.id)}`, art: "antrag", name: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}`, titel: `Nachtrag${txt(n.nr) ? ` ${txt(n.nr)}` : ""}: ${NT_ART[txt(n.typ)] || "frei erfasst"}`, stufe: st[0], kurz: st[1].split(",")[0], zustand: "offen", grund: `Stand: ${st[1]}${tage != null && tage >= 0 ? `, seit ${zahlWort(tage, "Tag", "Tagen")}` : ""}.`, verantwortlich: st[2], frist: null, stunden: null, links: p ? [`projekt:${txt(p.id)}`] : [], bedingungen: B, gesten,
       fuenf: { geplant: `Mehrleistung${p ? ` im Projekt ${txt(p.titel) || txt(p.pnr)}` : ""}.`, getan: `Stand: ${st[1]}.`, beweise: seit ? `Letzte Änderung am ${datum(seit)}.` : `Letzte Änderung: ${NG}.`, fehlt: B.find((b) => b.zustand === "offen").name, geste: gesteSatz(gesten) } });
   }
   // les Schichten de la semaine sans projet : du travail que personne n'a rattaché à un Auftrag
@@ -89,13 +89,13 @@ export function modell(opt = {}) {
   for (const s of lebt) if (s.kw === K.g.kw && !verteilt.has(s.id)) { if (!frei.has(s.baustelle)) frei.set(s.baustelle, []); frei.get(s.baustelle).push(s); }
   for (const [name, l] of frei) {
     const h = summe(l.map(stundenVon)) || null, nr = [...new Set(l.map((s) => s.anr || s.pnr).filter(Boolean))], gesten = nurEchte([geste(K, "zuordnen", "Baustelle einem Projekt zuordnen", { view: "projekte", bereich: "projekte" })]);
-    objekte.push({ id: `ohne-projekt:${l[0].bauId || name}`, art: "baustelle", name: `${name}, ohne Projekt`, stufe: "aufsetzen", zustand: "offen", grund: nr.length ? `Kein Projekt mit der Nummer ${nr.join(", ")}.` : "Im Wochenplan steht keine Auftragsnummer.", verantwortlich: "Projektmanager", frist: null, stunden: h, links: nurEchte([l[0].bauId && `baustelle:${l[0].bauId}`, ...l.map((s) => s.id)]),
+    objekte.push({ id: `ohne-projekt:${l[0].bauId || name}`, art: "baustelle", name, titel: `${name}, ohne Projekt`, kurz: "ohne Projekt", stufe: "aufsetzen", zustand: "offen", grund: nr.length ? `Kein Projekt mit der Nummer ${nr.join(", ")}.` : "Im Wochenplan steht keine Auftragsnummer.", verantwortlich: "Projektmanager", frist: null, stunden: h, links: nurEchte([l[0].bauId && `baustelle:${l[0].bauId}`, ...l.map((s) => s.id)]),
       bedingungen: [{ id: "nummer", name: nr.length ? `Nummer im Plan: ${nr.join(", ")}` : "Nummer im Plan: fehlt", zustand: nr.length ? "ok" : "offen" }, { id: "projekt", name: "Projekt: keines gefunden", zustand: "offen" }], gesten,
       fuenf: { geplant: `${zahlWort(l.length, "Schicht", "Schichten")} diese Woche${h != null ? `, ${std(h)} ohne die Pause` : ""}.`, getan: `${l.filter((s) => s.vorbei).length} davon vorbei.`, beweise: "Der Eintrag im Wochenplan.", fehlt: "Ein Projekt, dem diese Stunden gehören.", geste: gesteSatz(gesten) } });
   }
   objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
   const laeuft = objekte.filter((o) => o.stufe === "laeuft").length, hFrei = summe([...frei.values()].flat().map(stundenVon));
-  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen,
+  return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
     antwort: !objekte.length ? null : !alle ? `Wochenplan: ${NG}. Offene Nachträge: ${NT ? objekte.filter((o) => o.art === "antrag").length : NG}.` : `${zahlWort(laeuft, "Projekt läuft", "Projekte laufen")} diese Woche. ${frei.size ? `${zahlWort(frei.size, "Baustelle arbeitet", "Baustellen arbeiten")} ohne Projekt${hFrei ? ` (${std(hFrei)})` : ""}` : "Jede Schicht gehört zu einem Projekt"}.`,
     leer: objekte.length ? null : `In der ${K.kwText} gibt es kein Projekt und keinen offenen Nachtrag.` });
 }

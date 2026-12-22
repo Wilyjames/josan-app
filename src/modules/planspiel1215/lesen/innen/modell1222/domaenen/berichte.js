@@ -21,7 +21,7 @@ function alteKiste(K, l) {
   const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
   const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${LN_TEXT[st]}`).join(", ");
-  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: `${s0.baustelle}: Leistungsnachweise, ${kw}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
+  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: s0.baustelle, titel: `Leistungsnachweise ${s0.baustelle}, ${kw}`, kurz: `Nachweise ${kw} · ${zahlWort(l.length, "Tag", "Tage")}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
     links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,
     fuenf: { geplant: `Nachweise für ${zahlWort(l.length, "Tag", "Tage")} der ${kw}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`, getan: `${text}.`, beweise: je("eingereicht").length ? "Eingereichte Dateien liegen vor." : "Kein gültiger Nachweis.", fehlt: nurPruefen ? "Die Prüfung." : "Gültige Nachweise.", geste: gesteSatz(gesten) } };
 }
@@ -33,7 +33,7 @@ function tagesberichte(K, nameVon) {
     const zustand = n || frueher ? "offen" : "ok", name = nameVon(txt(p.profil_id)) || `Konto ${i + 1}`;
     const gesten = nurEchte([zustand === "offen" ? geste(K, "erinnern", "An den Tagesbericht erinnern", { view: "berichte" }) : null]);
     const zahl = ist != null && soll != null ? `${ist} von ${soll} Tagen eingetragen` : `Zahl der Tage: ${NG}`;
-    return { id: `tagesbericht:${txt(p.profil_id)}`, art: "dokument", name: `Tagesberichte ${name}`, stufe: zustand === "ok" ? "fertig" : "tagesberichte", zustand, grund: n ? `Offen am ${offen.map(datum).join(", ")}.` : frueher ? `${zahlWort(frueher, "Tag", "Tage")} aus früheren Wochen offen.` : null, verantwortlich: zustand === "offen" ? name : null, frist: null, stunden: null, links: [],
+    return { id: `tagesbericht:${txt(p.profil_id)}`, art: "dokument", name, titel: `Tagesberichte ${name}`, kurz: n + frueher ? `${zahlWort(n + frueher, "Tag", "Tage")} offen` : "vollständig", stufe: zustand === "ok" ? "fertig" : "tagesberichte", zustand, grund: n ? `Offen am ${offen.map(datum).join(", ")}.` : frueher ? `${zahlWort(frueher, "Tag", "Tage")} aus früheren Wochen offen.` : null, verantwortlich: zustand === "offen" ? name : null, frist: null, stunden: null, links: [],
       bedingungen: [{ id: "woche", name: n ? `Diese Woche: ${zahlWort(n, "Tag", "Tage")} offen` : "Diese Woche: vollständig", zustand: n ? "offen" : "ok" }, { id: "frueher", name: frueher ? `Frühere Wochen: ${zahlWort(frueher, "Tag", "Tage")} offen` : "Frühere Wochen: nichts offen", zustand: frueher ? "offen" : "ok" }], gesten,
       fuenf: { geplant: soll != null ? `${zahlWort(soll, "Bericht", "Berichte")} in den letzten Wochen.` : `Soll: ${NG}.`, getan: `${zahl}.`, beweise: isoTag(p.letzter_tag) ? `Letzter Bericht vom ${datum(p.letzter_tag)}.` : "Noch kein Bericht.", fehlt: n || frueher ? `${zahlWort(n + frueher, "Tag", "Tage")}.` : "Nichts.", geste: gesteSatz(gesten) } };
   }).sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));   // l'alphabet, jamais un classement par retard
@@ -71,7 +71,7 @@ export function modell(opt = {}) {
   if (S && woche.length) saetze.push(blind === woche.length ? `Leistungsnachweise: ${NG}` : `${gut} von ${woche.length} Schichten dieser Woche belegt${fehlend ? `, ${std(fehlend)} noch ohne gültigen Nachweis` : ""}`);
   if (alt) saetze.push(`${zahlWort(alt, "Tag", "Tage")} aus früheren Wochen offen`);
   if (tb.length) saetze.push(`Tagesberichte: ${tb.filter((o) => o.zustand === "ok").length} von ${tb.length} Personen vollständig`);
-  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen, antwort: saetze.length ? `${saetze.join(". ")}.` : null,
+  return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen, antwort: saetze.length ? `${saetze.join(". ")}.` : null,
     leer: objekte.length ? null : lnRecht && !S ? `Wochenplan: ${NG}.` : tbRecht && !lnRecht && !K.q.tbStand ? `Tagesberichte: ${NG}.` : `In der ${K.kwText} ist noch kein Nachweis fällig.` });
 }
 export default modell;

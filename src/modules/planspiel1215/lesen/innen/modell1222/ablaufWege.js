@@ -85,19 +85,17 @@ export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = nu
   legen(werk ? "netz" : "haende", [...jeSchritt.values()].map(({ e, profile }) => ablaufObjekt(q, e, werk ? "netz" : "haende", "dran", { profile, rechte, katalog })));
   legen("vorausschau", liste(D && D.bald).map((e) => ablaufObjekt(q, e, "vorausschau", "bald", { profile: [e.profil].filter(Boolean), rechte, katalog, je: "bald:" })));
   legen("gedaechtnis", fertig.map((e) => ablaufObjekt(q, e, "gedaechtnis", "fertig", { rechte, katalog, je: "fertig:" })));
-  const mo = zwillingMotor(motor, werk);
+  const mo = zwillingMotor(motor, werk, da);
   for (const x of mo.objekte) legen(x.stufe, [x]);
-  const gelesen = { ...mo.leer, sinne: signale && !signale.nichtGelesen.length ? "kein Signal offen" : null, haende: D ? mo.leer.haende || "kein Schritt wartet" : null, netz: D ? "kein Ablauf läuft" : null, vorausschau: D ? "nichts kommt nach" : null, gedaechtnis: D && g ? mo.leer.gedaechtnis || "noch nichts erledigt" : null };
+  const gelesen = { ...mo.leer, sinne: signale && !signale.nichtGelesen.length ? "kein Signal offen" : null, haende: D ? "kein Schritt wartet" : null, netz: D ? "kein Ablauf läuft" : null, vorausschau: D ? "nichts kommt nach" : null, gedaechtnis: D && g ? "noch nichts erledigt" : null };
   const inhalte = [], text = {};
   for (const [k] of plan) {
     const Z = lesenInnenZwilling(q, { profil, heute, rechte, ziel: k }), kopf = `element:${FAMILIEN[k]}`;
     for (const x of liste(Z.objekte)) if (x.id === kopf) text[k] = txt(x.werte && x.werte.satz) || null; else inhalte.push({ id: `haus:${x.id}`, art: "haus", name: x.titel, stufe: k, stand: x.zustand === "programmiert" ? "gebaut" : "noch nicht gebaut", anzahl: null, links: [], ziel: /^\//.test(txt(x.werte && x.werte.link)) ? x.werte.link : null });
   }
-  // une pièce de la Werkstatt sans mouvement lu : ce qui y est construit (le relevé), jamais un vide
-  const gebaut = (id) => { const l = inhalte.filter((x) => x.stufe === id && x.art === "haus"), n = l.filter((x) => x.stand === "gebaut").length; return werk && l.length ? (n === l.length ? `alle ${n} gebaut` : `${n} von ${l.length} gebaut`) : null; };
-  const stufen = plan.map(([id, name, moebel]) => ({ id, name, moebel, text: text[id] === "nicht gelesen" ? null : text[id], leer: gelesen[id] || gebaut(id) || "Stand nicht gelesen", inhalte: inhalte.filter((x) => x.stufe === id) }));
+  const stufen = plan.map(([id, name, moebel]) => ({ id, name, moebel, text: text[id] === "nicht gelesen" ? null : text[id], leer: gelesen[id] || "Stand nicht gelesen", inhalte: inhalte.filter((x) => x.stufe === id) }));
   const objekte = einmal(o);
   return { titel: werk ? "Werkstatt des Zwillings" : "Der Zwilling", start: fam, frage: werk ? "Womit arbeitet der Zwilling?" : "Was regelt der Zwilling gerade?", antwort: objekte.length ? undefined : !D ? "Laufende Abläufe sind nicht gelesen" : werk || !gelesen.sinne ? "Gerade läuft kein Ablauf" : "Gerade läuft kein Ablauf, kein Signal ist offen", achse: { art: "fluss", stufen }, objekte, inhalte,
-    nichtGelesen: [...new Set([...(D ? [] : ["Laufende Abläufe"]), ...(werk ? [] : signale ? signale.nichtGelesen : ["Signale"]), ...liste(motor && motor.nichtGelesen).map((x) => x.text)])],
+    nichtGelesen: [...new Set([...(D ? [] : ["Laufende Abläufe"]), ...(werk ? [] : signale ? signale.nichtGelesen : ["Signale"]), ...mo.nichtGelesen])],
     eingang: werk ? null : { domaene: "signale", name: "Signale" }, ausgang: werk ? { domaene: "zwilling", name: "Der Zwilling" } : { domaene: "profil/einsatzleiter", name: "Einsatzleitung" } };
 }
