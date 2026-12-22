@@ -22,7 +22,7 @@ try {
   // une session : un événement, puis le vrai plan change dessous
   await p.evaluate(() => { window.PL_SEITE.innenZu(); window.PL_SEITE.innen("rk.stoerung"); });
   await p.locator('[data-wenn-tuer="rk.stoerung"] button').last().click(); await p.waitForSelector("[data-we-wahl] button", { timeout: 30000 });
-  await p.locator("[data-we-wahl] button").first().click(); await p.waitForSelector('[data-ws="laeuft"]', { timeout: 60000 }); await p.waitForFunction(() => /ohne Eingriff|keiner/.test(document.querySelector("[data-ws-unterschied]").textContent), null, { timeout: 60000 }); await s.ruhig();
+  await p.locator("[data-we-wahl] button").first().click(); await p.waitForSelector('[data-ws="laeuft"]', { timeout: 60000 }); await p.waitForFunction(() => / anders\. |keiner/.test(document.querySelector("[data-ws-unterschied]").textContent), null, { timeout: 60000 }); await s.ruhig();
   await p.locator("[data-ws]").scrollIntoViewIfNeeded(); await bild("sitzung"); erg.kopf = eins(await p.locator("[data-ws]").innerText()); erg.planGleichImSpiel = (await plan()) === vorher;
   // la carte de décision : référence, variantes, raisons, contrainte puis relance ; minuté (AU-1.4)
   const t0 = Date.now(); await p.waitForSelector("[data-wv-ref]", { timeout: 120000 }); erg.karteNachMs = Date.now() - t0; await p.locator("[data-wv-ref]").scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
