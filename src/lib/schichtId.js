@@ -31,7 +31,9 @@
 //
 //  Ce fichier n'importe RIEN du domaine : il est lu par `lib/woche.js`, qui est
 //  la racine de presque tout. Une dépendance de plus ici serait une boucle.
+//  Seule exception (V2 §5.4) : tagMarken.js, qui n'importe que la carte des clés.
 // ============================================================
+import { mitUrsprung } from "./tagMarken.js";
 
 export const SID_NEU_PRAEFIX = "s1-";
 export const SID_ABGELEITET_PRAEFIX = "s0-";
@@ -152,7 +154,7 @@ export function sidIndex(weeks) {
  *  Fonction pure : elle rend un bloc neuf, elle n'écrit pas dans l'ancien. */
 export function blockMitNeuenSids(block) {
   if (!block || typeof block !== "object") return block;
-  return { ...block, days: (block.days || []).map((D) => (D ? { ...D, sid: neueSid() } : D)) };
+  return { ...block, days: (block.days || []).map((D) => (D ? { ...mitUrsprung(D, D.sid), sid: neueSid() } : D)) };
 }
 
 /** Idem pour une semaine entière (copie de semaine). */
