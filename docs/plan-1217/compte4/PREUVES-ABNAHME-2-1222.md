@@ -160,3 +160,11 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **Arvid absent** : Falk recommandé comme 300 SAS avec une attestation expirée, voir DEFAUTS-H94.md.
 - Non fait : la phrase de la main qui doit nommer un repos trop court (je n'ai pas trouvé de cas qui l'affiche) ; parcours 05:40 sur cette base.
 - **Verdict AU-7.6 : vu en partie** (repos corrigé, attestation expirée encore tue).
+
+## Rejoué sur a7439f76c5a8aee276add0824e2114e70a5d8623 (c4/banc-h94-rapide-1222, 22.12., 14:21–14:38)
+- **Repos, Enno absent** : 1440 et 390, Hanno proposé, Falk absent de l'écran. **Vu.**
+- **Avertissement avant le « Ja »**, main directe, 1440, 25.12. 07:00 : Falk et Elif avertis (« weniger als 11 Stunden Ruhe »), Hanno sans avertissement. Rien validé. Capture : captures/abnahme-2/ruhe-warnung-1440.jpg. **Vu** à 1440, 390 non fait. Mais la liste d'avant dit « passt » pour eux.
+- **Choix qui suit la personne (AU-6.10)** : cliqué, corrigé à 1440 et 390 ; jamais cliqué, encore remplacé en silence (1440).
+- **05:40 (AU-7.6)**, 1440 : Ida du début à la liste, trois pas « bereit ». « Ja » non rejoué ici. **Vu.**
+- Non rejoués ici : Arvid absent (Falk en 300 SAS), poste vide à cause du repos.
+- **Verdicts : AU-7.6 vu en partie ; AU-6.10 pas encore.**

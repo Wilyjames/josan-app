@@ -163,3 +163,46 @@ Quatrième groupe, 22.12.2026, 14:05 à 14:20. **Version C** = 38a12c17804175d1f
 
 ## E21 · AU-4.1 · Geschäftsführung après la correction du style
 - 390 : « Übergabe », « Dossiers », « Was Josan darf », « Getan oder geschafft » mis en forme, puis le bâtiment ; page pas plus large que l'écran. Dessin après 24 s (session seule à cliquer, une autre ouverte) : trop long. 1440 : même mise en forme, le bâtiment et ses huit pièces visibles dès l'ouverture ; dessin après 26 s. À droite, les cinq questions disent toutes « nicht gelesen », alors que le bâtiment écrit « 4 von 10 Einträgen kommen nicht weiter ». Captures non jointes (elles montrent des montants, inventés).
+
+---
+Cinquième groupe, 22.12.2026, 14:20 à 14:45. **Version D** = 824d03376240812dca83636a5cf5c393aed028a3 (c4/banc-h94-rapide-1222). Clés CLES-CONTROLE-H94, plus `perf:planspiel_karte_ruhe_1222`. **Animations CSS gardées** cette fois. Base inventée, relue après chaque écriture.
+
+## V3 · AU-11.3 · La clé `perf:planspiel_karte_ruhe_1222`, mesurée par un autre que son auteur
+Même version, même banc, un essai avec et un sans la clé, 4 secondes au repos, 6 secondes après l'ouverture.
+
+| Vue | sans la clé | avec la clé |
+|---|---|---|
+| 1440, ville | travail 100 %, styles 87 %, 4 images/s | 72 %, 32 %, 47 images/s |
+| 1440, Fuhrpark ouvert | 100 %, 86 %, 6 images/s ; ouverture 7,5 s | 64 %, 18 %, 51 images/s ; ouverture 1,4 s |
+| 390, ville | 100 %, 90 %, 2 images/s | 89 %, 61 %, 23 images/s |
+| 390, Fuhrpark ouvert | 100 %, 94 %, 4 images/s ; ouverture 14,8 s | 68 %, 33 %, 47 images/s ; ouverture 2,3 s |
+
+- Un passage par case ; à 390 avec la clé, l'attente avant mesure était de 3 s au premier essai (10 images/s) et de 6 s au second (23).
+- **Jugement** : gain net et utile. Au repos la page travaille encore 64 à 89 % : pas encore au repos. Le banc dessine sans carte graphique ; un vrai appareil peut différer.
+
+## E22 · AU-2.4, AU-4.2g · Le lit, après correction (1440 et 390)
+- « Ab » 23.12. : « Bisher: 18.12.2026 bis 25.12.2026, Bett 2. Achtung: Die Nächte vom 18.12.2026 bis 22.12.2026 stehen dann nicht mehr im Verzeichnis. Hat Dario Beispiel dort geschlafen: den Beginn stehen lassen. » **Juste**, aux deux largeurs.
+- « Bett 3 » : « Achtung: Bett 3 belegt 24.12.2026–25.12.2026 · Linus Tannreich. », avant le « Ja ». **Juste**, aux deux largeurs. Le mot d'état reste « bereit ».
+- Début plus tôt (16.12.) : aucun avertissement (1440). **Juste.** Pas enregistré.
+- **Le serveur refuse vraiment** : après le « Ja », « Bett „bett 3“ ist in diesem Zeitraum schon belegt — nichts gespeichert. Bitte ein anderes Bett oder einen anderen Zeitraum wählen. » Base inchangée. C'est le déclencheur `app_state_exklusiv_a4` (migration 20261219510000), actif seulement avec la clé `fix:exklusiv_ressource_1219`. Sans elle, le double serait écrit (lu dans le code, pas essayé).
+- Le formulaire ne nomme toujours ni la personne ni la fin ; la vérification le fait.
+
+## E23 · AU-4.6, AU-4.2i · Le LN en entier, contrôle au bureau à 390
+1. Téléphone : dépôt → « LN: hochgeladen ✓ ». Bureau 390 : Berichte → fiche → « Leistungsnachweis prüfen » → bonne semaine ; accepter et refuser fermés tant que le fichier n'est pas ouvert ; le fichier s'ouvre.
+2. Refus, motif et note → base `abgelehnt` ; téléphone : le motif et « hochladen ». 3. Correction → `hochgeladen`, un refus gardé ; le petit bâtiment des Belege **ne dit plus** « Abgelehnt » : l'ancienne contradiction n'est pas réapparue. 4. Accord → `geprueft` ; téléphone « LN: ✓ geprüft ».
+- **Pas bon** : 1) un bâtiment resté ouvert à 1440 ne change pas après l'avis du serveur, il faut le rouvrir ; 2) à 390, « ← Zurück zur Einsatzleitung » recouvre « Abbrechen » dans la question « Nachweis akzeptieren? » ; 3) la carte dit « Eingereicht » et « ohne LN » côte à côte.
+- **Non fait sur D** : doublon (vu sur A), « zugeordnet ».
+
+## E24 · AU-4.2a · Le remplaçant : envoi, réponse, annulation
+- **Préparation** : le compte Mitarbeiter du banc a été relié à Kira Vorlage dans la base inventée.
+- « Ersatz einsetzen » (24.12., Kira pour Dario) → plan écrit ; le téléphone de Kira dit encore « frei », car le plan n'est pas envoyé. La fiche le dit : le Bescheid demande son propre Ja.
+- « Plan senden » → l'app nomme deux personnes, puis s'arrête sur neuf Schichten après l'expiration d'un Nachweis (« Ohne diese Schichten » / « Mit Begründung senden »), puis demande un dernier accord pour une personne. Résultat exact : « Gesendet an 1 von 2. Nicht gesendet an: Dario Beispiel. »
+- Téléphone : « 1 Schicht wartet auf deine Antwort » → « Bestätigen » → « bestätigt ». Bureau après relecture : Kira au plan, « alle haben zugesagt », il ne reste que le TÜV.
+- **Annulation** (23.12., Ida pour Dario) : « Rückgängig » tout de suite → base exactement comme avant. **Pas bon** : une fois le résultat fermé, je n'ai plus trouvé d'annulation ; le journal est en lecture seule.
+- **Protection juste** : remplacer une personne présente est refusé (« Erst die Abwesenheit eintragen »).
+- **Pas bon** : 1) trois confirmations pour un envoi, dont une cite des personnes hors des deux destinataires ; 2) au chargement, le téléphone montre 1 à 2 secondes une page sans style (vu deux fois sur trois mesures, banc).
+
+## E25 · AU-4.2e, AU-4.2f, AU-4.5 · Véhicule, Tankbeleg, grand groupe
+- **Véhicule** XX-UE 105 : de Sverre Morgental à Enno Sandmark avec motif → écrit, l'ancienne attribution est fermée à la minute. « Rückgängig » → revenu à Sverre, avec le passage gardé dans l'historique.
+- **Tankbeleg** : téléphone (compte relié à Arvid Brachfeld) → « Tankbeleg fehlt » → photo, km, montant inventé de 1,00 € → « Beleg erhalten ». Bureau rouvert : pièce « Tankbeleg zu prüfen ». Contrôle au bureau non fait.
+- **Grand groupe** : Der Zwilling → « Störungen », 84 signaux → « Raum ganz öffnen » : 40 enseignes visibles, aucune ne se chevauche, « Raum wieder schließen » ramène. **Pas bon** : la plupart portent le même texte, « Pflicht nicht gedeckt vor dem Einsatz, heute », sans personne ni lieu. Si les 84 sont tous atteignables n'est pas vérifié.

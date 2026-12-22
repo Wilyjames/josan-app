@@ -266,3 +266,69 @@ Même version (50f7da4be46 + `register.js` de dc9ba795ab5), mêmes clés, mêmes
 | Gel | Geschäftsführung, 1440, 40 s sans toucher, sans profileur | aucun blocage de plus de 1 s | pire 1,4 s, quatre de plus d'une seconde ; 72 de plus de 0,2 s, surtout les lumières |
 
 **Verdict** : les trois premiers sont bons sur cette branche ; « vu » dès qu'ils passent sur h94. Le gel est réglé, l'exigence de 1 s pas tout à fait. Pas essayé : 1440 côté Mitarbeiter, un employé qui n'est pas Sakra.
+
+# Lot 4, suite 3 · Coût, profil sans montants, données qui vieillissent (testeur C, compte 4, 22.12 13:12 à 13:34Z)
+
+**Version** : essai réuni en local, jamais poussé : c4/banc-h94-rapide-1222 @0c412184d6d + c4/ville-autopilot-1222 @1045e1830ec (K7 lot 5) + c4/wirtschaft-p2-1222 @343e0bd82c0 (lots 1 et 2, pas le lot 1 seul). **Clés** CLES-CONTROLE-H94. Semaine KW 52, noms, distances et prix inventés, animations réduites. Joris Fernbach malade sur Testdorf BÜ. Captures `abnahme/lot4/t-*`.
+Un conflit d'import dans `VilleAutopilot.jsx` (`namenDarf`) a été résolu à la main pour cet essai ; K7 l'a réglé depuis dans 18b622efb99.
+
+## AU-6.7 · Coût
+| Cas | Rôle, largeur | Obtenu |
+|---|---|---|
+| Ida 180 km, Sverre 420 km avec une nuit sans prix | Geschäftsführung, 1440 | A 60,48 €, conseillée « weil nur hier alle Mehrkosten bekannt sind » ; B « ab 141,12 € … Es fehlt: Preis der Unterkunft (1 Nacht) » |
+| 70 € la nuit saisis | Geschäftsführung, 1440 | B 211,12 € « mit deiner Annahme », A conseillée |
+| Sverre à 30 km | Geschäftsführung, 390 | B 10,08 €, conseillée ; A 60,48 € ; la page ne déborde pas |
+| B choisie, la plus chère | Geschäftsführung, 1440 | **on lit encore dessous** « empfohlen, weil die Mehrkosten am niedrigsten sind » |
+| LV et Budget | Geschäftsführung, 1440 | « Preis je Stunde fehlt im Projekt », « LV-Position: nicht zugeordnet », « kein Budget eingetragen » : dit, jamais 0 |
+| **Sans droit aux montants** | Einsatzleitung, 1440 et 390 | **aucun euro**, ni dans les options, ni dans la recommandation, ni dans son motif, ni caché dans la page. A reste conseillée même quand B coûte moins : le choix ne trahit pas le prix |
+
+Pas joué : un Projekt avec LV et Budget remplis ; les deux résultats contraires de Finanzen sur cette version.
+
+## AU-8.0 · Carte de décision (Geschäftsführung, 1440)
+Présents : incident, options, coût, condition (« neu zu bestätigen », « Noch zu prüfen »), recommandation. Absents : la situation sans intervention, le délai pour décider, le gain de chaque option, « 0 heure sécurisée » avec le gain possible à part. Le risque restant se réduit à « nicht möglich 45 Std. ». Ces absences n'ont pas été recherchées à 390.
+
+## AU-6.9 · Ce qui vieillit, ce qui échoue (jouable au banc)
+Geschäftsführung, « Hände » ouvert au toucher. Quatre échecs de suite inventés en base.
+
+| Essai | Largeur | Obtenu |
+|---|---|---|
+| Une seule lecture en erreur, `netz_leitung_lesen` | 390 | dernier passage, prochain passage, résultat : « nicht gelesen » ; les autres nombres restent |
+| Une seule lecture en erreur, `zwilling_auftraege_lesen` | 390 | les quatre nombres « nicht gelesen », « Das ist hier nicht vollständig zu beurteilen » ; jamais 0 |
+| Heure avancée par pas de 9 min, lectures bonnes | 390 | l'écran se relit seul et finit par dire « Der Motor steht … Seit 75 Min. kam keiner mehr » |
+| Heure avancée de 63 min, toutes les lectures coupées | 390 | « Diese Zahlen sind alt. Gelesen um 15:33 Uhr, vor 64 Min. », « Bereich anhalten » ne répond plus |
+| « Neu lesen », lectures toujours coupées | 390 | « nicht gelesen » partout, aucun ancien nombre présenté comme neuf |
+| « Neu lesen », lectures revenues | 390 | l'avertissement d'âge part, le geste revient |
+| Retour sur la page après 63 min | 1440 | l'âge apparaît |
+| « Bereich anhalten », puis « Wieder starten » | 390 | « Planung: angehalten », puis retour à l'état d'avant |
+| « Selbst weitermachen » | 390 | ouvre « Mein digitaler Zwilling », qui dit « Heute nichts für dich » |
+
+- Sans aucun geste, l'app déconnecte après 25 minutes (règle existante) : l'âge, dit après une heure, n'est donc vu que par quelqu'un qui reste actif. L'essai touche l'écran à chaque pas.
+- Écarté comme faute du banc : à 1440, l'horloge posée après l'ouverture laissait l'avertissement d'âge après « Neu lesen ». Avec l'horloge posée dès l'ouverture (390), il part.
+- Quatre échecs de suite n'arrêtent rien d'eux-mêmes : l'arrêt est à la main. K7 annonce la suspension dans son lot 6 (8b65d6ddc72), **pas joué**.
+
+### AU-6.5, suite · « Auf der Karte zeigen » après la correction (K11)
+**Version** 50f7da4be46 + banc a4053eda10b (c4/fix-karte-schicht-1222 inclus). Mêmes clés et même rôle, mouvement réduit.
+
+| Départ du geste | 1440 | 390 |
+|---|---|---|
+| « Der Zwilling » › « Schwachstellen suchen » | menu du bas, Échap, zoom et ouverture d'un lieu répondent ; trois marques, encore là après | menu du bas, Échap et lieu répondent ; trois marques, encore là après |
+| « Wie zerbrechlich ist die Woche? » | menu, Échap et lieu répondent ; marque « Ziel · Probe » sur la tour | menu, Échap et lieu répondent ; marque pas vérifiée |
+| « Störungen » › « Krise durchspielen » | menu, Échap et lieu répondent ; « Krise · nur Probe » | menu, Échap et lieu répondent ; « Krise · nur Probe » |
+
+- **Verdict du blocage : corrigé.** Les marques restent trop petites pour être lues : 6 à 7 px à 1440, 3 à 4 px à 390.
+- **Pas joué** : le zoom à deux doigts à 390 (aucun bouton « + » à cette largeur) ; le zoom après les deux derniers départs n'a été mesuré que comme clic accepté.
+
+### AU-6.3, suite · Avec le lot 5 de K6 (K11)
+**Version** : fusion d'essai locale de banc a4053eda10b et de c4/ville-propagation-1222 @ e4f9d462d04, pas poussée. Conflit dans `ville-propagation/stil.js` : version du lot 5 gardée, classe `.vp-karte` renommée `.vpr-karte`. Conflits dans les deux registres générés : version du banc gardée. **1440**.
+- Absence d'Arvid : après 1,6 s, « Kommt dazu: Schicht ohne Besetzung · 24 Std. gefährdet ». Toujours 5 Vorfälle et 96 Std. en tout. Chaque Schicht dit ses raisons (« Erst wenn alle gelöst sind, steht die Schicht ») et porte « Ersatz prüfen ».
+- Remplaçante inscrite (écrit en base) : après 6 s, « Erledigt: Schicht ohne Besetzung · noch offen: Unterkunft fehlt · Material fehlt · weiter 24 Std. gefährdet ».
+- **Trajet sans conducteur : absent des causes.** « Fahrgemeinschaft » est seulement « informiert » et nommée dans « Zu prüfen ».
+- **Nachweis 100 SI périmé : absent des causes**, avant, pendant et après.
+- **Pas joué** : « Ersatz prüfen » jusqu'au bout ; 390.
+
+## EN PAUSE · 22.12, ordre transmis par COORD2
+
+- **Dernière tête essayée** : h94 @50f7da4be46 ; branches @ecc2398a841 (PROFILE) et @f212e98e498 (INNEN-W1, essai non fini, la ville s'y fige encore). **0 « vu » sur 138.**
+- **Pas encore essayé** : c2/plan-einstellen-p3-1222 @0ae95acc12a ; cc5228fda54 (l'app se rechargeait pour Material et Teamleiter).
+- **À la reprise** : construire la nouvelle h94 (`pause-tete.sh.txt`), lot 0 (AU-2.1 en premier), les métiers, le lundi 05:40, les contre-épreuves, le film (FICHES-PRETES-1222.md). Puis les trois questions du Sakra, les noms des pièces dans Berichte, les écritures d'INNEN-W1.
+- Scripts d'essai : `captures-plan-1222/abnahme/pause-*.txt`. Banc : c2/plan-abnahme-1222 @add6f25c4cd.

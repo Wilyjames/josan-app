@@ -1,6 +1,6 @@
 # Preuves C2-PS-INNEN-W1 (audit du Chef, AU-4.2a, AU-4.2b, AU-4.2i, et le Sakra)
 
-- **Version** : `c2/planspiel-innen-w1-1222` @ f212e98e498 (contient h94 50f7da4be46 et le socle 6494241ec98).
+- **Version** : `c2/planspiel-innen-w1-1222` @ 2262c49912d (contient h94 50f7da4be46 et le socle 6494241ec98).
 - **Clés** : celles de la production de 08:16Z, plus `planspiel:innen_modell_1222` et `planspiel:innen_projekte_1218`.
 - **Rôle** : Geschäftsführung. **Largeurs** : 1440 (souris) et 390 (doigt).
 - **Données** : app montée du banc, semaine KW 52 inventée. Jamais la vraie base.
@@ -32,3 +32,6 @@
 - Planspiel et zwillingRegler sur bbc42b778a0, avant la dernière correction : 14 rouges en UTC, 15 à Berlin. 13 sont aussi sur h94 e501a72ff2c seule ; l'Autopilot à 390 venait de la fusion et est corrigé ; `innen-antraege-lesen-1220` rouge une fois à Berlin, vert ensuite.
 - Après la dernière correction (f212e98e498) : intérieurs et Autopilot 1463 sur 1463 en UTC et à Berlin ; la suite entière n'a pas été relancée.
 - Scènes et tous les lieux dans Chromium : verts. Vraie app : 52 sur 52, clé AUS comprise (sur c8fedf9ffd4, avant le seul déplacement du LN refusé vers « Korrektur »).
+
+## AU-2.9 : les questions d'avant
+Essayé à 1440 et 390 sur dix lieux (gares 1 à 5, LN-Management, Mitarbeiter, « Der Mitarbeiter », Sakra, une Baustelle) : « Was ist das? », « Was passiert hier? » et « Was wäre, wenn? » s'ouvrent depuis « Alle bisherigen Angaben ». Une Baustelle n'a jamais eu d'onglet « Was wäre, wenn? » : pas de bouton.
