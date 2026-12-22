@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
@@ -36,7 +37,7 @@ export function ohneReiterEmoji(text, pfad) {
   if (imp !== 1 || rufe.length !== h.reiter.length || rufe.some((e, i) => e !== h.reiter[i])) {
     throw new Error(`${pfad} : complément inconnu de css:v2_reiter_ohne_emoji_1222 (import ×${imp}, onglets ${JSON.stringify(rufe)})`);
   }
-  return t.replace(h.imp, "").replace(RUF, (_, e) => e);
+  return ohneLesejournal(t.replace(h.imp, "").replace(RUF, (_, e) => e), pfad);   // concept:v2_lesejournal_1222 : sa liste fermée à elle
 }
 /** Une LIGNE de diff (sans son « + ») : les compléments connus retirés (emoji de la liste de cet hôte seulement). */
 export function zeileOhneReiterEmoji(zeile, pfad) {
@@ -48,5 +49,5 @@ export function zeileOhneReiterEmoji(zeile, pfad) {
 export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   if (!h) return [];
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e])];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? LESEJOURNAL_APP.map((k) => [k, ""]) : [])];
 }
