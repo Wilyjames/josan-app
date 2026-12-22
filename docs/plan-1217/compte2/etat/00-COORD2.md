@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 07:50Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 07:57Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -142,6 +142,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 07:25Z 07:26Z — h90 : bancs en cours. VITESSE-SERVEUR P4 PRÊT 60cf984aa6 (autonomie_lesen 111→61 ms) mais migration 124000 en conflit : renumérotation 125000 demandée ; P5 eine_hand (125100) à venir ; netz_schutz_liste (125200) accepté.
 
 - 07:50Z 07:51Z — h90 EN PROD n°191 5f2a75edf2 (index-CCsHL0yy, 3 migrations prod, md5 AUS=AN, 8 clés AN). h91 montée (P4b, P7b, P9, P10, q12, q13, NICHT-GELESEN P5, T7, T5 mission 3), Planspiel 2326/2326, bancs en cours. PRÊT pour h92 : ROUGES p14-sql 6dd5efdf26 (124000, 124100, 124200), CSS P6c e01a8cefd0c, T5 mission 4 76ebdd2595 ; VITESSE-SERVEUR P4/P5 en attente de renumérotation 125000/125100. VITESSE : P0 sans gain → abandonné ; P1 hôte + coque accordé.
+
+- 07:57Z 07:56Z — h91 en bancs. PRÊT pour h92 : ROUGES p14-sql 6dd5efdf26, CSS P6c e01a8cefd0c, T5 m4 76ebdd2595, NICHT-GELESEN P6a fb55e87388 (keine Quelle), VITESSE-SERVEUR P5 21ee2cd1e8 (contient P4 ; migrations 125000, 125100). Coordination NICHT-GELESEN/ENTSCHEIDUNG-2 sur les 3 données.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
