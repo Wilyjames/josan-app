@@ -102,7 +102,7 @@ async function lauf(breite, an, rundgang = null) {
       return;
     }
     const auf = await page.evaluate((o) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(o)), ORT); punkt(`${wo} die Stadt öffnet ${ORT}`, auf, auf ? "" : await page.evaluate((o) => { const I = window.PL_APP && window.PL_APP.innen; return JSON.stringify({ motor: !!I, was: I ? I.was(o) : null, seite: !!window.PL_SEITE }); }, ORT)); if (!auf) { await bild("rot"); return; }
-    if (!an) { await page.waitForSelector(".pl-innen .pi-innen", { timeout: 30000 }); await ruhe(); punkt(`${wo} der Innenraum von gestern`, await page.evaluate(() => !document.querySelector(".el") && !document.querySelector("#ps-rueckweg-1222"))); await bild("aus"); return; }
+    if (!an) { await page.waitForSelector(".pl-innen .pi-innen", { timeout: 30000 }); await ruhe(); punkt(`${wo} der Innenraum von gestern`, await page.evaluate(() => ![...document.querySelectorAll(".el")].some((e) => !e.closest(".vu")) && !document.querySelector("#ps-rueckweg-1222"))); await bild("aus"); return; }
     await page.waitForSelector(".el-kopf h2", { timeout: 30000 }); await ruhe();
     punkt(`${wo} Einsatzleitung gezeichnet`, true, (await lage()).titel); await bild("app-haus");
     wacht = true;
@@ -127,7 +127,7 @@ async function lauf(breite, an, rundgang = null) {
 }
 
 await stellen(true); if (!NUR) await Promise.all(BREITEN.map((b) => lauf(b, true)));
-if (!process.argv.includes("--ohne-rundgang")) await lauf(1440, true, NUR ? RUNDGANG.filter(([, n]) => NUR.split(",").includes(n)) : RUNDGANG);
+if (!process.argv.includes("--ohne-rundgang")) for (const b of NUR ? BREITEN : [1440]) await lauf(b, true, NUR ? RUNDGANG.filter(([, n]) => NUR.split(",").includes(n)) : RUNDGANG);
 if (!NUR) { await stellen(false); await lauf(BREITEN[BREITEN.length - 1], false); }
 await browser.close(); server.close();
 console.log("ERGEBNIS " + JSON.stringify(punkte));
