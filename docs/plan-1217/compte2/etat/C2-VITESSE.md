@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 04:32Z UTC
+# État C2-VITESSE — 22.12.2026 04:38Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-04:32Z UTC — **en cours** : serveur, netz_automatik_heute (cause en PGlite). Rien livré depuis P4 ; analyse de la coque d'App envoyée à COORD2 (décision du Chef attendue).
+04:38Z UTC — **en cours : P6 serveur `perf:autopilot_heute_1221`** (netz_automatik_heute 329 → 174 ms au banc, même octet). Banc PGlite en cours.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -50,15 +50,19 @@
   - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
 ## 4. En ce moment
-- **Coque d'App** (fait, envoyé à COORD2 vers 04:30Z). Couverture JS jusqu'à la Lage : 1 531 modules (9,8 Mo de source sur 21,3) ne sont jamais appelés avant elle. La frontière compte 935 modules ; les 50 plus lourds font ≈ 3,4 Mo de source, soit ≈ 0,5 Mo gz au plus. Outils : `app.mjs --js-nutzung` et `scripts/c2-vitesse/js-nutzung.cjs` (branche p5 @ 6922558003).
-- **Serveur** : `gross.mjs` est corrigé pour h85. Avec hotfix:alt_weg_1217 AN, le moteur rejette les anciens Abläufe, donc les lignes du moteur prennent les pas de jumeau_katalog_1216. Banc : netz_automatik_heute 350 ms, zwilling_regler_lesen 104 ms, netz_eskalation_lesen 456 ms. **Non commis** : scripts/c2-vitesse/gross.mjs (branche c2/vitesse-p5-1221, worktree /home/user/josan-app).
+- **P6**, branche locale `c2/vitesse-p6-1221` (base h87 88d03b4bd2), worktree `/home/user/josan-app`, **NON COMMIS** :
+  - Migration `supabase/migrations/20261222120000_perf_autopilot_heute_1221.sql` et son inverse `supabase/rollback/…_inverse.sql`.
+    - Cause : `netz_autopilot_heute` appelle `netz_motor_stufe` dans un `cross join lateral (select … s)` que Postgres aplatit, si bien que l'appel est recopié 4 à 5 fois par ligne.
+    - Correctif : `offset 0` aux deux endroits, sous la clé (branche AN) ; AUS = le corps de 20261215121500 à l'octet.
+  - Test `src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js` en cours (UTC, journal `p6-utc.log` dans le scratchpad).
+  - Fiche `docs/schalter/perf-autopilot-heute-1221.md`, entrée ETAT-CIBLE, ligne NACH de vertretung-pglite, fichenIndex et schalterManifest régénérés.
+  - `gross.mjs` corrigé pour h85+ : les lignes du moteur prennent les pas de jumeau_katalog_1216.
+- Coque d'App : analyse envoyée à COORD2 vers 04:30Z ; décision du Chef attendue.
 
 ## 5. Prochaines étapes
-1. Mesurer, par couverture JS de Chromium (Profiler.takePreciseCoverage) à la Lage, la part du code de la coque d'App
-   jamais exécutée avant la Lage. Les classer par module, et voir lesquels sont importés seulement par ce qui ne sert pas au premier écran.
-2. Proposer à COORD2 le découpage le plus payant, sous une clé de build AUS : par exemple des « hôtes » repository chargés
-   par import() à la première lecture, ou sortir de la coque les modules d'écrans non montés. Mesure froid/cache 390/1280.
-3. Ensuite, côté serveur : netz_automatik_heute, puis zwilling_regler_lesen (même méthode que P1/P3).
+1. P6 : test vert en UTC et en Berlin, voisins (bancs netz_automatik / autopilot), générés --pruefen, commit, push, lot_fini, PRÊT, message.
+2. zwilling_regler_lesen (≈ 329 ms en prod, 104 ms au banc) : même méthode.
+3. Coque d'App : selon la décision du Chef.
 
 ## 6. Reste
 - P5, P6.
