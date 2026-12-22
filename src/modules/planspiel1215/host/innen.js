@@ -188,7 +188,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   if (x.dossiers && !x.dossiers.fehler) out.dossiers = x.dossiers;
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
-  if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) out.lnState = x.leitstand.lnState;   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
+  if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) { out.lnState = x.leitstand.lnState; if (istObj(x.leitstand.quellen) && Array.isArray(x.leitstand.quellen.diagnose)) out.diagnose = x.leitstand.quellen.diagnose; }   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
   const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
     projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
