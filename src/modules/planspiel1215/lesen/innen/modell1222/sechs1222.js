@@ -17,6 +17,9 @@ export const std = (n) => `${n.toLocaleString("de-DE")} Std.`;
 const teil = (id) => { const i = String(id).indexOf(":"); return i < 0 ? ["", String(id)] : [id.slice(0, i), id.slice(i + 1)]; };
 const wort = (art, n) => (ARTEN[art] || ["Eintrag", "Einträge"])[n === 1 ? 0 : 1];
 
+const DATUM = /(\d{2})\.(\d{2})\.(\d{4})/;
+/** Le nom avec sa date et ses heures, quand elles sont écrites sous le titre : deux Schichten d'un chantier ne se confondent pas. */
+export const nameVoll = (o) => { const n = o.titel || o.name; return o.unter && DATUM.test(o.unter) && !DATUM.test(n) ? `${n}, ${o.unter}` : n; };
 /** Les voisins dessinés, dans les deux sens (ce qu'il nomme, et ce qui le nomme), sans lui-même. */
 export function verbunden(o, je) {
   const l = new Map(); for (const id of liste(o.links)) if (id !== o.id && je.has(id)) l.set(id, je.get(id));
@@ -31,7 +34,7 @@ function woanders(o, je) {
 }
 
 function kurz(o) {
-  const g = liste(o.gesten)[0], s = [punkt(`${o.titel || o.name}: ${ZUSTAND_WORT[o.zustand]}`)];
+  const g = liste(o.gesten)[0], s = [punkt(`${nameVoll(o)}: ${ZUSTAND_WORT[o.zustand]}`)];
   if (o.grund) s.push(punkt(o.grund));
   if (o.verantwortlich || o.frist) s.push(punkt([o.verantwortlich && `Zuständig: ${o.verantwortlich}`, o.frist && `Frist: ${o.frist}`].filter(Boolean).join(", ")));
   if (hat(o.stunden)) s.push(`${std(o.stunden)} hängen daran.`);
@@ -40,7 +43,7 @@ function kurz(o) {
 }
 function wirkung(o, je) {
   const v = verbunden(o, je), m = new Map(); for (const x of v) { if (!m.has(x.art)) m.set(x.art, []); m.get(x.art).push(x); }
-  const gruppen = [...m].map(([art, l]) => ({ art, name: `${l.length} ${wort(art, l.length)}`, haelt: l.filter((x) => x.zustand === "blockiert").length, objekte: l.sort((a, b) => RANG[a.zustand] - RANG[b.zustand]).map((x) => ({ id: x.id, name: x.name, zustand: x.zustand })) }))
+  const gruppen = [...m].map(([art, l]) => ({ art, name: `${l.length} ${wort(art, l.length)}`, haelt: l.filter((x) => x.zustand === "blockiert").length, objekte: l.sort((a, b) => RANG[a.zustand] - RANG[b.zustand]).map((x) => ({ id: x.id, name: nameVoll(x), zustand: x.zustand })) }))
     .sort((a, b) => b.haelt - a.haelt || b.objekte.length - a.objekte.length);
   const S = v.filter((x) => x.art === "schicht"), h = S.filter((x) => hat(x.stunden));
   // les heures : les siennes si l'objet les dit ; sinon celles des Schichten dessinées qui y tiennent (chacune une fois)
@@ -48,7 +51,7 @@ function wirkung(o, je) {
   return { gruppen, stunden, ohneStunden: hat(o.stunden) ? 0 : S.length - h.length, woanders: woanders(o, je) };
 }
 const nachStunden = (o, je) => verbunden(o, je).sort((a, b) => (hat(b.stunden) ? b.stunden : -1) - (hat(a.stunden) ? a.stunden : -1) || RANG[a.zustand] - RANG[b.zustand])
-  .map((x) => ({ id: x.id, name: x.name, zustand: x.zustand, stunden: hat(x.stunden) ? x.stunden : null }));
+  .map((x) => ({ id: x.id, name: nameVoll(x), zustand: x.zustand, stunden: hat(x.stunden) ? x.stunden : null }));
 
 /** De la valeur à sa source : ① ce qui est affiché, ② la Schicht (ou l'objet), ③ le fait, ④ la preuve et l'endroit lu. */
 function warum(o, je, { ort, kw }) {
@@ -63,7 +66,7 @@ function warum(o, je, { ort, kw }) {
   return [
     { id: "zahl", name: "Angezeigt", texte: [punkt([ZUSTAND_WORT[o.zustand], hat(o.stunden) ? std(o.stunden) : null].filter(Boolean).join(", "))], objekte: [] },
     { id: "schicht", name: "Schicht", texte: zeigt.length ? (S.length > zeigt.length ? [`${zeigt.length} von ${S.length} Schichten, die mit Problem zuerst.`] : []) : [woanders(o, je).some((t) => /Schicht/.test(t)) ? "Die Schichten stehen in einem anderen Gebäude." : "In diesem Gebäude hängt keine Schicht daran."],
-      objekte: zeigt.filter((x) => x.id !== o.id).map((x) => ({ id: x.id, name: x.name, zustand: x.zustand })), selbst: zeigt.some((x) => x.id === o.id) ? o.name : null },
+      objekte: zeigt.filter((x) => x.id !== o.id).map((x) => ({ id: x.id, name: nameVoll(x), zustand: x.zustand })), selbst: zeigt.some((x) => x.id === o.id) ? nameVoll(o) : null },
     { id: "tatsache", name: "Tatsache", texte: o.grund || saetze.length ? [...(o.grund ? [punkt(o.grund)] : []), ...saetze] : [B.length ? "Alle gelesenen Voraussetzungen sind erfüllt." : `Voraussetzungen: ${NG}.`], objekte: [] },
     { id: "quelle", name: "Quelle", texte: [punkt(`Nachweis: ${beweis}`), ...(wo ? [`Gelesen in: ${wo}.`] : []), ...(ohne.length ? [`Ohne Stand: ${ohne.map((b) => b.titel || b.name).join(", ")}.`] : [])], objekte: [] },
   ];
@@ -90,7 +93,6 @@ function wenn(o, je, { kw, an }) {
   return wahl.length ? { wahl, grund: null, stattdessen: null } : { wahl, grund: `Dieser Eintrag lässt sich nicht durchspielen. ${KANN}.`, stattdessen };
 }
 
-const DATUM = /(\d{2})\.(\d{2})\.(\d{4})/;
 /** Son histoire : son propre chemin s'il en a un ; sinon ce qu'il dit de lui-même : prévu, fait, maintenant, délai, suite. */
 function verlauf(o) {
   if (liste(o.weg).length) return { schritte: o.weg.map((s) => ({ name: s.name, text: s.text, zustand: s.zustand })), eigen: true };
@@ -104,7 +106,7 @@ const GLIED = { projekt: 1, beleg: 5, rechnung: 7 };
 /** Les questions que l'assistant existant reconnaît (karteJosan1222.js), au périmètre de l'objet : son jour et son chantier d'abord. */
 export function josanZu(o, je = new Map()) {
   if (/lohn/i.test(o.id)) return [];
-  const m = DATUM.exec(o.frist || "") || DATUM.exec(o.name || ""), iso = m ? `${m[3]}-${m[2]}-${m[1]}` : (/\d{4}-\d{2}-\d{2}/.exec(o.id) || [])[0] || null;
+  const m = DATUM.exec(o.frist || "") || DATUM.exec(nameVoll(o)), iso = m ? `${m[3]}-${m[2]}-${m[1]}` : (/\d{4}-\d{2}-\d{2}/.exec(o.id) || [])[0] || null;
   const tag = o.art === "schicht" ? iso : (verbunden(o, je).some((x) => x.art === "schicht") || o.art === "person") && m ? iso : null, F = tag ? josanSchicht({ iso: tag }) : [];
   if (o.art === "schicht" || o.art === "baustelle") F.push("Welche Schichten haben ein Problem?");
   else if (/^anfrage:/.test(o.id)) F.push(...josanFragen({ art: "bedingung", key: "kraftstoff" }));

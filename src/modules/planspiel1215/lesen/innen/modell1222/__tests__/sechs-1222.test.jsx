@@ -51,7 +51,7 @@ describe.each(LISTE)("%s", (ort, M, je) => {
 describe("ce que disent les réponses", () => {
   it("une Schicht bloquée : le fait qui l'arrête, elle-même comme Schicht, ses personnes et son chantier à rejouer", () => {
     const [o, je] = finde("wochenplan", "schicht:2026-12-14:0-3"), A = sechsVon(o, je, OPT);
-    expect(A.warum[1].selbst).toBe(o.name); expect(A.warum[2].texte).toEqual(["Doppelt eingeteilt: Bert Beispiel, gleichzeitig auf Weiche West.", "Noch offen: Bestätigt: 1 von 2 · Material: Warnleuchte (nicht geliefert)."]); expect(A.kurz.join(" ")).toContain("17 Std. hängen daran.");
+    expect(A.warum[1].selbst).toBe("Gleis Nord, 17.12.2026, 07:00–15:30"); expect(o.stunden).toBeGreaterThan(0); expect(A.warum[2].texte).toEqual(["Doppelt eingeteilt: Bert Beispiel, gleichzeitig auf Weiche West.", "Noch offen: Bestätigt: 1 von 2 · Material: Warnleuchte (nicht geliefert)."]); expect(A.kurz.join(" ")).toContain(`${o.stunden} Std. hängen daran.`);
     expect(A.wenn.wahl.map((w) => w.wunsch.frage)).toEqual(["person", "baustelle"]); expect(A.wenn.wahl[0].wunsch.ref).toBeNull(); expect(A.wenn.wahl[1].text).toBe("Gleis Nord fällt weg"); expect(A.josan[0]).toBe("Wer arbeitet am 17.12.2026?");
   });
   it("une Rechnung ne se rejoue pas : pourquoi, et le geste possible ; la preuve absente reste « nicht gelesen »", () => {
