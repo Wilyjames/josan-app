@@ -18,8 +18,10 @@ import { v2PlanVersandLaden } from "../../../../../lib/v2Zufuhr.js";
 import { wKey } from "../../../../bestaetigung/logic.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
 import { ZeitAnsicht, schnittModell } from "../V2ZeitBand.jsx";
-import { ZEIT_LISTE_VERSAND_SCHALTER as K, listeVersandAn, versandEintraege, versandWochen, echtSchnitt } from "../listeVersand1221.js";
+import { ZEIT_LISTE_VERSAND_SCHALTER as K, listeVersandAn, versandEintraege, versandWochen, echtSchnitt as echtSchnittRoh } from "../listeVersand1221.js";
 
+import * as A13 from "../../../zeit/audit13.js";
+const echtSchnitt = (e, b, j) => echtSchnittRoh(e, b, j, A13);
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 
