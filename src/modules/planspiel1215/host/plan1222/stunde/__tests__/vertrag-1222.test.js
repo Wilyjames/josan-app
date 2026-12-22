@@ -30,6 +30,11 @@ describe("le contrôleur", () => {
     const f = V.standPruefen(s).join("\n");
     expect(f).toContain("Ist ohne Quelle"); expect(f).toContain("Soll ohne Herkunft"); expect(f).toContain("Summe Projekte");
   });
+  it("une heure ne renaît pas en route : « Nachgewiesen » plus grand que « Durchgeführt » est refusé", () => {
+    const s = probeStand(), m = s.glieder[4].messung; Object.assign(m, V.messung({ ...m, ist: 82.5, istQuelle: "LN", istZeit: "2026-12-22T10:00:00Z", geschaetzt: false })); delete m.nichtGelesen;
+    Object.assign(s.glieder[3].messung, { ist: 75, geschaetzt: false }); s.glieder[3].offenStunden = 0;
+    expect(V.standPruefen(s).join("\n")).toMatch(/ist mehr als „Durchgeführt“ 75 Std\./);
+  });
   it("messung : pas lu = null + source, jamais 0 ; hors heures : écart dans l'unité propre", () => {
     expect(V.messung({ soll: 5, sollHerkunft: V.herkunft("start"), nichtGelesen: "X" })).toMatchObject({ ist: null, abstandStunden: null, nichtGelesen: "X" });
     expect(V.messung({ soll: 0, sollHerkunft: V.herkunft("start"), ist: 2, einheit: "Fälle", wenigerIstBesser: true })).toMatchObject({ abstandStunden: null, abstand: 2 });

@@ -13,7 +13,7 @@
 //  par source, sur une signature (identité d'objet ou texte).
 // ============================================================
 let STAND = 0;
-const LETZTE = new Map();
+const LETZTE = new Map(); const HOERER = new Set();
 
 /** Le stand courant : il ne fait que croître. */
 export function einsatzWeltStand() { return STAND; }
@@ -26,5 +26,9 @@ export function einsatzWeltGeaendert(quelle, signatur) {
     LETZTE.set(quelle, signatur);
   }
   STAND += 1;
+  for (const f of [...HOERER]) { try { f(STAND); } catch { /* un écouteur en erreur ne bloque aucun setter */ } }
   return STAND;
 }
+/** PLAN 1222 — être prévenu quand un de ces réglages change (la porte de confirmation arrive après le plan) ; rend la fonction d'arrêt.
+ *  Appelé PENDANT le setter : l'écouteur remet son travail à plus tard (microtâche). */
+export function einsatzWeltAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }

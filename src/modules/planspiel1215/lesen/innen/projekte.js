@@ -13,7 +13,7 @@
 //  Un projet est dans la KW si son zeitraum la recoupe, ou s'il a une Schicht dans la KW.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, ueberlapptKw, standKw } from "./kw.js";
@@ -47,6 +47,7 @@ export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, 
   void namen; void profil;   // aucun nom de personne ici
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -93,7 +94,7 @@ export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, 
     const offen = liste(NT).filter((n) => txt(n.projektId) === txt(p.id) && NT_OFFEN.includes(txt(n.status))).length;
     objekte.push({ id, art: "projekt", titel: txt(p.titel) || "Projekt", zustand: p.archiviert ? "archiviert" : "aktiv", zustandText: p.archiviert ? "archiviert" : "aktiv",
       stand: NICHT_GELESEN,
-      werte: { kunde: txt(p.kunde) || NICHT_GELESEN, pnr: txt(p.pnr) || NICHT_GELESEN, von: isoTag(z.von) || NICHT_GELESEN, bis: isoTag(z.bis) || NICHT_GELESEN,
+      werte: { kunde: leer(txt(p.kunde), p, "kunde"), pnr: leer(txt(p.pnr), p, "pnr"), von: leer(isoTag(z.von), z, "von"), bis: leer(isoTag(z.bis), z, "bis"),
         schichtenInKw: woche ? schichten : NICHT_GELESEN, nachtraegeOffen: NT ? offen : NICHT_GELESEN }, innen: null });
     for (const e of treffer) {
       for (const bi of e.kaesten) links.push({ von: id, nach: `kasten:${bi}`, art: "schicht_in_kw" });
@@ -108,8 +109,8 @@ export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, 
     if (!(NT_OFFEN.includes(st) || inKw(geaendert, g))) continue;
     if (txt(n.projektId) && P && !sichtbar.has(txt(n.projektId)) && !NT_OFFEN.includes(st)) continue;
     const id = `nachtrag:${txt(n.id)}`;
-    objekte.push({ id, art: "nachtrag", titel: NACHTRAG_TYP_TEXT[txt(n.typ)] || "Nachtrag", zustand: st || NICHT_GELESEN, zustandText: NT_TEXT[st] || st || NICHT_GELESEN,
-      stand: txt(n.updatedAt || n.createdAt) || NICHT_GELESEN, werte: { nr: txt(n.nr) || NICHT_GELESEN }, innen: null });
+    objekte.push({ id, art: "nachtrag", titel: NACHTRAG_TYP_TEXT[txt(n.typ)] || "Nachtrag", zustand: st || NICHT_GELESEN, zustandText: NT_TEXT[st] || st || leer("", n, "status"),
+      stand: txt(n.updatedAt || n.createdAt) || NICHT_GELESEN, werte: { nr: leer(txt(n.nr), n, "nr") }, innen: null });
     if (txt(n.projektId)) links.push({ von: id, nach: `projekt:${txt(n.projektId)}`, art: "zu_projekt" });
     if (st === "erfasst" || st === "pruefung") ab.beantragen.push(id);
     if (st === "eingereicht") ab.entscheiden.push(id);

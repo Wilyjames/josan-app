@@ -8,6 +8,7 @@ import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
 import { messungJetzt } from "./tagebuch.js";
+import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
 
 export { handAn, handFensterMelden } from "./fenster.js";
 export { ART, STAND, WERTE, PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
@@ -22,7 +23,7 @@ const gleichText = (a, b) => txt(a) === txt(b);
 export const abweichung = (alt, neu) => Object.keys(alt || {}).filter((k) => !gleichText(alt[k], (neu || {})[k]));
 const fehlerText = (e) => (e && (e.name === "HandNein" || e.name === "BefehlFehler" || e.message) ? txt(e.message) : "") || "Das hat nicht geklappt.";
 
-async function lesenSicher(h, w, p) { try { return (await h.lesen(w, p)) || null; } catch (e) { console.warn("[hand] Lesen", h.art, e && e.message); return null; } }
+async function lesenSicher(h, w, p) { try { const l = (await h.lesen(w, p)) || null; return p.accord ? await lageErgaenzen(h.art, w, p, l) : l; } catch (e) { console.warn("[hand] Lesen", h.art, e && e.message); return null; } }
 
 function urteilen(h, w, lage, p) {
   const u = h.pruefen(w, lage, p);
@@ -50,9 +51,9 @@ async function pasBauen(aktion, i, p0) {
   const lage = await lesenSicher(h, w, p);
   satzSetzen(lage); pas.lage = lage;
   if (!lage) return setzen(STAND.nichtGelesen, "Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert.");
-  if (a.basis) { const x = abweichung(a.basis, lage); if (x.length) { pas.geaendert = x; return setzen(STAND.veraltet, "Der Stand hat sich seit der Probe geändert."); } } else pas.basisFehlt = true;
+  if (a.basis) { const x = abweichung(a.basis, lage); if (x.length && p0.accord) { pas.aenderungen = aenderungenVon(a.art, Object.fromEntries(Object.keys(a.basis).map((k) => [k, a.basis[k]])), lage); pas.accord = accordVon(pas.aenderungen); } else if (x.length) { pas.geaendert = x; return setzen(STAND.veraltet, "Der Stand hat sich seit der Probe geändert."); } } else pas.basisFehlt = true;
   const u = urteilen(h, w, lage, p);
-  return setzen(u.stand, u.grund);
+  return setzen(p0.accord && u.stand === STAND.veraltet ? STAND.gesperrt : u.stand, u.grund);   // AN : ce pas vise quelqu'un d'autre ; les autres pas gardent leur accord
 }
 
 const zaehlen = (plan) => {
@@ -63,8 +64,8 @@ const zaehlen = (plan) => {
 };
 
 /** Lit seulement. `simuliertAm` : l'heure de la probe (absente : geste direct, rien à comparer). */
-export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", erwartetStunden = null, porten = echtePorten() } = {}) {
-  const liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
+export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", erwartetStunden = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
+  const porten = accord ? { ...p1, accord: true } : p1, liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
   const schritte = await Promise.all(liste.map((a, i) => pasBauen(a, i, { ...porten, davor: liste.slice(0, i) })));
   const plan = { id: kennung("plan"), titel: txt(titel), erwartetStunden, simuliertAm, gelesenAm: porten.jetzt().toISOString(), schritte };
   plan.basisFehlt = !!simuliertAm && schritte.some((s) => s.basisFehlt && s.stand === STAND.bereit);
@@ -86,16 +87,36 @@ function ergebnisVon(plan, schritte) {
 }
 
 /**
+ * AN (§14.3) : tout est relu, droits compris. Rien n'a changé (ou un simple libellé) → null, on exécute. Sinon un NOUVEAU plan, à montrer :
+ * les pas touchés portent leurs écarts et attendent un nouveau Ja ; les autres gardent le leur. Rien n'est parti.
+ */
+async function neuVorlegen(plan, dran, porten) {
+  const frisch = await Promise.all(dran.map((s, i) => pasBauen({ ...s.aktion, basis: undefined }, i, { ...porten, davor: dran.slice(0, i).map((x) => x.aktion) })));
+  let anders = false; const neu = new Map();
+  dran.forEach((s, i) => {
+    const f = frisch[i], ae = aenderungenVon(s.art, s.lage, f.lage), accord = accordVon(ae), weg = f.stand !== STAND.bereit;
+    if (weg || accord === "neu") anders = true;
+    neu.set(s.id, { ...f, id: s.id, ruf: s.ruf, aktion: s.aktion, aenderungen: ae, accord: weg ? "neu" : accord });
+  });
+  if (!anders) { for (const s of dran) { const f = neu.get(s.id); if (f.aenderungen.length) Object.assign(s, { lage: f.lage, satz: f.satz, aenderungen: f.aenderungen, accord: "gilt" }); } return null; }
+  return zaehlen({ ...plan, id: kennung("plan"), runde: (plan.runde || 0) + 1, gelesenAm: porten.jetzt().toISOString(), schritte: plan.schritte.map((s) => neu.get(s.id) || s) });
+}
+
+/**
  * Exécute les pas « bereit », dans l'ordre. Rien ne part sans { ja: true }. `ohne` : ids laissés de côté par la personne.
  * L'état de TOUS les pas est relu d'abord : un seul a changé → rien ne part. Un pas refusé arrête la suite (« nicht begonnen »).
+ * AN : `zugestimmt` = les pas changés qui ont reçu un nouveau Ja ; `neuerPlan` dans le résultat = à montrer, rien n'est parti.
  */
-export async function handAusfuehren(plan, { ja = false, ohne = [], onSchritt = null, porten = echtePorten() } = {}) {
+export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zugestimmt = [], onSchritt = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
+  const porten = accord ? { ...p1, accord: true } : p1, geht = accord ? wasGeht(plan.schritte, { ohne: ohne0, zugestimmt }) : null;
+  const ohne = geht ? (plan.schritte || []).filter((s) => s.stand === STAND.bereit && !geht.ids.has(s.id)).map((s) => s.id) : ohne0;
   const weg = new Set(ohne), aus = (plan.schritte || []).map((s) => ({ ...s, ergebnis: null }));
   const dran = aus.filter((s) => s.stand === STAND.bereit && !weg.has(s.id));
-  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = "Von dir weggelassen."; }
+  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf « ${geht.wartet.get(s.id)} ».` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
   if (ja !== true || !dran.length || aus.some((s) => s.stand === STAND.veraltet)) return ergebnisVon(plan, aus);
   if (VERBRAUCHT.has(plan.id)) return ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Diese Liste wurde schon ausgeführt." } : s)));
   VERBRAUCHT.add(plan.id);
+  if (accord) { const neuerPlan = await neuVorlegen(plan, dran, porten); if (neuerPlan) return { ...ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Nicht begonnen: der Stand hat sich geändert." } : s))), neuerPlan }; }
   const erwartet = new Map(), hilfe = (s) => mitHilfe(porten, s.ruf), melden = (s) => { if (onSchritt) onSchritt({ ...s }); };
   const frisch = await Promise.all(dran.map((s) => lesenSicher(handgriff(s.art), s.aktion.werte, hilfe(s))));
   let anders = false;
@@ -109,7 +130,8 @@ export async function handAusfuehren(plan, { ja = false, ohne = [], onSchritt = 
     s.stand = STAND.laeuft; s.grund = ""; melden(s);
     try {
       const lage = await lesenSicher(h, w, p);
-      if (!lage || abweichung(erwartet.get(s.id), lage).length) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
+      if (accord && lage && abweichung(erwartet.get(s.id), lage).length) { s.aenderungen = aenderungenVon(s.art, erwartet.get(s.id), lage); s.accord = accordVon(s.aenderungen); }
+      if (!lage || (abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
       const u = urteilen(h, w, lage, p);
       if (u.stand !== STAND.bereit) throw Object.assign(new HandNein(u.grund), { stand: u.stand });
       const r = (await h.tun(w, lage, p)) || {};

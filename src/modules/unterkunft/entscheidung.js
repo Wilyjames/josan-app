@@ -63,6 +63,7 @@ import { DROLE_LABEL } from "../../lib/roles.js";
 // Kraftstoff en approuve les paramètres (clause 224 ④). Une seconde copie ici
 // divergerait le jour où le rôle change un chiffre.
 import { betragVorschlag, rund2 } from "../kraftstoff/logic.js";
+import { naechteVollAn, MAX_TAGE_GESTERN, MAX_TAGE_LISTE, ZEITRAUM_ZU_LANG } from "../../lib/naechteVoll1222.js";
 
 /** Les trois qualités de source, et rien d'autre. */
 export const QUELLE_STUFEN = Object.freeze(["berechnet", "geschaetzt", "unbekannt"]);
@@ -1151,18 +1152,28 @@ export function kandidatFehler(k) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(clean(e.bis).slice(0, 10)))
     return "Ende (bis) ist Pflicht, Format JJJJ-MM-TT.";
   if (clean(e.bis).slice(0, 10) < clean(e.von).slice(0, 10)) return "Ende liegt vor dem Beginn.";
+  if (naechteVollAn() && tageAnzahl(e.von, e.bis) > MAX_TAGE_LISTE) return ZEITRAUM_ZU_LANG;
   return null;
 }
 
-/** Les jours ISO d'une période, bornes comprises (au plus 62 jours : un
- *  candidat n'est pas un contrat à l'année). */
+/** Les jours ISO d'une période, bornes comprises (au plus 62 jours ; dix ans avec
+ *  fix:naechte_voll_1222). Pour COMPTER, `tageAnzahl` : il n'a pas de borne. */
 export function tageZwischen(von, bis) {
   const out = [];
   const a = revDate(clean(von).slice(0, 10) + "T12:00:00");
   const b = revDate(clean(bis).slice(0, 10) + "T12:00:00");
   if (!a || !b || b < a) return out;
-  for (const d = new Date(a); d <= b && out.length < 62; d.setDate(d.getDate() + 1)) out.push(isoDay(d));
+  const max = naechteVollAn() ? MAX_TAGE_LISTE : MAX_TAGE_GESTERN; for (const d = new Date(a); d <= b && out.length < max; d.setDate(d.getDate() + 1)) out.push(isoDay(d));
   return out;
+}
+
+/** Le NOMBRE de jours d'une période, bornes comprises. AN : tous, sans liste ni
+ *  borne ; AUS : la longueur de la liste d'hier. */
+export function tageAnzahl(von, bis) {
+  if (!naechteVollAn()) return tageZwischen(von, bis).length;
+  const a = revDate(clean(von).slice(0, 10) + "T12:00:00");
+  const b = revDate(clean(bis).slice(0, 10) + "T12:00:00");
+  return !a || !b || b < a ? 0 : Math.round((b - a) / 86400000) + 1;
 }
 
 /** LE PAS D'UN DOSSIER, AVEC LE DEFAUT DE LA PORTE — UNE SEULE AUTORITE.

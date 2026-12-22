@@ -17,7 +17,7 @@ import { tagVon } from "../kern/zeit.js"; import { lauf } from "./echt.js"; impo
 
 const SPALTEN = "dossier_id,profil,gelesen_am,uebernommen_am,ausgefuehrt_am,ergebnis_geprueft_am,version";
 /** La porte de la base, chargée à la demande (aucun import statique du client dans la V2). */
-function torLaden() {
+export function torLaden() {
   if (markenTorDa()) return Promise.resolve(true);
   return Promise.resolve(appSupabase()).then((supabase) => { if (!supabase) return false;   // A61 : le client par la porte (kern/appTor.js), plus d'import de supabase.js
     markenTorSetzen({

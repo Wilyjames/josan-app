@@ -37,6 +37,9 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   Frist, motif de blocage nommé), son retard en heures à son Glied ou sa Bedingung, la comparaison au modèle, les 10 Ketten et les
   liens startet / meldet / ergänzt. Où : en tête de l'onglet « Läuft » (l'existant reste dessous), dans l'intérieur
   d'un Ablauf, et sur les pastilles de la ville (couleur et motif ; un clic ouvre le Vorgang). Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
+  Les 700 Abläufe d'aujourd'hui (705 avec `fix:planspiel_katalog_d1_1222` ; `lesen/ablaeufeKatalog1217.gen.json`) par Bereich, avec recherche ; les 53 restent comme Vorlagen.
+  « Was daraus folgt » : un dossier par incident (`v2/propagation`, le calcul de l'app, rien de recalculé ici), les profils touchés, les
+  heures de chaque Schicht une seule fois, et les traits sur la carte vers chaque bâtiment touché. `app.folgen` (réel ou simulé), s'il est posé, passe avant.
 
 ## Empfehlung
 
@@ -56,11 +59,18 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 
 Branché par `host/pied1221/motorOrt.js` (registre `host/innenPied1221.js`, qui accepte désormais plusieurs pieds pour un lieu).
 - « Regler » (la tour) : canal d'alarme (Arbeitsunfall, Sicherheitsrisiko ; Geschäftsführung seule), dernier et prochain passage, Einspruch,
-  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements.
+  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements ; les neuf moteurs (nom simple, état lu, bouton vers leur
+  lieu actuel) ; l'Autopilot : fait, pourquoi, résultat, semaine par semaine, ce qu'il pourrait faire de plus (proposition ; Geld et Lohn jamais).
 - Sinne, Vorausschau, Vorschläge, Probe, Hände, Stimme, Gedächtnis : ce que l'organe fait maintenant, ses assistants, ses briques.
 - « Störungen » : canal d'alarme, perturbations et anticipation sur les 7 gares et les 8 conditions. Chaque gare et condition : les siennes.
+  « Ruhig » seulement si la file ET l'écran du lieu ont été lus en entier ; sinon ce qui manque est nommé.
 
 L'alarme (Geschäftsführung) apparaît aussi au-dessus de la ville dès l'ouverture (`motor/kopf.js`, appelé par le pied, `stadtOffen`) ; sans alarme, rien.
+Elle reste visible en Vollbild (elle entre dans la ville, qui lui laisse sa hauteur) et quand un intérieur est ouvert ; elle ne couvre rien.
+Les neuf moteurs de la tour disent chacun un nombre ou la raison de son absence. « Vom Ziel her », « Geht das überhaupt? », « Der beste Plan » et
+« Was hält die Woche aus? » sont calculés à l'ouverture de la tour (`motor/werte.js`), avec les modèles existants de la ville, sur une copie du
+Wochenplan déjà chargé : aucune requête, aucune écriture, aucun nom, aucun montant ; clé du moteur éteinte = rien n'est calculé.
+Les pièces du Zwilling : `motor/zimmer.js` (vrais objets ou raison exacte), lues par `zwillingZimmerLesen`.
 
 Lectures existantes seulement (`netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen`,
 `zwilling_fakten_lesen`, Verlauf) ; aucune écriture, aucune migration. Non lu = « nicht gelesen ». Le prochain passage est estimé (Takt 15 Min.).
@@ -102,10 +112,13 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   liens startet / meldet / ergänzt. Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
 - `profile/` (C2-PLAN-PROFILE) : DANS les panneaux de la ville d'aujourd'hui (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*), rien n'y est retiré :
   un Regelkreis dessiné pour chacun des 15 profils (Soll, Abweichung, Maßnahme, Ist, Störung ; ce qu'il attend des autres ; trois mesures au plus,
-  « Übernehmen » par `hand/`), ouvert sur « Mein Platz » du profil connecté à la première ouverture ; la ville garde les mots Regelkreis, Soll et Engpass ; les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
+  « Übernehmen » par `hand/`), montré en court (Soll, Ist, ce qui bloque) sur l'étiquette du bâtiment de la personne : à l'arrivée la ville est entière, aucun panneau ouvert ;
+  un profil n'est jamais « im Ziel » si un écran de son domaine montre un cas, ou n'a pas été lu (`schirme.js`, lectures déjà faites par la ville) ; la ville garde les mots Regelkreis, Soll et Engpass ; les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+  « Im Planspiel zeigen » sous la bande Zwilling de chaque écran (`etape5/ZwillingModulBand.jsx`, `PlanspielTor.jsx`) ouvre le bâtiment de ce module ;
+  une relecture ne referme plus la fiche ouverte (`neuMalen.js`). AUS : ni lien, ni changement.
 - `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
   rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et

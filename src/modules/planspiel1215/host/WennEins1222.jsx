@@ -15,7 +15,9 @@ import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHintergrund.js";
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
-import { stadtMarkenEins } from "./wennEins1222.js";
+import { stadtMarkenEins } from "./wennEins1222.js"; import AuftragNachweis from "./plan1222/projekt/AuftragNachweis.jsx";   // C2-KONZEPT-RECHTE P3 (planspiel:wenn_neues_projekt_1222 ; AUS : null)
+import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (clé AUS : rien n'est dessiné ni chargé)
+import { orteWenn } from "./einstellen/einfach1222/orte.js";
 import { stundenText } from "../../v2/kern/zeit.js";
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
@@ -25,15 +27,15 @@ const CSS = `
 .we{display:grid;gap:.875rem;min-width:0;color:var(--tinte)}
 .we p{margin:0;font-size:var(--fs-md,.8125rem);line-height:1.5;color:var(--tx-body,inherit);overflow-wrap:anywhere}
 .we h3,.we h4{margin:0;line-height:1.3;font-weight:750;color:var(--tinte)}
-.we h3{font-size:1.0625rem}.we h4{font-size:.9375rem}
+.we h3{font-size:var(--fs-lg,1.0625rem)}.we h4{font-size:var(--fs-md,.9375rem)}
 .we button{font:inherit;color:inherit;cursor:pointer;text-align:left}
 .we button:focus-visible,.we input:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .we.we .we-fragen{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.75rem,1fr));gap:.5rem}
 .we.we .we-frage{position:relative;display:grid;align-content:start;gap:.125rem;min-height:4rem;padding:.625rem .75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche)}
-.we.we .we-frage b{font-size:.875rem;line-height:1.25;padding-right:1.25rem}.we.we .we-frage span{font-size:.75rem;line-height:1.35;color:var(--tx-muted)}
+.we.we .we-frage b{font-size:var(--fs-md,.875rem);line-height:1.25;padding-right:1.25rem}.we.we .we-frage span{font-size:var(--fs-xs,.75rem);line-height:1.35;color:var(--tx-muted)}
 .we.we .we-frage:hover{border-color:var(--akzent)}
 .we.we .we-frage[aria-pressed="true"]{border-color:var(--akzent);background:var(--akzent-weich)}
-.we.we .we-frage i{position:absolute;top:.5rem;right:.5rem;min-width:1.25rem;height:1.25rem;padding:0 .25rem;border-radius:999rem;background:var(--tinte);color:var(--flaeche);font-style:normal;font-size:.75rem;font-weight:700;line-height:1.25rem;text-align:center}
+.we.we .we-frage i{position:absolute;top:.5rem;right:.5rem;min-width:1.25rem;height:1.25rem;padding:0 .25rem;border-radius:999rem;background:var(--tinte);color:var(--flaeche);font-style:normal;font-size:var(--fs-xs,.75rem);font-weight:700;line-height:1.25rem;text-align:center}
 .we.we .we-wahl{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
 .we.we .we-suche{width:100%;min-height:2.75rem;box-sizing:border-box;padding:.5rem .75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font:inherit}
 .we.we .we-liste{display:grid;gap:.25rem;max-height:17rem;overflow-y:auto}
@@ -42,35 +44,35 @@ const CSS = `
 .we.we .we-z::before{content:"";flex:none;width:1.125rem;height:1.125rem;border:.125rem solid var(--tx-muted);border-radius:.3125rem;box-sizing:border-box}
 .we.we .we-z[aria-pressed="true"]{background:var(--flaeche);border-color:var(--akzent)}
 .we.we .we-z[aria-pressed="true"]::before{background:var(--akzent);border-color:var(--akzent)}
-.we.we .we-z span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.875rem}.we.we .we-z em{flex:none;font-style:normal;font-size:.75rem;color:var(--tx-muted)}
+.we.we .we-z span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-md,.875rem)}.we.we .we-z em{flex:none;font-style:normal;font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}
 .we.we .we-gruppe{display:grid;gap:.375rem}.we.we .we-reihe{display:flex;flex-wrap:wrap;gap:.375rem}
-.we.we .we-k{min-height:2.75rem;padding:.375rem .75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);font-size:.8125rem}
+.we.we .we-k{min-height:2.75rem;padding:.375rem .75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);font-size:var(--fs-sm,.8125rem)}
 .we.we .we-k[aria-pressed="true"]{border-color:var(--akzent);background:var(--akzent-weich);font-weight:700}
 .we.we .we-k:disabled{opacity:.5;cursor:default}
-.we.we .we-posten{display:flex;align-items:center;gap:.5rem;font-size:.875rem}.we.we .we-posten span{flex:1}.we.we .we-posten b{min-width:1.5rem;text-align:center;font-variant-numeric:tabular-nums}
+.we.we .we-posten{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-md,.875rem)}.we.we .we-posten span{flex:1}.we.we .we-posten b{min-width:1.5rem;text-align:center;font-variant-numeric:tabular-nums}
 .we.we .we-posten .we-k{min-width:2.75rem;text-align:center;font-weight:700}
 .we.we .we-haupt{min-height:2.75rem;padding:.5rem 1rem;border:0;border-radius:.625rem;background:var(--tinte);color:var(--flaeche);font-weight:700;justify-self:start}
 .we.we .we-haupt{color:var(--flaeche)}.we.we .we-haupt:disabled{opacity:.45;cursor:default}
 .we.we .we-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
-.we.we .we-leise{min-height:2.75rem;padding:0 .25rem;border:0;background:transparent;font-size:.8125rem;text-decoration:underline;text-underline-offset:.1875rem}
+.we.we .we-leise{min-height:2.75rem;padding:0 .25rem;border:0;background:transparent;font-size:var(--fs-sm,.8125rem);text-decoration:underline;text-underline-offset:.1875rem}
 .we.we .we-ev{display:grid;gap:.375rem;margin:0;padding:0;list-style:none}
-.we.we .we-ev li{display:flex;align-items:center;gap:.5rem;padding-left:.75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);font-size:.875rem;line-height:1.35}
+.we.we .we-ev li{display:flex;align-items:center;gap:.5rem;padding-left:.75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);font-size:var(--fs-md,.875rem);line-height:1.35}
 .we.we .we-ev li span{flex:1;min-width:0;padding:.375rem 0;overflow-wrap:anywhere}
-.we.we .we-ev button{flex:none;width:2.75rem;height:2.75rem;border:0;background:transparent;font-size:1.125rem;text-align:center;color:var(--tx-muted)}
+.we.we .we-ev button{flex:none;width:2.75rem;height:2.75rem;border:0;background:transparent;font-size:var(--fs-xl,1.125rem);text-align:center;color:var(--tx-muted)}
 .we.we .we-summe{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
-.we.we .we-summe div{display:grid;gap:.125rem}.we.we .we-summe small{font-size:.75rem;color:var(--tx-muted)}
-.we.we .we-summe b{font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}.we.we .we-summe>i{font-style:normal;color:var(--tx-muted)}
+.we.we .we-summe div{display:grid;gap:.125rem}.we.we .we-summe small{font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}
+.we.we .we-summe b{font-size:var(--fs-xl,1.25rem);line-height:1.2;font-variant-numeric:tabular-nums}.we.we .we-summe>i{font-style:normal;color:var(--tx-muted)}
 .we.we .we-summe [data-schlechter] b{color:var(--st-gefahr)}.we.we .we-summe [data-besser] b{color:var(--st-ok)}
 .we.we .we-erg{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .we.we .we-erg>li{display:grid;gap:.25rem;padding:.75rem 0;border-top:1px solid var(--linie)}
-.we.we .we-erg>li>b{font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
-.we.we .we-stand{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;font-size:.8125rem}
+.we.we .we-erg>li>b{font-size:var(--fs-md,.875rem);line-height:1.35;overflow-wrap:anywhere}
+.we.we .we-stand{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;font-size:var(--fs-sm,.8125rem)}
 .we.we .we-pille{padding:.125rem .5rem;border-radius:999rem;font-weight:700;background:var(--flaeche-hoch);color:var(--tx-body,inherit)}
 .we.we .we-pille[data-z="bereit"]{background:var(--st-ok-fl);color:var(--st-ok)}
 .we.we .we-pille[data-z="zu_bestaetigen"]{background:var(--st-warn-fl);color:var(--st-warn)}
 .we.we .we-pille[data-z="nicht_moeglich"]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .we.we .we-stand s{text-decoration:none;color:var(--tx-muted)}
-.we.we .we-grund{font-size:.75rem;color:var(--tx-muted)}
+.we.we .we-grund{font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}
 `;
 
 function Wahl({ b, frage, ereignisse, schalten }) {
@@ -111,7 +113,7 @@ function Auftrag({ b, schalten, mehr = false }) {
         {v.funktionen.map((f) => <div key={f.id} className="we-posten"><span>{f.name}</span><button type="button" className="we-k" aria-label={`${f.name}: einer weniger`} disabled={!n[f.id]} onClick={() => setze(f.id, -1)}>−</button><b>{n[f.id] || 0}</b><button type="button" className="we-k" aria-label={`${f.name}: einer mehr`} onClick={() => setze(f.id, 1)}>+</button></div>)}</div>
       {fahrzeugGelesen ? <button type="button" className="we-z" aria-pressed={fz} onClick={() => setFz(!fz)}><span>Das Team braucht ein Fahrzeug</span></button> : <p>{`${v.fahrzeugZu} Der Auftrag wird ohne Fahrzeug gerechnet.`}</p>}
       {zuSpaet ? <p>Diese Uhrzeit ist an dem Tag schon vorbei.</p> : null}
-      <button type="button" className="we-haupt" disabled={!a || !posten.length || zuSpaet} onClick={fertig}>Auftrag dazunehmen</button>
+      <button type="button" className="we-haupt" disabled={!a || !posten.length || zuSpaet} title={!a ? "Wähle zuerst einen Tag." : !posten.length ? "Trage mindestens einen Posten ein." : zuSpaet ? "Diese Uhrzeit ist an dem Tag schon vorbei." : ""} onClick={fertig}>Auftrag dazunehmen</button>
     </>
   );
 }
@@ -218,7 +220,9 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
       {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {r && aktuell ? <AuftragNachweis b={b} E={E} r={r} merk={merk} rechnen={rechnen} /> : null}
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
+      {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
       {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} markieren={markieren} weiter={(id, t) => { setFrage(null); setE([M.ereignis("person", id, { tag: t })]); }} /> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
