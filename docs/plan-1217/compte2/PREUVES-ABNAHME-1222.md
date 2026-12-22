@@ -183,3 +183,30 @@ Sinne (17 von 36 verbunden), Vorausschau (8 von 11), Vorschläge (9 von 28), Pro
 - **Contradiction** dans la même page : « Einzelpunkte suchen » répond « Keine der 15 Personen ist ein Einzelpunkt ».
 
 **Pas joué** : les épreuves 6.2, 6.3 et 6.4 à 390 ; le remplacement par « Übernehmen » jusqu'au bout ; une vraie perte de véhicule ou de logement écrite en base ; un vrai téléphone ; les autres rôles.
+
+
+# Lot 4, suite · Les essais restants à 390 (testeur C, compte 4, 22.12 12:38 à 12:56Z)
+
+Même version (50f7da4be46 + `register.js` de dc9ba795ab5), mêmes clés, mêmes cas inventés que « Lot 4 ». Geschäftsführung, 390, animations réduites, base neuve. Aucune page ne déborde (390/390).
+
+| Point | Fait à 390 | Obtenu | Relecture |
+|---|---|---|---|
+| AU-1.6 | Frist 2 → 3 Tage par la gare « Bestätigt », date reculée de 22 jours, « Hat es gewirkt » | comme à 1440 : « Stunden geplant: 100 %, 100 % », ni la bonne mesure ni la promesse | base 3, puis page rechargée |
+| AU-3b.6 | marque « Vorausschau » touchée sur la carte | le bon bâtiment, 21 Befunde datés ; pas d'incertitude | — |
+| AU-6.7 | « Wenn? » jusqu'aux possibilités ; Finanzen (ouvert par le code) | aucun coût ; « 0 bestätigt » et trois « Defizit bestätigt » sur la même page | — |
+| AU-6.8 | marque « Gedächtnis » touchée | les quatre refus n'y sont pas. « 15 Ausführungen gemessen, 3 davon korrigiert » s'accorde avec les mesures | — |
+| AU-6.9 | Hände, maison « Planung », « Plan senden », « Übernehmen: Stufe 3 », « Rückgängig » | tout se fait au doigt, sans le code | 3, puis 4 |
+| AU-6.14 | objectif, Frist, suppléance, titulaire, autonomie essayés puis « Verwerfen » | mêmes effets qu'à 1440 ; distribution pas trouvée | dix tables sur dix inchangées |
+| AU-9.1, 9.2 | « Zeit » : les six vues, une par une | chacune avec sa date et sa précision ; « Frühere Werte vor einer Korrektur: nicht gelesen » | — |
+| AU-9.6 | gares 3 et 5, profils Einsatzleitung et Verwaltung, 10 domaines, suppléances, page entière | lisibles ; le mot « Kunde » n'est nulle part dans la page entière | — |
+| AU-9.8 | les cinq niveaux | cinq phrases lues, « 0 von 765 » pour « informiert » | rien d'écrit |
+| AU-9.9 | les sept organes | mêmes raccordements qu'à 1440, assistants et briques lisibles | — |
+
+## AU-9.7 · Les quatre règles de l'objectif automatique (390)
+1. **Sans mesure, pas d'objectif** : vu à 1440 (gare 5).
+2. **Quatre semaines tenues** : objectif posé à 90 % en base, « Der Zwilling schlägt vor: 92 %. Das Ziel wurde vier Wochen in Folge gehalten. » Accord : 0,92 en base ; « Rückgängig » : 0,90. Conforme.
+3. **Jamais atteint** : gare 5, 90 → 80 % ; gare 7, 90 → 70 %. « Das heutige Ziel wurde noch nie erreicht. Dieser Wert wurde schon gehalten. » La cause de l'échec n'est pas dite.
+4. **Attendre une nouvelle mesure, ne pas répéter** : **échec**. Juste après l'accord à 92 %, il propose 94 %.
+
+**Pas prouvé** : la donnée qui vieillit (AU-6.9). J'ai reculé les faits de neuf jours, mais l'app les relit et les rafraîchit elle-même ; aucun ordre n'attendait dans cette base. Il faut un banc dont la lecture s'arrête vraiment.
+**Retiré** : le défaut « Vorausschau ouvre le Fuhrpark à 390 » ne se reproduit pas.
