@@ -6,10 +6,11 @@ import { raumFuerAblauf, raumFuerSignal } from "./_raeume.js";
 import { lesenInnenBaustelle } from "../../baustelle.js";
 import { modell as alleBaustellen } from "./baustellen.js";
 import { ueberlapptKw } from "../../kw.js";
+import { STUECK_QUELLEN, stueckObjekte } from "./_stuecke1222.js";
 
 export const DOMAENE = "baustelle";
 export const FRAGE = "Kann diese Baustelle jeden Tag wie geplant arbeiten?";
-export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "fahrzeuge", "unterkunft", "tagesberichte"]);
+export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "fahrzeuge", "unterkunft", "tagesberichte", ...STUECK_QUELLEN]);
 
 export function modell(opt = {}) {
   if (!txt(opt.ziel)) return alleBaustellen(opt);
@@ -74,6 +75,8 @@ export function modell(opt = {}) {
       bedingungen: [{ id: "eingetragen", name: `Eingetragen: ${da} von ${l.length}`, zustand: fehlt ? "offen" : "ok" }], gesten,
       fuenf: { geplant: `${zahlWort(l.length, "Bericht", "Berichte")}.`, getan: `${da} eingetragen.`, beweise: "Die Berichte in der App.", fehlt: fehlt ? `${fehlt} ${vorbei ? "überfällig" : "offen"}.` : "Nichts.", geste: gesteSatz(gesten) } });
   }
+  const kaesten = new Set(schichtenLesen(K, () => true).filter((s) => s.bauId === ziel).map((s) => `${s.montag}|${s.bi}`));   // toutes les semaines lues
+  objekte.push(...stueckObjekte(K, S, (montag, bi) => kaesten.has(`${montag}|${bi}`)));
   // les Abläufe en cours et les signaux de cette Baustelle : ce que l'intérieur d'aujourd'hui en dit déjà (motifs retirés)
   for (const v of alt && Array.isArray(alt.ketten) ? alt.ketten : []) if (istObj(v) && txt(v.ketteId)) objekte.push(vorgangObjekt(v, raumFuerAblauf("baustelle", v.modellId)));
   for (const [i, g] of (alt && Array.isArray(alt.signale) ? alt.signale : []).entries()) if (istObj(g) && txt(g.name)) objekte.push({ id: `signal:${i}:${txt(g.id)}`, art: "signal", name: txt(g.name), stufe: raumFuerSignal("baustelle", g.id), zustand: "offen", grund: `Meldung${g.datum ? ` vom ${datum(g.datum)}` : ""}: ${txt(g.name)}.`, verantwortlich: "Einsatzleitung", frist: null, stunden: null, links: g.datum ? S.filter((s) => s.datum === isoTag(g.datum)).map((s) => s.id) : [],

@@ -21,6 +21,7 @@
 import { zuteilungKonflikte } from "../kern/index.js";
 import { liste, passt, verfuegbarFuer, stoertSich, unbrauchbar, preisVon, engagementsVon } from "./modell.js";
 import { durchsuchen } from "../ziel/loeser.js";
+import { ersatzEchtAn, istEchteWelt, zuteilungEcht } from "./ersatzEcht.js";   // ERSATZ-ECHT (C2-SIM-KERN, fix:ersatz_echte_personen_1222, AUS : la forme des bancs seule)
 import { fragilitaetDoppelAn } from "./doppelSchalter.js";   // FRAGILITAET-DOPPEL (c3, fix:fragilitaet_doppel_1219, AUS : la règle d'hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -51,7 +52,8 @@ export function postenVon(welt, engagementIds) {
  * @returns { zuteilungen, gedeckt[], offen[{engagementId, fehlend[]}], kosten{bekannt, posten[], nichtGemessen[]},
  *            unbestaetigt[], abgebrochen, knoten, ausgeschlossen: Map-like [{id, warum}] }
  */
-export function besteZuteilung(welt = {}, { engagements = null, geschuetzt = [], ohne = [], fest = [], maxKnoten = 200000 } = {}) {
+export function besteZuteilung(welt = {}, { engagements = null, geschuetzt = [], ohne = [], fest = [], maxKnoten = 200000, halten = [], verloren = [] } = {}) {
+  if (ersatzEchtAn() && istEchteWelt(welt)) return zuteilungEcht(welt, { engagements, geschuetzt, ohne, fest, maxKnoten, halten, verloren });   // ERSATZ-ECHT
   const alleE = [...engagementsVon(welt.bedarfe).keys()];
   const ids = (engagements ? liste(engagements) : alleE).filter((x) => alleE.includes(x));
   const schutz = new Set(liste(geschuetzt));

@@ -60,7 +60,8 @@ describe("l'accroche dans l'hôte (innenLesen)", () => {
   it("AN : la sortie d'hier reste, plus `modell1222` ; lieu d'une autre fenêtre ou refus : rien", async () => {
     const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ...hier } = r.modell;
     expect(hier).toEqual(aus.modell);
-    const { kw, ort, ...bau } = modell1222; expect(kw).toBeTruthy(); expect(ort.titel).toBeTruthy(); vertrag(bau);   // la semaine et le lieu viennent de l'hôte (innenModell1222.js)
+    const { kw, ort, ...ohneOrt } = modell1222;   // le socle (host/innenModell1222.js) y ajoute la semaine et le lieu dans la ville
+    vertrag(ohneOrt); expect(kw).toMatch(/^\d{4}-W\d\d$/); expect(ort).toMatchObject({ schluessel: "antraege" });
     expect(modell1222.inhalte.length).toBeGreaterThan(0);
     const alt = { objekte: [] }, L = leser(), o = { rechte: ansichtenVon("chefin"), profil: "chefin", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L };
     expect(await innenW3Modell1222({ domaene: "fuhrpark" }, alt, quellen, o)).toBe(alt);

@@ -79,7 +79,3 @@ describe("② portes et datenWahl (option (a) : sans écran) : les 6 clés AUS �
   });
 });
 
-describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});

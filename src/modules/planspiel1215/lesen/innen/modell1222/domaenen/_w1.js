@@ -29,7 +29,8 @@ import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
 export const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
-  durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte" });
+  durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte",
+  fotos: "Fotos der Baustelle", rechnungsdateien: "Rechnungsdateien", unterschriftsdokumente: "Dokumente zur Unterschrift" });
 export const quelleName = (n) => WORT[n] || quelleWort(n);
 /** nichtGelesen : le mot simple de chaque source absente (jamais une clé de code). */
 export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
@@ -401,7 +402,9 @@ export function lnObjekt(K, s, stufe) {
     { id: "gearbeitet", name: K.durchfuehrung ? `Gearbeitet: ${s.personen.filter((p) => p.durch === "durchgefuehrt").length} von ${s.personen.length} festgestellt` : `Gearbeitet: ${NG}`, zustand: !K.durchfuehrung ? "ohne" : s.personen.every((p) => p.durch !== "offen") ? "ok" : "offen" },
     { id: "bestaetigt", name: !K.bestaetigungen ? `Schicht bestätigt: ${NG}` : unbest ? `Schicht bestätigt: ${unbest} noch offen` : "Schicht bestätigt: ja", zustand: !K.bestaetigungen ? "ohne" : unbest ? "offen" : "ok" },
     { id: "eingereicht", name: `Eingereicht: ${!st ? NG : st === "fehlt" ? "nein" : st === "abgeleitet" ? "aus dem Plan erstellt" : s.ln.gedeckt ? "ja, mit einem Nachweis für mehrere Tage" : `ja${s.ln.am ? `, am ${datum(s.ln.am)}` : ""}`}`, zustand: !st ? "ohne" : st === "fehlt" ? "offen" : "ok" },
-    { id: "geprueft", name: `Geprüft: ${!st ? NG : zustand === "ok" ? LN_TEXT[st] : st === "abgelehnt" ? "abgelehnt" : "noch nicht"}`, zustand: !st ? "ohne" : zustand === "ok" ? "ok" : st === "abgelehnt" ? "blockiert" : "offen" },
+    ...(st && st !== "fehlt" ? [{ id: "zugeordnet", name: `Zugeordnet: Schicht vom ${datum(s.datum)}`, zustand: "ok" }] : []),
+    { id: "geprueft", name: `Geprüft: ${!st ? NG : zustand === "ok" ? "ja" : st === "abgelehnt" ? "abgelehnt" : "noch nicht"}`, zustand: !st ? "ohne" : zustand === "ok" ? "ok" : st === "abgelehnt" ? "blockiert" : "offen" },
+    ...(zustand === "ok" ? [{ id: "angenommen", name: `Angenommen: ${LN_TEXT[st]}`, zustand: "ok" }] : []),
   ];
   return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: `Nachweis ${datum(s.datum)}`, titel: `Leistungsnachweis ${s.baustelle}, ${datum(s.datum)}`, kurz: `${s.baustelle} · ${warte ? (s.vorbei || s.storniert || s.ausfall ? "nicht nötig" : "kommt noch") : !st ? NG : LN_KURZ[st]}`, stufe, zustand,
     grund: warte ? (s.storniert || s.ausfall ? "Nicht nötig: die Schicht fand nicht statt." : !s.personen.length ? (s.vorbei ? "Nicht nötig: niemand war eingeteilt." : "Noch niemand eingeteilt.") : "Erst nach der Schicht fällig.") : !st ? `Leistungsnachweis: ${NG}.` : st === "abgelehnt" ? (s.ln.motiv ? `Abgelehnt: ${s.ln.motiv}` : "Abgelehnt, ohne Begründung.") : zustand === "ok" ? null : `Leistungsnachweis ${LN_TEXT[st]}.`,

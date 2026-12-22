@@ -52,7 +52,7 @@ describe("Unterkunft — les nuits et les lits", () => {
   });
   it("un lit libre propose seulement d'y loger quelqu'un", () => {
     const o = finde(m, "bett:u1:B4");
-    expect(o.zustand).toBe("ohne"); expect(o.grund).toBe("Die ganze Woche frei."); expect(gesten(o)).toEqual(["unterkunft.belegen"]);
+    expect(o.zustand).toBe("ok"); expect(o.grund).toBe("Die ganze Woche frei."); expect(gesten(o)).toEqual(["unterkunft.belegen"]);
   });
   it("Auszug inscrit : il se reprend, il ne s'inscrit pas une seconde fois", () => {
     const eins = { ...Q, unterkuenfte: [{ ...U1, belegungen: [U1.belegungen[1]] }] };

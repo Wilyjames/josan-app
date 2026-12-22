@@ -23,9 +23,9 @@ export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren"];
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: SCHICHT, baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: SCHICHT, berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: SCHICHT, berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
-export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden"]);
+export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const t = (v) => (v == null ? "" : String(v).trim());
@@ -89,6 +89,16 @@ export function lnDigitalFlach(weeks, dokumente, { index, zustand }) {
 
 const kv = (key, leer) => import("../../../lib/storage.js").then((m) => m.sGetStand(key, leer)).then((r) => (istObj(r) && !r.gefallen ? r.wert : null));
 
+/** Les pièces déposées d'une Baustelle : la lecture du Datencenter (innenW3Belege1222.js), une seule fois pour les trois sortes. Sans l'écran Datencenter,
+ *  ou une sorte que ce profil n'y voit pas : null → « nicht gelesen ». Le titre d'une photo est un nom de fichier : jamais repris. */
+const STUECK = { fotos: "foto", rechnungsdateien: "rechnung", unterschriftsdokumente: "ausgangsdokument" }, einmal = new WeakMap();
+const stuecke = (name) => async (b, rechte, profil, laden = null) => {
+  if (!rechte.includes("datencenter")) return null;
+  if (!einmal.has(b)) einmal.set(b, (async () => (laden || (await import("./innenW3Belege1222.js")).belegeLaden)(Object.values(STUECK), { profil, weeks: b.weeks }))());
+  const r = await einmal.get(b);
+  return !r || r.fehlt.includes(STUECK[name]) ? null : r.zeilen.filter((z) => z.kategorie === STUECK[name] && z.montag).map((z) => ({ id: z.id, montag: z.montag, bi: z.bi, titel: name === "fotos" ? null : z.titel, am: z.am, datei: z.datei || z.freigegeben, stand: z.stand, urteil: z.urteil, wartet: z.wartet || null }));
+};
+
 /** Les lectures, par source : (basis, rechte) → la valeur ou null. Injectables (les bancs ne touchent jamais la base). */
 export const W1_LESEN = Object.freeze({
   bestaetigungen: async (b) => {
@@ -105,6 +115,7 @@ export const W1_LESEN = Object.freeze({
     const dok = await Q.queryClient.fetchQuery({ ...L.dokumenteListeAbfrage(), staleTime: 60000 });   // le même cache que l'écran LN
     return lnDigitalFlach(b.weeks, dok, { index: A.abgeleiteteLnIndex, zustand: A.abgeleiteterLn });
   },
+  fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
@@ -126,7 +137,7 @@ export async function innenW1Quellen(domaene, basis, { rechte = null, profil = n
   if (!["plan", "ln", "berichte", "projekte"].some((v) => R.includes(v))) return basis;
   const namen = W1_QUELLEN[domaene].filter((n) => !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
   const sicher = (f) => Promise.resolve().then(f).then((v) => (Array.isArray(v) ? v : null), () => null);
-  const [d, ...werte] = await Promise.all([Promise.resolve().then(() => darf(profil)).then((v) => (istObj(v) ? v : null), () => null), ...namen.map((n) => sicher(() => lesen[n](basis, R)))]);
+  const [d, ...werte] = await Promise.all([Promise.resolve().then(() => darf(profil)).then((v) => (istObj(v) ? v : null), () => null), ...namen.map((n) => sicher(() => lesen[n](basis, R, profil)))]);
   const out = { ...basis, quellenAm: { ...(istObj(basis.quellenAm) ? basis.quellenAm : {}) } };
   if (d) out.darf = { ...d, ...(istObj(basis.darf) ? basis.darf : {}) };
   namen.forEach((n, i) => { if (werte[i]) { out[n] = werte[i]; out.quellenAm[n] = jetzt(); } });
