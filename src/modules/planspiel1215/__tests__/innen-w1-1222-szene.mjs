@@ -34,6 +34,7 @@ const eins = async (ort, w) => {
   punkt(`${wo} kein Schild verdeckt ein anderes`, !st.length, st.join(" | ")); await bild("haus");
   const id = await p.evaluate(() => { const l = [...document.querySelectorAll(".gb-schild[data-z]")].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== "hidden"); return (l.find((e) => e.dataset.z === "blockiert") || l[0]).dataset.oid; });
   await p.focus(`.gb-schild[data-oid="${id}"]`); await p.keyboard.press("Enter"); await p.waitForTimeout(500);
+  if (tel) { await p.click("[data-el-fiche] .el-klapp"); await p.waitForTimeout(200); }   // au téléphone la fiche s'ouvre courte : « Mehr zeigen »
   punkt(`${wo} die Karte öffnet sich mit Grund`, await p.evaluate((i) => { const f = document.querySelector("[data-el-fiche]"); return !!f && f.dataset.elFiche === i && f.querySelectorAll(".el-frage").length >= 4; }, id), id); await bild("karte");
   punkt(`${wo} keine Fehler`, !fehler.length, fehler.join(" | ")); await p.close();
 };
