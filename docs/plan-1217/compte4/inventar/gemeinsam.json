@@ -198,7 +198,8 @@
    "orte": [
     "g3",
     "mod.unbest",
-    "mod.bestaetigungen"
+    "mod.bestaetigungen",
+    "mod.wa"
    ],
    "nurFiche": [],
    "etappe": "g3",
@@ -237,7 +238,8 @@
    "rueckweg": "unbest",
    "sichtbar": [
     "unbest",
-    "bestaetigungen"
+    "bestaetigungen",
+    "wa"
    ],
    "kann": {
     "lesen": true,
@@ -3350,9 +3352,13 @@
    "modul": "Bestätigung · Planversand",
    "inneres": "wochenplan",
    "ohneInneres": null,
-   "strassen": [],
+   "strassen": [
+    "vm.bestaetigung"
+   ],
    "strassenAnderswo": [],
-   "ordner": []
+   "ordner": [
+    "bestaetigung"
+   ]
   },
   {
    "schirm": "msgs",
