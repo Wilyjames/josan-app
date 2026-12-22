@@ -56,7 +56,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `demo` | Übungsdaten | im Konzept, technique |  | 0 |  |
 | `diagnose` | Diagnose | im Konzept | `diagnose` | 7 | K3 (diagnose) |
 | `dispoteam` | Dispo-Team | im Konzept | `msgs` | 18 | K1 (dispoteam) |
-| `dokumentation` | Dokumentation | im Konzept | `dokumentation` | 5 |  |
+| `dokumentation` | Dokumentation | im Konzept | `dokumentation` | 5 | K3 (dokumentation) |
 | `durchfuehrung` | Durchführung | im Konzept | `durchfuehrung` | 15 | K1 (durchfuehrung) |
 | `einsatzsteuerung` | Einsatzsteuerung | im Konzept | `plan` | 35 | K1 (einsatzsteuerung) |
 | `erfahrung` | Erfahrung | im Konzept | `qmcockpit` | 3 | K3 (erfahrung) |
