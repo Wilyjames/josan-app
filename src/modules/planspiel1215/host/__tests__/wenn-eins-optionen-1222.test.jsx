@@ -38,7 +38,7 @@ describe("① la clé", () => {
   it("absente = AUS ; le module n'est chargé que par import(), sous la clé", () => {
     expect(optionenAn()).toBe(false); expect(optionenAn((k) => k === WENN_EINS_OPTIONEN)).toBe(true); expect(optionenAn(() => { throw new Error("x"); })).toBe(false);
     const h = lies("src/modules/planspiel1215/host/wennSimulation1221.js");
-    expect(h).toContain("eins && optAn() ? (await optLaden())"); expect(h).not.toMatch(/from ".*WennEinsOptionen/);
+    expect(h).toContain("optAn() ? await optLaden()"); expect(h).not.toMatch(/from ".*WennEinsOptionen/);
     for (const f of ["WennEins1222.jsx", "wennEinsModell1222.js", "wennEins1222.js"]) expect(lies(`src/modules/planspiel1215/host/${f}`)).not.toMatch(/import .*Optionen1222/);
   });
 });

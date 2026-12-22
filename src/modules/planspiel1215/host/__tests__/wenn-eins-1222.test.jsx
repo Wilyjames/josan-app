@@ -255,3 +255,18 @@ describe("⑨ les droits : le filtre de la V2 (anschluss/sicht.js), le même que
     expect(JSON.stringify(r)).not.toContain("Süd"); expect(r.vorher.stunden).toBe("40 Std."); expect(r.hinweise.join(" ")).toContain("mitgerechnet, aber nicht gezeigt");
   });
 });
+
+describe("⑩ la ville repeint le tiroir : le bloc est déplacé, jamais recréé", () => {
+  it("wennSimAnlegen : un nœud à lui, remis dans le nouveau conteneur ; démonté à la fermeture seulement", () => {
+    const h = lies("src/modules/planspiel1215/host/wennSimulation1221.js");
+    expect(h).toContain("if (eins) { einsMontieren(el); return; }"); expect(h).toContain("if (knoten && knoten.parentNode === el) return;");
+    // un faux DOM minimal : deux conteneurs successifs, le même nœud
+    const el = () => ({ kinder: [], closest: () => null, appendChild(k) { k.parentNode = this; this.kinder.push(k); } }), alt = globalThis.document; let n = 0;
+    globalThis.document = { createElement: () => { n += 1; return { isConnected: true, addEventListener() {}, remove() { this.weg = true; } }; }, activeElement: null };
+    try {
+      const app = {}; wennSimAnlegen(app, { an: () => false, einsAn: () => true }); const a = el(), b = el();
+      app.wennSim.montieren(a); app.wennSim.montieren(a); app.wennSim.montieren(b); expect(n).toBe(1); expect(a.kinder[0]).toBe(b.kinder[0]);
+      app.wennSim.montieren(null); expect(a.kinder[0].weg).toBe(true); app._profil = "chefin"; app.wennSim.montieren(el()); expect(n).toBe(2); app.wennSim.montieren(null);
+    } finally { globalThis.document = alt; }
+  });
+});
