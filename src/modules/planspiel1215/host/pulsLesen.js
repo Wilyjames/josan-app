@@ -9,8 +9,12 @@
 //  observés entre deux lectures des dossiers s'animent comme aujourd'hui, un par fait réel (8 au plus).
 //  Rend true si quelque chose a été relu, false sinon (le « Stand » du bandeau ne bouge alors pas).
 // ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { lesenKlingel } from "../lesen/klingel.js";
 
+/** Clé fix:planspiel_klingel_1222 (AUS = les sonnettes d'hier). Fiche : docs/schalter/fix-planspiel-klingel-1222.md. */
+export const KLINGEL_SCHALTER = "fix:planspiel_klingel_1222";
+const lageAn = () => { try { return schalterAn(KLINGEL_SCHALTER) === true; } catch { return false; } };
 const brauchbar = (r) => r != null && !(typeof r === "object" && r.fehler);
 /**
  * @param app        PL_APP (porte _q, _profil, _heute)
@@ -23,7 +27,7 @@ const brauchbar = (r) => r != null && !(typeof r === "object" && r.fehler);
 export function pulsRelesenBauen({ app, leser, voll, teil, fil = false }) {
   return async (klingeln) => {
     const profil = app._profil, heute = app._heute;
-    const k = lesenKlingel({ klingeln }, { profil, heute });
+    const k = lesenKlingel({ klingeln }, { profil, heute, lage: lageAn() });
     if (k.alles) { await voll(); return true; }
     const namen = k.leser.filter((n) => typeof leser[n] === "function");
     const autopilot = k.leser.includes("autopilotStufen");
