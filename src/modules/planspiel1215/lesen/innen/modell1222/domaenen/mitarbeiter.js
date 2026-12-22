@@ -1,0 +1,127 @@
+// C2-PS-INNEN-W1 · 22.12.2026 — DOMAINE « Mitarbeiter » (contrat CONTRAT-INNEN-1222). Pur, voir _w1.js.
+// Sans `ma` : toute l'équipe, rangée par ce qui empêche de travailler. Avec `ma` (ou `ziel`) : la semaine d'UNE personne, jour par jour.
+// Jamais le motif d'une absence, jamais un Antrag de paie, jamais une note ni un classement de personnes ; le lieu d'un lit ne sort pas.
+import { kontext, schichtenLesen, schichtObjekt, personenAus, personUrteil, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, TAG_STUFEN, zahlWort, datum, isoTag, istObj, txt, inKw, NG, RANG } from "./_w1.js";
+import { ueberlapptKw } from "../../kw.js";
+import { antragArt } from "../../mitarbeiter.js";
+
+export const DOMAENE = "mitarbeiter";
+export const FRAGE = "Wer kann diese Woche arbeiten, und wer nicht?";
+export const FRAGE_EINER = "Kann diese Person ihre Woche wie geplant arbeiten?";
+export const QUELLEN = Object.freeze(["mitarbeiter", "weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "unterkunft"]);
+export const QUELLEN_EINER = Object.freeze([...QUELLEN, "fahrgemeinschaft", "antraege", "tankanfragen", "tagesberichte", "nachrichten"]);
+export const STUFEN = Object.freeze([{ id: "blockiert", name: "Kann so nicht arbeiten" }, { id: "offen", name: "Noch zu klären" }, { id: "ohne", name: "Nicht vollständig gelesen" }, { id: "ok", name: "Einsatzbereit" }, { id: "frei", name: "Ohne Schicht" }, { id: "abwesend", name: "Abwesend" }]);
+
+const bettVon = (K, maId) => {
+  if (!istGelesen(K.q, "unterkunft")) return null;
+  const u = K.q.unterkunft.find((z) => istObj(z) && txt(z.ma) === maId && ueberlapptKw(isoTag(z.von) || null, isoTag(z.bis) || null, K.g));
+  return u ? `ab ${datum(u.von)}${u.bis ? ` bis ${datum(u.bis)}` : ""}` : "";
+};
+
+export function modell(opt = {}) {
+  const wer = txt(opt.ma) || txt(opt.ziel);
+  const K = kontext(opt), frage = wer ? FRAGE_EINER : FRAGE;
+  if (!K.sichten.includes("plan") || (wer && !K.sieht(wer))) return verweigertModell(frage);
+  const nichtGelesen = nichtGelesenVon(K.q, wer ? QUELLEN_EINER : QUELLEN);
+  if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
+  const S = K.g ? schichtenLesen(K) : null;
+  const stamm = istGelesen(K.q, "mitarbeiter") ? K.q.mitarbeiter.filter((m) => istObj(m) && txt(m.id) && K.sieht(txt(m.id))) : null;
+  if (wer) return eine(K, wer, S, stamm, nichtGelesen);
+  const achse = { art: "zustand", stufen: [...STUFEN] };
+  if (!S) return modellBauen({ frage, achse, nichtGelesen, leer: `Wochenplan: ${NG}.` });
+  const personen = personenAus(S).filter((x) => !x.maId || K.sieht(x.maId)), da = new Set(personen.map((x) => x.maId).filter(Boolean));
+  for (const m of stamm || []) if (!da.has(txt(m.id))) personen.push({ key: txt(m.id), maId: txt(m.id), name: txt(m.name), anzeige: K.anzeige(txt(m.id), txt(m.name)), einsaetze: [] });
+  const objekte = personen.map((x) => {
+    const u = personUrteil(K, x, { bett: x.maId && x.einsaetze.length ? bettVon(K, x.maId) : undefined }), n = x.einsaetze.length;
+    const weg = !n && x.maId && K.sperren ? K.g.tage.filter((t) => K.sperren.has(`${x.maId}|${t}`)) : [];
+    if (!n) {
+      u.zustand = !K.sperren ? "ohne" : "ok";
+      u.grund = weg.length ? `Abwesend an ${zahlWort(weg.length, "Tag", "Tagen")} dieser Woche.` : !K.sperren ? `Abwesenheiten: ${NG}.` : null;
+      u.bedingungen = [{ id: "eingeteilt", name: "Nicht eingeteilt", zustand: "ohne" }, { id: "anwesend", name: !K.sperren ? `Verfügbar: ${NG}` : weg.length ? `Abwesend am ${weg.map(datum).join(", ")}` : "Verfügbar: an allen Tagen", zustand: K.sperren && !weg.length ? "ok" : "ohne" }];
+      u.fuenf.fehlt = weg.length ? "Nichts: die Abwesenheit ist genehmigt." : !K.sperren ? `Abwesenheiten: ${NG}.` : "Eine Schicht, wenn Personal gebraucht wird.";
+      if (!weg.length) { u.gesten = nurEchte([geste(K, "einteilen", "In eine Schicht einteilen", { view: "plan", montag: K.g.von, bereich: "plan" }), ...u.gesten]); u.fuenf.geste = gesteSatz(u.gesten); }
+    }
+    return { id: x.maId ? `mitarbeiter:${x.maId}` : `person:${x.key}`, art: "person", name: x.anzeige, stufe: n ? u.zustand : weg.length ? "abwesend" : "frei", ...u,
+      links: nurEchte([...new Set(x.einsaetze.flatMap(([s]) => [s.id, s.bauId && `baustelle:${s.bauId}`]))]) };
+  }).sort((a, b) => STUFEN.findIndex((s) => s.id === a.stufe) - STUFEN.findIndex((s) => s.id === b.stufe) || RANG[a.zustand] - RANG[b.zustand] || a.name.localeCompare(b.name, "de"));   // l'état puis l'alphabet : aucun rang de personne
+  const z = (id) => objekte.filter((o) => o.stufe === id).length;
+  return modellBauen({ frage, achse, objekte, nichtGelesen,
+    antwort: !objekte.length ? null : `${z("ok")} einsatzbereit, ${z("blockiert")} nicht wie geplant, ${z("offen")} zu klären${z("ohne") ? `, ${z("ohne")} nicht vollständig gelesen` : ""}, ${z("frei")} ohne Schicht, ${z("abwesend")} abwesend.`,
+    leer: objekte.length ? null : "Keine Person im Wochenplan und in den Stammdaten." });
+}
+
+const ENDE_JA = /^(genehmigt|umgesetzt|angenommen|ausgezahlt|beleg_erhalten|abgeschlossen|erledigt)$/, ENDE_NEIN = /^(abgelehnt|entfallen|abgezogen|storniert|zurueckgezogen)$/;
+const STATUS_WORT = { beantragt: "beantragt", kollege: "wartet auf den Kollegen", pruefung: "in Prüfung", rueckfrage: "Rückfrage offen", genehmigt: "genehmigt", umgesetzt: "umgesetzt", abgelehnt: "abgelehnt", entfallen: "entfallen",
+  eingereicht: "eingereicht", angenommen: "angenommen", ausgezahlt: "ausgezahlt", beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", offen: "offen" };
+/** Une demande (Antrag, Tankanfrage) : son état, qui décide, et la geste seulement tant qu'elle est ouverte. */
+function antragObjekt(K, { id, name, status, tag, stufe, view, bereich, wer, personId, gesteName, art }) {
+  const st = txt(status).toLowerCase(), wort = STATUS_WORT[st] || (st ? "in Bearbeitung" : `Stand: ${NG}`), fertig = ENDE_JA.test(st), nein = ENDE_NEIN.test(st), fehltBeleg = art === "beleg" && /^(angenommen|ausgezahlt)$/.test(st) && K.heute && tag < K.heute;
+  const zustand = !st ? "ohne" : fehltBeleg ? "offen" : fertig || nein ? "ok" : "offen";
+  const gesten = nurEchte([zustand === "offen" ? geste(K, "entscheiden", fehltBeleg ? "Tankbeleg nachfordern" : gesteName, { view, bereich, montag: K.g.von }) : null]);
+  return { id, art, name, stufe, zustand, grund: zustand === "offen" ? (fehltBeleg ? "Der Tankbeleg fehlt noch." : `Noch nicht entschieden: ${wort}.`) : !st ? `Stand: ${NG}.` : null, verantwortlich: zustand === "offen" ? wer : null, frist: null, stunden: null, links: [`mitarbeiter:${personId}`],
+    bedingungen: [{ id: "gestellt", name: `Gestellt am ${datum(tag)}`, zustand: "ok" }, { id: "entschieden", name: `Entscheidung: ${wort}`, zustand: !st ? "ohne" : fertig || nein ? "ok" : "offen" }, ...(fehltBeleg ? [{ id: "beleg", name: "Tankbeleg: fehlt", zustand: "offen" }] : [])], gesten,
+    fuenf: { geplant: `${name} vom ${datum(tag)}.`, getan: `Stand: ${wort}.`, beweise: "Der Eintrag in der App.", fehlt: zustand === "offen" ? (fehltBeleg ? "Der Tankbeleg." : "Die Entscheidung.") : !st ? "Der Stand." : "Nichts.", geste: gesteSatz(gesten) } };
+}
+
+function eine(K, id, S, stamm, nichtGelesen) {
+  const achse = { art: "zeit", stufen: [...TAG_STUFEN(K.g), { id: "woche", name: "Ganze Woche" }] };
+  const m = (stamm || []).find((x) => txt(x.id) === id), titel = K.anzeige(id, m ? txt(m.name) : "");
+  if (!S) return modellBauen({ frage: FRAGE_EINER, titel, achse, nichtGelesen, leer: `Wochenplan: ${NG}.` });
+  const mein = `mitarbeiter:${id}`, objekte = [], stufe = (iso) => { const d = K.g.tage.indexOf(isoTag(iso)); return d < 0 ? "woche" : `tag-${d}`; };
+  const x = personenAus(S).find((p) => p.maId === id) || { key: id, maId: id, name: "", anzeige: titel, einsaetze: [] };
+  const bett = bettVon(K, id), u = personUrteil(K, x, { bett: x.einsaetze.length ? bett : undefined });
+  objekte.push({ id: mein, art: "person", name: titel, stufe: "woche", ...u, links: x.einsaetze.map(([s]) => s.id) });
+  for (const [s, p] of x.einsaetze) {
+    // seulement SA place dans la Schicht : le manque des autres n'est pas le sien
+    const o = schichtObjekt(K, { ...s, personen: [{ ...p }], soll: null, sollFehlt: [], material: [] }, { stufe: `tag-${s.d}` });
+    o.bedingungen = o.bedingungen.map((b) => (b.id === "besetzt" ? { ...b, name: `Eingeteilt${p.funktion ? ` als ${p.funktion}` : ""}` } : b));
+    if (s.personen.length > 1 && !p.nachweis && s.personen.some((y) => y.nachweis)) {   // le Nachweis revient au Sakra de l'équipe, pas à cette personne
+      o.bedingungen = o.bedingungen.filter((b) => b.id !== "nachweis"); o.gesten = o.gesten.filter((g) => !/^ln_/.test(g.id));
+      const w = ["blockiert", "offen", "ohne"].map((z) => o.bedingungen.find((b) => b.zustand === z)).find(Boolean);
+      Object.assign(o, { zustand: w ? w.zustand : "ok", grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null });
+      o.fuenf = { ...o.fuenf, fehlt: o.bedingungen.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts.", geste: gesteSatz(o.gesten) };
+    }
+    objekte.push(o);
+  }
+  if (K.sperren) for (const t of K.g.tage) if (K.sperren.has(`${id}|${t}`)) objekte.push({ id: `abwesend:${t}`, art: "signal", name: "Abwesend", stufe: stufe(t), zustand: "ok", grund: "Genehmigte Abwesenheit.", verantwortlich: null, frist: null, stunden: null, links: [mein],
+    bedingungen: [{ id: "genehmigt", name: "Genehmigt", zustand: "ok" }], gesten: [], fuenf: { geplant: `Abwesend am ${datum(t)}.`, getan: "Genehmigt.", beweise: "Eintrag in den Abwesenheiten.", fehlt: "Nichts.", geste: gesteSatz([]) } });
+  const mine = (k) => (istGelesen(K.q, k) ? K.q[k].filter((z) => istObj(z) && txt(z.ma) === id) : []);
+  for (const b of mine("unterkunft").filter((z) => ueberlapptKw(isoTag(z.von) || null, isoTag(z.bis) || null, K.g))) {
+    const ohne = x.einsaetze.map(([s]) => s).filter((s) => s.datum < isoTag(b.von) || (isoTag(b.bis) && s.datum > isoTag(b.bis)));
+    const gesten = nurEchte([ohne.length ? geste(K, "bett", "Unterkunft verlängern", { view: "unterkunft", bereich: "unterkunft" }) : geste(K, "bett_ansehen", "Unterkunft ansehen", { view: "unterkunft" })]);
+    objekte.push({ id: `bett:${id}:${isoTag(b.von)}`, art: "bett", name: "Bett", stufe: "woche", zustand: ohne.length ? "offen" : "ok", grund: ohne.length ? `Kein Bett am ${ohne.map((s) => datum(s.datum)).join(", ")}.` : null, verantwortlich: ohne.length ? "Unterkunft" : null, frist: ohne.length ? datum(ohne[0].datum) : null, stunden: null, links: [mein],
+      bedingungen: [{ id: "zeitraum", name: `Belegt: ${datum(b.von)} bis ${datum(b.bis) || "offen"}`, zustand: "ok" }, { id: "deckt", name: ohne.length ? "Deckt nicht alle Schichten" : "Deckt alle Schichten", zustand: ohne.length ? "offen" : "ok" }], gesten,
+      fuenf: { geplant: `Bett ${datum(b.von)} bis ${datum(b.bis) || "offen"}.`, getan: "Die Belegung ist eingetragen.", beweise: "Eintrag in der Unterkunft.", fehlt: ohne.length ? `Bett am ${ohne.map((s) => datum(s.datum)).join(", ")}.` : "Nichts.", geste: gesteSatz(gesten) } });
+  }
+  for (const f of mine("fahrgemeinschaft").filter((z) => inKw(isoTag(z.datum), K.g))) {
+    const ja = x.einsaetze.some(([s]) => s.datum === isoTag(f.datum)), rolle = txt(f.rolle) === "fahrer" ? "Fahrer" : "Mitfahrer";
+    const gesten = nurEchte([geste(K, "fahrt", ja ? "Fahrgemeinschaft ansehen" : "Fahrgemeinschaft anpassen", { view: "fahrgemeinschaft", bereich: ja ? null : "fahrgemeinschaft" })]);
+    objekte.push({ id: `fahrt:${isoTag(f.datum)}:${txt(f.rolle)}`, art: "fahrzeug", name: `Fahrgemeinschaft, ${rolle}`, stufe: stufe(f.datum), zustand: ja ? "ok" : "offen", grund: ja ? null : "Fahrt ohne Schicht an diesem Tag.", verantwortlich: ja ? null : "Fahrgemeinschaft", frist: ja ? null : datum(f.datum), stunden: null, links: [mein],
+      bedingungen: [{ id: "eingetragen", name: `${rolle} am ${datum(f.datum)}`, zustand: "ok" }, { id: "schicht", name: ja ? "Passt zur Schicht" : "Keine Schicht an diesem Tag", zustand: ja ? "ok" : "offen" }], gesten,
+      fuenf: { geplant: `${rolle} am ${datum(f.datum)}.`, getan: "Eingetragen.", beweise: "Eintrag in der Fahrgemeinschaft.", fehlt: ja ? "Nichts." : "Eine Schicht, oder die Fahrt wird abgesagt.", geste: gesteSatz(gesten) } });
+  }
+  mine("antraege").forEach((a, i) => {
+    const art = antragArt(a.art), t = isoTag(a.datum) || isoTag(a.von), st = txt(a.status).toLowerCase(), fertig = ENDE_JA.test(st) || ENDE_NEIN.test(st);
+    if (!art || !t || (!inKw(t, K.g) && (fertig || t > K.g.bis))) return;   // une demande encore ouverte reste visible
+    objekte.push(antragObjekt(K, { id: `antrag:${t}:${i}`, art: "antrag", name: art === "Antrag" ? "Antrag" : `Antrag ${art}`, status: a.status, tag: t, stufe: stufe(t), view: "antr", bereich: "antraege", wer: "Einsatzleitung", personId: id, gesteName: "Antrag entscheiden" }));
+  });
+  mine("tankanfragen").filter((z) => inKw(isoTag(z.datum), K.g)).forEach((a, i) => objekte.push(antragObjekt(K, { id: `tank:${isoTag(a.datum)}:${i}`, art: "beleg", name: "Tankanfrage", status: a.status, tag: isoTag(a.datum), stufe: stufe(a.datum), view: "fuel", bereich: "kraftstoff", wer: "Kraftstoff", personId: id, gesteName: "Tankanfrage entscheiden" })));
+  mine("tagesberichte").filter((z) => inKw(isoTag(z.datum), K.g)).forEach((a) => {
+    const t = isoTag(a.datum), da = !!txt(a.status), gesten = nurEchte([da ? null : geste(K, "tagesbericht", "An den Tagesbericht erinnern", { view: "berichte" })]);   // le statut du jour peut nommer une absence : jamais montré
+    objekte.push({ id: `tagesbericht:${t}`, art: "dokument", name: "Tagesbericht", stufe: stufe(t), zustand: da ? "ok" : "offen", grund: da ? null : "Der Tagesbericht ist noch leer.", verantwortlich: da ? null : titel, frist: null, stunden: null, links: [mein],
+      bedingungen: [{ id: "eingetragen", name: da ? "Eingetragen" : "Noch nicht eingetragen", zustand: da ? "ok" : "offen" }], gesten, fuenf: { geplant: `Bericht für den ${datum(t)}.`, getan: da ? "Eingetragen." : "Noch nichts.", beweise: da ? "Der Bericht in der App." : "Keine.", fehlt: da ? "Nichts." : "Der Bericht.", geste: gesteSatz(gesten) } });
+  });
+  const post = mine("nachrichten").filter((z) => inKw(isoTag(z.datum), K.g));
+  for (const p of [...new Set(post.map((z) => txt(z.profil)).filter(Boolean))].sort()) {
+    const l = post.filter((z) => txt(z.profil) === p).sort((a, b) => isoTag(a.datum).localeCompare(isoTag(b.datum))), von = l.filter((z) => txt(z.richtung) === "von").length, letzte = l[l.length - 1];
+    const wort = { lnb: "Leistungsnachweise", allgemein: "Allgemeines", problem: "Problem", fahrzeug: "Fahrzeug", urlaub: "Abwesenheit", krank: "Abwesenheit", kraftstoff: "Kraftstoff", material: "Material", unterkunft: "Unterkunft" }[p] || "Nachrichten";
+    const gesten = nurEchte([geste(K, "antworten", "Nachrichten öffnen", { view: "msgs", montag: K.g.von })]);
+    objekte.push({ id: `nachricht:${p}`, art: "nachricht", name: `Nachrichten: ${wort}`, stufe: stufe(letzte.datum), zustand: "ok", grund: null, verantwortlich: null, frist: null, stunden: null, links: [mein],
+      bedingungen: [{ id: "letzte", name: `Letzte Nachricht am ${datum(letzte.datum)}, ${txt(letzte.richtung) === "von" ? "vom Büro" : "vom Mitarbeiter"}`, zustand: "ok" }], gesten,
+      fuenf: { geplant: "Austausch mit dem Büro.", getan: `${l.length - von} vom Mitarbeiter, ${von} vom Büro.`, beweise: "Die Nachrichten in der App.", fehlt: "Ob eine Antwort fehlt, wird hier nicht beurteilt.", geste: gesteSatz(gesten) } });
+  }
+  return modellBauen({ frage: FRAGE_EINER, titel, achse, objekte, nichtGelesen,
+    antwort: !x.einsaetze.length ? "Diese Woche ist keine Schicht geplant." : u.zustand === "blockiert" ? `Nein: ${u.grund}` : u.zustand === "offen" ? `Noch nicht sicher: ${u.grund}` : u.zustand === "ohne" ? "Nicht sicher: es fehlt eine Lesung." : "Ja.",
+    leer: null });
+}
+export default modell;
