@@ -32,9 +32,10 @@ ${T} .ps-liste-band b{padding:0;background:none;font-size:inherit}
 ${T} .ps-liste-band[data-art="simulation"]{color:var(--psd-tinte)}
 ${T} .ps-liste-band[data-art="simulation"] b{color:var(--psd-probe);background:none}
 ${T} .ps-liste-wahl{order:3;gap:0;padding:0;background:none;box-shadow:none;border-radius:var(--psd-r-knopf)}
-${T} .ps-liste-wahl button{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:0;border-radius:var(--psd-r-knopf);color:var(--psd-leise);font-weight:600;font-size:var(--psd-t-neben)}
+${T} .ps-liste-wahl button{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:0;background-color:transparent;border-radius:var(--psd-r-knopf);color:var(--psd-leise);font-weight:600;font-size:var(--psd-t-neben);transition:background-color var(--psd-schnell) var(--psd-kurve),color var(--psd-schnell) var(--psd-kurve)}
 ${T} .ps-liste-wahl button[aria-pressed="true"]{background:var(--psd-wahlfl);color:var(--psd-wahl)}
-@media (max-width:47.5rem){${T} .ps-liste-tor:not(:has([data-art="simulation"])) .ps-liste-band{display:none}${T} .ps-liste-tor:has([data-art="simulation"]) .ps-liste-band{flex:1 0 100%;order:4;min-height:2rem}}
+${T} :is(.seg2,.ps-liste-wahl) button:focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:-.1875rem}
+@media (max-width:47.5rem){${T} .ps-liste-tor:not(:has([data-art="simulation"])) .ps-liste-band{display:none}${T} .ps-liste-tor:has([data-art="simulation"]) .ps-liste-band{flex:1 0 100%;order:4;display:flex;flex-wrap:nowrap;align-items:center;gap:.375rem;min-height:2rem;padding:0;justify-content:flex-start;letter-spacing:-.01em;white-space:nowrap;font-size:var(--psd-t-klein)}}
 @media (max-width:23rem){${T}>.seg2{width:12rem}${T} .ps-liste-tor::before{width:12rem}${T} .ps-liste-wahl button{padding:0 var(--psd-a2)}}`;
 
 // 3. la ville : sa hauteur tient dans la fenêtre, la barre des questions est toujours visible
@@ -64,7 +65,7 @@ ${R} .pl-zeitleiste .zqz-woche b{font-size:var(--psd-t-neben);font-weight:600}
 ${R} .pl-zeitleiste .zqz-woche small{font-size:var(--psd-t-klein)}
 ${R} .pl-zeitband{border-radius:var(--psd-r-knopf);box-shadow:none}
 ${R} :is(.pl-zeitband-q){font-size:var(--psd-t-klein)}
-${R} .pl-seit-platz{grid-column:1/-1;grid-row:3;min-width:0;width:auto;height:auto;min-height:var(--psd-ziel);max-width:none}
+${R} .pl-seit-platz{grid-column:1/-1;grid-row:3;margin:0;min-width:0;width:auto;height:auto;min-height:var(--psd-ziel);max-width:none}
 ${R} .ps-seit{position:absolute;inset:0 0 auto 0;margin:0;padding:0 var(--psd-a3);background:var(--psd-flaeche);border:1px solid var(--psd-linie);border-radius:var(--psd-r-knopf);color:var(--psd-text);font-size:var(--psd-t-neben);max-height:min(26rem,60dvh);overflow:auto}
 ${R} .ps-seit .ps-seit-kopf b{font-weight:600}
 ${R} .ps-seit .ps-seit-zahl{color:var(--psd-leise);white-space:normal;text-align:right}
@@ -76,6 +77,21 @@ ${R} .pl-fragen.pl-fragen button{flex:none;flex-direction:row;height:var(--psd-z
 ${R} .pl-fragen.pl-fragen button:is(.an,[aria-pressed="true"]){background:none;color:var(--psd-tinte);box-shadow:inset 0 -.125rem 0 var(--psd-wahl)}
 ${R} .pl-fragen.pl-fragen button svg{display:none}
 @media (hover:hover){${R} .pl-fragen.pl-fragen button:hover{color:var(--psd-tinte)}}
+
+@container (max-width:26rem){
+${R} .pl-fragen.pl-fragen{gap:0;padding:0}
+${R} .pl-fragen.pl-fragen button{flex:1 0 auto;min-width:0!important;justify-content:center;font-size:var(--psd-t-klein);letter-spacing:-.01em}
+${R} .pl-fragen.pl-fragen button+button{border-left:1px solid var(--psd-linie)}
+}
+@container (max-width:22rem){
+${R} .pl-titel b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+${R} .pl-zeitleiste .zqz-woche{flex-wrap:nowrap;white-space:nowrap}
+${R} .pl-titel{padding:0 .375rem}
+${R} .pl-werk .pl-wk.quartiere{padding:0 var(--psd-a2)}
+${R} .pl-zeitleiste .zqz-woche b{font-size:var(--psd-t-klein)}
+${R} .pl-zeitleiste .zqz-woche small{font-size:.75rem}
+${R} .ps-seit .ps-seit-kopf{font-size:var(--psd-t-klein)}
+}
 
 @container (min-width:44rem){
 ${R} .pl-kopf{top:.5rem;grid-template-columns:minmax(0,1fr) auto}
