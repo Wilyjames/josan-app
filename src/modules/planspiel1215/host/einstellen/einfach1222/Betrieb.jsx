@@ -55,6 +55,12 @@ function Darf({ lage }) {
 const WANN = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const wannText = (iso) => { const d = new Date(iso || NaN); return Number.isNaN(d.getTime()) ? "Zeit nicht gelesen" : WANN.format(d); };
 
+/** La règle à corriger, quand quatre semaines pleines le justifient. « Vorschlag nehmen » la met au brouillon ; la barre l'enregistre. */
+function Korrektur({ lage, k }) {
+  const Z = useLage(lage), r = lage.nach(k.id), an = Object.prototype.hasOwnProperty.call(Z.entwurf, k.id);
+  return <div className="e22-vorschlag" data-e22-korrektur={k.id}><p><b>Der Zwilling schlägt vor: {k.text}.</b> {k.warum}</p>{an ? <p className="e22-neben">Ausgewählt. Unten kannst du es übernehmen.</p> : <Knopf gesperrt={Z.laeuft ? "Wird gespeichert" : r.darf.ja ? "" : r.darf.warum} onClick={() => lage.waehlen(r, k.wert)}>Vorschlag nehmen</Knopf>}</div>;
+}
+
 function Gewirkt({ lage }) {
   const Z = useLage(lage), l = lage.porten.verlauf() || [], luecke = lage.porten.verlaufLuecke ? lage.porten.verlaufLuecke() : "";
   if (!l.length) return <Leer titel={/nicht gelesen/.test(luecke) ? luecke : "Noch nichts geändert."}><p>Nach deiner ersten Änderung siehst du hier, was sie bewirkt hat, und kannst sie rückgängig machen.</p></Leer>;
@@ -66,6 +72,8 @@ function Gewirkt({ lage }) {
           <p><b>{x.name}</b><br />{x.vorherText} → {x.nachherText}</p>
           <p className="e22-neben">{x.wannText || wannText(x.am)} · {x.wer}</p>
           <p className="e22-gemessen">{x.wirkung ? x.wirkung.satz : "Noch keine volle Woche gemessen."}</p>
+          {x.wirkung && (x.wirkung.versprechen || x.wirkung.korrekturWarum) ? <p className="e22-neben" data-e22-versprechen="">{[x.wirkung.versprechen, x.wirkung.korrekturWarum].filter(Boolean).join(" ")}</p> : null}
+          {x.wirkung && x.wirkung.korrektur && lage.nach(x.wirkung.korrektur.id) ? <Korrektur lage={lage} k={x.wirkung.korrektur} /> : null}
           {x.beleg ? <Knopf data-e22-verlauf-zurueck={i} gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.zurueck([x])}>Rückgängig</Knopf> : x.zurueckWarum ? <p className="e22-neben">{x.zurueckWarum}</p> : null}
         </li>
       ))}</ul>

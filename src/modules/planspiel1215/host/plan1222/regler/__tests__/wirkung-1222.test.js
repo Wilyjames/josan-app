@@ -10,7 +10,7 @@ const FEHLER = { fehler: true, code: "55000" };
 const seite = (anzahl, spaet, stunden, o = {}) => ({ anzahl, spaet, stunden, ohne_stunden: 0, geschaetzt: 0, ...o });
 /** Vingt cas inventés, de 1 à 20 jours de retard, 5 heures chacun. */
 const rejeu = ({ wert }, hier = 5) => { const sp = (w) => Math.max(0, 12 - w); return { heute: seite(20, sp(hier), sp(hier) * 5), simuliert: seite(20, sp(wert), sp(wert) * 5) }; };
-const zu = { fristWirkung: async () => FEHLER, rejeu: async () => FEHLER, ziel: async () => FEHLER };
+const zu = { fristWirkung: async () => FEHLER, rejeu: async () => FEHLER, ziel: async () => FEHLER, faelle: async () => FEHLER };
 const w = (id, wert, porten = {}, o = {}) => reglerWirkung(typeof id === "string" ? R(id) : id, wert, { quellen, stand, porten: { ...zu, ...porten }, ...o });
 const ohneZahl = (x) => { expect(x).toMatchObject({ berechenbar: false, satz: TEXT.nichtBerechenbar, faelle: null, stunden: null, andere: [], saetze: [] }); expect(x.grund).toBeTruthy(); };
 

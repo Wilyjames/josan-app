@@ -9,11 +9,12 @@ import { STUFEN_TEXT } from "./_vertrag.js";
 import { dauerText, prozentText, GLIED } from "./namen.js";
 import { profilName, reglerNach } from "./katalog.js";
 import { sollQuellen } from "../../gestenBruecke.js";
+import { anteileAusHistorie, sollBewertung } from "../../../../zwillingRegler/leitstand/kette.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const R1 = (x) => Math.round(x * 10) / 10;
 const hat = (x) => x && x.wert != null && Number.isFinite(Number(x.wert));
-const FRIST = /^([a-z]+):(.+)@(firma|projekt|profil)(?::(.*))?$/;
+const FRIST = /^([a-z]+):(.+)@(firma|projekt|profil|kunde)(?::(.*))?$/;
 const ZURUECK = "wieder der abgeleitete Wert";
 
 /** Une ligne de journal → { id, vorher, nachher (valeurs du catalogue ; null = plus rien de réglé là), vorherText, nachherText } | null. */
@@ -50,16 +51,37 @@ function lesen(e, katalog) {
 
 const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 /** La part du maillon la semaine d'avant la décision et la dernière semaine close (au moins une semaine pleine après elle). */
-function gemessen(r, am, quellen) {
+function gemessen(r, am, quellen, x = {}, gilt = false) {
   const nr = r && r.art !== "schwelle" ? Number((/^g([2-57])$/.exec(r.wirktAuf[0] || "") || [])[1]) : NaN, tag = Date.parse(am);
   if (!nr || !Number.isFinite(tag)) return null;
   const berlin = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(tag)), wt = (new Date(`${berlin}T12:00:00Z`).getUTCDay() + 6) % 7, montag = plus(berlin, -wt);
-  const s = sollQuellen(quellen).historie, h = (m, g) => { const z = s.find((x) => x && x.montag === m && Number(x.glied) === g); return z && z.stunden != null ? Number(z.stunden) : null; };
+  const alleZeilen = sollQuellen(quellen), s = alleZeilen.historie, h = (m, g) => { const z = s.find((x) => x && x.montag === m && Number(x.glied) === g); return z && z.stunden != null ? Number(z.stunden) : null; };
   const teil = (m) => { const b = h(m, 1), x = h(m, nr); return b > 0 && x != null ? Math.min(1, x / b) : null; };
   const vorher = teil(plus(montag, -7)), letzte = [...new Set(s.map((x) => x && x.montag).filter((m) => m && m > montag && teil(m) != null))].sort().at(-1);
   if (vorher == null || !letzte) return null;
   const deutsch = letzte.split("-").reverse().join(".");
-  return { satz: `${GLIED[nr].name.replace(/^Ziel: /, "")}: ${prozentText(vorher)} in der Woche davor, ${prozentText(teil(letzte))} in der Woche ab ${deutsch}.` };
+  return { satz: `${GLIED[nr].name.replace(/^Ziel: /, "")}: ${prozentText(vorher)} in der Woche davor, ${prozentText(teil(letzte))} in der Woche ab ${deutsch}.`,
+    ...vergleich({ r, x, gilt, vorher, nach: [...new Set(s.map((z) => z && z.montag).filter((m) => m && m > montag && (!alleZeilen.montagHeute || m < alleZeilen.montagHeute) && teil(m) != null))].sort().map(teil), alle: anteileAusHistorie(s)[nr] || [] }) };
+}
+/** AU-1.6 — la promesse face au résultat, et la règle corrigée seulement si quatre semaines pleines le justifient.
+ *  Ziel : la promesse est le Ziel posé. Frist plus courte : la promesse est « il arrive davantage au bout ». Le geste reste humain. */
+const NOETIG = 4;
+function vergleich({ r, x, gilt, vorher, nach, alle }) {
+  if (!nach.length || x.nachher == null) return {};
+  const letzte = nach.at(-1), l4 = nach.slice(-NOETIG), genug = nach.length >= NOETIG, warten = `Für eine Korrektur braucht es vier Wochen nach der Änderung. Bisher ${nach.length === 1 ? "ist es 1" : `sind es ${nach.length}`}.`;
+  if (/^soll\.(glied\.[2-7]|gesamt)$/.test(x.id)) {
+    const soll = x.nachher / 100, b = sollBewertung(alle, soll), aus = { versprechen: letzte >= soll ? `Versprochen waren ${prozentText(soll)}. Das ist erreicht.` : `Versprochen waren ${prozentText(soll)}, gekommen sind ${prozentText(letzte)}.` };
+    if (!genug) return { ...aus, korrekturWarum: warten };
+    const neu = l4.every((a) => a < soll) ? b.erreichbar : l4.every((a) => a >= soll) ? b.vorschlag : null;
+    if (!gilt || neu == null || R1(neu * 100) === R1(x.nachher)) return aus;
+    return { ...aus, korrektur: { id: r.id, wert: R1(neu * 100), text: prozentText(neu), warum: neu < soll ? "Vier Wochen lang nicht erreicht. Dieser Wert wurde schon gehalten." : "Vier Wochen in Folge gehalten. Das Ziel darf etwas steigen." } };
+  }
+  const v = x.vorher, kuerzer = r.art === "frist" && v && v.einheit === r.frist.einheit && x.nachher < v.wert;
+  if (!kuerzer) return {};
+  const mittel = l4.reduce((a, c) => a + c, 0) / l4.length, besser = mittel > vorher + 0.005;
+  const aus = { versprechen: besser ? "Die Frist ist kürzer, und es kommt mehr an als vorher." : "Die Frist ist kürzer, aber es kommt nicht mehr an als vorher." };
+  if (besser) return aus;
+  return !genug ? { ...aus, korrekturWarum: warten } : gilt ? { ...aus, korrektur: { id: r.id, wert: v.wert, text: dauerText(v.wert, v.einheit), warum: "Vier Wochen lang hat die kürzere Frist nichts gebracht, nur mehr Meldungen." } } : aus;
 }
 
 /** Les décisions déjà prises, la plus récente d'abord. Journaux pas lus : katalog.nichtGelesen le dit (« dossier »). */
@@ -76,7 +98,7 @@ export function reglerVerlauf({ quellen = {}, katalog = null, hoechstens = 40 } 
     const spaeter = gesehen.has(x.id); gesehen.add(x.id);
     const gilt = x.nachher != null && !r.heute.nichtGelesen && JSON.stringify([r.heute.wert].flat().map(String).sort()) === JSON.stringify([x.nachher].flat().map(String).sort());
     const warum = r.fest ? r.fest.satz : spaeter ? "Danach wurde es noch einmal geändert." : !r.darf.ja ? r.darf.warum : !gilt ? "Dieser Wert gilt nicht mehr." : x.ohneVorher ? "Davor galt der Wert des Bereichs. Stell ihn direkt neu ein." : x.id === "soll.gesamt" && x.vorher == null ? "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." : "";
-    aus.push({ am: e.am, wer: e.von_profil ? profilName(e.von_profil) : "nicht gelesen", id: x.id, name: r.name, vorherText: x.vorherText, nachherText: x.nachherText, wirkung: gemessen(r, e.am, quellen), zurueckWarum: warum,
+    aus.push({ am: e.am, wer: e.von_profil ? profilName(e.von_profil) : "nicht gelesen", id: x.id, name: r.name, vorherText: x.vorherText, nachherText: x.nachherText, wirkung: gemessen(r, e.am, quellen, x, gilt && !spaeter && r.darf.ja && !r.fest), zurueckWarum: warum,
       beleg: warum ? null : { id: x.id, art: r.art, name: r.name, vorher: x.vorher, nachher: x.nachher, vorherText: x.vorherText, nachherText: x.nachherText, am: e.am, grund: e.grund || "", moeglich: true } });
   }
   return aus;

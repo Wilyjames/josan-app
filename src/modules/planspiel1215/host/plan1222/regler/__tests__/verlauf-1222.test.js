@@ -25,7 +25,7 @@ describe("reglerVerlauf", () => {
   });
   it("wirkung : deux mesures datées ; rien tant qu'aucune semaine pleine n'a suivi", () => {
     const am = (t) => lauf([z("soll", "glied:5", null, { wert: 0.8 }, t)])[0].wirkung;
-    expect(am("2026-12-01T09:00:00Z")).toEqual({ satz: "Stunden nachgewiesen: 88 % in der Woche davor, 85 % in der Woche ab 14.12.2026." });
+    expect(am("2026-12-01T09:00:00Z")).toMatchObject({ satz: "Stunden nachgewiesen: 88 % in der Woche davor, 85 % in der Woche ab 14.12.2026." });
     expect(am("2026-12-15T09:00:00Z")).toBeNull(); expect(am("2026-10-01T09:00:00Z")).toBeNull();
   });
   it("un Ablauf sans niveau propre avant : dit, sans reçu inventé", () => {

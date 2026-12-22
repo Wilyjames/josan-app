@@ -788,7 +788,7 @@ export function planBasis(tag) {
   const p = _basis.get(tag);
   return p ? unpackWeek(p) : null;
 }
-function basisMerken(tag, week, { vomServer = false } = {}) {
+function basisMerken(tag, week, { vomServer = false } = {}) { kundenMerken([week], weekEinsaetze);
   // Wortlaut 532 : une semaine lue ou écrite par les fonctions serveur des
   // tables EST une lecture du serveur ; la garde de fraîcheur du KV ne la
   // concerne pas (elle juge `plan:week:`, que ce chemin ne lit pas).
@@ -1302,7 +1302,7 @@ async function tabellenLesenViele(tags) {
 /** Les semaines `tags`, dans l'ordre, `null` pour celle qui n'a pas pu se lire. */
 export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {   // S-INDEX-08 : `werfen` = la première erreur remonte au lieu de devenir null (filet de 120 s, App.jsx) ; sans elle, rien ne change
   const liste = [...new Set((Array.isArray(tags) ? tags : []).filter(Boolean))];
-  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch((e) => { if (werfen) throw e; return null; })));
+  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch((e) => { if (werfen) throw e; return null; }))).then((l) => { kundenMerken(l, weekEinsaetze); return l; });
   if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
   const tables = (await planungBackendBereit()) === "tables";
   const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
@@ -1321,9 +1321,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); }
   }));
-  return tags.map((t) => (je.has(t) ? je.get(t) : null));
+  kundenMerken([...je.values()], weekEinsaetze); return tags.map((t) => (je.has(t) ? je.get(t) : null));
 }
-import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+import { kundenMerken } from "../../lib/fristKunde1222.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
 export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
 

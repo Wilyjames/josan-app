@@ -91,14 +91,14 @@ const BED_NEIN = "Für diese Bedingung gibt es noch keine Messung. Ohne Messung 
 const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art](r) || TEXT.nichtGespeichert; } catch { return TEXT.nichtGespeichert; } };
 
 /** Relire la source du réglage, et le réglage tel qu'il est maintenant. */
-async function frisch(r, { quellen, profil, rechte, P, heute }) {
+async function frisch(r, { quellen, profil, rechte, P, heute, stand = null }) {
   // le Soll dérivé dépend du Verlauf des semaines : lu seulement si l'écran ne l'avait pas
   const nur = r.art === "soll" && !r.id.startsWith("soll.bedingung.") && !(quellen && quellen.leitstand) ? [...QUELLE.soll, "leitstand"] : QUELLE[r.art];
   const q = await reglerLesen({ profil, heute, quellen, leser: P.leser, nur });
   if (q[QUELLE[r.art][0]] == null) return { q, r: null };
   // les droits : ceux de la relecture ; `rechte` ne peut qu'en RETIRER, jamais en ajouter
   const jetzt = reglerRechte(q, profil), eng = Object.fromEntries(Object.entries(jetzt).map(([n, v]) => [n, v && !(rechte && rechte[n] === false)]));
-  return { q, rechte: eng, r: reglerNach(reglerKatalog({ quellen: q, profil, rechte: eng }), r.id) };
+  return { q, rechte: eng, r: reglerNach(reglerKatalog({ quellen: q, profil, rechte: eng, stand, heute }), r.id) };
 }
 async function tun(art, r, wert, o) {
   let a;
@@ -108,7 +108,7 @@ async function tun(art, r, wert, o) {
   // Sans code du serveur, le refus n'est pas sûr : quand une Frist sans standard est enlevée, le serveur répond « null » et la porte
   // de l'app le rend comme une erreur alors que c'est fait. On relit : la valeur demandée est-elle en vigueur ?
   if (!code && a && !a.lokal) {
-    const f = await frisch(r, { quellen: o.quellen, profil: o.profil, P: o.P, heute: o.heute });
+    const f = await frisch(r, { quellen: o.quellen, profil: o.profil, P: o.P, heute: o.heute, stand: o.stand });
     if (f.r && !f.r.heute.nichtGelesen && steht(f.r, r, wert)) return { a: {} };
   }
   return { nein: nein(code === "23514" && r.id.startsWith("soll.bedingung.") ? BED_NEIN : neinText(art, a), code) };
@@ -124,20 +124,20 @@ const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.p
  * « Übernehmen ». → { ok, text, beleg, quellen } ; `quellen` = les lectures à jour (l'écran reconstruit son catalogue avec).
  * beleg = { id, art, name, vorher, nachher, vorherText, nachherText, am, grund } : ce que « Rückgängig » demande.
  */
-export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = null, rechte = null, grund = "", heute = "", porten = {}, jetzt = () => new Date() } = {}) {
+export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = null, rechte = null, grund = "", heute = "", stand = null, porten = {}, jetzt = () => new Date() } = {}) {
   const P = { ...PORTEN, ...porten };
   if (!regler || !TUN[regler.art]) return nein("Das wird hier nicht eingestellt.");
   if (!regler.darf.ja) return nein(regler.darf.warum, "42501");
   const falsch = wertPruefen(regler, wert); if (falsch) return nein(falsch);
   const g = String(grund || regler.grundVorschlag || "").trim();
   if (regler.grundNoetig && (g.length < 3 || g.length > 300)) return nein(TEXT.grundFehlt);
-  const f = await frisch(regler, { quellen, profil, rechte, P, heute });
+  const f = await frisch(regler, { quellen, profil, rechte, P, heute, stand });
   if (!f.r || f.r.heute.nichtGelesen) return nein("Der heutige Wert ist gerade nicht lesbar. Es wurde nichts geändert.");
   if (!f.r.darf.ja) return nein(f.r.darf.warum, "42501");
   if (!gleich(f.r.heute.wert, regler.heute.wert)) return { ...nein(TEXT.geaendert, "PT409"), quellen: f.q };
-  const w = regler.form === "zahl" ? Number(wert) : wert, o = { profil, rechte: f.rechte, quellen: f.q, P, heute, grund: g };
+  const w = regler.form === "zahl" ? Number(wert) : wert, o = { profil, rechte: f.rechte, quellen: f.q, P, heute, stand, grund: g };
   const t = await tun(regler.art, f.r, w, o); if (t.nein) return t.nein;
-  const neu = await nachlesen(regler, o), nr = reglerNach(reglerKatalog({ quellen: neu, profil }), regler.id);
+  const neu = await nachlesen(regler, o), nr = reglerNach(reglerKatalog({ quellen: neu, profil, stand, heute }), regler.id);
   const vorher = regler.art === "frist" ? f.r.frist.zeile : ["soll", "profilziel"].includes(regler.art) && f.r.heute.herkunft.key !== "leitung" ? null : regler.art === "ablauf" && Number.isInteger(t.a.vorher) ? t.a.vorher : f.r.heute.wert;
   const beleg = { id: regler.id, art: regler.art, name: regler.name, vorher, nachher: w, vorherText: f.r.heute.text, nachherText: nr && !nr.heute.nichtGelesen ? nr.heute.text : null, am: jetzt().toISOString(), grund: g,
     ...(regler.art === "schwelle" ? { stufeVorher: f.r.stufeVorher } : {}), moeglich: !(regler.id === "soll.gesamt" && vorher === null) };
@@ -145,14 +145,14 @@ export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = n
 }
 
 /** « Rückgängig » : la valeur d'avant, par la même fonction. Refuse si le réglage ne vaut plus ce que ce geste avait posé. */
-export async function reglerZurueck(beleg, { quellen = {}, profil = null, rechte = null, heute = "", porten = {} } = {}) {
+export async function reglerZurueck(beleg, { quellen = {}, profil = null, rechte = null, heute = "", stand = null, porten = {} } = {}) {
   const P = { ...PORTEN, ...porten };
   if (!beleg || !TUN[beleg.art] || beleg.moeglich === false) return nein("Das lässt sich nicht rückgängig machen.");
-  const f = await frisch(beleg, { quellen, profil, rechte, P, heute });
+  const f = await frisch(beleg, { quellen, profil, rechte, P, heute, stand });
   if (!f.r || f.r.heute.nichtGelesen) return nein("Der heutige Wert ist gerade nicht lesbar. Es wurde nichts geändert.");
   if (!f.r.darf.ja) return nein(f.r.darf.warum, "42501");
   if (!gleich(f.r.heute.wert, beleg.nachher)) return { ...nein(TEXT.geaendert, "PT409"), quellen: f.q };
-  const o = { profil, rechte: f.rechte, quellen: f.q, P, heute, stufeVorher: beleg.stufeVorher, grund: `Rückgängig: ${beleg.grund || beleg.name}`.slice(0, 300) };
+  const o = { profil, rechte: f.rechte, quellen: f.q, P, heute, stand, stufeVorher: beleg.stufeVorher, grund: `Rückgängig: ${beleg.grund || beleg.name}`.slice(0, 300) };
   const t = await tun(beleg.art, f.r, beleg.vorher, o); if (t.nein) return t.nein;
   return { ok: true, text: TEXT.zurueck, quellen: await nachlesen(beleg, o) };
 }

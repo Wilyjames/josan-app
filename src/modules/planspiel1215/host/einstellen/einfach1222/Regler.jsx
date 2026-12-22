@@ -71,29 +71,39 @@ export function Wirkung({ w, quelle = true }) {
   return (
     <div className="e22-wirkung" data-e22-berechenbar={w.berechenbar ? "" : undefined} role="status">
       <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>
-      {(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={`s${i}`} className="e22-neben">{t}</p>)}
+      {(w.proben || []).length ? <dl className="e22-proben">{w.proben.map((p) => <div key={p.zeit} data-e22-probe={p.zeit} data-e22-gemessen={p.gemessen ? "" : undefined}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl> : null}
+      {(w.saetze || []).filter((t) => t !== w.satz).slice(0, 4).map((t, i) => <p key={`s${i}`} className="e22-neben">{t}</p>)}
       {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">Auch betroffen: {a.text}</p>)}
       {quelle && w.stunden && w.stunden.quelle ? <p className="e22-neben">{ART[w.stunden.art] || "Gerechnet"} · {w.stunden.quelle}</p> : null}
+      {w.proben && w.gilt ? <p className="e22-neben" data-e22-gilt="">{w.gilt}</p> : null}
     </div>
   );
 }
 
 /** Un réglage. `lage` : la réserve commune ; `knapp` : seulement la main (le nom et l'effet sont déjà dits autour). */
-export function ReglerZeile({ lage, regler: r, knapp = false }) {
+export function ReglerZeile({ lage, regler, knapp = false }) {
+  const [weite, setWeite] = useState(null), reichweite = regler.reichweite || null;   // une Frist : cette Baustelle, tout le client, ou l'entreprise
+  const r = (weite && lage.nach(weite)) || regler;
   const Z = useLage(lage), neu = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), wert = neu ? Z.entwurf[r.id] : r.heute.wert;
   const waehlen = (v) => lage.waehlen(r, v), grundId = useId();
   const zu = r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum;
   const Form = r.form === "zahl" ? Zahl : r.form === "spanne" ? Spanne : r.form === "personen" || r.form === "profile" ? Mehrere : Wahl;
   return (
-    <li className="e22-regler" data-e22-regler={r.id} data-e22-neu={neu ? "" : undefined}>
+    <li className="e22-regler" data-e22-regler={regler.id} data-e22-neu={neu ? "" : undefined}>
       {knapp ? null : <h4>{r.name}</h4>}
       <p className="e22-satz">{r.satz}</p>
+      {reichweite ? <div className="e22-weite" role="group" aria-label="Wofür gilt das?">{reichweite.map((x) => <button key={x.id} type="button" aria-pressed={r.id === x.id} disabled={Z.laeuft} onClick={() => setWeite(x.id)}>{x.text}</button>)}</div> : null}
       {zu ? <p className="e22-fest"><b>{r.heute.text}</b><span>{zu}</span></p> : <Form r={r} wert={wert} waehlen={waehlen} laeuft={Z.laeuft} />}
       {knapp ? null : neu ? <p className="e22-neben">Heute: {r.heute.text}. <button type="button" className="e22-link" disabled={Z.laeuft} onClick={() => lage.verwerfen([r.id])}>So lassen</button></p>
         : !zu && r.empfohlen && !gleich(r.empfohlen.wert, r.heute.wert) ? (
           <div className="e22-vorschlag"><p><b>Der Zwilling schlägt vor: {r.empfohlen.text}.</b> {r.empfohlen.warum}</p><Knopf data-e22-vorschlag onClick={() => waehlen(r.empfohlen.wert)}>Vorschlag nehmen</Knopf></div>
         ) : null}
       {neu && !knapp ? <Wirkung w={Z.wirkung[r.id]} /> : null}
+      {!knapp && ((r.auskunft || []).length || (r.regeln || []).length) ? (
+        <details className="e22-alle e22-woher"><summary>Woher kommt der Wert?</summary>
+          {(r.auskunft || []).map((t, i) => <p key={i} className="e22-neben">{t}</p>)}
+          {(r.regeln || []).length ? <><p className="e22-neben"><b>Wann schlägt der Zwilling ein neues Ziel vor?</b></p><ul className="e22-regeln">{r.regeln.map((x) => <li key={x.id} data-e22-ok={x.ok ? "ja" : "nein"}><span className="e22-nur-vorlesen">{x.ok ? "Erfüllt: " : "Nicht erfüllt: "}</span>{x.text}</li>)}</ul></> : null}
+        </details>) : null}
       {neu && r.grundNoetig ? <label className="e22-grund" htmlFor={grundId}>Grund<input id={grundId} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}
       {Z.fehler[r.id] ? <p className="e22-fehler" role="alert">{Z.fehler[r.id]}</p> : null}
     </li>

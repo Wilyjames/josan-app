@@ -12,6 +12,8 @@ import { dauerText, fristName, GLIED } from "./namen.js";
 import { profilName } from "./katalog.js";
 import { wertPruefen } from "./schreiben.js";
 import { messung } from "../stunde/_vertrag.js";
+import { probenBauen, KEINE_ANTWORT } from "./proben.js";
+import { kundenListe } from "./kundenListe.js";
 import * as netz from "../../../gesten/netzSteuerung.js";
 import { sollQuellen } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
@@ -25,9 +27,10 @@ import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 export const TAGE = 28;
 /** Les lectures de calcul ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const WIRKUNG_PORTEN = Object.freeze({
-  fristWirkung: ({ element, wert, baustelle = null }) => tor("zwilling_frist_wirkung", { p_element: element, p_wert: wert, p_tage: TAGE, p_baustelle: baustelle }),
+  fristWirkung: ({ element, wert, baustelle = null, tage = TAGE }) => tor("zwilling_frist_wirkung", { p_element: element, p_wert: wert, p_tage: tage, p_baustelle: baustelle }),
   rejeu: (element, wert) => leitstandPorten().hebelRejeu(element, wert, TAGE),
   ziel: (modell) => reglerPorten().ziel(modell),
+  faelle: () => tor("zwilling_faelle_vier_wochen", {}),
 });
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -89,11 +92,19 @@ function profilziel(r, wert, { stand }) {
 }
 
 // ---------- FRISTEN ----------
-async function frist(r, wert, { quellen, P }) {
+/** Le rejeu d'une Frist de client : la somme de ses Baustellen connues ; une seule pas lue : rien n'est dit. */
+async function kundenRejeu(P, f, w, quellen, o) {
+  const k = (kundenListe(quellen) || []).find((x) => x.kunde === f.ref), alle = k ? await Promise.all(k.baustellen.map((baustelle) => P.fristWirkung({ element: f.element, wert: w, baustelle, ...o }))) : [];
+  if (!alle.length || alle.some((a) => !a || a.fehler || a.gemessen === false)) return null;
+  const summe = (s) => { const l = alle.map((a) => a[s]), n = (feld) => l.reduce((x, y) => x + (y[feld] || 0), 0), h = l.map((y) => (y.spaet === 0 ? 0 : zahl(y.stunden))); return { anzahl: n("anzahl"), spaet: n("spaet"), stunden: h.some((x) => x == null) ? null : R1(h.reduce((x, y) => x + y, 0)), ohne_stunden: n("ohne_stunden"), geschaetzt: n("geschaetzt") }; };
+  return { heute: summe("heute"), simuliert: summe("simuliert") };
+}
+async function frist(r, wert, { quellen, P, tage = null }) {
   const f = r.frist, w = wert && typeof wert === "object" ? wert.wert : Number(wert), n = fristName(f.art, f.element), modell = /^([a-z0-9_]{2,40})#([1-8])$/.exec(f.element);
   const andere = n ? kreuz(n.glieder, n.wirkt, quellen) : [];
   if (f.portee === "profil") return nichts("Für ein einzelnes Profil lässt sich das nicht nachrechnen.");
   if (f.art === "schritt" && modell) {
+    if (tage) return nichts("Für einen einzelnen Schritt gibt es nur die Nachrechnung über vier Wochen.");
     if (f.portee !== "firma") return nichts("Für eine einzelne Baustelle lässt sich dieser Schritt nicht nachrechnen.");
     const z = await P.ziel(modell[1]), p = z && !z.fehler ? liste(z.parameter).find((x) => x && String(x.nr) === modell[2]) : null, v = p && liste(p.varianten).find((x) => Number(x.wert) === w);
     if (!z || z.fehler) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
@@ -103,19 +114,21 @@ async function frist(r, wert, { quellen, P }) {
   }
   if (f.art !== "objektiv" || !EINSTELLUNG_ELEMENTE.includes(f.element)) return nichts(n && (n.glieder.length || n.bed.length) ? "Der Zwilling hat dafür noch keine Messung aus den letzten vier Wochen." : "Diese Frist hängt an keiner Stunde der Kette.");
   const ort = f.portee === "projekt" ? f.ref : null;
-  let a = await P.fristWirkung({ element: f.element, wert: w, baustelle: ort });
-  if ((!a || a.fehler) && !ort) a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
+  const o = tage ? { tage } : {};
+  let a = f.portee === "kunde" ? await kundenRejeu(P, f, w, quellen, o) : await P.fristWirkung({ element: f.element, wert: w, baustelle: ort, ...o });
+  if ((!a || a.fehler) && !ort && !tage && f.portee !== "kunde") a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
   if (!a || a.fehler || a.gemessen === false) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
-  if (!(a.heute && a.heute.anzahl > 0)) return nichts(ort ? "Auf dieser Baustelle gab es in den letzten vier Wochen keinen solchen Fall." : "In den letzten vier Wochen gab es keinen solchen Fall.");
+  if (!(a.heute && a.heute.anzahl > 0)) return nichts(tage ? "In den letzten sieben Tagen gab es keinen solchen Fall." : ort ? "Auf dieser Baustelle gab es in den letzten vier Wochen keinen solchen Fall." : "In den letzten vier Wochen gab es keinen solchen Fall.");
   return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen");
 }
 function ausRejeu(a, w, einheit, andere, quelle) {
   const v = a.heute, n = a.simuliert, d = n.spaet - v.spaet, hv = v.spaet === 0 ? 0 : zahl(v.stunden), hn = n.spaet === 0 ? 0 : zahl(n.stunden), mitH = "stunden" in v && hv != null && hn != null;
   const dh = mitH ? R1(hn - hv) : null, ohne = Math.max(v.ohne_stunden || 0, n.ohne_stunden || 0), gesch = (v.geschaetzt || 0) + (n.geschaetzt || 0) > 0;
-  const saetze = [`Mit ${dauerText(w, einheit)} wären in den letzten vier Wochen ${n.spaet} von ${faelle(n.anzahl)} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  const saetze = [`Mit ${dauerText(w, einheit)} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gewesen. Heute zählen ${v.spaet}.`];
   if (mitH && dh !== 0) saetze.push(dh > 0 ? "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon." : "Diese Stunden fallen dann später auf.");
   if (mitH && ohne) saetze.push(`${faelle(ohne)} ohne Stundenangabe ${ohne === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (!mitH) saetze.push("Wirkung in Stunden: nicht berechenbar.");
+  if (d !== 0 || dh) saetze.push(KEINE_ANTWORT);
   const satz = d === 0 && !dh ? "In den letzten vier Wochen hätte das nichts geändert."
     : dh ? `${gesch ? "Etwa " : ""}${std(dh)} wären ${dh > 0 ? "früher" : "später"} aufgefallen.` : `${faelle(Math.abs(d))} ${Math.abs(d) === 1 ? "wäre" : "wären"} ${d > 0 ? "früher" : "später"} aufgefallen.`;
   return gut({ satz, saetze, andere, faelle: { vorher: { anzahl: v.anzahl, spaet: v.spaet }, nachher: { anzahl: n.anzahl, spaet: n.spaet }, tage: TAGE, quelle },
@@ -165,7 +178,16 @@ export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, 
   if (regler.fest) return { ...nichts(regler.fest.satz), gerechnetAm: am };
   const falsch = wertPruefen(regler, wert);
   if (falsch) return { ...nichts(falsch), gerechnetAm: am };
-  if (!JE[regler.art]) return { ...nichts(OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung."), gerechnetAm: am };
-  try { return { ...(await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } })), gerechnetAm: am }; }
+  const ctx = { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten }, profilName }, gilt = `Nur ausprobiert. Es gilt weiter: ${regler.heute.text}.`;
+  // `proben` : maintenant et sur quatre semaines, à la demande de l'écran seulement (reglerProben) ; le chemin inverse n'en a pas besoin
+  try { return { ...(JE[regler.art] ? await JE[regler.art](regler, wert, ctx) : nichts(OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung.")), gilt, gerechnetAm: am }; }
   catch (e) { console.error(e); return { ...nichts("Die Nachrechnung hat nicht geklappt."), gerechnetAm: am }; }
+}
+/** L'essai complet pour l'écran : la Wirkung, plus `proben` (maintenant, puis quatre semaines). N'écrit rien, ne lève jamais. */
+export async function reglerProben(regler, wert, o = {}) {
+  const w = await reglerWirkung(regler, wert, o);
+  if (!regler || regler.fest || wertPruefen(regler, wert)) return w;
+  const ctx = { quellen: o.quellen || {}, stand: o.stand || null, P: { ...WIRKUNG_PORTEN, ...(o.porten || {}) }, profilName };
+  if (regler.art === "frist") ctx.kurz = () => frist(regler, wert, { ...ctx, tage: 7 });
+  try { return { ...w, proben: await probenBauen(regler, wert, w, ctx) }; } catch (e) { console.error(e); return w; }
 }

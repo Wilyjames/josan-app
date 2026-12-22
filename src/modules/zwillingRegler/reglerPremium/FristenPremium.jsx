@@ -24,7 +24,7 @@ const EINHEITEN = Object.freeze([["werktage", "Werktage"], ["tage", "Tage"], ["s
 const EINZAHL = Object.freeze({ werktage: "Werktag", tage: "Tag", stunden: "Stunde" });
 const wertText = (n, e) => `${NF.format(Number(n))} ${tt(Number(n) === 1 ? EINZAHL[e] || e : (EINHEITEN.find(([k]) => k === e) || [e, e])[1])}`;
 const artText = (a) => tt((FRIST_ARTEN.find(([k]) => k === a) || [a, a])[1]);
-const porteeText = (x) => `${tt((FRIST_PORTEES.find(([k]) => k === x.portee) || [x.portee, x.portee])[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(DROLE_LABEL[x.portee_ref] || x.portee_ref) : x.portee_ref}` : ""}`;
+const porteeText = (x) => `${tt((FRIST_PORTEES.find(([k]) => k === x.portee) || [x.portee, x.portee === "kunde" ? "Kunde" : x.portee])[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(DROLE_LABEL[x.portee_ref] || x.portee_ref) : x.portee_ref}` : ""}`;
 
 function FristZeile({ f, waehlen, gewaehlt }) {
   const e = f.eigene[0];

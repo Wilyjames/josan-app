@@ -84,10 +84,10 @@
       "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261222122000_perf_zwilling_regler_lesen_1222.sql", "zeile": 122, "text": "create or replace function public.zwilling_regler_lesen()",
                  "garde": { "zeile": 155, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
       "rpc": [
-        { "funktion": "zwilling_frist_setzen", "datei": "20261213090000_zwilling_regler.sql", "zeile": 370,
+        { "funktion": "zwilling_frist_setzen", "datei": "20261222181000_frist_kunde_1222.sql", "zeile": 13,
           "text": "create or replace function public.zwilling_frist_setzen(",
-          "garde": { "zeile": 379, "text": "v_wer := public.zwilling_regler_leitung(ich);" },
-          "garde2": { "zeile": 380, "text": "if v_wer is null then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
+          "garde": { "zeile": 22, "text": "v_wer := public.zwilling_regler_leitung(ich);" },
+          "garde2": { "zeile": 23, "text": "if v_wer is null then raise exception 'Nur Geschäftsführung oder Administrator' using errcode = '42501'; end if;" },
           "helfer": "zwilling_regler_leitung" }
       ],
       "serverProfile": ["chefin", "master"]
