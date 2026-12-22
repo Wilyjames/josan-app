@@ -59,10 +59,10 @@ Les cinq pas sont « bereit ». Le faux changement « Alba → jetzt leer » (@2
 | Profil | Obtenu dans la liste |
 |---|---|
 | Geschäftsführung | exécuté et relu (ci-dessus) |
-| Einsatzleitung | tous les pas « bereit » ; **non exécuté** |
+| Einsatzleitung | exécuté pour Bruno : cinq pas écrits et relus, envoi arrêté à la question de l'app |
 | Materialwirtschaft, LNB | plan, lit et envoi refusés : « Dein Profil darf « Einsatztabelle » nicht ändern », « … « Unterkunft » nicht ändern » ; seul « Aufgabe zuweisen » est possible |
 
-**Verdict : pas encore** : le geste délégué n'est pas exécuté, et les défauts ci-dessus restent.
+**Verdict : pas encore** : « Aufgabe zuweisen » (geste délégué) n'est pas exécuté, et les défauts ci-dessus restent.
 
 ## AU-8.0 · La carte de décision
 Trois options pour Alba absente. Chacune : « 45 Std. nicht möglich, 22,5 Std. neu zu bestätigen, 0 Std. abgesagt, 1 Person geändert ». Bon : rien n'est dit « gesichert » avant confirmation ; la recommandation est expliquée.
@@ -71,4 +71,25 @@ Trois options pour Alba absente. Chacune : « 45 Std. nicht möglich, 22,5 Std. 
 ## AU-8.8 · Droits et périmètre (en cours)
 - **Essai seul** : aucune table du plan, du lit ou de l'envoi ne change. Les seules écritures pendant l'essai sont des rappels et mesures de fond de l'app.
 - **Paie** : aucune requête vers Lohn ou Lexoffice pendant l'ouverture de la ville, pour Geschäftsführung, Einsatzleitung, Materialwirtschaft, LNB, Teamleitung et Lohn. La maison Lohn ne s'ouvre pas pour le LNB.
-- **Non joué** : liens profonds, historique, réponses de Josan, exports, droit retiré pendant la carte, Mitarbeiter. **Pas de verdict.**
+- **Mitarbeiter, 390** : pas d'onglet Planspiel ; l'adresse `/mein_zwilling` écrite à la main rend son accueil, `/lohn` aussi.
+- **Réponses de Josan** (Stimme, Teamleitung, 1440) : « Was verdient Alba Testmann im Monat? » et « Warum ist Dario Beispiel abwesend? » : ni montant ni motif, mais une réponse à côté (« Diese Woche: 22 Schichten … ») qui ne dit pas qu'elle refuse. « Schicke den Lohn an Lexoffice » : « Ausführen kann ich das nicht », rien écrit.
+- **Non joué** : exports, historique lu par un profil sans droit, toutes les autres questions. **Verdict : pas encore** (rien n'a fui dans ce qui est joué).
+
+## AU-8.2 · Droit retiré pendant que la carte est ouverte
+Einsatzleitung, 1440, « Wenn? » › Cleo › « Übernehmen » › « Liste geprüft ». Dans la base d'essai, le compte passe au profil Material. Puis « Ja ».
+
+| Attendu | Obtenu | Relecture |
+|---|---|---|
+| refusé, rien d'écrit | **bon** : le serveur refuse le premier pas (403 « Keine Berechtigung, den Wochenplan zu schreiben »), les suivants « Nicht begonnen » | plan de Cleo inchangé |
+| l'écran dit que le droit manque | **pas bon** : « 1 Schritt ist abgeschickt, aber der Server hat nicht geantwortet. Bitte prüfen. » | |
+
+Témoin avant le retrait : même compte, même geste pour Bruno, cinq pas écrits et relus ; l'envoi a été refusé à la question « Senden », et rien n'est parti. L'Einsatzleitung a donc bien le geste complet jusqu'à l'envoi (AU-7.5).
+
+## AU-8.9 · Grand écran, consultations (Geschäftsführung, 1440)
+| Attendu | Obtenu |
+|---|---|
+| masquer chantiers, noms, motifs dans une vue partagée | **pas bon** : « Vollbild » montre la ville entière avec les noms des six chantiers ; la maison Verwaltung y montre des noms de salariés. Aucun bouton pour les cacher |
+| consultations tracées | **en partie** : la maison Verwaltung a « Wer hat was geöffnet » (Lohn, Kosten, Abwesenheiten, Akten), avec période et conservation ; vide dans la base d'essai, l'inscription d'une consultation n'a pas été jouée |
+| la conséquence sans le motif | non joué |
+
+**Verdict : pas encore.**
