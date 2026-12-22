@@ -80,4 +80,5 @@ export const FUNKTION_TEXT = Object.freeze({
 export const FUNKTION_IDS = Object.freeze(Object.keys(FUNKTION_TEXT));
 
 export const datumText = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : null);
+export const seitText = (n) => `Seit ${n} ${n === 1 ? "Werktag" : "Werktagen"}`;
 export const tageText = (n) => `${n} ${n === 1 ? "Werktag" : "Werktage"}`;
