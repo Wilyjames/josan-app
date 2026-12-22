@@ -14,6 +14,7 @@
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { ohneUngeleseneBestaetigung } from "../quote/quoteEcht.js";
 import { berlinMinuten, istIsoTag } from "../../kern/zeit.js";
+import { tafelBild } from "../tafel/tafelWelt.js";
 
 export const TAFEL_BESTAETIGUNG_SCHALTER = "fix:v2_tafel_bestaetigung_lage_1221";
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
@@ -34,3 +35,16 @@ export function tafelSchichtenAusLage(lage, { aktiv = tafelBestaetigungAn } = {}
     .map((x) => ({ stunden: Number(x.stunden), bestaetigt: !!(x.stufen && x.stufen[3]), beginn: istIsoTag(x.iso) ? berlinMinuten(x.iso, "00:00") : null }));
 }
 
+/**
+ * La Tafel recalculée avec les Schichten de la Lage, ou null (clé AUS, copie, rien lu, porte non chargée). Les options sont
+ * CELLES DE LA PORTE V2Tafel (`quelle.tafelOptionen`, posées par elle ; aucune clé lue ici). Rendu par useTafelZusatz :
+ * V2Tafel fusionne `{ ...bild, ...zusatz }` (ligne épinglée) ; seule la ligne « bestaetigung » diffère de `bild`.
+ */
+export function bestaetigungTafelBild(quelle, lage, { aktiv = tafelBestaetigungAn } = {}) {
+  if (!quelle || quelle.kopie) return null;
+  const s = tafelSchichtenAusLage(lage, { aktiv });
+  if (!s) return null;
+  const o = quelle.tafelOptionen && typeof quelle.tafelOptionen === "object" ? quelle.tafelOptionen : {};
+  const { tafelOptionen, ...q } = quelle;   // eslint-disable-line no-unused-vars
+  return tafelBild({ ...q, schichten: s }, o);
+}

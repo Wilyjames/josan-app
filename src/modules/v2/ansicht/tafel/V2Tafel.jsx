@@ -19,7 +19,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { appStandZeiten } from "../../anschluss/appStand.js";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
-import { tafelBild, lageGelesenAm } from "./tafelWelt.js"; import { useLageFuerTafel } from "../tafelBestaetigung1221/relais.js"; import { tafelSchichtenAusLage } from "../tafelBestaetigung1221/bestaetigungLage1221.js";   /* C2-NICHT-GELESEN P2 (fix:v2_tafel_bestaetigung_lage_1221 AUS : null, rien) */
+import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
 import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
 import { v2Audit54An } from "../../modell/audit54Tor.js";   /* C2-SEUL-A06-6 : concept:v2_audit54_1219 AUS = écran identique */
 import { V2T_CSS } from "./stil.js";
@@ -89,7 +89,7 @@ export function TafelAnsicht({ bild }) {
 export function V2Tafel() {
   const stand = useAppStand();
   const an = v2EchteDatenAn();
-  const leser = useLeser(); const lageP2 = useLageFuerTafel();   // C2-NICHT-GELESEN P2 : le résultat de la Lage (AUS : null)
+  const leser = useLeser();
   // C2-RELECTURE-ECRANS : l'horloge avance (une minute) et l'heure de lecture vient du relais — une valeur lue il y a
   // plus de 60 Min. devient « veraltet » et ne porte plus de décision (6.2). Copie : instant fixe, aucune minuterie.
   const [uhr, setUhr] = useState(() => Math.floor(Date.now() / 60000));
@@ -104,10 +104,10 @@ export function V2Tafel() {
     echt: () => { const l = v2LageFuerLeser(stand, { heute: heuteIso(), leser });
       return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()), zeiten: appStandZeiten() }; },
   }).daten || { verdikte: [], kopie: false, stand: null, quellen: {}, gelesenAm: null }, [an, stand, leser]);   /* I160b : echte_daten AN non lue → datenWahl rend null (HOTFIX7 2f742e3f78) : Tafel vide « nicht gelesen », jamais la copie ni un plantage ; AUS : la copie, inchangée */
-  const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]); const schP2 = useMemo(() => tafelSchichtenAusLage(lageP2), [lageP2]); if (quelle && !quelle.kopie) { if (schP2) quelle.schichten = schP2; else delete quelle.schichten; }   // C2-NICHT-GELESEN P2 : tafelWelt lit `schichten` (relu à la minute, comme la Tafel) ; AUS : schP2 null, rien
+  const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]);
   const luecke = v2Wahrheit06An();
   const umfang54 = v2Audit54An();
-  const quellenFrische = tafelQuellenFrischeAn();
+  const quellenFrische = tafelQuellenFrischeAn(); if (quelle && !quelle.kopie) quelle.tafelOptionen = { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) };   // C2-NICHT-GELESEN P2 : la porte passe SES options à useTafelZusatz (fix:v2_tafel_bestaetigung_lage_1221 AUS : non lues)
   const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) }), [quelle, luecke, umfang54, quellenFrische]); const zusatz = useTafelZusatz({ quelle, stand, an, leser });
   return <TafelAnsicht bild={zusatz ? { ...bild, ...zusatz } : bild} />;
 }

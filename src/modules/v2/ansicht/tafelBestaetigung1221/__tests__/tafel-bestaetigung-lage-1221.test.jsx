@@ -13,7 +13,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { appTorSetzen, _appTorLeeren } from "../../../kern/appTor.js";
-import { tafelSchichtenAusLage, TAFEL_BESTAETIGUNG_SCHALTER } from "../bestaetigungLage1221.js";
+import { tafelSchichtenAusLage, bestaetigungTafelBild, TAFEL_BESTAETIGUNG_SCHALTER } from "../bestaetigungLage1221.js";
 import { tafelBild } from "../../tafel/tafelWelt.js";
 import { offeneSchichten } from "../../lage/modell.js";
 
@@ -73,6 +73,21 @@ describe("②b tafelWelt : `schichten` posée par V2Tafel remplace la seule lign
       expect(neu.achsen.find((a) => a.key === "bestaetigung").text).not.toMatch(/Quelle nicht gelesen/);
       expect(neu.quellen).toEqual(alt.quellen);
     }
+  });
+});
+
+describe("②c useTafelZusatz : la Tafel recalculée avec les options de la porte (quelle.tafelOptionen)", () => {
+  it("AN : = tafelBild(quelle + schichten, options de la porte) ; AUS / copie / sans Lage : null", () => {
+    karte({ [ECHT]: "an", [TAFEL_BESTAETIGUNG_SCHALTER]: "an" });
+    for (const opt of [{ luecke: false }, { luecke: true, umfang54: true }, { luecke: false, quellenFrische: true }]) {
+      const q = { ...QUELLE(), tafelOptionen: opt };
+      const neu = bestaetigungTafelBild(q, LAGE);
+      expect(neu).toEqual(tafelBild(QUELLE({ schichten: tafelSchichtenAusLage(LAGE) }), opt));
+      expect(zeile(neu, "bestaetigung").quote).toBe("34,9 %");
+    }
+    expect(bestaetigungTafelBild({ ...QUELLE(), kopie: true }, LAGE)).toBeNull();
+    expect(bestaetigungTafelBild(QUELLE(), null)).toBeNull();
+    karte({ [ECHT]: "an" }); expect(bestaetigungTafelBild(QUELLE(), LAGE)).toBeNull();
   });
 });
 
