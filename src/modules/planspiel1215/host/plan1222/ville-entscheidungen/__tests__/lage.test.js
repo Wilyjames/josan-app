@@ -30,6 +30,10 @@ describe("les options", () => {
     const { f, O } = lage(stand([NORD, ["Süd", 3, "07:00-15:00", [["100 SI", 0], ["150 SA", 2]]]], KANN), 0, { rest: true });
     expect(f.einsaetze).toHaveLength(2); expect(f.warten).toContain("2 ganze Teams mit zusammen 32 Std."); expect(O).toHaveLength(1); expect(O[0].gehalten).toBe(2);
   });
+  it("reste de la semaine : le service déjà commencé n'empêche pas de sauver le suivant", () => {
+    const s = stand([NORD, ["Süd", 3, "07:00-15:00", [["100 SI", 0], ["150 SA", 2]]]], KANN), h = gelesen(s), von = dienstModell(h.w, h.verdikte, h).zeilen.find((z) => z.baustelle === "Nord").von;
+    const { f, O } = lage(s, 0, { rest: true, jetzt: von + 60 }); expect(f.abgelaufen).toBe(false); expect(f.einsaetze).toHaveLength(1); expect(f.einsaetze[0]).toContain("Süd"); expect(O[0].stufe).toBe("bereit");
+  });
   it("service commencé : l'option n'est plus utile ; personne absente du plan : refus", () => {
     const s = stand([NORD], KANN), h = gelesen(s), von = dienstModell(h.w, h.verdikte, h).zeilen[0].von;
     expect(lage(s, 0, { jetzt: von + 60 }).f.abgelaufen).toBe(true); expect(lage(s, 4).f.ok).toBe(false);

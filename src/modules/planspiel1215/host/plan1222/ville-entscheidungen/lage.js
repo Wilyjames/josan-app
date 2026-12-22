@@ -21,8 +21,9 @@ const RANG = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };
 export const MAX_ANDERE = 2, MAX_TAGE_SPAETER = 3;
 
 /** Les Einsätze où la personne tombe : celui choisi, ou tous ceux qu'elle tient encore dans la semaine lue. */
-export function betroffen(m, { einsatz, person, rest }) {
-  return m.zeilen.filter((z) => (rest || z.id === einsatz) && z.posten.some((p) => p.fest && p.id === person)).sort((a, b) => a.von - b.von);
+export function betroffen(m, { einsatz, person, rest }, jetzt = 0) {
+  const Z = m.zeilen.filter((z) => (rest || z.id === einsatz) && z.posten.some((p) => p.fest && p.id === person)).sort((a, b) => a.von - b.von), kommt = Z.filter((z) => z.von > jetzt);
+  return rest && kommt.length ? kommt : Z;   // reste de la semaine : un service déjà commencé n'empêche pas de sauver les suivants
 }
 /** Le véhicule de la personne tombée passe à son équipe pour ces services ; le reste du temps il reste chez elle. */
 function wagenFrei(belegt, person, Z) {
@@ -64,7 +65,7 @@ function lesen(h, basis, r, Z, orte, { neu = null } = {}) {
  * @param o.welt la semaine sans les personnes sans titre (auftrag.js#weltMitNachweis) ; o.basis : gesamtPruefen(welt)
  */
 export function lageVorbereiten(h, m, eingabe, { welt, basis }) {
-  const Z = betroffen(m, eingabe); if (!Z.length) return { ok: false, grund: "Diese Person steht hier nicht mehr im Plan." };
+  const Z = betroffen(m, eingabe, h.jetzt); if (!Z.length) return { ok: false, grund: "Diese Person steht hier nicht mehr im Plan." };
   const wer = nameVon(h.w, eingabe.person), wagen = hatWagen(welt, eingabe.person, Z), ohne = mitAusfall(welt, eingabe.person, Z), orte = new Map(m.zeilen.map((z) => [z.id, `${z.baustelle}, ${z.wann}`]));
   const luecken = Z.flatMap((z) => z.posten.filter((p) => p.fest && p.id === eingabe.person).map((p) => ({ z, p }))), erste = Z[0];
   const lm = letzterMoment({ beginn: erste.von, jetzt: h.jetzt }), bis = lm.zustand === "nicht_moeglich" ? "Der Dienst hat schon begonnen." : `Nützlich bis ${uhrText(erste.von)}, noch ${std(lm.margeMin)}. Die Anfahrt ist nicht eingerechnet.`;
