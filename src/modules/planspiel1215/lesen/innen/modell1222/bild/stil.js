@@ -66,6 +66,8 @@ export const BAU_CSS = `
 .el .gb-schild{position:absolute;transform:translate(-50%,calc(-100% - 2.5rem));display:grid;grid-template-columns:minmax(0,1fr);width:max-content;max-width:12.5rem;padding:.1875rem .4375rem .25rem;border:1px solid var(--el-rand);border-radius:.5rem;background:rgba(8,18,27,.9);text-align:left;cursor:pointer;line-height:1.2}
 .el .gb-schild::after,.el .gb-raum::after,.el .gb-tor::after{content:"";position:absolute;inset:-.25rem 0;min-height:2.75rem}
 .el .gb-schild:not([data-kurz],[data-eng]){z-index:1}
+/* déplié au survol, le signe garde son pied : il ne quitte pas la souris au moment du clic */
+.el .gb-schild:is([data-kurz],[data-eng]):is(:hover,:focus-visible){transform:translate(-50%,calc(-100% - var(--gb-kopf,2.5rem)));z-index:3}
 .el .gb-schild i{font-style:normal;font-weight:800;margin-right:.3125rem;color:var(--el-leise)}
 .el .gb-schild b{font-weight:700;font-size:var(--fs-sm,.8125rem);overflow-wrap:anywhere}
 .el .gb-schild span{color:var(--el-tx);font-size:var(--fs-xs,.75rem);overflow-wrap:anywhere}
