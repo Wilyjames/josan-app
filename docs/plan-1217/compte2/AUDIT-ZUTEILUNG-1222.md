@@ -33,7 +33,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | AU-2.6 | Les essais éparpillés en quatre lieux ; changer une donnée de départ → nouvelle réponse jusqu'à la confirmation | 2 | PS-WENN-EINS | h94 | deux semaines différentes, deux réponses justes | vu en partie : deux semaines, chiffres justes à 1440 ; confirmation après une fausse alerte · C4-ABNAHME-2 @e787c523db4 (50f7da4be46 + vitesse) |
 | AU-2.7 | App complète : superposition en haut à 1440 ; à 390 noms hors écran, recouvrements, titre hors cadre. Avec en-tête, navigation et assistant, clair et sombre | 1 | PLAN-DESIGN, PLAN-BILD | h94 en partie | mesure des recouvrements = 0 dans l'app montée | pas encore |
 | AU-2.8 | Distinguer « carte prête », « données partielles », « calculs prêts » ; refaire les mesures | 1 | VITESSE, PLAN-QUELLEN | neuf | les trois états vus à l'ouverture | pas encore |
-| AU-2.9 | Garder les 57 lieux, 6 onglets, 15 boutons, par profil ; dire les écarts dus aux droits | 1 | PLAN-ABNAHME | GF 1440 vu | compte par profil | pas encore · GF, Einsatzleitung, Fuhrpark : seule perte = Sakra, trois titres (@4bfcb923f78) ; 12 profils en relevé |
+| AU-2.9 | Garder les 57 lieux, 6 onglets, 15 boutons, par profil ; dire les écarts dus aux droits | 1 | PLAN-ABNAHME | GF 1440 vu | compte par profil | pas encore · GF : 57 lieux retrouvés sur 57 (@2d23b56d891) ; « Alle Einstellungen » se referme seule ; autres profils en cours |
 
 ## §3 · Ce que la direction voit à l'ouverture
 | N° | Ce que l'audit demande | Lot | Fenêtre | État | Preuve | Verdict ABNAHME |
