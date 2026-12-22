@@ -72,7 +72,8 @@ async function buendeln(quelle) {
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   const leer = { name: "leer", load(id) { if (/\.json$/.test(id) && !id.startsWith("\0")) return { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" };
     return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-    resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
+    // C2-ROUGES p11 (22.12) : « ?worker&url » (pdfjsLaden.js, f93bf79dc8 COMPAT-IOS) rend aussi un module vide — même règle que _chromium.js.
+    resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
   try {
     return await einSkript((extra) => rolldown({
       input: eingang,

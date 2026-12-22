@@ -301,12 +301,12 @@
       ]
     },
     "src/modules/autopilotPlanung/tauschAuto.js": {
-      "lignes": 67,
+      "lignes": 71,
       "tranches": [
         [
           1,
-          67,
-          "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import)."
+          71,
+          "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import). · Nachgelesen 22.12 (Diff seit 067d50dfc6): C2-GARDES-RETRAIT-2 (fix:autonomie_ohne_deckel_1221, AUS) : useTauschAutoUmsetzen gilt auch mit dem Schlüssel AN (TAUSCH_AUTO_FREIGEGEBEN || ohneDeckelAn()) — Schlüssel AUS : wie gestern, nie automatisch ; dieselben Schreibaufrufe (autopilot_planung_melden, tauschUmsetzen), kein neuer, Zeilen verschoben (+4)."
         ]
       ]
     },
