@@ -99,7 +99,10 @@ describe("R57 · échange accepté, absent du plan — demandes réelles dépos�
       expect(s.r).toEqual({ aus: true }); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "tauschEcht|TauschEcht", "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js", "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js"]); // + 5ecefc1f52 (concept:v2_tausch_verlauf_1220 AUS, lecteur réutilisé)
+    // 22.12 : la passation de la ville (planspiel:ville_passation_1222) n'y prend que tagText, l'écriture d'une date ; ni le lecteur, ni l'écran
+    const FACH = "src/modules/planspiel1215/host/plan1222/ville-passation/fach.js";
+    expect([...fs.readFileSync(FACH, "utf8").matchAll(/import ([^;]*?) from "[^"]*(?:tauschEcht|TauschEcht)[^"]*"/g)].map((m) => m[1])).toEqual(["{ tagText }"]);
+    expect(importeure.filter((f) => f !== FACH)).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js", "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js"]); // + 5ecefc1f52 (concept:v2_tausch_verlauf_1220 AUS, lecteur réutilisé)
   });
   it("Mitarbeiter (et tout profil hors Einsatzleiter/Teamleiter/Chefin) : rien lu, aucun jour, aucun nom, la phrase « Keine Berechtigung »", () => {
     for (const profil of ["mitarbeiter", "lohnbuchhaltung", "statistiker", ""]) {
