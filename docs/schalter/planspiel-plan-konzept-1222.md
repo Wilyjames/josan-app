@@ -63,6 +63,11 @@ Branché par `host/pied1221/motorOrt.js` (registre `host/innenPied1221.js`, qui 
   « Ruhig » seulement si la file ET l'écran du lieu ont été lus en entier ; sinon ce qui manque est nommé.
 
 L'alarme (Geschäftsführung) apparaît aussi au-dessus de la ville dès l'ouverture (`motor/kopf.js`, appelé par le pied, `stadtOffen`) ; sans alarme, rien.
+Elle reste visible en Vollbild (elle entre dans la ville, qui lui laisse sa hauteur) et quand un intérieur est ouvert ; elle ne couvre rien.
+Les neuf moteurs de la tour disent chacun un nombre ou la raison de son absence. « Vom Ziel her », « Geht das überhaupt? », « Der beste Plan » et
+« Was hält die Woche aus? » sont calculés à l'ouverture de la tour (`motor/werte.js`), avec les modèles existants de la ville, sur une copie du
+Wochenplan déjà chargé : aucune requête, aucune écriture, aucun nom, aucun montant ; clé du moteur éteinte = rien n'est calculé.
+Les pièces du Zwilling : `motor/zimmer.js` (vrais objets ou raison exacte), lues par `zwillingZimmerLesen`.
 
 Lectures existantes seulement (`netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen`,
 `zwilling_fakten_lesen`, Verlauf) ; aucune écriture, aucune migration. Non lu = « nicht gelesen ». Le prochain passage est estimé (Takt 15 Min.).

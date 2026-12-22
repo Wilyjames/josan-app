@@ -52,9 +52,12 @@ export const MOTOR_CSS = `
 .ps-motor .pm-alarm[data-zustand="alarm"]{background:#7A1420;border-color:#FF8A8A;color:#fff}.ps-motor .pm-alarm[data-zustand="alarm"] :is(.pm-neben,.pm-unter,.pm-link){color:#fff}.ps-motor .pm-alarm[data-zustand="alarm"] li{border-color:#B4505A}
 .ps-motor .pm-alarm[data-zustand="ungelesen"]{background:#2A2110;border-color:#8A6A2C}
 .ps1215-tor:has(.pl[data-pl-design]) .ps1215-platz>:first-child>.ps-motor[data-motor-kopf]{margin-top:3.75rem}
-.pl.pl-voll>[data-alarm-voll]{flex:none;max-height:35dvh;overflow:auto}.pl.pl-voll>[data-alarm-voll] .pm-alarm{margin:0}
-.ps1215-tor .pl.pl-voll>[data-alarm-voll]>.ps-motor[data-motor-kopf]{margin-top:0}
-.pl.pl-voll>[data-alarm-voll]~.pl-innen{top:calc(var(--pm-voll-h,0rem) + .75rem)}
+[data-alarm-voll],[data-alarm-oben]{position:absolute;left:0;right:0;max-height:35dvh;overflow:auto;box-sizing:border-box;padding:.5rem .75rem}
+[data-alarm-voll]{top:calc(-1*var(--pm-kopf-h,0rem));z-index:60}[data-alarm-oben]{top:0}
+.ps1215-tor :is([data-alarm-voll],[data-alarm-oben])>.ps-motor[data-motor-kopf][data-motor-kopf]{margin-top:0!important}:is([data-alarm-voll],[data-alarm-oben]) .pm-alarm{margin:0}
+@media (max-width:47.5rem){.ps1215-tor[data-pm-kopf]::before{content:"";grid-column:1/-1;grid-row:2}}
+div.ps1215-tor.ps1215-tor[data-pm-kopf][data-pm-kopf]{position:relative;padding-top:var(--pm-kopf-h)!important}
+.ps1215-tor .ps1215 .pl.pl-in-app.pl-voll[data-pm-kopf]{border-top:var(--pm-kopf-h) solid #050D14;box-sizing:border-box;overflow:visible}
 .ps-motor .pm-alarm-kopf{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
 @container (max-width:34rem){.ps-motor .pm-liste li{grid-template-columns:minmax(0,1fr)}.ps-motor .pm-neben{text-align:left}}
 @container (min-width:60rem){.ps-motor :is(.pm-organe,ul.pm-kette){grid-template-columns:repeat(4,minmax(0,1fr))}.ps-motor .pm-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-motor [data-motor-teil="stoerungen"]{grid-column:1/-1;grid-row:1}.ps-motor :is([data-motor-teil="organ"],[data-motor-teil="anschluesse"],.pm-teil:only-child,[data-motor-teil="durchgang"]:last-child,[data-motor-teil="sicht"]){grid-column:1/-1}.ps-motor .pm-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}.ps-motor :is([data-motor-teil="organe"],[data-motor-teil="motoren"]){grid-column:1/-1}.ps-motor [data-motor-teil="anschluesse"]{grid-column:1/-1}}

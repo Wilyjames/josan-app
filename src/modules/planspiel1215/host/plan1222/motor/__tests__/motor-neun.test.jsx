@@ -51,7 +51,7 @@ describe("les neuf moteurs", () => {
     expect(je({ karte: KEYS }, "teamleiter").kosten).toMatchObject({ zustand: "gesperrt", ziel: null }); expect(je({ karte: KEYS, ansichten: [] }).kosten.ziel).toBe(null);
   });
   it("« Folgen » : le compte de la propagation si elle est posée, jamais une simulation", () => {
-    const g = (folgen, dossiers = null) => M({ karte: KEYS, folgen, dossiers }).motoren.zeilen.find((x) => x.id === "folgen").gerade; expect(g({ dossiers: [{}, {}] })).toBe("2 Ereignisse haben gerade Folgen."); expect(g({ dossiers: [{}], simuliert: true })).toBe("Rechnet, sobald du ihn öffnest."); expect(g(null, [])).toBe("Gerade ist kein Ablauf offen.");
+    const g = (folgen, dossiers = null) => M({ karte: KEYS, folgen, dossiers }).motoren.zeilen.find((x) => x.id === "folgen").gerade; expect(g({ dossiers: [{}, {}] })).toBe("2 Ereignisse haben gerade Folgen."); expect(g({ dossiers: [{}], simuliert: true })).toBe("Noch keine Zahl: nicht gelesen."); expect(g(null, [])).toBe("Gerade ist kein Ablauf offen.");
   });
   it("zéro n'est pas « läuft »", () => { const z = M({ karte: KEYS, auftraege: [], netzVerlauf: { aktionen: [] } }).motoren.zeilen.find((x) => x.id === "selbst"); expect(z).toMatchObject({ zustand: "bereit", gerade: "In 28 Tagen noch nichts selbst gemacht." }); });
   it("une partie qui se charge est attendue, puis montrée", () => {
