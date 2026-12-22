@@ -36,6 +36,12 @@ const K = (await lies("state:koordination")) || {}; await setze("state:koordinat
 const VW = await lies("state:verwaltung"); await setze("state:verwaltung", { ...VW, kostenPositionen: [...(VW.kostenPositionen || []), { id: "vu-kp1", dateiId: "x9", createdAt: T(20), baustelle: "" }, { id: "vu-kp2", dateiId: "x10", createdAt: T(200), baustelle: bst[0] }] });
 const Q = await lies("state:qualis"); await setze("state:qualis", Q.map((x, i) => (i < 2 ? { ...x, fileId: `vu-q${i}`, erstellt: T(48) } : x)));
 
+// les trois sources qui sont des tables : LN per E-Mail, Bautagebuch, Verbandbuch
+const wer = (await bank.db.query("select id from public.profiles limit 1")).rows[0].id, mdiff = (new Date().getDay() + 6) % 7, tag = T(24).slice(0, 10);
+await bank.db.query("insert into public.ln_mail_eingang (id, postfach, graph_id, anhang_name, bytes, status, empfangen_am) overriding system value values (990001,'uebung','vu-1','ln.pdf',10,'zuordnen',$1),(990002,'uebung','vu-2','ln2.pdf',10,'bestaetigt',$1)", [T(28)]);
+await bank.db.query("insert into public.bautagebuch_eintraege (id, baustelle, baustelle_schluessel, tag, week_tag, block, tag_index, fotos, verfasser_profil, verfasser_rolle, erstellt_am) values (gen_random_uuid(), $1, lower($1), $2, 'vu', 0, $3, $4::jsonb, $5, 'buero', $6)", [bst[0], tag, (mdiff + 6) % 7, JSON.stringify([{ id: "f1", datei: "vu-bt1" }, { id: "f2", datei: "vu-bt2" }]), wer, T(24)]);
+await bank.db.query("insert into public.arbeitsunfaelle (id, profil, ma_id, unfall_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig, foto_datei, gemeldet_am) values (gen_random_uuid(), $1, 'vu', $2, $3, 'Übung', 'Übung', false, false, 'vu-au', $2)", [wer, T(50), bst[0]]);
+
 const bericht = [];
 /** Un lieu hors du cadre (téléphone) : on glisse la ville du doigt, comme une personne, puis on tape. */
 const klick = async (s, ort, breite) => {
@@ -56,6 +62,7 @@ await Promise.all(BREITEN.map(async (breite) => {
     if (!da) { z.text = (await s.text(".pli")).slice(0, 200); await zu(s); continue; }
     await s.page.evaluate(() => document.querySelector("[data-ville-uploads]").scrollIntoView({ block: "start" })); await s.page.waitForTimeout(1100);
     z.kopf = await s.page.evaluate(() => [...document.querySelectorAll("[data-ville-uploads] h2, [data-ville-uploads] .gb-raum")].map((e) => e.innerText.replace(/\s+/g, " ")));
+    z.fuss = await s.page.evaluate(() => { const e = document.querySelector('[data-ville-uploads] .el-fuss'); return e && e.innerText.replace(/\s+/g, ' '); });
     z.schilder = await s.page.evaluate(() => [...document.querySelectorAll("[data-ville-uploads] .gb-schild")].map((e) => e.innerText.replace(/\s+/g, " ")));
     await s.bild(path.join(AUS, `${o0.replace(/\W/g, "-")}-${breite}.png`));
     // un vrai clic sur la première pièce qui attend ou est refusée, puis sa fiche
