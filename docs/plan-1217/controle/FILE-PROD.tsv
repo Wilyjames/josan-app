@@ -868,3 +868,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T04:53Z	c2/css-ressourcen-p2-1222	a84df99595	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	-	base a638160e5b (2 commits)
 2026-12-22T04:59Z	c2/rouges-suite-p13-1221	69ab2b97ac	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base 88d03b4bd2 (1 commits)
 2026-12-22T05:04Z	c2/nicht-gelesen-p3-1221	82e1cc1b6d	COORD2	C2	CONTROLE-OK	-	fix:v2_vertretung_nicht_erlaubt_1221	base bc9f9a37ce (2 commits)
+2026-12-22T05:03Z	c2/ps-konzept-lernen-p3-h82-1221	1ea05a4603	COORD2	C2	CONTROLE-OK	-	planspiel:konzept_lernen_1221	base a638160e5b (9 commits)
