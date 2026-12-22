@@ -16,7 +16,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. DESIGN P3 135fb3aae25 : lieux et boutons tous là. Autres branches et profils à faire |
+| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. DESIGN P3 135fb3aae25 : lieux et boutons tous là. Autres branches et profils à faire ; **réunion h94 5b3d0dc48a1, GF 1440 : rien n'a disparu.** 57 lieux de h90 présents (65 maintenant) ; 448 écarts au premier passage, 20 une fois « Alle bisherigen Angaben zu diesem Ort » ouvert ; les 20 sont des libellés changés ou des contenus redessinés, ou retrouvés à la main (Beweisstufen), sauf « Sakra » (6 écarts), pas rouvert. Einsatzleitung et 13 autres profils à faire |
 | V.2 | La ville est l'écran principal ; le Regelkreis se lit dedans | C2-PLAN-BILD, C2-PLAN-MOTOR | en route | h90 : la chaîne est dessinée en 7 gares ; Soll, Σ, Regler ne se lisent pas |
 | V.3 | Pas de nouvelle scène, pas de schéma à la place de la ville | C2-PLAN-BILD | en route |  |
 | V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z |
@@ -184,10 +184,10 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | 13.2 | Additions exactes sur les deux axes | C2-PLAN-STUNDE | en route | voir 4.6, 4.7 |
 | 13.3 | Chaque point rouge ou orange : cause, responsable, options, bouton ; sinon pas affiché | C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route |  |
 | 13.4 | 73 modules, 53 Abläufe, 15 profils, 17 fonctions, 1535 lignes | C2-PLAN-PROFILE, C2-PLAN-ABLAEUFE | en route | h90 à 1440, noms trouvés dans l'écran d'ensemble : modules 36 / 72, Abläufe 0 / 53, profils 14 / 15 ; 1535 lignes lues. La liste de h90 compte 72 modules ; PROFILE c0860a05f07 en annonce 73, 9 domaines, 1.535 lignes ; les 17 fonctions pas comptées |
-| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE ; 22.12 : Planspiel = Lage pour la même semaine ; Zwilling-Steuerung = semaine passée + en cours, écrit à côté du chiffre (banc gleicher-wert.test.js, données inventées). Tagesübersicht : ce n'est pas « Beauftragt » mais « Netto-h Woche (zählend) », le plan de la semaine entière, jours à venir compris (lu dans le code). Reste à décider : une seule période pour « Beauftragt » |
+| 13.5 | Leitstand, Mein Zwilling, Regler, Lage, Cockpit et Josan lisent le même état | C2-PLAN-QUELLEN | en route | **h90, vu : rouge.** Même semaine, « Beauftragt » = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui y ajoute la semaine passée) ; signalé à STUNDE ; 22.12 : Planspiel = Lage pour la même semaine ; Zwilling-Steuerung = semaine passée + en cours, écrit à côté du chiffre (banc gleicher-wert.test.js, données inventées). Tagesübersicht : ce n'est pas « Beauftragt » mais « Netto-h Woche (zählend) », le plan de la semaine entière, jours à venir compris (lu dans le code). Reste à décider : une seule période pour « Beauftragt » ; **h94 et clés éteintes, vu : rouge.** « Bestätigt » = 75 ou 82,5 Std. selon l'ouverture, même semaine, même profil ; envoyé à QUELLEN et STUNDE avec `oeffnen.mjs` |
 | 13.6 | Le schéma change au moment où un fait arrive | C2-PLAN-STUNDE, C2-PLAN-BILD | en route | attribué 08:49Z (T4) ; le pouls existe |
 | 13.7 | Lundi matin rejoué de bout en bout, sans écart | C2-SIM-KERN | en route | voir 6.12 |
-| 13.8 | Allemand simple, cliquable, rapide | C2-PLAN-DESIGN, C2-PLAN-BILD, toutes | en route | h90 au banc avec la semaine complète, deux sessions ensemble : ville prête 4,3 s (1440) et 6,2 s (390), lue 6,6 s et 11,8 s. Seule et base presque vide : 0,8 s et 2,4 s |
+| 13.8 | Allemand simple, cliquable, rapide | C2-PLAN-DESIGN, C2-PLAN-BILD, toutes | en route | h90 au banc avec la semaine complète, deux sessions ensemble : ville prête 4,3 s (1440) et 6,2 s (390), lue 6,6 s et 11,8 s. Seule et base presque vide : 0,8 s et 2,4 s ; h94 : ville prête 4,0 s et lue 5,5 s à 1440 ; 9,5 s et 12,8 s à 390 (deux sessions ensemble) |
 
 ## Réglages (ordre du Chef, 08:56Z)
 
@@ -248,3 +248,19 @@ Un essai ne vaut pas « fait » : il reste un défaut ouvert, ou des profils et 
 | KONZEPT-RESTE P6b | 052ca90d2f9 | marche | aucun taux mesuré vu |
 
 REGLER : sans écran, attend EINSTELLEN. Correction de mon banc à e1ea47a146c : avant, les Führerscheine étaient mal posés et toute la semaine sortait « kein Fahrer ».
+
+## Réunion h94 @ 5b3d0dc48a1 (22.12. 10:40Z, GF, 1440 et 390, 12 clés allumées)
+
+**Verdict : ne pas allumer, image pas prête pour le Chef.**
+
+| Point | Résultat | Fenêtre |
+|---|---|---|
+| Ouverture, 6 questions, erreurs de page | tient, 0 erreur | |
+| Rien n'a disparu (GF) | tient, « Sakra » à rouvrir | ABNAHME |
+| Intérieurs dessinés (6 ouverts : Sinne, Umsetzung, Material, LN, Regler, Einsatzleitung) | pièces, chemin, objets réels, blocage à la porte | INNEN |
+| Même chiffre à chaque ouverture | **rouge** : 75 ou 82,5 Std. | QUELLEN, STUNDE |
+| Fuhrpark et TÜV expiré | **rouge** (vu sur PROFILE P3, pas rejoué ici) | PROFILE |
+| Pièces « Stand nicht gelesen » : 5 sur 9 (bâtiment du Zwilling), 5 sur 6 (Umsetzung) | **rouge** | INNEN |
+| « in der Produktion nicht gelesen », « hinter 3 Schaltern der App » | **rouge**, jargon | EINSTELLEN |
+| 450 et 435 Std. sur le même panneau | **rouge** | DINGE |
+| Arrivée sur « Mein Platz » ouvert, qui couvre la ville | à trancher | COORD2 |

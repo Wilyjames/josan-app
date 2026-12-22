@@ -17,11 +17,11 @@ Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé 
 | G.7 | V1 §6 terrain : l'employé et le Sakra voient leur propre chaîne et une seule prochaine action | C2-PLAN-PROFILE | en route | |
 | G.8 | V2 §1.2, §7.6 : l'équipe entière est prouvée ; une personne n'est jamais comptée deux fois | C2-SIM-KERN | en route | konzept_engagement_1221 déjà en prod |
 | G.9 | V2 §7.7, §7.9 : nouveau chantier A/B et justificatif de faisabilité remis à la Disposition | C2-PS-WENN-EINS, C2-KONZEPT-RECHTE | en route | konzept_neu_ab_1221 déjà en prod ; justificatif à vérifier |
-| G.10 | V2 §8 : jumeau inversé (« was müsste passieren, damit … »), fragilité, options qui expirent, 30 et 90 jours | C2-KONZEPT-OPTIMUM | en route | konzept_inverse_1221 déjà en prod |
+| G.10 | V2 §8 : jumeau inversé (« was müsste passieren, damit … »), fragilité, options qui expirent, 30 et 90 jours | C2-KONZEPT-OPTIMUM | en route | konzept_inverse_1221 déjà en prod ; **h94 5b3d0dc48a1, vu (GF, 1440)** : voir M.1, M.5, M.6 |
 | G.11 | V2 §9 : crise complète, trois plans comparés, épreuve de résistance, écran de décision | C2-SIM-KERN, C2-PS-WENN-EINS | en route | konzept_krise_1221 et _1640 déjà en prod |
 | G.12 | V2 §11.3 : passation et retour du titulaire, résumé de ce qui reste ouvert | C2-PLAN-PROFILE | en route | |
 | G.13 | V2 §12.2 : un seul dossier pour un incident et toutes ses suites | C2-PLAN-ABLAEUFE | en route | |
-| G.14 | V2 §13.1 : horizons (jetzt, heute, Woche, Folgewochen) ; §13.4 prévision comparée au réel | C2-KONZEPT-OPTIMUM | en route | konzept_zeit_1221 déjà en prod |
+| G.14 | V2 §13.1 : horizons (jetzt, heute, Woche, Folgewochen) ; §13.4 prévision comparée au réel | C2-KONZEPT-OPTIMUM | en route | konzept_zeit_1221 déjà en prod ; **h94 5b3d0dc48a1, vu (GF, 1440)** : lieu « Zeit » avec prévision contre réel, vu ouvert, chiffres pas contrôlés |
 | G.15 | V2 §14.3, §16.8 : relecture juste avant l'exécution ; nouvel accord si quelque chose a changé | C2-UEBERNEHMEN | en route | |
 | G.16 | V2 §14.4 : une opération partielle se reprend sans refaire ce qui est fait | C2-UEBERNEHMEN, C2-LUECKEN-B | en route | |
 | G.17 | V2 §15 : leçons avec résultats favorables et défavorables, rappelées au bon moment | C2-UEBERNEHMEN, C2-KONZEPT-RESTE | en route | konzept_lernen_1221 déjà en prod |
@@ -32,15 +32,15 @@ Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé 
 
 | N° | Moteur | Fenêtre | État | Dans la ville h90 | Ce qui manque |
 |---|---|---|---|---|---|
-| M.1 | Simulation inversée | C2-KONZEPT-OPTIMUM | en route | oui, lieu « Der Zwilling » (konzept_inverse_1221) | accès simple depuis Wenn? et chaque point, « Übernehmen » |
+| M.1 | Simulation inversée | C2-KONZEPT-OPTIMUM | en route | oui, lieu « Der Zwilling » (konzept_inverse_1221) | accès simple depuis Wenn? et chaque point, « Übernehmen » ; **h94 5b3d0dc48a1, vu (GF, 1440)** : « Ziel suchen » calcule un plan en 6 s dans « Der Zwilling ». Reste : pas d'accès depuis « Wenn? », pas d'« Übernehmen », 576 Std. annoncées pour une semaine de 435 |
 | M.2 | Faisabilité globale | C2-SIM-KERN | en route | en partie : par Baustelle (machbarkeit_1221), A/B, équipe entière | toute l'entreprise d'un coup, logement + matériel + véhicules ensemble, remplaçants réels |
 | M.3 | Propagation des conséquences | C2-PLAN-ABLAEUFE, C2-PLAN-MOTOR | en route | récits seulement ; v2/propagation (17 événements) n'est pas branché dans la ville | calcul en direct sur l'état réel, traits qui s'allument vers chaque profil touché |
 | M.4 | Optimisation automatique | C2-KONZEPT-OPTIMUM | en route | plans classés dans la crise et l'inversé seulement | meilleure combinaison cherchée seule |
-| M.5 | Résilience | C2-KONZEPT-OPTIMUM, C2-SIM-KERN | en route | oui, lieu « Der Zwilling » (Widerstandskraft) | points fragiles montrés sur la carte, remplaçants réels |
-| M.6 | Prévision temporelle | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | en partie : horizons et Zeitregler (konzept_zeit_1221) | prévision par gare, comparée au réel, 30 et 90 jours |
+| M.5 | Résilience | C2-KONZEPT-OPTIMUM, C2-SIM-KERN | en route | oui, lieu « Der Zwilling » (Widerstandskraft) | points fragiles montrés sur la carte, remplaçants réels ; **h94 5b3d0dc48a1, vu (GF, 1440)** : « Einzelpunkte suchen » répond et marque la carte ; « keine der 15 Personen » à recroiser avec les Schichten sans remplaçant |
+| M.6 | Prévision temporelle | C2-KONZEPT-OPTIMUM, C2-PLAN-STUNDE | en route | en partie : horizons et Zeitregler (konzept_zeit_1221) | prévision par gare, comparée au réel, 30 et 90 jours ; **h94 5b3d0dc48a1, vu (GF, 1440)** : « Fristen lesen » et « 30 Tage rechnen » répondent. Reste : l'échéance ne nomme pas son objet (« Baustelle · Kompass · bald ») ; à 30 jours, 0 Std. gagnée partout et « Funktion: 100 » ; 90 jours pas vu |
 | M.7 | Jumeau économique | C2-PLAN-WIRTSCHAFT | en route | coûts des plans seulement (GF) | lieu propre : LV-Volumen, coûts, produits, Defizit par projet, prévu contre réel, effet en euros d'une décision |
 | M.8 | Mémoire décisionnelle | C2-UEBERNEHMEN | en route | en partie : lieux Gedächtnis et Dossier (konzept_lernen, konzept_entscheidung) | décision → acte → effet mesuré → leçon, rappelée quand le cas revient |
-| M.9 | Autopilote évolué | C2-PLAN-MOTOR | en route | réglage par domaine et niveau dans Einstellen (autopilot_netz_1217) | voir ce qu'il a fait et pourquoi, historique, montée de niveau proposée ; Geld et paie inchangés |
+| M.9 | Autopilote évolué | C2-PLAN-MOTOR | en route | réglage par domaine et niveau dans Einstellen (autopilot_netz_1217) | voir ce qu'il a fait et pourquoi, historique, montée de niveau proposée ; Geld et paie inchangés ; **h94 5b3d0dc48a1, vu (GF, 1440)** : le lieu montre fait / en attente / freiné et 699 actions sur 1535 en autonomie. Reste : 5 pièces du bâtiment « Stand nicht gelesen » |
 
 ## Stand von heute (règle du Chef, ~09:25Z)
 

@@ -67,6 +67,14 @@ Rien n'est gardé sans compte connu, ni quand le serveur répond « rien » sans
 L'état live du Zwilling est dit dans son bâtiment avec ce que la ville a déjà lu (28 jours, tout le réseau, Leitung seulement) : c2/plan-innen-live-1222 @3bb1b44178, même clé.
 Aucun droit n'est élargi. La lenteur du serveur est chez C2-VITESSE-SERVEUR (P4 à P7).
 
+Suite du 22.12, c2/plan-quellen-p3-1222 @eaf1c0a058 :
+
+| Cause | Réparation | Clé |
+|---|---|---|
+| les noms des fonctions (`einstellenStamm`) ne revenaient pas après une panne | tenus et relus comme les autres | `fix:planspiel_quellen_halten_1222` |
+| R23 : une source lue il y a six semaines restait « gelesen » | heure de chaque source ; « veraltet » au-delà de la durée de la table de l'app (Wochenplan : 24 heures ; les autres n'ont pas de durée décidée) | `fix:planspiel_quellen_alter_1222` |
+| R53 : le compte des Tagesberichte n'était pas dans la ville | « 43 von 176 Tagen eingetragen, … überfällig, … heute noch offen » dans leur bâtiment | `fix:planspiel_tagesberichte_1222` |
+
 ## 4. Ce qui n'existe vraiment pas dans l'app
 
 | Donnée | Ce que l'écran dit | Ce qui la réparerait |
