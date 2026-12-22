@@ -153,3 +153,10 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - Déroulé dans la ville (Gesa, Joris, XX-UE 100) : six étapes jusqu'à « Fertig ». Vu.
 - « Suche beenden » : le bouton n'est pas apparu en 9 s, essai non concluant, **non fait**.
 - **Verdicts : 6.10, 6.12 et 6.18 restent « pas encore ».**
+
+## Repos de 11 h rejoué sur 0c412184d6d1ca2ca392e1ad5b4c7bc1655c5585 (c4/banc-h94-rapide-1222, 22.12., 14:11–14:21)
+- **Enno absent**, 1440 et 390 : Falk n'est plus proposé, Hanno l'est, six pas « bereit ». À 1440 : « Ja », trois jours écrits (23., 24., 25.12.), puis « Alles rückgängig » rend les trois. Capture : captures/abnahme-2/hanno-statt-falk-1440.jpg. **Corrigé.**
+- **Autres absents**, 1440, option choisie comparée au plan de la semaine : Joris (Jaro, Kira), Alba (Hanno), Elif (Ida, Jaro), Bruno (Hanno) : aucun repos sous 11 h, aucun doublon (la Schicht de Hanno à Modellingen le 23.12. est « Storniert »). Pas comparés : Linus (liste d'une autre forme), Hanno (mon clic n'a pas abouti).
+- **Arvid absent** : Falk recommandé comme 300 SAS avec une attestation expirée, voir DEFAUTS-H94.md.
+- Non fait : la phrase de la main qui doit nommer un repos trop court (je n'ai pas trouvé de cas qui l'affiche) ; parcours 05:40 sur cette base.
+- **Verdict AU-7.6 : vu en partie** (repos corrigé, attestation expirée encore tue).
