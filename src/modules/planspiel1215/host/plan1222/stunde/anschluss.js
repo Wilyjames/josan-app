@@ -14,6 +14,7 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { zustandStand, zustandNurServer, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
 import { neuMalen } from "../../neuMalen.js";
 import { standBauen } from "./stand.js";
+import { zieleAnhaengen } from "./ziele.js";
 import { planKonzeptAn } from "../tor.js";
 
 /** L'âge des mesures en attente avance avec l'heure : l'état est refait au plus tard après ce délai, même sans fait nouveau. */
@@ -43,7 +44,7 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
     const f = file(), a = abdruck(f.faelle), j = jetzt();
     if (Z.wert && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
-    let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, heute, jetzt: j, zeitraum }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
+    let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, heute, jetzt: j, zeitraum }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
     Object.assign(Z, { wert: w, daten, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };

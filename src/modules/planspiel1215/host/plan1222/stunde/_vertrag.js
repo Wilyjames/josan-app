@@ -6,14 +6,17 @@
 //
 //  stand = {
 //    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau },
-//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, totzeit, schaetzung? }
+//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, schaetzung? }
+//                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }
 //    profile[15]     Profil     = { key, label, glieder[nr], bedingung, messung, faelle, gewicht (0..1 | null), ziele[], totzeit }
+//                                 ziele, aktionen (≤ 3), alleWahr : mesurés pour le profil du compte seulement (ziele.js) ; ailleurs ziele = [] = pas lu
 //    projekte[]      Projekt    = { id, name, glieder[7], stunden, verlustStunden, offenStunden, schichten[id], rest[] }
 //                                 le maillon 6 (Lohn) n'a jamais de chiffre par projet ni par Schicht : nichtGelesen le dit
 //    schichten[]     Schicht    = { id, datum, baustelle, projekt (id), stunden, stufen { 1..7: "ja"|"offen"|"nein"|null },
 //                                   verlorenAn (nr | null), offenAn (nr | null), bedingungen { [key]: "blockiert"|"frei"|null } }
+//                                 + verlustAn [{ profil, stunden }] : à qui revient l'heure perdue (la cause ; sinon celui qui tient le maillon)
 //                                 + faellig (le jour est échu), gezaehlt (entre dans les sommes ; une Schicht à venir : non),
 //                                 zeit { von, bis }, funktion, besetzt (bool) — jamais un nom de personne, ni un identifiant de personne
 //    engpass         { nr, key, label, profil, regel "unter_soll"|"verlust", stunden, satz, wege[{ nr, label, stunden }],
@@ -99,7 +102,8 @@ export function messung({ soll = null, sollHerkunft = null, ist = null, istQuell
 //   summe.verlust   = heures perdues de l'entreprise (= Lücke du Leitstand)
 //   summe.projekte  = { stunden, rest }          Σ projets + rest === verlust
 //   summe.schichten = { stunden, rest, gruende[{ text, stunden }] }   Σ Schichten + rest === verlust ; chaque reste est nommé
-//   summe.organisation = { je: [{ profil, stunden }], rest }          Σ profils + rest === verlust
+//   summe.organisation = { je: [{ profil, stunden }], ohneSchicht[{ profil, text, stunden }], rest }   Σ profils + rest === verlust
+//     (l'Abteilung de l'app EST le profil : FUNKTION_ABTEILUNG) ; la descente jusqu'à l'étape : organisation.js
 // ------------------------------------------------------------
 export const minuten = (stunden) => Math.round((zahl(stunden) || 0) * 60);
 export const stundenAus = (min) => Math.round((min / 60) * 100) / 100;
