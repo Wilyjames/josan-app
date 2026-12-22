@@ -2,7 +2,7 @@
 //  C2-PS-INNEN-W1 · 22.12.2026 — LES PIÈCES des sept domaines (CONTRAT-INNEN-1222, précision du Chef 09:08Z : l'intérieur d'un vrai
 //  bâtiment ; « une pièce = une étape du travail », reliées par des couloirs de l'entrée à la sortie). Pur : ni lecture, ni dessin.
 //  La forme est celle des autres domaines 1222 (W3) :
-//   · achse.stufen[i] = { id, name, raum: { name, moebel, wort }, leer } dans l'ORDRE du travail ; `moebel` = la forme dessinée, `wort` = le
+//   · achse.stufen[i] = { id, name, moebel, text (ce qui s'y fait), raum: { name, moebel, wort }, leer } dans l'ORDRE du travail ; `moebel` = la forme dessinée, `wort` = le
 //     meuble en allemand ; `leer` = la phrase d'une pièce vide, ou ce qui n'est pas lu ; null si la pièce est occupée ;
 //   · achse.gaenge = les couloirs { von, nach, art: weiter | direkt | zurueck, name? } ; eingang / ausgang = { domaene, name }, les bâtiments voisins ;
 //   · objekt.tuer = { nach, name, grund, wer } pour un objet BLOQUÉ : la porte fermée devant laquelle il est arrêté ; sinon null ;
@@ -11,7 +11,7 @@
 import { txt, liste, istObj } from "../../_innen.js";
 
 const NG = "nicht gelesen";
-const KEINE_SCHICHT = "Keine Schicht steht hier: jede ist an einer anderen Tür.", KEINE_BAUSTELLE = "Keine Baustelle steht hier: jede ist an einer anderen Tür.", NIEMAND = "Niemand steht hier: alle sind an einer anderen Tür.";
+const KEINE_SCHICHT = "Gerade hält hier keine Schicht.", KEINE_BAUSTELLE = "Gerade hält hier keine Baustelle.", NIEMAND = "Gerade hält hier niemand.";
 const R = (id, name, moebel, leer, quellen = []) => Object.freeze({ id, name, moebel, leer, quellen: Object.freeze(quellen) });
 
 /** Le chemin d'une Schicht : wochenplan, baustellen, baustelle, mitarbeiter. */
@@ -67,19 +67,28 @@ export const RAEUME = Object.freeze({
     R("heute", "Heute vor Ort", "Einsatztafel", "Heute führt kein Sakra eine Schicht.", ["weeks"]),
     R("nachweis", "Nachweis einholen", "Schreibpult", "Kein Nachweis ist einzuholen.", ["weeks", "lnStaende", "lnDigital"]),
     R("pruefung", "LN-Management", "Prüftisch", "Kein Nachweis wartet auf die Prüfung.", ["weeks", "lnStaende"]),
-    R("fertig", "Nachweis angenommen", "Aktenschrank", "Noch kein Nachweis dieser Woche ist angenommen.", ["weeks", "lnStaende", "lnDigital"]),
+    R("fertig", "Nachweis angenommen", "Aktenschrank", "Noch kein Nachweis angenommen.", ["weeks", "lnStaende", "lnDigital"]),
   ]),
   projekte: Object.freeze([
     R("aufsetzen", "Projekt aufsetzen", "Zeichentisch", "Kein Projekt ist aufzusetzen, und keine Baustelle ist ohne Projekt.", ["projekte", "weeks"]),
-    R("ruht", "Ohne Schicht diese Woche", "Projektregal", "Kein laufendes Projekt ist diese Woche ohne Schicht.", ["projekte", "weeks"]),
+    R("ruht", "Ohne Schicht diese Woche", "Projektregal", "Jedes laufende Projekt hat Schichten.", ["projekte", "weeks"]),
     R("laeuft", "Läuft diese Woche", "Projekttafel", "Kein Projekt hat diese Woche eine Schicht.", ["projekte", "weeks"]),
     R("nt_vorbereiten", "Nachtrag vorbereiten", "Schreibtisch", "Kein Nachtrag ist vorzubereiten.", ["nachtraege"]),
     R("nt_kunde", "Nachtrag beim Kunden", "Besprechungstisch", "Kein Nachtrag wartet auf den Kunden.", ["nachtraege"]),
-    R("nt_abrechnen", "Nachtrag abrechnen", "Rechnungstisch", "Kein genehmigter Nachtrag wartet auf die Abrechnung.", ["nachtraege"]),
-    R("fertig", "Abgeschlossen", "Aktenschrank", "Kein Projekt und kein Nachtrag ist in dieser Woche abgeschlossen.", ["projekte", "nachtraege"]),
+    R("nt_abrechnen", "Nachtrag abrechnen", "Rechnungstisch", "Kein Nachtrag ist abzurechnen.", ["nachtraege"]),
+    R("fertig", "Abgeschlossen", "Aktenschrank", "Diese Woche ist nichts abgeschlossen.", ["projekte", "nachtraege"]),
   ]),
 });
 
+/** Ce qui se fait dans une pièce, en une phrase. */
+const TEXT = Object.freeze({
+  bedarf: "Hier steht, welche Schicht wann gebraucht wird.", besetzung: "Hier bekommt jede Schicht ihre Personen. Niemand darf abwesend oder doppelt eingeteilt sein.", bestaetigung: "Hier sagt jede eingeteilte Person zu.",
+  vorbereitung: "Hier werden Einweisung, Material, Bett und Fahrt geklärt.", bereit: "Hier wartet, was vollständig ist und nur noch auf seinen Tag wartet.", einsatz: "Hier wird gearbeitet. Danach wird festgestellt, wer gearbeitet hat.", nachweis: "Hier wird jede gearbeitete Stunde belegt.", ablage: "Hier liegt, was fertig ist oder nicht stattfindet.",
+  kommt: "Hier wartet der Nachweis, bis die Schicht vorbei ist.", frueher: "Hier liegen die offenen Nachweise der früheren Wochen.", tagesberichte: "Hier schreibt das Büro seine Tagesberichte.", offen: "Hier wird der fehlende Nachweis geholt.", pruefung: "Hier prüft das LN-Management den Nachweis.", korrektur: "Hier wird ein abgelehnter Nachweis verbessert. Danach wird er erneut geprüft.", fertig: "Hier liegt, was abgeschlossen ist.",
+  abwesend: "Hier steht, wer diese Woche genehmigt abwesend ist und keine Schicht hat.", frei: "Hier wartet, wer verfügbar ist und noch keine Schicht hat.", anmeldung: "Hier kommen Anträge, Nachrichten und Abwesenheiten an.",
+  ohne_sakra: "Hier bekommt jede Schicht ihren Sakra.", heute: "Hier führt der Sakra seine Schicht.",
+  aufsetzen: "Hier bekommt ein Auftrag seine Nummer, seinen Zeitraum und seine Stunden.", ruht: "Hier wartet ein Projekt ohne Schicht in dieser Woche.", laeuft: "Hier wird diese Woche gearbeitet.", nt_vorbereiten: "Hier wird die Mehrleistung belegt.", nt_kunde: "Hier entscheidet der Kunde.", nt_abrechnen: "Hier wird der genehmigte Nachtrag abgerechnet.",
+});
 const ORT = (domaene, name) => Object.freeze({ domaene, name });
 /** Les bâtiments voisins : d'où vient le travail, où il va. */
 const NACHBARN = Object.freeze({
@@ -101,11 +110,10 @@ const TUER_NACH = Object.freeze({
   berichte: { kommt: "offen", frueher: "fertig", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
 });
 
-/** Le mot du meuble → sa forme dessinée (le vocabulaire commun des domaines 1222 : schalter, schreibtisch, besprechung, tafel, regal, tresor,
- *  postfach, pult ; en plus : bett). */
-export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "pult", Materialregal: "regal", Schlüsselbrett: "tafel", Einsatztafel: "tafel", Prüftisch: "schreibtisch", Aktenschrank: "regal", Wartebank: "schalter", Rückstandsregal: "regal", Schreibpult: "pult", Posteingang: "postfach", Rückgabefach: "postfach", Garderobe: "regal", Abgabefach: "postfach", Postfach: "postfach", "Schlafplatz und Fahrtafel": "bett", Zeichentisch: "schreibtisch", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "schreibtisch", Besprechungstisch: "besprechung", Rechnungstisch: "schreibtisch", Ausrüstungsschrank: "regal" });
+/** Le mot du meuble → sa forme dessinée (_vertrag.js#MOEBEL du socle). */
+export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "telefon", Materialregal: "regal", Schlüsselbrett: "hof", Einsatztafel: "gleis", Prüftisch: "buero", Aktenschrank: "akten", Wartebank: "bank", Rückstandsregal: "regal", Schreibpult: "buero", Posteingang: "schalter", Rückgabefach: "schalter", Garderobe: "bank", Abgabefach: "schalter", Postfach: "schalter", "Schlafplatz und Fahrtafel": "betten", Zeichentisch: "buero", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "buero", Besprechungstisch: "buero", Rechnungstisch: "buero", Ausrüstungsschrank: "regal" });
 
-const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
+const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", plan: "bestaetigung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
 const SPAET = new Set(["durchgefuehrt", "nachweis"]);
 /** La condition qui arrête : la plus grave ; après la Schicht, ce qui vient après elle (Durchführung, Nachweis) passe d'abord. */
 export function haltepunkt(B, vorbei = false) {
@@ -136,6 +144,26 @@ export const raumFuerAblauf = (plan, id) => raumFuer(ABLAUF_RAUM, plan, id, RAEU
 export const raumFuerSignal = (plan, id) => raumFuer(SIGNAL_RAUM, plan, id, RAEUME[plan]);
 
 const zahlOderNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null), link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
+const KURZ = Object.freeze({ uhrzeit: "Zeit fehlt", eingeteilt: "ohne Schicht", besetzt: "Person fehlt", anwesend: "abwesend", doppelt: "doppelt", bestaetigt: "Zusage offen", einweisung: "Einweisung", material: "Material", problem: "Problem", durchgefuehrt: "Stand offen", nachweis: "Nachweis offen",
+  nummer: "Nummer fehlt", zeitraum: "Zeitraum fehlt", vertrag: "Stunden fehlen", verbrauch: "über Vertrag", ausserhalb: "außer Zeitraum", schichten: "Schicht steht", belegt: "Nachweise offen", nachtraege: "Nachtrag offen", projekt: "ohne Projekt", team: "Team unvollständig", sakra: "ohne Sakra", deckt: "Nacht fehlt", stand: "zu klären", entschieden: "nicht entschieden", eingetragen: "noch leer", beleg: "Beleg fehlt", schicht: "ohne Schicht" });
+/** L'étiquette : ce qui arrête, en deux mots ; la phrase entière est dans la fiche. */
+export function kurzVon(B, zustand, { vorbei = false, sonst = null } = {}) {
+  if (zustand === "ok") return sonst || "in Ordnung";
+  const h = haltepunkt(B, vorbei); if (!h) return sonst || "ohne Stand";
+  if (h.zustand === "ohne") return "nicht gelesen";
+  if (h.id === "besetzt" && /niemand/.test(h.name)) return "niemand da";
+  return h.id === "bestaetigt" && /abgelehnt/.test(h.name) ? "abgelehnt" : KURZ[h.id] || sonst || "offen";
+}
+const WEG = Object.freeze([["bedarf", "Bedarf"], ["besetzung", "Besetzung"], ["bestaetigung", "Bestätigung"], ["vorbereitung", "Vorbereitung"], ["einsatz", "Einsatz"], ["nachweis", "Nachweis"]]);
+/** Le propre chemin d'une Schicht : l'état de chaque étape d'après ses conditions ; une étape sans condition est « kommt noch » ou n'existe pas ici. */
+export function wegVon(B, { tot = false } = {}) {
+  return WEG.map(([id, name]) => {
+    const l = tot ? [] : B.filter((b) => RAUM_VON[b.id] === id), w = ["blockiert", "offen", "ohne"].map((z) => l.find((b) => b.zustand === z)).find(Boolean);
+    if (l.length) return { name, text: w ? w.name : "erledigt", zustand: !w ? "ja" : w.zustand === "blockiert" ? "nein" : w.zustand === "ohne" ? "ng" : "offen" };
+    return { name, text: tot ? "findet nicht statt" : id === "vorbereitung" ? "nichts eingetragen" : id === "einsatz" || id === "nachweis" ? "kommt noch" : "offen", zustand: tot || id === "vorbereitung" ? "entfaellt" : "offen" };
+  });
+}
+
 /** Les Abläufe, les signaux et les gestes de l'intérieur d'aujourd'hui, chacun dans UNE pièce : [{ id, art, name, stufe, stand, anzahl, links,
  *  ziel, schritte? }]. `alt` absent ou refusé : rien. */
 function heutigeInhalte(plan, stufen, alt) {
@@ -158,13 +186,16 @@ export function gebaeude(M, { plan, alt = null, fehlt = new Set(), wort = (n) =>
   const T = RAEUME[plan].filter((r) => !nur || nur.includes(r.id)), idx = new Map(T.map((r, i) => [r.id, i])), da = new Set(M.objekte.map((o) => o.stufe));
   const stufen = T.map((r) => {
     const blind = r.quellen.filter((n) => fehlt.has(n)).map(wort);
-    return { id: r.id, name: r.name, raum: { name: r.name, moebel: FORM[r.moebel], wort: r.moebel }, leer: da.has(r.id) ? null : blind.length ? `${[...new Set(blind)].join(", ")}: ${NG}.` : !M.objekte.length && M.leer ? M.leer : r.leer };
+    return { id: r.id, name: r.name, moebel: FORM[r.moebel], text: TEXT[r.id] || null, raum: { name: r.name, moebel: FORM[r.moebel], wort: r.moebel }, leer: da.has(r.id) ? null : blind.length ? `${[...new Set(blind)].join(", ")}: ${NG}.` : !M.objekte.length && M.leer ? M.leer : r.leer };
   });
   const inhalte = heutigeInhalte(plan, stufen, alt);
   const zurueck = ZURUECK[plan].filter((z) => idx.has(z.von) && idx.has(z.nach)), [rein, raus] = NACHBARN[plan];
   const objekte = M.objekte.map((o) => {
     const i = idx.get(o.stufe), k = (TUER_NACH[plan] || {})[o.stufe], nach = k && idx.has(k) ? k : T[i + 1] ? T[i + 1].id : null;
-    return { ...o, tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${T[idx.get(nach)].name}` : `Ausgang zu ${raus.name}`, grund: o.grund, wer: o.verantwortlich || null } };
+    // un objet qui a SON bâtiment (une Baustelle, une personne) : on y entre ; pas depuis lui-même
+    const eigen = /^(baustelle|mitarbeiter):(.+)$/.exec(o.id), innen = eigen && !(plan === "mitarbeiterEine" && eigen[1] === "mitarbeiter") ? { ziel: o.id, titel: eigen[1] === "baustelle" ? "In diese Baustelle hineingehen" : "Woche dieser Person öffnen" } : null;
+    const kurz = o.kurz || (/^(person|projekt|bett|material|antrag|fahrzeug|baustelle)$/.test(o.art) || KURZ[(haltepunkt(o.bedingungen) || {}).id] ? kurzVon(o.bedingungen, o.zustand) : null);
+    return { ...o, ...(kurz ? { kurz } : {}), innen, tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${T[idx.get(nach)].name}` : `Ausgang zu ${raus.name}`, grund: o.grund, wer: o.verantwortlich || null } };
   });
   return { ...M, objekte, achse: { art: "fluss", stufen,
     gaenge: [...T.slice(1).map((r, i) => ({ von: T[i].id, nach: r.id, art: "weiter" })), ...Object.entries(TUER_NACH[plan] || {}).filter(([von, nach]) => idx.has(von) && idx.has(nach) && idx.get(nach) > idx.get(von) + 1).map(([von, nach]) => ({ von, nach, art: "direkt" })), ...zurueck.map((z) => ({ ...z }))] },

@@ -50,7 +50,7 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
   FERTIG = true;
   const q = (s) => pl.querySelector(s);
   const einsatz0 = K.einsatz;
-  K.einsatz = (e) => einsatz0.call(K, platzUnten({ e, buehne: kasten(q(".pl-buehne")), fragen: kasten(q(".pl-fragen")), unten: win.matchMedia("(max-width:47.5rem)").matches ? [kasten(q(".pl-seite")), kasten(q(".pl-spiel"))] : [] }));
+  K.einsatz = (e) => einsatz0.call(K, platzUnten({ e, buehne: kasten(q(".pl-buehne")), fragen: kasten(q(".pl-fragen")), unten: win.matchMedia("(max-width:47.5rem)").matches ? [kasten(q(".pl-seite")), kasten(q(".pl-spiel")), kasten(q(".pl-zeichen[open]"))] : [] }));
   if (typeof K.decken === "function") {
     const decken0 = K.decken;
     K.decken = (liste) => { const b = kasten(q("#pl-buehne")), s = kasten(q(".pl-seit-platz>*")); if (!b) return decken0.call(K, liste);
@@ -84,6 +84,8 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
     const b = fragen.querySelector('.an,[aria-pressed="true"]'); if (!b || fragen.scrollWidth <= fragen.clientWidth + 1) return;
     const B = b.getBoundingClientRect(), F = fragen.getBoundingClientRect(); if (B.right > F.right) fragen.scrollLeft += B.right - F.right + 8; else if (B.left < F.left) fragen.scrollLeft -= F.left - B.left + 8;
   }).observe(fragen, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed"] });
+  // « Zeichen » ouvert au téléphone prend le bas : la ville se recadre au-dessus, et reprend sa place à la fermeture
+  const zeichen = q(".pl-zeichen"); if (zeichen) zeichen.addEventListener("toggle", () => { win.PL_SEITE.einsatz(); if (typeof K.anfang === "function" && (!seite || seite.hidden)) K.anfang(260); });
   let vorher = "";
   const messen = () => {
     if (!pl.isConnected || pl.classList.contains("pl-voll")) return;

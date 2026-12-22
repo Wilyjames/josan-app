@@ -46,6 +46,24 @@ describe("l'état réel est conforme au contrat", () => {
       for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zuordenbar");
     });
   }
+  it("condition sans cas : 0 seulement si toutes ses règles sont mesurées ; sinon « nicht gelesen » avec la raison", async () => {
+    const M = await lade(PROD), bed = (regelStand) => { const s = M.standBauen({ daten: daten(), faelle: [], heute: HEUTE, jetzt: JETZT, regelStand }); expect(M.standPruefen(s)).toEqual([]); return (k) => s.bedingungen.find((b) => b.key === k); };
+    const teils = bed({ fahrzeug_tuev_laeuft_ab: "leer", unterkunft_fehlt: "leer", einweisung_fehlt: "offen" });
+    expect(teils("unterkunft").messung.ist).toBe(0);
+    expect(teils("fahrzeug").messung).toMatchObject({ ist: null }); expect(teils("fahrzeug").messung.nichtGelesen).toBe("noch nicht geprüft: Führerschein, Fahrzeuge"); expect(teils("fahrzeug").faelle).toBe(null);
+    expect(teils("einweisung").messung.nichtGelesen).toContain("noch nicht in deiner Liste"); expect(teils("kraftstoff").messung.ist).toBe(null);
+  });
+  it("le goulot sans cas dit le fait : combien de Schichten, quel jour", async () => {
+    const M = await lade(PROD), e = M.standBauen({ daten: daten(), faelle: [], heute: HEUTE, jetzt: JETZT }).engpass;
+    expect(e.ursachen.length).toBeGreaterThan(0); expect(e.ursachen[0].text).toMatch(/^\d+ Schicht(en)? (nicht besetzt|nicht bestätigt|nicht durchgeführt|ohne Nachweis): \d\d\.\d\d\.2026/);
+  });
+  it("LN lus mais aucun jugé : « noch nicht erfasst » avec les heures qui attendent, jamais un Ist ni « nicht gelesen »", async () => {
+    const M = await lade(PROD), bau = (lnState) => M.standBauen({ daten: daten({ lnState }), faelle: FAELLE, heute: HEUTE, jetzt: JETZT }), g = bau({}).glieder[4], ohne = bau(null).glieder[4];
+    expect(g.nichtErfasstStunden).toBeGreaterThan(0); expect(ohne.nichtErfasstStunden).toBe(undefined);
+    expect(bau({}).nichtGelesen.map((x) => x.text).join()).not.toContain("„Nachgewiesen“ nicht gelesen");
+    const { stadtModell } = await import("../../bild/stadt.js"), C = stadtModell({ ...bau({}), glieder: bau({}).glieder.map((x) => (x.nr === 5 ? { ...x, messung: M.messung({ nichtGelesen: "Leistungsnachweise" }) } : x)) }).chips.g5;
+    expect(C.zeilen[0][0]).toBe("noch nicht erfasst"); expect(C.zeilen[1][0]).toMatch(/Std\. warten$/);
+  });
   it("la plage de jours est écrite, et c'est celle du Leitstand", async () => {
     const M = await lade(PROD), bau = (heute, zeitraum) => M.standBauen({ daten: daten(), faelle: FAELLE, heute, jetzt: JETZT, zeitraum }).fenster;
     expect(bau(HEUTE)).toMatchObject({ bis: "2026-12-10", text: "bis gestern" });

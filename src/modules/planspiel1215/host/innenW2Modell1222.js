@@ -5,7 +5,7 @@
 //  `quellen` = les sources que innenLesen vient de lire (host/innenQuellenJe.js y ajoute celles de innenModellW2Lesen1222.js).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { innenModellAn } from "./innenModellW2Lesen1222.js";
+import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 
 export const W2_MODELLE = Object.freeze({
   fuhrpark: () => import("../lesen/innen/modell1222/domaenen/fuhrpark.js"), kraftstoff: () => import("../lesen/innen/modell1222/domaenen/kraftstoff.js"),

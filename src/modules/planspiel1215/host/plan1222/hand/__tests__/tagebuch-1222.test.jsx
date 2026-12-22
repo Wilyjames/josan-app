@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement as h } from "react";
-import { messungAus, messungMerken, tagebuchAus, wirkung } from "../tagebuch.js";
+import { lehreAus, messungAus, messungMerken, tagebuchAus, wirkung } from "../tagebuch.js";
 import { objektVon } from "../objekt.js";
 import teil from "../teil.js";
 import HandGesten from "../HandGesten.jsx";
@@ -21,6 +21,14 @@ describe("hand — journal et effet réel", () => {
     expect(t[1]).toMatchObject({ titel: "LN eher holen", wer: "Dora Leitung", schritte: "Leistungsnachweis anfordern", wirkung: { art: "besser", satz: expect.stringContaining("100 Std. → 88 Std., also 12 Std. weniger") } }); expect(t[1].wirkung.satz).toContain("Erwartet waren 16 Std. weniger");
     expect(wirkung(log[0], messungAus({ ...probeStand(88), kw: "KW 01" })).satz).toContain("nicht vergleichbar"); expect(wirkung(log[0], null).satz).toContain("nicht gelesen"); expect(wirkung({}, null).satz).toContain("nicht gemessen");
     expect(tagebuchAus(null)).toBe(null); messungMerken(null);
+  });
+  it("retour partiel : seules les étapes vraiment reprises sont nommées, et ce qui reste est dit", () => {
+    const e = { id: "z", ts: "2026-12-22T09:00:00Z", aktion: "szenario_zurueckgenommen", akteur: "Dora Leitung", nachher: "teilweise", details: { titel: "Ausfall", schritte: [{ art: "plan.besetzen", stand: "zurueckgenommen" }, { art: "plan.besetzen", stand: "erledigt" }, { art: "plan.senden", stand: "ausgelassen" }] } };
+    expect(tagebuchAus([e], null)[0]).toMatchObject({ wort: "teilweise zurückgenommen", schritte: "Person einplanen", offen: "1 Schritt bleibt bestehen.", wirkung: null });
+  });
+  it("Ersatz einsetzen ou Person einplanen : le même cas, la leçon revient", () => {
+    const e = { id: "z", ts: "2026-12-22T09:00:00Z", ref: "r", aktion: "szenario_uebernommen", nachher: "ganz", details: { schritte: [{ art: "plan.besetzen", stand: "erledigt" }] } };
+    expect(lehreAus([e], ["plan.ersatz", "plan.besetzen", "plan.senden"], null)).toMatchObject({ anzahl: 1, satz: expect.stringContaining("So wurde schon einmal entschieden, zuletzt am 22.12.2026.") }); expect(lehreAus([e], ["ln.anfordern"], null)).toBe(null);
   });
   it("un geste direct laisse aussi sa ligne", async () => { const w = falscheWelt(); await handAusfuehren(await handPlan([A.aufgabe], { porten: w.p }), { ja: true, porten: w.p }); expect(w.ruf.at(-1)[1]).toMatchObject({ aktion: "planspiel_geste", nachher: "ganz" }); });
   it("le point choisi → l'objet ; sans assez de champs : rien", () => {

@@ -16,10 +16,12 @@ import { STOERUNGEN } from "../regelkreis.js";
 import { PROFIL_REGELKREISE } from "../../../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { regelVon } from "../../../../../../lib/entscheidungen.js";
 
+import { ruhig } from "./_schirm.js";
+
 const HEUTE = "2026-12-22";
 schalterLeserSetzen(() => ({ "planspiel:plan_konzept_1222": "an" }));   // sonst zeigt die Hand nichts
 const VERTRETUNG = { einsatzleiter: "teamleiter", teamleiter: "einsatzleiter", lnb: "projektmanager", lohn: "verwaltung", fuhrpark: "material", chefin: "master" };
-const app = { _heute: HEUTE, _q: { karte: {}, katalog: { zeilen: katalog.zeilen, vertretungen: PROFILE.map((p) => ({ profil: p, abwesend: false, vertretung: VERTRETUNG[p] || null })) },
+const app = { _heute: HEUTE, _p22Schirme: ruhig(), _q: { karte: {}, katalog: { zeilen: katalog.zeilen, vertretungen: PROFILE.map((p) => ({ profil: p, abwesend: false, vertretung: VERTRETUNG[p] || null })) },
   autonomie: { zeilen: katalog.zeilen.map((z, i) => ({ id: z.id, stufe: 1 + (i % 4), grenze: 4 })) } } };
 // un plan de Vertretung INVENTÉ : personnes « Person A » … ; deux trous, trois remplacements
 const planProbe = () => { const ids = FUNKTIONEN.map((f) => f.id), wer = (i) => `u${i % 9}`;
