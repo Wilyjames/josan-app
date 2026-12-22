@@ -9,6 +9,7 @@
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
 import fs from "node:fs";
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
@@ -111,7 +112,7 @@ describe("③ gardes", () => {
     const TOR_HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
     const ohneHeute = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_HEUTE.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
-    expect(out.split("\n").filter(Boolean).filter((f) => ohneHeute(ohneReiterEmoji(lies(f), f), f) !== amBasis(f)).join("\n")).toBe("");
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneHeute(ohneReiterEmoji(vorParcours(f, lies(f)), f), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);

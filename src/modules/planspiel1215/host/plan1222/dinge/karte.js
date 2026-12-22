@@ -70,17 +70,17 @@ export function artenLeiste(graph, { licht = null } = {}) {
   const g = graph.welt.gelesen || {};
   const quelle = { projekt: "projekte", lv: "lv", fahrzeug: "fahrzeuge", unterkunft: "unterkuenfte", material: "material", nachweis: "nachweise", ln: "ln" };
   const je = new Map(Object.keys(ART).map((a) => [a, []]));
-  for (const d of graph.dinge.values()) if (!d.roh.ohneProjekt) je.get(d.art).push(d);   // une Baustelle sans projet n'est pas un projet
+  for (const d of graph.dinge.values()) if (!d.roh.nurOrt && !d.roh.ohneProjekt) je.get(d.art).push(d);   // une Baustelle sans projet n'est pas un projet
   return [...je].map(([a, l]) => {
-    const gelesen = !quelle[a] || g[quelle[a]] !== false;
-    return { art: a, label: ART[a].viele, pfad: ART[a].pfad, gelesen, zahl: gelesen ? l.length : null, zaehler: zaehlen(l), zustand: gelesen ? schlechtester(l.map((d) => d.zustand)) : "unbekannt", licht: licht ? l.some((d) => licht.has(d.id)) : null };
+    const ohneRecht = liste(graph.welt.ohneRecht).includes(a), gelesen = !ohneRecht && (!quelle[a] || g[quelle[a]] !== false);
+    return { art: a, ohneRecht, label: ART[a].viele, pfad: ART[a].pfad, gelesen, zahl: gelesen ? l.length : null, zaehler: zaehlen(l), zustand: gelesen ? schlechtester(l.map((d) => d.zustand)) : "unbekannt", licht: licht ? l.some((d) => licht.has(d.id)) : null };
   });
 }
 
 /** Les objets d'une sorte, les plus graves d'abord ; `max` borne la liste, `mehr` dit le reste. */
 export function artListe(graph, art, { max = 40, suche = "" } = {}) {
   const q = txt(suche).toLowerCase();
-  const l = dingeDerArt(graph, art).filter((d) => !d.roh.ohneProjekt && (!q || d.name.toLowerCase().includes(q)))
+  const l = dingeDerArt(graph, art).filter((d) => !d.roh.nurOrt && !d.roh.ohneProjekt && (!q || d.name.toLowerCase().includes(q)))
     .map((d) => ({ id: d.id, name: d.name, zustand: d.zustand, wort: ZUSTAND[d.zustand].wort, grund: d.gruende.length ? d.gruende[0].text : null, schichten: d.art === "schicht" ? 1 : nachbarnVon(graph, d.id).filter((x) => x.startsWith("schicht:")).length }))
     .sort((a, b) => rang(b.zustand) - rang(a.zustand) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de") || cmp(a.id, b.id));
   return { art, label: ART[art] ? ART[art].viele : "", eintraege: l.slice(0, max), mehr: Math.max(0, l.length - max), gesamt: l.length };

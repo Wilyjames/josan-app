@@ -11,6 +11,7 @@ import { liste, weltLesen, montagDes, plusTage, scheinVon } from "./lesen.js";
 import { funktionName } from "./ereignisse.js";
 import { stundenText, satzRein, segmentWort } from "./worte.js";
 import { berlinMinuten } from "../../../../v2/kern/zeit.js";
+import { auffaelligBauen } from "./auffaellig.js";
 
 /** Un code nu (« Ersatz einteilen (200) ») devient « 200 HELFER » ; déjà écrit en entier, ou une quantité : inchangé. */
 export const codesKlar = (t) => String(t).replace(/(\(|für |fehlt: |, )(\d{3})(?=\)|,| noch| endet|$)/g, (m, v, c) => (funktionName(c) !== c ? `${v}${funktionName(c)}` : m)).replace("1 freie Bett ist", "1 freies Bett ist");
@@ -50,7 +51,7 @@ export function heuteBauen(roh, { leser, welt }) {
 
 const takt = () => new Promise((ok) => { setTimeout(ok, 0); });
 /** Tout le calcul, hors du rendu : la main est rendue au navigateur entre les tranches. `lebt` : false → on s'arrête. */
-export async function wochenbildRechnen(eingang, { leser, selbst = null, lebt = () => true, fertig = () => {} } = {}) {
+export async function wochenbildRechnen(eingang, { leser, selbst = null, belege = null, lebt = () => true, fertig = () => {} } = {}) {
   if (!(leser && leser.darf && leser.darf.plan)) { const woche = wocheBauen(null, { leser }); fertig({ woche, heute: null }); return { woche, heute: null }; }
   await takt(); if (!lebt()) return null;
   const woche = wocheBauen(firmaRechnen(eingang), { leser, stand: eingang.stand, selbst });
@@ -61,6 +62,11 @@ export async function wochenbildRechnen(eingang, { leser, selbst = null, lebt = 
     const w = weltLesen(eingang.stand, [montagDes(eingang.heute)]);
     if (w.gelesen) heute = heuteBauen(heuteRot(w.welt, { jetzt: eingang.jetzt, gruppen: eingang.gruppen || [], wege: eingang.wege || null, fuehrerscheine: scheinVon(eingang.stand, berlinMinuten(plusTage(eingang.heute, 1), "23:59")) }), { leser, welt: w.welt });
   } catch (e) { console.error(e); heute = null; }
-  fertig({ woche, heute });
-  return { woche, heute };
+  if (typeof belege !== "function") { fertig({ woche, heute }); return { woche, heute }; }   // pas de droit ou clé AUS : rien n'est lu, rien n'est dit
+  fertig({ woche, heute, auffaellig: undefined });
+  let auffaellig;
+  try { const l = await belege(); await takt(); if (!lebt()) return null; auffaellig = auffaelligBauen(eingang, l, { leser, selbst, ort: ortSichtbar(leser) }); } catch (e) { console.error(e); auffaellig = { gelesen: false, grund: "Die Tankbelege sind nicht gelesen." }; }
+  if (!lebt()) return null;
+  fertig({ woche, heute, auffaellig });
+  return { woche, heute, auffaellig };
 }

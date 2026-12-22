@@ -7,7 +7,7 @@ import { dingeMerken } from "../halten.js";
 import { bauTafel, namenAmHaus, lichtInDerStadt, konflikteInDerStadt, dingeAmOrt } from "../stadtModell.js";
 import { StadtWoche, StadtBaustelle, StadtOrt } from "../StadtAnsicht.jsx";
 import { dingeInDieStadt } from "../stadt.jsx";
-import { einWort, einWortFiche } from "../stadtModell.js";
+import { einWort, einWortFiche, zahlAmGlied, dingeAmOrt as amOrt } from "../stadtModell.js";
 import { schichtZoom } from "../schicht.js";
 import { handPosten, handObjekt, ersatzAktion } from "../handObjekt.js";
 import { handFuer } from "../../hand/gesten.js";
@@ -46,7 +46,7 @@ describe("les panneaux", () => {
   it("la semaine, la Baustelle, la gare", () => {
     expect(zeigen(StadtWoche)).toContain("Die Dinge der Woche"); expect(zeigen(StadtWoche, null, { wahl: "schicht:s2" })).toContain("Auswahl aufheben"); expect(zeigen(StadtWoche, null, { sicht: "abhaengigkeiten" })).toContain("Doppelt verlangt");
     const b = zeigen(StadtBaustelle, "bau.2"); expect(b).toContain("2 Schichten mit 3 Einsätzen · 22,5 Std."); expect(b).toContain("Musterprojekt Süd"); expect(b).not.toContain("Musterbaustelle 1"); expect(zeigen(StadtBaustelle, "bau.99")).toContain("keine Schicht auf dieser Baustelle");
-    expect(zeigen(StadtOrt, "g3")).toContain("1 Schicht mit 7,5 Std."); expect(zeigen(StadtOrt, "g1")).toContain("hier wartet keine Schicht");
+    expect(zeigen(StadtOrt, "g3")).toContain("1 Einsatz (7,5 Std.) offen"); expect(zeigen(StadtOrt, "g1")).toContain("hier wartet keine Schicht");
   });
 });
 
@@ -75,6 +75,14 @@ describe("le branchement", () => {
     reiter = "stellen"; P.frage("baustellen", true); expect(oeffne).toHaveBeenCalledTimes(1);
     zu("bau.2", null); expect(los).toHaveLength(0); st.karte = null; zu(null, null); los.splice(0).forEach((f) => f()); expect(frage).toHaveBeenCalledTimes(1); expect(frage).toHaveBeenCalledWith("baustellen", true);
     zu(null, null); expect(los).toHaveLength(0); st.karte = "g3"; P.frage("wenn", true); P.frage("wenn"); expect(frage).toHaveBeenCalledTimes(3);
+  });
+  it("à la gare : les heures ARRÊTÉES, au même jour que la gare, puis la suite de la semaine ; jamais les heures entières de l'équipe", () => {
+    const e = (id, stufen) => ({ id, person: id, funktion: "100 SI", stunden: 7.5, stufen }), s = (id, datum, einsaetze) => ({ id, baustelle: "Nord", projekt: null, datum, von: null, bis: null, zeit: "07:00–15:00", einsaetze, posten: [], bedingungen: {}, fahrzeuge: [], unterkuenfte: [], material: [], ln: null });
+    const w = { von: "2026-12-21", bis: "2026-12-27", heute: "2026-12-22", istBis: "2026-12-21", istText: "bis gestern", gelesen: {}, projekte: [], schichten: [s("a", "2026-12-21", [e("m1", { 2: "ja", 3: "nein" }), e("m2", { 2: "ja", 3: "ja", 4: "ja", 5: "offen" })]), s("b", "2026-12-23", [e("m1", { 2: "ja", 3: "nein" }), e("m2", { 2: "ja", 3: "ja", 4: "offen" }), e("m3", { 2: "nein" })])] };
+    const g = graphBauen(w); expect(zahlAmGlied(g, 3)).toEqual({ text: "bis gestern", gelesen: true, verloren: { n: 1, stunden: 7.5 }, offen: { n: 0, stunden: 0 }, danach: { n: 1, stunden: 7.5 } });
+    expect(zahlAmGlied(g, 4).danach.n).toBe(0); expect(zahlAmGlied(g, 5).offen).toEqual({ n: 1, stunden: 7.5 }); expect(zahlAmGlied(g, 2).danach).toEqual({ n: 1, stunden: 7.5 });
+    const u = JSON.parse(JSON.stringify(w)); u.schichten[0].einsaetze[1].stufen[5] = null; expect(zahlAmGlied(graphBauen(u), 5)).toMatchObject({ gelesen: false, offen: { n: 0 } });
+    expect(amOrt(g, "g3").map((x) => x.stunden)).toEqual([7.5, 7.5]); delete w.istBis; expect(zahlAmGlied(graphBauen(w), 3)).toMatchObject({ text: null, verloren: { n: 2 }, danach: { n: 0 } });
   });
   it("relue, la ville n'est pas enveloppée deux fois ; pas encore démarrée : rien", () => {
     dingeInDieStadt({}, { fenster: F }); const b = F.PL.app.blatt; expect(dingeInDieStadt({ n: 2 }, { fenster: F })).toBe(true); expect(F.PL.app.blatt).toBe(b);

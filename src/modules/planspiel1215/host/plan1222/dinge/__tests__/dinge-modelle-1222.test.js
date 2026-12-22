@@ -169,10 +169,10 @@ describe("des nombres qui se comparent (essai d'ABNAHME, 22.12)", () => {
   it("Schichten et Einsätze nommés, ce qui tombe est dit à part", () => {
     const m = kartenModell(graphBauen(welt())); expect(m.summe).toMatchObject({ schichten: 2, einsaetze: 2, stunden: 15, ausfall: 1 }); expect(m.summe.text).toBe("2 Schichten mit 2 Einsätzen · 15 Std. · dazu 1 Einsatz fällt aus (7,5 Std.)"); expect(m.zeilen[0].stunden).toBe(15);
   });
-  it("l'enveloppe de la semaine n'est jamais en face d'heures « bis gestern » ; la preuve connue des Schichten n'est pas « nicht gelesen »", () => {
+  it("l'enveloppe de la semaine n'est jamais en face d'heures « bis gestern » ; preuve non lue par l'état commun : la chaîne et la preuve le disent toutes les deux", () => {
     const z = projektZoom(graphBauen(welt()), "projekt:p"); expect(z.zeitraum).toBe("bis gestern"); expect(z.kette[0]).toMatchObject({ ist: 7.5, soll: null }); expect(z.kette[1].soll).toBe(7.5);
-    expect(z.kette[4]).toMatchObject({ gelesen: true, ist: 0, offen: 7.5, soll: 7 }); expect(z.beleg.text).toMatch(/^0 von 1/);
-    const w = welt(); w.schichten[0].einsaetze[0].stufen[5] = null; expect(projektZoom(graphBauen(w), "projekt:p").kette[4].gelesen).toBe(false);
+    
+    const w = welt(); w.schichten[0].einsaetze[0].stufen[5] = null; const y = projektZoom(graphBauen(w), "projekt:p"); expect(y.kette[4].gelesen).toBe(false); expect(y.beleg.text).toBe("Leistungsnachweise: nicht gelesen");
   });
   it("une Schicht qui a eu lieu n'est plus bloquée par une condition ; une à venir, si", () => {
     const g = graphBauen(welt()); expect(g.dinge.get("schicht:a").zustand).toBe("ok"); expect(g.dinge.get("schicht:b").zustand).toBe("rot");

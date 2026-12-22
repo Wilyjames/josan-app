@@ -170,7 +170,8 @@ const PLANUNG = [
       const [{ antraegeFuer }, V] = await Promise.all([import("../../../../antraege/logic.js"), import("../../../../verwaltung/logic.js")]);
       return { antraege: antraegeFuer(arr(so.antraege), k.profil), weeks, mitarbeiter: ma(sd), drole: k.profil, welt: null, funktionenVon: (m) => V.funktionenWirksam(m, n ? n.maFunktionen : null),
         pruefe: n ? (maId, fn, iso) => V.maPlanbar(n.maDokumente.filter((d) => d && !d.deletedAt && String(d.mitarbeiterId || "") === String(maId)), n.dokumentTypen, [fn], new Date(`${iso}T12:00:00`), sd, { maId }) : null, _b: (await import("../../../../zwillingRegler/verhalten/appZwilling.js")).antrBefund };
-    }, befund: ({ _b, ...d }) => _b(d) },
+    }, // chaque ligne attend une décision humaine : un Tausch « geprüft » attend encore, il ne passe pas la barrière
+    befund: ({ _b, ...d }) => { const b = _b(d); return { ...b, zeilen: arr(b.zeilen).map((z) => ({ ...z, ton: z.ton === "rot" ? "rot" : "orange" })) }; } },
   { id: "dispoteam", name: "Dispo-Team und Nachrichten", ordner: ["dispoteam"], haus: "prof.einsatzleiter", orte: ["prof.einsatzleiter", "ort.kanal"], ansicht: "msgs", ansichten: ["msgs"],
     tut: "Hängt jede offene Anfrage an ihre nächste Schicht und stellt die dringendste nach vorn.",
     wege: [{ was: "Macht aus einer Nachricht auf Klick eine Aufgabe", ansicht: "msgs" }],
@@ -186,7 +187,7 @@ const PLANUNG = [
 ];
 
 const TERRAIN = [
-  { id: "ma_heute", name: "Heute und Mein Zwilling", ordner: ["ma", "maHeute", "maDesign2", "zwillingMa", "ma-design", "maTabbar", "ma-suche"], haus: "prof.mitarbeiter", orte: ["prof.mitarbeiter", "prof.sakra"], ansicht: "unbest", ansichten: ["unbest"],
+  { id: "ma_heute", name: "Heute und Mein Zwilling", ordner: ["ma", "maHeute", "maDesign2", "zwillingMa", "ma-design", "maTabbar", "ma-suche"], haus: "prof.mitarbeiter", orte: ["prof.mitarbeiter"], ansicht: "unbest", ansichten: ["unbest"],
     tut: "Geht für jede Person die Schritte vor der nächsten Schicht durch und nennt nur den einen nächsten.",
     lesen: async (k) => {
       const p = P(k), heute = k.heute, jetzt = jetztVon(k), ungelesen = [], punkte = [];
@@ -216,10 +217,18 @@ const TERRAIN = [
     lesen: async (k) => {
       const p = P(k), heute = k.heute;
       const [weeks, sd, L, matrix, fahrzeuge, regeln, uk] = await Promise.all([p.wochen(heute), p.stammdaten(), p.kraftstoff(), p.distanzen(), p.fahrzeuge(), p.verbrauchRegeln(), p.unterkuenfte().catch(() => null)]);
-      const [{ verbrauchsWochen }, { kraftstoffBefund }] = await Promise.all([import("../../../../kraftstoff/schaetzLauf.js"), import("../../../../zwillingRegler/verhalten/kraftstoffZwilling.js")]);
+      const [{ verbrauchsWochen }, { kraftstoffBefund, anfrageGegenPlan }] = await Promise.all([import("../../../../kraftstoff/schaetzLauf.js"), import("../../../../zwillingRegler/verhalten/kraftstoffZwilling.js")]);
       const wochen = verbrauchsWochen({ weeks: wocheAb(weeks).filter((x) => x.mo >= laufende(weeks, heute, 3).map(montagIso).sort()[0]).map((x) => x.w), mitarbeiter: ma(sd), preisEurL: +sd.preis || null, anfragen: L.anfragen, matrix, unterkuenfte: uk, fahrzeuge, regeln });
-      return { d: { anfragen: L.anfragen, wochen, schwelleProzent: regeln.schwelleProzent }, _b: kraftstoffBefund };
-    }, befund: ({ d, _b }) => _b(d) },
+      return { d: { anfragen: L.anfragen, wochen, schwelleProzent: regeln.schwelleProzent }, _b: kraftstoffBefund, _g: anfrageGegenPlan };
+    }, // la règle ne liste que les écarts ; une demande déposée attend pourtant toujours sa décision : elle s'arrête aussi devant la barrière
+    befund: ({ d, _b, _g }) => {
+      const b = _b(d), da = new Set(arr(b.zeilen).map((z) => z.key)), fahrten = arr(d.wochen).flatMap((w) => arr(w && w.zeilen).flatMap((z) => arr(z.fahrten)));
+      const offen = arr(d.anfragen).filter((a) => a && !a.geloescht && a.status === "eingereicht" && !da.has(a.id)).map((a) => {
+        const passt = _g(a, fahrten, +d.schwelleProzent > 0 ? +d.schwelleProzent : undefined).stand === "passt", s = a.schichtInfo || {};
+        return { key: a.id, tag: datumKurz(s.datum), klein: "", wer: a.name || "Mitarbeiter", was: s.baustelle || "", grund: passt ? "Passt zum geplanten Weg, wartet nur auf die Entscheidung" : "Kein Betrag aus dem Plan: bitte von Hand prüfen", warum: [], ton: "orange" };
+      });
+      return offen.length ? { ...b, ruhig: false, titel: b.ruhig ? n1(offen.length, "Anfrage wartet auf die Entscheidung", "Anfragen warten auf die Entscheidung") : b.titel, zeilen: [...arr(b.zeilen), ...offen] } : b;
+    } },
   { id: "ma_fahrgemeinschaft", name: "Fahrgemeinschaft aus Sicht der Mitfahrer", ordner: [], haus: "prof.mitarbeiter", orte: ["prof.mitarbeiter", "bed.fahrt"], ansicht: "fahrgemeinschaft", ansichten: ["fahrgemeinschaft"],
     tut: "Setzt die Gruppe neu zusammen, wenn jemand nicht mitfahren kann, und nennt, wer Bescheid wissen muss.",
     lesen: async (k) => { const p = P(k); const [weeks, fahrgemeinschaften, vorschlaege] = await Promise.all([p.wochen(k.heute), p.fahrgemeinschaften(), p.fgVorschlaege().catch(() => [])]); return { d: { weeks, fahrgemeinschaften, vorschlaege, heute: k.heute }, _b: (await import("../../../../zwillingRegler/verhalten/fahrgemeinschaftZwilling.js")).fahrgemeinschaftBefund }; }, befund: ({ d, _b }) => _b(d) },
@@ -232,10 +241,10 @@ const TERRAIN = [
     ); } },
   { id: "anforderungen", name: "Anforderungen", ordner: ["anforderungen"], haus: "prof.mitarbeiter", orte: ["prof.mitarbeiter"], ansicht: "msgs", ansichten: ["msgs"],
     tut: "Verfolgt jede Anforderung an Mitarbeiter, bis alle geantwortet haben.", lesen: async (k) => ({ lesung: (await P(k).anforderungen()).anforderungen }), befund: anforderungenBefund },
-  { id: "arbeitsunfall", name: "Arbeitsunfall", ordner: ["arbeitsunfall"], haus: "prof.chefin", orte: ["prof.chefin", "prof.sakra"], ansicht: "gfcockpit", ansichten: ["gfcockpit"], nurProfile: ["chefin", "master"],
+  { id: "arbeitsunfall", name: "Arbeitsunfall", ordner: ["arbeitsunfall"], haus: "prof.chefin", orte: ["prof.chefin"], ansicht: "gfcockpit", ansichten: ["gfcockpit"], nurProfile: ["chefin", "master"],
     tut: "Meldet einen Arbeitsunfall direkt an die Geschäftsführung: nur Tag und Baustelle, nie die Verletzung.",
     lesen: async (k) => ({ d: { eintraege: await P(k).unfaelle(), heute: k.heute }, _b: (await import("../../../../zwillingRegler/verhalten/alarmZwilling.js")).unfallBefund }), befund: ({ d, _b }) => _b(d) },
-  { id: "bautagebuch", name: "Bautagebuch", ordner: ["bautagebuch"], haus: "prof.sakra", orte: ["prof.sakra", "prof.projektmanager"], ansicht: "dokumentation", ansichten: ["dokumentation", "projekte"],
+  { id: "bautagebuch", name: "Bautagebuch", ordner: ["bautagebuch"], haus: "prof.projektmanager", orte: ["prof.projektmanager", "g4"], ansicht: "dokumentation", ansichten: ["dokumentation", "projekte"],
     tut: "Bringt jede gemeldete Behinderung zum Projekt, damit Mehrleistung oder Nachtrag rechtzeitig geprüft wird.",
     lesen: async (k) => ({ eintraege: await P(k).bautagebuch(k.heute) }), befund: behinderungBefund },
 ];

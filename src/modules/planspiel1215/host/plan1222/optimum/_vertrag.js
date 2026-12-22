@@ -16,7 +16,11 @@
 // ------------------------------------------------------------
 //  stoerung = { ohnePersonen:  [id | { id, von, bis }],      malade, absent (tout le temps, ou seulement de `von` à `bis`)
 //               ohneFahrzeuge: [id | { id, von, bis }],      en panne, TÜV
-//               ohneHaeuser:   [id] }                        logement perdu
+//               ohneHaeuser:   [id],                         logement perdu
+//               ohneFuehrerschein: [id | { id, von, bis }] } sans permis valable : la personne travaille, elle ne conduit plus.
+//                 Cause FAHRER_OHNE_SCHEIN si personne d'autre du team n'a de permis valable : SA place s'ouvre (elle reste candidate),
+//                 le reste du team ne bouge pas. Le lit d'une personne absente se libère pour les nuits entièrement dans l'absence,
+//                 « frei erst nach deren Abreise », donc toujours à confirmer.
 //             Les autres perturbations (Neuer Auftrag, Nachweis expiré…) se posent dans `welt` avant l'appel ;
 //             une Schicht nouvelle a simplement ses postes vides. Combinaisons : tout dans le même appel.
 //  opt = { jetzt = null,             minute epoch : l'arrivée au plus tôt = jetzt + Fahrzeit
@@ -30,6 +34,7 @@
 //          vertragGewicht = null,    (engagementId, baustelle) => nombre ≥ 0 : ce que pèse une minute perdue chez ce client (vertragsRang1222.js)
 //          huellen = null,           { [baustelle]: { restMinuten, quelle } } : le reste de l'enveloppe LV
 //          regeln = {},              { wocheMaxMinuten = 3600, pendelnMaxMinuten = 180 }  (repos : welt.personal.regeln)
+//          nebenwirkungen = true,   false : sans chercher ce que l’option coûte ailleurs (rapide ; schwach.js)
 //          grenzeKnoten = 50000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
 //
 //  → { schreibt: false, kopie: true,
@@ -54,12 +59,17 @@
 //  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, puis le contrat (I.15c), Schichten réarrangées,
 //  heures encore à confirmer, lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
 //  Les textes ne portent JAMAIS un nom ni un id : la personne est dans `personId`, l'écran applique sa règle des noms.
+//  Les minutes sont partout SANS la Pause (lib/pauseRegel.js), comme SIMKERN et la chaîne de la semaine.
 //  Pour jouer une option dans la copie : `optionAnwenden(welt, stoerung, option)` → un nouveau `welt` pour gesamtPruefen.
 //
 // ------------------------------------------------------------
 //  P2 · auffaelligkeiten(daten, opt) → ce qui sort de l'habitude maintenant.
 //  P3 · heuteRot(welt, opt)          → ce qui passe au rouge aujourd'hui si rien n'est fait, l'heure, le geste qui l'évite.
 //  (détail en tête de anormal.js et heute.js)
+//  T6 · M.6 prognoseJeGare(zeilen, { heute }) (prognose.js)  → par gare, à 7, 30 et 90 jours : prévu, arrivé, erreur, mesuré depuis quand.
+//  M.1 · wasMuessteSein(welt, stoerung, opt) (umkehren.js)   → ce qui doit se passer pour qu'un but tienne.
+//  M.5 · schwachstellen / schwachstellenLauf (schwach.js)    → ce que coûte chaque Ausfall, même avec le meilleur Ersatz.
+//  Écran · <Zwilling nur={["umkehren"]} ziel="bau:<nom>" /> : une seule partie, le but posé d'avance (pour « Wenn? » ou un point de la ville).
 // ============================================================
 export const OPTIMUM_VERTRAG = 1;
 

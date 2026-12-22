@@ -9,7 +9,7 @@
 //   · « Absagen »      : ce qui ne tient pas est annulé (le nouvel Auftrag d'abord) ; ses gens redeviennent libres pour le reste.
 //  Une possibilité qui ne change rien n'est pas montrée. PUR (l'arrêt au-delà du temps est décidé par `weiter`, passé).
 // ============================================================
-import { durchspielenAsync, nameVon, uhrText, FIKTIV } from "./wennEinsModell1222.js";
+import { dauerVon, durchspielenAsync, nameVon, uhrText, FIKTIV } from "./wennEinsModell1222.js";
 import { gruppenWort, PROFIL_JE_ART } from "./wennEins1222.js";
 import { funktionText } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { stundenText } from "../../v2/kern/zeit.js";
@@ -25,7 +25,7 @@ const minuten = (z) => z.reduce((s, x) => s + x.minuten, 0);
 
 /** Les chiffres comparables d'un résultat (minutes, personnes : jamais un id). */
 export function kennzahlen(b, r) {
-  const je = [...r.roh.je.values()], ersatz = je.flatMap((x) => x.ersatz.map((rid) => ({ rid, min: x.segment.bis - x.segment.von })));
+  const je = [...r.roh.je.values()], ersatz = je.flatMap((x) => x.ersatz.map((rid) => ({ rid, min: dauerVon(b, x.segment) })));
   const fiktiv = ersatz.filter((x) => String(x.rid).startsWith(FIKTIV)), echt = ersatz.filter((x) => !String(x.rid).startsWith(FIKTIV));
   const abgesagt = r.zeilen.filter((z) => z.abgesagt), summe = (l) => l.reduce((s, x) => s + x.min, 0);
   return {
@@ -99,9 +99,11 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
     if (best) dazu("tausch", "Tausch", `${nameVon(b, best.x.rid)} wechselt die Schicht.`, best.r);
     // ② ce qu'il faudrait de l'extérieur
     const leer = leerePosten(r0);
+    if (!weiter()) abgebrochen = true;
     if (leer.length && weiter()) { const r = await spiel({ verstaerkung: verstaerkungFuer(leer) }); if (r && !r.fehler && kennzahlen(b, r).nichtMoeglich < out[0].k.nichtMoeglich) dazu("verstaerkung", "Verstärkung", `Von außen gebraucht: ${zaehlen(leer)}. Die Zusage fehlt noch.`, r); }
     // ③ renoncer : le nouvel Auftrag d'abord (rien n'est encore promis), sinon les Schichten qui ne tiennent pas
-    if (weiter()) {
+    if (!weiter()) abgebrochen = true;
+    else {
       const neu = r0.roh.k.neu.map((n) => n.engagementId), nurNeu = neu.length > 0;
       const r = await spiel({ absagen: nurNeu ? neu : verloren.map((z) => z.id) });
       const weg = r && !r.fehler ? kennzahlen(b, r).abgesagt : 0, verlust = weg ? ` Verloren gehen ${stundenText(weg)}.` : "";   // une annulation est une perte, dite comme telle
@@ -134,7 +136,7 @@ const GLIEDER = Object.freeze([["personal", "Personal", null], ["fahrzeug", "Fah
 /** → [{ id, name, vorher, nachher } | { id, name, text }] ; une Schicht à qui deux choses manquent compte dans les deux maillons (dit à l'écran). */
 export function glieder(b, r) {
   const sicht = new Set([...b.gezeigt.map((x) => x.engagementId), ...r.roh.k.neu.map((n) => n.engagementId)]);
-  const min = (e) => e.minuten.gefordert, je = (g) => g.jeEngagement.filter((e) => sicht.has(e.engagementId));
+  const seg = new Map([...b.gezeigt, ...r.roh.k.neu].map((x) => [x.engagementId, x.segment])), min = (e) => { const x = b.netto && seg.get(e.engagementId); return x ? Math.round((e.minuten.gefordert / (x.bis - x.von)) * dauerVon(b, x)) : e.minuten.gefordert; }, je = (g) => g.jeEngagement.filter((e) => sicht.has(e.engagementId));
   const V = je(b.l.g), N = je(r.roh.g), out = [{ id: "auftrag", name: "Auftrag", vorher: stundenText(r.vorher.minuten), nachher: stundenText(r.nachher.minuten), wort: "zu leisten" }];
   for (const [id, name, recht] of GLIEDER) {
     if (recht && !b.leser.darf[recht]) { out.push({ id, name, text: "keine Berechtigung" }); continue; }

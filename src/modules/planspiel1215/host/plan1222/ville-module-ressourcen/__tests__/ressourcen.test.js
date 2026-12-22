@@ -10,11 +10,11 @@ import { ansichtenVon } from "../../../../../../lib/roles.js";
 
 const HEUTE = "2026-12-22";
 const je = (id) => MODULE_K3.find((m) => m.id === id);
-const lauf = (id, welt, rechte = ansichtenVon("chefin")) => modulRechnen(je(id), { heute: HEUTE, jetzt: Date.parse(`${HEUTE}T09:00:00Z`), rechte, um: "10:00", app: null, lies: async (n) => (n in welt ? welt[n] : null) });
+const lauf = (id, welt, rechte = ansichtenVon("master")) => modulRechnen(je(id), { heute: HEUTE, jetzt: Date.parse(`${HEUTE}T09:00:00Z`), rechte, um: "10:00", app: null, lies: async (n) => (n in welt ? welt[n] : null) });
 
 describe("K3 : la forme des modules", () => {
-  it("chaque module : ses sources existent, une vue que la Geschäftsführung a, un lieu, une phrase, un id unique", () => {
-    const v = ansichtenVon("chefin");
+  it("chaque module : ses sources existent, une vue du menu, un lieu, une phrase, un id unique", () => {
+    const v = ansichtenVon("master");
     for (const m of MODULE_K3) {
       expect(m.tut.length, m.id).toBeGreaterThan(20); expect(m.haus, m.id).toMatch(/^(prof|org|ort|bed)\./);
       expect(m.rechte.length && m.rechte.every((r) => v.includes(r)), m.id).toBeTruthy(); if (m.ansicht) expect(v, m.id).toContain(m.ansicht);

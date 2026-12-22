@@ -3,12 +3,14 @@
 //    lesen(w, p) → lage (champs plats) | null (nicht gelesen) ; pruefen(w, lage, p) → "" | "refus" | { veraltet | schirm | fehlt | ohneRecht } ;
 //    satz, betroffen, zurueck { moeglich, satz } (ou fonction) ; tun(w, lage, p) → { merk, hinweis, schluessel } ; rueck(w, merk, p) ;
 //    ziel(w, lage) → la cible de oeffneZiel ; zielName }
-import * as plan from "./handgriffe/plan.js";
+import { ersatz, planSenden, bestaetigen } from "./handgriffe/plan.js";
+import { besetzen } from "./handgriffe/besetzen.js";
+import { weitergeben } from "./handgriffe/ablauf.js";
 import * as wege from "./handgriffe/wege.js";
 import * as buero from "./handgriffe/buero.js";
 import * as regler from "./handgriffe/regler.js";
 import * as auftrag from "./handgriffe/auftrag.js";
 
-export const HANDGRIFFE = Object.freeze([...Object.values(plan), ...Object.values(wege), ...Object.values(buero), ...Object.values(regler), ...Object.values(auftrag)]);
+export const HANDGRIFFE = Object.freeze([ersatz, besetzen, planSenden, bestaetigen, weitergeben, ...Object.values(wege), ...Object.values(buero), ...Object.values(regler), ...Object.values(auftrag)]);
 const NACH_ART = new Map(HANDGRIFFE.map((h) => [h.art, h]));
 export const handgriff = (art) => NACH_ART.get(art) || null;
