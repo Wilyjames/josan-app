@@ -25,8 +25,8 @@ Nombre de lits inconnu dans la fiche de la maison → rien n'est jugé « trop p
 
 ## Matériel à numéro d'inventaire
 Déjà tenu par le moteur (`szenario/modellRessourcen.js` : une unité prise par un engagement est réservée pour les suivants ; un numéro en double compte
-une fois). Prouvé dans le même banc, sans code neuf. Limite : le module Material n'enregistre pas de numéro d'inventaire par pièce ; ce moteur ne juge donc
-que les unités saisies dans une variante. Le stock par quantité relève de `fix:v2_material_doppelabzug_1222`.
+une fois). Prouvé dans le même banc, sans code neuf. Limite : ce moteur ne juge
+que les unités saisies dans une variante. Les numéros du module Material (`einheitNr`) sont jugés dans la ville, bâtiment Material (`planspiel:innen_modell_1222`). Le stock par quantité relève de `fix:v2_material_doppelabzug_1222`.
 
 ## Standardwerte
 Aucune valeur à régler.

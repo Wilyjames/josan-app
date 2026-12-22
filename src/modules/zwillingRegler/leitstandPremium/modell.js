@@ -3,6 +3,7 @@
 //  ketteVoll, bedingungenMessen, sollJeGliederVoll, ausnahmen, profilSollAusGesamt, zustandKacheln — ici réunis en une
 //  fonction, plus la phrase du héros et l'âge de chaque exception (jamais inventé : sans date, rien).
 // ============================================================
+import { einFensterAn } from "../../../lib/einFenster1222.js";   // PLAN 1222 : les conditions restent comptées sur la même fenêtre qu'hier
 import { dayDate, isoDay } from "../../../lib/dates.js"; import { ohneHalbeNachweise } from "../../../lib/lesungVollstaendig1222.js";
 import { bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { zahlenAn } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 */
@@ -24,7 +25,7 @@ export function leitstandRechnen(datenRoh, faelle = [], heute, zeitraum = "woche
   const q1 = q1Rechnen(daten, faelle, v, heute);
   const fq = q1 ? q1.faelle : faelle;
   // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
-  const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" && !(chiffresC1217An() && fenster && fenster.bis && heute && fenster.bis < heute) ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
+  const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" && !(chiffresC1217An() && fenster && fenster.bis && heute && (fenster.bis < heute || einFensterAn())) ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
   const kq0 = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette; const eU = eineQuelleAn() ? engpassEinheitlich(v.kette, soll) : undefined; const kq = eU === undefined ? kq0 : eU && eU.regel === "verlust" ? (() => { const r = { ...kq0, engpass: eU.nr }; delete r.engpassLuecke; return r; })() : { ...kq0, engpass: eU ? eU.nr : null };   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier · FIX-CHIFFRES 16.12 G8 (hotfix:eine_quelle_1216) : LA règle de la source unique (sous le Soll, sinon la plus grande perte)
   const c16 = chiffres1216An(); const ausAlle = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null, ...(c16 ? { max: Infinity } : {}) })   /* FIX-CHIFFRES 16.12 B5 (hotfix:chiffres_1216) : toutes les règles comptées, 6 montrées ; AUS : 6 */

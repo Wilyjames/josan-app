@@ -53,6 +53,6 @@ export function ablaeufeLesen(quellen = {}, stand = null, { heute, profil = null
     heute, gelesen: D.gelesen, kopf: kopfBauen(punkte, { profil, meinZwilling: q.meinZwilling, verlauf, heute, modelle }),
     modelle: modelle.modelle, wege: funktionsWege(modelle.modelle), punkte, orte: orteBauen(modelle, punkte, stand), ketten, links: linksBauen({ draehte: listeAus(da(q.draehte)), ...(quelleText ? { quelleText } : {}) }),
     fristen: fristenVergleich(modelle.modelle, { messung, dossiers }), vergleich: traegerVergleich(punkte, { traeger, messung, stand }),
-    stunden: { verzug: haengt && !haengt.length ? 0 : summe ? summe.wert : null, ohne: summe ? summe.ohne : null }, nichtGelesen,
+    stunden: { verzug: haengt && !haengt.length ? 0 : summe ? summe.wert : null, ohne: summe ? summe.ohne : null, gruende: summe ? summe.gruende : [] }, nichtGelesen,
   };
 }

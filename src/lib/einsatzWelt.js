@@ -28,10 +28,11 @@ export function einsatzWeltGeaendert(quelle, signatur) {
     weltGueteMerken(quelle);
   }
   STAND += 1;
-  for (const f of HOERER) { try { f(quelle); } catch { /* un auditeur ne casse pas un réglage */ } }
+  for (const f of [...HOERER]) { try { f(STAND); } catch { /* un écouteur en erreur ne bloque aucun setter */ } }
   return STAND;
 }
-
-/** C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222) : la dernière valeur posée par `quelle` (undefined : jamais posée), et être prévenu. */
+/** C2-PLAN-QUELLEN 1222 : la dernière valeur posée par `quelle` (undefined : jamais posée). */
 export function einsatzWeltWert(quelle) { return LETZTE.get(quelle); }
+/** PLAN 1222 — être prévenu quand un de ces réglages change (la porte de confirmation arrive après le plan) ; rend la fonction d'arrêt.
+ *  Appelé PENDANT le setter : l'écouteur remet son travail à plus tard (microtâche). */
 export function einsatzWeltAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
