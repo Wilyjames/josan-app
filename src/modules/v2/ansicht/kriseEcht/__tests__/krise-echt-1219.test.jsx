@@ -1,4 +1,3 @@
-import "../../../../../__tests__/c2-ohne-paie-1219/_ohnePaie.js";   // EN PREMIER : la paie du graphe d'import devient des attrappes (jamais ouverte) ; banc lancé sous paie-garde.wache.mjs
 // ============================================================
 //  K-KRISE-ECHT (compte 3, 19.12.2026) — l'écran de 16:40 (concept §9.4-9.6, §14.4) sur un dossier RÉEL stocké.
 //  Lignes au format EXACT de public.v2_dossier_zeile (migration 20261218490000) ; données INVENTÉES.

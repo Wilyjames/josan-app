@@ -14,7 +14,6 @@
 //    `mitDatenstand` : AUS = la même chaîne ; AN = sans id.
 //  ⑤ fonctions pures : les formes exactes de fragen.js l. 50, 57, 59 et motor.js l. 127 ; schichtZeit = segmentText.
 // ============================================================
-import "../c2-vsk-1219/_ohnePaie.js";   // EN PREMIER : la paie ni lue ni chargée
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { zeigen, karte, aufraeumen } from "../c2-vsk-1219/_scene.jsx";
 import { weltA } from "../c2-vsk-1219/faelle-a.js";

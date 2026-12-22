@@ -1,4 +1,3 @@
-import "../../../../../__tests__/c2-ohne-paie-1219/_ohnePaie.js";   // I150q : EN PREMIER — la paie du graphe d'import devient des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-FRISTEN-STADT (lot I150i, compte 2, 19.12.2026) — « Fristen und Fragilität » sur les VRAIES échéances
 //  (fristenEcht.js, clé concept:v2_fristen_echt_1219 AUS, fiche docs/schalter/concept-v2-fristen-echt-1219.md).

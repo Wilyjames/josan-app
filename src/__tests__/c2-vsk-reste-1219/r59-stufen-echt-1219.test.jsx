@@ -15,7 +15,6 @@
 //  Rejoué en UTC et Europe/Berlin.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import "./_ohnePaie.js";   // EN PREMIER : les modules de paie du graphe sont des attrappes (copie de vsk-a)
 vi.mock("react", async (orig) => (await import("../../modules/einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement } from "react";
 import { zeichnen, abbauen, ruhe } from "../../modules/einsatzsteuerung/__tests__/mod-1111-mini.js";

@@ -3,7 +3,6 @@
 //  intérieurs du Planspiel. Ce banc vérifie la porte : un Mitarbeiter ne reçoit JAMAIS le Planspiel (ni onglet, ni scène),
 //  clés AN ou AUS ; un profil du bureau le reçoit (contre-épreuve : le banc voit bien l'onglet quand il existe).
 //  Aucun parcours de src/, aucun fichier de paie lu par le banc (à lancer sous paie-garde.wache.mjs).
-import "./_ohnePaie.js";   // EN PREMIER : la paie du graphe d'import est remplacée par des attrappes (jamais ouverte), comme I150k
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";

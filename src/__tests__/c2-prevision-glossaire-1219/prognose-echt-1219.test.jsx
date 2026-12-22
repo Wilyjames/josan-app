@@ -1,4 +1,3 @@
-import "../c2-ohne-paie-1219/_ohnePaie.js";   // I150r : EN PREMIER — paie du graphe d'import remplacée par des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-PREVISION-GLOSSAIRE (I166b, compte 2, 19.12.2026) — concept §13.4 sur la VRAIE source (rapport
 //  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/ansicht/prognose134/prognoseEcht.js ;

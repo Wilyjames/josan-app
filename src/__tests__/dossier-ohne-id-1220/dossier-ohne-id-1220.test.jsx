@@ -7,7 +7,6 @@
 //  ② AN : aucun id technique à l'écran (forme « KW51-2026|0|0 », ni Kennung), la phrase lisible exacte, aucun nom ajouté.
 //  ③ fonctions pures : id inconnu → « eine andere Schicht » ; autre code ou autre texte → inchangé ; AUS → la même chaîne (toBe).
 // ============================================================
-import "../c2-vsk-1219/_ohnePaie.js";   // EN PREMIER : la paie ni lue ni chargée
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { zeigen, karte, aufraeumen } from "../c2-vsk-1219/_scene.jsx";
 import { weltA } from "../c2-vsk-1219/faelle-a.js";
