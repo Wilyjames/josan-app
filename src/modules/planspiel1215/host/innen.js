@@ -17,7 +17,7 @@
 // ============================================================
 import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { innenKwAn } from "../lesen/innen/_kw.js"; import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";   // C2-NICHT-GELESEN P1 (fix:planspiel_innen_kw_1221 AUS : rien)
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import { adressSchluessel } from "../../../lib/baustellen-adresse.js";
 import { sGet } from "../../../lib/storage.js";
@@ -242,7 +242,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
   try { const qq = innenSignaleQuellen(e.domaene, await innenSperren1220(e.domaene, innenBauMaterial1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, await innenMeldungenDazu(e.domaene, quellen || innenQuellen(q || {}), { an, wer: meldungenWer }), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }), { rechte, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }), qq, { an, ma: opt.ma }); modell = await innenReal1220(e.domaene, e.ziel, modell, qq, { an, rechte, profil, heute, kw }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)   // + L4 P-INNEN-SPERREN (fix:planspiel_innen_sperren_1220) — fusion COORD2 + L5 P-INNEN-BAU-MATERIAL (fix:planspiel_innen_bau_material_1220)   // + P-INNEN-MELDUNGEN (fix:planspiel_innen_meldungen_1220), fusion prod e01dc77734
-  if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
+  if (!istObj(modell)) return { art: "fehler", domaene: e.domaene }; if (modell.verweigert === true && innenKwAn() && !(istObj(modell.stand) && modell.stand.kw)) { const kwW = (typeof kw === "string" && kwGrenzen(kw) ? kwGrenzen(kw).kw : null) || (typeof heute === "string" && kwVon(heute)) || null; if (kwW) modell = { ...modell, stand: { ...(istObj(modell.stand) ? modell.stand : {}), kw: kwW } }; }   // C2-NICHT-GELESEN P1 : tiroir refusé — la KW de la semaine regardée (vraie), pas « nicht gelesen » ; aucun contenu
   // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221, AUS : le modèle d'hier) : un profil montre les OBJETS LUS de ses domaines
   // (les mêmes intérieurs, par ce même chemin, avec les droits de celui qui regarde), plus le tableau du catalogue
   if (e.domaene === "profil" && modell.verweigert !== true && bildQuellenAn(an) && Object.prototype.hasOwnProperty.call(PROFIL_DOMAENEN, e.ziel)) {
