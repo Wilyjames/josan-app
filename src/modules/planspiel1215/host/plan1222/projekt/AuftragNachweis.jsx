@@ -10,7 +10,7 @@ import { zustandText, NG } from "../../wennEinsModell1222.js";
 
 const jetzt = () => Date.now();
 const abgegeben = (merk, id, g) => { merk.nachweise = { ...(merk.nachweise || {}), [id]: g }; };
-const Pille = ({ z }) => <span className="we-pille" data-z={z || ""}>{z ? zustandText(z) : NG}</span>;
+const Pille = ({ z, liste = false }) => <span className="we-pille" data-z={z || ""} style={liste ? { flex: "none", marginRight: ".5rem", padding: ".125rem .5rem" } : undefined}>{z ? zustandText(z) : NG}</span>;
 
 function Eintrag({ n, b, E, gegeben, merken, rechnen, geben, projekt }) {
   const [tage, setTage] = useState(null), [laeuft, setLaeuft] = useState(null), [meldung, setMeldung] = useState(null), lebt = useRef(true);
@@ -37,7 +37,7 @@ function Eintrag({ n, b, E, gegeben, merken, rechnen, geben, projekt }) {
         : alt ? <p role="status" data-nachweis-gegeben="">{`Abgegeben an die Einsatzleitung, Stand ${alt.stand}.`}</p>
           : <p className="we-grund">Die Einsatzleitung bekommt eine Mitteilung mit diesem Stand, ohne Namen. Im Plan ändert sich nichts.</p>}
       {meldung ? <p role="alert">{meldung}</p> : null}
-      {tage ? (tage.length ? <ul className="we-ev" data-nachweis-tage="" aria-label="Andere Tage">{tage.map((t) => <li key={t.id}><span>{`${t.tag}${t.schlechter ? ` · ${t.schlechter} geplante ${t.schlechter === 1 ? "Schicht" : "Schichten"} schwieriger` : ""}${t.fehlt.length ? ` · Es fehlt: ${t.fehlt.join(", ")}` : ""}`}</span><Pille z={t.ergebnis} /></li>)}</ul>
+      {tage ? (tage.length ? <ul className="we-ev" data-nachweis-tage="" aria-label="Andere Tage">{tage.map((t) => <li key={t.id}><span>{`${t.tag}${t.schlechter ? ` · ${t.schlechter} geplante ${t.schlechter === 1 ? "Schicht" : "Schichten"} schwieriger` : ""}${t.fehlt.length ? ` · Es fehlt: ${t.fehlt.join(", ")}` : ""}`}</span><Pille z={t.ergebnis} liste /></li>)}</ul>
         : <p>In dieser Woche ist kein anderer Tag mehr möglich.</p>) : null}
     </li>
   );
