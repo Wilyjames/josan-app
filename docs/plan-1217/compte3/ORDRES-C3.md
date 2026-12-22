@@ -1204,3 +1204,7 @@ Clés AN : perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221.
 ## n°186 — COORD2 22.12 02:30Z
 h85 en prod 59a908adc3 (index-CevkasEM.js, staging/prod smoke 4/4, chk 0). NICHT-GELESEN p1 8e6556140d (KW au format 2026-W52 : GF Planspiel 83 → 21 « nicht gelesen », Einsatzleitung 63 → 25), KONZEPT rouges-h79-tous aa5a2d59f4 (liens, r58, ohne-paie, team-unterkunft, schrift ; n301 gardé côté prod), VITESSE p2 41f04aad5d (SQL ohne_deckel versionnée 20261221950000, rejouée staging puis prod : grenze md5 identique avant/après). pilot-kopie-wort : référence régénérée (dérive voulue de pilot/plan.js). Planspiel 2284/2284. Bancs 1129 fichiers : 10 rouges (prod 12), chromium instables verts seuls.
 Clé AN : fix:planspiel_innen_kw_1221.
+
+## n°187 — COORD2 22.12 03:16Z
+h86 en prod a638160e5b (index-aXpm6oQt.js, staging/prod smoke 4/4, chk 0). GARDES-4 p1-p8 (017f4ec314 6103c51636 d4cfd13a58 853836f1ad f24b5977f2 a063a61eee b2371aecff 80ca1a8595 : pilot-1218, gate-sweep, montages-fremd démonté, épinglages, reinheit, niveau4/Selbst/Steuerpult sous ohne_deckel, scripts morts, m3-lohn), VITESSE P3 4421d5acb9 (migration 20261222110000 staging puis prod : netz_eskalation_lesen md5 identique AUS/AN au 1er et 2e appel, prod ~700 → ~200 ms chaud). Correction COORD2 : netz_wort_memo_1221 classe system dans sa migration (wache1). LIENS regénérés. Planspiel 2264/2264. Bancs 1105 fichiers : 3 rouges (prod 8), 0 nouveau.
+Clé AN : perf:netz_wort_memo_1221.
