@@ -57,6 +57,11 @@ describe("la place des étiquettes (p3a-platz.js, pur)", () => {
       B.forEach((b, i) => { expect(b.l >= 0 && b.o >= 0 && b.r <= 1000 && b.u <= 700 && !tr(b, hart[0])).toBe(true); for (let j = 0; j < i; j += 1) expect(tr(b, B[j])).toBe(false); });
     }
   });
+  it("obligatoire : passe devant en version courte, sans prendre la place de l'Engpass", () => {
+    const e = (id, x, o) => ({ id, stellen: [{ lg: "o", ax: x, ay: 60 }], formen: [{ w: 80, h: 40 }, { w: 34, h: 31 }], ...o }), schirm = { l: 0, o: 0, r: 200, u: 100 };
+    const W = PL.platzWaehlen([e("eng", 50, { fest: 2, muss: true }), e("gross", 140, { muss: true }), e("bed", 160, { pflicht: true })], { schirm });
+    expect(W.get("eng")).toEqual({ stelle: 0, form: 0 }); expect(W.get("bed")).not.toBe(null); expect(W.get("gross")).toBe(null);
+  });
   it("la première de la liste garde la forme complète ; sans place : null", () => {
     const e = (id) => ({ id, stellen: [{ lg: "o", ax: 50, ay: 60 }], formen: [{ w: 80, h: 40 }, { w: 34, h: 31 }] }), W = PL.platzWaehlen([e("a"), e("b")], { schirm: { l: 0, o: 0, r: 100, u: 100 } });
     expect(W.get("a")).toEqual({ stelle: 0, form: 0 }); expect(W.get("b")).toBe(null);

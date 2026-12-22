@@ -15922,8 +15922,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const schmal = f.W < 600, schirm = { l: wx(5), o: wy(5), r: wx(f.W - 5), u: wy(f.H - 5) }, hart = DECKEN.map((d) => ({ l: wx(d.l), r: wx(d.r), o: wy(d.o), u: wy(d.u) }));
     const drin = (o) => o.x > schirm.l && o.x < schirm.r && o.y > schirm.o && o.y - o.hh < schirm.u, L = [];
     CHIP.forEach((c, id) => { const o = ORT[id]; if (!c.formen || !drin(o)) return; const erst = o.lage || "o", seiten = [erst, ...["o", "u", "r", "l"].filter((s) => s !== erst)];
-      const rang = planRang(id); c.stellen = (schmal && rang > 6 ? [0, 1] : [0, 1, 2]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
-      L.push({ id, rang, y: o.y, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
+      const rang = planRang(id); c.stellen = (schmal && rang > 6 && o.art !== "organ" ? [0, 1] : [0, 1, 2, ...(o.art === "bedingung" || o.art === "bahnhof" || o.art === "organ" ? [3] : [])]).flatMap((w) => [0, -0.34, 0.34].flatMap((v) => seiten.filter((s) => !v || s === "o" || s === "u").map((s) => ({ ...planAnker(o, s, w), v, preis: w * 0.9 + (v ? 0.3 : 0) }))));
+      const pflicht = (o.art === "bedingung" && id !== "bed.gleis") || o.art === "bahnhof" || o.art === "organ" || o.art === "turm"; L.push({ id, rang, y: o.y, pflicht, fest: rang <= 1 ? 2 : o.art === "turm" ? 1 : 0, muss: rang <= 4, stellen: c.stellen, ab: schmal && rang > 1 && c.formen.length > 3 && c.formen[0].zeilen.length > 1 && o.art === "bahnhof" ? 1 : 0, formen: c.formen.map((q) => ({ w: q.w * SKAL, h: q.h * SKAL })) }); });
     L.sort((p, q) => p.rang - q.rang || p.y - q.y);
     const weich = Object.keys(ORT).filter((id) => CHIP.has(id) && CHIP.get(id).formen && drin(ORT[id]) && ORT[id].art !== "bedingung").map((id) => { const o = ORT[id], q = o.art === "bahnhof" ? 34 : o.aa * 0.9; return { id, n: o.art === "bahnhof" ? 3 : 1, l: o.x - q, r: o.x + q, o: o.y - o.hh - 6, u: o.y + q / 2 }; });
     const wahl = PL.platzWaehlen(L, { schirm, hart, weich, luft: 5 / k });
@@ -16544,6 +16544,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 //    stellen : les places possibles autour du bâtiment, la préférée d'abord ; preis = son éloignement (0 = tout près) ; lg = le côté (o oben, u unten, l links, r rechts), v = décalée le long de ce côté (part de la largeur)
 //    formen  : les tailles possibles, la plus complète d'abord (la dernière : le signe seul)
 //    ab      : la première forme essayée (téléphone : les gares commencent par l'essentiel, chacune garde sa valeur)
+//    pflicht : jamais absente (gares, ponts, anneau) : si la place manque, elle passe devant, en version courte ; fest : garde son rang
 //    muss    : jamais retirée tant qu'une place existe, même sur un bâtiment voisin
 //  o : { schirm: { l, o, r, u }, hart: [boîtes interdites], weich: [{ id, n, l, o, r, u }] bâtiments à laisser voir (n = leur poids : une gare pèse plus), luft }
 //  → Map id → { stelle, form } ou null (aucune place : l'étiquette attend qu'on approche). Deux étiquettes ne se touchent jamais.
@@ -16553,21 +16554,37 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const kasten = (s, f) => { const l = s.lg === "l" ? s.ax - f.w : s.lg === "r" ? s.ax : s.ax - f.w * (0.5 - (s.v || 0)), o = s.lg === "o" ? s.ay - f.h : s.lg === "u" ? s.ay : s.ay - f.h / 2; return { l, o, r: l + f.w, u: o + f.h }; }; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
   const trifft = (a, b, luft) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > -luft && Math.min(a.u, b.u) - Math.max(a.o, b.o) > -luft;
   PL.platzKasten = kasten;
-  PL.platzWaehlen = (liste, { schirm, hart = [], weich = [], luft = 0 }) => {
+  PL.platzWaehlen = (liste, o) => {
+    // chaque tour met devant une étiquette obligatoire restée sans place, mais derrière celles qui priment (`fest` : 2 = l'Engpass et le
+    // choix, 1 = la tour). Place très rare (téléphone, carte d'accueil ouverte), par paliers : ① tout prime ; ② la tour se raccourcit ;
+    // ③ l'Engpass dit nom et perte, les autres leur signe ; ④ plus rien ne prime. Le premier palier où personne ne manque est pris.
+    let aus = null, rest = Infinity; const lager = new Map();   // ce qui ne dépend pas des autres étiquettes n'est compté qu'une fois
+    for (const [stufe, knapp] of [[1, 2], [2, 2], [2, 1], [3, 1]]) {
+      const vorn = new Map(), da = liste.map((e) => (knapp === 1 && e.fest === 2 ? { ...e, ab: Math.max(e.ab || 0, Math.min(1, e.formen.length - 1)) } : e)), fest = (e) => (e.fest || 0) >= stufe; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+      const lauf = () => einmal([...da.filter(fest), ...vorn.values(), ...da.filter((e) => !fest(e) && !vorn.has(e.id))], o, lager); let W = lauf();
+      const fehlt = () => da.filter((e) => e.pflicht && !W.get(e.id));
+      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.formen.length - knapp) })); W = lauf(); }
+      const m = fehlt().length; if (m < rest) { rest = m; aus = W; } if (!m) break;
+    }
+    return aus;
+  };
+  const einmal = (liste, { schirm, hart = [], weich = [], luft = 0 }, lager) => {
     const gesetzt = [], aus = new Map();
     for (const e of liste) {
       let wahl = null;
       for (let f = e.ab || 0; f < e.formen.length && !wahl; f += 1) { // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-        let best = null;
-        for (let s = 0; s < e.stellen.length; s += 1) {
-          const b = kasten(e.stellen[s], e.formen[f]);
-          if (b.l < schirm.l || b.o < schirm.o || b.r > schirm.r || b.u > schirm.u) continue;
-          if (hart.some((x) => trifft(b, x, 0)) || gesetzt.some((x) => trifft(b, x, luft))) continue;
-          const n = weich.reduce((a, x) => a + (x.id !== e.id && trifft(b, x, 0) ? x.n || 1 : 0), 0);
-          const preis = n + (e.stellen[s].preis || 0);   // un bâtiment voisin caché coûte 1 ; s'éloigner coûte aussi // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-          if (!best || preis < best.preis) best = { n, preis, stelle: s, form: f, b };
-          if (preis === 0) break;
+        let P = lager.get(`${e.id}|${f}`);
+        if (!P) {   // les places libres de cette forme, la moins chère d'abord (à prix égal : l'ordre donné)
+          P = []; lager.set(`${e.id}|${f}`, P);
+          for (let s = 0; s < e.stellen.length; s += 1) {
+            const b = kasten(e.stellen[s], e.formen[f]);
+            if (b.l < schirm.l || b.o < schirm.o || b.r > schirm.r || b.u > schirm.u || hart.some((x) => trifft(b, x, 0))) continue;
+            const n = weich.reduce((a, x) => a + (x.id !== e.id && trifft(b, x, 0) ? x.n || 1 : 0), 0);
+            P.push({ n, preis: n + (e.stellen[s].preis || 0), stelle: s, form: f, b });   // un bâtiment voisin caché coûte 1 ; s'éloigner coûte aussi // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+          }
+          P.sort((p, q) => p.preis - q.preis || p.stelle - q.stelle);
         }
+        const best = P.find((p) => !gesetzt.some((x) => trifft(p.b, x, luft))) || null;
         // sur un bâtiment voisin : seulement une étiquette importante, ou les deux formes les plus courtes (un nom vaut mieux qu'un signe)
         if (best && (best.n === 0 || e.muss || f >= e.formen.length - 2)) wahl = best;
       }
@@ -17518,6 +17535,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     function fragenKarte() {
       if (S.aktiv() || offenKarte()) return;
       K.waehlen(null); K.bezuege(null); K.fokus(null); K.zustand({});
+      if (EMPFANG) { if (buehne.getBoundingClientRect().width >= 700) K.ganz(); return; }   // téléphone : le cadrage ne bouge pas, ses étiquettes restent lisibles au-dessus de la fiche
       if (FRAGE === "platz") { const id = `prof.${ICH}`, bz = bezuegeVon(id), orte = orteVon(id, bz), a = S.anstehend(ICH), n = a.dran.length + a.karten.length + B.offenBei(ICH).length, eng = a.dran.some((d) => d.zustand === "eng");
         K.waehlen(id); K.bezuege(bz); K.fokus(orte); if (n) K.zustand({ [id]: [n === 1 ? "1 wartet auf dich" : `${n} warten auf dich`, eng ? "rot" : "gold"] }); K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }
       else if (FRAGE === "laeuft") { const je = {}; S.dossiers().forEach((d) => { const o = K.ortVon(d.ort); if (!o) return; const x = (je[o] = je[o] || { n: 0, eng: 0 }); x.n += 1; if (d.zustand === "eng") x.eng += 1; });
@@ -17656,9 +17674,15 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
 
       { const WS = window.PL_APP && window.PL_APP.wennSim; if (WS) WS.montieren(FRAGE === "wenn" ? frageEl.querySelector("[data-wenn-sim]") : null); }   // WENN-SIMULATION 21.12 (clé AN seulement : sinon wennSim absent)
     }
+    // PLAN 1222 (planspiel:plan_konzept_1222, profile/) : à la connexion, « Mein Platz » s'ouvre à côté de la ville ENTIÈRE (ni zoom, ni
+    // bâtiment éteint) ; la carte « So geht's » attend dessous et revient à la fermeture. Un geste de la personne reprend la vue du profil.
+    let EMPFANG = false, START_WARTET = false;
+    function empfang() { START_WARTET = !startEl.hidden; startEl.hidden = true; EMPFANG = true; FRAGE = "platz"; frage("platz", true); }
     function frage(f, bleib) {
+      const war = EMPFANG; EMPFANG = war && !!bleib && f === FRAGE;   // une lecture redessine le même panneau : l'accueil reste
       if (S.aktiv()) S.ende(); if (offenKarte()) B.schliessen(); B.probeAus(); deckeZu(); startAus();
       FRAGE = f && (FRAGE !== f || bleib) ? f : null; SUCHE = ""; fragenMalen(); frageMalen(); seiteZeigen(); fragenKarte();
+      if (war && !EMPFANG) { if (!FRAGE && K.istGanz()) K.anfang(); if (START_WARTET) { START_WARTET = false; if (FRAGE) merken({ start: 1 }); else { startEl.hidden = false; einsatz(); } } }
     }
 
     // ---------- « Ich bin … » et « Alles finden » ----------
@@ -17792,7 +17816,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, empfang, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();
